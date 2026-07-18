@@ -1,0 +1,86 @@
+schema_version: "1.0"
+task_id: two-phase-commit-with-backup-manager
+source:
+  source_id: tlaplus-examples
+  doi: null
+  venue: official TLA+ Examples artifact
+  year: 2017
+  artifact_url: https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/transaction_commit
+  license: MIT
+  redistribution_reviewed_by: null
+operational_model:
+  participants:
+    - finite nonempty set of resource managers
+    - primary transaction manager
+    - backup transaction manager
+  constants:
+    RM: finite nonempty set
+    RMMAYFAIL: boolean controlling resource-manager failure
+    TMMAYFAIL: boolean controlling primary-manager failure
+  state_variables:
+    - per-resource-manager state in working, prepared, committed, aborted, or failed
+    - transaction-manager state in init, commit, abort, or hidden
+    - per-process control location in the PlusCal translation
+  initial_states:
+    - every resource manager is working
+    - the primary manager is undecided
+    - all processes begin at their first control location
+  transitions:
+    - a working resource manager prepares
+    - a resource manager commits after a commit decision
+    - a working resource manager aborts independently or after an abort decision
+    - at most one resource manager fails when resource-manager failures are enabled
+    - the primary commits from unanimous prepared evidence
+    - the primary aborts after observing an aborted or failed resource manager
+    - an enabled primary failure hides its decision after the decision is recorded
+    - the backup reconstructs a hidden commit from all-prepared or committed evidence
+    - the backup reconstructs a hidden abort from aborted or failed evidence when no commit is visible
+  communication:
+    delivery: abstracted as reads of shared participant and manager state
+    ordering: not modeled
+    duplication: not modeled
+    authentication: trusted managers and resource managers
+  faults:
+    - optional failure of at most one resource manager
+    - optional primary failure after recording commit or abort
+    - no recovery and no backup failure
+  timing: asynchronous interleaving with no clocks
+  fairness:
+    - weak fairness for every resource-manager process
+    - weak fairness for the primary manager
+    - weak fairness for the backup manager
+properties:
+  safety:
+    - no resource manager commits while another resource manager aborts
+    - all state variables remain within their declared finite types
+    - backup commit requires unanimous prepared evidence or an already committed resource manager
+    - backup abort requires abort/failure evidence and absence of any committed resource manager
+  liveness:
+    - under the artifact fairness assumptions every process eventually terminates
+finite_abstraction:
+  small:
+    resource_managers: 2
+    resource_manager_failure: false
+    primary_failure: true
+  medium:
+    resource_managers: 3
+    resource_manager_failure: true
+    primary_failure: true
+  edge:
+    resource_managers: 1
+    resource_manager_failure: true
+    primary_failure: true
+  exhaustive_small_under_120_seconds: true
+selection_scores:
+  operational_completeness: 3
+  semantic_richness: 3
+  bounded_modelability: 3
+  oracle_evidence: 3
+  contamination_resistance: 1
+  total: 13
+review:
+  expert_a: benchmark-curator-a
+  expert_b: null
+  expert_c: null
+  disagreements: []
+  disposition: selected_for_private_pilot
