@@ -27,6 +27,12 @@ class AgentKind(StrEnum):
     CLAUDE = "claude"
 
 
+class TokenEnforcement(StrEnum):
+    UNRECORDED = "unrecorded"
+    POST_HOC = "post_hoc"
+    PER_INVOCATION = "per_invocation"
+
+
 DEFAULT_MODELS = {
     AgentKind.CODEX: "gpt-5.6-sol",
     AgentKind.CLAUDE: "claude-fable-5",
@@ -54,6 +60,7 @@ class AgentRunResult(StrictModel):
     exit_code: int | None
     termination_reason: str
     tokens_used: int
+    token_enforcement: TokenEnforcement = TokenEnforcement.UNRECORDED
     tool_calls: int
     usage_verified: bool
     agent_completed: bool
@@ -321,6 +328,15 @@ def _version(command: str) -> str:
         check=False,
     )
     return (process.stdout or process.stderr).strip().splitlines()[0]
+
+
+def _token_enforcement(agent: AgentKind) -> TokenEnforcement:
+    # Codex emits authoritative usage only with the terminal turn.completed
+    # event. Claude emits usage after each model invocation, so its supervisor
+    # can stop between invocations but cannot interrupt an invocation mid-call.
+    if agent == AgentKind.CODEX:
+        return TokenEnforcement.POST_HOC
+    return TokenEnforcement.PER_INVOCATION
 
 
 def _command(agent: AgentKind, model: str, workspace: Path) -> list[str]:
@@ -735,6 +751,7 @@ def run_agent(
         exit_code=exit_code,
         termination_reason=termination_reason,
         tokens_used=tracker.tokens,
+        token_enforcement=_token_enforcement(agent),
         tool_calls=tracker.tool_calls,
         usage_verified=tracker.usage_verified,
         agent_completed=tracker.completed,

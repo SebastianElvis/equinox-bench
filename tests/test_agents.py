@@ -7,12 +7,15 @@ import yaml
 
 from tla_agent_bench.agents import (
     AgentKind,
+    AgentRunResult,
+    TokenEnforcement,
     _UsageTracker,
     _command,
     _copy_public_task,
     _preflight_agent_sandbox,
     _prompt_text,
     _sandbox_command,
+    _token_enforcement,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -49,6 +52,45 @@ def test_codex_usage_and_unique_tool_events() -> None:
     assert tracker.tokens == 190
     assert tracker.usage_verified
     assert tracker.completed
+
+
+def test_token_enforcement_records_cli_observability() -> None:
+    assert _token_enforcement(AgentKind.CODEX) == TokenEnforcement.POST_HOC
+    assert (
+        _token_enforcement(AgentKind.CLAUDE)
+        == TokenEnforcement.PER_INVOCATION
+    )
+
+
+def test_legacy_run_result_has_unrecorded_token_enforcement() -> None:
+    payload = {
+        "run_id": "legacy",
+        "task_id": "task",
+        "agent": "codex",
+        "model": "gpt-5.6-sol",
+        "run_seed": 1,
+        "started_at": "2026-01-01T00:00:00+00:00",
+        "finished_at": "2026-01-01T00:00:01+00:00",
+        "duration_seconds": 1.0,
+        "exit_code": 0,
+        "termination_reason": "completed",
+        "tokens_used": 1,
+        "tool_calls": 0,
+        "usage_verified": True,
+        "agent_completed": True,
+        "budget_compliant": True,
+        "eligible_for_official_score": True,
+        "official_pass": False,
+        "trajectory": "trajectory.jsonl",
+        "stderr_log": "stderr.log",
+        "workspace": "workspace",
+        "submission_valid": False,
+        "limits": {},
+        "cli_version": "legacy",
+        "sandbox_profile": "legacy",
+    }
+    result = AgentRunResult.model_validate(payload)
+    assert result.token_enforcement == TokenEnforcement.UNRECORDED
 
 
 def test_codex_uses_external_sandbox_mode(tmp_path: Path) -> None:

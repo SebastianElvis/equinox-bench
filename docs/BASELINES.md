@@ -16,8 +16,13 @@ model process under the recorded `seatbelt-repository-deny-v1` profile, which
 denies every repository read and write. The workspace is copied into the result
 record only after the model exits. SANY, TLC, and PlusCal calls are brokered
 into a separate container with `--network none`, 8 CPUs, 16 GB RAM, and no
-capabilities. The agent process is terminated after 45 minutes, 250,000 total
-tokens, or 100 tool events.
+capabilities. The wall-clock and tool-event limits are supervised live. The
+250,000-token limit is an official accounting limit, not hard token isolation:
+Claude usage is observable and enforceable only between model invocations,
+while Codex 0.142.5 reports authoritative usage only in the terminal
+`turn.completed` event. A Codex run can therefore exceed the limit before the
+runner can observe it. New `run.json` records state `token_enforcement` as
+`per_invocation` or `post_hoc`; older records default to `unrecorded`.
 
 An official run must have all of the following:
 
@@ -71,6 +76,10 @@ The current results are pilot diagnostics, not a release score:
 | phased-bidirectional-election | Codex / GPT-5.6 Sol | 1 | 1,589,535 | 9/10 gates after evaluator correction; over-specification failed | fail: token limit and semantic error |
 | drift-fenced-quorum-lease | Claude Code / Fable 5 | 1 | 275,007 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
 | drift-fenced-quorum-lease | Codex / GPT-5.6 Sol | 1 | 3,071,655 | 10/10 gates after task/evaluator correction | fail: token limit |
+| chase-lev-work-stealing-deque | Claude Code / Fable 5 | 1 | 290,009 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
+| chase-lev-work-stealing-deque | Codex / GPT-5.6 Sol | 1 | 1,658,137 | 10/10 gates passed; independent Docker rescore reproduced | fail: token limit |
+| failover-checkpoint-coordination | Claude Code / Fable 5 | 1 | 266,481 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
+| failover-checkpoint-coordination | Codex / GPT-5.6 Sol | 1 | 1,010,734 | 10/10 gates passed; independent Docker rescore reproduced | fail: token limit |
 
 The ring run initially appeared to exclude one positive trace. Curator
 inspection found that the trace referenced an oracle-only helper operator,
@@ -177,6 +186,33 @@ candidate auxiliary variable. The oracle now follows the prose, temporal
 fixtures preserve every declared candidate variable, and the unchanged Codex
 submission passes all ten gates locally and in Docker. All 40 lease traces and
 12 mutants were re-audited after the correction.
+
+The early pilots 19–20 checkpoint is a semantic-easiness warning for both
+tasks. Fable exhausted its per-invocation token accounting before packaging
+either submission. Codex produced valid direct-TLA+ packages for both tasks,
+and both packages passed all ten semantic gates despite their official
+post-hoc token-budget failures. Chase–Lev passed 22/22 positive, 21/21
+negative, both refinement, safety, five liveness, and both robustness checks;
+two isolated networkless Docker rescores reproduced the same task and
+submission digests, all gates, and 64,268 aggregate distinct states. Failover
+coordination passed 21/21 positive, 21/21 negative, both refinement, safety,
+five liveness, and all nine robustness checks. Its pre-fix scores reported
+timing-dependent totals of 60,370, 61,370, and 59,787 despite identical
+digests. The cause was the TLC output parser selecting the first progress
+sample instead of the final state summary. The corrected parser has a
+regression test, and two isolated corrected-image scores now agree exactly on
+626,817 aggregate distinct states and every per-check diagnostic. Pre-fix
+aggregate state totals are excluded from calibration reporting. These tasks
+should be retained but reclassified as easier than intended; their official
+failures must not be used to claim semantic hardness.
+
+The Chase Codex trajectory also demonstrates why the token limit is not hard
+isolation. The live tracker saw no Codex token total during the turn; the
+terminal event then reported 1,658,137 tokens. Only after that event could the
+supervisor label the run `token_limit`. `model_context_window=250000` limits
+the context window rather than cumulative turn usage, and Codex 0.142.5 exposes
+no CLI total-token cap. Budget compliance is therefore decided post hoc for
+Codex until the CLI exposes incremental authoritative usage or a native cap.
 
 These runs show that the 250k total-token limit is already binding, but they do
 not yet show sufficient semantic hardness across the set. The rolling
