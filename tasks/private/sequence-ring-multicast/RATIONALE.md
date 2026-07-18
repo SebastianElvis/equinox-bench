@@ -28,3 +28,7 @@ The task is adapted from the MIT-licensed Disruptor-style sequence-ring model
 in the official TLA+ Examples corpus. The observable API, structured prose,
 bounded oracle, trace basis, liveness cases, and mutant suite are benchmark
 curation.
+
+## References
+
+- [Official TLA+ Disruptor artifact](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/Disruptor)

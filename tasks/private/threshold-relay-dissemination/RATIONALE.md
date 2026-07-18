@@ -27,3 +27,7 @@ This artifact-backed task is adapted from an MIT-licensed authenticated
 Byzantine broadcast model in the official TLA+ Examples corpus. Its anonymized
 prompt, finite scopes, private properties, witnesses, and mutants are
 benchmark-specific.
+
+## References
+
+- [Official TLA+ Byzantine broadcast artifact](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/bcastByz)

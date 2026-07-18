@@ -25,3 +25,7 @@ are rejected.
 This is a newly authored CC BY 4.0 benchmark fixture with a corresponding
 Apache-2.0 oracle implementation. It is not derived from a named research
 protocol and is retained only as a development-set calibration anchor.
+
+## References
+
+- [Lamport, Specifying Systems](https://lamport.azurewebsites.net/tla/book.html)

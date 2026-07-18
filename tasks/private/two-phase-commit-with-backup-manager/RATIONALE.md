@@ -30,3 +30,7 @@ The task is an anonymized behavioral reconstruction of the MIT-licensed
 `2PCwithBTM` PlusCal/TLA+ artifact in the official TLA+ Examples corpus. The
 structured prompt, observable API, finite configurations, hidden properties,
 trace basis, and mutation suite are newly curated benchmark material.
+
+## References
+
+- [Official TLA+ 2PC with backup transaction-manager artifact](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/transaction_commit)

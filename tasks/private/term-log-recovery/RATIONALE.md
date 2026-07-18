@@ -25,3 +25,8 @@ recovery resets volatile state without erasing terms, votes, or logs.
 The task is artifact-backed by the Raft TLA+ lineage associated with Ongaro's
 work and is curated under CC BY 4.0 for the prompt. The benchmark oracle and
 behavioral evidence are newly maintained Apache-2.0 artifacts.
+
+## References
+
+- [Ongaro's Raft TLA+ specification](https://github.com/ongardie/raft.tla/tree/6ecbdbcf1bcde2910367cdfd67f31b0bae447ddd)
+- [Raft dissertation](https://web.stanford.edu/~ouster/cgi-bin/papers/OngaroPhD.pdf)

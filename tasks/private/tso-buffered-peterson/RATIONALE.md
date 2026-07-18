@@ -31,3 +31,8 @@ and `mfence` litmus catalogue pinned in the source registry. The lock lineage
 is Peterson mutual exclusion, cross-checked against the MIT-licensed official
 TLA+ Examples model. The prompt, finite TSO module, oracle, traces, and mutants
 are newly authored benchmark material.
+
+## References
+
+- [Pinned Herdtools7 x86 litmus catalogue](https://github.com/herd/herdtools7/tree/d7aeb2e97b410e15029133bc37ce287b7068ca89/catalogue/x86)
+- [Official TLA+ Peterson model](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/locks_auxiliary_vars/Peterson.tla)

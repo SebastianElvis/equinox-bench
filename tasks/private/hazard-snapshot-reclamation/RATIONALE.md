@@ -26,3 +26,7 @@ Moving or omitting any one of these steps creates a realistic bug mutant.
 This is a newly authored CC BY 4.0 task based on the hazard-pointer scan
 lineage. The bounded oracle, traces, and mutation suite are original
 Apache-2.0 benchmark artifacts pending independent technical review.
+
+## References
+
+- [Michael, Hazard Pointers, TPDS 2004](https://doi.org/10.1109/TPDS.2004.8)

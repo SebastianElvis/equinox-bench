@@ -27,3 +27,8 @@ This is a semantic recovery variant of the MIT-licensed TwoPhase and
 2PCwithBTM specifications in the official TLA+ Examples corpus, rooted in the
 Gray–Lamport transaction-commit lineage. The epoch fencing, bounded crash
 model, prompt, oracle, traces, and mutants are new benchmark curation.
+
+## References
+
+- [Official TLA+ transaction-commit artifacts](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/transaction_commit)
+- [Gray and Lamport, Consensus on Transaction Commit](https://doi.org/10.1145/289224.289230)

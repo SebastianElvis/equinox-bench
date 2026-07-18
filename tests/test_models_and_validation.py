@@ -1,4 +1,5 @@
 from pathlib import Path
+import shutil
 
 import pytest
 
@@ -51,3 +52,19 @@ def test_every_dataset_task_has_a_valid_rationale() -> None:
             require_private=task_root.parent.name == "private",
             require_evidence=False,
         )
+
+
+def test_task_rationale_requires_a_reference_link(tmp_path: Path) -> None:
+    source = ROOT / "tasks/dev/token-ring-mutex"
+    task_root = tmp_path / "token-ring-mutex"
+    shutil.copytree(source, task_root)
+    rationale = task_root / "RATIONALE.md"
+    rationale.write_text(
+        rationale.read_text(encoding="utf-8").replace(
+            "https://doi.org/10.1145/361179.361202",
+            "Dijkstra 1974",
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValidationFailure, match="source link"):
+        validate_task_package(task_root)

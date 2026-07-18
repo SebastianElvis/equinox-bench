@@ -1,0 +1,313 @@
+# TLA-AgentBench construction plan
+
+Last updated: 2026-07-18
+
+## Objective
+
+Build a publishable, offline NL-to-TLA+/PlusCal benchmark for concurrent and
+distributed protocols. Correctness is behavioral rather than textual: a
+submission must implement the protocol described in structured prose and pass
+hidden trace, mutant, safety, liveness, robustness, and non-vacuity checks.
+
+The release target is:
+
+- 30 fully public development tasks;
+- 150 private scored tasks from 120 distinct algorithm lineages and 30 genuine
+  semantic variants;
+- a 60% distributed / 40% shared-memory-concurrency scored-set split;
+- at least 60 liveness/fairness tasks, 45 assumption-sensitive tasks, and 60
+  multi-phase or composed-protocol tasks;
+- mean pass@1 over three independent runs as the headline score;
+- less than 40% verified pass@1 for both Claude Code with Fable 5 and Codex with
+  GPT-5.6 Sol, while retaining at least 10% success on anchor tasks.
+
+The benchmark does not use BLEU, edit distance, reference-text matching, or an
+LLM judge for correctness.
+
+## Current progress
+
+### Harness and curation foundation
+
+The repository is private and incrementally pushed to
+`SebastianElvis/fv-agent-bench` on `main`. The Python package currently provides
+typed task/submission/result schemas and the following CLIs:
+
+- `validate-task`
+- `validate-submission`
+- `score`
+- `audit-traces`
+- `record-mutant-audit`
+- `audit-evaluator-api`
+- registry/source validation and agent-run summarization commands
+
+The evaluator has package/build, execution, non-vacuity, positive-inclusion,
+negative-exclusion, under-specification, over-specification, safety, liveness,
+and robustness gates. It supports direct TLA+ and PlusCal, private oracle
+wrappers, deterministic trace replay, action coverage, mutation evidence,
+redacted output, and networkless Docker execution. Security regression tests
+cover malicious layouts and collisions with public/private evaluator modules.
+
+The source registry, curator guide, scoring documentation, security
+documentation, baseline instructions, and related-work archive are in place.
+Every dataset task is required by validation and tests to contain a
+`RATIONALE.md` explaining:
+
+1. what protocol or semantic problem the task models;
+2. why the task was selected;
+3. what makes it discriminating;
+4. its source/provenance basis;
+5. any redistribution or anonymization considerations;
+6. a `References` section containing at least one direct source link.
+
+### Private pilot
+
+The private pilot target is 30 tasks: 18 distributed and 12 concurrent. Ten
+tasks are complete, machine-validated, committed, and pushed:
+
+| Task | Domain | Provenance | Difficulty |
+|---|---|---|---|
+| `quorum-reconfiguration` | distributed | new oracle | hard |
+| `hazard-snapshot-reclamation` | concurrent | new oracle | hard |
+| `ring-credit-termination` | distributed | artifact | expert |
+| `term-log-recovery` | distributed | artifact | expert |
+| `threshold-relay-dissemination` | distributed | artifact | hard |
+| `sequence-ring-multicast` | concurrent | artifact | expert |
+| `two-turnstile-barrier` | concurrent | artifact | expert |
+| `recoverable-atomic-commit` | distributed | semantic variant | expert |
+| `two-phase-commit-with-backup-manager` | distributed | artifact | hard |
+| `tso-buffered-peterson` | concurrent | new oracle | expert |
+
+Each completed task has 20 positive traces, 20 negative traces, 12 retained
+non-equivalent mutants with 100% machine-verified discrimination, and four
+fairness/lasso cases. Each oracle passes all ten mandatory gate families.
+
+Pilot 11, `hazard-protected-ms-queue`, is in final validation. It composes the
+Michael-Scott lock-free queue with generation-tagged hazard-pointer
+reclamation. Current evidence:
+
+- structured prompt, task manifest, public configurations, oracle, private
+  checks, source fact sheet, and `RATIONALE.md`: complete;
+- three primary papers/artifact sources downloaded and registered: complete;
+- 20 positive and 20 negative projected traces: all machine-validated;
+- four fairness variants: oracle outcomes validated;
+- all ten oracle gate families: pass;
+- exhaustive small scope: 52,176 distinct states at depth 46;
+- 12 semantic mutants: authored; final batch scoring and audit recording in
+  progress;
+- full regression, Docker score, registry update, commit, and push: pending.
+
+No public development set has been authored yet. The repository currently
+contains 11 private task directories, of which ten are committed milestones and
+one is under construction.
+
+### Frontier calibration
+
+The completed pilot tasks have been exercised through external Claude Code and
+Codex CLI runs, with trajectories and scorer outputs stored under `results/`.
+The most recent completed calibration is `tso-buffered-peterson`; both requested
+frontier agents failed the official token-budget gate even though their
+generated models passed the semantic gates. These per-task outcomes are useful
+difficulty evidence but do not yet prove the release-wide less-than-40% target.
+
+The target remains unproven until all scored tasks exist and both frontier
+agents have completed the published three-run seed schedule under the official
+resource limits.
+
+## Per-task definition of done
+
+A task is not a completed milestone until all of the following are true:
+
+1. `RATIONALE.md` explains what the task is and why it was chosen and contains
+   at least one direct paper or artifact link under `References`.
+2. The source registry records venue, year, DOI, artifact URL, license, lineage,
+   assumptions, properties, and public-TLA exposure.
+3. The prompt uses the fixed Model, State, Communication, Transitions, Faults,
+   Fairness, Properties, Observable Interface, and Deliverables structure
+   without TLA+ fragments or identifying leakage.
+4. The public manifest declares exact constants, observable variables, action
+   signatures, required operators, allowed modules, and three finite scopes.
+5. The oracle parses and exhausts small scope within two minutes and medium
+   scope within ten minutes and 16 GB.
+6. Every required action is reachable and task-specific antecedent/phase
+   coverage is demonstrated.
+7. At least 20 intended traces and 20 distinguishing negative traces are
+   machine-validated.
+8. At least 12 non-equivalent mutants have generated witnesses and every
+   retained mutant fails an authoritative semantic gate.
+9. Liveness tasks include at least four fair/unfair lasso cases.
+10. Equivalent direct-TLA+ and PlusCal implementations pass identically where
+    applicable.
+11. API audit confirms private identifiers, traces, mutants, and counterexample
+    states are not leaked.
+12. The oracle passes all mandatory gates locally and in the pinned,
+    network-disabled Docker image.
+13. Full unit/integration tests, registry validation, source validation,
+    reproducibility checks, and secret scans pass.
+14. The task is added to the appropriate registry and documentation.
+15. The standalone milestone is committed without signing and pushed to
+    `main`.
+
+Human curation remains a separate release requirement: Expert B review, Expert
+C adjudication, blind reconstruction on the audited sample, and lexical leakage
+review must be recorded before a task advances from `draft`.
+
+## Execution roadmap
+
+### Phase 1: finish the 30-task private pilot
+
+1. Finish pilot 11 mutant validation, acceptance tests, registry entry, and
+   push.
+2. Run Fable 5 and GPT-5.6 Sol on pilot 11 using the official offline budget;
+   inspect semantic failure modes and harden only predeclared difficulty knobs
+   or evaluator defects.
+3. Select and construct pilots 12–30 while maintaining the final pilot ratios:
+   18 distributed / 12 concurrent, 9 artifact-backed / 15 new-oracle / 6
+   semantic-variant.
+4. Prefer tasks that fill missing coverage:
+   Byzantine agreement, snapshots/failure detectors, storage consistency,
+   topology coordination, lock/queue variants, work stealing, epoch/RCU
+   reclamation, persistent concurrency, and additional weak-memory behavior.
+5. Commit and push after each independently validated task or harness
+   milestone.
+
+Pilot acceptance requires:
+
+- all 30 oracles pass all gates;
+- every retained mutant is discriminated;
+- at least 90% blind reconstruction success on the audited sample;
+- both target frontier agents remain below 40% on the frozen pilot;
+- anchor success remains at least 10%;
+- no unexplained domain-specific evaluator failures.
+
+### Phase 2: build 30 public development tasks
+
+1. Select separate, mostly well-known lineages, preferentially from the official
+   TLA+ Examples corpus and redistributable artifacts.
+2. Retain recognizable names and publish prompts, oracles, checks, traces,
+   mutants, configurations, and curator notes.
+3. Include representative direct-TLA+, PlusCal, distributed, concurrent,
+   safety-only, and liveness tasks.
+4. Use these tasks to stabilize contributor tooling, task templates, trace
+   authoring, mutation generation, and local agent workflows.
+5. Prevent lineage overlap with the private scored set.
+
+### Phase 3: scale from the pilot to 150 private tasks
+
+Construct the scored set according to the frozen category allocation:
+
+| Area | Tasks |
+|---|---:|
+| Consensus and state-machine replication | 20 |
+| Byzantine agreement and broadcast | 12 |
+| Election, membership, clocks, snapshots, termination | 20 |
+| Transactions, storage, replication, consistency | 22 |
+| Reconfiguration, topology, and coordination | 16 |
+| Mutual exclusion and locks | 14 |
+| Concurrent data structures | 14 |
+| Scheduling, work stealing, and barriers | 8 |
+| Memory reclamation | 8 |
+| Persistent and recoverable concurrency | 6 |
+| Weak memory | 6 |
+| Concurrent transactions and miscellaneous | 4 |
+
+Provenance must total:
+
+- 45 audited artifact-backed tasks;
+- 75 paper-derived tasks with new hidden oracles;
+- 30 expert-designed semantic variants.
+
+Candidate discovery will cover PODC, DISC, OPODIS, SOSP, OSDI, NSDI, VLDB,
+PPoPP, PLDI, CAV, and TACAS proceedings and their ACM/Zenodo/author artifacts.
+Each candidate is scored 0–3 for operational completeness, semantic richness,
+bounded modelability, oracle evidence, and contamination resistance, with a
+minimum of 12/15.
+
+Construction should proceed in 10-task batches. After every batch:
+
+1. validate category/provenance/lineage totals;
+2. run source and license audits;
+3. run oracle and mutant suites;
+4. run a frontier calibration sample;
+5. inspect domain-specific gate failure distributions;
+6. commit and push the frozen batch.
+
+### Phase 4: final calibration and difficulty hardening
+
+Run, at minimum:
+
+- Claude Code with Fable 5;
+- Codex with GPT-5.6 Sol;
+- one strong open-weight coding model;
+- a one-shot no-tools baseline;
+- a verifier-enabled generic agent.
+
+Official frontier evaluation uses three independent pass@1 runs per task with
+the published seed schedule, 45 minutes, 250k tokens, 100 tool calls, 8 CPUs,
+16 GB RAM, local documentation and TLA+ tools, and no network. Report pass@3
+separately.
+
+If either frontier system reaches 40% or higher, harden through predeclared,
+semantically meaningful adjustments:
+
+- compose interacting subprotocols;
+- add fault, timing, authentication, or delivery distinctions;
+- require recovery and reuse behavior;
+- expose atomicity boundaries;
+- strengthen liveness/fairness discrimination;
+- add bounded scopes that activate rare transitions;
+- retain additional source-derived mutants and distinguishing traces.
+
+Do not remove a valid task merely because one model solved it, and do not count
+syntax, TLC startup, or evaluator accidents as evidence of semantic hardness.
+Any evaluator defect discovered by an agent run must be corrected, regression
+tested, and followed by rescoring.
+
+### Phase 5: release audit
+
+Before claiming completion:
+
+1. freeze manifests, prompts, oracles, checks, container digest, and seed
+   schedule;
+2. rerun every oracle and retained mutant from a clean checkout;
+3. verify deterministic scores and projected traces;
+4. run all sandbox, path traversal, fork bomb, memory, timeout, module
+   collision, and private-file access tests;
+5. complete license/provenance records and human review signoffs;
+6. run lexical contamination scans against papers and public TLA+ corpora;
+7. compute lineage-hierarchical bootstrap confidence intervals;
+8. verify both named frontier systems score below 40%, with at least 10% anchor
+   success;
+9. publish the public dev set, harness, curator guide, source registry with
+   private identifiers removed, container digest, baseline trajectories, model
+   snapshots, and statistical analysis;
+10. keep the scored tasks private behind a rate-limited service and record exact
+    harness/model versions for every submission.
+
+## Immediate next actions
+
+1. Complete the running 12-mutant batch for `hazard-protected-ms-queue`.
+2. Record machine audit digests and verify 12/12 semantic discrimination.
+3. Update `registry/private-pilot.yaml` and top-level progress documentation.
+4. Run the full test suite, all package/source/API validators, a networkless
+   Docker oracle score, reproducibility checks, and secret scan.
+5. Commit without GPG signing and push pilot 11 to `main`.
+6. Run Claude Code/Fable 5 and Codex/GPT-5.6 Sol seed 1 on pilot 11, score the
+   outputs, document token/tool/gate results, and push the calibration
+   milestone.
+7. Select pilot 12 based on the remaining domain/provenance quotas and repeat
+   the per-task definition of done.
+
+## Incremental repository policy
+
+Every standalone task, evaluator improvement, evidence audit, or calibration
+result is committed and pushed immediately after validation. Commits are
+created with signing disabled, for example:
+
+```sh
+git -c commit.gpgsign=false commit -m "<milestone>"
+git push origin main
+```
+
+Generated scratch artifacts and evaluator work directories are not committed;
+curated task evidence, reproducible generators, redacted baseline results,
+papers permitted for archival, and documentation are committed.

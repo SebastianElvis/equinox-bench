@@ -26,3 +26,7 @@ The task is adapted from the MIT-licensed official TLA+ Examples corpus,
 specifically its FIFO readers-writers lineage. The benchmark prompt, observable
 API, bounded configurations, and hidden behavioral evidence are curated for
 this evaluation.
+
+## References
+
+- [Official TLA+ ReadersWriters artifacts](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ReadersWriters)

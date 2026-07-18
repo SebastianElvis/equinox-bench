@@ -24,7 +24,9 @@ RATIONALE_SECTIONS = (
     "Why selected",
     "Key semantic discriminators",
     "Provenance",
+    "References",
 )
+REFERENCE_LINK_RE = re.compile(r"https://[^\s)>]+")
 
 
 class ValidationFailure(ValueError):
@@ -45,6 +47,11 @@ def _validate_task_rationale(path: Path) -> None:
     if missing:
         raise ValidationFailure(
             "RATIONALE.md omits required sections: " + ", ".join(missing)
+        )
+    references = re.split(r"^## References\s*$", text, maxsplit=1, flags=re.MULTILINE)
+    if len(references) != 2 or not REFERENCE_LINK_RE.search(references[1]):
+        raise ValidationFailure(
+            "RATIONALE.md References must contain at least one HTTPS source link"
         )
 
 

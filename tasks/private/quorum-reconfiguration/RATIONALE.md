@@ -27,3 +27,7 @@ This is a newly authored CC BY 4.0 task in the epoch-fenced quorum
 reconfiguration lineage. Its oracle and distinguishing evidence are original
 Apache-2.0 benchmark artifacts and require independent source/model review
 before release.
+
+## References
+
+- [Lamport, Malkhi, and Zhou, Vertical Paxos](https://lamport.azurewebsites.net/pubs/vertical-paxos.pdf)

@@ -26,3 +26,7 @@ or all-passive tests are unsound.
 The task is adapted from the MIT-licensed official TLA+ EWD998/Safra example.
 Its structured prose, anonymized observable API, finite configurations, hidden
 traces, fairness cases, and retained mutants are benchmark-specific curation.
+
+## References
+
+- [Official TLA+ EWD998 artifact](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd998)
