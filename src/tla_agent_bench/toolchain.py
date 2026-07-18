@@ -16,6 +16,11 @@ ACTION_COVERAGE_RE = re.compile(
 )
 
 
+def _last_count(pattern: re.Pattern[str], output: str) -> int | None:
+    matches = pattern.findall(output)
+    return int(matches[-1]) if matches else None
+
+
 class ToolchainUnavailable(RuntimeError):
     pass
 
@@ -69,8 +74,6 @@ class TlaToolchain:
             )
             duration = time.monotonic() - started
             combined = completed.stdout + "\n" + completed.stderr
-            generated = GENERATED_RE.search(combined)
-            distinct = DISTINCT_RE.search(combined)
             action_counts = {
                 name: int(count)
                 for name, count in ACTION_COVERAGE_RE.findall(combined)
@@ -81,8 +84,11 @@ class TlaToolchain:
                 duration_seconds=duration,
                 stdout=completed.stdout,
                 stderr=completed.stderr,
-                states_found=int(generated.group(1)) if generated else None,
-                distinct_states=int(distinct.group(1)) if distinct else None,
+                # TLC emits periodic progress lines using the same phrases as
+                # its final summary. Use the final count; selecting the first
+                # progress sample makes metrics depend on wall-clock timing.
+                states_found=_last_count(GENERATED_RE, combined),
+                distinct_states=_last_count(DISTINCT_RE, combined),
                 action_counts=action_counts,
             )
         except subprocess.TimeoutExpired as exc:
