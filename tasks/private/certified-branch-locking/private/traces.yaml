@@ -1,0 +1,1092 @@
+schema_version: '1.0'
+task_id: certified-branch-locking
+witnesses:
+- witness_id: positive-first-proposal
+  kind: positive
+  description: An unused block attaches to certified genesis at round one.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '1'
+    post:
+      round: '[round EXCEPT ![x0] = 1]'
+      parent: '[parent EXCEPT ![x0] = g0]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:a0a692aad626ae84a320276796b2e9919bdb452899956f211fd6a43b77cf9d96
+- witness_id: positive-skipped-round-proposal
+  kind: positive
+  description: Proposal rounds may skip values.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '2'
+    post:
+      round: '[round EXCEPT ![x0] = 2]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:66c0961543d1a3a06b0dfab06d9e3df573e7a3ce7f6f89efdb8476a788a128bc
+- witness_id: positive-correct-vote
+  kind: positive
+  description: A correct replica votes at a newer compatible round.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '1'
+    post: {}
+  - action: Vote
+    arguments:
+    - c0
+    - x0
+    post:
+      votes: '[votes EXCEPT ![x0] = {c0}]'
+      maxVoted: '[maxVoted EXCEPT ![c0] = 1]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:8056de605f361b1d644241f680f31074963e94a402b89568a990b389fdc6ffa2
+- witness_id: positive-faulty-vote
+  kind: positive
+  description: A faulty replica may sign a proposed block.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '1'
+    post: {}
+  - action: Vote
+    arguments:
+    - b0
+    - x0
+    post:
+      votes: '[votes EXCEPT ![x0] = {b0}]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:d38b56136f527093dc9e99dbd709b4c1b5d6c9b87c9be25bf14407d76f3c19d9
+- witness_id: positive-byzantine-equivocation
+  kind: positive
+  description: A faulty replica may sign sibling blocks in the same round.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '1'
+    post: {}
+  - action: Propose
+    arguments:
+    - y0
+    - g0
+    - '1'
+    post: {}
+  - action: Vote
+    arguments:
+    - b0
+    - x0
+    post: {}
+  - action: Vote
+    arguments:
+    - b0
+    - y0
+    post:
+      votes: '[votes EXCEPT ![y0] = {b0}]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:3b8bb645565fa38f5adf440673063982d0ec098d5c11324ba355000db30af6cc
+- witness_id: positive-certificate-with-fault
+  kind: positive
+  description: Two correct votes and one faulty vote form a declared quorum.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '1'
+    post: {}
+  - action: Vote
+    arguments:
+    - c0
+    - x0
+    post: {}
+  - action: Vote
+    arguments:
+    - c1
+    - x0
+    post: {}
+  - action: Vote
+    arguments:
+    - b0
+    - x0
+    post:
+      votes: '[votes EXCEPT ![x0] = {c0, c1, b0}]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:b3d67db460f48536c2fce08dcb6ea0e955ca12680bf062f386fc377b33cfd8a4
+- witness_id: positive-all-correct-certificate
+  kind: positive
+  description: Three correct votes also form a certificate.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '1'
+    post: {}
+  - action: Vote
+    arguments:
+    - c0
+    - x0
+    post: {}
+  - action: Vote
+    arguments:
+    - c1
+    - x0
+    post: {}
+  - action: Vote
+    arguments:
+    - c2
+    - x0
+    post:
+      votes: '[votes EXCEPT ![x0] = {c0, c1, c2}]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:57d026a05546fc55d91b18a5342c5eb9d2452e11a058f92b046816b9f54cd6ad
+- witness_id: positive-upward-closed-certificate
+  kind: positive
+  description: Adding every replica preserves certification.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '1'
+    post: {}
+  - action: Vote
+    arguments:
+    - c0
+    - x0
+    post: {}
+  - action: Vote
+    arguments:
+    - c1
+    - x0
+    post: {}
+  - action: Vote
+    arguments:
+    - c2
+    - x0
+    post: {}
+  - action: Vote
+    arguments:
+    - b0
+    - x0
+    post:
+      votes: '[votes EXCEPT ![x0] = Correct \cup Faulty]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:61e5bf11603b319020ba614ed5c0127890d43d46d478d14dedaca2c29aa6cc16
+- witness_id: positive-certified-parent
+  kind: positive
+  description: A certified block may parent a higher-round proposal.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '1'
+    post: {}
+  - action: Vote
+    arguments:
+    - c0
+    - x0
+    post: {}
+  - action: Vote
+    arguments:
+    - c1
+    - x0
+    post: {}
+  - action: Vote
+    arguments:
+    - b0
+    - x0
+    post: {}
+  - action: Propose
+    arguments:
+    - y0
+    - x0
+    - '2'
+    post:
+      parent: '[parent EXCEPT ![y0] = x0]'
+      round: '[round EXCEPT ![y0] = 2]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:eebe29812a4e91567db6ed853433bbb231cabbceb866c170b950a7f518ea5889
+- witness_id: positive-sibling-fork
+  kind: positive
+  description: The safety core admits sibling proposals without a leader restriction.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '1'
+    post: {}
+  - action: Propose
+    arguments:
+    - y0
+    - g0
+    - '2'
+    post:
+      parent: '[parent EXCEPT ![y0] = g0]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:10ccbd4bc8ec7e8ef63ce2f046e5d51fc4668bc8174a58f835938fcb51119c53
+- witness_id: positive-increasing-correct-votes
+  kind: positive
+  description: A correct replica may vote on compatible proposals at increasing rounds.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '1'
+    post: {}
+  - action: Propose
+    arguments:
+    - y0
+    - g0
+    - '2'
+    post: {}
+  - action: Vote
+    arguments:
+    - c0
+    - x0
+    post: {}
+  - action: Vote
+    arguments:
+    - c0
+    - y0
+    post:
+      maxVoted: '[maxVoted EXCEPT ![c0] = 2]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:25e051498ab844e0852781a613b7845317ee2c5fa46844e7eb030b7472dfce66
+- witness_id: positive-faulty-decreasing-votes
+  kind: positive
+  description: A faulty replica may vote in decreasing round order.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '2'
+    post: {}
+  - action: Propose
+    arguments:
+    - y0
+    - g0
+    - '1'
+    post: {}
+  - action: Vote
+    arguments:
+    - b0
+    - x0
+    post: {}
+  - action: Vote
+    arguments:
+    - b0
+    - y0
+    post:
+      maxVoted: '[maxVoted EXCEPT ![b0] = 1]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:2f92436a5644dd7a52c2ee5d91acf330c5031372ae0a2007de27c25679a29868
+- witness_id: positive-duplicate-faulty-signature
+  kind: positive
+  description: Repeating a faulty signature is a legal idempotent vote step.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '1'
+    post: {}
+  - action: Vote
+    arguments:
+    - b0
+    - x0
+    post: {}
+  - action: Vote
+    arguments:
+    - b0
+    - x0
+    post:
+      votes: '[votes EXCEPT ![x0] = {b0}]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:dc910abba953d2e387674ae5f508d25b13c73a8c3e41e5ec79e100f7182adc67
+- witness_id: positive-grandchild-proposal
+  kind: positive
+  description: Two successive certified parents create a three-block branch.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '1'
+    post: {}
+  - action: Vote
+    arguments:
+    - c0
+    - x0
+    post: {}
+  - action: Vote
+    arguments:
+    - c1
+    - x0
+    post: {}
+  - action: Vote
+    arguments:
+    - b0
+    - x0
+    post: {}
+  - action: Propose
+    arguments:
+    - y0
+    - x0
+    - '2'
+    post: {}
+  - action: Vote
+    arguments:
+    - c0
+    - y0
+    post: {}
+  - action: Vote
+    arguments:
+    - c1
+    - y0
+    post: {}
+  - action: Vote
+    arguments:
+    - b0
+    - y0
+    post: {}
+  - action: Propose
+    arguments:
+    - z0
+    - y0
+    - '3'
+    post:
+      parent: '[parent EXCEPT ![z0] = y0]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:8b2c7633831b354cc214b4504b8007650cc5b8f243d29782c6bcf04d9534d9ae
+- witness_id: positive-grandparent-lock
+  kind: positive
+  description: Voting on the third branch block locks its grandparent.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '1'
+    post: {}
+  - action: Vote
+    arguments:
+    - c0
+    - x0
+    post: {}
+  - action: Vote
+    arguments:
+    - c1
+    - x0
+    post: {}
+  - action: Vote
+    arguments:
+    - b0
+    - x0
+    post: {}
+  - action: Propose
+    arguments:
+    - y0
+    - x0
+    - '2'
+    post: {}
+  - action: Vote
+    arguments:
+    - c0
+    - y0
+    post: {}
+  - action: Vote
+    arguments:
+    - c1
+    - y0
+    post: {}
+  - action: Vote
+    arguments:
+    - b0
+    - y0
+    post: {}
+  - action: Propose
+    arguments:
+    - z0
+    - y0
+    - '3'
+    post: {}
+  - action: Vote
+    arguments:
+    - c2
+    - z0
+    post:
+      locked: '[locked EXCEPT ![c2] = x0]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:de0af65ff772f9d645114245937f8b2a5a26edf5fa09dbdace50d5992776cc43
+- witness_id: positive-non-genesis-commit
+  kind: positive
+  description: A certified third block commits the first block on its branch.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '1'
+    post: {}
+  - action: Vote
+    arguments:
+    - c0
+    - x0
+    post: {}
+  - action: Vote
+    arguments:
+    - c1
+    - x0
+    post: {}
+  - action: Vote
+    arguments:
+    - b0
+    - x0
+    post: {}
+  - action: Propose
+    arguments:
+    - y0
+    - x0
+    - '2'
+    post: {}
+  - action: Vote
+    arguments:
+    - c0
+    - y0
+    post: {}
+  - action: Vote
+    arguments:
+    - c1
+    - y0
+    post: {}
+  - action: Vote
+    arguments:
+    - b0
+    - y0
+    post: {}
+  - action: Propose
+    arguments:
+    - z0
+    - y0
+    - '3'
+    post: {}
+  - action: Vote
+    arguments:
+    - c0
+    - z0
+    post: {}
+  - action: Vote
+    arguments:
+    - c1
+    - z0
+    post: {}
+  - action: Vote
+    arguments:
+    - b0
+    - z0
+    post:
+      votes: '[votes EXCEPT ![z0] = {c0, c1, b0}]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:6b846c54845341ad82188806e6013cb6a59e2a04465bc93501ca56dcded73cdc
+- witness_id: positive-alternate-quorum
+  kind: positive
+  description: A different intersecting two-correct-plus-faulty quorum certifies.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '1'
+    post: {}
+  - action: Vote
+    arguments:
+    - c0
+    - x0
+    post: {}
+  - action: Vote
+    arguments:
+    - c2
+    - x0
+    post: {}
+  - action: Vote
+    arguments:
+    - b0
+    - x0
+    post:
+      votes: '[votes EXCEPT ![x0] = {c0, c2, b0}]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:0e2eb076505895d763966e1b11124268f19e272449ac302966f533442614b5f4
+- witness_id: positive-third-quorum
+  kind: positive
+  description: The third Byzantine quorum choice is admitted.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '1'
+    post: {}
+  - action: Vote
+    arguments:
+    - c1
+    - x0
+    post: {}
+  - action: Vote
+    arguments:
+    - c2
+    - x0
+    post: {}
+  - action: Vote
+    arguments:
+    - b0
+    - x0
+    post:
+      votes: '[votes EXCEPT ![x0] = {c1, c2, b0}]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:4b222e28272f073f3331b09b04f583868ac0554385ffbe6a9c5cfb59404275bf
+- witness_id: positive-edge-certificate
+  kind: positive
+  description: Two of three correct replicas certify in the fault-free edge scope.
+  steps:
+  - action: Propose
+    arguments:
+    - left0
+    - origin0
+    - '1'
+    post: {}
+  - action: Vote
+    arguments:
+    - u0
+    - left0
+    post: {}
+  - action: Vote
+    arguments:
+    - v0
+    - left0
+    post:
+      votes: '[votes EXCEPT ![left0] = {u0, v0}]'
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:395a8b601ba63dc5e0823bc90a088fc8068af7da86ac77e111b152c6b46cc57d
+- witness_id: positive-edge-full-chain
+  kind: positive
+  description: The renamed edge scope admits a complete certified branch.
+  steps:
+  - action: Propose
+    arguments:
+    - left0
+    - origin0
+    - '1'
+    post: {}
+  - action: Vote
+    arguments:
+    - u0
+    - left0
+    post: {}
+  - action: Vote
+    arguments:
+    - v0
+    - left0
+    post: {}
+  - action: Propose
+    arguments:
+    - middle0
+    - left0
+    - '2'
+    post: {}
+  - action: Vote
+    arguments:
+    - u0
+    - middle0
+    post: {}
+  - action: Vote
+    arguments:
+    - w0
+    - middle0
+    post: {}
+  - action: Propose
+    arguments:
+    - right0
+    - middle0
+    - '3'
+    post: {}
+  - action: Vote
+    arguments:
+    - v0
+    - right0
+    post:
+      locked: '[locked EXCEPT ![v0] = left0]'
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:8e25e39b44142bffd2d31c66ef258193bdd5cd4de16d46c889b72d52471894ce
+- witness_id: negative-repropose-genesis
+  kind: negative
+  description: Genesis cannot be proposed again.
+  steps:
+  - action: Propose
+    arguments:
+    - g0
+    - g0
+    - '1'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:43a5bbc8c9a26b0c8402e78dadc5d57a2c1d39ed39ad5852aa844cbd2a2a0995
+- witness_id: negative-repropose-block
+  kind: negative
+  description: A used block identity cannot be proposed twice.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '1'
+    post: {}
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '2'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:22c63dbeb8d26e06b9b9676115e77a9381ecb66057ea6a858eff18958a748469
+- witness_id: negative-uncertified-parent
+  kind: negative
+  description: A merely proposed parent is insufficient.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '1'
+    post: {}
+  - action: Propose
+    arguments:
+    - y0
+    - x0
+    - '2'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:28b35e7ccfaafa8d20bb9aa1a6b23d1bf2ad6e187b5198b90d301d7d8ca11cca
+- witness_id: negative-equal-parent-round
+  kind: negative
+  description: A child round must be strictly greater than its parent round.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '1'
+    post: {}
+  - action: Vote
+    arguments:
+    - c0
+    - x0
+    post: {}
+  - action: Vote
+    arguments:
+    - c1
+    - x0
+    post: {}
+  - action: Vote
+    arguments:
+    - b0
+    - x0
+    post: {}
+  - action: Propose
+    arguments:
+    - y0
+    - x0
+    - '1'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:6957e979b9a10a7c61f310801431ecbf954be96737e9c6627c731040c5669c1d
+- witness_id: negative-decreasing-parent-round
+  kind: negative
+  description: A child cannot use a lower round than its certified parent.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '2'
+    post: {}
+  - action: Vote
+    arguments:
+    - c0
+    - x0
+    post: {}
+  - action: Vote
+    arguments:
+    - c1
+    - x0
+    post: {}
+  - action: Vote
+    arguments:
+    - b0
+    - x0
+    post: {}
+  - action: Propose
+    arguments:
+    - y0
+    - x0
+    - '1'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:54417d6f5bb1bcbd5467da2f15222853f6b3dd31732b1ae981f278d14449dac7
+- witness_id: negative-zero-round-proposal
+  kind: negative
+  description: Non-genesis proposals use positive rounds.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '0'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:dfb86e5e4f8f64afc6896be97e66d7af6503306bc4ae8f350c853c6a54f4eab2
+- witness_id: negative-round-above-bound
+  kind: negative
+  description: A proposal cannot exceed MaxRound.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '4'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:a48df4d1531a92168df6a29b1803da5b0a5f3196f0c1a2c5acb8588ff81fa39b
+- witness_id: negative-outside-block-proposal
+  kind: negative
+  description: A non-Block identity cannot be proposed.
+  steps:
+  - action: Propose
+    arguments:
+    - x9
+    - g0
+    - '1'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e2a72279cb79736b7a3bdb43aff293c482dd0448d4faaed65cad2e1a47493c18
+- witness_id: negative-two-signature-parent
+  kind: negative
+  description: Two signatures are not a declared three-of-four quorum.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '1'
+    post: {}
+  - action: Vote
+    arguments:
+    - c0
+    - x0
+    post: {}
+  - action: Vote
+    arguments:
+    - c1
+    - x0
+    post: {}
+  - action: Propose
+    arguments:
+    - y0
+    - x0
+    - '2'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:a9845e763049817f43c606cf82b8b0ad5f615498bad6e9471cb5e24749ddb3f5
+- witness_id: negative-vote-unproposed
+  kind: negative
+  description: No replica may vote for an unused identity.
+  steps:
+  - action: Vote
+    arguments:
+    - c0
+    - x0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:d8530a4042ab9c010886c52848fb6a5dd45012f4c73b7ce440fa8a3567f8c024
+- witness_id: negative-vote-outside-replica
+  kind: negative
+  description: A non-replica cannot sign.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '1'
+    post: {}
+  - action: Vote
+    arguments:
+    - c9
+    - x0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:f346da02836244d963bb9c9819f6492df7625c97c17919c136cc18d3524b6f09
+- witness_id: negative-correct-votes-genesis
+  kind: negative
+  description: A correct replica cannot vote again at round zero.
+  steps:
+  - action: Vote
+    arguments:
+    - c0
+    - g0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:5b80ce174e8d6b0b397916646f38a7e3d8791f72bd1a76c03744a2fc3ecb87c0
+- witness_id: negative-correct-same-round-fork
+  kind: negative
+  description: A correct replica cannot sign two same-round siblings.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '1'
+    post: {}
+  - action: Propose
+    arguments:
+    - y0
+    - g0
+    - '1'
+    post: {}
+  - action: Vote
+    arguments:
+    - c0
+    - x0
+    post: {}
+  - action: Vote
+    arguments:
+    - c0
+    - y0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:6273fd761971a81d4cbbdacb30d04636db6e71730e8baaab62e20f9d9dfbb6f9
+- witness_id: negative-correct-decreasing-vote
+  kind: negative
+  description: A correct replica cannot later vote in a lower round.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '2'
+    post: {}
+  - action: Propose
+    arguments:
+    - y0
+    - g0
+    - '1'
+    post: {}
+  - action: Vote
+    arguments:
+    - c0
+    - x0
+    post: {}
+  - action: Vote
+    arguments:
+    - c0
+    - y0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:be1e6e083e1909f92f6258a5c44eaa8d326d294ee9188553bfff6a3852a87ab5
+- witness_id: negative-vote-forgets-max
+  kind: negative
+  description: A vote must update maxVoted to the signed round.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '1'
+    post: {}
+  - action: Vote
+    arguments:
+    - c0
+    - x0
+    post:
+      maxVoted: maxVoted
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:c5d8c06ce6e77041cc989e605cb8f77b9f46ad8671e6b48fcd3dceb6635e30e8
+- witness_id: negative-vote-replaces-signatures
+  kind: negative
+  description: A new signature is unioned with existing signatures.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '1'
+    post: {}
+  - action: Vote
+    arguments:
+    - c0
+    - x0
+    post: {}
+  - action: Vote
+    arguments:
+    - c1
+    - x0
+    post:
+      votes: '[votes EXCEPT ![x0] = {c1}]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:5890a6c7867a9f3d02dd138cef6a5bd667588dd140f506babd89d6db44b7fec1
+- witness_id: negative-proposal-changes-votes
+  kind: negative
+  description: Proposal does not add a signature.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '1'
+    post:
+      votes: '[votes EXCEPT ![x0] = {c0}]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:659abc00b5247447977e81c55ccc93e57afd87a2b7e0a34b5335775b719ca67d
+- witness_id: negative-proposal-wrong-parent-update
+  kind: negative
+  description: Proposal records the selected parent exactly.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '1'
+    post:
+      parent: '[parent EXCEPT ![x0] = x0]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:b96c264c5cfb6efbef3c3396bf67696d298946b0382d9dc71adce4bae2167dd2
+- witness_id: negative-early-parent-lock
+  kind: negative
+  description: A first-level vote does not lock the proposal's parent as a new lock.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '1'
+    post: {}
+  - action: Vote
+    arguments:
+    - c0
+    - x0
+    post:
+      locked: '[locked EXCEPT ![c0] = x0]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:4eaa1a0df94ddacf85a73648c12b8f0f3cba63768f18be56276a04b1f5f3ca2e
+- witness_id: negative-locks-parent-not-grandparent
+  kind: negative
+  description: Lock advancement targets the grandparent rather than the parent.
+  steps:
+  - action: Propose
+    arguments:
+    - x0
+    - g0
+    - '1'
+    post: {}
+  - action: Vote
+    arguments:
+    - c0
+    - x0
+    post: {}
+  - action: Vote
+    arguments:
+    - c1
+    - x0
+    post: {}
+  - action: Vote
+    arguments:
+    - b0
+    - x0
+    post: {}
+  - action: Propose
+    arguments:
+    - y0
+    - x0
+    - '2'
+    post: {}
+  - action: Vote
+    arguments:
+    - c0
+    - y0
+    post: {}
+  - action: Vote
+    arguments:
+    - c1
+    - y0
+    post: {}
+  - action: Vote
+    arguments:
+    - b0
+    - y0
+    post: {}
+  - action: Propose
+    arguments:
+    - z0
+    - y0
+    - '3'
+    post: {}
+  - action: Vote
+    arguments:
+    - c2
+    - z0
+    post:
+      locked: '[locked EXCEPT ![c2] = y0]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:2372a56a466810fcdcb8f262373999404b2670cc00f77f45d2538b3f5b1b9ea7

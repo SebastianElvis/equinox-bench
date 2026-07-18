@@ -336,3 +336,15 @@ sources:
     license_verified: true
     public_tla_exposure: none
     notes: Evaluated SOSP artifact for the leaderless Byzantine transactional system, including the paper and prototype. The paper is archived at docs/related-work/2021-suri-payer-basil-sosp.pdf with SHA-256 505e131f82744acf725ed29e84fc605dc3f4c559511e834e41c80505d7709b6b; the adjacent pinned MIT notice has SHA-256 f421813b6614116d664b31a181adfd28489ff28ae4f21a8daf97dc5eef80a7a0. The bounded TLA+ oracle is independently authored from the prepare, durable-decision, writeback, and transaction-local fallback-recovery mechanisms.
+  - source_id: hotstuff-podc19-ivy
+    title: "HotStuff: BFT Consensus with Linearity and Responsiveness"
+    kind: paper_and_executable_artifact
+    url: https://github.com/leandernikolaus/hotstuff-ivy/tree/21ef22e655338d70936807ea8689971e78888402
+    revision: 21ef22e655338d70936807ea8689971e78888402
+    venue: PODC
+    year: 2019
+    doi: 10.1145/3293611.3331591
+    license: MIT artifact; paper copyright retained
+    license_verified: true
+    public_tla_exposure: full
+    notes: Simplified HotStuff certified-tree TLA+/TLAPS artifact with proposal, quorum certificate, correct-versus-Byzantine voting, maximum-voted-round, lock movement, and two-link commit safety. Stable Tools 1.7.4 reaches an external TLAPS.tla dependency absent from the benchmark jar, so the scored oracle is a separately authored faithful finite abstraction. The paper is archived at docs/related-work/2019-hotstuff-bft-consensus-podc.pdf with SHA-256 e7a52b76977841c5adabe0b4e4c5dc41da6a00c45eb78a0981971185fc0e1f13; the adjacent rights record has SHA-256 ef47da2e3cf1b229dbf41e46a7d0b7c68236502371d4fa9a4348cde83775cfd2.

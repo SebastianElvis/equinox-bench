@@ -1,0 +1,40 @@
+schema_version: "1.0"
+task_id: certified-branch-locking
+prompt_version: "1.0"
+split: private
+domain: distributed
+category: consensus-state-machine-replication
+difficulty: expert
+provenance:
+  source_id: hotstuff-podc19-ivy
+  lineage: simplified-hotstuff-certified-tree-locking
+  license: MIT
+  oracle_kind: artifact
+constants:
+  Correct: finite_set
+  Faulty: finite_set
+  Block: finite_set
+  Genesis: element_of_Block
+  Quorums: set_of_subsets_of_replicas
+  MaxRound: positive_natural
+  MaxProposed: positive_natural
+observable:
+  variables:
+    - {name: round, tla_type: "[Block -> -1..MaxRound]", description: "Proposal round of each block, or -1 while the block identity is unused."}
+    - {name: parent, tla_type: "[Block -> Block]", description: "Parent pointer of every block identity; unused blocks and genesis point to themselves."}
+    - {name: votes, tla_type: "[Block -> SUBSET (Correct \\cup Faulty)]", description: "Replicas whose signatures have been collected for each block."}
+    - {name: locked, tla_type: "[(Correct \\cup Faulty) -> Block]", description: "Highest certified grandparent on which each replica is locked."}
+    - {name: maxVoted, tla_type: "[(Correct \\cup Faulty) -> 0..MaxRound]", description: "Round of the most recent vote cast by each replica."}
+  actions:
+    - {name: Propose, parameters: [block, parentBlock, newRound], description: "Attach one unused block to a certified parent at a strictly greater bounded round."}
+    - {name: Vote, parameters: [replica, block], description: "Add one replica signature; correct replicas obey monotone-round and lock rules, while faulty replicas are unconstrained by those two rules."}
+  required_operators: [Init, Next, Spec, TypeOK, Safety, StateConstraint]
+configurations:
+  - {id: small, config: public/small.cfg, kind: small, timeout_seconds: 120, max_states: 1000000}
+  - {id: medium, config: public/medium.cfg, kind: medium, timeout_seconds: 600, max_states: 3000000}
+  - {id: edge, config: public/edge.cfg, kind: edge, timeout_seconds: 120, max_states: 500000}
+allowed_modules: [Integers, Naturals, FiniteSets, TLC]
+has_liveness: false
+has_fault_model: true
+multiphase: true
+curator_status: draft

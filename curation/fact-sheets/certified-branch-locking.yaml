@@ -1,0 +1,182 @@
+schema_version: "1.0"
+task_id: certified-branch-locking
+title: Certified branch locking
+lineage: simplified-hotstuff-certified-tree-locking
+domain: distributed
+category: consensus-state-machine-replication
+difficulty: expert
+provenance: artifact
+primary_source:
+  title: "HotStuff: BFT Consensus with Linearity and Responsiveness"
+  authors:
+    - Maofan Yin
+    - Dahlia Malkhi
+    - Michael K. Reiter
+    - Guy Golan Gueta
+    - Ittai Abraham
+  venue: PODC
+  year: 2019
+  doi: https://doi.org/10.1145/3293611.3331591
+  arxiv: https://arxiv.org/abs/1803.05069
+  paper_pdf: https://arxiv.org/pdf/1803.05069
+  local_copy: docs/related-work/2019-hotstuff-bft-consensus-podc.pdf
+  local_copy_sha256: e7a52b76977841c5adabe0b4e4c5dc41da6a00c45eb78a0981971185fc0e1f13
+artifact:
+  repository: https://github.com/leandernikolaus/hotstuff-ivy
+  pinned_commit: 21ef22e655338d70936807ea8689971e78888402
+  pinned_tree: https://github.com/leandernikolaus/hotstuff-ivy/tree/21ef22e655338d70936807ea8689971e78888402
+  hotstuff_tla: https://raw.githubusercontent.com/leandernikolaus/hotstuff-ivy/21ef22e655338d70936807ea8689971e78888402/hotstuff.tla
+  tree_tla: https://raw.githubusercontent.com/leandernikolaus/hotstuff-ivy/21ef22e655338d70936807ea8689971e78888402/Tree.tla
+  readme: https://raw.githubusercontent.com/leandernikolaus/hotstuff-ivy/21ef22e655338d70936807ea8689971e78888402/README.md
+  license_url: https://raw.githubusercontent.com/leandernikolaus/hotstuff-ivy/21ef22e655338d70936807ea8689971e78888402/LICENSE
+  license: MIT
+  local_source: tasks/private/certified-branch-locking/private/source/hotstuff-ivy
+  archived_hashes:
+    LICENSE: 6ee9873c572aa3d50ea39bc160d1c5b755932b4541d2054c1ef6c03a423d1506
+    README.md: 0939fc1e79fcf0df5c615359b967756497cfa0430ee9e6dede46ace7fe0267d3
+    Tree.tla: 4fd82cf90f08ee8cca3f7ed171a5a1cbcded6c643d44893cf96bfdb7ae6e4fd1
+    hotstuff.tla: 8215cbc2d98217cf8a3f945d9aae948518ca2b0ddc7a4496dc1ac0adb5d9886a
+source_admission:
+  classification: requires_external_tlaps_proof_library
+  result: >
+    Stable TLA+ Tools 1.7.4 parses the pinned hotstuff.tla until resolving its
+    TLAPS.tla import. TLAPS, NaturalsInduction, and other proof-library modules
+    are not bundled in the benchmark TLC jar. This is an external proof-library
+    dependency, not an artifact syntax or license defect.
+  benchmark_oracle: >
+    Separately authored faithful finite executable abstraction of the
+    artifact's certified-tree state machine; not a direct executable
+    translation of the full network protocol.
+operational_model:
+  participants:
+    - a fixed nonempty set of correct replicas
+    - a disjoint finite set of Byzantine replicas
+  constants:
+    Correct: nonempty finite correct-replica set
+    Faulty: finite Byzantine-replica set disjoint from Correct
+    Block: finite set of opaque block identities
+    Genesis: distinguished member of Block
+    Quorums: explicitly supplied upward-closed family of replica subsets
+    MaxRound: positive bound on proposal rounds
+    MaxProposed: positive bound on proposed identities including genesis
+  assumptions:
+    - the replica set is Correct union Faulty
+    - every declared quorum is a replica subset
+    - the whole replica set is a quorum
+    - every replica superset of a declared quorum is declared
+    - every two declared quorums intersect in at least one correct replica
+    - authentication is abstracted by one set membership per replica signature
+  state_variables:
+    - total proposal-round function with -1 denoting an unused block identity
+    - total parent-pointer function
+    - accumulated replica-signature set for every block
+    - per-replica locked block
+    - per-replica maximum voted round
+  initial_states:
+    - genesis is round zero, self-parented, and signed by every replica
+    - every other block is unused, self-parented, and unsigned
+    - every replica is locked on genesis with maximum voted round zero
+  transitions:
+    - >
+      Propose consumes an unused block identity, attaches it to a certified
+      parent at a strictly greater bounded round, and changes no vote or lock
+      state.
+    - >
+      Vote adds one signature and records the block round as maxVoted.
+      Correct replicas additionally require a strictly newer vote round and a
+      parent whose round is no lower than the current locked round.
+    - >
+      Byzantine replicas may vote for any proposed block, including
+      same-round equivocation and decreasing-round votes.
+    - >
+      A vote moves the signer lock to the proposed block's grandparent only
+      when that grandparent round is strictly newer than the current lock.
+  communication:
+    delivery: abstracted away by the shared accumulated-signature sets
+    ordering: arbitrary interleaving of proposals and votes
+    duplication: repeated signatures are idempotent set insertions
+    authentication: replica identities cannot be forged inside the model
+  faults:
+    - Byzantine replicas bypass both correct-vote guards
+    - no crash, recovery, message loss, or membership reconfiguration
+  timing: asynchronous safety core with arbitrary stuttering
+  fairness: none
+properties:
+  safety:
+    - every proposal parent is certified
+    - proposed parent rounds increase strictly away from genesis
+    - correct signatures occur only on proposed blocks
+    - each correct maximum-voted round dominates all its signatures
+    - each correct lock remains proposed and no newer than maxVoted
+    - every pair of committed two-link-chain starts is ancestor-comparable
+  liveness: >
+    None. The selected artifact deliberately excludes the pacemaker,
+    view-change, and leader proposal restrictions needed for the paper's
+    partial-synchrony progress theorem.
+finite_abstraction:
+  edge:
+    correct_replicas: 3
+    faulty_replicas: 0
+    blocks: 4
+    max_round: 3
+    max_proposed: 4
+    oracle_distinct_states: 20032
+  small:
+    correct_replicas: 3
+    faulty_replicas: 1
+    blocks: 4
+    max_round: 3
+    max_proposed: 4
+    oracle_distinct_states: 290617
+  medium:
+    correct_replicas: 3
+    faulty_replicas: 1
+    blocks: 4
+    max_round: 4
+    max_proposed: 4
+    oracle_distinct_states: 887827
+  all_exhaustive_within_limits: true
+evidence:
+  positive_traces: 20
+  negative_traces: 20
+  validated_traces: 40
+  retained_mutants: 13
+  mutant_kill_rate: 1.0
+  evaluator_api_audit: passed
+  strict_private_validation: passed
+  golden_submission: examples/submissions/certified-branch-locking
+  golden_submission_validated: true
+  local_golden_all_gates: passed
+  docker_golden_all_gates: passed
+  task_digest: sha256:9a5c2fc495cc0a0e76c3d0442816ee427a90e02b4b3b89a561ab01fa2759815a
+  evaluator_image_digest: sha256:e1085480517b37f2d2234795588c2dd288d298f9ea73ec2e5c68085cabc9c462
+  trace_audit: curation/mutants/certified-branch-locking/trace-audit.json
+  mutant_audit: curation/mutants/certified-branch-locking/audit.json
+  local_golden_result: curation/mutants/certified-branch-locking/oracle-score-local.json
+  docker_golden_result: curation/mutants/certified-branch-locking/oracle-score-docker.json
+selection_scores:
+  operational_completeness: 3
+  semantic_richness: 3
+  bounded_modelability: 3
+  oracle_evidence: 3
+  contamination_resistance: 1
+  total: 13
+selection_rationale: >
+  The source-backed model is compact enough for exhaustive checking while
+  combining quorum intersection, Byzantine exceptions, certified tree
+  structure, vote history, and grandparent locking. Thirteen plausible
+  executable semantic errors are independently distinguished.
+review:
+  expert_a: benchmark-curator-a
+  expert_b: null
+  expert_c: null
+  source_and_license_audit: complete
+  machine_evidence: complete
+  disagreements: []
+  disposition: selected_for_private_pilot
+  remaining:
+    - independent semantic review
+    - adjudicator signoff
+    - blind reconstruction
+    - lexical leakage audit
+    - frontier seed1 difficulty calibration

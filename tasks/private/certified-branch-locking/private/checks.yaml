@@ -1,0 +1,26 @@
+schema_version: "1.0"
+task_id: certified-branch-locking
+oracle_digest: null
+expected_action_coverage: [Propose, Vote]
+minimum_mutants: 13
+positive_trace_count: 20
+negative_trace_count: 20
+fairness_lasso_count: 0
+checks:
+  - {id: execute-small, gate: execution, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, max_states: 1000000, check_deadlocks: false, description: "Exhaust the Byzantine three-of-four scope."}
+  - {id: execute-medium, gate: execution, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, max_states: 3000000, check_deadlocks: false, description: "Exhaust a renamed scope with an extra round."}
+  - {id: execute-edge, gate: execution, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, max_states: 500000, check_deadlocks: false, description: "Exhaust the no-fault two-of-three edge scope."}
+  - {id: reach-proposal, gate: non_vacuity, module: Check.tla, config: reach-proposal.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "A certified-root proposal is reachable."}
+  - {id: reach-correct-vote, gate: non_vacuity, module: Check.tla, config: reach-correct-vote.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "A correct signature is reachable."}
+  - {id: include-faulty-vote, gate: positive_inclusion, module: Check.tla, config: reach-faulty-vote.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "A Byzantine replica may vote without honest guards."}
+  - {id: include-faulty-equivocation, gate: positive_inclusion, module: Check.tla, config: reach-faulty-equivocation.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Byzantine same-round fork voting is admitted."}
+  - {id: reject-near-misses, gate: negative_exclusion, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, max_states: 1000000, check_deadlocks: false, description: "Hidden invariants and witnesses reject unsafe near misses."}
+  - {id: accept-certificate-basis, gate: under_specification, module: Check.tla, config: reach-certificate.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "A non-genesis certificate remains reachable."}
+  - {id: accept-all-signatures, gate: under_specification, module: Check.tla, config: reach-all-votes.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Upward quorum closure admits an all-replica certificate."}
+  - {id: reject-invalid-projection, gate: over_specification, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, max_states: 3000000, check_deadlocks: false, description: "Exhaustive projected states preserve certified-tree semantics."}
+  - {id: hidden-safety, gate: safety, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, max_states: 3000000, check_deadlocks: false, description: "Certified conflicting commits remain impossible."}
+  - {id: reach-lock-advance, gate: safety, module: Check.tla, config: reach-lock.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "A correct lock advances to a certified grandparent."}
+  - {id: safety-core-diagnostic, gate: liveness, module: Check.tla, config: safety-core-diagnostic.cfg, expected: success, timeout_seconds: 120, max_states: 500000, check_deadlocks: false, description: "Diagnostic only: the candidate's stuttering Spec remains type-correct; the source artifact supplies no pacemaker or temporal progress obligation."}
+  - {id: reach-commit, gate: robustness, module: Check.tla, config: reach-commit.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "A non-genesis committed chain is reachable."}
+  - {id: reach-fork, gate: robustness, module: Check.tla, config: reach-fork.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Sibling fork proposals are represented without assuming honest leaders."}
+  - {id: identity-robustness, gate: robustness, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, max_states: 500000, check_deadlocks: false, description: "Renamed identities and the fault-free scope preserve the verdict."}
