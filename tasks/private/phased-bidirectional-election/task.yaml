@@ -1,0 +1,40 @@
+schema_version: "1.0"
+task_id: phased-bidirectional-election
+prompt_version: "1.0"
+split: private
+domain: distributed
+category: election-membership-clocks-snapshots-termination
+difficulty: expert
+provenance:
+  source_id: hirschberg-sinclair-cacm-1980
+  lineage: hirschberg-sinclair-bidirectional-ring-election
+  license: CC-BY-4.0-new-description
+  oracle_kind: new_oracle
+constants:
+  N: integer_at_least_two
+  MaxPhase: nonnegative_integer_sufficient_for_ring_traversal
+observable:
+  variables:
+    - {name: status, tla_type: "[0..N-1 -> {active, passive, leader}]", description: Exact local election status.}
+    - {name: phase, tla_type: "[0..N-1 -> 0..MaxPhase]", description: Current exploration phase.}
+    - {name: awaiting, tla_type: "[0..N-1 -> SUBSET {cw, ccw}]", description: Reply directions still awaited in the current phase.}
+    - {name: messages, tla_type: "SUBSET [kind:{probe,reply}, origin:0..N-1, round:0..MaxPhase, dir:{cw,ccw}, hops:Nat, at:0..N-1]", description: Reliable asynchronous in-flight records.}
+  actions:
+    - {name: Launch, parameters: [p], description: Launch both probes for an active participant's current phase.}
+    - {name: SuppressProbe, parameters: [p], description: Consume a lower-priority probe at an active contender.}
+    - {name: ForwardProbe, parameters: [p], description: Forward a nonsuppressible probe with positive remaining distance.}
+    - {name: TurnProbe, parameters: [p], description: Reverse a radius-complete probe into a reply.}
+    - {name: ReturnProbe, parameters: [p], description: Elect an origin whose probe traversed the ring.}
+    - {name: ForwardReply, parameters: [p], description: Route a reply back toward its origin.}
+    - {name: AcceptReply, parameters: [p], description: Consume one current awaited reply and advance after the second.}
+    - {name: DiscardReply, parameters: [p], description: Consume an obsolete or unusable reply at its origin.}
+  required_operators: [Init, Next, Spec, TypeOK, Safety, Liveness, StateConstraint]
+configurations:
+  - {id: small, config: public/small.cfg, kind: small, timeout_seconds: 120, max_states: 1000000}
+  - {id: medium, config: public/medium.cfg, kind: medium, timeout_seconds: 600, max_states: 5000000}
+  - {id: edge, config: public/edge.cfg, kind: edge, timeout_seconds: 120, max_states: 1000000}
+allowed_modules: [Naturals, Integers, FiniteSets, TLC]
+has_liveness: true
+has_fault_model: false
+multiphase: true
+curator_status: draft

@@ -1,0 +1,7 @@
+schema_version: "1.0"
+task_id: phased-bidirectional-election
+cases:
+  - {case_id: fair-election, description: Full per-participant action fairness elects the maximum identifier., fairness_variant: launch and every message-processing family weakly fair, expected_liveness: true, check_id: fair-progress}
+  - {case_id: unfair-initial-stutter, description: The all-active empty-network state stutters forever., fairness_variant: none, expected_liveness: false, check_id: unfair-stutter}
+  - {case_id: no-launch-progress, description: All participants remain active without placing a probe., fairness_variant: message processing only, expected_liveness: false, check_id: missing-launch-fairness}
+  - {case_id: no-turn-progress, description: Phase-zero probes remain parked at their radius boundary., fairness_variant: all families except probe turning, expected_liveness: false, check_id: missing-turn-fairness}

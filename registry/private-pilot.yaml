@@ -304,8 +304,27 @@ tasks:
       - adjudicator signoff
       - blind reconstruction
       - lexical leakage audit and identifier anonymization
-  - task_id: pilot-015
-    curator_status: planned
+  - task_id: phased-bidirectional-election
+    lineage_id: hirschberg-sinclair-bidirectional-ring-election
+    domain: distributed
+    category: election-membership-clocks-snapshots-termination
+    provenance_kind: new_oracle
+    difficulty: expert
+    has_liveness: true
+    has_fault_timing_auth_or_delivery_assumption: false
+    multiphase: true
+    machine_oracle_validated: true
+    retained_mutants: 12
+    retained_mutant_kill_rate: 1.0
+    positive_witnesses: 20
+    negative_witnesses: 20
+    fairness_lasso_cases: 4
+    curator_status: draft
+    remaining_reviews:
+      - independent source/model review
+      - adjudicator signoff
+      - blind reconstruction
+      - lexical leakage audit and identifier anonymization
   - task_id: pilot-016
     curator_status: planned
   - task_id: pilot-017

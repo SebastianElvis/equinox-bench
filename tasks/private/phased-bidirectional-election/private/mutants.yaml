@@ -1,0 +1,155 @@
+schema_version: '1.0'
+task_id: phased-bidirectional-election
+mutants:
+- mutant_id: radius-off-by-one
+  kind: reordered_message
+  description: Launch gives every probe one extra remaining hop.
+  changed_assumption: Launch gives every probe one extra remaining hop.
+  distinguishing_witness: positive-turn-clockwise
+  machine_distinguished: true
+  audit_result_digest: sha256:acc84a4db1fcb1c5356d01e8a602170c6dcb641c2fdb6d4a959e99dc191895fe
+  failed_gates:
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+- mutant_id: clockwise-only-launch
+  kind: missing_acknowledgement
+  description: Launch sends and awaits only the clockwise direction.
+  changed_assumption: Launch sends and awaits only the clockwise direction.
+  distinguishing_witness: positive-advance-phase-one
+  machine_distinguished: true
+  audit_result_digest: sha256:c5925b1ab870c5aa6de6063eb75302528b299e10810b158c531c9823e6b618ea
+  failed_gates:
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+- mutant_id: reverse-suppression
+  kind: dropped_guard
+  description: An active lower identifier suppresses a higher-origin probe.
+  changed_assumption: An active lower identifier suppresses a higher-origin probe.
+  distinguishing_witness: negative-suppress-higher-origin
+  machine_distinguished: true
+  audit_result_digest: sha256:9bca56dcf7565378701d5e7b91f99e4b11a5a26002d0f66b12e4e29a37553d39
+  failed_gates:
+  - execution
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: passive-suppression
+  kind: dropped_guard
+  description: Passive participants also suppress lower-origin probes.
+  changed_assumption: Passive participants also suppress lower-origin probes.
+  distinguishing_witness: positive-discard-obsolete-reply
+  machine_distinguished: true
+  audit_result_digest: sha256:8dde58b7b529a1a3e8c54a26ad05b06159e084e3dda542d18966759c8a4c94c6
+  failed_gates:
+  - under_specification
+  - over_specification
+- mutant_id: forward-no-decrement
+  kind: reordered_message
+  description: Forwarding preserves the remaining distance.
+  changed_assumption: Forwarding preserves the remaining distance.
+  distinguishing_witness: positive-turn-after-forward
+  machine_distinguished: true
+  audit_result_digest: sha256:cab4c749332b4b0ac24d83876e222ebcfb02d5803bffb25d4b7e644402ae49d5
+  failed_gates:
+  - non_vacuity
+  - positive_inclusion
+  - under_specification
+  - over_specification
+- mutant_id: forward-wrong-direction
+  kind: reordered_message
+  description: A probe moves opposite its declared exploration direction.
+  changed_assumption: A probe moves opposite its declared exploration direction.
+  distinguishing_witness: positive-forward-clockwise
+  machine_distinguished: true
+  audit_result_digest: sha256:c01868f4ffce80d35df2ca6d5f4fec63602ff20e4bc393159f3a26e661f5e2a8
+  failed_gates:
+  - execution
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: turn-keeps-probe-kind
+  kind: missing_acknowledgement
+  description: A radius-complete probe is moved backward without becoming a reply.
+  changed_assumption: A radius-complete probe is moved backward without becoming a reply.
+  distinguishing_witness: positive-accept-first
+  machine_distinguished: true
+  audit_result_digest: sha256:efcaa001e40b82312246094087e8f865ffcf8ecff5126b80b562e59b6d046a82
+  failed_gates:
+  - execution
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: turn-wrong-neighbor
+  kind: reordered_message
+  description: A reply starts by continuing in the original direction.
+  changed_assumption: A reply starts by continuing in the original direction.
+  distinguishing_witness: positive-turn-after-forward
+  machine_distinguished: true
+  audit_result_digest: sha256:d2e5d4a844f62fab6db6e0752348449a220305e31e5a0e57c8bca247baf33092
+  failed_gates:
+  - positive_inclusion
+  - under_specification
+  - over_specification
+- mutant_id: return-requires-zero
+  kind: dropped_guard
+  description: A returned probe elects only if its unused radius is exactly zero.
+  changed_assumption: A returned probe elects only if its unused radius is exactly zero.
+  distinguishing_witness: positive-elect-maximum
+  machine_distinguished: true
+  audit_result_digest: sha256:0145136092538ac5ea03b598772f66be9ccb9d29ee3be433ebbcac3c3f8046ba
+  failed_gates:
+  - positive_inclusion
+  - under_specification
+  - over_specification
+  - liveness
+- mutant_id: advance-after-first-reply
+  kind: missing_acknowledgement
+  description: The first accepted direction advances the phase.
+  changed_assumption: The first accepted direction advances the phase.
+  distinguishing_witness: positive-accept-first
+  machine_distinguished: true
+  audit_result_digest: sha256:96eb3cd13c6d4447f78c1dddca7f8cb7774e74f46e245c55996fd3ee6f87733b
+  failed_gates:
+  - non_vacuity
+  - positive_inclusion
+  - under_specification
+  - over_specification
+  - liveness
+- mutant_id: reply-wrong-direction
+  kind: reordered_message
+  description: Replies are forwarded in the original probe direction.
+  changed_assumption: Replies are forwarded in the original probe direction.
+  distinguishing_witness: positive-forward-reply
+  machine_distinguished: true
+  audit_result_digest: sha256:c8f184c9d321833465b2b3c1ccc0a7626363a11deb0d8f9faa5746f9ea47a1e1
+  failed_gates:
+  - positive_inclusion
+  - under_specification
+  - over_specification
+- mutant_id: omit-turn-fairness
+  kind: weakened_fairness
+  description: Radius-boundary probe turning has no weak fairness.
+  changed_assumption: Radius-boundary probe turning has no weak fairness.
+  distinguishing_witness: no-turn-progress
+  machine_distinguished: true
+  audit_result_digest: sha256:c12fba61e1fd842bc66aaa7eda552862f7f504ffa4a8fd51f1a2db452e4b6efa
+  failed_gates:
+  - over_specification
+  - liveness
