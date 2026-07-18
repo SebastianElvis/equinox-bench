@@ -1,0 +1,302 @@
+{
+  "$defs": {
+    "Difficulty": {
+      "enum": [
+        "anchor",
+        "medium",
+        "hard",
+        "expert"
+      ],
+      "title": "Difficulty",
+      "type": "string"
+    },
+    "Domain": {
+      "enum": [
+        "distributed",
+        "concurrent"
+      ],
+      "title": "Domain",
+      "type": "string"
+    },
+    "ModelConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "config": {
+          "title": "Config",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "pattern": "^(small|medium|edge|liveness)$",
+          "title": "Kind",
+          "type": "string"
+        },
+        "max_states": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max States"
+        },
+        "timeout_seconds": {
+          "maximum": 3600,
+          "minimum": 1,
+          "title": "Timeout Seconds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "config",
+        "kind",
+        "timeout_seconds"
+      ],
+      "title": "ModelConfiguration",
+      "type": "object"
+    },
+    "ObservableInterface": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/RequiredAction"
+          },
+          "title": "Actions",
+          "type": "array"
+        },
+        "required_operators": {
+          "items": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_]*$",
+            "type": "string"
+          },
+          "title": "Required Operators",
+          "type": "array"
+        },
+        "variables": {
+          "items": {
+            "$ref": "#/$defs/ObservableVariable"
+          },
+          "title": "Variables",
+          "type": "array"
+        }
+      },
+      "required": [
+        "variables",
+        "actions"
+      ],
+      "title": "ObservableInterface",
+      "type": "object"
+    },
+    "ObservableVariable": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "name": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*$",
+          "title": "Name",
+          "type": "string"
+        },
+        "tla_type": {
+          "minLength": 1,
+          "title": "Tla Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "tla_type",
+        "description"
+      ],
+      "title": "ObservableVariable",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "license": {
+          "minLength": 1,
+          "title": "License",
+          "type": "string"
+        },
+        "lineage": {
+          "minLength": 1,
+          "title": "Lineage",
+          "type": "string"
+        },
+        "oracle_kind": {
+          "pattern": "^(artifact|new_oracle|semantic_variant)$",
+          "title": "Oracle Kind",
+          "type": "string"
+        },
+        "semantic_variant_of": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Semantic Variant Of"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "lineage",
+        "license",
+        "oracle_kind"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "RequiredAction": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "name": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*$",
+          "title": "Name",
+          "type": "string"
+        },
+        "parameters": {
+          "items": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_]*$",
+            "type": "string"
+          },
+          "title": "Parameters",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "description"
+      ],
+      "title": "RequiredAction",
+      "type": "object"
+    },
+    "Split": {
+      "enum": [
+        "dev",
+        "private"
+      ],
+      "title": "Split",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "allowed_modules": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Allowed Modules",
+      "type": "array"
+    },
+    "category": {
+      "minLength": 1,
+      "title": "Category",
+      "type": "string"
+    },
+    "configurations": {
+      "items": {
+        "$ref": "#/$defs/ModelConfiguration"
+      },
+      "minItems": 3,
+      "title": "Configurations",
+      "type": "array"
+    },
+    "constants": {
+      "additionalProperties": true,
+      "title": "Constants",
+      "type": "object"
+    },
+    "curator_status": {
+      "pattern": "^(planned|draft|audited|released)$",
+      "title": "Curator Status",
+      "type": "string"
+    },
+    "difficulty": {
+      "$ref": "#/$defs/Difficulty"
+    },
+    "domain": {
+      "$ref": "#/$defs/Domain"
+    },
+    "has_fault_model": {
+      "default": false,
+      "title": "Has Fault Model",
+      "type": "boolean"
+    },
+    "has_liveness": {
+      "default": false,
+      "title": "Has Liveness",
+      "type": "boolean"
+    },
+    "multiphase": {
+      "default": false,
+      "title": "Multiphase",
+      "type": "boolean"
+    },
+    "observable": {
+      "$ref": "#/$defs/ObservableInterface"
+    },
+    "prompt_version": {
+      "minLength": 1,
+      "title": "Prompt Version",
+      "type": "string"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "split": {
+      "$ref": "#/$defs/Split"
+    },
+    "task_id": {
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "title": "Task Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "task_id",
+    "prompt_version",
+    "split",
+    "domain",
+    "category",
+    "difficulty",
+    "provenance",
+    "observable",
+    "configurations",
+    "curator_status"
+  ],
+  "title": "TaskSpec",
+  "type": "object"
+}

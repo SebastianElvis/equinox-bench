@@ -1,0 +1,100 @@
+{
+  "$defs": {
+    "TraceStep": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*$",
+          "title": "Action",
+          "type": "string"
+        },
+        "arguments": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Arguments",
+          "type": "array"
+        },
+        "post": {
+          "patternProperties": {
+            "^[A-Za-z][A-Za-z0-9_]*$": {
+              "type": "string"
+            }
+          },
+          "title": "Post",
+          "type": "object"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "title": "TraceStep",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "audit_result_digest": {
+      "anyOf": [
+        {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Audit Result Digest"
+    },
+    "config": {
+      "default": "small",
+      "enum": [
+        "small",
+        "medium",
+        "edge"
+      ],
+      "title": "Config",
+      "type": "string"
+    },
+    "description": {
+      "minLength": 1,
+      "title": "Description",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "positive",
+        "negative"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "machine_validated": {
+      "default": false,
+      "title": "Machine Validated",
+      "type": "boolean"
+    },
+    "steps": {
+      "items": {
+        "$ref": "#/$defs/TraceStep"
+      },
+      "minItems": 1,
+      "title": "Steps",
+      "type": "array"
+    },
+    "witness_id": {
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "title": "Witness Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "witness_id",
+    "kind",
+    "description",
+    "steps"
+  ],
+  "title": "TraceWitness",
+  "type": "object"
+}

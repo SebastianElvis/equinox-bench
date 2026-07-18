@@ -1,0 +1,58 @@
+schema_version: "1.0"
+task_id: token-ring-mutex
+prompt_version: "1.0"
+split: dev
+domain: concurrent
+category: mutual-exclusion-and-locks
+difficulty: anchor
+provenance:
+  source_id: expert-fixture-token-ring
+  lineage: token-ring-mutual-exclusion
+  license: CC-BY-4.0
+  oracle_kind: new_oracle
+constants:
+  Proc: finite_set
+observable:
+  variables:
+    - name: pc
+      tla_type: "[Proc -> {idle, waiting, critical}]"
+      description: Local control state of each process.
+    - name: token
+      tla_type: "Proc"
+      description: The unique process holding the token.
+  actions:
+    - name: Request
+      parameters: [p]
+      description: An idle process requests entry.
+    - name: Enter
+      parameters: [p]
+      description: A waiting token holder enters the critical section.
+    - name: Exit
+      parameters: [p]
+      description: A process leaves the critical section.
+    - name: Pass
+      parameters: [p]
+      description: An idle token holder passes the token to another process.
+  required_operators: [Init, Next, Spec, TypeOK, Safety, Liveness]
+configurations:
+  - id: small
+    config: public/small.cfg
+    kind: small
+    timeout_seconds: 120
+    max_states: 10000
+  - id: medium
+    config: public/medium.cfg
+    kind: medium
+    timeout_seconds: 300
+    max_states: 100000
+  - id: edge
+    config: public/edge.cfg
+    kind: edge
+    timeout_seconds: 120
+    max_states: 1000
+allowed_modules: [Naturals, FiniteSets, TLC]
+has_liveness: true
+has_fault_model: false
+multiphase: true
+curator_status: audited
+

@@ -1,0 +1,52 @@
+schema_version: "1.0"
+task_id: worker-cycle
+prompt_version: "1.0"
+split: dev
+domain: concurrent
+category: scheduling-work-stealing-barriers
+difficulty: anchor
+provenance:
+  source_id: expert-fixture-worker-cycle
+  lineage: independent-worker-cycle
+  license: CC-BY-4.0
+  oracle_kind: new_oracle
+constants:
+  Proc: finite_set
+observable:
+  variables:
+    - name: phase
+      tla_type: "[Proc -> {idle, ready, done}]"
+      description: Observable phase of every worker.
+  actions:
+    - name: Start
+      parameters: [p]
+      description: An idle worker becomes ready.
+    - name: Finish
+      parameters: [p]
+      description: A ready worker completes its work.
+    - name: Reset
+      parameters: [p]
+      description: A completed worker becomes idle.
+  required_operators: [Init, Next, Spec, TypeOK, Safety, Liveness]
+configurations:
+  - id: small
+    config: public/small.cfg
+    kind: small
+    timeout_seconds: 120
+    max_states: 10000
+  - id: medium
+    config: public/medium.cfg
+    kind: medium
+    timeout_seconds: 120
+    max_states: 100000
+  - id: edge
+    config: public/edge.cfg
+    kind: edge
+    timeout_seconds: 120
+    max_states: 1000
+allowed_modules: [Naturals, TLC]
+has_liveness: true
+has_fault_model: false
+multiphase: true
+curator_status: audited
+

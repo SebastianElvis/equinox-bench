@@ -1,0 +1,46 @@
+schema_version: "1.0"
+task_id: hazard-snapshot-reclamation
+prompt_version: "1.0"
+split: private
+domain: concurrent
+category: memory-reclamation
+difficulty: hard
+provenance:
+  source_id: expert-hazard-snapshot-reclamation
+  lineage: hazard-pointer-scan
+  license: CC-BY-4.0
+  oracle_kind: new_oracle
+constants:
+  Thread: finite_set
+  Node: finite_set
+  "Null": model_value_not_in_Node
+  InitialHead: member_of_Node
+observable:
+  variables:
+    - {name: head, tla_type: "Node union {Null}", description: Shared pointer to the currently published node.}
+    - {name: pc, tla_type: "[Thread -> {idle, reading, validating, using, retiring, scanning}]", description: Control state of each thread.}
+    - {name: observed, tla_type: "[Thread -> Node union {Null}]", description: Pointer most recently read or removed by each thread.}
+    - {name: hazard, tla_type: "[Thread -> Node union {Null}]", description: Published hazard slot of each thread.}
+    - {name: retired, tla_type: "SUBSET Node", description: Nodes removed from the shared pointer.}
+    - {name: freed, tla_type: "SUBSET Node", description: Nodes whose storage has been reclaimed.}
+    - {name: scanProtected, tla_type: "[Thread -> SUBSET Node]", description: Per-scan snapshot of nonempty hazard slots.}
+  actions:
+    - {name: BeginRead, parameters: [t], description: Read the shared pointer before publishing protection.}
+    - {name: Publish, parameters: [t], description: Publish the previously observed pointer in the thread's hazard slot.}
+    - {name: ValidateSuccess, parameters: [t], description: Validate an unchanged shared pointer and begin using the node.}
+    - {name: ValidateRetry, parameters: [t], description: "Detect a changed shared pointer, clear protection, and retry later."}
+    - {name: FinishUse, parameters: [t], description: Finish using a protected node and clear the hazard slot.}
+    - {name: Retire, parameters: [t], description: Remove the current head and retain it for deferred reclamation.}
+    - {name: BeginScan, parameters: [t], description: Snapshot all currently published nonempty hazard slots.}
+    - {name: Reclaim, parameters: [t, n], description: Reclaim a retired node absent from the scan snapshot.}
+    - {name: FinishScan, parameters: [t], description: Finish only after reclaiming every node eligible in this scan.}
+  required_operators: [Init, Next, Spec, TypeOK, Safety, Liveness]
+configurations:
+  - {id: small, config: public/small.cfg, kind: small, timeout_seconds: 120, max_states: 100000}
+  - {id: medium, config: public/medium.cfg, kind: medium, timeout_seconds: 600, max_states: 1000000}
+  - {id: edge, config: public/edge.cfg, kind: edge, timeout_seconds: 120, max_states: 20000}
+allowed_modules: [FiniteSets, TLC]
+has_liveness: true
+has_fault_model: false
+multiphase: true
+curator_status: draft

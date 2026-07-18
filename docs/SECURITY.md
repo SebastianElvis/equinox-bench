@@ -1,0 +1,30 @@
+# Evaluator security
+
+Generation and scoring are separate trust domains. The agent sees only the
+prompt, public task data, local documentation, and toolchain. Private modules
+are mounted only after generation has ended.
+
+On the supported macOS baseline host, generation occurs in a randomly named
+temporary workspace outside the repository. The model CLI is a child of
+`sandbox-exec` using `seatbelt-repository-deny-v1`, which denies all repository
+reads and writes even when the model invokes an absolute shell path. A baseline
+run without this recorded profile is ineligible. Other operating systems must
+provide an equivalent external filesystem sandbox; the runner refuses to label
+an unsandboxed run official.
+
+Untrusted scoring uses the container profile in `docker/compose.yaml`: no
+network, read-only root filesystem, all Linux capabilities dropped, no new
+privileges, 256-process limit, 8 CPUs, 16 GB RAM, and an isolated temporary
+filesystem. Production deployment must additionally enforce a 45-minute wall
+clock limit, 250,000 model-token budget, and 100 agent tool calls outside the
+container.
+
+The Python validator rejects symbolic links, path traversal, undeclared files,
+unexpected file types, incorrect entry modules, and evaluator/submission
+filename collisions. These checks are defense in depth and do not replace the
+container boundary.
+
+The private service must redact evaluator module names, trace states, mutant
+identities, hidden regular expressions, and filesystem paths. Persist exact
+container digest, evaluator version, agent/model version, seeds, token/tool
+usage, and resource limits for reproducibility.

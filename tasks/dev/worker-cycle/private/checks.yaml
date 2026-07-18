@@ -1,0 +1,20 @@
+schema_version: "1.0"
+task_id: worker-cycle
+oracle_digest: null
+expected_action_coverage: [Start, Finish, Reset]
+minimum_mutants: 0
+positive_trace_count: 2
+negative_trace_count: 1
+fairness_lasso_count: 1
+checks:
+  - {id: execute-small, gate: execution, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, description: Small exhaustive execution terminates.}
+  - {id: execute-medium, gate: execution, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 120, description: Medium exhaustive execution terminates.}
+  - {id: execute-edge, gate: execution, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, description: Edge-case execution terminates.}
+  - {id: non-vacuous-ready, gate: non_vacuity, module: Check.tla, config: reach-ready.cfg, expected: invariant_violation, timeout_seconds: 120, description: A noninitial phase is reachable.}
+  - {id: positive-done, gate: positive_inclusion, module: Check.tla, config: reach-done.cfg, expected: invariant_violation, timeout_seconds: 120, description: Completion is reachable.}
+  - {id: negative-type, gate: negative_exclusion, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, description: Invalid phases are excluded.}
+  - {id: oracle-basis, gate: under_specification, module: Check.tla, config: reach-done.cfg, expected: invariant_violation, timeout_seconds: 120, description: Required completion behavior is admitted.}
+  - {id: projected-medium, gate: over_specification, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 120, description: Projected medium states agree with the oracle.}
+  - {id: hidden-safety, gate: safety, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 120, description: Hidden safety holds.}
+  - {id: ready-progress, gate: liveness, module: Check.tla, config: liveness.cfg, expected: success, timeout_seconds: 120, description: The hidden progress property holds.}
+  - {id: singleton-edge, gate: robustness, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, description: Singleton scope preserves the verdict.}

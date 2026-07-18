@@ -1,0 +1,24 @@
+#!/bin/sh
+set -eu
+
+revision="47b0e2cc0268836b89f5ce451f38e5df5f1cf773"
+destination="${1:-.cache/tlaplus-examples}"
+
+if [ -e "$destination" ]; then
+  echo "destination already exists: $destination" >&2
+  exit 1
+fi
+
+git clone --filter=blob:none --no-checkout \
+  https://github.com/tlaplus/Examples.git "$destination"
+git -C "$destination" checkout --detach "$revision"
+
+actual="$(git -C "$destination" rev-parse HEAD)"
+if [ "$actual" != "$revision" ]; then
+  echo "revision mismatch: expected $revision, got $actual" >&2
+  exit 1
+fi
+
+test -f "$destination/LICENSE"
+echo "Fetched official TLA+ Examples at $revision into $destination"
+

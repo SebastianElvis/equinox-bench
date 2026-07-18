@@ -1,0 +1,155 @@
+schema_version: '1.0'
+task_id: hazard-snapshot-reclamation
+mutants:
+- mutant_id: drop-validate-equality
+  kind: dropped_guard
+  description: Allow use after a changed head.
+  changed_assumption: Allow use after a changed head.
+  distinguishing_witness: private evaluator and retained trace corpus
+  machine_distinguished: true
+  audit_result_digest: sha256:32240cbdfdd504dc10ed30291382c5689fa9c18f493f4ecb0fb3660947aa6196
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: ignore-scan-protection
+  kind: invalid_reclamation
+  description: Reclaim a node protected by the fixed snapshot.
+  changed_assumption: Reclaim a node protected by the fixed snapshot.
+  distinguishing_witness: private evaluator and retained trace corpus
+  machine_distinguished: true
+  audit_result_digest: sha256:639c3fdf5df31d24a44f95669a351932ef1110b5de819e2b2fda3f54bb1240b9
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: empty-scan-snapshot
+  kind: reordered_memory_operation
+  description: Record an empty scan instead of published hazards.
+  changed_assumption: Record an empty scan instead of published hazards.
+  distinguishing_witness: private evaluator and retained trace corpus
+  machine_distinguished: true
+  audit_result_digest: sha256:7a585fc6e911cfd0da9221649cb4aa1fc86a55d060264a136cfa2cfbece171c3
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: forbid-late-publication
+  kind: dropped_guard
+  description: Incorrectly reject publication after reclamation.
+  changed_assumption: Incorrectly reject publication after reclamation.
+  distinguishing_witness: private evaluator and retained trace corpus
+  machine_distinguished: true
+  audit_result_digest: sha256:f288e31e54876acd768cedd5ce4ce82c49d227dce22bc7b91efc836738ca0ef6
+  failed_gates:
+  - positive_inclusion
+- mutant_id: finish-without-reclaim
+  kind: missing_acknowledgement
+  description: Finish a scan before reclaiming eligible nodes.
+  changed_assumption: Finish a scan before reclaiming eligible nodes.
+  distinguishing_witness: private evaluator and retained trace corpus
+  machine_distinguished: true
+  audit_result_digest: sha256:469c70ee60986f143d5ca7454fe8c9f65102e9e749c33787616fc792806900dd
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: retry-keeps-hazard
+  kind: invalid_reclamation
+  description: Return idle while retaining a stale hazard.
+  changed_assumption: Return idle while retaining a stale hazard.
+  distinguishing_witness: private evaluator and retained trace corpus
+  machine_distinguished: true
+  audit_result_digest: sha256:c03ad9db75c6562680f25d3f10b4047905e90614ccaca4fa23df2639417e45fa
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: finish-use-keeps-hazard
+  kind: invalid_reclamation
+  description: Finish use without clearing protection.
+  changed_assumption: Finish use without clearing protection.
+  distinguishing_witness: private evaluator and retained trace corpus
+  machine_distinguished: true
+  audit_result_digest: sha256:e2e0ab856151f7d146a91e37fdb3b19d01d9c39fe76bc7d7bcc8f8fbef3e49e9
+  failed_gates:
+  - execution
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: retire-without-record
+  kind: omitted_recovery_state
+  description: Remove the head without adding it to retired.
+  changed_assumption: Remove the head without adding it to retired.
+  distinguishing_witness: private evaluator and retained trace corpus
+  machine_distinguished: true
+  audit_result_digest: sha256:2200b53cfe390fd020587dc16fc001c84baa075beb780660b87def80f2f7ba0c
+  failed_gates:
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - liveness
+- mutant_id: reclaim-current-hazards
+  kind: reordered_memory_operation
+  description: Consult mutable current hazards instead of the scan snapshot.
+  changed_assumption: Consult mutable current hazards instead of the scan snapshot.
+  distinguishing_witness: private evaluator and retained trace corpus
+  machine_distinguished: true
+  audit_result_digest: sha256:9af8537c35c057d42ae114fc2048e95ee58f8e420858f4142204469a6c1ea0a9
+  failed_gates:
+  - negative_exclusion
+- mutant_id: always-idle-after-scan
+  kind: dropped_guard
+  description: Abandon protected retired nodes instead of rescanning.
+  changed_assumption: Abandon protected retired nodes instead of rescanning.
+  distinguishing_witness: private evaluator and retained trace corpus
+  machine_distinguished: true
+  audit_result_digest: sha256:be9529f819b2b8ee9acc3165fb98e16c1a1c69f815c62a4b096f3bb2375d0978
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: omit-reclaim-fairness
+  kind: weakened_fairness
+  description: Remove weak fairness for reclamation.
+  changed_assumption: Remove weak fairness for reclamation.
+  distinguishing_witness: private evaluator and retained trace corpus
+  machine_distinguished: true
+  audit_result_digest: sha256:9db107495c9f07df646c53d5a95193958f0d3b37fae3c7e9b205c0aa06862f5c
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: publish-current-head
+  kind: reordered_memory_operation
+  description: Publish the current head rather than the earlier observation.
+  changed_assumption: Publish the current head rather than the earlier observation.
+  distinguishing_witness: private evaluator and retained trace corpus
+  machine_distinguished: true
+  audit_result_digest: sha256:6f5b16c7c9130fa186ec4e9786ddb833612bf2bf7f717326192f565f33056eca
+  failed_gates:
+  - positive_inclusion

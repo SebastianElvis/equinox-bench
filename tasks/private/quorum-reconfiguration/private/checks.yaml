@@ -1,0 +1,27 @@
+schema_version: "1.0"
+task_id: quorum-reconfiguration
+oracle_digest: null
+expected_action_coverage: [Begin, PrepareAck, InstallView, WriteAck, Commit, Crash, Recover]
+minimum_mutants: 12
+positive_trace_count: 20
+negative_trace_count: 20
+fairness_lasso_count: 4
+checks:
+  - {id: execute-small, gate: execution, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, max_states: 200000, description: Exhaust the two-epoch three-node model.}
+  - {id: execute-medium, gate: execution, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, max_states: 1500000, description: Exhaust a four-node membership-change model.}
+  - {id: execute-edge, gate: execution, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, max_states: 50000, description: Exhaust a singleton initial-membership edge model.}
+  - {id: nonvacuous-prepare, gate: non_vacuity, module: Check.tla, config: reach-preparing.cfg, expected: invariant_violation, timeout_seconds: 120, description: The prepare phase is reachable.}
+  - {id: nonvacuous-write, gate: non_vacuity, module: Check.tla, config: reach-writing.cfg, expected: invariant_violation, timeout_seconds: 120, description: The write phase is reachable.}
+  - {id: include-decision, gate: positive_inclusion, module: Check.tla, config: reach-decision.cfg, expected: invariant_violation, timeout_seconds: 120, description: A quorum-certified decision is reachable.}
+  - {id: include-value-carry, gate: positive_inclusion, module: Check.tla, config: reach-carry.cfg, expected: invariant_violation, timeout_seconds: 120, description: A second epoch carries the prior decision.}
+  - {id: exclude-near-misses, gate: negative_exclusion, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, description: "Hidden agreement, phase, and persistence predicates exclude near misses."}
+  - {id: accept-oracle-basis, gate: under_specification, module: Check.tla, config: reach-carry.cfg, expected: invariant_violation, timeout_seconds: 120, description: The bounded oracle carry-over behavior is admitted.}
+  - {id: reject-invalid-projection, gate: over_specification, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, description: Every exhaustive projected state satisfies the hidden oracle constraints.}
+  - {id: hidden-safety, gate: safety, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, description: Hidden quorum agreement and persistence safety hold.}
+  - {id: fair-progress, gate: liveness, module: Check.tla, config: liveness-fair.cfg, expected: success, timeout_seconds: 300, description: Conditional progress holds with all required fairness.}
+  - {id: unfair-stutter-lasso, gate: liveness, module: Check.tla, config: liveness-unfair.cfg, expected: temporal_violation, timeout_seconds: 120, description: Removing all fairness admits a stalled active attempt.}
+  - {id: missing-prepare-fairness, gate: liveness, module: Check.tla, config: liveness-no-prepare.cfg, expected: temporal_violation, timeout_seconds: 120, description: Missing prepare fairness admits a prepare-phase lasso.}
+  - {id: missing-write-fairness, gate: liveness, module: Check.tla, config: liveness-no-write.cfg, expected: temporal_violation, timeout_seconds: 120, description: Missing write fairness admits a write-phase lasso.}
+  - {id: missing-commit-fairness, gate: liveness, module: Check.tla, config: liveness-no-commit.cfg, expected: temporal_violation, timeout_seconds: 120, description: Missing commit fairness admits a pre-commit lasso.}
+  - {id: permuted-four-node, gate: robustness, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, description: Four-node membership and participant permutation preserve the verdict.}
+  - {id: singleton-old-view, gate: robustness, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, description: A singleton old view can safely move to a larger pending view.}

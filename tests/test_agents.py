@@ -1,0 +1,134 @@
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import yaml
+
+from tla_agent_bench.agents import (
+    AgentKind,
+    _UsageTracker,
+    _copy_public_task,
+    _prompt_text,
+    _sandbox_command,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_codex_usage_and_unique_tool_events() -> None:
+    tracker = _UsageTracker(AgentKind.CODEX, "gpt-5.6-sol")
+    events = [
+        {
+            "type": "item.started",
+            "item": {"id": "tool-1", "type": "command_execution"},
+        },
+        {
+            "type": "item.completed",
+            "item": {"id": "tool-1", "type": "command_execution"},
+        },
+        {
+            "type": "item.started",
+            "item": {"id": "plan-1", "type": "todo_list"},
+        },
+        {
+            "type": "turn.completed",
+            "usage": {
+                "input_tokens": 100,
+                "cached_input_tokens": 20,
+                "output_tokens": 30,
+                "reasoning_output_tokens": 40,
+            },
+        },
+    ]
+    for event in events:
+        tracker.consume(json.dumps(event))
+    assert tracker.tool_calls == 2
+    assert tracker.tokens == 190
+    assert tracker.usage_verified
+    assert tracker.completed
+
+
+def test_claude_uses_exact_requested_model_usage() -> None:
+    tracker = _UsageTracker(AgentKind.CLAUDE, "claude-fable-5")
+    tracker.consume(
+        json.dumps(
+            {
+                "type": "assistant",
+                "message": {
+                    "content": [
+                        {"type": "tool_use", "id": "x", "name": "Write"},
+                    ]
+                },
+            }
+        )
+    )
+    tracker.consume(
+        json.dumps(
+            {
+                "type": "result",
+                "modelUsage": {
+                    "claude-fable-5": {
+                        "inputTokens": 10,
+                        "cacheCreationInputTokens": 20,
+                        "cacheReadInputTokens": 30,
+                        "outputTokens": 40,
+                    },
+                    "claude-haiku-4-5": {
+                        "inputTokens": 999,
+                        "outputTokens": 999,
+                    },
+                },
+            }
+        )
+    )
+    assert tracker.tool_calls == 1
+    assert tracker.tokens == 100
+    assert tracker.usage_verified
+    assert tracker.completed
+
+
+def test_claude_live_usage_sums_model_invocations() -> None:
+    tracker = _UsageTracker(AgentKind.CLAUDE, "claude-fable-5")
+    for value in (40, 60):
+        tracker.consume(
+            json.dumps(
+                {
+                    "type": "assistant",
+                    "message": {
+                        "usage": {
+                            "input_tokens": value,
+                            "cache_creation_input_tokens": 0,
+                            "cache_read_input_tokens": 0,
+                            "output_tokens": 5,
+                        },
+                        "content": [],
+                    },
+                }
+            )
+        )
+    assert tracker.tokens == 110
+
+
+def test_private_agent_workspace_excludes_provenance_and_title(tmp_path: Path) -> None:
+    task = ROOT / "tasks/private/quorum-reconfiguration"
+    _copy_public_task(task, tmp_path, ROOT / "tools/tla2tools.jar")
+    interface_text = (tmp_path / "task/interface.yaml").read_text()
+    interface = yaml.safe_load(interface_text)
+    assert "provenance" not in interface
+    assert "task_id" not in interface
+    assert "difficulty" not in interface
+    assert "epoch-fenced-quorum-reconfiguration" not in interface_text
+    assert not _prompt_text(task).lstrip().startswith("# Epoch-fenced")
+
+
+def test_official_agent_sandbox_denies_repository_reads() -> None:
+    if sys.platform != "darwin":
+        return
+    command, profile = _sandbox_command(
+        ["/bin/sh", "-c", f"test ! -r {ROOT / 'registry/source-registry.yaml'}"],
+        ROOT,
+    )
+    result = subprocess.run(command, text=True, capture_output=True, check=False)
+    assert profile == "seatbelt-repository-deny-v1"
+    assert result.returncode == 0

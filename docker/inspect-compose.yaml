@@ -1,0 +1,17 @@
+services:
+  default:
+    image: tla-agent-bench:local
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["sleep 3600"]
+    working_dir: /workspace
+    network_mode: none
+    cpus: 8
+    mem_limit: 16g
+    pids_limit: 256
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:size=2g,mode=1777
+

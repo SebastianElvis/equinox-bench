@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tla-agent-bench"
+version = "0.1.0"
+description = "Behavioral benchmark for natural-language to TLA+/PlusCal agents"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Apache-2.0" }
+dependencies = [
+  "pydantic>=2.10,<3",
+  "PyYAML>=6.0.2,<7",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3,<10",
+  "pytest-cov>=6,<8",
+]
+inspect = [
+  "inspect-ai>=0.3.80",
+]
+
+[project.scripts]
+tlabench = "tla_agent_bench.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tla_agent_bench"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+

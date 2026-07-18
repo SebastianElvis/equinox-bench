@@ -1,0 +1,23 @@
+schema_version: "1.0"
+task_id: readers-writers-fifo
+oracle_digest: null
+expected_action_coverage: [RequestRead, RequestWrite, Admit, Finish]
+minimum_mutants: 0
+positive_trace_count: 0
+negative_trace_count: 0
+fairness_lasso_count: 1
+checks:
+  - {id: execute-small, gate: execution, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, max_states: 100000, description: Exhaust the two-actor model.}
+  - {id: execute-medium, gate: execution, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, max_states: 1000000, description: Exhaust the three-actor model.}
+  - {id: execute-edge, gate: execution, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, max_states: 10000, description: Exhaust the singleton edge model.}
+  - {id: reach-reader, gate: non_vacuity, module: Check.tla, config: reach-reader.cfg, expected: invariant_violation, timeout_seconds: 120, description: A reader is admitted.}
+  - {id: reach-writer, gate: non_vacuity, module: Check.tla, config: reach-writer.cfg, expected: invariant_violation, timeout_seconds: 120, description: A writer is admitted.}
+  - {id: include-mixed-queue, gate: positive_inclusion, module: Check.tla, config: reach-both-modes.cfg, expected: invariant_violation, timeout_seconds: 120, description: Read and write requests may coexist in FIFO order.}
+  - {id: exclude-unsafe-states, gate: negative_exclusion, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, description: Hidden mutual exclusion and queue uniqueness hold.}
+  - {id: accept-writer-basis, gate: under_specification, module: Check.tla, config: reach-writer.cfg, expected: invariant_violation, timeout_seconds: 120, description: The oracle writer behavior is admitted.}
+  - {id: reject-invalid-projection, gate: over_specification, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, description: Candidate states obey hidden FIFO safety constraints.}
+  - {id: hidden-safety, gate: safety, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, description: Hidden safety holds for three actors.}
+  - {id: fair-progress, gate: liveness, module: Check.tla, config: liveness-fair.cfg, expected: success, timeout_seconds: 600, description: Every actor repeatedly reads and writes under weak fairness.}
+  - {id: unfair-stutter, gate: liveness, module: Check.tla, config: liveness-unfair.cfg, expected: temporal_violation, timeout_seconds: 120, description: Removing fairness admits initial-state stuttering.}
+  - {id: actor-permutation, gate: robustness, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, description: Three symmetric actors preserve the verdict.}
+  - {id: singleton-actor, gate: robustness, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, description: A singleton actor can alternate both modes.}

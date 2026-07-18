@@ -1,0 +1,61 @@
+# TLA-AgentBench
+
+TLA-AgentBench evaluates whether an offline coding agent can translate a
+self-contained natural-language description of a concurrent or distributed
+protocol into a behaviorally faithful TLA+ or PlusCal specification.
+
+The evaluator deliberately does **not** use source similarity or an LLM judge.
+Private, curator-authored TLA+ checks establish reachability, exclude
+distinguishing bad behaviors, verify hidden safety and liveness properties, and
+exercise parameter robustness. A task passes only when all ten mandatory gates
+pass.
+
+## Current implementation status
+
+This repository contains the evaluator foundation, typed public/private schemas,
+package security checks, a pinned TLA+ toolchain container, hierarchical
+statistics, curator templates, allocation registries, executable fixtures, and
+machine-validated private-pilot drafts. The 150-task registry is an allocation
+plan rather than a fabricated dataset: a task remains `planned` or `draft`
+until every machine audit and independent expert review in the curator guide is
+complete.
+
+## Quick start
+
+```sh
+uv sync --extra dev
+./scripts/fetch-tools
+uv run tlabench validate-task tasks/dev/token-ring-mutex --private
+uv run tlabench validate-submission \
+  tasks/dev/token-ring-mutex \
+  examples/submissions/token-ring-mutex/golden
+uv run tlabench score \
+  tasks/dev/token-ring-mutex \
+  examples/submissions/token-ring-mutex/golden
+uv run pytest
+```
+
+`scripts/fetch-tools` downloads TLA+ Tools 1.7.4 and verifies its SHA-256 digest.
+Set `TLAPLUS_JAR` to use another local copy of that pinned artifact.
+
+## Repository layout
+
+- `src/tla_agent_bench`: schemas, validation, tool runner, scorer, and statistics
+- `tasks/dev`: publishable task packages and executable fixtures
+- `registry`: source, dev-task, and private-task allocation records
+- `curation/templates`: fact-sheet and oracle-review templates
+- `examples/submissions`: test submissions
+- `schemas`: generated JSON Schemas for every data contract
+- `docker`: network-disabled evaluator image definition
+- `docs`: scoring, security, curation, and dataset documentation
+
+## Trust boundary
+
+The independent Python evaluator can run locally, but untrusted submissions
+must be executed in the provided container sandbox with networking disabled.
+Private checks must never be mounted into an agent-generation container and
+public results must redact TLC traces and evaluator module names.
+
+Harness and newly authored oracle code are Apache-2.0. Newly authored prompts
+and dataset documentation are CC BY 4.0. Imported artifacts retain their
+original licenses.

@@ -1,0 +1,23 @@
+schema_version: '1.0'
+task_id: quorum-reconfiguration
+cases:
+- case_id: fair-progress
+  description: All required weak fairness yields progress.
+  fairness_variant: required fairness
+  expected_liveness: true
+  check_id: fair-progress
+- case_id: unfair-stutter
+  description: No fairness permits an active stutter loop.
+  fairness_variant: none
+  expected_liveness: false
+  check_id: unfair-stutter-lasso
+- case_id: no-write
+  description: Missing WriteAck fairness stalls writing.
+  fairness_variant: without WriteAck fairness
+  expected_liveness: false
+  check_id: missing-write-fairness
+- case_id: no-commit
+  description: Missing Commit fairness stalls a certified write.
+  fairness_variant: without Commit fairness
+  expected_liveness: false
+  check_id: missing-commit-fairness

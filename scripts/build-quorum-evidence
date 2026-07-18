@@ -1,0 +1,230 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+PRIVATE = ROOT / "tasks/private/quorum-reconfiguration/private"
+
+
+def step(action: str, *arguments: str, post: dict | None = None) -> dict:
+    return {
+        "action": action,
+        "arguments": list(arguments),
+        "post": post or {},
+    }
+
+
+def positive_witnesses() -> list[dict]:
+    quorums = [
+        ("n0", "n1"),
+        ("n0", "n2"),
+        ("n1", "n2"),
+    ]
+    witnesses: list[dict] = []
+    for index, (a, b) in enumerate(quorums, 1):
+        for value in ("v0", "v1"):
+            witnesses.append(
+                {
+                    "witness_id": f"positive-basic-{index}-{value}",
+                    "kind": "positive",
+                    "description": f"Old and new quorums {a},{b} decide {value}.",
+                    "config": "small",
+                    "machine_validated": False,
+                    "audit_result_digest": None,
+                    "steps": [
+                        step("Begin", value, "{n0, n1, n2}"),
+                        step("PrepareAck", a),
+                        step("PrepareAck", b),
+                        step("InstallView"),
+                        step("WriteAck", a),
+                        step("WriteAck", b),
+                        step("Commit"),
+                    ],
+                }
+            )
+    variants = [
+        ("positive-duplicate-ack", "A duplicate prepare acknowledgement is idempotent.",
+         [step("Begin", "v0", "{n0, n1, n2}"), step("PrepareAck", "n0"),
+          step("PrepareAck", "n0"), step("PrepareAck", "n1"), step("InstallView"),
+          step("WriteAck", "n0"), step("WriteAck", "n1"), step("Commit")]),
+        ("positive-crash-after-prepare", "A collected response survives responder crash.",
+         [step("Begin", "v0", "{n0, n1, n2}"), step("PrepareAck", "n0"),
+          step("Crash", "n0"), step("PrepareAck", "n1"), step("InstallView"),
+          step("WriteAck", "n1"), step("WriteAck", "n2"), step("Commit")]),
+        ("positive-recovery-write", "A recovered pending member accepts persistently.",
+         [step("Begin", "v0", "{n0, n1, n2}"), step("PrepareAck", "n0"),
+          step("PrepareAck", "n1"), step("InstallView"), step("Crash", "n2"),
+          step("Recover", "n2"), step("WriteAck", "n1"), step("WriteAck", "n2"),
+          step("Commit")]),
+        ("positive-shrink-singleton", "A majority old certificate installs a singleton view.",
+         [step("Begin", "v0", "{n0}"), step("PrepareAck", "n0"),
+          step("PrepareAck", "n1"), step("InstallView"), step("WriteAck", "n0"),
+          step("Commit")]),
+        ("positive-expand-view", "A singleton old view expands to three members.",
+         [step("Begin", "v0", "{n0, n1, n2}"), step("PrepareAck", "n0"),
+          step("InstallView"), step("WriteAck", "n0"), step("WriteAck", "n1"),
+          step("Commit")]),
+        ("positive-second-epoch-carry", "A second epoch carries the previously decided value.",
+         [step("Begin", "v0", "{n0, n1, n2}"), step("PrepareAck", "n0"),
+          step("PrepareAck", "n1"), step("InstallView"), step("WriteAck", "n0"),
+          step("WriteAck", "n1"), step("Commit"), step("Begin", "v1", "{n1, n2}"),
+          step("PrepareAck", "n0"), step("PrepareAck", "n1"), step("InstallView"),
+          step("WriteAck", "n1"), step("WriteAck", "n2"), step("Commit")]),
+        ("positive-carry-after-recovery", "Recovered persistent state forces value carry-over.",
+         [step("Begin", "v0", "{n0, n1, n2}"), step("PrepareAck", "n0"),
+          step("PrepareAck", "n1"), step("InstallView"), step("WriteAck", "n0"),
+          step("WriteAck", "n1"), step("Commit"), step("Crash", "n0"),
+          step("Recover", "n0"), step("Begin", "v1", "{n0, n2}"),
+          step("PrepareAck", "n0"), step("PrepareAck", "n1"), step("InstallView")]),
+        ("positive-ack-survives-crash", "A new-view acknowledgement remains after its sender crashes.",
+         [step("Begin", "v0", "{n0, n1, n2}"), step("PrepareAck", "n0"),
+          step("PrepareAck", "n1"), step("InstallView"), step("WriteAck", "n0"),
+          step("Crash", "n0"), step("WriteAck", "n1"), step("Commit")]),
+        ("positive-nonmember-fault", "Crashing a nonmember does not block a singleton view.",
+         [step("Crash", "n2"), step("Begin", "v0", "{n0}"),
+          step("PrepareAck", "n0"), step("PrepareAck", "n1"), step("InstallView"),
+          step("WriteAck", "n0"), step("Commit")]),
+        ("positive-all-recover", "A stalled attempt resumes after quorum recovery.",
+         [step("Crash", "n0"), step("Crash", "n1"), step("Begin", "v0", "{n0, n1, n2}"),
+          step("Recover", "n0"), step("Recover", "n1"), step("PrepareAck", "n0"),
+          step("PrepareAck", "n1"), step("InstallView"), step("WriteAck", "n0"),
+          step("WriteAck", "n1"), step("Commit")]),
+        ("positive-pending-differs", "Old and pending memberships may be disjoint after recovery.",
+         [step("Begin", "v0", "{n2}"), step("PrepareAck", "n0"),
+          step("PrepareAck", "n1"), step("InstallView"), step("WriteAck", "n2"),
+          step("Commit")]),
+        ("positive-second-same-value", "A later request for the decided value completes normally.",
+         [step("Begin", "v0", "{n0, n1, n2}"), step("PrepareAck", "n0"),
+          step("PrepareAck", "n1"), step("InstallView"), step("WriteAck", "n0"),
+          step("WriteAck", "n1"), step("Commit"), step("Begin", "v0", "{n0, n2}"),
+          step("PrepareAck", "n0"), step("PrepareAck", "n1"), step("InstallView"),
+          step("WriteAck", "n0"), step("WriteAck", "n2"), step("Commit")]),
+        ("positive-write-duplicate", "Duplicate new-view acceptance is idempotent.",
+         [step("Begin", "v0", "{n0, n1, n2}"), step("PrepareAck", "n0"),
+          step("PrepareAck", "n1"), step("InstallView"), step("WriteAck", "n0"),
+          step("WriteAck", "n0"), step("WriteAck", "n1"), step("Commit")]),
+        ("positive-crash-recover-idle", "Idle crash-recovery preserves the empty persistent state.",
+         [step("Crash", "n0"), step("Recover", "n0"), step("Begin", "v1", "{n0}"),
+          step("PrepareAck", "n0"), step("PrepareAck", "n1"), step("InstallView"),
+          step("WriteAck", "n0"), step("Commit")]),
+    ]
+    witnesses.extend(
+        {
+            "witness_id": identifier,
+            "kind": "positive",
+            "description": description,
+            "steps": steps,
+            "config": "edge" if identifier == "positive-expand-view" else "small",
+            "machine_validated": False,
+            "audit_result_digest": None,
+        }
+        for identifier, description, steps in variants
+    )
+    assert len(witnesses) == 20
+    return witnesses
+
+
+def negative_witnesses() -> list[dict]:
+    cases = [
+        ("negative-install-one-ack", "Install with less than an old majority.", [step("Begin", "v0", "{n0,n1,n2}"), step("PrepareAck", "n0"), step("InstallView")]),
+        ("negative-commit-one-of-three", "Commit with one acknowledgement in a three-node pending view.", [step("WriteAck", "n0"), step("Commit")]),
+        ("negative-half-quorum-even", "Treat exactly half of a four-node view as a quorum.", [step("WriteAck", "n0"), step("WriteAck", "n1"), step("Commit")]),
+        ("negative-prepare-outsider", "A node outside the committed membership acknowledges prepare.", [step("PrepareAck", "n2")]),
+        ("negative-prepare-down", "A crashed node acknowledges prepare.", [step("Crash", "n0"), step("PrepareAck", "n0")]),
+        ("negative-write-outsider", "A node outside pending membership accepts.", [step("WriteAck", "n2")]),
+        ("negative-write-down", "A crashed pending member accepts.", [step("Crash", "n0"), step("WriteAck", "n0")]),
+        ("negative-same-epoch-conflict", "A node overwrites a different value at the same epoch.", [step("WriteAck", "n0", post={"acceptedValue": "[acceptedValue EXCEPT ![n0] = v1]"})]),
+        ("negative-stale-epoch", "A lower epoch overwrites higher persistent state.", [step("WriteAck", "n0", post={"acceptedEpoch": "[acceptedEpoch EXCEPT ![n0] = 0]"})]),
+        ("negative-crash-erases-value", "Crash erases persistent accepted value.",
+         [step("Begin", "v0", "{n0,n1,n2}"), step("PrepareAck", "n0"),
+          step("PrepareAck", "n1"), step("InstallView"), step("WriteAck", "n0"),
+          step("Crash", "n0", post={"acceptedValue": "[acceptedValue EXCEPT ![n0] = NoValue]"})]),
+        ("negative-crash-erases-ack", "Crash retracts an already collected acknowledgement.", [step("PrepareAck", "n0"), step("Crash", "n0", post={"oldAcks": "oldAcks \\ {n0}"})]),
+        ("negative-recovery-resets", "Recovery resets persistent accepted state.", [step("Recover", "n0", post={"acceptedValue": "[acceptedValue EXCEPT ![n0] = NoValue]"})]),
+        ("negative-membership-early", "Install changes committed membership before a new quorum accepts.", [step("InstallView", post={"members": "pendingMembers"})]),
+        ("negative-ignore-carried", "A second epoch chooses the request instead of the highest accepted value.", [step("InstallView", post={"proposal": "requested"})]),
+        ("negative-lower-response", "Recovery chooses a lower-epoch response value.", [step("InstallView")]),
+        ("negative-decision-change", "A later attempt changes a nonempty decision.", [step("Commit", post={"decided": "proposal"})]),
+        ("negative-skip-epoch", "Begin skips over the next epoch.", [step("Begin", "v0", "{n0,n1,n2}", post={"pendingEpoch": "epoch + 2"})]),
+        ("negative-empty-membership", "Begin proposes an empty membership.", [step("Begin", "v0", "{}")]),
+        ("negative-volatile-accepted", "Accepted state disappears across crash and recovery.",
+         [step("Begin", "v0", "{n0,n1,n2}"), step("PrepareAck", "n0"),
+          step("PrepareAck", "n1"), step("InstallView"), step("WriteAck", "n0"),
+          step("Crash", "n0"), step("Recover", "n0",
+            post={"acceptedValue": "[acceptedValue EXCEPT ![n0] = NoValue]"})]),
+        ("negative-missing-commit-fairness", "A continuously enabled commit stutters forever.", [step("Commit")]),
+    ]
+    return [
+        {
+            "witness_id": identifier,
+            "kind": "negative",
+            "description": description,
+            "steps": steps,
+            "config": "small",
+            "machine_validated": False,
+            "audit_result_digest": None,
+        }
+        for identifier, description, steps in cases
+    ]
+
+
+def main() -> None:
+    traces = {
+        "schema_version": "1.0",
+        "task_id": "quorum-reconfiguration",
+        "witnesses": positive_witnesses() + negative_witnesses(),
+    }
+    mutants = {
+        "schema_version": "1.0",
+        "task_id": "quorum-reconfiguration",
+        "mutants": [
+            {
+                "mutant_id": mutant_id,
+                "kind": kind,
+                "description": description,
+                "changed_assumption": assumption,
+                "distinguishing_witness": witness,
+                "machine_distinguished": False,
+                "audit_result_digest": None,
+                "failed_gates": [],
+            }
+            for mutant_id, kind, description, assumption, witness in [
+                ("mutant-half-quorum", "quorum_threshold", "Use greater-than-or-equal half quorums.", "Strict-majority intersection", "negative-half-quorum-even"),
+                ("mutant-ignore-carry", "stale_epoch", "Always select the client request.", "Highest accepted value recovery", "negative-ignore-carried"),
+                ("mutant-early-commit", "dropped_guard", "Commit before a new quorum.", "New-view certification", "negative-commit-one-of-three"),
+                ("mutant-early-membership", "split_atomic_action", "Install membership before writing.", "Atomic membership commit", "negative-membership-early"),
+                ("mutant-prepare-outsider", "dropped_guard", "Accept prepare responses from outsiders.", "Old membership", "negative-prepare-outsider"),
+                ("mutant-write-outsider", "dropped_guard", "Allow outsiders to accept.", "Pending membership", "negative-write-outsider"),
+                ("mutant-crash-erases", "omitted_recovery_state", "Erase persistent acceptance on crash.", "Crash persistence", "negative-crash-erases-value"),
+                ("mutant-recover-resets", "omitted_recovery_state", "Reset accepted state on recovery.", "Recovery persistence", "negative-recovery-resets"),
+                ("mutant-stale-overwrite", "stale_epoch", "Permit lower-epoch overwrite.", "Epoch fencing", "negative-stale-epoch"),
+                ("mutant-same-epoch-conflict", "dropped_guard", "Permit a different value at the same epoch.", "Per-epoch agreement", "negative-same-epoch-conflict"),
+                ("mutant-skip-epoch", "stale_epoch", "Skip the immediate successor epoch.", "Monotone consecutive epochs", "negative-skip-epoch"),
+                ("mutant-no-commit-fairness", "weakened_fairness", "Omit weak fairness for commit.", "Conditional liveness", "negative-missing-commit-fairness"),
+            ]
+        ],
+    }
+    lassos = {
+        "schema_version": "1.0",
+        "task_id": "quorum-reconfiguration",
+        "cases": [
+            {"case_id": "fair-progress", "description": "All required weak fairness yields progress.", "fairness_variant": "required fairness", "expected_liveness": True, "check_id": "fair-progress"},
+            {"case_id": "unfair-stutter", "description": "No fairness permits an active stutter loop.", "fairness_variant": "none", "expected_liveness": False, "check_id": "unfair-stutter-lasso"},
+            {"case_id": "no-write", "description": "Missing WriteAck fairness stalls writing.", "fairness_variant": "without WriteAck fairness", "expected_liveness": False, "check_id": "missing-write-fairness"},
+            {"case_id": "no-commit", "description": "Missing Commit fairness stalls a certified write.", "fairness_variant": "without Commit fairness", "expected_liveness": False, "check_id": "missing-commit-fairness"},
+        ],
+    }
+    for name, payload in (
+        ("traces.yaml", traces),
+        ("mutants.yaml", mutants),
+        ("fairness-lassos.yaml", lassos),
+    ):
+        with (PRIVATE / name).open("w", encoding="utf-8") as stream:
+            yaml.safe_dump(payload, stream, sort_keys=False, width=120)
+
+
+if __name__ == "__main__":
+    main()

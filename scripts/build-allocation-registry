@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""Generate deterministic task-allocation registries.
+
+This creates allocation records only. It never marks a task audited and never
+manufactures an oracle, prompt, source, or license decision.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+
+CATEGORIES = [
+    ("consensus-state-machine-replication", "distributed", 20),
+    ("byzantine-agreement-broadcast", "distributed", 12),
+    ("election-membership-clocks-snapshots-termination", "distributed", 20),
+    ("transactions-storage-replication-consistency", "distributed", 22),
+    ("reconfiguration-topology-coordination", "distributed", 16),
+    ("mutual-exclusion-locks", "concurrent", 14),
+    ("concurrent-data-structures", "concurrent", 14),
+    ("scheduling-work-stealing-barriers", "concurrent", 8),
+    ("memory-reclamation", "concurrent", 8),
+    ("persistent-recoverable-concurrency", "concurrent", 6),
+    ("weak-memory", "concurrent", 6),
+    ("concurrent-transactions-miscellaneous", "concurrent", 4),
+]
+
+DEV_CANDIDATES = [
+    ("dev-01", "Paxos", "specifications/Paxos"),
+    ("dev-02", "MultiPaxos", "specifications/MultiPaxos"),
+    ("dev-03", "Fast Paxos", "specifications/fastpaxos"),
+    ("dev-04", "Flexible Paxos", "specifications/fpaxos"),
+    ("dev-05", "Disk Paxos", "specifications/diskpaxos"),
+    ("dev-06", "Raft", "specifications/raft"),
+    ("dev-07", "Byzantine Paxos", "specifications/byzpaxos"),
+    ("dev-08", "Byzantine Broadcast", "specifications/bcastByz"),
+    ("dev-09", "Asynchronous Byzantine Agreement", "specifications/aba-asyn-byz"),
+    ("dev-10", "Bosco", "specifications/bosco"),
+    ("dev-11", "Transaction Commit", "specifications/transaction_commit"),
+    ("dev-12", "Chang-Roberts Election", "specifications/chang_roberts"),
+    ("dev-13", "Termination Detection EWD 687a", "specifications/ewd687a"),
+    ("dev-14", "Termination Detection EWD 840", "specifications/ewd840"),
+    ("dev-15", "Termination Detection EWD 998", "specifications/ewd998"),
+    ("dev-16", "Hybrid Logical Clocks", "specifications/HLC"),
+    ("dev-17", "Snapshot Isolation", "specifications/SnapshotIsolation"),
+    ("dev-18", "Key-Value Store", "specifications/KeyValueStore"),
+    ("dev-19", "Voldemort Key-Value Store", "specifications/VoldemortKV"),
+    ("dev-20", "DAG Consensus", "specifications/dag-consensus"),
+    ("dev-21", "Bakery/Boulangerie", "specifications/Bakery-Boulangerie"),
+    ("dev-22", "Dijkstra Mutex", "specifications/dijkstra-mutex"),
+    ("dev-23", "Lamport Mutex", "specifications/lamport_mutex"),
+    ("dev-24", "Readers-Writers", "specifications/ReadersWriters"),
+    ("dev-25", "Barriers", "specifications/barriers"),
+    ("dev-26", "Blocking Queue", "specifications/BlockingQueue"),
+    ("dev-27", "Disruptor", "specifications/Disruptor"),
+    ("dev-28", "Lock Refinement", "specifications/locks_auxiliary_vars"),
+    ("dev-29", "Azure Cosmos DB", "specifications/azure-cosmos-tla"),
+    ("dev-30", "Caesar", "specifications/Caesar"),
+]
+
+
+def private_records() -> list[dict]:
+    records: list[dict] = []
+    ordinal = 0
+    for category, domain, count in CATEGORIES:
+        for _ in range(count):
+            ordinal += 1
+            if ordinal <= 45:
+                provenance = "artifact"
+            elif ordinal <= 120:
+                provenance = "new_oracle"
+            else:
+                provenance = "semantic_variant"
+            if ordinal <= 15:
+                difficulty = "anchor"
+            elif ordinal <= 60:
+                difficulty = "medium"
+            elif ordinal <= 120:
+                difficulty = "hard"
+            else:
+                difficulty = "expert"
+            record = {
+                "task_id": f"private-{ordinal:03d}",
+                "lineage_id": (
+                    f"lineage-{ordinal:03d}"
+                    if ordinal <= 120
+                    else f"lineage-{ordinal - 120:03d}"
+                ),
+                "domain": domain,
+                "category": category,
+                "provenance_kind": provenance,
+                "difficulty": difficulty,
+                "has_liveness": ordinal % 5 in {0, 1},
+                "has_fault_timing_auth_or_delivery_assumption": (
+                    domain == "distributed" and ordinal % 2 == 0
+                ),
+                "multiphase": ordinal % 5 in {0, 1},
+                "curator_status": "planned",
+            }
+            if provenance == "semantic_variant":
+                record["semantic_variant_of"] = f"private-{ordinal - 120:03d}"
+            records.append(record)
+
+    # Deterministically top up cross-cutting targets without changing category,
+    # provenance, lineage, or difficulty allocations.
+    for field, target in (
+        ("has_liveness", 60),
+        ("has_fault_timing_auth_or_delivery_assumption", 45),
+        ("multiphase", 60),
+    ):
+        current = sum(bool(record[field]) for record in records)
+        for record in records:
+            if current >= target:
+                break
+            if not record[field]:
+                record[field] = True
+                current += 1
+    return records
+
+
+def main() -> None:
+    registry = ROOT / "registry"
+    registry.mkdir(exist_ok=True)
+    dev = {
+        "schema_version": "1.0",
+        "status": "candidate_allocation",
+        "warning": "Candidates require license, source, prompt, and oracle audit before release.",
+        "tasks": [
+            {
+                "task_id": task_id,
+                "original_name": name,
+                "source_id": "tlaplus-examples",
+                "artifact_path": path,
+                "split": "dev",
+                "curator_status": "planned",
+            }
+            for task_id, name, path in DEV_CANDIDATES
+        ],
+    }
+    private = {
+        "schema_version": "1.0",
+        "status": "allocation_only",
+        "warning": "No record is a benchmark task until its source and oracle are independently audited.",
+        "tasks": private_records(),
+    }
+    for name, value in (
+        ("dev-allocation.yaml", dev),
+        ("private-allocation.yaml", private),
+    ):
+        with (registry / name).open("w", encoding="utf-8") as stream:
+            yaml.safe_dump(value, stream, sort_keys=False, width=100)
+
+
+if __name__ == "__main__":
+    main()
+

@@ -1,0 +1,1094 @@
+schema_version: '1.0'
+task_id: quorum-reconfiguration
+witnesses:
+- witness_id: positive-basic-1-v0
+  kind: positive
+  description: Old and new quorums n0,n1 decide v0.
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:cfdd896ca8b7cadf63d40377de56870090a566057f8db2ada941c304a3b369ab
+  steps:
+  - action: Begin
+    arguments:
+    - v0
+    - '{n0, n1, n2}'
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n0
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n1
+    post: {}
+  - action: InstallView
+    arguments: []
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n0
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n1
+    post: {}
+  - action: Commit
+    arguments: []
+    post: {}
+- witness_id: positive-basic-1-v1
+  kind: positive
+  description: Old and new quorums n0,n1 decide v1.
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e80057c0035016b627029c9970892c3d2f9f306094ee3ad6586b7322795c9c17
+  steps:
+  - action: Begin
+    arguments:
+    - v1
+    - '{n0, n1, n2}'
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n0
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n1
+    post: {}
+  - action: InstallView
+    arguments: []
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n0
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n1
+    post: {}
+  - action: Commit
+    arguments: []
+    post: {}
+- witness_id: positive-basic-2-v0
+  kind: positive
+  description: Old and new quorums n0,n2 decide v0.
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:abf7f99da7f7f02a05874f41c73d6947c8a24f3ee3ba6c38b10f23322451dde4
+  steps:
+  - action: Begin
+    arguments:
+    - v0
+    - '{n0, n1, n2}'
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n0
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n2
+    post: {}
+  - action: InstallView
+    arguments: []
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n0
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n2
+    post: {}
+  - action: Commit
+    arguments: []
+    post: {}
+- witness_id: positive-basic-2-v1
+  kind: positive
+  description: Old and new quorums n0,n2 decide v1.
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:5b8601059af2aabf1b59015948efa6304866c0ee524536cd67f9ee179dcf52ba
+  steps:
+  - action: Begin
+    arguments:
+    - v1
+    - '{n0, n1, n2}'
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n0
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n2
+    post: {}
+  - action: InstallView
+    arguments: []
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n0
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n2
+    post: {}
+  - action: Commit
+    arguments: []
+    post: {}
+- witness_id: positive-basic-3-v0
+  kind: positive
+  description: Old and new quorums n1,n2 decide v0.
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:c2dba548cf7acf7e8f6fc09f69a2caba948c43de133c0688635f4ff929b7267f
+  steps:
+  - action: Begin
+    arguments:
+    - v0
+    - '{n0, n1, n2}'
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n1
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n2
+    post: {}
+  - action: InstallView
+    arguments: []
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n1
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n2
+    post: {}
+  - action: Commit
+    arguments: []
+    post: {}
+- witness_id: positive-basic-3-v1
+  kind: positive
+  description: Old and new quorums n1,n2 decide v1.
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:b26a0f2d5d95d418b50d0ec13717502578466ba375c64c8375304bd0e517038e
+  steps:
+  - action: Begin
+    arguments:
+    - v1
+    - '{n0, n1, n2}'
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n1
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n2
+    post: {}
+  - action: InstallView
+    arguments: []
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n1
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n2
+    post: {}
+  - action: Commit
+    arguments: []
+    post: {}
+- witness_id: positive-duplicate-ack
+  kind: positive
+  description: A duplicate prepare acknowledgement is idempotent.
+  steps:
+  - action: Begin
+    arguments:
+    - v0
+    - '{n0, n1, n2}'
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n0
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n0
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n1
+    post: {}
+  - action: InstallView
+    arguments: []
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n0
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n1
+    post: {}
+  - action: Commit
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:b92ccce7f4e99b5af9ce8b840242a935e47d954e11518916d67db950b59a8cc1
+- witness_id: positive-crash-after-prepare
+  kind: positive
+  description: A collected response survives responder crash.
+  steps:
+  - action: Begin
+    arguments:
+    - v0
+    - '{n0, n1, n2}'
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n0
+    post: {}
+  - action: Crash
+    arguments:
+    - n0
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n1
+    post: {}
+  - action: InstallView
+    arguments: []
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n1
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n2
+    post: {}
+  - action: Commit
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:d3decb8ab42691cee384bc10de804b92628f61ff82b5cf46421e56269edc04fc
+- witness_id: positive-recovery-write
+  kind: positive
+  description: A recovered pending member accepts persistently.
+  steps:
+  - action: Begin
+    arguments:
+    - v0
+    - '{n0, n1, n2}'
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n0
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n1
+    post: {}
+  - action: InstallView
+    arguments: []
+    post: {}
+  - action: Crash
+    arguments:
+    - n2
+    post: {}
+  - action: Recover
+    arguments:
+    - n2
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n1
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n2
+    post: {}
+  - action: Commit
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:5de100bf2b40425e6abae4f6a2bd9e0a7ae53dc163baaaf0fc13eb213600d830
+- witness_id: positive-shrink-singleton
+  kind: positive
+  description: A majority old certificate installs a singleton view.
+  steps:
+  - action: Begin
+    arguments:
+    - v0
+    - '{n0}'
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n0
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n1
+    post: {}
+  - action: InstallView
+    arguments: []
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n0
+    post: {}
+  - action: Commit
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:4b913fc02d291a3e1164464ff5e4122d874416c0c08ea0b1ab75953c7627d988
+- witness_id: positive-expand-view
+  kind: positive
+  description: A singleton old view expands to three members.
+  steps:
+  - action: Begin
+    arguments:
+    - v0
+    - '{n0, n1, n2}'
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n0
+    post: {}
+  - action: InstallView
+    arguments: []
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n0
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n1
+    post: {}
+  - action: Commit
+    arguments: []
+    post: {}
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:0c42a26836eaccde2809dbdf9bb90364b1bebef9fc3138623d1ecb50303e7b47
+- witness_id: positive-second-epoch-carry
+  kind: positive
+  description: A second epoch carries the previously decided value.
+  steps:
+  - action: Begin
+    arguments:
+    - v0
+    - '{n0, n1, n2}'
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n0
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n1
+    post: {}
+  - action: InstallView
+    arguments: []
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n0
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n1
+    post: {}
+  - action: Commit
+    arguments: []
+    post: {}
+  - action: Begin
+    arguments:
+    - v1
+    - '{n1, n2}'
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n0
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n1
+    post: {}
+  - action: InstallView
+    arguments: []
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n1
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n2
+    post: {}
+  - action: Commit
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:3809b99d639fe5e673e5b1ab6d415fa3ad36ddb36186f0a73356aa9beab30557
+- witness_id: positive-carry-after-recovery
+  kind: positive
+  description: Recovered persistent state forces value carry-over.
+  steps:
+  - action: Begin
+    arguments:
+    - v0
+    - '{n0, n1, n2}'
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n0
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n1
+    post: {}
+  - action: InstallView
+    arguments: []
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n0
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n1
+    post: {}
+  - action: Commit
+    arguments: []
+    post: {}
+  - action: Crash
+    arguments:
+    - n0
+    post: {}
+  - action: Recover
+    arguments:
+    - n0
+    post: {}
+  - action: Begin
+    arguments:
+    - v1
+    - '{n0, n2}'
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n0
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n1
+    post: {}
+  - action: InstallView
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e65a4bfd3511471325f7dcfa5bfe3d33a6107f37c849b78a1d604b37505af7a4
+- witness_id: positive-ack-survives-crash
+  kind: positive
+  description: A new-view acknowledgement remains after its sender crashes.
+  steps:
+  - action: Begin
+    arguments:
+    - v0
+    - '{n0, n1, n2}'
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n0
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n1
+    post: {}
+  - action: InstallView
+    arguments: []
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n0
+    post: {}
+  - action: Crash
+    arguments:
+    - n0
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n1
+    post: {}
+  - action: Commit
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:1ddcd2127ed8378f6a088b37059dead54f587df7f4965bacaf4bab59408de56c
+- witness_id: positive-nonmember-fault
+  kind: positive
+  description: Crashing a nonmember does not block a singleton view.
+  steps:
+  - action: Crash
+    arguments:
+    - n2
+    post: {}
+  - action: Begin
+    arguments:
+    - v0
+    - '{n0}'
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n0
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n1
+    post: {}
+  - action: InstallView
+    arguments: []
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n0
+    post: {}
+  - action: Commit
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:44eff34c9e653ade04a4e210ef1a41e9c082be3224d04c07a3feada4809ee497
+- witness_id: positive-all-recover
+  kind: positive
+  description: A stalled attempt resumes after quorum recovery.
+  steps:
+  - action: Crash
+    arguments:
+    - n0
+    post: {}
+  - action: Crash
+    arguments:
+    - n1
+    post: {}
+  - action: Begin
+    arguments:
+    - v0
+    - '{n0, n1, n2}'
+    post: {}
+  - action: Recover
+    arguments:
+    - n0
+    post: {}
+  - action: Recover
+    arguments:
+    - n1
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n0
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n1
+    post: {}
+  - action: InstallView
+    arguments: []
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n0
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n1
+    post: {}
+  - action: Commit
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:9c2084b7d0ad0dc67a14e9888ee1f04b434108e56a8f2784c0071b275643eb1b
+- witness_id: positive-pending-differs
+  kind: positive
+  description: Old and pending memberships may be disjoint after recovery.
+  steps:
+  - action: Begin
+    arguments:
+    - v0
+    - '{n2}'
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n0
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n1
+    post: {}
+  - action: InstallView
+    arguments: []
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n2
+    post: {}
+  - action: Commit
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:21ca4c343e393cf8617ea7f0b3a2ca406d202ef6e6486dd9a6edc11a79c639fe
+- witness_id: positive-second-same-value
+  kind: positive
+  description: A later request for the decided value completes normally.
+  steps:
+  - action: Begin
+    arguments:
+    - v0
+    - '{n0, n1, n2}'
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n0
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n1
+    post: {}
+  - action: InstallView
+    arguments: []
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n0
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n1
+    post: {}
+  - action: Commit
+    arguments: []
+    post: {}
+  - action: Begin
+    arguments:
+    - v0
+    - '{n0, n2}'
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n0
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n1
+    post: {}
+  - action: InstallView
+    arguments: []
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n0
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n2
+    post: {}
+  - action: Commit
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:57ff6f329ffded23b30ba6e5306b3e4caf5e3f99776769fd4c2b3344025c0430
+- witness_id: positive-write-duplicate
+  kind: positive
+  description: Duplicate new-view acceptance is idempotent.
+  steps:
+  - action: Begin
+    arguments:
+    - v0
+    - '{n0, n1, n2}'
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n0
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n1
+    post: {}
+  - action: InstallView
+    arguments: []
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n0
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n0
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n1
+    post: {}
+  - action: Commit
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:cbe9f3b626a9b885f8e8d91b378b854cc0ac0cdc516a02b978d7a9b122ea4947
+- witness_id: positive-crash-recover-idle
+  kind: positive
+  description: Idle crash-recovery preserves the empty persistent state.
+  steps:
+  - action: Crash
+    arguments:
+    - n0
+    post: {}
+  - action: Recover
+    arguments:
+    - n0
+    post: {}
+  - action: Begin
+    arguments:
+    - v1
+    - '{n0}'
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n0
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n1
+    post: {}
+  - action: InstallView
+    arguments: []
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n0
+    post: {}
+  - action: Commit
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e30e2cf7a70488e06b457b046f90c71a734ef611a9a3d709676d08bd0b3dffea
+- witness_id: negative-install-one-ack
+  kind: negative
+  description: Install with less than an old majority.
+  steps:
+  - action: Begin
+    arguments:
+    - v0
+    - '{n0,n1,n2}'
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n0
+    post: {}
+  - action: InstallView
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:fb6db0e78285385df344a00748483b8d4da1149348428b13b5602148c18c336e
+- witness_id: negative-commit-one-of-three
+  kind: negative
+  description: Commit with one acknowledgement in a three-node pending view.
+  steps:
+  - action: WriteAck
+    arguments:
+    - n0
+    post: {}
+  - action: Commit
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:7042a3f743af9c47a60b8baf8e529fb453e14d2126f1a101c59a17b6892ec41c
+- witness_id: negative-half-quorum-even
+  kind: negative
+  description: Treat exactly half of a four-node view as a quorum.
+  steps:
+  - action: WriteAck
+    arguments:
+    - n0
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n1
+    post: {}
+  - action: Commit
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:5f937e10049456435e4688d70b769b8307f6f0c15e21307ba4ff2e64c9de2ddf
+- witness_id: negative-prepare-outsider
+  kind: negative
+  description: A node outside the committed membership acknowledges prepare.
+  steps:
+  - action: PrepareAck
+    arguments:
+    - n2
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:453729d26121386f23b150a60c0301274cb65cf88b18e782b10f3fc4f0c400b1
+- witness_id: negative-prepare-down
+  kind: negative
+  description: A crashed node acknowledges prepare.
+  steps:
+  - action: Crash
+    arguments:
+    - n0
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:dd52c83b6c54c313296908aacb9a2f2089ce59e452e13184ca00a9018d320840
+- witness_id: negative-write-outsider
+  kind: negative
+  description: A node outside pending membership accepts.
+  steps:
+  - action: WriteAck
+    arguments:
+    - n2
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:895704aadd5458a862a989ecc9f327d8ed345386540d734a1bc96a311702a956
+- witness_id: negative-write-down
+  kind: negative
+  description: A crashed pending member accepts.
+  steps:
+  - action: Crash
+    arguments:
+    - n0
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:a286e99ccc20cb36bffac1a5f18bc529466e7717fbb3d2efce1400cc4ec20d42
+- witness_id: negative-same-epoch-conflict
+  kind: negative
+  description: A node overwrites a different value at the same epoch.
+  steps:
+  - action: WriteAck
+    arguments:
+    - n0
+    post:
+      acceptedValue: '[acceptedValue EXCEPT ![n0] = v1]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:3e2a8276a302446e596aeec8fc5c16e6ab11a70fdca371a32bf8c459e9e53781
+- witness_id: negative-stale-epoch
+  kind: negative
+  description: A lower epoch overwrites higher persistent state.
+  steps:
+  - action: WriteAck
+    arguments:
+    - n0
+    post:
+      acceptedEpoch: '[acceptedEpoch EXCEPT ![n0] = 0]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:239d93ac9b36918dd1c145a7f18e5bcf26f391511d119f4d8da60150e11d342b
+- witness_id: negative-crash-erases-value
+  kind: negative
+  description: Crash erases persistent accepted value.
+  steps:
+  - action: Begin
+    arguments:
+    - v0
+    - '{n0,n1,n2}'
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n0
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n1
+    post: {}
+  - action: InstallView
+    arguments: []
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n0
+    post: {}
+  - action: Crash
+    arguments:
+    - n0
+    post:
+      acceptedValue: '[acceptedValue EXCEPT ![n0] = NoValue]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:acafdf28908e8d9710044e2b564483752f070835bdff5a4a00eb7d497036b266
+- witness_id: negative-crash-erases-ack
+  kind: negative
+  description: Crash retracts an already collected acknowledgement.
+  steps:
+  - action: PrepareAck
+    arguments:
+    - n0
+    post: {}
+  - action: Crash
+    arguments:
+    - n0
+    post:
+      oldAcks: oldAcks \ {n0}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:52842794ed92b8938669ad6cb478b6c52fd8d0ee6190f1c61c1f27725943148f
+- witness_id: negative-recovery-resets
+  kind: negative
+  description: Recovery resets persistent accepted state.
+  steps:
+  - action: Recover
+    arguments:
+    - n0
+    post:
+      acceptedValue: '[acceptedValue EXCEPT ![n0] = NoValue]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e127c4410bb1cff430361fde69076f6f1b8826aefdd265fec1815b2ef03c3884
+- witness_id: negative-membership-early
+  kind: negative
+  description: Install changes committed membership before a new quorum accepts.
+  steps:
+  - action: InstallView
+    arguments: []
+    post:
+      members: pendingMembers
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:d5fd89d77bd01adbaf72e3ed761cda6e49bb79070b20587fcea032d5f2c062ae
+- witness_id: negative-ignore-carried
+  kind: negative
+  description: A second epoch chooses the request instead of the highest accepted value.
+  steps:
+  - action: InstallView
+    arguments: []
+    post:
+      proposal: requested
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:9871559b0f66fd7eb1214dfeee55fadc3d18526f4bff2d3b9478c4b743e40657
+- witness_id: negative-lower-response
+  kind: negative
+  description: Recovery chooses a lower-epoch response value.
+  steps:
+  - action: InstallView
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:6032bc5a951b301655c6364f4218d8d7ad0035df35738280b5931bd87d8c7177
+- witness_id: negative-decision-change
+  kind: negative
+  description: A later attempt changes a nonempty decision.
+  steps:
+  - action: Commit
+    arguments: []
+    post:
+      decided: proposal
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:82cd711337a700e5ed348e05c07be1091176583e7f7b38c5041ff549c0cfe94f
+- witness_id: negative-skip-epoch
+  kind: negative
+  description: Begin skips over the next epoch.
+  steps:
+  - action: Begin
+    arguments:
+    - v0
+    - '{n0,n1,n2}'
+    post:
+      pendingEpoch: epoch + 2
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:43aa444c8449c8059c82c3341f145a73e60af31b67fcf7527c66c854699d8a80
+- witness_id: negative-empty-membership
+  kind: negative
+  description: Begin proposes an empty membership.
+  steps:
+  - action: Begin
+    arguments:
+    - v0
+    - '{}'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:76361560cc5e51aef20dbe057d0fbf27302645bf9e72c89b4e1fa8f11ac417c9
+- witness_id: negative-volatile-accepted
+  kind: negative
+  description: Accepted state disappears across crash and recovery.
+  steps:
+  - action: Begin
+    arguments:
+    - v0
+    - '{n0,n1,n2}'
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n0
+    post: {}
+  - action: PrepareAck
+    arguments:
+    - n1
+    post: {}
+  - action: InstallView
+    arguments: []
+    post: {}
+  - action: WriteAck
+    arguments:
+    - n0
+    post: {}
+  - action: Crash
+    arguments:
+    - n0
+    post: {}
+  - action: Recover
+    arguments:
+    - n0
+    post:
+      acceptedValue: '[acceptedValue EXCEPT ![n0] = NoValue]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:a21f876a8bf5783590a2b7767de260ecdeecf967555ad5a63fcd0f6710cff1fa
+- witness_id: negative-missing-commit-fairness
+  kind: negative
+  description: A continuously enabled commit stutters forever.
+  steps:
+  - action: Commit
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:acb95d965eb607a140868516993b7b19736275d653421f3da5cbe351c06bb489

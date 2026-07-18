@@ -1,0 +1,158 @@
+schema_version: '1.0'
+task_id: quorum-reconfiguration
+mutants:
+- mutant_id: mutant-half-quorum
+  kind: quorum_threshold
+  description: Use greater-than-or-equal half quorums.
+  changed_assumption: Strict-majority intersection
+  distinguishing_witness: negative-half-quorum-even
+  machine_distinguished: true
+  audit_result_digest: sha256:043a68c688b9b8bff2dce704f3ef51b98c3add9808a5cfb046d9d8cad720c0dc
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: mutant-ignore-carry
+  kind: stale_epoch
+  description: Always select the client request.
+  changed_assumption: Highest accepted value recovery
+  distinguishing_witness: negative-ignore-carried
+  machine_distinguished: true
+  audit_result_digest: sha256:8cb7c75ad8740986465f48020cf1d52015f9761646b6ec66f4b81efe450265fe
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+- mutant_id: mutant-early-commit
+  kind: dropped_guard
+  description: Commit before a new quorum.
+  changed_assumption: New-view certification
+  distinguishing_witness: negative-commit-one-of-three
+  machine_distinguished: true
+  audit_result_digest: sha256:887e9828307bb19b2f19282f839849641c113b4e61edbd7cee8b26f0be37cbb8
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: mutant-early-membership
+  kind: split_atomic_action
+  description: Install membership before writing.
+  changed_assumption: Atomic membership commit
+  distinguishing_witness: negative-membership-early
+  machine_distinguished: true
+  audit_result_digest: sha256:a1e04109161e86ecbf9eee382712386d8cfc81fec4287282c9e2a568f895f022
+  failed_gates:
+  - execution
+  - non_vacuity
+  - negative_exclusion
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: mutant-prepare-outsider
+  kind: dropped_guard
+  description: Accept prepare responses from outsiders.
+  changed_assumption: Old membership
+  distinguishing_witness: negative-prepare-outsider
+  machine_distinguished: true
+  audit_result_digest: sha256:7218d5775de2341e1a561c4b70fd156ed2d35a37907585284b0d0f39edf9d2ec
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: mutant-write-outsider
+  kind: dropped_guard
+  description: Allow outsiders to accept.
+  changed_assumption: Pending membership
+  distinguishing_witness: negative-write-outsider
+  machine_distinguished: true
+  audit_result_digest: sha256:bce07646c3d7de1d994a032dfc8f4e6ef86f88e0e891420fa50c4e9ce56ec12a
+  failed_gates:
+  - execution
+  - non_vacuity
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: mutant-crash-erases
+  kind: omitted_recovery_state
+  description: Erase persistent acceptance on crash.
+  changed_assumption: Crash persistence
+  distinguishing_witness: negative-crash-erases-value
+  machine_distinguished: true
+  audit_result_digest: sha256:2a6e45dc3efea6c7d12a60ab3ee6e27d983329bbf31306af407532b2891c085c
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: mutant-recover-resets
+  kind: omitted_recovery_state
+  description: Reset accepted state on recovery.
+  changed_assumption: Recovery persistence
+  distinguishing_witness: negative-recovery-resets
+  machine_distinguished: true
+  audit_result_digest: sha256:e851a74deb2c4bf14fa1387cf16952d0968fa0ef1151cbffd1c9f4e058b69b2f
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: mutant-stale-overwrite
+  kind: stale_epoch
+  description: Permit lower-epoch overwrite.
+  changed_assumption: Epoch fencing
+  distinguishing_witness: negative-stale-epoch
+  machine_distinguished: true
+  audit_result_digest: sha256:441a2f2ec76a69856d52945793390b9debc20c02f10062a2d1e3c27c2fc2f9ad
+  failed_gates:
+  - execution
+  - non_vacuity
+  - negative_exclusion
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: mutant-same-epoch-conflict
+  kind: dropped_guard
+  description: Permit a different value at the same epoch.
+  changed_assumption: Per-epoch agreement
+  distinguishing_witness: negative-same-epoch-conflict
+  machine_distinguished: true
+  audit_result_digest: sha256:6f4a6a67c2a13c62dce2ee649934c98d9ac1b3841999d8b55c5cc940d2896ba5
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+- mutant_id: mutant-skip-epoch
+  kind: stale_epoch
+  description: Skip the immediate successor epoch.
+  changed_assumption: Monotone consecutive epochs
+  distinguishing_witness: negative-skip-epoch
+  machine_distinguished: true
+  audit_result_digest: sha256:dc7280a051f0d3044407905f027168c96d8ed59c3ed3b246e7ef47463dd01d36
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+- mutant_id: mutant-no-commit-fairness
+  kind: weakened_fairness
+  description: Omit weak fairness for commit.
+  changed_assumption: Conditional liveness
+  distinguishing_witness: negative-missing-commit-fairness
+  machine_distinguished: true
+  audit_result_digest: sha256:5a1a8cfcb25178d3bc90caa0459ce41d825c477e6cd160a30be16a2b7fdde169
+  failed_gates:
+  - liveness

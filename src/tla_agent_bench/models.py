@@ -1,0 +1,291 @@
+from __future__ import annotations
+
+from enum import StrEnum
+from pathlib import PurePosixPath
+from typing import Annotated, Any
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+
+Identifier = Annotated[str, Field(pattern=r"^[A-Za-z][A-Za-z0-9_]*$")]
+Digest = Annotated[str, Field(pattern=r"^sha256:[0-9a-f]{64}$")]
+
+
+class StrictModel(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class Domain(StrEnum):
+    DISTRIBUTED = "distributed"
+    CONCURRENT = "concurrent"
+
+
+class Difficulty(StrEnum):
+    ANCHOR = "anchor"
+    MEDIUM = "medium"
+    HARD = "hard"
+    EXPERT = "expert"
+
+
+class Split(StrEnum):
+    DEV = "dev"
+    PRIVATE = "private"
+
+
+class SubmissionMode(StrEnum):
+    TLA = "tla"
+    PLUSCAL = "pluscal"
+
+
+class Gate(StrEnum):
+    PACKAGE_BUILD = "package_build"
+    EXECUTION = "execution"
+    NON_VACUITY = "non_vacuity"
+    POSITIVE_INCLUSION = "positive_inclusion"
+    NEGATIVE_EXCLUSION = "negative_exclusion"
+    UNDER_SPECIFICATION = "under_specification"
+    OVER_SPECIFICATION = "over_specification"
+    SAFETY = "safety"
+    LIVENESS = "liveness"
+    ROBUSTNESS = "robustness"
+
+
+class ExpectedOutcome(StrEnum):
+    SUCCESS = "success"
+    INVARIANT_VIOLATION = "invariant_violation"
+    TEMPORAL_VIOLATION = "temporal_violation"
+    DEADLOCK = "deadlock"
+    FAILURE = "failure"
+
+
+def _safe_relative_path(value: str) -> str:
+    path = PurePosixPath(value)
+    if "\\" in value or path.is_absolute() or ".." in path.parts or not path.parts:
+        raise ValueError("path must be non-empty, relative, and may not contain '..'")
+    return value
+
+
+class ObservableVariable(StrictModel):
+    name: Identifier
+    tla_type: str = Field(min_length=1)
+    description: str = Field(min_length=1)
+
+
+class RequiredAction(StrictModel):
+    name: Identifier
+    parameters: list[Identifier] = Field(default_factory=list)
+    description: str = Field(min_length=1)
+
+
+class ObservableInterface(StrictModel):
+    variables: list[ObservableVariable]
+    actions: list[RequiredAction]
+    required_operators: list[Identifier] = Field(
+        default_factory=lambda: ["Init", "Next", "Spec", "TypeOK", "Safety"]
+    )
+
+    @model_validator(mode="after")
+    def unique_names(self) -> "ObservableInterface":
+        for label, values in (
+            ("variable", [x.name for x in self.variables]),
+            ("action", [x.name for x in self.actions]),
+            ("operator", self.required_operators),
+        ):
+            if len(values) != len(set(values)):
+                raise ValueError(f"duplicate {label} name")
+        return self
+
+
+class ModelConfiguration(StrictModel):
+    id: Identifier
+    config: str
+    kind: str = Field(pattern=r"^(small|medium|edge|liveness)$")
+    timeout_seconds: int = Field(ge=1, le=3600)
+    max_states: int | None = Field(default=None, ge=1)
+
+    _validate_config = field_validator("config")(_safe_relative_path)
+
+
+class Provenance(StrictModel):
+    source_id: str = Field(min_length=1)
+    lineage: str = Field(min_length=1)
+    license: str = Field(min_length=1)
+    oracle_kind: str = Field(pattern=r"^(artifact|new_oracle|semantic_variant)$")
+    semantic_variant_of: str | None = None
+
+    @model_validator(mode="after")
+    def variant_has_parent(self) -> "Provenance":
+        if self.oracle_kind == "semantic_variant" and not self.semantic_variant_of:
+            raise ValueError("semantic variants require semantic_variant_of")
+        return self
+
+
+class TaskSpec(StrictModel):
+    schema_version: str = "1.0"
+    task_id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]*$")
+    prompt_version: str = Field(min_length=1)
+    split: Split
+    domain: Domain
+    category: str = Field(min_length=1)
+    difficulty: Difficulty
+    provenance: Provenance
+    constants: dict[str, Any] = Field(default_factory=dict)
+    observable: ObservableInterface
+    configurations: list[ModelConfiguration] = Field(min_length=3)
+    allowed_modules: list[str] = Field(default_factory=list)
+    has_liveness: bool = False
+    has_fault_model: bool = False
+    multiphase: bool = False
+    curator_status: str = Field(pattern=r"^(planned|draft|audited|released)$")
+
+    @model_validator(mode="after")
+    def validate_configs_and_liveness(self) -> "TaskSpec":
+        ids = [x.id for x in self.configurations]
+        if len(ids) != len(set(ids)):
+            raise ValueError("configuration IDs must be unique")
+        kinds = {x.kind for x in self.configurations}
+        if not {"small", "medium", "edge"}.issubset(kinds):
+            raise ValueError("small, medium, and edge configurations are required")
+        required = set(self.observable.required_operators)
+        if self.has_liveness and "Liveness" not in required:
+            raise ValueError("liveness tasks must require a Liveness operator")
+        return self
+
+
+class SubmissionManifest(StrictModel):
+    schema_version: str = "1.0"
+    entry_module: Identifier = "Solution"
+    mode: SubmissionMode
+    configurations: list[str] = Field(default_factory=lambda: ["Solution.cfg"])
+    auxiliary_files: list[str] = Field(default_factory=list)
+
+    @field_validator("configurations", "auxiliary_files")
+    @classmethod
+    def safe_paths(cls, values: list[str]) -> list[str]:
+        return [_safe_relative_path(value) for value in values]
+
+
+class CheckSpec(StrictModel):
+    id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]*$")
+    gate: Gate
+    module: str
+    config: str | None = None
+    expected: ExpectedOutcome = ExpectedOutcome.SUCCESS
+    strategy: str = Field(default="exhaustive", pattern=r"^(exhaustive|simulate)$")
+    seed: int | None = None
+    simulation_traces: int | None = Field(default=None, ge=1)
+    simulation_depth: int | None = Field(default=None, ge=1)
+    timeout_seconds: int = Field(ge=1, le=3600)
+    required_output: list[str] = Field(default_factory=list)
+    forbidden_output: list[str] = Field(default_factory=list)
+    max_states: int | None = Field(default=None, ge=1)
+    check_deadlocks: bool = True
+    description: str = Field(min_length=1)
+
+    _validate_module = field_validator("module")(_safe_relative_path)
+    _validate_config = field_validator("config")(
+        lambda value: _safe_relative_path(value) if value else value
+    )
+
+    @model_validator(mode="after")
+    def validate_simulation(self) -> "CheckSpec":
+        if self.strategy == "simulate":
+            if self.seed is None or self.simulation_traces is None or self.simulation_depth is None:
+                raise ValueError("simulation checks require seed, simulation_traces, and simulation_depth")
+        elif any(
+            value is not None
+            for value in (self.seed, self.simulation_traces, self.simulation_depth)
+        ):
+            raise ValueError("simulation parameters are only valid with strategy=simulate")
+        return self
+
+
+class PrivateTaskSpec(StrictModel):
+    schema_version: str = "1.0"
+    task_id: str
+    oracle_digest: Digest | None = None
+    checks: list[CheckSpec] = Field(min_length=1)
+    expected_action_coverage: list[Identifier] = Field(default_factory=list)
+    minimum_mutants: int = Field(default=12, ge=0)
+    positive_trace_count: int = Field(default=20, ge=0)
+    negative_trace_count: int = Field(default=20, ge=0)
+    fairness_lasso_count: int = Field(default=0, ge=0)
+
+    @model_validator(mode="after")
+    def unique_checks(self) -> "PrivateTaskSpec":
+        ids = [x.id for x in self.checks]
+        if len(ids) != len(set(ids)):
+            raise ValueError("check IDs must be unique")
+        return self
+
+
+class ProcessResult(StrictModel):
+    command: list[str]
+    exit_code: int | None
+    timed_out: bool = False
+    duration_seconds: float
+    stdout: str = ""
+    stderr: str = ""
+    states_found: int | None = None
+    distinct_states: int | None = None
+    action_counts: dict[str, int] = Field(default_factory=dict)
+
+
+class GateResult(StrictModel):
+    gate: Gate
+    passed: bool
+    checks_run: int
+    summary: str
+    diagnostics: dict[str, Any] = Field(default_factory=dict)
+
+
+class TaskResult(StrictModel):
+    schema_version: str = "1.0"
+    task_id: str
+    task_digest: Digest
+    submission_digest: Digest
+    passed: bool
+    gates: list[GateResult]
+    metrics: dict[str, float | int | bool | None] = Field(default_factory=dict)
+    evaluator_version: str
+
+
+class SourceRecord(StrictModel):
+    source_id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]*$")
+    title: str = Field(min_length=1)
+    kind: str = Field(min_length=1)
+    url: str | None = None
+    revision: str | None = None
+    venue: str | None = None
+    year: int | None = Field(default=None, ge=1900, le=2100)
+    doi: str | None = None
+    license: str = Field(min_length=1)
+    license_verified: bool
+    public_tla_exposure: str = Field(pattern=r"^(none|partial|full)$")
+    notes: str = ""
+
+
+class SourceRegistry(StrictModel):
+    schema_version: str = "1.0"
+    sources: list[SourceRecord]
+
+    @model_validator(mode="after")
+    def unique_sources(self) -> "SourceRegistry":
+        ids = [source.source_id for source in self.sources]
+        if len(ids) != len(set(ids)):
+            raise ValueError("source IDs must be unique")
+        return self
+
+
+class FairnessLassoCase(StrictModel):
+    case_id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]*$")
+    description: str = Field(min_length=1)
+    fairness_variant: str = Field(min_length=1)
+    expected_liveness: bool
+    check_id: str = Field(min_length=1)
+
+
+class FairnessLassoCorpus(StrictModel):
+    schema_version: str = "1.0"
+    task_id: str
+    cases: list[FairnessLassoCase]

@@ -1,0 +1,65 @@
+# Offline TLA+ quick reference
+
+## Module and state machine
+
+```tla
+---------------- MODULE Solution ----------------
+EXTENDS Naturals, FiniteSets
+CONSTANT Proc
+VARIABLES x, pc
+vars == <<x, pc>>
+
+Init == ...
+Action(p) == /\ guard
+             /\ x' = ...
+             /\ UNCHANGED pc
+Next == \E p \in Proc : Action(p)
+Spec == Init /\ [][Next]_vars
+=================================================
+```
+
+Every action must constrain every variable, either with a primed expression or
+`UNCHANGED`. `[A]_v` permits an `A` step or stuttering of tuple `v`.
+
+## Common expressions
+
+- Functions: `[p \in Proc |-> value]`
+- Function update: `[f EXCEPT ![p] = value]`
+- Set filter: `{p \in Proc : predicate}`
+- Record: `[field |-> value]`; sequence: `<<a, b>>`
+- Existential/universal: `\E p \in S : P`, `\A p \in S : P`
+- Enabledness: `ENABLED Action(p)`
+- Temporal: `[]P`, `<>P`, `P ~> Q`
+- Weak/strong fairness: `WF_vars(Action(p))`, `SF_vars(Action(p))`
+
+Weak fairness requires an action that remains continuously enabled to occur.
+Strong fairness requires an action enabled infinitely often to occur. Choose
+fairness from the prompt; stronger fairness can incorrectly remove behaviors.
+
+## TLC configuration
+
+```cfg
+CONSTANT Proc = {p0, p1}
+SPECIFICATION Spec
+INVARIANT TypeOK
+INVARIANT Safety
+PROPERTY Liveness
+```
+
+Run:
+
+```sh
+java -cp "$TLAPLUS_JAR" tla2sany.SANY Solution.tla
+java -cp "$TLAPLUS_JAR" tlc2.TLC -cleanup -workers 1 \
+  -config Solution.cfg Solution
+java -cp "$TLAPLUS_JAR" pcal.trans -nocfg Solution.tla
+```
+
+## Benchmark-specific requirements
+
+Use module name `Solution`. Keep every required observable variable, action
+signature, and operator exact. Auxiliary state is allowed, but must be fully
+initialized and updated. Do not weaken the model to make TLC pass: hidden tests
+check positive reachability, forbidden behaviors, action coverage, safety,
+liveness, and parameter variations.
+

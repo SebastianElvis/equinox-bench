@@ -1,0 +1,121 @@
+from __future__ import annotations
+
+import os
+import re
+import subprocess
+import time
+from pathlib import Path
+
+from .models import ProcessResult
+
+GENERATED_RE = re.compile(r"(\d+) states generated")
+DISTINCT_RE = re.compile(r"(\d+) distinct states found")
+ACTION_COVERAGE_RE = re.compile(
+    r"^<([A-Za-z][A-Za-z0-9_]*)\b[^>]*of module Solution>: \d+:(\d+)$",
+    re.MULTILINE,
+)
+
+
+class ToolchainUnavailable(RuntimeError):
+    pass
+
+
+class TlaToolchain:
+    def __init__(self, jar: Path | None = None, java: str = "java") -> None:
+        configured = jar or (Path(os.environ["TLAPLUS_JAR"]) if "TLAPLUS_JAR" in os.environ else None)
+        if configured is None:
+            local = Path("tools/tla2tools.jar")
+            configured = local if local.is_file() else None
+        if configured is None or not configured.is_file():
+            raise ToolchainUnavailable(
+                "TLA+ Tools JAR not found; set TLAPLUS_JAR or run scripts/fetch-tools"
+            )
+        self.jar = configured.resolve()
+        self.java = java
+
+    def _run(self, args: list[str], cwd: Path, timeout: int) -> ProcessResult:
+        command = [self.java, "-cp", str(self.jar), *args]
+        started = time.monotonic()
+        env = {
+            "PATH": os.environ.get("PATH", ""),
+            "HOME": str(cwd),
+            "LANG": "C.UTF-8",
+            "LC_ALL": "C.UTF-8",
+        }
+        try:
+            completed = subprocess.run(
+                command,
+                cwd=cwd,
+                env=env,
+                text=True,
+                capture_output=True,
+                timeout=timeout,
+                check=False,
+            )
+            duration = time.monotonic() - started
+            combined = completed.stdout + "\n" + completed.stderr
+            generated = GENERATED_RE.search(combined)
+            distinct = DISTINCT_RE.search(combined)
+            action_counts = {
+                name: int(count)
+                for name, count in ACTION_COVERAGE_RE.findall(combined)
+            }
+            return ProcessResult(
+                command=command,
+                exit_code=completed.returncode,
+                duration_seconds=duration,
+                stdout=completed.stdout,
+                stderr=completed.stderr,
+                states_found=int(generated.group(1)) if generated else None,
+                distinct_states=int(distinct.group(1)) if distinct else None,
+                action_counts=action_counts,
+            )
+        except subprocess.TimeoutExpired as exc:
+            return ProcessResult(
+                command=command,
+                exit_code=None,
+                timed_out=True,
+                duration_seconds=time.monotonic() - started,
+                stdout=exc.stdout or "",
+                stderr=exc.stderr or "",
+            )
+
+    def sany(self, module: str, cwd: Path, timeout: int = 60) -> ProcessResult:
+        return self._run(["tla2sany.SANY", module], cwd, timeout)
+
+    def translate_pluscal(self, module: str, cwd: Path, timeout: int = 60) -> ProcessResult:
+        return self._run(["pcal.trans", "-nocfg", module], cwd, timeout)
+
+    def tlc(
+        self,
+        module: str,
+        cwd: Path,
+        config: str | None,
+        timeout: int,
+        workers: int = 1,
+        coverage: bool = False,
+        simulation_seed: int | None = None,
+        simulation_traces: int | None = None,
+        simulation_depth: int | None = None,
+        check_deadlocks: bool = True,
+    ) -> ProcessResult:
+        args = ["tlc2.TLC", "-cleanup", "-workers", str(workers)]
+        if not check_deadlocks:
+            args.append("-deadlock")
+        if coverage:
+            args.extend(["-coverage", "1"])
+        if config:
+            args.extend(["-config", config])
+        if simulation_seed is not None:
+            args.extend(
+                [
+                    "-seed",
+                    str(simulation_seed),
+                    "-depth",
+                    str(simulation_depth),
+                    "-simulate",
+                    f"num={simulation_traces}",
+                ]
+            )
+        args.append(module.removesuffix(".tla"))
+        return self._run(args, cwd, timeout)

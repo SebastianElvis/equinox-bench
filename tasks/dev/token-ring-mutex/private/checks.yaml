@@ -1,0 +1,89 @@
+schema_version: "1.0"
+task_id: token-ring-mutex
+oracle_digest: null
+expected_action_coverage: [Request, Enter, Exit, Pass]
+minimum_mutants: 0
+positive_trace_count: 3
+negative_trace_count: 1
+fairness_lasso_count: 1
+checks:
+  - id: execute-small
+    gate: execution
+    module: Check.tla
+    config: success-small.cfg
+    expected: success
+    timeout_seconds: 120
+    max_states: 10000
+    description: The small exhaustive model terminates.
+  - id: execute-medium
+    gate: execution
+    module: Check.tla
+    config: success-medium.cfg
+    expected: success
+    timeout_seconds: 300
+    max_states: 100000
+    description: The medium exhaustive model terminates.
+  - id: execute-edge
+    gate: execution
+    module: Check.tla
+    config: success-edge.cfg
+    expected: success
+    timeout_seconds: 120
+    max_states: 1000
+    description: The edge-case model terminates.
+  - id: non-vacuous-critical
+    gate: non_vacuity
+    module: Check.tla
+    config: reach-critical.cfg
+    expected: invariant_violation
+    timeout_seconds: 120
+    description: A critical-section state is reachable.
+  - id: positive-request
+    gate: positive_inclusion
+    module: Check.tla
+    config: reach-waiting.cfg
+    expected: invariant_violation
+    timeout_seconds: 120
+    description: The request phase is reachable.
+  - id: negative-mutual-exclusion
+    gate: negative_exclusion
+    module: Check.tla
+    config: success-small.cfg
+    expected: success
+    timeout_seconds: 120
+    description: Simultaneous critical sections are excluded.
+  - id: oracle-basis-critical
+    gate: under_specification
+    module: Check.tla
+    config: reach-critical.cfg
+    expected: invariant_violation
+    timeout_seconds: 120
+    description: The candidate admits a required oracle behavior.
+  - id: candidate-projection
+    gate: over_specification
+    module: Check.tla
+    config: success-medium.cfg
+    expected: success
+    timeout_seconds: 300
+    description: Exhaustive candidate states satisfy the hidden projection.
+  - id: hidden-safety
+    gate: safety
+    module: Check.tla
+    config: success-medium.cfg
+    expected: success
+    timeout_seconds: 300
+    description: Hidden safety predicates hold.
+  - id: waiting-progress
+    gate: liveness
+    module: Check.tla
+    config: liveness.cfg
+    expected: success
+    timeout_seconds: 300
+    description: The hidden progress property holds under the required fairness.
+  - id: singleton-edge
+    gate: robustness
+    module: Check.tla
+    config: success-edge.cfg
+    expected: success
+    timeout_seconds: 120
+    description: The singleton parameter edge case is safe.

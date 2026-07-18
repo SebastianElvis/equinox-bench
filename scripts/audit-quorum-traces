@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import hashlib
+import json
+import shutil
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import yaml
+
+from tla_agent_bench.io import load_model
+from tla_agent_bench.models import TaskSpec
+from tla_agent_bench.toolchain import TlaToolchain
+from tla_agent_bench.traces import (
+    TraceCorpus,
+    TraceWitness,
+    generate_trace_config,
+    generate_trace_monitor,
+    trace_module_name,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+TASK = ROOT / "tasks/private/quorum-reconfiguration"
+ORACLE = ROOT / "examples/submissions/quorum-reconfiguration/oracle"
+CORPUS_PATH = TASK / "private/traces.yaml"
+AUDIT_PATH = ROOT / "curation/mutants/quorum-reconfiguration/trace-audit.json"
+
+
+def audit_one(
+    witness: TraceWitness,
+    variables: list[str],
+    jar: Path,
+) -> tuple[str, dict]:
+    name = trace_module_name(witness.witness_id)
+    with tempfile.TemporaryDirectory(prefix="tlabench-trace-") as raw:
+        work = Path(raw)
+        shutil.copy2(ORACLE / "Solution.tla", work / "Solution.tla")
+        (work / f"{name}.tla").write_text(
+            generate_trace_monitor(name, variables, witness),
+            encoding="utf-8",
+        )
+        (work / "Trace.cfg").write_text(
+            generate_trace_config(
+                TASK / "public" / f"{witness.config}.cfg", witness
+            ),
+            encoding="utf-8",
+        )
+        result = TlaToolchain(jar).tlc(
+            f"{name}.tla",
+            work,
+            "Trace.cfg",
+            120,
+            workers=1,
+            check_deadlocks=False,
+        )
+        output = result.stdout + "\n" + result.stderr
+        if witness.kind == "positive":
+            validated = (
+                result.exit_code == 12
+                and "Invariant TraceNotCompleted is violated" in output
+            )
+        else:
+            validated = result.exit_code == 0
+        record = {
+            "witness_id": witness.witness_id,
+            "kind": witness.kind,
+            "config": witness.config,
+            "validated": validated,
+            "exit_code": result.exit_code,
+            "timed_out": result.timed_out,
+            "states_found": result.states_found,
+            "distinct_states": result.distinct_states,
+        }
+        encoded = json.dumps(record, sort_keys=True, separators=(",", ":")).encode()
+        record["result_digest"] = f"sha256:{hashlib.sha256(encoded).hexdigest()}"
+        return witness.witness_id, record
+
+
+def main() -> None:
+    task = load_model(TASK / "task.yaml", TaskSpec)
+    corpus = load_model(CORPUS_PATH, TraceCorpus)
+    variables = [variable.name for variable in task.observable.variables]
+    jar = ROOT / "tools/tla2tools.jar"
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        pairs = list(
+            executor.map(
+                lambda witness: audit_one(witness, variables, jar),
+                corpus.witnesses,
+            )
+        )
+    records = dict(pairs)
+    failed = [identifier for identifier, record in records.items() if not record["validated"]]
+    if failed:
+        AUDIT_PATH.write_text(
+            json.dumps(
+                {"schema_version": "1.0", "failed": failed, "records": records},
+                indent=2,
+                sort_keys=True,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+        raise ValueError(f"trace audit failed: {', '.join(failed)}")
+    payload = yaml.safe_load(CORPUS_PATH.read_text(encoding="utf-8"))
+    for witness in payload["witnesses"]:
+        record = records[witness["witness_id"]]
+        witness["machine_validated"] = True
+        witness["audit_result_digest"] = record["result_digest"]
+    CORPUS_PATH.write_text(
+        yaml.safe_dump(payload, sort_keys=False, width=120),
+        encoding="utf-8",
+    )
+    AUDIT_PATH.write_text(
+        json.dumps(
+            {
+                "schema_version": "1.0",
+                "task_id": task.task_id,
+                "validated_traces": len(records),
+                "positive": sum(record["kind"] == "positive" for record in records.values()),
+                "negative": sum(record["kind"] == "negative" for record in records.values()),
+                "records": records,
+            },
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+
+if __name__ == "__main__":
+    main()

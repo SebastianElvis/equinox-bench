@@ -1,0 +1,51 @@
+# Scoring contract
+
+The headline score is the percentage of tasks passing all mandatory gates.
+Absence of a configured mandatory gate fails the task. Hidden evaluator
+properties are authoritative; candidate-authored `Safety` and `Liveness`
+operators are diagnostic inputs, never a bypass.
+
+## Gates
+
+1. Package/build: safe package, PlusCal translation when selected, and SANY.
+2. Execution: small, medium, and edge configurations terminate in budget.
+3. Non-vacuity: non-stuttering behavior and required phases/actions are reachable.
+4. Positive inclusion: intended hidden witnesses are admitted.
+5. Negative exclusion: near misses and source mutants are rejected.
+6. Under-specification: the oracle's bounded basis is accepted.
+7. Over-specification: projected candidate behavior is accepted by the oracle.
+8. Safety: hidden invariants hold.
+9. Liveness: hidden temporal checks agree across fair and designated unfair cases.
+10. Robustness: permutations and allowed finite-scope changes preserve verdicts.
+
+The executable check format maps each check to a gate and an expected TLC
+outcome. An expected invariant or temporal violation is useful for hidden
+reachability tests; it counts as a successful evaluator check only when the
+correct violation marker appears.
+
+For private scored tasks, the evaluator also loads the audited 20-positive and
+20-negative trace corpus automatically. It generates a synchronized monitor
+for each action sequence. Positive traces must reach completion while allowing
+arbitrary candidate auxiliary state; negative traces must remain unreachable.
+These 40 checks are added to the inclusion/exclusion gates and cannot be
+disabled by a task's fixed check list.
+
+## Repeated runs
+
+Report mean pass@1 across three fixed seeds as the primary result. Report
+pass@3 separately. Confidence intervals use the implementation in
+`statistics.py`, which resamples lineages and run seeds hierarchically.
+Breakdowns must include domain, safety/liveness, provenance, difficulty,
+TLA+/PlusCal, and weak-memory status.
+
+Every result records digests of both the exact task package and submission.
+Public result payloads must include only those digests, redacted gate summaries,
+and resource metrics. The local development scorer includes check IDs for debugging; the
+leaderboard service must strip them, evaluator filenames, regular expressions,
+and counterexample states.
+
+Curators may set `strategy: simulate` on a hidden check and must then provide a
+fixed seed, trace count, and depth. These parameters are recorded in local
+diagnostics. `cross_check_with_apalache` supports an optional Apalache 0.57
+oracle check on compatible specifications; its result never substitutes for a
+TLC gate.

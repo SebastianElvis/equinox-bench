@@ -1,0 +1,7 @@
+schema_version: "1.0"
+task_id: hazard-snapshot-reclamation
+cases:
+  - {case_id: unfair-retire-stutter, description: No fairness permits an active retire stutter loop., fairness_variant: none, expected_liveness: false, check_id: unfair-stutter}
+  - {case_id: no-begin-scan, description: Missing BeginScan fairness strands a retiring thread., fairness_variant: without BeginScan fairness, expected_liveness: false, check_id: missing-begin-scan-fairness}
+  - {case_id: no-reclaim, description: Missing Reclaim fairness leaves an eligible retired node allocated., fairness_variant: without Reclaim fairness, expected_liveness: false, check_id: missing-reclaim-fairness}
+  - {case_id: no-finish, description: Missing FinishScan fairness strands a completed scanner., fairness_variant: without FinishScan fairness, expected_liveness: false, check_id: missing-finish-fairness}

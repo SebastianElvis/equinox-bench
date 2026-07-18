@@ -1,0 +1,299 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import json
+import shutil
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+TASK = ROOT / "tasks/private/hazard-snapshot-reclamation"
+ORACLE = ROOT / "examples/submissions/hazard-snapshot-reclamation/oracle"
+MUTANT_ROOT = ROOT / "curation/mutants/hazard-snapshot-reclamation"
+
+
+def step(action: str, *arguments: str) -> dict:
+    return {"action": action, "arguments": list(arguments), "post": {}}
+
+
+def witness(identifier: str, kind: str, description: str, steps: list[dict]) -> dict:
+    return {
+        "witness_id": identifier,
+        "kind": kind,
+        "description": description,
+        "config": "small",
+        "machine_validated": False,
+        "audit_result_digest": None,
+        "steps": steps,
+    }
+
+
+def positive_traces() -> list[dict]:
+    traces: list[dict] = []
+    for reader in ("t0", "t1"):
+        traces.append(
+            witness(
+                f"positive-read-{reader}",
+                "positive",
+                f"{reader} completes a protected read.",
+                [
+                    step("BeginRead", reader),
+                    step("Publish", reader),
+                    step("ValidateSuccess", reader),
+                    step("FinishUse", reader),
+                ],
+            )
+        )
+    for remover in ("t0", "t1"):
+        traces.append(
+            witness(
+                f"positive-reclaim-{remover}",
+                "positive",
+                f"{remover} retires and reclaims the unprotected node.",
+                [
+                    step("Retire", remover),
+                    step("BeginScan", remover),
+                    step("Reclaim", remover, "n0"),
+                    step("FinishScan", remover),
+                ],
+            )
+        )
+    for reader, remover in (("t0", "t1"), ("t1", "t0")):
+        traces.extend(
+            [
+                witness(
+                    f"positive-late-publish-{reader}",
+                    "positive",
+                    "A read predates retirement but publishes only after reclamation.",
+                    [
+                        step("BeginRead", reader),
+                        step("Retire", remover),
+                        step("BeginScan", remover),
+                        step("Reclaim", remover, "n0"),
+                        step("FinishScan", remover),
+                        {
+                            "action": "Publish",
+                            "arguments": [reader],
+                            "post": {
+                                "hazard": f"[hazard EXCEPT ![{reader}] = n0]"
+                            },
+                        },
+                        step("ValidateRetry", reader),
+                    ],
+                ),
+                witness(
+                    f"positive-published-before-retire-{reader}",
+                    "positive",
+                    "A published reader continues using a node after it is retired.",
+                    [
+                        step("BeginRead", reader),
+                        step("Publish", reader),
+                        step("ValidateSuccess", reader),
+                        step("Retire", remover),
+                        step("BeginScan", remover),
+                        step("FinishUse", reader),
+                    ],
+                ),
+                witness(
+                    f"positive-protected-rescan-{reader}",
+                    "positive",
+                    "A protected snapshot forces a later rescan before reclamation.",
+                    [
+                        step("BeginRead", reader),
+                        step("Publish", reader),
+                        step("Retire", remover),
+                        step("BeginScan", remover),
+                        step("ValidateRetry", reader),
+                        step("FinishScan", remover),
+                        step("BeginScan", remover),
+                        step("Reclaim", remover, "n0"),
+                        step("FinishScan", remover),
+                    ],
+                ),
+                witness(
+                    f"positive-validate-retry-{reader}",
+                    "positive",
+                    "Validation detects retirement and clears the hazard.",
+                    [
+                        step("BeginRead", reader),
+                        step("Publish", reader),
+                        step("Retire", remover),
+                        step("ValidateRetry", reader),
+                    ],
+                ),
+            ]
+        )
+    prefixes = [
+        [step("BeginRead", "t0"), step("Publish", "t0"), step("ValidateSuccess", "t0"), step("FinishUse", "t0")],
+        [step("BeginRead", "t1"), step("Publish", "t1"), step("ValidateSuccess", "t1"), step("FinishUse", "t1")],
+    ]
+    for index, prefix in enumerate(prefixes):
+        for remover in ("t0", "t1"):
+            traces.append(
+                witness(
+                    f"positive-read-then-reclaim-{index}-{remover}",
+                    "positive",
+                    "A completed read is followed by safe retirement and reclamation.",
+                    prefix
+                    + [
+                        step("Retire", remover),
+                        step("BeginScan", remover),
+                        step("Reclaim", remover, "n0"),
+                        step("FinishScan", remover),
+                    ],
+                )
+            )
+    traces.extend(
+        [
+            witness(
+                "positive-two-readers-publish",
+                "positive",
+                "Both readers may publish the same live node.",
+                [
+                    step("BeginRead", "t0"), step("BeginRead", "t1"),
+                    step("Publish", "t0"), step("Publish", "t1"),
+                    step("ValidateSuccess", "t0"), step("ValidateSuccess", "t1"),
+                ],
+            ),
+            witness(
+                "positive-two-readers-finish",
+                "positive",
+                "Two protected uses may finish in either order.",
+                [
+                    step("BeginRead", "t0"), step("BeginRead", "t1"),
+                    step("Publish", "t0"), step("Publish", "t1"),
+                    step("ValidateSuccess", "t0"), step("ValidateSuccess", "t1"),
+                    step("FinishUse", "t1"), step("FinishUse", "t0"),
+                ],
+            ),
+            witness(
+                "positive-snapshot-two-hazards",
+                "positive",
+                "A scan snapshots two hazard slots that contain one node.",
+                [
+                    step("BeginRead", "t0"), step("BeginRead", "t1"),
+                    step("Publish", "t0"), step("Publish", "t1"),
+                    step("Retire", "t2"), step("BeginScan", "t2"),
+                ],
+            ),
+            witness(
+                "positive-reader-finishes-before-scan",
+                "positive",
+                "A hazard cleared before scan does not protect the retired node.",
+                [
+                    step("BeginRead", "t0"), step("Publish", "t0"),
+                    step("ValidateSuccess", "t0"), step("Retire", "t1"),
+                    step("FinishUse", "t0"), step("BeginScan", "t1"),
+                    step("Reclaim", "t1", "n0"), step("FinishScan", "t1"),
+                ],
+            ),
+        ]
+    )
+    next(
+        trace
+        for trace in traces
+        if trace["witness_id"] == "positive-snapshot-two-hazards"
+    )["config"] = "medium"
+    assert len(traces) == 20
+    return traces
+
+
+def negative_traces() -> list[dict]:
+    sequences = [
+        ("validate-without-publish", [step("ValidateSuccess", "t0")]),
+        ("retry-without-publish", [step("ValidateRetry", "t0")]),
+        ("publish-from-idle", [step("Publish", "t0")]),
+        ("finish-use-from-idle", [step("FinishUse", "t0")]),
+        ("scan-from-idle", [step("BeginScan", "t0")]),
+        ("reclaim-before-retire", [step("Reclaim", "t0", "n0")]),
+        ("finish-scan-from-idle", [step("FinishScan", "t0")]),
+        ("read-after-retire", [step("Retire", "t0"), step("BeginRead", "t1")]),
+        ("double-retire", [step("Retire", "t0"), step("Retire", "t1")]),
+        ("success-after-retire", [step("BeginRead", "t0"), step("Publish", "t0"), step("Retire", "t1"), step("ValidateSuccess", "t0")]),
+        ("retry-while-unchanged", [step("BeginRead", "t0"), step("Publish", "t0"), step("ValidateRetry", "t0")]),
+        ("reclaim-protected-snapshot", [step("BeginRead", "t0"), step("Publish", "t0"), step("Retire", "t1"), step("BeginScan", "t1"), step("ValidateRetry", "t0"), step("Reclaim", "t1", "n0")]),
+        ("finish-before-eligible-reclaim", [step("Retire", "t0"), step("BeginScan", "t0"), step("FinishScan", "t0")]),
+        ("second-reclaim", [step("Retire", "t0"), step("BeginScan", "t0"), step("Reclaim", "t0", "n0"), step("Reclaim", "t0", "n0")]),
+        ("publish-after-finish", [step("BeginRead", "t0"), step("Publish", "t0"), step("ValidateSuccess", "t0"), step("FinishUse", "t0"), step("Publish", "t0")]),
+        ("retry-after-finish", [step("BeginRead", "t0"), step("Publish", "t0"), step("ValidateSuccess", "t0"), step("FinishUse", "t0"), step("ValidateRetry", "t0")]),
+        ("scan-reader", [step("BeginRead", "t0"), step("BeginScan", "t0")]),
+        ("reclaim-reader", [step("BeginRead", "t0"), step("Reclaim", "t0", "n0")]),
+        ("finish-scan-retiring", [step("Retire", "t0"), step("FinishScan", "t0")]),
+        ("read-while-using", [step("BeginRead", "t0"), step("Publish", "t0"), step("ValidateSuccess", "t0"), step("BeginRead", "t0")]),
+    ]
+    return [
+        witness(f"negative-{identifier}", "negative", identifier.replace("-", " ") + ".", steps)
+        for identifier, steps in sequences
+    ]
+
+
+MUTATIONS = [
+    ("drop-validate-equality", "dropped_guard", "Allow use after a changed head.", '/\\ pc[t] = "validating" /\\ head = observed[t]', '/\\ pc[t] = "validating"'),
+    ("ignore-scan-protection", "invalid_reclamation", "Reclaim a node protected by the fixed snapshot.", '/\\ n \\notin scanProtected[t]', '/\\ TRUE'),
+    ("empty-scan-snapshot", "reordered_memory_operation", "Record an empty scan instead of published hazards.", '![t] = CurrentProtected', '![t] = {}'),
+    ("forbid-late-publication", "dropped_guard", "Incorrectly reject publication after reclamation.", "Publish(t) ==\n    /\\ pc[t] = \"reading\"", "Publish(t) ==\n    /\\ pc[t] = \"reading\"\n    /\\ observed[t] \\notin freed"),
+    ("finish-without-reclaim", "missing_acknowledgement", "Finish a scan before reclaiming eligible nodes.", '/\\ retired \\ (freed \\cup scanProtected[t]) = {}', '/\\ TRUE'),
+    ("retry-keeps-hazard", "invalid_reclamation", "Return idle while retaining a stale hazard.", "ValidateRetry(t) ==\n    /\\ pc[t] = \"validating\" /\\ head # observed[t]\n    /\\ pc' = [pc EXCEPT ![t] = \"idle\"]\n    /\\ observed' = [observed EXCEPT ![t] = Null]\n    /\\ hazard' = [hazard EXCEPT ![t] = Null]", "ValidateRetry(t) ==\n    /\\ pc[t] = \"validating\" /\\ head # observed[t]\n    /\\ pc' = [pc EXCEPT ![t] = \"idle\"]\n    /\\ observed' = [observed EXCEPT ![t] = Null]\n    /\\ UNCHANGED hazard"),
+    ("finish-use-keeps-hazard", "invalid_reclamation", "Finish use without clearing protection.", "FinishUse(t) ==\n    /\\ pc[t] = \"using\"\n    /\\ pc' = [pc EXCEPT ![t] = \"idle\"]\n    /\\ observed' = [observed EXCEPT ![t] = Null]\n    /\\ hazard' = [hazard EXCEPT ![t] = Null]", "FinishUse(t) ==\n    /\\ pc[t] = \"using\"\n    /\\ pc' = [pc EXCEPT ![t] = \"idle\"]\n    /\\ observed' = [observed EXCEPT ![t] = Null]\n    /\\ UNCHANGED hazard"),
+    ("retire-without-record", "omitted_recovery_state", "Remove the head without adding it to retired.", "/\\ retired' = retired \\cup {head}", "/\\ UNCHANGED retired"),
+    ("reclaim-current-hazards", "reordered_memory_operation", "Consult mutable current hazards instead of the scan snapshot.", '/\\ n \\notin scanProtected[t]', '/\\ n \\notin CurrentProtected'),
+    ("always-idle-after-scan", "dropped_guard", "Abandon protected retired nodes instead of rescanning.", 'IF retired = freed THEN "idle" ELSE "retiring"', '"idle"'),
+    ("omit-reclaim-fairness", "weakened_fairness", "Remove weak fairness for reclamation.", '/\\ \\A t \\in Thread, n \\in Node : WF_vars(Reclaim(t, n))', '/\\ TRUE'),
+    ("publish-current-head", "reordered_memory_operation", "Publish the current head rather than the earlier observation.", '![t] = observed[t]', '![t] = head'),
+]
+
+
+def build_mutants() -> list[dict]:
+    source = (ORACLE / "Solution.tla").read_text(encoding="utf-8")
+    records = []
+    if MUTANT_ROOT.exists():
+        shutil.rmtree(MUTANT_ROOT)
+    MUTANT_ROOT.mkdir(parents=True)
+    for identifier, kind, description, old, new in MUTATIONS:
+        if old not in source:
+            raise ValueError(f"mutation source not found: {identifier}")
+        mutated = source.replace(old, new, 1)
+        destination = MUTANT_ROOT / identifier
+        shutil.copytree(ORACLE, destination)
+        (destination / "Solution.tla").write_text(mutated, encoding="utf-8")
+        records.append(
+            {
+                "mutant_id": identifier,
+                "kind": kind,
+                "description": description,
+                "changed_assumption": description,
+                "distinguishing_witness": "private evaluator and retained trace corpus",
+                "machine_distinguished": False,
+                "audit_result_digest": None,
+                "failed_gates": [],
+            }
+        )
+    return records
+
+
+def main() -> None:
+    traces = {
+        "schema_version": "1.0",
+        "task_id": "hazard-snapshot-reclamation",
+        "witnesses": positive_traces() + negative_traces(),
+    }
+    (TASK / "private/traces.yaml").write_text(
+        yaml.safe_dump(traces, sort_keys=False, width=120), encoding="utf-8"
+    )
+    mutants = {
+        "schema_version": "1.0",
+        "task_id": "hazard-snapshot-reclamation",
+        "mutants": build_mutants(),
+    }
+    (TASK / "private/mutants.yaml").write_text(
+        yaml.safe_dump(mutants, sort_keys=False, width=120), encoding="utf-8"
+    )
+    (MUTANT_ROOT / "build.json").write_text(
+        json.dumps({"traces": 40, "mutants": 12}, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+
+if __name__ == "__main__":
+    main()

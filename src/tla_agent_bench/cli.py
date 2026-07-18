@@ -1,0 +1,205 @@
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from pydantic import ValidationError
+
+from .io import dump_json
+from .agents import AgentKind, AgentLimits, run_agent
+from .baselines import summarize_agent_runs
+from .curation import audit_trace_corpus, record_mutant_audit
+from .models import SourceRegistry
+from .registry import validate_allocation_registry
+from .results import summarize_jsonl
+from .sandbox import redact_result, score_in_docker
+from .scoring import score_task
+from .toolchain import TlaToolchain, ToolchainUnavailable
+from .validation import ValidationFailure, validate_submission, validate_task_package
+
+
+def _parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="tlabench")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    validate_task = sub.add_parser("validate-task")
+    validate_task.add_argument("task", type=Path)
+    validate_task.add_argument("--private", action="store_true")
+
+    validate_sub = sub.add_parser("validate-submission")
+    validate_sub.add_argument("task", type=Path)
+    validate_sub.add_argument("submission", type=Path)
+
+    score = sub.add_parser("score")
+    score.add_argument("task", type=Path)
+    score.add_argument("submission", type=Path)
+    score.add_argument("--jar", type=Path)
+    score.add_argument("--workers", type=int, default=1)
+    score.add_argument("--output", type=Path)
+    score.add_argument("--redacted", action="store_true")
+    score.add_argument(
+        "--docker",
+        action="store_true",
+        help="run the evaluator in the networkless sandbox container",
+    )
+    score.add_argument("--image", default="tla-agent-bench:local")
+    score.add_argument(
+        "--curation",
+        action="store_true",
+        help="allow unaudited evidence while generating curator-only audit results",
+    )
+
+    validate_registry = sub.add_parser("validate-registry")
+    validate_registry.add_argument("registry", type=Path)
+
+    validate_sources = sub.add_parser("validate-sources")
+    validate_sources.add_argument("registry", type=Path)
+
+    summarize = sub.add_parser("summarize")
+    summarize.add_argument("results", type=Path)
+    summarize.add_argument("--bootstrap-replicates", type=int, default=10_000)
+    summarize.add_argument("--output", type=Path)
+
+    run_cli_agent = sub.add_parser("run-agent")
+    run_cli_agent.add_argument("task", type=Path)
+    run_cli_agent.add_argument("--agent", required=True, choices=[item.value for item in AgentKind])
+    run_cli_agent.add_argument("--model")
+    run_cli_agent.add_argument("--run-seed", type=int, default=1)
+    run_cli_agent.add_argument("--results", type=Path, default=Path("results/baselines"))
+    run_cli_agent.add_argument("--wall-time-seconds", type=int, default=2700)
+    run_cli_agent.add_argument("--token-limit", type=int, default=250_000)
+    run_cli_agent.add_argument("--tool-call-limit", type=int, default=100)
+    run_cli_agent.add_argument("--jar", type=Path)
+    run_cli_agent.add_argument("--evaluator-image", default="tla-agent-bench:local")
+    run_cli_agent.add_argument("--no-score", action="store_true")
+
+    summarize_agents = sub.add_parser("summarize-agent-runs")
+    summarize_agents.add_argument("results", type=Path)
+
+    audit_traces = sub.add_parser("audit-traces")
+    audit_traces.add_argument("task", type=Path)
+    audit_traces.add_argument("oracle", type=Path)
+    audit_traces.add_argument("--jar", type=Path)
+    audit_traces.add_argument(
+        "--jobs",
+        type=int,
+        default=1,
+        help="parallel TLC processes can contend for local liveness/RMI resources",
+    )
+    audit_traces.add_argument("--output", type=Path, required=True)
+
+    audit_mutants = sub.add_parser("record-mutant-audit")
+    audit_mutants.add_argument("task", type=Path)
+    audit_mutants.add_argument("results", type=Path)
+    audit_mutants.add_argument("--output", type=Path, required=True)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = _parser().parse_args(argv)
+    try:
+        if args.command == "validate-task":
+            task = validate_task_package(args.task, require_private=args.private)
+            print(json.dumps({"valid": True, "task_id": task.task_id}, indent=2))
+            return 0
+        if args.command == "validate-submission":
+            task = validate_task_package(args.task)
+            manifest = validate_submission(task, args.submission)
+            print(json.dumps({"valid": True, "mode": manifest.mode}, indent=2))
+            return 0
+        if args.command == "score":
+            if args.docker:
+                result = score_in_docker(
+                    args.task,
+                    args.submission,
+                    image=args.image,
+                    curation=args.curation,
+                )
+                payload = redact_result(result) if args.redacted else result
+                text = dump_json(payload, args.output)
+                if args.output is None:
+                    print(text, end="")
+                return 0 if result.get("passed") else 2
+            toolchain = TlaToolchain(args.jar)
+            result = score_task(
+                args.task,
+                args.submission,
+                toolchain,
+                workers=args.workers,
+                validate_evidence=not args.curation,
+            )
+            payload = (
+                redact_result(result.model_dump(mode="json"))
+                if args.redacted
+                else result
+            )
+            text = dump_json(payload, args.output)
+            if args.output is None:
+                print(text, end="")
+            return 0 if result.passed else 2
+        if args.command == "validate-registry":
+            result = validate_allocation_registry(args.registry)
+            print(json.dumps(result, indent=2, sort_keys=True))
+            return 0 if result["valid"] else 2
+        if args.command == "validate-sources":
+            from .io import load_model
+
+            registry = load_model(args.registry, SourceRegistry)
+            print(json.dumps({"valid": True, "sources": len(registry.sources)}, indent=2))
+            return 0
+        if args.command == "summarize":
+            text = summarize_jsonl(args.results, args.bootstrap_replicates)
+            if args.output:
+                args.output.write_text(text, encoding="utf-8")
+            else:
+                print(text, end="")
+            return 0
+        if args.command == "run-agent":
+            result = run_agent(
+                args.task,
+                args.results,
+                agent=AgentKind(args.agent),
+                model=args.model,
+                run_seed=args.run_seed,
+                limits=AgentLimits(
+                    wall_time_seconds=args.wall_time_seconds,
+                    token_limit=args.token_limit,
+                    tool_call_limit=args.tool_call_limit,
+                ),
+                tool_jar=args.jar,
+                evaluator_image=args.evaluator_image,
+                score=not args.no_score,
+            )
+            print(dump_json(result), end="")
+            return 0 if result.official_pass else 2
+        if args.command == "summarize-agent-runs":
+            print(json.dumps(summarize_agent_runs(args.results), indent=2, sort_keys=True))
+            return 0
+        if args.command == "audit-traces":
+            audit = audit_trace_corpus(
+                args.task,
+                args.oracle,
+                TlaToolchain(args.jar),
+                audit_output=args.output,
+                jobs=args.jobs,
+            )
+            print(json.dumps(audit, indent=2, sort_keys=True))
+            return 0
+        if args.command == "record-mutant-audit":
+            audit = record_mutant_audit(
+                args.task,
+                args.results,
+                audit_output=args.output,
+            )
+            print(json.dumps(audit, indent=2, sort_keys=True))
+            return 0
+    except (ValidationFailure, ValidationError, ToolchainUnavailable, ValueError, OSError) as exc:
+        print(json.dumps({"valid": False, "error": str(exc)}, indent=2), file=sys.stderr)
+        return 1
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

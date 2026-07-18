@@ -1,0 +1,17 @@
+services:
+  evaluator:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    network_mode: none
+    read_only: true
+    tmpfs:
+      - /tmp:size=2g,mode=1777
+    cpus: 8
+    mem_limit: 16g
+    pids_limit: 256
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+

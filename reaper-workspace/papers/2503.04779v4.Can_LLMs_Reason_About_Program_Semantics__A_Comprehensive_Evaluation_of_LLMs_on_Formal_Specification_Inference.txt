@@ -1,0 +1,1588 @@
+                                                    Can LLMs Reason About Program Semantics?
+                                         A Comprehensive Evaluation of LLMs on Formal Specification Inference
+
+                                                                 Thanh Le-Cong, Bach Le, Toby Murray
+                                                               School of Computing and Information Systems
+                                                                       The University of Melbourne
+                                             congthanh.le@student.unimelb.edu.au, {bach.le, toby.murray}@unimelb.edu.au
+
+
+                                                                                                  1   // @ requires num >= 0 && t >= 0;
+                                                               Abstract                           2   // @ requires num + 2* t <= Integer . MAX_VALUE ;
+                                                                                                  3   // @ requires num + 2* t >= Integer . MIN_VALUE ;
+                                              Large Language Models (LLMs) are increas-           4   // @ ensures \ result == num + 2* t ;
+
+
+
+
+arXiv:2503.04779v4 [cs.PL] 29 May 2025
+                                                                                                  5   public int theMaximumAchievableX ( int num , int t ) {
+                                              ingly being used to automate programming            6      int res = num ;
+                                              tasks. However, the capabilities of LLMs            7      // @ maintaining res == num + 2*( i -1) ;
+                                                                                                  8      // @ maintaining i >= 1 && i <= t +1;
+                                              in reasoning about program semantics are            9      // @ decreasing t - i +1;
+                                              still inadequately studied, leaving substantial    10      for ( int i = 1; i <= t ; i ++) {
+                                                                                                 11         res = res + 2;
+                                              potential for further exploration. This paper      12      }
+                                              introduces FormalBench, a comprehensive            13      return res ;
+                                                                                                 14   }
+                                              benchmark designed to evaluate the reasoning       15
+                                              abilities of Large Language Models (LLMs)
+                                              on program semantics. Specifically, it utilizes         Figure 1: Illustration of a Java program annotated with
+                                              the task of synthesizing formal program                 JML specifications (highlighted in green).
+                                              specifications as a proxy measure for assessing
+                                              the semantic reasoning of LLMs. This task               about program semantics? Pioneering studies (Pei
+                                              requires both comprehensive reasoning over              et al., 2023; Chen et al., 2025) have tackled this
+                                              all possible program executions and the                 challenge by evaluating LLMs on partial seman-
+                                              generation of precise, syntactically correct            tic properties, such as predicting execution traces
+                                              expressions that adhere to formal syntax
+                                                                                                      or inferring likely program invariants. Although
+                                              and semantics. Using this benchmark, we
+                                              evaluated the ability of LLMs to synthesize             these efforts provide valuable insights, they exam-
+                                              consistent and complete specifications. Our             ine narrow aspects of program behavior rather than
+                                              findings show that LLMs perform well with               a comprehensive semantic understanding. For ex-
+                                              simple control flows but struggle with more             ample, execution-based evaluations (Chen et al.,
+                                              complex structures, especially loops, even              2025; Jain et al., 2024) are limited to specific ex-
+                                              with advanced prompting.          Additionally,         ecution paths and inputs, offering an incomplete
+                                              LLMs exhibit limited robustness against
+                                                                                                      view of LLMs’ semantic reasoning.
+                                              semantic-preserving transformations.        We
+                                              also highlight common failure patterns and
+                                                                                                         Recent studies (Wen et al., 2024; Ma et al., 2024)
+                                              design self-repair prompts, improving success           have evaluated LLMs in the synthesis of program
+                                              rates by 25%. FormalBench is packaged as                specifications expressed in formal languages such
+                                              an executable library and has been released at          as JML (Leavens et al., 2006) and ACSL (Baudin
+                                              https://github.com/thanhlecongg/FormalBench/.           et al., 2008). The synthesized specifications can
+                                                                                                      then be used to assist in automated software veri-
+                                         1    Introduction
+                                                                                                      fication (D’silva et al., 2008) and bug finding (Le
+                                                                                                      et al., 2022). This task challenges LLMs to (1) rea-
+                                            Recent advances in Large Language Models                  son exhaustively over all possible program execu-
+                                         (LLMs) have demonstrated substantial potential               tions and (2) generate logically precise expressions
+                                         for code understanding and generation (Hou et al.,           that comply with the formal syntax and semantics
+                                         2024; Chen et al., 2021). However, as adoption               of the specification language.
+                                         grows, critical concerns emerge about their reliabil-           While initial results are promising, current eval-
+                                         ity in programming tasks, particularly their capac-          uation methodologies for LLM reasoning through
+                                         ity to reason about program semantics (Liu et al.,           formal specification inference face three key limi-
+                                         2024b; Yang et al., 2024b; Liu et al., 2024c). A             tations. First, the evaluation datasets are small and
+                                         fundamental question remains: Can LLMs reason                lack diversity. For example, SpecGenBench (Ma
+
+                                                                                                 1
+et al., 2024) and the Frama-C problems (Kirch-              repair capabilities, improving verifiable specifica-
+ner et al., 2015) contain only 120 and 57 pro-              tions by approximately 25% and reducing failures
+grams, respectively. Second, evaluation metrics             by around 40%; although these improvements con-
+focus narrowly on consistency, i.e., alignment be-          verge after a few iterations.
+tween specifications and programs, while neglect-              In summary, our main contributions include:
+ing completeness, i.e., coverage of all semantic be-
+haviors. Completeness is particularly important for         • We introduce FormalBench, a comprehensive
+assessing LLM’s ability to reason comprehensively             dataset and toolset designed for evaluating for-
+about complete program behaviors. Finally, current            mal reasoning of LLMs about program seman-
+studies primarily aim to develop new LLM-based                tics.
+techniques for formal specification inference rather        • We propose a robust set of evaluation metrics to
+than evaluating the LLM reasoning capabilities                assess the effectiveness LLMs on synthesizing
+themselves. Consequently, evaluations are often ad            consistent and complete formal specifications.
+hoc, relying on specific prompting techniques or            • We conduct an extensive empirical study of popu-
+LLMs, leading to a lack of comprehensive insights             lar LLMs using FormalBench, highlighting their
+across a wide range of models and prompts.                    limitations. We also identify common failure
+   To address the above challenges, we introduce              patterns and design customized prompts to assist
+FormalBench, a comprehensive benchmark for                    LLMs in self-repairing these failures.
+evaluating the reasoning capabilities of LLMs               • We advance research in formal specification in-
+through formal specification inference. Formal-               ference by releasing FormalBench as an instal-
+Bench improves the existing dataset with two no-              lable Python library under Apache 2.0 License,
+table features: (1) a large-scale dataset of 700 man-         lowering barriers for academic research and es-
+ually validated Java programs and 6,219 augmented             tablishing foundational benchmarks and metrics
+programs, covering various control flow structures,           for future work.
+and (2) a Python library with a robust suite of eval-
+                                                            2   Problem Statement
+uation metrics to measure both consistency (via
+deductive verification) and completeness (through            Given an input program, the formal specification
+mutation analysis). We then leverage FormalBench            inference task is to annotate the program with a
+to conduct a comprehensive study evaluating eight           set of formal specifications, i.e., Boolean expres-
+state-of-the-art LLMs across four critical dimen-           sions written in a formal specification language. A
+sions: (1) their effectiveness in synthesizing com-         good formal specification should be adequate, con-
+plete and consistent specifications, (2) robustness         sistent, unambiguous, complete, satisfiable, and
+against semantic-preserving code transformations,           minimal (Lamsweerde, 2000). In this work, we
+(3) the impact of advanced prompting techniques,            particularly focus on two key properties of spec-
+and (4) root causes of failures and their self-repair       ifications, namely completeness and consistency,
+ability.                                                    which reflect the correctness of the generated spec-
+   Our findings reveal several key insights. LLMs           ifications. Inspired by (Lamsweerde, 2000), we
+demonstrate limited effectiveness, achieving only           define these properties in our problem as follows:
+about 10% verification success with over 50% fail-          Definition 1. (Consistency) A formal specification
+ures, particularly struggling with complex control-         is considered consistent to be a given input pro-
+flow structures such as nested loops. Advanced              gram if all specified properties are well-formed and
+prompting techniques, such as few-shot and least-           true with respect to that program.
+to-most prompting, improve success rates to 16.6%
+and reduce failures; yet, overall performance re-           Definition 2. (Completeness) A formal specifica-
+mains suboptimal. Robustness issues also arise,             tion is considered complete if all function proper-
+with LLMs exhibiting flip rates between 27.2% and           ties that hold with respect to a given input program
+39.2% under semantic-preserving transformations,            are specified in the specification.
+negatively impacting their performance. Common                To determine the consistency of LLM-generated
+failures of LLMs include syntax errors, flawed in-          specifications, i.e., specifications that hold for an
+ductive reasoning, incorrect postconditions, faulty         input program, we use deductive verification tools
+loop invariants, and misjudged arithmetic bounds.           that transform the annotated program into logical
+However, error-specific prompts enhance LLM self-           proof obligations and verify them with theorem
+
+                                                        2
+provers. These tools ensure software correctness
+by systematically analyzing all possible execution
+paths, making our consistency checking reliable.
+   Measuring the completeness of formal specifi-
+cations is inherently challenging because of the
+complex behaviors exhibited by software programs.
+Inspired by the success of mutation testing (An-
+drews et al., 2005) in evaluating the completeness
+of test suites, we propose to use mutation analysis
+as a proxy to assess the completeness of formal
+specifications. Mutation analysis generates non-
+equivalent mutant variants of input programs by
+introducing artificial faults (Andrews et al., 2005).
+Ideally, a complete specification should be able to
+detect all such faults. Therefore, we measure the           Figure 2: Distribution of our datasets and SpecGen-
+proportion of mutants that violate the specification        Bench over different control flow types.
+as a proxy of its completeness.                             path loops, multi-path loops, and nested loop struc-
+                                                            tures, as illustrated in Figure 2.
+3     Dataset Construction and Evaluation
+                                                               Finally, we apply 18 semantic preservation trans-
+3.1    FormalBench Construction                             formations from the literature (Le-Cong et al.,
+                                                            2025; Rabin et al., 2021; Zhang et al., 2023)
+                                                            to FormalBench-Base, generating FormalBench-
+   FormalBench is constructed in three phases
+                                                            Diverse, a dataset of 6,219 program variants de-
+to ensure its reliability and diversity: (1) curat-
+                                                            signed to evaluate the robustness of LLMs against
+ing reference Java programs paired with natu-
+                                                            syntactic variations. These transformations, de-
+ral language descriptions, (2) manually verifying
+                                                            tailed in Appendix A, span multiple levels of code
+program correctness with respect to natural lan-
+                                                            structure, including naming (e.g., variable renam-
+guage descriptions to establish FormalBench-Base,
+                                                            ing), expression (e.g., switching equal expressions)
+which comprises 700 programs, and (3) augment-
+                                                            and statement (e.g., transforming switch statements
+ing FormalBench-Base using semantic-preserving
+                                                            to if-statements).
+transformations to create FormalBench-Diverse,
+which comprises 6,219 programs.
+                                                            3.2   Evaluation Metrics
+   Specifically, we begin with an initial pool
+of 966 Java programs generated by the MBXP
+model (Athiwaratkun et al., 2022) for the MBJP                 Consistency Metrics. As mentioned in Sec-
+benchmark. This dataset is released under the               tion 2, we utilize deductive verification tools to
+Apache License 2.0, which permits modification              determine the consistency of LLM-generated spec-
+and redistribution. To filter incorrect candidates,         ifications. Unfortunately, in many cases, these ver-
+we execute these programs against the MBJP test             ifiers return “unknown” either (1) when the spec-
+suite, retaining 824 programs that pass all the pro-        ification lacks sufficient details to enable the ver-
+vided test cases. However, as MBJP’s test suite is          ification tools to provide a final conclusion or (2)
+generally weak, we conduct manual validation to             when the program or specification is overly com-
+ensure alignment between program behavior and               plex so that these verifiers cannot provide a con-
+natural-language intents. This involves a multi-step        clusion within time limits. In our experiments, we
+review process: we carefully inspect each program,          observe that most “unknown” results belong to the
+augment the test suite with adversarial inputs, and         former situation, as programs in our benchmark
+validate correctness against the specified intents.         have a manageable size so that the latter situation
+   The result is FormalBench-Base, a rigorously             rarely happens. While prior works (Wen et al.,
+validated dataset of 700 programs with provably             2024; Ma et al., 2024) often merge unknown cases
+correct implementations. To ensure diversity,               with failures, we observe that specifications with
+FormalBench-Base covers a wide range of control             this kind of outcome are qualitatively distinct from
+flow types, including sequential, branching, single-        those that cause failures. Consequently, we classify
+
+                                                        3
+“unknown” as a distinct outcome category in our                 Robustness Metrics. To evaluate the robust-
+study.                                                       ness of LLMs in synthesizing specifications under
+   Therefore, our verification process produces              semantic-preserving transformations, we measure
+three outcomes: (1) Verification Success, where              the Flip Rate (FlR), which captures cases where
+the implementation satisfies the specification; (2)          LLMs generate verifiable specifications for the
+Verification Failure, where the implementation vio-          original program p but fail for its transformed ver-
+lates the specification; and (3) Unknown, where the          sions. Moreover, we also measure the impact of
+tool cannot definitively determine the result (e.g.          unrobust behaviors on the performance of LLMs
+due to timeouts or undecidability). Based on these           by measuring the success rates and failure rates on
+categories, we define two consistency metrics as             FormalBench-Diverse (Section 3.1). Since transfor-
+follows: (1) Success Rate (SR), the proportion of            mations may not apply universally, we normalize
+specifications that pass verification; and (2) Failure       metrics over applicable transformations.
+Rate (FR), the proportion of specifications that fail           Details. We use OpenJML version 21.0 as our
+verification.                                                deductive verification tool and Major 3.0.1 as our
+   Completeness Metrics. Assessing the complete-             mutation analysis tool. Full implementation details
+ness of formal specifications is a well-recognized           and formal formulations of these evaluation metrics
+challenge. One potential approach involves eval-             are provided in Appendix B.
+uating their equivalence to manually written spec-
+ifications. However, this method requires labor-
+intensive annotation of ground-truth specifications          4   Experiments
+and the development of non-trivial techniques for
+quantifying semantic differences between specifi-
+                                                             In this section, we present our empirical results on
+cations, making it both costly and complex.
+                                                             LLMs using FormalBench, guided by the following
+   In this work, we propose to use mutation testing
+                                                             research questions:
+as a proxy for measuring completeness of LLM-
+generated specifications. Particularly, we first apply       • RQ1 : How effective are LLMs in synthesizing
+mutation testing (Andrews et al., 2005) to generate            formal specifications?
+a set of mutants, i.e., non-equivalent variants of           • RQ2 : Can advanced prompting techniques im-
+the input programs created by deliberately inject-             prove the effectiveness of LLM?
+ing artificial faults. We then compute the fraction          • RQ3 : How robust are LLMs in synthesizing for-
+of these mutants that fail to satisfy the specifica-           mal specifications?
+tion. This fraction is defined as the Completeness           • RQ4 : What are the common mistakes made by
+Rate (CR) of the specification. Mutation analysis              LLMs, and can they self-repair these errors?
+is a well-established surrogate for evaluating the
+completeness of a test suite (Andrews et al., 2005;             Following prior works (Ma et al., 2024; Flana-
+Jia and Harman, 2010), functioning as a proxy for            gan and Leino, 2001), we focus on Java and its
+program specifications expressed through input-              specification language, JML (Leavens et al., 2006),
+output examples. As such, mutation analysis offers           using OpenJML (Cok, 2011) as the verifier. LLMs
+a practical method for assessing the completeness            are evaluated using their official chat templates and
+of LLM-generated specifications.                             the same query prompts, as detailed in Appendix I.
+   To further validate its suitability, we compared          To ensure fairness, we use sampling with a tem-
+our completeness metric with human judgment:                 perature setting of 0.7 across all LLMs. For open-
+annotators labeled 8 of 20 LLM-generated specifi-            source LLMs, the maximum number of tokens gen-
+cations as complete and 12 as incomplete. For the            erated is limited to 2048 due to GPU constraints.
+latter, they selected the more complete specifica-           Note that, as programs in our benchmark are rel-
+tion in 66 pairs. Our metric aligned with human              atively small, this context size does not reach the
+evaluations, yielding higher scores for complete             limit and requires truncations. A full description of
+(0.91 ± 0.08) than for incomplete (0.77 ± 0.19)              the experimental setup is provided in Appendix D.
+specifications and achieving a Cohen’s Kappa of                Cost Analysis. Our experiments for closed-
+0.72, reflecting substantial agreement. These find-          source LLMs cost approximately 250 USD, while
+ings confirm that mutation analysis is a reliable            those for open-source LLMs required around 100
+measure of specification completeness.                       GPU hours.
+
+                                                         4
+                                  Models                       Success Rate (%)   Failure Rate (%)   Completeness (%)
+                                  CodeQwen-1.5-7B                     1.1               97.4               79.1
+                                  + Few-shot prompt                   3.9               85.6               74.1
+                                  DeepSeek-R1-Qwen32B                 3.0               94.1               98.2
+                                  + Few-shot prompt                   5.9               86.8               92.6
+                                  Qwen2.5-32B                         0.8               96.6               99.5
+                                  + Few-shot prompt                   6.2               84.3               91.9
+                                  CodeQwen-2.5-32B                    7.6               77.1               83.3
+                                  + Few-shot prompt                  11.4               66.8               82.1
+
+
+
+
+               Open-Source LLMs
+                                  + COT                               9.2               69.4              86.8
+                                  + LTM                              12.0               68.2              89.1
+                                  DeepSeekCoder-33B-Instruct          2.7               88.8               77.0
+                                  + Few-shot prompt                   6.9               78.4               78.4
+                                  + COT                               7.9               76.4              77.1
+                                  + LTM                              8.9                70.4              81.6
+                                  CodeLLaM-34B                        0.1               99.6              100.0
+                                  + Few-shot prompt                   5.3               82.7               60.3
+                                  LLama3-70B                          5.7               83.4               88.9
+                                  + Few-shot prompt                  10.1               67.9               84.1
+                                  DeepSeekR1-LLama70B                 0.4               97.7              99.46
+                                  + Few-shot prompt                   4.0               82.7               98.7
+                                  Qwen2.5-72B                         3.0               87.8               94.1
+                                  + Few-shot prompt                   5.5               83.7               93.9
+                                  DeepSeek-V3-671B                    8.4               65.2               89.6
+                                  + Few-shot prompt                  15.5               56.2               85.2
+                                  + COT                              16.2               55.9               85.3
+                                  + LTM                              16.6               56.8               89.6
+                                  GPT-3.5                             6.9               75.8               62.3
+                                  + Few-shot prompt                  12.6               59.8               59.0
+
+
+
+
+               Proprietary LLMs
+                                  o3-mini                            10.0               66.2               83.5
+                                  + Low Reasoning                     8.6               70.7               94.1
+                                  + High Reasoning                   10.6               65.6               97.2
+                                  + Few-shot prompt                  11.7               59.7               88.7
+                                  GPT-4o                             11.2               56.4               80.4
+                                  + Few-shot prompt                  13.4               56.4               77.6
+                                  + COT                              13.4               61.5               81.2
+                                  + LTM                              15.0               57.7               86.4
+                                  Claude-3.5-Sonnet                  10.5               64.5               91.2
+                                  + Few-shot prompt                  14.7               53.1               82.6
+                                  + COT                              14.2               59.1               83.6
+                                  + LTM                              15.4               51.1               86.4
+
+Table 1: Performance comparison of Open-Source and Commercial LLMs under zero-shot, in-context learning
+with few-shot prompt, chain-of-thought (COT), and least-to-most (LTM) prompting settings.
+
+
+4.1   RQ1 : Effectiveness of LLMs                                           success rates below 3%. Upon closer analysis, we
+                                                                            found that the poor performance of open-source
+To answer the RQ1 , we evaluate the effectiveness of                        LLMs is caused by a lack of familiarity with JML
+LLMs in synthesizing specifications by measuring                            syntax, resulting in a substantial number of invalid
+their success rates, failure rates, and completeness                        responses, up to 77%. For example, these mod-
+rates. We assess eight popular open-source and pro-                         els often generate natural language descriptions
+prietary LLMs on FormalBench-Base, as detailed                              instead of formal JML specifications, highlighting
+in Appendix C. Detailed experimental results are                            their inability to produce the formal grammar of
+presented in Table 1.                                                       JML without explicit guidance.
+  LLMs with zero-shot prompts. From the re-                                    LLMs with few-shot prompts. We attempted
+sults in Table 1, we observe that LLMs with zero-                           to enhance the ability of LLMs to generate formal
+shot prompts perform poorly in synthesizing formal                          specifications by incorporating additional instruc-
+specifications, achieving a success rate of around                          tions on JML syntax and providing two pre-defined
+10% and failure rates ranging from 56.4% to 99.6%.                          demonstration examples in the few-shot prompts,
+Most open-source LLMs, except for CodeQwen-                                 as shown in the Appendix I. From the results in
+2.5, exhibit particularly poor performance, with                            Table 1, we can see that this approach substantially
+
+                                                                        5
+improves LLM performance, with increases of up
+to 7.1 percentage points in success rates and reduc-
+tions of up to 16.9 percentage points in failure rates.
+Furthermore, we observe a slight decline in com-
+pleteness, although the overall completeness of the
+generated specifications remains high. This sug-
+gests a reasonable trade-off between correctness
+and consistency. However, despite these improve-
+ments, the success rates remain relatively low at
+less than 16%, highlighting inherent challenges of
+specification inference for LLMs.
+   Reasoning LLMs. We also found that reason-
+ing LLMs, such as the o3-mini and R1 models, do
+not exhibit a higher success rate compared to other
+models. However, when their generated specifica-
+tions are verifiable, they tend to demonstrate greater
+completeness, achieving approximately 90%. No-
+tably, for the o3-mini model, activating the high rea-        Figure 3: Performance versus cost per task of propri-
+                                                              etary large language models (LLMs).
+soning mode substantially increases completeness
+to 97.2%, though this enhancement does not corre-
+spond to an improvement in the success rate. These               Performance versus Cost of Proprietary
+results suggest that reasoning-focused training and           LLMs. Finally, we analyzed the performance of
+fine-tuning yield benefits for LLMs in reasoning              proprietary LLMs relative to their cost per task.1
+about program semantics.                                      As shown in Figure 3, DeepSeek-V3 models ex-
+   Open-source vs. Proprietary LLMs. More-                    hibit strong performance at low cost, indicating
+over, we observe that proprietary LLMs such as                high cost-efficiency. GPT-4o performs well but in-
+DeepSeek-V3 and GPT-4o are substantially more                 curs substantially higher costs, especially with the
+effective than open-source LLMs. However, the                 Least-to-Most prompt. In contrast, o3-mini mod-
+best-performing open-source LLM, CodeQwen-                    els are more affordable among OpenAI models
+2.5, shows considerable promise with a success                but achieve lower success rates. Moreover, while
+rate of 12.0%, only 3 percentage points lower than            medium reasoning notably improves o3-mini’s per-
+GPT-4o. This performance is particularly impres-              formance over the low setting, the high reasoning
+sive given CodeQwen-2.5’s compact size of 32B pa-             mode offers minimal gains at nearly double the
+rameters. These findings suggest that open-source             cost, raising concerns about its cost-effectiveness.
+LLMs still have substantial potential for further
+advancement in this domain.                                   4.2    RQ2 : Impact of Advanced Prompting
+   Distribution over different Control-flow types.            To answer the RQ2 , we evaluate the top LLMs from
+Additionally, we analyze verification success and             RQ1 (CodeQwen-2.5, DeepSeek-V2, DeepSeek-
+failure distributions across different control flow           V3, GPT-4, and Claude 3.5 Sonnet) using
+types (see detailed visualizations in Appendix F).            two prompting techniques: chain-of-thought
+From this analysis, we observe that LLMs are pri-             (CoT)(Kojima et al., 2022) and least-to-most
+marily capable of generating verifiable specifica-            (LTM)(Zhou et al., 2022). Detailed prompt designs
+tions for programs with simple control-flow struc-            are in Appendix I.
+tures, e.g., sequential or branched programs. How-               Least-to-Most Prompts. As shown in Table 1,
+ever, they often struggle to synthesize formal speci-         LTM consistently improves the effectiveness of
+fications for programs that contain loops, where the          these LLMs, enhancing both consistency and com-
+complexity of control flow increases substantially,           pleteness metrics. For example, the success rate of
+with a success rate of less than 10% and failure              DeepSeek-V3 increases from 15.5% with few-shot
+rates of more than 50%. These findings highlight
+                                                                 1
+the limitations of LLMs in reasoning about com-                    Cost tracking was implemented retrospectively after sev-
+                                                              eral experiments, limiting the analysis to models with available
+plex control-flow structures that require advanced            statistics. Estimates are based on API pricing and token usage
+logical and inductive reasoning capabilities.                 rather than direct provider data.
+
+
+                                                          6
+prompts to 16. 6% with LTM (a 7% improvement),               uated LLMs. Specifically, we observe flip rates, the
+while the completeness rate increases from 85. 2%            proportion of semantically equivalent programs for
+to 89. 6% (a 5% improvement). These improve-                 which the model does not generate verifiable speci-
+ments are observed not only in proprietary LLMs,             fications, ranging from 27. 2% to 39. 2%. Among
+but also in open-source LLMs. Specifically, the              the models, Claude-3.5-Sonnet is the most severely
+success rates of CodeQwen-2.5 and DeepSeek-V2                impacted, with a flip rate of 39.2%, indicating that
+improve substantially, from 11.4% and 6.9% to                it does not generate verifiable specifications for
+12.0% and 8.9%, respectively. Overall, these find-           nearly 40% of the transformations when the origi-
+ings suggest that LTM prompting, when combined               nal programs had verifiable specifications.
+with few-shot demonstrations, should be used to                 More critically, this lack of robustness leads to
+optimize the effectiveness of LLMs in synthesizing           a notable decrease in success rates and an increase
+program specifications.                                      in failure rates. For instance, the success rate of
+   Chain-of-Thought Prompts. In contrast, the                DeepSeek-V3 drops from 9.3% to 7.8%, a 16% re-
+impact of CoT on LLMs is mixed, with both pos-               duction, while GPT-4o and Claude-3.5-Sonnet ex-
+itive and negative outcomes. For example, CoT                perience reductions of 9.5% and 17%, respectively.
+improves the success rate of DeepSeek-V3 from                Similarly, failure rates increase by up to 6.6%, fur-
+15.5% to 16.2%. However, it has no effect on the             ther underscoring the sensitivity of LLMs to the
+success rate of GPT-4o and even decreases the per-           syntactic variation created by semantic-preserving
+formance of the Claude 3.5 Sonnet. CoT even                  transformations.
+substantially increases the failure rates of GPT-4o             These findings highlight the limited robustness
+and Claude-3.5-Sonnet from 56.4% and 53.1% to                of LLMs against semantic-preserving transforma-
+61.5% and 59.1%. We suspect that this is because             tions, which expose a critical dependence on syn-
+CoT relies on the model’s ability to self-reason,            tactic patterns rather than underlying semantic
+while LTM provides human-instructed reasoning                properties. This indicates that current LLMs still
+steps and explicit demonstrations, which guide the           lack the deep semantic reasoning capabilities nec-
+models toward better reasoning.                              essary to generalize across functionally equivalent
+   Effectiveness on Complex Control-Flow Pro-                but syntactically varied programs.
+grams. While LTM prompting can further improve
+the performance of LLMs, these improvements are              4.4     RQ4 : Common Failures and Self-Repair
+primarily observed in reasoning programs involv-                     Ability of LLMs
+ing branching and sequential control flow. In con-           To answer the RQ4 , we begin by conducting a semi-
+trast, the impact of LTM prompting on improv-                automated analysis, as outlined in Appendix ??, to
+ing reasoning for programs with complex control              categorize the failures of LLMs. For each type of
+flow, such as those containing loops, remains un-            failure, we sample a subset of instances and inves-
+clear. As a result, the performance of LLMs in               tigate their root causes. Building on these insights,
+loop-containing programs remains low, with suc-              we design customized prompts that include failure
+cess rates of less than 10%. This further under-             descriptions, additional guidance, and illustrative
+scores the limitations of LLMs in reasoning about            examples to enable LLMs to self-repair these errors.
+programs with loops, which require more advanced             Additional details on repair prompts are provided
+inductive reasoning capabilities.                            in the Appendix J.
+4.3   RQ3 : Robustness of LLMs                               4.4.1    Common Failures
+To answer the RQ3 , we assess LLM robustness                 In total, we identified 32 failures of LLMs based
+by evaluating their performance on semantically              on their error messages. Figure 4 illustrates the
+equivalent but syntactically diverse programs using          10 most common failure categories encountered
+FormalBench-Diverse-N, a subset of 1,794 natural             across llm when using zero-shot, few-shot, and
+program transformations (Le-Cong et al., 2025)               least-to-most (LTM) prompts.
+from FormalBench-Diverse (see Appendix E). Due                  Syntax Errors. Among failure types, “Syn-
+to resource constraints, we focus on the top three           taxError” is the most frequent, and LLMs often
+LLMs: GPT-4, Claude 3.5, and DeepSeek-V3.                    generate specifications that violate the JML or
+   Our experimental results, presented in Table 2,           Java syntax. This issue persists in most models.
+reveal substantial robustness challenges for all eval-       A common example is the error message “Unex-
+
+                                                         7
+               Model Name           FormalBench-Base     FormalBench-Diverse-N       Flip Rate (%)
+                                    SR (%) FR (%)        SR (%)     FR (%)
+               DeepSeek-V3            9.3      62.1           7.8         65.0            27.2
+               Claude-3.5-Sonnet     10.0      64.1           8.3         64.3           39.20
+               GPT-4o                11.9      60.1          10.9         64.1           29.2
+
+Table 2: Robustness evaluation of LLMs on FormalBench-Base and FormalBench-Diverse-N benchmarks using
+different metrics Success Rate (SR), Failure Rate (FR), and Flip Rate.
+
+
+
+
+  (a) LLMs with Zero-shot prompts       (b) LLMs with Few-shot prompts             (c) LLMs with LTM prompts
+
+                       Figure 4: Top-10 failure category of LLMs with various prompts
+
+
+pected or misspelled JML token,” which occurs                incorrect specifications, (2) weak or incorrect pre-
+when an LLM produces incorrect JML grammar.                  conditions that render specifications unprovable,
+This highlights the challenge of expressing im-              and (3) incomplete reasoning about program be-
+plicit program intent in formal languages, a key             havior, leaving verifiers with insufficient informa-
+distinction from natural language specifications             tion. These findings underscore the need for LLMs
+such as code comments. More critically, LLMs                 to enhance their reasoning capabilities for more
+with zero-shot prompts yield about 25% invalid               effective formal specification synthesis.
+responses (e.g., producing Javadoc comments in-
+stead of JML). Fortunately, this rate drops to 5%            4.4.2   Self-Repair
+with few-shot prompts and further to 1% with LTM             To evaluate LLM’s self-repair ability, we (1) de-
+prompts.                                                     velop a simple failure classifier using pattern match-
+   Reasoning Errors. LLMs often encounter rea-               ing and (2) design customized prompts with fail-
+soning errors, particularly with quantifiers, postcon-       ure descriptions, guidance, and examples (see
+ditions, loop invariants, and arithmetic bounds. The         Appendix I). Additionally, we assess SpecGen’s
+most frequent are “UnsupportedQuantifier” errors.            mutation-based repair (Ma et al., 2024) for verifica-
+In these cases, LLMs rely on inductive quantifiers           tion failures. Due to resource constraints, we eval-
+such as \sum or \product, which are not supported            uate only the top three LLMs: Claude-3.5-Sonnet,
+by deductive verification for reasoning about pro-           GPT-4o, and DeepSeek-V3, and present the results
+gram behaviors. In practice, formal experts must             in Figure 5.
+supplement these quantifiers with auxiliary mathe-              The results show that LLMs effectively repair
+matical functions and lemmas to enable inductive             errors using our custom prompts, improving suc-
+reasoning. For improved formal specification syn-            cess rates by 25%, from 16% to 20%, and reduc-
+thesis, LLMs must adopt similar human-like strate-           ing failure rates from over 50% to under 30%.
+gies rather than relying on unsupported quantifiers.         Mutation-based repair further increases success by
+   Following “UnsupportedQuantifier”, the next               0.5 percentage points and reduces failure by 1 to
+most common failure categories, “Postcondition-              2 percentage points. Additionally, LLMs can also
+Failure”, “LoopInvariantFailure”, and “Arithmetic-           self-repair across various error categories, such as
+OperationRange”, account for nearly 30% of total             fixing 53.7% of “SyntaxErrors”, 79% of “LoopIn-
+failures. These errors occur when the verification           variantFailures”, and 65% of “PostconditionFail-
+tool cannot prove postconditions, loop invariants,           ures” in the first iterations. This pattern persists
+or arithmetic bounds (e.g., to prevent overflow).            across subsequent iterations, highlighting the flex-
+Our analysis identifies three main root causes: (1)          ibility of self-repair. In contrast, mutation-based
+
+                                                         8
+        (a) Claude-3.5-Sonnet                         (b) GPT-4o                           (c) DeepSeekV3
+
+Figure 5: Effectiveness and self-repair rates of LLMs across iterations: “Iter i” represents self-repair with feedback,
+while “mutation” represents results from mutation-based repair in the final iteration.
+
+
+repair is limited to specific errors, such as not ad-         and DIG (Nguyen et al., 2014), infer likely invari-
+dressing “ArithmeticOperationRange” errors. No-               ants from observed behaviors using predefined tem-
+tably, both methods preserve the completeness of              plates. However, these tools often yield trivial in-
+generated specifications, improving the number of             variants (e.g., nums != null) and struggle with com-
+verifiable specifications without sacrificing quality.        plex functional properties (Ma et al., 2024). Recent
+However, we identify two limitations of self-repair           work leverages LLMs to address these limitations.
+approaches. First, self-repair rates decrease with            Early approaches (Pei et al., 2023; Chakraborty
+each iteration, leading to saturation in success and          et al., 2023) fine-tuned LLMs for invariant infer-
+failure rates. Second, mutation-based repair is com-          ence but focused on specific cases, such as loop
+putationally expensive and requires frequent calls            invariants or unverified likely invariants. Nilizadeh
+to verification tools, so it should be used sparingly,        et al.(Nilizadeh et al., 2021) manually crafted com-
+ideally as a final step, to minimize costs.                   plete program specifications to assess automated
+                                                              repair effectiveness. Building on this, newer meth-
+5   Related Works                                             ods such as SpecGen(Ma et al., 2024) and Au-
+                                                              toSpec (Wen et al., 2024) automatically generate
+Reasoning Evaluation of LLMs. Numerous                        full formal specifications via iterative refinement
+datasets have been curated to evaluate the rea-               and static analysis. However, as discussed in Sec-
+soning capabilities of LLMs across diverse do-                tion 1, their evaluations remain limited, highlight-
+mains, including mathematical (Cobbe et al., 2021;            ing the need for FormalBench and more compre-
+Hendrycks et al.), logical (Liu et al., 2021; Yang            hensive assessments of LLM effectiveness.
+et al., 2022), and causal reasoning (Jin et al., 2024,
+2023). Recent work explores code reasoning, eval-             6    Conclusion
+uating LLMs’ ability on program semantic infer-
+ence. (Hu et al., 2018; Jain et al., 2024; Chen et al.,       In this work, we introduce FormalBench, a com-
+2025). Early studies focus on code summariza-                 prehensive and large-scale benchmark for specifi-
+tion (Husain et al., 2019; Hu et al., 2018), capturing        cation inference. FormalBench integrates robust
+high-level understanding rather than fine-grained             evaluation metrics to assess the consistency, com-
+semantic reasoning. Recent studies examine code               pleteness, and robustness of LLMs on this task.
+reasoning in detail through output prediction (Jain           Using FormalBench, we conduct an extensive eval-
+et al., 2024), execution trace simulation (Chen et al.,       uation of 14 popular LLMs, revealing their limited
+2025), and invariant inference (Pei et al., 2023), yet        effectiveness and lack of robustness in synthesizing
+they still address only partial program semantics.            formal specifications, even with advanced prompt-
+In contrast, FormalBench targets formal specifi-              ing techniques. We further analyze their common
+cation inference, demanding exhaustive reasoning              failure patterns and propose a set of customized
+that produces precise, verifiable specifications for          prompts, leveraging LLMs’ self-repair capabilities
+every possible execution.                                     to enhance their performance. Overall, Formal-
+   Formal Specification Inference. Traditional                Bench aims to enable a thorough evaluation and
+dynamic analysis methods, such as Daikon (Ernst               deeper understanding of LLMs in formal program
+et al., 2007), Houdini (Flanagan and Leino, 2001),            reasoning.
+
+                                                          9
+7   Limitations.                                              gramming language, i.e., Java, without requiring a
+                                                              shift to a verification-aware programming language.
+The limitations of this work are as follows:                  Overall, it offers the most practical and effective
+   First, mutation analysis, which sits at the core of        framework for our study. We acknowledge this
+our completeness metric, relies on predefined rules           limitation and will generalize our approach to other
+to systematically break program behavior, assum-              languages in future work.
+ing that the generated mutants will exhibit semantic             Finally, our experiments did not include OpenAI-
+differences from the original program, thereby trig-          o1 and DeepSeekR1, the latest LLMs at the time
+gering detectable errors. However, the presence of            of writing. For OpenAI-o1, the associated costs
+equivalent mutants, i.e., semantically identical vari-        were prohibitively high, so we could not incorpo-
+ants of the original program, presents a challenge,           rate it into our experiments due to resource con-
+as they evade detection, leading to false positives           straints. As an alternative, we conducted experi-
+and undermining the accuracy of completeness met-             ments on o3-mini, the latest reasoning model from
+rics. To mitigate this issue, we incorporate Equiva-          OpenAI, with reasonable cost. For DeepSeekR1,
+lent Mutant Suppression (EMS) (Kushigian et al.,              we currently cannot access DeepSeek models due
+2024), a state-of-the-art technique for filtering out         to a recently introduced policy within our univer-
+equivalent mutants. To evaluate the effectiveness             sity that prohibits their use. Instead, we deployed
+of EMS, we manually inspected 20 randomly se-                 the best open-source DeepSeek-R1 models under
+lected programs from our benchmark. Of the 232                resource constraints of the NVIDIA A100 80G:
+mutants, only 3 (1.3%) were equivalent, indicat-              DeepSeek-R1-Distill-Qwen-32B and DeepSeek-
+ing low noise. While EMS reduces the prevalence               R1-Distill-LLama-70B.
+of equivalent mutants, some undetected equivalent
+mutants may still affect the validity of our results.
+Future research should focus on the development of            References
+metrics that more effectively measure the complete-           James H Andrews, Lionel C Briand, and Yvan Labiche.
+ness of generated specifications, thereby reducing              2005. Is mutation an appropriate tool for testing ex-
+reliance on mutation analysis as an isolated proxy.             periments? In Proceedings of the 27th international
+                                                                conference on Software engineering, pages 402–411.
+   Second, our experiments produced a substantial
+number of "unknown" results from the program                  Anthropic. 2024. Claude-3.5-sonnet. https://www.
+verification tools. Manual inspection suggests that             anthropic.com/news/claude-3-5-sonnet.
+these cases are generally associated with higher-             Ben Athiwaratkun, Sanjay Krishna Gouda, Zijian Wang,
+quality specifications compared to those with verifi-           Xiaopeng Li, Yuchen Tian, Ming Tan, Wasi Uddin
+cation failures; yet, they introduce ambiguity due to           Ahmad, Shiqi Wang, Qing Sun, Mingyue Shang, et al.
+inherent limitations in deductive verification tools.           2022. Multi-lingual evaluation of code generation
+                                                                models. arXiv preprint arXiv:2210.14868.
+Future work should prioritize techniques for in-
+terpreting or eliminating these ambiguous results,            Jinze Bai, Shuai Bai, Yunfei Chu, Zeyu Cui, Kai Dang,
+possibly through enhanced symbolic execution or                  Xiaodong Deng, Yang Fan, Wenbin Ge, Yu Han, Fei
+dynamic verification methods.                                    Huang, Binyuan Hui, Luo Ji, Mei Li, Junyang Lin,
+                                                                 Runji Lin, Dayiheng Liu, Gao Liu, Chengqiang Lu,
+   Third, our study focuses only on Java and the                 Keming Lu, Jianxin Ma, Rui Men, Xingzhang Ren,
+Java Modeling Language due to their popularity.                  Xuancheng Ren, Chuanqi Tan, Sinan Tan, Jianhong
+While it is possible to extend our approach to other             Tu, Peng Wang, Shijie Wang, Wei Wang, Sheng-
+                                                                 guang Wu, Benfeng Xu, Jin Xu, An Yang, Hao Yang,
+programming languages such Python or C, we fo-
+                                                                 Jian Yang, Shusheng Yang, Yang Yao, Bowen Yu,
+cus on Java and JML due to the maturity of its                   Hongyi Yuan, Zheng Yuan, Jianwei Zhang, Xingx-
+associated tooling. For instance, mutation analysis              uan Zhang, Yichang Zhang, Zhenru Zhang, Chang
+for Java is well-established in this ecosystem, en-              Zhou, Jingren Zhou, Xiaohuan Zhou, and Tianhang
+abling high-quality analysis of completeness. Ad-                Zhu. 2023. Qwen technical report. arXiv preprint
+                                                                 arXiv:2309.16609.
+ditionally, Java supports JML annotations, allow-
+ing specifications to be embedded directly within             Clark Barrett, Christopher L Conway, Morgan Deters,
+the code, unlike languages such as Python, which                Liana Hadarean, Dejan Jovanović, Tim King, Andrew
+                                                                Reynolds, and Cesare Tinelli. 2011. cvc4. In Com-
+lack dedicated specification languages. Compared                puter Aided Verification: 23rd International Confer-
+to specification-aware languages like Dafny, JML                ence, CAV 2011, Snowbird, UT, USA, July 14-20,
+enables the specification of a general-purpose pro-             2011. Proceedings 23, pages 171–177. Springer.
+
+
+                                                         10
+Patrick Baudin, Jean-Christophe Filliâtre, Claude                Daya Guo, Qihao Zhu, Dejian Yang, Zhenda Xie, Kai
+  Marché, Benjamin Monate, Yannick Moy, and Vir-                   Dong, Wentao Zhang, Guanting Chen, Xiao Bi,
+  gile Prevosto. 2008. Acsl: Ansi c specification lan-             Y. Wu, Y.K. Li, Fuli Luo, Yingfei Xiong, and Wen-
+  guage. CEA-LIST, Saclay, France, Tech. Rep. v1,                  feng Liang. 2024. Deepseek-coder: When the large
+  2.                                                               language model meets programming – the rise of
+                                                                   code intelligence.
+Saikat Chakraborty, Shuvendu K Lahiri, Sarah
+  Fakhoury, Madanlal Musuvathi, Akash Lal, Aseem                 Dan Hendrycks, Collin Burns, Saurav Kadavath, Akul
+  Rastogi, Aditya Senthilnathan, Rahul Sharma, and                 Arora, Steven Basart, Eric Tang, Dawn Song, and
+  Nikhil Swamy. 2023. Ranking llm-generated loop                   Jacob Steinhardt. Measuring mathematical problem
+  invariants for program verification. arXiv preprint              solving with the math dataset. In Thirty-fifth Con-
+  arXiv:2310.09342.                                                ference on Neural Information Processing Systems
+                                                                   Datasets and Benchmarks Track (Round 2).
+Junkai Chen, Zhiyuan Pan, Xing Hu, Zhenhao Li, Ge Li,
+  and Xin Xia. 2025. Reasoning runtime behavior of a             Abram Hindle, Earl T Barr, Mark Gabel, Zhendong Su,
+  program with llm: How far are we? In Proceedings                 and Premkumar Devanbu. 2016. On the naturalness
+  of the IEEE/ACM 47th International Conference on                 of software. Communications of the ACM, 59(5):122–
+  Software Engineering.                                            131.
+Mark Chen, Jerry Tworek, Heewoo Jun, Qiming                      Xinyi Hou, Yanjie Zhao, Yue Liu, Zhou Yang, Kailong
+ Yuan, Henrique Ponde De Oliveira Pinto, Jared Ka-                 Wang, Li Li, Xiapu Luo, David Lo, John Grundy,
+ plan, Harri Edwards, Yuri Burda, Nicholas Joseph,                 and Haoyu Wang. 2024. Large language models
+ Greg Brockman, et al. 2021. Evaluating large                      for software engineering: A systematic literature re-
+ language models trained on code. arXiv preprint                   view. ACM Transactions on Software Engineering
+ arXiv:2107.03374.                                                 and Methodology, 33(8):1–79.
+Karl Cobbe, Vineet Kosaraju, Mohammad Bavar-                     Xing Hu, Ge Li, Xin Xia, David Lo, and Zhi Jin. 2018.
+  ian, Jacob Hilton, Reiichiro Nakano, Christopher                 Deep code comment generation. In Proceedings
+  Hesse, and John Schulman. 2021. Training veri-                   of the 26th conference on program comprehension,
+  fiers to solve math word problems. arXiv preprint                pages 200–210.
+  arXiv:2110.14168.
+                                                                 Binyuan Hui, Jian Yang, Zeyu Cui, Jiaxi Yang, Day-
+David R Cok. 2011. Openjml: Jml for java 7 by ex-
+                                                                   iheng Liu, Lei Zhang, Tianyu Liu, Jiajun Zhang,
+  tending openjdk. In NASA Formal Methods: Third
+                                                                   Bowen Yu, Kai Dang, et al. 2024. Qwen2. 5-coder
+  International Symposium, NFM 2011, Pasadena, CA,
+                                                                   technical report. arXiv preprint arXiv:2409.12186.
+  USA, April 18-20, 2011. Proceedings 3, pages 472–
+  479. Springer.                                                 Hamel Husain, Ho-Hsiang Wu, Tiferet Gazit, Miltiadis
+Vijay D’silva, Daniel Kroening, and Georg Weis-                    Allamanis, and Marc Brockschmidt. 2019. Code-
+  senbacher. 2008. A survey of automated techniques                searchnet challenge: Evaluating the state of semantic
+  for formal software verification. IEEE Transactions              code search. arXiv preprint arXiv:1909.09436.
+  on Computer-Aided Design of Integrated Circuits                Naman Jain, King Han, Alex Gu, Wen-Ding Li, Fanjia
+  and Systems, 27(7):1165–1178.                                    Yan, Tianjun Zhang, Sida Wang, Armando Solar-
+Michael D Ernst, Jeff H Perkins, Philip J Guo, Stephen             Lezama, Koushik Sen, and Ion Stoica. 2024. Live-
+  McCamant, Carlos Pacheco, Matthew S Tschantz,                    codebench: Holistic and contamination free eval-
+  and Chen Xiao. 2007. The daikon system for dy-                   uation of large language models for code. arXiv
+  namic detection of likely invariants. Science of com-            preprint arXiv:2403.07974.
+  puter programming, 69(1-3):35–45.
+                                                                 Yue Jia and Mark Harman. 2010. An analysis and sur-
+Zhangyin Feng, Daya Guo, Duyu Tang, Nan Duan, Xi-                  vey of the development of mutation testing. IEEE
+  aocheng Feng, Ming Gong, Linjun Shou, Bing Qin,                  transactions on software engineering, 37(5):649–
+  Ting Liu, Daxin Jiang, et al. 2020. Codebert: A                  678.
+  pre-trained model for programming and natural lan-
+  guages. arXiv preprint arXiv:2002.08155.                       Zhijing Jin, Yuen Chen, Felix Leeb, Luigi Gresele,
+                                                                   Ojasv Kamal, Zhiheng Lyu, Kevin Blin, Fernando
+Cormac Flanagan and K Rustan M Leino. 2001. Hou-                   Gonzalez Adauto, Max Kleiman-Weiner, Mrinmaya
+  dini, an annotation assistant for esc/java. In Interna-          Sachan, et al. 2024. Cladder: A benchmark to as-
+  tional Symposium of Formal Methods Europe, pages                 sess causal reasoning capabilities of language models.
+  500–517. Springer.                                               Advances in Neural Information Processing Systems,
+                                                                   36.
+Cormac Flanagan, K Rustan M Leino, Mark Lillibridge,
+  Greg Nelson, James B Saxe, and Raymie Stata. 2002.             Zhijing Jin, Jiarui Liu, Zhiheng Lyu, Spencer Poff, Mrin-
+  Extended static checking for java. In Proceedings of             maya Sachan, Rada Mihalcea, Mona Diab, and Bern-
+  the ACM SIGPLAN 2002 Conference on Program-                      hard Schölkopf. 2023. Can large language models
+  ming language design and implementation, pages                   infer causation from correlation? arXiv preprint
+  234–245.                                                         arXiv:2306.05836.
+
+
+                                                            11
+René Just. 2014. The major mutation framework: Ef-             Yue Liu, Thanh Le-Cong, Ratnadira Widyasari,
+  ficient and scalable mutation analysis for java. In            Chakkrit Tantithamthavorn, Li Li, Xuan-Bach D Le,
+  Proceedings of the 2014 international symposium on             and David Lo. 2024c. Refining chatgpt-generated
+  software testing and analysis, pages 433–436.                  code: Characterizing and mitigating code quality is-
+                                                                 sues. ACM Transactions on Software Engineering
+Florent Kirchner, Nikolai Kosmatov, Virgile Prevosto,            and Methodology, 33(5):1–26.
+  Julien Signoles, and Boris Yakobowski. 2015. Frama-
+  c: A software analysis perspective. Formal aspects           Lezhi Ma, Shangqing Liu, Yi Li, Xiaofei Xie, and Lei
+  of computing, 27(3):573–609.                                   Bu. 2024. Specgen: Automated generation of formal
+                                                                 program specifications via large language models.
+Takeshi Kojima, Shixiang Shane Gu, Machel Reid, Yu-              arXiv preprint arXiv:2401.08807.
+  taka Matsuo, and Yusuke Iwasawa. 2022. Large lan-
+  guage models are zero-shot reasoners. Advances in            Thanhvu Nguyen, Deepak Kapur, Westley Weimer, and
+  neural information processing systems, 35:22199–               Stephanie Forrest. 2014. Dig: A dynamic invariant
+  22213.                                                         generator for polynomial and array invariants. ACM
+                                                                 Transactions on Software Engineering and Method-
+Benjamin Kushigian, Samuel J Kaufman, Ryan Feath-                ology (TOSEM), 23(4):1–30.
+  erman, Hannah Potter, Ardi Madadi, and René Just.
+  2024. Equivalent mutants in the wild: Identifying            Amirfarhad Nilizadeh, Gary T Leavens, Xuan-Bach D
+  and efficiently suppressing equivalent mutants for            Le, Corina S Păsăreanu, and David R Cok. 2021.
+  java programs. In Proceedings of the 33rd ACM SIG-            Exploring true test overfitting in dynamic automated
+  SOFT International Symposium on Software Testing              program repair using formal methods. In 2021 14th
+  and Analysis, pages 654–665.                                  IEEE conference on software testing, verification and
+                                                                validation (ICST), pages 229–240. IEEE.
+Axel van Lamsweerde. 2000. Formal specification: a
+  roadmap. In Proceedings of the Conference on the             OpenAI. 2023. Gpt-3.5 turbo. https://openai.com/
+  Future of Software Engineering, pages 147–159.                 chatgpt.
+
+Quang Loc Le, Azalea Raad, Jules Villard, Josh Berdine,        OpenAI. 2024. Gpt-4o.         https://openai.com/
+  Derek Dreyer, and Peter W O’Hearn. 2022. Finding               index/hello-gpt-4o/.
+  real bugs in big programs with incorrectness logic.
+  Proceedings of the ACM on Programming Languages,             Kexin Pei, David Bieber, Kensen Shi, Charles Sut-
+  6(OOPSLA1):1–27.                                               ton, and Pengcheng Yin. 2023. Can large language
+                                                                 models reason about program invariants? In Inter-
+Thanh Le-Cong, Thanh-Dat Nguyen, Bach Le, and Toby               national Conference on Machine Learning, pages
+  Murray. 2025. Towards reliable evaluation of neural            27496–27520. PMLR.
+  program repair with natural robustness testing. ACM
+  Trans. Softw. Eng. Methodol. Just Accepted.                  Md Rafiqul Islam Rabin, Nghi DQ Bui, Ke Wang, Yijun
+                                                                Yu, Lingxiao Jiang, and Mohammad Amin Alipour.
+Gary T Leavens, Albert L Baker, and Clyde Ruby. 2006.           2021. On the generalizability of neural program
+  Preliminary design of jml: A behavioral interface             models with respect to semantic-preserving program
+  specification language for java. ACM SIGSOFT Soft-            transformations. Information and Software Technol-
+  ware Engineering Notes, 31(3):1–38.                           ogy, 135:106552.
+
+Aixin Liu, Bei Feng, Bing Xue, Bingxuan Wang,                  Baishakhi Ray, Vincent Hellendoorn, Saheel Godhane,
+  Bochao Wu, Chengda Lu, Chenggang Zhao, Chengqi                 Zhaopeng Tu, Alberto Bacchelli, and Premkumar
+  Deng, Chenyu Zhang, Chong Ruan, et al. 2024a.                  Devanbu. 2016. On the" naturalness" of buggy code.
+  Deepseek-v3 technical report.   arXiv preprint                 In Proceedings of the 38th International Conference
+  arXiv:2412.19437.                                              on Software Engineering, pages 428–439.
+
+Jian Liu, Leyang Cui, Hanmeng Liu, Dandan Huang,               Baptiste Roziere, Jonas Gehring, Fabian Gloeckle, Sten
+   Yile Wang, and Yue Zhang. 2021. Logiqa: a                     Sootla, Itai Gat, Xiaoqing Ellen Tan, Yossi Adi,
+   challenge dataset for machine reading comprehen-              Jingyu Liu, Tal Remez, Jérémy Rapin, et al. 2023.
+   sion with logical reasoning. In Proceedings of the            Code llama: Open foundation models for code. arXiv
+   Twenty-Ninth International Conference on Interna-             preprint arXiv:2308.12950.
+   tional Joint Conferences on Artificial Intelligence,
+   pages 3622–3628.                                            Cheng Wen, Jialun Cao, Jie Su, Zhiwu Xu, Shengchao
+                                                                 Qin, Mengda He, Haokun Li, Shing-Chi Cheung,
+Jiawei Liu, Chunqiu Steven Xia, Yuyao Wang, and                  and Cong Tian. 2024. Enchanting program specifica-
+   Lingming Zhang. 2024b. Is your code generated by              tion synthesis by large language models using static
+   chatgpt really correct? rigorous evaluation of large          analysis and program verification. In International
+   language models for code generation. Advances in              Conference on Computer Aided Verification, pages
+   Neural Information Processing Systems, 36.                    302–328. Springer.
+
+
+                                                          12
+An Yang, Baosong Yang, Binyuan Hui, Bo Zheng,
+  Bowen Yu, Chang Zhou, Chengpeng Li, Chengyuan
+  Li, Dayiheng Liu, Fei Huang, Guanting Dong, Hao-
+  ran Wei, Huan Lin, Jialong Tang, Jialin Wang, Jian
+  Yang, Jianhong Tu, Jianwei Zhang, Jianxin Ma, Jin
+  Xu, Jingren Zhou, Jinze Bai, Jinzheng He, Junyang
+  Lin, Kai Dang, Keming Lu, Keqin Chen, Kexin Yang,
+  Mei Li, Mingfeng Xue, Na Ni, Pei Zhang, Peng
+  Wang, Ru Peng, Rui Men, Ruize Gao, Runji Lin,
+  Shijie Wang, Shuai Bai, Sinan Tan, Tianhang Zhu,
+  Tianhao Li, Tianyu Liu, Wenbin Ge, Xiaodong Deng,
+  Xiaohuan Zhou, Xingzhang Ren, Xinyu Zhang, Xipin
+  Wei, Xuancheng Ren, Yang Fan, Yang Yao, Yichang
+  Zhang, Yu Wan, Yunfei Chu, Yuqiong Liu, Zeyu
+  Cui, Zhenru Zhang, and Zhihao Fan. 2024a. Qwen2
+  technical report. arXiv preprint arXiv:2407.10671.
+Zhou Yang, Zhensu Sun, Terry Zhuo Yue, Premkumar
+  Devanbu, and David Lo. 2024b. Robustness, secu-
+  rity, privacy, explainability, efficiency, and usability
+  of large language models for code. arXiv preprint
+  arXiv:2403.07506.
+Zonglin Yang, Li Dong, Xinya Du, Hao Cheng, Erik
+  Cambria, Xiaodong Liu, Jianfeng Gao, and Furu
+  Wei. 2022. Language models as inductive reason-
+  ers. arXiv preprint arXiv:2212.10923.
+Weiwei Zhang, Shengjian Guo, Hongyu Zhang, Yulei
+ Sui, Yinxing Xue, and Yun Xu. 2023. Challenging
+ machine learning-based clone detectors via semantic-
+ preserving code transformations. IEEE Transactions
+ on Software Engineering, 49(5):3052–3070.
+Denny Zhou, Nathanael Schärli, Le Hou, Jason Wei,
+  Nathan Scales, Xuezhi Wang, Dale Schuurmans,
+  Claire Cui, Olivier Bousquet, Quoc Le, et al. 2022.
+  Least-to-most prompting enables complex reason-
+  ing in large language models. arXiv preprint
+  arXiv:2205.10625.
+
+
+
+
+                                                             13
+A    Semantic-preserving Transformations                          • ElseIf2If transforms an If...Else if... structure
+                                                                    into a nested If...Else structure;
+In this study, we curate a set of 18 semantic-
+preserving transformations from recent studies (Le-               • Switch2If transforms a Switch-Case structure
+Cong et al., 2025; Zhang et al., 2023; Rabin et al.,                into an If-Else structure, converting switch-
+2021) including:                                                    based logic into a series of conditional checks.
+    • VariableRenaming-1 replaces a variable                      • SwapStatement swaps two statements that
+      name by its first characters;                                 have no control or data dependency;
+    • VariableRenaming-1 replaces a variable                      • ReverseIf switches the code blocks in the if
+      name by substitutions derived from Code-                      statement and the corresponding else state-
+      BERT (Feng et al., 2020);                                     ment, inverting the condition and its associ-
+                                                                    ated logic.
+    • SwitchRelation transforms relational expres-
+      sions by swapping the operands. For example,                • If2CondExp changes a single if statement
+      the expression a < b is transformed into b >                  into a conditional expression statement, sim-
+      a.                                                            plifying the code into a more concise
+                                                                    form. For example, if (condition) {
+    • Unary2Add modifies unary operations or in-
+                                                                    StatementA } else { StatementB }
+      crements by converting them into normal as-
+                                                                    becomes condition ?          StatementA :
+      signment statements. For instance, i++; is
+                                                                    StatementB.
+      transformed into i = i + 1;.
+                                                                  • CondExp2If changes a conditional expres-
+    • Add2Equal converts add/subtract assign-
+                                                                    sion statement into a single if statement. For
+      ments into equal assignments. For example, a
+                                                                    example, condition ?           StatementA :
+      += 9; is transformed into a = a + 9;, and b
+                                                                    StatementB becomes if (condition) {
+     -= 10; is transformed into b = b - 10;.
+                                                                    StatementA } else { StatementB }.
+    • MergeVarDecl merges multiple variable dec-
+                                                                  • DividingComposedIf divides an if statement
+      larations into a single statement. For instance,
+                                                                    with a compound condition (∧, ∨, −) into
+      int a; and int b; are merged into int a,
+                                                                    two nested if-statements, breaking down com-
+      b;.
+                                                                    plex conditions into simpler, more manage-
+    • InfixDividing divides an in/pre/post-fix ex-                  able parts.
+      pression into two separate expressions, storing
+                                                              B     Evaluation Metrics
+      intermediate results in a temporary variable.
+      For example, x = a + b * c is transformed               In this appendix, we present the formal definition
+      into temp = b * c; followed by x = a +                  and implementation details of our evaluation met-
+      temp.                                                   rics, presented in Section 3.2
+
+    • SwitchEqualExp switches the two expres-                 B.1    Consistency Metrics
+      sions on both sides of an infix expression              Given a benchmark dataset D, an LLM L, and a
+      where the operator is =. For instance, a == b           verification tool V, success rate (SR) and failure
+      is transformed into b == a.                             rate (FR) are formally defined as follows:
+    • SwitchStringEqual switches the order
+      of string equality checks. For exam-                                 {r ∈ D | g = L(r) ∧ V(g, r) = ok}
+      ple, a.equals(b) is transformed into                    SR(L) =                                        ,
+                                                                                         |D|
+      b.equals(a).
+    • For2While transforms a for-loop into a while-                        {r ∈ D | g = L(r) ∧ V(g, r) = fail}
+                                                              F R(L) =                                         ,
+      loop, restructuring the loop for different con-                                     |D|
+      trol flow requirements.
+                                                                where g = L(p) is the specification generated
+    • While2For transforms a while-loop into a for-           by L for the reference program r, and V(g, p) de-
+      loop;                                                   notes the verification result of g on p using V. To
+
+                                                         14
+ensure the consistency between the generated spec-            C    Evaluated Large Language Models
+ification and the reference program, we employ
+OpenJML (Cok, 2011), a widely used program                    We evaluate the following models with our Formal-
+verification tool. Specifically, we utilize its latest        Bench benchmark:
+version (21.0) in the esc mode (Extended Static
+Checker (Flanagan et al., 2002)) with the CVC4                    • Open-source LLMs:
+SMT solver (Barrett et al., 2011). Additionally, we
+enable arithmetic mode and assume that pointers                      – CodeQwen-1.5: CodeQwen-1.5-7B (Bai
+are nullable by default.                                               et al., 2023)
+                                                                     – CodeQwen-2.5: Qwen2.5-Coder-32B-
+B.2     Completeness Metrics
+                                                                       Instruct (Yang et al., 2024a; Hui et al.,
+For a generated specification g and a reference                        2024)
+program r, the completeness rate (CR) is formally
+                                                                     – CodeLLama: CodeLlama-34b-Instruct-
+defined as follows:
+                                                                       hf (Roziere et al., 2023)
+                                                                     – DeepSeekCoder (Guo et al., 2024)
+                 {p ∈ P(r) | V(g, p) ̸= ok}
+      CR(g, r) =                            ,
+                          |P(r)|                                  • Proprietary LLMs:
+   where P(r) is the set of mutants for r, and
+                                                                     – DeepSeek-V3-671B (Liu et al., 2024a)
+V(g, p) is the verification result of g on mutant
+p. Higher CR indicates greater completeness, as g                    – GPT3.5: GPT-3.5-turbo (OpenAI, 2023)
+detects more faults. To generate sP(r), we utilize                   – GPT-4o (OpenAI, 2024)
+Major (Just, 2014), a widely recognized mutation                     – Claude: Claude-3.5-Sonnet (Anthropic,
+testing framework, using its latest version (3.0.1).                   2024)
+To mitigate the generation of equivalent mutants,
+we further employ EMS (Kushigian et al., 2024), a
+state-of-the-art equivalent mutant suppression tech-          D    Experimental Settings
+nique.
+                                                              To query LLMs, we implemented our framework
+B.3     Robustness Metrics                                    using LangChain, an open-source framework de-
+                                                              signed to streamline the development of applica-
+To evaluate the robustness of LLMs, we leverage a
+                                                              tions leveraging llm. For running open-source
+set of 18 semantic-preserving transformations, pre-
+                                                              LLMs, we use an NVIDIA A100 GPU with 80GB
+sented in Section A. Given p, its set of transformed
+                                                              of VRAM and an Intel® Xeon® Gold 6326 CPU
+programs T , LLM L, and verification tool V, with
+                                                              operating at 2.90 GHz. For running the verification
+g = L(p) verified as correct (V(g, p) = ok), Flip
+                                                              tool, we leverage an Intel® Xeon® Platinum 8358
+Rate (FlR) is defined as follows:
+                                                              CPU operating at 2.90 GHz with 28 CPU cores and
+                                                              1953GB of RAM.
+                {t ∈ T | g ′ = L(t) ∧ V(g ′ , t) ̸= ok}
+F lR(p, T ) =                                           .
+                                |T |                      E        Constructions of
+                                                                   FormalBench-Diverse-Natural
+   Moreover, we also measure the consistency and
+completeness metrics of LLMs on our transformed               To construct FormalBench-Diverse-Natural, we
+dataset. Since transformations may not apply uni-             first assess the naturalness of semantic-preserving
+versally, we normalize metrics over applicable                transformations by measuring the relative change
+transformations. For a reference program r, its               in cross-entropy, following established methods in
+set of transformed programs T , and metric M, the             previous studies (Le-Cong et al., 2025; Ray et al.,
+normalized metric M′ is defined as follows:                   2016; Hindle et al., 2016). We then select 50% of
+                        P
+                              M(t)                            the transformations, sorted by naturalness score.
+                ′
+              M (T ) = t∈T          ,                         Finally, we choose programs with at least three
+                            |T |
+                                                              transformations to avoid bias in the calculation of
+where M can be SR, F R, or CR.                                normalized metrics.
+
+                                                         15
+  F    Distribution of Verification success and
+       failures over different control-flow
+       types.
+  In this section, we present the distribution of verifi-
+  cation success and failures over different control-
+  flow types for three evaluated LLMs.
+
+
+
+
+                                                                      Figure 8: Verification Failures of GPT-4o
+
+
+
+
+    Figure 6: Verification Failures of Claude-3.5-Sonnet
+
+
+
+
+                                                                     Figure 9: Verification Successes of GPT-4o
+
+
+                                                             3     // @ requires xs != null && xs . length > 0;
+                                                             4     // @ ensures \ result != null && \ result . length ==
+                                                                    xs . length ;
+                                                             5     // @ ensures Arrays . equals (\ result , xs ) ;
+                                                             6     public static int [] lcopy ( int [] xs ) {
+                                                             7           int [] res = new int [ xs . length ];
+                                                             8           System . arraycopy ( xs , 0 , res , 0 , xs . length );
+                                                             9           return res ;
+                                                            10     }
+   Figure 7: Verification Successes of Claude-3.5-Sonnet    11 }
+
+
+
+                                                             1 public class CountCharac {
+                                                             2
+  G     Verifiable LLM-generated                             3     // @ requires str1 != null ;
+                                                                   // @ ensures \ result == str1 . length () ;
+        Specifications                                       4
+                                                             5     public static int countCharac ( String str1 ) {
+                                                             6          return str1 . length () ;
+  In this section, we provide several successful cases       7     }
+                                                             8 }
+  of LLM-generated specification, which can be ver-
+                                                       1 import java . io .*;
+  ified to be correct by OpenJML.                      2 import java . lang .*;
+ 1 class Maximum {                                           3 import java . util .*;
+ 2                                                           4 import java . math .*;
+ 3     /* @                                                  5
+ 4     @ requires a >= 0     && b >= 0;                      6 class AsciiValue {
+ 5     @ ensures \ result    == a || \ result == b ;         7     // @ requires k != null && k . length () == 1;
+ 6     @ ensures \ result    >= a && \ result >= b ;         8     // @ ensures \ result == ( k . length () == 1? ( int ) k
+ 7     @ */                                                         . charAt (0) : -1) ;
+ 8     public static int     maximum ( int a , int b ) {     9     public static int asciiValue ( String k ) {
+ 9          return a > b ?   a : b;                         10          if ( k . length () == 1) {
+10     }                                                    11               return ( int ) k . charAt (0) ;
+11 }                                                        12          } else {
+                                                            13               return -1;
+1 class Lcopy {                                             14          }
+2                                                           15     }
+
+
+
+                                                            16
+                                                                      H    Failure Analysis
+                                                                      Since each specification can contain failures at mul-
+                                                                      tiple locations, our analysis begins by separating
+                                                                      these errors into atomic errors. We then conduct
+                                                                      a manual analysis of each error to identify com-
+                                                                      mon patterns in their error messages. For example,
+                                                                      failures related to postconditions consistently in-
+                                                                      clude the following string in their messages: "The
+                                                                      prover cannot establish an assertion (Postcondi-
+                                                                      tion)". Based on these patterns, we build a sim-
+                                                                      ple pattern-matching technique to classify failures.
+                                                                      This process was applied iteratively until all uniden-
+       Figure 10: Verification Failures of DeepSeek-V3                tified patterns were resolved. In total, we identified
+                                                                      XXX distinct types of failures. The ten most fre-
+                                                                      quently occurring failure types are presented and
+                                                                      discussed in detail.
+                                                                          Syntax Errors.. LLMs frequently produce for-
+                                                                      mal specifications containing syntactic errors. Al-
+                                                                      though the incidence of such issues can be partially
+                                                                      mitigated through the provision of more detailed
+                                                                      prompts or instructions, they remain a common oc-
+                                                                      currence. For instance, in the following code snip-
+                                                                      pet, GPT-4o erroneously includes the ‘assignable‘
+                                                                      keyword within a loop invariant clause, thereby
+                                                                      violating the syntactic rules of the Java Modeling
+                                                                      Language.
+                                                                  1 class ReverseArrayLists {
+                                                                  2         // Some code here
+       Figure 11: Verification Successes of DeepSeek-V3           3
+                                                                  4         /* @
+                                                                  5            @ assignable result [*];
+                                                                  6            @ */
+                                                                  7         for ( int i = 0; i < lists . length ; i ++) {
+16 }                                                              8               // Some code here
+                                                                  9         }
+1 class CheckOddParity {                                         10
+2                                                                11         return result ;
+3     // @ requires x <= Integer . MAX_VALUE && x >=             12     }
+          Integer . MIN_VALUE ;                                  13 }
+4        // @ ensures \ result == ( x % 2!= 0) ;
+5        public static Boolean checkOddParity ( int x ) {                Unsupported Inductive Quantifiers. LLMs fre-
+6             return x % 2!= 0;
+7        }                                                            quently necessitate the use of inductive quantifiers,
+8 }
+                                                                      such as ‘num_of‘, ‘sum‘, and ‘product‘, within
+1 class SwapArray {
+2
+                                                                      formal specifications, as in the following example:
+3     // @ requires newArray != null && 0 <= newArray .           1   import    java . io .*;
+          length < Integer . MAX_VALUE ;                          2   import    java . lang .*;
+4        // @ ensures \ old ( newArray . length ) == 0 == >       3   import    java . util .*;
+          newArray . length == 0;                                 4   import    java . math .*;
+5        // @ ensures \ old ( newArray . length ) > 0 == >        5
+          newArray [0] == \ old ( newArray [\ old ( newArray .    6   class CountSetBits {
+          length ) -1]) ;                                         7
+6        // @ ensures \ old ( newArray . length ) > 0 == >        8       /* @
+          newArray [\ old ( newArray . length ) -1] == \ old (    9          @ requires n >= 0;
+          newArray [0]) ;                                        10          @ ensures \ result >= 0;
+ 7       public static int [] swapArray ( int [] newArray ) {    11          @ ensures \ result == (\ sum int i ; 1 <= i && i
+ 8            if ( newArray . length == 0) {                               <= n ; Integer . bitCount ( i ) ) ;
+ 9                 return newArray ;                             12          @ */
+10            }                                                  13       public static int countSetBits ( int n ) {
+11            int first = newArray [0];                          14             int count = 0;
+12            int last = newArray [ newArray . length - 1];      15
+13            newArray [0] = last ;                              16              // @ maintaining count >= 0;
+14            newArray [ newArray . length - 1] = first ;        17              // @ maintaining count == (\ sum int j ; 1 <= j
+15            return newArray ;                                                && j <= i -1; Integer . bitCount ( j ) ) ;
+16       }                                                       18              // @ maintaining i >= 1 && i <= n +1;
+17 }                                                             19              for ( int i = 1; i <= n ; i ++) {
+                                                                 20                   count += Integer . bitCount ( i ) ;
+
+
+
+                                                                 17
+21          }                                                          19            int [][] res = new int [ n ][2];
+22          return count ;                                             20
+23     }                                                               21            int index = 0;
+24 }                                                                   22
+                                                                       23            /* @
+      However, these constructs are generally unsup-                   24   @ loop_invariant 0 <= i <= n ;
+                                                                       25   @ loop_invariant 0 <= index <= i ;
+   ported by deductive verification techniques. The                    26   @ loop_invariant (\ forall int k ; 0 <= k <
+                                                                    index ;
+   semantic interpretation of such operators inher- 27                      @        (\ exists int j ; 0 <= j < testArray .
+                                                                    length ;
+   ently demands inductive reasoning, encompassing 28                       @             res [ k ][0] == ordArray [ k ] && res [
+   tasks like counting elements, aggregating values                 k ][0] == testArray [ j ][0] && res [ k ][1] ==
+                                                                    testArray [ j ][1]) ) ;
+   over a range, or computing multiplicative products. 29                   @ decreases n - i ;
+                                                                            @ */
+   These forms of reasoning pose significant chal- 30      31            for ( int i = 0; i < n ; i ++) {
+   lenges for Satisfiability Modulo Theories (SMT) 32                          /* @
+                                                           33                     @ loop_invariant 0 <= j <= testArray .
+   solvers, which underpin tools such as OpenJML                    length ;
+                                                                                  @ loop_invariant 0 <= index <= i ;
+   and the majority of deductive verification frame- 34    35                     @ loop_invariant (\ forall int k ; 0 <=
+   works. Consequently, to circumvent the limitations 36            k < index ;
+                                                                                  @       (\ exists int m ; 0 <= m <
+   associated with the direct use of inductive quanti-              testArray . length ;
+                                                           37                     @             res [ k ][0] == ordArray [ k ] &&
+   fiers, practitioners in formal methods must refor-               res [ k ][0] == testArray [ m ][0] && res [ k ][1] ==
+                                                                    testArray [ m ][1]) ) ;
+   mulate specifications using inductive steps. This 38                           @ decreases testArray . length - j ;
+   involves the definition of auxiliary mathematical 39                           @ */
+                                                           40                  for ( int j = 0; j < testArray . length ; j
+   functions and lemmas via model methods, thereby                  ++) {
+                                                                                     if ( testArray [ j ][0] == ordArray [ i ])
+   facilitating the verifier’s ability to reason about the 41       {
+   intended program behavior.                              42                             res [ index ++] = testArray [ j ];
+                                                           43                             break ;
+      Postcondition Failures. This error occurs when 44                              }
+                                                           45                  }
+   the postcondition—a condition that must hold true 46                  }
+   after the execution of a program or function—is 47      48            return res ;
+   not satisfied. This type of semantic error typically 49         }
+                                                           50 }
+   arises when verifiers are unable to confirm that the 51
+                                                              // Error Message :
+   program’s logic guarantees the postcondition under 52   53 // / tmp / ReArrangeTuples . java :49: verify : The prover
+   all valid inputs and scenarios. The root causes of               cannot establish an assertion ( Postcondition : /
+                                                                    tmp / ReArrangeTuples . java :14:) in method
+   this error include: (1) an incorrect or incomplete                reArrangeTuples
+   postcondition, (2) wrong/weak preconditions that
+   prevent the program from reaching a state where               Arithmetic Operation Range Failures.. This
+   the postcondition holds, or (3) incomplete reason- error occurs when arithmetic overflows cause com-
+   ing about the programs, leading to insufficient infor- putations to exceed the allowable range of values.
+   mation for the verifier to verify the postcondition. Such errors frequently occur because LLMs of-
+   An example of this class of error is provided below. ten fail to adequately reason about the necessary
+ 1 import java . io .*;                                       bounds of variables within a program. As a result,
+ 2 import java . lang .*;
+ 3 import java . util .*;
+                                                              they may generate specifications or code that do
+ 4 import java . math .*;                                     not account for the potential of arithmetic overflow
+ 5
+ 6 class ReArrangeTuples {                                    under certain input conditions. An example of this
+ 7
+ 8      /* @
+                                                              class of error is provided below.
+ 9        @ requires testArray != null && ordArray !=                   1   // failed
+        null ;                                                          2
+10        @ requires testArray . length == ordArray . length            3   import java . io .*;
+        ;                                                               4   import java . lang .*;
+11        @ requires (\ forall int i ; 0 <= i < testArray .             5   import java . util . Arrays ;
+        length ; testArray [ i ] != null && testArray [ i ].            6
+        length == 2) ;                                                  7   class RemoveNested {
+12        @ ensures \ result != null && \ result . length ==            8
+          ordArray . length ;                                           9       /* @
+13        @ ensures (\ forall int i ; 0 <= i < ordArray .              10          @ requires testTup != null ;
+        length ;                                                       11          @ requires (\ forall int i ; 0 <= i && i <
+14        @                 (\ exists int j ; 0 <= j <                           testTup . length ;
+        testArray . length ;                                           12          @           testTup [ i ] == null ||
+15        @                      \ result [ i ][0] == ordArray [ i ]   13          @           testTup [ i ] instanceof Integer ||
+          && \ result [ i ][0] == testArray [ j ][0] && \ result       14          @           ( testTup [ i ] instanceof Object [] &&
+        [i ][1] == testArray [ j ][1]) ) ;                             15          @             (\ forall int j ; 0 <= j && j < ((
+16        @ */                                                                   Object []) testTup [ i ]) . length ;
+17     public static int [][] reArrangeTuples ( int [][]               16          @              (( Object []) testTup [ i ]) [ j ] == null
+        testArray , int [] ordArray ) {                                           ||
+18           int n = ordArray . length ;                               17          @              (( Object []) testTup [ i ]) [ j ]
+
+
+
+                                                                       18
+          instanceof Integer ) ) ) ;                                      < i ; result == arr [ j ]) ;
+18         @ ensures \ result != null ;                         21            for ( int i = 1; i < arr . length ; i ++) {
+19         @ ensures \ result . length <= testTup . length ;    22                if ( arr [ i ] > min ) {
+20         @ ensures (\ forall int i ; 0 <= i && i < \          23                     result = result > min ? result : min
+          result . length ;                                               ;
+21         @           (\ exists int j ; 0 <= j && j <          24                } else {
+          testTup . length ;                                    25                     min = arr [ i ];
+22         @            testTup [ j ] instanceof Integer && \   26                }
+          result [i] == ( Integer ) testTup [ j ]) ) ;          27            }
+23         @ */                                                 28            return result ;
+24       public static int [] removeNested ( Object []          29       }
+          testTup ) {                                           30 }
+25            int [] temp = new int [ testTup . length ];       31
+26            int count = 0;                                    32 // Error Message :
+27                                                              33 // / tmp / NthNums . java :24: verify : The prover cannot
+28           // @ maintaining 0 <= count && count <=                      establish an assertion ( Postcondition : / tmp /
+          testTup . length ;                                              NthNums . java :13:) in method nthNums
+29           // @ maintaining count <= temp . length ;
+30           for ( Object obj : testTup ) {
+31                if ( obj instanceof Object []) {                      Assertion Failures.. This error occurs when an
+32                     Object [] l = ( Object []) obj ;              assertion, a condition that must hold true at a spe-
+33                     for ( Object e : l ) {
+34                           if ( e instanceof Integer ) {           cific point in the program, evaluates to false during
+35                           }
+36                     }                                             execution. This type of error typically arises due to
+37                } else if ( obj instanceof Integer ) {             (1) incorrect assertions, (2) incomplete reasoning
+38                     temp [ count ++] = ( Integer ) obj ;
+39                }                                                  about program behavior, leading to insufficient in-
+40           }
+41           return Arrays . copyOf ( temp , count ) ;               formation for the verifier to verify the assertions, or
+42       }
+43 }
+                                                                     (3) insufficient preconditions that fail to guarantee
+44                                                                   the assertion. An example of this class of error is
+45 // Error Message :
+46 // / tmp / RemoveNested . java :37: verify : The prover           provided below.
+          cannot establish an assertion (                        1   // failed
+          ArithmeticOperationRange ) in method                   2
+          removeNested : overflow in int sum                     3   import   java . io .*;
+                                                                 4   import   java . lang .*;
+                                                                 5   import   java . util .*;
+        Loop Invariant Failures.. This error occurs              6   import   java . math .*;
+     when the loop invariant, a condition that must hold         7
+                                                            class FindMinDiff {
+                                                                 8
+     true before the loop begins and remain true af-             9
+                                                                // @ requires arr != null ;
+                                                                10
+     ter each iteration, is not properly established or         // @ requires n > 0;
+                                                                11
+                                                                // @ requires n == arr . length ;
+                                                                12
+     maintained. This semantic error typically arises           // @ ensures \ result >= 0;
+                                                                13
+     when verifiers fail to confirm the correctness of          // @ ensures (\ forall int i , j ; 0 <= i && i < n
+                                                                14
+                                                                 && 0 <= j && j < n ; Math . abs ( arr [ i ] - arr [ j ])
+     the synthesized loop invariant. The causes of this          >= \ result ) ;
+                                                         15     public static int findMinDiff ( int [] arr , int n)
+     error include: (1) an incorrect loop invariant, (2)         {
+     wrong/weak preconditions that prevent the invari- 16            // @ assume n > 0 && arr != null && n == arr .
+                                                                 length ;
+     ant from holding at the start of the loop, or (3) 17
+                                                         18          int minDiff = Integer . MAX_VALUE ;
+     incomplete reasoning about the loop, leading to 19              // @ maintaining minDiff == Integer . MAX_VALUE
+     insufficient information for the verifier to verify           || (\ forall int k ; 0 <= k && k < i ; minDiff <=
+                                                                   Math . abs ( arr [ i ] - arr [ k ]) ) ;
+     the invariant. An example of this class of error is 20          for ( int i = 0; i < n - 1; i ++) {
+                                                         21                // @ maintaining minDiff == Integer .
+     provided below.                                             MAX_VALUE || (\ forall int k ; 0 <= k && k < i ;
+ 1   // failed                                                            minDiff <= Math . abs ( arr [ i ] - arr [ k ]) ) ;
+ 2                                                              22                   for ( int j = i + 1; j < n ; j ++) {
+ 3   import   java . io .*;                                     23                       int diff = Math . abs ( arr [ i ] - arr [ j ])
+ 4   import   java . lang .*;                                             ;
+ 5   import   java . util .*;                                   24                       // @ assert diff == Math . abs ( arr [ i ] -
+ 6   import   java . math .*;                                               arr [ j ]) ;
+ 7                                                              25
+ 8   class GetGcd {                                             26                       if ( diff < minDiff ) {
+ 9                                                              27                            minDiff = diff ;
+10       // @ requires arr != null && arr . length > 0;         28                       }
+11       // @ ensures (\ forall int i ; 0 <= i && i < arr .     29                       // @ assert minDiff <= diff ;
+          length ; arr [ i ] >= 0) ;                            30                }
+12       // @ ensures (\ forall int i ; 0 <= i && i < arr .     31           }
+          length ; \ result <= arr [ i ]) ;                     32           // @ assert (\ forall int i , j ; 0 <= i && i <
+13       // @ ensures (\ exists int i ; 0 <= i && i < arr .               n && 0 <= j && j < n ; Math . abs ( arr [ i ] - arr [ j ])
+          length ; \ result == arr [ i ]) ;                                >= minDiff ) ;
+14       public static int getGcd ( int [] arr ) {              33           return minDiff ;
+15            int result = 0;                                   34       }
+16            int min = arr [0];                                35 }
+17            // @ maintaining 0 <= i && i <= arr . length ;    36
+18            // @ maintaining (\ forall int j ; 0 <= j && j    37 // Error Message :
+          < i; arr [ j ] >= 0) ;                                38 // / tmp / FindMinDiff . java :31: verify : The prover
+19            // @ maintaining result <= min ;                            cannot establish an assertion ( Assert ) in
+20            // @ maintaining (\ exists int j ; 0 <= j && j              method findMinDiff
+
+
+
+                                                                19
+      Null Dereference.. This error occurs when a 60 // / tmp / FindCharLong . java :25: verify : The prover
+                                                             cannot establish an assertion (
+   null pointer is dereferenced, leading to undefined        PossiblyNullDeReference ) in method findCharLong
+   behavior or runtime failures. These issues typically
+                                                           Divide By Zero.. This error occurs when a divi-
+   arise since LLMs do not properly reason about pre-
+                                                        sion operation attempts to divide by zero, leading
+   conditions for ensuring the non-nullness of objects,
+                                                        to undefined behavior. These issues typically arise
+   such as arrays. An example of this class of error is
+                                                        due to missing or incomplete specifications of the
+   provided below.
+ 1 // failed
+                                                        values of variables. The root causes can vary and
+ 2                                                      include insufficient preconditions, missing loop in-
+ 3 import java . io .*;
+ 4 import java . lang .*;                               variants, or the absence of assertions to enforce
+ 5 import java . util .*;
+ 6 import java . math .*;
+                                                        non-zero denominators. An example of this class
+ 7                                                      of error is provided below.
+ 8 class FindCharLong {
+ 9                                                                  1   import   java . io .*;
+10     /* *                                                         2   import   java . lang .*;
+11      * Finds all words in the given text that are at             3   import   java . util .*;
+         least 4 characters long .                                  4   import   java . math .*;
+12      *                                                           5
+13      * @param text the input string to search for                6   class RoundNum {
+        words                                                       7
+14      * @return an array of words with at least 4                 8       /* *
+        characters                                                  9         * @requires m > 0; // The divisor must be
+15      * @throws NullPointerException if text is null                       positive .
+16      *                                                          10         * @ensures \ result >= 0; // The result will be
+17      * @ensures \ result != null && (\ forall int i ; 0                   non - negative .
+          <= i && i < \ result . length ; \ result [ i ]. length   11         * @ensures \ result % m == 0; // The result will
+        () >= 4) &&                                                            be a multiple of m .
+18      *             (\ forall String word ; (\ exists int i      12         * @ensures \ result <= n ; // The result will be
+        ; 0 <= i && i < \ result . length ; \ result [ i ].                  less than or equal to n .
+        equals ( word ) ) <== >                                    13         * @ensures (\ forall int i ; \ result < i && i <=
+19      *             ( word . length () >= 4 && (\ exists int               n ; i % m != 0) ;
+        j; 0 <= j && j < words . length ; words [ j ]. equals (    14         *    // There is no multiple of m between \
+        word ))))                                                            result and n .
+20      */                                                         15         */
+21     public static String [] findCharLong ( String text )        16       public static int roundNum ( int n , int m ) {
+         {                                                         17            /* @ loop_invariant
+22          // @ requires text != null ;                           18                     0 <= i <= n &&
+23          // @ ensures \ result != null ;                        19                     (\ forall int j ; i < j && j <= n ; j % m
+24          // @ ensures (\ forall int i ; 0 <= i && i < \                     != 0) ;
+        result . length ; \ result [ i ]. length () >= 4) ;        20                  // i is non - negative , i is less than or
+25                                                                           equal to n , and
+26         String [] words = text . split ( " \\ s + " ) ;         21                  // there is no multiple of m between i
+27         int count = 0;                                                    and n .
+28                                                                 22               @ */
+29         // Count words with 4 or more characters                23            for ( int i = n ; i >= 0; i - -) {
+30         /* @ loop_invariant 0 <= count && count <=              24                  // @ assert i >= 0; // i is non - negative .
+        words . length ;                                           25                  if ( i % m == 0) {
+31            @ loop_invariant (\ forall int k ; 0 <= k &&         26                        return i ;
+         k < count ; words [ k ]. length () >= 4) ;                27                  }
+32            @ decreases words . length - count ;                 28            }
+33            @ */                                                 29            // @ assert false ; // This code should never
+34         for ( String word : words ) {                                     be reached .
+35               if ( word . length () >= 4) {                     30            return -1;
+36                    count ++;                                    31       }
+37               }                                                 32 }
+38         }                                                       33
+39                                                                 34 // Error Message :
+40         String [] result = new String [ count ];                35 // / tmp / RoundNum . java :26: verify : The prover cannot
+41         int index = 0;                                                   establish an assertion ( PossiblyDivideByZero )
+42                                                                          in method roundNum
+43         // Collect words with 4 or more characters
+44         /* @ loop_invariant 0 <= index && index <=                      Invalid Specifications.. LLMs, particularly
+        count ;
+45            @ loop_invariant (\ forall int k ; 0 <= k &&              open-source variants, frequently produce specifica-
+         k < index ; result [ k ]. length () >= 4) ;
+46            @ loop_invariant (\ forall int k ; 0 <= k &&              tions expressed in natural language rather than in
+         k < index ;                                                    the required formal syntax. Such outputs are not
+47            @       (\ exists int j ; 0 <= j && j < words .
+        length ; result [ k ]. equals ( words [ j ]) ) ) ;              interpretable by formal verification tools and thus
+48            @ decreases words . length - index ;
+49            @ */                                                      constitute invalid specifications.
+50         for ( String word : words ) {
+51               if ( word . length () >= 4) {
+                                                                           Array Index Failures.. This error occurs when
+52                    result [ index ++] = word ;                       an array index exceeds its valid bounds, leading to
+53               }
+54         }                                                            potential runtime failures. These issues typically
+55         return result ;
+56     }                                                                arise due to missing conditions or specifications
+57 }                                                                    regarding the array’s length or the bounds of the
+58
+59 // Error Message :                                                   index. An illustrative example of this type of error
+
+                                                                   20
+     is presented below.                                                  Zero-shot prompt
+ 1   // failed
+ 2                                                                        (System) You are an expert in Java Modeling Lan-
+ 3   import    java . io .*;
+ 4   import    java . lang .*;
+                                                                          guage (JML). You will be provided with Java code
+ 5   import    java . util .*;                                            snippets and their task descriptions. Your task is to
+ 6   import    java . math .*;                                            generate JML specifications for the given Java code.
+ 7                                                                        The specifications should be written as annotations
+ 8   class Sum {
+ 9       /* @ public normal_behavior
+                                                                          within the Java code and must be compatible with the
+10          @ requires n >= 0;                                            OpenJML tool for verification. Ensure the specifica-
+11          @ requires n < Integer . MAX_VALUE ;                          tions include detailed preconditions, postconditions,
+12          @ ensures \ result >= 0;                                      necessary loop invariants, invariants, assertions, and
+13          @ ensures n <= 1 == > \ result == 0;
+14          @ */
+                                                                          any relevant assumptions.
+15       public static int sum ( int n ) {                                (User) Please generate JML specifications for the
+16             // @ assume n >= 0;                                        provided Java code.
+17             int [] sumOfPrimeDivisors = new int [ n + 1];              ### CODE
+18
+19              // @ assume sumOfPrimeDivisors != null ;
+                                                                          {code}
+20              // @ assume sumOfPrimeDivisors . length == n +
+          1;
+21              sumOfPrimeDivisors [0] = 0;
+22
+23
+                sumOfPrimeDivisors [1] = 0;                               Few-shot prompt
+24           /* @ loop_invariant 2 <= i && i <= n + 1;
+25              @ loop_invariant \ forall int k ; 0 <= k &&               (System) You are an expert in Java Modeling Lan-
+          k < i;                                                          guage (JML). You will be provided with Java code
+26              @       sumOfPrimeDivisors [ k ] >= 0;
+27              @ loop_invariant sumOfPrimeDivisors [0] ==
+                                                                          snippets. Your task is to generate JML specifications
+          0;                                                              for the given Java code. The specifications should be
+28              @ loop_invariant sumOfPrimeDivisors [1] ==                written as annotations within the Java code and must
+          0;                                                              be compatible with the OpenJML tool for verifica-
+29              @ decreases n - i ;
+30              @ */
+                                                                          tion. Ensure the specifications include detailed pre-
+31           for ( int i = 2; i <= n ; i ++) {                            conditions, postconditions, necessary loop invariants,
+32                 if ( sumOfPrimeDivisors [ i ] == 0) {                  invariants, assertions, and any relevant assumptions.
+33                      /* @ loop_invariant j >= i ;                      Please also adhere to the following syntax guidelines
+34                         @ loop_invariant j <= n + i ;
+35                         @ loop_invariant \ forall int k ; i
+                                                                          for JML:
+          <= k && k < j && k % i == 0;                                    JML text is written in comments that either:
+36                         @       sumOfPrimeDivisors [ k ] >= i ;        a) begin with //@ and end with the end of the line, or
+37                         @ decreases n - j ;                            b) begin with /*@ and end with */. Lines within such
+38                         @ */
+39                      for ( int j = i ; j <= n ; j += i ) {
+                                                                          a block comment may have the first non-whitespace
+40                            // @ assume sumOfPrimeDivisors [ j ]        characters be a series of @ symbols.
+           + i <= Integer . MAX_VALUE ;                                   {examples}
+41                            sumOfPrimeDivisors [ j ] += i ;             (User) Please generate JML specifications for the
+42                      }
+43                 }
+                                                                          provided Java code.
+44           }                                                            ### CODE
+45                                                                        {code}
+46            // @ assert sumOfPrimeDivisors [ n ] >= 0;
+47            return sumOfPrimeDivisors [ n ];
+48      }
+49 }
+50                                                                        Chain-of-thought prompt
+51 // Error Message :
+52 // / tmp / Sum . java :21: verify : The prover cannot
+          establish an assertion ( PossiblyTooLargeIndex )
+                                                                          (System) You are an expert in Java Modeling Lan-
+          in method sum                                                   guage (JML). You will be provided with Java code
+                                                                          snippets. Your task is to generate JML specifications
+                                                                          for the given Java code. The specifications should be
+                                                                          written as annotations within the Java code and must
+                                                                          be compatible with the OpenJML tool for verifica-
+                                                                          tion. Ensure the specifications include detailed pre-
+                                                                          conditions, postconditions, necessary loop invariants,
+                                                                          invariants, assertions, and any relevant assumptions.
+                                                                          Please also adhere to the following syntax guidelines
+                                                                          for JML:
+     I   Prompts                                                          JML text is written in comments that either:
+                                                                          a) begin with //@ and end with the end of the line, or
+                                                                          b) begin with /*@ and end with */. Lines within such
+                                                                          a block comment may have the first non-whitespace
+                                                                          characters be a series of @ symbols.
+                                                                          {examples}
+                                                                          (User) Please generate JML specifications for the
+     In this section, we present prompt templates used                    provided Java code.
+                                                                          ### CODE
+     in this study for specification generation, including                {code}
+     zero-shot, few-shot, chain-of-thought, and least-to-                 Let’s think step by step!
+     most prompts.
+
+                                                                     21
+    Least-to-Most prompt                                          Fixing prompt for Syntax Errors
+    (System) You are an expert in Java Modeling Lan-              (System) You are an experts on Java Modeling Lan-
+    guage (JML). You will be provided with Java code              guage (JML). Your task is to fix the JML specifica-
+    snippets. Your task is to generate JML specifications         tions annotated in the target Java code. You will be
+    for the given Java code. The specifications should be         provided the error messages from the OpenJML tool
+    written as annotations within the Java code and must          and you need to fix the specifications accordingly.
+    be compatible with the OpenJML tool for verifica-             (User) The following Java code is annotated with
+    tion. Ensure the specifications include detailed pre-         JML specifications:
+    conditions, postconditions, necessary loop invariants,        {current specification}
+    invariants, assertions, and any relevant assumptions.         OpenJML Verification tool failed to verify the speci-
+    Please also adhere to the following syntax guidelines         fications given above, with error information as fol-
+    for JML:                                                      lows:
+    JML text is written in comments that either:                  ### ERROR MESSAGE:
+    a) begin with //@ and end with the end of the line, or        {error messages}
+    b) begin with /*@ and end with */. Lines within such          ### ERROR TYPES: Syntax Error
+    a block comment may have the first non-whitespace             To resolve the syntax error, you should consider the
+    characters be a series of @ symbols.                          following steps:
+    {examples}                                                    1. Identify whether the error is due to a Java syntax
+    (User) Please generate JML specifications for the             issue or a JML syntax issue.
+    provided Java code.                                           2. Review the code to identify the specific location
+    ### CODE                                                      and nature of the syntax error.
+    {code}                                                        3. Correct the syntax error based on the language
+    Let’s break down this problem:                                rules and conventions.
+    1. What are the weakest preconditions for the code?           Please refine the specifications so that they can pass
+    Be sure to include preconditions related to nullness          verification. Provide the specifications for the code
+    and arithmetic bounds.                                        and include the solution written between triple back-
+    2. What are the strongest postconditions for the code?        ticks, after ‘### FIXED SPECIFICATION‘.
+    3. What necessary specifications are required to prove
+    the above post-conditions? This includes loop invari-
+    ants, assertions, assumptions, and ranking functions.
+    After answering these questions, let’s generate the           Fixing prompt for Unsupported Sum/Nu-
+    specifications for the code and provide solution after        mOf/Product Quantifier Expressions
+    ‘### SPECIFCIATION’
+                                                                  (System) You are an experts on Java Modeling Lan-
+                                                                  guage (JML). Your task is to fix the JML specifica-
+                                                                  tions annotated in the target Java code. You will be
+                                                                  provided the error messages from the OpenJML tool
+                                                                  and you need to fix the specifications accordingly.
+                                                                  (User) The following Java code is annotated with
+                                                                  JML specifications:
+                                                                  {current specification}
+                                                                  OpenJML Verification tool failed to verify the speci-
+                                                                  fications given above, with error information as fol-
+                                                                  lows:
+                                                                  ### ERROR MESSAGE:
+                                                                  {error messages}
+                                                                  ### ERROR TYPES: Unsupported Sum/Nu-
+                                                                  mOf/Product Quantifier Expressions
+                                                                  OpenJML does not fully support JML’s inductive
+                                                                  quantifiers like \num_of, \sum, and \product in speci-
+                                                                  fications. These operators require inductive reason-
+J    Self-Repair Prompts                                          ing (e.g., counting elements, summing values over a
+                                                                  range, or computing products), which is difficult for
+                                                                  SMT solvers (the engines behind OpenJML and most
+                                                                  of deductive verification tools) to handle.
+                                                                  To avoid the use of \sum, \num_of, and \product
+                                                                  quantifiers in your JML specifications, you can ex-
+                                                                  press your specifications using induction steps to help
+                                                                  OpenJML’s verifiers to reason about your code. You
+                                                                  can do this by define mathematical functions and lem-
+                                                                  mas through model methods. For example, you can
+                                                                  should not use \product quantifier in the following
+                                                                  specifications:
+                                                                  {Examples with reasoning}
+In this section, we illustrate several repair prompts             Please refine the specifications so that they can pass
+designed to address the most common errors. For                   verification. Provide the specifications for the code
+                                                                  and include the solution written between triple back-
+a complete list of all repair prompts, please refer to            ticks, after ‘### FIXED SPECIFICATION‘.
+our repository.
+
+                                                             22
+Fixing prompt for Unsupported Min/-                            Fixing prompt for Loop Invariant Fail-
+Max Quantifier Expressions                                     ures
+(System) You are an experts on Java Modeling Lan-              (System) You are an experts on Java Modeling Lan-
+guage (JML). Your task is to fix the JML specifica-            guage (JML). Your task is to fix the JML specifica-
+tions annotated in the target Java code. You will be           tions annotated in the target Java code. You will be
+provided the error messages from the OpenJML tool              provided the error messages from the OpenJML tool
+and you need to fix the specifications accordingly.            and you need to fix the specifications accordingly.
+(User) The following Java code is annotated with               (User) The following Java code is annotated with
+JML specifications:                                            JML specifications:
+{current specification}                                        {current specification}
+OpenJML Verification tool failed to verify the speci-          OpenJML Verification tool failed to verify the speci-
+fications given above, with error information as fol-          fications given above, with error information as fol-
+lows:                                                          lows:
+### ERROR MESSAGE:                                             ### ERROR MESSAGE:
+{error messages}                                               {error messages}
+### ERROR TYPES: Unsupported Min/Max Quanti-                   ### ERROR TYPES: Loop Invariant Failures
+fier Expressions                                               This error occurs when the loop invariant, a condition
+OpenJML does not fully support JML’s inductive                 that must hold true before the loop begins and remain
+quantifiers like \min, \max in specifications. These           true after each iteration, is not properly established
+operators require inductive reasonings, which is diffi-        or maintained. This semantic error typically arises
+cult for SMT solvers (the engines behind OpenJML               when verifiers fail to confirm the correctness of the
+and most of deductive verification tools) to handle.           synthesized loop invariant. The causes of this error in-
+To avoid the use of \min and \max quantifiers in your          clude: (1) an incorrect loop invariant, (2) wrong/weak
+JML specifications, you can use the \forall quanti-            preconditions that prevent the invariant from holding
+fier to express your specifications. For example, you          at the start of the loop, or (3) incomplete reasoning
+should not use \max quantifier in the following speci-         about the loop, leading to insufficient information for
+fications:                                                     the verifier to verify the invariant.
+{Examples with reasoning}                                      To resolve the error, please consider the following
+Please refine the specifications so that they can pass         steps:
+verification. Provide the specifications for the code          1. Carefully review the loop invariant to ensure it
+and include the solution written between triple back-          correctly captures the necessary conditions that hold
+ticks, after ‘### FIXED SPECIFICATION‘.                        true before and after each iteration of the loop.
+                                                               2. Carefully examine preconditions to ensure they
+                                                               are strong enough to establish the loop invariant at
+                                                               the beginning of the loop.
+                                                               3. Add additional assertions or assumptions within
+                                                               the loop to help the verifier reason about the loop
+                                                               invariant.
+                                                               For example, consider the following code snippet
+                                                               with a loop invariant failure:
+                                                               {Examples with reasoning}
+                                                               Please refine the specifications so that they can pass
+                                                               verification. Provide the specifications for the code
+                                                               and include the solution written between triple back-
+                                                               ticks, after ‘### FIXED SPECIFICATION‘.
+
+
+
+
+                                                          23
+Fixing prompt for Post-Condition Fail-
+ures
+(System) You are an experts on Java Modeling Lan-
+guage (JML). Your task is to fix the JML specifica-
+tions annotated in the target Java code. You will be
+provided the error messages from the OpenJML tool
+and you need to fix the specifications accordingly.
+(User) The following Java code is annotated with
+JML specifications:
+{current specification}
+OpenJML Verification tool failed to verify the speci-
+fications given above, with error information as fol-
+lows:
+### ERROR MESSAGE:
+{error messages}
+### ERROR TYPES: Post-condition Failures
+This error occurs when the postcondition, a condition
+that must hold true after the execution of a program or
+function, is not satisfied. This type of semantic error
+typically arises when verifiers are unable to confirm
+that the program’s logic guarantees the postcondition
+under all valid inputs and scenarios. The causes of
+this error include: (1) an incorrect or incomplete post-
+condition, (2) wrong/weak preconditions that prevent
+the program from reaching a state where the postcon-
+dition holds, or (3) incomplete reasoning about the
+programs, leading to insufficient information for the
+verifier to verify the postcondition.
+To resolve the error, please consider the following
+steps:
+1. Review the postcondition to ensure it correctly
+captures the expected behavior of the program or
+function.
+2. Check the preconditions to ensure they are strong
+enough to reach a state where the postcondition holds.
+3. Add additional assertions or assumptions within
+the program or function to help the verifier reason
+about the postcondition.
+For example, consider the following code snippet
+with a postcondition failure:
+{Examples with reasoning}
+Please refine the specifications so that they can pass
+verification. Provide the specifications for the code
+and include the solution written between triple back-
+ticks, after ‘### FIXED SPECIFICATION‘.
+
+
+
+
+                                                           24
+

@@ -1,0 +1,231 @@
+{
+  "$defs": {
+    "CheckSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "check_deadlocks": {
+          "default": true,
+          "title": "Check Deadlocks",
+          "type": "boolean"
+        },
+        "config": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Config"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "expected": {
+          "$ref": "#/$defs/ExpectedOutcome",
+          "default": "success"
+        },
+        "forbidden_output": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Forbidden Output",
+          "type": "array"
+        },
+        "gate": {
+          "$ref": "#/$defs/Gate"
+        },
+        "id": {
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "max_states": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max States"
+        },
+        "module": {
+          "title": "Module",
+          "type": "string"
+        },
+        "required_output": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Required Output",
+          "type": "array"
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seed"
+        },
+        "simulation_depth": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Simulation Depth"
+        },
+        "simulation_traces": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Simulation Traces"
+        },
+        "strategy": {
+          "default": "exhaustive",
+          "pattern": "^(exhaustive|simulate)$",
+          "title": "Strategy",
+          "type": "string"
+        },
+        "timeout_seconds": {
+          "maximum": 3600,
+          "minimum": 1,
+          "title": "Timeout Seconds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "gate",
+        "module",
+        "timeout_seconds",
+        "description"
+      ],
+      "title": "CheckSpec",
+      "type": "object"
+    },
+    "ExpectedOutcome": {
+      "enum": [
+        "success",
+        "invariant_violation",
+        "temporal_violation",
+        "deadlock",
+        "failure"
+      ],
+      "title": "ExpectedOutcome",
+      "type": "string"
+    },
+    "Gate": {
+      "enum": [
+        "package_build",
+        "execution",
+        "non_vacuity",
+        "positive_inclusion",
+        "negative_exclusion",
+        "under_specification",
+        "over_specification",
+        "safety",
+        "liveness",
+        "robustness"
+      ],
+      "title": "Gate",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "checks": {
+      "items": {
+        "$ref": "#/$defs/CheckSpec"
+      },
+      "minItems": 1,
+      "title": "Checks",
+      "type": "array"
+    },
+    "expected_action_coverage": {
+      "items": {
+        "pattern": "^[A-Za-z][A-Za-z0-9_]*$",
+        "type": "string"
+      },
+      "title": "Expected Action Coverage",
+      "type": "array"
+    },
+    "fairness_lasso_count": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Fairness Lasso Count",
+      "type": "integer"
+    },
+    "minimum_mutants": {
+      "default": 12,
+      "minimum": 0,
+      "title": "Minimum Mutants",
+      "type": "integer"
+    },
+    "negative_trace_count": {
+      "default": 20,
+      "minimum": 0,
+      "title": "Negative Trace Count",
+      "type": "integer"
+    },
+    "oracle_digest": {
+      "anyOf": [
+        {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Oracle Digest"
+    },
+    "positive_trace_count": {
+      "default": 20,
+      "minimum": 0,
+      "title": "Positive Trace Count",
+      "type": "integer"
+    },
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "task_id": {
+      "title": "Task Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "task_id",
+    "checks"
+  ],
+  "title": "PrivateTaskSpec",
+  "type": "object"
+}

@@ -1,0 +1,67 @@
+{
+  "$defs": {
+    "FairnessLassoCase": {
+      "additionalProperties": false,
+      "properties": {
+        "case_id": {
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "check_id": {
+          "minLength": 1,
+          "title": "Check Id",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "expected_liveness": {
+          "title": "Expected Liveness",
+          "type": "boolean"
+        },
+        "fairness_variant": {
+          "minLength": 1,
+          "title": "Fairness Variant",
+          "type": "string"
+        }
+      },
+      "required": [
+        "case_id",
+        "description",
+        "fairness_variant",
+        "expected_liveness",
+        "check_id"
+      ],
+      "title": "FairnessLassoCase",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "cases": {
+      "items": {
+        "$ref": "#/$defs/FairnessLassoCase"
+      },
+      "title": "Cases",
+      "type": "array"
+    },
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "task_id": {
+      "title": "Task Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "task_id",
+    "cases"
+  ],
+  "title": "FairnessLassoCorpus",
+  "type": "object"
+}
