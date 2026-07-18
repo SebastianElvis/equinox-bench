@@ -1,0 +1,79 @@
+schema_version: "1.0"
+task_id: hazard-protected-ms-queue
+prompt_version: "1.0"
+split: private
+domain: concurrent
+category: concurrent-data-structures
+difficulty: expert
+provenance:
+  source_id: smr-verification-oopsla-2023
+  lineage: michael-scott-queue-with-hazard-pointers
+  license: BSD-3-Clause
+  oracle_kind: new_oracle
+constants:
+  Proc: finite_set_of_exactly_two_model_values
+  Node: finite_set_of_at_least_three_model_values
+  Value: finite_nonempty_set
+  None: model_value_outside_Node_and_Value
+  Empty: model_value_outside_Node_Value_and_None
+  MaxPush: positive_integer
+  MaxPop: positive_integer
+observable:
+  variables:
+    - {name: phase, tla_type: "[Proc -> Phase]", description: Per-thread fine-grained operation phase.}
+    - {name: head, tla_type: "Node", description: Current sentinel address.}
+    - {name: tail, tla_type: "Node", description: Shared possibly one-link-lagging tail.}
+    - {name: chain, tla_type: "duplicate-free Seq(Node)", description: Physical chain from sentinel through real tail.}
+    - {name: allocated, tla_type: "SUBSET Node", description: Currently allocated physical addresses.}
+    - {name: payload, tla_type: "[Node -> Value union {None}]", description: Node payload memory.}
+    - {name: next, tla_type: "[Node -> Node union {None}]", description: Node next-link memory.}
+    - {name: generation, tla_type: "[Node -> Nat]", description: Allocation generation per physical address.}
+    - {name: hazardPrimary, tla_type: "[Proc -> Node union {None}]", description: Published head-or-tail hazard slot.}
+    - {name: hazardNext, tla_type: "[Proc -> Node union {None}]", description: Published successor hazard slot.}
+    - {name: savedHead, tla_type: "[Proc -> Node union {None}]", description: Saved head address.}
+    - {name: savedHeadGen, tla_type: "[Proc -> Nat]", description: Saved head generation.}
+    - {name: savedTail, tla_type: "[Proc -> Node union {None}]", description: Saved tail address.}
+    - {name: savedTailGen, tla_type: "[Proc -> Nat]", description: Saved tail generation.}
+    - {name: savedNext, tla_type: "[Proc -> Node union {None}]", description: Saved successor address.}
+    - {name: savedNextGen, tla_type: "[Proc -> Nat]", description: Saved successor generation.}
+    - {name: newNode, tla_type: "[Proc -> Node union {None}]", description: Fresh node held by a push.}
+    - {name: pendingValue, tla_type: "[Proc -> Value union {None}]", description: Value held by a push.}
+    - {name: result, tla_type: "[Proc -> Value union {Empty, None}]", description: Most recent pop result or no result.}
+    - {name: retired, tla_type: "[Proc -> SUBSET Node]", description: Detached sentinels retired by each thread.}
+    - {name: scanCandidates, tla_type: "[Proc -> SUBSET Node]", description: Retired batch frozen when each scan begins.}
+    - {name: scanRemaining, tla_type: "[Proc -> SUBSET Proc]", description: Workers not yet observed by each active scan.}
+    - {name: scanSeen, tla_type: "[Proc -> SUBSET Node]", description: Incrementally collected hazard snapshot.}
+    - {name: pushes, tla_type: "[Proc -> 0..MaxPush]", description: Completed pushes per thread.}
+    - {name: pops, tla_type: "[Proc -> 0..MaxPop]", description: Completed pops per thread.}
+    - {name: contents, tla_type: "Seq(Value)", description: Abstract FIFO contents after the sentinel.}
+  actions:
+    - {name: BeginPush, parameters: [p, v], description: Allocate and initialize one pending push node.}
+    - {name: ProtectTail, parameters: [p], description: Publish and save the current tail.}
+    - {name: ValidateTail, parameters: [p], description: Validate tail address and generation or retry.}
+    - {name: ReadTailNext, parameters: [p], description: Read the protected tail's successor.}
+    - {name: PushCAS, parameters: [p], description: "Link the fresh node, help tail, or retry."}
+    - {name: FinishPush, parameters: [p], description: Best-effort tail swing and push completion.}
+    - {name: BeginPop, parameters: [p], description: Begin one bounded pop.}
+    - {name: ProtectHead, parameters: [p], description: Publish and save the current head.}
+    - {name: ValidateHead, parameters: [p], description: Validate head address and generation or retry.}
+    - {name: ReadHeadNext, parameters: [p], description: Read the protected head's successor.}
+    - {name: ProtectNext, parameters: [p], description: Publish the saved successor.}
+    - {name: ValidateNext, parameters: [p], description: Revalidate head link and successor generation.}
+    - {name: ReadTail, parameters: [p], description: Snapshot tail after successor validation.}
+    - {name: PopCAS, parameters: [p], description: "Help tail, advance head, observe empty, or retry."}
+    - {name: FinishEmpty, parameters: [p], description: Complete a validated empty pop.}
+    - {name: RetireHead, parameters: [p], description: Retire a detached old sentinel and complete pop.}
+    - {name: BeginScan, parameters: [p], description: Begin an incremental hazard scan.}
+    - {name: ObserveHazards, parameters: [p, q], description: Sample both slots of one unobserved worker.}
+    - {name: Reclaim, parameters: [p, n], description: Reclaim an unprotected retired address.}
+    - {name: FinishScan, parameters: [p], description: End a completed scan.}
+  required_operators: [Init, Next, Spec, TypeOK, Safety, Liveness, StateConstraint]
+configurations:
+  - {id: small, config: public/small.cfg, kind: small, timeout_seconds: 120, max_states: 1000000}
+  - {id: medium, config: public/medium.cfg, kind: medium, timeout_seconds: 600, max_states: 5000000}
+  - {id: edge, config: public/edge.cfg, kind: edge, timeout_seconds: 120, max_states: 1000000}
+allowed_modules: [Naturals, Sequences, FiniteSets, TLC]
+has_liveness: true
+has_fault_model: false
+multiphase: true
+curator_status: draft

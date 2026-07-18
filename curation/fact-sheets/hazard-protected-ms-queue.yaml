@@ -26,13 +26,13 @@ operational_model:
     - two published hazard slots per thread
     - saved head, tail, next, and generation observations
     - per-thread newly allocated node and pending value
-    - per-thread retired-address sets and incremental hazard-scan snapshots
+    - per-thread retired-address sets, frozen scan candidate batches, and incremental hazard snapshots
     - per-thread return value and bounded operation counters
     - abstract FIFO contents changed only at queue linearization points
   initial_states:
     - one allocated sentinel is both head and tail
     - the sentinel next link is None and the abstract queue is empty
-    - every other address is free with an initial generation
+    - the sentinel is generation one and every other address is free at generation zero
     - all hazard slots, saved pointers, retired sets, and scan snapshots are empty
     - both threads are idle with zero completed operations
   transitions:
@@ -45,8 +45,8 @@ operational_model:
     - a pop may help tail before CAS-advancing head to the next sentinel
     - successful head swing is the nonempty-pop linearization point and returns the next node's payload
     - the detached old sentinel is retired only after tail no longer names it
-    - a scanner incrementally snapshots both hazard slots of both threads
-    - a retired address may be reclaimed only if absent from the completed scan snapshot
+    - a scanner freezes its current retired batch then incrementally snapshots both hazard slots of both threads
+    - a frozen candidate address may be reclaimed only if absent from the completed scan snapshot
     - reclamation clears node fields and makes the physical address available for later generation-tagged reuse
     - failed validation or CAS retries without completing or duplicating an abstract operation
   communication:
@@ -65,9 +65,10 @@ properties:
   safety:
     - abstract contents are FIFO and agree with the reachable linked nodes after the sentinel
     - head and tail name allocated reachable nodes and tail lags by at most one link
-    - no free address is reachable, retired, or published in a hazard slot
+    - no free address is reachable or retired; a hazard may briefly publish a stale address only before validation and without dereference
     - a node is dereferenced only after its address and generation were protected and validated
     - retired nodes are unreachable and cannot be reclaimed while present in a completed scan snapshot
+    - a hazard published after a scanner observed that slot must fail validation if reclamation or reuse intervened
     - reuse increments generation, preventing stale saved observations from succeeding as an ABA CAS
     - push and pop counters and return values agree with abstract linearization points
   liveness:
@@ -80,19 +81,22 @@ finite_abstraction:
     values: 1
     pushes_per_worker: 1
     pops_per_worker: 1
+    oracle_distinct_states: 52176
   medium:
     workers: 2
     physical_nodes: 3
     values: 2
     pushes_per_worker: 1
     pops_per_worker: 1
+    oracle_distinct_states: 175572
   edge:
     workers: 2
     physical_nodes: 3
     values: 1
     participant_identifiers_permuted: true
     emphasizes_reclamation_and_address_reuse: true
-  exhaustive_small_under_120_seconds: false
+    oracle_distinct_states: 52176
+  exhaustive_small_under_120_seconds: true
 selection_scores:
   operational_completeness: 3
   semantic_richness: 3

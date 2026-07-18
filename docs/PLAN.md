@@ -81,7 +81,7 @@ Each completed task has 20 positive traces, 20 negative traces, 12 retained
 non-equivalent mutants with 100% machine-verified discrimination, and four
 fairness/lasso cases. Each oracle passes all ten mandatory gate families.
 
-Pilot 11, `hazard-protected-ms-queue`, is in final validation. It composes the
+Pilot 11, `hazard-protected-ms-queue`, is machine-complete. It composes the
 Michael-Scott lock-free queue with generation-tagged hazard-pointer
 reclamation. Current evidence:
 
@@ -92,13 +92,14 @@ reclamation. Current evidence:
 - four fairness variants: oracle outcomes validated;
 - all ten oracle gate families: pass;
 - exhaustive small scope: 52,176 distinct states at depth 46;
-- 12 semantic mutants: authored; final batch scoring and audit recording in
-  progress;
-- full regression, Docker score, registry update, commit, and push: pending.
+- 12 retained semantic mutants: 12/12 machine-distinguished;
+- full regression suite, private API audit, local official score, and
+  network-disabled Docker score: pass;
+- frontier calibration with Fable 5 and GPT-5.6 Sol: pending.
 
-No public development set has been authored yet. The repository currently
-contains 11 private task directories, of which ten are committed milestones and
-one is under construction.
+Three public development fixtures exist as harness anchors; the intended
+30-task public development set has not yet been constructed. The repository
+currently contains 11 machine-complete private pilot tasks.
 
 ### Frontier calibration
 
@@ -285,16 +286,11 @@ Before claiming completion:
 
 ## Immediate next actions
 
-1. Complete the running 12-mutant batch for `hazard-protected-ms-queue`.
-2. Record machine audit digests and verify 12/12 semantic discrimination.
-3. Update `registry/private-pilot.yaml` and top-level progress documentation.
-4. Run the full test suite, all package/source/API validators, a networkless
-   Docker oracle score, reproducibility checks, and secret scan.
-5. Commit without GPG signing and push pilot 11 to `main`.
-6. Run Claude Code/Fable 5 and Codex/GPT-5.6 Sol seed 1 on pilot 11, score the
+1. Commit without GPG signing and push the machine-complete pilot 11 to `main`.
+2. Run Claude Code/Fable 5 and Codex/GPT-5.6 Sol seed 1 on pilot 11, score the
    outputs, document token/tool/gate results, and push the calibration
    milestone.
-7. Select pilot 12 based on the remaining domain/provenance quotas and repeat
+3. Select pilot 12 based on the remaining domain/provenance quotas and repeat
    the per-task definition of done.
 
 ## Incremental repository policy

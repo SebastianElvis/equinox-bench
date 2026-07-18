@@ -18,7 +18,7 @@ passes only when all ten mandatory gates pass.
 This repository contains the evaluator foundation, typed public/private schemas,
 package security checks, a pinned TLA+ toolchain container, hierarchical
 statistics, curator templates, allocation registries, executable fixtures, and
-ten machine-validated private-pilot drafts. The 150-task registry is an
+eleven machine-validated private-pilot drafts. The 150-task registry is an
 allocation plan rather than a fabricated dataset: a task remains `planned` or
 `draft` until every machine audit and independent expert review in the curator
 guide is complete. The current private pilot covers crash-recovery quorum
@@ -27,7 +27,8 @@ detection, term-based replicated-log recovery, authenticated Byzantine
 threshold relay, a multi-producer multicast sequence ring, a reusable
 two-turnstile barrier, backup-manager two-phase commit, recoverable atomic
 commit with backup coordination, and Peterson-style exclusion over TSO store
-buffers.
+buffers, plus a Michael-Scott queue composed with generation-tagged
+hazard-pointer reclamation.
 
 ## Quick start
 

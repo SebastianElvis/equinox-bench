@@ -1,0 +1,795 @@
+schema_version: '1.0'
+task_id: hazard-protected-ms-queue
+witnesses:
+- witness_id: positive-allocate
+  kind: positive
+  description: A push allocates and generation-tags a free node.
+  steps:
+  - &id001
+    action: BeginPush
+    arguments:
+    - p0
+    - v0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:f541f074d582c3171eaa739348a4e58f64a137314966f51210404fe78692c64d
+- witness_id: positive-protect-tail
+  kind: positive
+  description: The pusher publishes the current tail before dereference.
+  steps:
+  - *id001
+  - &id002
+    action: ProtectTail
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:7d306cf29631842da27bb1f83cbf43378a3daa87bf6d9e45572d944a9e42b4c3
+- witness_id: positive-validate-tail
+  kind: positive
+  description: The saved tail address and generation validate.
+  steps:
+  - *id001
+  - *id002
+  - &id003
+    action: ValidateTail
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:7d2008a62ebed91b11591ceedb349f461a132ed498ff7e34518108c9190e4d58
+- witness_id: positive-read-tail-next
+  kind: positive
+  description: A validated pusher reads the tail successor.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - &id004
+    action: ReadTailNext
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:dd656e36bd349a5fc3011eb8363b747c3272b3b304c2f528e046590318ae19c9
+- witness_id: positive-link-linearization
+  kind: positive
+  description: The link CAS appends the physical node and FIFO value.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - &id005
+    action: PushCAS
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:8d69ca001db2f31252aeb8862f29b4b2a02cee5bfc1a79fbe6ec61376a89a19e
+- witness_id: positive-finish-push
+  kind: positive
+  description: The pusher best-effort advances tail and completes.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - &id014
+    action: FinishPush
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:33579a3b0a674c47bfcd492469e57aae73ae8f3da57495b969964e6ff6f0fd55
+- witness_id: positive-begin-pop
+  kind: positive
+  description: A worker begins a bounded pop.
+  steps:
+  - &id006
+    action: BeginPop
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:0d300829c6800859860d6599c81ccc90bbb24352f0c0ebc095ccc6840fc8097e
+- witness_id: positive-protect-head
+  kind: positive
+  description: The popper protects the sentinel.
+  steps:
+  - *id006
+  - &id007
+    action: ProtectHead
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:2caa89823f16f22b226a5a73c0163e83a75c0dd5bdd3a27f333d870e1c10283c
+- witness_id: positive-validate-head
+  kind: positive
+  description: The sentinel address and generation validate.
+  steps:
+  - *id006
+  - *id007
+  - &id008
+    action: ValidateHead
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:f28807251368bfd4a260b0e4500cedd8bfdd46172971358fa6d163e4cbe9a97b
+- witness_id: positive-read-head-next
+  kind: positive
+  description: The protected sentinel successor is read.
+  steps:
+  - *id006
+  - *id007
+  - *id008
+  - &id009
+    action: ReadHeadNext
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:2b0865e9bbd69d0f46e539c64e4548f097eff3c123cbf6aeabe582ac62e18488
+- witness_id: positive-protect-next
+  kind: positive
+  description: The successor receives a second hazard publication.
+  steps:
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - &id010
+    action: ProtectNext
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:a066ef851d1c434e1ab662c1a62eb79ab9cbb4d7ed1d4d01c0f916358fbbb8d4
+- witness_id: positive-validate-next
+  kind: positive
+  description: The head link and successor generation are revalidated.
+  steps:
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - &id011
+    action: ValidateNext
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:2b1ffd330d80ae4f6e69bf4a52473ee8bdb7574e9fa141e8f03ac2b40d754642
+- witness_id: positive-read-tail
+  kind: positive
+  description: The popper snapshots tail after validation.
+  steps:
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - &id012
+    action: ReadTail
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:91cff87e8cec35825365856948a6a776a113a3cabdc8325f8ca66440470428f3
+- witness_id: positive-empty-cas
+  kind: positive
+  description: A validated absent successor selects empty completion.
+  steps:
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - *id012
+  - &id013
+    action: PopCAS
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:4b2f0aea7f17228fd3a7c6d2338fdf809b4ef28f4e27709ade574b029719c68d
+- witness_id: positive-finish-empty
+  kind: positive
+  description: An empty pop clears hazards and returns Empty.
+  steps:
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - *id012
+  - *id013
+  - action: FinishEmpty
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:5752af97ec8191838518285d1e9a976e593966df1554c998567a04f33fa312c8
+- witness_id: positive-pop-linearization
+  kind: positive
+  description: A nonempty pop advances head and removes the FIFO front.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id014
+  - &id015
+    action: BeginPop
+    arguments:
+    - p0
+    post: {}
+  - &id016
+    action: ProtectHead
+    arguments:
+    - p0
+    post: {}
+  - &id017
+    action: ValidateHead
+    arguments:
+    - p0
+    post: {}
+  - &id018
+    action: ReadHeadNext
+    arguments:
+    - p0
+    post: {}
+  - &id019
+    action: ProtectNext
+    arguments:
+    - p0
+    post: {}
+  - &id020
+    action: ValidateNext
+    arguments:
+    - p0
+    post: {}
+  - &id021
+    action: ReadTail
+    arguments:
+    - p0
+    post: {}
+  - &id022
+    action: PopCAS
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:929896f1b58efc7ab53f82b05a6bdd71f6818df17de220478ff2bb41d0e075f5
+- witness_id: positive-retire-head
+  kind: positive
+  description: The detached old sentinel enters the caller's retired set.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id014
+  - *id015
+  - *id016
+  - *id017
+  - *id018
+  - *id019
+  - *id020
+  - *id021
+  - *id022
+  - &id023
+    action: RetireHead
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:a63d34f8763f43427051d40ba869d47938ac8e2361fc80c1d2f939787bc0f242
+- witness_id: positive-scan-snapshot
+  kind: positive
+  description: A scan freezes candidates and observes both hazard slots of both workers.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id014
+  - *id015
+  - *id016
+  - *id017
+  - *id018
+  - *id019
+  - *id020
+  - *id021
+  - *id022
+  - *id023
+  - &id024
+    action: BeginScan
+    arguments:
+    - p0
+    post: {}
+  - &id025
+    action: ObserveHazards
+    arguments:
+    - p0
+    - p0
+    post: {}
+  - &id026
+    action: ObserveHazards
+    arguments:
+    - p0
+    - p1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:2b2a4974300affd1ddf6ee04b4790d099849fdcb55e564da1adc10e688d99486
+- witness_id: positive-reclaim
+  kind: positive
+  description: An unprotected member of the completed snapshot is reclaimed.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id014
+  - *id015
+  - *id016
+  - *id017
+  - *id018
+  - *id019
+  - *id020
+  - *id021
+  - *id022
+  - *id023
+  - *id024
+  - *id025
+  - *id026
+  - &id027
+    action: Reclaim
+    arguments:
+    - p0
+    - n0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:89beb72786a9a00965404f3e1684763db327eb896d965d1cdf1d48bf12b62cab
+- witness_id: positive-reuse-generation
+  kind: positive
+  description: A reclaimed address can be allocated again at a later generation.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id014
+  - *id015
+  - *id016
+  - *id017
+  - *id018
+  - *id019
+  - *id020
+  - *id021
+  - *id022
+  - *id023
+  - *id024
+  - *id025
+  - *id026
+  - *id027
+  - action: FinishScan
+    arguments:
+    - p0
+    post: {}
+  - action: BeginPush
+    arguments:
+    - p1
+    - v0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:333ac4c554b58d15a41a3814a2160394e6948ec4a9cecd4dc9608fa925955458
+- witness_id: negative-push-unknown-worker
+  kind: negative
+  description: An unknown worker cannot push.
+  steps:
+  - action: BeginPush
+    arguments:
+    - x0
+    - v0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:2253f5cf2d5fb63bde68571167c0ed17a6889e4060dbaf95277b5171cfbfd6d4
+- witness_id: negative-push-unknown-value
+  kind: negative
+  description: A value outside Value cannot be enqueued.
+  steps:
+  - action: BeginPush
+    arguments:
+    - p0
+    - x0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:9b880bccbc4ee5617f7142b6716c39f0575bbc81bd36feb3480a573748c6bef7
+- witness_id: negative-protect-tail-early
+  kind: negative
+  description: Tail protection cannot occur outside a push.
+  steps:
+  - action: ProtectTail
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:d6349a31518b4f601611a1104af40fd0f615dbb43b700ad5b5b2832a33e289ee
+- witness_id: negative-validate-tail-early
+  kind: negative
+  description: Tail validation requires a published snapshot.
+  steps:
+  - action: ValidateTail
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ea943321c103e9cea71dd102e0d30d6900331a8f1f5003155e07a3bf6495afac
+- witness_id: negative-read-tail-early
+  kind: negative
+  description: Tail memory cannot be read before validation.
+  steps:
+  - *id001
+  - *id002
+  - action: ReadTailNext
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e9d8bb493a79fa9d9cab775c10a950064b1b248df0789d405d0994008feb18b4
+- witness_id: negative-push-cas-early
+  kind: negative
+  description: The link CAS requires the saved successor read.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - action: PushCAS
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:a1ad1e26691e2665ade55e9dcf9582403a122993dd609db22d5c3c49e4a37f9d
+- witness_id: negative-finish-before-link
+  kind: negative
+  description: A push cannot finish before its link linearizes.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - action: FinishPush
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:77a8bd06fabf382c9e18da163acc82c278e21dd9c306ab4548c4f8451f8cce00
+- witness_id: negative-double-begin-pop
+  kind: negative
+  description: A worker cannot begin two overlapping pops.
+  steps:
+  - action: BeginPop
+    arguments:
+    - p0
+    post: {}
+  - action: BeginPop
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:c6ee31c2f8efd2a755f3bb73744d0ea730311e0e4a57d6fff0484a8eab4c8c49
+- witness_id: negative-protect-head-early
+  kind: negative
+  description: Head protection cannot occur outside a pop.
+  steps:
+  - action: ProtectHead
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:cce4b68d3b9d15ee73d190b6ca8ca9897aa2c348e79a8f1683e6cc43c3f21262
+- witness_id: negative-read-head-early
+  kind: negative
+  description: Head memory cannot be read before validation.
+  steps:
+  - *id006
+  - *id007
+  - action: ReadHeadNext
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:5a43f90d27ad0752b41d93d437df37cb653eb095dedd3d3d80ab0ffb672a305a
+- witness_id: negative-protect-next-early
+  kind: negative
+  description: The successor cannot be protected before it is read.
+  steps:
+  - *id006
+  - *id007
+  - *id008
+  - action: ProtectNext
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:89a7da5fa680b609954e524798b024e24c32a2973d11876bf4ae88760ad36026
+- witness_id: negative-validate-next-early
+  kind: negative
+  description: Successor validation requires its hazard publication.
+  steps:
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - action: ValidateNext
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:11363ee879255c6aa7402b61618bd024c32dc4bdc5abf8081a02c2e4ace33f20
+- witness_id: negative-read-tail-pop-early
+  kind: negative
+  description: The pop tail snapshot follows successor validation.
+  steps:
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - action: ReadTail
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:fd612ca0ece34acc09286060d25e47f33e43f30067a9a996b8dc77a7530de81e
+- witness_id: negative-pop-cas-early
+  kind: negative
+  description: The head CAS requires a tail snapshot.
+  steps:
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - action: PopCAS
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:83b91ac63cf0bb96840143b46d997c4432820a4c4f8dc1e9e87dd478020a9547
+- witness_id: negative-finish-empty-nonempty
+  kind: negative
+  description: A nonempty queue cannot take empty completion.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id014
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - *id012
+  - action: PopCAS
+    arguments:
+    - p0
+    post: {}
+  - action: FinishEmpty
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:fb5e98cae595a0b12769349b87d95c55063c0a3aa1c59c6b1a875cc49d4fe440
+- witness_id: negative-retire-before-detach
+  kind: negative
+  description: A linked sentinel cannot be retired.
+  steps:
+  - action: RetireHead
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:7156ef4e740c857e1cc17ca7fd5afff864fb8dfe3bcde898227f68967fdf76a7
+- witness_id: negative-scan-without-retired
+  kind: negative
+  description: A scan cannot start with no retired nodes.
+  steps:
+  - action: BeginScan
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e0510279c2b008aee05f1ceccc1e6faebe9933467d1c07da505128d36d427816
+- witness_id: negative-observe-twice
+  kind: negative
+  description: A completed worker sample cannot be observed twice.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id014
+  - *id015
+  - *id016
+  - *id017
+  - *id018
+  - *id019
+  - *id020
+  - *id021
+  - *id022
+  - *id023
+  - *id024
+  - *id025
+  - *id026
+  - action: ObserveHazards
+    arguments:
+    - p0
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:1e25d61bc2e7aab08724371cbd77ea1a4a3f3b659c718f72a57f9b2895205af9
+- witness_id: negative-reclaim-before-snapshot
+  kind: negative
+  description: Reclamation cannot precede complete hazard observation.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id014
+  - *id015
+  - *id016
+  - *id017
+  - *id018
+  - *id019
+  - *id020
+  - *id021
+  - *id022
+  - *id023
+  - action: BeginScan
+    arguments:
+    - p0
+    post: {}
+  - action: Reclaim
+    arguments:
+    - p0
+    - n0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:b00fe5cf8ff72216fb010ead60abc0a4e52e7826c891b5284374f435cd480a5d
+- witness_id: negative-reclaim-protected
+  kind: negative
+  description: A node present in the completed hazard snapshot cannot be reclaimed.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id014
+  - action: BeginPop
+    arguments:
+    - p1
+    post: {}
+  - action: ProtectHead
+    arguments:
+    - p1
+    post:
+      hazardPrimary: '[hazardPrimary EXCEPT ![p1] = n0]'
+  - action: BeginPop
+    arguments:
+    - p0
+    post: {}
+  - action: ProtectHead
+    arguments:
+    - p0
+    post: {}
+  - action: ValidateHead
+    arguments:
+    - p0
+    post: {}
+  - action: ReadHeadNext
+    arguments:
+    - p0
+    post: {}
+  - action: ProtectNext
+    arguments:
+    - p0
+    post: {}
+  - action: ValidateNext
+    arguments:
+    - p0
+    post: {}
+  - action: ReadTail
+    arguments:
+    - p0
+    post: {}
+  - action: PopCAS
+    arguments:
+    - p0
+    post: {}
+  - action: RetireHead
+    arguments:
+    - p0
+    post: {}
+  - action: BeginScan
+    arguments:
+    - p0
+    post: {}
+  - action: ObserveHazards
+    arguments:
+    - p0
+    - p0
+    post: {}
+  - action: ObserveHazards
+    arguments:
+    - p0
+    - p1
+    post: {}
+  - action: Reclaim
+    arguments:
+    - p0
+    - n0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:1c8018d4f8cca52a60f6a1697ab764737c8c51365cdae0acf68bca843a88875b
