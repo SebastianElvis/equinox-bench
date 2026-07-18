@@ -29,7 +29,9 @@ def test_oracle_refinement_artifacts_are_well_formed(tmp_path: Path) -> None:
     source = "---- MODULE Solution ----\nVARIABLE x\n====\n"
     assert "MODULE Oracle" in _rename_tla_module(source, "Oracle")
     module = _oracle_refinement_module(["x", "y"])
-    assert "O == INSTANCE Oracle WITH x <- x, y <- y" in module
+    assert (
+        "O == INSTANCE Oracle WITH x <- x, y <- y"
+    ) in module
     assert "RefinesOracle == O!Spec" in module
     inclusion = _candidate_inclusion_module(["x", "y"])
     assert "C == INSTANCE Candidate WITH x <- x, y <- y" in inclusion
@@ -93,6 +95,36 @@ def test_equivalent_private_oracle_passes_refinement_both_ways(
     assert result.passed
     assert gates["under_specification"].checks_run == 2
     assert gates["over_specification"].checks_run == 2
+
+
+def test_equivalent_submission_may_rename_oracle_auxiliary_state(
+    tmp_path: Path,
+) -> None:
+    task = ROOT / "tasks/private/two-phase-commit-with-backup-manager"
+    source_submission = (
+        ROOT
+        / "examples/submissions/two-phase-commit-with-backup-manager/oracle"
+    )
+    submission = tmp_path / "renamed-auxiliary"
+    shutil.copytree(source_submission, submission)
+    solution = submission / "Solution.tla"
+    solution.write_text(
+        solution.read_text(encoding="utf-8").replace(
+            "primaryFailed", "historyFlag"
+        ),
+        encoding="utf-8",
+    )
+
+    result = score_task(task, submission, _toolchain())
+    over_specification = next(
+        gate for gate in result.gates if gate.gate == "over_specification"
+    )
+    assert result.passed
+    assert over_specification.passed
+    assert any(
+        diagnostic.get("skipped") == "oracle_auxiliary_state"
+        for diagnostic in over_specification.diagnostics.values()
+    )
 
 
 def test_private_oracle_refinement_rejects_extra_behavior(tmp_path: Path) -> None:

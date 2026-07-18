@@ -59,6 +59,8 @@ The current results are pilot diagnostics, not a release score:
 | two-turnstile-barrier | Codex / GPT-5.6 Sol | 1 | 823,232 | 10/10 gates passed | fail: token limit |
 | recoverable-atomic-commit | Claude Code / Fable 5 | 1 | 264,735 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
 | recoverable-atomic-commit | Codex / GPT-5.6 Sol | 1 | 1,053,516 | 10/10 gates passed | fail: token limit |
+| two-phase-commit-with-backup-manager | Claude Code / Fable 5 | 1 | 280,245 | 10/10 gates passed | fail: token limit |
+| two-phase-commit-with-backup-manager | Codex / GPT-5.6 Sol | 1 | 632,907 | 10/10 gates passed after evaluator correction | fail: token limit |
 
 The ring run initially appeared to exclude one positive trace. Curator
 inspection found that the trace referenced an oracle-only helper operator,
@@ -106,6 +108,18 @@ terminated it. Both are eligible official failures. The contrast is useful:
 the task stresses persistent/volatile recovery modeling enough to exhaust
 Fable before packaging, while the current bounded oracle remains
 reconstructable by an unconstrained Codex run.
+
+On backup-manager two-phase commit, both agents reconstructed the complete
+bounded behavior, including the one-shot primary-failure history needed to
+prevent repeated obscuring after standby recovery. Fable used 280,245 tokens
+and Codex used 632,907, so both fail officially. The first Codex score exposed
+an evaluator defect: the hidden checker relied transitively on the candidate
+importing `Naturals`, and forward refinement required the candidate to reuse
+the oracle's auxiliary variable name. The checker now imports its own standard
+modules, oracle-only auxiliary state causes unsupported TLC forward refinement
+to be explicitly skipped, and a regression test verifies that an equivalent
+renamed history variable passes. Isolated rescoring then gave both submissions
+10/10 gates.
 
 These runs show that the 250k total-token limit is already binding, but they do
 not yet show sufficient semantic hardness across the set: Codex reconstructed

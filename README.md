@@ -8,23 +8,25 @@ The evaluator deliberately does **not** use source similarity or an LLM judge.
 Private, curator-authored TLA+ checks establish reachability, exclude
 distinguishing bad behaviors, verify hidden safety and liveness properties, and
 exercise parameter robustness. Private tasks may additionally run bounded
-temporal refinement in both directions against the frozen oracle; reverse
-refinement is enabled when the candidate uses exactly the observable state
-schema. A task passes only when all ten mandatory gates pass.
+temporal refinement against a frozen oracle when TLC can express the required
+state mapping. Oracle-only auxiliary state is never forced onto candidates;
+those tasks use projected traces and hidden exhaustive checks instead. A task
+passes only when all ten mandatory gates pass.
 
 ## Current implementation status
 
 This repository contains the evaluator foundation, typed public/private schemas,
 package security checks, a pinned TLA+ toolchain container, hierarchical
 statistics, curator templates, allocation registries, executable fixtures, and
-eight machine-validated private-pilot drafts. The 150-task registry is an
+nine machine-validated private-pilot drafts. The 150-task registry is an
 allocation plan rather than a fabricated dataset: a task remains `planned` or
 `draft` until every machine audit and independent expert review in the curator
 guide is complete. The current private pilot covers crash-recovery quorum
 reconfiguration, protected-pointer reclamation, asynchronous ring termination
 detection, term-based replicated-log recovery, authenticated Byzantine
 threshold relay, a multi-producer multicast sequence ring, a reusable
-two-turnstile barrier, and recoverable atomic commit with backup coordination.
+two-turnstile barrier, backup-manager two-phase commit, and recoverable atomic
+commit with backup coordination.
 
 ## Quick start
 

@@ -227,46 +227,65 @@ def score_task(
                 ),
                 encoding="utf-8",
             )
-            (work / "OracleRefinement.tla").write_text(
-                _oracle_refinement_module(observable_variables),
-                encoding="utf-8",
-            )
+            oracle_text = oracle_source.read_text(encoding="utf-8")
+            oracle_variables = _declared_tla_variables(oracle_text)
+            if oracle_variables is None:
+                raise ValidationFailure(
+                    "private oracle uses unsupported variable declarations"
+                )
             small = next(item for item in task.configurations if item.kind == "small")
-            (work / "OracleRefinement.cfg").write_text(
-                _oracle_refinement_config(task_root / small.config),
-                encoding="utf-8",
-            )
-            process = toolchain.tlc(
-                "OracleRefinement.tla",
-                work,
-                "OracleRefinement.cfg",
-                small.timeout_seconds,
-                workers=workers,
-                check_deadlocks=False,
-            )
-            output = process.stdout + "\n" + process.stderr
-            passed = (
-                not process.timed_out
-                and process.exit_code == 0
-                and (
-                    small.max_states is None
-                    or (process.distinct_states or 0) <= small.max_states
+            oracle_auxiliary = oracle_variables - set(observable_variables)
+            if oracle_auxiliary:
+                results[Gate.OVER_SPECIFICATION].append(
+                    (
+                        None,
+                        True,
+                        {
+                            "oracle_refinement": False,
+                            "skipped": "oracle_auxiliary_state",
+                            "oracle_auxiliary_variables": len(oracle_auxiliary),
+                        },
+                    )
                 )
-            )
-            results[Gate.OVER_SPECIFICATION].append(
-                (
-                    None,
-                    passed,
-                    {
-                        "oracle_refinement": True,
-                        "exit_code": process.exit_code,
-                        "timed_out": process.timed_out,
-                        "duration_seconds": round(process.duration_seconds, 3),
-                        "states_found": process.states_found,
-                        "distinct_states": process.distinct_states,
-                    },
+            else:
+                (work / "OracleRefinement.tla").write_text(
+                    _oracle_refinement_module(observable_variables),
+                    encoding="utf-8",
                 )
-            )
+                (work / "OracleRefinement.cfg").write_text(
+                    _oracle_refinement_config(task_root / small.config),
+                    encoding="utf-8",
+                )
+                process = toolchain.tlc(
+                    "OracleRefinement.tla",
+                    work,
+                    "OracleRefinement.cfg",
+                    small.timeout_seconds,
+                    workers=workers,
+                    check_deadlocks=False,
+                )
+                passed = (
+                    not process.timed_out
+                    and process.exit_code == 0
+                    and (
+                        small.max_states is None
+                        or (process.distinct_states or 0) <= small.max_states
+                    )
+                )
+                results[Gate.OVER_SPECIFICATION].append(
+                    (
+                        None,
+                        passed,
+                        {
+                            "oracle_refinement": True,
+                            "exit_code": process.exit_code,
+                            "timed_out": process.timed_out,
+                            "duration_seconds": round(process.duration_seconds, 3),
+                            "states_found": process.states_found,
+                            "distinct_states": process.distinct_states,
+                        },
+                    )
+                )
 
             declared_variables = _declared_tla_variables(candidate_source)
             if declared_variables == set(observable_variables):

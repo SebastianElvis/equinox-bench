@@ -1,5 +1,5 @@
 -------------------------------- MODULE Check --------------------------------
-EXTENDS Solution
+EXTENDS Solution, Naturals, FiniteSets
 
 Obs == <<workerState, managerState>>
 
