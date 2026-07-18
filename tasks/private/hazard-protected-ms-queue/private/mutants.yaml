@@ -7,7 +7,7 @@ mutants:
   changed_assumption: Reallocation preserves the old generation.
   distinguishing_witness: positive-reuse-generation
   machine_distinguished: true
-  audit_result_digest: sha256:5df65adbb5d554e06a6bc77e0daf63650873a8a2537264a4f41a6e42ed3b6402
+  audit_result_digest: sha256:a3419e0b564022d68959cc112e8b73fe9617958c28b56d7a71aab07677d842c3
   failed_gates:
   - under_specification
   - over_specification
@@ -17,8 +17,9 @@ mutants:
   changed_assumption: FinishPush unconditionally regresses tail to its own node.
   distinguishing_witness: positive-finish-push
   machine_distinguished: true
-  audit_result_digest: sha256:a5ce303dcaa247c258e48eb7d856ca4308dbf830d003a9e07016c93b4944f3c5
+  audit_result_digest: sha256:26960e532413f9bf5d6d936c0db7519b5921dc839be82da2b1d5eb95aeb5d347
   failed_gates:
+  - positive_inclusion
   - under_specification
   - over_specification
 - mutant_id: link-without-fifo-append
@@ -27,7 +28,7 @@ mutants:
   changed_assumption: The successful link does not append the abstract FIFO value.
   distinguishing_witness: positive-link-linearization
   machine_distinguished: true
-  audit_result_digest: sha256:ac1add87cfda21b2ddb4a8ae0f5b9e54a887d274d39d0fec44bf9b4b8e84c19f
+  audit_result_digest: sha256:b40e114bff54e92fbab22abed20b8dcb0640e7a13451e271882533734f32169b
   failed_gates:
   - execution
   - non_vacuity
@@ -44,7 +45,7 @@ mutants:
   changed_assumption: The link CAS also forces tail to the new node.
   distinguishing_witness: positive-link-linearization
   machine_distinguished: true
-  audit_result_digest: sha256:e69e9d1b8b5faf50b04ef83287bf6b5e101620a27e1f78b58a7dd70b8f1263b9
+  audit_result_digest: sha256:d29e20f9faa347d3354b78893ec8f4516afc59e03904af4749a07331b07006c2
   failed_gates:
   - non_vacuity
   - under_specification
@@ -55,7 +56,7 @@ mutants:
   changed_assumption: An empty pop returns idle without clearing its primary hazard.
   distinguishing_witness: positive-finish-empty
   machine_distinguished: true
-  audit_result_digest: sha256:43f3891041cfb81f3cc31ffc16e91ec954c258f3c4537575b22668cea86af73f
+  audit_result_digest: sha256:952d250eabe34b97cc79e3e6740c25e3ae8f1838f65735eeb965684d728d0a40
   failed_gates:
   - execution
   - non_vacuity
@@ -70,7 +71,7 @@ mutants:
   changed_assumption: ProtectNext publishes the sentinel rather than its saved successor.
   distinguishing_witness: positive-protect-next
   machine_distinguished: true
-  audit_result_digest: sha256:591acad60d4ec085ef627ca2af6f0be6132cb342dce8a6fc5ca20b8fa157c8b2
+  audit_result_digest: sha256:669934c62bec3997ede58632d490f05b7be33abfafaeea789708b178907e7fe9
   failed_gates:
   - execution
   - non_vacuity
@@ -87,7 +88,7 @@ mutants:
   changed_assumption: A successful pop leaves the abstract FIFO unchanged.
   distinguishing_witness: positive-pop-linearization
   machine_distinguished: true
-  audit_result_digest: sha256:10635d6ac586b70e76d0e34d2ee34a704c28134ab029112cdff0d4e78ef3cbde
+  audit_result_digest: sha256:ceec197b168ea311a14ac49621541945323498e42c1a5fc0ef3f404daebeaa8e
   failed_gates:
   - execution
   - non_vacuity
@@ -102,7 +103,7 @@ mutants:
   changed_assumption: A pop reads the detached sentinel payload instead of its successor.
   distinguishing_witness: positive-pop-linearization
   machine_distinguished: true
-  audit_result_digest: sha256:23cce22bb3fa5c54400ef769224bfae74b1222014e5f64f16c8ccb696d1488a5
+  audit_result_digest: sha256:184ecc39770cf3656d7708b6da091a2252d8a88d9aeae3352c13f2cfd31da3a3
   failed_gates:
   - under_specification
   - over_specification
@@ -112,7 +113,7 @@ mutants:
   changed_assumption: Completion retires the new sentinel instead of the detached one.
   distinguishing_witness: positive-retire-head
   machine_distinguished: true
-  audit_result_digest: sha256:3dbf13c44daa2756e8d4375eb5f983b4e5603766a0a223335cad0d3f2ac139e8
+  audit_result_digest: sha256:f2795889e0b2f3556df2eef4c7ad3203745fbcf419909bc6cdb15bb78f7ce522
   failed_gates:
   - execution
   - non_vacuity
@@ -128,9 +129,10 @@ mutants:
   changed_assumption: A scan omits every successor hazard slot.
   distinguishing_witness: negative-reclaim-protected
   machine_distinguished: true
-  audit_result_digest: sha256:9af4c00af87600a74f934fef12b8c4ee681d02718305c99ae766c2ab76fffad9
+  audit_result_digest: sha256:c2dec27e89abd89cdc953ffb7fb713bd8229a674b3a75e8ac4cc59a12c57ab51
   failed_gates:
   - execution
+  - positive_inclusion
   - negative_exclusion
   - under_specification
   - over_specification
@@ -142,7 +144,7 @@ mutants:
   changed_assumption: Reclamation can run before all workers are observed.
   distinguishing_witness: negative-reclaim-before-snapshot
   machine_distinguished: true
-  audit_result_digest: sha256:6127e605bc34017e068b338ee1df7201bb9bb6bf89773114998d41ae696786bb
+  audit_result_digest: sha256:fe218fb5ede6c4c8aa209c7cdf85d3237aed503ccca097b4c1aa7d7153ac856f
   failed_gates:
   - execution
   - negative_exclusion
@@ -156,7 +158,7 @@ mutants:
   changed_assumption: A candidate may be reclaimed despite a published hazard.
   distinguishing_witness: negative-reclaim-protected
   machine_distinguished: true
-  audit_result_digest: sha256:e74a4b2294cd42b60eca95037405dc4e050111ae8f318c87a7815802aaec35dd
+  audit_result_digest: sha256:2867cf498a7e14a2f4648cc476b6ba79ac87c052b6432e925a2eb3f9f3d81c49
   failed_gates:
   - execution
   - negative_exclusion

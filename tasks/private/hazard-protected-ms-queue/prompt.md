@@ -38,6 +38,15 @@ all other addresses are free at generation zero, all links and payloads are
 `None`, counters are zero,
 hazard and saved slots are empty, and both threads are idle.
 
+Saved observations are sticky diagnostic state. `savedHead`, `savedHeadGen`,
+`savedTail`, `savedTailGen`, `savedNext`, and `savedNextGen` change only when
+the corresponding protect/read transition explicitly saves a new observation;
+retry and completion transitions do not reset them. Thus, “clear protection”
+means clearing the relevant hazard slot, and “clear pending state” means
+clearing `newNode` and `pendingValue`; neither phrase includes saved
+observations. Variables not explicitly changed by a transition remain
+unchanged.
+
 ## Push transitions
 
 Expose `BeginPush(p, v)`. It rejects arguments outside their domains, requires
@@ -100,8 +109,12 @@ Expose `Reclaim(p, n)` after all workers were observed. It may reclaim only a
 node in the scan's frozen candidate batch that is absent from the completed
 `scanSeen[p]` snapshot.
 Reclamation removes the address from `allocated` and the retired set and clears
-its payload and link. Expose `FinishScan(p)`, which ends a completed scan even
-when some protected retired nodes remain.
+its payload and link. It also removes the address from
+`scanCandidates[p]`: that set is initialized from a frozen batch at scan start
+and then acts as the remaining-candidate work set. Expose `FinishScan(p)`,
+which ends a completed scan even when some protected retired nodes remain; the
+finish action then clears that scan's candidate, remaining-worker, and seen
+sets.
 
 A hazard published after its slot was observed may briefly name a now-free or
 reused address. This is permitted before validation, but the thread must not

@@ -134,6 +134,11 @@ must be replaced on the corrected task version. After normalizing only those
 labels, the Codex submission still failed oracle refinement because it
 incorrectly required every unprotected scan candidate to be reclaimed before
 `FinishScan`; the prose explicitly permits protected retired nodes to remain.
+The corrected rerun exposed a second authoring ambiguity: the required saved
+pointer variables were observable but their cleanup convention, and the fact
+that `scanCandidates` shrinks after reclaim, were not stated. Those transition
+effects are now explicit; pre-clarification runs remain diagnostic rather than
+official calibration evidence.
 
 ## Per-task definition of done
 

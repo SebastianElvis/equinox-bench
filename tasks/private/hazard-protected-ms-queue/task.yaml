@@ -40,7 +40,7 @@ observable:
     - {name: pendingValue, tla_type: "[Proc -> Value union {None}]", description: Value held by a push.}
     - {name: result, tla_type: "[Proc -> Value union {Empty, None}]", description: Most recent pop result or no result.}
     - {name: retired, tla_type: "[Proc -> SUBSET Node]", description: Detached sentinels retired by each thread.}
-    - {name: scanCandidates, tla_type: "[Proc -> SUBSET Node]", description: Retired batch frozen when each scan begins.}
+    - {name: scanCandidates, tla_type: "[Proc -> SUBSET Node]", description: Remaining work set initialized from the retired batch frozen when each scan begins.}
     - {name: scanRemaining, tla_type: "[Proc -> SUBSET Proc]", description: Workers not yet observed by each active scan.}
     - {name: scanSeen, tla_type: "[Proc -> SUBSET Node]", description: Incrementally collected hazard snapshot.}
     - {name: pushes, tla_type: "[Proc -> 0..MaxPush]", description: Completed pushes per thread.}
