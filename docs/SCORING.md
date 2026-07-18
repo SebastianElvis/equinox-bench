@@ -31,9 +31,13 @@ These 40 checks are added to the inclusion/exclusion gates and cannot be
 disabled by a task's fixed check list.
 
 When `private/oracle/Solution.tla` contains only observable state, the evaluator
-also checks the candidate's exhaustive-small behavior as a temporal refinement
-of that frozen oracle. This rejects extra behavior that happens to preserve the
-current hidden invariants. TLC cannot model-check temporal existential hiding,
+also checks the candidate's exhaustive-small safety behavior
+(`Init /\ [][Next]_vars`) as a temporal refinement of that frozen oracle. This
+rejects extra behavior that happens to preserve the current hidden invariants.
+The refinement deliberately excludes each model's fairness conjunct: liveness
+and fairness are scored by gate 9, and comparing full `Spec` operators can turn
+an extra enabled candidate action into a spurious reverse-refinement failure.
+TLC cannot model-check temporal existential hiding,
 so when the oracle declares auxiliary state this forward-refinement subcheck is
 explicitly reported as skipped and neutral; projected negative traces plus
 task-specific exhaustive hidden checks remain authoritative. If the candidate

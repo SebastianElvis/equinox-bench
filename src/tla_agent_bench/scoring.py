@@ -44,13 +44,19 @@ def _oracle_refinement_module(observable_variables: list[str]) -> str:
     instance = "O == INSTANCE Oracle"
     if substitutions:
         instance += f" WITH {substitutions}"
+    variable_tuple = (
+        "<<" + ", ".join(observable_variables) + ">>"
+        if observable_variables
+        else "<<>>"
+    )
     return "\n".join(
         [
             "---------------- MODULE OracleRefinement ----------------",
             "EXTENDS Solution",
             "",
             instance,
-            "RefinesOracle == O!Spec",
+            f"observableVars == {variable_tuple}",
+            "RefinesOracle == O!Init /\\ [][O!Next]_observableVars",
             "",
             "=" * 64,
             "",
@@ -96,13 +102,19 @@ def _candidate_inclusion_module(observable_variables: list[str]) -> str:
     instance = "C == INSTANCE Candidate"
     if substitutions:
         instance += f" WITH {substitutions}"
+    variable_tuple = (
+        "<<" + ", ".join(observable_variables) + ">>"
+        if observable_variables
+        else "<<>>"
+    )
     return "\n".join(
         [
             "--------------- MODULE CandidateInclusion ---------------",
             "EXTENDS Oracle",
             "",
             instance,
-            "IncludesCandidate == C!Spec",
+            f"observableVars == {variable_tuple}",
+            "IncludesCandidate == C!Init /\\ [][C!Next]_observableVars",
             "",
             "=" * 64,
             "",

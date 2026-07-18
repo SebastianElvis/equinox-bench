@@ -34,10 +34,14 @@ def test_oracle_refinement_artifacts_are_well_formed(tmp_path: Path) -> None:
     assert (
         "O == INSTANCE Oracle WITH x <- x, y <- y"
     ) in module
-    assert "RefinesOracle == O!Spec" in module
+    assert "observableVars == <<x, y>>" in module
+    assert "RefinesOracle == O!Init /\\ [][O!Next]_observableVars" in module
+    assert "O!Spec" not in module
     inclusion = _candidate_inclusion_module(["x", "y"])
     assert "C == INSTANCE Candidate WITH x <- x, y <- y" in inclusion
-    assert "IncludesCandidate == C!Spec" in inclusion
+    assert "observableVars == <<x, y>>" in inclusion
+    assert "IncludesCandidate == C!Init /\\ [][C!Next]_observableVars" in inclusion
+    assert "C!Spec" not in inclusion
     assert _declared_tla_variables("VARIABLES x, y,\n          z\n\nvars == x") == {
         "x",
         "y",
