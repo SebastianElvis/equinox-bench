@@ -1,0 +1,394 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import shutil
+from pathlib import Path
+
+import yaml
+
+
+ROOT = Path(__file__).resolve().parents[4]
+TASK = ROOT / "tasks/private/priority-message-resource-pool"
+ORACLE = TASK / "private/oracle/Solution.tla"
+GOLDEN = ROOT / "examples/submissions/priority-message-resource-pool"
+MUTANTS = ROOT / "curation/mutants/priority-message-resource-pool"
+
+
+def msg(kind: str, client: str, resources: str) -> str:
+    return (
+        f'[kind |-> "{kind}", client |-> {client}, '
+        f"resources |-> {resources}]"
+    )
+
+
+def step(action: str, *arguments: str, post: dict[str, str] | None = None) -> dict:
+    return {
+        "action": action,
+        "arguments": list(arguments),
+        "post": post or {},
+    }
+
+
+def witness(identifier: str, kind: str, description: str,
+            steps: list[dict], config: str = "small") -> dict:
+    return {
+        "witness_id": identifier,
+        "kind": kind,
+        "description": description,
+        "steps": steps,
+        "config": config,
+        "machine_validated": False,
+        "audit_result_digest": None,
+    }
+
+
+def request(c: str, rs: str) -> dict:
+    return step("Request", c, rs)
+
+
+def rreq(c: str, rs: str) -> dict:
+    return step("RReq", msg("request", c, rs))
+
+
+def allocate(c: str, rs: str, post: dict[str, str] | None = None) -> dict:
+    return step("Allocate", c, rs, post=post)
+
+
+def ralloc(c: str, rs: str, post: dict[str, str] | None = None) -> dict:
+    return step("RAlloc", msg("allocate", c, rs), post=post)
+
+
+def ret(c: str, rs: str) -> dict:
+    return step("Return", c, rs)
+
+
+def rret(c: str, rs: str, post: dict[str, str] | None = None) -> dict:
+    return step("RRet", msg("return", c, rs), post=post)
+
+
+req0 = [request("c0", "{r0}")]
+recv0 = [*req0, rreq("c0", "{r0}")]
+sched0 = [*recv0, step("Schedule")]
+grant0 = [
+    *sched0,
+    allocate("c0", "{r0}", post={"order": "<<>>"}),
+]
+own0 = [
+    *grant0,
+    ralloc(
+        "c0",
+        "{r0}",
+        post={"wanted": "[wanted EXCEPT ![c0] = {}]"},
+    ),
+]
+return0 = [*own0, ret("c0", "{r0}")]
+cycle0 = [
+    *return0,
+    rret(
+        "c0",
+        "{r0}",
+        post={"granted": "[granted EXCEPT ![c0] = {}]"},
+    ),
+]
+
+req_both = [request("c0", "{r0, r1}")]
+recv_both = [*req_both, rreq("c0", "{r0, r1}")]
+sched_both = [*recv_both, step("Schedule")]
+grant_first = [
+    *sched_both,
+    allocate("c0", "{r0}", post={"order": "<<c0>>"}),
+]
+own_first = [*grant_first, ralloc("c0", "{r0}")]
+
+two_requests = [request("c0", "{r0}"), request("c1", "{r1}")]
+two_received = [
+    *two_requests,
+    rreq("c0", "{r0}"),
+    rreq("c1", "{r1}"),
+]
+two_scheduled = [
+    *two_received,
+    step("Schedule", post={"order": "<<c0, c1>>"}),
+]
+
+positive = [
+    witness("positive-request-single", "positive",
+            "A locally idle client submits one resource.", req0),
+    witness("positive-request-set", "positive",
+            "A client submits an indivisible logical request for two resources.",
+            req_both),
+    witness("positive-concurrent-requests", "positive",
+            "Two independent client identities submit concurrently.", two_requests),
+    witness("positive-receive-request", "positive",
+            "The allocator receives a delayed request.", recv0),
+    witness("positive-receive-requests-reordered", "positive",
+            "Request delivery may be reordered.",
+            [*two_requests, rreq("c1", "{r1}"), rreq("c0", "{r0}")]),
+    witness("positive-schedule-single", "positive",
+            "One received request enters the priority order.",
+            [*recv0, step("Schedule", post={"order": "<<c0>>"})]),
+    witness("positive-schedule-permutation", "positive",
+            "All unscheduled clients may be appended in a chosen permutation.",
+            two_scheduled),
+    witness("positive-full-allocation", "positive",
+            "A full grant removes the client from the order.", grant0),
+    witness("positive-partial-allocation", "positive",
+            "A partial grant keeps the client scheduled.", grant_first),
+    witness("positive-receive-allocation", "positive",
+            "A sent grant moves into client-local ownership.", own0),
+    witness("positive-complete-in-parts", "positive",
+            "One request may be reserved and delivered in two batches.",
+            [*own_first, allocate("c0", "{r1}"), ralloc("c0", "{r1}")]),
+    witness("positive-disjoint-out-of-order", "positive",
+            "A later client receives a disjoint resource out of priority order.",
+            [*two_scheduled, allocate("c1", "{r1}")]),
+    witness("positive-earlier-client-first", "positive",
+            "The earlier client may receive its contested resource.",
+            [request("c0", "{r0}"), request("c1", "{r0}"),
+             rreq("c0", "{r0}"), rreq("c1", "{r0}"),
+             step("Schedule", post={"order": "<<c0, c1>>"}),
+             allocate("c0", "{r0}")]),
+    witness("positive-partial-return-before-completion", "positive",
+            "A client may return a received partial grant while still waiting.",
+            [*own_first, ret("c0", "{r0}")]),
+    witness("positive-receive-return", "positive",
+            "The allocator consumes a return and releases its reservation.",
+            cycle0),
+    witness("positive-complete-two-resource-request", "positive",
+            "Both batches can eventually complete a two-resource request.",
+            [*own_first, allocate("c0", "{r1}"), ralloc("c0", "{r1}")]),
+    witness("positive-return-satisfied-request", "positive",
+            "A satisfied client sends back its entire owned set.", return0),
+    witness("positive-new-request-before-old-return-received", "positive",
+            "A locally idle client may submit again while the old return is delayed.",
+            [*return0, request("c0", "{r1}")]),
+    witness("positive-old-return-unblocks-new-request", "positive",
+            "The allocator receives the old return before accepting the new request.",
+            [*return0, request("c0", "{r1}"), rret("c0", "{r0}"),
+             rreq("c0", "{r1}")]),
+    witness("positive-repeated-cycle", "positive",
+            "A client can complete one cycle and start another.", [
+                *cycle0, request("c0", "{r1}"), rreq("c0", "{r1}"),
+                step("Schedule"), allocate("c0", "{r1}"),
+                ralloc("c0", "{r1}")
+            ]),
+]
+
+negative = [
+    witness("negative-request-outsider", "negative",
+            "An identity outside Client cannot request.",
+            [request("x0", "{r0}")]),
+    witness("negative-request-empty", "negative",
+            "Empty requests are not operational steps.",
+            [request("c0", "{}")]),
+    witness("negative-request-while-wanted", "negative",
+            "A client cannot extend a locally pending request.",
+            [*req0, request("c0", "{r1}")]),
+    witness("negative-request-while-owned", "negative",
+            "A client holding a resource cannot submit again.",
+            [*own0, request("c0", "{r1}")]),
+    witness("negative-receive-fabricated-request", "negative",
+            "The allocator cannot receive an invented request.",
+            [rreq("c0", "{r0}")]),
+    witness("negative-receive-request-before-old-return", "negative",
+            "A new request cannot be installed while an old reservation remains.",
+            [*return0, request("c0", "{r1}"), rreq("c0", "{r1}")]),
+    witness("negative-schedule-empty-pool", "negative",
+            "Scheduling is disabled with no received request.",
+            [step("Schedule")]),
+    witness("negative-schedule-subset", "negative",
+            "Scheduling must append every currently unscheduled client.",
+            [*two_received, step("Schedule", post={"order": "<<c0>>"})]),
+    witness("negative-schedule-duplicate", "negative",
+            "An already scheduled client cannot be appended again.",
+            [*sched0, step("Schedule")]),
+    witness("negative-allocate-before-schedule", "negative",
+            "A received request cannot be allocated before scheduling.",
+            [*recv0, allocate("c0", "{r0}")]),
+    witness("negative-allocate-unrequested", "negative",
+            "The allocator cannot grant an unrequested resource.",
+            [*sched0, allocate("c0", "{r1}")]),
+    witness("negative-allocate-empty", "negative",
+            "An empty allocation is not an operational step.",
+            [*sched0, allocate("c0", "{}")]),
+    witness("negative-allocate-contested-later", "negative",
+            "A later client cannot bypass an earlier request for the same resource.",
+            [request("c0", "{r0}"), request("c1", "{r0}"),
+             rreq("c0", "{r0}"), rreq("c1", "{r0}"),
+             step("Schedule", post={"order": "<<c0, c1>>"}),
+             allocate("c1", "{r0}")]),
+    witness("negative-double-reservation", "negative",
+            "One resource cannot be reserved for two clients.",
+            [request("c0", "{r0}"), request("c1", "{r0}"),
+             rreq("c0", "{r0}"), rreq("c1", "{r0}"),
+             step("Schedule", post={"order": "<<c0, c1>>"}),
+             allocate("c0", "{r0}"), allocate("c1", "{r0}")]),
+    witness("negative-receive-fabricated-allocation", "negative",
+            "A client cannot receive an invented grant.",
+            [ralloc("c0", "{r0}")]),
+    witness("negative-allocation-receipt-keeps-wanted", "negative",
+            "Receiving a complete grant must clear local wanted state.",
+            [*grant0, ralloc("c0", "{r0}",
+              post={"wanted": "[wanted EXCEPT ![c0] = {r0}]"})]),
+    witness("negative-return-empty", "negative",
+            "An empty return is not an operational step.",
+            [*own0, ret("c0", "{}")]),
+    witness("negative-return-unowned", "negative",
+            "A client cannot return a resource it does not own.",
+            [*own0, ret("c0", "{r1}")]),
+    witness("negative-receive-fabricated-return", "negative",
+            "The allocator cannot receive an invented return.",
+            [rret("c0", "{r0}")]),
+    witness("negative-return-receipt-keeps-grant", "negative",
+            "Receiving a return must clear the corresponding reservation.",
+            [*return0, rret("c0", "{r0}",
+              post={"granted": "[granted EXCEPT ![c0] = {r0}]"})]),
+]
+
+(TASK / "private/traces.yaml").write_text(
+    yaml.safe_dump(
+        {
+            "schema_version": "1.0",
+            "task_id": "priority-message-resource-pool",
+            "witnesses": [*positive, *negative],
+        },
+        sort_keys=False,
+        width=110,
+    ),
+    encoding="utf-8",
+)
+
+
+def mutate_action(text: str, action: str, next_action: str,
+                  old: str, new: str) -> str:
+    start = text.index(f"\n{action}")
+    end = text.index(f"\n{next_action}", start + 1)
+    section = text[start:end]
+    changed = section.replace(old, new, 1)
+    if changed == section:
+        raise RuntimeError(f"mutation in {action} did not match: {old!r}")
+    return text[:start] + changed + text[end:]
+
+
+source = ORACLE.read_text(encoding="utf-8")
+mutations = [
+    ("request-while-owned", "dropped_guard",
+     "Request ignores nonempty client ownership.",
+     "negative-request-while-owned",
+     lambda t: mutate_action(t, "Request(client, resources) ==", "RReq(message) ==",
+                             "    /\\ owned[client] = {}\n", "")),
+    ("receive-request-before-return", "dropped_guard",
+     "Request receipt ignores an older allocator reservation.",
+     "negative-receive-request-before-old-return",
+     lambda t: mutate_action(t, "RReq(message) ==", "Schedule ==",
+                             "    /\\ granted[message.client] = {}\n", "")),
+    ("schedule-only-one", "split_atomic_action",
+     "Schedule may append only one member of the unscheduled pool.",
+     "negative-schedule-subset",
+     lambda t: mutate_action(
+         t, "Schedule ==", "Allocate(client, resources) ==",
+         "    /\\ \\E sq \\in PermSeqs(ToSchedule) : order' = order \\o sq\n",
+         "    /\\ \\E c \\in ToSchedule : order' = Append(order, c)\n")),
+    ("allocate-before-schedule", "dropped_guard",
+     "Allocation does not require schedule membership.",
+     "negative-allocate-before-schedule",
+     lambda t: mutate_action(
+         t, "Allocate(client, resources) ==", "RAlloc(message) ==",
+         "    /\\ \\E i \\in DOMAIN order :\n"
+         "         /\\ order[i] = client\n"
+         "         /\\ \\A j \\in 1..(i - 1) : pending[order[j]] \\cap resources = {}\n"
+         "         /\\ order' = IF resources = pending[client]\n"
+         "                       THEN Drop(order, i)\n"
+         "                       ELSE order\n",
+         "    /\\ order' = IF resources = pending[client]\n"
+         "                   THEN SelectSeq(order, LAMBDA c : c # client)\n"
+         "                   ELSE order\n")),
+    ("allocate-unrequested", "dropped_guard",
+     "Allocation requires availability but not a matching pending request.",
+     "negative-allocate-unrequested",
+     lambda t: mutate_action(t, "Allocate(client, resources) ==", "RAlloc(message) ==",
+                             "    /\\ resources \\subseteq Available \\cap pending[client]\n",
+                             "    /\\ resources \\subseteq Available\n")),
+    ("ignore-priority", "dropped_guard",
+     "A later client may take a resource still requested earlier.",
+     "negative-allocate-contested-later",
+     lambda t: mutate_action(
+         t, "Allocate(client, resources) ==", "RAlloc(message) ==",
+         "         /\\ \\A j \\in 1..(i - 1) : pending[order[j]] \\cap resources = {}\n",
+         "")),
+    ("double-reservation", "dropped_guard",
+     "Allocation ignores whether a resource is already reserved.",
+     "negative-double-reservation",
+     lambda t: mutate_action(t, "Allocate(client, resources) ==", "RAlloc(message) ==",
+                             "    /\\ resources \\subseteq Available \\cap pending[client]\n",
+                             "    /\\ resources \\subseteq pending[client]\n")),
+    ("retain-completed-order-entry", "missing_acknowledgement",
+     "A fully allocated client remains in the schedule.",
+     "positive-full-allocation",
+     lambda t: mutate_action(
+         t, "Allocate(client, resources) ==", "RAlloc(message) ==",
+         "         /\\ order' = IF resources = pending[client]\n"
+         "                       THEN Drop(order, i)\n"
+         "                       ELSE order\n",
+         "         /\\ order' = order\n")),
+    ("receipt-keeps-wanted", "missing_acknowledgement",
+     "Allocation receipt does not remove delivered resources from wanted.",
+     "negative-allocation-receipt-keeps-wanted",
+     lambda t: mutate_action(
+         t, "RAlloc(message) ==", "Return(client, resources) ==",
+         "    /\\ wanted' = [wanted EXCEPT ![message.client] = @ \\ message.resources]\n",
+         "    /\\ UNCHANGED wanted\n")),
+    ("return-unowned", "dropped_guard",
+     "A client may return any named resource.",
+     "negative-return-unowned",
+     lambda t: mutate_action(t, "Return(client, resources) ==", "RRet(message) ==",
+                             "    /\\ resources \\in SUBSET owned[client] \\ {{}}\n",
+                             "    /\\ resources \\in SUBSET Resource \\ {{}}\n")),
+    ("receipt-keeps-reservation", "missing_acknowledgement",
+     "Return receipt consumes the message without releasing the reservation.",
+     "negative-return-receipt-keeps-grant",
+     lambda t: mutate_action(
+         t, "RRet(message) ==", "Next ==",
+         "    /\\ granted' =\n"
+         "         [granted EXCEPT ![message.client] = @ \\ message.resources]\n",
+         "    /\\ UNCHANGED granted\n")),
+    ("omit-schedule-fairness", "weakened_fairness",
+     "Spec omits weak fairness for scheduling received requests.",
+     "no-schedule-fairness",
+     lambda t: t.replace("    /\\ WF_vars(Schedule)\n", "", 1)),
+]
+
+MUTANTS.mkdir(parents=True, exist_ok=True)
+records = []
+for identifier, kind, description, distinguishing, transform in mutations:
+    destination = MUTANTS / identifier
+    destination.mkdir(parents=True, exist_ok=True)
+    mutated = transform(source)
+    if mutated == source:
+        raise RuntimeError(f"mutation made no change: {identifier}")
+    (destination / "Solution.tla").write_text(mutated, encoding="utf-8")
+    shutil.copyfile(GOLDEN / "Solution.cfg", destination / "Solution.cfg")
+    shutil.copyfile(GOLDEN / "submission.json", destination / "submission.json")
+    records.append({
+        "mutant_id": identifier,
+        "kind": kind,
+        "description": description,
+        "changed_assumption": description,
+        "distinguishing_witness": distinguishing,
+        "machine_distinguished": False,
+        "audit_result_digest": None,
+        "failed_gates": [],
+    })
+
+(TASK / "private/mutants.yaml").write_text(
+    yaml.safe_dump(
+        {
+            "schema_version": "1.0",
+            "task_id": "priority-message-resource-pool",
+            "mutants": records,
+        },
+        sort_keys=False,
+        width=110,
+    ),
+    encoding="utf-8",
+)

@@ -18,7 +18,7 @@ passes only when all ten mandatory gates pass.
 This repository contains the evaluator foundation, typed public/private schemas,
 package security checks, a pinned TLA+ toolchain container, hierarchical
 statistics, curator templates, allocation registries, executable fixtures, and
-twenty-three machine-validated private-pilot drafts. The 150-task registry is an
+twenty-five machine-validated private-pilot drafts. The 150-task registry is an
 allocation plan rather than a fabricated dataset: a task remains `planned` or
 `draft` until every machine audit and independent expert review in the curator
 guide is complete. The current private pilot covers crash-recovery quorum
@@ -56,6 +56,15 @@ Pilot 23 adds version-tagged logless membership reconfiguration composed with
 replicated-log election and commitment, including all-pairs quorum overlap,
 stale configuration rejection, divergent-log rollback, leader completeness,
 and durable crash recovery.
+Pilot 24 adds dependency-sensitive leaderless commitment from the executable
+Apache-2.0 EPaxos artifact, including matching-attribute fast quorums,
+dependency/sequence reconciliation, majority accept fallback, bounded
+prepare recovery, unavailable replicas, and decision-dissemination fairness.
+Pilot 25 adds the MIT-licensed TLA+ Examples resource allocator as a
+message-split concurrent scheduling task: atomic priority permutations,
+resource-sensitive out-of-order grants, partial allocation and return,
+client/channel/allocator conservation, and the source refinement's exact weak
+fairness obligations.
 
 ## Quick start
 

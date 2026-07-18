@@ -1,0 +1,36 @@
+schema_version: "1.0"
+task_id: dependency-sensitive-leaderless-commit
+oracle_digest: null
+expected_action_coverage:
+  [Submit, ReceivePreAccept, FastCommit, EnterSlow, ReceiveAccept, SlowCommit,
+   Learn, StartRecovery, ReplyPrepare, FinishRecovery]
+minimum_mutants: 13
+positive_trace_count: 20
+negative_trace_count: 22
+fairness_lasso_count: 5
+checks:
+  - {id: execute-small, gate: execution, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, max_states: 200000, check_deadlocks: false, description: "Exhaust two interfering owner instances with fast, slow, and recovery interleavings."}
+  - {id: execute-medium, gate: execution, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 120, max_states: 200000, check_deadlocks: false, description: Exhaust the same workload with one unavailable replica.}
+  - {id: execute-edge, gate: execution, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, max_states: 200000, check_deadlocks: false, description: Exhaust the three-instance pre-accept distinguishing scope.}
+  - {id: reach-submit, gate: non_vacuity, module: Check.tla, config: reach-submit.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: Submission is reachable.}
+  - {id: reach-preaccept, gate: non_vacuity, module: Check.tla, config: reach-preaccept.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: Pre-accept reply processing is reachable.}
+  - {id: reach-fast, gate: positive_inclusion, module: Check.tla, config: reach-fast.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: Matching attributes can commit on the fast path.}
+  - {id: reach-slow-entry, gate: positive_inclusion, module: Check.tla, config: reach-slow-entry.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: Slow-path attribute merging is reachable.}
+  - {id: reach-accept, gate: positive_inclusion, module: Check.tla, config: reach-accept.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: Phase-two acceptance is reachable.}
+  - {id: reach-slow-commit, gate: positive_inclusion, module: Check.tla, config: reach-slow-commit.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: Majority acceptance can commit.}
+  - {id: reach-learn, gate: positive_inclusion, module: Check.tla, config: reach-learn.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: A remote responsive replica can learn.}
+  - {id: reach-recovery-start, gate: positive_inclusion, module: Check.tla, config: reach-recovery-start.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: A different coordinator can start a higher ballot.}
+  - {id: reach-prepare-reply, gate: positive_inclusion, module: Check.tla, config: reach-prepare-reply.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: A recovery majority can collect replies.}
+  - {id: reach-recovery-finish, gate: positive_inclusion, module: Check.tla, config: reach-recovery-finish.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: Recovery can merge evidence and resume phase two.}
+  - {id: reject-invalid-projection, gate: negative_exclusion, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Exhaustive states preserve reply, sequence, recovery, decision, and learning evidence."}
+  - {id: accept-oracle-basis, gate: under_specification, module: Check.tla, config: reach-recovery-finish.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: The complete prepare recovery basis remains admitted.}
+  - {id: reject-extra-behavior, gate: over_specification, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: Exhaustive projected behaviors satisfy the frozen hidden schema.}
+  - {id: hidden-safety, gate: safety, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: Conflict ordering survives one unavailable replica.}
+  - {id: candidate-spec-progress, gate: liveness, module: Check.tla, config: liveness-candidate-spec.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: Candidate Spec itself forces decision and dissemination progress.}
+  - {id: candidate-exact-fairness, gate: liveness, module: Check.tla, config: liveness-candidate-fairness.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: Candidate Spec entails every required fairness obligation.}
+  - {id: unfair-stutter, gate: liveness, module: Check.tla, config: liveness-unfair.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: No fairness permits an active instance to stall.}
+  - {id: missing-resolve-fairness, gate: liveness, module: Check.tla, config: liveness-no-resolve.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: Reply delivery alone cannot force fast or slow resolution.}
+  - {id: missing-accept-fairness, gate: liveness, module: Check.tla, config: liveness-no-accept.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: Slow entry cannot force phase-two replies.}
+  - {id: missing-learn-fairness, gate: liveness, module: Check.tla, config: liveness-no-learn.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: Commitment cannot force remote learning.}
+  - {id: unavailable-replica, gate: robustness, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: A responsive majority progresses without the unavailable replica.}
+  - {id: three-instance-replies, gate: robustness, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: Three concurrent owner instances preserve dependency-reply safety.}

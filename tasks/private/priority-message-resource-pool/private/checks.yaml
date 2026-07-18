@@ -1,0 +1,33 @@
+schema_version: "1.0"
+task_id: priority-message-resource-pool
+oracle_digest: null
+expected_action_coverage: [Request, RReq, Schedule, Allocate, RAlloc, Return, RRet]
+minimum_mutants: 12
+positive_trace_count: 20
+negative_trace_count: 20
+fairness_lasso_count: 7
+checks:
+  - {id: execute-small, gate: execution, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, max_states: 1000000, check_deadlocks: false, description: "Exhaust the two-client two-resource instance."}
+  - {id: execute-medium, gate: execution, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 120, max_states: 1000000, check_deadlocks: false, description: "Exhaust three competing clients."}
+  - {id: execute-edge, gate: execution, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, max_states: 1000000, check_deadlocks: false, description: "Exhaust renamed identities and one resource."}
+  - {id: reach-request, gate: non_vacuity, module: Check.tla, config: reach-request.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Client submission is reachable."}
+  - {id: reach-rreq, gate: non_vacuity, module: Check.tla, config: reach-rreq.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Allocator request receipt is reachable."}
+  - {id: reach-schedule, gate: non_vacuity, module: Check.tla, config: reach-schedule.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Priority scheduling is reachable."}
+  - {id: reach-allocate, gate: positive_inclusion, module: Check.tla, config: reach-allocate.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Split allocation send is reachable."}
+  - {id: reach-ralloc, gate: positive_inclusion, module: Check.tla, config: reach-ralloc.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Client allocation receipt is reachable."}
+  - {id: reject-near-misses, gate: negative_exclusion, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, max_states: 1000000, check_deadlocks: false, description: "Hidden invariants reject priority, ownership, and conservation errors."}
+  - {id: accept-source-basis, gate: under_specification, module: Check.tla, config: reach-return.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Partial return is admitted."}
+  - {id: reject-invalid-projection, gate: over_specification, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 120, max_states: 1000000, check_deadlocks: false, description: "All bounded projected behaviors satisfy source semantics."}
+  - {id: hidden-safety, gate: safety, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 120, max_states: 1000000, check_deadlocks: false, description: "Mutual exclusion, priority, and conservation hold."}
+  - {id: candidate-spec-progress, gate: liveness, module: Check.tla, config: liveness-candidate-spec.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Candidate Spec proves source progress."}
+  - {id: candidate-spec-required-fairness, gate: liveness, module: Check.tla, config: liveness-candidate-fairness.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Candidate Spec entails every required fairness formula."}
+  - {id: fair-progress, gate: liveness, module: Check.tla, config: liveness-fair.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Controlled source fairness proves progress."}
+  - {id: unfair-stutter, gate: liveness, module: Check.tla, config: liveness-unfair.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: "No fairness admits an infinite stalled request."}
+  - {id: missing-schedule-fairness, gate: liveness, module: Check.tla, config: liveness-no-schedule.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: "A received request can remain unscheduled."}
+  - {id: missing-allocate-fairness, gate: liveness, module: Check.tla, config: liveness-no-allocate.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: "A scheduled free request can remain unallocated."}
+  - {id: missing-allocation-delivery-fairness, gate: liveness, module: Check.tla, config: liveness-no-ralloc.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: "An allocation may remain forever in transit."}
+  - {id: missing-return-fairness, gate: liveness, module: Check.tla, config: liveness-no-return.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: "A satisfied client may retain its resource forever."}
+  - {id: missing-return-delivery-fairness, gate: liveness, module: Check.tla, config: liveness-no-rret.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: "A return may remain forever in transit."}
+  - {id: reach-return-send, gate: robustness, module: Check.tla, config: reach-return.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Return sending is reachable."}
+  - {id: reach-return-receive, gate: robustness, module: Check.tla, config: reach-rret.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Allocator return receipt is reachable."}
+  - {id: identity-robustness, gate: robustness, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, max_states: 1000000, check_deadlocks: false, description: "Renamed clients and one-resource scope preserve the verdict."}

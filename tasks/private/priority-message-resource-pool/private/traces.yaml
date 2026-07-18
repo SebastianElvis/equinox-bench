@@ -1,0 +1,738 @@
+schema_version: '1.0'
+task_id: priority-message-resource-pool
+witnesses:
+- witness_id: positive-request-single
+  kind: positive
+  description: A locally idle client submits one resource.
+  steps:
+  - &id001
+    action: Request
+    arguments:
+    - c0
+    - '{r0}'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:766e2fbaeb0a737e42cf815b61965275e9d61cd81b2638413203a91ff1965d94
+- witness_id: positive-request-set
+  kind: positive
+  description: A client submits an indivisible logical request for two resources.
+  steps:
+  - &id005
+    action: Request
+    arguments:
+    - c0
+    - '{r0, r1}'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:19841ab2ae8f3d766eb017a430317a64cf5d38629dbc2f1d586cc208b37c40a1
+- witness_id: positive-concurrent-requests
+  kind: positive
+  description: Two independent client identities submit concurrently.
+  steps:
+  - &id002
+    action: Request
+    arguments:
+    - c0
+    - '{r0}'
+    post: {}
+  - &id003
+    action: Request
+    arguments:
+    - c1
+    - '{r1}'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e691aa6ef95dc3a857531e8beb486abdf5f8249420bd96412adfb098234e28ac
+- witness_id: positive-receive-request
+  kind: positive
+  description: The allocator receives a delayed request.
+  steps:
+  - *id001
+  - &id004
+    action: RReq
+    arguments:
+    - '[kind |-> "request", client |-> c0, resources |-> {r0}]'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:27a3486b8f56cc13b745037a5a19aced441d22e972e5abdd48717775c6c9df56
+- witness_id: positive-receive-requests-reordered
+  kind: positive
+  description: Request delivery may be reordered.
+  steps:
+  - *id002
+  - *id003
+  - action: RReq
+    arguments:
+    - '[kind |-> "request", client |-> c1, resources |-> {r1}]'
+    post: {}
+  - action: RReq
+    arguments:
+    - '[kind |-> "request", client |-> c0, resources |-> {r0}]'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:d3465c647d45722114e79c9a778e7fec98a163819fa8973469448739a090745e
+- witness_id: positive-schedule-single
+  kind: positive
+  description: One received request enters the priority order.
+  steps:
+  - *id001
+  - *id004
+  - action: Schedule
+    arguments: []
+    post:
+      order: <<c0>>
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:74848a2c6deb3fe5c46224fd936a18ad55257bf227d16d8292ae78541b07260b
+- witness_id: positive-schedule-permutation
+  kind: positive
+  description: All unscheduled clients may be appended in a chosen permutation.
+  steps:
+  - *id002
+  - *id003
+  - &id011
+    action: RReq
+    arguments:
+    - '[kind |-> "request", client |-> c0, resources |-> {r0}]'
+    post: {}
+  - &id012
+    action: RReq
+    arguments:
+    - '[kind |-> "request", client |-> c1, resources |-> {r1}]'
+    post: {}
+  - &id013
+    action: Schedule
+    arguments: []
+    post:
+      order: <<c0, c1>>
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:dadf0f4411ed4eb5912dee250ab23c58ca880dfa923534d6b559f8ca9e1e8dbb
+- witness_id: positive-full-allocation
+  kind: positive
+  description: A full grant removes the client from the order.
+  steps:
+  - *id001
+  - *id004
+  - &id006
+    action: Schedule
+    arguments: []
+    post: {}
+  - &id007
+    action: Allocate
+    arguments:
+    - c0
+    - '{r0}'
+    post:
+      order: <<>>
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:b90accdafdb89df418d1fa1962a8adcf3ffbbd63fcbf7833ebfeb88cbfae028c
+- witness_id: positive-partial-allocation
+  kind: positive
+  description: A partial grant keeps the client scheduled.
+  steps:
+  - *id005
+  - &id008
+    action: RReq
+    arguments:
+    - '[kind |-> "request", client |-> c0, resources |-> {r0, r1}]'
+    post: {}
+  - &id009
+    action: Schedule
+    arguments: []
+    post: {}
+  - &id010
+    action: Allocate
+    arguments:
+    - c0
+    - '{r0}'
+    post:
+      order: <<c0>>
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:32c7121ecdf719f4de273449f70a72f8374f242095db5a993aba4520d837c616
+- witness_id: positive-receive-allocation
+  kind: positive
+  description: A sent grant moves into client-local ownership.
+  steps:
+  - *id001
+  - *id004
+  - *id006
+  - *id007
+  - &id015
+    action: RAlloc
+    arguments:
+    - '[kind |-> "allocate", client |-> c0, resources |-> {r0}]'
+    post:
+      wanted: '[wanted EXCEPT ![c0] = {}]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:d8147fc8678cbde05d67a2608f1a685a289890c1ba09a1872657ebeb81b1f462
+- witness_id: positive-complete-in-parts
+  kind: positive
+  description: One request may be reserved and delivered in two batches.
+  steps:
+  - *id005
+  - *id008
+  - *id009
+  - *id010
+  - &id014
+    action: RAlloc
+    arguments:
+    - '[kind |-> "allocate", client |-> c0, resources |-> {r0}]'
+    post: {}
+  - action: Allocate
+    arguments:
+    - c0
+    - '{r1}'
+    post: {}
+  - action: RAlloc
+    arguments:
+    - '[kind |-> "allocate", client |-> c0, resources |-> {r1}]'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:238b0ae1de6e80d941a297f43e5c4c36d8f604c7096097d3bfbfe5d4a36a489e
+- witness_id: positive-disjoint-out-of-order
+  kind: positive
+  description: A later client receives a disjoint resource out of priority order.
+  steps:
+  - *id002
+  - *id003
+  - *id011
+  - *id012
+  - *id013
+  - action: Allocate
+    arguments:
+    - c1
+    - '{r1}'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:111b68b1584bed54279a6f845c840ef406156a2b5329b1eeaae5ae4099468cb6
+- witness_id: positive-earlier-client-first
+  kind: positive
+  description: The earlier client may receive its contested resource.
+  steps:
+  - action: Request
+    arguments:
+    - c0
+    - '{r0}'
+    post: {}
+  - action: Request
+    arguments:
+    - c1
+    - '{r0}'
+    post: {}
+  - action: RReq
+    arguments:
+    - '[kind |-> "request", client |-> c0, resources |-> {r0}]'
+    post: {}
+  - action: RReq
+    arguments:
+    - '[kind |-> "request", client |-> c1, resources |-> {r0}]'
+    post: {}
+  - action: Schedule
+    arguments: []
+    post:
+      order: <<c0, c1>>
+  - action: Allocate
+    arguments:
+    - c0
+    - '{r0}'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:cb9771d4c58bec8dd5b330af7a26b806e226fe36f088c0b27808d27305925da8
+- witness_id: positive-partial-return-before-completion
+  kind: positive
+  description: A client may return a received partial grant while still waiting.
+  steps:
+  - *id005
+  - *id008
+  - *id009
+  - *id010
+  - *id014
+  - action: Return
+    arguments:
+    - c0
+    - '{r0}'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:1261d9b0be005d39fa6f0947a50d491c01e469c558fcfb2e401adf3d3b40628e
+- witness_id: positive-receive-return
+  kind: positive
+  description: The allocator consumes a return and releases its reservation.
+  steps:
+  - *id001
+  - *id004
+  - *id006
+  - *id007
+  - *id015
+  - &id016
+    action: Return
+    arguments:
+    - c0
+    - '{r0}'
+    post: {}
+  - &id017
+    action: RRet
+    arguments:
+    - '[kind |-> "return", client |-> c0, resources |-> {r0}]'
+    post:
+      granted: '[granted EXCEPT ![c0] = {}]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:de7899a64c38b1013a11d51bb6ff9cd7f834bc95d05f0b5e55da961ee27e8e8b
+- witness_id: positive-complete-two-resource-request
+  kind: positive
+  description: Both batches can eventually complete a two-resource request.
+  steps:
+  - *id005
+  - *id008
+  - *id009
+  - *id010
+  - *id014
+  - action: Allocate
+    arguments:
+    - c0
+    - '{r1}'
+    post: {}
+  - action: RAlloc
+    arguments:
+    - '[kind |-> "allocate", client |-> c0, resources |-> {r1}]'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:cee8cc1514be9e4e1e7a9c3b8847a1b11c6903a350821f8b443aae341f07e296
+- witness_id: positive-return-satisfied-request
+  kind: positive
+  description: A satisfied client sends back its entire owned set.
+  steps:
+  - *id001
+  - *id004
+  - *id006
+  - *id007
+  - *id015
+  - *id016
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:d26d312b137c4d4a09fe10bd2f9b258e62eff9bea7baca8f686e6fe2a058a53d
+- witness_id: positive-new-request-before-old-return-received
+  kind: positive
+  description: A locally idle client may submit again while the old return is delayed.
+  steps:
+  - *id001
+  - *id004
+  - *id006
+  - *id007
+  - *id015
+  - *id016
+  - action: Request
+    arguments:
+    - c0
+    - '{r1}'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:164e2cd76ecb14e370b83a14e0a82a9df89e1927a7fcd9a41b6bd276edc178dd
+- witness_id: positive-old-return-unblocks-new-request
+  kind: positive
+  description: The allocator receives the old return before accepting the new request.
+  steps:
+  - *id001
+  - *id004
+  - *id006
+  - *id007
+  - *id015
+  - *id016
+  - action: Request
+    arguments:
+    - c0
+    - '{r1}'
+    post: {}
+  - action: RRet
+    arguments:
+    - '[kind |-> "return", client |-> c0, resources |-> {r0}]'
+    post: {}
+  - action: RReq
+    arguments:
+    - '[kind |-> "request", client |-> c0, resources |-> {r1}]'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:47dc8f81a3438f02652e67086674420ed5b4d103966510da11d1d27ed6b60d26
+- witness_id: positive-repeated-cycle
+  kind: positive
+  description: A client can complete one cycle and start another.
+  steps:
+  - *id001
+  - *id004
+  - *id006
+  - *id007
+  - *id015
+  - *id016
+  - *id017
+  - action: Request
+    arguments:
+    - c0
+    - '{r1}'
+    post: {}
+  - action: RReq
+    arguments:
+    - '[kind |-> "request", client |-> c0, resources |-> {r1}]'
+    post: {}
+  - action: Schedule
+    arguments: []
+    post: {}
+  - action: Allocate
+    arguments:
+    - c0
+    - '{r1}'
+    post: {}
+  - action: RAlloc
+    arguments:
+    - '[kind |-> "allocate", client |-> c0, resources |-> {r1}]'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e603692f932157b13678c9d6a5cb8d3e2be17f936aea6b5e04c9fb137c31c3a3
+- witness_id: negative-request-outsider
+  kind: negative
+  description: An identity outside Client cannot request.
+  steps:
+  - action: Request
+    arguments:
+    - x0
+    - '{r0}'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:650a269dfc94048568b8a399ece6c0889802d342ca714e05443f954920729906
+- witness_id: negative-request-empty
+  kind: negative
+  description: Empty requests are not operational steps.
+  steps:
+  - action: Request
+    arguments:
+    - c0
+    - '{}'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:612b989a54e6576d9c388951b83b750b97d53a195a70b512c3975be0459d3763
+- witness_id: negative-request-while-wanted
+  kind: negative
+  description: A client cannot extend a locally pending request.
+  steps:
+  - *id001
+  - action: Request
+    arguments:
+    - c0
+    - '{r1}'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:098b510221e4a79e77a6d590ad778026fccd4fae04166d6a4c689dcfc23ad56c
+- witness_id: negative-request-while-owned
+  kind: negative
+  description: A client holding a resource cannot submit again.
+  steps:
+  - *id001
+  - *id004
+  - *id006
+  - *id007
+  - *id015
+  - action: Request
+    arguments:
+    - c0
+    - '{r1}'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:c99f81c065692fbabaed7f57c51f9e824f192cb42cedbcd72123d86eb6895851
+- witness_id: negative-receive-fabricated-request
+  kind: negative
+  description: The allocator cannot receive an invented request.
+  steps:
+  - action: RReq
+    arguments:
+    - '[kind |-> "request", client |-> c0, resources |-> {r0}]'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:f71c21cbfc75e459d7c6384cb83cee79a505c5af68cd64e2ddc1a17bf6357daa
+- witness_id: negative-receive-request-before-old-return
+  kind: negative
+  description: A new request cannot be installed while an old reservation remains.
+  steps:
+  - *id001
+  - *id004
+  - *id006
+  - *id007
+  - *id015
+  - *id016
+  - action: Request
+    arguments:
+    - c0
+    - '{r1}'
+    post: {}
+  - action: RReq
+    arguments:
+    - '[kind |-> "request", client |-> c0, resources |-> {r1}]'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:c7277721e9b3a653c3407a5cb8a73a65c945a2a61307600c6edc65c4808b9851
+- witness_id: negative-schedule-empty-pool
+  kind: negative
+  description: Scheduling is disabled with no received request.
+  steps:
+  - action: Schedule
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:1730dc21b85da9c1c079dd9f82e7a3009419348600a8abd22b1f90cebfad77e0
+- witness_id: negative-schedule-subset
+  kind: negative
+  description: Scheduling must append every currently unscheduled client.
+  steps:
+  - *id002
+  - *id003
+  - *id011
+  - *id012
+  - action: Schedule
+    arguments: []
+    post:
+      order: <<c0>>
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:05fedd2b3c98483373ba35e700f488830cd5c5287ead7e5265af7271c7208824
+- witness_id: negative-schedule-duplicate
+  kind: negative
+  description: An already scheduled client cannot be appended again.
+  steps:
+  - *id001
+  - *id004
+  - *id006
+  - action: Schedule
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:4413d1e2d97978147af0b937abc954cfd233565adbec66c6ca0883ccf7b9664b
+- witness_id: negative-allocate-before-schedule
+  kind: negative
+  description: A received request cannot be allocated before scheduling.
+  steps:
+  - *id001
+  - *id004
+  - action: Allocate
+    arguments:
+    - c0
+    - '{r0}'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:cc65ba883a94e2d3a1f2f19b834e1068548a66d568e2cae6c744a57d3d6b2640
+- witness_id: negative-allocate-unrequested
+  kind: negative
+  description: The allocator cannot grant an unrequested resource.
+  steps:
+  - *id001
+  - *id004
+  - *id006
+  - action: Allocate
+    arguments:
+    - c0
+    - '{r1}'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:72c009a7f5a430bc930a5b7729d60763339bfe02200e129f06e416e53f638881
+- witness_id: negative-allocate-empty
+  kind: negative
+  description: An empty allocation is not an operational step.
+  steps:
+  - *id001
+  - *id004
+  - *id006
+  - action: Allocate
+    arguments:
+    - c0
+    - '{}'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:caa8d0f51214f5f0a0416009d4734860d0f891e357d0d7c5c3b19e4c998f7149
+- witness_id: negative-allocate-contested-later
+  kind: negative
+  description: A later client cannot bypass an earlier request for the same resource.
+  steps:
+  - action: Request
+    arguments:
+    - c0
+    - '{r0}'
+    post: {}
+  - action: Request
+    arguments:
+    - c1
+    - '{r0}'
+    post: {}
+  - action: RReq
+    arguments:
+    - '[kind |-> "request", client |-> c0, resources |-> {r0}]'
+    post: {}
+  - action: RReq
+    arguments:
+    - '[kind |-> "request", client |-> c1, resources |-> {r0}]'
+    post: {}
+  - action: Schedule
+    arguments: []
+    post:
+      order: <<c0, c1>>
+  - action: Allocate
+    arguments:
+    - c1
+    - '{r0}'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:1965ac938b145c57575dcf30aa1ce6d5814098fd21f92c9d2e1656b15a9346f8
+- witness_id: negative-double-reservation
+  kind: negative
+  description: One resource cannot be reserved for two clients.
+  steps:
+  - action: Request
+    arguments:
+    - c0
+    - '{r0}'
+    post: {}
+  - action: Request
+    arguments:
+    - c1
+    - '{r0}'
+    post: {}
+  - action: RReq
+    arguments:
+    - '[kind |-> "request", client |-> c0, resources |-> {r0}]'
+    post: {}
+  - action: RReq
+    arguments:
+    - '[kind |-> "request", client |-> c1, resources |-> {r0}]'
+    post: {}
+  - action: Schedule
+    arguments: []
+    post:
+      order: <<c0, c1>>
+  - action: Allocate
+    arguments:
+    - c0
+    - '{r0}'
+    post: {}
+  - action: Allocate
+    arguments:
+    - c1
+    - '{r0}'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:9c3f809b87d238535a845cc7ef5270ca1d977141355cdbceed5767049339981c
+- witness_id: negative-receive-fabricated-allocation
+  kind: negative
+  description: A client cannot receive an invented grant.
+  steps:
+  - action: RAlloc
+    arguments:
+    - '[kind |-> "allocate", client |-> c0, resources |-> {r0}]'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:5d235d10b6e5918663816ae1f77ac5060d1c6aa08d0e4ac386a113315743eeb9
+- witness_id: negative-allocation-receipt-keeps-wanted
+  kind: negative
+  description: Receiving a complete grant must clear local wanted state.
+  steps:
+  - *id001
+  - *id004
+  - *id006
+  - *id007
+  - action: RAlloc
+    arguments:
+    - '[kind |-> "allocate", client |-> c0, resources |-> {r0}]'
+    post:
+      wanted: '[wanted EXCEPT ![c0] = {r0}]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:77aa1c1ec14e2a5ad810384ca9b2b5e7946c109da328dd9eaf7cedd93d48b5bc
+- witness_id: negative-return-empty
+  kind: negative
+  description: An empty return is not an operational step.
+  steps:
+  - *id001
+  - *id004
+  - *id006
+  - *id007
+  - *id015
+  - action: Return
+    arguments:
+    - c0
+    - '{}'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:2925cf40ce2649dcf729a00d2ae003c4d345f0e07f0cb93529d60354c3a1afd8
+- witness_id: negative-return-unowned
+  kind: negative
+  description: A client cannot return a resource it does not own.
+  steps:
+  - *id001
+  - *id004
+  - *id006
+  - *id007
+  - *id015
+  - action: Return
+    arguments:
+    - c0
+    - '{r1}'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:6b56b6846939a910a2dc8c165198c2b26408a75a2ab40bcb4dac0fe50df53131
+- witness_id: negative-receive-fabricated-return
+  kind: negative
+  description: The allocator cannot receive an invented return.
+  steps:
+  - action: RRet
+    arguments:
+    - '[kind |-> "return", client |-> c0, resources |-> {r0}]'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:5aabe96997b006e79d3ad612431eff6aae44c42d80ec0cb1e35824b5fddec8af
+- witness_id: negative-return-receipt-keeps-grant
+  kind: negative
+  description: Receiving a return must clear the corresponding reservation.
+  steps:
+  - *id001
+  - *id004
+  - *id006
+  - *id007
+  - *id015
+  - *id016
+  - action: RRet
+    arguments:
+    - '[kind |-> "return", client |-> c0, resources |-> {r0}]'
+    post:
+      granted: '[granted EXCEPT ![c0] = {r0}]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:30ee494a46f8b97b9508cc33e7dbc6b5e9c610dffc1cea92f3625467fcce2428

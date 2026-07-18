@@ -1,0 +1,158 @@
+schema_version: '1.0'
+task_id: dependency-sensitive-leaderless-commit
+mutants:
+- mutant_id: fast-ignore-dependencies
+  kind: dropped_guard
+  description: Fast commit ignores dependency agreement.
+  changed_assumption: Fast commit ignores dependency agreement.
+  distinguishing_witness: negative-fast-mismatched-deps
+  machine_distinguished: true
+  audit_result_digest: sha256:dde1f562afcc8e4a9fe650222547a2557714a98a746fd045639ed7eb724ebbc7
+  failed_gates:
+  - negative_exclusion
+- mutant_id: fast-ignore-sequences
+  kind: dropped_guard
+  description: Fast commit ignores sequence agreement.
+  changed_assumption: Fast commit ignores sequence agreement.
+  distinguishing_witness: negative-fast-mismatched-sequence
+  machine_distinguished: true
+  audit_result_digest: sha256:3bd20ba504ce9d550efb4522fa939dff9b58440668f3ab2670b27866c805646a
+  failed_gates:
+  - negative_exclusion
+  - over_specification
+- mutant_id: weak-slow-quorum
+  kind: quorum_threshold
+  description: A slow quorum may contain one replica.
+  changed_assumption: A slow quorum may contain one replica.
+  distinguishing_witness: negative-slow-without-reply
+  machine_distinguished: true
+  audit_result_digest: sha256:f3dc55f23f28a35b9a06c87e190daba4b3171b52dd10313de9ff505a67d03e4a
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: slow-discards-replies
+  kind: dropped_guard
+  description: Slow entry keeps only the owner's dependencies.
+  changed_assumption: Slow entry keeps only the owner's dependencies.
+  distinguishing_witness: positive-conflict-slow-first
+  machine_distinguished: true
+  audit_result_digest: sha256:7088b96ecae42972e25fc45fc36bf6c474d3de0649224174ad6ec03418b9bddf
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: accept-unavailable
+  kind: fault_model_omission
+  description: Unavailable replicas may accept.
+  changed_assumption: Unavailable replicas may accept.
+  distinguishing_witness: negative-accept-down
+  machine_distinguished: true
+  audit_result_digest: sha256:6e5dfa1685b619a06ff3433c20ba6ec28f17ca7c90972e6f85f0dee45ee36d1b
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - safety
+  - robustness
+- mutant_id: commit-with-one-vote
+  kind: quorum_threshold
+  description: One phase-two vote can commit.
+  changed_assumption: One phase-two vote can commit.
+  distinguishing_witness: negative-slow-commit-one-vote
+  machine_distinguished: true
+  audit_result_digest: sha256:d92384501e293a6ee456ff18ddaaee73b3063dd6135fda4e7d36a0b1c1a9c3de
+  failed_gates:
+  - negative_exclusion
+  - over_specification
+  - liveness
+- mutant_id: learn-before-commit
+  kind: dropped_guard
+  description: Learning is allowed before commitment.
+  changed_assumption: Learning is allowed before commitment.
+  distinguishing_witness: negative-learn-before-commit
+  machine_distinguished: true
+  audit_result_digest: sha256:d1edbf03c4fbc114e6e9614f70a6bfa85e5659dd0584ee867744255b9c6eba2a
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: recovery-no-ballot-increment
+  kind: stale_epoch
+  description: Recovery does not increment its ballot.
+  changed_assumption: Recovery does not increment its ballot.
+  distinguishing_witness: positive-recovery-start
+  machine_distinguished: true
+  audit_result_digest: sha256:d645e77cd18dcbd75e0e880558f623ee0576caf9a08b03b665f2d59433cf6962
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: recover-idle
+  kind: dropped_guard
+  description: Recovery may start from idle.
+  changed_assumption: Recovery may start from idle.
+  distinguishing_witness: negative-recover-idle
+  machine_distinguished: true
+  audit_result_digest: sha256:ed35d3e961d7139aec4d3f566fe3e3334a47eb821cf471e692af5f5bd443dde2
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: prepare-unavailable
+  kind: fault_model_omission
+  description: Unavailable replicas may send prepare replies.
+  changed_assumption: Unavailable replicas may send prepare replies.
+  distinguishing_witness: negative-prepare-down
+  machine_distinguished: true
+  audit_result_digest: sha256:683f0a72564d7013bb6f5623a9b1e204ea5bb29c5f0b43dc44ccfad25a9342ca
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - safety
+  - robustness
+- mutant_id: finish-without-quorum
+  kind: quorum_threshold
+  description: Recovery finishes after any reply.
+  changed_assumption: Recovery finishes after any reply.
+  distinguishing_witness: negative-finish-without-majority
+  machine_distinguished: true
+  audit_result_digest: sha256:02258b44353a93adaf6fd1a97754c2dbaa174ac9edd0a390dc33496acf3b354b
+  failed_gates:
+  - negative_exclusion
+  - over_specification
+- mutant_id: omit-resolve-fairness
+  kind: weakened_fairness
+  description: Resolution has no fairness.
+  changed_assumption: Resolution has no fairness.
+  distinguishing_witness: no-resolve
+  machine_distinguished: true
+  audit_result_digest: sha256:dfd41cf7436bd4c70b0fa6f388b7c58ca92d0f62f17930dd5595adbe7f69a22c
+  failed_gates:
+  - liveness
+- mutant_id: omit-learn-fairness
+  kind: weakened_fairness
+  description: Decision learning has no fairness.
+  changed_assumption: Decision learning has no fairness.
+  distinguishing_witness: no-learn
+  machine_distinguished: true
+  audit_result_digest: sha256:8bfb915f1de7ed187b1e500f94a8090597d0fb37b858527e7588b03be3728890
+  failed_gates:
+  - liveness

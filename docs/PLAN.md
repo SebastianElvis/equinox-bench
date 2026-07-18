@@ -1,6 +1,6 @@
 # TLA-AgentBench construction plan
 
-Last updated: 2026-07-18
+Last updated: 2026-07-19
 
 ## Objective
 
@@ -86,7 +86,7 @@ digests, followed by a passing golden run at the normalized final digest.
 ### Private pilot
 
 The private pilot target is 30 tasks: 18 distributed and 12 concurrent.
-Twenty-three
+Twenty-five
 tasks are complete, machine-validated, committed, and pushed:
 
 | Task | Domain | Provenance | Difficulty |
@@ -114,6 +114,8 @@ tasks are complete, machine-validated, committed, and pushed:
 | `lossy-hinted-handoff-register` | distributed | new oracle | expert |
 | `tso-fenced-owner-thief-deque` | concurrent | semantic variant | expert |
 | `overlap-versioned-log-reconfiguration` | distributed | new oracle | expert |
+| `dependency-sensitive-leaderless-commit` | distributed | artifact | expert |
+| `priority-message-resource-pool` | concurrent | artifact | expert |
 
 Each completed task has at least 20 positive traces, at least 20 negative
 traces, 12 retained
@@ -141,7 +143,7 @@ reclamation. Current evidence:
 
 Three public development fixtures exist as harness anchors; the intended
 30-task public development set has not yet been constructed. The repository
-currently contains 22 machine-complete private pilot tasks. Pilot 12,
+currently contains 25 machine-complete private pilot tasks. Pilot 12,
 `unordered-cut-snapshot`, replaces the classic FIFO-marker assumption with
 reliable unordered delivery and frozen sequence-prefix advertisements; its
 oracle passes all ten gates in Docker with 40/40 audited traces and 12/12
@@ -270,6 +272,35 @@ crash/recovery or fairness extension. Its final digest is
 `sha256:993320b14f228bf2cc48a8d22d407c796dea9a696b62bd3e2531c9497e20d57c`;
 all ten gates pass locally and in the network-disabled container, all 44
 traces are machine-audited, and all 13 retained mutants are killed.
+
+Pilot 24, `dependency-sensitive-leaderless-commit`, is grounded directly in
+the Apache-2.0 executable EPaxos TLA+ artifact. Its finite expert slice
+composes matching dependency/sequence fast replies, slow-quorum reconciliation,
+phase-two acceptance, prepare-based higher-ballot recovery, fixed unavailable
+replicas, and separate decision-learning fairness. The final source audit pins
+the upstream module and license hashes and records the later recovery
+correctness caveat rather than treating the full 2013 recovery logic as an
+unquestioned oracle. The task passes all ten gates in the network-disabled
+container, has 42/42 audited traces, kills 13/13 semantic mutants, and includes
+an isolated three-instance witness where dependencies differ while reply
+sequences remain equal.
+
+Pilot 25, `priority-message-resource-pool`, is reconstructed from Stephan
+Merz's executable MIT-licensed resource-allocator case study in the official
+TLA+ Examples corpus. It preserves the complete message-split implementation
+slice (`Request`, `RReq`, `Schedule`, `Allocate`, `RAlloc`, `Return`, and
+`RRet`), partial grants and releases, the resource-sensitive priority rule,
+and both published refinement layers. The task deliberately omits request
+cancellation because the source does not define it. Its three scopes exhaust
+at 965, 17,701, and 49 distinct states; the medium count exactly matches the
+official `AllocatorImplementation` model. The frozen package has 40/40
+audited traces, 12/12 directly discriminated mutants, seven fairness/lasso
+cases, a passing private evaluator API audit, and identical all-ten-gate local
+and networkless-Docker golden verdicts. Both final scorers report task digest
+`sha256:52a82cc8aa9c1abc9f4ce5a7e49f13d9019634683533120554f0ef02a34963cd`,
+submission digest
+`sha256:f4cf1e03ab2f64c2d61e47543def701853634c74609d7067e746cb305e1b2c38`,
+and 57,925 aggregate distinct states.
 
 ### Frontier calibration
 

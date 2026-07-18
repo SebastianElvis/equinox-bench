@@ -1,0 +1,180 @@
+{
+  "all_declared_discriminators_confirmed": true,
+  "records": {
+    "allocate-before-schedule": {
+      "declared_witness": "negative-allocate-before-schedule",
+      "mutant_admits_or_rejects_opposite_of_oracle": true,
+      "mutant_trace_result": {
+        "config": "small",
+        "distinct_states": 4,
+        "exit_code": 12,
+        "kind": "negative",
+        "result_digest": "sha256:c458e41fffc6c00d70b51016aec6b7509d9671d1e6e8e311bed00ed730a8fb5e",
+        "states_found": 4,
+        "timed_out": false,
+        "validated": false,
+        "witness_id": "negative-allocate-before-schedule"
+      }
+    },
+    "allocate-unrequested": {
+      "declared_witness": "negative-allocate-unrequested",
+      "mutant_admits_or_rejects_opposite_of_oracle": true,
+      "mutant_trace_result": {
+        "config": "small",
+        "distinct_states": 5,
+        "exit_code": 12,
+        "kind": "negative",
+        "result_digest": "sha256:47189af6a35cafb886ff3b037c01705f257f21b94ee1e7b297203405e49aa91a",
+        "states_found": 5,
+        "timed_out": false,
+        "validated": false,
+        "witness_id": "negative-allocate-unrequested"
+      }
+    },
+    "double-reservation": {
+      "declared_witness": "negative-double-reservation",
+      "mutant_admits_or_rejects_opposite_of_oracle": true,
+      "mutant_trace_result": {
+        "config": "small",
+        "distinct_states": 8,
+        "exit_code": 12,
+        "kind": "negative",
+        "result_digest": "sha256:f8403f041dfe761e25322de324d679d34e86eb991edd14bb1c0e94ff4c02fbfb",
+        "states_found": 8,
+        "timed_out": false,
+        "validated": false,
+        "witness_id": "negative-double-reservation"
+      }
+    },
+    "ignore-priority": {
+      "declared_witness": "negative-allocate-contested-later",
+      "mutant_admits_or_rejects_opposite_of_oracle": true,
+      "mutant_trace_result": {
+        "config": "small",
+        "distinct_states": 7,
+        "exit_code": 12,
+        "kind": "negative",
+        "result_digest": "sha256:8b460df6a55b48090b32aa593264b041404e91166e6264fa7ab660dd3d866cf3",
+        "states_found": 7,
+        "timed_out": false,
+        "validated": false,
+        "witness_id": "negative-allocate-contested-later"
+      }
+    },
+    "omit-schedule-fairness": {
+      "candidate_fairness_exit_code": 13,
+      "candidate_spec_progress_failed": true,
+      "candidate_spec_required_fairness_failed": true,
+      "declared_witness": "no-schedule-fairness",
+      "lasso_exit_code": 13,
+      "no_schedule_lasso_exhibited_expected_temporal_violation": true
+    },
+    "receipt-keeps-reservation": {
+      "declared_witness": "negative-return-receipt-keeps-grant",
+      "mutant_admits_or_rejects_opposite_of_oracle": true,
+      "mutant_trace_result": {
+        "config": "small",
+        "distinct_states": 8,
+        "exit_code": 12,
+        "kind": "negative",
+        "result_digest": "sha256:39dd2b858b58f0eaf1575ff28698a68ccd7f2c08f3b4da0bcaca989e63c63fdd",
+        "states_found": 8,
+        "timed_out": false,
+        "validated": false,
+        "witness_id": "negative-return-receipt-keeps-grant"
+      }
+    },
+    "receipt-keeps-wanted": {
+      "declared_witness": "negative-allocation-receipt-keeps-wanted",
+      "mutant_admits_or_rejects_opposite_of_oracle": true,
+      "mutant_trace_result": {
+        "config": "small",
+        "distinct_states": 6,
+        "exit_code": 12,
+        "kind": "negative",
+        "result_digest": "sha256:fae54f7c43f81fa7f8b6fa448517554de3f5d756c0f78863fb13cf9320c1a995",
+        "states_found": 6,
+        "timed_out": false,
+        "validated": false,
+        "witness_id": "negative-allocation-receipt-keeps-wanted"
+      }
+    },
+    "receive-request-before-return": {
+      "declared_witness": "negative-receive-request-before-old-return",
+      "mutant_admits_or_rejects_opposite_of_oracle": true,
+      "mutant_trace_result": {
+        "config": "small",
+        "distinct_states": 9,
+        "exit_code": 12,
+        "kind": "negative",
+        "result_digest": "sha256:d3cf53fab4f749a2793540b9889423c74307b976006429ca94d6b73674bc7b92",
+        "states_found": 9,
+        "timed_out": false,
+        "validated": false,
+        "witness_id": "negative-receive-request-before-old-return"
+      }
+    },
+    "request-while-owned": {
+      "declared_witness": "negative-request-while-owned",
+      "mutant_admits_or_rejects_opposite_of_oracle": true,
+      "mutant_trace_result": {
+        "config": "small",
+        "distinct_states": 7,
+        "exit_code": 12,
+        "kind": "negative",
+        "result_digest": "sha256:7682123d2a500351cda141993f4a1df85c7857c7d102e5042eb3ce22cd04c684",
+        "states_found": 7,
+        "timed_out": false,
+        "validated": false,
+        "witness_id": "negative-request-while-owned"
+      }
+    },
+    "retain-completed-order-entry": {
+      "declared_witness": "positive-full-allocation",
+      "mutant_admits_or_rejects_opposite_of_oracle": true,
+      "mutant_trace_result": {
+        "config": "small",
+        "distinct_states": 4,
+        "exit_code": 0,
+        "kind": "positive",
+        "result_digest": "sha256:0857e299b7118737c25775d7b27a909e6ac6a3c6f9f3053bea028244c4d41089",
+        "states_found": 4,
+        "timed_out": false,
+        "validated": false,
+        "witness_id": "positive-full-allocation"
+      }
+    },
+    "return-unowned": {
+      "declared_witness": "negative-return-unowned",
+      "mutant_admits_or_rejects_opposite_of_oracle": true,
+      "mutant_trace_result": {
+        "config": "small",
+        "distinct_states": 7,
+        "exit_code": 12,
+        "kind": "negative",
+        "result_digest": "sha256:7e0457a4c6e3e0db91bd4fd99ab20342414bb01d19ac4fb2a88d02d01af5ff7e",
+        "states_found": 7,
+        "timed_out": false,
+        "validated": false,
+        "witness_id": "negative-return-unowned"
+      }
+    },
+    "schedule-only-one": {
+      "declared_witness": "negative-schedule-subset",
+      "mutant_admits_or_rejects_opposite_of_oracle": true,
+      "mutant_trace_result": {
+        "config": "small",
+        "distinct_states": 6,
+        "exit_code": 12,
+        "kind": "negative",
+        "result_digest": "sha256:1d341037ddbd8aeac5b235147cd3301d3eb1114f89cc3e2b5c274b8b3e451680",
+        "states_found": 6,
+        "timed_out": false,
+        "validated": false,
+        "witness_id": "negative-schedule-subset"
+      }
+    }
+  },
+  "schema_version": "1.0",
+  "task_id": "priority-message-resource-pool"
+}

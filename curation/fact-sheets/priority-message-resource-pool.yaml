@@ -1,0 +1,96 @@
+schema_version: "1.0"
+task_id: priority-message-resource-pool
+lineage: scheduled-message-split-resource-allocator
+domain: concurrent
+category: scheduling-work-stealing-barriers
+provenance: artifact
+primary_source:
+  title: "TLA+ Case Study: A Resource Allocator"
+  author: Stephan Merz
+  year: 2004
+  url: https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/allocator
+  license: MIT
+  pinned_revision: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  local_pdf: docs/related-work/2004-merz-tla-resource-allocator-case-study.pdf
+  local_pdf_sha256: 6be62940317918bf19dc7f12aa1e4417443b4102fc87313bc91d851b95be3c77
+artifact_evidence:
+  repository: https://github.com/tlaplus/Examples
+  local_path: curation/sources/tlaplus-examples/specifications/allocator
+  exact_modules:
+    - SimpleAllocator.tla
+    - SchedulingAllocator.tla
+    - AllocatorImplementation.tla
+    - AllocatorRefinement.tla
+  source_revision: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  admission_results:
+    simple: {distinct_states: 400, generated_states: 1633, docker_seconds: 1.14}
+    scheduling: {distinct_states: 1690, generated_states: 5854, docker_seconds: 1.80}
+    implementation: {distinct_states: 17701, generated_states: 64414, docker_seconds: 4.75}
+  all_source_configs_passed: true
+operational_model:
+  participants:
+    - finite set of concurrent clients
+    - one allocator
+  state_variables:
+    - allocator pending requests
+    - allocator reservations
+    - resource-sensitive priority sequence
+    - client-local outstanding demand
+    - client-local ownership
+    - reliable unordered message set
+  transitions:
+    - client request send
+    - allocator request receipt
+    - atomic scheduling permutation
+    - partial allocator grant send
+    - client allocation receipt
+    - partial client release send
+    - allocator return receipt
+  communication:
+    delivery: reliable with weakly fair reception
+    ordering: unordered
+    duplication: identical in-flight records collapse under set semantics
+    authentication: identities are trusted model values
+  faults: []
+  timing: asynchronous action interleaving
+  fairness:
+    - weak fairness of conditional full return for each client
+    - weak fairness of allocation for each client
+    - weak fairness of Schedule
+    - weak fairness of every typed message reception action
+properties:
+  safety:
+    - exclusive allocator reservation
+    - exclusive client ownership
+    - duplicate-free live priority sequence
+    - no later reservation conflicts with earlier pending demand
+    - exact conservation across client, allocator, and channel state
+  liveness:
+    - a satisfied request is eventually fully returned
+    - every wanted resource is eventually owned
+    - every client's wanted set is infinitely often empty
+finite_abstraction:
+  small: {clients: 2, resources: 2, distinct_states: 965}
+  medium: {clients: 3, resources: 2, distinct_states: 17701}
+  edge: {clients: 2, resources: 1, distinct_states: 49}
+  exhaustive_small_under_120_seconds: true
+selection_scores:
+  operational_completeness: 3
+  semantic_richness: 3
+  bounded_modelability: 3
+  oracle_evidence: 3
+  contamination_resistance: 1
+  total: 13
+source_fidelity:
+  request_cancellation: "absent by design; the source has no cancellation action"
+  partial_return: "release of held resources only; never described as cancellation"
+  refinement_chain:
+    - AllocatorImplementation refines SchedulingAllocator
+    - SchedulingAllocator refines SimpleAllocator
+review:
+  expert_a: codex-pilot25
+  expert_b: pending
+  expert_c: pending
+  disagreements:
+    - "True request cancellation was requested initially but rejected as unfaithful to the artifact; the parent curator approved omission."
+  disposition: draft

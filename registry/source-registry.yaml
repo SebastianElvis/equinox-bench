@@ -276,3 +276,27 @@ sources:
     license_verified: true
     public_tla_exposure: full
     notes: Licensed source for logless configuration terms and versions, quorum overlap, election/log composition, stale configuration installation, and leader completeness. The benchmark's explicit crash-recovery and fairness semantics are newly authored, so the task is classified new_oracle rather than artifact-backed. The OPODIS paper is archived at docs/related-work/2021-schultz-logless-dynamic-reconfiguration-opodis.pdf with SHA-256 9054d61e8d17a22937a22e699e4d37bd0841fcf3c0dbe63edaba702ffa09d075; the CPP 2022 verification paper is archived at docs/related-work/2022-schultz-formal-verification-dynamic-reconfiguration-cpp.pdf with SHA-256 710721c0bd09ac40f1b9a7d141278192262811bb460c616c0c52bff41f4fe972.
+  - source_id: tlaplus-examples-resource-allocator
+    title: "TLA+ Case Study: A Resource Allocator"
+    kind: executable_artifact_and_technical_note
+    url: https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/allocator
+    revision: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+    venue: TLA+ technical case study
+    year: 2004
+    doi: null
+    license: MIT
+    license_verified: true
+    public_tla_exposure: full
+    notes: Executable SimpleAllocator, SchedulingAllocator, AllocatorImplementation, and both refinement layers. The technical note is archived at docs/related-work/2004-merz-tla-resource-allocator-case-study.pdf with SHA-256 6be62940317918bf19dc7f12aa1e4417443b4102fc87313bc91d851b95be3c77 and an adjacent full MIT notice.
+  - source_id: epaxos-upstream
+    title: There Is More Consensus in Egalitarian Parliaments
+    kind: paper_and_executable_artifact
+    url: https://github.com/efficient/epaxos/blob/791b115669fca472d3136f6a2eda46c00b3f8251/tla%2B/EgalitarianPaxos.tla
+    revision: 791b115669fca472d3136f6a2eda46c00b3f8251
+    venue: SOSP
+    year: 2013
+    doi: 10.1145/2517349.2517350
+    license: Apache-2.0
+    license_verified: true
+    public_tla_exposure: full
+    notes: Upstream executable EPaxos TLA+ artifact, module SHA-256 ab2b9a46c4bd76ec4c80230778e8a83796b421170a1b015da85f36aa304df6a4 and license SHA-256 c8e80286d1db532312e8d662a0945d6392299032567253617b827cf47bdd02c8. The SOSP paper is archived at docs/related-work/2013-moraru-egalitarian-paxos-sosp.pdf with SHA-256 4c8a6c44e32ebcca5ed0b182af5ecb8e8b5a7f83d8a732d47869f7314847d0aa. The task retains a finite audited fast/slow/prepare slice and records the known recovery-correctness caveat.
