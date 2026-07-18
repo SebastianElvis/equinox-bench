@@ -1,0 +1,286 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import shutil
+from pathlib import Path
+
+import yaml
+
+
+ROOT = Path(__file__).resolve().parents[1]
+TASK = ROOT / "tasks/private/drift-fenced-quorum-lease"
+ORACLE = ROOT / "examples/submissions/drift-fenced-quorum-lease/oracle"
+MUTANT_ROOT = ROOT / "curation/mutants/drift-fenced-quorum-lease"
+
+
+def step(action: str, *arguments: str, **post: str) -> dict:
+    return {"action": action, "arguments": list(arguments), "post": post}
+
+
+def witness(identifier: str, kind: str, description: str, steps: list[dict], config: str = "small") -> dict:
+    return {
+        "witness_id": identifier,
+        "kind": kind,
+        "description": description,
+        "steps": steps,
+        "config": config,
+        "machine_validated": False,
+        "audit_result_digest": None,
+    }
+
+
+begin = [step("BeginAcquire", "c0", "1")]
+one_grant = [*begin, step("Grant", "s0", "c0")]
+quorum = [*one_grant, step("Grant", "s1", "c0")]
+activated = [*quorum, step("Activate", "c0")]
+renewing = [*activated, step("BeginRenew", "c0")]
+one_renew = [*renewing, step("RenewGrant", "s0", "c0")]
+renewed = [*one_renew, step("RenewGrant", "s1", "c0"), step("FinishRenew", "c0")]
+
+clock_round = [
+    step("Tick", "s0"),
+    step("Tick", "c0"),
+    step("Tick", "c1"),
+    step("AdvanceReal"),
+]
+
+handoff = [
+    step("BeginAcquire", "c0", "1"),
+    step("Grant", "s0", "c0"),
+    step("Activate", "c0"),
+    step("BeginAcquire", "c1", "2"),
+    *clock_round,
+    *clock_round,
+    step("Tick", "s0"),
+    step("AdvanceReal"),
+    step("Tick", "s0"),
+    step("Grant", "s0", "c1"),
+    step("Activate", "c1"),
+]
+
+same_fence_handoff_prefix = [
+    step("BeginAcquire", "c0", "1"),
+    step("Grant", "s0", "c0"),
+    step("Activate", "c0"),
+    step("BeginAcquire", "c1", "1"),
+    *clock_round,
+    *clock_round,
+    step("Tick", "s0"),
+    step("AdvanceReal"),
+    step("Tick", "s0"),
+]
+
+positive = [
+    witness("positive-begin", "positive", "An idle client starts a positive fenced attempt.", [
+        step("BeginAcquire", "c0", "1", phase='[phase EXCEPT ![c0] = "collecting"]')
+    ]),
+    witness("positive-first-grant", "positive", "An expired empty server persists its first grant.", [
+        *begin, step("Grant", "s0", "c0", grantUntil="[grantUntil EXCEPT ![s0] = 4]")
+    ]),
+    witness("positive-response-recorded", "positive", "A grant response records its exact server deadline.", [
+        *begin, step("Grant", "s0", "c0",
+                     responseUntil="[responseUntil EXCEPT ![c0][s0] = 4]")
+    ]),
+    witness("positive-quorum", "positive", "Two of three server responses form the small quorum.", quorum),
+    witness("positive-activate", "positive", "A quorum activates the client.", [
+        *quorum, step("Activate", "c0", active="active \\cup {c0}")
+    ]),
+    witness("positive-two-drift-deadline", "positive", "Activation subtracts both drift margins.", [
+        *quorum, step("Activate", "c0", deadline="[deadline EXCEPT ![c0] = 2]")
+    ]),
+    witness("positive-use", "positive", "A valid first token reaches the protected resource.", [
+        *activated, step("Use", "c0", resourceFence="1", uses="[uses EXCEPT ![c0] = 1]")
+    ]),
+    witness("positive-begin-renew", "positive", "A valid holder starts renewal and a previously issued operation may still arrive.", [
+        *renewing, step("Use", "c0")
+    ]),
+    witness("positive-renew-grant", "positive", "A matching unexpired grant can be extended.", one_renew),
+    witness("positive-finish-renew", "positive", "A quorum of extensions finishes renewal.", renewed),
+    witness("positive-relinquish-active", "positive", "An active holder may relinquish without erasing grants.", [
+        *activated, step("Relinquish", "c0", grantOwner="grantOwner", grantUntil="grantUntil")
+    ]),
+    witness("positive-relinquish-renewing", "positive", "A renewal in progress may be abandoned.", [
+        *renewing, step("Relinquish", "c0")
+    ]),
+    witness("positive-clock-skew", "positive", "One participant may run one tick ahead of reference time.", [
+        step("Tick", "s0", clock="[clock EXCEPT ![s0] = 1]")
+    ]),
+    witness("positive-real-advance", "positive", "Reference time advances after every clock avoids excess lag.", [
+        step("Tick", "s0"), step("Tick", "s1"), step("Tick", "s2"), step("Tick", "c0"),
+        step("AdvanceReal", realTime="1")
+    ]),
+    witness("positive-crash", "positive", "An up server may crash.", [
+        step("Crash", "s0", up="Server \\ {s0}")
+    ]),
+    witness("positive-recover", "positive", "A crashed server may recover.", [
+        step("Crash", "s0"), step("Recover", "s0", up="Server")
+    ]),
+    witness("positive-crash-persists-grant", "positive", "Crash preserves a granted token and deadline.", [
+        *one_grant, step("Crash", "s0", grantOwner="grantOwner",
+                         grantFence="grantFence", grantUntil="grantUntil")
+    ]),
+    witness("positive-renew-after-fast-server", "positive", "A fast quorum produces a longer conservative deadline.", [
+        step("Tick", "s0"), step("Tick", "s1"), *begin,
+        step("Grant", "s0", "c0"), step("Grant", "s1", "c0"),
+        step("Activate", "c0", deadline="[deadline EXCEPT ![c0] = 3]")
+    ], "medium"),
+    witness("positive-expiry-handoff", "positive", "Expiry permits a higher-token client to activate while the old record remains.", handoff, "edge"),
+    witness("positive-delayed-old-before-fence", "positive", "An old delayed operation may arrive before the resource sees the new fence.", [
+        *handoff, step("Use", "c0", resourceFence="1")
+    ], "edge"),
+]
+
+negative = [
+    witness("negative-zero-fence", "negative", "Fence zero cannot start an acquisition.", [step("BeginAcquire", "c0", "0")]),
+    witness("negative-unknown-client", "negative", "An unknown client cannot start.", [step("BeginAcquire", "x0", "1")]),
+    witness("negative-fence-above-bound", "negative", "A fence above the configured scope is rejected.", [
+        step("BeginAcquire", "c0", "2")
+    ]),
+    witness("negative-grant-without-request", "negative", "A grant cannot be fabricated before a request.", [
+        step("Grant", "s0", "c0")
+    ]),
+    witness("negative-grant-while-down", "negative", "A crashed server cannot grant.", [
+        step("Crash", "s0"), *begin, step("Grant", "s0", "c0")
+    ]),
+    witness("negative-duplicate-grant", "negative", "A live unexpired grant cannot be issued twice.", [
+        *one_grant, step("Grant", "s0", "c0")
+    ]),
+    witness("negative-activate-with-one-of-three", "negative", "One response is not a three-server quorum.", [
+        *one_grant, step("Activate", "c0")
+    ]),
+    witness("negative-one-drift-deadline", "negative", "The client cannot subtract only one drift margin.", [
+        *quorum, step("Activate", "c0", deadline="[deadline EXCEPT ![c0] = 3]")
+    ]),
+    witness("negative-renew-idle", "negative", "An idle client cannot begin renewal.", [step("BeginRenew", "c0")]),
+    witness("negative-renew-without-owner", "negative", "A server without a matching grant cannot renew.", [
+        *renewing, step("RenewGrant", "s2", "c0")
+    ]),
+    witness("negative-finish-renew-one-response", "negative", "One extension is not a renewal quorum.", [
+        *one_renew, step("FinishRenew", "c0")
+    ]),
+    witness("negative-use-idle", "negative", "An unactivated client cannot reach the resource.", [step("Use", "c0")]),
+    witness("negative-relinquish-idle", "negative", "An idle client cannot relinquish.", [step("Relinquish", "c0")]),
+    witness("negative-tick-unknown", "negative", "An unknown actor has no clock.", [step("Tick", "x0")]),
+    witness("negative-tick-beyond-drift", "negative", "A local clock cannot move two ticks ahead of real time.", [
+        step("Tick", "s0"), step("Tick", "s0")
+    ]),
+    witness("negative-real-advance-lag", "negative", "Reference time cannot outrun all local clocks.", [
+        step("AdvanceReal"), step("AdvanceReal")
+    ]),
+    witness("negative-crash-twice", "negative", "A down server cannot crash again.", [
+        step("Crash", "s0"), step("Crash", "s0")
+    ]),
+    witness("negative-recover-up", "negative", "An already-up server cannot recover.", [step("Recover", "s0")]),
+    witness("negative-reuse-same-fence", "negative", "A new holder must use a strictly larger persisted fence.", [
+        *same_fence_handoff_prefix, step("Grant", "s0", "c1")
+    ], "edge"),
+    witness("negative-delayed-old-after-fence", "negative", "A newer accepted resource token rejects a delayed old operation.", [
+        *handoff, step("Use", "c1"), step("Use", "c0")
+    ], "edge"),
+]
+
+(TASK / "private/traces.yaml").write_text(
+    yaml.safe_dump(
+        {"schema_version": "1.0", "task_id": "drift-fenced-quorum-lease", "witnesses": [*positive, *negative]},
+        sort_keys=False,
+        width=110,
+    ),
+    encoding="utf-8",
+)
+
+oracle_text = (ORACLE / "Solution.tla").read_text(encoding="utf-8")
+(TASK / "private/oracle").mkdir(parents=True, exist_ok=True)
+shutil.copyfile(ORACLE / "Solution.tla", TASK / "private/oracle/Solution.tla")
+
+
+def replace_once(text: str, old: str, new: str) -> str:
+    changed = text.replace(old, new, 1)
+    if changed == text:
+        raise RuntimeError(f"mutation did not match {old!r}")
+    return changed
+
+
+def replace_nth(text: str, old: str, new: str, occurrence: int) -> str:
+    start = 0
+    for _ in range(occurrence):
+        index = text.find(old, start)
+        if index < 0:
+            raise RuntimeError(f"mutation occurrence {occurrence} did not match {old!r}")
+        start = index + len(old)
+    return text[:index] + new + text[index + len(old):]
+
+
+mutations = [
+    ("one-response-quorum", "quorum_threshold", "Treat any nonempty server set as a quorum.",
+     "negative-activate-with-one-of-three",
+     lambda t: replace_once(t, "/\\ 2 * Cardinality(Q) > Cardinality(Server)", "/\\ Cardinality(Q) > 0")),
+    ("single-drift-margin", "reordered_memory_operation", "Subtract only one clock-drift margin at activation.",
+     "negative-one-drift-deadline",
+     lambda t: replace_once(t, "MinOf(ReturnedDeadlines(c)) - 2 * Drift", "MinOf(ReturnedDeadlines(c)) - Drift")),
+    ("grant-requires-expiry-gap", "reordered_message", "Require a positive clock gap after expiry, incorrectly rejecting an initially free server.",
+     "positive-first-grant",
+     lambda t: replace_once(t, "    /\\ clock[s] >= grantUntil[s]", "    /\\ clock[s] > grantUntil[s]")),
+    ("fence-must-skip-generation", "stale_epoch", "Require a fresh fence to skip a generation instead of using the next token.",
+     "positive-expiry-handoff",
+     lambda t: replace_once(t, "    /\\ attemptFence[c] > grantFence[s]", "    /\\ attemptFence[c] > grantFence[s] + 1")),
+    ("activation-not-recorded", "missing_acknowledgement", "Enter the active phase without adding the holder to the active set.",
+     "positive-activate",
+     lambda t: replace_once(t, "    /\\ active' = active \\cup {c}", "    /\\ active' = active")),
+    ("renewal-does-not-extend", "stale_epoch", "A renewal response preserves the old server deadline.",
+     "positive-renew-grant",
+     lambda t: replace_nth(t, "    /\\ grantUntil' = [grantUntil EXCEPT ![s] = clock[s] + LeaseSpan]",
+                           "    /\\ grantUntil' = grantUntil", 2)),
+    ("finish-renew-without-quorum", "missing_acknowledgement", "Finish renewal after any nonempty response set.",
+     "negative-finish-renew-one-response",
+     lambda t: replace_nth(t, "    /\\ IsQuorum(responses[c])\n    /\\ MinOf(ReturnedDeadlines(c)) > 2 * Drift + clock[c]",
+                           "    /\\ responses[c] # {}\n    /\\ MinOf(ReturnedDeadlines(c)) > 2 * Drift + clock[c]", 2)),
+    ("resource-ignores-fence", "dropped_guard", "Accept an operation whose token is older than the resource fence.",
+     "negative-delayed-old-after-fence",
+     lambda t: replace_once(t, "    /\\ attemptFence[c] >= resourceFence\n", "")),
+    ("relinquish-erases-grants", "omitted_recovery_state", "Relinquishing erases every server grant.",
+     "positive-relinquish-active",
+     lambda t: replace_once(t, "    /\\ UNCHANGED <<realTime, clock, attemptFence, up, grantOwner, grantFence,\n                   grantUntil, resourceFence, uses>>",
+                            "    /\\ grantOwner' = [s \\in Server |-> NoClient]\n    /\\ grantFence' = [s \\in Server |-> 0]\n    /\\ grantUntil' = [s \\in Server |-> 0]\n    /\\ UNCHANGED <<realTime, clock, attemptFence, up, resourceFence, uses>>")),
+    ("crash-erases-grant", "omitted_recovery_state", "A crash loses stable grant state.",
+     "positive-crash-persists-grant",
+     lambda t: replace_once(t, "    /\\ UNCHANGED <<realTime, clock, phase, attemptFence, responses,\n                   responseUntil, deadline, active, grantOwner, grantFence,\n                   grantUntil, resourceFence, uses>>",
+                            "    /\\ grantOwner' = [grantOwner EXCEPT ![s] = NoClient]\n    /\\ grantFence' = [grantFence EXCEPT ![s] = 0]\n    /\\ grantUntil' = [grantUntil EXCEPT ![s] = 0]\n    /\\ UNCHANGED <<realTime, clock, phase, attemptFence, responses,\n                   responseUntil, deadline, active, resourceFence, uses>>")),
+    ("clock-rejects-drift-boundary", "reordered_memory_operation", "Reject a clock tick exactly on the permitted drift boundary.",
+     "positive-clock-skew",
+     lambda t: replace_once(t, "    /\\ clock[a] + 1 <= realTime + Drift",
+                            "    /\\ clock[a] + 1 < realTime + Drift")),
+    ("missing-activation-fairness", "weakened_fairness", "Omit weak fairness for activation.",
+     "positive-activate",
+     lambda t: replace_once(t, "    /\\ \\A c \\in Client : WF_Vars(Activate(c))\n", "")),
+]
+
+if MUTANT_ROOT.exists():
+    shutil.rmtree(MUTANT_ROOT)
+MUTANT_ROOT.mkdir(parents=True, exist_ok=True)
+records = []
+for mutant_id, kind, description, distinguishing_witness, transform in mutations:
+    destination = MUTANT_ROOT / mutant_id
+    destination.mkdir(parents=True, exist_ok=True)
+    mutated = transform(oracle_text)
+    (destination / "Solution.tla").write_text(mutated, encoding="utf-8")
+    shutil.copyfile(ORACLE / "Solution.cfg", destination / "Solution.cfg")
+    shutil.copyfile(ORACLE / "submission.json", destination / "submission.json")
+    records.append({
+        "mutant_id": mutant_id,
+        "kind": kind,
+        "description": description,
+        "changed_assumption": description,
+        "distinguishing_witness": distinguishing_witness,
+        "machine_distinguished": False,
+        "audit_result_digest": None,
+        "failed_gates": [],
+    })
+
+(TASK / "private/mutants.yaml").write_text(
+    yaml.safe_dump(
+        {"schema_version": "1.0", "task_id": "drift-fenced-quorum-lease", "mutants": records},
+        sort_keys=False,
+        width=110,
+    ),
+    encoding="utf-8",
+)

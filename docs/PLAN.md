@@ -61,7 +61,7 @@ Every dataset task is required by validation and tests to contain a
 
 ### Private pilot
 
-The private pilot target is 30 tasks: 18 distributed and 12 concurrent. Fifteen
+The private pilot target is 30 tasks: 18 distributed and 12 concurrent. Sixteen
 tasks are complete, machine-validated, committed, and pushed:
 
 | Task | Domain | Provenance | Difficulty |
@@ -81,6 +81,7 @@ tasks are complete, machine-validated, committed, and pushed:
 | `abortable-queue-lock` | concurrent | new oracle | expert |
 | `abd-read-repair-register` | distributed | new oracle | expert |
 | `phased-bidirectional-election` | distributed | new oracle | expert |
+| `drift-fenced-quorum-lease` | distributed | new oracle | expert |
 
 Each completed task has 20 positive traces, 20 negative traces, 12 retained
 non-equivalent mutants with 100% machine-verified discrimination, and four
@@ -107,7 +108,7 @@ reclamation. Current evidence:
 
 Three public development fixtures exist as harness anchors; the intended
 30-task public development set has not yet been constructed. The repository
-currently contains 15 machine-complete private pilot tasks. Pilot 12,
+currently contains 16 machine-complete private pilot tasks. Pilot 12,
 `unordered-cut-snapshot`, replaces the classic FIFO-marker assumption with
 reliable unordered delivery and frozen sequence-prefix advertisements; its
 oracle passes all ten gates in Docker with 40/40 audited traces and 12/12
@@ -133,6 +134,14 @@ phase-local response bookkeeping. Its action semantics choose the processed
 message nondeterministically and tie passivation to that same record. It
 passes all ten Docker gates with 40/40 audited traces, 12/12 mutants, four
 liveness variants, and 2,074 small-scope states.
+
+Pilot 16, `drift-fenced-quorum-lease`, combines majority grants,
+crash-persistent server state, bounded physical-clock drift, renewal retries,
+and persistent fencing at a protected resource. Its liveness obligation
+correctly discharges when a continuously ready quorum is lost, while delayed
+pre-pause operations remain subject to fencing. It passes all ten Docker gates
+with 40/40 audited traces, 12/12 mutants, four liveness variants, and 21,412
+small-scope states.
 
 ### Frontier calibration
 

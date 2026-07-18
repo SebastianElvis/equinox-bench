@@ -1,0 +1,755 @@
+schema_version: '1.0'
+task_id: drift-fenced-quorum-lease
+witnesses:
+- witness_id: positive-begin
+  kind: positive
+  description: An idle client starts a positive fenced attempt.
+  steps:
+  - action: BeginAcquire
+    arguments:
+    - c0
+    - '1'
+    post:
+      phase: '[phase EXCEPT ![c0] = "collecting"]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:93ec8da50b7d94aa79ad853f52c67516d109745c0b1bbbd918f366cf82fdadf6
+- witness_id: positive-first-grant
+  kind: positive
+  description: An expired empty server persists its first grant.
+  steps:
+  - &id001
+    action: BeginAcquire
+    arguments:
+    - c0
+    - '1'
+    post: {}
+  - action: Grant
+    arguments:
+    - s0
+    - c0
+    post:
+      grantUntil: '[grantUntil EXCEPT ![s0] = 4]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:5e91b39106592f02bcfb42c50cce88eba22d2e054d2c0a546420f45dac28d42b
+- witness_id: positive-response-recorded
+  kind: positive
+  description: A grant response records its exact server deadline.
+  steps:
+  - *id001
+  - action: Grant
+    arguments:
+    - s0
+    - c0
+    post:
+      responseUntil: '[responseUntil EXCEPT ![c0][s0] = 4]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:42fe6350c2e8c45bc994786df63aece46b45dab31f2dcf3e1e78313f99d7ccf1
+- witness_id: positive-quorum
+  kind: positive
+  description: Two of three server responses form the small quorum.
+  steps:
+  - *id001
+  - &id002
+    action: Grant
+    arguments:
+    - s0
+    - c0
+    post: {}
+  - &id003
+    action: Grant
+    arguments:
+    - s1
+    - c0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:161a9339e29c639136bcff218b0991c8f24fcba30455f8a0b75f03ba2c60c9c4
+- witness_id: positive-activate
+  kind: positive
+  description: A quorum activates the client.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - action: Activate
+    arguments:
+    - c0
+    post:
+      active: active \cup {c0}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:58f2709386ab507a19292cbe0ccbc5cdb6604c3eae60cf536978936de90f5c8d
+- witness_id: positive-two-drift-deadline
+  kind: positive
+  description: Activation subtracts both drift margins.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - action: Activate
+    arguments:
+    - c0
+    post:
+      deadline: '[deadline EXCEPT ![c0] = 2]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:f3bf6169691f52704e0862cf81b0333fcd7506daf9654921109b9436e1779629
+- witness_id: positive-use
+  kind: positive
+  description: A valid first token reaches the protected resource.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - &id004
+    action: Activate
+    arguments:
+    - c0
+    post: {}
+  - action: Use
+    arguments:
+    - c0
+    post:
+      resourceFence: '1'
+      uses: '[uses EXCEPT ![c0] = 1]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:39ab59044710b170f12ba9a7b78ef9841a23b97eddbb2a0795b4d0a93d03b295
+- witness_id: positive-begin-renew
+  kind: positive
+  description: A valid holder starts renewal and a previously issued operation may still arrive.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - &id005
+    action: BeginRenew
+    arguments:
+    - c0
+    post: {}
+  - action: Use
+    arguments:
+    - c0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e144bb8ecb467620b63db1498ce06e37d10ed3e908e3fa783d39ad174bb3438e
+- witness_id: positive-renew-grant
+  kind: positive
+  description: A matching unexpired grant can be extended.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - &id006
+    action: RenewGrant
+    arguments:
+    - s0
+    - c0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:6925bb3b8dc4c92e1d3b43e69bf3f5135d3add10ab5f8be481d404fe1d98468b
+- witness_id: positive-finish-renew
+  kind: positive
+  description: A quorum of extensions finishes renewal.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - action: RenewGrant
+    arguments:
+    - s1
+    - c0
+    post: {}
+  - action: FinishRenew
+    arguments:
+    - c0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e9265faff8751c9816b64796f2e80cf1f6ec94dcef211474e60d9520a7ad2117
+- witness_id: positive-relinquish-active
+  kind: positive
+  description: An active holder may relinquish without erasing grants.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - action: Relinquish
+    arguments:
+    - c0
+    post:
+      grantOwner: grantOwner
+      grantUntil: grantUntil
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:c642755d10d7c788bb94c5c6d53e2d2eefc91fcd1d0afc639a3fb0f4b22b175e
+- witness_id: positive-relinquish-renewing
+  kind: positive
+  description: A renewal in progress may be abandoned.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - action: Relinquish
+    arguments:
+    - c0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:278a4e71e50fb1b65968c54c5f2cbfcfe92df4dbcbb8d188deda615168c53da4
+- witness_id: positive-clock-skew
+  kind: positive
+  description: One participant may run one tick ahead of reference time.
+  steps:
+  - action: Tick
+    arguments:
+    - s0
+    post:
+      clock: '[clock EXCEPT ![s0] = 1]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:a90dd16dd1b7d3444331a4d3f7db1edbcf4743e81c6fb1941ca83793db176a9f
+- witness_id: positive-real-advance
+  kind: positive
+  description: Reference time advances after every clock avoids excess lag.
+  steps:
+  - action: Tick
+    arguments:
+    - s0
+    post: {}
+  - action: Tick
+    arguments:
+    - s1
+    post: {}
+  - action: Tick
+    arguments:
+    - s2
+    post: {}
+  - action: Tick
+    arguments:
+    - c0
+    post: {}
+  - action: AdvanceReal
+    arguments: []
+    post:
+      realTime: '1'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:1bc2bdcfa030bb7883f44899198d028d4f1d7ba8572927023d922de8a4e2af73
+- witness_id: positive-crash
+  kind: positive
+  description: An up server may crash.
+  steps:
+  - action: Crash
+    arguments:
+    - s0
+    post:
+      up: Server \ {s0}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:1c60c4d4d91772f13a00a80824d34d08501b63ac044127608aa7bcba5abda125
+- witness_id: positive-recover
+  kind: positive
+  description: A crashed server may recover.
+  steps:
+  - action: Crash
+    arguments:
+    - s0
+    post: {}
+  - action: Recover
+    arguments:
+    - s0
+    post:
+      up: Server
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:43f90365c5aaffa8124bb9cca607728e885f88d6ed20e134616d4b4d96b249cf
+- witness_id: positive-crash-persists-grant
+  kind: positive
+  description: Crash preserves a granted token and deadline.
+  steps:
+  - *id001
+  - *id002
+  - action: Crash
+    arguments:
+    - s0
+    post:
+      grantOwner: grantOwner
+      grantFence: grantFence
+      grantUntil: grantUntil
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:8c1766b38e6c50b3f3e353c37b2b2ae72dfc94df57382030af70cab799c48f05
+- witness_id: positive-renew-after-fast-server
+  kind: positive
+  description: A fast quorum produces a longer conservative deadline.
+  steps:
+  - action: Tick
+    arguments:
+    - s0
+    post: {}
+  - action: Tick
+    arguments:
+    - s1
+    post: {}
+  - *id001
+  - action: Grant
+    arguments:
+    - s0
+    - c0
+    post: {}
+  - action: Grant
+    arguments:
+    - s1
+    - c0
+    post: {}
+  - action: Activate
+    arguments:
+    - c0
+    post:
+      deadline: '[deadline EXCEPT ![c0] = 3]'
+  config: medium
+  machine_validated: true
+  audit_result_digest: sha256:0ac6797bdb54cb58fb494acfb84288bf5ee8dd9dd75c2ee0018caa3f95b6b92b
+- witness_id: positive-expiry-handoff
+  kind: positive
+  description: Expiry permits a higher-token client to activate while the old record remains.
+  steps:
+  - &id011
+    action: BeginAcquire
+    arguments:
+    - c0
+    - '1'
+    post: {}
+  - &id012
+    action: Grant
+    arguments:
+    - s0
+    - c0
+    post: {}
+  - &id013
+    action: Activate
+    arguments:
+    - c0
+    post: {}
+  - &id014
+    action: BeginAcquire
+    arguments:
+    - c1
+    - '2'
+    post: {}
+  - &id007
+    action: Tick
+    arguments:
+    - s0
+    post: {}
+  - &id008
+    action: Tick
+    arguments:
+    - c0
+    post: {}
+  - &id009
+    action: Tick
+    arguments:
+    - c1
+    post: {}
+  - &id010
+    action: AdvanceReal
+    arguments: []
+    post: {}
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - &id015
+    action: Tick
+    arguments:
+    - s0
+    post: {}
+  - &id016
+    action: AdvanceReal
+    arguments: []
+    post: {}
+  - &id017
+    action: Tick
+    arguments:
+    - s0
+    post: {}
+  - &id018
+    action: Grant
+    arguments:
+    - s0
+    - c1
+    post: {}
+  - &id019
+    action: Activate
+    arguments:
+    - c1
+    post: {}
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:be0bdec1a8a76727097cd2f76c6c1dd48d3570906c9a0f9dff2cad96db4ab7d4
+- witness_id: positive-delayed-old-before-fence
+  kind: positive
+  description: An old delayed operation may arrive before the resource sees the new fence.
+  steps:
+  - *id011
+  - *id012
+  - *id013
+  - *id014
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id015
+  - *id016
+  - *id017
+  - *id018
+  - *id019
+  - action: Use
+    arguments:
+    - c0
+    post:
+      resourceFence: '1'
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:af4be050f11da733547c07f9ef2891a497eef46dabfcd16960ad0b15c48d07ee
+- witness_id: negative-zero-fence
+  kind: negative
+  description: Fence zero cannot start an acquisition.
+  steps:
+  - action: BeginAcquire
+    arguments:
+    - c0
+    - '0'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:16db2eb896dafd9571df1298410a12b000bfd1b109bb5e66654647bf931581eb
+- witness_id: negative-unknown-client
+  kind: negative
+  description: An unknown client cannot start.
+  steps:
+  - action: BeginAcquire
+    arguments:
+    - x0
+    - '1'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:4b65b72c0e2e65ec7a45b83832c1bd2dc264d7be8d5e048d2bd8ffd2bc2f16ea
+- witness_id: negative-fence-above-bound
+  kind: negative
+  description: A fence above the configured scope is rejected.
+  steps:
+  - action: BeginAcquire
+    arguments:
+    - c0
+    - '2'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:55cd6fb0ebd6b5e9e93d8b4b1205b5d7101aa889a6a8a2134680d67b06d4b1bf
+- witness_id: negative-grant-without-request
+  kind: negative
+  description: A grant cannot be fabricated before a request.
+  steps:
+  - action: Grant
+    arguments:
+    - s0
+    - c0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:074271b55c5d96a2302e50d4079ce280939cb3411cceea4bc1c38a05d335f768
+- witness_id: negative-grant-while-down
+  kind: negative
+  description: A crashed server cannot grant.
+  steps:
+  - action: Crash
+    arguments:
+    - s0
+    post: {}
+  - *id001
+  - action: Grant
+    arguments:
+    - s0
+    - c0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:d80668258b5cbda2b4bd996d3662f66f29b071bcfb9ba8a4906663d8a51dab2b
+- witness_id: negative-duplicate-grant
+  kind: negative
+  description: A live unexpired grant cannot be issued twice.
+  steps:
+  - *id001
+  - *id002
+  - action: Grant
+    arguments:
+    - s0
+    - c0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:fd7b884fdee228286a5b1ecdd973fdfe8c545eed20563b27102c63cd1c76aeea
+- witness_id: negative-activate-with-one-of-three
+  kind: negative
+  description: One response is not a three-server quorum.
+  steps:
+  - *id001
+  - *id002
+  - action: Activate
+    arguments:
+    - c0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:4c91bf21834391a369ecf8cf875502b3935f6e8b4207fb8581a3e9cc98cf491e
+- witness_id: negative-one-drift-deadline
+  kind: negative
+  description: The client cannot subtract only one drift margin.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - action: Activate
+    arguments:
+    - c0
+    post:
+      deadline: '[deadline EXCEPT ![c0] = 3]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:a6c50f1e17902248b9d1bafbd3bebe27aa07e54f7d4d91571a325818576c31b3
+- witness_id: negative-renew-idle
+  kind: negative
+  description: An idle client cannot begin renewal.
+  steps:
+  - action: BeginRenew
+    arguments:
+    - c0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:0883f0f37c99fa6942b01af26e44f44ecc7c98520f359e3af1a030e7de85f54f
+- witness_id: negative-renew-without-owner
+  kind: negative
+  description: A server without a matching grant cannot renew.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - action: RenewGrant
+    arguments:
+    - s2
+    - c0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:be19e06efa28ef5b2202a140a7f67807855c48d84c763c536ed1b0089971ef11
+- witness_id: negative-finish-renew-one-response
+  kind: negative
+  description: One extension is not a renewal quorum.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - action: FinishRenew
+    arguments:
+    - c0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:2f4b7ab7a91b43c783a08b45ce20efb9b624a3c81ecb7626f636fb0314197fc6
+- witness_id: negative-use-idle
+  kind: negative
+  description: An unactivated client cannot reach the resource.
+  steps:
+  - action: Use
+    arguments:
+    - c0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:853d4a05c4bf9d7691802632ef47d2bb88abbdf68a0b291fe595e183e1518aef
+- witness_id: negative-relinquish-idle
+  kind: negative
+  description: An idle client cannot relinquish.
+  steps:
+  - action: Relinquish
+    arguments:
+    - c0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:6cf526f167a2f117bed7ea2acfdc8efea7a5593f60a31117f13b81a8fbd11686
+- witness_id: negative-tick-unknown
+  kind: negative
+  description: An unknown actor has no clock.
+  steps:
+  - action: Tick
+    arguments:
+    - x0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:d76c302524490e18c7d013caf9874cb4f228d9f3c0c05c998f4f9e373d8eb36b
+- witness_id: negative-tick-beyond-drift
+  kind: negative
+  description: A local clock cannot move two ticks ahead of real time.
+  steps:
+  - action: Tick
+    arguments:
+    - s0
+    post: {}
+  - action: Tick
+    arguments:
+    - s0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:c18332832645b4eae4ba99add434de26b8154ef2d10fc9b785936318f522a23e
+- witness_id: negative-real-advance-lag
+  kind: negative
+  description: Reference time cannot outrun all local clocks.
+  steps:
+  - action: AdvanceReal
+    arguments: []
+    post: {}
+  - action: AdvanceReal
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:3236aa900d877e79ba0da89d0c3198c8ef98ad39799ee5a447a433595fa6078d
+- witness_id: negative-crash-twice
+  kind: negative
+  description: A down server cannot crash again.
+  steps:
+  - action: Crash
+    arguments:
+    - s0
+    post: {}
+  - action: Crash
+    arguments:
+    - s0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e7b57bd0760fe276e096b4e1700074ee4b7b52badc0c108e9ceb64578e8774e7
+- witness_id: negative-recover-up
+  kind: negative
+  description: An already-up server cannot recover.
+  steps:
+  - action: Recover
+    arguments:
+    - s0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:6b35982114c2455761229586b07e4cb847e782caea2c30c36cc3397fe655c4db
+- witness_id: negative-reuse-same-fence
+  kind: negative
+  description: A new holder must use a strictly larger persisted fence.
+  steps:
+  - action: BeginAcquire
+    arguments:
+    - c0
+    - '1'
+    post: {}
+  - action: Grant
+    arguments:
+    - s0
+    - c0
+    post: {}
+  - action: Activate
+    arguments:
+    - c0
+    post: {}
+  - action: BeginAcquire
+    arguments:
+    - c1
+    - '1'
+    post: {}
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - action: Tick
+    arguments:
+    - s0
+    post: {}
+  - action: AdvanceReal
+    arguments: []
+    post: {}
+  - action: Tick
+    arguments:
+    - s0
+    post: {}
+  - action: Grant
+    arguments:
+    - s0
+    - c1
+    post: {}
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:36439e6c88b653d0633324a1ffaced9a7d2684105d38bf0d53c5aa64dec04f63
+- witness_id: negative-delayed-old-after-fence
+  kind: negative
+  description: A newer accepted resource token rejects a delayed old operation.
+  steps:
+  - *id011
+  - *id012
+  - *id013
+  - *id014
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id015
+  - *id016
+  - *id017
+  - *id018
+  - *id019
+  - action: Use
+    arguments:
+    - c1
+    post: {}
+  - action: Use
+    arguments:
+    - c0
+    post: {}
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:d72329d75c7f3bb8236502befb8aee505f766f4c905e686956a70290d28d220b
