@@ -98,7 +98,10 @@ reclamation. Current evidence:
 - 12 retained semantic mutants: 12/12 machine-distinguished;
 - full regression suite, private API audit, local official score, and
   network-disabled Docker score: pass;
-- frontier calibration with Fable 5 and GPT-5.6 Sol: pending.
+- definitive seed-1 frontier calibration with Fable 5 and GPT-5.6 Sol:
+  complete. Fable produced no valid package before the 269,358-token
+  termination; Codex passed all ten semantic gates but consumed 3,356,757
+  tokens. Both are official token-limit failures.
 
 Three public development fixtures exist as harness anchors; the intended
 30-task public development set has not yet been constructed. The repository
@@ -138,7 +141,11 @@ The corrected rerun exposed a second authoring ambiguity: the required saved
 pointer variables were observable but their cleanup convention, and the fact
 that `scanCandidates` shrinks after reclaim, were not stated. Those transition
 effects are now explicit; pre-clarification runs remain diagnostic rather than
-official calibration evidence.
+official calibration evidence. On the final exact task, Fable failed to
+package and Codex reconstructed the bounded behavior but exceeded the token
+budget by more than thirteen times. This proves a seed-1 resource failure for
+both systems on pilot 11, but not semantic hardness or the release-wide
+three-seed threshold.
 
 ## Per-task definition of done
 
@@ -312,12 +319,14 @@ Before claiming completion:
 
 ## Immediate next actions
 
-1. Commit without GPG signing and push the machine-complete pilot 11 to `main`.
-2. Run Claude Code/Fable 5 and Codex/GPT-5.6 Sol seed 1 on pilot 11, score the
-   outputs, document token/tool/gate results, and push the calibration
-   milestone.
-3. Select pilot 12 based on the remaining domain/provenance quotas and repeat
-   the per-task definition of done.
+1. Independently audit and integrate the three parallel tasks now under
+   construction: phased bidirectional election, ABD read-repair register, and
+   drift-fenced quorum lease.
+2. Commit and push each validated task as its own milestone, then immediately
+   refill the worker slot with a task chosen from the remaining
+   domain/provenance quotas.
+3. Continue until the private pilot contains 30 complete tasks, then freeze it
+   and execute the three-seed frontier schedule.
 
 ## Incremental repository policy
 

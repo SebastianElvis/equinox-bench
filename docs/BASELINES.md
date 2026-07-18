@@ -63,6 +63,8 @@ The current results are pilot diagnostics, not a release score:
 | two-phase-commit-with-backup-manager | Codex / GPT-5.6 Sol | 1 | 632,907 | 10/10 gates passed after evaluator correction | fail: token limit |
 | tso-buffered-peterson | Claude Code / Fable 5 | 1 | 255,325 | 10/10 gates passed after evaluator correction | fail: token limit |
 | tso-buffered-peterson | Codex / GPT-5.6 Sol | 1 | 1,339,330 | 10/10 gates passed | fail: token limit |
+| hazard-protected-ms-queue | Claude Code / Fable 5 | 1 | 269,358 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
+| hazard-protected-ms-queue | Codex / GPT-5.6 Sol | 1 | 3,356,757 | 10/10 gates passed | fail: token limit |
 
 The ring run initially appeared to exclude one positive trace. Curator
 inspection found that the trace referenced an oracle-only helper operator,
@@ -133,6 +135,18 @@ though generation explicitly exposes supplied modules. The scorer now permits
 only byte-identical copies of public task files and continues to reject altered
 copies and every private-file collision; a regression test covers both
 verdicts. Isolated rescoring then gave Fable 10/10 gates.
+
+The definitive hazard-protected Michael-Scott queue calibration used the
+clarified prompt that fixes every observable phase name, makes saved pointer
+observations sticky, defines `scanCandidates` as a frozen-at-start set that
+shrinks when a candidate is reclaimed, and defines scan cleanup. Fable reached
+269,358 tokens after nine tool calls without producing `submission.json`, so
+the package was invalid. Codex produced a valid package after 20 tool calls;
+the private evaluator admitted all 22 positive checks, rejected all 21
+negative checks, and passed execution, non-vacuity, bidirectional refinement,
+safety, all four liveness cases, and robustness. It consumed 3,356,757 tokens,
+so it remains an official token-limit failure. This exact-task run supersedes
+both pre-clarification diagnostic attempts.
 
 These runs show that the 250k total-token limit is already binding, but they do
 not yet show sufficient semantic hardness across the set: Codex reconstructed
