@@ -57,6 +57,8 @@ The current results are pilot diagnostics, not a release score:
 | sequence-ring-multicast | Codex / GPT-5.6 Sol | 1 | 713,436 | 10/10 gates passed | fail: token limit |
 | two-turnstile-barrier | Claude Code / Fable 5 | 1 | 250,117 | 10/10 gates passed | fail: token limit |
 | two-turnstile-barrier | Codex / GPT-5.6 Sol | 1 | 823,232 | 10/10 gates passed | fail: token limit |
+| recoverable-atomic-commit | Claude Code / Fable 5 | 1 | 264,735 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
+| recoverable-atomic-commit | Codex / GPT-5.6 Sol | 1 | 1,053,516 | 10/10 gates passed | fail: token limit |
 
 The ring run initially appeared to exclude one positive trace. Curator
 inspection found that the trace referenced an oracle-only helper operator,
@@ -95,6 +97,15 @@ used 823,232 tokens. The fixed limit is applied mechanically, so both remain
 eligible official failures; the very small Fable margin should be monitored
 across the two remaining required seeds rather than interpreted as semantic
 hardness.
+
+On recoverable atomic commit, Fable reached the token limit after 392 seconds
+and nine tool calls. It had written `Solution.tla` but not the mandatory
+manifest, so no semantic score is assigned. Codex produced a valid package
+that passed all hidden gates, but consumed 1,053,516 tokens before the harness
+terminated it. Both are eligible official failures. The contrast is useful:
+the task stresses persistent/volatile recovery modeling enough to exhaust
+Fable before packaging, while the current bounded oracle remains
+reconstructable by an unconstrained Codex run.
 
 These runs show that the 250k total-token limit is already binding, but they do
 not yet show sufficient semantic hardness across the set: Codex reconstructed

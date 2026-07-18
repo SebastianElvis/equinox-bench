@@ -1,0 +1,54 @@
+schema_version: "1.0"
+task_id: recoverable-atomic-commit
+prompt_version: "1.0"
+split: private
+domain: distributed
+category: transactions-storage-replication-consistency
+difficulty: expert
+provenance:
+  source_id: tlaplus-examples
+  lineage: backup-coordinator-two-phase-commit
+  license: MIT
+  oracle_kind: semantic_variant
+  semantic_variant_of: two-phase-commit-with-backup-manager
+constants:
+  RM: finite_nonempty_set
+  Primary: model_value_not_in_RM
+  Backup: distinct_model_value_not_in_RM
+  MaxEpoch: positive_integer
+  MaxCrashes: positive_integer
+observable:
+  variables:
+    - {name: up, tla_type: "[RM union {Primary, Backup} -> BOOLEAN]", description: Whether each participant or coordinator is running.}
+    - {name: epoch, tla_type: "0..MaxEpoch", description: Current coordinator epoch.}
+    - {name: leader, tla_type: "{Primary, Backup}", description: Coordinator currently authorized to decide.}
+    - {name: coordPhase, tla_type: "{collecting, decided}", description: Volatile phase of the current coordinator epoch.}
+    - {name: rmVote, tla_type: "[RM -> {none, yes, no}]", description: Persistent vote of every participant.}
+    - {name: rmState, tla_type: "[RM -> {working, prepared, committed, aborted}]", description: Persistent participant transaction state.}
+    - {name: reports, tla_type: "SUBSET RM", description: Participants whose state the current coordinator has collected.}
+    - {name: observedVote, tla_type: "[RM -> {none, yes, no}]", description: Vote snapshot collected in the current epoch.}
+    - {name: observedState, tla_type: "[RM -> {working, prepared, committed, aborted}]", description: State snapshot collected in the current epoch.}
+    - {name: coordDecision, tla_type: "[{Primary, Backup} -> {none, commit, abort}]", description: Persistent local decision record of each coordinator.}
+    - {name: messages, tla_type: "SUBSET [epoch: 0..MaxEpoch, decision: {commit, abort}, target: RM]", description: Durable decision announcements already sent.}
+    - {name: crashes, tla_type: "0..MaxCrashes", description: Number of crash actions consumed from the finite fault budget.}
+  actions:
+    - {name: CastYes, parameters: [rm], description: A working participant persistently votes yes and prepares.}
+    - {name: CastNo, parameters: [rm], description: A working participant persistently votes no and aborts locally.}
+    - {name: ReportState, parameters: [coordinator, rm], description: The current coordinator snapshots an available participant's persistent state.}
+    - {name: DecideCommit, parameters: [coordinator], description: The current coordinator records commit from a complete yes certificate or committed evidence.}
+    - {name: DecideAbort, parameters: [coordinator], description: The current coordinator records abort from a complete certificate containing a no vote.}
+    - {name: Announce, parameters: [coordinator, rm], description: The current leader durably announces its decision to one participant.}
+    - {name: ApplyDecision, parameters: [rm, decision], description: A participant applies a matching durable decision announcement.}
+    - {name: Crash, parameters: [actor], description: "Stop an actor while preserving votes, participant state, and coordinator decision records."}
+    - {name: Recover, parameters: [actor], description: Restart a stopped actor with persistent state intact.}
+    - {name: Promote, parameters: [coordinator], description: Replace a failed leader in a higher epoch and discard volatile collection state.}
+  required_operators: [Init, Next, Spec, TypeOK, Safety, Liveness, StateConstraint]
+configurations:
+  - {id: small, config: public/small.cfg, kind: small, timeout_seconds: 120, max_states: 500000}
+  - {id: medium, config: public/medium.cfg, kind: medium, timeout_seconds: 600, max_states: 2000000}
+  - {id: edge, config: public/edge.cfg, kind: edge, timeout_seconds: 120, max_states: 200000}
+allowed_modules: [Naturals, Integers, FiniteSets, TLC]
+has_liveness: true
+has_fault_model: true
+multiphase: true
+curator_status: draft

@@ -1,0 +1,159 @@
+schema_version: '1.0'
+task_id: recoverable-atomic-commit
+mutants:
+- mutant_id: yes-without-prepare
+  kind: missing_acknowledgement
+  description: A yes vote leaves the participant working.
+  changed_assumption: A yes vote leaves the participant working.
+  distinguishing_witness: positive-cast-yes
+  machine_distinguished: true
+  audit_result_digest: sha256:ea8c6a2ed74e2a1bfda02e5dc54b8182877782e4e6e4b35b66ac9c3b763fbb4c
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: no-without-abort
+  kind: missing_acknowledgement
+  description: A no vote leaves the participant working.
+  changed_assumption: A no vote leaves the participant working.
+  distinguishing_witness: positive-cast-no
+  machine_distinguished: true
+  audit_result_digest: sha256:25cc01a06128cf2e0abc951987a962cfdf3fde806f41584e1097b79f9bcffe49
+  failed_gates:
+  - execution
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: report-by-nonleader
+  kind: stale_epoch
+  description: A nonleader may collect volatile state.
+  changed_assumption: A nonleader may collect volatile state.
+  distinguishing_witness: negative-report-by-nonleader
+  machine_distinguished: true
+  audit_result_digest: sha256:ba71c5d6052d8c6f59c35154a8ddcade5f1569e344fd7a56233b541d080efdd9
+  failed_gates:
+  - negative_exclusion
+  - over_specification
+- mutant_id: no-report-refresh
+  kind: stale_epoch
+  description: A participant cannot refresh a stale pre-vote report.
+  changed_assumption: A participant cannot refresh a stale pre-vote report.
+  distinguishing_witness: positive-refresh-stale-report
+  machine_distinguished: true
+  audit_result_digest: sha256:19d56062dbf108f30d8e2265eb0f1a8b4d5a5c00e9755020b63d6575305fa337
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: commit-partial-certificate
+  kind: quorum_threshold
+  description: Commit needs only one observed yes vote.
+  changed_assumption: Commit needs only one observed yes vote.
+  distinguishing_witness: negative-commit-incomplete-certificate
+  machine_distinguished: true
+  audit_result_digest: sha256:f6dbea754f1c9b19c18edd80c8f23fa5587747ca09b8733854440c2953aa27bd
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: abort-partial-certificate
+  kind: quorum_threshold
+  description: Abort does not require a complete report set.
+  changed_assumption: Abort does not require a complete report set.
+  distinguishing_witness: negative-abort-incomplete-certificate
+  machine_distinguished: true
+  audit_result_digest: sha256:efd0bbd5b8dbfddaa5ead35866258f6d2e977e7db08262687a17a49a08e0d573
+  failed_gates:
+  - negative_exclusion
+  - over_specification
+- mutant_id: announce-by-old-leader
+  kind: stale_epoch
+  description: A recovered old coordinator may announce after promotion.
+  changed_assumption: A recovered old coordinator may announce after promotion.
+  distinguishing_witness: negative-old-leader-announces-after-promotion
+  machine_distinguished: true
+  audit_result_digest: sha256:116599fc745c8490faa877e41fc158acfa4cd39420079f0d3786ab1326789c35
+  failed_gates:
+  - negative_exclusion
+  - over_specification
+- mutant_id: apply-wrong-target
+  kind: dropped_guard
+  description: A participant may apply an announcement addressed to another participant.
+  changed_assumption: A participant may apply an announcement addressed to another participant.
+  distinguishing_witness: negative-apply-wrong-target
+  machine_distinguished: true
+  audit_result_digest: sha256:98513fc8d9e4f2109575793889acb89e614eb5672217ffc2cd41a16e7fd65bc2
+  failed_gates:
+  - negative_exclusion
+  - over_specification
+- mutant_id: crash-erases-vote
+  kind: omitted_recovery_state
+  description: Crashing a participant erases its persistent vote.
+  changed_assumption: Crashing a participant erases its persistent vote.
+  distinguishing_witness: positive-crash-preserves-vote
+  machine_distinguished: true
+  audit_result_digest: sha256:44bac7df3d45f8b6e04120852a62dc1abb546548d48d3dcc155ef73adbfeab1d
+  failed_gates:
+  - execution
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: promotion-keeps-reports
+  kind: stale_epoch
+  description: Promotion carries old volatile reports into the new epoch.
+  changed_assumption: Promotion carries old volatile reports into the new epoch.
+  distinguishing_witness: positive-backup-refreshes-reports
+  machine_distinguished: true
+  audit_result_digest: sha256:e6dd2f799f9411420420abfc4cc737a6db9ba0b8e9101413ad2bd9094f0699e5
+  failed_gates:
+  - under_specification
+  - over_specification
+- mutant_id: omit-report-fairness
+  kind: weakened_fairness
+  description: State reporting has no strong fairness obligation.
+  changed_assumption: State reporting has no strong fairness obligation.
+  distinguishing_witness: positive-complete-yes-certificate
+  machine_distinguished: true
+  audit_result_digest: sha256:381d46e6e08916cd9b41e2ece80f6b9f54a1b783f55b0ddb361ec8b90ae6e7a2
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: omit-apply-fairness
+  kind: weakened_fairness
+  description: Decision application has no weak fairness obligation.
+  changed_assumption: Decision application has no weak fairness obligation.
+  distinguishing_witness: positive-apply-commit
+  machine_distinguished: true
+  audit_result_digest: sha256:71487283396fea51413883960080d1a11b5bbdd7affab0c4b2a41beb415f391d
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness
