@@ -86,9 +86,14 @@ top.
   `pending`, returns the owner idle, and increments `pushes`.
 - `BeginPop` is owner-only and requires idle, an empty owner buffer, and
   remaining pop budget. It clears the owner result and enters `popBottom`.
-- `BufferPopBottom` returns an initially empty observation directly to
-  `popFinish`. Otherwise it buffers `memBottom-1`, saves that value, and enters
-  `popFence`.
+- `BufferPopBottom` first compares the current global indices. If
+  `memBottom = memTop`, it takes an exact empty snapshot: it sets the owner's
+  `savedTop` to the current `memTop`, sets the owner's `savedBottom` to the
+  current `memBottom`, sets the owner's `savedItem` to `None`, returns
+  `Empty`, leaves the store buffer unchanged, and enters `popFinish`.
+  Otherwise it buffers `memBottom-1`, saves that decremented value in the
+  owner's `savedBottom`, leaves the owner's `savedTop` and `savedItem`
+  unchanged until `ReadPopTop`, and enters `popFence`.
 - `PassPopFence` requires the decrement to have drained, increments the owner
   fence count, and enters `popTop`.
 - `ReadPopTop` saves global top and the circular slot at the saved decremented

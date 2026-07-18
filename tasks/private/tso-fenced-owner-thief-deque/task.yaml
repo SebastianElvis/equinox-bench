@@ -1,6 +1,6 @@
 schema_version: "1.0"
 task_id: tso-fenced-owner-thief-deque
-prompt_version: "1.0"
+prompt_version: "1.1"
 split: private
 domain: concurrent
 category: weak-memory
@@ -44,7 +44,7 @@ observable:
     - {name: BufferPushBottom, parameters: [], description: Buffer bottom after the matching slot is pending earlier in FIFO or has already flushed.}
     - {name: FinishPush, parameters: [], description: Complete after publication drains.}
     - {name: BeginPop, parameters: [], description: Owner begins a pop.}
-    - {name: BufferPopBottom, parameters: [], description: Buffer the bottom decrement or observe empty.}
+    - {name: BufferPopBottom, parameters: [], description: "Buffer the bottom decrement, or record the exact current top/bottom/None empty snapshot and return Empty."}
     - {name: PassPopFence, parameters: [], description: Pass after the decrement drains.}
     - {name: ReadPopTop, parameters: [], description: Save top and the reserved bottom cell.}
     - {name: ClaimPop, parameters: [], description: Remove multiple-item bottom or CAS-compete for the last item.}

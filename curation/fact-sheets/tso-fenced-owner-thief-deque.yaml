@@ -38,6 +38,7 @@ operational_model:
     - owner buffers a slot and then bottom publication in one TSO FIFO
     - oldest-first flush applies one buffered store
     - owner buffers bottom decrement and drains it through the native x86 take fence
+    - an immediately empty owner pop records current top, current bottom, and an absent saved item
     - owner and thieves CAS-compete through top for an observed final item
     - thieves load top, bottom, and slot in TSO load order without a fence
     - saved-top comparison rejects stale thief claims

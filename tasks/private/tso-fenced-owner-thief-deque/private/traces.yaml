@@ -176,8 +176,52 @@ witnesses:
   audit_result_digest: sha256:1637bfde25d6e976c0ad5853c5ce757162bed980530e400159436cf527d3eb6c
 - witness_id: positive-empty-pop
   kind: positive
-  description: Owner can complete an empty pop without buffering a decrement.
+  description: After a prior removal leaves sticky observations, the next empty pop overwrites them with the exact current
+    top/bottom/None snapshot.
   steps:
+  - action: BeginPush
+    arguments:
+    - a0
+    post: {}
+  - action: BufferPushSlot
+    arguments: []
+    post: {}
+  - action: BufferPushBottom
+    arguments: []
+    post: {}
+  - action: Flush
+    arguments:
+    - owner0
+    post: {}
+  - action: Flush
+    arguments:
+    - owner0
+    post: {}
+  - action: FinishPush
+    arguments: []
+    post: {}
+  - action: BeginPop
+    arguments: []
+    post: {}
+  - action: BufferPopBottom
+    arguments: []
+    post: {}
+  - action: Flush
+    arguments:
+    - owner0
+    post: {}
+  - action: PassPopFence
+    arguments: []
+    post: {}
+  - action: ReadPopTop
+    arguments: []
+    post: {}
+  - action: ClaimPop
+    arguments: []
+    post: {}
+  - action: FinishPop
+    arguments: []
+    post: {}
   - action: BeginPop
     arguments: []
     post: {}
@@ -185,12 +229,15 @@ witnesses:
     arguments: []
     post:
       result: '[result EXCEPT ![owner0] = Empty]'
+      savedTop: '[savedTop EXCEPT ![owner0] = memTop]'
+      savedBottom: '[savedBottom EXCEPT ![owner0] = memBottom]'
+      savedItem: '[savedItem EXCEPT ![owner0] = None]'
   - action: FinishPop
     arguments: []
     post: {}
-  config: small
+  config: medium
   machine_validated: true
-  audit_result_digest: sha256:159f4004b20e355e1998f30d69495e52221dd59393251414c7e96b24ad6ad1eb
+  audit_result_digest: sha256:6dc40a03d46f8d6e696a1739e341b7089df0c910c013e136d07047bf838545be
 - witness_id: positive-pop-decrement-buffered
   kind: positive
   description: A nonempty pop buffers the bottom decrement.

@@ -28,8 +28,9 @@ The slot and bottom stores may coexist in one buffer, but FIFO drainage
 prevents bottom from becoming visible first. The owner decrement must drain
 through the native x86 implementation's sole full fence before the owner reads
 top. TSO orders the thief's top and bottom loads without a fence. Claims use
-the saved top, the final item has exactly one winner, and strong per-buffer
-flush fairness is separate from weak program-step fairness.
+the saved top, the final item has exactly one winner, and an immediately empty
+owner pop records the exact current top/bottom/absent-item snapshot. Strong
+per-buffer flush fairness is separate from weak program-step fairness.
 
 ## Provenance
 

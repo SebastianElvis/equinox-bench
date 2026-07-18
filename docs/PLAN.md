@@ -232,10 +232,14 @@ between the buffered bottom decrement and the following top load. Thief
 top/bottom/slot loads rely on TSO load ordering rather than artificial fences.
 The oracle passes all ten gate families locally and in the network-disabled
 container at digest
-`sha256:3afe13b01eebd6f3d2e204a994b4c7d683996ec7a6373703419957f8613128a5`,
-with 40/40 audited traces, 12/12 mutants, seven liveness checks, and 145,515
+`sha256:13d7862463394db9f185323d245fff720827c88767836df09319dcec3fed8fa8`,
+with 40/40 audited traces, 12/12 mutants, seven liveness checks, and 145,528
 aggregate distinct states. The archived PPoPP 2013 paper and fact sheet record
-the corrected single-`mfence` source interpretation.
+the corrected single-`mfence` source interpretation. Prompt version 1.1 also
+makes the immediately empty owner-pop transition exact: it overwrites the
+owner's sticky observations with current top, current bottom, and `None`.
+The corresponding positive witness first creates non-default sticky
+observations, then proves that the empty transition replaces all three.
 
 Pilot 23, `overlap-versioned-log-reconfiguration`, composes a replicated
 operation log with per-node, lexicographically tagged membership state. It
