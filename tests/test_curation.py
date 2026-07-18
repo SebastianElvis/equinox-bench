@@ -4,8 +4,13 @@ import shutil
 from pathlib import Path
 
 import pytest
+import yaml
 
-from tla_agent_bench.curation import audit_evaluator_api, record_mutant_audit
+from tla_agent_bench.curation import (
+    audit_evaluator_api,
+    audit_trace_corpus,
+    record_mutant_audit,
+)
 from tla_agent_bench.io import directory_digest
 from tla_agent_bench.models import ProcessResult
 from tla_agent_bench.toolchain import TlaToolchain, sany_succeeded
@@ -94,3 +99,26 @@ def test_evaluator_api_audit_rejects_oracle_only_helper(
 
     with pytest.raises(ValidationFailure, match="outside the observable API"):
         audit_evaluator_api(task, _toolchain())
+
+
+def test_trace_audit_loads_task_public_modules(tmp_path: Path) -> None:
+    source = ROOT / "tasks/private/tso-buffered-peterson"
+    task = tmp_path / "task"
+    shutil.copytree(source, task)
+    traces = task / "private/traces.yaml"
+    payload = yaml.safe_load(traces.read_text(encoding="utf-8"))
+    payload["witnesses"] = [payload["witnesses"][0]]
+    traces.write_text(
+        yaml.safe_dump(payload, sort_keys=False, width=120),
+        encoding="utf-8",
+    )
+
+    audit = audit_trace_corpus(
+        task,
+        ROOT / "examples/submissions/tso-buffered-peterson/oracle",
+        _toolchain(),
+        audit_output=tmp_path / "trace-audit.json",
+    )
+
+    assert audit["validated_traces"] == 1
+    assert audit["failed"] == []

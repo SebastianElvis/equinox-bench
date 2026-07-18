@@ -1,0 +1,814 @@
+schema_version: '1.0'
+task_id: tso-buffered-peterson
+witnesses:
+- witness_id: positive-begin
+  kind: positive
+  description: A thread begins its first bounded acquisition.
+  steps:
+  - &id001
+    action: Begin
+    arguments:
+    - t0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:93ec8da50b7d94aa79ad853f52c67516d109745c0b1bbbd918f366cf82fdadf6
+- witness_id: positive-buffer-intent
+  kind: positive
+  description: The true intent store is buffered while memory stays unchanged.
+  steps:
+  - *id001
+  - &id002
+    action: BufferIntent
+    arguments:
+    - t0
+    post:
+      buffer: '[buffer EXCEPT ![t0] = Append(@, [kind |-> "intent", owner |-> t0, flagValue |-> TRUE])]'
+      memoryIntent: memoryIntent
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:093e1b7cfa027c4206db7ea809859a934781fe061c5e03a11256b2167f64fc86
+- witness_id: positive-buffer-victim
+  kind: positive
+  description: The issuer appends itself as victim behind its intent.
+  steps:
+  - *id001
+  - *id002
+  - &id003
+    action: BufferVictim
+    arguments:
+    - t0
+    post:
+      buffer: '[buffer EXCEPT ![t0] = Append(@, [kind |-> "victim", victimValue |-> t0])]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:9458c9985b86676281513633e817a70bd3aca892ae610daa1115a9ccd92ef9b8
+- witness_id: positive-flush-intent
+  kind: positive
+  description: The first FIFO flush publishes intent but not victim.
+  steps: &id012
+  - *id001
+  - *id002
+  - *id003
+  - &id004
+    action: Flush
+    arguments:
+    - t0
+    post:
+      memoryIntent: '[memoryIntent EXCEPT ![t0] = TRUE]'
+      memoryVictim: memoryVictim
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:c3d1e396865a0b395059f3596d16ebea9be4198092dbfcb41174ba458e7521e0
+- witness_id: positive-flush-victim
+  kind: positive
+  description: The second FIFO flush publishes the victim value.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - &id005
+    action: Flush
+    arguments:
+    - t0
+    post:
+      memoryVictim: t0
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:4386d3bfa423e3dbd5fad046eb856f75fe58d90fedd2cddee9a01181332fd874
+- witness_id: positive-pass-fence
+  kind: positive
+  description: The full fence passes after the local buffer drains.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - &id006
+    action: PassFence
+    arguments:
+    - t0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:c5d488081c7a2872c962bbfab82f31d0bffbb9bfef09610c00d50c6ec4b3f69a
+- witness_id: positive-read-other-clear
+  kind: positive
+  description: An uncontended thread reads the other intent as false.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - &id007
+    action: ReadIntent
+    arguments:
+    - t0
+    post:
+      seenIntent: '[seenIntent EXCEPT ![t0] = FALSE]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:1132a1b8b6e368c6390b545647148c68154ab62e50b3c81181d991ca0b15c974
+- witness_id: positive-read-victim
+  kind: positive
+  description: The victim load saves the issuer written earlier.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - &id008
+    action: ReadVictim
+    arguments:
+    - t0
+    post:
+      seenVictim: '[seenVictim EXCEPT ![t0] = t0]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:f8433ab179ea5513563b2ea5a6944b6a9e80bde9b3e173f80413c4c5b8562177
+- witness_id: positive-enter-uncontended
+  kind: positive
+  description: The uncontended thread enters after both loads.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - &id009
+    action: TryEnter
+    arguments:
+    - t0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:c323d3f6b01aafe336b262a4202784b398d5e0893ed1701b27eb0f8b9f653e15
+- witness_id: positive-buffer-release
+  kind: positive
+  description: Exit buffers false without immediately clearing memory.
+  steps: &id010
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - &id026
+    action: ExitCritical
+    arguments:
+    - t0
+    post:
+      buffer: '[buffer EXCEPT ![t0] = Append(@, [kind |-> "intent", owner |-> t0, flagValue |-> FALSE])]'
+      memoryIntent: memoryIntent
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:133abd21c71efa84aa265b9c42591671f8dbb230587b244c44f8112d189fe832
+- witness_id: positive-complete-round
+  kind: positive
+  description: One complete acquisition remains admitted.
+  steps: *id010
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:2ff90a231e801fd2591fdcae2760933c10ce1927123879237d06b32962c3d9ab
+- witness_id: positive-other-thread
+  kind: positive
+  description: The symmetric thread can execute the same prefix.
+  steps:
+  - &id011
+    action: Begin
+    arguments:
+    - t1
+    post: {}
+  - &id013
+    action: BufferIntent
+    arguments:
+    - t1
+    post: {}
+  - &id014
+    action: BufferVictim
+    arguments:
+    - t1
+    post: {}
+  - action: Flush
+    arguments:
+    - t1
+    post: {}
+  - action: Flush
+    arguments:
+    - t1
+    post: {}
+  - action: PassFence
+    arguments:
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:dfc2051f8011785ceff00053ad8ecfeb7a7813eb43bc4363e2ad10dbc79c4809
+- witness_id: positive-independent-buffers
+  kind: positive
+  description: Both cores can hold pending intent stores.
+  steps:
+  - *id001
+  - *id011
+  - action: BufferIntent
+    arguments:
+    - t0
+    post: {}
+  - action: BufferIntent
+    arguments:
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:194acc7c4c78adcf9ebbf842f4f638c2bd6ba0221c4e8cb1c42a66c842018aec
+- witness_id: positive-fifo-head
+  kind: positive
+  description: A flush applies the head intent record before victim.
+  steps: *id012
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:2d4aaab1c31e9669cabe56fde1b8a36480a22853ff9a1e03567619c01b74c65a
+- witness_id: positive-both-visible
+  kind: positive
+  description: Both flags and the last victim can become visible.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id011
+  - *id013
+  - *id014
+  - &id015
+    action: Flush
+    arguments:
+    - t0
+    post: {}
+  - &id016
+    action: Flush
+    arguments:
+    - t0
+    post: {}
+  - &id017
+    action: Flush
+    arguments:
+    - t1
+    post: {}
+  - &id018
+    action: Flush
+    arguments:
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:570559a568f25e92205f312fe08770abb43744cc63c579d1d8c65dd698bf01bb
+- witness_id: positive-contention-winner
+  kind: positive
+  description: The non-victim thread enters when both intents are true.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id011
+  - *id013
+  - *id014
+  - *id015
+  - *id016
+  - *id017
+  - *id018
+  - &id019
+    action: PassFence
+    arguments:
+    - t0
+    post: {}
+  - &id020
+    action: ReadIntent
+    arguments:
+    - t0
+    post: {}
+  - &id021
+    action: ReadVictim
+    arguments:
+    - t0
+    post: {}
+  - &id022
+    action: TryEnter
+    arguments:
+    - t0
+    post:
+      phase: '[phase EXCEPT ![t0] = "critical"]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:8688e4e7c7ad13daa7ac66a5c79bd50b8b62a541a516d79f9516fd0d3868de78
+- witness_id: positive-contention-waiter
+  kind: positive
+  description: The selected victim refreshes rather than entering.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id011
+  - *id013
+  - *id014
+  - *id015
+  - *id016
+  - *id017
+  - *id018
+  - *id019
+  - *id020
+  - *id021
+  - *id022
+  - &id023
+    action: PassFence
+    arguments:
+    - t1
+    post: {}
+  - &id024
+    action: ReadIntent
+    arguments:
+    - t1
+    post: {}
+  - &id025
+    action: ReadVictim
+    arguments:
+    - t1
+    post: {}
+  - action: TryEnter
+    arguments:
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:aadcbfa22c8e80ef965de4fecdde7c9b15d96d08db15e29a739c260ff9e52b07
+- witness_id: positive-release-unblocks
+  kind: positive
+  description: A buffered release eventually flushes and lets the waiter enter.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id011
+  - *id013
+  - *id014
+  - *id015
+  - *id016
+  - *id017
+  - *id018
+  - *id019
+  - *id020
+  - *id021
+  - *id022
+  - *id023
+  - *id024
+  - *id025
+  - action: TryEnter
+    arguments:
+    - t1
+    post: {}
+  - action: ExitCritical
+    arguments:
+    - t0
+    post: {}
+  - action: Flush
+    arguments:
+    - t0
+    post: {}
+  - action: ReadIntent
+    arguments:
+    - t1
+    post: {}
+  - action: ReadVictim
+    arguments:
+    - t1
+    post: {}
+  - action: TryEnter
+    arguments:
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e7bfbc886d76c80934348596b3c375faeff35bb47e488063f59703851669716d
+- witness_id: positive-full-buffer-reacquire
+  kind: positive
+  description: Release, next intent, and next victim coexist in FIFO order.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id026
+  - action: Begin
+    arguments:
+    - t0
+    post: {}
+  - action: BufferIntent
+    arguments:
+    - t0
+    post: {}
+  - action: BufferVictim
+    arguments:
+    - t0
+    post: {}
+  config: medium
+  machine_validated: true
+  audit_result_digest: sha256:5a131c242389069a13c31937f07a20b431440764ef4a0ac944da52702a5fdb18
+- witness_id: positive-two-round-completion
+  kind: positive
+  description: A thread can drain release and complete a second round.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id026
+  - action: Begin
+    arguments:
+    - t0
+    post: {}
+  - action: BufferIntent
+    arguments:
+    - t0
+    post: {}
+  - action: BufferVictim
+    arguments:
+    - t0
+    post: {}
+  - action: Flush
+    arguments:
+    - t0
+    post: {}
+  - action: Flush
+    arguments:
+    - t0
+    post: {}
+  - action: Flush
+    arguments:
+    - t0
+    post: {}
+  - action: PassFence
+    arguments:
+    - t0
+    post: {}
+  - action: ReadIntent
+    arguments:
+    - t0
+    post: {}
+  - action: ReadVictim
+    arguments:
+    - t0
+    post: {}
+  - action: TryEnter
+    arguments:
+    - t0
+    post: {}
+  - action: ExitCritical
+    arguments:
+    - t0
+    post: {}
+  config: medium
+  machine_validated: true
+  audit_result_digest: sha256:94ff6447789a6e8e94db9b40b08b34c8702bf94af0b7a3d49ea52d254de8c113
+- witness_id: negative-begin-unknown
+  kind: negative
+  description: An unknown identity cannot begin.
+  steps:
+  - action: Begin
+    arguments:
+    - x0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:48ceb3cebc09bd439290401e5169491f27cadbbf4d50f366c18546a87ba3d269
+- witness_id: negative-begin-twice
+  kind: negative
+  description: A thread cannot begin again while acquiring.
+  steps:
+  - action: Begin
+    arguments:
+    - t0
+    post: {}
+  - action: Begin
+    arguments:
+    - t0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:de493cab2949073014de70ac56b495fd73955b1112b1ae6adf8bffcf29baeaf9
+- witness_id: negative-buffer-intent-early
+  kind: negative
+  description: Intent cannot be buffered before Begin.
+  steps:
+  - action: BufferIntent
+    arguments:
+    - t0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:15bf6b1c64fe001f03dbff5d1743fffa58260245c9f2231f8504385ece3d97c9
+- witness_id: negative-buffer-intent-wrong-owner
+  kind: negative
+  description: The intent record cannot name the other thread.
+  steps:
+  - *id001
+  - action: BufferIntent
+    arguments:
+    - t0
+    post:
+      buffer: '[buffer EXCEPT ![t0] = Append(@, [kind |-> "intent", owner |-> t1, flagValue |-> TRUE])]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:491af47d3230310a69574f3ad01a81e8359023109d5faf545e1cb918f7742fee
+- witness_id: negative-buffer-intent-immediate
+  kind: negative
+  description: Buffering intent cannot update shared memory immediately.
+  steps:
+  - *id001
+  - action: BufferIntent
+    arguments:
+    - t0
+    post:
+      memoryIntent: '[memoryIntent EXCEPT ![t0] = TRUE]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:021c39b81147ea0a8c7f0e22ed2524f3a922bd86c65d03cdead10c41ef4ed073
+- witness_id: negative-buffer-victim-early
+  kind: negative
+  description: Victim cannot be buffered before intent.
+  steps:
+  - *id001
+  - action: BufferVictim
+    arguments:
+    - t0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:77eca45e2ec4c4c4b7dbf2cd028cb4c24075d0942e05682eddd43d42fef6126d
+- witness_id: negative-buffer-victim-other
+  kind: negative
+  description: The victim record cannot name the other thread.
+  steps:
+  - *id001
+  - *id002
+  - action: BufferVictim
+    arguments:
+    - t0
+    post:
+      buffer: '[buffer EXCEPT ![t0] = Append(@, [kind |-> "victim", victimValue |-> t1])]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ded4e692c9287410bfc13d415b40f45e1f1184692fd139728d27f31cecb00ac7
+- witness_id: negative-flush-empty
+  kind: negative
+  description: An empty store buffer cannot flush.
+  steps:
+  - action: Flush
+    arguments:
+    - t0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:135b2622d27e430f53356f14533e6021d7095f072a38dde03af97a6208c728ab
+- witness_id: negative-flush-other-buffer
+  kind: negative
+  description: A core cannot flush another core's pending stores.
+  steps:
+  - *id001
+  - *id002
+  - action: Flush
+    arguments:
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:82f51b76fbc90c8600c84ce8d4948848db63339a522c950d1e130ef04dcd466f
+- witness_id: negative-flush-lifo
+  kind: negative
+  description: The newest victim write cannot bypass older intent.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - action: Flush
+    arguments:
+    - t0
+    post:
+      memoryVictim: t0
+      memoryIntent: memoryIntent
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:cce6e71c4b2e7477eb90589b7d06266c5321f027c172df6acbb6a85f93a9fc28
+- witness_id: negative-fence-nonempty
+  kind: negative
+  description: A full fence cannot pass with pending stores.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - action: PassFence
+    arguments:
+    - t0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:3a835a7e818fb638f56ef14428815b5cc0b3cb3d760548802f68c482dfff5bb5
+- witness_id: negative-read-intent-early
+  kind: negative
+  description: Intent cannot be loaded before the fence.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - action: ReadIntent
+    arguments:
+    - t0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:7e140aa6e3c1deac8579b82080b31e210e01344ca6143c7949e67151161892f6
+- witness_id: negative-read-own-intent
+  kind: negative
+  description: The intent load cannot read the issuer's own true flag.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - action: ReadIntent
+    arguments:
+    - t0
+    post:
+      seenIntent: '[seenIntent EXCEPT ![t0] = TRUE]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ac02aa1ee842ce15c460874e27a27f8b9405636f46b7a53337e316c57ccc9696
+- witness_id: negative-read-victim-early
+  kind: negative
+  description: Victim cannot be loaded before other intent.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - action: ReadVictim
+    arguments:
+    - t0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:2264202c59a3ebdf3262c98d46f3426440261589febbe0879f88c7eede1c4f3d
+- witness_id: negative-read-victim-stale
+  kind: negative
+  description: The victim snapshot cannot remain None after publication.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - action: ReadVictim
+    arguments:
+    - t0
+    post:
+      seenVictim: seenVictim
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:52bb52cc6dda9de3d11f8caf6ff4a809d713f14641d9b8cac9145ae8d9b7b3bf
+- witness_id: negative-enter-before-loads
+  kind: negative
+  description: A thread cannot enter before both loads.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - action: TryEnter
+    arguments:
+    - t0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e2e5685c82cd5bb43a5b7de3a8601f2a8a429c51e269b1c0e2a5917ea2861bf7
+- witness_id: negative-victim-enters
+  kind: negative
+  description: With both intents true the selected victim must retry.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id011
+  - *id013
+  - *id014
+  - *id015
+  - *id016
+  - *id017
+  - *id018
+  - *id019
+  - *id020
+  - *id021
+  - *id022
+  - *id023
+  - *id024
+  - *id025
+  - action: TryEnter
+    arguments:
+    - t1
+    post:
+      phase: '[phase EXCEPT ![t1] = "critical"]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:7001b20e26c1ec41d8c810a4aba489e124306c57f5aef67741eb8c8b727e2825
+- witness_id: negative-exit-outside
+  kind: negative
+  description: A thread outside the critical section cannot exit.
+  steps:
+  - action: ExitCritical
+    arguments:
+    - t0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:de12070ac918d77395e61d68a6dfc62e8dcb928e50b9e44855a63ae3389a86b8
+- witness_id: negative-release-immediate
+  kind: negative
+  description: Exit cannot clear shared intent before its release flushes.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - action: ExitCritical
+    arguments:
+    - t0
+    post:
+      memoryIntent: '[memoryIntent EXCEPT ![t0] = FALSE]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:4e7da96f98ecfe2ffe7095ec9cabc15ca44cc7fefaa42b955a386081f4d6fe50
+- witness_id: negative-four-entry-buffer
+  kind: negative
+  description: The bounded protocol cannot append beyond three FIFO records.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id026
+  - action: Begin
+    arguments:
+    - t0
+    post: {}
+  - action: BufferIntent
+    arguments:
+    - t0
+    post: {}
+  - action: BufferVictim
+    arguments:
+    - t0
+    post: {}
+  - action: BufferIntent
+    arguments:
+    - t0
+    post: {}
+  config: medium
+  machine_validated: true
+  audit_result_digest: sha256:4059f0ce639d437678708536ecced082b9b3f17c44a467ea2f60c8690a696802

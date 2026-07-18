@@ -143,6 +143,17 @@ def _audit_trace(
     with tempfile.TemporaryDirectory(prefix="tlabench-trace-audit-") as raw:
         work = Path(raw)
         shutil.copytree(oracle_root, work, dirs_exist_ok=True)
+        for source in sorted((task_root / "public").rglob("*")):
+            if not source.is_file():
+                continue
+            target = work / source.relative_to(task_root / "public")
+            if target.exists():
+                raise ValidationFailure(
+                    "task public file collides with oracle submission during "
+                    f"trace audit: {target.name}"
+                )
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, target)
         (work / f"{name}.tla").write_text(
             generate_trace_monitor(
                 name,
