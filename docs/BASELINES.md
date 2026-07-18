@@ -55,6 +55,8 @@ The current results are pilot diagnostics, not a release score:
 | threshold-relay-dissemination | Codex / GPT-5.6 Sol | 1 | 878,775 | 10/10 plus bidirectional refinement passed after evaluator correction | fail: token limit |
 | sequence-ring-multicast | Claude Code / Fable 5 | 1 | 264,445 | 9/10 gates; rejected 18/21 negative traces | fail: token limit and semantic error |
 | sequence-ring-multicast | Codex / GPT-5.6 Sol | 1 | 713,436 | 10/10 gates passed | fail: token limit |
+| two-turnstile-barrier | Claude Code / Fable 5 | 1 | 250,117 | 10/10 gates passed | fail: token limit |
+| two-turnstile-barrier | Codex / GPT-5.6 Sol | 1 | 823,232 | 10/10 gates passed | fail: token limit |
 
 The ring run initially appeared to exclude one positive trace. Curator
 inspection found that the trace referenced an oracle-only helper operator,
@@ -85,6 +87,14 @@ beginning a write, and an unknown identity beginning a write. This is a genuine
 semantic miss in the agent submission. Codex reconstructed the bounded
 observable behavior accepted by all gates, but used 713,436 tokens and
 therefore failed the official limit.
+
+Both two-turnstile barrier submissions admitted the frozen positive basis,
+rejected all near-miss traces, and passed hidden safety, liveness, refinement,
+and robustness. Fable crossed the token limit by only 117 tokens, while Codex
+used 823,232 tokens. The fixed limit is applied mechanically, so both remain
+eligible official failures; the very small Fable margin should be monitored
+across the two remaining required seeds rather than interpreted as semantic
+hardness.
 
 These runs show that the 250k total-token limit is already binding, but they do
 not yet show sufficient semantic hardness across the set: Codex reconstructed

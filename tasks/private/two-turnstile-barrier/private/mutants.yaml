@@ -1,0 +1,187 @@
+schema_version: '1.0'
+task_id: two-turnstile-barrier
+mutants:
+- mutant_id: acquire-busy-lock
+  kind: dropped_guard
+  description: Arrival acquisition ignores an existing lock owner.
+  changed_assumption: Arrival acquisition ignores an existing lock owner.
+  distinguishing_witness: negative-acquire-busy-lock
+  machine_distinguished: true
+  audit_result_digest: sha256:2298c301480b5734b34e85a8e697830aa396b86a358ce421fc0cf0a225b396ea
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: record-without-owner
+  kind: dropped_guard
+  description: Arrival accounting does not require lock ownership.
+  changed_assumption: Arrival accounting does not require lock ownership.
+  distinguishing_witness: negative-record-without-lock
+  machine_distinguished: true
+  audit_result_digest: sha256:0f7b5aad9033b994b5eadf2c24bb444dc590998fda2427b83928878eadefdd77
+  failed_gates:
+  - execution
+  - non_vacuity
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: arrival-without-history
+  kind: missing_acknowledgement
+  description: Shared count advances without the per-thread arrival record.
+  changed_assumption: Shared count advances without the per-thread arrival record.
+  distinguishing_witness: positive-record-arrival
+  machine_distinguished: true
+  audit_result_digest: sha256:301a82750518f439719277419e9eb501cfeffb83f6a2a0d2b945c42504b3d08c
+  failed_gates:
+  - execution
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: open-entry-early
+  kind: quorum_threshold
+  description: The entry gate opens one arrival before the full rendezvous.
+  changed_assumption: The entry gate opens one arrival before the full rendezvous.
+  distinguishing_witness: negative-open-entry-early
+  machine_distinguished: true
+  audit_result_digest: sha256:fc5ba35e357063a613aff9bb024a40ee7197be928491c48e5403a58c3189f2d2
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: short-entry-permits
+  kind: missing_acknowledgement
+  description: Opening the entry gate creates one too few permits.
+  changed_assumption: Opening the entry gate creates one too few permits.
+  distinguishing_witness: positive-last-arrival-opens-entry
+  machine_distinguished: true
+  audit_result_digest: sha256:60c59fa0ff42f4cc478b6661f70f5c85ab280de530600cec13e604dbc09cc30f
+  failed_gates:
+  - execution
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: pass-entry-no-decrement
+  kind: duplicate_message
+  description: Entry passage does not consume its permit.
+  changed_assumption: Entry passage does not consume its permit.
+  distinguishing_witness: negative-pass-entry-twice
+  machine_distinguished: true
+  audit_result_digest: sha256:460d7f69a1e5bd7ddab62aca27bb05d3662e037a31b1d5ad088e8319ca4b4de7
+  failed_gates:
+  - execution
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: departure-without-owner
+  kind: dropped_guard
+  description: Departure accounting does not require lock ownership.
+  changed_assumption: Departure accounting does not require lock ownership.
+  distinguishing_witness: negative-record-departure-without-lock
+  machine_distinguished: true
+  audit_result_digest: sha256:5a15c0de031682103104fbe5345c868b6bc2e05ae25942e81ea85ccc4cc775bf
+  failed_gates:
+  - execution
+  - non_vacuity
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: departure-without-decrement
+  kind: missing_acknowledgement
+  description: A departure leaves the shared count unchanged.
+  changed_assumption: A departure leaves the shared count unchanged.
+  distinguishing_witness: positive-record-nonlast-departure
+  machine_distinguished: true
+  audit_result_digest: sha256:910890e3ded1bc5db37b3151697c3a7aba57746cbde76e9806ad729f737ca672
+  failed_gates:
+  - execution
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: open-exit-early
+  kind: quorum_threshold
+  description: The exit gate opens before the last departure.
+  changed_assumption: The exit gate opens before the last departure.
+  distinguishing_witness: negative-open-exit-early
+  machine_distinguished: true
+  audit_result_digest: sha256:a72a702abd5beb7036c75ab95e6a7513d566ca8d7894fa0b1ced8df44527f8a4
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: exit-without-completion
+  kind: missing_acknowledgement
+  description: Exit passage fails to advance the generation counter.
+  changed_assumption: Exit passage fails to advance the generation counter.
+  distinguishing_witness: positive-first-completion
+  machine_distinguished: true
+  audit_result_digest: sha256:d822059550a774b50744fa7fa61c3813214220f54d2ab96f503089532ee30540
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: omit-entry-passage-fairness
+  kind: weakened_fairness
+  description: Entry passage has no weak fairness obligation.
+  changed_assumption: Entry passage has no weak fairness obligation.
+  distinguishing_witness: positive-waiter-passes-entry
+  machine_distinguished: true
+  audit_result_digest: sha256:e661ddab58887533b7a7b9b4e7beaa2013e54cc6fd4fefd5bf0d63f66e88d70e
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: omit-exit-passage-fairness
+  kind: weakened_fairness
+  description: Exit passage has no weak fairness obligation.
+  changed_assumption: Exit passage has no weak fairness obligation.
+  distinguishing_witness: positive-first-completion
+  machine_distinguished: true
+  audit_result_digest: sha256:4ce01c0f4031547bb593d28d194415ce7a9d16f94d06df119f45704590b1c5de
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness

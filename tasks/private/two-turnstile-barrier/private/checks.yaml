@@ -1,0 +1,26 @@
+schema_version: "1.0"
+task_id: two-turnstile-barrier
+oracle_digest: null
+expected_action_coverage: [AcquireArrival, RecordArrival, OpenEntry, ReleaseArrival, PassEntry, AcquireDeparture, RecordDeparture, OpenExit, ReleaseDeparture, PassExit]
+minimum_mutants: 12
+positive_trace_count: 20
+negative_trace_count: 20
+fairness_lasso_count: 4
+checks:
+  - {id: execute-small, gate: execution, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, max_states: 500000, check_deadlocks: false, description: Exhaust two threads through one complete generation.}
+  - {id: execute-medium, gate: execution, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, max_states: 2000000, check_deadlocks: false, description: Exhaust three-thread arrival and departure interleavings.}
+  - {id: execute-edge, gate: execution, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, max_states: 100000, check_deadlocks: false, description: Exhaust two reusable generations for a singleton barrier.}
+  - {id: reach-arrival-lock, gate: non_vacuity, module: Check.tla, config: reach-arrival-cs.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: Arrival lock acquisition is reachable.}
+  - {id: reach-arrival-counted, gate: non_vacuity, module: Check.tla, config: reach-arrival-counted.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: Split arrival accounting is reachable.}
+  - {id: reach-entry-open, gate: positive_inclusion, module: Check.tla, config: reach-entry-open.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: The last arrival opens the first turnstile.}
+  - {id: reach-interior, gate: positive_inclusion, module: Check.tla, config: reach-inside.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: A waiting thread can consume an entry permit.}
+  - {id: reject-broken-accounting, gate: negative_exclusion, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, check_deadlocks: false, description: Hidden accounting invariants reject near-miss behavior.}
+  - {id: accept-reuse-basis, gate: under_specification, module: Check.tla, config: reach-reuse.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: A complete second singleton generation remains admitted.}
+  - {id: reject-invalid-projection, gate: over_specification, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: Exhaustive projected behavior preserves both turnstile disciplines.}
+  - {id: hidden-safety, gate: safety, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, check_deadlocks: false, description: No thread completes a generation before every thread arrives.}
+  - {id: fair-progress, gate: liveness, module: Check.tla, config: liveness-fair.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: Every counted arrival eventually completes under full fairness.}
+  - {id: unfair-stutter, gate: liveness, module: Check.tla, config: liveness-unfair.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: Without fairness a counted arrival may remain incomplete.}
+  - {id: missing-entry-passage, gate: liveness, module: Check.tla, config: liveness-no-entry.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: Other fairness cannot force an entry waiter through its gate.}
+  - {id: missing-exit-passage, gate: liveness, module: Check.tla, config: liveness-no-exit.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: Other fairness cannot complete an exit waiter.}
+  - {id: three-thread-robustness, gate: robustness, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, check_deadlocks: false, description: Accounting and barrier safety survive participant expansion.}
+  - {id: reusable-edge, gate: robustness, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: Both gates reset correctly across repeated generations.}

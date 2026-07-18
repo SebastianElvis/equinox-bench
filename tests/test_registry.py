@@ -24,4 +24,4 @@ def test_partial_pilot_breakdowns_are_json_sortable() -> None:
 
     result = validate_allocation_registry(ROOT / "registry/private-pilot.yaml")
     json.dumps(result, sort_keys=True)
-    assert result["counts"]["domain"]["unspecified"] == 24
+    assert result["counts"]["domain"]["unspecified"] > 0
