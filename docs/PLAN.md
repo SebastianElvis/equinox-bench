@@ -110,8 +110,10 @@ tasks are complete, machine-validated, committed, and pushed:
 | `neutralized-epoch-reclamation` | concurrent | new oracle | expert |
 | `chase-lev-work-stealing-deque` | concurrent | new oracle | expert |
 | `failover-checkpoint-coordination` | distributed | artifact | expert |
+| `lossy-hinted-handoff-register` | distributed | new oracle | expert |
 
-Each completed task has 20 positive traces, 20 negative traces, 12 retained
+Each completed task has at least 20 positive traces, at least 20 negative
+traces, 12 retained
 non-equivalent mutants with 100% machine-verified discrimination, and at least
 four fairness/lasso cases. Each oracle passes all ten mandatory gate families.
 
@@ -136,7 +138,7 @@ reclamation. Current evidence:
 
 Three public development fixtures exist as harness anchors; the intended
 30-task public development set has not yet been constructed. The repository
-currently contains 19 machine-complete private pilot tasks. Pilot 12,
+currently contains 21 machine-complete private pilot tasks. Pilot 12,
 `unordered-cut-snapshot`, replaces the classic FIFO-marker assumption with
 reliable unordered delivery and frozen sequence-prefix advertisements; its
 oracle passes all ten gates in Docker with 40/40 audited traces and 12/12
@@ -207,6 +209,17 @@ bad-optimization counterexample in which a newly elected leader incorrectly
 replaces an outstanding lease merely because that lease names itself. The
 oracle passes all ten gates locally and in the network-disabled container with
 40/40 audited traces, 12/12 mutants, and five fairness cases.
+
+Pilot 21, `lossy-hinted-handoff-register`, is an artifact-informed new oracle
+grounded in the Dynamo paper and the pinned VoldemortKV lineage from the
+official TLA+ Examples corpus. It composes sloppy quorums, vector-clock sibling
+preservation, persistent hinted handoff, crash recovery, lossy unordered
+delivery with retry, stale-epoch rejection, read repair, and conditional
+stable-period liveness. Its oracle passes all ten local gate families with
+43/43 audited traces (21 positive and 22 negative), 12/12
+machine-distinguished semantic mutants, seven fairness/lasso cases, and
+156,452 exhaustive edge-scope states. The source audit records direct links,
+licenses, pinned revisions, and the archived Dynamo PDF checksum.
 
 ### Frontier calibration
 

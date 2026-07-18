@@ -1,0 +1,36 @@
+schema_version: "1.0"
+task_id: lossy-hinted-handoff-register
+oracle_digest: null
+expected_action_coverage: [BeginWrite, RetryWrite, DeliverWrite, DeliverWriteAck, CompleteWrite, BeginRead, RetryRead, DeliverRead, DeliverReadResp, CompleteRead, RetryRepair, DeliverRepair, FinishRead, RetryHint, DeliverHint, DeliverHintAck, Drop, Crash, Recover]
+minimum_mutants: 12
+positive_trace_count: 21
+negative_trace_count: 22
+fairness_lasso_count: 7
+checks:
+  - {id: execute-small, gate: execution, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, max_states: 300000, description: Exhaust the one-client lossy handoff scope.}
+  - {id: execute-medium, gate: execution, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, max_states: 1500000, description: Exhaust two operation epochs.}
+  - {id: execute-edge, gate: execution, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, max_states: 200000, description: Exhaust two-client sibling scope.}
+  - {id: nonvacuous-writing, gate: non_vacuity, module: Check.tla, config: reach-writing.cfg, expected: invariant_violation, timeout_seconds: 120, description: Writing is reachable.}
+  - {id: nonvacuous-write-ack, gate: non_vacuity, module: Check.tla, config: reach-write-ack.cfg, expected: invariant_violation, timeout_seconds: 120, description: A holder acknowledgement is reachable.}
+  - {id: nonvacuous-hint, gate: non_vacuity, module: Check.tla, config: reach-hint.cfg, expected: invariant_violation, timeout_seconds: 120, description: A fallback hint is reachable.}
+  - {id: nonvacuous-reading, gate: non_vacuity, module: Check.tla, config: reach-reading.cfg, expected: invariant_violation, timeout_seconds: 120, description: Reading is reachable.}
+  - {id: nonvacuous-repair, gate: non_vacuity, module: Check.tla, config: reach-repairing.cfg, expected: invariant_violation, timeout_seconds: 120, description: Read repair is reachable.}
+  - {id: nonvacuous-crash, gate: non_vacuity, module: Check.tla, config: reach-crash.cfg, expected: invariant_violation, timeout_seconds: 120, description: Crash is reachable.}
+  - {id: include-siblings, gate: positive_inclusion, module: Check.tla, config: reach-sibling.cfg, expected: invariant_violation, timeout_seconds: 120, description: Concurrent siblings coexist.}
+  - {id: include-handoff, gate: positive_inclusion, module: Check.tla, config: reach-handoff.cfg, expected: invariant_violation, timeout_seconds: 120, description: A hint reaches its recovered home.}
+  - {id: exclude-near-misses, gate: negative_exclusion, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, description: "Hidden quorum, hint, and vector-clock constraints exclude near misses."}
+  - {id: accept-oracle-basis, gate: under_specification, module: Check.tla, config: reach-handoff.cfg, expected: invariant_violation, timeout_seconds: 120, description: The handoff basis is admitted.}
+  - {id: reject-invalid-projection, gate: over_specification, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, description: Edge projections satisfy hidden semantics.}
+  - {id: hidden-safety, gate: safety, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, description: Canonical siblings and typed hints hold.}
+  - {id: candidate-spec-liveness, gate: liveness, module: Check.tla, config: liveness-candidate.cfg, expected: success, timeout_seconds: 120, description: Candidate Spec satisfies its conditional stable-quorum Liveness.}
+  - {id: candidate-required-fairness, gate: liveness, module: Check.tla, config: liveness-required-fairness.cfg, expected: success, timeout_seconds: 120, description: Candidate Spec includes the exact retry delivery service and completion fairness contract.}
+  - {id: fully-fair-read, gate: liveness, module: Check.tla, config: liveness-fair.cfg, expected: success, timeout_seconds: 120, description: Stable fair retry and delivery complete a read.}
+  - {id: missing-retry-fairness, gate: liveness, module: Check.tla, config: liveness-no-retry.cfg, expected: temporal_violation, timeout_seconds: 120, description: A read may stall before sending.}
+  - {id: missing-request-fairness, gate: liveness, module: Check.tla, config: liveness-no-request.cfg, expected: temporal_violation, timeout_seconds: 120, description: Requests may remain undelivered.}
+  - {id: missing-response-fairness, gate: liveness, module: Check.tla, config: liveness-no-response.cfg, expected: temporal_violation, timeout_seconds: 120, description: Responses may remain undelivered.}
+  - {id: missing-completion-fairness, gate: liveness, module: Check.tla, config: liveness-no-complete.cfg, expected: temporal_violation, timeout_seconds: 120, description: A full quorum may stall.}
+  - {id: clogged-slot-fair-service, gate: liveness, module: Check.tla, config: liveness-clog-fair.cfg, expected: success, timeout_seconds: 120, description: Fair service clears a down-destination message.}
+  - {id: clogged-slot-no-service, gate: liveness, module: Check.tla, config: liveness-clog-unfair.cfg, expected: temporal_violation, timeout_seconds: 120, description: Missing service fairness permits slot clogging.}
+  - {id: transient-quorum-loss, gate: liveness, module: Check.tla, config: liveness-transient.cfg, expected: success, timeout_seconds: 120, description: Permanent quorum loss discharges conditional progress.}
+  - {id: robustness-medium, gate: robustness, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, description: Two epochs preserve semantics.}
+  - {id: robustness-edge, gate: robustness, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, description: Two clients preserve sibling semantics.}

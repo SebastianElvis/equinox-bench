@@ -1,0 +1,1209 @@
+schema_version: '1.0'
+task_id: lossy-hinted-handoff-register
+witnesses:
+- witness_id: positive-begin-write
+  kind: positive
+  description: An idle client creates a causally succeeding singleton version.
+  steps:
+  - action: BeginWrite
+    arguments:
+    - c0
+    - v1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:872c8c3193c5a709153cbaebd4a025470debfa5538168a39ccead98c51b6de20
+- witness_id: positive-retry-home-write
+  kind: positive
+  description: A write retry distinguishes the up logical home from its identical holder.
+  steps:
+  - action: BeginWrite
+    arguments:
+    - c0
+    - v1
+    post: {}
+  - action: RetryWrite
+    arguments:
+    - c0
+    - r0
+    - r0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ecd3b4bed875c4bca14f48ce3f4a6c57ba5e66ecb8117a89f22c7aae64db8bf7
+- witness_id: positive-deliver-home-write
+  kind: positive
+  description: Home delivery canonically replaces the dominated initial version.
+  steps:
+  - action: BeginWrite
+    arguments:
+    - c0
+    - v1
+    post: {}
+  - action: RetryWrite
+    arguments:
+    - c0
+    - r0
+    - r0
+    post: {}
+  - action: DeliverWrite
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "write"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:cef5e11f0db9e0cfeb1990122426151e8884f41dddabb51a6e95669cb5c22037
+- witness_id: positive-write-ack
+  kind: positive
+  description: A matching acknowledgement counts its actual holder once.
+  steps:
+  - action: BeginWrite
+    arguments:
+    - c0
+    - v1
+    post: {}
+  - action: RetryWrite
+    arguments:
+    - c0
+    - r0
+    - r0
+    post: {}
+  - action: DeliverWrite
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "write"'
+    post: {}
+  - action: DeliverWriteAck
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "writeAck"'
+    post:
+      writeAcks: '[writeAcks EXCEPT ![c0] = {r0}]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:cf460d54122e8e924a35d857315846ef74a2a901619b6f3d56004d9f9b26edce
+- witness_id: positive-complete-sloppy-write
+  kind: positive
+  description: Two distinct actual holders complete a write.
+  steps:
+  - action: BeginWrite
+    arguments:
+    - c0
+    - v1
+    post: {}
+  - action: RetryWrite
+    arguments:
+    - c0
+    - r0
+    - r0
+    post: {}
+  - action: DeliverWrite
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "write"'
+    post: {}
+  - action: DeliverWriteAck
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "writeAck"'
+    post: {}
+  - action: RetryWrite
+    arguments:
+    - c0
+    - r1
+    - r1
+    post: {}
+  - action: DeliverWrite
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "write"'
+    post: {}
+  - action: DeliverWriteAck
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "writeAck"'
+    post: {}
+  - action: CompleteWrite
+    arguments:
+    - c0
+    post:
+      phase: '[phase EXCEPT ![c0] = "idle"]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:9f18c4c68c9e0a090e845cb37ecf5d85e0d33d9d8c27f67b2394583f02544ef5
+- witness_id: positive-crash
+  kind: positive
+  description: A replica can crash without changing persistent payloads.
+  steps:
+  - action: Crash
+    arguments:
+    - r0
+    post:
+      up: Replica \ {r0}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:1c60c4d4d91772f13a00a80824d34d08501b63ac044127608aa7bcba5abda125
+- witness_id: positive-recover
+  kind: positive
+  description: A crashed replica can recover.
+  steps:
+  - action: Crash
+    arguments:
+    - r0
+    post: {}
+  - action: Recover
+    arguments:
+    - r0
+    post:
+      up: Replica
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:43f90365c5aaffa8124bb9cca607728e885f88d6ed20e134616d4b4d96b249cf
+- witness_id: positive-fallback-hint
+  kind: positive
+  description: A fallback holder stores both the version and its logical-home hint.
+  steps:
+  - action: Crash
+    arguments:
+    - r0
+    post: {}
+  - action: BeginWrite
+    arguments:
+    - c0
+    - v1
+    post: {}
+  - action: RetryWrite
+    arguments:
+    - c0
+    - r0
+    - r2
+    post: {}
+  - action: DeliverWrite
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "write"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:4929e9bb5d9099a102fcb2010204c03cba80259145c4912b2574b8c560f4ef9c
+- witness_id: positive-retry-hint
+  kind: positive
+  description: Recovery enables retry of the exact persistent handoff payload.
+  steps:
+  - action: Crash
+    arguments:
+    - r0
+    post: {}
+  - action: BeginWrite
+    arguments:
+    - c0
+    - v1
+    post: {}
+  - action: RetryWrite
+    arguments:
+    - c0
+    - r0
+    - r2
+    post: {}
+  - action: DeliverWrite
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "write"'
+    post: {}
+  - action: Recover
+    arguments:
+    - r0
+    post: {}
+  - action: RetryHint
+    arguments:
+    - r2
+    - r0
+    - '(CHOOSE x \in hints[r2] : TRUE).version'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:3c637965f0fe049f0b6d112963770947ff3cc150f556ba08deb4b3bd8be62fdc
+- witness_id: positive-deliver-hint
+  kind: positive
+  description: Handoff merges at the recovered logical home and emits an acknowledgement.
+  steps:
+  - action: Crash
+    arguments:
+    - r0
+    post: {}
+  - action: BeginWrite
+    arguments:
+    - c0
+    - v1
+    post: {}
+  - action: RetryWrite
+    arguments:
+    - c0
+    - r0
+    - r2
+    post: {}
+  - action: DeliverWrite
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "write"'
+    post: {}
+  - action: Recover
+    arguments:
+    - r0
+    post: {}
+  - action: RetryHint
+    arguments:
+    - r2
+    - r0
+    - '(CHOOSE x \in hints[r2] : TRUE).version'
+    post: {}
+  - action: DeliverHint
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "hint"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:7284a5c82d84a99e4affe88ac097cabe8d6feb73b8801bb12ee411806bc6d69a
+- witness_id: positive-lost-hint-ack
+  kind: positive
+  description: Losing a handoff acknowledgement retains the persistent hint.
+  steps:
+  - action: Crash
+    arguments:
+    - r0
+    post: {}
+  - action: BeginWrite
+    arguments:
+    - c0
+    - v1
+    post: {}
+  - action: RetryWrite
+    arguments:
+    - c0
+    - r0
+    - r2
+    post: {}
+  - action: DeliverWrite
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "write"'
+    post: {}
+  - action: Recover
+    arguments:
+    - r0
+    post: {}
+  - action: RetryHint
+    arguments:
+    - r2
+    - r0
+    - '(CHOOSE x \in hints[r2] : TRUE).version'
+    post: {}
+  - action: DeliverHint
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "hint"'
+    post: {}
+  - action: Drop
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "hintAck"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:654a677cf6dec65ec026ca1708c2b743dc927e5275cce7d65e73b3f734d14d35
+- witness_id: positive-idempotent-handoff-retry
+  kind: positive
+  description: After a lost ack, retry repeats an idempotent merge.
+  steps:
+  - action: Crash
+    arguments:
+    - r0
+    post: {}
+  - action: BeginWrite
+    arguments:
+    - c0
+    - v1
+    post: {}
+  - action: RetryWrite
+    arguments:
+    - c0
+    - r0
+    - r2
+    post: {}
+  - action: DeliverWrite
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "write"'
+    post: {}
+  - action: Recover
+    arguments:
+    - r0
+    post: {}
+  - action: RetryHint
+    arguments:
+    - r2
+    - r0
+    - '(CHOOSE x \in hints[r2] : TRUE).version'
+    post: {}
+  - action: DeliverHint
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "hint"'
+    post: {}
+  - action: Drop
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "hintAck"'
+    post: {}
+  - action: RetryHint
+    arguments:
+    - r2
+    - r0
+    - '(CHOOSE x \in hints[r2] : TRUE).version'
+    post: {}
+  - action: DeliverHint
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "hint"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:489ab4270428622d1dc1bf7030a76feca4419517346655fd2b94fec8c56ff831
+- witness_id: positive-hint-ack-removes
+  kind: positive
+  description: Only matching acknowledgement delivery deletes the hint.
+  steps:
+  - action: Crash
+    arguments:
+    - r0
+    post: {}
+  - action: BeginWrite
+    arguments:
+    - c0
+    - v1
+    post: {}
+  - action: RetryWrite
+    arguments:
+    - c0
+    - r0
+    - r2
+    post: {}
+  - action: DeliverWrite
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "write"'
+    post: {}
+  - action: Recover
+    arguments:
+    - r0
+    post: {}
+  - action: RetryHint
+    arguments:
+    - r2
+    - r0
+    - '(CHOOSE x \in hints[r2] : TRUE).version'
+    post: {}
+  - action: DeliverHint
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "hint"'
+    post: {}
+  - action: DeliverHintAck
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "hintAck"'
+    post:
+      hints: '[hints EXCEPT ![r2] = {}]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:1475ac726b92c75e06eda00eab4659923b19eff0c9b6a1749bafb806983efaad
+- witness_id: positive-begin-read
+  kind: positive
+  description: An idle client begins a fresh read epoch.
+  steps:
+  - action: BeginRead
+    arguments:
+    - c0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ba38dcd6f48d3310270143da2a286e4801068859c9443d3dcecda0749263cd3a
+- witness_id: positive-read-response
+  kind: positive
+  description: A read request returns the replica's complete sibling snapshot.
+  steps:
+  - action: BeginRead
+    arguments:
+    - c0
+    post: {}
+  - action: RetryRead
+    arguments:
+    - c0
+    - r0
+    post: {}
+  - action: DeliverRead
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "read"'
+    post: {}
+  - action: DeliverReadResp
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "readResp"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:efcd9e7f2ef5af45b20cc054ff1679219d60d45e859743aa0ba8822563ea7457
+- witness_id: positive-complete-read
+  kind: positive
+  description: Two distinct responders complete a read with maximal context.
+  steps:
+  - action: BeginRead
+    arguments:
+    - c0
+    post: {}
+  - action: RetryRead
+    arguments:
+    - c0
+    - r0
+    post: {}
+  - action: DeliverRead
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "read"'
+    post: {}
+  - action: DeliverReadResp
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "readResp"'
+    post: {}
+  - action: RetryRead
+    arguments:
+    - c0
+    - r1
+    post: {}
+  - action: DeliverRead
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "read"'
+    post: {}
+  - action: DeliverReadResp
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "readResp"'
+    post: {}
+  - action: CompleteRead
+    arguments:
+    - c0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:8a69da36756cc569e9ad630b0a62327a4da0227fece741a54c5c78e0ce8d3670
+- witness_id: positive-read-repair
+  kind: positive
+  description: Optional repair merges the complete returned sibling context.
+  steps:
+  - action: BeginRead
+    arguments:
+    - c0
+    post: {}
+  - action: RetryRead
+    arguments:
+    - c0
+    - r0
+    post: {}
+  - action: DeliverRead
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "read"'
+    post: {}
+  - action: DeliverReadResp
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "readResp"'
+    post: {}
+  - action: RetryRead
+    arguments:
+    - c0
+    - r1
+    post: {}
+  - action: DeliverRead
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "read"'
+    post: {}
+  - action: DeliverReadResp
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "readResp"'
+    post: {}
+  - action: CompleteRead
+    arguments:
+    - c0
+    post: {}
+  - action: RetryRepair
+    arguments:
+    - c0
+    - r0
+    post: {}
+  - action: DeliverRepair
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "repair"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:2204faa343301901fcf83d5b64897f97c61650bf49c4da625f4b30329cfce24d
+- witness_id: positive-finish-repair
+  kind: positive
+  description: A client may leave the optional repair phase.
+  steps:
+  - action: BeginRead
+    arguments:
+    - c0
+    post: {}
+  - action: RetryRead
+    arguments:
+    - c0
+    - r0
+    post: {}
+  - action: DeliverRead
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "read"'
+    post: {}
+  - action: DeliverReadResp
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "readResp"'
+    post: {}
+  - action: RetryRead
+    arguments:
+    - c0
+    - r1
+    post: {}
+  - action: DeliverRead
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "read"'
+    post: {}
+  - action: DeliverReadResp
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "readResp"'
+    post: {}
+  - action: CompleteRead
+    arguments:
+    - c0
+    post: {}
+  - action: FinishRead
+    arguments:
+    - c0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:b8f54d685cdc8f170aba7f9492b9184c59eb7a38028a811e14e6207ecfa81cdf
+- witness_id: positive-concurrent-siblings
+  kind: positive
+  description: Independent clients create incomparable clocks that coexist at one replica.
+  steps:
+  - action: BeginWrite
+    arguments:
+    - c0
+    - v1
+    post: {}
+  - action: RetryWrite
+    arguments:
+    - c0
+    - r0
+    - r0
+    post: {}
+  - action: DeliverWrite
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "write"'
+    post: {}
+  - action: Drop
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "writeAck"'
+    post: {}
+  - action: BeginWrite
+    arguments:
+    - c1
+    - v1
+    post: {}
+  - action: RetryWrite
+    arguments:
+    - c1
+    - r0
+    - r0
+    post: {}
+  - action: DeliverWrite
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "write"'
+    post: {}
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:752412e88b233c7326212bbd194033bf366c3bc9d5614b2cb660b8cef5980112
+- witness_id: positive-multi-sibling-read-repair
+  kind: positive
+  description: Read repair forwards the complete pair of incomparable siblings rather than an arbitrary singleton.
+  steps:
+  - action: BeginWrite
+    arguments:
+    - c0
+    - v1
+    post: {}
+  - action: RetryWrite
+    arguments:
+    - c0
+    - r0
+    - r0
+    post: {}
+  - action: DeliverWrite
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "write"'
+    post: {}
+  - action: DeliverWriteAck
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "writeAck"'
+    post: {}
+  - action: CompleteWrite
+    arguments:
+    - c0
+    post: {}
+  - action: BeginWrite
+    arguments:
+    - c1
+    - v1
+    post: {}
+  - action: RetryWrite
+    arguments:
+    - c1
+    - r0
+    - r0
+    post: {}
+  - action: DeliverWrite
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "write"'
+    post: {}
+  - action: DeliverWriteAck
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "writeAck"'
+    post: {}
+  - action: CompleteWrite
+    arguments:
+    - c1
+    post: {}
+  - action: BeginRead
+    arguments:
+    - c0
+    post: {}
+  - action: RetryRead
+    arguments:
+    - c0
+    - r0
+    post: {}
+  - action: DeliverRead
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "read"'
+    post: {}
+  - action: DeliverReadResp
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "readResp"'
+    post: {}
+  - action: RetryRead
+    arguments:
+    - c0
+    - r1
+    post: {}
+  - action: DeliverRead
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "read"'
+    post: {}
+  - action: DeliverReadResp
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "readResp"'
+    post: {}
+  - action: CompleteRead
+    arguments:
+    - c0
+    post: {}
+  - action: RetryRepair
+    arguments:
+    - c0
+    - r1
+    post:
+      network: '{Msg("repair", c0, NoReplica, r1, NoReplica, epoch[c0], context[c0])}'
+  - action: DeliverRepair
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "repair"'
+    post:
+      store: '[store EXCEPT ![r1] = context[c0]]'
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:9d046644934143ebc5a79dab8f4b8628200af42e6aedbc111c5d536ae7a89c71
+- witness_id: positive-dominated-store-retains-hint
+  kind: positive
+  description: A newer local version prunes an older store version but not its independent hint.
+  steps:
+  - action: Crash
+    arguments:
+    - r0
+    post: {}
+  - action: BeginWrite
+    arguments:
+    - c0
+    - v1
+    post: {}
+  - action: RetryWrite
+    arguments:
+    - c0
+    - r0
+    - r1
+    post: {}
+  - action: DeliverWrite
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "write"'
+    post: {}
+  - action: DeliverWriteAck
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "writeAck"'
+    post: {}
+  - action: CompleteWrite
+    arguments:
+    - c0
+    post: {}
+  - action: BeginWrite
+    arguments:
+    - c0
+    - v1
+    post: {}
+  - action: RetryWrite
+    arguments:
+    - c0
+    - r0
+    - r1
+    post: {}
+  - action: DeliverWrite
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "write"'
+    post: {}
+  config: medium
+  machine_validated: true
+  audit_result_digest: sha256:ac1da05455189d97526f4c4b8dfd77ddfb211ef6a62ea49036afd70a4e0ec22e
+- witness_id: negative-complete-write-empty
+  kind: negative
+  description: An idle client cannot complete a write.
+  steps:
+  - action: CompleteWrite
+    arguments:
+    - c0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e110fb3218842b10f8fa30361d61461357565225066722964875eeeeca43006b
+- witness_id: negative-second-begin-write
+  kind: negative
+  description: A writing client cannot begin another write.
+  steps:
+  - action: BeginWrite
+    arguments:
+    - c0
+    - v1
+    post: {}
+  - action: BeginWrite
+    arguments:
+    - c0
+    - v1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:cf27c8e91038baed9b2632fbaa9ff820b0afb849fd8df674c13bbd415af0153e
+- witness_id: negative-write-unknown-client
+  kind: negative
+  description: An unknown client cannot write.
+  steps:
+  - action: BeginWrite
+    arguments:
+    - c1
+    - v1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ee317e6ef5d8c7d537f9a250ed488cd75f06f1ef65e79c1a43da24ba91db4168
+- witness_id: negative-write-unknown-value
+  kind: negative
+  description: A value outside Value cannot be written.
+  steps:
+  - action: BeginWrite
+    arguments:
+    - c0
+    - v2
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:426a17e1a94ca9f288c9e1f83140f94091f6ec074ab0461cacdd8f12e405d683
+- witness_id: negative-retry-idle-write
+  kind: negative
+  description: No write can be retried while idle.
+  steps:
+  - action: RetryWrite
+    arguments:
+    - c0
+    - r0
+    - r0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:00f4f871b3e39dd23428464d147249e13674aef79b0516ae32b166d645b47d5a
+- witness_id: negative-nonhome-target
+  kind: negative
+  description: A sloppy write still requires a logical target in Home.
+  steps:
+  - action: BeginWrite
+    arguments:
+    - c0
+    - v1
+    post: {}
+  - action: RetryWrite
+    arguments:
+    - c0
+    - r2
+    - r2
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:c6b135f799c3cdba7ce38ebd65865f6488950f4e49cc18045276673f2dd8abd9
+- witness_id: negative-substitute-up-home
+  kind: negative
+  description: An up logical home cannot be silently replaced by a fallback.
+  steps:
+  - action: BeginWrite
+    arguments:
+    - c0
+    - v1
+    post: {}
+  - action: RetryWrite
+    arguments:
+    - c0
+    - r0
+    - r2
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:b4cc3d90fa6229596d04cd561dc33d81070144955b61213e5f39c7bf3e5e7bc0
+- witness_id: negative-home-as-fallback
+  kind: negative
+  description: A down home target must use a non-home fallback.
+  steps:
+  - action: Crash
+    arguments:
+    - r0
+    post: {}
+  - action: BeginWrite
+    arguments:
+    - c0
+    - v1
+    post: {}
+  - action: RetryWrite
+    arguments:
+    - c0
+    - r0
+    - r1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:57370e7bdad33ff6b50e26a083a49ad77e53ee542bb73d0e2e8325539aa4a468
+- witness_id: negative-single-holder-double-count
+  kind: negative
+  description: One fallback holder cannot count twice for two unavailable homes.
+  steps:
+  - action: Crash
+    arguments:
+    - r0
+    post: {}
+  - action: Crash
+    arguments:
+    - r1
+    post: {}
+  - action: BeginWrite
+    arguments:
+    - c0
+    - v1
+    post: {}
+  - action: RetryWrite
+    arguments:
+    - c0
+    - r0
+    - r2
+    post: {}
+  - action: DeliverWrite
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "write"'
+    post: {}
+  - action: DeliverWriteAck
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "writeAck"'
+    post: {}
+  - action: RetryWrite
+    arguments:
+    - c0
+    - r1
+    - r2
+    post: {}
+  - action: DeliverWrite
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "write"'
+    post: {}
+  - action: DeliverWriteAck
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "writeAck"'
+    post: {}
+  - action: CompleteWrite
+    arguments:
+    - c0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ce1c222cd6bb28aebc275535fa0263b61bed874c74bcef48c602e245bd6dc5ac
+- witness_id: negative-complete-read-empty
+  kind: negative
+  description: An idle client cannot complete a read.
+  steps:
+  - action: CompleteRead
+    arguments:
+    - c0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:51b66ba8d37f9d6c085d2c2f4c77f7200a2a1ce63612a57236520e4be988e1c7
+- witness_id: negative-second-begin-read
+  kind: negative
+  description: A reading client cannot begin another read.
+  steps:
+  - action: BeginRead
+    arguments:
+    - c0
+    post: {}
+  - action: BeginRead
+    arguments:
+    - c0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:a6438f67b98756813682cefbd545c513257f331cc10d79656956af87a3f953ec
+- witness_id: negative-read-down-replica
+  kind: negative
+  description: A read retry cannot target a crashed replica.
+  steps:
+  - action: BeginRead
+    arguments:
+    - c0
+    post: {}
+  - action: Crash
+    arguments:
+    - r0
+    post: {}
+  - action: RetryRead
+    arguments:
+    - c0
+    - r0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:9ecd81914e29bf0579e0f503033792691d2e7d4cba676034a33fc42a48eaba7e
+- witness_id: negative-complete-one-read-response
+  kind: negative
+  description: One responder is not a two-replica read quorum.
+  steps:
+  - action: BeginRead
+    arguments:
+    - c0
+    post: {}
+  - action: RetryRead
+    arguments:
+    - c0
+    - r0
+    post: {}
+  - action: DeliverRead
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "read"'
+    post: {}
+  - action: DeliverReadResp
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "readResp"'
+    post: {}
+  - action: CompleteRead
+    arguments:
+    - c0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:a20c0c11329f1d31310d85e709228bdaf2b7f19762c2b86f835b5af33b8bb583
+- witness_id: negative-repair-idle
+  kind: negative
+  description: Repair cannot start outside the repairing phase.
+  steps:
+  - action: RetryRepair
+    arguments:
+    - c0
+    - r0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:65a0bc8794a9373dfa6aa0c9b19badd7b05bc3299aef04d7067af5069cf80332
+- witness_id: negative-finish-idle
+  kind: negative
+  description: An idle client cannot finish repair.
+  steps:
+  - action: FinishRead
+    arguments:
+    - c0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:0b288068beb0cfbeedcf8de820154ccdae93a43c68df7fcd601e1fdce29e5875
+- witness_id: negative-hint-without-record
+  kind: negative
+  description: Handoff retry requires a matching persistent hint.
+  steps:
+  - action: RetryHint
+    arguments:
+    - r2
+    - r0
+    - '[value |-> v0, clock |-> [c \in Client |-> 0]]'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e8b986997156b19b393a7631f1be1dccf502f8853bc7d1dfcebe2affdb2b6093
+- witness_id: negative-hint-to-down-target
+  kind: negative
+  description: A hint cannot be retried until its logical home is up.
+  steps:
+  - action: Crash
+    arguments:
+    - r0
+    post: {}
+  - action: BeginWrite
+    arguments:
+    - c0
+    - v1
+    post: {}
+  - action: RetryWrite
+    arguments:
+    - c0
+    - r0
+    - r2
+    post: {}
+  - action: DeliverWrite
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "write"'
+    post: {}
+  - action: RetryHint
+    arguments:
+    - r2
+    - r0
+    - '(CHOOSE x \in hints[r2] : TRUE).version'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:34203a65b03925efc235107887a54ae710f1ca8bca8dfeee84822a2ff6784f01
+- witness_id: negative-lost-ack-deletes-hint
+  kind: negative
+  description: Dropping a handoff ack cannot delete its persistent hint.
+  steps:
+  - action: Crash
+    arguments:
+    - r0
+    post: {}
+  - action: BeginWrite
+    arguments:
+    - c0
+    - v1
+    post: {}
+  - action: RetryWrite
+    arguments:
+    - c0
+    - r0
+    - r2
+    post: {}
+  - action: DeliverWrite
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "write"'
+    post: {}
+  - action: Recover
+    arguments:
+    - r0
+    post: {}
+  - action: RetryHint
+    arguments:
+    - r2
+    - r0
+    - '(CHOOSE x \in hints[r2] : TRUE).version'
+    post: {}
+  - action: DeliverHint
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "hint"'
+    post: {}
+  - action: Drop
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "hintAck"'
+    post:
+      hints: '[hints EXCEPT ![r2] = {}]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e0324ef87e3edfca00d8528ca6dd4042acc398a9bc18fe0e4ef3b8a77ba2413c
+- witness_id: negative-crash-erases-store
+  kind: negative
+  description: Crash-recovery must preserve persistent versions.
+  steps:
+  - action: Crash
+    arguments:
+    - r0
+    post:
+      store: '[store EXCEPT ![r0] = {}]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:6213ba4bcc9afb9419fb7d96368e4c3003589b571853ebe58f3f2aa50533b977
+- witness_id: negative-recover-up
+  kind: negative
+  description: An already-up replica cannot recover.
+  steps:
+  - action: Recover
+    arguments:
+    - r0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:6b35982114c2455761229586b07e4cb847e782caea2c30c36cc3397fe655c4db
+- witness_id: negative-crash-twice
+  kind: negative
+  description: A replica cannot crash twice without recovery.
+  steps:
+  - action: Crash
+    arguments:
+    - r0
+    post: {}
+  - action: Crash
+    arguments:
+    - r0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e7b57bd0760fe276e096b4e1700074ee4b7b52badc0c108e9ceb64578e8774e7
+- witness_id: negative-stale-read-response
+  kind: negative
+  description: A response from an older client epoch cannot count in a new read.
+  steps:
+  - action: BeginRead
+    arguments:
+    - c0
+    post: {}
+  - action: RetryRead
+    arguments:
+    - c0
+    - r0
+    post: {}
+  - action: DeliverRead
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "read"'
+    post: {}
+  - action: RetryRead
+    arguments:
+    - c0
+    - r1
+    post: {}
+  - action: DeliverRead
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "read"'
+    post: {}
+  - action: DeliverReadResp
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "readResp" /\ m.src = r1'
+    post: {}
+  - action: CompleteRead
+    arguments:
+    - c0
+    post: {}
+  - action: FinishRead
+    arguments:
+    - c0
+    post: {}
+  - action: BeginRead
+    arguments:
+    - c0
+    post: {}
+  - action: DeliverReadResp
+    arguments:
+    - 'CHOOSE m \in network : m.kind = "readResp" /\ m.src = r0'
+    post:
+      readAcks: '[readAcks EXCEPT ![c0] = {r0}]'
+  config: medium
+  machine_validated: true
+  audit_result_digest: sha256:c77b3012c66f656b0815bab6ca08df1206f4dd3d6ef2ec739b9e261c119c2a9e

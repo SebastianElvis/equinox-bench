@@ -430,8 +430,27 @@ tasks:
       - adjudicator signoff
       - blind reconstruction
       - lexical leakage audit and identifier anonymization
-  - task_id: pilot-021
-    curator_status: planned
+  - task_id: lossy-hinted-handoff-register
+    lineage_id: dynamo-voldemort-sloppy-quorum-hinted-handoff
+    domain: distributed
+    category: transactions-storage-replication-consistency
+    provenance_kind: new_oracle
+    difficulty: expert
+    has_liveness: true
+    has_fault_timing_auth_or_delivery_assumption: true
+    multiphase: true
+    machine_oracle_validated: true
+    retained_mutants: 12
+    retained_mutant_kill_rate: 1.0
+    positive_witnesses: 21
+    negative_witnesses: 22
+    fairness_lasso_cases: 7
+    curator_status: draft
+    remaining_reviews:
+      - independent source/model review
+      - adjudicator signoff
+      - blind reconstruction
+      - lexical leakage audit and identifier anonymization
   - task_id: pilot-022
     curator_status: planned
   - task_id: pilot-023

@@ -240,3 +240,15 @@ sources:
     license_verified: true
     public_tla_exposure: full
     notes: Production RingMaster checkpoint coordination model with a successful model and a published bad-optimization counterexample; the primary author design report is archived at docs/related-work/2023-helwer-checkpoint-coordination.html with SHA-256 41c4c5223048ddb446e0518fd46daa9c8fdface873c401d55a19b1e025af1140.
+  - source_id: expert-lossy-hinted-handoff-register
+    title: Dynamo-Style Lossy Hinted-Handoff Register
+    kind: paper_and_artifact_informed_new_oracle
+    url: https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf
+    revision: Dynamo DOI 10.1145/1294261.1294281; TLA+ Examples 47b0e2cc0268836b89f5ce451f38e5df5f1cf773; PlusCal examples 559f4b1e1956999fe8751acc3720b671822d21f8
+    venue: SOSP
+    year: 2007
+    doi: 10.1145/1294261.1294281
+    license: Source-paper copyright and MIT lineage artifacts; newly authored benchmark material only is redistributable
+    license_verified: true
+    public_tla_exposure: partial
+    notes: Artifact-informed new oracle for sloppy quorums, vector-clock siblings, persistent hinted handoff, read repair, crash recovery, and lossy unordered delivery. The Dynamo paper is archived at docs/related-work/Dynamo_Amazons_Highly_Available_Key_Value_Store_SOSP_2007.pdf with SHA-256 5cacd624cd7bfd37e3d22e04d8c2e347a49579d2927dbb06f40a89c0bcd40bd4; pinned provenance and license boundaries are recorded in the task source audit.

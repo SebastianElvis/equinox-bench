@@ -1,0 +1,10 @@
+schema_version: "1.0"
+task_id: lossy-hinted-handoff-register
+cases:
+  - {case_id: fully-fair-read, description: "Fair retry, request service, response service, and completion finish a stable read.", fairness_variant: full stable-period fairness, expected_liveness: true, check_id: fully-fair-read}
+  - {case_id: retry-starvation, description: "An invoked read can stutter before any request is sent.", fairness_variant: no retry fairness, expected_liveness: false, check_id: missing-retry-fairness}
+  - {case_id: request-starvation, description: "Requests can remain queued without request-delivery fairness.", fairness_variant: no request delivery fairness, expected_liveness: false, check_id: missing-request-fairness}
+  - {case_id: response-starvation, description: "Responses can remain queued without response-delivery fairness.", fairness_variant: no response delivery fairness, expected_liveness: false, check_id: missing-response-fairness}
+  - {case_id: completion-starvation, description: "A full read quorum can stutter before completion.", fairness_variant: no completion fairness, expected_liveness: false, check_id: missing-completion-fairness}
+  - {case_id: clogged-down-destination, description: "A request to a crashed replica occupies the sole slot forever without message-service fairness.", fairness_variant: no message service fairness, expected_liveness: false, check_id: clogged-slot-no-service}
+  - {case_id: transient-quorum-loss, description: "A transient up quorum followed by permanent loss does not trigger stable-period progress.", fairness_variant: permanent quorum loss, expected_liveness: true, check_id: transient-quorum-loss}
