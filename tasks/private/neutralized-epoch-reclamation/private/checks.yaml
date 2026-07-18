@@ -1,0 +1,40 @@
+schema_version: "1.0"
+task_id: neutralized-epoch-reclamation
+oracle_digest: null
+expected_action_coverage:
+  - BeginOperation
+  - AcquireRecord
+  - RetireRecord
+  - EndOperation
+  - RequestNeutralization
+  - DeliverNeutralization
+  - Crash
+  - BeginRecovery
+  - CompleteRecovery
+  - AdvanceEpoch
+  - ReclaimRecord
+minimum_mutants: 12
+positive_trace_count: 20
+negative_trace_count: 20
+fairness_lasso_count: 4
+checks:
+  - {id: execute-small, gate: execution, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, max_states: 1000000, check_deadlocks: false, description: "Exhaust two threads, two records, two epoch advances, and one recovery incarnation."}
+  - {id: execute-medium, gate: execution, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, max_states: 5000000, check_deadlocks: false, description: "Exhaust a larger epoch and incarnation scope with renamed retirement bags."}
+  - {id: execute-edge, gate: execution, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, max_states: 1000000, check_deadlocks: false, description: "Check participant, record, and sentinel renaming at the epoch boundary."}
+  - {id: reach-held-retired, gate: non_vacuity, module: Check.tla, config: reach-held-retired.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Retirement is reachable while an operation still holds the unlinked record."}
+  - {id: reach-signal, gate: non_vacuity, module: Check.tla, config: reach-signal.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "A stale active announcement reaches the asynchronous pending-signal state."}
+  - {id: reach-neutralized, gate: positive_inclusion, module: Check.tla, config: reach-neutralized.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Signal delivery reaches neutralized with pointers discarded and provenance retained."}
+  - {id: reject-near-misses, gate: negative_exclusion, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, max_states: 1000000, check_deadlocks: false, description: "Hidden lifecycle, bag ownership, announcement, and pointer invariants reject invalid behavior."}
+  - {id: accept-recovery-stale, gate: under_specification, module: Check.tla, config: reach-recovery.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "A new incarnation temporarily coexists with its deliberately stale old announcement."}
+  - {id: reject-invalid-projection, gate: over_specification, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, max_states: 1000000, check_deadlocks: false, description: "Exhaustive projected behavior remains within the private oracle semantics."}
+  - {id: hidden-safety, gate: safety, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, max_states: 5000000, check_deadlocks: false, description: "Hidden invariants enforce partition, unique bags, paired incarnations, and no use after reclamation."}
+  - {id: fair-progress, gate: liveness, module: Check.tla, config: liveness-fair.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Declared weak fairness completes active and neutralized phases and continuously enabled reclamation without forcing crash recovery."}
+  - {id: unfair-stutter, gate: liveness, module: Check.tla, config: liveness-unfair.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: "Without fairness an active operation can stutter forever."}
+  - {id: missing-recovery, gate: liveness, module: Check.tla, config: liveness-no-recovery.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: "Signal delivery can leave a neutralized thread forever when recovery fairness is omitted."}
+  - {id: missing-reclaim, gate: liveness, module: Check.tla, config: liveness-no-reclaim.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: "An eligible private-bag record can remain forever when reclamation fairness is omitted."}
+  - {id: reach-crash, gate: robustness, module: Check.tla, config: reach-crash.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Crash-stop clears pointers while preserving stale announcement metadata."}
+  - {id: reach-second-advance, gate: robustness, module: Check.tla, config: reach-second-advance.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Two non-modular advances are reachable at the configured bound."}
+  - {id: reach-eligible, gate: robustness, module: Check.tla, config: reach-eligible.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "The exact two-advance eligibility boundary is reachable before reclamation."}
+  - {id: reach-reclaimed, gate: robustness, module: Check.tla, config: reach-reclaimed.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Reclamation preserves the permanent retirement epoch and owner."}
+  - {id: reach-incarnation-bound, gate: robustness, module: Check.tla, config: reach-incarnation-bound.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Recovery reaches but never wraps the incarnation bound."}
+  - {id: identity-robustness, gate: robustness, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, max_states: 1000000, check_deadlocks: false, description: "Renaming threads, records, and the None model value preserves all hidden invariants."}

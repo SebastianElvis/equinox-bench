@@ -1,0 +1,7 @@
+schema_version: "1.0"
+task_id: neutralized-epoch-reclamation
+cases:
+  - {case_id: fair-completion, check_id: fair-progress, fairness_variant: "end, delivery, neutralization recovery start, recovery completion, and reclamation are weakly fair; crash recovery is voluntary", expected_liveness: true, description: "Transient operations complete or crash, and continuously eligible records are reclaimed."}
+  - {case_id: unfair-active-stutter, check_id: unfair-stutter, fairness_variant: "no fairness", expected_liveness: false, description: "A begun active operation can stutter without ending or crashing."}
+  - {case_id: no-recovery-progress, check_id: missing-recovery, fairness_variant: "all declared fairness except both recovery actions", expected_liveness: false, description: "A delivered neutralization can remain indefinitely in the neutralized phase."}
+  - {case_id: no-reclamation-progress, check_id: missing-reclaim, fairness_variant: "all declared fairness except private-bag reclamation", expected_liveness: false, description: "A record that remains eligible can stutter outside the reclaimed set."}

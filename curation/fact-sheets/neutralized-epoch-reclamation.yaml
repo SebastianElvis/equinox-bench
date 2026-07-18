@@ -1,0 +1,43 @@
+schema_version: "1.0"
+task_id: neutralized-epoch-reclamation
+lineage: debra-plus-neutralized-epoch-reclamation
+domain: concurrent
+category: memory-reclamation
+provenance: new_oracle
+primary_source:
+  title: "Reclaiming Memory for Lock-Free Data Structures: There Has to Be a Better Way"
+  author: Trevor Brown
+  year: 2017
+  arxiv: "1712.01044"
+  url: https://arxiv.org/abs/1712.01044
+  author_pdf: https://www.cs.toronto.edu/~tabrown/debra/fullpaper.pdf
+  local_copy: docs/related-work/2017-brown-debra-plus.pdf
+  local_copy_sha256: 698c7b65f290e7e3a05c9e939a1070c0f36e47f3b4f5044af650f583c4275ff5
+implementation_evidence:
+  landing_page: https://www.cs.toronto.edu/~tabrown/debra/impl.htm
+  repository_index: https://bitbucket.org/trbot86/setbench/src/master/common/recordmgr/
+  audit_note: "The author documents executable DEBRA variants, but the linked recordmanager subrepository was not anonymously retrievable and no redistribution license was established; the oracle is newly authored."
+source_facts:
+  - "DEBRA uses three private limbo bags per process."
+  - "Threads announce the current epoch when leaving quiescence."
+  - "Advancing twice past a retirement epoch makes the oldest bag reclaimable."
+  - "DEBRA+ uses signals and recovery code to neutralize a stalled process."
+  - "Fault tolerance bounds unreclaimed records despite stalled or crashed processes."
+finite_abstraction:
+  epoch_policy: "Monotone 0..MaxEpoch, explicitly no wrap."
+  incarnation_policy: "Monotone 0..MaxIncarnation, paired with epoch announcements."
+  record_policy: "Finite live/retired/reclaimed lifecycle; no address reuse in v1."
+  fault_policy: "Crash-stop plus bounded explicit recovery; delivered neutralization clears held pointers; only neutralization recovery start is fair."
+claimed_properties:
+  safety:
+    - lifecycle partition and unique retirement ownership
+    - no held reclaimed record
+    - two-advance reclamation delay
+    - stale incarnation announcements cannot justify advance
+  liveness:
+    - fair started/restarted operations leave transient phases
+    - continuously eligible records are reclaimed
+curation_risk:
+  - "The paper's concrete signal handler and data-structure-specific recovery are abstracted to atomic delivery and two recovery actions."
+  - "Unbounded epoch arithmetic is represented by bounded monotone arithmetic, not modular wrap."
+  - "Crash-stop makes old pointers unusable; recovery always starts a fresh incarnation."

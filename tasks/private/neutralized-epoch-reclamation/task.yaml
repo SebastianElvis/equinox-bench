@@ -1,0 +1,55 @@
+schema_version: "1.0"
+task_id: neutralized-epoch-reclamation
+prompt_version: "1.0"
+split: private
+domain: concurrent
+category: memory-reclamation
+difficulty: expert
+provenance:
+  source_id: expert-neutralized-epoch-reclamation
+  lineage: debra-plus-neutralized-epoch-reclamation
+  license: CC-BY-4.0
+  oracle_kind: new_oracle
+constants:
+  Thread: finite_set
+  Record: finite_set
+  MaxEpoch: positive_natural
+  MaxIncarnation: positive_natural
+  "None": model_value_not_in_Thread_Record_or_Epoch
+observable:
+  variables:
+    - {name: phase, tla_type: "[Thread -> {quiescent, active, neutralized, recovering, crashed}]", description: Lifecycle state of each participating thread.}
+    - {name: globalEpoch, tla_type: "0..MaxEpoch", description: Monotone bounded global epoch; it never wraps.}
+    - {name: incarnation, tla_type: "[Thread -> 0..MaxIncarnation]", description: Current recovery incarnation of each thread.}
+    - {name: announcedEpoch, tla_type: "[Thread -> 0..MaxEpoch]", description: Epoch announced by the thread's last completed quiescent transition or operation entry.}
+    - {name: announcedIncarnation, tla_type: "[Thread -> 0..MaxIncarnation]", description: Incarnation paired atomically with announcedEpoch.}
+    - {name: held, tla_type: "[Thread -> SUBSET Record]", description: Records that an active operation may still dereference.}
+    - {name: live, tla_type: "SUBSET Record", description: Records still reachable from the abstract data structure.}
+    - {name: bags, tla_type: "[Thread -> [0..MaxEpoch -> SUBSET Record]]", description: Per-thread retirement bags indexed by the epoch at unlink time.}
+    - {name: retiredAt, tla_type: "[Record -> (0..MaxEpoch) union {None}]", description: Immutable retirement epoch while a record remains retired or reclaimed.}
+    - {name: retireOwner, tla_type: "[Record -> Thread union {None}]", description: Thread whose private bag owns each retired or reclaimed record.}
+    - {name: pendingSignal, tla_type: "[Thread -> BOOLEAN]", description: Whether a neutralization signal is pending for a thread.}
+    - {name: signalFrom, tla_type: "[Thread -> Thread union {None}]", description: Reclaimer that requested the pending or most recently delivered neutralization.}
+    - {name: reclaimed, tla_type: "SUBSET Record", description: Records whose storage has been reclaimed.}
+  actions:
+    - {name: BeginOperation, parameters: [t], description: "Leave quiescence, announce the current epoch and incarnation, and begin with no held records."}
+    - {name: AcquireRecord, parameters: [t, r], description: "Acquire a pointer to a currently live record during an active operation."}
+    - {name: RetireRecord, parameters: [t, r], description: "Unlink a live record and append it to the caller's bag for the current epoch."}
+    - {name: EndOperation, parameters: [t], description: "Enter quiescence, clear all held pointers, and refresh the paired announcement."}
+    - {name: RequestNeutralization, parameters: [requester, target], description: "Request neutralization of a distinct active thread whose paired announcement blocks epoch advance."}
+    - {name: DeliverNeutralization, parameters: [target], description: "Deliver a pending signal, discard the target's pointers, and force its operation to restart."}
+    - {name: Crash, parameters: [t], description: "Crash-stop an active or recovering thread; it can take no data-structure steps and retains no usable pointer."}
+    - {name: BeginRecovery, parameters: [t], description: "Start a fresh bounded incarnation after neutralization or crash, without refreshing the stale announcement."}
+    - {name: CompleteRecovery, parameters: [t], description: "Finish recovery in quiescence and publish a fresh paired announcement."}
+    - {name: AdvanceEpoch, parameters: [t], description: "Advance the monotone epoch when every thread is quiescent/stopped or has a fresh paired announcement."}
+    - {name: ReclaimRecord, parameters: [t, r], description: "Reclaim a record from the caller's bag only after two completed epoch advances and no held pointer."}
+  required_operators: [Init, Next, Spec, TypeOK, Safety, Liveness]
+configurations:
+  - {id: small, config: public/small.cfg, kind: small, timeout_seconds: 120, max_states: 1000000}
+  - {id: medium, config: public/medium.cfg, kind: medium, timeout_seconds: 600, max_states: 5000000}
+  - {id: edge, config: public/edge.cfg, kind: edge, timeout_seconds: 120, max_states: 1000000}
+allowed_modules: [Naturals, FiniteSets, TLC]
+has_liveness: true
+has_fault_model: true
+multiphase: true
+curator_status: draft

@@ -51,13 +51,15 @@ All 23 retained benchmark works are stored here as PDFs.
 ## Protocol-source material for dataset construction
 
 These papers are not competing AI benchmarks. They are frozen primary sources
-for the composed hazard-protected Michael–Scott queue pilot:
+for dataset tasks:
 
 | Work | Venue | Dataset role | Local copy |
 |---|---|---|---|
 | [Simple, Fast, and Practical Non-Blocking and Blocking Concurrent Queue Algorithms](https://doi.org/10.1145/248052.248106) | PODC 1996 | Queue sentinel, helping, and CAS linearization semantics. | [PDF](1996-michael-scott-queue.pdf) |
 | [Hazard Pointers: Safe Memory Reclamation for Lock-Free Objects](https://doi.org/10.1109/TPDS.2004.8) | IEEE TPDS 2004 | Publish/validate, retirement, scan, reclamation, and ABA-safe reuse semantics. | [PDF](2004-hazard-pointers.pdf) |
 | [Modular Verification of Safe Memory Reclamation in Concurrent Separation Logic](https://doi.org/10.1145/3622827) | OOPSLA 2023 | Mechanized integration oracle evidence for a Michael–Scott queue using two hazard shields and reusable allocation. | [PDF](2023-modular-safe-memory-reclamation.pdf) |
+| [Termination Detection for Diffusing Computations](https://www.cs.utexas.edu/~EWD/ewd06xx/EWD687.PDF) | Information Processing Letters 1980 | Parent/debt conservation basis for the incarnation-fenced termination semantic variant. | [PDF](1979-dijkstra-scholten-ewd687.pdf) |
+| [Reclaiming Memory for Lock-Free Data Structures: There Has to Be a Better Way](https://arxiv.org/abs/1712.01044) | arXiv 2017 | DEBRA/DEBRA+ epoch bags, announcements, and signal neutralization for the newly authored recovery-incarnation oracle. | [PDF](2017-brown-debra-plus.pdf) |
 
 The corresponding artifact is pinned at
 `kaist-cp/smr-verification@53fdc1648c17c5527c2499ed0ad10d55c01e1344`
