@@ -86,7 +86,7 @@ digests, followed by a passing golden run at the normalized final digest.
 ### Private pilot
 
 The private pilot target is 30 tasks: 18 distributed and 12 concurrent.
-Twenty-two
+Twenty-three
 tasks are complete, machine-validated, committed, and pushed:
 
 | Task | Domain | Provenance | Difficulty |
@@ -113,6 +113,7 @@ tasks are complete, machine-validated, committed, and pushed:
 | `failover-checkpoint-coordination` | distributed | artifact | expert |
 | `lossy-hinted-handoff-register` | distributed | new oracle | expert |
 | `tso-fenced-owner-thief-deque` | concurrent | semantic variant | expert |
+| `overlap-versioned-log-reconfiguration` | distributed | new oracle | expert |
 
 Each completed task has at least 20 positive traces, at least 20 negative
 traces, 12 retained
@@ -235,6 +236,19 @@ container at digest
 with 40/40 audited traces, 12/12 mutants, seven liveness checks, and 145,515
 aggregate distinct states. The archived PPoPP 2013 paper and fact sheet record
 the corrected single-`mfence` source interpretation.
+
+Pilot 23, `overlap-versioned-log-reconfiguration`, composes a replicated
+operation log with per-node, lexicographically tagged membership state. It
+tests strict-majority election and commitment, all-pairs old/new quorum
+intersection, stale configuration installation, current-term oplog commitment
+before reconfiguration, divergent-log rollback, leader completeness, and
+durable crash recovery. The task is deliberately classified as a new oracle:
+the CC BY 4.0 Zenodo MongoRaftReconfig artifact directly supports the log,
+election, and configuration semantics, but not the benchmark's explicit
+crash/recovery or fairness extension. Its final digest is
+`sha256:993320b14f228bf2cc48a8d22d407c796dea9a696b62bd3e2531c9497e20d57c`;
+all ten gates pass locally and in the network-disabled container, all 44
+traces are machine-audited, and all 13 retained mutants are killed.
 
 ### Frontier calibration
 

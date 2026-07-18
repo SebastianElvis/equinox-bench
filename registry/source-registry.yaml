@@ -264,3 +264,15 @@ sources:
     license_verified: true
     public_tla_exposure: partial
     notes: Artifact-informed new oracle for sloppy quorums, vector-clock siblings, persistent hinted handoff, read repair, crash recovery, and lossy unordered delivery. The Dynamo paper is archived at docs/related-work/Dynamo_Amazons_Highly_Available_Key_Value_Store_SOSP_2007.pdf with SHA-256 5cacd624cd7bfd37e3d22e04d8c2e347a49579d2927dbb06f40a89c0bcd40bd4; pinned provenance and license boundaries are recorded in the task source audit.
+  - source_id: opodis21-mongoraftreconfig-zenodo
+    title: Design and Analysis of a Logless Dynamic Reconfiguration Protocol
+    kind: paper_and_licensed_artifact_informed_new_oracle
+    url: https://doi.org/10.5281/zenodo.5715511
+    revision: Zenodo record 5715511; artifact SHA-256 efaba55ebfd19009f5e417754865c3db0dcb408fa8bf05a3a56a0354daa07396
+    venue: OPODIS
+    year: 2021
+    doi: 10.4230/LIPIcs.OPODIS.2021.26
+    license: CC-BY-4.0
+    license_verified: true
+    public_tla_exposure: full
+    notes: Licensed source for logless configuration terms and versions, quorum overlap, election/log composition, stale configuration installation, and leader completeness. The benchmark's explicit crash-recovery and fairness semantics are newly authored, so the task is classified new_oracle rather than artifact-backed. The OPODIS paper is archived at docs/related-work/2021-schultz-logless-dynamic-reconfiguration-opodis.pdf with SHA-256 9054d61e8d17a22937a22e699e4d37bd0841fcf3c0dbe63edaba702ffa09d075; the CPP 2022 verification paper is archived at docs/related-work/2022-schultz-formal-verification-dynamic-reconfiguration-cpp.pdf with SHA-256 710721c0bd09ac40f1b9a7d141278192262811bb460c616c0c52bff41f4fe972.

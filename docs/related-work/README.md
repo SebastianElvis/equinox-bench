@@ -60,6 +60,8 @@ for dataset tasks:
 | [Modular Verification of Safe Memory Reclamation in Concurrent Separation Logic](https://doi.org/10.1145/3622827) | OOPSLA 2023 | Mechanized integration oracle evidence for a Michael–Scott queue using two hazard shields and reusable allocation. | [PDF](2023-modular-safe-memory-reclamation.pdf) |
 | [Termination Detection for Diffusing Computations](https://www.cs.utexas.edu/~EWD/ewd06xx/EWD687.PDF) | Information Processing Letters 1980 | Parent/debt conservation basis for the incarnation-fenced termination semantic variant. | [PDF](1979-dijkstra-scholten-ewd687.pdf) |
 | [Reclaiming Memory for Lock-Free Data Structures: There Has to Be a Better Way](https://arxiv.org/abs/1712.01044) | arXiv 2017 | DEBRA/DEBRA+ epoch bags, announcements, and signal neutralization for the newly authored recovery-incarnation oracle. | [PDF](2017-brown-debra-plus.pdf) |
+| [Design and Analysis of a Logless Dynamic Reconfiguration Protocol](https://doi.org/10.4230/LIPIcs.OPODIS.2021.26) | OPODIS 2021 | Per-node configuration terms and versions, quorum overlap, oplog/configuration composition, stale-install rejection, and leader completeness. | [PDF](2021-schultz-logless-dynamic-reconfiguration-opodis.pdf) |
+| [Formal Verification of a Distributed Dynamic Reconfiguration Protocol](https://doi.org/10.1145/3497775.3503688) | CPP 2022 | Machine-checked inductive invariant, leader-completeness, and state-machine-safety evidence for the same protocol lineage. | [PDF](2022-schultz-formal-verification-dynamic-reconfiguration-cpp.pdf) |
 
 The corresponding artifact is pinned at
 `kaist-cp/smr-verification@53fdc1648c17c5527c2499ed0ad10d55c01e1344`

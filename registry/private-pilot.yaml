@@ -472,8 +472,27 @@ tasks:
       - adjudicator signoff
       - blind reconstruction
       - lexical leakage audit and identifier anonymization
-  - task_id: pilot-023
-    curator_status: planned
+  - task_id: overlap-versioned-log-reconfiguration
+    lineage_id: logless-versioned-reconfiguration-with-oplog-composition
+    domain: distributed
+    category: reconfiguration-topology-coordination
+    provenance_kind: new_oracle
+    difficulty: expert
+    has_liveness: true
+    has_fault_timing_auth_or_delivery_assumption: true
+    multiphase: true
+    machine_oracle_validated: true
+    retained_mutants: 13
+    retained_mutant_kill_rate: 1.0
+    positive_witnesses: 20
+    negative_witnesses: 24
+    fairness_lasso_cases: 5
+    curator_status: draft
+    remaining_reviews:
+      - independent source/model review
+      - adjudicator signoff
+      - blind reconstruction
+      - lexical leakage audit and identifier anonymization
   - task_id: pilot-024
     curator_status: planned
   - task_id: pilot-025

@@ -25,3 +25,10 @@ git clone --filter=blob:none https://github.com/ongardie/raft.tla.git \
 git -C curation/sources/raft-tla checkout \
   6ecbdbcf1bcde2910367cdfd67f31b0bae447ddd
 ```
+
+`mongoraftreconfig-zenodo/` archives Zenodo record 5715511, the CC BY 4.0
+supplementary TLA+ artifact for the OPODIS 2021 logless-reconfiguration paper.
+The archive `logless-reconfig-artifact.zip` has SHA-256
+`efaba55ebfd19009f5e417754865c3db0dcb408fa8bf05a3a56a0354daa07396`
+and the Zenodo-recorded MD5 `47f48c703bb45da87015ec2dcd439ebc`.
+`record-5715511.json` freezes the corresponding license and file metadata.
