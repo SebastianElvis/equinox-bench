@@ -1,0 +1,59 @@
+schema_version: "1.0"
+task_id: abortable-queue-lock
+prompt_version: "1.0"
+split: private
+domain: concurrent
+category: mutual-exclusion-and-locks
+difficulty: expert
+provenance:
+  source_id: scott-scherer-ppopp-2001
+  lineage: mcs-queue-lock-with-timeout
+  license: ACM-copyrighted-source-new-Apache-2.0-oracle
+  oracle_kind: new_oracle
+constants:
+  Proc: finite_set_of_at_least_three_model_values
+  None: model_value_outside_Proc
+  MaxAttempt: positive_integer
+  MaxDelay: positive_integer
+observable:
+  variables:
+    - {name: phase, tla_type: "[Proc -> {outside, queued, timeoutRepair, detached, granted, critical, releasing, done}]", description: Per-thread phase using the exact prompt strings.}
+    - {name: queue, tla_type: "duplicate-free Seq(Proc)", description: FIFO physical queue containing the owner and live waiters.}
+    - {name: tail, tla_type: "Proc union {None}", description: Last queue node or None.}
+    - {name: pred, tla_type: "[Proc -> Proc union {None}]", description: Explicit predecessor links.}
+    - {name: succ, tla_type: "[Proc -> Proc union {None}]", description: Explicit successor links.}
+    - {name: owner, tla_type: "Proc union {None}", description: Unique lock owner or None.}
+    - {name: repairing, tla_type: "Proc union {None}", description: Unique timeout unlink in progress.}
+    - {name: prevFixed, tla_type: "[Proc -> BOOLEAN]", description: Whether predecessor repair completed.}
+    - {name: nextFixed, tla_type: "[Proc -> BOOLEAN]", description: Whether successor repair completed.}
+    - {name: budget, tla_type: "[Proc -> 0..MaxDelay]", description: Remaining patience for a queued attempt.}
+    - {name: grant, tla_type: "[Proc -> BOOLEAN]", description: Local-spin handoff notification.}
+    - {name: outcome, tla_type: "[Proc -> {none, acquired, timeout}]", description: Last completed attempt outcome.}
+    - {name: attempts, tla_type: "[Proc -> 0..MaxAttempt]", description: Begun attempts.}
+    - {name: acquisitions, tla_type: "[Proc -> 0..MaxAttempt]", description: Successful acquisitions.}
+    - {name: timeouts, tla_type: "[Proc -> 0..MaxAttempt]", description: Completed timeouts.}
+    - {name: entered, tla_type: "Seq(Proc)", description: Acquisition log.}
+    - {name: cancelled, tla_type: "Seq(Proc)", description: Timeout-completion log.}
+  actions:
+    - {name: BeginTry, parameters: [p], description: Append a fresh attempt to the FIFO link chain.}
+    - {name: WaitTick, parameters: [p], description: Spend one unit of patience while not eligible.}
+    - {name: GrantHead, parameters: [p], description: Grant a free lock to the FIFO head.}
+    - {name: EnterCritical, parameters: [p], description: Consume a grant and become owner.}
+    - {name: RequestTimeout, parameters: [p], description: Begin split unlink after patience expires.}
+    - {name: RepairPredecessor, parameters: [p], description: Redirect the predecessor link around a leaver.}
+    - {name: RepairSuccessor, parameters: [p], description: Redirect the successor link around a leaver.}
+    - {name: DetachTimedOut, parameters: [p], description: Remove a fully repaired timed-out node.}
+    - {name: FinishTimeout, parameters: [p], description: Return a detached thread outside.}
+    - {name: BeginRelease, parameters: [p], description: Begin owner release.}
+    - {name: PassOrFree, parameters: [p], description: Hand off to the first survivor or free the lock.}
+    - {name: FinishRelease, parameters: [p], description: Return a released owner outside.}
+  required_operators: [Init, Next, Spec, TypeOK, Safety, Liveness, StateConstraint]
+configurations:
+  - {id: small, config: public/small.cfg, kind: small, timeout_seconds: 120, max_states: 1000000}
+  - {id: medium, config: public/medium.cfg, kind: medium, timeout_seconds: 600, max_states: 5000000}
+  - {id: edge, config: public/edge.cfg, kind: edge, timeout_seconds: 120, max_states: 1000000}
+allowed_modules: [Naturals, Sequences, FiniteSets, TLC]
+has_liveness: true
+has_fault_model: false
+multiphase: true
+curator_status: draft

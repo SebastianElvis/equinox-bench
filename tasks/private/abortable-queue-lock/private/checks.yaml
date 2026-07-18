@@ -1,0 +1,27 @@
+schema_version: "1.0"
+task_id: abortable-queue-lock
+oracle_digest: null
+expected_action_coverage: [BeginTry, WaitTick, GrantHead, EnterCritical, RequestTimeout, RepairPredecessor, RepairSuccessor, DetachTimedOut, FinishTimeout, BeginRelease, PassOrFree, FinishRelease]
+minimum_mutants: 12
+positive_trace_count: 20
+negative_trace_count: 20
+fairness_lasso_count: 4
+checks:
+  - {id: execute-small, gate: execution, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, max_states: 1000000, check_deadlocks: false, description: Exhaust three contenders with one-tick patience.}
+  - {id: execute-medium, gate: execution, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, max_states: 5000000, check_deadlocks: false, description: Exhaust all queue and cancellation interleavings with two-tick patience.}
+  - {id: execute-edge, gate: execution, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, max_states: 1000000, check_deadlocks: false, description: Repeat under renamed thread identities and sentinel.}
+  - {id: reach-enqueue, gate: non_vacuity, module: Check.tla, config: reach-two-queued.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: At least two contenders can form a FIFO link chain.}
+  - {id: reach-wait-tick, gate: non_vacuity, module: Check.tla, config: reach-ticked.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: A non-eligible waiter spends patience.}
+  - {id: reach-grant-entry, gate: positive_inclusion, module: Check.tla, config: reach-critical.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: The free-lock head is granted and enters.}
+  - {id: reach-interior-repair, gate: positive_inclusion, module: Check.tla, config: reach-interior-repair.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: A middle waiter begins a two-sided unlink.}
+  - {id: reach-split-repair-orders, gate: positive_inclusion, module: Check.tla, config: reach-next-only.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: Successor repair can occur before predecessor repair.}
+  - {id: reject-queue-near-misses, gate: negative_exclusion, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, check_deadlocks: false, description: "Hidden link, owner, grant, log, and outcome invariants reject near misses."}
+  - {id: accept-timeout-detach, gate: under_specification, module: Check.tla, config: reach-timeout.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: A fully repaired waiter can complete timeout.}
+  - {id: reject-invalid-projection, gate: over_specification, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: Exhaustive projected behavior preserves the abortable queue-lock protocol.}
+  - {id: hidden-safety, gate: safety, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, check_deadlocks: false, description: "Hidden safety checks queue links, cancellation logs, ownership, and outcomes."}
+  - {id: fair-progress, gate: liveness, module: Check.tla, config: liveness-fair.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: Full declared fairness completes every begun attempt.}
+  - {id: unfair-stutter, gate: liveness, module: Check.tla, config: liveness-unfair.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: Unfair stuttering can strand an enqueued attempt.}
+  - {id: missing-predecessor-repair, gate: liveness, module: Check.tla, config: liveness-no-prev-repair.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: A cancelling waiter can pause before predecessor repair.}
+  - {id: missing-entry, gate: liveness, module: Check.tla, config: liveness-no-entry.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: A granted FIFO head can pause before entering the critical section.}
+  - {id: handoff-robustness, gate: robustness, module: Check.tla, config: reach-handoff.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: Release grants exactly the first surviving successor.}
+  - {id: identity-robustness, gate: robustness, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: Renaming threads preserves every hidden invariant.}

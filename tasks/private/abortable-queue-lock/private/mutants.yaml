@@ -1,0 +1,182 @@
+schema_version: '1.0'
+task_id: abortable-queue-lock
+mutants:
+- mutant_id: tick-eligible-head
+  kind: dropped_guard
+  description: WaitTick no longer requires the waiter to be ineligible.
+  changed_assumption: WaitTick no longer requires the waiter to be ineligible.
+  distinguishing_witness: negative-head-tick
+  machine_distinguished: true
+  audit_result_digest: sha256:9792535f3fff0bdefd7eb9092e47d57678b4719a382f7c2230cf4645faaf290f
+  failed_gates:
+  - negative_exclusion
+  - over_specification
+- mutant_id: grant-nonhead
+  kind: dropped_guard
+  description: GrantHead ignores FIFO-head eligibility.
+  changed_assumption: GrantHead ignores FIFO-head eligibility.
+  distinguishing_witness: negative-second-head-grant
+  machine_distinguished: true
+  audit_result_digest: sha256:032d7327acb7bee430beb2076d1f459c5bca57945fcaa019efe0e13f4e85f223
+  failed_gates:
+  - execution
+  - non_vacuity
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: enter-without-grant
+  kind: dropped_guard
+  description: EnterCritical permits an ungranted queued thread.
+  changed_assumption: EnterCritical permits an ungranted queued thread.
+  distinguishing_witness: negative-enter-without-grant
+  machine_distinguished: true
+  audit_result_digest: sha256:ed27205cdc69319b86d1644cf716023992af50bdfa8a2f3fd6cf0a906e60565b
+  failed_gates:
+  - negative_exclusion
+  - over_specification
+- mutant_id: timeout-before-expiry
+  kind: dropped_guard
+  description: RequestTimeout ignores the positive remaining budget.
+  changed_assumption: RequestTimeout ignores the positive remaining budget.
+  distinguishing_witness: negative-timeout-positive-budget
+  machine_distinguished: true
+  audit_result_digest: sha256:df25316d49df1702acaa738e00081e9519b3be07baf8068a11c2ab85a924ab63
+  failed_gates:
+  - execution
+  - non_vacuity
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: timeout-eligible-head
+  kind: dropped_guard
+  description: RequestTimeout permits a free-lock FIFO head to leave before expiry.
+  changed_assumption: RequestTimeout permits a free-lock FIFO head to leave before expiry.
+  distinguishing_witness: negative-eligible-timeout
+  machine_distinguished: true
+  audit_result_digest: sha256:0b3578b11b59c4666e93bd99c8ea258ab0ce23e1a0b65b389e12931f7e5109dc
+  failed_gates:
+  - execution
+  - non_vacuity
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: enqueue-misses-backlink
+  kind: missing_acknowledgement
+  description: Enqueue fails to publish the predecessor's successor link.
+  changed_assumption: Enqueue fails to publish the predecessor's successor link.
+  distinguishing_witness: positive-append-waiter
+  machine_distinguished: true
+  audit_result_digest: sha256:fbe11d125ca5c2aa1194d201910510913b5fe0284d486c29ae871ea80e83abdd
+  failed_gates:
+  - execution
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: wrong-predecessor-repair
+  kind: reordered_memory_operation
+  description: Predecessor repair leaves its successor pointing at the departing node.
+  changed_assumption: Predecessor repair leaves its successor pointing at the departing node.
+  distinguishing_witness: positive-interior-repair-prev-first
+  machine_distinguished: true
+  audit_result_digest: sha256:965bc0666f607e6d4fed21fd8c88222f811060cbad35fbf30377e7a70e6ea015
+  failed_gates:
+  - execution
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: wrong-successor-repair
+  kind: reordered_memory_operation
+  description: Successor repair leaves its predecessor pointing at the departing node.
+  changed_assumption: Successor repair leaves its predecessor pointing at the departing node.
+  distinguishing_witness: positive-interior-repair-next-first
+  machine_distinguished: true
+  audit_result_digest: sha256:40d2e12e66b424f3e2a34a0f2991e5159fefc6868411bab9f48c66488aa671a1
+  failed_gates:
+  - execution
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: detach-one-sided
+  kind: missing_acknowledgement
+  description: DetachTimedOut ignores incomplete successor repair.
+  changed_assumption: DetachTimedOut ignores incomplete successor repair.
+  distinguishing_witness: negative-interior-detach-one-side
+  machine_distinguished: true
+  audit_result_digest: sha256:816fcc898c2d28084411d5455497c9d3bcb7249cbe8ddf424ac0e9468a723a88
+  failed_gates:
+  - execution
+  - non_vacuity
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: stale-tail-after-cancel
+  kind: stale_epoch
+  description: Tail cancellation leaves the shared tail at the detached node.
+  changed_assumption: Tail cancellation leaves the shared tail at the detached node.
+  distinguishing_witness: positive-detach-tail
+  machine_distinguished: true
+  audit_result_digest: sha256:9950cc125e36879e9f36cb2083b6f2ac5694b60e4fee1c0fee59f93910119d71
+  failed_gates:
+  - execution
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: handoff-without-grant
+  kind: missing_acknowledgement
+  description: PassOrFree removes the owner but fails to publish the successor grant.
+  changed_assumption: PassOrFree removes the owner but fails to publish the successor grant.
+  distinguishing_witness: positive-handoff
+  machine_distinguished: true
+  audit_result_digest: sha256:fc6f91d87f071eff8fc2b0eb203c6784194527f9d61ae3c874633c6582dfb3a7
+  failed_gates:
+  - execution
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: omit-predecessor-repair-fairness
+  kind: weakened_fairness
+  description: The split predecessor-repair action has no fairness obligation.
+  changed_assumption: The split predecessor-repair action has no fairness obligation.
+  distinguishing_witness: positive-interior-repair-prev-first
+  machine_distinguished: true
+  audit_result_digest: sha256:142c0f6fc528ffbb71140481a26619cc30ce9e6c36ab43ef90df1993e430883e
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness
