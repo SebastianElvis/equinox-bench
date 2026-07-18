@@ -241,6 +241,23 @@ owner's sticky observations with current top, current bottom, and `None`.
 The corresponding positive witness first creates non-default sticky
 observations, then proves that the empty transition replaces all three.
 
+Corrected seed-1 early calibration for prompt version 1.1 supersedes the
+pre-clarification pilot-22 run. Claude Fable 5 exhausted its per-invocation
+budget after 298,388 tokens, 493.281 seconds, and 10 tool calls without
+producing `submission.json`, so it is an eligible official failure with no
+semantic score. GPT-5.6 Sol produced a valid direct-TLA+ package after
+2,196,042 tokens, 812.369 seconds, and 19 tool calls. It is an eligible
+official post-hoc token failure, but it passes all ten semantic gate families:
+22/22 positive traces, 21/21 negative traces, both over-specification checks,
+all seven liveness checks, and both robustness checks. An independent
+networkless-Docker rescore reproduced the exact task digest, submission digest
+`sha256:d70144342c786dff01c177905ebbc0dbb53b10575a08aff24549d4ced04ee451`,
+all verdicts, and 145,339 aggregate distinct states. Manual prompt/oracle
+comparison found no residual ambiguity: both require the empty owner pop to
+overwrite all three saved observations. This result is therefore valid
+calibration evidence that pilot 22 is semantically too easy for Sol at
+unbounded token use, while still failing the fixed official resource budget.
+
 Pilot 23, `overlap-versioned-log-reconfiguration`, composes a replicated
 operation log with per-node, lexicographically tagged membership state. It
 tests strict-majority election and commitment, all-pairs old/new quorum
