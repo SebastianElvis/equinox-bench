@@ -61,7 +61,7 @@ Every dataset task is required by validation and tests to contain a
 
 ### Private pilot
 
-The private pilot target is 30 tasks: 18 distributed and 12 concurrent. Nineteen
+The private pilot target is 30 tasks: 18 distributed and 12 concurrent. Twenty
 tasks are complete, machine-validated, committed, and pushed:
 
 | Task | Domain | Provenance | Difficulty |
@@ -85,10 +85,11 @@ tasks are complete, machine-validated, committed, and pushed:
 | `incarnation-fenced-termination` | distributed | semantic variant | expert |
 | `neutralized-epoch-reclamation` | concurrent | new oracle | expert |
 | `chase-lev-work-stealing-deque` | concurrent | new oracle | expert |
+| `failover-checkpoint-coordination` | distributed | artifact | expert |
 
 Each completed task has 20 positive traces, 20 negative traces, 12 retained
-non-equivalent mutants with 100% machine-verified discrimination, and four
-fairness/lasso cases. Each oracle passes all ten mandatory gate families.
+non-equivalent mutants with 100% machine-verified discrimination, and at least
+four fairness/lasso cases. Each oracle passes all ten mandatory gate families.
 
 Pilot 11, `hazard-protected-ms-queue`, is machine-complete. It composes the
 Michael-Scott lock-free queue with generation-tagged hazard-pointer
@@ -172,6 +173,16 @@ thief removes the oldest item while the owner still returns its reserved
 newest item. It has 40/40 audited traces, 12 concrete semantic mutants, four
 fairness variants, and an archived primary SPAA paper; final container evidence
 is recorded with the task package.
+
+Pilot 20, `failover-checkpoint-coordination`, is grounded in the executable
+MIT-licensed CheckpointCoordination artifact from the official TLA+ Examples
+corpus. It composes durable replicated-log prefixes, caught-up leader election,
+checkpoint leases, failure and partition recovery, timeout revocation, and
+durable completion evidence. Its hidden negative basis retains the published
+bad-optimization counterexample in which a newly elected leader incorrectly
+replaces an outstanding lease merely because that lease names itself. The
+oracle passes all ten gates locally and in the network-disabled container with
+40/40 audited traces, 12/12 mutants, and five fairness cases.
 
 ### Frontier calibration
 

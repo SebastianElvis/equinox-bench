@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "task_id": "failover-checkpoint-coordination",
+  "oracle": "tasks/private/failover-checkpoint-coordination/private/oracle/Solution.tla",
+  "mutants": [
+    "leader-target-is-replaceable",
+    "election-allows-lagging",
+    "issue-all-nodes-receive",
+    "issue-allows-self-target",
+    "failed-target-is-replaceable",
+    "propagate-to-down-node",
+    "any-target-gains-permission",
+    "omit-finish-checkpoint-fairness",
+    "failure-retains-permission",
+    "recovery-replays-before-checkpoint",
+    "timeout-does-not-revoke",
+    "finish-omits-completion-evidence"
+  ]
+}

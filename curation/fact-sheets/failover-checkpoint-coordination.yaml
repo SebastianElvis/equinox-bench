@@ -1,0 +1,46 @@
+schema_version: "1.0"
+task_id: failover-checkpoint-coordination
+lineage: production-replicated-checkpoint-coordination
+domain: distributed
+category: election-membership-clocks-snapshots-termination
+provenance: artifact
+primary_source:
+  title: "CheckpointCoordination"
+  author: Andrew Helwer
+  year: 2023
+  url: https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/CheckpointCoordination
+  license: MIT
+  pinned_revision: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  design_report: https://ahelwer.ca/post/2023-04-05-checkpoint-coordination/
+  local_copy: docs/related-work/2023-helwer-checkpoint-coordination.html
+  local_copy_sha256: 41c4c5223048ddb446e0518fd46daa9c8fdface873c401d55a19b1e025af1140
+artifact_evidence:
+  repository: https://github.com/tlaplus/Examples
+  local_path: curation/sources/tlaplus-examples/specifications/CheckpointCoordination
+  successful_configuration: MCCheckpointCoordination.cfg
+  counterexample_configuration: MCCheckpointCoordinationFailure.cfg
+  audit_note: "The artifact manifest identifies the archived author post as the primary design report and does not reference a separate paper or technical report."
+source_facts:
+  - "A replicated request grants exactly one nonleader a checkpoint lease."
+  - "Replicated logs and checkpoint payloads persist across crash while execution counters and local lease state do not."
+  - "Leader election requires a completely caught-up node."
+  - "An old lease is replaceable after timeout or durable completion evidence."
+  - "The published incorrect optimization treats a lease naming the new leader as replaceable and admits a twelve-step exclusivity counterexample."
+finite_abstraction:
+  log_policy: "A single chosen log of at most MaxLease checkpoint-lease requests; every replica stores a durable prefix."
+  fault_policy: "At most MaxFaults crash or partition injections; recovery and repair do not consume additional budget."
+  network_policy: "A symmetric connected-component bit per node abstracts the artifact's path relation."
+  checkpoint_policy: "A global executed-prefix boundary and durable per-target completion payload abstract persisted checkpoint content."
+claimed_properties:
+  safety:
+    - every durable replica is a prefix of the chosen log
+    - at most one node can take or is taking a checkpoint
+    - a leader never has checkpoint permission
+    - permission requires an unexpired self-targeting executed lease
+  liveness:
+    - every in-progress checkpoint eventually stops
+    - every checkpoint permission is eventually used or revoked
+curation_risk:
+  - "The agreement layer is abstracted to one chosen log rather than modeling Paxos internals."
+  - "The network model is symmetric and component-based rather than a directed path relation."
+  - "The finite request and fault bounds exclude unbounded performance claims."

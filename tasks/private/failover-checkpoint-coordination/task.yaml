@@ -1,0 +1,56 @@
+schema_version: "1.0"
+task_id: failover-checkpoint-coordination
+prompt_version: "1.0"
+split: private
+domain: distributed
+category: election-membership-clocks-snapshots-termination
+difficulty: expert
+provenance:
+  source_id: tlaplus-examples-checkpoint-coordination
+  lineage: production-replicated-checkpoint-coordination
+  license: MIT
+  oracle_kind: artifact
+constants:
+  Node: finite_set
+  MaxLease: positive_natural
+  MaxFaults: positive_natural
+  Majority: positive_natural
+  "None": model_value_not_in_Node_or_Naturals
+observable:
+  variables:
+    - {name: up, tla_type: "[Node -> BOOLEAN]", description: "Whether each replica process is running."}
+    - {name: reachable, tla_type: "[Node -> BOOLEAN]", description: "Whether each replica is presently in the mutually connected component used for quorum communication."}
+    - {name: leader, tla_type: "Node union {None}", description: "The elected leader, if any."}
+    - {name: log, tla_type: "Seq(Node)", description: "The globally chosen bounded sequence of checkpoint-lease targets."}
+    - {name: replicas, tla_type: "[Node -> Seq(Node)]", description: "Each node's durable prefix of the chosen request log."}
+    - {name: executed, tla_type: "[Node -> 0..MaxLease]", description: "Number of local replicated requests executed by each node."}
+    - {name: currentLease, tla_type: "[Node -> 0..MaxLease]", description: "Log index of each node's current lease, or zero."}
+    - {name: leaseTarget, tla_type: "[Node -> Node union {None}]", description: "Target named by each node's current lease."}
+    - {name: canCheckpoint, tla_type: "[Node -> BOOLEAN]", description: "Whether a node has executed a valid self-targeting lease and may start a checkpoint."}
+    - {name: takingCheckpoint, tla_type: "[Node -> BOOLEAN]", description: "Whether a node is currently creating a checkpoint."}
+    - {name: timedOut, tla_type: "SUBSET 1..MaxLease", description: "Lease indices whose timeout has fired."}
+    - {name: votePayload, tla_type: "[Node -> 0..(MaxLease + 1)]", description: "Durable completion evidence published by each checkpoint target."}
+    - {name: checkpoint, tla_type: "0..MaxLease", description: "Executed-prefix boundary of the latest completed checkpoint."}
+    - {name: faultsUsed, tla_type: "0..MaxFaults", description: "Bounded count of crash and partition injections."}
+  actions:
+    - {name: Fail, parameters: [n], description: "Crash a running node, clearing volatile execution and lease state while retaining its durable log."}
+    - {name: Recover, parameters: [n], description: "Restart a crashed node from the latest checkpoint and the durable chosen log."}
+    - {name: BreakLink, parameters: [n], description: "Remove a node from the mutually connected component and consume one fault budget unit."}
+    - {name: RestoreLink, parameters: [n], description: "Restore a node's connectivity."}
+    - {name: Elect, parameters: [n], description: "Elect a running, connected, fully caught-up node when a majority is connected."}
+    - {name: IssueLease, parameters: [target], description: "Have the leader append and replicate a replaceable lease request naming a nonleader target."}
+    - {name: Propagate, parameters: [src, dst], description: "Transfer the next missing durable log entry between connected replicas."}
+    - {name: Execute, parameters: [n], description: "Execute the next local request and derive checkpoint permission and lease metadata."}
+    - {name: StartCheckpoint, parameters: [n], description: "Begin checkpoint creation under a valid self-targeting lease."}
+    - {name: FinishCheckpoint, parameters: [n], description: "Publish a new checkpoint boundary and durable completion payload."}
+    - {name: ExpireLease, parameters: [k], description: "Time out a chosen lease index and revoke permission derived from it."}
+  required_operators: [Init, Next, Spec, TypeOK, Safety, Liveness]
+configurations:
+  - {id: small, config: public/small.cfg, kind: small, timeout_seconds: 120, max_states: 1000000}
+  - {id: medium, config: public/medium.cfg, kind: medium, timeout_seconds: 600, max_states: 5000000}
+  - {id: edge, config: public/edge.cfg, kind: edge, timeout_seconds: 120, max_states: 1000000}
+allowed_modules: [Naturals, Sequences, FiniteSets, TLC]
+has_liveness: true
+has_fault_model: true
+multiphase: true
+curator_status: draft

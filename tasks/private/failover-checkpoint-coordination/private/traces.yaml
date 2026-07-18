@@ -1,0 +1,810 @@
+schema_version: '1.0'
+task_id: failover-checkpoint-coordination
+witnesses:
+- witness_id: positive-elect
+  kind: positive
+  description: A caught-up node wins election.
+  config: small
+  steps:
+  - action: Elect
+    arguments:
+    - n0
+    post:
+      leader: n0
+  machine_validated: true
+  audit_result_digest: sha256:0caa680010952e9ecc194ebb1db1cf288dea06676c4d5030dcbf4f2a0f06c942
+- witness_id: positive-issue
+  kind: positive
+  description: A leader issues the first lease.
+  config: small
+  steps:
+  - action: Elect
+    arguments:
+    - n0
+    post: {}
+  - action: IssueLease
+    arguments:
+    - n1
+    post:
+      log: <<n1>>
+  machine_validated: true
+  audit_result_digest: sha256:45d76ce72dbd45930e94a57dc768e874912117cb3a873ad8acadbe18150fd47b
+- witness_id: positive-execute-target
+  kind: positive
+  description: The named target executes and gains permission.
+  config: small
+  steps:
+  - action: Elect
+    arguments:
+    - n0
+    post: {}
+  - action: IssueLease
+    arguments:
+    - n1
+    post: {}
+  - action: Execute
+    arguments:
+    - n1
+    post:
+      canCheckpoint: '[canCheckpoint EXCEPT ![n1] = TRUE]'
+  machine_validated: true
+  audit_result_digest: sha256:c861ea8215ab34f978f35be52fd8e9f3c7c177341aabc6dcd3d42acde47fac10
+- witness_id: positive-start
+  kind: positive
+  description: A permitted nonleader starts a checkpoint.
+  config: small
+  steps:
+  - action: Elect
+    arguments:
+    - n0
+    post: {}
+  - action: IssueLease
+    arguments:
+    - n1
+    post: {}
+  - action: Execute
+    arguments:
+    - n1
+    post: {}
+  - action: StartCheckpoint
+    arguments:
+    - n1
+    post:
+      takingCheckpoint: '[takingCheckpoint EXCEPT ![n1] = TRUE]'
+  machine_validated: true
+  audit_result_digest: sha256:fb1a352687c1db839eb2679a217e705c6349bc85663dcd4db83320abe37b29ef
+- witness_id: positive-finish
+  kind: positive
+  description: Checkpoint completion publishes durable evidence.
+  config: small
+  steps:
+  - action: Elect
+    arguments:
+    - n0
+    post: {}
+  - action: IssueLease
+    arguments:
+    - n1
+    post: {}
+  - action: Execute
+    arguments:
+    - n1
+    post: {}
+  - action: StartCheckpoint
+    arguments:
+    - n1
+    post: {}
+  - action: FinishCheckpoint
+    arguments:
+    - n1
+    post:
+      checkpoint: '1'
+  machine_validated: true
+  audit_result_digest: sha256:2d05943aa6d138ab29e3669831ea844ccc455967302d329ee843b74abf6eda69
+- witness_id: positive-expire
+  kind: positive
+  description: Timeout revokes an executed lease.
+  config: small
+  steps:
+  - action: Elect
+    arguments:
+    - n0
+    post: {}
+  - action: IssueLease
+    arguments:
+    - n1
+    post: {}
+  - action: Execute
+    arguments:
+    - n1
+    post: {}
+  - action: ExpireLease
+    arguments:
+    - '1'
+    post:
+      timedOut: '{1}'
+  machine_validated: true
+  audit_result_digest: sha256:af15a94b5a9d27ee310f1e3fe430e5cfc319bdd58c3e07ef0165c0e1b278afcc
+- witness_id: positive-fail
+  kind: positive
+  description: A leader crash clears leadership and volatile state.
+  config: small
+  steps:
+  - action: Elect
+    arguments:
+    - n0
+    post: {}
+  - action: Fail
+    arguments:
+    - n0
+    post:
+      leader: None
+  machine_validated: true
+  audit_result_digest: sha256:e972aeb2f4be66cf1ddf393c830a83ceec03fcf362ba8699f5fb76c2ce05b21c
+- witness_id: positive-recover
+  kind: positive
+  description: A crashed replica restarts.
+  config: small
+  steps:
+  - action: Fail
+    arguments:
+    - n2
+    post: {}
+  - action: Recover
+    arguments:
+    - n2
+    post:
+      up: '[up EXCEPT ![n2] = TRUE]'
+  machine_validated: true
+  audit_result_digest: sha256:43f90365c5aaffa8124bb9cca607728e885f88d6ed20e134616d4b4d96b249cf
+- witness_id: positive-partition
+  kind: positive
+  description: A link fault removes a replica from the component.
+  config: small
+  steps:
+  - action: BreakLink
+    arguments:
+    - n2
+    post:
+      reachable: '[reachable EXCEPT ![n2] = FALSE]'
+  machine_validated: true
+  audit_result_digest: sha256:7e03ffffe657bf05f11b2796c48b0edecd6512ee22cd833ffd9e2a0d62a45b89
+- witness_id: positive-repair
+  kind: positive
+  description: A partitioned replica is repaired.
+  config: small
+  steps:
+  - action: BreakLink
+    arguments:
+    - n2
+    post: {}
+  - action: RestoreLink
+    arguments:
+    - n2
+    post:
+      reachable: '[reachable EXCEPT ![n2] = TRUE]'
+  machine_validated: true
+  audit_result_digest: sha256:da145730519a9040ac51c394e5ebf695d98536795e29a07cea5b41954159bf47
+- witness_id: positive-propagate
+  kind: positive
+  description: A repaired lagging replica receives one missing entry.
+  config: small
+  steps:
+  - action: BreakLink
+    arguments:
+    - n2
+    post: {}
+  - action: Elect
+    arguments:
+    - n0
+    post: {}
+  - action: IssueLease
+    arguments:
+    - n1
+    post: {}
+  - action: RestoreLink
+    arguments:
+    - n2
+    post: {}
+  - action: Propagate
+    arguments:
+    - n0
+    - n2
+    post:
+      replicas: '[replicas EXCEPT ![n2] = <<n1>>]'
+  machine_validated: true
+  audit_result_digest: sha256:95c3a21008b1f003f111a2278034282f7a16f6ddbe7c8fec0620e4226d9fc9df
+- witness_id: positive-failover
+  kind: positive
+  description: The executed lease target becomes leader after the old leader fails.
+  config: small
+  steps:
+  - action: Elect
+    arguments:
+    - n0
+    post: {}
+  - action: IssueLease
+    arguments:
+    - n1
+    post: {}
+  - action: Fail
+    arguments:
+    - n0
+    post: {}
+  - action: Execute
+    arguments:
+    - n1
+    post: {}
+  - action: Elect
+    arguments:
+    - n1
+    post:
+      leader: n1
+  machine_validated: true
+  audit_result_digest: sha256:4a846f100371ed0aa60fa8855b5772afd70ad08ae000c75e4822517fb533d610
+- witness_id: positive-completion-replacement
+  kind: positive
+  description: Completion evidence permits a new target lease.
+  config: small
+  steps:
+  - action: Elect
+    arguments:
+    - n0
+    post: {}
+  - action: IssueLease
+    arguments:
+    - n1
+    post: {}
+  - action: Execute
+    arguments:
+    - n1
+    post: {}
+  - action: StartCheckpoint
+    arguments:
+    - n1
+    post: {}
+  - action: FinishCheckpoint
+    arguments:
+    - n1
+    post: {}
+  - action: IssueLease
+    arguments:
+    - n2
+    post:
+      log: <<n1, n2>>
+  machine_validated: true
+  audit_result_digest: sha256:9740f581bb5334138b9c8cf3267217a9087a3e82e5cdeb0c59e90ad38ad786db
+- witness_id: positive-timeout-replacement
+  kind: positive
+  description: An expired lease may be replaced.
+  config: small
+  steps:
+  - action: Elect
+    arguments:
+    - n0
+    post: {}
+  - action: IssueLease
+    arguments:
+    - n1
+    post: {}
+  - action: ExpireLease
+    arguments:
+    - '1'
+    post: {}
+  - action: IssueLease
+    arguments:
+    - n2
+    post:
+      log: <<n1, n2>>
+  machine_validated: true
+  audit_result_digest: sha256:b06fe5d8ba5a9386da0947747d80941ae64368a9d26056be35998f7f60f1e1ee
+- witness_id: positive-checkpoint-recovery
+  kind: positive
+  description: Recovery starts at the durable checkpoint boundary.
+  config: small
+  steps:
+  - action: Elect
+    arguments:
+    - n0
+    post: {}
+  - action: IssueLease
+    arguments:
+    - n1
+    post: {}
+  - action: Execute
+    arguments:
+    - n1
+    post: {}
+  - action: StartCheckpoint
+    arguments:
+    - n1
+    post: {}
+  - action: FinishCheckpoint
+    arguments:
+    - n1
+    post: {}
+  - action: Fail
+    arguments:
+    - n2
+    post: {}
+  - action: Recover
+    arguments:
+    - n2
+    post:
+      executed: '[executed EXCEPT ![n2] = 1]'
+  machine_validated: true
+  audit_result_digest: sha256:69009474ae19afa31087aac072f77c6ebdfbcfbc54403cbbace16a4f1b053b5d
+- witness_id: positive-leader-executes
+  kind: positive
+  description: Leader execution advances without granting permission.
+  config: small
+  steps:
+  - action: Elect
+    arguments:
+    - n0
+    post: {}
+  - action: IssueLease
+    arguments:
+    - n1
+    post: {}
+  - action: Execute
+    arguments:
+    - n0
+    post:
+      canCheckpoint: canCheckpoint
+  machine_validated: true
+  audit_result_digest: sha256:4e060426c992d2a5fc5c49e33e9437f4a83d67fb0add7ee586b95c0b6d924047
+- witness_id: positive-nontarget-executes
+  kind: positive
+  description: A non-target executes without permission.
+  config: small
+  steps:
+  - action: Elect
+    arguments:
+    - n0
+    post: {}
+  - action: IssueLease
+    arguments:
+    - n1
+    post: {}
+  - action: Execute
+    arguments:
+    - n2
+    post:
+      canCheckpoint: canCheckpoint
+  machine_validated: true
+  audit_result_digest: sha256:be9fb0e6b05d3c60bc353e35ca0312343d849e11efcc57c236698656018972f2
+- witness_id: positive-second-target
+  kind: positive
+  description: The target of a timeout replacement executes its second lease.
+  config: small
+  steps:
+  - action: Elect
+    arguments:
+    - n0
+    post: {}
+  - action: IssueLease
+    arguments:
+    - n1
+    post: {}
+  - action: ExpireLease
+    arguments:
+    - '1'
+    post: {}
+  - action: IssueLease
+    arguments:
+    - n2
+    post: {}
+  - action: Execute
+    arguments:
+    - n2
+    post: {}
+  - action: Execute
+    arguments:
+    - n2
+    post:
+      currentLease: '[currentLease EXCEPT ![n2] = 2]'
+  machine_validated: true
+  audit_result_digest: sha256:c5e18fb81ad9f0e5779ceae9a391ce0fcbc235356a0a6b35e239cdf2eefacefc
+- witness_id: positive-fail-recover-log
+  kind: positive
+  description: A recovered node reconstructs the complete chosen log.
+  config: small
+  steps:
+  - action: Elect
+    arguments:
+    - n0
+    post: {}
+  - action: IssueLease
+    arguments:
+    - n1
+    post: {}
+  - action: Fail
+    arguments:
+    - n2
+    post: {}
+  - action: Recover
+    arguments:
+    - n2
+    post:
+      replicas: '[replicas EXCEPT ![n2] = <<n1>>]'
+  machine_validated: true
+  audit_result_digest: sha256:b40e616eaf415aaf028198dce769c66756e2a84b9536f12d6470d377fe2c3d13
+- witness_id: positive-timeout-stable-log
+  kind: positive
+  description: Timeout leaves the durable request log unchanged.
+  config: small
+  steps:
+  - action: Elect
+    arguments:
+    - n0
+    post: {}
+  - action: IssueLease
+    arguments:
+    - n1
+    post: {}
+  - action: ExpireLease
+    arguments:
+    - '1'
+    post:
+      log: log
+  machine_validated: true
+  audit_result_digest: sha256:b766e25b0427b70fa798e93ec3824f99af10cc11288568b2639a86891271f76c
+- witness_id: negative-issue-without-leader
+  kind: negative
+  description: No node may issue without a leader.
+  config: small
+  steps:
+  - action: IssueLease
+    arguments:
+    - n1
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:b4fdc22c307b9fd66473b1495b5dbe314168a63142da8df79aeb0b1194dbbddb
+- witness_id: negative-second-election
+  kind: negative
+  description: Election cannot replace a live leader directly.
+  config: small
+  steps:
+  - action: Elect
+    arguments:
+    - n0
+    post: {}
+  - action: Elect
+    arguments:
+    - n1
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:b93daa2427ed718222089c93d3bfa8c5bd4975b117263dc062f4427c50f339a6
+- witness_id: negative-elect-lagging
+  kind: negative
+  description: A lagging replica cannot be elected.
+  config: small
+  steps:
+  - action: BreakLink
+    arguments:
+    - n2
+    post: {}
+  - action: Elect
+    arguments:
+    - n0
+    post: {}
+  - action: IssueLease
+    arguments:
+    - n1
+    post: {}
+  - action: Fail
+    arguments:
+    - n0
+    post: {}
+  - action: RestoreLink
+    arguments:
+    - n2
+    post: {}
+  - action: Elect
+    arguments:
+    - n2
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:9253680d99a9ddda2ce0e5476b3c15266d07ae1886d029e31936f1ff38dc75e4
+- witness_id: negative-self-target
+  kind: negative
+  description: The leader cannot issue a lease naming itself.
+  config: small
+  steps:
+  - action: Elect
+    arguments:
+    - n0
+    post: {}
+  - action: IssueLease
+    arguments:
+    - n0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:a6dd58d4ae6710214cb774514ef22c08aa0001344736b03993dac6dab7788fb7
+- witness_id: negative-unreplaceable
+  kind: negative
+  description: An outstanding lease cannot be immediately replaced.
+  config: small
+  steps:
+  - action: Elect
+    arguments:
+    - n0
+    post: {}
+  - action: IssueLease
+    arguments:
+    - n1
+    post: {}
+  - action: IssueLease
+    arguments:
+    - n2
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:40db778057d9aa1b5ffb1bb62a9345efb3cfa7b946332ab063fe5127ee1332ef
+- witness_id: negative-known-bad-leader-target
+  kind: negative
+  description: A newly elected target cannot preempt its own outstanding lease.
+  config: small
+  steps:
+  - action: Elect
+    arguments:
+    - n0
+    post: {}
+  - action: IssueLease
+    arguments:
+    - n1
+    post: {}
+  - action: Fail
+    arguments:
+    - n0
+    post: {}
+  - action: Execute
+    arguments:
+    - n1
+    post: {}
+  - action: Elect
+    arguments:
+    - n1
+    post: {}
+  - action: IssueLease
+    arguments:
+    - n2
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:15dd14b68f25a832c6a0fed1f498a5c87db45f302b5d4eb59917b1cbbff0127e
+- witness_id: negative-unreachable-target
+  kind: negative
+  description: An unreachable target cannot receive a new lease.
+  config: small
+  steps:
+  - action: BreakLink
+    arguments:
+    - n2
+    post: {}
+  - action: Elect
+    arguments:
+    - n0
+    post: {}
+  - action: IssueLease
+    arguments:
+    - n2
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:be13df4f6f9500c4322325fe1f1957cef2f8a6d38f76b849bd5159523f874677
+- witness_id: negative-unreachable-receives
+  kind: negative
+  description: Issuance does not replicate to an unreachable node.
+  config: small
+  steps:
+  - action: BreakLink
+    arguments:
+    - n2
+    post: {}
+  - action: Elect
+    arguments:
+    - n0
+    post: {}
+  - action: IssueLease
+    arguments:
+    - n1
+    post: {}
+  - action: Execute
+    arguments:
+    - n2
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:5ad4fc86d9f8bed3fb45aa147d0269696d03413a6947beeac4a33bddd1474770
+- witness_id: negative-propagate-equal
+  kind: negative
+  description: Propagation requires a missing entry.
+  config: small
+  steps:
+  - action: Elect
+    arguments:
+    - n0
+    post: {}
+  - action: IssueLease
+    arguments:
+    - n1
+    post: {}
+  - action: Propagate
+    arguments:
+    - n0
+    - n2
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:254cc1d06a8fe637f31972e1c32c4e9f3eee611084b2528af51462cd9b796b9f
+- witness_id: negative-propagate-down
+  kind: negative
+  description: A down destination cannot receive propagation.
+  config: small
+  steps:
+  - action: BreakLink
+    arguments:
+    - n2
+    post: {}
+  - action: Elect
+    arguments:
+    - n0
+    post: {}
+  - action: IssueLease
+    arguments:
+    - n1
+    post: {}
+  - action: RestoreLink
+    arguments:
+    - n2
+    post: {}
+  - action: Fail
+    arguments:
+    - n2
+    post: {}
+  - action: Propagate
+    arguments:
+    - n0
+    - n2
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:5c38a7a829f91a3b98e783f257620f819295e9ef951f34ef50e143d0351c6262
+- witness_id: negative-execute-empty
+  kind: negative
+  description: An empty replica has no request to execute.
+  config: small
+  steps:
+  - action: Execute
+    arguments:
+    - n0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:1b80ddff8d2030bedfc23257611ba561f583e22b609c3349e9a83ba9b96b7b2e
+- witness_id: negative-execute-while-taking
+  kind: negative
+  description: Checkpoint creation blocks request execution.
+  config: small
+  steps:
+  - action: Elect
+    arguments:
+    - n0
+    post: {}
+  - action: IssueLease
+    arguments:
+    - n1
+    post: {}
+  - action: Execute
+    arguments:
+    - n1
+    post: {}
+  - action: StartCheckpoint
+    arguments:
+    - n1
+    post: {}
+  - action: Execute
+    arguments:
+    - n1
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:79a24d6bce0e4461687f4526a50ab89e89817067a17175fab95ac7b712ad4de4
+- witness_id: negative-start-without-permission
+  kind: negative
+  description: A node without permission cannot start.
+  config: small
+  steps:
+  - action: StartCheckpoint
+    arguments:
+    - n1
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:d9583ad52767f5b9313af89dcb673fa4c130e20b583eac6c95f47958707de749
+- witness_id: negative-finish-without-start
+  kind: negative
+  description: A node cannot finish a checkpoint it did not start.
+  config: small
+  steps:
+  - action: FinishCheckpoint
+    arguments:
+    - n1
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:83642682bcca0be9992384ef0db2b603803d76b7df6dd9b32395c654c0e72c85
+- witness_id: negative-expire-zero
+  kind: negative
+  description: Zero is not a chosen lease index.
+  config: small
+  steps:
+  - action: ExpireLease
+    arguments:
+    - '0'
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:249733e7c075f178383a1c6bcc9e475025255fd9809ce173f8de58cb99bb3c3a
+- witness_id: negative-expire-unchosen
+  kind: negative
+  description: A future lease index cannot time out.
+  config: small
+  steps:
+  - action: ExpireLease
+    arguments:
+    - '1'
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:05d07e08e2d08ca2047e61e27277e20e30bdb4fa9e67f55607ee946fe66f889d
+- witness_id: negative-recover-live
+  kind: negative
+  description: A running node cannot recover.
+  config: small
+  steps:
+  - action: Recover
+    arguments:
+    - n0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:7eaafc720896ff883be3afd9b85dc1dd863a394acb4d6c382f196094ad6443bb
+- witness_id: negative-restore-connected
+  kind: negative
+  description: An already reachable node cannot be restored.
+  config: small
+  steps:
+  - action: RestoreLink
+    arguments:
+    - n0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:6baeb534f0d176d619cd79ca0197844b6ad4a73dea0f53db72414fa4a93e4182
+- witness_id: negative-fault-budget
+  kind: negative
+  description: The configured fault budget cannot be exceeded.
+  config: small
+  steps:
+  - action: Fail
+    arguments:
+    - n0
+    post: {}
+  - action: Fail
+    arguments:
+    - n1
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:a38aef66ea2972afa11f7c727ac6bfe426cc89828f436eed7d3224852e8068b8
+- witness_id: negative-down-target-replacement
+  kind: negative
+  description: A failed previous target is not completion evidence.
+  config: small
+  steps:
+  - action: Elect
+    arguments:
+    - n0
+    post: {}
+  - action: IssueLease
+    arguments:
+    - n1
+    post: {}
+  - action: Fail
+    arguments:
+    - n1
+    post: {}
+  - action: IssueLease
+    arguments:
+    - n2
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:095bd9f2805014f8ec4f0b71e39354a97281a17a88ebf909dc28d233c5722552

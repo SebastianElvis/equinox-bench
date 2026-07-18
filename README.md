@@ -18,7 +18,7 @@ passes only when all ten mandatory gates pass.
 This repository contains the evaluator foundation, typed public/private schemas,
 package security checks, a pinned TLA+ toolchain container, hierarchical
 statistics, curator templates, allocation registries, executable fixtures, and
-nineteen machine-validated private-pilot drafts. The 150-task registry is an
+twenty machine-validated private-pilot drafts. The 150-task registry is an
 allocation plan rather than a fabricated dataset: a task remains `planned` or
 `draft` until every machine audit and independent expert review in the curator
 guide is complete. The current private pilot covers crash-recovery quorum
@@ -42,6 +42,9 @@ paired recovery incarnations and a two-advance reclamation delay.
 The newest concurrent pilot adds the Chase–Lev dynamic circular work-stealing
 deque, including split bottom publication, saved-index last-item races,
 wrapped growth copying, and concurrent thief reservations.
+The newest distributed pilot adds replicated checkpoint coordination across
+leader failover, durable-log catch-up, crash/recovery, partitions, lease
+timeouts, and durable completion evidence.
 
 ## Quick start
 

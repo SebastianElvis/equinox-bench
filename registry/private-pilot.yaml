@@ -409,8 +409,27 @@ tasks:
       - adjudicator signoff
       - blind reconstruction
       - lexical leakage audit and identifier anonymization
-  - task_id: pilot-020
-    curator_status: planned
+  - task_id: failover-checkpoint-coordination
+    lineage_id: production-replicated-checkpoint-coordination
+    domain: distributed
+    category: election-membership-clocks-snapshots-termination
+    provenance_kind: artifact
+    difficulty: expert
+    has_liveness: true
+    has_fault_timing_auth_or_delivery_assumption: true
+    multiphase: true
+    machine_oracle_validated: true
+    retained_mutants: 12
+    retained_mutant_kill_rate: 1.0
+    positive_witnesses: 20
+    negative_witnesses: 20
+    fairness_lasso_cases: 5
+    curator_status: draft
+    remaining_reviews:
+      - independent source/model review
+      - adjudicator signoff
+      - blind reconstruction
+      - lexical leakage audit and identifier anonymization
   - task_id: pilot-021
     curator_status: planned
   - task_id: pilot-022

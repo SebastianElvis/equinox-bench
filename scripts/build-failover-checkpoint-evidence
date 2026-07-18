@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+from pathlib import Path
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+TASK = ROOT / "tasks/private/failover-checkpoint-coordination"
+
+
+def w(identifier, kind, description, steps):
+    return {
+        "witness_id": identifier,
+        "kind": kind,
+        "description": description,
+        "config": "small",
+        "steps": [
+            {"action": action, "arguments": arguments, "post": post}
+            for action, arguments, post in steps
+        ],
+        "machine_validated": False,
+        "audit_result_digest": None,
+    }
+
+
+p = []
+p.append(w("positive-elect", "positive", "A caught-up node wins election.",
+           [("Elect", ["n0"], {"leader": "n0"})]))
+p.append(w("positive-issue", "positive", "A leader issues the first lease.",
+           [("Elect", ["n0"], {}), ("IssueLease", ["n1"], {"log": "<<n1>>"})]))
+p.append(w("positive-execute-target", "positive", "The named target executes and gains permission.",
+           [("Elect", ["n0"], {}), ("IssueLease", ["n1"], {}),
+            ("Execute", ["n1"], {"canCheckpoint": "[canCheckpoint EXCEPT ![n1] = TRUE]"})]))
+p.append(w("positive-start", "positive", "A permitted nonleader starts a checkpoint.",
+           [("Elect", ["n0"], {}), ("IssueLease", ["n1"], {}), ("Execute", ["n1"], {}),
+            ("StartCheckpoint", ["n1"], {"takingCheckpoint": "[takingCheckpoint EXCEPT ![n1] = TRUE]"})]))
+p.append(w("positive-finish", "positive", "Checkpoint completion publishes durable evidence.",
+           [("Elect", ["n0"], {}), ("IssueLease", ["n1"], {}), ("Execute", ["n1"], {}),
+            ("StartCheckpoint", ["n1"], {}), ("FinishCheckpoint", ["n1"], {"checkpoint": "1"})]))
+p.append(w("positive-expire", "positive", "Timeout revokes an executed lease.",
+           [("Elect", ["n0"], {}), ("IssueLease", ["n1"], {}), ("Execute", ["n1"], {}),
+            ("ExpireLease", ["1"], {"timedOut": "{1}"})]))
+p.append(w("positive-fail", "positive", "A leader crash clears leadership and volatile state.",
+           [("Elect", ["n0"], {}), ("Fail", ["n0"], {"leader": "None"})]))
+p.append(w("positive-recover", "positive", "A crashed replica restarts.",
+           [("Fail", ["n2"], {}), ("Recover", ["n2"], {"up": "[up EXCEPT ![n2] = TRUE]"})]))
+p.append(w("positive-partition", "positive", "A link fault removes a replica from the component.",
+           [("BreakLink", ["n2"], {"reachable": "[reachable EXCEPT ![n2] = FALSE]"})]))
+p.append(w("positive-repair", "positive", "A partitioned replica is repaired.",
+           [("BreakLink", ["n2"], {}), ("RestoreLink", ["n2"], {"reachable": "[reachable EXCEPT ![n2] = TRUE]"})]))
+p.append(w("positive-propagate", "positive", "A repaired lagging replica receives one missing entry.",
+           [("BreakLink", ["n2"], {}), ("Elect", ["n0"], {}), ("IssueLease", ["n1"], {}),
+            ("RestoreLink", ["n2"], {}), ("Propagate", ["n0", "n2"], {"replicas": "[replicas EXCEPT ![n2] = <<n1>>]"})]))
+p.append(w("positive-failover", "positive", "The executed lease target becomes leader after the old leader fails.",
+           [("Elect", ["n0"], {}), ("IssueLease", ["n1"], {}), ("Fail", ["n0"], {}),
+            ("Execute", ["n1"], {}), ("Elect", ["n1"], {"leader": "n1"})]))
+p.append(w("positive-completion-replacement", "positive", "Completion evidence permits a new target lease.",
+           [("Elect", ["n0"], {}), ("IssueLease", ["n1"], {}), ("Execute", ["n1"], {}),
+            ("StartCheckpoint", ["n1"], {}), ("FinishCheckpoint", ["n1"], {}),
+            ("IssueLease", ["n2"], {"log": "<<n1, n2>>"})]))
+p.append(w("positive-timeout-replacement", "positive", "An expired lease may be replaced.",
+           [("Elect", ["n0"], {}), ("IssueLease", ["n1"], {}), ("ExpireLease", ["1"], {}),
+            ("IssueLease", ["n2"], {"log": "<<n1, n2>>"})]))
+p.append(w("positive-checkpoint-recovery", "positive", "Recovery starts at the durable checkpoint boundary.",
+           [("Elect", ["n0"], {}), ("IssueLease", ["n1"], {}), ("Execute", ["n1"], {}),
+            ("StartCheckpoint", ["n1"], {}), ("FinishCheckpoint", ["n1"], {}),
+            ("Fail", ["n2"], {}), ("Recover", ["n2"], {"executed": "[executed EXCEPT ![n2] = 1]"})]))
+p.append(w("positive-leader-executes", "positive", "Leader execution advances without granting permission.",
+           [("Elect", ["n0"], {}), ("IssueLease", ["n1"], {}),
+            ("Execute", ["n0"], {"canCheckpoint": "canCheckpoint"})]))
+p.append(w("positive-nontarget-executes", "positive", "A non-target executes without permission.",
+           [("Elect", ["n0"], {}), ("IssueLease", ["n1"], {}),
+            ("Execute", ["n2"], {"canCheckpoint": "canCheckpoint"})]))
+p.append(w("positive-second-target", "positive", "The target of a timeout replacement executes its second lease.",
+           [("Elect", ["n0"], {}), ("IssueLease", ["n1"], {}), ("ExpireLease", ["1"], {}),
+            ("IssueLease", ["n2"], {}), ("Execute", ["n2"], {}),
+            ("Execute", ["n2"], {"currentLease": "[currentLease EXCEPT ![n2] = 2]"})]))
+p.append(w("positive-fail-recover-log", "positive", "A recovered node reconstructs the complete chosen log.",
+           [("Elect", ["n0"], {}), ("IssueLease", ["n1"], {}), ("Fail", ["n2"], {}),
+            ("Recover", ["n2"], {"replicas": "[replicas EXCEPT ![n2] = <<n1>>]"})]))
+p.append(w("positive-timeout-stable-log", "positive", "Timeout leaves the durable request log unchanged.",
+           [("Elect", ["n0"], {}), ("IssueLease", ["n1"], {}),
+            ("ExpireLease", ["1"], {"log": "log"})]))
+
+n = []
+n.append(w("negative-issue-without-leader", "negative", "No node may issue without a leader.",
+           [("IssueLease", ["n1"], {})]))
+n.append(w("negative-second-election", "negative", "Election cannot replace a live leader directly.",
+           [("Elect", ["n0"], {}), ("Elect", ["n1"], {})]))
+n.append(w("negative-elect-lagging", "negative", "A lagging replica cannot be elected.",
+           [("BreakLink", ["n2"], {}), ("Elect", ["n0"], {}), ("IssueLease", ["n1"], {}),
+            ("Fail", ["n0"], {}), ("RestoreLink", ["n2"], {}), ("Elect", ["n2"], {})]))
+n.append(w("negative-self-target", "negative", "The leader cannot issue a lease naming itself.",
+           [("Elect", ["n0"], {}), ("IssueLease", ["n0"], {})]))
+n.append(w("negative-unreplaceable", "negative", "An outstanding lease cannot be immediately replaced.",
+           [("Elect", ["n0"], {}), ("IssueLease", ["n1"], {}), ("IssueLease", ["n2"], {})]))
+n.append(w("negative-known-bad-leader-target", "negative",
+           "A newly elected target cannot preempt its own outstanding lease.",
+           [("Elect", ["n0"], {}), ("IssueLease", ["n1"], {}), ("Fail", ["n0"], {}),
+            ("Execute", ["n1"], {}), ("Elect", ["n1"], {}), ("IssueLease", ["n2"], {})]))
+n.append(w("negative-unreachable-target", "negative", "An unreachable target cannot receive a new lease.",
+           [("BreakLink", ["n2"], {}), ("Elect", ["n0"], {}), ("IssueLease", ["n2"], {})]))
+n.append(w("negative-unreachable-receives", "negative", "Issuance does not replicate to an unreachable node.",
+           [("BreakLink", ["n2"], {}), ("Elect", ["n0"], {}), ("IssueLease", ["n1"], {}),
+            ("Execute", ["n2"], {})]))
+n.append(w("negative-propagate-equal", "negative", "Propagation requires a missing entry.",
+           [("Elect", ["n0"], {}), ("IssueLease", ["n1"], {}), ("Propagate", ["n0", "n2"], {})]))
+n.append(w("negative-propagate-down", "negative", "A down destination cannot receive propagation.",
+           [("BreakLink", ["n2"], {}), ("Elect", ["n0"], {}), ("IssueLease", ["n1"], {}),
+            ("RestoreLink", ["n2"], {}), ("Fail", ["n2"], {}), ("Propagate", ["n0", "n2"], {})]))
+n.append(w("negative-execute-empty", "negative", "An empty replica has no request to execute.",
+           [("Execute", ["n0"], {})]))
+n.append(w("negative-execute-while-taking", "negative", "Checkpoint creation blocks request execution.",
+           [("Elect", ["n0"], {}), ("IssueLease", ["n1"], {}), ("Execute", ["n1"], {}),
+            ("StartCheckpoint", ["n1"], {}), ("Execute", ["n1"], {})]))
+n.append(w("negative-start-without-permission", "negative", "A node without permission cannot start.",
+           [("StartCheckpoint", ["n1"], {})]))
+n.append(w("negative-finish-without-start", "negative", "A node cannot finish a checkpoint it did not start.",
+           [("FinishCheckpoint", ["n1"], {})]))
+n.append(w("negative-expire-zero", "negative", "Zero is not a chosen lease index.",
+           [("ExpireLease", ["0"], {})]))
+n.append(w("negative-expire-unchosen", "negative", "A future lease index cannot time out.",
+           [("ExpireLease", ["1"], {})]))
+n.append(w("negative-recover-live", "negative", "A running node cannot recover.",
+           [("Recover", ["n0"], {})]))
+n.append(w("negative-restore-connected", "negative", "An already reachable node cannot be restored.",
+           [("RestoreLink", ["n0"], {})]))
+n.append(w("negative-fault-budget", "negative", "The configured fault budget cannot be exceeded.",
+           [("Fail", ["n0"], {}), ("Fail", ["n1"], {})]))
+n.append(w("negative-down-target-replacement", "negative",
+           "A failed previous target is not completion evidence.",
+           [("Elect", ["n0"], {}), ("IssueLease", ["n1"], {}), ("Fail", ["n1"], {}),
+            ("IssueLease", ["n2"], {})]))
+
+payload = {"schema_version": "1.0", "task_id": "failover-checkpoint-coordination",
+           "witnesses": p + n}
+(TASK / "private/traces.yaml").write_text(
+    yaml.safe_dump(payload, sort_keys=False, width=120), encoding="utf-8"
+)
