@@ -358,19 +358,33 @@ That checkpoint found three task defects. One positive trace used the
 oracle-only `Msg` constructor, the oracle retry actions could propose a
 successor beyond `MaxNetwork` before TLC applied the state constraint, and the
 fairness prose did not say whether the non-read action families were separate
-strong-fairness obligations. Prompt version 1.1 now says aggregate message
+strong-fairness obligations. Prompt version 1.1 said aggregate message
 service is weakly fair and enumerates the eight separately strongly fair
 retry/delivery families. The trace uses only the public observable record
 schema, and every retry action enforces the network bound directly. The final
-task digest is
+version-1.1 task digest was
 `sha256:a5298557f70da32dcce5d6abefb098c107259b91966655dec9efcb2373779dfc`.
+
+The version-1.1 calibration then exposed a fourth interface defect: hidden
+checks selected the message fields `src` and `dst`, while the prompt described
+only “source” and “destination.” Sol reasonably used `source` and
+`destination`, so its apparent 4/10 semantic result is invalid hardness
+evidence. Its official failure remains valid solely because it used 2,302,517
+verified tokens against the 250,000-token limit. Fable used 276,207 tokens and
+did not produce a manifest, so it also failed officially. Prompt version 1.2
+now declares the exact public `Version`, `Hint`, and `Message` record schemas
+and every evaluator-observed field name. The synchronized public and private
+golden modules are byte-identical.
+
+The frozen version-1.2 task digest is
+`sha256:794b75fc0ad279738673b6b5a31153493a016831488d9542f5164418f1a0b65e`.
 All 43 traces (21 positive and 22 negative) pass, all 12 retained mutants are
 killed, and the golden oracle passes all ten gate families both locally and in
 the network-disabled container. Both golden runs have submission digest
 `sha256:e828e8dfb534ce18289822aa988132e164ddda7b040d94fb571df1e1584236f3`
 and exactly 1,121,970 aggregate distinct states. Fresh seed-1 Fable and Sol
-runs on prompt version 1.1 are required before reporting an official or
-resource-independent result for pilot 21.
+runs on prompt version 1.2 are in progress; only those runs may contribute
+resource-independent semantic evidence for pilot 21.
 
 The Codex CLI currently reports authoritative token usage only in its terminal
 `turn.completed` event. The runner cannot preempt at 250,000 tokens within a

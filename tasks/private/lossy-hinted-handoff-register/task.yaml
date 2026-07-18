@@ -1,6 +1,6 @@
 schema_version: "1.0"
 task_id: lossy-hinted-handoff-register
-prompt_version: "1.1"
+prompt_version: "1.2"
 split: private
 domain: distributed
 category: transactions-storage-replication-consistency
@@ -26,8 +26,8 @@ constants:
 observable:
   variables:
     - {name: up, tla_type: "SUBSET Replica", description: Currently non-crashed replicas.}
-    - {name: store, tla_type: "[Replica -> SUBSET Version]", description: Persistent maximal version siblings at each actual holder.}
-    - {name: hints, tla_type: "[Replica -> SUBSET Hint]", description: Persistent handoff obligations held by fallback replicas.}
+    - {name: store, tla_type: "[Replica -> SUBSET Version]", description: "Persistent maximal version siblings at each actual holder; Version is exactly [value: Value, clock: [Client -> 0..MaxCounter]]."}
+    - {name: hints, tla_type: "[Replica -> SUBSET Hint]", description: "Persistent handoff obligations held by fallback replicas; Hint is exactly [target: Replica, version: Version]."}
     - {name: phase, tla_type: "[Client -> {idle, writing, reading, repairing}]", description: Per-client operation phase.}
     - {name: epoch, tla_type: "[Client -> 0..MaxEpoch]", description: Per-client operation identifier used to reject stale replies.}
     - {name: context, tla_type: "[Client -> SUBSET Version]", description: Maximal sibling set returned by the last completed operation.}
@@ -35,7 +35,7 @@ observable:
     - {name: writeAcks, tla_type: "[Client -> SUBSET Replica]", description: Distinct actual holders acknowledging the current write.}
     - {name: readAcks, tla_type: "[Client -> SUBSET Replica]", description: Distinct actual replicas responding to the current read.}
     - {name: readSeen, tla_type: "[Client -> SUBSET Version]", description: Versions accumulated by the current read.}
-    - {name: network, tla_type: "SUBSET Message", description: Lossy unordered idempotent message set.}
+    - {name: network, tla_type: "SUBSET Message", description: "Lossy unordered idempotent message set; Message has exactly the fields kind, client, src, dst, target, epoch, and versions, with the public record type stated in prompt.md."}
   actions:
     - {name: BeginWrite, parameters: [c, v], description: Create a causally succeeding vector-clock version.}
     - {name: RetryWrite, parameters: [c, target, holder], description: Retry a write to a logical home or an actual fallback holder.}

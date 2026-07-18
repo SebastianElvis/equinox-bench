@@ -1,5 +1,10 @@
 # Lossy Hinted-Handoff Register
 
+The public prompt is at version 1.2. It explicitly fixes the field names and
+types of every record that appears inside the observable `store`, `hints`, and
+`network` values. This prevents a hidden evaluator from mistaking a reasonable
+record-field alias for a protocol error.
+
 ## Summary
 
 This task asks an agent to reconstruct a one-key, Dynamo-style replicated

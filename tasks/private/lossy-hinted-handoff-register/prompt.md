@@ -8,8 +8,9 @@ quorum sizes no larger than the number of replicas. Vector-clock components
 range from zero through `MaxCounter`; client operation epochs range from zero
 through `MaxEpoch`; at most `MaxNetwork` messages may be in flight.
 
-A **version** is a record containing a `value` and a vector `clock` indexed by
-every client. Version `x` strictly dominates version `y` exactly when every
+A **version** is exactly the record
+`[value : Value, clock : [Client -> 0..MaxCounter]]`; the field names are
+`value` and `clock`. Version `x` strictly dominates version `y` exactly when every
 component of `y.clock` is at most the corresponding component of `x.clock`
 and at least one component is smaller. The maximal members of a set are those
 not strictly dominated by another member. Equal-clock different-value versions
@@ -19,18 +20,35 @@ the other.
 # State
 
 Record the up replicas; each replica's persistent maximal sibling set; and
-each replica's persistent set of handoff hints. A hint identifies both a
-logical home target and one exact version.
+each replica's persistent set of handoff hints. A hint is exactly the record
+`[target : Replica, version : Version]`; the field names are `target` and
+`version`.
 
 For every client record phase `"idle"`, `"writing"`, `"reading"`, or
 `"repairing"`; current operation epoch; returned causal context; the empty or
 singleton pending write; distinct actual write-ack holders; distinct read
 responders; and versions accumulated by the current read.
 
-Use one uniform unordered set `network` of messages. Every message records a
-kind, client or sentinel, source and destination replicas or sentinels, logical
-home target or sentinel, client epoch, and a set of versions. Treat set
-insertion and repeated delivery effects idempotently.
+Use one uniform unordered set `network` of messages. Every message has exactly
+these seven record fields (these spellings are part of the observable API):
+
+- `kind`, one of `"write"`, `"writeAck"`, `"read"`, `"readResp"`,
+  `"repair"`, `"hint"`, or `"hintAck"`;
+- `client`, in `Client \cup {NoClient}`;
+- `src`, in `Replica \cup {NoReplica}`, denoting the actual source;
+- `dst`, in `Replica \cup {NoReplica}`, denoting the actual destination;
+- `target`, in `Replica \cup {NoReplica}`, denoting the logical home target;
+- `epoch`, in `0..MaxEpoch`; and
+- `versions`, a subset of `Version`.
+
+Thus the uniform public record type is exactly
+`[kind : {"write", "writeAck", "read", "readResp", "repair", "hint", "hintAck"},`
+`client : Client \cup {NoClient}, src : Replica \cup {NoReplica},`
+`dst : Replica \cup {NoReplica}, target : Replica \cup {NoReplica},`
+`epoch : 0..MaxEpoch, versions : SUBSET Version]`.
+Treat set insertion and repeated delivery effects idempotently. Hidden checks
+project the observable `network` through these exact field names; alternative
+aliases such as `source` or `destination` do not implement the declared API.
 
 Initially every replica is up and stores only the initial version whose vector
 clock is all zero. Hints and the network are empty. Clients are idle at epoch
@@ -139,6 +157,12 @@ Expose exactly these variables:
 
 `up`, `store`, `hints`, `phase`, `epoch`, `context`, `pending`, `writeAcks`,
 `readAcks`, `readSeen`, and `network`.
+
+The observable values use the exact public record schemas stated above:
+`Version` has fields `value` and `clock`; `Hint` has fields `target` and
+`version`; and every member of `network` has fields `kind`, `client`, `src`,
+`dst`, `target`, `epoch`, and `versions`. These names are no more renamable
+than the observable variables themselves.
 
 Expose these parameterized actions:
 
