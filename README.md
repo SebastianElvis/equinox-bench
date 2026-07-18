@@ -15,10 +15,12 @@ pass.
 This repository contains the evaluator foundation, typed public/private schemas,
 package security checks, a pinned TLA+ toolchain container, hierarchical
 statistics, curator templates, allocation registries, executable fixtures, and
-machine-validated private-pilot drafts. The 150-task registry is an allocation
-plan rather than a fabricated dataset: a task remains `planned` or `draft`
-until every machine audit and independent expert review in the curator guide is
-complete.
+three machine-validated private-pilot drafts. The 150-task registry is an
+allocation plan rather than a fabricated dataset: a task remains `planned` or
+`draft` until every machine audit and independent expert review in the curator
+guide is complete. The current private pilot covers crash-recovery quorum
+reconfiguration, protected-pointer reclamation, and asynchronous ring
+termination detection.
 
 ## Quick start
 

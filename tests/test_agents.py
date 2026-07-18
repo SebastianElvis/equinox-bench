@@ -8,7 +8,9 @@ import yaml
 from tla_agent_bench.agents import (
     AgentKind,
     _UsageTracker,
+    _command,
     _copy_public_task,
+    _preflight_agent_sandbox,
     _prompt_text,
     _sandbox_command,
 )
@@ -47,6 +49,13 @@ def test_codex_usage_and_unique_tool_events() -> None:
     assert tracker.tokens == 190
     assert tracker.usage_verified
     assert tracker.completed
+
+
+def test_codex_uses_external_sandbox_mode(tmp_path: Path) -> None:
+    command = _command(AgentKind.CODEX, "gpt-5.6-sol", tmp_path)
+
+    assert "--dangerously-bypass-approvals-and-sandbox" in command
+    assert "--sandbox" not in command
 
 
 def test_claude_uses_exact_requested_model_usage() -> None:
@@ -132,3 +141,32 @@ def test_official_agent_sandbox_denies_repository_reads() -> None:
     result = subprocess.run(command, text=True, capture_output=True, check=False)
     assert profile == "seatbelt-repository-deny-v1"
     assert result.returncode == 0
+
+
+def test_preflight_does_not_invoke_agent_cli(
+    tmp_path: Path, monkeypatch
+) -> None:
+    recorded: dict[str, list[str]] = {}
+
+    def fake_sandbox_command(
+        command: list[str], repository: Path
+    ) -> tuple[list[str], str]:
+        del repository
+        recorded["command"] = command
+        return command, "test-profile"
+
+    monkeypatch.setattr(
+        "tla_agent_bench.agents._sandbox_command",
+        fake_sandbox_command,
+    )
+
+    _preflight_agent_sandbox(
+        AgentKind.CODEX,
+        tmp_path.resolve(),
+        tmp_path.parent.resolve(),
+    )
+
+    assert recorded["command"] == [
+        "/usr/bin/touch",
+        str(tmp_path / ".sandbox-write-probe"),
+    ]

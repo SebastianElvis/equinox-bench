@@ -1,0 +1,39 @@
+schema_version: "1.0"
+task_id: ring-credit-termination
+prompt_version: "1.0"
+split: private
+domain: distributed
+category: election-membership-clocks-snapshots-termination
+difficulty: expert
+provenance:
+  source_id: official-tlaplus-ewd998
+  lineage: safra-ring-termination-detection
+  license: MIT
+  oracle_kind: artifact
+constants:
+  N: positive_integer
+observable:
+  variables:
+    - {name: active, tla_type: "[0..N-1 -> BOOLEAN]", description: Whether each worker may emit application messages.}
+    - {name: color, tla_type: "[0..N-1 -> {white, black}]", description: Per-worker probe color.}
+    - {name: counter, tla_type: "[0..N-1 -> Int]", description: Per-worker sent-minus-received credit.}
+    - {name: pending, tla_type: "[0..N-1 -> Nat]", description: Number of application messages awaiting each worker.}
+    - {name: tokenPos, tla_type: "0..N-1", description: Current owner of the circulating control token.}
+    - {name: tokenSum, tla_type: "Int", description: Credit accumulated by the token.}
+    - {name: tokenColor, tla_type: "{white, black}", description: Color accumulated by the token.}
+  actions:
+    - {name: StartRound, parameters: [], description: Restart an inconclusive probe round at worker zero.}
+    - {name: PassToken, parameters: [i], description: A passive nonzero worker contributes its state and passes the token backward.}
+    - {name: Send, parameters: [i, j], description: An active worker emits an application message to a distinct worker.}
+    - {name: Receive, parameters: [i], description: A worker receives one pending application message and becomes active.}
+    - {name: Deactivate, parameters: [i], description: An active worker becomes passive.}
+  required_operators: [Init, Next, Spec, TypeOK, Safety, Liveness, StateConstraint]
+configurations:
+  - {id: small, config: public/small.cfg, kind: small, timeout_seconds: 120, max_states: 200000}
+  - {id: medium, config: public/medium.cfg, kind: medium, timeout_seconds: 600, max_states: 1500000}
+  - {id: edge, config: public/edge.cfg, kind: edge, timeout_seconds: 120, max_states: 20000}
+allowed_modules: [Integers, Naturals, FiniteSets, TLC]
+has_liveness: true
+has_fault_model: true
+multiphase: true
+curator_status: draft

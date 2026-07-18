@@ -1,0 +1,7 @@
+schema_version: "1.0"
+task_id: ring-credit-termination
+cases:
+  - {case_id: full-system-fairness, description: Collective weak fairness completes a conclusive circulation after termination., fairness_variant: full token-system weak fairness, expected_liveness: true, check_id: fair-progress}
+  - {case_id: unfair-token-stutter, description: No token fairness permits a terminated initial state to stutter with a black token., fairness_variant: none, expected_liveness: false, check_id: unfair-stutter}
+  - {case_id: start-only-token-stall, description: Start fairness does not force a passive nonzero owner to pass the token., fairness_variant: StartRound only, expected_liveness: false, check_id: missing-pass-fairness}
+  - {case_id: pass-only-round-stall, description: Pass fairness does not force worker zero to restart an inconclusive round., fairness_variant: PassToken only, expected_liveness: false, check_id: missing-start-fairness}

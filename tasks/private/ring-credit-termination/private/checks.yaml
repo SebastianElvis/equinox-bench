@@ -1,0 +1,26 @@
+schema_version: "1.0"
+task_id: ring-credit-termination
+oracle_digest: null
+expected_action_coverage: [StartRound, PassToken, Send, Receive, Deactivate]
+minimum_mutants: 12
+positive_trace_count: 20
+negative_trace_count: 20
+fairness_lasso_count: 4
+checks:
+  - {id: execute-small, gate: execution, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, max_states: 200000, check_deadlocks: false, description: Exhaust the two-worker bounded protocol.}
+  - {id: execute-medium, gate: execution, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, max_states: 1500000, check_deadlocks: false, description: Exhaust three workers and participant permutations.}
+  - {id: execute-edge, gate: execution, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, max_states: 20000, check_deadlocks: false, description: Exhaust the singleton-ring edge case.}
+  - {id: reach-token-pass, gate: non_vacuity, module: Check.tla, config: reach-token-away.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: A round starts and places the token away from worker zero.}
+  - {id: reach-traffic, gate: non_vacuity, module: Check.tla, config: reach-traffic.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: Application traffic can enter an asynchronous inbox.}
+  - {id: include-negative-credit, gate: positive_inclusion, module: Check.tla, config: reach-negative-credit.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: Receiving may make a worker's local sent-minus-received credit negative.}
+  - {id: include-detection, gate: positive_inclusion, module: Check.tla, config: reach-detection.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: A conclusive circulation reaches the detection predicate.}
+  - {id: exclude-false-detection, gate: negative_exclusion, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: Conservation and hidden detection safety exclude false positives.}
+  - {id: accept-oracle-basis, gate: under_specification, module: Check.tla, config: reach-detection.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: The bounded conclusive oracle behavior remains admitted.}
+  - {id: reject-invalid-projection, gate: over_specification, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: Exhaustive projected states preserve message-credit conservation.}
+  - {id: hidden-safety, gate: safety, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, check_deadlocks: false, description: Hidden conservation and sound-detection predicates hold.}
+  - {id: fair-progress, gate: liveness, module: Check.tla, config: liveness-fair.cfg, expected: success, timeout_seconds: 180, check_deadlocks: false, description: Collective weak fairness circulates a conclusive probe after termination.}
+  - {id: unfair-stutter, gate: liveness, module: Check.tla, config: liveness-unfair.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: Without token-system fairness a terminated initial state may stutter forever.}
+  - {id: missing-pass-fairness, gate: liveness, module: Check.tla, config: liveness-only-start.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: Fair round starts alone can strand the token at a passive nonzero worker.}
+  - {id: missing-start-fairness, gate: liveness, module: Check.tla, config: liveness-only-pass.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: Fair passes alone can leave an inconclusive token at worker zero.}
+  - {id: participant-permutation, gate: robustness, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, check_deadlocks: false, description: Three workers exercise every token position and message endpoint.}
+  - {id: singleton-ring, gate: robustness, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: A singleton ring detects termination without a pass action.}

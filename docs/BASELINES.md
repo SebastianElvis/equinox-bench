@@ -39,3 +39,27 @@ the official mean pass@1 only after three distinct eligible run seeds exist.
 The under-40% release criterion applies separately to both requested frontier
 models on the complete scored set, not to the public anchors or an incomplete
 pilot.
+
+## Current calibration evidence
+
+The current results are pilot diagnostics, not a release score:
+
+| Task | Agent/model | Seed | Tokens | Semantic gates | Official outcome |
+|---|---|---:|---:|---|---|
+| hazard-snapshot-reclamation | Codex / GPT-5.6 Sol | 1 | 696,372 | 10/10 passed | fail: token limit |
+| ring-credit-termination | Claude Code / Fable 5 | 1 | 271,206 | 10/10 passed after evaluator correction | fail: token limit |
+| ring-credit-termination | Codex / GPT-5.6 Sol | 1 | 579,583 | 10/10 passed | fail: token limit |
+
+The ring run initially appeared to exclude one positive trace. Curator
+inspection found that the trace referenced an oracle-only helper operator,
+which violated the auxiliary-state/helper equivalence requirement. The trace
+was rewritten using only the public constant `N`, all 40 witnesses and 12
+mutants were re-audited, and the Fable submission then passed every semantic
+gate. This corrected result is retained as an evaluator regression lesson.
+
+These runs show that the 250k total-token limit is already binding, but they do
+not show sufficient semantic hardness: both frontier agents reconstructed the
+single-protocol artifact task behaviorally. Subsequent expert tasks therefore
+prioritize composed protocols, crash/recovery, reconfiguration, delivery
+variants, and weak-memory interactions. No sub-40% claim is valid until three
+eligible seeds exist for every task in a frozen complete scored set.
