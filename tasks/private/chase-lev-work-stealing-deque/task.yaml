@@ -1,0 +1,65 @@
+schema_version: "1.0"
+task_id: chase-lev-work-stealing-deque
+prompt_version: "1.0"
+split: private
+domain: concurrent
+category: scheduling-work-stealing-and-barriers
+difficulty: expert
+provenance:
+  source_id: chase-lev-spaa-2005
+  lineage: chase-lev-dynamic-circular-work-stealing-deque
+  license: copyrighted-primary-paper-new-Apache-2.0-oracle
+  oracle_kind: new_oracle
+constants:
+  Proc: finite_set_of_at_least_two_model_values
+  Owner: distinguished_member_of_Proc
+  Item: nonempty_finite_set
+  None: model_value_outside_Proc_and_Item
+  Empty: model_value_outside_Proc_and_Item_and_None
+  MaxOps: positive_integer
+  InitialCapacity: integer_equal_to_2
+  MaxCapacity: integer_equal_to_4
+observable:
+  variables:
+    - {name: phase, tla_type: "[Proc -> {idle, pushReady, pushPublish, popRead, popClaim, popFinish, stealTop, stealBottom, stealItem, stealClaim, stealFinish}]", description: Exact per-thread phase strings.}
+    - {name: top, tla_type: "Nat", description: Monotone logical index of the oldest live item.}
+    - {name: bottom, tla_type: "Nat", description: "Logical index one past the newest published item, except temporary owner decrement during pop."}
+    - {name: capacity, tla_type: "{InitialCapacity, MaxCapacity}", description: Current circular-array capacity.}
+    - {name: slots, tla_type: "[0..MaxCapacity-1 -> Item union {None}]", description: Circular storage; stale non-live cells may retain values.}
+    - {name: contents, tla_type: "Seq(Item)", description: Exact logical oldest-to-newest deque contents.}
+    - {name: pending, tla_type: "Item union {None}", description: Owner item between BeginPush and PublishBottom.}
+    - {name: result, tla_type: "[Proc -> Item union {None, Empty}]", description: Sticky last completed or in-progress operation result.}
+    - {name: savedTop, tla_type: "[Proc -> Nat]", description: Per-thread saved top observation.}
+    - {name: savedBottom, tla_type: "[Proc -> Nat]", description: Per-thread saved bottom observation.}
+    - {name: savedItem, tla_type: "[Proc -> Item union {None}]", description: Per-thread item read from a circular slot.}
+    - {name: pushes, tla_type: "0..MaxOps", description: Published pushes.}
+    - {name: pops, tla_type: "0..MaxOps", description: Completed owner pop attempts including empty or lost races.}
+    - {name: steals, tla_type: "0..MaxOps", description: Completed thief steal attempts including empty or failed CAS.}
+    - {name: begunSteals, tla_type: "0..MaxOps", description: "Reserved thief attempts, incremented by BeginSteal."}
+    - {name: grown, tla_type: "BOOLEAN", description: Whether the one bounded capacity growth occurred.}
+    - {name: growthTop, tla_type: "Nat", description: "Sticky logical top recorded by Grow, initially zero."}
+  actions:
+    - {name: BeginPush, parameters: [v], description: Owner begins a push when a spare circular slot exists.}
+    - {name: Grow, parameters: [], description: Atomically increases capacity from two to four without renumbering live logical indices.}
+    - {name: WriteBottom, parameters: [], description: Owner stores pending item before publishing bottom.}
+    - {name: PublishBottom, parameters: [], description: Owner publishes the written item by incrementing bottom.}
+    - {name: BeginPop, parameters: [], description: Owner begins a bottom pop.}
+    - {name: ReadPop, parameters: [], description: Owner decrements bottom when nonempty and saves top and item.}
+    - {name: ClaimPop, parameters: [], description: Owner claims a multi-item pop or CAS-competes for the last item.}
+    - {name: FinishPop, parameters: [], description: Owner completes one pop attempt.}
+    - {name: BeginSteal, parameters: [p], description: A non-owner begins a top steal.}
+    - {name: ReadStealTop, parameters: [p], description: Thief snapshots top.}
+    - {name: ReadStealBottom, parameters: [p], description: Thief snapshots bottom and detects an empty view.}
+    - {name: ReadStealItem, parameters: [p], description: Thief reads the circular slot selected by saved top.}
+    - {name: ClaimSteal, parameters: [p], description: Thief CAS-claims only if shared top still equals saved top and item remains published.}
+    - {name: FinishSteal, parameters: [p], description: Thief completes one steal attempt.}
+  required_operators: [Init, Next, Spec, TypeOK, Safety, Liveness, StateConstraint]
+configurations:
+  - {id: small, config: public/small.cfg, kind: small, timeout_seconds: 120, max_states: 1000000}
+  - {id: medium, config: public/medium.cfg, kind: medium, timeout_seconds: 600, max_states: 5000000}
+  - {id: edge, config: public/edge.cfg, kind: edge, timeout_seconds: 120, max_states: 1000000}
+allowed_modules: [Naturals, Sequences, FiniteSets, TLC]
+has_liveness: true
+has_fault_model: false
+multiphase: true
+curator_status: audited

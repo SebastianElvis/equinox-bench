@@ -1,0 +1,103 @@
+schema_version: "1.0"
+task_id: chase-lev-work-stealing-deque
+source:
+  source_id: chase-lev-spaa-2005
+  doi: 10.1145/1073970.1073974
+  venue: SPAA
+  year: 2005
+  artifact_url: https://www.dre.vanderbilt.edu/~schmidt/PDF/work-stealing-dequeue.pdf
+  paper_url: https://www.dre.vanderbilt.edu/~schmidt/PDF/work-stealing-dequeue.pdf
+  local_paper: docs/related-work/2005-chase-lev-dynamic-circular-work-stealing-deque.pdf
+  local_paper_sha256: ef068cdf3f802f0e4bb12b06de5bf2ada8e5bea3c90379e7e5ea45062fc6bb78
+  license: copyrighted ACM/author primary paper; independently authored benchmark oracle Apache-2.0
+  redistribution_reviewed_by: null
+operational_model:
+  participants:
+    - one distinguished owner
+    - one or more thieves
+  constants:
+    Proc: finite participant set of cardinality at least two
+    Owner: distinguished member of Proc
+    Item: nonempty finite item set
+    None: absent-value model value
+    Empty: unsuccessful-operation result
+    MaxOps: positive bound on each operation kind
+    InitialCapacity: exactly two
+    MaxCapacity: exactly four
+  state_variables:
+    - exact owner and thief microstep phases
+    - monotone logical top and bottom indices
+    - dynamic capacity and four-cell circular storage
+    - exact oldest-to-newest logical contents
+    - owner pending value
+    - sticky saved top, bottom, item, and result observations
+    - published/completed push, pop, and steal counters
+    - begun-steal reservation counter
+    - growth flag and sticky growth-top observation
+  initial_states:
+    - all participants idle with zero indices and counters
+    - empty logical deque and all physical cells absent
+    - capacity two, no growth, and no pending push
+  transitions:
+    - owner reserves, writes, and separately publishes a bottom push
+    - atomic bounded growth copies live logical indices into modulo-four cells
+    - owner decrements bottom and classifies pop from saved observations
+    - a saved multi-item owner pop succeeds despite intervening older steals
+    - owner and thieves CAS-compete through top only for an observed last item
+    - thieves save top, save bottom, read a slot, CAS-claim, and finish
+    - begun-steal reservations prevent concurrent attempts overflowing MaxOps
+  communication:
+    delivery: sequentially consistent shared-memory actions
+    ordering: program-order microsteps plus arbitrary interleaving
+    duplication: not applicable
+    authentication: not applicable
+  faults:
+    - no crashes, spurious CAS success, weak-memory reorder, or unsafe reclamation
+  timing: fully asynchronous interleaving and stuttering
+  fairness:
+    - weak fairness for every continuation of an already-started operation
+    - no fairness for beginning another operation or growing
+properties:
+  safety:
+    - phase-sensitive exact relation between contents and logical indices
+    - every live content element matches its modulo-capacity physical cell
+    - a slot write is not bottom publication
+    - saved-top CAS prevents duplicate steals
+    - saved multi-item classification prevents silent loss of the reserved newest item
+    - capacity, growth flag, and recorded growth top remain coherent
+  liveness:
+    - every participant that leaves idle eventually returns to idle
+finite_abstraction:
+  small:
+    participants: 2
+    items: 1
+    MaxOps: 1
+    direct_oracle_distinct_states: 108
+    direct_oracle_depth: 14
+  medium:
+    participants: 2
+    items: 2
+    MaxOps: 2
+    direct_oracle_distinct_states: 12007
+    direct_oracle_depth: 27
+  edge:
+    participants: 3
+    items: 1
+    MaxOps: 1
+    participant_identifiers_permuted: true
+  exhaustive_small_under_120_seconds: true
+selection_scores:
+  operational_completeness: 3
+  semantic_richness: 3
+  bounded_modelability: 3
+  oracle_evidence: 2
+  contamination_resistance: 2
+  total: 13
+review:
+  expert_a: benchmark-curator-a
+  expert_b: benchmark-semantic-auditor
+  expert_c: null
+  disagreements:
+    - resolved current-top versus saved-top classification for a multi-item pop
+    - resolved wrapped growth copying and saved-bottom last-item CAS semantics
+  disposition: selected_for_private_pilot

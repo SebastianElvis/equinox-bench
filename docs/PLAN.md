@@ -61,7 +61,7 @@ Every dataset task is required by validation and tests to contain a
 
 ### Private pilot
 
-The private pilot target is 30 tasks: 18 distributed and 12 concurrent. Eighteen
+The private pilot target is 30 tasks: 18 distributed and 12 concurrent. Nineteen
 tasks are complete, machine-validated, committed, and pushed:
 
 | Task | Domain | Provenance | Difficulty |
@@ -84,6 +84,7 @@ tasks are complete, machine-validated, committed, and pushed:
 | `drift-fenced-quorum-lease` | distributed | new oracle | expert |
 | `incarnation-fenced-termination` | distributed | semantic variant | expert |
 | `neutralized-epoch-reclamation` | concurrent | new oracle | expert |
+| `chase-lev-work-stealing-deque` | concurrent | new oracle | expert |
 
 Each completed task has 20 positive traces, 20 negative traces, 12 retained
 non-equivalent mutants with 100% machine-verified discrimination, and four
@@ -110,7 +111,7 @@ reclamation. Current evidence:
 
 Three public development fixtures exist as harness anchors; the intended
 30-task public development set has not yet been constructed. The repository
-currently contains 18 machine-complete private pilot tasks. Pilot 12,
+currently contains 19 machine-complete private pilot tasks. Pilot 12,
 `unordered-cut-snapshot`, replaces the classic FIFO-marker assumption with
 reliable unordered delivery and frozen sequence-prefix advertisements; its
 oracle passes all ten gates in Docker with 40/40 audited traces and 12/12
@@ -161,6 +162,16 @@ implementation could not be anonymously retrieved with verifiable
 redistribution terms. It passes all ten gates locally and in the
 network-disabled container with 40/40 audited traces, 12/12 mutants, and four
 liveness variants.
+
+Pilot 19, `chase-lev-work-stealing-deque`, reconstructs the Chase–Lev dynamic
+circular work-stealing deque with split bottom write/publication, monotone
+logical indices over circular slots, atomic bounded growth with wrapped live
+copying, saved-snapshot thief CAS, and the owner/thief last-item race. Its
+saved-top multi-item classification admits the critical execution where a
+thief removes the oldest item while the owner still returns its reserved
+newest item. It has 40/40 audited traces, 12 concrete semantic mutants, four
+fairness variants, and an archived primary SPAA paper; final container evidence
+is recorded with the task package.
 
 ### Frontier calibration
 
