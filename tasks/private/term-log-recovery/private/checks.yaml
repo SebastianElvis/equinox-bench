@@ -1,0 +1,26 @@
+schema_version: "1.0"
+task_id: term-log-recovery
+oracle_digest: null
+expected_action_coverage: [Crash, Recover, Timeout, GrantVote, BecomeLeader, AppendClient, Replicate, AdvanceCommit]
+minimum_mutants: 12
+positive_trace_count: 20
+negative_trace_count: 20
+fairness_lasso_count: 4
+checks:
+  - {id: execute-small, gate: execution, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, max_states: 300000, check_deadlocks: false, description: "Exhaust two-server elections, recovery, replication, and commit."}
+  - {id: execute-medium, gate: execution, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, max_states: 2000000, check_deadlocks: false, description: Exhaust three-server majority and term interactions.}
+  - {id: execute-edge, gate: execution, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, max_states: 50000, check_deadlocks: false, description: Exhaust single-server election and commit.}
+  - {id: reach-election, gate: non_vacuity, module: Check.tla, config: reach-leader.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: A candidate wins a majority and becomes leader.}
+  - {id: reach-crash, gate: non_vacuity, module: Check.tla, config: reach-down.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: Crash-stop state is reachable.}
+  - {id: include-client-entry, gate: positive_inclusion, module: Check.tla, config: reach-log.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: A leader appends a current-term client entry.}
+  - {id: include-commit, gate: positive_inclusion, module: Check.tla, config: reach-commit.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: A replicated current-term entry becomes committed.}
+  - {id: exclude-conflicting-history, gate: negative_exclusion, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: Election and commit histories remain single-valued.}
+  - {id: accept-oracle-basis, gate: under_specification, module: Check.tla, config: reach-commit.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: The bounded election-replication-commit behavior remains admitted.}
+  - {id: reject-invalid-projection, gate: over_specification, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: Exhaustive projected states satisfy hidden history consistency.}
+  - {id: hidden-safety, gate: safety, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Hidden election, commit, and applied-prefix safety hold."}
+  - {id: fair-progress, gate: liveness, module: Check.tla, config: liveness-fair.cfg, expected: success, timeout_seconds: 180, check_deadlocks: false, description: A fixed up majority replicates and commits a current-term suffix.}
+  - {id: unfair-stutter, gate: liveness, module: Check.tla, config: liveness-unfair.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: No fairness permits an uncommitted leader to stutter.}
+  - {id: missing-replication-fairness, gate: liveness, module: Check.tla, config: liveness-no-replication.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: Commit fairness alone cannot create a replicated majority.}
+  - {id: missing-advance-fairness, gate: liveness, module: Check.tla, config: liveness-no-advance.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: Replication fairness alone permits an enabled commit to stall.}
+  - {id: participant-majority, gate: robustness, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: Two-server strict majority semantics preserve all hidden properties.}
+  - {id: singleton-server, gate: robustness, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: A single server elects and commits without replication peers.}

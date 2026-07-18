@@ -27,6 +27,109 @@ from .traces import (
 from .validation import ValidationFailure, validate_submission, validate_task_package
 
 
+def _rename_tla_module(source: str, module_name: str) -> str:
+    rewritten, count = re.subn(
+        r"(----+\s*MODULE\s+)[A-Za-z][A-Za-z0-9_]*(\s*----+)",
+        rf"\g<1>{module_name}\g<2>",
+        source,
+        count=1,
+    )
+    if count != 1:
+        raise ValidationFailure("private oracle has no valid TLA+ module declaration")
+    return rewritten
+
+
+def _oracle_refinement_module(observable_variables: list[str]) -> str:
+    substitutions = ", ".join(f"{name} <- {name}" for name in observable_variables)
+    instance = "O == INSTANCE Oracle"
+    if substitutions:
+        instance += f" WITH {substitutions}"
+    return "\n".join(
+        [
+            "---------------- MODULE OracleRefinement ----------------",
+            "EXTENDS Solution",
+            "",
+            instance,
+            "RefinesOracle == O!Spec",
+            "",
+            "=" * 64,
+            "",
+        ]
+    )
+
+
+def _declared_tla_variables(source: str) -> set[str] | None:
+    """Read ordinary top-level VARIABLE(S) declarations conservatively.
+
+    Returning ``None`` means the declaration shape is not simple enough for the
+    reverse-refinement check. The submission remains eligible for projected
+    witness checks in that case.
+    """
+    variables: set[str] = set()
+    lines = source.splitlines()
+    index = 0
+    found = False
+    while index < len(lines):
+        match = re.match(r"^\s*VARIABLES?\s+(.+)$", lines[index])
+        if not match:
+            index += 1
+            continue
+        found = True
+        declaration = match.group(1)
+        index += 1
+        while index < len(lines) and re.match(r"^\s+", lines[index]):
+            declaration += " " + lines[index].strip()
+            index += 1
+        if not re.fullmatch(
+            r"[A-Za-z][A-Za-z0-9_]*(?:\s*,\s*[A-Za-z][A-Za-z0-9_]*)*",
+            declaration.strip(),
+        ):
+            return None
+        variables.update(
+            token.strip() for token in declaration.split(",") if token.strip()
+        )
+    return variables if found else None
+
+
+def _candidate_inclusion_module(observable_variables: list[str]) -> str:
+    substitutions = ", ".join(f"{name} <- {name}" for name in observable_variables)
+    instance = "C == INSTANCE Candidate"
+    if substitutions:
+        instance += f" WITH {substitutions}"
+    return "\n".join(
+        [
+            "--------------- MODULE CandidateInclusion ---------------",
+            "EXTENDS Oracle",
+            "",
+            instance,
+            "IncludesCandidate == C!Spec",
+            "",
+            "=" * 64,
+            "",
+        ]
+    )
+
+
+def _oracle_refinement_config(source: Path) -> str:
+    directive = re.compile(
+        r"^\s*(SPECIFICATION|INVARIANT|PROPERTY|CHECK_DEADLOCK)\b"
+    )
+    retained = [
+        line
+        for line in source.read_text(encoding="utf-8").splitlines()
+        if not directive.match(line)
+    ]
+    return "\n".join(
+        [
+            *retained,
+            "SPECIFICATION Spec",
+            "PROPERTY RefinesOracle",
+            "CHECK_DEADLOCK FALSE",
+            "",
+        ]
+    )
+
+
 def _outcome_matches(check: CheckSpec, exit_code: int | None, output: str) -> bool:
     if exit_code is None:
         return False
@@ -110,6 +213,108 @@ def score_task(
                 {"sany_exit": parsed.exit_code, "timed_out": parsed.timed_out},
             )
         )
+
+        oracle_source = task_root / "private" / "oracle" / "Solution.tla"
+        if oracle_source.is_file():
+            observable_variables = [
+                variable.name for variable in task.observable.variables
+            ]
+            candidate_source = (work / "Solution.tla").read_text(encoding="utf-8")
+            (work / "Oracle.tla").write_text(
+                _rename_tla_module(
+                    oracle_source.read_text(encoding="utf-8"),
+                    "Oracle",
+                ),
+                encoding="utf-8",
+            )
+            (work / "OracleRefinement.tla").write_text(
+                _oracle_refinement_module(observable_variables),
+                encoding="utf-8",
+            )
+            small = next(item for item in task.configurations if item.kind == "small")
+            (work / "OracleRefinement.cfg").write_text(
+                _oracle_refinement_config(task_root / small.config),
+                encoding="utf-8",
+            )
+            process = toolchain.tlc(
+                "OracleRefinement.tla",
+                work,
+                "OracleRefinement.cfg",
+                small.timeout_seconds,
+                workers=workers,
+                check_deadlocks=False,
+            )
+            output = process.stdout + "\n" + process.stderr
+            passed = (
+                not process.timed_out
+                and process.exit_code == 0
+                and (
+                    small.max_states is None
+                    or (process.distinct_states or 0) <= small.max_states
+                )
+            )
+            results[Gate.OVER_SPECIFICATION].append(
+                (
+                    None,
+                    passed,
+                    {
+                        "oracle_refinement": True,
+                        "exit_code": process.exit_code,
+                        "timed_out": process.timed_out,
+                        "duration_seconds": round(process.duration_seconds, 3),
+                        "states_found": process.states_found,
+                        "distinct_states": process.distinct_states,
+                    },
+                )
+            )
+
+            declared_variables = _declared_tla_variables(candidate_source)
+            if declared_variables == set(observable_variables):
+                (work / "Candidate.tla").write_text(
+                    _rename_tla_module(candidate_source, "Candidate"),
+                    encoding="utf-8",
+                )
+                (work / "CandidateInclusion.tla").write_text(
+                    _candidate_inclusion_module(observable_variables),
+                    encoding="utf-8",
+                )
+                (work / "CandidateInclusion.cfg").write_text(
+                    _oracle_refinement_config(task_root / small.config).replace(
+                        "PROPERTY RefinesOracle",
+                        "PROPERTY IncludesCandidate",
+                    ),
+                    encoding="utf-8",
+                )
+                process = toolchain.tlc(
+                    "CandidateInclusion.tla",
+                    work,
+                    "CandidateInclusion.cfg",
+                    small.timeout_seconds,
+                    workers=workers,
+                    check_deadlocks=False,
+                )
+                passed = (
+                    not process.timed_out
+                    and process.exit_code == 0
+                    and (
+                        small.max_states is None
+                        or (process.distinct_states or 0) <= small.max_states
+                    )
+                )
+                results[Gate.UNDER_SPECIFICATION].append(
+                    (
+                        None,
+                        passed,
+                        {
+                            "reverse_oracle_refinement": True,
+                            "exit_code": process.exit_code,
+                            "timed_out": process.timed_out,
+                            "duration_seconds": round(process.duration_seconds, 3),
+                            "states_found": process.states_found,
+                            "distinct_states": process.distinct_states,
+                        },
+                    )
+                )
 
         for check in private.checks:
             process = toolchain.tlc(

@@ -1,0 +1,245 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import shutil
+from pathlib import Path
+
+import yaml
+
+
+ROOT = Path(__file__).resolve().parents[1]
+TASK = ROOT / "tasks/private/term-log-recovery"
+ORACLE = ROOT / "examples/submissions/term-log-recovery/oracle"
+MUTANT_ROOT = ROOT / "curation/mutants/term-log-recovery"
+
+
+def step(action: str, *arguments: str, **post: str) -> dict:
+    return {"action": action, "arguments": list(arguments), "post": post}
+
+
+def witness(identifier: str, kind: str, description: str, steps: list[dict], config: str = "small") -> dict:
+    return {
+        "witness_id": identifier,
+        "kind": kind,
+        "description": description,
+        "steps": steps,
+        "config": config,
+        "machine_validated": False,
+        "audit_result_digest": None,
+    }
+
+
+elect_two = [step("Timeout", "s0"), step("GrantVote", "s0", "s1"), step("BecomeLeader", "s0")]
+append_two = [*elect_two, step("AppendClient", "s0", "v0")]
+commit_two = [
+    *append_two,
+    step("Replicate", "s0", "s1"),
+    step("AdvanceCommit", "s0"),
+]
+elect_one = [step("Timeout", "s0"), step("BecomeLeader", "s0")]
+append_one = [*elect_one, step("AppendClient", "s0", "v0")]
+commit_one = [*append_one, step("AdvanceCommit", "s0")]
+
+positive = [
+    witness("positive-timeout", "positive", "A follower starts a higher-term election.", [
+        step("Timeout", "s0", term='[term EXCEPT ![s0] = 1]', role='[role EXCEPT ![s0] = "candidate"]')
+    ]),
+    witness("positive-crash", "positive", "A running server crashes.", [
+        step("Crash", "s0", up='[up EXCEPT ![s0] = FALSE]')
+    ]),
+    witness("positive-recover", "positive", "A crashed server recovers as a follower.", [
+        step("Crash", "s0"), step("Recover", "s0", up='[up EXCEPT ![s0] = TRUE]', role='[role EXCEPT ![s0] = "follower"]')
+    ]),
+    witness("positive-grant-vote", "positive", "A second server grants an up-to-date candidate.", [
+        step("Timeout", "s0"), step("GrantVote", "s0", "s1", votedFor='[votedFor EXCEPT ![s1] = s0]')
+    ]),
+    witness("positive-become-leader", "positive", "A strict-majority candidate becomes leader.", elect_two),
+    witness("positive-append-client", "positive", "A term-one leader appends a current-term entry below MaxTerm.", append_two, "medium"),
+    witness("positive-replicate-entry", "positive", "A leader transfers one entry to its follower.", [
+        *append_two, step("Replicate", "s0", "s1", matchIndex='[matchIndex EXCEPT ![s0][s1] = 1]')
+    ]),
+    witness("positive-commit-majority", "positive", "A majority-matched current-term entry commits.", commit_two),
+    witness("positive-singleton-election", "positive", "A singleton self-vote is a majority.", elect_one, "edge"),
+    witness("positive-singleton-commit", "positive", "A singleton leader commits without peer replication.", commit_one, "edge"),
+    witness("positive-two-client-entries", "positive", "A singleton leader appends two distinct values.", [
+        *elect_one, step("AppendClient", "s0", "v0"), step("AppendClient", "s0", "v1")
+    ], "edge"),
+    witness("positive-recovery-preserves-term", "positive", "Recovery preserves the persistent term.", [
+        step("Timeout", "s0"), step("Crash", "s0"), step("Recover", "s0", term="term")
+    ]),
+    witness("positive-recovery-preserves-vote", "positive", "Recovery preserves the persistent self-vote.", [
+        step("Timeout", "s0"), step("Crash", "s0"), step("Recover", "s0", votedFor="votedFor")
+    ]),
+    witness("positive-recovery-preserves-log", "positive", "Recovery preserves a persistent log entry.", [
+        *append_one, step("Crash", "s0"), step("Recover", "s0", log="log")
+    ], "edge"),
+    witness("positive-recovery-resets-commit", "positive", "Recovery resets volatile commit progress.", [
+        *commit_one, step("Crash", "s0"), step("Recover", "s0", commitIndex='[commitIndex EXCEPT ![s0] = 0]')
+    ], "edge"),
+    witness("positive-higher-term-vote", "positive", "A voter adopts a candidate's higher term.", [
+        step("Timeout", "s0"), step("Timeout", "s0"),
+        step("GrantVote", "s0", "s1", term='[term EXCEPT ![s1] = 2]')
+    ], "medium"),
+    witness("positive-follower-commit-update", "positive", "A heartbeat advances a follower's volatile commit index.", [
+        *commit_two, step("Replicate", "s0", "s1", commitIndex='[commitIndex EXCEPT ![s1] = 1]')
+    ]),
+    witness("positive-leader-cursor-init", "positive", "Election initializes the leader's replication cursors.", [
+        *elect_two, step("AppendClient", "s0", "v0", matchIndex='[matchIndex EXCEPT ![s0][s0] = 1]')
+    ]),
+    witness("positive-higher-term-stepdown", "positive", "A leader steps down after observing a higher-term follower.", [
+        *elect_two, step("Timeout", "s1"),
+        step("Replicate", "s0", "s1", role='[role EXCEPT ![s0] = "follower"]', term='[term EXCEPT ![s0] = 2]')
+    ], "medium"),
+    witness("positive-conflict-replacement", "positive", "A new leader backtracks a missing follower prefix before retrying.", [
+        *append_two, step("Replicate", "s0", "s1"),
+        step("Timeout", "s1"), step("GrantVote", "s1", "s2"), step("BecomeLeader", "s1"),
+        step("Replicate", "s1", "s2", nextIndex='[nextIndex EXCEPT ![s1][s2] = 1]'),
+        step("Replicate", "s1", "s2", log='[log EXCEPT ![s2] = <<[term |-> 1, value |-> v0]>>]')
+    ], "medium"),
+]
+
+negative = [
+    witness("negative-recover-up", "negative", "A running server cannot recover.", [step("Recover", "s0")]),
+    witness("negative-double-crash", "negative", "A down server cannot crash again.", [step("Crash", "s0"), step("Crash", "s0")]),
+    witness("negative-timeout-down", "negative", "A down server cannot time out.", [step("Crash", "s0"), step("Timeout", "s0")]),
+    witness("negative-timeout-leader", "negative", "A leader cannot start another election by Timeout.", [
+        *elect_two, step("Timeout", "s0")
+    ]),
+    witness("negative-self-grant", "negative", "GrantVote requires distinct candidate and voter.", [
+        step("Timeout", "s0"), step("GrantVote", "s0", "s0")
+    ]),
+    witness("negative-stale-candidate", "negative", "A lower-term candidate cannot obtain a vote.", [
+        step("Timeout", "s0"), step("Timeout", "s1"), step("Timeout", "s1"),
+        step("GrantVote", "s0", "s1")
+    ], "medium"),
+    witness("negative-double-vote", "negative", "A server cannot vote for two candidates in one term.", [
+        step("Timeout", "s0"), step("GrantVote", "s0", "s2"),
+        step("Timeout", "s1"), step("GrantVote", "s1", "s2")
+    ], "medium"),
+    witness("negative-outdated-log-vote", "negative", "A voter rejects a candidate with an older log.", [
+        *append_two, step("Timeout", "s1"),
+        step("GrantVote", "s1", "s0")
+    ], "medium"),
+    witness("negative-leader-without-majority", "negative", "A self-vote is not a two-server majority.", [
+        step("Timeout", "s0"), step("BecomeLeader", "s0")
+    ]),
+    witness("negative-append-follower", "negative", "A follower cannot append a client entry.", [
+        step("AppendClient", "s0", "v0")
+    ]),
+    witness("negative-append-down-leader", "negative", "A crashed leader cannot append.", [
+        *elect_one, step("Crash", "s0"), step("AppendClient", "s0", "v0")
+    ], "edge"),
+    witness("negative-append-beyond-bound", "negative", "A full bounded log cannot append again.", [
+        *elect_one, step("AppendClient", "s0", "v0"), step("AppendClient", "s0", "v1"),
+        step("AppendClient", "s0", "v0")
+    ], "edge"),
+    witness("negative-replicate-self", "negative", "A leader does not replicate to itself.", [
+        *elect_one, step("Replicate", "s0", "s0")
+    ], "edge"),
+    witness("negative-replicate-follower", "negative", "A follower cannot originate replication.", [
+        step("Replicate", "s0", "s1")
+    ]),
+    witness("negative-replicate-down-peer", "negative", "Replication requires an up follower.", [
+        *elect_two, step("Crash", "s1"), step("Replicate", "s0", "s1")
+    ]),
+    witness("negative-replicate-wrong-entry", "negative", "Replication cannot leave the transferred entry absent.", [
+        *append_two, step("Replicate", "s0", "s1", log='[log EXCEPT ![s1] = <<>>]')
+    ]),
+    witness("negative-commit-without-majority", "negative", "A two-server leader cannot commit its unmatched entry.", [
+        *append_two, step("AdvanceCommit", "s0")
+    ]),
+    witness("negative-commit-older-term-alone", "negative", "An older-term entry alone cannot justify a new-term commit.", [
+        *append_two, step("Replicate", "s0", "s1"), step("Crash", "s0"), step("Recover", "s0"),
+        step("Timeout", "s0"), step("GrantVote", "s0", "s1"), step("BecomeLeader", "s0"),
+        step("Replicate", "s0", "s1"), step("AdvanceCommit", "s0")
+    ], "medium"),
+    witness("negative-recovery-erases-term", "negative", "Recovery cannot erase persistent term state.", [
+        step("Timeout", "s0"), step("Crash", "s0"), step("Recover", "s0", term='[term EXCEPT ![s0] = 0]')
+    ]),
+    witness("negative-recovery-keeps-candidate", "negative", "Recovery cannot retain a volatile candidate role.", [
+        step("Timeout", "s0"), step("Crash", "s0"), step("Recover", "s0", role='[role EXCEPT ![s0] = "candidate"]')
+    ]),
+]
+
+
+mutations = [
+    ("recover-keeps-commit", "omitted_recovery_state", "Recovery fails to reset volatile commit progress.", "positive-recovery-resets-commit",
+     "    /\\ commitIndex' = [commitIndex EXCEPT ![s] = 0]",
+     "    /\\ commitIndex' = [commitIndex EXCEPT ![s] = commitIndex[s]]"),
+    ("timeout-same-term", "stale_epoch", "Timeout does not advance the term.", "positive-timeout",
+     "    /\\ term' = [term EXCEPT ![s] = @ + 1]",
+     "    /\\ term' = term"),
+    ("timeout-no-self-vote", "missing_acknowledgement", "A candidate fails to persist its self-vote.", "positive-timeout",
+     "    /\\ votedFor' = [votedFor EXCEPT ![s] = s]",
+     "    /\\ votedFor' = [votedFor EXCEPT ![s] = Nil]"),
+    ("vote-ignores-log-freshness", "dropped_guard", "GrantVote ignores log freshness.", "negative-outdated-log-vote",
+     "    /\\ UpToDate(c, v)\n", ""),
+    ("vote-allows-double-vote", "dropped_guard", "A voter may switch candidates in one term.", "negative-double-vote",
+     "    /\\ term[c] > term[v] \\/ votedFor[v] \\in {Nil, c}",
+     "    /\\ TRUE"),
+    ("leader-without-quorum", "quorum_threshold", "A candidate becomes leader without a strict majority.", "negative-leader-without-majority",
+     "    /\\ Quorum(votes[c])\n", ""),
+    ("append-max-term", "stale_epoch", "Client entries use MaxTerm instead of the leader's current term.", "positive-append-client",
+     "    /\\ LET newLog == Append(log[l], [term |-> term[l], value |-> value])",
+     "    /\\ LET newLog == Append(log[l], [term |-> MaxTerm, value |-> value])"),
+    ("replicate-never-backtracks", "dropped_guard", "Replication treats every prefix as matching.", "positive-conflict-replacement",
+     "            /\\ IF ~PrefixMatches(l, f, n)",
+     "            /\\ IF FALSE"),
+    ("commit-without-majority", "quorum_threshold", "AdvanceCommit ignores majority replication.", "negative-commit-without-majority",
+     "                /\\ MatchedByQuorum(l, index)\n", ""),
+    ("commit-older-term", "stale_epoch", "An older-term entry may directly justify commit advancement.", "negative-commit-older-term-alone",
+     "                /\\ log[l][index].term = term[l]",
+     "                /\\ TRUE"),
+    ("omit-replication-fairness", "weakened_fairness", "Remove weak fairness for replication.", "no-replication-progress",
+     "Fairness ==\n    /\\ \\A l, f \\in Server : WF_vars(Replicate(l, f))\n    /\\ \\A l \\in Server : WF_vars(AdvanceCommit(l))",
+     "Fairness ==\n    \\A l \\in Server : WF_vars(AdvanceCommit(l))"),
+    ("omit-advance-fairness", "weakened_fairness", "Remove weak fairness for commit advancement.", "no-commit-progress",
+     "Fairness ==\n    /\\ \\A l, f \\in Server : WF_vars(Replicate(l, f))\n    /\\ \\A l \\in Server : WF_vars(AdvanceCommit(l))",
+     "Fairness ==\n    \\A l, f \\in Server : WF_vars(Replicate(l, f))"),
+]
+
+
+def main() -> None:
+    (TASK / "private/traces.yaml").write_text(
+        yaml.safe_dump(
+            {"schema_version": "1.0", "task_id": "term-log-recovery", "witnesses": positive + negative},
+            sort_keys=False,
+            width=120,
+        ),
+        encoding="utf-8",
+    )
+    oracle_text = (ORACLE / "Solution.tla").read_text(encoding="utf-8")
+    MUTANT_ROOT.mkdir(parents=True, exist_ok=True)
+    records = []
+    for identifier, kind, description, distinguishing, old, new in mutations:
+        if oracle_text.count(old) != 1:
+            raise RuntimeError(f"{identifier}: mutation target count is {oracle_text.count(old)}")
+        destination = MUTANT_ROOT / identifier
+        destination.mkdir(parents=True, exist_ok=True)
+        (destination / "Solution.tla").write_text(oracle_text.replace(old, new, 1), encoding="utf-8")
+        shutil.copy2(ORACLE / "Solution.cfg", destination / "Solution.cfg")
+        shutil.copy2(ORACLE / "submission.json", destination / "submission.json")
+        records.append(
+            {
+                "mutant_id": identifier,
+                "kind": kind,
+                "description": description,
+                "changed_assumption": description,
+                "distinguishing_witness": distinguishing,
+                "machine_distinguished": False,
+                "audit_result_digest": None,
+                "failed_gates": [],
+            }
+        )
+    (TASK / "private/mutants.yaml").write_text(
+        yaml.safe_dump(
+            {"schema_version": "1.0", "task_id": "term-log-recovery", "mutants": records},
+            sort_keys=False,
+            width=120,
+        ),
+        encoding="utf-8",
+    )
+
+
+if __name__ == "__main__":
+    main()

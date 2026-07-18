@@ -30,6 +30,16 @@ arbitrary candidate auxiliary state; negative traces must remain unreachable.
 These 40 checks are added to the inclusion/exclusion gates and cannot be
 disabled by a task's fixed check list.
 
+When `private/oracle/Solution.tla` is present, the evaluator also checks the
+candidate's exhaustive-small behavior as a temporal refinement of that frozen
+oracle. This rejects extra behavior that happens to preserve the current hidden
+invariants. If the candidate declares exactly the required observable
+variables, the evaluator checks reverse refinement as well, rejecting omitted
+oracle behavior exhaustively. Candidates with auxiliary variables retain their
+right to a different internal representation: their oracle-inclusion direction
+is evaluated through the projected positive trace basis rather than by forcing
+an invalid one-to-one auxiliary-state mapping.
+
 ## Repeated runs
 
 Report mean pass@1 across three fixed seeds as the primary result. Report

@@ -7,20 +7,22 @@ protocol into a behaviorally faithful TLA+ or PlusCal specification.
 The evaluator deliberately does **not** use source similarity or an LLM judge.
 Private, curator-authored TLA+ checks establish reachability, exclude
 distinguishing bad behaviors, verify hidden safety and liveness properties, and
-exercise parameter robustness. A task passes only when all ten mandatory gates
-pass.
+exercise parameter robustness. Private tasks may additionally run bounded
+temporal refinement in both directions against the frozen oracle; reverse
+refinement is enabled when the candidate uses exactly the observable state
+schema. A task passes only when all ten mandatory gates pass.
 
 ## Current implementation status
 
 This repository contains the evaluator foundation, typed public/private schemas,
 package security checks, a pinned TLA+ toolchain container, hierarchical
 statistics, curator templates, allocation registries, executable fixtures, and
-three machine-validated private-pilot drafts. The 150-task registry is an
+four machine-validated private-pilot drafts. The 150-task registry is an
 allocation plan rather than a fabricated dataset: a task remains `planned` or
 `draft` until every machine audit and independent expert review in the curator
 guide is complete. The current private pilot covers crash-recovery quorum
-reconfiguration, protected-pointer reclamation, and asynchronous ring
-termination detection.
+reconfiguration, protected-pointer reclamation, asynchronous ring termination
+detection, and term-based replicated-log recovery.
 
 ## Quick start
 

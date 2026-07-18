@@ -1,9 +1,17 @@
 import os
+import shutil
 from pathlib import Path
 
 import pytest
 
-from tla_agent_bench.scoring import score_task
+from tla_agent_bench.scoring import (
+    _candidate_inclusion_module,
+    _declared_tla_variables,
+    _oracle_refinement_config,
+    _oracle_refinement_module,
+    _rename_tla_module,
+    score_task,
+)
 from tla_agent_bench.toolchain import TlaToolchain
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,6 +25,43 @@ def _toolchain() -> TlaToolchain:
     return TlaToolchain(jar)
 
 
+def test_oracle_refinement_artifacts_are_well_formed(tmp_path: Path) -> None:
+    source = "---- MODULE Solution ----\nVARIABLE x\n====\n"
+    assert "MODULE Oracle" in _rename_tla_module(source, "Oracle")
+    module = _oracle_refinement_module(["x", "y"])
+    assert "O == INSTANCE Oracle WITH x <- x, y <- y" in module
+    assert "RefinesOracle == O!Spec" in module
+    inclusion = _candidate_inclusion_module(["x", "y"])
+    assert "C == INSTANCE Candidate WITH x <- x, y <- y" in inclusion
+    assert "IncludesCandidate == C!Spec" in inclusion
+    assert _declared_tla_variables("VARIABLES x, y,\n          z\n\nvars == x") == {
+        "x",
+        "y",
+        "z",
+    }
+    assert _declared_tla_variables("VARIABLE x\nVARIABLE y\n") == {"x", "y"}
+    assert _declared_tla_variables("VARIABLES x, tuple[1]\n") is None
+
+    config = tmp_path / "small.cfg"
+    config.write_text(
+        "CONSTANT N = 2\n"
+        "CONSTRAINT Bound\n"
+        "SPECIFICATION CandidateSpec\n"
+        "INVARIANT Safety\n"
+        "PROPERTY Liveness\n"
+        "CHECK_DEADLOCK TRUE\n",
+        encoding="utf-8",
+    )
+    rewritten = _oracle_refinement_config(config)
+    assert "CONSTANT N = 2" in rewritten
+    assert "CONSTRAINT Bound" in rewritten
+    assert "CandidateSpec" not in rewritten
+    assert "INVARIANT Safety" not in rewritten
+    assert rewritten.endswith(
+        "SPECIFICATION Spec\nPROPERTY RefinesOracle\nCHECK_DEADLOCK FALSE\n"
+    )
+
+
 def test_golden_submission_passes_every_gate() -> None:
     result = score_task(
         ROOT / "tasks/dev/token-ring-mutex",
@@ -26,6 +71,54 @@ def test_golden_submission_passes_every_gate() -> None:
     assert result.passed
     assert len(result.gates) == 10
     assert all(gate.passed for gate in result.gates)
+
+
+def test_equivalent_private_oracle_passes_refinement_both_ways(
+    tmp_path: Path,
+) -> None:
+    task = tmp_path / "token-ring-mutex"
+    shutil.copytree(ROOT / "tasks/dev/token-ring-mutex", task)
+    private_oracle = task / "private/oracle"
+    private_oracle.mkdir()
+    shutil.copy2(
+        ROOT / "examples/submissions/token-ring-mutex/golden/Solution.tla",
+        private_oracle / "Solution.tla",
+    )
+    result = score_task(
+        task,
+        ROOT / "examples/submissions/token-ring-mutex/golden",
+        _toolchain(),
+    )
+    gates = {gate.gate: gate for gate in result.gates}
+    assert result.passed
+    assert gates["under_specification"].checks_run == 2
+    assert gates["over_specification"].checks_run == 2
+
+
+def test_private_oracle_refinement_rejects_extra_behavior(tmp_path: Path) -> None:
+    task = tmp_path / "token-ring-mutex"
+    shutil.copytree(ROOT / "tasks/dev/token-ring-mutex", task)
+    private_oracle = task / "private/oracle"
+    private_oracle.mkdir()
+    golden = ROOT / "examples/submissions/token-ring-mutex/golden"
+    shutil.copy2(golden / "Solution.tla", private_oracle / "Solution.tla")
+
+    submission = tmp_path / "permissive"
+    shutil.copytree(golden, submission)
+    source = (submission / "Solution.tla").read_text(encoding="utf-8")
+    source = source.replace(
+        'Pass(p) ==\n    /\\ pc[p] = "idle"\n    /\\ token = p',
+        "Pass(p) ==\n    /\\ token = p",
+    )
+    (submission / "Solution.tla").write_text(source, encoding="utf-8")
+
+    result = score_task(task, submission, _toolchain())
+    gate = next(
+        item for item in result.gates if item.gate == "over_specification"
+    )
+    assert not gate.passed
+    assert gate.diagnostics["builtin-0"]["oracle_refinement"]
+    assert gate.diagnostics["builtin-0"]["exit_code"] != 0
 
 
 def test_stutter_only_submission_is_rejected() -> None:

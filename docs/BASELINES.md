@@ -49,6 +49,8 @@ The current results are pilot diagnostics, not a release score:
 | hazard-snapshot-reclamation | Codex / GPT-5.6 Sol | 1 | 696,372 | 10/10 passed | fail: token limit |
 | ring-credit-termination | Claude Code / Fable 5 | 1 | 271,206 | 10/10 passed after evaluator correction | fail: token limit |
 | ring-credit-termination | Codex / GPT-5.6 Sol | 1 | 579,583 | 10/10 passed | fail: token limit |
+| term-log-recovery | Claude Code / Fable 5 | 1 | 274,625 | 10/10 plus bidirectional refinement passed | fail: token limit |
+| term-log-recovery | Codex / GPT-5.6 Sol | 1 | 1,479,755 | 10/10 plus bidirectional refinement passed | fail: token limit |
 
 The ring run initially appeared to exclude one positive trace. Curator
 inspection found that the trace referenced an oracle-only helper operator,
@@ -57,9 +59,16 @@ was rewritten using only the public constant `N`, all 40 witnesses and 12
 mutants were re-audited, and the Fable submission then passed every semantic
 gate. This corrected result is retained as an evaluator regression lesson.
 
+The term-log submissions were rescored locally after adding exhaustive
+small-scope temporal refinement against the frozen private oracle. Both
+candidate-to-oracle and oracle-to-candidate checks passed for both agents.
+This rules out hidden-invariant blind spots for that finite scope but confirms
+that these official failures come from resource use, not semantic
+reconstruction errors.
+
 These runs show that the 250k total-token limit is already binding, but they do
-not show sufficient semantic hardness: both frontier agents reconstructed the
-single-protocol artifact task behaviorally. Subsequent expert tasks therefore
+not yet show sufficient semantic hardness: both frontier agents reconstructed
+the calibrated artifact tasks behaviorally. Subsequent expert tasks therefore
 prioritize composed protocols, crash/recovery, reconfiguration, delivery
 variants, and weak-memory interactions. No sub-40% claim is valid until three
 eligible seeds exist for every task in a frozen complete scored set.
