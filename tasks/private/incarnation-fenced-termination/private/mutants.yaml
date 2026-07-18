@@ -1,0 +1,148 @@
+schema_version: '1.0'
+task_id: incarnation-fenced-termination
+mutants:
+- mutant_id: ack-by-logical-key
+  kind: stale_epoch
+  description: A stale acknowledgement clears any debt with the same logical key.
+  changed_assumption: A stale acknowledgement clears any debt with the same logical key.
+  distinguishing_witness: negative-stale-ack-discharges
+  machine_distinguished: true
+  audit_result_digest: sha256:57ce7755b5372df4b0f6432d27fe8163ef75edccd480ac52c5c8565c2962526c
+  failed_gates:
+  - positive_inclusion
+  - negative_exclusion
+  - liveness
+- mutant_id: crash-erases-debt
+  kind: omitted_recovery_state
+  description: Crash erases persistent child debt.
+  changed_assumption: Crash erases persistent child debt.
+  distinguishing_witness: positive-debt-survives-recovery
+  machine_distinguished: true
+  audit_result_digest: sha256:5a24800949b31be9e36eb85881528c478ee408967a0f7bf4faba5fc805665695
+  failed_gates:
+  - execution
+  - non_vacuity
+  - positive_inclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: crash-erases-parent
+  kind: omitted_recovery_state
+  description: Crash erases the activation parent.
+  changed_assumption: Crash erases the activation parent.
+  distinguishing_witness: positive-parent-survives-recovery
+  machine_distinguished: true
+  audit_result_digest: sha256:8c0acf0a94ebaf469521716682eac13dca923cf48b729f4b6d31f15192811fd5
+  failed_gates:
+  - negative_exclusion
+  - liveness
+- mutant_id: recover-erases-seen
+  kind: omitted_recovery_state
+  description: Recovery erases logical deduplication state.
+  changed_assumption: Recovery erases logical deduplication state.
+  distinguishing_witness: positive-duplicate-discarded
+  machine_distinguished: true
+  audit_result_digest: sha256:45c0fe519466e0414efe88280bd4d19ade2035db450872658fc017f65326bea8
+  failed_gates:
+  - execution
+  - non_vacuity
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: recover-resets-next-id
+  kind: omitted_recovery_state
+  description: Recovery reuses work identifiers from one.
+  changed_assumption: Recovery reuses work identifiers from one.
+  distinguishing_witness: positive-debt-survives-recovery
+  machine_distinguished: true
+  audit_result_digest: sha256:4bbe5700e0916e905c35b5221bf38001d253355e127aff9a71046239331c4517
+  failed_gates:
+  - execution
+  - non_vacuity
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: duplicate-acks-before-completion
+  kind: missing_acknowledgement
+  description: Any seen duplicate is acknowledged before child completion.
+  changed_assumption: Any seen duplicate is acknowledged before child completion.
+  distinguishing_witness: negative-duplicate-early-ack
+  machine_distinguished: true
+  audit_result_digest: sha256:220c13bb214ad05bdde26800b09c10628aa30b5c308d981fbef4d37772f94f3e
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: deliver-ignores-incarnations
+  kind: stale_epoch
+  description: Work delivery ignores both incarnation fences.
+  changed_assumption: Work delivery ignores both incarnation fences.
+  distinguishing_witness: positive-stale-work-dropped
+  machine_distinguished: true
+  audit_result_digest: sha256:4daf511998a96c72d6a565e99e70a291afa72f26cc42ca7bb7046345724b9892
+  failed_gates:
+  - positive_inclusion
+- mutant_id: reconcile-sender-only
+  kind: stale_epoch
+  description: Reconciliation keeps an obsolete destination incarnation.
+  changed_assumption: Reconciliation keeps an obsolete destination incarnation.
+  distinguishing_witness: positive-destination-reconcile
+  machine_distinguished: true
+  audit_result_digest: sha256:0ebe7bf47c8e5e433e24e6a9bee2df67f6972b308c237d96ca7bf99469dcfaf3
+  failed_gates:
+  - liveness
+- mutant_id: reconcile-drops-stale-traffic
+  kind: fault_model_omission
+  description: Reconciliation deletes old work attempts as if the network lost them.
+  changed_assumption: Reconciliation deletes old work attempts as if the network lost them.
+  distinguishing_witness: positive-stale-work-dropped
+  machine_distinguished: true
+  audit_result_digest: sha256:28df3bdf498d85dca30fd8a8f32dca48d52dbecfb2bdcb63c7f285cf4c167900
+  failed_gates:
+  - positive_inclusion
+- mutant_id: complete-with-child-debt
+  kind: dropped_guard
+  description: A worker can complete before its children acknowledge.
+  changed_assumption: A worker can complete before its children acknowledge.
+  distinguishing_witness: negative-complete-with-debt
+  machine_distinguished: true
+  audit_result_digest: sha256:bbfdf182d02ce64c010d0a39ee746deb903abe924d9fcdc0d89056530af3ff4f
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: declare-active-root
+  kind: dropped_guard
+  description: The root may declare while still active.
+  changed_assumption: The root may declare while still active.
+  distinguishing_witness: negative-declare-active-root
+  machine_distinguished: true
+  audit_result_digest: sha256:d757a70f8bcfdab9a66a7b5b74dabb3b51e291381cdbc1f73826a968c61659f0
+  failed_gates:
+  - execution
+  - non_vacuity
+  - negative_exclusion
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: omit-reconciliation-fairness
+  kind: weakened_fairness
+  description: The specification omits weak fairness for reconciliation.
+  changed_assumption: The specification omits weak fairness for reconciliation.
+  distinguishing_witness: negative-retry-obsolete-debt
+  machine_distinguished: true
+  audit_result_digest: sha256:08db1421e75d68d883af60f940407edf6b1174ec59f1dba3872767eef88d81e2
+  failed_gates:
+  - negative_exclusion
+  - liveness

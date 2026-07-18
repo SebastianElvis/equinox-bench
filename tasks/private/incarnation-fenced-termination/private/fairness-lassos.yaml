@@ -1,0 +1,23 @@
+schema_version: "1.0"
+task_id: incarnation-fenced-termination
+cases:
+  - case_id: fair-diffusion-completes
+    fairness_variant: work delivery, acknowledgement delivery, completion, retry, and declaration weakly fair
+    expected_liveness: true
+    check_id: fair-progress
+    description: A single adopted child completes, acknowledges, and allows root declaration.
+  - case_id: unfair-outstanding-work-stutters
+    fairness_variant: none
+    expected_liveness: false
+    check_id: unfair-stutter
+    description: An outstanding work attempt is never delivered.
+  - case_id: acknowledgement-delivery-omitted
+    fairness_variant: no acknowledgement-delivery transition or fairness
+    expected_liveness: false
+    check_id: missing-ack-delivery
+    description: The child completes but its acknowledgement is never consumed by the root.
+  - case_id: reconciliation-omitted
+    fairness_variant: no reconciliation transition or fairness
+    expected_liveness: false
+    check_id: missing-reconciliation
+    description: A recovered sender retains fenced old debt forever without retagging.

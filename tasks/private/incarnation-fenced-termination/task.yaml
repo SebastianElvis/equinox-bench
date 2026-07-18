@@ -1,0 +1,52 @@
+schema_version: "1.0"
+task_id: incarnation-fenced-termination
+prompt_version: "1.0"
+split: private
+domain: distributed
+category: election-membership-clocks-snapshots-termination
+difficulty: expert
+provenance:
+  source_id: dijkstra-scholten-ewd687
+  lineage: dijkstra-scholten-diffusing-computation-termination
+  license: CC-BY-4.0
+  oracle_kind: semantic_variant
+  semantic_variant_of: dijkstra-scholten-failure-free
+constants:
+  Proc: finite_set
+  Root: member_of_Proc
+  NoWork: model_value
+  MaxWork: positive_integer
+  MaxInc: natural_number
+observable:
+  variables:
+    - {name: active, tla_type: "[Proc -> BOOLEAN]", description: Persistent local activity of each worker.}
+    - {name: up, tla_type: "SUBSET Proc", description: Workers whose current incarnation is running.}
+    - {name: inc, tla_type: "[Proc -> 0..MaxInc]", description: Persistent monotonically increasing worker incarnation.}
+    - {name: parent, tla_type: "[Proc -> Work \\cup {NoWork}]", description: Persistent activation obligation adopted by each non-root worker.}
+    - {name: debt, tla_type: "[Proc -> SUBSET Work]", description: Persistent unacknowledged child obligations owned by each sender.}
+    - {name: nextId, tla_type: "[Proc -> 1..(MaxWork+1)]", description: Persistent next unused work identifier per sender.}
+    - {name: seen, tla_type: "[Proc -> SUBSET WorkKey]", description: Persistent logical work identities observed at each receiver.}
+    - {name: completed, tla_type: "[Proc -> SUBSET WorkKey]", description: Persistent logical work identities already completed at each receiver.}
+    - {name: workNet, tla_type: "SUBSET Work", description: "Reliable, unordered work attempts in transit, including stale attempts."}
+    - {name: ackNet, tla_type: "SUBSET Work", description: "Reliable, unordered acknowledgements in transit, including stale acknowledgements."}
+    - {name: declared, tla_type: "BOOLEAN", description: Whether the root has declared termination.}
+  actions:
+    - {name: SendWork, parameters: [p, q], description: An active worker creates a fresh persistent child debt and sends it.}
+    - {name: DeliverWork, parameters: [p, q, k, si, di], description: "Deliver one exactly tagged work attempt, accepting, deduplicating, or discarding it."}
+    - {name: Complete, parameters: [p], description: A debt-free worker becomes passive and acknowledges its adopted parent obligation.}
+    - {name: Retry, parameters: [p, q, k], description: Retransmit a current-incarnation persistent debt.}
+    - {name: DeliverAck, parameters: [p, q, k, si, di], description: Deliver one acknowledgement and discharge debt only on an exact incarnation match.}
+    - {name: Crash, parameters: [p], description: Stop a running worker without erasing persistent protocol state.}
+    - {name: Recover, parameters: [p], description: Restart a stopped worker in its next incarnation.}
+    - {name: Reconcile, parameters: [p, q, k], description: Retag persistent debt after either endpoint changes incarnation.}
+    - {name: Declare, parameters: [], description: "Let the passive, debt-free root declare termination."}
+  required_operators: [Init, Next, Spec, TypeOK, Safety, Liveness, StateConstraint]
+configurations:
+  - {id: small, config: public/small.cfg, kind: small, timeout_seconds: 120, max_states: 500000}
+  - {id: medium, config: public/medium.cfg, kind: medium, timeout_seconds: 600, max_states: 2000000}
+  - {id: edge, config: public/edge.cfg, kind: edge, timeout_seconds: 180, max_states: 750000}
+allowed_modules: [Integers, Naturals, FiniteSets, TLC]
+has_liveness: true
+has_fault_model: true
+multiphase: true
+curator_status: draft

@@ -18,7 +18,7 @@ passes only when all ten mandatory gates pass.
 This repository contains the evaluator foundation, typed public/private schemas,
 package security checks, a pinned TLA+ toolchain container, hierarchical
 statistics, curator templates, allocation registries, executable fixtures, and
-sixteen machine-validated private-pilot drafts. The 150-task registry is an
+seventeen machine-validated private-pilot drafts. The 150-task registry is an
 allocation plan rather than a fabricated dataset: a task remains `planned` or
 `draft` until every machine audit and independent expert review in the curator
 guide is complete. The current private pilot covers crash-recovery quorum
@@ -34,6 +34,9 @@ neighbor repair, and an ABD-style crash-recovery majority register whose reads
 repair a quorum before returning, plus phased bidirectional ring election with
 exponentially expanding probes and asynchronous reply routing, and a
 drift-bounded quorum lease with crash-persistent fencing.
+The newest pilot adds incarnation-fenced crash recovery to Dijkstra–Scholten
+diffusing-computation termination, preserving parent and debt obligations
+across restart while rejecting stale acknowledgements.
 
 ## Quick start
 

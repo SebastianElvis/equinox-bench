@@ -61,7 +61,7 @@ Every dataset task is required by validation and tests to contain a
 
 ### Private pilot
 
-The private pilot target is 30 tasks: 18 distributed and 12 concurrent. Sixteen
+The private pilot target is 30 tasks: 18 distributed and 12 concurrent. Seventeen
 tasks are complete, machine-validated, committed, and pushed:
 
 | Task | Domain | Provenance | Difficulty |
@@ -82,6 +82,7 @@ tasks are complete, machine-validated, committed, and pushed:
 | `abd-read-repair-register` | distributed | new oracle | expert |
 | `phased-bidirectional-election` | distributed | new oracle | expert |
 | `drift-fenced-quorum-lease` | distributed | new oracle | expert |
+| `incarnation-fenced-termination` | distributed | semantic variant | expert |
 
 Each completed task has 20 positive traces, 20 negative traces, 12 retained
 non-equivalent mutants with 100% machine-verified discrimination, and four
@@ -108,7 +109,7 @@ reclamation. Current evidence:
 
 Three public development fixtures exist as harness anchors; the intended
 30-task public development set has not yet been constructed. The repository
-currently contains 16 machine-complete private pilot tasks. Pilot 12,
+currently contains 17 machine-complete private pilot tasks. Pilot 12,
 `unordered-cut-snapshot`, replaces the classic FIFO-marker assumption with
 reliable unordered delivery and frozen sequence-prefix advertisements; its
 oracle passes all ten gates in Docker with 40/40 audited traces and 12/12
@@ -142,6 +143,14 @@ correctly discharges when a continuously ready quorum is lost, while delayed
 pre-pause operations remain subject to fencing. It passes all ten Docker gates
 with 40/40 audited traces, 12/12 mutants, four liveness variants, and 21,412
 small-scope states.
+
+Pilot 17, `incarnation-fenced-termination`, transforms Dijkstra–Scholten
+diffusing-computation termination into a bounded crash-recovery protocol.
+Persistent parent and child obligations are reconciled across endpoint
+incarnations, while stale work and acknowledgements remain in reliable
+unordered transport. It passes all ten gates locally and in the
+network-disabled container with 40/40 audited traces, 12/12 mutants, and four
+liveness variants.
 
 ### Frontier calibration
 
@@ -357,9 +366,8 @@ Before claiming completion:
 
 1. Run the first rolling frontier checkpoint on the newly integrated ABD
    register, phased bidirectional election, and drift-fenced quorum lease.
-2. Independently audit and integrate the three tasks now under construction:
-   Chase–Lev work stealing, neutralized epoch reclamation, and
-   incarnation-fenced termination detection.
+2. Independently audit and integrate the two remaining tasks now under
+   construction: Chase–Lev work stealing and neutralized epoch reclamation.
 3. Feed checkpoint findings into pilots 20–22, then repeat this
    construct–evaluate–adjust loop until the private pilot reaches 30 tasks.
 4. Freeze pilot 30 and execute the complete three-seed frontier schedule; the

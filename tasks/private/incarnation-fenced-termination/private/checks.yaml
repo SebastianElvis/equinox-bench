@@ -1,0 +1,30 @@
+schema_version: "1.0"
+task_id: incarnation-fenced-termination
+oracle_digest: null
+expected_action_coverage: [SendWork, DeliverWork, Complete, Retry, DeliverAck, Crash, Recover, Reconcile, Declare]
+minimum_mutants: 12
+positive_trace_count: 20
+negative_trace_count: 20
+fairness_lasso_count: 4
+checks:
+  - {id: execute-small, gate: execution, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, max_states: 500000, check_deadlocks: false, description: Exhaust the failure-free two-worker scope.}
+  - {id: execute-medium, gate: execution, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, max_states: 2000000, check_deadlocks: false, description: Exhaust one crash-recovery incarnation.}
+  - {id: execute-edge, gate: execution, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 180, max_states: 750000, check_deadlocks: false, description: Exercise three opaque worker identifiers without crashes.}
+  - {id: reach-work, gate: non_vacuity, module: Check.tla, config: reach-work.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: Fresh work and persistent debt are reachable.}
+  - {id: reach-recovery, gate: non_vacuity, module: Check.tla, config: reach-recovery.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: A worker reaches a successor incarnation.}
+  - {id: include-adoption, gate: positive_inclusion, module: Check.tla, config: reach-adopted.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: A passive receiver adopts an activation parent.}
+  - {id: include-reconciliation, gate: positive_inclusion, module: Check.tla, config: reach-reconcile.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: Persistent debt is retagged after recovery.}
+  - {id: exclude-premature-duplicate-ack, gate: negative_exclusion, module: Check.tla, config: reach-duplicate.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: A retry may remain pending while its adopted child is active.}
+  - {id: exclude-stale-discharge, gate: negative_exclusion, module: Check.tla, config: reach-stale-ack.cfg, expected: invariant_violation, timeout_seconds: 180, check_deadlocks: false, description: Stale acknowledgement traffic coexists with current debt without discharging it.}
+  - {id: accept-immediate-ack, gate: under_specification, module: Check.tla, config: reach-immediate-ack.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: An already attached active receiver acknowledges independent work immediately.}
+  - {id: reject-orphan-obligations, gate: over_specification, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, max_states: 2000000, check_deadlocks: false, description: Every persistent parent remains backed by logical sender debt.}
+  - {id: hidden-safety, gate: safety, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, max_states: 2000000, check_deadlocks: false, description: "Declaration, persistence, and logical-obligation invariants hold."}
+  - {id: fair-progress, gate: liveness, module: Check.tla, config: liveness-fair.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Fair delivery, completion, retry, and declaration finish a diffusing computation."}
+  - {id: candidate-spec-progress, gate: liveness, module: Check.tla, config: liveness-candidate-spec.cfg, expected: success, timeout_seconds: 180, max_states: 500000, check_deadlocks: false, description: The submitted Spec fairness forces declaration despite every bounded crash and stale attempt.}
+  - {id: unfair-stutter, gate: liveness, module: Check.tla, config: liveness-unfair.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: Without fairness an outstanding computation may stutter forever.}
+  - {id: missing-ack-delivery, gate: liveness, module: Check.tla, config: liveness-no-ack.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: Completion cannot reach the root if acknowledgement delivery is omitted.}
+  - {id: missing-declare-fairness, gate: liveness, module: Check.tla, config: liveness-no-declare.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: A quiescent root may stutter if declaration is not fair.}
+  - {id: fair-reconciliation, gate: liveness, module: Check.tla, config: liveness-reconcile-fair.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: Retagging stale debt restores progress after sender recovery.}
+  - {id: missing-reconciliation, gate: liveness, module: Check.tla, config: liveness-no-reconcile.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: Recovery without reconciliation leaves old debt permanently fenced.}
+  - {id: participant-shape, gate: robustness, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 180, max_states: 750000, check_deadlocks: false, description: Three-process topology and opaque names preserve invariants.}
+  - {id: crash-bound-change, gate: robustness, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, max_states: 2000000, check_deadlocks: false, description: Enabling one recovery incarnation preserves all verdicts.}

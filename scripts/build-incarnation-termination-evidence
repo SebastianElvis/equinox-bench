@@ -1,0 +1,291 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import shutil
+from pathlib import Path
+
+import yaml
+
+
+ROOT = Path(__file__).resolve().parents[1]
+TASK = ROOT / "tasks/private/incarnation-fenced-termination"
+ORACLE = ROOT / "examples/submissions/incarnation-fenced-termination/oracle"
+MUTANT_ROOT = ROOT / "curation/mutants/incarnation-fenced-termination"
+
+
+def step(action: str, *args: str, **post: str) -> dict:
+    return {"action": action, "arguments": list(args), "post": post}
+
+
+def witness(identifier: str, kind: str, description: str, steps: list[dict], config: str = "small") -> dict:
+    return {
+        "witness_id": identifier,
+        "kind": kind,
+        "description": description,
+        "steps": steps,
+        "config": config,
+        "machine_validated": False,
+        "audit_result_digest": None,
+    }
+
+
+send = [step("SendWork", "p0", "p1")]
+adopt = [*send, step("DeliverWork", "p0", "p1", "1", "0", "0")]
+child_done = [*adopt, step("Complete", "p1")]
+acked = [*child_done, step("DeliverAck", "p0", "p1", "1", "0", "0")]
+declared = [*acked, step("Complete", "p0"), step("Declare")]
+sender_reconciled = [
+    *send,
+    step("Crash", "p0"),
+    step("Recover", "p0"),
+    step("Reconcile", "p0", "p1", "1"),
+]
+receiver_reconciled = [
+    *send,
+    step("Crash", "p1"),
+    step("Recover", "p1"),
+    step("Reconcile", "p0", "p1", "1"),
+]
+stale_ack = [
+    *adopt,
+    step("Crash", "p0"),
+    step("Recover", "p0"),
+    step("Reconcile", "p0", "p1", "1"),
+    step("Complete", "p1"),
+]
+stale_ack_delivered = [
+    *stale_ack,
+    step("DeliverAck", "p0", "p1", "1", "0", "0"),
+]
+
+positive = [
+    witness("positive-send-creates-debt", "positive", "A fresh send persists one exactly tagged debt.", [
+        step("SendWork", "p0", "p1",
+             debt='[debt EXCEPT ![p0] = @ \\cup {[src |-> p0, dst |-> p1, id |-> 1, sinc |-> 0, dinc |-> 0]}]')
+    ]),
+    witness("positive-passive-adopts", "positive", "A passive receiver adopts the delivered attempt as parent.", [
+        *send, step("DeliverWork", "p0", "p1", "1", "0", "0",
+                    active='[active EXCEPT ![p1] = TRUE]')
+    ]),
+    witness("positive-child-completes", "positive", "A debt-free child becomes passive and emits its saved acknowledgement.", child_done),
+    witness("positive-current-ack-discharges", "positive", "An exact current acknowledgement discharges sender debt.", [
+        *child_done, step("DeliverAck", "p0", "p1", "1", "0", "0",
+                          debt='[debt EXCEPT ![p0] = {}]')
+    ]),
+    witness("positive-root-completes", "positive", "A debt-free root becomes passive.", [*acked, step("Complete", "p0")]),
+    witness("positive-root-declares", "positive", "The passive debt-free root declares termination.", declared),
+    witness("positive-root-crashes", "positive", "The running root can crash before its final incarnation.", [
+        step("Crash", "p0", up='Proc \\ {p0}')
+    ], "medium"),
+    witness("positive-root-recovers", "positive", "A crashed root enters its next incarnation.", [
+        step("Crash", "p0"), step("Recover", "p0", inc='[inc EXCEPT ![p0] = 1]')
+    ], "medium"),
+    witness("positive-child-recovers", "positive", "A crashed child enters its next incarnation.", [
+        step("Crash", "p1"), step("Recover", "p1", inc='[inc EXCEPT ![p1] = 1]')
+    ], "medium"),
+    witness("positive-sender-reconcile", "positive", "Sender recovery retags persistent debt.", sender_reconciled, "medium"),
+    witness("positive-destination-reconcile", "positive", "Destination recovery retags persistent debt.", receiver_reconciled, "medium"),
+    witness("positive-stale-work-dropped", "positive", "An old sender-incarnation attempt is delivered without activation.", [
+        *sender_reconciled,
+        step("DeliverWork", "p0", "p1", "1", "0", "0", parent="parent")
+    ], "medium"),
+    witness("positive-parent-survives-recovery", "positive", "An adopted parent remains exact across receiver recovery.", [
+        *adopt, step("Crash", "p1"), step("Recover", "p1", parent="parent")
+    ], "medium"),
+    witness("positive-debt-survives-recovery", "positive", "Sender debt survives its crash and recovery.", [
+        *send, step("Crash", "p0"), step("Recover", "p0", debt="debt")
+    ], "medium"),
+    witness("positive-duplicate-pending", "positive", "A retry of adopted unfinished work can be in flight.", [
+        *adopt, step("Retry", "p0", "p1", "1")
+    ]),
+    witness("positive-duplicate-discarded", "positive", "An unfinished duplicate is consumed without acknowledgement.", [
+        *adopt, step("Retry", "p0", "p1", "1"),
+        step("DeliverWork", "p0", "p1", "1", "0", "0", ackNet="ackNet")
+    ]),
+    witness("positive-stale-ack-retained", "positive", "Completion after sender recovery emits the exact old parent acknowledgement.", stale_ack, "medium"),
+    witness("positive-stale-ack-no-discharge", "positive", "Delivering an obsolete acknowledgement preserves current debt.", [
+        *stale_ack, step("DeliverAck", "p0", "p1", "1", "0", "0", debt="debt")
+    ], "medium"),
+    witness("positive-completed-retry-ack", "positive", "A retry of completed logical work receives a current acknowledgement.", [
+        *stale_ack_delivered,
+        step("DeliverWork", "p0", "p1", "1", "1", "0")
+    ], "medium"),
+    witness("positive-nested-three-worker", "positive", "A child can diffuse work to a third worker.", [
+        step("SendWork", "p0", "p1"),
+        step("DeliverWork", "p0", "p1", "1", "0", "0"),
+        step("SendWork", "p1", "p2"),
+        step("DeliverWork", "p1", "p2", "1", "0", "0")
+    ], "edge"),
+]
+
+negative = [
+    witness("negative-self-send", "negative", "A worker cannot send to itself.", [step("SendWork", "p0", "p0")]),
+    witness("negative-passive-send", "negative", "An initially passive worker cannot diffuse work.", [step("SendWork", "p1", "p0")]),
+    witness("negative-second-id-beyond-bound", "negative", "A sender cannot exceed the work bound.", [
+        *send, step("SendWork", "p0", "p1")
+    ]),
+    witness("negative-fabricated-work", "negative", "Delivery cannot fabricate absent work.", [
+        step("DeliverWork", "p0", "p1", "1", "0", "0")
+    ]),
+    witness("negative-wrong-work-tag", "negative", "Delivery names the exact attempt's tags.", [
+        *send, step("DeliverWork", "p0", "p1", "1", "1", "0")
+    ], "medium"),
+    witness("negative-complete-with-debt", "negative", "An active sender cannot complete with child debt.", [
+        *send, step("Complete", "p0")
+    ]),
+    witness("negative-complete-passive", "negative", "A passive non-root cannot complete.", [step("Complete", "p1")]),
+    witness("negative-declare-active-root", "negative", "An active root cannot declare.", [step("Declare")]),
+    witness("negative-declare-with-debt", "negative", "The root cannot declare with child debt.", [
+        *send, step("Complete", "p0"), step("Declare")
+    ]),
+    witness("negative-send-after-declaration", "negative", "No work starts after termination is declared.", [
+        step("Complete", "p0"), step("Declare"), step("SendWork", "p0", "p1")
+    ]),
+    witness("negative-recover-running", "negative", "A running worker cannot recover.", [step("Recover", "p0")], "medium"),
+    witness("negative-crash-at-last-incarnation", "negative", "The final incarnation cannot crash.", [
+        step("Crash", "p0"), step("Recover", "p0"), step("Crash", "p0")
+    ], "medium"),
+    witness("negative-retry-absent-debt", "negative", "Retry cannot invent debt.", [step("Retry", "p0", "p1", "1")]),
+    witness("negative-retry-obsolete-debt", "negative", "Old sender tags must reconcile before retry.", [
+        *send, step("Crash", "p0"), step("Recover", "p0"), step("Retry", "p0", "p1", "1")
+    ], "medium"),
+    witness("negative-reconcile-current", "negative", "Current debt cannot reconcile gratuitously.", [
+        *send, step("Reconcile", "p0", "p1", "1")
+    ], "medium"),
+    witness("negative-reconcile-absent", "negative", "Reconciliation cannot invent an obligation.", [
+        step("Reconcile", "p0", "p1", "1")
+    ], "medium"),
+    witness("negative-fabricated-ack", "negative", "Acknowledgement delivery cannot fabricate traffic.", [
+        step("DeliverAck", "p0", "p1", "1", "0", "0")
+    ]),
+    witness("negative-stale-ack-discharges", "negative", "An obsolete acknowledgement cannot clear retagged debt.", [
+        *stale_ack,
+        step("DeliverAck", "p0", "p1", "1", "0", "0",
+             debt='[debt EXCEPT ![p0] = {}]')
+    ], "medium"),
+    witness("negative-duplicate-early-ack", "negative", "An unfinished adopted retry cannot be acknowledged.", [
+        *adopt, step("Retry", "p0", "p1", "1"),
+        step("DeliverWork", "p0", "p1", "1", "0", "0",
+             ackNet='ackNet \\cup {[src |-> p0, dst |-> p1, id |-> 1, sinc |-> 0, dinc |-> 0]}')
+    ]),
+    witness("negative-recovery-erases-parent", "negative", "Recovery cannot erase a persistent parent.", [
+        *adopt, step("Crash", "p1"), step("Recover", "p1",
+                                          parent='[parent EXCEPT ![p1] = NoWork]')
+    ], "medium"),
+]
+
+
+def replace_once(text: str, old: str, new: str) -> str:
+    if text.count(old) != 1:
+        raise RuntimeError(f"mutation target count {text.count(old)} for {old!r}")
+    return text.replace(old, new, 1)
+
+
+mutations = [
+    ("ack-by-logical-key", "stale_epoch", "A stale acknowledgement clears any debt with the same logical key.",
+     "negative-stale-ack-discharges",
+     lambda t: replace_once(
+         t,
+         "IF /\\ si = inc[p]\n                  /\\ di = inc[q]\n                  /\\ w \\in debt[p]\n               THEN [debt EXCEPT ![p] = @ \\ {w}]\n               ELSE debt",
+         "IF \\E d \\in debt[p] : Key(d) = Key(w)\n"
+         "               THEN [debt EXCEPT ![p] = {d \\in @ : Key(d) # Key(w)}]\n"
+         "               ELSE debt")),
+    ("crash-erases-debt", "omitted_recovery_state", "Crash erases persistent child debt.",
+     "positive-debt-survives-recovery",
+     lambda t: replace_once(t, "/\\ up' = up \\ {p}\n    /\\ UNCHANGED <<active, inc, parent, debt, nextId, seen,",
+                            "/\\ up' = up \\ {p}\n    /\\ debt' = [debt EXCEPT ![p] = {}]\n    /\\ UNCHANGED <<active, inc, parent, nextId, seen,")),
+    ("crash-erases-parent", "omitted_recovery_state", "Crash erases the activation parent.",
+     "positive-parent-survives-recovery",
+     lambda t: replace_once(t, "/\\ up' = up \\ {p}\n    /\\ UNCHANGED <<active, inc, parent, debt, nextId, seen,",
+                            "/\\ up' = up \\ {p}\n    /\\ parent' = [parent EXCEPT ![p] = NoWork]\n    /\\ UNCHANGED <<active, inc, debt, nextId, seen,")),
+    ("recover-erases-seen", "omitted_recovery_state", "Recovery erases logical deduplication state.",
+     "positive-duplicate-discarded",
+     lambda t: replace_once(t, "/\\ inc' = [inc EXCEPT ![p] = @ + 1]\n    /\\ UNCHANGED <<active, parent, debt, nextId, seen,",
+                            "/\\ inc' = [inc EXCEPT ![p] = @ + 1]\n    /\\ seen' = [seen EXCEPT ![p] = {}]\n    /\\ UNCHANGED <<active, parent, debt, nextId,")),
+    ("recover-resets-next-id", "omitted_recovery_state", "Recovery reuses work identifiers from one.",
+     "positive-debt-survives-recovery",
+     lambda t: replace_once(t, "/\\ inc' = [inc EXCEPT ![p] = @ + 1]\n    /\\ UNCHANGED <<active, parent, debt, nextId, seen,",
+                            "/\\ inc' = [inc EXCEPT ![p] = @ + 1]\n    /\\ nextId' = [nextId EXCEPT ![p] = 1]\n    /\\ UNCHANGED <<active, parent, debt, seen,")),
+    ("duplicate-acks-before-completion", "missing_acknowledgement", "Any seen duplicate is acknowledged before child completion.",
+     "negative-duplicate-early-ack",
+     lambda t: replace_once(t, "\\/ wk \\in completed[q]\n                       \\/ (wk \\notin seen[q] /\\ active[q])",
+                            "\\/ wk \\in seen[q]\n                       \\/ (wk \\notin seen[q] /\\ active[q])")),
+    ("deliver-ignores-incarnations", "stale_epoch", "Work delivery ignores both incarnation fences.",
+     "positive-stale-work-dropped",
+     lambda t: replace_once(t, "/\\ si = inc[p]\n                /\\ di = inc[q]\n                /\\ w \\in debt[p]",
+                            "/\\ \\E d \\in debt[p] : Key(d) = wk")),
+    ("reconcile-sender-only", "stale_epoch", "Reconciliation keeps an obsolete destination incarnation.",
+     "positive-destination-reconcile",
+     lambda t: replace_once(
+         t,
+         "LET fresh ==\n                  [src |-> p, dst |-> q, id |-> k,\n"
+         "                   sinc |-> inc[p], dinc |-> inc[q]]",
+         "LET fresh ==\n                  [src |-> p, dst |-> q, id |-> k,\n"
+         "                   sinc |-> inc[p], dinc |-> old.dinc]")),
+    ("reconcile-drops-stale-traffic", "fault_model_omission", "Reconciliation deletes old work attempts as if the network lost them.",
+     "positive-stale-work-dropped",
+     lambda t: replace_once(t, "/\\ workNet' = workNet \\cup {fresh}",
+                            "/\\ workNet' = {w \\in workNet : Key(w) # Key(old)} \\cup {fresh}")),
+    ("complete-with-child-debt", "dropped_guard", "A worker can complete before its children acknowledge.",
+     "negative-complete-with-debt",
+     lambda t: replace_once(t, "    /\\ debt[p] = {}\n    /\\ p = Root", "    /\\ p = Root")),
+    ("declare-active-root", "dropped_guard", "The root may declare while still active.",
+     "negative-declare-active-root",
+     lambda t: replace_once(t, "    /\\ ~active[Root]\n    /\\ debt[Root] = {}", "    /\\ debt[Root] = {}")),
+    ("omit-reconciliation-fairness", "weakened_fairness", "The specification omits weak fairness for reconciliation.",
+     "negative-retry-obsolete-debt",
+     lambda t: replace_once(
+         t,
+         "    /\\ \\A p, q \\in Proc, k \\in 1..MaxWork : WF_vars(Reconcile(p, q, k))\n",
+         "")),
+]
+
+
+def main() -> None:
+    private = TASK / "private"
+    private.mkdir(parents=True, exist_ok=True)
+    (private / "traces.yaml").write_text(
+        yaml.safe_dump(
+            {"schema_version": "1.0", "task_id": TASK.name, "witnesses": [*positive, *negative]},
+            sort_keys=False,
+            width=110,
+        ),
+        encoding="utf-8",
+    )
+    (private / "oracle").mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ORACLE / "Solution.tla", private / "oracle/Solution.tla")
+
+    oracle_text = (ORACLE / "Solution.tla").read_text(encoding="utf-8")
+    if MUTANT_ROOT.exists():
+        shutil.rmtree(MUTANT_ROOT)
+    MUTANT_ROOT.mkdir(parents=True)
+    records = []
+    for mutant_id, kind, description, distinguishing, transform in mutations:
+        destination = MUTANT_ROOT / mutant_id
+        destination.mkdir()
+        mutated = transform(oracle_text)
+        (destination / "Solution.tla").write_text(mutated, encoding="utf-8")
+        shutil.copyfile(ORACLE / "Solution.cfg", destination / "Solution.cfg")
+        shutil.copyfile(ORACLE / "submission.json", destination / "submission.json")
+        records.append({
+            "mutant_id": mutant_id,
+            "kind": kind,
+            "description": description,
+            "changed_assumption": description,
+            "distinguishing_witness": distinguishing,
+            "machine_distinguished": False,
+            "audit_result_digest": None,
+            "failed_gates": [],
+        })
+    (private / "mutants.yaml").write_text(
+        yaml.safe_dump(
+            {"schema_version": "1.0", "task_id": TASK.name, "mutants": records},
+            sort_keys=False,
+            width=110,
+        ),
+        encoding="utf-8",
+    )
+
+
+if __name__ == "__main__":
+    main()
