@@ -1,0 +1,69 @@
+schema_version: "1.0"
+task_id: helped-faa-wait-free-queue
+prompt_version: "1.0"
+split: private
+domain: concurrent
+category: concurrent-data-structures
+difficulty: expert
+provenance:
+  source_id: yang-mellor-crummey-wfq-ppopp16
+  lineage: faa-fast-slow-helped-wait-free-queue
+  license: MIT-artifact-new-Apache-2.0-oracle
+  oracle_kind: new_oracle
+constants:
+  Thread: finite_set_of_at_least_two_model_values
+  Value: finite_nonempty_set
+  MaxTicket: positive_integer
+  RetryLimit: nonnegative_integer
+  MaxActive: positive_integer
+  NoValue: model_value_outside_Value
+  EmptyResult: distinct_model_value
+  OkResult: distinct_model_value
+  EmptyCell: distinct_model_value
+  SkippedCell: distinct_model_value
+  NoThread: model_value_outside_Thread
+observable:
+  variables:
+    - {name: phase, tla_type: "[Thread -> Phase]", description: Per-thread operation phase using the exact prompt strings.}
+    - {name: op, tla_type: "[Thread -> {none, enqueue, dequeue}]", description: Operation announced by each thread.}
+    - {name: input, tla_type: "[Thread -> Value union {NoValue}]", description: Enqueue argument or NoValue.}
+    - {name: output, tla_type: "[Thread -> Value union {NoValue, EmptyResult, OkResult}]", description: Completed result.}
+    - {name: ticket, tla_type: "[Thread -> 0..MaxTicket]", description: Current fast-path ticket; zero means none.}
+    - {name: retries, tla_type: "[Thread -> 0..RetryLimit]", description: Failed fast attempts already consumed.}
+    - {name: enqIndex, tla_type: "1..(MaxTicket + 1)", description: Next enqueue fetch-and-add ticket.}
+    - {name: deqIndex, tla_type: "1..(MaxTicket + 1)", description: Next dequeue fetch-and-add ticket.}
+    - {name: cellValue, tla_type: "[1..MaxTicket -> Value union {EmptyCell, SkippedCell}]", description: Infinite-array prefix cell contents.}
+    - {name: cellTaken, tla_type: "[1..MaxTicket -> BOOLEAN]", description: Whether a value cell has been claimed by a dequeue.}
+    - {name: cellEnqReq, tla_type: "[1..MaxTicket -> Thread union {NoThread}]", description: Slow enqueue request installed in each cell.}
+    - {name: cellDeqReq, tla_type: "[1..MaxTicket -> Thread union {NoThread}]", description: Slow dequeue request installed in each cell.}
+    - {name: reqStage, tla_type: "[Thread -> RequestStage]", description: Published helping-request stage.}
+    - {name: reqTicket, tla_type: "[Thread -> 0..MaxTicket]", description: Cell currently reserved for a slow request.}
+    - {name: reqResult, tla_type: "[Thread -> Value union {NoValue, EmptyResult, OkResult}]", description: Result written by a helper.}
+    - {name: claimedBy, tla_type: "[Thread -> Thread union {NoThread}]", description: Helper currently responsible for a request.}
+    - {name: completed, tla_type: "duplicate-free Seq(Thread)", description: Operation completion order.}
+  actions:
+    - {name: BeginEnqueue, parameters: [p, v], description: Begin one enqueue operation.}
+    - {name: BeginDequeue, parameters: [p], description: Begin one dequeue operation.}
+    - {name: ReserveEnqueue, parameters: [p], description: Atomically fetch and advance the enqueue index.}
+    - {name: ReserveDequeue, parameters: [p], description: Atomically fetch and advance the dequeue index.}
+    - {name: PublishFast, parameters: [p], description: Deposit an enqueue value into its vacant fast-path cell.}
+    - {name: TakeFast, parameters: [p], description: Claim the earliest eligible value on the fast path.}
+    - {name: ObserveEmpty, parameters: [p], description: Mark an unreserved cell skipped and return empty.}
+    - {name: RetryFast, parameters: [p], description: Consume fast-path patience and reserve another ticket.}
+    - {name: AnnounceSlow, parameters: [p], description: Publish a request after exhausting fast retries.}
+    - {name: ClaimRequest, parameters: [h, p], description: A helper claims a published request.}
+    - {name: HelpReserve, parameters: [h, p], description: A helper fetches a new ticket for the request.}
+    - {name: HelpInstall, parameters: [h, p], description: Install the request pointer in its candidate cell.}
+    - {name: HelpRetry, parameters: [h, p], description: Abandon an unusable slow-path cell and continue helping.}
+    - {name: HelpComplete, parameters: [h, p], description: Linearize the installed enqueue or dequeue request.}
+    - {name: FinishHelped, parameters: [p], description: Return the result written by a helper.}
+  required_operators: [Init, Next, Spec, TypeOK, Safety, Liveness, StateConstraint]
+configurations:
+  - {id: small, config: public/small.cfg, kind: small, timeout_seconds: 120, max_states: 300000}
+  - {id: medium, config: public/medium.cfg, kind: medium, timeout_seconds: 120, max_states: 500000}
+  - {id: edge, config: public/edge.cfg, kind: edge, timeout_seconds: 120, max_states: 500000}
+allowed_modules: [Naturals, Sequences, FiniteSets, TLC]
+has_liveness: true
+has_fault_model: false
+multiphase: true
+curator_status: draft

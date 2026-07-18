@@ -1,0 +1,32 @@
+schema_version: "1.0"
+task_id: helped-faa-wait-free-queue
+title: Helped fetch-and-increment queue
+summary: >
+  A bounded model of a wait-free FIFO queue whose fast FAA path falls back to
+  published per-thread requests completed by peer helpers.
+selection_rationale: >
+  The lineage combines monotone ticket allocation, permanent skipped cells,
+  justified empty returns, request ownership, fast/slow paths, and progress
+  obligations. These interacting rules make executable but behaviorally
+  incorrect specifications easy to write.
+references:
+  - title: A Wait-Free Queue as Fast as Fetch-and-Add
+    venue: PPoPP 2016
+    doi: https://doi.org/10.1145/2851141.2851168
+    paper_url: https://chaoran.me/assets/pdf/wfq-ppopp16.pdf
+  - title: Authors' Fast Wait Free Queue artifact
+    url: https://github.com/chaoran/fast-wait-free-queue
+    pinned_commit: d41ec16e5169c864e5fdbe05e1988358bd335fa0
+    license: MIT
+provenance_kind: new_oracle
+domain: concurrent
+category: concurrent-data-structures
+difficulty: expert
+has_liveness: true
+multiphase: true
+curator_status: draft
+remaining_reviews:
+  - independent source/model review
+  - adjudicator signoff
+  - blind reconstruction
+  - lexical leakage audit

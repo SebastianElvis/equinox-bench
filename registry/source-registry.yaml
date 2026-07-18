@@ -300,3 +300,15 @@ sources:
     license_verified: true
     public_tla_exposure: full
     notes: Upstream executable EPaxos TLA+ artifact, module SHA-256 ab2b9a46c4bd76ec4c80230778e8a83796b421170a1b015da85f36aa304df6a4 and license SHA-256 c8e80286d1db532312e8d662a0945d6392299032567253617b827cf47bdd02c8. The SOSP paper is archived at docs/related-work/2013-moraru-egalitarian-paxos-sosp.pdf with SHA-256 4c8a6c44e32ebcca5ed0b182af5ecb8e8b5a7f83d8a732d47869f7314847d0aa. The task retains a finite audited fast/slow/prepare slice and records the known recovery-correctness caveat.
+  - source_id: yang-mellor-crummey-wfq-ppopp16
+    title: A Wait-Free Queue as Fast as Fetch-and-Add
+    kind: paper_and_executable_artifact_informed_new_oracle
+    url: https://github.com/chaoran/fast-wait-free-queue
+    revision: d41ec16e5169c864e5fdbe05e1988358bd335fa0
+    venue: PPoPP
+    year: 2016
+    doi: 10.1145/2851141.2851168
+    license: MIT artifact; source-paper copyright; newly authored benchmark material is Apache-2.0
+    license_verified: true
+    public_tla_exposure: none
+    notes: Primary source for the fast FAA path, permanent empty-cell markers, bounded patience, published slow requests, and peer helping. The paper is archived at docs/related-work/2016-yang-mellor-crummey-wait-free-faa-queue.pdf with SHA-256 e0103ba90f2b05e19d394a368e6e7012444c9467a975738d4c596b021e4cd398; the pinned authors' MIT artifact commit is d41ec16e5169c864e5fdbe05e1988358bd335fa0 and its notice is archived adjacent to the paper. The bounded sequentially consistent TLA+ oracle is independently authored.

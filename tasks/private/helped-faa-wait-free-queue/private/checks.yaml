@@ -1,0 +1,235 @@
+schema_version: '1.0'
+task_id: helped-faa-wait-free-queue
+oracle_digest: null
+expected_action_coverage:
+- BeginEnqueue
+- BeginDequeue
+- ReserveEnqueue
+- ReserveDequeue
+- PublishFast
+- TakeFast
+- ObserveEmpty
+- RetryFast
+- AnnounceSlow
+- ClaimRequest
+- HelpReserve
+- HelpInstall
+- HelpRetry
+- HelpComplete
+- FinishHelped
+minimum_mutants: 13
+positive_trace_count: 23
+negative_trace_count: 22
+fairness_lasso_count: 5
+checks:
+- id: execute-small
+  gate: execution
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  max_states: 500000
+  check_deadlocks: false
+  description: Exhaust the small fast/slow helping scope.
+- id: execute-medium
+  gate: execution
+  module: Check.tla
+  config: success-medium.cfg
+  expected: success
+  timeout_seconds: 120
+  max_states: 500000
+  check_deadlocks: false
+  description: Exhaust the medium fast/slow helping scope.
+- id: execute-edge
+  gate: execution
+  module: Check.tla
+  config: success-edge.cfg
+  expected: success
+  timeout_seconds: 120
+  max_states: 500000
+  check_deadlocks: false
+  description: Exhaust the edge fast/slow helping scope.
+- id: reach-begin
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-begin.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: An operation can begin.
+- id: reach-reservation
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-reservation.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: FAA reservation is reachable.
+- id: reach-fast-publish
+  gate: positive_inclusion
+  module: Check.tla
+  config: reach-fast-publish.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: Fast enqueue publication is reachable.
+- id: reach-fast-take
+  gate: positive_inclusion
+  module: Check.tla
+  config: reach-fast-take.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: Fast dequeue consumption is reachable.
+- id: reach-empty
+  gate: positive_inclusion
+  module: Check.tla
+  config: reach-empty.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: A justified empty return is reachable.
+- id: reach-announcement
+  gate: positive_inclusion
+  module: Check.tla
+  config: reach-announcement.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: Slow-path request publication is reachable.
+- id: reach-claim
+  gate: positive_inclusion
+  module: Check.tla
+  config: reach-claim.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: Request claiming is reachable.
+- id: reach-help-reserve
+  gate: positive_inclusion
+  module: Check.tla
+  config: reach-help-reserve.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: Helping reservation is reachable.
+- id: reach-install
+  gate: positive_inclusion
+  module: Check.tla
+  config: reach-install.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: Per-cell request installation is reachable.
+- id: reach-help-done
+  gate: positive_inclusion
+  module: Check.tla
+  config: reach-help-done.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: Helper completion is reachable.
+- id: reach-help-return
+  gate: positive_inclusion
+  module: Check.tla
+  config: reach-help-return.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: The requester can return a helper result.
+- id: reject-invalid-projection
+  gate: negative_exclusion
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: Exhaustive states preserve ticket, request, and FIFO evidence.
+- id: accept-oracle-basis
+  gate: under_specification
+  module: Check.tla
+  config: reach-help-return.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: The complete helping path remains admitted.
+- id: reject-extra-behavior
+  gate: over_specification
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: Projected behaviors satisfy the frozen hidden schema.
+- id: hidden-safety
+  gate: safety
+  module: Check.tla
+  config: success-medium.cfg
+  expected: success
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: FIFO settlement and helper ownership hold exhaustively.
+- id: candidate-spec-progress
+  gate: liveness
+  module: Check.tla
+  config: liveness-candidate-spec.cfg
+  expected: success
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: Candidate Spec completes every started operation.
+- id: candidate-exact-fairness
+  gate: liveness
+  module: Check.tla
+  config: liveness-candidate-fairness.cfg
+  expected: success
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: Candidate Spec entails every stated fairness obligation.
+- id: unfair-stutter
+  gate: liveness
+  module: Check.tla
+  config: liveness-unfair.cfg
+  expected: temporal_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: No fairness permits a started operation to stall.
+- id: missing-claim-fairness
+  gate: liveness
+  module: Check.tla
+  config: liveness-no-claim.cfg
+  expected: temporal_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: Published requests can starve without claim fairness.
+- id: missing-complete-fairness
+  gate: liveness
+  module: Check.tla
+  config: liveness-no-complete.cfg
+  expected: temporal_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: Installed requests can starve without completion fairness.
+- id: missing-finish-fairness
+  gate: liveness
+  module: Check.tla
+  config: liveness-no-finish.cfg
+  expected: temporal_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: A done request can wait forever without return fairness.
+- id: three-thread-helping
+  gate: robustness
+  module: Check.tla
+  config: success-medium.cfg
+  expected: success
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: A third thread may help either requester.
+- id: retry-scope
+  gate: robustness
+  module: Check.tla
+  config: success-edge.cfg
+  expected: success
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: One fast retry preserves the protocol invariants.

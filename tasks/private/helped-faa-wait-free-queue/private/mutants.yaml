@@ -1,0 +1,146 @@
+schema_version: '1.0'
+task_id: helped-faa-wait-free-queue
+mutants:
+- mutant_id: publish-skipped-cell
+  kind: dropped_guard
+  description: Fast enqueue treats a permanently skipped cell as vacant.
+  changed_assumption: Fast enqueue treats a permanently skipped cell as vacant.
+  distinguishing_witness: negative-publish-skipped
+  machine_distinguished: true
+  audit_result_digest: sha256:7856298d1b1f849f510105a5937c06fb12e0c569883ef50745f300038a19c4e1
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - robustness
+- mutant_id: take-out-of-order
+  kind: dropped_guard
+  description: Fast dequeue ignores unsettled lower cells.
+  changed_assumption: Fast dequeue ignores unsettled lower cells.
+  distinguishing_witness: negative-out-of-order-take
+  machine_distinguished: true
+  audit_result_digest: sha256:a4de90ad679c71ab5569d0d9bad046b02416d73d427e85742a603f42cd9d8c44
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - robustness
+- mutant_id: empty-despite-reservation
+  kind: split_atomic_action
+  description: A dequeue returns empty despite an in-flight enqueue reservation.
+  changed_assumption: A dequeue returns empty despite an in-flight enqueue reservation.
+  distinguishing_witness: negative-empty-after-enqueue-reserved
+  machine_distinguished: true
+  audit_result_digest: sha256:d87ef3bef7da2870232530fa970b670933d17e116af4c2dd29f91562c7262a1c
+  failed_gates:
+  - negative_exclusion
+  - over_specification
+- mutant_id: retry-while-success-enabled
+  kind: dropped_guard
+  description: A fast operation may abandon a usable cell.
+  changed_assumption: A fast operation may abandon a usable cell.
+  distinguishing_witness: negative-retry-while-success-enabled
+  machine_distinguished: true
+  audit_result_digest: sha256:e6dfaf745852503792f6e892461eed1afd864f616ed4005b9205f48ece8ddc07
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: announce-before-patience
+  kind: dropped_guard
+  description: Slow-path publication may occur before patience is exhausted.
+  changed_assumption: Slow-path publication may occur before patience is exhausted.
+  distinguishing_witness: negative-announce-before-limit
+  machine_distinguished: true
+  audit_result_digest: sha256:6b71356988743cf498f17dc11e119069840f53c582831a0f6eb53ac6831c1e95
+  failed_gates:
+  - execution
+  - negative_exclusion
+- mutant_id: double-claim-request
+  kind: dropped_guard
+  description: A second helper may replace the recorded helper.
+  changed_assumption: A second helper may replace the recorded helper.
+  distinguishing_witness: negative-double-claim
+  machine_distinguished: true
+  audit_result_digest: sha256:121a16c51f2dad95a18a53b572489ceea668bac488c6fd23309f8877c90a50e6
+  failed_gates:
+  - negative_exclusion
+  - over_specification
+- mutant_id: reserve-by-nonhelper
+  kind: dropped_guard
+  description: Any thread may reserve on behalf of a claimed request.
+  changed_assumption: Any thread may reserve on behalf of a claimed request.
+  distinguishing_witness: negative-reserve-by-wrong-helper
+  machine_distinguished: true
+  audit_result_digest: sha256:83aa9b925f114d3a0f8aee6f67249aba204b012847636ea2a328bc027e900b73
+  failed_gates:
+  - negative_exclusion
+- mutant_id: install-skipped-cell
+  kind: dropped_guard
+  description: A slow enqueue request may install in a permanently skipped cell.
+  changed_assumption: A slow enqueue request may install in a permanently skipped cell.
+  distinguishing_witness: negative-install-skipped-cell
+  machine_distinguished: true
+  audit_result_digest: sha256:7f9611355fabc9bc25281fadae2bbae224b2949f56b749b9a3a96ac065885251
+  failed_gates:
+  - negative_exclusion
+- mutant_id: retry-usable-cell
+  kind: dropped_guard
+  description: A helper may abandon a usable reserved cell.
+  changed_assumption: A helper may abandon a usable reserved cell.
+  distinguishing_witness: negative-retry-usable-cell
+  machine_distinguished: true
+  audit_result_digest: sha256:34b07bae25bb3d91d5998ac127ae50a5b9252bc55a90355156c752c0be9d2457
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - liveness
+- mutant_id: finish-before-done
+  kind: dropped_guard
+  description: A waiting requester returns an uncompleted request.
+  changed_assumption: A waiting requester returns an uncompleted request.
+  distinguishing_witness: negative-finish-before-done
+  machine_distinguished: true
+  audit_result_digest: sha256:f50965705dfcad9ec6bdf6e340faf4020083932b52dbb8e769814801ba7be891
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: repeat-finish
+  kind: duplicate_message
+  description: A completed request can append a second completion.
+  changed_assumption: A completed request can append a second completion.
+  distinguishing_witness: negative-second-finish
+  machine_distinguished: true
+  audit_result_digest: sha256:123334a9a196d997e3b63a48feaf721e9825f3b335982fca438c63ff8908d0dd
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: omit-claim-fairness
+  kind: weakened_fairness
+  description: Published requests need not be claimed.
+  changed_assumption: Published requests need not be claimed.
+  distinguishing_witness: no-claim
+  machine_distinguished: true
+  audit_result_digest: sha256:90e9bbeff294db003368010cca724932716142f4447aa6664a2bf40ec8eedf14
+  failed_gates:
+  - liveness
+- mutant_id: omit-completion-fairness
+  kind: weakened_fairness
+  description: Installed requests need not be completed.
+  changed_assumption: Installed requests need not be completed.
+  distinguishing_witness: no-complete
+  machine_distinguished: true
+  audit_result_digest: sha256:341b21e0125e3184cbdded6842278e676b4a15e8bcafe80fcd086924ea279e01
+  failed_gates:
+  - liveness

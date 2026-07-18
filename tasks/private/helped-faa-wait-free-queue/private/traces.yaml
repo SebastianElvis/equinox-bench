@@ -1,0 +1,1026 @@
+schema_version: '1.0'
+task_id: helped-faa-wait-free-queue
+witnesses:
+- witness_id: positive-begin-enqueue
+  kind: positive
+  description: An idle thread begins an enqueue.
+  steps:
+  - &id001
+    action: BeginEnqueue
+    arguments:
+    - t0
+    - v0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:cb642216fd463424f794fef95efe278706d90e80c1873018c2be36f8dad9b265
+- witness_id: positive-reserve-enqueue
+  kind: positive
+  description: FAA reserves the first enqueue cell.
+  steps:
+  - *id001
+  - &id002
+    action: ReserveEnqueue
+    arguments:
+    - t0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:515d23cee2ca0ec9a16a700b8a385e444089427f7761a5e65460961ad4b153c0
+- witness_id: positive-fast-enqueue
+  kind: positive
+  description: A vacant cell accepts a fast enqueue.
+  steps:
+  - *id001
+  - *id002
+  - &id003
+    action: PublishFast
+    arguments:
+    - t0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:f66dd63d0c748fd5cc5faf4b542f20978cbb2cc5a27540cb31dfafac20c9406f
+- witness_id: positive-begin-dequeue
+  kind: positive
+  description: A second thread starts a dequeue.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - &id004
+    action: BeginDequeue
+    arguments:
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:58500a5d8c29e2d3e2c1ee1eab6ca2baef537ce562ae4092f263e57fb38850fe
+- witness_id: positive-reserve-dequeue
+  kind: positive
+  description: FAA reserves the matching dequeue cell.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - &id005
+    action: ReserveDequeue
+    arguments:
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:4a74513ba89b6be064eacb193d46442b983da8bc796ec3f6bd715c3fac3c5d6d
+- witness_id: positive-fast-take
+  kind: positive
+  description: The earliest value is taken on the fast path.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - action: TakeFast
+    arguments:
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:667034251a287337c328573134046fa7cb6904aa39d865899af9f28fbe032aaf
+- witness_id: positive-empty-return
+  kind: positive
+  description: A dequeue proves an unreserved cell empty.
+  steps:
+  - &id006
+    action: BeginDequeue
+    arguments:
+    - t0
+    post: {}
+  - &id007
+    action: ReserveDequeue
+    arguments:
+    - t0
+    post: {}
+  - &id008
+    action: ObserveEmpty
+    arguments:
+    - t0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:da846676eaeede4400d40e1978fa38c892b5ae3402fb324be8df7101fb72e193
+- witness_id: positive-slow-enqueue-announce
+  kind: positive
+  description: A skipped enqueue ticket forces request publication.
+  steps:
+  - *id006
+  - *id007
+  - *id008
+  - &id009
+    action: BeginEnqueue
+    arguments:
+    - t1
+    - v0
+    post: {}
+  - &id010
+    action: ReserveEnqueue
+    arguments:
+    - t1
+    post: {}
+  - &id011
+    action: AnnounceSlow
+    arguments:
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:6b35d0fb8619994457008359a791b8192b43e1876de2f5b87203bd0cd6c06bf6
+- witness_id: positive-slow-enqueue-claim
+  kind: positive
+  description: A peer claims the published enqueue request.
+  steps:
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - &id012
+    action: ClaimRequest
+    arguments:
+    - t0
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:6d45a9eee2e7831d7735bfc133763dc65936e4362828167a7a5de2bbf9ef599b
+- witness_id: positive-slow-enqueue-reserve
+  kind: positive
+  description: The helper reserves a replacement enqueue cell.
+  steps:
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - *id012
+  - &id013
+    action: HelpReserve
+    arguments:
+    - t0
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:f3aaa05d7850c1f68a6535143a79be873073f98814dfd8745574f2d14a4b0e72
+- witness_id: positive-slow-enqueue-install
+  kind: positive
+  description: The request pointer is installed in its cell.
+  steps:
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - *id012
+  - *id013
+  - &id014
+    action: HelpInstall
+    arguments:
+    - t0
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:5c27e1cb11159d6dc4da86ceaf300fcba39afcd125d0386cc4581c22f9634b0a
+- witness_id: positive-slow-enqueue-complete
+  kind: positive
+  description: A helper deposits the requester's exact value.
+  steps:
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - *id012
+  - *id013
+  - *id014
+  - &id015
+    action: HelpComplete
+    arguments:
+    - t0
+    - t1
+    post:
+      cellValue: '[cellValue EXCEPT ![2] = v0]'
+      reqResult: '[reqResult EXCEPT ![t1] = OkResult]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ccd499d58a4dfa10491423eff64835607a22e180af5c113c7e4381b1fcb2f960
+- witness_id: positive-slow-enqueue-return
+  kind: positive
+  description: The requester returns the helper result.
+  steps:
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - *id012
+  - *id013
+  - *id014
+  - *id015
+  - &id048
+    action: FinishHelped
+    arguments:
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:857505ade93584ce6cdc9bf79363a96edfb05b228b3e8556c908d3d7f80c6f4a
+- witness_id: positive-slow-dequeue-announce
+  kind: positive
+  description: An in-flight producer forces a dequeue request.
+  steps:
+  - &id016
+    action: BeginEnqueue
+    arguments:
+    - t0
+    - v0
+    post: {}
+  - &id017
+    action: ReserveEnqueue
+    arguments:
+    - t0
+    post: {}
+  - &id018
+    action: BeginDequeue
+    arguments:
+    - t1
+    post: {}
+  - &id019
+    action: ReserveDequeue
+    arguments:
+    - t1
+    post: {}
+  - &id020
+    action: AnnounceSlow
+    arguments:
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:a74237cac85d6e54d79c0ab276af28e4038efbdf690d0a498784ebec7924f617
+- witness_id: positive-slow-dequeue-claim
+  kind: positive
+  description: A helper claims the dequeue request.
+  steps:
+  - *id016
+  - *id017
+  - *id018
+  - *id019
+  - *id020
+  - &id021
+    action: ClaimRequest
+    arguments:
+    - t0
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:219df7a2e5940e89712fd5b8187936c998b03e47295088c561e862b5c1e4c65a
+- witness_id: positive-slow-dequeue-reserve
+  kind: positive
+  description: The helper advances the dequeue index.
+  steps:
+  - *id016
+  - *id017
+  - *id018
+  - *id019
+  - *id020
+  - *id021
+  - &id022
+    action: HelpReserve
+    arguments:
+    - t0
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:3970e502c88207b2f43e4e25ba07e473c32304880d4f52c497229b4d61909ff0
+- witness_id: positive-slow-dequeue-install
+  kind: positive
+  description: The dequeue request is installed.
+  steps:
+  - *id016
+  - *id017
+  - *id018
+  - *id019
+  - *id020
+  - *id021
+  - *id022
+  - &id023
+    action: HelpInstall
+    arguments:
+    - t0
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:c719a7a058d37045b1ac9e0338d34207ab313ba8468dc760b34a82d3d4936e52
+- witness_id: positive-slow-dequeue-empty
+  kind: positive
+  description: The installed request proves its later cell empty.
+  steps:
+  - *id016
+  - *id017
+  - *id018
+  - *id019
+  - *id020
+  - *id021
+  - *id022
+  - *id023
+  - &id024
+    action: HelpComplete
+    arguments:
+    - t0
+    - t1
+    post:
+      cellValue: '[cellValue EXCEPT ![2] = SkippedCell]'
+      reqResult: '[reqResult EXCEPT ![t1] = EmptyResult]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:2c91b6ae35550cd62d62376878f315a6224847c36b4e3a2c4e677f7b01caff35
+- witness_id: positive-slow-dequeue-return
+  kind: positive
+  description: The helped empty result returns.
+  steps:
+  - *id016
+  - *id017
+  - *id018
+  - *id019
+  - *id020
+  - *id021
+  - *id022
+  - *id023
+  - *id024
+  - action: FinishHelped
+    arguments:
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:4a0253eae57e2f926cda3762beeead95b597802d88033dba37bb45ce8c1d7da2
+- witness_id: positive-different-helper
+  kind: positive
+  description: A third thread may act as helper.
+  steps:
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - action: ClaimRequest
+    arguments:
+    - t2
+    - t1
+    post: {}
+  - action: HelpReserve
+    arguments:
+    - t2
+    - t1
+    post: {}
+  config: medium
+  machine_validated: true
+  audit_result_digest: sha256:9f232e5e633fe4f15415fcbdcb0ef0c479cc4b8f757c10430595d611c6e242c0
+- witness_id: positive-fast-retry
+  kind: positive
+  description: Configured patience permits a second fast ticket.
+  steps:
+  - &id025
+    action: BeginDequeue
+    arguments:
+    - t0
+    post: {}
+  - &id026
+    action: ReserveDequeue
+    arguments:
+    - t0
+    post: {}
+  - &id027
+    action: ObserveEmpty
+    arguments:
+    - t0
+    post: {}
+  - &id028
+    action: BeginEnqueue
+    arguments:
+    - t1
+    - v0
+    post: {}
+  - &id029
+    action: ReserveEnqueue
+    arguments:
+    - t1
+    post: {}
+  - &id030
+    action: RetryFast
+    arguments:
+    - t1
+    post: {}
+  - &id031
+    action: ReserveEnqueue
+    arguments:
+    - t1
+    post: {}
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:faf2339bad72116ee3a5cc399d3f2aa48d2424f6428b63f71b2e033787950f8b
+- witness_id: positive-fast-after-retry
+  kind: positive
+  description: The retry succeeds in a later cell.
+  steps:
+  - *id025
+  - *id026
+  - *id027
+  - *id028
+  - *id029
+  - *id030
+  - *id031
+  - action: PublishFast
+    arguments:
+    - t1
+    post: {}
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:35c243d6e8ea3fa2151fcb0cad52d1ab3278cb9b40495c6bb6c17f955a34ed7a
+- witness_id: positive-helper-retries-cell
+  kind: positive
+  description: A helper abandons a replacement cell already made unusable.
+  steps:
+  - &id032
+    action: BeginDequeue
+    arguments:
+    - t0
+    post: {}
+  - &id033
+    action: ReserveDequeue
+    arguments:
+    - t0
+    post: {}
+  - &id034
+    action: ObserveEmpty
+    arguments:
+    - t0
+    post: {}
+  - &id035
+    action: BeginDequeue
+    arguments:
+    - t2
+    post: {}
+  - &id036
+    action: ReserveDequeue
+    arguments:
+    - t2
+    post: {}
+  - &id037
+    action: ObserveEmpty
+    arguments:
+    - t2
+    post: {}
+  - &id038
+    action: BeginEnqueue
+    arguments:
+    - t1
+    - v0
+    post: {}
+  - &id039
+    action: ReserveEnqueue
+    arguments:
+    - t1
+    post: {}
+  - &id040
+    action: RetryFast
+    arguments:
+    - t1
+    post: {}
+  - &id041
+    action: ReserveEnqueue
+    arguments:
+    - t1
+    post: {}
+  - &id042
+    action: AnnounceSlow
+    arguments:
+    - t1
+    post: {}
+  - &id043
+    action: BeginDequeue
+    arguments:
+    - t3
+    post: {}
+  - &id044
+    action: ReserveDequeue
+    arguments:
+    - t3
+    post: {}
+  - &id045
+    action: ObserveEmpty
+    arguments:
+    - t3
+    post: {}
+  - &id046
+    action: ClaimRequest
+    arguments:
+    - t0
+    - t1
+    post: {}
+  - &id047
+    action: HelpReserve
+    arguments:
+    - t0
+    - t1
+    post: {}
+  - action: HelpRetry
+    arguments:
+    - t0
+    - t1
+    post: {}
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:329eace68e5632931d025ae01c71f06829ac606fcbec48d4bfee2933f46a708e
+- witness_id: negative-second-begin
+  kind: negative
+  description: A started thread cannot begin again.
+  steps:
+  - *id001
+  - action: BeginDequeue
+    arguments:
+    - t0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:9e4e555462b50b53282e464d0a0acce18059fb67f8550d5c557816b462eff096
+- witness_id: negative-wrong-reserve-kind
+  kind: negative
+  description: A dequeue cannot use the enqueue index.
+  steps:
+  - action: BeginDequeue
+    arguments:
+    - t0
+    post: {}
+  - action: ReserveEnqueue
+    arguments:
+    - t0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:2245f7fc30b909935b8a89817c8e6a5d2853ed63b3244c4075fb989bc53f82b5
+- witness_id: negative-publish-before-reserve
+  kind: negative
+  description: Publishing requires a positive ticket.
+  steps:
+  - *id001
+  - action: PublishFast
+    arguments:
+    - t0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:050ffaee6f1f5f7e2ad91c7386d1f48a8bc6e68b77227dc3255bfbfc30eb6335
+- witness_id: negative-take-empty
+  kind: negative
+  description: A vacant cell cannot be returned as a value.
+  steps:
+  - action: BeginDequeue
+    arguments:
+    - t0
+    post: {}
+  - action: ReserveDequeue
+    arguments:
+    - t0
+    post: {}
+  - action: TakeFast
+    arguments:
+    - t0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:443039599273fbe5154e5881f5020d7525779242a15906ac34056f80d165da52
+- witness_id: negative-empty-after-enqueue-reserved
+  kind: negative
+  description: An enqueue reservation prevents an empty proof.
+  steps:
+  - action: BeginEnqueue
+    arguments:
+    - t0
+    - v0
+    post: {}
+  - action: ReserveEnqueue
+    arguments:
+    - t0
+    post: {}
+  - action: BeginDequeue
+    arguments:
+    - t1
+    post: {}
+  - action: ReserveDequeue
+    arguments:
+    - t1
+    post: {}
+  - action: ObserveEmpty
+    arguments:
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:281de05fc2f5206588c366fcd0e517434c3dcb0992ae891c529f25ebd109e670
+- witness_id: negative-retry-while-success-enabled
+  kind: negative
+  description: A vacant enqueue cell must not be abandoned.
+  steps:
+  - *id001
+  - *id002
+  - action: RetryFast
+    arguments:
+    - t0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:23c41246b9f970a70d2128ce813f258c3731f4f3655e678f1dd09de0298ec709
+- witness_id: negative-announce-before-limit
+  kind: negative
+  description: A blocked operation must consume configured patience first.
+  steps:
+  - action: BeginDequeue
+    arguments:
+    - t0
+    post: {}
+  - action: ReserveDequeue
+    arguments:
+    - t0
+    post: {}
+  - action: ObserveEmpty
+    arguments:
+    - t0
+    post: {}
+  - action: BeginEnqueue
+    arguments:
+    - t1
+    - v0
+    post: {}
+  - action: ReserveEnqueue
+    arguments:
+    - t1
+    post: {}
+  - action: AnnounceSlow
+    arguments:
+    - t1
+    post: {}
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:2308862dc545628c39afa385b2ac4072d9dc05eb40b2fae72f21a27cd08e765b
+- witness_id: negative-claim-inactive
+  kind: negative
+  description: Inactive requests cannot be claimed.
+  steps:
+  - action: BeginEnqueue
+    arguments:
+    - t0
+    - v0
+    post: {}
+  - action: ClaimRequest
+    arguments:
+    - t0
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:b50a07237d072f9c375c805330f73525c3f739581eac9251324fb74da22f8dce
+- witness_id: negative-double-claim
+  kind: negative
+  description: A request has one recorded helper.
+  steps:
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - *id012
+  - action: ClaimRequest
+    arguments:
+    - t1
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:89b7ba85fc910393ca142529c9d6731317a63003d0ee0ad2270a1b837772ba06
+- witness_id: negative-reserve-by-wrong-helper
+  kind: negative
+  description: Only the recorded helper may reserve.
+  steps:
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - *id012
+  - action: HelpReserve
+    arguments:
+    - t1
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:334e7e13fa65dda1393c5153ad5ae4bf989c8a762f11c49bcc5ef684f645d60d
+- witness_id: negative-install-skipped-cell
+  kind: negative
+  description: A slow enqueue cannot install in a permanently skipped replacement cell.
+  steps:
+  - *id032
+  - *id033
+  - *id034
+  - *id035
+  - *id036
+  - *id037
+  - *id038
+  - *id039
+  - *id040
+  - *id041
+  - *id042
+  - *id043
+  - *id044
+  - *id045
+  - *id046
+  - *id047
+  - action: HelpInstall
+    arguments:
+    - t0
+    - t1
+    post: {}
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:121c8c54af7365720021b6ce7d74c3b52de9f93a46b46ec2b0c36bcf2935b815
+- witness_id: negative-retry-usable-cell
+  kind: negative
+  description: A vacant slow enqueue cell cannot be abandoned.
+  steps:
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - *id012
+  - *id013
+  - action: HelpRetry
+    arguments:
+    - t0
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:1549e65f519198ce32e8a690ec957ba640f47d74f6cb1380dd59a1da0be051f9
+- witness_id: negative-complete-before-install
+  kind: negative
+  description: Slow completion requires the installed request pointer.
+  steps:
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - *id012
+  - *id013
+  - action: HelpComplete
+    arguments:
+    - t0
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:3135e554ab845dbacb6ed40b4e97fc7ea41ab04774a9a5c3ef842bd95a65a498
+- witness_id: negative-finish-before-done
+  kind: negative
+  description: A requester cannot return before helper completion.
+  steps:
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - *id012
+  - *id013
+  - *id014
+  - action: FinishHelped
+    arguments:
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:f92fcf10728e68f2ae3c29642875dbb449311681875738d513df68d96ffe8352
+- witness_id: negative-second-finish
+  kind: negative
+  description: Completion is appended exactly once.
+  steps:
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - *id012
+  - *id013
+  - *id014
+  - *id015
+  - *id048
+  - action: FinishHelped
+    arguments:
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:543af5ae1d05a2fa6baa9ac4479137c4254b0a13d39c1fc42250dd0dc293cc37
+- witness_id: negative-out-of-order-take
+  kind: negative
+  description: A later value cannot pass an unsettled earlier cell.
+  steps:
+  - action: BeginEnqueue
+    arguments:
+    - t0
+    - v0
+    post: {}
+  - action: ReserveEnqueue
+    arguments:
+    - t0
+    post: {}
+  - action: BeginEnqueue
+    arguments:
+    - t1
+    - v1
+    post: {}
+  - action: ReserveEnqueue
+    arguments:
+    - t1
+    post: {}
+  - action: PublishFast
+    arguments:
+    - t1
+    post: {}
+  - action: BeginDequeue
+    arguments:
+    - t2
+    post: {}
+  - action: ReserveDequeue
+    arguments:
+    - t2
+    post: {}
+  - action: RetryFast
+    arguments:
+    - t2
+    post: {}
+  - action: ReserveDequeue
+    arguments:
+    - t2
+    post: {}
+  - action: TakeFast
+    arguments:
+    - t2
+    post: {}
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:79992e708d56dff57f654caee649910d3b4c38b725142405c11b873a9490fad8
+- witness_id: negative-observe-published
+  kind: negative
+  description: A published value is not empty.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - action: BeginDequeue
+    arguments:
+    - t1
+    post: {}
+  - action: ReserveDequeue
+    arguments:
+    - t1
+    post: {}
+  - action: ObserveEmpty
+    arguments:
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ff83b5b9bcd99126b605d4991e9142726657eeccd305799f1cbc22e7614913a4
+- witness_id: negative-publish-skipped
+  kind: negative
+  description: A skipped cell is permanently unusable.
+  steps:
+  - *id006
+  - *id007
+  - *id008
+  - action: BeginEnqueue
+    arguments:
+    - t1
+    - v0
+    post: {}
+  - action: ReserveEnqueue
+    arguments:
+    - t1
+    post: {}
+  - action: PublishFast
+    arguments:
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:8852cadf560a06f4bec9be85763706f3a25c7f6f473b9d4c633d2edfcdfc7d8f
+- witness_id: negative-help-reserve-before-claim
+  kind: negative
+  description: An announced request has no helper authority yet.
+  steps:
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - action: HelpReserve
+    arguments:
+    - t0
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:6212df713ef9fddbad84cbf5a4d00d45b25994cb042d9f58028d81e4147add6b
+- witness_id: negative-help-complete-wrong-helper
+  kind: negative
+  description: A non-owner helper cannot complete an installed request.
+  steps:
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - *id012
+  - *id013
+  - *id014
+  - action: HelpComplete
+    arguments:
+    - t1
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:041940131a19d94bd1b7e4cfdc2051f7cf0818f38ea861f44c6df2f0ef34dfd6
+- witness_id: negative-help-retry-installed
+  kind: negative
+  description: An installed request cannot return to reservation.
+  steps:
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - *id012
+  - *id013
+  - *id014
+  - action: HelpRetry
+    arguments:
+    - t0
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:daa5931eae3b876ac5590f64029fef76d666faab7f403a1a53b1db5b25af570e
+- witness_id: negative-help-reserve-installed
+  kind: negative
+  description: An installed request cannot reserve another cell.
+  steps:
+  - *id016
+  - *id017
+  - *id018
+  - *id019
+  - *id020
+  - *id021
+  - *id022
+  - *id023
+  - action: HelpReserve
+    arguments:
+    - t0
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:59b53a615e9f052b49265e75a2b4daaa8461fb26af1ebf37937ea0711eef675a

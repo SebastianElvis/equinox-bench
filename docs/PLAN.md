@@ -86,7 +86,7 @@ digests, followed by a passing golden run at the normalized final digest.
 ### Private pilot
 
 The private pilot target is 30 tasks: 18 distributed and 12 concurrent.
-Twenty-five
+Twenty-six
 tasks are complete, machine-validated, committed, and pushed:
 
 | Task | Domain | Provenance | Difficulty |
@@ -116,6 +116,7 @@ tasks are complete, machine-validated, committed, and pushed:
 | `overlap-versioned-log-reconfiguration` | distributed | new oracle | expert |
 | `dependency-sensitive-leaderless-commit` | distributed | artifact | expert |
 | `priority-message-resource-pool` | concurrent | artifact | expert |
+| `helped-faa-wait-free-queue` | concurrent | new oracle | expert |
 
 Each completed task has at least 20 positive traces, at least 20 negative
 traces, 12 retained
@@ -143,7 +144,7 @@ reclamation. Current evidence:
 
 Three public development fixtures exist as harness anchors; the intended
 30-task public development set has not yet been constructed. The repository
-currently contains 25 machine-complete private pilot tasks. Pilot 12,
+currently contains 26 machine-complete private pilot tasks. Pilot 12,
 `unordered-cut-snapshot`, replaces the classic FIFO-marker assumption with
 reliable unordered delivery and frozen sequence-prefix advertisements; its
 oracle passes all ten gates in Docker with 40/40 audited traces and 12/12
@@ -301,6 +302,18 @@ and networkless-Docker golden verdicts. Both final scorers report task digest
 submission digest
 `sha256:f4cf1e03ab2f64c2d61e47543def701853634c74609d7067e746cb305e1b2c38`,
 and 57,925 aggregate distinct states.
+
+Pilot 26, `helped-faa-wait-free-queue`, is a newly authored bounded
+sequentially consistent oracle grounded in the authors' MIT-licensed PPoPP
+2016 fetch-and-add queue artifact. It preserves separate enqueue/dequeue FAA
+frontiers, permanent skipped cells, bounded fast-path patience, published
+slow-path requests, helper ownership and installation, FIFO settlement,
+empty-return evidence, and explicit progress fairness. Linked-segment
+allocation, reclamation, and the concrete cyclic helper scan are recorded
+scope exclusions rather than silently approximated implementation details.
+The frozen task has 45/45 audited traces, 13/13 killed mutants, and identical
+all-ten-gate host and networkless-Docker golden verdicts at task digest
+`sha256:cde3af2ce1728acce34d2a323979bc8b41feb6e3a86fc722308a13413d847c49`.
 
 ### Frontier calibration
 
