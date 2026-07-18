@@ -1,0 +1,26 @@
+schema_version: "1.0"
+task_id: two-phase-commit-with-backup-manager
+oracle_digest: null
+expected_action_coverage: [Certify, LocalCancel, Stop, PrimaryFinalize, PrimaryCancel, Obscure, StandbyFinalize, StandbyCancel, ApplyFinalize, ApplyCancel]
+minimum_mutants: 12
+positive_trace_count: 20
+negative_trace_count: 20
+fairness_lasso_count: 4
+checks:
+  - {id: execute-small, gate: execution, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, max_states: 200000, check_deadlocks: false, description: Exhaust two workers with primary failure but no worker failure.}
+  - {id: execute-medium, gate: execution, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, max_states: 1000000, check_deadlocks: false, description: Exhaust three workers with both failure modes.}
+  - {id: execute-edge, gate: execution, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, max_states: 100000, check_deadlocks: false, description: Exhaust the singleton no-primary-failure edge case.}
+  - {id: reach-certified, gate: non_vacuity, module: Check.tla, config: reach-certified.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: Positive worker evidence is reachable.}
+  - {id: reach-unavailable, gate: non_vacuity, module: Check.tla, config: reach-unavailable.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: The bounded worker-failure action is reachable.}
+  - {id: reach-finalize, gate: positive_inclusion, module: Check.tla, config: reach-finalize.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: A finalize decision is reachable.}
+  - {id: reach-cancel, gate: positive_inclusion, module: Check.tla, config: reach-cancel.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: A cancel decision is reachable.}
+  - {id: reject-mixed-outcome, gate: negative_exclusion, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, check_deadlocks: false, description: Hidden agreement and failure bounds reject near misses.}
+  - {id: accept-standby-basis, gate: under_specification, module: Check.tla, config: reach-obscured.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: Primary decision hiding remains admitted.}
+  - {id: reject-invalid-projection, gate: over_specification, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: Exhaustive projected behavior respects decision evidence.}
+  - {id: hidden-safety, gate: safety, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, check_deadlocks: false, description: Worker agreement, failure bound, and open-state discipline hold.}
+  - {id: fair-progress, gate: liveness, module: Check.tla, config: liveness-fair.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: Every worker and manager resolves under full fairness.}
+  - {id: unfair-stutter, gate: liveness, module: Check.tla, config: liveness-unfair.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: Without fairness the initial state can stutter forever.}
+  - {id: missing-apply-fairness, gate: liveness, module: Check.tla, config: liveness-no-apply.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: Coordinator progress cannot force workers to apply a decision.}
+  - {id: missing-standby-fairness, gate: liveness, module: Check.tla, config: liveness-no-standby.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: An obscured decision can remain unresolved without standby fairness.}
+  - {id: three-worker-robustness, gate: robustness, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, check_deadlocks: false, description: Decision reconstruction survives participant expansion and both faults.}
+  - {id: singleton-robustness, gate: robustness, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: The protocol remains sound for one worker without primary failure.}

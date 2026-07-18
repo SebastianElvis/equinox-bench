@@ -1,0 +1,7 @@
+schema_version: "1.0"
+task_id: two-phase-commit-with-backup-manager
+cases:
+  - {id: fair-progress, config: liveness-fair.cfg, expected: success}
+  - {id: unfair-stutter, config: liveness-unfair.cfg, expected: temporal_violation}
+  - {id: missing-apply, config: liveness-no-apply.cfg, expected: temporal_violation}
+  - {id: missing-standby, config: liveness-no-standby.cfg, expected: temporal_violation}
