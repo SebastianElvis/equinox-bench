@@ -53,6 +53,8 @@ The current results are pilot diagnostics, not a release score:
 | term-log-recovery | Codex / GPT-5.6 Sol | 1 | 1,479,755 | 10/10 plus bidirectional refinement passed | fail: token limit |
 | threshold-relay-dissemination | Claude Code / Fable 5 | 1 | 266,620 | 10/10 plus bidirectional refinement passed after evaluator correction | fail: token limit |
 | threshold-relay-dissemination | Codex / GPT-5.6 Sol | 1 | 878,775 | 10/10 plus bidirectional refinement passed after evaluator correction | fail: token limit |
+| sequence-ring-multicast | Claude Code / Fable 5 | 1 | 264,445 | 9/10 gates; rejected 18/21 negative traces | fail: token limit and semantic error |
+| sequence-ring-multicast | Codex / GPT-5.6 Sol | 1 | 713,436 | 10/10 gates passed | fail: token limit |
 
 The ring run initially appeared to exclude one positive trace. Curator
 inspection found that the trace referenced an oracle-only helper operator,
@@ -75,9 +77,20 @@ parallel local rescore also encountered TLC process contention; the required
 isolated single-run rescore passed. The original failed diagnostics are not
 used as calibration evidence.
 
+On sequence-ring multicast, Fable omitted explicit role-membership guards from
+all four parameterized actions. TLA+ function application outside a function's
+domain does not provide the intended type guard, so its model admitted exactly
+the three role-confusion witnesses: a producer beginning a read, a consumer
+beginning a write, and an unknown identity beginning a write. This is a genuine
+semantic miss in the agent submission. Codex reconstructed the bounded
+observable behavior accepted by all gates, but used 713,436 tokens and
+therefore failed the official limit.
+
 These runs show that the 250k total-token limit is already binding, but they do
-not yet show sufficient semantic hardness: both frontier agents reconstructed
-the calibrated artifact tasks behaviorally. Subsequent expert tasks therefore
-prioritize composed protocols, crash/recovery, reconfiguration, delivery
-variants, and weak-memory interactions. No sub-40% claim is valid until three
-eligible seeds exist for every task in a frozen complete scored set.
+not yet show sufficient semantic hardness across the set: Codex reconstructed
+every calibrated artifact task behaviorally, while Fable made its first
+confirmed semantic error on the sequence ring. Subsequent expert tasks
+therefore prioritize composed protocols, crash/recovery, reconfiguration,
+delivery variants, and weak-memory interactions. No sub-40% claim is valid
+until three eligible seeds exist for every task in a frozen complete scored
+set.

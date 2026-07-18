@@ -1,0 +1,30 @@
+# Multi-producer multicast sequence ring
+
+## Summary
+
+Multiple producers claim global sequence numbers and publish into a bounded
+ring, while every consumer reads the same sequence stream in order. Slot
+access is split into begin/end actions and wrap rounds are marked by parity.
+
+## Why selected
+
+This concurrent-data-structure task combines nonblocking-style sequencing,
+bounded-buffer backpressure, slot reuse, out-of-order producer completion, and
+multicast consumers. It is compact enough for exhaustive TLC scopes but has
+many realistic implementations that satisfy basic type and race checks while
+getting ordering wrong.
+
+## Key semantic discriminators
+
+Claims are globally unique; publication may be out of claim order; consumers
+cannot pass a publication gap; slot reuse waits for the slowest consumer;
+readers and writers never overlap; parity distinguishes wrap rounds; and
+cursor alignment changes during a split read. Hidden traces isolate these
+requirements.
+
+## Provenance
+
+The task is adapted from the MIT-licensed Disruptor-style sequence-ring model
+in the official TLA+ Examples corpus. The observable API, structured prose,
+bounded oracle, trace basis, liveness cases, and mutant suite are benchmark
+curation.

@@ -29,7 +29,7 @@ def validate_allocation_registry(path: Path) -> dict[str, object]:
     errors: list[str] = []
 
     def counts(field: str) -> Counter:
-        return Counter(task.get(field) for task in tasks)
+        return Counter(task.get(field) or "unspecified" for task in tasks)
 
     if tasks and all(task.get("split") == "dev" for task in tasks):
         if len(tasks) != 30:

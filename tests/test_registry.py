@@ -17,3 +17,11 @@ def test_development_allocation_has_thirty_distinct_artifacts() -> None:
     assert result["valid"], result["errors"]
     assert result["task_count"] == 30
     assert result["split"] == "dev"
+
+
+def test_partial_pilot_breakdowns_are_json_sortable() -> None:
+    import json
+
+    result = validate_allocation_registry(ROOT / "registry/private-pilot.yaml")
+    json.dumps(result, sort_keys=True)
+    assert result["counts"]["domain"]["unspecified"] == 24

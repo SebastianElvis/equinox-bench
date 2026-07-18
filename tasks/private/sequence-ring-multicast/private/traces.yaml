@@ -1,0 +1,780 @@
+schema_version: '1.0'
+task_id: sequence-ring-multicast
+witnesses:
+- witness_id: positive-begin-first-write
+  kind: positive
+  description: A producer claims sequence zero and enters its slot.
+  steps:
+  - action: BeginWrite
+    arguments:
+    - p0
+    post:
+      nextSeq: '1'
+      claimed: '[claimed EXCEPT ![p0] = 0]'
+      slots: '[slots EXCEPT ![0] = 0]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:b430e57820b76c86ef8e4076a8cbb70fca97c3fc503c7ed4ee40abd96c550955
+- witness_id: positive-publish-first
+  kind: positive
+  description: The split write publishes sequence zero.
+  steps:
+  - &id001
+    action: BeginWrite
+    arguments:
+    - p0
+    post: {}
+  - action: EndWrite
+    arguments:
+    - p0
+    post:
+      publishedSeq: '{0}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:cd75bd9ab5fafbd0e340bf5dd2c85e7be8b9259761a66f98b586b68a1f249683
+- witness_id: positive-two-concurrent-claims
+  kind: positive
+  description: Two producers claim distinct slots before either publishes.
+  steps:
+  - action: BeginWrite
+    arguments:
+    - p0
+    post: {}
+  - action: BeginWrite
+    arguments:
+    - p1
+    post:
+      nextSeq: '2'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:a6d0d2d781a265bb00c02d83a823eef76f4b59fd11bc3170e7414a7bb899b184
+- witness_id: positive-out-of-order-publish
+  kind: positive
+  description: Sequence one may publish before the gap at sequence zero.
+  steps:
+  - action: BeginWrite
+    arguments:
+    - p0
+    post: {}
+  - action: BeginWrite
+    arguments:
+    - p1
+    post: {}
+  - action: EndWrite
+    arguments:
+    - p1
+    post:
+      publishedSeq: '{1}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:eff452f391cdb30e8c79d5ba4598ab15bc570af4dae3802a3e4e95febdcf7e2a
+- witness_id: positive-close-publication-gap
+  kind: positive
+  description: The earlier writer later closes the publication gap.
+  steps:
+  - action: BeginWrite
+    arguments:
+    - p0
+    post: {}
+  - action: BeginWrite
+    arguments:
+    - p1
+    post: {}
+  - action: EndWrite
+    arguments:
+    - p1
+    post: {}
+  - action: EndWrite
+    arguments:
+    - p0
+    post:
+      publishedSeq: '{0, 1}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:2497243a4de7f227c8d9ed390ab65a5b7e2456214bab9c50b103bb8885129bbe
+- witness_id: positive-begin-first-read
+  kind: positive
+  description: A consumer begins access to published sequence zero.
+  steps:
+  - *id001
+  - &id002
+    action: EndWrite
+    arguments:
+    - p0
+    post: {}
+  - action: BeginRead
+    arguments:
+    - c0
+    post:
+      consumed: '[consumed EXCEPT ![c0] = <<0>>]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:b0feb26c264e45f11fff2efb19c3dd773dd61a96da8764617ac14f248188cfc3
+- witness_id: positive-end-first-read
+  kind: positive
+  description: The consumer ends access and advances its cursor.
+  steps:
+  - *id001
+  - *id002
+  - &id010
+    action: BeginRead
+    arguments:
+    - c0
+    post: {}
+  - action: EndRead
+    arguments:
+    - c0
+    post:
+      cursor: '[cursor EXCEPT ![c0] = 0]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:95bc79355e5cb54a35c5d780f1005be4233e4c30de9068b83eeaef278f92598a
+- witness_id: positive-read-two-in-order
+  kind: positive
+  description: A consumer reads two independently published sequences in order.
+  steps:
+  - &id003
+    action: BeginWrite
+    arguments:
+    - p0
+    post: {}
+  - &id004
+    action: EndWrite
+    arguments:
+    - p0
+    post: {}
+  - &id005
+    action: BeginWrite
+    arguments:
+    - p1
+    post: {}
+  - &id006
+    action: EndWrite
+    arguments:
+    - p1
+    post: {}
+  - action: BeginRead
+    arguments:
+    - c0
+    post: {}
+  - action: EndRead
+    arguments:
+    - c0
+    post: {}
+  - action: BeginRead
+    arguments:
+    - c0
+    post: {}
+  - action: EndRead
+    arguments:
+    - c0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:cb1da6329126a7d2e73a41045a986aef998032fa28781be5ef41fbe7b0888eca
+- witness_id: positive-reader-writer-different-slots
+  kind: positive
+  description: A reader on sequence zero may overlap a writer on slot one.
+  steps:
+  - *id001
+  - *id002
+  - action: BeginRead
+    arguments:
+    - c0
+    post: {}
+  - action: BeginWrite
+    arguments:
+    - p1
+    post: {}
+  - action: EndWrite
+    arguments:
+    - p1
+    post: {}
+  - action: EndRead
+    arguments:
+    - c0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:a73501461379a89b49b94e16bb1e7991f81caaf7a2eb8260f0d8c5557dd12208
+- witness_id: positive-producer-reuse
+  kind: positive
+  description: A producer may claim another sequence after ending its prior write.
+  steps:
+  - action: BeginWrite
+    arguments:
+    - p0
+    post: {}
+  - action: EndWrite
+    arguments:
+    - p0
+    post: {}
+  - action: BeginWrite
+    arguments:
+    - p0
+    post:
+      claimed: '[claimed EXCEPT ![p0] = 1]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:24924852c4b72626448a17868d4c84d3321013c2fb01704d1b48b5fd082c5e50
+- witness_id: positive-alternate-producer
+  kind: positive
+  description: A second producer may claim the next global sequence.
+  steps:
+  - *id001
+  - *id002
+  - action: BeginWrite
+    arguments:
+    - p1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:98e8105785312fe10574c4c580efc54bd134f77a98cd85db689b771fa5d92730
+- witness_id: positive-two-readers-same-slot
+  kind: positive
+  description: Two multicast consumers may concurrently read the same published slot.
+  steps:
+  - *id001
+  - *id002
+  - action: BeginRead
+    arguments:
+    - c0
+    post: {}
+  - action: BeginRead
+    arguments:
+    - c1
+    post: {}
+  config: medium
+  machine_validated: true
+  audit_result_digest: sha256:f616167db1bd94bd6ec88fb0f93cd3d364f1dc7513bcd7f5b875b76bcb407536
+- witness_id: positive-two-readers-complete
+  kind: positive
+  description: Both multicast consumers independently complete sequence zero.
+  steps:
+  - *id001
+  - *id002
+  - action: BeginRead
+    arguments:
+    - c0
+    post: {}
+  - action: BeginRead
+    arguments:
+    - c1
+    post: {}
+  - action: EndRead
+    arguments:
+    - c1
+    post: {}
+  - action: EndRead
+    arguments:
+    - c0
+    post: {}
+  config: medium
+  machine_validated: true
+  audit_result_digest: sha256:904d5f9876184076319227e7abecef9b836f8ca6c83edafa29366b8914a500b8
+- witness_id: positive-medium-wrap-begin
+  kind: positive
+  description: After both consumers advance, a producer reuses slot zero for sequence two.
+  steps:
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - action: BeginRead
+    arguments:
+    - c0
+    post: {}
+  - action: EndRead
+    arguments:
+    - c0
+    post: {}
+  - action: BeginRead
+    arguments:
+    - c1
+    post: {}
+  - action: EndRead
+    arguments:
+    - c1
+    post: {}
+  - action: BeginWrite
+    arguments:
+    - p0
+    post:
+      claimed: '[claimed EXCEPT ![p0] = 2]'
+  config: medium
+  machine_validated: true
+  audit_result_digest: sha256:d5fdf82cbef7e3c658cf0c3ff218da1ca403ffce5da7bf0920d0b1e5b078fdc9
+- witness_id: positive-medium-wrap-publish
+  kind: positive
+  description: Sequence two completes the odd wrap publication.
+  steps:
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - action: BeginRead
+    arguments:
+    - c0
+    post: {}
+  - action: EndRead
+    arguments:
+    - c0
+    post: {}
+  - action: BeginRead
+    arguments:
+    - c1
+    post: {}
+  - action: EndRead
+    arguments:
+    - c1
+    post: {}
+  - action: BeginWrite
+    arguments:
+    - p0
+    post: {}
+  - action: EndWrite
+    arguments:
+    - p0
+    post:
+      publishedSeq: '{0, 1, 2}'
+  config: medium
+  machine_validated: true
+  audit_result_digest: sha256:17a15ac7588929211f5d37885cc96b641aa03c5bd352c47329dbc719d35039a1
+- witness_id: positive-consumer-three-prefix
+  kind: positive
+  description: One consumer receives a complete three-sequence prefix.
+  steps:
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - action: BeginRead
+    arguments:
+    - c0
+    post: {}
+  - action: EndRead
+    arguments:
+    - c0
+    post: {}
+  - action: BeginRead
+    arguments:
+    - c1
+    post: {}
+  - action: EndRead
+    arguments:
+    - c1
+    post: {}
+  - action: BeginWrite
+    arguments:
+    - p0
+    post: {}
+  - action: EndWrite
+    arguments:
+    - p0
+    post: {}
+  - action: BeginRead
+    arguments:
+    - c0
+    post: {}
+  - action: EndRead
+    arguments:
+    - c0
+    post: {}
+  - action: BeginRead
+    arguments:
+    - c0
+    post: {}
+  - action: EndRead
+    arguments:
+    - c0
+    post:
+      consumed: '[consumed EXCEPT ![c0] = <<0, 1, 2>>]'
+  config: medium
+  machine_validated: true
+  audit_result_digest: sha256:49f1a71d3f6af71ae116ba3eb4572ccd50880c9d5f51df6ef6bc701abe32d54a
+- witness_id: positive-size-one-first
+  kind: positive
+  description: A size-one ring publishes and consumes its first sequence.
+  steps:
+  - *id001
+  - *id002
+  - &id007
+    action: BeginRead
+    arguments:
+    - c0
+    post: {}
+  - &id008
+    action: EndRead
+    arguments:
+    - c0
+    post: {}
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:4663ed1daa0f93aa8086fa2c61d771a2610ddd23563af6cacd37797ab3362364
+- witness_id: positive-size-one-wrap-begin
+  kind: positive
+  description: Backpressure permits size-one reuse only after sequence zero completes.
+  steps:
+  - *id001
+  - *id002
+  - *id007
+  - *id008
+  - action: BeginWrite
+    arguments:
+    - p0
+    post:
+      slots: '[slots EXCEPT ![0] = 1]'
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:8b35b08a095f36a68a213cb7474b9482074b2b0d5edbbbd87b049d55d01056e7
+- witness_id: positive-size-one-wrap-publish
+  kind: positive
+  description: The odd round flips the size-one parity marker back to false.
+  steps:
+  - *id001
+  - *id002
+  - *id007
+  - *id008
+  - &id009
+    action: BeginWrite
+    arguments:
+    - p0
+    post: {}
+  - action: EndWrite
+    arguments:
+    - p0
+    post:
+      publishedParity: '[publishedParity EXCEPT ![0] = FALSE]'
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:b8c5e8ba149f044a5f960c1424712cc939ac804d28692607a4fc96237b1d1749
+- witness_id: positive-size-one-second-read
+  kind: positive
+  description: The consumer reads sequence one after odd-round publication.
+  steps:
+  - *id001
+  - *id002
+  - *id007
+  - *id008
+  - *id009
+  - action: EndWrite
+    arguments:
+    - p0
+    post: {}
+  - action: BeginRead
+    arguments:
+    - c0
+    post: {}
+  - action: EndRead
+    arguments:
+    - c0
+    post:
+      consumed: '[consumed EXCEPT ![c0] = <<0, 1>>]'
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:4fe443bcadebc78c32aad4019ab15225780f3ec341c455de83fb9c28df52b7d7
+- witness_id: negative-end-write-without-begin
+  kind: negative
+  description: An advancing producer cannot end a write.
+  steps:
+  - action: EndWrite
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:6e2e4fd87802982cb58ef456e618954464418875d814f604cd86aeae8dc40c7a
+- witness_id: negative-begin-write-twice
+  kind: negative
+  description: A producer already accessing a slot cannot begin another write.
+  steps:
+  - action: BeginWrite
+    arguments:
+    - p0
+    post: {}
+  - action: BeginWrite
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:54579af4fec37db9eec27673493453c3d583be1c2e6936d1fc5df6f253310c35
+- witness_id: negative-third-claim-at-bound
+  kind: negative
+  description: No sequence beyond MaxSeq minus one can be claimed.
+  steps:
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - action: BeginWrite
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:f8beb9369c8cf6d767435af1465494a540bd12038f3f0c99b1540a9531ea5ee2
+- witness_id: negative-end-wrong-writer
+  kind: negative
+  description: A completed producer cannot repeat EndWrite.
+  steps:
+  - action: BeginWrite
+    arguments:
+    - p0
+    post: {}
+  - action: EndWrite
+    arguments:
+    - p0
+    post: {}
+  - action: EndWrite
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:1a75e3dd7c40f4357bcfeddf7a46f63707e8c764d05927c471b1b3b0e1532ad5
+- witness_id: negative-read-unpublished
+  kind: negative
+  description: A claimed but unpublished sequence cannot be read.
+  steps:
+  - action: BeginWrite
+    arguments:
+    - p0
+    post: {}
+  - action: BeginRead
+    arguments:
+    - c0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:dd9d99e29e2a78a2fa2f6bd8ae1f095e6e0404ac72f6f0632d9b932f3f5a60de
+- witness_id: negative-read-publication-gap
+  kind: negative
+  description: A published sequence one cannot bypass unpublished sequence zero.
+  steps:
+  - action: BeginWrite
+    arguments:
+    - p0
+    post: {}
+  - action: BeginWrite
+    arguments:
+    - p1
+    post: {}
+  - action: EndWrite
+    arguments:
+    - p1
+    post: {}
+  - action: BeginRead
+    arguments:
+    - c0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:033274cd745c332fa4a59283c42845fdfd22e3b397037639b4e72b8fe2cb91bd
+- witness_id: negative-begin-read-twice
+  kind: negative
+  description: A consumer already accessing a slot cannot begin another read.
+  steps:
+  - *id001
+  - *id002
+  - action: BeginRead
+    arguments:
+    - c0
+    post: {}
+  - action: BeginRead
+    arguments:
+    - c0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e96ae4eedd5f2413e8b0f8009b267f7d1115497706a7c95b7a2950d54634b9a4
+- witness_id: negative-end-read-without-begin
+  kind: negative
+  description: An advancing consumer cannot end a read.
+  steps:
+  - action: EndRead
+    arguments:
+    - c0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:472d8d169df103f10f0664da8f5c39628acb542f5b670d40a243b15fb7ac7c33
+- witness_id: negative-end-read-twice
+  kind: negative
+  description: A completed read cannot be ended again.
+  steps:
+  - *id001
+  - *id002
+  - *id010
+  - action: EndRead
+    arguments:
+    - c0
+    post: {}
+  - action: EndRead
+    arguments:
+    - c0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ffa8e6a5202b4b38a5ae61878161a6e9b55397aa78f1cd347f2673b5059ea4a1
+- witness_id: negative-producer-begins-read
+  kind: negative
+  description: A producer identifier is not a consumer.
+  steps:
+  - action: BeginRead
+    arguments:
+    - p0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:2104935377c8bdec3176e1ecf510e203a0a73fe161116bfbcb67c8f2ea4fe256
+- witness_id: negative-consumer-begins-write
+  kind: negative
+  description: A consumer identifier is not a producer.
+  steps:
+  - action: BeginWrite
+    arguments:
+    - c0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ee22c356a836581d516f44d40e9ffe03cb2bdc04524b17635b9146ca8b4e64d9
+- witness_id: negative-unknown-producer
+  kind: negative
+  description: An identity outside Producers cannot begin a write.
+  steps:
+  - action: BeginWrite
+    arguments:
+    - ghost0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:aa523e4406d38eeee1abd828cd6aafc45f246caa252a8d063c0bbf93cadf566a
+- witness_id: negative-read-active-writer
+  kind: negative
+  description: A reader cannot overlap the writer of its next slot.
+  steps:
+  - *id001
+  - *id002
+  - *id007
+  - *id008
+  - action: BeginWrite
+    arguments:
+    - p0
+    post: {}
+  - action: BeginRead
+    arguments:
+    - c0
+    post: {}
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:3983b94a5f59b02ae0b9a7aa6683728992f4105fa32865544a6f7b356e3b7289
+- witness_id: negative-overwrite-before-consume
+  kind: negative
+  description: A size-one slot cannot wrap before the consumer advances.
+  steps:
+  - *id001
+  - *id002
+  - action: BeginWrite
+    arguments:
+    - p0
+    post: {}
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:b8cd91776c54de3ab716cd7d15bc759b603ac7274cfc4f7bdb708834f8a5a014
+- witness_id: negative-overwrite-active-reader
+  kind: negative
+  description: A size-one writer cannot reuse a slot held by a reader.
+  steps:
+  - *id001
+  - *id002
+  - action: BeginRead
+    arguments:
+    - c0
+    post: {}
+  - action: BeginWrite
+    arguments:
+    - p0
+    post: {}
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:053c7e5a6e74b334d1cba18b691140a937b1ff629fef1861fffde33b63abc106
+- witness_id: negative-publish-wrong-parity
+  kind: negative
+  description: EndWrite must flip the round-zero marker to true.
+  steps:
+  - action: BeginWrite
+    arguments:
+    - p0
+    post: {}
+  - action: EndWrite
+    arguments:
+    - p0
+    post:
+      publishedParity: '[publishedParity EXCEPT ![0] = FALSE]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:f5a11b616a7cb757995cca13456c35f2b893672c6b6a5e34f4866b6076cc1e88
+- witness_id: negative-publish-missing-history
+  kind: negative
+  description: Completed publication must enter the monotone history.
+  steps:
+  - action: BeginWrite
+    arguments:
+    - p0
+    post: {}
+  - action: EndWrite
+    arguments:
+    - p0
+    post:
+      publishedSeq: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:bd3655f1286f96836f54854f964fb8020e2d3816e4ddc2771ff5cfdf692576e3
+- witness_id: negative-read-wrong-value
+  kind: negative
+  description: BeginRead appends the stored sequence, not a later value.
+  steps:
+  - *id001
+  - *id002
+  - action: BeginRead
+    arguments:
+    - c0
+    post:
+      consumed: '[consumed EXCEPT ![c0] = <<1>>]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:73843e6f9b2be91ccd605652fc0e0c71674cafeb37777860cbf196e1e1d333dd
+- witness_id: negative-end-read-no-cursor
+  kind: negative
+  description: EndRead must advance the cursor.
+  steps:
+  - *id001
+  - *id002
+  - action: BeginRead
+    arguments:
+    - c0
+    post: {}
+  - action: EndRead
+    arguments:
+    - c0
+    post:
+      cursor: cursor
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:c02d0f69f99aeeec6cc8cd3ff2c941aa6b9d429b750c11bd7fab86114f255c4f
+- witness_id: negative-size-one-early-second-read
+  kind: negative
+  description: Parity from sequence zero cannot masquerade as odd-round sequence one.
+  steps:
+  - *id001
+  - *id002
+  - *id007
+  - *id008
+  - action: BeginRead
+    arguments:
+    - c0
+    post: {}
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:1663ec7b4e595194881edcebdc810c75b71bd35fa25917730b3d7cfe01a0ea78

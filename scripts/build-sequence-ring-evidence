@@ -1,0 +1,561 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import shutil
+from pathlib import Path
+
+import yaml
+
+
+ROOT = Path(__file__).resolve().parents[1]
+TASK = ROOT / "tasks/private/sequence-ring-multicast"
+ORACLE = ROOT / "examples/submissions/sequence-ring-multicast/oracle"
+MUTANT_ROOT = ROOT / "curation/mutants/sequence-ring-multicast"
+
+
+def step(action: str, *arguments: str, **post: str) -> dict:
+    return {"action": action, "arguments": list(arguments), "post": post}
+
+
+def witness(
+    identifier: str,
+    kind: str,
+    description: str,
+    steps: list[dict],
+    config: str = "small",
+) -> dict:
+    return {
+        "witness_id": identifier,
+        "kind": kind,
+        "description": description,
+        "steps": steps,
+        "config": config,
+        "machine_validated": False,
+        "audit_result_digest": None,
+    }
+
+
+write0 = [step("BeginWrite", "p0"), step("EndWrite", "p0")]
+write01 = [
+    step("BeginWrite", "p0"),
+    step("EndWrite", "p0"),
+    step("BeginWrite", "p1"),
+    step("EndWrite", "p1"),
+]
+read0 = [*write0, step("BeginRead", "c0"), step("EndRead", "c0")]
+read01 = [
+    *write01,
+    step("BeginRead", "c0"),
+    step("EndRead", "c0"),
+    step("BeginRead", "c0"),
+    step("EndRead", "c0"),
+]
+edge_read0 = [*write0, step("BeginRead", "c0"), step("EndRead", "c0")]
+edge_wrap = [
+    *edge_read0,
+    step("BeginWrite", "p0"),
+    step("EndWrite", "p0"),
+]
+
+positive = [
+    witness(
+        "positive-begin-first-write",
+        "positive",
+        "A producer claims sequence zero and enters its slot.",
+        [
+            step(
+                "BeginWrite",
+                "p0",
+                nextSeq="1",
+                claimed="[claimed EXCEPT ![p0] = 0]",
+                slots="[slots EXCEPT ![0] = 0]",
+            )
+        ],
+    ),
+    witness(
+        "positive-publish-first",
+        "positive",
+        "The split write publishes sequence zero.",
+        [*write0[:-1], step("EndWrite", "p0", publishedSeq="{0}")],
+    ),
+    witness(
+        "positive-two-concurrent-claims",
+        "positive",
+        "Two producers claim distinct slots before either publishes.",
+        [step("BeginWrite", "p0"), step("BeginWrite", "p1", nextSeq="2")],
+    ),
+    witness(
+        "positive-out-of-order-publish",
+        "positive",
+        "Sequence one may publish before the gap at sequence zero.",
+        [
+            step("BeginWrite", "p0"),
+            step("BeginWrite", "p1"),
+            step("EndWrite", "p1", publishedSeq="{1}"),
+        ],
+    ),
+    witness(
+        "positive-close-publication-gap",
+        "positive",
+        "The earlier writer later closes the publication gap.",
+        [
+            step("BeginWrite", "p0"),
+            step("BeginWrite", "p1"),
+            step("EndWrite", "p1"),
+            step("EndWrite", "p0", publishedSeq="{0, 1}"),
+        ],
+    ),
+    witness(
+        "positive-begin-first-read",
+        "positive",
+        "A consumer begins access to published sequence zero.",
+        [*write0, step("BeginRead", "c0", consumed="[consumed EXCEPT ![c0] = <<0>>]")],
+    ),
+    witness(
+        "positive-end-first-read",
+        "positive",
+        "The consumer ends access and advances its cursor.",
+        [*read0[:-1], step("EndRead", "c0", cursor="[cursor EXCEPT ![c0] = 0]")],
+    ),
+    witness(
+        "positive-read-two-in-order",
+        "positive",
+        "A consumer reads two independently published sequences in order.",
+        read01,
+    ),
+    witness(
+        "positive-reader-writer-different-slots",
+        "positive",
+        "A reader on sequence zero may overlap a writer on slot one.",
+        [
+            *write0,
+            step("BeginRead", "c0"),
+            step("BeginWrite", "p1"),
+            step("EndWrite", "p1"),
+            step("EndRead", "c0"),
+        ],
+    ),
+    witness(
+        "positive-producer-reuse",
+        "positive",
+        "A producer may claim another sequence after ending its prior write.",
+        [
+            step("BeginWrite", "p0"),
+            step("EndWrite", "p0"),
+            step("BeginWrite", "p0", claimed="[claimed EXCEPT ![p0] = 1]"),
+        ],
+    ),
+    witness(
+        "positive-alternate-producer",
+        "positive",
+        "A second producer may claim the next global sequence.",
+        [*write0, step("BeginWrite", "p1")],
+    ),
+    witness(
+        "positive-two-readers-same-slot",
+        "positive",
+        "Two multicast consumers may concurrently read the same published slot.",
+        [
+            *write0,
+            step("BeginRead", "c0"),
+            step("BeginRead", "c1"),
+        ],
+        "medium",
+    ),
+    witness(
+        "positive-two-readers-complete",
+        "positive",
+        "Both multicast consumers independently complete sequence zero.",
+        [
+            *write0,
+            step("BeginRead", "c0"),
+            step("BeginRead", "c1"),
+            step("EndRead", "c1"),
+            step("EndRead", "c0"),
+        ],
+        "medium",
+    ),
+    witness(
+        "positive-medium-wrap-begin",
+        "positive",
+        "After both consumers advance, a producer reuses slot zero for sequence two.",
+        [
+            *write01,
+            step("BeginRead", "c0"),
+            step("EndRead", "c0"),
+            step("BeginRead", "c1"),
+            step("EndRead", "c1"),
+            step("BeginWrite", "p0", claimed="[claimed EXCEPT ![p0] = 2]"),
+        ],
+        "medium",
+    ),
+    witness(
+        "positive-medium-wrap-publish",
+        "positive",
+        "Sequence two completes the odd wrap publication.",
+        [
+            *write01,
+            step("BeginRead", "c0"),
+            step("EndRead", "c0"),
+            step("BeginRead", "c1"),
+            step("EndRead", "c1"),
+            step("BeginWrite", "p0"),
+            step("EndWrite", "p0", publishedSeq="{0, 1, 2}"),
+        ],
+        "medium",
+    ),
+    witness(
+        "positive-consumer-three-prefix",
+        "positive",
+        "One consumer receives a complete three-sequence prefix.",
+        [
+            *write01,
+            step("BeginRead", "c0"),
+            step("EndRead", "c0"),
+            step("BeginRead", "c1"),
+            step("EndRead", "c1"),
+            step("BeginWrite", "p0"),
+            step("EndWrite", "p0"),
+            step("BeginRead", "c0"),
+            step("EndRead", "c0"),
+            step("BeginRead", "c0"),
+            step("EndRead", "c0", consumed="[consumed EXCEPT ![c0] = <<0, 1, 2>>]"),
+        ],
+        "medium",
+    ),
+    witness(
+        "positive-size-one-first",
+        "positive",
+        "A size-one ring publishes and consumes its first sequence.",
+        edge_read0,
+        "edge",
+    ),
+    witness(
+        "positive-size-one-wrap-begin",
+        "positive",
+        "Backpressure permits size-one reuse only after sequence zero completes.",
+        [*edge_read0, step("BeginWrite", "p0", slots="[slots EXCEPT ![0] = 1]")],
+        "edge",
+    ),
+    witness(
+        "positive-size-one-wrap-publish",
+        "positive",
+        "The odd round flips the size-one parity marker back to false.",
+        [*edge_wrap[:-1], step("EndWrite", "p0", publishedParity="[publishedParity EXCEPT ![0] = FALSE]")],
+        "edge",
+    ),
+    witness(
+        "positive-size-one-second-read",
+        "positive",
+        "The consumer reads sequence one after odd-round publication.",
+        [
+            *edge_wrap,
+            step("BeginRead", "c0"),
+            step("EndRead", "c0", consumed="[consumed EXCEPT ![c0] = <<0, 1>>]"),
+        ],
+        "edge",
+    ),
+]
+
+negative = [
+    witness(
+        "negative-end-write-without-begin",
+        "negative",
+        "An advancing producer cannot end a write.",
+        [step("EndWrite", "p0")],
+    ),
+    witness(
+        "negative-begin-write-twice",
+        "negative",
+        "A producer already accessing a slot cannot begin another write.",
+        [step("BeginWrite", "p0"), step("BeginWrite", "p0")],
+    ),
+    witness(
+        "negative-third-claim-at-bound",
+        "negative",
+        "No sequence beyond MaxSeq minus one can be claimed.",
+        [*write01, step("BeginWrite", "p0")],
+    ),
+    witness(
+        "negative-end-wrong-writer",
+        "negative",
+        "A completed producer cannot repeat EndWrite.",
+        [step("BeginWrite", "p0"), step("EndWrite", "p0"), step("EndWrite", "p0")],
+    ),
+    witness(
+        "negative-read-unpublished",
+        "negative",
+        "A claimed but unpublished sequence cannot be read.",
+        [step("BeginWrite", "p0"), step("BeginRead", "c0")],
+    ),
+    witness(
+        "negative-read-publication-gap",
+        "negative",
+        "A published sequence one cannot bypass unpublished sequence zero.",
+        [
+            step("BeginWrite", "p0"),
+            step("BeginWrite", "p1"),
+            step("EndWrite", "p1"),
+            step("BeginRead", "c0"),
+        ],
+    ),
+    witness(
+        "negative-begin-read-twice",
+        "negative",
+        "A consumer already accessing a slot cannot begin another read.",
+        [*write0, step("BeginRead", "c0"), step("BeginRead", "c0")],
+    ),
+    witness(
+        "negative-end-read-without-begin",
+        "negative",
+        "An advancing consumer cannot end a read.",
+        [step("EndRead", "c0")],
+    ),
+    witness(
+        "negative-end-read-twice",
+        "negative",
+        "A completed read cannot be ended again.",
+        [*read0, step("EndRead", "c0")],
+    ),
+    witness(
+        "negative-producer-begins-read",
+        "negative",
+        "A producer identifier is not a consumer.",
+        [step("BeginRead", "p0")],
+    ),
+    witness(
+        "negative-consumer-begins-write",
+        "negative",
+        "A consumer identifier is not a producer.",
+        [step("BeginWrite", "c0")],
+    ),
+    witness(
+        "negative-unknown-producer",
+        "negative",
+        "An identity outside Producers cannot begin a write.",
+        [step("BeginWrite", "ghost0")],
+    ),
+    witness(
+        "negative-read-active-writer",
+        "negative",
+        "A reader cannot overlap the writer of its next slot.",
+        [*edge_read0, step("BeginWrite", "p0"), step("BeginRead", "c0")],
+        "edge",
+    ),
+    witness(
+        "negative-overwrite-before-consume",
+        "negative",
+        "A size-one slot cannot wrap before the consumer advances.",
+        [*write0, step("BeginWrite", "p0")],
+        "edge",
+    ),
+    witness(
+        "negative-overwrite-active-reader",
+        "negative",
+        "A size-one writer cannot reuse a slot held by a reader.",
+        [*write0, step("BeginRead", "c0"), step("BeginWrite", "p0")],
+        "edge",
+    ),
+    witness(
+        "negative-publish-wrong-parity",
+        "negative",
+        "EndWrite must flip the round-zero marker to true.",
+        [
+            step("BeginWrite", "p0"),
+            step("EndWrite", "p0", publishedParity="[publishedParity EXCEPT ![0] = FALSE]"),
+        ],
+    ),
+    witness(
+        "negative-publish-missing-history",
+        "negative",
+        "Completed publication must enter the monotone history.",
+        [
+            step("BeginWrite", "p0"),
+            step("EndWrite", "p0", publishedSeq="{}"),
+        ],
+    ),
+    witness(
+        "negative-read-wrong-value",
+        "negative",
+        "BeginRead appends the stored sequence, not a later value.",
+        [
+            *write0,
+            step("BeginRead", "c0", consumed="[consumed EXCEPT ![c0] = <<1>>]"),
+        ],
+    ),
+    witness(
+        "negative-end-read-no-cursor",
+        "negative",
+        "EndRead must advance the cursor.",
+        [
+            *write0,
+            step("BeginRead", "c0"),
+            step("EndRead", "c0", cursor="cursor"),
+        ],
+    ),
+    witness(
+        "negative-size-one-early-second-read",
+        "negative",
+        "Parity from sequence zero cannot masquerade as odd-round sequence one.",
+        [*edge_read0, step("BeginRead", "c0")],
+        "edge",
+    ),
+]
+
+mutations = [
+    (
+        "omit-backpressure",
+        "dropped_guard",
+        "A producer may overwrite before every consumer advances.",
+        "negative-overwrite-before-consume",
+        "       IN /\\ MinCursor >= sequence - Size\n",
+        "       IN /\\ TRUE\n",
+    ),
+    (
+        "write-over-readers",
+        "dropped_guard",
+        "A completed producer may repeat EndWrite without active ownership.",
+        "negative-end-wrong-writer",
+        "EndWrite(writer) ==\n    /\\ writer \\in Producers\n    /\\ phase[writer] = \"access\"\n    /\\ claimed[writer] \\in Sequences\n    /\\ LET sequence == claimed[writer]\n           index == IndexOf(sequence)\n       IN /\\ writer \\in slotWriters[index]",
+        "EndWrite(writer) ==\n    /\\ writer \\in Producers\n    /\\ claimed[writer] \\in Sequences\n    /\\ LET sequence == claimed[writer]\n           index == IndexOf(sequence)\n       IN /\\ TRUE",
+    ),
+    (
+        "write-over-writer",
+        "reordered_memory_operation",
+        "BeginWrite stores the next value instead of its claimed sequence.",
+        "positive-begin-first-write",
+        "          /\\ slots' = [slots EXCEPT ![index] = sequence]",
+        "          /\\ slots' = [slots EXCEPT ![index] = sequence + 1]",
+    ),
+    (
+        "claim-without-increment",
+        "missing_acknowledgement",
+        "A claim does not reserve a unique next sequence.",
+        "positive-two-concurrent-claims",
+        "    /\\ nextSeq' = nextSeq + 1",
+        "    /\\ nextSeq' = nextSeq",
+    ),
+    (
+        "publish-without-parity",
+        "missing_acknowledgement",
+        "EndWrite does not expose the completed round.",
+        "positive-publish-first",
+        "          /\\ publishedParity' =\n               [publishedParity EXCEPT ![index] = ~@]",
+        "          /\\ publishedParity' = publishedParity",
+    ),
+    (
+        "publish-without-history",
+        "missing_acknowledgement",
+        "EndWrite omits the monotone publication record.",
+        "negative-publish-missing-history",
+        "          /\\ publishedSeq' = publishedSeq \\cup {sequence}",
+        "          /\\ publishedSeq' = publishedSeq",
+    ),
+    (
+        "read-unpublished",
+        "reordered_memory_operation",
+        "BeginRead appends the following sequence rather than the stored slot.",
+        "negative-read-wrong-value",
+        "               [consumed EXCEPT ![reader] = Append(@, slots[index])]",
+        "               [consumed EXCEPT ![reader] = Append(@, sequence + 1)]",
+    ),
+    (
+        "read-over-writer",
+        "dropped_guard",
+        "A reader may overlap an active slot writer.",
+        "negative-read-active-writer",
+        "          /\\ IsPublished(sequence)\n          /\\ slotWriters[index] = {}\n",
+        "",
+    ),
+    (
+        "duplicate-begin-read",
+        "dropped_guard",
+        "A consumer may begin while already accessing.",
+        "negative-begin-read-twice",
+        "    /\\ phase[reader] = \"advance\"\n",
+        "",
+    ),
+    (
+        "end-read-no-cursor",
+        "missing_acknowledgement",
+        "EndRead releases the slot without advancing its cursor.",
+        "negative-end-read-no-cursor",
+        "          /\\ cursor' = [cursor EXCEPT ![reader] = sequence]",
+        "          /\\ cursor' = cursor",
+    ),
+    (
+        "omit-begin-read-fairness",
+        "weakened_fairness",
+        "BeginRead has no weak fairness.",
+        "no-read-start",
+        "Fairness ==\n    /\\ \\A r \\in Consumers : WF_vars(BeginRead(r))\n    /\\ \\A r \\in Consumers : WF_vars(EndRead(r))",
+        "Fairness ==\n    \\A r \\in Consumers : WF_vars(EndRead(r))",
+    ),
+    (
+        "omit-end-read-fairness",
+        "weakened_fairness",
+        "EndRead has no weak fairness.",
+        "no-read-finish",
+        "Fairness ==\n    /\\ \\A r \\in Consumers : WF_vars(BeginRead(r))\n    /\\ \\A r \\in Consumers : WF_vars(EndRead(r))",
+        "Fairness ==\n    \\A r \\in Consumers : WF_vars(BeginRead(r))",
+    ),
+]
+
+
+def main() -> None:
+    (TASK / "private/traces.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": "1.0",
+                "task_id": "sequence-ring-multicast",
+                "witnesses": positive + negative,
+            },
+            sort_keys=False,
+            width=120,
+        ),
+        encoding="utf-8",
+    )
+    oracle_text = (ORACLE / "Solution.tla").read_text(encoding="utf-8")
+    MUTANT_ROOT.mkdir(parents=True, exist_ok=True)
+    records = []
+    for identifier, kind, description, distinguishing, old, new in mutations:
+        if oracle_text.count(old) != 1:
+            raise RuntimeError(
+                f"{identifier}: mutation target count is {oracle_text.count(old)}"
+            )
+        destination = MUTANT_ROOT / identifier
+        destination.mkdir(parents=True, exist_ok=True)
+        (destination / "Solution.tla").write_text(
+            oracle_text.replace(old, new, 1),
+            encoding="utf-8",
+        )
+        shutil.copy2(ORACLE / "Solution.cfg", destination / "Solution.cfg")
+        shutil.copy2(ORACLE / "submission.json", destination / "submission.json")
+        records.append(
+            {
+                "mutant_id": identifier,
+                "kind": kind,
+                "description": description,
+                "changed_assumption": description,
+                "distinguishing_witness": distinguishing,
+                "machine_distinguished": False,
+                "audit_result_digest": None,
+                "failed_gates": [],
+            }
+        )
+    (TASK / "private/mutants.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": "1.0",
+                "task_id": "sequence-ring-multicast",
+                "mutants": records,
+            },
+            sort_keys=False,
+            width=120,
+        ),
+        encoding="utf-8",
+    )
+
+
+if __name__ == "__main__":
+    main()

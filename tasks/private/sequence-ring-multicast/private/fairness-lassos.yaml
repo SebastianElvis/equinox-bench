@@ -1,0 +1,7 @@
+schema_version: "1.0"
+task_id: sequence-ring-multicast
+cases:
+  - {case_id: fair-multicast, description: Both read phases are weakly fair and every contiguous prefix is consumed., fairness_variant: full BeginRead and EndRead fairness, expected_liveness: true, check_id: fair-progress}
+  - {case_id: unfair-stutter, description: A published prefix can remain unread without fairness., fairness_variant: none, expected_liveness: false, check_id: unfair-stutter}
+  - {case_id: no-read-start, description: EndRead fairness cannot help an advancing reader begin., fairness_variant: EndRead only, expected_liveness: false, check_id: missing-begin-read-fairness}
+  - {case_id: no-read-finish, description: A reader can remain in access before consuming a later published item., fairness_variant: BeginRead only, expected_liveness: false, check_id: missing-end-read-fairness}

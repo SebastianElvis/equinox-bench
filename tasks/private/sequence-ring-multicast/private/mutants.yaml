@@ -1,0 +1,183 @@
+schema_version: '1.0'
+task_id: sequence-ring-multicast
+mutants:
+- mutant_id: omit-backpressure
+  kind: dropped_guard
+  description: A producer may overwrite before every consumer advances.
+  changed_assumption: A producer may overwrite before every consumer advances.
+  distinguishing_witness: negative-overwrite-before-consume
+  machine_distinguished: true
+  audit_result_digest: sha256:5cc6966515a555979a2d773a1e01499798ec05e1b7431b90e17d07ebb7d6a68c
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - safety
+  - robustness
+- mutant_id: write-over-readers
+  kind: dropped_guard
+  description: A completed producer may repeat EndWrite without active ownership.
+  changed_assumption: A completed producer may repeat EndWrite without active ownership.
+  distinguishing_witness: negative-end-wrong-writer
+  machine_distinguished: true
+  audit_result_digest: sha256:0c0a07e37d72015136723b123d75f8ff329c419eb696954419bc0fd98387184b
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: write-over-writer
+  kind: reordered_memory_operation
+  description: BeginWrite stores the next value instead of its claimed sequence.
+  changed_assumption: BeginWrite stores the next value instead of its claimed sequence.
+  distinguishing_witness: positive-begin-first-write
+  machine_distinguished: true
+  audit_result_digest: sha256:eb8d39b519b413f6dbaf81c816944ac8440e5cad2dd146729e75b4787ab44222
+  failed_gates:
+  - execution
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: claim-without-increment
+  kind: missing_acknowledgement
+  description: A claim does not reserve a unique next sequence.
+  changed_assumption: A claim does not reserve a unique next sequence.
+  distinguishing_witness: positive-two-concurrent-claims
+  machine_distinguished: true
+  audit_result_digest: sha256:3c7aba64f5c80143765ee204bfe0c8b5f310185e837fe4c68bec2b25faa5684a
+  failed_gates:
+  - execution
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: publish-without-parity
+  kind: missing_acknowledgement
+  description: EndWrite does not expose the completed round.
+  changed_assumption: EndWrite does not expose the completed round.
+  distinguishing_witness: positive-publish-first
+  machine_distinguished: true
+  audit_result_digest: sha256:a8c87735d0aff6d848628cd3a28c6244ce2c5a8261169a3d90abe971f4286433
+  failed_gates:
+  - execution
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: publish-without-history
+  kind: missing_acknowledgement
+  description: EndWrite omits the monotone publication record.
+  changed_assumption: EndWrite omits the monotone publication record.
+  distinguishing_witness: negative-publish-missing-history
+  machine_distinguished: true
+  audit_result_digest: sha256:664b2106bf4c3a587114435f0ef85c160a9dee04e1e3f2bef10faf3d92951eee
+  failed_gates:
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - liveness
+- mutant_id: read-unpublished
+  kind: reordered_memory_operation
+  description: BeginRead appends the following sequence rather than the stored slot.
+  changed_assumption: BeginRead appends the following sequence rather than the stored slot.
+  distinguishing_witness: negative-read-wrong-value
+  machine_distinguished: true
+  audit_result_digest: sha256:c64a1a9448dba7ded06a9b0f92bb219e8701320db3b8f8d8ef0e7e7c8b2b726d
+  failed_gates:
+  - execution
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: read-over-writer
+  kind: dropped_guard
+  description: A reader may overlap an active slot writer.
+  changed_assumption: A reader may overlap an active slot writer.
+  distinguishing_witness: negative-read-active-writer
+  machine_distinguished: true
+  audit_result_digest: sha256:4e16c504d9ee167183e506116cb35609f766d8b38725b60f5ef1abc3d6cb6405
+  failed_gates:
+  - execution
+  - non_vacuity
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: duplicate-begin-read
+  kind: dropped_guard
+  description: A consumer may begin while already accessing.
+  changed_assumption: A consumer may begin while already accessing.
+  distinguishing_witness: negative-begin-read-twice
+  machine_distinguished: true
+  audit_result_digest: sha256:33aa9d53f15e60ea746e3db08c60b5cbb0b8258a267b095a8495eb1c80d65aad
+  failed_gates:
+  - execution
+  - non_vacuity
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: end-read-no-cursor
+  kind: missing_acknowledgement
+  description: EndRead releases the slot without advancing its cursor.
+  changed_assumption: EndRead releases the slot without advancing its cursor.
+  distinguishing_witness: negative-end-read-no-cursor
+  machine_distinguished: true
+  audit_result_digest: sha256:47a4467a2c746c4b1f648f167acba29d615df21dc27b8dcc19be699e96511465
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: omit-begin-read-fairness
+  kind: weakened_fairness
+  description: BeginRead has no weak fairness.
+  changed_assumption: BeginRead has no weak fairness.
+  distinguishing_witness: no-read-start
+  machine_distinguished: true
+  audit_result_digest: sha256:5d7b64c06e84e8d6cf4da26500665a4496ed6f6d3d5ed88061699aa630ddcf5f
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: omit-end-read-fairness
+  kind: weakened_fairness
+  description: EndRead has no weak fairness.
+  changed_assumption: EndRead has no weak fairness.
+  distinguishing_witness: no-read-finish
+  machine_distinguished: true
+  audit_result_digest: sha256:22aefe97bde55f9589c4c5c091876d2f819e94d1f0ef83bb443ca1dafd9a39d2
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness

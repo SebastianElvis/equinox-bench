@@ -19,10 +19,33 @@ EXTENDS_RE = re.compile(r"^[ \t]*EXTENDS[ \t]+([A-Za-z0-9_, \t]+)$", re.MULTILIN
 INSTANCE_RE = re.compile(r"\bINSTANCE\s+([A-Za-z][A-Za-z0-9_]*)")
 MAX_SUBMISSION_FILES = 64
 MAX_SUBMISSION_BYTES = 2_000_000
+RATIONALE_SECTIONS = (
+    "Summary",
+    "Why selected",
+    "Key semantic discriminators",
+    "Provenance",
+)
 
 
 class ValidationFailure(ValueError):
     pass
+
+
+def _validate_task_rationale(path: Path) -> None:
+    if not path.is_file():
+        raise ValidationFailure("RATIONALE.md is required")
+    text = path.read_text(encoding="utf-8")
+    if len(text.strip()) < 300:
+        raise ValidationFailure("RATIONALE.md must contain at least 300 characters")
+    missing = [
+        section
+        for section in RATIONALE_SECTIONS
+        if not re.search(rf"^## {re.escape(section)}\s*$", text, re.MULTILINE)
+    ]
+    if missing:
+        raise ValidationFailure(
+            "RATIONALE.md omits required sections: " + ", ".join(missing)
+        )
 
 
 def _confined_files(root: Path) -> list[Path]:
@@ -53,6 +76,7 @@ def validate_task_package(
     prompt_path = task_root / "prompt.md"
     if not manifest_path.is_file() or not prompt_path.is_file():
         raise ValidationFailure("task.yaml and prompt.md are required")
+    _validate_task_rationale(task_root / "RATIONALE.md")
     task = load_model(manifest_path, TaskSpec)
     for config in task.configurations:
         path = task_root / config.config

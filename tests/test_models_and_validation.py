@@ -3,7 +3,11 @@ from pathlib import Path
 import pytest
 
 from tla_agent_bench.models import SubmissionManifest, TaskSpec
-from tla_agent_bench.validation import ValidationFailure, validate_submission
+from tla_agent_bench.validation import (
+    ValidationFailure,
+    validate_submission,
+    validate_task_package,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -29,8 +33,6 @@ def test_submission_manifest_rejects_traversal() -> None:
 
 
 def test_submission_rejects_undeclared_file(tmp_path: Path) -> None:
-    from tla_agent_bench.validation import validate_task_package
-
     source = ROOT / "examples/submissions/token-ring-mutex/golden"
     for path in source.iterdir():
         (tmp_path / path.name).write_bytes(path.read_bytes())
@@ -39,3 +41,13 @@ def test_submission_rejects_undeclared_file(tmp_path: Path) -> None:
     with pytest.raises(ValidationFailure, match="undeclared"):
         validate_submission(task, tmp_path)
 
+
+def test_every_dataset_task_has_a_valid_rationale() -> None:
+    task_roots = sorted((ROOT / "tasks").glob("*/*"))
+    assert task_roots
+    for task_root in task_roots:
+        validate_task_package(
+            task_root,
+            require_private=task_root.parent.name == "private",
+            require_evidence=False,
+        )
