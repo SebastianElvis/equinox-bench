@@ -1,0 +1,136 @@
+schema_version: "1.0"
+task_id: snapshot-conflict-key-value-transactions
+source:
+  source_id: artifact-podc17-snapshot-key-value-store
+  title: "Seeing is Believing: A Client-Centric Specification of Database Isolation"
+  authors:
+    - Natacha Crooks
+    - Youer Pu
+    - Lorenzo Alvisi
+    - Allen Clement
+  doi: 10.1145/3087801.3087802
+  venue: PODC
+  year: 2017
+  paper_url: https://www.cs.cornell.edu/~youerpu/papers/2017-podc-seeing.pdf
+  proceedings_url: https://www.podc.org/podc2017/proceedings/
+  artifact_revision: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  artifact_url: https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/KeyValueStore
+  operational_module_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/KeyValueStore/KeyValueStore.tla
+  pluscal_module_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/KeyValueStore/KVsnap.tla
+  client_centric_module_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/KeyValueStore/ClientCentric.tla
+  repository_license_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
+  component_license_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/KeyValueStore/LICENSE
+  license: MIT-and-BSD-2-Clause
+  local_paper: docs/related-work/2017-crooks-client-centric-database-isolation-podc.pdf
+  local_paper_sha256: 051309743b6ef59d97fc7e03da2171f421626e91328e31626e0a813c70047848
+  local_rights_record: docs/related-work/2017-crooks-client-centric-database-isolation-podc.LICENSE.txt
+  redistribution:
+    artifact: permitted under the pinned MIT and BSD-2-Clause texts
+    paper: no open redistribution license identified; retain privately and link publicly
+  redistribution_reviewed_by: null
+  source_file_sha256:
+    KeyValueStore.tla: 0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07
+    KVsnap.tla: c05c349c4b3f07e06781e2666e73f5ed6c1185d7cc6998c852a6eebd80894582
+    ClientCentric.tla: f3c6e377229e0aeeefbc50dcb4c39805c6aeae88e81376edd3f4765be456c1ba
+    component_license: e404b1d75682f687e8300aec9ff37ec5a032b0baf370cd5503c8a39e5121acad
+operational_model:
+  classification:
+    domain: concurrent
+    category: transactions-storage-replication-consistency
+    difficulty: hard
+    note: local transactional interleavings without a network or replication layer
+  participants:
+    - a finite nonempty set of one-shot transaction identifiers
+    - a finite nonempty set of keys
+  constants:
+    Tx: finite nonempty transaction-identifier set
+    Key: finite nonempty key set
+    NoValue: initial-value sentinel outside Tx
+  assumptions:
+    - values written by a transaction are represented by its identifier
+    - every finite transaction identifier starts at most once
+    - start captures the entire committed store atomically
+    - successful conflict checking and publication form one atomic action
+    - reads use the frozen start snapshot
+    - conflict detection is first-committer-wins over write-write overlap
+    - local transaction steps are weakly fair per transaction
+  state_variables:
+    - current committed key-value store
+    - active transaction set and exact per-transaction phase
+    - frozen per-transaction snapshot
+    - declared nonempty read and write sets
+    - singleton-valued snapshot observations
+    - private staged full-store image
+    - keys committed after each transaction's snapshot
+    - exact committed, aborted, or absent outcome
+  transitions:
+    - Start atomically captures the committed store and declares nonempty access sets
+    - ReadSnapshot records each declared read from the frozen snapshot
+    - StageWrites installs the transaction identifier on every private write key
+    - Commit publishes only declared write keys when no missed write overlaps them
+    - Commit records its write set for every other transaction still active
+    - Abort terminates without changing committed storage after write-write conflict
+  communication:
+    delivery: not applicable
+    ordering: arbitrary interleaving of atomic local transaction actions
+    duplication: not applicable
+    authentication: not applicable
+  faults: []
+  timing: asynchronous local interleaving with stuttering
+  fairness:
+    - weak fairness for the complete public next-step family of each transaction
+properties:
+  safety:
+    - the active set exactly matches the three nonterminal post-start phases
+    - reads remain singleton observations of the frozen snapshot
+    - staged state changes exactly the declared write keys
+    - same-key concurrent writers cannot both commit
+    - disjoint writers may both commit from one old snapshot
+    - commit preserves current values on keys outside its write set
+    - abort never modifies committed storage
+  liveness:
+    - every finite transaction identifier eventually reaches the terminal phase under required fairness
+  intentional_non_properties:
+    - serializability; the model deliberately admits the snapshot-isolation write-skew shape
+scope_exclusions:
+  - no replication, replicas, quorum protocol, or remote storage
+  - no messages, delivery assumptions, retries, or network faults
+  - no crash-stop, crash-recovery, Byzantine, timeout, or clock behavior
+  - no probabilistic choice or performance claim
+  - no reuse of a transaction identifier for multiple transactions
+  - no splitting of atomic snapshot capture or atomic conflict-check-and-publish
+finite_abstraction:
+  small: {transactions: 2, keys: 2}
+  medium: {transactions: 2, keys: 3}
+  edge: {transactions: 3, keys: 1}
+  exhaustive_small_under_120_seconds: true
+  final_golden_distinct_states_across_checks: 140098
+evidence:
+  positive_traces: 21
+  negative_traces: 22
+  machine_audited_traces: 43
+  retained_mutants: 12
+  mutant_kill_rate: 1.0
+  fairness_cases: 5
+  evaluator_api_configs: 16
+  local_golden_gates: 10
+  docker_golden_gates: 10
+  local_docker_state_count_equal: true
+  task_digest: sha256:13ef8d40bdff8c4e5df76f912f3be99b0b12e13c3d15da5a4513c410dc9063ca
+  submission_digest: sha256:cdef1953db34e10fbba75d89493b4384e18196fd9c667983df11072ff236828b
+selection_scores:
+  operational_completeness: 3
+  semantic_richness: 3
+  bounded_modelability: 3
+  oracle_evidence: 3
+  contamination_resistance: 2
+  total: 14
+review:
+  expert_a: benchmark-curator-a
+  expert_b: null
+  expert_c: null
+  disagreements:
+    - resolved domain classification as concurrent because the source-faithful task has no distributed semantics
+    - resolved difficulty as hard rather than expert pending early frontier-agent calibration
+  review_status: machine_audited_pending_independent_expert_review
+  disposition: selected_for_private_pilot

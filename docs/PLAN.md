@@ -86,7 +86,7 @@ digests, followed by a passing golden run at the normalized final digest.
 ### Private pilot
 
 The private pilot target is 30 tasks: 18 distributed and 12 concurrent.
-Twenty-six
+Twenty-seven
 tasks are complete, machine-validated, committed, and pushed:
 
 | Task | Domain | Provenance | Difficulty |
@@ -117,6 +117,7 @@ tasks are complete, machine-validated, committed, and pushed:
 | `dependency-sensitive-leaderless-commit` | distributed | artifact | expert |
 | `priority-message-resource-pool` | concurrent | artifact | expert |
 | `helped-faa-wait-free-queue` | concurrent | new oracle | expert |
+| `snapshot-conflict-key-value-transactions` | concurrent | artifact | hard |
 
 Each completed task has at least 20 positive traces, at least 20 negative
 traces, 12 retained
@@ -144,7 +145,7 @@ reclamation. Current evidence:
 
 Three public development fixtures exist as harness anchors; the intended
 30-task public development set has not yet been constructed. The repository
-currently contains 26 machine-complete private pilot tasks. Pilot 12,
+currently contains 27 machine-complete private pilot tasks. Pilot 12,
 `unordered-cut-snapshot`, replaces the classic FIFO-marker assumption with
 reliable unordered delivery and frozen sequence-prefix advertisements; its
 oracle passes all ten gates in Docker with 40/40 audited traces and 12/12
@@ -314,6 +315,19 @@ scope exclusions rather than silently approximated implementation details.
 The frozen task has 45/45 audited traces, 13/13 killed mutants, and identical
 all-ten-gate host and networkless-Docker golden verdicts at task digest
 `sha256:cde3af2ce1728acce34d2a323979bc8b41feb6e3a86fc722308a13413d847c49`.
+
+Pilot 29, `snapshot-conflict-key-value-transactions`, reconstructs the
+official TLA+ Examples key-value snapshot artifact behind the PODC 2017
+client-centric isolation work. It preserves atomic snapshot capture,
+snapshot-only reads, private staged images, missed-write tracking,
+first-committer-wins write conflicts, current-store preservation outside a
+write set, and the intentional write-skew distinction from serializability.
+Because the selected operational slice has no network, replication, or
+faults, it is honestly classified concurrent and hard rather than distributed
+or expert. The frozen package has 43/43 audited traces, 12/12 killed mutants,
+and matching all-ten-gate sequential host and networkless-Docker golden
+verdicts at task digest
+`sha256:13ef8d40bdff8c4e5df76f912f3be99b0b12e13c3d15da5a4513c410dc9063ca`.
 
 ### Frontier calibration
 

@@ -312,3 +312,15 @@ sources:
     license_verified: true
     public_tla_exposure: none
     notes: Primary source for the fast FAA path, permanent empty-cell markers, bounded patience, published slow requests, and peer helping. The paper is archived at docs/related-work/2016-yang-mellor-crummey-wait-free-faa-queue.pdf with SHA-256 e0103ba90f2b05e19d394a368e6e7012444c9467a975738d4c596b021e4cd398; the pinned authors' MIT artifact commit is d41ec16e5169c864e5fdbe05e1988358bd335fa0 and its notice is archived adjacent to the paper. The bounded sequentially consistent TLA+ oracle is independently authored.
+  - source_id: artifact-podc17-snapshot-key-value-store
+    title: "Seeing is Believing: A Client-Centric Specification of Database Isolation"
+    kind: paper_and_executable_artifact
+    url: https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/KeyValueStore
+    revision: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+    venue: PODC
+    year: 2017
+    doi: 10.1145/3087801.3087802
+    license: MIT repository and BSD-2-Clause component; paper copyright retained
+    license_verified: true
+    public_tla_exposure: full
+    notes: Executable KeyValueStore, KVsnap, and ClientCentric modules supply atomic snapshots, snapshot reads, staged writes, and first-committer-wins conflict semantics. The paper is archived privately at docs/related-work/2017-crooks-client-centric-database-isolation-podc.pdf with SHA-256 051309743b6ef59d97fc7e03da2171f421626e91328e31626e0a813c70047848; no open paper redistribution license was identified. Exact MIT and BSD-2-Clause notices are archived adjacent. The task is classified concurrent because the source-faithful operational slice has no network or replication semantics.

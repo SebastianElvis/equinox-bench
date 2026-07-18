@@ -1,0 +1,44 @@
+schema_version: "1.0"
+task_id: snapshot-conflict-key-value-transactions
+prompt_version: "1.0"
+split: private
+domain: concurrent
+category: transactions-storage-replication-consistency
+difficulty: hard
+provenance:
+  source_id: artifact-podc17-snapshot-key-value-store
+  lineage: client-centric-snapshot-isolation-first-committer-wins
+  license: MIT-and-BSD-2-Clause
+  oracle_kind: artifact
+constants:
+  Tx: finite_set
+  Key: finite_set
+  NoValue: model_value_not_in_Tx
+observable:
+  variables:
+    - {name: store, tla_type: "[Key -> Tx \\cup {NoValue}]", description: Current committed key-value state.}
+    - {name: active, tla_type: "SUBSET Tx", description: Transactions between start and a terminal outcome.}
+    - {name: phase, tla_type: "[Tx -> {ready, reading, updating, checking, done}]", description: Exact transaction control phase.}
+    - {name: snapshot, tla_type: "[Tx -> [Key -> Tx \\cup {NoValue}]]", description: Store image frozen atomically at transaction start.}
+    - {name: readKeys, tla_type: "[Tx -> SUBSET Key]", description: Nonempty declared read set.}
+    - {name: writeKeys, tla_type: "[Tx -> SUBSET Key]", description: Nonempty declared write set.}
+    - {name: readValues, tla_type: "[Tx -> [Key -> SUBSET (Tx \\cup {NoValue})]]", description: Empty off-set and singleton on-set snapshot observations.}
+    - {name: staged, tla_type: "[Tx -> [Key -> Tx \\cup {NoValue}]]", description: Private snapshot with this transaction identifier installed on every write key.}
+    - {name: missed, tla_type: "[Tx -> SUBSET Key]", description: Keys committed after this transaction captured its snapshot.}
+    - {name: outcome, tla_type: "[Tx -> {none, committed, aborted}]", description: Exact terminal decision.}
+  actions:
+    - {name: Start, parameters: [t, reads, writes], description: Atomically capture the store and declare nonempty access sets.}
+    - {name: ReadSnapshot, parameters: [t], description: Read every declared key from the frozen snapshot.}
+    - {name: StageWrites, parameters: [t], description: Install the transaction identifier on every declared private write key.}
+    - {name: Commit, parameters: [t], description: Atomically publish if no missed write overlaps the write set.}
+    - {name: Abort, parameters: [t], description: Terminate without storage effects after a write-write conflict.}
+  required_operators: [Init, Next, Spec, TypeOK, Safety, Liveness, StateConstraint, Symmetry]
+configurations:
+  - {id: small, config: public/small.cfg, kind: small, timeout_seconds: 120, max_states: 300000}
+  - {id: medium, config: public/medium.cfg, kind: medium, timeout_seconds: 600, max_states: 1500000}
+  - {id: edge, config: public/edge.cfg, kind: edge, timeout_seconds: 300, max_states: 500000}
+allowed_modules: [Naturals, FiniteSets, TLC]
+has_liveness: true
+has_fault_model: false
+multiphase: true
+curator_status: draft

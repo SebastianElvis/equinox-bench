@@ -1,0 +1,171 @@
+schema_version: '1.0'
+task_id: snapshot-conflict-key-value-transactions
+oracle_digest: null
+expected_action_coverage:
+- Start
+- ReadSnapshot
+- StageWrites
+- Commit
+- Abort
+minimum_mutants: 12
+positive_trace_count: 21
+negative_trace_count: 22
+fairness_lasso_count: 5
+checks:
+- id: execute-small
+  gate: execution
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  max_states: 300000
+  description: Exhaust two transactions and two keys.
+- id: execute-medium
+  gate: execution
+  module: Check.tla
+  config: success-medium.cfg
+  expected: success
+  timeout_seconds: 600
+  max_states: 1500000
+  description: Exhaust a three-key scope.
+- id: execute-edge
+  gate: execution
+  module: Check.tla
+  config: success-edge.cfg
+  expected: success
+  timeout_seconds: 300
+  max_states: 500000
+  description: Exhaust three contenders on one key.
+- id: nonvacuous-reading
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-reading.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: Reading is reachable.
+- id: nonvacuous-updating
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-updating.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: Updating is reachable.
+- id: nonvacuous-checking
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-checking.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: Conflict checking is reachable.
+- id: nonvacuous-commit
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-commit.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: Commit is reachable.
+- id: nonvacuous-abort
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-abort.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: Conflict abort is reachable.
+- id: include-conflict
+  gate: positive_inclusion
+  module: Check.tla
+  config: reach-conflict.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: A missed write conflict is reachable.
+- id: include-old-snapshot
+  gate: positive_inclusion
+  module: Check.tla
+  config: reach-old-snapshot.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: Frozen old-snapshot reads are reachable.
+- id: include-disjoint
+  gate: positive_inclusion
+  module: Check.tla
+  config: reach-disjoint.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: Disjoint concurrent commits are reachable.
+- id: exclude-near-misses
+  gate: negative_exclusion
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  description: All reachable states satisfy the hidden lifecycle and isolation contract.
+- id: accept-oracle-basis
+  gate: under_specification
+  module: Check.tla
+  config: reach-conflict.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: The conflict basis is admitted.
+- id: reject-invalid-projection
+  gate: over_specification
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Projected behavior satisfies hidden isolation semantics.
+- id: hidden-safety
+  gate: safety
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Lifecycle and first-committer-wins invariants hold.
+- id: candidate-spec-liveness
+  gate: liveness
+  module: Check.tla
+  config: liveness-candidate.cfg
+  expected: success
+  timeout_seconds: 120
+  description: The candidate Spec terminates all finite transactions.
+- id: candidate-required-fairness
+  gate: liveness
+  module: Check.tla
+  config: liveness-required.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Spec entails per-transaction weak fairness.
+- id: fully-fair
+  gate: liveness
+  module: Check.tla
+  config: liveness-fair.cfg
+  expected: success
+  timeout_seconds: 120
+  description: One fairly scheduled transaction terminates.
+- id: missing-start
+  gate: liveness
+  module: Check.tla
+  config: liveness-no-start.cfg
+  expected: temporal_violation
+  timeout_seconds: 120
+  description: Without start fairness, the transaction may remain ready.
+- id: missing-advance
+  gate: liveness
+  module: Check.tla
+  config: liveness-no-advance.cfg
+  expected: temporal_violation
+  timeout_seconds: 120
+  description: Without continuation fairness, a started transaction may stall.
+- id: robustness-medium
+  gate: robustness
+  module: Check.tla
+  config: success-medium.cfg
+  expected: success
+  timeout_seconds: 600
+  description: A larger key set preserves the verdict.
+- id: robustness-edge
+  gate: robustness
+  module: Check.tla
+  config: success-edge.cfg
+  expected: success
+  timeout_seconds: 300
+  description: Three contenders preserve the verdict.

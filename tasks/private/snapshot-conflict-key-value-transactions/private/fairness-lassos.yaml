@@ -1,0 +1,28 @@
+schema_version: '1.0'
+task_id: snapshot-conflict-key-value-transactions
+cases:
+- case_id: candidate-spec
+  check_id: candidate-spec-liveness
+  fairness_variant: the candidate's exact declared fairness
+  expected_liveness: true
+  description: The submitted Spec completes every finite transaction identifier.
+- case_id: required-fairness
+  check_id: candidate-required-fairness
+  fairness_variant: the required per-transaction weak fairness
+  expected_liveness: true
+  description: The submitted Spec entails the required public-step fairness.
+- case_id: fully-fair
+  check_id: fully-fair
+  fairness_variant: all public steps for the chosen transaction are weakly fair
+  expected_liveness: true
+  description: A fairly scheduled transaction reaches its terminal phase.
+- case_id: missing-start
+  check_id: missing-start
+  fairness_variant: continuation fairness without start fairness
+  expected_liveness: false
+  description: A transaction may stutter forever in the ready phase.
+- case_id: missing-advance
+  check_id: missing-advance
+  fairness_variant: start fairness without continuation fairness
+  expected_liveness: false
+  description: A started transaction may stutter forever before termination.
