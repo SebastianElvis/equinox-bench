@@ -7,10 +7,9 @@ mutants:
   changed_assumption: Every retirement is inserted into bag zero even after the epoch advances.
   distinguishing_witness: positive-retire-different-epochs
   machine_distinguished: true
-  audit_result_digest: sha256:3dc6a1cbb5eb8b5bdfeeeba848169be908c1324f23b72e03663069d70233b9a5
+  audit_result_digest: sha256:b2ac566d974a3006bbe4044ad1c53dc7ecc8f7165aafedffdaf30b76b8e7421f
   failed_gates:
   - execution
-  - non_vacuity
   - negative_exclusion
   - under_specification
   - over_specification
@@ -22,7 +21,7 @@ mutants:
   changed_assumption: EndOperation enters quiescence without discarding operation-local pointers.
   distinguishing_witness: positive-acquire-live
   machine_distinguished: true
-  audit_result_digest: sha256:c6f8c97e65556eb9fb43f784c96c4439e19563cfbe7af6a2859e5fbe63628a79
+  audit_result_digest: sha256:d9e861d3bc1a964829f8cfcb1da85a4362d64839445a2bd5cedc090eaf628a21
   failed_gates:
   - execution
   - non_vacuity
@@ -38,7 +37,7 @@ mutants:
   changed_assumption: A requester may signal a target whose paired announcement is still fresh.
   distinguishing_witness: negative-request-fresh-target
   machine_distinguished: true
-  audit_result_digest: sha256:4653baecfed160d5a43f7a0be3750d2054082374e5bc4178a2905043a1bf1198
+  audit_result_digest: sha256:5d5f8cbff28987b0a2f6baa35ee47fc44e7384a0939334354516734aa0d24044
   failed_gates:
   - negative_exclusion
   - over_specification
@@ -48,7 +47,7 @@ mutants:
   changed_assumption: The request itself discards target pointers before signal delivery.
   distinguishing_witness: positive-deliver-clears-held
   machine_distinguished: true
-  audit_result_digest: sha256:d65881fd6f38585fb44ac2cc0e8d50f36c457d08ecae992e23851bc3644bdab4
+  audit_result_digest: sha256:a4c9bf51b38c8af52e5beb8fced03ae1a184df94b2d4785e2fe5a6b67ad007b6
   failed_gates:
   - positive_inclusion
   - under_specification
@@ -59,10 +58,9 @@ mutants:
   changed_assumption: Neither delivered neutralization nor crash-stop discards held pointers.
   distinguishing_witness: positive-crash-clears-held
   machine_distinguished: true
-  audit_result_digest: sha256:01469e4aa849bfdae9d2a2cc1771c0396d5d9abdf6a1b877ee9dc9b656745bbb
+  audit_result_digest: sha256:b077cda77e1e87e138a87d958d663b827a18c9fcde562d3d3c8bb66ee4e3b87d
   failed_gates:
   - execution
-  - non_vacuity
   - positive_inclusion
   - negative_exclusion
   - under_specification
@@ -75,7 +73,7 @@ mutants:
   changed_assumption: BeginRecovery publishes the new incarnation before recovery completes.
   distinguishing_witness: positive-neutralized-recovery
   machine_distinguished: true
-  audit_result_digest: sha256:88bf66897645267cacccc27bae15b52ba442249f424deca6257ae48929fd871d
+  audit_result_digest: sha256:95be6f28c7cf79b52f89ee305f5e0a985f32a63660a63554403546307eb81740
   failed_gates:
   - execution
   - non_vacuity
@@ -91,7 +89,7 @@ mutants:
   changed_assumption: CompleteRecovery publishes the previous incarnation in the paired announcement.
   distinguishing_witness: positive-neutralized-recovery
   machine_distinguished: true
-  audit_result_digest: sha256:934c112f296eb9a16501fe39b43192afdd166555706184a661a80a060367fa0f
+  audit_result_digest: sha256:07ae7e414e11645f02af8e5c4653d85b2a5433137616bc6f3036c4bc597d3922
   failed_gates:
   - execution
   - non_vacuity
@@ -107,7 +105,7 @@ mutants:
   changed_assumption: A neutralized thread is incorrectly treated as blocking epoch advance.
   distinguishing_witness: positive-neutralized-recovery
   machine_distinguished: true
-  audit_result_digest: sha256:acfe0d9fcfbd1351c400e9b4f7debb4a48183c027f4034bd16f7712b71310bd5
+  audit_result_digest: sha256:e9c35c6f7c274a6a1fadd7e4dbe093a829e9d62940f27030477422fcf6d58a82
   failed_gates:
   - positive_inclusion
   - under_specification
@@ -117,7 +115,7 @@ mutants:
   changed_assumption: AdvanceEpoch ignores every peer's quiescence or paired announcement.
   distinguishing_witness: negative-advance-recovering-peer
   machine_distinguished: true
-  audit_result_digest: sha256:1d16a7d0d06ba2fe331ba9375a25fe39c91653f8db21c9232cefb034f98937cc
+  audit_result_digest: sha256:741a210f7d7350e32802ba2210c2caf06bb8fa2c62495b4c89017bb3cae458aa
   failed_gates:
   - negative_exclusion
   - over_specification
@@ -127,10 +125,9 @@ mutants:
   changed_assumption: A record becomes reclaimable after one epoch advance instead of two.
   distinguishing_witness: negative-reclaim-after-one
   machine_distinguished: true
-  audit_result_digest: sha256:16eb32a189526a2a1df48f9c079425b4c241f2c054fe49c5e5f02a72b3cf1caf
+  audit_result_digest: sha256:55e6007963537488b54c53fe266770de349e3a1fbd461f51819c8d5fe1f6f16e
   failed_gates:
   - negative_exclusion
-  - under_specification
   - over_specification
 - mutant_id: peer-reclaims-private-bag
   kind: invalid_reclamation
@@ -138,7 +135,7 @@ mutants:
   changed_assumption: A peer can reclaim a record from another thread's private retirement bag.
   distinguishing_witness: negative-reclaim-wrong-owner
   machine_distinguished: true
-  audit_result_digest: sha256:6413e8adef444cc2c3896950a7816a4b76f2c7ac65ddc24a6f5729816e9a63df
+  audit_result_digest: sha256:3a09c2774992be85c5823e88c1a207a0ead3bd67111c6b8e76c957f7bb59f7d4
   failed_gates:
   - negative_exclusion
 - mutant_id: epoch-wraps-at-bound
@@ -147,7 +144,7 @@ mutants:
   changed_assumption: The bounded global epoch wraps to zero and can reuse stale numeric announcements.
   distinguishing_witness: negative-advance-past-bound
   machine_distinguished: true
-  audit_result_digest: sha256:9dae9375d60297948039a9d4a5f5221de0aec8b5e5bf83ca91ee5aafd5af5534
+  audit_result_digest: sha256:fc0295375a2940cd1c9bc78655aed7c1feb99a78dc11f846b490600f08a07a51
   failed_gates:
   - execution
   - negative_exclusion

@@ -179,4 +179,16 @@ HiddenReclamationProgress ==
     \A r \in Record :
         []([]HEligible(r) => <>(r \in reclaimed))
 
+HiddenCandidateProgress ==
+    /\ HiddenThreadProgress
+    /\ HiddenReclamationProgress
+
+HiddenRequiredFairness ==
+    \A t \in Thread :
+      /\ WF_HiddenVars(EndOperation(t))
+      /\ WF_HiddenVars(DeliverNeutralization(t))
+      /\ WF_HiddenVars(HNeutralizedRecovery(t))
+      /\ WF_HiddenVars(CompleteRecovery(t))
+      /\ WF_HiddenVars(HReclaimStep(t))
+
 =============================================================================

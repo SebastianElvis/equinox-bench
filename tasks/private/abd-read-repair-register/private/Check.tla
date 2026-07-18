@@ -87,6 +87,9 @@ HiddenProgress ==
          /\ <>[](/\ HiddenQuorum(Q) /\ Q \subseteq up)
          => <>done[c])
 
+HiddenCandidateProgress == HiddenProgress
+HiddenRequiredFairness == HiddenFairness
+
 FairSpec == Init /\ [][Next]_Obs /\ HiddenFairness
 UnfairSpec == Init /\ [][Next]_Obs
 

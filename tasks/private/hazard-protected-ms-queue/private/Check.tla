@@ -193,4 +193,10 @@ NoWorkerFairSpec ==
 HiddenProgress ==
     \A p \in Proc : [](phase[p] # "idle" => <>(phase[p] = "idle"))
 
+HiddenCandidateProgress == HiddenProgress
+
+HiddenRequiredFairness ==
+    /\ \A p \in Proc : WF_HiddenVars(WorkerStep(p))
+    /\ \A p \in Proc : WF_HiddenVars(ScanStep(p))
+
 =============================================================================

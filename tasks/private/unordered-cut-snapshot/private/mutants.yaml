@@ -7,7 +7,7 @@ mutants:
   changed_assumption: Application delivery does not increment its destination counter.
   distinguishing_witness: positive-deliver
   machine_distinguished: true
-  audit_result_digest: sha256:f29634d5cad33f202adb8c85cdcb1e74d056f2f792abbcb8753ae50bb7fc3296
+  audit_result_digest: sha256:9b01c49e065c845f5ac08cc20fbd13420543c660a60b07b9928c87f6df05f8d6
   failed_gates:
   - positive_inclusion
   - negative_exclusion
@@ -19,7 +19,7 @@ mutants:
   changed_assumption: Post-record deliveries are not retained for later cut classification.
   distinguishing_witness: positive-prefix-overtakes-cut
   machine_distinguished: true
-  audit_result_digest: sha256:549ac0b45da6a81d59198a1e774904384f8442fef67683363a89181f62efcf44
+  audit_result_digest: sha256:aaec1e1f957bce5ef5320357c76e5481954eb3fc0936776e2737ed48f53addea
   failed_gates:
   - execution
   - positive_inclusion
@@ -34,7 +34,7 @@ mutants:
   changed_assumption: A prefix arriving after its cut is never classified.
   distinguishing_witness: positive-classify-after-cut
   machine_distinguished: true
-  audit_result_digest: sha256:afed17048fc94a74ca07d1a6618554780696e500000b4a94b2b588cc0eb13470
+  audit_result_digest: sha256:e7ffbcfcfd557f7804484ab11017d7f5e162fc2348f36138db6e05ed5a8524d4
   failed_gates:
   - execution
   - positive_inclusion
@@ -49,9 +49,10 @@ mutants:
   changed_assumption: Cut delivery classifies every post-record receipt regardless of the frozen limit.
   distinguishing_witness: negative-post-cut-classified
   machine_distinguished: true
-  audit_result_digest: sha256:823b4511a2f799a92e323d43608f4476b58cb44aa1e69dbd47a3b7300f68d83f
+  audit_result_digest: sha256:8628ab74cfcf8e4e72190b10c32cd04e87fa5643053489147e9360dc4ad32ab9
   failed_gates:
   - execution
+  - positive_inclusion
   - negative_exclusion
   - under_specification
   - over_specification
@@ -63,7 +64,7 @@ mutants:
   changed_assumption: Every emitted cut incorrectly advertises prefix zero.
   distinguishing_witness: positive-classify-after-cut
   machine_distinguished: true
-  audit_result_digest: sha256:c2f70dee3b521e51a6caae6a95639c0d5cc78c1b2b164b4bd1ba8d7bc3147de2
+  audit_result_digest: sha256:e3e2c4fba34b861d02b292e87d854bdbae9957ccd562c9e3612f4dd9436ce739
   failed_gates:
   - positive_inclusion
   - negative_exclusion
@@ -75,7 +76,7 @@ mutants:
   changed_assumption: Completion ignores advertised-prefix application messages still in flight.
   distinguishing_witness: negative-finish-with-prefix-pending
   machine_distinguished: true
-  audit_result_digest: sha256:10652f4ae3752dbb827d493c5b28de1763cdec0be21a14493decfffbcdeb018f
+  audit_result_digest: sha256:b853ed20a25e9cf2de9cd794d39cd8ae173167ae68341767bd2bfccf549838ad
   failed_gates:
   - execution
   - negative_exclusion
@@ -88,7 +89,7 @@ mutants:
   changed_assumption: A recorded process may finish without receiving incoming cuts.
   distinguishing_witness: negative-finish-before-cuts
   machine_distinguished: true
-  audit_result_digest: sha256:0644dfb6d6e7f1fd7dbb400b75698aa3474b4b7e0434cce6dd548f17bb972b15
+  audit_result_digest: sha256:e1b0e070e09dec9c21d7fe9e382bf1f0171ab3eaca4b05f059927930728c3c80
   failed_gates:
   - execution
   - negative_exclusion
@@ -101,7 +102,7 @@ mutants:
   changed_assumption: The first cut fails to record an idle receiver.
   distinguishing_witness: positive-record-on-cut
   machine_distinguished: true
-  audit_result_digest: sha256:fb48a2b0c0d687e6b4ec7c8683d0618fed21340116cd0310fc708829becb1375
+  audit_result_digest: sha256:1b93194abf3b067f526f4d28d55eaabb9629c76e7453f68f3fde82f765972974
   failed_gates:
   - execution
   - positive_inclusion
@@ -117,7 +118,7 @@ mutants:
   changed_assumption: Recording on cut stores zero instead of the receiver's current application state.
   distinguishing_witness: positive-local-state-after-delivery
   machine_distinguished: true
-  audit_result_digest: sha256:c1e370446e1b8861a1f25b9a6db86f1f5e3ce69ab88b4d4a6e466850e304da20
+  audit_result_digest: sha256:6617e8e1a60a802696f8d4ad3640c7c4ea805c02def0e10583417b2af496318b
   failed_gates:
   - under_specification
   - over_specification
@@ -127,7 +128,7 @@ mutants:
   changed_assumption: A cut may be delivered only after its link's application network is empty.
   distinguishing_witness: positive-cut-overtakes-prefix
   machine_distinguished: true
-  audit_result_digest: sha256:37db03ef113a8b2f3645089783e42c588b977684e2c27100c609bdf1385ea44d
+  audit_result_digest: sha256:588205534d09e75b20d71019f966a3e63632acec0aa5a392f23018a727f130ea
   failed_gates:
   - positive_inclusion
   - under_specification
@@ -137,7 +138,7 @@ mutants:
   changed_assumption: The initiator records zero instead of its current local application state.
   distinguishing_witness: positive-local-state-after-delivery
   machine_distinguished: true
-  audit_result_digest: sha256:b135b8c49b205c749835469ea9f7e76898834b2a7c6e7e0bf4870846bc576e01
+  audit_result_digest: sha256:3db1b666f48b439557eedafda1a29f30e8648f3e1be666fc3596460c7e6505be
   failed_gates:
   - positive_inclusion
   - negative_exclusion
@@ -149,6 +150,6 @@ mutants:
   changed_assumption: The main specification omits weak fairness for cut delivery.
   distinguishing_witness: positive-finish-all
   machine_distinguished: true
-  audit_result_digest: sha256:9f8e9a88a9f61cc6e0c91b970952706e3bae0c8a73e8d6351b46c9d0f9396404
+  audit_result_digest: sha256:b7fcb56e849e2b8441aa3cc511b59665fad871a75e7148d28548147c2266645a
   failed_gates:
-  - over_specification
+  - liveness

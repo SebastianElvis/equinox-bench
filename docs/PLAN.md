@@ -59,6 +59,30 @@ Every dataset task is required by validation and tests to contain a
 5. any redistribution or anonymization considerations;
 6. a `References` section containing at least one direct source link.
 
+Candidate-authored fairness enforcement is being hardened independently of the
+curator-supplied `FairSpec` fixtures. The ABD register, drift-fenced lease,
+hazard-protected queue, neutralized epoch reclamation, and unordered snapshot
+now each run both a task-specific progress property and the exact required
+weak-fairness contract under the submission's own `Spec`. Golden submissions
+pass these checks; explicit submissions with the required fairness removed
+produce temporal violations.
+
+Over-strong fairness remains a known evaluator gap except for the
+drift-fenced lease. That task has a bounded rotating-availability lasso which
+the required weak fairness admits and blanket strong fairness excludes; both
+sides complete in under one second. An analogous ABD check was rejected after
+the blanket-strong-fairness proof exceeded ten minutes, far beyond its
+declared limit. The hazard queue, neutralized reclamation, and unordered
+snapshot currently have no retained bounded lasso that distinguishes WF from
+SF without changing the required progress contract. Before release, either
+add source-justified bounded distinguishing lassos for those four tasks or
+publish this limitation explicitly.
+
+The fairness hardening changed private task digests, so all 60 retained mutants
+were rescored rather than relabeling old evidence. Each of the five tasks has a
+fresh 12/12, 100%-kill audit with separate evaluated and normalized task
+digests, followed by a passing golden run at the normalized final digest.
+
 ### Private pilot
 
 The private pilot target is 30 tasks: 18 distributed and 12 concurrent. Twenty
@@ -206,6 +230,33 @@ returning probes. Its resource-independent semantic rate is therefore 2/3
 (66.7%), which is too high for the intended difficulty. Pilots 19 onward must
 increase semantic composition and distinguishing stale/fault/interleaving
 cases rather than relying on the token gate.
+
+An early seed-1 checkpoint on pilots 19–20 confirms the same calibration
+problem. Fable exceeded the token accounting limit without a valid package on
+both Chase–Lev work stealing and failover checkpoint coordination. Codex
+produced valid packages that passed every hidden semantic gate on both tasks,
+using 1,658,137 and 1,010,734 tokens respectively. Chase was independently
+rescored in the networkless evaluator with identical digests and a 10/10
+result; failover also reproduced 10/10 with identical digests. Failover's
+pre-fix aggregate distinct-state diagnostic varied with timing because the TLC
+parser retained the first progress count rather than the final summary. It now
+selects the final count and has a regression test. Two corrected-image runs
+agree on every per-check diagnostic: Chase explores 64,268 aggregate distinct
+states and failover explores 626,817. All pre-fix aggregate state totals are
+excluded from hardness conclusions.
+
+Both tasks remain useful coverage but are semantic-easiness warnings and
+should be reclassified downward rather than discarded. Future hard/expert
+tasks must add discriminators that reduce resource-independent semantic
+success, not manufacture apparent difficulty through token accounting.
+
+The Codex CLI currently reports authoritative token usage only in its terminal
+`turn.completed` event. The runner cannot preempt at 250,000 tokens within a
+turn; Codex compliance is post-hoc. Claude usage is visible only between model
+invocations and can overshoot by one invocation. Run records now expose
+`token_enforcement` (`post_hoc`, `per_invocation`, or `unrecorded` for legacy
+records). The 250k limit remains the official score rule but must not be
+described as hard token isolation.
 
 The first seed-1 pilot-11 calibration exposed an interface-authoring defect:
 `phase` was observable, but its exact string enumeration was absent from the

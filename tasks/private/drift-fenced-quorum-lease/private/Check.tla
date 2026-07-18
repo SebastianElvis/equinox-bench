@@ -115,4 +115,53 @@ NoActivateFairSpec ==
 
 HiddenLiveness == <>(Chosen \in active)
 
+HiddenEligible(s, c) ==
+    /\ s \in up
+    /\ phase[c] = "collecting"
+    /\ clock[s] >= grantUntil[s]
+    /\ attemptFence[c] > grantFence[s]
+
+HiddenUsableResponse(s, c) ==
+    /\ s \in up
+    /\ s \in responses[c]
+    /\ grantOwner[s] = c
+    /\ grantFence[s] = attemptFence[c]
+    /\ responseUntil[c][s] = grantUntil[s]
+
+HiddenAcquisitionReady(c) ==
+    /\ phase[c] = "collecting"
+    /\ \E Q \in SUBSET Server :
+         /\ HiddenIsQuorum(Q)
+         /\ \A s \in Q :
+              HiddenEligible(s, c) \/ HiddenUsableResponse(s, c)
+
+HiddenActivationReady(c) ==
+    ENABLED Activate(c)
+
+HiddenCandidateLiveness ==
+    /\ \A c \in Client :
+         HiddenAcquisitionReady(c)
+           ~> (~HiddenAcquisitionReady(c) \/ c \in active)
+    /\ \A c \in Client :
+         HiddenActivationReady(c) ~> (c \in active)
+
+\* Correct WF does not force grants that availability keeps only
+\* intermittently enabled; blanket SF does.
+HiddenRotatingAvailability ==
+    \A s \in Server : []<>(s \in up)
+
+HiddenAllUp == up = Server
+
+HiddenRequiredFairness ==
+    /\ \A s \in Server, c \in Client : WF_HiddenVars(Grant(s, c))
+    /\ \A s \in Server, c \in Client : WF_HiddenVars(RenewGrant(s, c))
+    /\ \A c \in Client : WF_HiddenVars(Activate(c))
+    /\ \A c \in Client : WF_HiddenVars(FinishRenew(c))
+
+HiddenStrongFairnessTrap ==
+    \A c \in Client :
+      (/\ HiddenRotatingAvailability
+       /\ \A s \in Server : []<>HiddenEligible(s, c))
+        => ((phase[c] = "collecting") ~> (c \in active))
+
 =============================================================================

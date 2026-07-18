@@ -94,4 +94,11 @@ HiddenSnapshotStarted == \E p \in Proc : phase[p] # "idle"
 HiddenAllDone == \A p \in Proc : phase[p] = "done"
 HiddenLiveness == HiddenSnapshotStarted ~> HiddenAllDone
 
+HiddenCandidateLiveness == HiddenLiveness
+
+HiddenRequiredFairness ==
+    /\ WF_HiddenVars(HiddenDeliverySystem)
+    /\ WF_HiddenVars(HiddenMarkerSystem)
+    /\ WF_HiddenVars(HiddenFinishSystem)
+
 =============================================================================
