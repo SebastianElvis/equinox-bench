@@ -1,0 +1,66 @@
+schema_version: "1.0"
+task_id: unordered-cut-snapshot
+source:
+  source_id: chandy-lamport-tocs-1985
+  doi: 10.1145/214451.214456
+  venue: ACM Transactions on Computer Systems
+  year: 1985
+  artifact_url: https://lamport.azurewebsites.net/pubs/chandy.pdf
+  license: source-citation-only
+  redistribution_reviewed_by: null
+operational_model:
+  participants:
+    - at least two processes on a complete directed graph
+  constants:
+    Proc: finite process set
+    Value: finite nonempty application-value set
+    MaxSend: positive per-link send bound
+  state_variables:
+    - application delivery counters and per-link send sequence
+    - unordered reliable application-message set
+    - idle, recorded, or done phase and frozen local state
+    - post-record receipts, advertised incoming cuts, and classified channel state
+    - unordered cut-advertisement set
+  initial_states:
+    - empty channels and zero application counters and sequences
+    - every process idle with no known cuts or recorded messages
+  transitions:
+    - bounded sequenced send and arbitrary unordered application delivery
+    - one-shot local snapshot initiation with frozen outgoing prefix cuts
+    - cut delivery that records an idle receiver and propagates its outgoing cuts
+    - classification of pre-cut messages delivered after receiver recording
+    - completion only after every advertised incoming prefix has drained
+  communication:
+    delivery: reliable and nonduplicating
+    ordering: unordered; application messages and cuts may overtake each other
+    authentication: source fields are trusted in this crash-free model
+  faults:
+    - delivery systems may pause only in designated unfair variants
+  timing: fully asynchronous
+  fairness:
+    - weak fairness of aggregate application delivery, cut delivery, and finish
+properties:
+  safety:
+    - completed channel states equal post-record receipts in the frozen sender prefix
+    - no post-cut message is classified
+    - frozen local states do not change after recording
+  liveness:
+    - a started bounded snapshot eventually completes at every process
+finite_abstraction:
+  small: {processes: 2, values: 1, max_send_per_link: 1, oracle_distinct_states: 370}
+  medium: {processes: 2, values: 1, max_send_per_link: 2, oracle_distinct_states: 6633}
+  edge: {processes: 2, values: 2, max_send_per_link: 1, participant_identifiers_permuted: true, oracle_distinct_states: 896}
+  exhaustive_small_under_120_seconds: true
+selection_scores:
+  operational_completeness: 3
+  semantic_richness: 3
+  bounded_modelability: 3
+  oracle_evidence: 2
+  contamination_resistance: 3
+  total: 14
+review:
+  expert_a: benchmark-curator-a
+  expert_b: null
+  expert_c: null
+  disagreements: []
+  disposition: selected_for_private_pilot

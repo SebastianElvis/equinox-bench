@@ -61,7 +61,7 @@ Every dataset task is required by validation and tests to contain a
 
 ### Private pilot
 
-The private pilot target is 30 tasks: 18 distributed and 12 concurrent. Ten
+The private pilot target is 30 tasks: 18 distributed and 12 concurrent. Twelve
 tasks are complete, machine-validated, committed, and pushed:
 
 | Task | Domain | Provenance | Difficulty |
@@ -76,6 +76,8 @@ tasks are complete, machine-validated, committed, and pushed:
 | `recoverable-atomic-commit` | distributed | semantic variant | expert |
 | `two-phase-commit-with-backup-manager` | distributed | artifact | hard |
 | `tso-buffered-peterson` | concurrent | new oracle | expert |
+| `hazard-protected-ms-queue` | concurrent | new oracle | expert |
+| `unordered-cut-snapshot` | distributed | semantic variant | expert |
 
 Each completed task has 20 positive traces, 20 negative traces, 12 retained
 non-equivalent mutants with 100% machine-verified discrimination, and four
@@ -99,7 +101,11 @@ reclamation. Current evidence:
 
 Three public development fixtures exist as harness anchors; the intended
 30-task public development set has not yet been constructed. The repository
-currently contains 11 machine-complete private pilot tasks.
+currently contains 12 machine-complete private pilot tasks. Pilot 12,
+`unordered-cut-snapshot`, replaces the classic FIFO-marker assumption with
+reliable unordered delivery and frozen sequence-prefix advertisements; its
+oracle passes all ten gates in Docker with 40/40 audited traces and 12/12
+retained mutants.
 
 ### Frontier calibration
 

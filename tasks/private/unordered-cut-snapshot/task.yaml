@@ -1,0 +1,45 @@
+schema_version: "1.0"
+task_id: unordered-cut-snapshot
+prompt_version: "1.0"
+split: private
+domain: distributed
+category: election-membership-clocks-snapshots-termination
+difficulty: expert
+provenance:
+  source_id: chandy-lamport-tocs-1985
+  lineage: chandy-lamport-snapshot-unordered-prefix-cut-variant
+  license: CC-BY-4.0-new-benchmark-material
+  oracle_kind: semantic_variant
+  semantic_variant_of: chandy-lamport-fifo-snapshot
+constants:
+  Proc: finite_set_min_2
+  Value: finite_nonempty_set
+  MaxSend: positive_integer
+observable:
+  variables:
+    - {name: app, tla_type: "[Proc -> Nat]", description: Delivered application-message count at each process.}
+    - {name: sentSeq, tla_type: "[Proc -> [Proc -> 0..MaxSend]]", description: Per-directed-link last assigned sequence number.}
+    - {name: network, tla_type: "SUBSET [src: Proc, dst: Proc, seq: 1..MaxSend, val: Value]", description: Unordered in-flight application messages.}
+    - {name: phase, tla_type: "[Proc -> {idle, recorded, done}]", description: Per-process snapshot phase.}
+    - {name: localSnap, tla_type: "[Proc -> Nat]", description: Frozen application counter at local recording.}
+    - {name: postRecord, tla_type: "[Proc -> [Proc -> SUBSET Message]]", description: Messages delivered after the receiver recorded.}
+    - {name: cutKnown, tla_type: "[Proc -> [Proc -> BOOLEAN]]", description: Whether each incoming advertised cut has arrived.}
+    - {name: cut, tla_type: "[Proc -> [Proc -> 0..MaxSend]]", description: Frozen advertised sender prefix per incoming link.}
+    - {name: channelSnap, tla_type: "[Proc -> [Proc -> SUBSET Message]]", description: Classified in-transit snapshot messages.}
+    - {name: markers, tla_type: "SUBSET [src: Proc, dst: Proc, limit: 0..MaxSend]", description: Unordered in-flight cut advertisements.}
+  actions:
+    - {name: Send, parameters: [p, q, v], description: Send a capacity-bounded sequenced application message.}
+    - {name: Deliver, parameters: [p, q, s], description: Deliver one chosen sequenced application message out of order.}
+    - {name: StartSnapshot, parameters: [r], description: Record the initiator and emit its frozen outgoing cuts.}
+    - {name: DeliverCut, parameters: [p, q], description: "Deliver a cut, record an idle receiver, and classify its prefix."}
+    - {name: FinishSnapshot, parameters: [p], description: Finish after all incoming advertised prefixes have drained.}
+  required_operators: [Init, Next, Spec, TypeOK, Safety, Liveness, StateConstraint]
+configurations:
+  - {id: small, config: public/small.cfg, kind: small, timeout_seconds: 120, max_states: 500000}
+  - {id: medium, config: public/medium.cfg, kind: medium, timeout_seconds: 600, max_states: 2000000}
+  - {id: edge, config: public/edge.cfg, kind: edge, timeout_seconds: 120, max_states: 500000}
+allowed_modules: [Naturals, FiniteSets, TLC]
+has_liveness: true
+has_fault_model: true
+multiphase: true
+curator_status: draft
