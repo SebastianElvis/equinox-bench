@@ -1,0 +1,199 @@
+{
+  "kill_rate": 1.0,
+  "records": [
+    {
+      "evaluated_task_digest": "sha256:1135769815f916d7a0fc026d68dab9142ad1d7aa4c3c4d3c83f247e0b70a23ec",
+      "evaluator_version": "0.1.0",
+      "failed_gates": [
+        "execution",
+        "positive_inclusion",
+        "negative_exclusion",
+        "over_specification",
+        "safety",
+        "liveness",
+        "robustness"
+      ],
+      "mutant_id": "bottom-without-slot",
+      "result_digest": "sha256:b12e95a96dad21b42bda33636a8e253259adc1bc6cd3690b62d992ae3e71b350",
+      "submission_digest": "sha256:9bb0d75c692371d02838208b7c85ee06a5678d117a8b86e346ec2b6f6d4a07e1",
+      "task_digest": "sha256:3afe13b01eebd6f3d2e204a994b4c7d683996ec7a6373703419957f8613128a5"
+    },
+    {
+      "evaluated_task_digest": "sha256:1135769815f916d7a0fc026d68dab9142ad1d7aa4c3c4d3c83f247e0b70a23ec",
+      "evaluator_version": "0.1.0",
+      "failed_gates": [
+        "positive_inclusion",
+        "negative_exclusion",
+        "under_specification",
+        "over_specification",
+        "liveness"
+      ],
+      "mutant_id": "bottom-requires-pending-slot",
+      "result_digest": "sha256:59f48fdfad9857531e4a3faff941b76f4ed32e03c23374c0f95584a4570328a2",
+      "submission_digest": "sha256:67980060e74e35718940fc29f9f698b6a43e6eb91aeb550ab27ef78be1926186",
+      "task_digest": "sha256:3afe13b01eebd6f3d2e204a994b4c7d683996ec7a6373703419957f8613128a5"
+    },
+    {
+      "evaluated_task_digest": "sha256:1135769815f916d7a0fc026d68dab9142ad1d7aa4c3c4d3c83f247e0b70a23ec",
+      "evaluator_version": "0.1.0",
+      "failed_gates": [
+        "execution",
+        "positive_inclusion",
+        "negative_exclusion",
+        "over_specification",
+        "liveness"
+      ],
+      "mutant_id": "finish-before-publication",
+      "result_digest": "sha256:4ac4ecbcbc359aaf9924683746883255cbb0833c5ff0ad1f898ea25fbecf2a92",
+      "submission_digest": "sha256:bc3fc1e5da9b027e72832900027de16f7493e1a350889e7bc7c09e16bb397751",
+      "task_digest": "sha256:3afe13b01eebd6f3d2e204a994b4c7d683996ec7a6373703419957f8613128a5"
+    },
+    {
+      "evaluated_task_digest": "sha256:1135769815f916d7a0fc026d68dab9142ad1d7aa4c3c4d3c83f247e0b70a23ec",
+      "evaluator_version": "0.1.0",
+      "failed_gates": [
+        "execution",
+        "positive_inclusion",
+        "negative_exclusion",
+        "under_specification",
+        "over_specification",
+        "safety",
+        "robustness"
+      ],
+      "mutant_id": "flush-newest-first",
+      "result_digest": "sha256:bbe327b73d184ccb5a5f0858bd57c0d9fa246a8b30f575da5489b7f601677c6e",
+      "submission_digest": "sha256:76a04b3b7677e74514c01fa2796cfe56c3c3e375f6552b64e544c037bf89b97d",
+      "task_digest": "sha256:3afe13b01eebd6f3d2e204a994b4c7d683996ec7a6373703419957f8613128a5"
+    },
+    {
+      "evaluated_task_digest": "sha256:1135769815f916d7a0fc026d68dab9142ad1d7aa4c3c4d3c83f247e0b70a23ec",
+      "evaluator_version": "0.1.0",
+      "failed_gates": [
+        "execution",
+        "positive_inclusion",
+        "negative_exclusion",
+        "over_specification",
+        "safety",
+        "liveness",
+        "robustness"
+      ],
+      "mutant_id": "pop-fence-nondraining",
+      "result_digest": "sha256:46bfecdb64347c54e6f55400f9ca0840cc5885430ea8a3f408824bf6d6d45cd9",
+      "submission_digest": "sha256:7e052f9555aa4edab6f7565cddfcef8dbe45c5e6fc0e36acdda84d2dca1e8402",
+      "task_digest": "sha256:3afe13b01eebd6f3d2e204a994b4c7d683996ec7a6373703419957f8613128a5"
+    },
+    {
+      "evaluated_task_digest": "sha256:1135769815f916d7a0fc026d68dab9142ad1d7aa4c3c4d3c83f247e0b70a23ec",
+      "evaluator_version": "0.1.0",
+      "failed_gates": [
+        "execution",
+        "positive_inclusion",
+        "negative_exclusion",
+        "over_specification",
+        "safety",
+        "robustness"
+      ],
+      "mutant_id": "pop-read-before-fence",
+      "result_digest": "sha256:b3039c066cdedaff06a5b4ca4b983ed4ed8fb2e8cee4e1dcc9cd655726d4748a",
+      "submission_digest": "sha256:42a909c349314d383b11def895806497a5ebcf635e2488fbf9721773d9b43d65",
+      "task_digest": "sha256:3afe13b01eebd6f3d2e204a994b4c7d683996ec7a6373703419957f8613128a5"
+    },
+    {
+      "evaluated_task_digest": "sha256:1135769815f916d7a0fc026d68dab9142ad1d7aa4c3c4d3c83f247e0b70a23ec",
+      "evaluator_version": "0.1.0",
+      "failed_gates": [
+        "non_vacuity",
+        "positive_inclusion",
+        "negative_exclusion",
+        "over_specification",
+        "liveness"
+      ],
+      "mutant_id": "steal-repeat-top",
+      "result_digest": "sha256:5b8d9f5058efdd1a3c6451509ea8560a5a6754aac8b0b656f9109c79c71bb4d5",
+      "submission_digest": "sha256:cd44cc911aceb6a771d6ca98c684f8500b19cd5bd182c3afe2a3f909d0027004",
+      "task_digest": "sha256:3afe13b01eebd6f3d2e204a994b4c7d683996ec7a6373703419957f8613128a5"
+    },
+    {
+      "evaluated_task_digest": "sha256:1135769815f916d7a0fc026d68dab9142ad1d7aa4c3c4d3c83f247e0b70a23ec",
+      "evaluator_version": "0.1.0",
+      "failed_gates": [
+        "execution",
+        "negative_exclusion",
+        "over_specification",
+        "safety",
+        "liveness",
+        "robustness"
+      ],
+      "mutant_id": "steal-item-before-bottom",
+      "result_digest": "sha256:2e01938a700f105c778ab8650dbdc8f08bac28b8220273a1f99eace0a989b5ea",
+      "submission_digest": "sha256:35a4ed6f329729fd4e7180da53d44f1928caf731457b8b55ac82374af468d0d3",
+      "task_digest": "sha256:3afe13b01eebd6f3d2e204a994b4c7d683996ec7a6373703419957f8613128a5"
+    },
+    {
+      "evaluated_task_digest": "sha256:1135769815f916d7a0fc026d68dab9142ad1d7aa4c3c4d3c83f247e0b70a23ec",
+      "evaluator_version": "0.1.0",
+      "failed_gates": [
+        "execution",
+        "positive_inclusion",
+        "negative_exclusion",
+        "under_specification",
+        "over_specification",
+        "safety",
+        "robustness"
+      ],
+      "mutant_id": "steal-without-top-cas",
+      "result_digest": "sha256:3881a12688f12d2ac0850e4fae3c79cb4393470b8c183ec61c1a751c24bb7c85",
+      "submission_digest": "sha256:ef27ece669b69d8fa8191c66df80a95cc2f209fd1407d1bb8b00b5b7589c0b5d",
+      "task_digest": "sha256:3afe13b01eebd6f3d2e204a994b4c7d683996ec7a6373703419957f8613128a5"
+    },
+    {
+      "evaluated_task_digest": "sha256:1135769815f916d7a0fc026d68dab9142ad1d7aa4c3c4d3c83f247e0b70a23ec",
+      "evaluator_version": "0.1.0",
+      "failed_gates": [
+        "execution",
+        "non_vacuity",
+        "positive_inclusion",
+        "negative_exclusion",
+        "under_specification",
+        "over_specification",
+        "safety",
+        "robustness"
+      ],
+      "mutant_id": "multipop-advances-top",
+      "result_digest": "sha256:3c9601130c1fff0d83ded31b7eb8940dcebfd07cfedad013c5cd062ca4959be6",
+      "submission_digest": "sha256:231527373c36a2ebcd32581cb6ac44f30e3a0dea970f557aff34c8f162e0f3dc",
+      "task_digest": "sha256:3afe13b01eebd6f3d2e204a994b4c7d683996ec7a6373703419957f8613128a5"
+    },
+    {
+      "evaluated_task_digest": "sha256:1135769815f916d7a0fc026d68dab9142ad1d7aa4c3c4d3c83f247e0b70a23ec",
+      "evaluator_version": "0.1.0",
+      "failed_gates": [
+        "positive_inclusion",
+        "negative_exclusion",
+        "under_specification",
+        "over_specification",
+        "liveness"
+      ],
+      "mutant_id": "owner-double-last",
+      "result_digest": "sha256:ea0d0f9da60a3c168ce46b169944a6a99aa30157ecff26261f54f8a2b838ac2d",
+      "submission_digest": "sha256:363d96d9b660d0641b449d9ed5cb5caeb3882c93a2c07c26cc2cb3075496f296",
+      "task_digest": "sha256:3afe13b01eebd6f3d2e204a994b4c7d683996ec7a6373703419957f8613128a5"
+    },
+    {
+      "evaluated_task_digest": "sha256:1135769815f916d7a0fc026d68dab9142ad1d7aa4c3c4d3c83f247e0b70a23ec",
+      "evaluator_version": "0.1.0",
+      "failed_gates": [
+        "positive_inclusion",
+        "negative_exclusion",
+        "liveness"
+      ],
+      "mutant_id": "omit-flush-fairness",
+      "result_digest": "sha256:8ff4394c596b5a225f2fb9973a21ea7fb4c97b5685331b49eac48fd06b101ea7",
+      "submission_digest": "sha256:7fbca62707c08ee5e66b8e9ca3c6644f21068435ebe201ab904d75e3062982c7",
+      "task_digest": "sha256:3afe13b01eebd6f3d2e204a994b4c7d683996ec7a6373703419957f8613128a5"
+    }
+  ],
+  "retained_mutants": 12,
+  "schema_version": "1.0",
+  "task_id": "tso-fenced-owner-thief-deque"
+}

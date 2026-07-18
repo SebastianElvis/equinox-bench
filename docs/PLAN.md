@@ -85,7 +85,8 @@ digests, followed by a passing golden run at the normalized final digest.
 
 ### Private pilot
 
-The private pilot target is 30 tasks: 18 distributed and 12 concurrent. Twenty
+The private pilot target is 30 tasks: 18 distributed and 12 concurrent.
+Twenty-two
 tasks are complete, machine-validated, committed, and pushed:
 
 | Task | Domain | Provenance | Difficulty |
@@ -111,6 +112,7 @@ tasks are complete, machine-validated, committed, and pushed:
 | `chase-lev-work-stealing-deque` | concurrent | new oracle | expert |
 | `failover-checkpoint-coordination` | distributed | artifact | expert |
 | `lossy-hinted-handoff-register` | distributed | new oracle | expert |
+| `tso-fenced-owner-thief-deque` | concurrent | semantic variant | expert |
 
 Each completed task has at least 20 positive traces, at least 20 negative
 traces, 12 retained
@@ -138,7 +140,7 @@ reclamation. Current evidence:
 
 Three public development fixtures exist as harness anchors; the intended
 30-task public development set has not yet been constructed. The repository
-currently contains 21 machine-complete private pilot tasks. Pilot 12,
+currently contains 22 machine-complete private pilot tasks. Pilot 12,
 `unordered-cut-snapshot`, replaces the classic FIFO-marker assumption with
 reliable unordered delivery and frozen sequence-prefix advertisements; its
 oracle passes all ten gates in Docker with 40/40 audited traces and 12/12
@@ -220,6 +222,19 @@ stable-period liveness. Its oracle passes all ten local gate families with
 machine-distinguished semantic mutants, seven fairness/lasso cases, and
 156,452 exhaustive edge-scope states. The source audit records direct links,
 licenses, pinned revisions, and the archived Dynamo PDF checksum.
+
+Pilot 22, `tso-fenced-owner-thief-deque`, is the native-x86/TSO semantic
+variant of the Chase–Lev lineage. Its operational memory model keeps ordinary
+owner stores in a FIFO buffer, permits the slot store to flush before bottom
+publication is issued, and retains only the source-required owner-pop fence
+between the buffered bottom decrement and the following top load. Thief
+top/bottom/slot loads rely on TSO load ordering rather than artificial fences.
+The oracle passes all ten gate families locally and in the network-disabled
+container at digest
+`sha256:3afe13b01eebd6f3d2e204a994b4c7d683996ec7a6373703419957f8613128a5`,
+with 40/40 audited traces, 12/12 mutants, seven liveness checks, and 145,515
+aggregate distinct states. The archived PPoPP 2013 paper and fact sheet record
+the corrected single-`mfence` source interpretation.
 
 ### Frontier calibration
 

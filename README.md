@@ -18,7 +18,7 @@ passes only when all ten mandatory gates pass.
 This repository contains the evaluator foundation, typed public/private schemas,
 package security checks, a pinned TLA+ toolchain container, hierarchical
 statistics, curator templates, allocation registries, executable fixtures, and
-twenty-one machine-validated private-pilot drafts. The 150-task registry is an
+twenty-two machine-validated private-pilot drafts. The 150-task registry is an
 allocation plan rather than a fabricated dataset: a task remains `planned` or
 `draft` until every machine audit and independent expert review in the curator
 guide is complete. The current private pilot covers crash-recovery quorum
@@ -49,6 +49,9 @@ Pilot 21 adds a Dynamo-style lossy hinted-handoff register with sloppy
 quorums counted by actual holder, vector-clock sibling preservation,
 crash-persistent stores and hints, acknowledgement-dependent handoff cleanup,
 stale-epoch rejection, read repair, and stable-period liveness.
+Pilot 22 adds a native-x86/TSO Chase–Lev variant with FIFO store buffers,
+slot-before-bottom publication, the sole required owner-pop fence, ordered
+thief loads, stale-snapshot races, and fair buffer draining.
 
 ## Quick start
 

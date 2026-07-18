@@ -228,6 +228,18 @@ sources:
     license_verified: true
     public_tla_exposure: none
     notes: Primary source for owner-bottom/thief-top circular work stealing, saved-index last-item CAS, and dynamic growth; archived at docs/related-work/2005-chase-lev-dynamic-circular-work-stealing-deque.pdf with SHA-256 ef068cdf3f802f0e4bb12b06de5bf2ada8e5bea3c90379e7e5ea45062fc6bb78; the finite prompt, TLA+ oracle, traces, and mutants are independently authored.
+  - source_id: le-work-stealing-weak-memory-ppopp-2013
+    title: Correct and Efficient Work-Stealing for Weak Memory Models
+    kind: paper
+    url: https://inria.hal.science/hal-00802885
+    revision: hal-00802885v1
+    venue: PPoPP
+    year: 2013
+    doi: 10.1145/2442516.2442524
+    license: ACM/author copyright; HAL research deposit; newly authored benchmark material only is redistributable
+    license_verified: true
+    public_tla_exposure: none
+    notes: Primary source for the weak-memory Chase-Lev variants and the native x86 conclusion that only the take operation needs an mfence; archived at docs/related-work/2013-le-et-al-correct-efficient-work-stealing-weak-memory.pdf with SHA-256 ad0037f68a17e7e4c0dfc11119e6f3d5c0e9e117fb932fa49841df9286acd3c9; the finite operational TSO oracle is independently authored.
   - source_id: tlaplus-examples-checkpoint-coordination
     title: CheckpointCoordination in Official TLA+ Examples
     kind: executable_artifact

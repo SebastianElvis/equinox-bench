@@ -1,0 +1,170 @@
+schema_version: '1.0'
+task_id: tso-fenced-owner-thief-deque
+mutants:
+- mutant_id: bottom-without-slot
+  kind: reordered_memory_operation
+  description: Bottom publication is allowed before the slot store.
+  changed_assumption: Bottom publication is allowed before the slot store.
+  distinguishing_witness: negative-bottom-without-slot
+  machine_distinguished: true
+  audit_result_digest: sha256:b12e95a96dad21b42bda33636a8e253259adc1bc6cd3690b62d992ae3e71b350
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: bottom-requires-pending-slot
+  kind: reordered_memory_operation
+  description: Bottom publication deadlocks if the slot record flushed early.
+  changed_assumption: Bottom publication deadlocks if the slot record flushed early.
+  distinguishing_witness: positive-bottom-after-early-slot-flush
+  machine_distinguished: true
+  audit_result_digest: sha256:59f48fdfad9857531e4a3faff941b76f4ed32e03c23374c0f95584a4570328a2
+  failed_gates:
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - liveness
+- mutant_id: finish-before-publication
+  kind: reordered_memory_operation
+  description: Push completes while bottom is buffered.
+  changed_assumption: Push completes while bottom is buffered.
+  distinguishing_witness: negative-finish-before-publication-flush
+  machine_distinguished: true
+  audit_result_digest: sha256:4ac4ecbcbc359aaf9924683746883255cbb0833c5ff0ad1f898ea25fbecf2a92
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - over_specification
+  - liveness
+- mutant_id: flush-newest-first
+  kind: reordered_memory_operation
+  description: Flush applies the newest rather than oldest record.
+  changed_assumption: Flush applies the newest rather than oldest record.
+  distinguishing_witness: negative-publication-overtakes-slot
+  machine_distinguished: true
+  audit_result_digest: sha256:bbe327b73d184ccb5a5f0858bd57c0d9fa246a8b30f575da5489b7f601677c6e
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: pop-fence-nondraining
+  kind: reordered_memory_operation
+  description: Pop fence ignores its buffered decrement.
+  changed_assumption: Pop fence ignores its buffered decrement.
+  distinguishing_witness: negative-pop-fence-before-drain
+  machine_distinguished: true
+  audit_result_digest: sha256:46bfecdb64347c54e6f55400f9ca0840cc5885430ea8a3f408824bf6d6d45cd9
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: pop-read-before-fence
+  kind: reordered_memory_operation
+  description: Owner reads top before the pop fence.
+  changed_assumption: Owner reads top before the pop fence.
+  distinguishing_witness: negative-pop-read-before-drain
+  machine_distinguished: true
+  audit_result_digest: sha256:b3039c066cdedaff06a5b4ca4b983ed4ed8fb2e8cee4e1dcc9cd655726d4748a
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: steal-repeat-top
+  kind: reordered_memory_operation
+  description: Thief may repeat its top load instead of advancing.
+  changed_assumption: Thief may repeat its top load instead of advancing.
+  distinguishing_witness: negative-thief-top-twice
+  machine_distinguished: true
+  audit_result_digest: sha256:5b8d9f5058efdd1a3c6451509ea8560a5a6754aac8b0b656f9109c79c71bb4d5
+  failed_gates:
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - over_specification
+  - liveness
+- mutant_id: steal-item-before-bottom
+  kind: reordered_memory_operation
+  description: Thief reads a cell without a nonempty bottom snapshot.
+  changed_assumption: Thief reads a cell without a nonempty bottom snapshot.
+  distinguishing_witness: negative-thief-item-before-bottom
+  machine_distinguished: true
+  audit_result_digest: sha256:2e01938a700f105c778ab8650dbdc8f08bac28b8220273a1f99eace0a989b5ea
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: steal-without-top-cas
+  kind: dropped_guard
+  description: Thief claim ignores saved-top equality.
+  changed_assumption: Thief claim ignores saved-top equality.
+  distinguishing_witness: negative-stale-thief-succeeds
+  machine_distinguished: true
+  audit_result_digest: sha256:3881a12688f12d2ac0850e4fae3c79cb4393470b8c183ec61c1a751c24bb7c85
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: multipop-advances-top
+  kind: split_atomic_action
+  description: Multi-item owner pop incorrectly advances top.
+  changed_assumption: Multi-item owner pop incorrectly advances top.
+  distinguishing_witness: negative-multipop-advances-top
+  machine_distinguished: true
+  audit_result_digest: sha256:3c9601130c1fff0d83ded31b7eb8940dcebfd07cfedad013c5cd062ca4959be6
+  failed_gates:
+  - execution
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: owner-double-last
+  kind: dropped_guard
+  description: Owner succeeds even when saved top already exceeds saved bottom.
+  changed_assumption: Owner succeeds even when saved top already exceeds saved bottom.
+  distinguishing_witness: negative-owner-claims-after-prior-steal
+  machine_distinguished: true
+  audit_result_digest: sha256:ea0d0f9da60a3c168ce46b169944a6a99aa30157ecff26261f54f8a2b838ac2d
+  failed_gates:
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - liveness
+- mutant_id: omit-flush-fairness
+  kind: weakened_fairness
+  description: Nonempty store buffers have no fairness obligation.
+  changed_assumption: Nonempty store buffers have no fairness obligation.
+  distinguishing_witness: positive-slot-buffered
+  machine_distinguished: true
+  audit_result_digest: sha256:8ff4394c596b5a225f2fb9973a21ea7fb4c97b5685331b49eac48fd06b101ea7
+  failed_gates:
+  - positive_inclusion
+  - negative_exclusion
+  - liveness

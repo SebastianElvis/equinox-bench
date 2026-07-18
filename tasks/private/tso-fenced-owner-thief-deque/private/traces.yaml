@@ -1,0 +1,1144 @@
+schema_version: '1.0'
+task_id: tso-fenced-owner-thief-deque
+witnesses:
+- witness_id: positive-begin-push
+  kind: positive
+  description: Owner reserves a push value.
+  steps:
+  - action: BeginPush
+    arguments:
+    - x0
+    post:
+      pending: x0
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ae46eab884c50438731272f5affc628a99a296cc08880578843eed6c978cf1be
+- witness_id: positive-owner-sees-prior-thief-win
+  kind: positive
+  description: Owner returns empty when a thief wins before the owner's top load.
+  steps:
+  - &id001
+    action: BeginPush
+    arguments:
+    - x0
+    post: {}
+  - &id002
+    action: BufferPushSlot
+    arguments: []
+    post: {}
+  - &id003
+    action: BufferPushBottom
+    arguments: []
+    post: {}
+  - &id004
+    action: Flush
+    arguments:
+    - owner0
+    post: {}
+  - &id005
+    action: Flush
+    arguments:
+    - owner0
+    post: {}
+  - &id006
+    action: FinishPush
+    arguments: []
+    post: {}
+  - &id011
+    action: BeginSteal
+    arguments:
+    - thief0
+    post: {}
+  - &id012
+    action: ReadStealTop
+    arguments:
+    - thief0
+    post: {}
+  - &id013
+    action: ReadStealBottom
+    arguments:
+    - thief0
+    post: {}
+  - &id014
+    action: ReadStealItem
+    arguments:
+    - thief0
+    post: {}
+  - action: BeginPop
+    arguments: []
+    post: {}
+  - action: BufferPopBottom
+    arguments: []
+    post: {}
+  - action: Flush
+    arguments:
+    - owner0
+    post: {}
+  - action: PassPopFence
+    arguments: []
+    post: {}
+  - action: ClaimSteal
+    arguments:
+    - thief0
+    post: {}
+  - action: ReadPopTop
+    arguments: []
+    post: {}
+  - action: ClaimPop
+    arguments: []
+    post:
+      result: '[result EXCEPT ![owner0] = Empty]'
+      memTop: '1'
+      memBottom: '1'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:7611ff689d8d542e053afc36cdc54796a46ef31daa70dc1bfdb6fa9d17b3e670
+- witness_id: positive-slot-flush
+  kind: positive
+  description: The oldest slot record flushes before publication.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - action: Flush
+    arguments:
+    - owner0
+    post:
+      memSlots: '[memSlots EXCEPT ![0] = x0]'
+      memBottom: '0'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:95068d1b37047505c1a711506a993c94ad4794e143e54c56688ff9fc62f5253a
+- witness_id: positive-push-fifo-pair
+  kind: positive
+  description: Slot and bottom stores coexist in FIFO order.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:6b7b01f6b7f82b10ff1e9836789bca439d7ef472099c8e5a8548c33e7d8684c3
+- witness_id: positive-bottom-after-early-slot-flush
+  kind: positive
+  description: Bottom may be buffered after the slot store already drained.
+  steps:
+  - action: BeginPush
+    arguments:
+    - x0
+    post: {}
+  - action: BufferPushSlot
+    arguments: []
+    post: {}
+  - action: Flush
+    arguments:
+    - owner0
+    post: {}
+  - action: BufferPushBottom
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:437c995396c516b1223952b5d4bb179cb76220baa8d0174d3ad686fd1e60a977
+- witness_id: positive-publication-flush
+  kind: positive
+  description: The second flush publishes the already visible slot.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - action: Flush
+    arguments:
+    - owner0
+    post:
+      memBottom: '1'
+      contents: <<x0>>
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:8c58ee2d2ea21273a1bb007669c6755bee8875e28361adfd7fc817e3c4e5822d
+- witness_id: positive-finish-push
+  kind: positive
+  description: Push completes only after its publication drains.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - action: FinishPush
+    arguments: []
+    post:
+      pushes: '1'
+      pending: None
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:1637bfde25d6e976c0ad5853c5ce757162bed980530e400159436cf527d3eb6c
+- witness_id: positive-empty-pop
+  kind: positive
+  description: Owner can complete an empty pop without buffering a decrement.
+  steps:
+  - action: BeginPop
+    arguments: []
+    post: {}
+  - action: BufferPopBottom
+    arguments: []
+    post:
+      result: '[result EXCEPT ![owner0] = Empty]'
+  - action: FinishPop
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:159f4004b20e355e1998f30d69495e52221dd59393251414c7e96b24ad6ad1eb
+- witness_id: positive-pop-decrement-buffered
+  kind: positive
+  description: A nonempty pop buffers the bottom decrement.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - action: BeginPop
+    arguments: []
+    post: {}
+  - action: BufferPopBottom
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:8ecbbb9bc4054f3d2e7eb4ff5de593a3309899dab45d5671d5f616376c14d3cb
+- witness_id: positive-pop-decrement-flush
+  kind: positive
+  description: The decrement becomes visible while the reserved item remains logical.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - action: BeginPop
+    arguments: []
+    post: {}
+  - action: BufferPopBottom
+    arguments: []
+    post: {}
+  - action: Flush
+    arguments:
+    - owner0
+    post:
+      memBottom: '0'
+      contents: <<x0>>
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ad06762d94b0dd383fb2021ac87c1cadfbab6ff07a4e528160b07827fa178b39
+- witness_id: positive-pop-fence
+  kind: positive
+  description: Owner passes a full fence after the decrement drains.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - &id007
+    action: BeginPop
+    arguments: []
+    post: {}
+  - &id008
+    action: BufferPopBottom
+    arguments: []
+    post: {}
+  - &id009
+    action: Flush
+    arguments:
+    - owner0
+    post: {}
+  - &id010
+    action: PassPopFence
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:37456a987a625e820aff380377e6caf465e001c1c2c73c2074d31c8e0cda1b0b
+- witness_id: positive-owner-last-win
+  kind: positive
+  description: Owner atomically claims and normalizes the only item.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - &id015
+    action: ReadPopTop
+    arguments: []
+    post: {}
+  - action: ClaimPop
+    arguments: []
+    post:
+      memTop: '1'
+      memBottom: '1'
+      contents: <<>>
+      result: '[result EXCEPT ![owner0] = x0]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:67652f7591499e9b89060f667efef3f676700b785ec93bffcd959f92da410a63
+- witness_id: positive-empty-steal
+  kind: positive
+  description: TSO orders a thief's top load before its empty bottom load.
+  steps:
+  - action: BeginSteal
+    arguments:
+    - thief0
+    post: {}
+  - action: ReadStealTop
+    arguments:
+    - thief0
+    post: {}
+  - action: ReadStealBottom
+    arguments:
+    - thief0
+    post: {}
+  - action: FinishSteal
+    arguments:
+    - thief0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:fec25d10f37c551ec203bd9ef06b386b2fb07df545e354845630567bf6b887fc
+- witness_id: positive-steal-ordered-loads
+  kind: positive
+  description: A thief reaches bottom only after saving top.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id011
+  - *id012
+  - *id013
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:1b5e2fcc6655dddb9e91d2d5445ba022faf3c87b9ce3d5be454f7ec7f6ab9bab
+- witness_id: positive-steal-success
+  kind: positive
+  description: A thief CAS-claims the oldest published item.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id011
+  - *id012
+  - *id013
+  - *id014
+  - action: ClaimSteal
+    arguments:
+    - thief0
+    post:
+      memTop: '1'
+      contents: <<>>
+      result: '[result EXCEPT ![thief0] = x0]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:88f637820616fd7ec5cd2ffc2dff07056a8bf5933f5a482b7057ac8425381b35
+- witness_id: positive-thief-wins-last
+  kind: positive
+  description: Thief wins after the owner's decrement becomes visible.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id011
+  - *id012
+  - *id013
+  - *id014
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id015
+  - action: ClaimSteal
+    arguments:
+    - thief0
+    post:
+      memTop: '1'
+      memBottom: '0'
+      contents: <<>>
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:4177c33d4062652b83706e5a338338dc12bb9af0ba038a74bd1a9625ffce8cc5
+- witness_id: positive-owner-loses-last
+  kind: positive
+  description: Owner detects the thief's CAS and normalizes bottom.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id011
+  - *id012
+  - *id013
+  - *id014
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id015
+  - action: ClaimSteal
+    arguments:
+    - thief0
+    post: {}
+  - action: ClaimPop
+    arguments: []
+    post:
+      memTop: '1'
+      memBottom: '1'
+      result: '[result EXCEPT ![owner0] = Empty]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:a457fe7e4e5abda95162bd54f3a6c6f42047232391857149474742af217978f0
+- witness_id: positive-multi-pop
+  kind: positive
+  description: Owner removes the newest of two items without advancing top.
+  steps:
+  - action: BeginPush
+    arguments:
+    - a0
+    post: {}
+  - action: BufferPushSlot
+    arguments: []
+    post: {}
+  - action: BufferPushBottom
+    arguments: []
+    post: {}
+  - action: Flush
+    arguments:
+    - owner0
+    post: {}
+  - action: Flush
+    arguments:
+    - owner0
+    post: {}
+  - action: FinishPush
+    arguments: []
+    post: {}
+  - action: BeginPush
+    arguments:
+    - b0
+    post: {}
+  - action: BufferPushSlot
+    arguments: []
+    post: {}
+  - action: BufferPushBottom
+    arguments: []
+    post: {}
+  - action: Flush
+    arguments:
+    - owner0
+    post: {}
+  - action: Flush
+    arguments:
+    - owner0
+    post: {}
+  - action: FinishPush
+    arguments: []
+    post: {}
+  - action: BeginPop
+    arguments: []
+    post: {}
+  - action: BufferPopBottom
+    arguments: []
+    post: {}
+  - action: Flush
+    arguments:
+    - owner0
+    post: {}
+  - action: PassPopFence
+    arguments: []
+    post: {}
+  - action: ReadPopTop
+    arguments: []
+    post: {}
+  - action: ClaimPop
+    arguments: []
+    post: {}
+  config: medium
+  machine_validated: true
+  audit_result_digest: sha256:327a9038140e46cc8e1739cd4f39ee9b696a62682adf2a46666876d2eda91ad1
+- witness_id: positive-circular-reuse
+  kind: positive
+  description: Monotone indices reuse a circular cell after removal.
+  steps:
+  - action: BeginPush
+    arguments:
+    - a0
+    post: {}
+  - action: BufferPushSlot
+    arguments: []
+    post: {}
+  - action: BufferPushBottom
+    arguments: []
+    post: {}
+  - action: Flush
+    arguments:
+    - owner0
+    post: {}
+  - action: Flush
+    arguments:
+    - owner0
+    post: {}
+  - action: FinishPush
+    arguments: []
+    post: {}
+  - action: BeginPop
+    arguments: []
+    post: {}
+  - action: BufferPopBottom
+    arguments: []
+    post: {}
+  - action: Flush
+    arguments:
+    - owner0
+    post: {}
+  - action: PassPopFence
+    arguments: []
+    post: {}
+  - action: ReadPopTop
+    arguments: []
+    post: {}
+  - action: ClaimPop
+    arguments: []
+    post: {}
+  - action: FinishPop
+    arguments: []
+    post: {}
+  - action: BeginPush
+    arguments:
+    - b0
+    post: {}
+  - action: BufferPushSlot
+    arguments: []
+    post: {}
+  - action: BufferPushBottom
+    arguments: []
+    post: {}
+  - action: Flush
+    arguments:
+    - owner0
+    post: {}
+  - action: Flush
+    arguments:
+    - owner0
+    post: {}
+  - action: FinishPush
+    arguments: []
+    post: {}
+  config: medium
+  machine_validated: true
+  audit_result_digest: sha256:26238c9d60a4906af781934931a33d7f6dafe3ffce7bc5858658c1173a76f721
+- witness_id: positive-two-thieves-stale-loss
+  kind: positive
+  description: Two thieves may race; the stale saved top loses.
+  steps:
+  - action: BeginPush
+    arguments:
+    - q0
+    post: {}
+  - action: BufferPushSlot
+    arguments: []
+    post: {}
+  - action: BufferPushBottom
+    arguments: []
+    post: {}
+  - action: Flush
+    arguments:
+    - beta0
+    post: {}
+  - action: Flush
+    arguments:
+    - beta0
+    post: {}
+  - action: FinishPush
+    arguments: []
+    post: {}
+  - action: BeginSteal
+    arguments:
+    - alpha0
+    post: {}
+  - action: BeginSteal
+    arguments:
+    - gamma0
+    post: {}
+  - action: ReadStealTop
+    arguments:
+    - alpha0
+    post: {}
+  - action: ReadStealTop
+    arguments:
+    - gamma0
+    post: {}
+  - action: ReadStealBottom
+    arguments:
+    - alpha0
+    post: {}
+  - action: ReadStealBottom
+    arguments:
+    - gamma0
+    post: {}
+  - action: ReadStealItem
+    arguments:
+    - alpha0
+    post: {}
+  - action: ReadStealItem
+    arguments:
+    - gamma0
+    post: {}
+  - action: ClaimSteal
+    arguments:
+    - alpha0
+    post: {}
+  - action: ClaimSteal
+    arguments:
+    - gamma0
+    post:
+      result: '[result EXCEPT ![gamma0] = Empty]'
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:3535c43f2782ee675ea969957f87977c35bd892b9d9d86f4387e3d839e920c0a
+- witness_id: negative-slot-without-begin
+  kind: negative
+  description: A slot store cannot be buffered from idle.
+  steps:
+  - action: BufferPushSlot
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:f76f387fe1a669c6b714411fe231e87127fca609cfe718a079e1ac50ebbe3b51
+- witness_id: negative-bottom-without-slot
+  kind: negative
+  description: Bottom publication cannot be buffered before the slot store.
+  steps:
+  - action: BeginPush
+    arguments:
+    - x0
+    post: {}
+  - action: BufferPushBottom
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:601e959fdaf747aff4336cd58781ea107d6a572ff697deacd6776e5b9ded6602
+- witness_id: negative-owner-claims-after-prior-steal
+  kind: negative
+  description: Owner cannot claim an item when its top load already observes the thief's win.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id011
+  - *id012
+  - *id013
+  - *id014
+  - action: BeginPop
+    arguments: []
+    post: {}
+  - action: BufferPopBottom
+    arguments: []
+    post: {}
+  - action: Flush
+    arguments:
+    - owner0
+    post: {}
+  - action: PassPopFence
+    arguments: []
+    post: {}
+  - action: ClaimSteal
+    arguments:
+    - thief0
+    post: {}
+  - action: ReadPopTop
+    arguments: []
+    post: {}
+  - action: ClaimPop
+    arguments: []
+    post:
+      result: '[result EXCEPT ![owner0] = x0]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:91468cb7a07dcda99d858899d5ac5701406d2704142910d425167cf88f20f871
+- witness_id: negative-finish-before-publication-flush
+  kind: negative
+  description: Push cannot finish with bottom still buffered.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - action: FinishPush
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:d1790babf4fb3c42cb7e48d9cd0bce5b73a14575ec536bbbffb1f1f05f6444c8
+- witness_id: negative-flush-empty
+  kind: negative
+  description: An empty TSO buffer cannot flush.
+  steps:
+  - action: Flush
+    arguments:
+    - owner0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:135b2622d27e430f53356f14533e6021d7095f072a38dde03af97a6208c728ab
+- witness_id: negative-flush-other-core
+  kind: negative
+  description: A thief cannot flush the owner's buffered slot.
+  steps:
+  - action: BeginPush
+    arguments:
+    - x0
+    post: {}
+  - action: BufferPushSlot
+    arguments: []
+    post: {}
+  - action: Flush
+    arguments:
+    - thief0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:11033851d47678eb173863f07342d696d2a1a374a897c70410ece2b79ae1e2f5
+- witness_id: negative-publication-overtakes-slot
+  kind: negative
+  description: Bottom cannot become visible while the slot remains buffered.
+  steps:
+  - action: BeginPush
+    arguments:
+    - x0
+    post: {}
+  - action: BufferPushSlot
+    arguments: []
+    post:
+      memBottom: '1'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:82240b7b1e161ffba67aecd1438c48f864846d501b1a16443c5cdad2b58c7017
+- witness_id: negative-pop-read-before-drain
+  kind: negative
+  description: Owner cannot read top while the decrement remains buffered.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - action: BeginPop
+    arguments: []
+    post: {}
+  - action: BufferPopBottom
+    arguments: []
+    post: {}
+  - action: ReadPopTop
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ea044e5cb6d3e1b9bb54c344bf9e5351127817732083fadfa1243c5393962376
+- witness_id: negative-pop-fence-before-drain
+  kind: negative
+  description: Owner cannot pass the pop fence before the decrement flushes.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - action: BeginPop
+    arguments: []
+    post: {}
+  - action: BufferPopBottom
+    arguments: []
+    post: {}
+  - action: PassPopFence
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:69faa50f86796e471c1fd4db091f1bd6d8f1c185d3feacf2a7f80063eff8b2f2
+- witness_id: negative-pop-claim-before-top
+  kind: negative
+  description: Owner cannot claim before saving top and item.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - action: BeginPop
+    arguments: []
+    post: {}
+  - action: BufferPopBottom
+    arguments: []
+    post: {}
+  - action: Flush
+    arguments:
+    - owner0
+    post: {}
+  - action: PassPopFence
+    arguments: []
+    post: {}
+  - action: ClaimPop
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:7800a78cfc2cf5740bd424580abb1a10c10f2360ad90b6056d52f658c9cc1bfa
+- witness_id: negative-owner-double-last
+  kind: negative
+  description: Owner cannot also return the last item after a thief wins.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id011
+  - *id012
+  - *id013
+  - *id014
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id015
+  - action: ClaimSteal
+    arguments:
+    - thief0
+    post: {}
+  - action: ClaimPop
+    arguments: []
+    post:
+      result: '[result EXCEPT ![owner0] = x0]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ee02609141efcb44990076654917e1e8ce4d68d210d5c78bf0130313e1a1fa8a
+- witness_id: negative-owner-steals
+  kind: negative
+  description: The distinguished owner cannot begin a steal.
+  steps:
+  - action: BeginSteal
+    arguments:
+    - owner0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:217779efa96f9a3e5a843b3b981bae33faff76b67ff4cf9699de8ef4420206a4
+- witness_id: negative-thief-bottom-before-top
+  kind: negative
+  description: Thief cannot read bottom before top.
+  steps:
+  - action: BeginSteal
+    arguments:
+    - thief0
+    post: {}
+  - action: ReadStealBottom
+    arguments:
+    - thief0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:3fe19b034d2c314fc1485deb5735c65668c378989420f2a6db6a90e4aa3eaf73
+- witness_id: negative-thief-top-twice
+  kind: negative
+  description: Thief cannot repeat its top load instead of advancing to bottom.
+  steps:
+  - action: BeginSteal
+    arguments:
+    - thief0
+    post: {}
+  - action: ReadStealTop
+    arguments:
+    - thief0
+    post: {}
+  - action: ReadStealTop
+    arguments:
+    - thief0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:74f9cc55adc30ed24e365fdecb05f2f4ab2e4c2bb5328848a68d72a930f10896
+- witness_id: negative-thief-item-before-bottom
+  kind: negative
+  description: Thief cannot read a cell before a nonempty bottom snapshot.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - action: BeginSteal
+    arguments:
+    - thief0
+    post: {}
+  - action: ReadStealTop
+    arguments:
+    - thief0
+    post: {}
+  - action: ReadStealItem
+    arguments:
+    - thief0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:a77be19e5c24401631dbacaf010b2873da972e3601e28e630c916bf1ac025054
+- witness_id: negative-thief-claim-before-item
+  kind: negative
+  description: Thief cannot claim before reading the circular cell.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - action: BeginSteal
+    arguments:
+    - thief0
+    post: {}
+  - action: ReadStealTop
+    arguments:
+    - thief0
+    post: {}
+  - action: ReadStealBottom
+    arguments:
+    - thief0
+    post: {}
+  - action: ClaimSteal
+    arguments:
+    - thief0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:57411da1171ad2a9cb2881114997a95cf8f94874587d93117ffd17f0bd960ded
+- witness_id: negative-stale-thief-succeeds
+  kind: negative
+  description: A second thief cannot succeed with a stale saved top.
+  steps:
+  - action: BeginPush
+    arguments:
+    - q0
+    post: {}
+  - action: BufferPushSlot
+    arguments: []
+    post: {}
+  - action: BufferPushBottom
+    arguments: []
+    post: {}
+  - action: Flush
+    arguments:
+    - beta0
+    post: {}
+  - action: Flush
+    arguments:
+    - beta0
+    post: {}
+  - action: FinishPush
+    arguments: []
+    post: {}
+  - action: BeginSteal
+    arguments:
+    - alpha0
+    post: {}
+  - action: BeginSteal
+    arguments:
+    - gamma0
+    post: {}
+  - action: ReadStealTop
+    arguments:
+    - alpha0
+    post: {}
+  - action: ReadStealTop
+    arguments:
+    - gamma0
+    post: {}
+  - action: ReadStealBottom
+    arguments:
+    - alpha0
+    post: {}
+  - action: ReadStealBottom
+    arguments:
+    - gamma0
+    post: {}
+  - action: ReadStealItem
+    arguments:
+    - alpha0
+    post: {}
+  - action: ReadStealItem
+    arguments:
+    - gamma0
+    post: {}
+  - action: ClaimSteal
+    arguments:
+    - alpha0
+    post: {}
+  - action: ClaimSteal
+    arguments:
+    - gamma0
+    post:
+      result: '[result EXCEPT ![gamma0] = q0]'
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:70b96c2bbaa7d5822eb1750df81d61adac1a02507fd5f8269c55169cadf3b82c
+- witness_id: negative-steal-no-top-advance
+  kind: negative
+  description: A successful steal must advance global top.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id011
+  - *id012
+  - *id013
+  - *id014
+  - action: ClaimSteal
+    arguments:
+    - thief0
+    post:
+      memTop: '0'
+      result: '[result EXCEPT ![thief0] = x0]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:9b902668098a14c75f75fd6baaec651a5f5f38189250e73e75130b53125c75c1
+- witness_id: negative-multipop-advances-top
+  kind: negative
+  description: A two-item owner pop must leave top unchanged.
+  steps:
+  - action: BeginPush
+    arguments:
+    - a0
+    post: {}
+  - action: BufferPushSlot
+    arguments: []
+    post: {}
+  - action: BufferPushBottom
+    arguments: []
+    post: {}
+  - action: Flush
+    arguments:
+    - owner0
+    post: {}
+  - action: Flush
+    arguments:
+    - owner0
+    post: {}
+  - action: FinishPush
+    arguments: []
+    post: {}
+  - action: BeginPush
+    arguments:
+    - b0
+    post: {}
+  - action: BufferPushSlot
+    arguments: []
+    post: {}
+  - action: BufferPushBottom
+    arguments: []
+    post: {}
+  - action: Flush
+    arguments:
+    - owner0
+    post: {}
+  - action: Flush
+    arguments:
+    - owner0
+    post: {}
+  - action: FinishPush
+    arguments: []
+    post: {}
+  - action: BeginPop
+    arguments: []
+    post: {}
+  - action: BufferPopBottom
+    arguments: []
+    post: {}
+  - action: Flush
+    arguments:
+    - owner0
+    post: {}
+  - action: PassPopFence
+    arguments: []
+    post: {}
+  - action: ReadPopTop
+    arguments: []
+    post: {}
+  - action: ClaimPop
+    arguments: []
+    post:
+      memTop: '1'
+  config: medium
+  machine_validated: true
+  audit_result_digest: sha256:f9775621b9b74c9ddbc376022b2a3443456eca9c9733ee62d759439438cfacae
+- witness_id: negative-extra-steal-reservation
+  kind: negative
+  description: At most MaxOps thief attempts can begin.
+  steps:
+  - action: BeginSteal
+    arguments:
+    - alpha0
+    post: {}
+  - action: BeginSteal
+    arguments:
+    - gamma0
+    post: {}
+  - action: ReadStealTop
+    arguments:
+    - alpha0
+    post: {}
+  - action: ReadStealBottom
+    arguments:
+    - alpha0
+    post: {}
+  - action: FinishSteal
+    arguments:
+    - alpha0
+    post: {}
+  - action: BeginSteal
+    arguments:
+    - alpha0
+    post: {}
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:7f02db0207c09a3db5b67ad72e83f4dc66791e1e5627253335859b8665b14f5f
