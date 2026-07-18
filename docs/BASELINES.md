@@ -82,6 +82,8 @@ The current results are pilot diagnostics, not a release score:
 | failover-checkpoint-coordination | Codex / GPT-5.6 Sol | 1 | 1,010,734 | 10/10 gates passed; independent Docker rescore reproduced | fail: token limit |
 | lossy-hinted-handoff-register v1.2 | Claude Code / Fable 5 | 1 | 279,787 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
 | lossy-hinted-handoff-register v1.2 | Codex / GPT-5.6 Sol | 1 | 3,364,901 | 10/10 gates passed; independent Docker rescore reproduced | fail: token limit |
+| helped-faa-wait-free-queue | Claude Code / Fable 5 | 1 | 288,123 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
+| helped-faa-wait-free-queue | Codex / GPT-5.6 Sol | 1 | 3,437,863 | 10/10 gates passed; independent Docker rescore reproduced | fail: token limit |
 
 The ring run initially appeared to exclude one positive trace. Curator
 inspection found that the trace referenced an oracle-only helper operator,
@@ -239,6 +241,22 @@ verdicts and 1,162,978 aggregate distinct states. Thus both v1.2 runs are
 clean official token-limit failures, while Sol's resource-independent semantic
 pass shows that the task is resource-hard under the official budget but
 semantically easy for Sol with unbounded tokens.
+
+The seed-1 pilot-26 checkpoint gives the same warning on the substantially
+more involved helped FAA queue. Claude Code 2.1.214 with Fable 5 used 288,123
+tokens, 480.781 seconds, and eight tool calls before per-invocation
+termination without a manifest. Codex CLI 0.142.5 with GPT-5.6 Sol used
+3,437,863 tokens, 753.883 seconds, and 27 tool calls and produced a valid
+package. Sol passed all ten semantic gate families. A separate networkless
+Docker score reproduced task digest
+`sha256:cde3af2ce1728acce34d2a323979bc8b41feb6e3a86fc722308a13413d847c49`,
+submission digest
+`sha256:ce8163da482446bdae882829ae79ed24771b0e1b9451dad4abdc3d3634461f7c`,
+every verdict, and 579,549 aggregate distinct states. Both official runs fail
+the 250,000-token rule, but Sol's semantic pass means this task is
+resource-hard and semantically easy for unbounded-token Sol. The remaining
+expert pilots must obtain their difficulty from fault, phase, and stale-state
+distinctions rather than token consumption.
 
 The Chase Codex trajectory also demonstrates why the token limit is not hard
 isolation. The live tracker saw no Codex token total during the turn; the

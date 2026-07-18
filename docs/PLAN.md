@@ -329,6 +329,18 @@ and matching all-ten-gate sequential host and networkless-Docker golden
 verdicts at task digest
 `sha256:13ef8d40bdff8c4e5df76f912f3be99b0b12e13c3d15da5a4513c410dc9063ca`.
 
+Pilot 26 has also completed its first frontier checkpoint. Fable 5 used
+288,123 tokens, 480.781 seconds, and eight tool calls and did not produce a
+manifest. GPT-5.6 Sol used 3,437,863 tokens, 753.883 seconds, and 27 tool
+calls; its valid package passed all ten gates. Independent networkless-Docker
+scoring reproduced task digest
+`sha256:cde3af2ce1728acce34d2a323979bc8b41feb6e3a86fc722308a13413d847c49`,
+submission digest
+`sha256:ce8163da482446bdae882829ae79ed24771b0e1b9451dad4abdc3d3634461f7c`,
+every verdict, and 579,549 states. Both agents officially fail the token
+budget, but the task is another resource-independent semantic-easiness warning
+for Sol and cannot support the less-than-40% semantic target by itself.
+
 ### Frontier calibration
 
 The completed pilot tasks have been exercised through external Claude Code and
