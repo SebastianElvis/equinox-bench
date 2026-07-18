@@ -1,0 +1,85 @@
+schema_version: "1.0"
+task_id: tso-buffered-peterson
+source:
+  source_id: herdtools7-x86-litmus
+  doi: null
+  venue: herd7 executable memory-model artifact and official TLA+ Examples
+  year: 2026
+  artifact_url: https://github.com/herd/herdtools7/tree/d7aeb2e97b410e15029133bc37ce287b7068ca89/catalogue/x86/tests
+  license: CeCILL-B
+  redistribution_reviewed_by: null
+operational_model:
+  participants:
+    - exactly two worker threads
+    - one FIFO store buffer per thread
+    - shared memory containing two intent flags and one victim register
+  constants:
+    Thread: finite set of exactly two model values
+    MaxRound: positive finite acquisition bound
+  state_variables:
+    - per-thread program phase
+    - shared-memory intent flag for each thread
+    - shared-memory victim register
+    - per-thread FIFO sequence of pending writes
+    - per-thread completed-acquisition count
+  initial_states:
+    - both threads are outside the critical section
+    - both shared intent flags are false
+    - both store buffers are empty
+    - no thread is selected as victim
+    - all completion counts are zero
+  transitions:
+    - a thread begins a bounded acquisition round
+    - a buffered store appends its true intent flag
+    - a buffered store appends the other thread as victim
+    - the oldest pending store flushes nondeterministically to shared memory
+    - a full fence advances only after the issuing buffer is empty
+    - a thread loads the other intent flag and victim with same-address buffer forwarding
+    - the thread enters only when the other intent is false or the victim is not itself
+    - an unsuccessful check retries without bypassing the fence discipline
+    - exit buffers a false intent write and records completion
+  communication:
+    delivery: per-thread stores enter a FIFO buffer before reaching shared memory
+    ordering: FIFO within each thread; flushes from different threads interleave freely
+    duplication: stores are neither duplicated nor lost
+    authentication: not applicable
+  faults: []
+  timing: asynchronous interleaving with nondeterministic buffer flush
+  fairness:
+    - weak fairness for each enabled program transition
+    - strong fairness for flushing each nonempty store buffer
+properties:
+  safety:
+    - at most one thread is in the critical section
+    - buffer contents, phases, registers, and counters remain well typed
+    - a fence cannot be passed while the issuing buffer is nonempty
+    - per-thread acquisition and completion counts remain balanced
+  liveness:
+    - every begun bounded acquisition eventually completes under program and flush fairness
+finite_abstraction:
+  small:
+    threads: 2
+    rounds: 1
+    maximum_buffer_entries_per_thread: 2
+  medium:
+    threads: 2
+    rounds: 2
+    maximum_buffer_entries_per_thread: 3
+  edge:
+    threads: 2
+    rounds: 1
+    initial_flush_interleavings_emphasized: true
+  exhaustive_small_under_120_seconds: true
+selection_scores:
+  operational_completeness: 3
+  semantic_richness: 3
+  bounded_modelability: 3
+  oracle_evidence: 3
+  contamination_resistance: 1
+  total: 13
+review:
+  expert_a: benchmark-curator-a
+  expert_b: null
+  expert_c: null
+  disagreements: []
+  disposition: selected_for_private_pilot

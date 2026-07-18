@@ -84,3 +84,15 @@ sources:
     license_verified: true
     public_tla_exposure: full
     notes: Source for a semantic-layer private pilot combining persistent terms, elections, replicated logs, crash recovery, conflict backtracking, and current-term commit.
+  - source_id: herdtools7-x86-litmus
+    title: Herdtools7 x86 and x86-64 weak-memory litmus catalogue
+    kind: artifact_repository
+    url: https://github.com/herd/herdtools7/tree/d7aeb2e97b410e15029133bc37ce287b7068ca89/catalogue/x86
+    revision: d7aeb2e97b410e15029133bc37ce287b7068ca89
+    venue: herd7 executable memory-model artifact
+    year: 2026
+    doi: null
+    license: CeCILL-B
+    license_verified: true
+    public_tla_exposure: none
+    notes: Pinned source for x86 store-buffering, message-passing, and mfence litmus behavior; used with a newly authored finite TLA+ store-buffer oracle.
