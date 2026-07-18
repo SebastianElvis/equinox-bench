@@ -86,7 +86,7 @@ digests, followed by a passing golden run at the normalized final digest.
 ### Private pilot
 
 The private pilot target is 30 tasks: 18 distributed and 12 concurrent.
-Twenty-seven
+Twenty-eight
 tasks are complete, machine-validated, committed, and pushed:
 
 | Task | Domain | Provenance | Difficulty |
@@ -118,6 +118,7 @@ tasks are complete, machine-validated, committed, and pushed:
 | `priority-message-resource-pool` | concurrent | artifact | expert |
 | `helped-faa-wait-free-queue` | concurrent | new oracle | expert |
 | `snapshot-conflict-key-value-transactions` | concurrent | artifact | hard |
+| `byzantine-transaction-fallback` | distributed | new oracle | expert |
 
 Each completed task has at least 20 positive traces, at least 20 negative
 traces, 12 retained
@@ -145,7 +146,7 @@ reclamation. Current evidence:
 
 Three public development fixtures exist as harness anchors; the intended
 30-task public development set has not yet been constructed. The repository
-currently contains 27 machine-complete private pilot tasks. Pilot 12,
+currently contains 28 machine-complete private pilot tasks. Pilot 12,
 `unordered-cut-snapshot`, replaces the classic FIFO-marker assumption with
 reliable unordered delivery and frozen sequence-prefix advertisements; its
 oracle passes all ten gates in Docker with 40/40 audited traces and 12/12
@@ -328,6 +329,18 @@ or expert. The frozen package has 43/43 audited traces, 12/12 killed mutants,
 and matching all-ten-gate sequential host and networkless-Docker golden
 verdicts at task digest
 `sha256:13ef8d40bdff8c4e5df76f912f3be99b0b12e13c3d15da5a4513c410dc9063ca`.
+
+Pilot 28, `byzantine-transaction-fallback`, is a newly authored finite
+abstraction of the MIT-licensed Basil SOSP 2021 evaluated artifact. It composes
+the exact `5f+1` replication rule with asymmetric fast/slow commit and abort
+thresholds, bounded Byzantine equivocation, durable logging, stalled-owner
+recovery, divergent evidence, transaction-local fallback views, leader
+reconciliation, adoption certificates, and cross-shard writeback. The frozen
+package has 51/51 audited traces and kills 15/15 mutants. Local and
+networkless-Docker golden scores pass all ten gates with identical task and
+submission digests; their aggregate state diagnostics differ only in how soon
+TLC discovers the expected negative-liveness lassos. The frozen task digest is
+`sha256:01db18096baa576491529189819050ee617497f66cbe6c1643e04d8f1badb95b`.
 
 Pilot 26 has also completed its first frontier checkpoint. Fable 5 used
 288,123 tokens, 480.781 seconds, and eight tool calls and did not produce a

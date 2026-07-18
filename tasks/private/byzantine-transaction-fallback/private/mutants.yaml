@@ -1,0 +1,180 @@
+schema_version: '1.0'
+task_id: byzantine-transaction-fallback
+mutants:
+- mutant_id: vote-over-equivocation
+  kind: fault_model_omission
+  description: One extra Byzantine vote is admitted.
+  changed_assumption: One extra Byzantine vote is admitted.
+  distinguishing_witness: negative-vote-over-equivocation
+  machine_distinguished: true
+  audit_result_digest: sha256:4edf69ad3c609080379e0295bd12ad07ca0313d1141ff2eee5a999734b2f086f
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: weak-commit-quorum
+  kind: quorum_threshold
+  description: Slow commit needs only 2f+1 replies.
+  changed_assumption: Slow commit needs only 2f+1 replies.
+  distinguishing_witness: negative-weak-commit-quorum
+  machine_distinguished: true
+  audit_result_digest: sha256:b23158d0e8fec6bc87f3c04df24d055ed74d897ff32a8d5d1383292feb5d30d5
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: weak-abort-quorum
+  kind: quorum_threshold
+  description: One Byzantine abort vote suffices.
+  changed_assumption: One Byzantine abort vote suffices.
+  distinguishing_witness: negative-one-abort
+  machine_distinguished: true
+  audit_result_digest: sha256:4dce57da0d9bb11766e3b9a052d5a0e4300586fc8984468921525cfe8beaff9c
+  failed_gates:
+  - negative_exclusion
+  - over_specification
+  - liveness
+- mutant_id: weak-fast-commit
+  kind: quorum_threshold
+  description: Fast commit omits one replica.
+  changed_assumption: Fast commit omits one replica.
+  distinguishing_witness: negative-fast-commit-five
+  machine_distinguished: true
+  audit_result_digest: sha256:5058123ecfb45f833c1e264bbf61fa9c3e54481bf46ae14ea619cafe9da3dba1
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: weak-fast-abort
+  kind: quorum_threshold
+  description: Fast abort uses 2f+1 replies.
+  changed_assumption: Fast abort uses 2f+1 replies.
+  distinguishing_witness: negative-fast-abort-three
+  machine_distinguished: true
+  audit_result_digest: sha256:7b0cb78131cd3a2324940f5eb5ad7dc5b340b04d0682a9b7fb41abfcc5c80cf8
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: correct-owner-equivocates
+  kind: fault_model_omission
+  description: A correct owner may log the opposite decision.
+  changed_assumption: A correct owner may log the opposite decision.
+  distinguishing_witness: negative-opposite-log-correct
+  machine_distinguished: true
+  audit_result_digest: sha256:2f58f6bfbef39864772e3bd2f8e921b060449ca43ed450b0fa2e921cdd2b1dae
+  failed_gates:
+  - negative_exclusion
+  - over_specification
+  - liveness
+- mutant_id: weak-log-certificate
+  kind: quorum_threshold
+  description: Four logs certify when f is one.
+  changed_assumption: Four logs certify when f is one.
+  distinguishing_witness: negative-cert-four-logs
+  machine_distinguished: true
+  audit_result_digest: sha256:fe9a19323589ff59d2f347222cbb3644d427c318b19c0fcaf2b26c30fe4902cf
+  failed_gates:
+  - negative_exclusion
+  - over_specification
+- mutant_id: premature-recovery
+  kind: dropped_guard
+  description: Recovery starts before enough durable evidence exists.
+  changed_assumption: Recovery starts before enough durable evidence exists.
+  distinguishing_witness: negative-recover-too-early
+  machine_distinguished: true
+  audit_result_digest: sha256:744b1a50200051617f6cbaec6b32db7d69352cb1c1952708fa26f9f5990e073f
+  failed_gates:
+  - positive_inclusion
+  - negative_exclusion
+  - over_specification
+  - liveness
+- mutant_id: faulty-recoverer
+  kind: fault_model_omission
+  description: Any transaction owner may act as recoverer.
+  changed_assumption: Any transaction owner may act as recoverer.
+  distinguishing_witness: negative-recover-by-faulty
+  machine_distinguished: true
+  audit_result_digest: sha256:ec8a5a52c27f80da34e814f2c9ac0c8a2f514fe8f1bdf1b5115b41d53ccdf99d
+  failed_gates:
+  - negative_exclusion
+- mutant_id: resume-mixed-replies
+  kind: dropped_guard
+  description: Consistent resume ignores one divergent reply.
+  changed_assumption: Consistent resume ignores one divergent reply.
+  distinguishing_witness: negative-resume-mixed
+  machine_distinguished: true
+  audit_result_digest: sha256:6bfa887f8f1bc37cad2d955570c322af5cb3b04b79bfbda9fa88cff08b7b04b1
+  failed_gates:
+  - negative_exclusion
+  - over_specification
+  - liveness
+- mutant_id: fallback-without-divergence
+  kind: dropped_guard
+  description: Fallback may start with uniform evidence.
+  changed_assumption: Fallback may start with uniform evidence.
+  distinguishing_witness: negative-fallback-consistent
+  machine_distinguished: true
+  audit_result_digest: sha256:42c84bf3e30863df9b468e48f2bdf9fe82ad5da9938984bbe01bcfec9b74d00f
+  failed_gates:
+  - negative_exclusion
+  - over_specification
+- mutant_id: weak-election-quorum
+  kind: quorum_threshold
+  description: Four election messages install a leader.
+  changed_assumption: Four election messages install a leader.
+  distinguishing_witness: negative-install-four
+  machine_distinguished: true
+  audit_result_digest: sha256:7bbbebc39130a4a2ee16fc6b4b12747a7205f3fe8677391b7aa04a7b0689c1b6
+  failed_gates:
+  - negative_exclusion
+  - over_specification
+- mutant_id: leader-ignores-reconciliation
+  kind: stale_epoch
+  description: Fallback may propose the logged minority.
+  changed_assumption: Fallback may propose the logged minority.
+  distinguishing_witness: negative-propose-minority
+  machine_distinguished: true
+  audit_result_digest: sha256:ebe8a8200326d03546aac38bc6751d27a9497bff8702e7f1fd1946d8b3c0fd74
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: weak-adoption-certificate
+  kind: quorum_threshold
+  description: Four fallback adoptions form a certificate.
+  changed_assumption: Four fallback adoptions form a certificate.
+  distinguishing_witness: negative-certify-four-adoptions
+  machine_distinguished: true
+  audit_result_digest: sha256:81361bfd9f9264b46ec32335a042edc980e0aa63f1ab0519a1f73d3fc5206bb6
+  failed_gates:
+  - negative_exclusion
+  - over_specification
+- mutant_id: omit-proposal-fairness
+  kind: weakened_fairness
+  description: The installed fallback leader need not propose.
+  changed_assumption: The installed fallback leader need not propose.
+  distinguishing_witness: liveness-missing-proposal
+  machine_distinguished: true
+  audit_result_digest: sha256:265f1a908d92d4eb4c49b98259afb0d38095f6e548ffc8b68168f4bbd54ddff1
+  failed_gates:
+  - positive_inclusion
+  - over_specification
+  - liveness

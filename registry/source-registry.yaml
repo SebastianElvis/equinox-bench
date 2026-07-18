@@ -324,3 +324,15 @@ sources:
     license_verified: true
     public_tla_exposure: full
     notes: Executable KeyValueStore, KVsnap, and ClientCentric modules supply atomic snapshots, snapshot reads, staged writes, and first-committer-wins conflict semantics. The paper is archived privately at docs/related-work/2017-crooks-client-centric-database-isolation-podc.pdf with SHA-256 051309743b6ef59d97fc7e03da2171f421626e91328e31626e0a813c70047848; no open paper redistribution license was identified. Exact MIT and BSD-2-Clause notices are archived adjacent. The task is classified concurrent because the source-faithful operational slice has no network or replication semantics.
+  - source_id: basil-sosp21-artifact
+    title: "Basil: Breaking up BFT with ACID (transactions)"
+    kind: paper_and_evaluated_artifact_informed_new_oracle
+    url: https://github.com/fsuri/SOSP21_artifact_eval/tree/e85b57db6cc0272502ab3dab7af0529f29016599
+    revision: e85b57db6cc0272502ab3dab7af0529f29016599
+    venue: SOSP
+    year: 2021
+    doi: 10.1145/3477132.3483552
+    license: MIT artifact; source-paper copyright; newly authored benchmark material follows repository licenses
+    license_verified: true
+    public_tla_exposure: none
+    notes: Evaluated SOSP artifact for the leaderless Byzantine transactional system, including the paper and prototype. The paper is archived at docs/related-work/2021-suri-payer-basil-sosp.pdf with SHA-256 505e131f82744acf725ed29e84fc605dc3f4c559511e834e41c80505d7709b6b; the adjacent pinned MIT notice has SHA-256 f421813b6614116d664b31a181adfd28489ff28ae4f21a8daf97dc5eef80a7a0. The bounded TLA+ oracle is independently authored from the prepare, durable-decision, writeback, and transaction-local fallback-recovery mechanisms.

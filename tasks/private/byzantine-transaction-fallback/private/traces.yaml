@@ -1,0 +1,1975 @@
+schema_version: '1.0'
+task_id: byzantine-transaction-fallback
+witnesses:
+- witness_id: positive-start
+  kind: positive
+  description: A transaction enters prepare.
+  steps:
+  - &id001
+    action: StartTransaction
+    arguments:
+    - t0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:19c30ed0f5f43ff7e803013ee67ecbae87dadf6e024514b6298555ff35ae4312
+- witness_id: positive-commit-vote
+  kind: positive
+  description: One authenticated commit vote arrives.
+  steps:
+  - *id001
+  - action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"commit"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:7e8de3fc76c3d193a6f037ce8f5299139e1379b520a4ca3e51f0df806494adbf
+- witness_id: positive-abort-vote
+  kind: positive
+  description: One authenticated abort vote arrives.
+  steps:
+  - *id001
+  - action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"abort"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:f8b7ae4dcc7e97b69e54bc50d452c24997b047b29b739944ba7ff76c9881547c
+- witness_id: positive-fast-commit-select
+  kind: positive
+  description: All replicas at every shard support fast commit.
+  steps:
+  - *id001
+  - &id002
+    action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"commit"'
+    post: {}
+  - &id003
+    action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"commit"'
+    post: {}
+  - &id004
+    action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"commit"'
+    post: {}
+  - &id005
+    action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"commit"'
+    post: {}
+  - &id006
+    action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"commit"'
+    post: {}
+  - &id007
+    action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"commit"'
+    post: {}
+  - &id008
+    action: SelectDecision
+    arguments:
+    - t0
+    - '"commit"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:f1dd455aab5f4f3ac628408e44ec2803883275225b96a07c9321b70c5b0f15a6
+- witness_id: positive-fast-commit-cert
+  kind: positive
+  description: A fast commit selection forms its certificate.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - &id023
+    action: FormCertificate
+    arguments:
+    - t0
+    - '"commit"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:9314d1e5bf06a3a97e2fd75c2bd5b7cb1a05b93ca52ffe5281c2c850fb1cc2b4
+- witness_id: positive-fast-abort-select
+  kind: positive
+  description: A fast abort quorum at one shard selects abort.
+  steps:
+  - *id001
+  - &id009
+    action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"abort"'
+    post: {}
+  - &id010
+    action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"abort"'
+    post: {}
+  - &id011
+    action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"abort"'
+    post: {}
+  - &id012
+    action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"abort"'
+    post: {}
+  - &id013
+    action: SelectDecision
+    arguments:
+    - t0
+    - '"abort"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:c418f30e4110de2d3476906b9f8fb76cbd5603445c1784bd71e77dc83b04ff7a
+- witness_id: positive-fast-abort-cert
+  kind: positive
+  description: A fast abort selection forms its certificate.
+  steps:
+  - *id001
+  - *id009
+  - *id010
+  - *id011
+  - *id012
+  - *id013
+  - action: FormCertificate
+    arguments:
+    - t0
+    - '"abort"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:55ee77539693991d1d8bd69e14844b9fc4c63d64ee70895e7284b8dd3014fbaa
+- witness_id: positive-slow-commit-select
+  kind: positive
+  description: A commit quorum enters durable logging.
+  steps:
+  - *id001
+  - &id014
+    action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"commit"'
+    post: {}
+  - &id015
+    action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"commit"'
+    post: {}
+  - &id016
+    action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"commit"'
+    post: {}
+  - &id017
+    action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"commit"'
+    post: {}
+  - &id018
+    action: SelectDecision
+    arguments:
+    - t0
+    - '"commit"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:90fb406e6382ad4bcb468a43382b8e4d80571cf01e0eb1802d9763ee61128b15
+- witness_id: positive-slow-commit-log
+  kind: positive
+  description: A logging replica stores the selected commit.
+  steps:
+  - *id001
+  - *id014
+  - *id015
+  - *id016
+  - *id017
+  - *id018
+  - &id019
+    action: LogDecision
+    arguments:
+    - t0
+    - '"commit"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:48ef78d38c1e2192f2c7a1d07d7801d1a65fab402755306bb7d7ed4026630ce5
+- witness_id: positive-slow-commit-cert
+  kind: positive
+  description: Five matching logged decisions form a certificate.
+  steps:
+  - *id001
+  - *id014
+  - *id015
+  - *id016
+  - *id017
+  - *id018
+  - *id019
+  - &id061
+    action: LogDecision
+    arguments:
+    - t0
+    - '"commit"'
+    post: {}
+  - &id062
+    action: LogDecision
+    arguments:
+    - t0
+    - '"commit"'
+    post: {}
+  - &id063
+    action: LogDecision
+    arguments:
+    - t0
+    - '"commit"'
+    post: {}
+  - &id064
+    action: LogDecision
+    arguments:
+    - t0
+    - '"commit"'
+    post: {}
+  - action: FormCertificate
+    arguments:
+    - t0
+    - '"commit"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:a87fa500ed8437859d20f26eb118a350e6f81cb0c71e69148fbc06799bb73741
+- witness_id: positive-slow-abort-select
+  kind: positive
+  description: An abort quorum enters durable logging.
+  steps:
+  - *id001
+  - &id020
+    action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"abort"'
+    post: {}
+  - &id021
+    action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"abort"'
+    post: {}
+  - &id022
+    action: SelectDecision
+    arguments:
+    - t0
+    - '"abort"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e468a34a9ee00078a4dd147d754451dce5403d9c0d505013f999de7234dac04f
+- witness_id: positive-slow-abort-cert
+  kind: positive
+  description: A slow abort becomes durable.
+  steps:
+  - *id001
+  - *id020
+  - *id021
+  - *id022
+  - action: LogDecision
+    arguments:
+    - t0
+    - '"abort"'
+    post: {}
+  - action: LogDecision
+    arguments:
+    - t0
+    - '"abort"'
+    post: {}
+  - action: LogDecision
+    arguments:
+    - t0
+    - '"abort"'
+    post: {}
+  - action: LogDecision
+    arguments:
+    - t0
+    - '"abort"'
+    post: {}
+  - action: LogDecision
+    arguments:
+    - t0
+    - '"abort"'
+    post: {}
+  - action: FormCertificate
+    arguments:
+    - t0
+    - '"abort"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:f992d712f3f1f4f48d4fd5cf1250b0dc95b133a185de74e780fe7eaa7464bba5
+- witness_id: positive-writeback
+  kind: positive
+  description: A certified transaction writes back.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id023
+  - action: WriteBack
+    arguments:
+    - t0
+    - s0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:47d0071ca9b2ef146e665f72d15dff70df79510138137554206dae3ced1c56d5
+- witness_id: positive-complete
+  kind: positive
+  description: Full writeback returns to the owner.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id023
+  - action: WriteBack
+    arguments:
+    - t0
+    - s0
+    post: {}
+  - action: CompleteTransaction
+    arguments:
+    - t0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:64bf5601d4e9e59a8e3ae6f276582e8df5d3df9d20146ce6f93c09731914b012
+- witness_id: positive-faulty-opposite-log
+  kind: positive
+  description: A faulty owner exposes a justified opposite logged decision.
+  steps:
+  - &id024
+    action: StartTransaction
+    arguments:
+    - t1
+    post: {}
+  - &id025
+    action: CollectVote
+    arguments:
+    - t1
+    - s0
+    - '"commit"'
+    post: {}
+  - &id026
+    action: CollectVote
+    arguments:
+    - t1
+    - s0
+    - '"commit"'
+    post: {}
+  - &id027
+    action: CollectVote
+    arguments:
+    - t1
+    - s0
+    - '"commit"'
+    post: {}
+  - &id028
+    action: CollectVote
+    arguments:
+    - t1
+    - s0
+    - '"commit"'
+    post: {}
+  - &id029
+    action: CollectVote
+    arguments:
+    - t1
+    - s0
+    - '"abort"'
+    post: {}
+  - &id030
+    action: CollectVote
+    arguments:
+    - t1
+    - s0
+    - '"abort"'
+    post: {}
+  - &id031
+    action: SelectDecision
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - action: LogDecision
+    arguments:
+    - t1
+    - '"abort"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:91ec3b4499ba9d21f1e563ad110abbbe9a410039b8bbcc24b9b36e7557087cc9
+- witness_id: positive-owner-stall
+  kind: positive
+  description: A faulty owner stalls after divergent durable evidence.
+  steps:
+  - *id024
+  - *id025
+  - *id026
+  - *id027
+  - *id028
+  - *id029
+  - *id030
+  - *id031
+  - &id032
+    action: LogDecision
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - &id033
+    action: LogDecision
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - &id034
+    action: LogDecision
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - &id035
+    action: LogDecision
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - &id036
+    action: LogDecision
+    arguments:
+    - t1
+    - '"abort"'
+    post: {}
+  - &id037
+    action: LogDecision
+    arguments:
+    - t1
+    - '"abort"'
+    post: {}
+  - &id038
+    action: LogDecision
+    arguments:
+    - t1
+    - '"abort"'
+    post: {}
+  - &id039
+    action: StallOwner
+    arguments:
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:c08dc6f90420622d47f54c68a0829a2729608bea7147f5507f2b71c131072a77
+- witness_id: positive-recovery-start
+  kind: positive
+  description: A correct interested owner starts recovery.
+  steps:
+  - *id024
+  - *id025
+  - *id026
+  - *id027
+  - *id028
+  - *id029
+  - *id030
+  - *id031
+  - *id032
+  - *id033
+  - *id034
+  - *id035
+  - *id036
+  - *id037
+  - *id038
+  - *id039
+  - action: StartRecovery
+    arguments:
+    - t0
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:91f70af48732f072e629806e88f5351499726b267e1bb272a4c5cd67b155fa27
+- witness_id: positive-recovery-reply
+  kind: positive
+  description: Recovery observes a logged commit reply.
+  steps:
+  - *id024
+  - *id025
+  - *id026
+  - *id027
+  - *id028
+  - *id029
+  - *id030
+  - *id031
+  - *id032
+  - *id033
+  - *id034
+  - *id035
+  - *id036
+  - *id037
+  - *id038
+  - *id039
+  - action: StartRecovery
+    arguments:
+    - t0
+    - t1
+    post: {}
+  - action: CollectRecoveryReply
+    arguments:
+    - t0
+    - t1
+    - '"commit"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:cc81ed7657374c23a4477fac0e291856f2d0f45d0912eddb2adfa23dd37f4f3c
+- witness_id: positive-fallback-invoke
+  kind: positive
+  description: Mixed recovery replies trigger fallback.
+  steps:
+  - *id024
+  - *id025
+  - *id026
+  - *id027
+  - *id028
+  - *id029
+  - *id030
+  - *id031
+  - *id032
+  - *id033
+  - *id034
+  - *id035
+  - *id036
+  - *id037
+  - *id038
+  - *id039
+  - &id040
+    action: StartRecovery
+    arguments:
+    - t0
+    - t1
+    post: {}
+  - &id041
+    action: CollectRecoveryReply
+    arguments:
+    - t0
+    - t1
+    - '"commit"'
+    post: {}
+  - &id042
+    action: CollectRecoveryReply
+    arguments:
+    - t0
+    - t1
+    - '"commit"'
+    post: {}
+  - &id043
+    action: CollectRecoveryReply
+    arguments:
+    - t0
+    - t1
+    - '"commit"'
+    post: {}
+  - &id044
+    action: CollectRecoveryReply
+    arguments:
+    - t0
+    - t1
+    - '"commit"'
+    post: {}
+  - &id045
+    action: CollectRecoveryReply
+    arguments:
+    - t0
+    - t1
+    - '"abort"'
+    post: {}
+  - action: InvokeFallback
+    arguments:
+    - t0
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:07f5ca1b29a2364364aa85a4dc14427b9e3e132522b6c276596b237de86ef595
+- witness_id: positive-view-advance
+  kind: positive
+  description: The interested owner advances the local view.
+  steps:
+  - *id024
+  - *id025
+  - *id026
+  - *id027
+  - *id028
+  - *id029
+  - *id030
+  - *id031
+  - *id032
+  - *id033
+  - *id034
+  - *id035
+  - *id036
+  - *id037
+  - *id038
+  - *id039
+  - *id040
+  - *id041
+  - *id042
+  - *id043
+  - *id044
+  - *id045
+  - action: InvokeFallback
+    arguments:
+    - t0
+    - t1
+    post: {}
+  - action: AdvanceView
+    arguments:
+    - t0
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ff20999758b285d7acf09afaf33bdef9dcfd3b7a7a475d68097a1871c139c747
+- witness_id: positive-election
+  kind: positive
+  description: A current-view election message is collected.
+  steps:
+  - *id024
+  - *id025
+  - *id026
+  - *id027
+  - *id028
+  - *id029
+  - *id030
+  - *id031
+  - *id032
+  - *id033
+  - *id034
+  - *id035
+  - *id036
+  - *id037
+  - *id038
+  - *id039
+  - *id040
+  - *id041
+  - *id042
+  - *id043
+  - *id044
+  - *id045
+  - action: InvokeFallback
+    arguments:
+    - t0
+    - t1
+    post: {}
+  - action: AdvanceView
+    arguments:
+    - t0
+    - t1
+    post: {}
+  - action: CollectElection
+    arguments:
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e629fd28601a318bda0bf99f6cea394204cc29cb5dc5663e05ce3e13f11f0fcd
+- witness_id: positive-install-leader
+  kind: positive
+  description: A full election quorum installs the view leader.
+  steps:
+  - *id024
+  - *id025
+  - *id026
+  - *id027
+  - *id028
+  - *id029
+  - *id030
+  - *id031
+  - *id032
+  - *id033
+  - *id034
+  - *id035
+  - *id036
+  - *id037
+  - *id038
+  - *id039
+  - *id040
+  - *id041
+  - *id042
+  - *id043
+  - *id044
+  - *id045
+  - &id046
+    action: InvokeFallback
+    arguments:
+    - t0
+    - t1
+    post: {}
+  - &id047
+    action: AdvanceView
+    arguments:
+    - t0
+    - t1
+    post: {}
+  - &id048
+    action: CollectElection
+    arguments:
+    - t1
+    post: {}
+  - &id049
+    action: CollectElection
+    arguments:
+    - t1
+    post: {}
+  - &id050
+    action: CollectElection
+    arguments:
+    - t1
+    post: {}
+  - &id051
+    action: CollectElection
+    arguments:
+    - t1
+    post: {}
+  - &id052
+    action: CollectElection
+    arguments:
+    - t1
+    post: {}
+  - &id053
+    action: InstallLeader
+    arguments:
+    - t1
+    - 'TRUE'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:70382a2067a2d9671808bda285d125fb7af33aafc9d75e9ecd59e4c2813341ff
+- witness_id: positive-fallback-proposal
+  kind: positive
+  description: The leader proposes the majority logged decision.
+  steps:
+  - *id024
+  - *id025
+  - *id026
+  - *id027
+  - *id028
+  - *id029
+  - *id030
+  - *id031
+  - *id032
+  - *id033
+  - *id034
+  - *id035
+  - *id036
+  - *id037
+  - *id038
+  - *id039
+  - *id040
+  - *id041
+  - *id042
+  - *id043
+  - *id044
+  - *id045
+  - *id046
+  - *id047
+  - *id048
+  - *id049
+  - *id050
+  - *id051
+  - *id052
+  - *id053
+  - &id054
+    action: ProposeFallback
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:d71771b6b5bc2eb109bc805e2905b7063e1c27fc5f0888545c5a740ec597b7d6
+- witness_id: positive-adoption
+  kind: positive
+  description: A logging replica adopts the fallback proposal.
+  steps:
+  - *id024
+  - *id025
+  - *id026
+  - *id027
+  - *id028
+  - *id029
+  - *id030
+  - *id031
+  - *id032
+  - *id033
+  - *id034
+  - *id035
+  - *id036
+  - *id037
+  - *id038
+  - *id039
+  - *id040
+  - *id041
+  - *id042
+  - *id043
+  - *id044
+  - *id045
+  - *id046
+  - *id047
+  - *id048
+  - *id049
+  - *id050
+  - *id051
+  - *id052
+  - *id053
+  - *id054
+  - &id055
+    action: AdoptFallback
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:9e6ac005283c4edd3f07d79ed76dc3fc2992499f5ac47431adff0dcc7e5f60b3
+- witness_id: positive-fallback-certificate
+  kind: positive
+  description: Five adoptions certify the reconciled decision.
+  steps:
+  - *id024
+  - *id025
+  - *id026
+  - *id027
+  - *id028
+  - *id029
+  - *id030
+  - *id031
+  - *id032
+  - *id033
+  - *id034
+  - *id035
+  - *id036
+  - *id037
+  - *id038
+  - *id039
+  - *id040
+  - *id041
+  - *id042
+  - *id043
+  - *id044
+  - *id045
+  - *id046
+  - *id047
+  - *id048
+  - *id049
+  - *id050
+  - *id051
+  - *id052
+  - *id053
+  - *id054
+  - *id055
+  - &id056
+    action: AdoptFallback
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - &id057
+    action: AdoptFallback
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - &id058
+    action: AdoptFallback
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - &id059
+    action: AdoptFallback
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - &id060
+    action: CertifyFallback
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:366ace84e9cd9fa4a17985c48a87f9ad4a479928157d538a097ab4377e18ca60
+- witness_id: positive-fallback-complete
+  kind: positive
+  description: Recovered writeback completes the stalled transaction.
+  steps:
+  - *id024
+  - *id025
+  - *id026
+  - *id027
+  - *id028
+  - *id029
+  - *id030
+  - *id031
+  - *id032
+  - *id033
+  - *id034
+  - *id035
+  - *id036
+  - *id037
+  - *id038
+  - *id039
+  - *id040
+  - *id041
+  - *id042
+  - *id043
+  - *id044
+  - *id045
+  - *id046
+  - *id047
+  - *id048
+  - *id049
+  - *id050
+  - *id051
+  - *id052
+  - *id053
+  - *id054
+  - *id055
+  - *id056
+  - *id057
+  - *id058
+  - *id059
+  - *id060
+  - action: WriteBack
+    arguments:
+    - t1
+    - s0
+    post: {}
+  - action: CompleteTransaction
+    arguments:
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:46fb45669f451d9cd78c91089d9bd99c33a096768f37d27d866a01b72dc31c62
+- witness_id: positive-consistent-resume
+  kind: positive
+  description: Five matching replies resume the selected slow decision.
+  steps:
+  - *id024
+  - *id025
+  - *id026
+  - *id027
+  - *id028
+  - *id029
+  - *id030
+  - *id031
+  - &id065
+    action: LogDecision
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - &id066
+    action: LogDecision
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - &id067
+    action: LogDecision
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - &id068
+    action: LogDecision
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - &id069
+    action: LogDecision
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - &id070
+    action: StallOwner
+    arguments:
+    - t1
+    post: {}
+  - &id071
+    action: StartRecovery
+    arguments:
+    - t0
+    - t1
+    post: {}
+  - &id072
+    action: CollectRecoveryReply
+    arguments:
+    - t0
+    - t1
+    - '"commit"'
+    post: {}
+  - &id073
+    action: CollectRecoveryReply
+    arguments:
+    - t0
+    - t1
+    - '"commit"'
+    post: {}
+  - &id074
+    action: CollectRecoveryReply
+    arguments:
+    - t0
+    - t1
+    - '"commit"'
+    post: {}
+  - &id075
+    action: CollectRecoveryReply
+    arguments:
+    - t0
+    - t1
+    - '"commit"'
+    post: {}
+  - &id076
+    action: CollectRecoveryReply
+    arguments:
+    - t0
+    - t1
+    - '"commit"'
+    post: {}
+  - action: ResumeConsistent
+    arguments:
+    - t0
+    - t1
+    - '"commit"'
+    post: {}
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:22f1ea9c673af712cfc9d2bd2ac018104527d3dd7a06dde3292cd376784208a8
+- witness_id: negative-repeat-start
+  kind: negative
+  description: A voting transaction cannot restart.
+  steps:
+  - *id001
+  - action: StartTransaction
+    arguments:
+    - t0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:16291bab4cf7b7414e5571b7e7398b15d59a5beb68480f4eb13bd9b692f4702d
+- witness_id: negative-active-bound
+  kind: negative
+  description: The configured active bound prevents a second start.
+  steps:
+  - *id001
+  - action: StartTransaction
+    arguments:
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:bf0c01da754045a3d0547b86f61feb325898d6406e89679a8fd0dae110d7c799
+- witness_id: negative-vote-idle
+  kind: negative
+  description: Votes require an active prepare.
+  steps:
+  - action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"commit"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:b18d7e1bbaa5d574091da049603b91ec9cf3e5cbaefb375c19e1dbd8ce19fd65
+- witness_id: negative-vote-over-equivocation
+  kind: negative
+  description: Vote totals cannot exceed replicas plus Byzantine equivocations.
+  steps:
+  - *id001
+  - action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"commit"'
+    post: {}
+  - action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"commit"'
+    post: {}
+  - action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"commit"'
+    post: {}
+  - action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"commit"'
+    post: {}
+  - action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"commit"'
+    post: {}
+  - action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"commit"'
+    post: {}
+  - action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"abort"'
+    post: {}
+  - action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"abort"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:db0da6863e11377252d489617da6a0d88c4bdc3bd882931f2c2a5c6996b79515
+- witness_id: negative-weak-commit-quorum
+  kind: negative
+  description: Three commit votes are not the slow commit quorum.
+  steps:
+  - *id001
+  - action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"commit"'
+    post: {}
+  - action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"commit"'
+    post: {}
+  - action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"commit"'
+    post: {}
+  - action: SelectDecision
+    arguments:
+    - t0
+    - '"commit"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:3f8b155efe3be44606b73a091a52f87932e4dbac8b4ea51b113570c207712805
+- witness_id: negative-one-abort
+  kind: negative
+  description: One abort vote is not a slow abort quorum.
+  steps:
+  - *id001
+  - action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"abort"'
+    post: {}
+  - action: SelectDecision
+    arguments:
+    - t0
+    - '"abort"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:8124450944b3ec6906d8ed2280ada606324eaa05791570e203f5c08dbe239930
+- witness_id: negative-fast-commit-five
+  kind: negative
+  description: Five commit votes are not the all-replica fast path.
+  steps:
+  - *id001
+  - action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"commit"'
+    post: {}
+  - action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"commit"'
+    post: {}
+  - action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"commit"'
+    post: {}
+  - action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"commit"'
+    post: {}
+  - action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"commit"'
+    post: {}
+  - action: SelectDecision
+    arguments:
+    - t0
+    - '"commit"'
+    post:
+      route: '[route EXCEPT ![t0] = "fast"]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:6396212324ae13fa0ecd1b8cf3b6b1d49a26b82ca2659724db1be92be2b45b41
+- witness_id: negative-fast-abort-three
+  kind: negative
+  description: Three abort votes are below the fast abort threshold.
+  steps:
+  - *id001
+  - action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"abort"'
+    post: {}
+  - action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"abort"'
+    post: {}
+  - action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"abort"'
+    post: {}
+  - action: SelectDecision
+    arguments:
+    - t0
+    - '"abort"'
+    post:
+      route: '[route EXCEPT ![t0] = "fast"]'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:fddbdd5e2d7df87c8949de6af94dbc42e902f114d3285b1937b14df2dbbe0276
+- witness_id: negative-opposite-log-correct
+  kind: negative
+  description: A correct owner cannot expose the opposite decision.
+  steps:
+  - *id001
+  - action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"commit"'
+    post: {}
+  - action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"commit"'
+    post: {}
+  - action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"commit"'
+    post: {}
+  - action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"commit"'
+    post: {}
+  - action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"abort"'
+    post: {}
+  - action: CollectVote
+    arguments:
+    - t0
+    - s0
+    - '"abort"'
+    post: {}
+  - action: SelectDecision
+    arguments:
+    - t0
+    - '"commit"'
+    post: {}
+  - action: LogDecision
+    arguments:
+    - t0
+    - '"abort"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:aaf077da10964cb81f53bdf0878edf0427e21dee575ffc5948c58ee15bc04140
+- witness_id: negative-log-over-equivocation
+  kind: negative
+  description: Logged decisions obey the replica equivocation bound.
+  steps:
+  - *id024
+  - *id025
+  - *id026
+  - *id027
+  - *id028
+  - *id029
+  - *id030
+  - *id031
+  - action: LogDecision
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - action: LogDecision
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - action: LogDecision
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - action: LogDecision
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - action: LogDecision
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - action: LogDecision
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - action: LogDecision
+    arguments:
+    - t1
+    - '"abort"'
+    post: {}
+  - action: LogDecision
+    arguments:
+    - t1
+    - '"abort"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:fef465022a3cd0f2612eaa600249e2c4364ba2653a1bbc987e716710c17c66d7
+- witness_id: negative-cert-four-logs
+  kind: negative
+  description: Four matching slow logs do not form a certificate.
+  steps:
+  - *id024
+  - *id025
+  - *id026
+  - *id027
+  - *id028
+  - *id029
+  - *id030
+  - *id031
+  - action: LogDecision
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - action: LogDecision
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - action: LogDecision
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - action: LogDecision
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - action: FormCertificate
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:f604d557b049a49e7f45ab614d3332edfbf7bd5f46063729cf0f4261cb7dd017
+- witness_id: negative-stall-correct
+  kind: negative
+  description: A correct owner does not take the faulty-stop transition.
+  steps:
+  - *id001
+  - *id014
+  - *id015
+  - *id016
+  - *id017
+  - *id018
+  - *id019
+  - *id061
+  - *id062
+  - *id063
+  - *id064
+  - action: StallOwner
+    arguments:
+    - t0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:7c11cf3465023c9bf1d2838fad92fe3e4700b1a477de251cd277f8569bbfb76b
+- witness_id: negative-recover-too-early
+  kind: negative
+  description: Recovery waits for a durable-size logged response set.
+  steps:
+  - *id024
+  - *id025
+  - *id026
+  - *id027
+  - *id028
+  - *id029
+  - *id030
+  - *id031
+  - action: LogDecision
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - action: StallOwner
+    arguments:
+    - t1
+    post: {}
+  - action: StartRecovery
+    arguments:
+    - t0
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:006506611a439563f8fb95dfa77c780660ad2b950acfe42cabc8370b2bea6d3a
+- witness_id: negative-recover-by-faulty
+  kind: negative
+  description: Only a correct owner may recover another transaction.
+  steps:
+  - *id024
+  - *id025
+  - *id026
+  - *id027
+  - *id028
+  - *id029
+  - *id030
+  - *id031
+  - *id032
+  - *id033
+  - *id034
+  - *id035
+  - *id036
+  - *id037
+  - *id038
+  - *id039
+  - action: StartRecovery
+    arguments:
+    - t1
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:2db8feb116ca655110abf3973862ee173d2d0cb978b958fb82d3150b7f21b90d
+- witness_id: negative-recovery-unlogged
+  kind: negative
+  description: Recovery cannot invent an unlogged opposite response.
+  steps:
+  - *id024
+  - *id025
+  - *id026
+  - *id027
+  - *id028
+  - *id029
+  - *id030
+  - *id031
+  - action: LogDecision
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - action: LogDecision
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - action: LogDecision
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - action: LogDecision
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - action: LogDecision
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - action: StallOwner
+    arguments:
+    - t1
+    post: {}
+  - action: StartRecovery
+    arguments:
+    - t0
+    - t1
+    post: {}
+  - action: CollectRecoveryReply
+    arguments:
+    - t0
+    - t1
+    - '"abort"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:8db07b0942063fdc335d48dedf4359c52d656e2786d998695f9e0980dba171e0
+- witness_id: negative-resume-mixed
+  kind: negative
+  description: Mixed recovery replies cannot use consistent fast-forward.
+  steps:
+  - *id024
+  - *id025
+  - *id026
+  - *id027
+  - *id028
+  - *id029
+  - *id030
+  - *id031
+  - *id032
+  - *id033
+  - *id034
+  - *id035
+  - *id036
+  - *id037
+  - *id038
+  - *id039
+  - *id040
+  - *id041
+  - *id042
+  - *id043
+  - *id044
+  - *id045
+  - action: ResumeConsistent
+    arguments:
+    - t0
+    - t1
+    - '"commit"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ffa4390daec39d89406d9f2dbc2bf42a64e8f7c6e1c0ba6f3443893abab38ecd
+- witness_id: negative-fallback-consistent
+  kind: negative
+  description: Uniform recovery replies do not invoke fallback.
+  steps:
+  - *id024
+  - *id025
+  - *id026
+  - *id027
+  - *id028
+  - *id029
+  - *id030
+  - *id031
+  - *id065
+  - *id066
+  - *id067
+  - *id068
+  - *id069
+  - *id070
+  - *id071
+  - *id072
+  - *id073
+  - *id074
+  - *id075
+  - *id076
+  - action: InvokeFallback
+    arguments:
+    - t0
+    - t1
+    post: {}
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:2fcd06d1d83da00383dbacc744f5592cb4d313ada49e9bb5f70b95c8f67126d8
+- witness_id: negative-advance-before-fallback
+  kind: negative
+  description: A view does not advance during ordinary recovery.
+  steps:
+  - *id024
+  - *id025
+  - *id026
+  - *id027
+  - *id028
+  - *id029
+  - *id030
+  - *id031
+  - *id032
+  - *id033
+  - *id034
+  - *id035
+  - *id036
+  - *id037
+  - *id038
+  - *id039
+  - action: StartRecovery
+    arguments:
+    - t0
+    - t1
+    post: {}
+  - action: AdvanceView
+    arguments:
+    - t0
+    - t1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:7201224d70c85f1ce099e6e11e057bcab1e3b112284eaca2aeaf7acfe38e8d08
+- witness_id: negative-install-four
+  kind: negative
+  description: Four election messages do not install a leader.
+  steps:
+  - *id024
+  - *id025
+  - *id026
+  - *id027
+  - *id028
+  - *id029
+  - *id030
+  - *id031
+  - *id032
+  - *id033
+  - *id034
+  - *id035
+  - *id036
+  - *id037
+  - *id038
+  - *id039
+  - *id040
+  - *id041
+  - *id042
+  - *id043
+  - *id044
+  - *id045
+  - action: InvokeFallback
+    arguments:
+    - t0
+    - t1
+    post: {}
+  - action: AdvanceView
+    arguments:
+    - t0
+    - t1
+    post: {}
+  - action: CollectElection
+    arguments:
+    - t1
+    post: {}
+  - action: CollectElection
+    arguments:
+    - t1
+    post: {}
+  - action: CollectElection
+    arguments:
+    - t1
+    post: {}
+  - action: CollectElection
+    arguments:
+    - t1
+    post: {}
+  - action: InstallLeader
+    arguments:
+    - t1
+    - 'TRUE'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:b5a6b0947eb34de20d27b27de41073a1241f7c45fd6f2df8f77b6c718f06e4f3
+- witness_id: negative-propose-minority
+  kind: negative
+  description: Fallback cannot contradict the logged majority.
+  steps:
+  - *id024
+  - *id025
+  - *id026
+  - *id027
+  - *id028
+  - *id029
+  - *id030
+  - *id031
+  - *id032
+  - *id033
+  - *id034
+  - *id035
+  - *id036
+  - *id037
+  - *id038
+  - *id039
+  - *id040
+  - *id041
+  - *id042
+  - *id043
+  - *id044
+  - *id045
+  - action: InvokeFallback
+    arguments:
+    - t0
+    - t1
+    post: {}
+  - action: AdvanceView
+    arguments:
+    - t0
+    - t1
+    post: {}
+  - action: CollectElection
+    arguments:
+    - t1
+    post: {}
+  - action: CollectElection
+    arguments:
+    - t1
+    post: {}
+  - action: CollectElection
+    arguments:
+    - t1
+    post: {}
+  - action: CollectElection
+    arguments:
+    - t1
+    post: {}
+  - action: CollectElection
+    arguments:
+    - t1
+    post: {}
+  - action: InstallLeader
+    arguments:
+    - t1
+    - 'TRUE'
+    post: {}
+  - action: ProposeFallback
+    arguments:
+    - t1
+    - '"abort"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:b7f1f1a551741ee3ac789b869279d9b7a043a84d782fb21421882d1bf2009b96
+- witness_id: negative-certify-four-adoptions
+  kind: negative
+  description: Four fallback adoptions do not form a certificate.
+  steps:
+  - *id024
+  - *id025
+  - *id026
+  - *id027
+  - *id028
+  - *id029
+  - *id030
+  - *id031
+  - *id032
+  - *id033
+  - *id034
+  - *id035
+  - *id036
+  - *id037
+  - *id038
+  - *id039
+  - *id040
+  - *id041
+  - *id042
+  - *id043
+  - *id044
+  - *id045
+  - *id046
+  - *id047
+  - *id048
+  - *id049
+  - *id050
+  - *id051
+  - *id052
+  - *id053
+  - *id054
+  - action: AdoptFallback
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - action: AdoptFallback
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - action: AdoptFallback
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - action: AdoptFallback
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  - action: CertifyFallback
+    arguments:
+    - t1
+    - '"commit"'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:154362907b3f8d179da3bd5c4b6674fd7def95bd77b86f651f300910230b046f
+- witness_id: negative-writeback-before-cert
+  kind: negative
+  description: Writeback requires a certificate.
+  steps:
+  - *id001
+  - action: WriteBack
+    arguments:
+    - t0
+    - s0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:57cf1780759139661c4a7700c6e7aef1f7c79ad81698bbc79c78cf5233a3fd61
+- witness_id: negative-complete-before-all-shards
+  kind: negative
+  description: A medium transaction cannot complete after one-shard writeback.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id023
+  - action: WriteBack
+    arguments:
+    - t0
+    - s0
+    post: {}
+  - action: CompleteTransaction
+    arguments:
+    - t0
+    post: {}
+  config: medium
+  machine_validated: true
+  audit_result_digest: sha256:b5215d89824066c43dbaaf6ddcc1190872af273805cb8a1698006808bd35b865
+- witness_id: negative-duplicate-writeback
+  kind: negative
+  description: A shard learns a transaction certificate once.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id023
+  - action: WriteBack
+    arguments:
+    - t0
+    - s0
+    post: {}
+  - action: WriteBack
+    arguments:
+    - t0
+    - s0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:a4dc16742d0a76c7a9007eccca3a8b8b8edf528fa3b068eda13aee0e95f6a8e7

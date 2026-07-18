@@ -18,7 +18,7 @@ passes only when all ten mandatory gates pass.
 This repository contains the evaluator foundation, typed public/private schemas,
 package security checks, a pinned TLA+ toolchain container, hierarchical
 statistics, curator templates, allocation registries, executable fixtures, and
-twenty-seven machine-validated private-pilot drafts. The 150-task registry is an
+twenty-eight machine-validated private-pilot drafts. The 150-task registry is an
 allocation plan rather than a fabricated dataset: a task remains `planned` or
 `draft` until every machine audit and independent expert review in the curator
 guide is complete. The current private pilot covers crash-recovery quorum
@@ -73,6 +73,10 @@ Pilot 29 adds the PODC 2017 snapshot-isolation key-value artifact as a
 concurrent transaction task: atomic snapshots, staged writes,
 first-committer-wins write conflicts, stale-snapshot reads, disjoint-writer
 commit, and the deliberately non-serializable write-skew behavior.
+Pilot 28 adds the SOSP 2021 Basil artifact as a bounded Byzantine transaction
+task, combining asymmetric fast/slow thresholds, durable decision logging,
+client-driven recovery, transaction-local fallback views, reconciliation, and
+certificate writeback.
 
 ## Quick start
 
