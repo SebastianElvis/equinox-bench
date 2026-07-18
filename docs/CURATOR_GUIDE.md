@@ -41,6 +41,17 @@ non-equivalent mutants, and machine-generated evidence that each retained
 mutant is distinguished. Liveness tasks additionally need at least four
 fairness/lasso cases.
 
+Every liveness task must also test the candidate-authored `Spec` directly.
+An evaluator-defined `FairSpec` is useful for controlled positive and negative
+lassos, but it does not prove that the submission declared the required
+fairness. Add hidden checks with `SPECIFICATION Spec` for both the required
+progress property and a `HiddenRequiredFairness` formula built from the
+candidate's exposed actions. Retain an omitted-fairness mutant that fails this
+candidate-level check. When weak rather than strong fairness is semantically
+required, add a bounded behavior admitted by weak fairness but excluded by
+blanket strong fairness; if no such discriminator finishes within task limits,
+record that evaluator gap instead of claiming exact fairness equivalence.
+
 Use reachability checks for positive witnesses: define a hidden predicate that
 recognizes completion and ask TLC to disprove its negation. Use invariants or
 temporal properties for negative witnesses. Full trace constraints should use a
