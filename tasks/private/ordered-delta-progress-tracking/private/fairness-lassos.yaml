@@ -1,0 +1,33 @@
+schema_version: '1.0'
+task_id: ordered-delta-progress-tracking
+cases:
+- case_id: candidate-spec
+  check_id: candidate-liveness
+  fairness_variant: the candidate's exact declared fairness
+  expected_liveness: true
+  description: The candidate Spec drains all enabled work and updates.
+- case_id: required-fairness
+  check_id: required-fairness
+  fairness_variant: all required per-action weak fairness
+  expected_liveness: true
+  description: The candidate Spec entails each required fairness formula.
+- case_id: fully-fair
+  check_id: fully-fair
+  fairness_variant: all execution, announcement, and delivery actions weakly fair
+  expected_liveness: true
+  description: Every finite computation and update drains.
+- case_id: missing-execute
+  check_id: missing-execute
+  fairness_variant: announcement and delivery fairness only
+  expected_liveness: false
+  description: Initial executable work may stutter forever.
+- case_id: missing-announce
+  check_id: missing-announce
+  fairness_variant: execution and delivery fairness only
+  expected_liveness: false
+  description: An unsent local delta may remain forever.
+- case_id: missing-deliver
+  check_id: missing-deliver
+  fairness_variant: execution and announcement fairness only
+  expected_liveness: false
+  description: A queued update may remain forever.

@@ -18,7 +18,7 @@ passes only when all ten mandatory gates pass.
 This repository contains the evaluator foundation, typed public/private schemas,
 package security checks, a pinned TLA+ toolchain container, hierarchical
 statistics, curator templates, allocation registries, executable fixtures, and
-twenty-nine machine-validated private-pilot drafts. The 150-task registry is an
+thirty machine-validated private-pilot drafts. The 150-task registry is an
 allocation plan rather than a fabricated dataset: a task remains `planned` or
 `draft` until every machine audit and independent expert review in the curator
 guide is complete. The current private pilot covers crash-recovery quorum
@@ -80,6 +80,10 @@ certificate writeback.
 Pilot 27 adds the PODC 2019 HotStuff certified-tree safety core: explicit
 quorum families, correct/Byzantine vote asymmetry, monotone vote rounds,
 grandparent lock movement, two-link commitment, and branch comparability.
+Pilot 30 adds the SOSP 2013 Naiad clock protocol as ordered-delta distributed
+progress tracking: local occupancy changes, positive-before-negative
+broadcast, reliable FIFO update channels, delayed receiver estimates, exact
+in-transit accounting, vacancy safety, and fair draining.
 
 ## Quick start
 

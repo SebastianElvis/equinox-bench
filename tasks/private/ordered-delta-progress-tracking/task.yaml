@@ -1,0 +1,37 @@
+schema_version: "1.0"
+task_id: ordered-delta-progress-tracking
+prompt_version: "1.1"
+split: private
+domain: distributed
+category: election-membership-clocks-snapshots-termination
+difficulty: medium
+provenance:
+  source_id: artifact-sosp13-naiad-clock
+  lineage: ordered-delta-distributed-progress-tracking
+  license: MIT-artifact-entry-and-copyrighted-primary-reports
+  oracle_kind: artifact
+constants:
+  Node: finite_set
+  InitialLow: positive_integer
+observable:
+  variables:
+    - {name: tokens, tla_type: "[{\"low\", \"high\"} -> Nat]", description: Actual records at the two ordered logical stages.}
+    - {name: pending, tla_type: "[Node -> [{\"low\", \"high\"} -> Int]]", description: Each node's unsent local occupancy delta.}
+    - {name: pipe, tla_type: "[Node -> [Node -> Seq([{\"low\", \"high\"} -> Int])]]", description: Reliable FIFO update queues indexed by sender and receiver.}
+    - {name: estimate, tla_type: "[Node -> [{\"low\", \"high\"} -> Int]]", description: Each receiver's delayed occupancy estimate.}
+    - {name: used, tla_type: "SUBSET Node", description: Nodes that already performed their one bounded computation step.}
+  actions:
+    - {name: Execute, parameters: [n], description: Consume one low-stage record and produce one high-stage record locally.}
+    - {name: AnnounceGain, parameters: [n], description: Broadcast this node's accumulated positive high-stage delta.}
+    - {name: AnnounceLoss, parameters: [n], description: Broadcast its negative low-stage delta after all gains were announced.}
+    - {name: Deliver, parameters: [src, dst], description: Deliver the oldest update on one reliable ordered channel.}
+  required_operators: [Init, Next, Spec, TypeOK, Safety, Liveness, StateConstraint, Symmetry]
+configurations:
+  - {id: small, config: public/small.cfg, kind: small, timeout_seconds: 120, max_states: 300000}
+  - {id: medium, config: public/medium.cfg, kind: medium, timeout_seconds: 600, max_states: 1200000}
+  - {id: edge, config: public/edge.cfg, kind: edge, timeout_seconds: 300, max_states: 600000}
+allowed_modules: [Naturals, Integers, Sequences, FiniteSets, TLC]
+has_liveness: true
+has_fault_model: false
+multiphase: true
+curator_status: draft

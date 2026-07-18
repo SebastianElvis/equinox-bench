@@ -86,7 +86,7 @@ digests, followed by a passing golden run at the normalized final digest.
 ### Private pilot
 
 The private pilot target is 30 tasks: 18 distributed and 12 concurrent.
-Twenty-nine
+Thirty
 tasks are complete, machine-validated, committed, and pushed:
 
 | Task | Domain | Provenance | Difficulty |
@@ -120,6 +120,7 @@ tasks are complete, machine-validated, committed, and pushed:
 | `snapshot-conflict-key-value-transactions` | concurrent | artifact | hard |
 | `byzantine-transaction-fallback` | distributed | new oracle | expert |
 | `certified-branch-locking` | distributed | artifact | expert |
+| `ordered-delta-progress-tracking` | distributed | artifact | medium |
 
 Each completed task has at least 20 positive traces, at least 20 negative
 traces, 12 retained
@@ -147,7 +148,7 @@ reclamation. Current evidence:
 
 Three public development fixtures exist as harness anchors; the intended
 30-task public development set has not yet been constructed. The repository
-currently contains 29 machine-complete private pilot tasks. Pilot 12,
+currently contains 30 machine-complete private pilot tasks. Pilot 12,
 `unordered-cut-snapshot`, replaces the classic FIFO-marker assumption with
 reliable unordered delivery and frozen sequence-prefix advertisements; its
 oracle passes all ten gates in Docker with 40/40 audited traces and 12/12
@@ -356,6 +357,24 @@ finite benchmark oracle itself exhausts normally. The frozen package passes
 all ten gates locally and in networkless Docker with 40/40 audited traces,
 13/13 killed mutants, and task digest
 `sha256:9a5c2fc495cc0a0e76c3d0442816ee427a90e02b4b3b89a561ab01fa2759815a`.
+
+Pilot 30, `ordered-delta-progress-tracking`, is an artifact-backed finite
+transcription of the Naiad clock protocol from SOSP 2013 and its accompanying
+formal TLA+ report. It preserves node-local occupancy deltas,
+positive-before-negative announcement, reliable per-sender/per-receiver FIFO
+channels, delayed receiver estimates, exact information-in-transit
+accounting, vacancy safety, and weakly fair draining. The frozen prompt version
+1.1 honestly classifies the task as medium after both frontier agents solved
+the pre-freeze semantics, and records that the source has reliable delivery
+but no fault model. The final oracle passes all ten gate families locally and
+in networkless Docker with 43/43 audited traces, 12/12 killed mutants, six
+fairness cases, task digest
+`sha256:5cebe0872ef23ff547009f2da680a7ebeebb2d57b7829fa11b29dc685c9fc318`,
+submission digest
+`sha256:947d1e4f71177879bdac9a66dca133ded15705ead594e809be3827008cae117f`,
+and 1,249 aggregate distinct states. Pre-freeze seed-1 runs are retained only
+as diagnostic evidence because the metadata correction changed the task
+digest; official frontier calibration must use the final version.
 
 Pilot 26 has also completed its first frontier checkpoint. Fable 5 used
 288,123 tokens, 480.781 seconds, and eight tool calls and did not produce a

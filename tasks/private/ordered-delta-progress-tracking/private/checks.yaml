@@ -1,0 +1,168 @@
+schema_version: '1.0'
+task_id: ordered-delta-progress-tracking
+positive_trace_count: 21
+negative_trace_count: 22
+minimum_mutants: 12
+fairness_lasso_count: 6
+checks:
+- id: execute-small
+  gate: execution
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Small scope exhausts.
+- id: execute-medium
+  gate: execution
+  module: Check.tla
+  config: success-medium.cfg
+  expected: success
+  timeout_seconds: 600
+  description: Two-record scope exhausts.
+- id: execute-edge
+  gate: execution
+  module: Check.tla
+  config: success-edge.cfg
+  expected: success
+  timeout_seconds: 300
+  description: Three-node scope exhausts.
+- id: reach-execute
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-execute.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: Execute is reachable.
+- id: reach-gain
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-gain.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: Gain broadcast is reachable.
+- id: reach-loss
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-loss.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: Loss broadcast is reachable.
+- id: reach-deliver
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-deliver.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: Delivery changes a view.
+- id: reach-delayed
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-delayed.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: A local estimate can lag actual occupancy.
+- id: reach-two-queued
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-two-queued.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: A gain and loss coexist in one FIFO.
+- id: reach-drained
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-drained.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: The protocol can drain.
+- id: positive-traces
+  gate: positive_inclusion
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Intended bounded traces are admitted.
+- id: negative-traces
+  gate: negative_exclusion
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Invalid action sequences are excluded.
+- id: bounded-inclusion
+  gate: under_specification
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Oracle bounded behavior is included.
+- id: bounded-exclusion
+  gate: over_specification
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Projected behavior obeys hidden accounting.
+- id: hidden-safety
+  gate: safety
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Accounting and vacancy safety hold.
+- id: candidate-liveness
+  gate: liveness
+  module: Check.tla
+  config: liveness-candidate.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Candidate Spec drains.
+- id: required-fairness
+  gate: liveness
+  module: Check.tla
+  config: liveness-required.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Candidate Spec entails required fairness.
+- id: fully-fair
+  gate: liveness
+  module: Check.tla
+  config: liveness-fair.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Full required fairness drains.
+- id: missing-execute
+  gate: liveness
+  module: Check.tla
+  config: liveness-no-execute.cfg
+  expected: temporal_violation
+  timeout_seconds: 120
+  description: Without execution fairness, work may never start.
+- id: missing-announce
+  gate: liveness
+  module: Check.tla
+  config: liveness-no-announce.cfg
+  expected: temporal_violation
+  timeout_seconds: 120
+  description: Without announcement fairness, pending deltas remain.
+- id: missing-deliver
+  gate: liveness
+  module: Check.tla
+  config: liveness-no-deliver.cfg
+  expected: temporal_violation
+  timeout_seconds: 120
+  description: Without delivery fairness, messages remain.
+- id: robustness-medium
+  gate: robustness
+  module: Check.tla
+  config: success-medium.cfg
+  expected: success
+  timeout_seconds: 600
+  description: A second record preserves the verdict.
+- id: robustness-edge
+  gate: robustness
+  module: Check.tla
+  config: success-edge.cfg
+  expected: success
+  timeout_seconds: 300
+  description: A third node preserves the verdict.
