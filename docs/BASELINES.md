@@ -80,6 +80,8 @@ The current results are pilot diagnostics, not a release score:
 | chase-lev-work-stealing-deque | Codex / GPT-5.6 Sol | 1 | 1,658,137 | 10/10 gates passed; independent Docker rescore reproduced | fail: token limit |
 | failover-checkpoint-coordination | Claude Code / Fable 5 | 1 | 266,481 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
 | failover-checkpoint-coordination | Codex / GPT-5.6 Sol | 1 | 1,010,734 | 10/10 gates passed; independent Docker rescore reproduced | fail: token limit |
+| lossy-hinted-handoff-register v1.2 | Claude Code / Fable 5 | 1 | 279,787 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
+| lossy-hinted-handoff-register v1.2 | Codex / GPT-5.6 Sol | 1 | 3,364,901 | 10/10 gates passed; independent Docker rescore reproduced | fail: token limit |
 
 The ring run initially appeared to exclude one positive trace. Curator
 inspection found that the trace referenced an oracle-only helper operator,
@@ -205,6 +207,38 @@ regression test, and two isolated corrected-image scores now agree exactly on
 aggregate state totals are excluded from calibration reporting. These tasks
 should be retained but reclassified as easier than intended; their official
 failures must not be used to claim semantic hardness.
+
+Pilot 21 required two superseding corrections before its semantic score became
+diagnostic. Prompt version 1.0 had an oracle-only trace constructor,
+out-of-bound retry successors, and underspecified fairness-family grouping.
+Prompt version 1.1 fixed those issues, but its hidden checks selected `src` and
+`dst` from observable messages although the prose allowed the reasonable
+aliases `source` and `destination`. The version-1.1 Sol package therefore
+appeared to pass only 4/10 gate families because eight liveness checks threw
+record-field selection errors, one positive and one negative trace embedded
+the private abbreviations, and structural refinement compared the different
+record shapes. Those results are evaluator leakage, not semantic errors, and
+are excluded. The version-1.1 official resource verdicts remain valid: Fable
+used 276,207 tokens without a manifest, while Sol used 2,302,517 tokens.
+
+Prompt version 1.2 explicitly declares every field and type in the observable
+`Version`, `Hint`, and `Message` schemas. All 43 traces and 12 mutants were
+re-audited, and byte-identical public/private goldens pass all ten gate
+families locally and in the networkless container at task digest
+`sha256:794b75fc0ad279738673b6b5a31153493a016831488d9542f5164418f1a0b65e`.
+On that frozen task, Claude Code 2.1.214 with Fable 5 used 279,787 tokens,
+568.751 seconds, and nine tool calls before per-invocation termination without
+`submission.json`. Codex CLI 0.142.5 with GPT-5.6 Sol used
+3,364,901 tokens, 1,293.528 seconds, and 25 tool calls and produced a valid
+package. Sol passed all 23 positive checks, all 23 negative checks, both
+refinement directions, safety, all ten liveness checks, and both robustness
+checks. Its submission digest is
+`sha256:777412e6efbbe7a0014a77370f16c0b4bfec00a023703c63e64347fe0aae997c`;
+the runner score and an independent networkless-Docker rescore agree on all
+verdicts and 1,162,978 aggregate distinct states. Thus both v1.2 runs are
+clean official token-limit failures, while Sol's resource-independent semantic
+pass shows that the task is resource-hard under the official budget but
+semantically easy for Sol with unbounded tokens.
 
 The Chase Codex trajectory also demonstrates why the token limit is not hard
 isolation. The live tracker saw no Codex token total during the turn; the

@@ -396,8 +396,23 @@ killed, and the golden oracle passes all ten gate families both locally and in
 the network-disabled container. Both golden runs have submission digest
 `sha256:e828e8dfb534ce18289822aa988132e164ddda7b040d94fb571df1e1584236f3`
 and exactly 1,121,970 aggregate distinct states. Fresh seed-1 Fable and Sol
-runs on prompt version 1.2 are in progress; only those runs may contribute
-resource-independent semantic evidence for pilot 21.
+runs on prompt version 1.2 are complete. Claude Code 2.1.214 with Fable 5
+exhausted per-invocation accounting after 279,787 tokens, 568.751 seconds, and
+nine tool calls without producing `submission.json`; it is an eligible
+official token/package failure with no semantic result. Codex CLI 0.142.5 with
+GPT-5.6 Sol produced a valid direct-TLA+ package after
+3,364,901 tokens, 1,293.528 seconds, and 25 tool calls. It is an eligible
+official post-hoc token failure, but its package passes all ten semantic gate
+families: all 23 positive checks, all 23 negative checks, both refinement
+directions, safety, all ten liveness checks, and both robustness checks. An
+independent networkless-Docker rescore reproduced task digest
+`sha256:794b75fc0ad279738673b6b5a31153493a016831488d9542f5164418f1a0b65e`,
+submission digest
+`sha256:777412e6efbbe7a0014a77370f16c0b4bfec00a023703c63e64347fe0aae997c`,
+every verdict, and 1,162,978 aggregate distinct states. Pilot 21 is therefore
+a clean official resource failure for both agents but another
+resource-independent semantic-easiness warning for Sol: it is resource-hard
+under the official budget but semantically easy for Sol with unbounded tokens.
 
 The Codex CLI currently reports authoritative token usage only in its terminal
 `turn.completed` event. The runner cannot preempt at 250,000 tokens within a
