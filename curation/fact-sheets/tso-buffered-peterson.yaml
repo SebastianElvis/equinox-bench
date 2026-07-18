@@ -31,7 +31,7 @@ operational_model:
   transitions:
     - a thread begins a bounded acquisition round
     - a buffered store appends its true intent flag
-    - a buffered store appends the other thread as victim
+    - a buffered store appends the issuing thread as victim
     - the oldest pending store flushes nondeterministically to shared memory
     - a full fence advances only after the issuing buffer is empty
     - a thread loads the other intent flag and victim with same-address buffer forwarding
