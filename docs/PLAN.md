@@ -175,6 +175,16 @@ The target remains unproven until all scored tasks exist and both frontier
 agents have completed the published three-run seed schedule under the official
 resource limits.
 
+The first rolling checkpoint on pilots 14–16 is complete at seed 1. All six
+runs are official failures because both agents exceeded 250,000 tokens; Fable
+also failed to package all three submissions. After correcting evaluator and
+prompt/oracle defects found by the checkpoint, Codex passes ABD and the quorum
+lease but genuinely over-specifies ring election by accepting stale/passive
+returning probes. Its resource-independent semantic rate is therefore 2/3
+(66.7%), which is too high for the intended difficulty. Pilots 19 onward must
+increase semantic composition and distinguishing stale/fault/interleaving
+cases rather than relying on the token gate.
+
 The first seed-1 pilot-11 calibration exposed an interface-authoring defect:
 `phase` was observable, but its exact string enumeration was absent from the
 prompt while hidden checks compared those values. The prompt and manifest now
@@ -374,13 +384,12 @@ Before claiming completion:
 
 ## Immediate next actions
 
-1. Run the first rolling frontier checkpoint on the newly integrated ABD
-   register, phased bidirectional election, and drift-fenced quorum lease.
-2. Independently audit and integrate the remaining task now under construction:
+1. Independently audit and integrate the remaining task now under construction:
    Chase–Lev work stealing.
-3. Feed checkpoint findings into pilots 20–22, then repeat this
+2. Feed the completed pilots 14–16 checkpoint findings into pilots 19–21,
+   then repeat this
    construct–evaluate–adjust loop until the private pilot reaches 30 tasks.
-4. Freeze pilot 30 and execute the complete three-seed frontier schedule; the
+3. Freeze pilot 30 and execute the complete three-seed frontier schedule; the
    rolling runs are diagnostics and do not substitute for the frozen score.
 
 ## Incremental repository policy

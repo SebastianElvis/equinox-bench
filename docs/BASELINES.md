@@ -65,6 +65,12 @@ The current results are pilot diagnostics, not a release score:
 | tso-buffered-peterson | Codex / GPT-5.6 Sol | 1 | 1,339,330 | 10/10 gates passed | fail: token limit |
 | hazard-protected-ms-queue | Claude Code / Fable 5 | 1 | 269,358 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
 | hazard-protected-ms-queue | Codex / GPT-5.6 Sol | 1 | 3,356,757 | 10/10 gates passed | fail: token limit |
+| abd-read-repair-register | Claude Code / Fable 5 | 1 | 265,571 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
+| abd-read-repair-register | Codex / GPT-5.6 Sol | 1 | 983,160 | 10/10 gates passed | fail: token limit |
+| phased-bidirectional-election | Claude Code / Fable 5 | 1 | 277,580 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
+| phased-bidirectional-election | Codex / GPT-5.6 Sol | 1 | 1,589,535 | 9/10 gates after evaluator correction; over-specification failed | fail: token limit and semantic error |
+| drift-fenced-quorum-lease | Claude Code / Fable 5 | 1 | 275,007 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
+| drift-fenced-quorum-lease | Codex / GPT-5.6 Sol | 1 | 3,071,655 | 10/10 gates after task/evaluator correction | fail: token limit |
 
 The ring run initially appeared to exclude one positive trace. Curator
 inspection found that the trace referenced an oracle-only helper operator,
@@ -148,11 +154,36 @@ safety, all four liveness cases, and robustness. It consumed 3,356,757 tokens,
 so it remains an official token-limit failure. This exact-task run supersedes
 both pre-clarification diagnostic attempts.
 
+The first rolling three-task checkpoint covers pilots 14–16. Fable exhausted
+the token budget on all three tasks without producing the mandatory manifest.
+Codex produced valid packages on all three but used 983,160, 1,589,535, and
+3,071,655 tokens respectively, so every run is an official resource failure.
+On the corrected exact tasks, Codex is behaviorally correct on ABD and the
+quorum lease but fails ring-election over-specification. Its `ReturnProbe`
+action omits the required active-status and current-round guards, allowing an
+obsolete or passive returning probe to elect a leader. Thus Codex's
+resource-independent semantic pass rate on this small checkpoint is 2/3
+(66.7%), above the desired 40% ceiling even though its official rate is 0/3.
+
+The rolling checkpoint found two evaluator/data defects that are excluded from
+hardness evidence. Bidirectional refinement originally compared full `Spec`
+operators, which allowed weak fairness to create a spurious reverse-refinement
+failure from the election candidate's extra enabled action. Refinement now
+compares `Init /\ [][Next]_vars`; the genuine forward over-specification
+failure remains. On the lease, the oracle required an in-progress renewal to
+remain locally unexpired although the prompt required validity only when
+renewal began, and the liveness fixture failed to initialize an allowed
+candidate auxiliary variable. The oracle now follows the prose, temporal
+fixtures preserve every declared candidate variable, and the unchanged Codex
+submission passes all ten gates locally and in Docker. All 40 lease traces and
+12 mutants were re-audited after the correction.
+
 These runs show that the 250k total-token limit is already binding, but they do
-not yet show sufficient semantic hardness across the set: Codex reconstructed
-every calibrated artifact task behaviorally, while Fable made its first
-confirmed semantic error on the sequence ring. Subsequent expert tasks
-therefore prioritize composed protocols, crash/recovery, reconfiguration,
-delivery variants, and weak-memory interactions. No sub-40% claim is valid
-until three eligible seeds exist for every task in a frozen complete scored
-set.
+not yet show sufficient semantic hardness across the set. The rolling
+checkpoint's Codex semantic rate is 66.7%, and many earlier Codex attempts also
+reconstructed their bounded targets after exceeding the budget. Subsequent
+expert tasks therefore prioritize interacting subprotocols, crash/recovery,
+reconfiguration, delivery variants, stale state, and weak-memory interactions;
+at least one hidden discriminator must require more than reproducing a
+well-known core algorithm. No sub-40% claim is valid until three eligible seeds
+exist for every task in a frozen complete scored set.
