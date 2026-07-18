@@ -10,14 +10,39 @@ from tla_agent_bench.scoring import (
     _declared_tla_variables,
     _oracle_refinement_config,
     _oracle_refinement_module,
+    _positive_trace_action_counts,
     _rename_tla_module,
     _rewrite_hidden_vars,
     score_task,
 )
+from tla_agent_bench.traces import TraceStep, TraceWitness
 from tla_agent_bench.toolchain import TlaToolchain
 from tla_agent_bench.validation import ValidationFailure
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_completed_positive_trace_proves_exact_action_coverage() -> None:
+    positive = TraceWitness(
+        witness_id="positive-chain",
+        kind="positive",
+        description="A completed two-step trace.",
+        steps=[
+            TraceStep(action="Send", arguments=["p0"], post={}),
+            TraceStep(action="Deliver", arguments=["p0"], post={}),
+            TraceStep(action="Deliver", arguments=["p0"], post={}),
+        ],
+    )
+    negative = positive.model_copy(
+        update={"witness_id": "negative-chain", "kind": "negative"}
+    )
+
+    assert _positive_trace_action_counts(positive, completed=True) == {
+        "Send": 1,
+        "Deliver": 2,
+    }
+    assert _positive_trace_action_counts(positive, completed=False) == {}
+    assert _positive_trace_action_counts(negative, completed=True) == {}
 
 
 def _toolchain() -> TlaToolchain:

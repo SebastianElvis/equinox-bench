@@ -20,11 +20,31 @@ from .models import (
 from .toolchain import TlaToolchain, sany_succeeded
 from .traces import (
     TraceCorpus,
+    TraceWitness,
     generate_trace_config,
     generate_trace_monitor,
     trace_module_name,
 )
 from .validation import ValidationFailure, validate_submission, validate_task_package
+
+
+def _positive_trace_action_counts(
+    witness: TraceWitness, completed: bool
+) -> dict[str, int]:
+    """Count actions proved reachable by one completed positive trace.
+
+    TLC sometimes attributes a parameterized action under its enclosing
+    ``Next`` expression, so raw coverage cannot reliably recover the operator
+    name. A completed positive trace is stronger evidence: its monitor can
+    advance only by executing every named action in order. Negative, failed,
+    or incomplete traces provide no reachability evidence.
+    """
+    if witness.kind != "positive" or not completed:
+        return {}
+    counts: dict[str, int] = defaultdict(int)
+    for step in witness.steps:
+        counts[step.action] += 1
+    return dict(counts)
 
 
 def _rename_tla_module(source: str, module_name: str) -> str:
@@ -458,6 +478,10 @@ def score_task(
                     not process.timed_out
                     and (completed if witness.kind == "positive" else process.exit_code == 0)
                 )
+                for name, count in _positive_trace_action_counts(
+                    witness, passed and completed
+                ).items():
+                    observed_actions[name] += count
                 gate = (
                     Gate.POSITIVE_INCLUSION
                     if witness.kind == "positive"
