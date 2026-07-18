@@ -84,6 +84,8 @@ The current results are pilot diagnostics, not a release score:
 | lossy-hinted-handoff-register v1.2 | Codex / GPT-5.6 Sol | 1 | 3,364,901 | 10/10 gates passed; independent Docker rescore reproduced | fail: token limit |
 | helped-faa-wait-free-queue | Claude Code / Fable 5 | 1 | 288,123 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
 | helped-faa-wait-free-queue | Codex / GPT-5.6 Sol | 1 | 3,437,863 | 10/10 gates passed; independent Docker rescore reproduced | fail: token limit |
+| snapshot-conflict-key-value-transactions | Claude Code / Fable 5 | 1 | 259,651 | 10/10 gates passed; independent Docker rescore reproduced | fail: token limit |
+| snapshot-conflict-key-value-transactions | Codex / GPT-5.6 Sol | 1 | 795,496 | 10/10 gates passed; independent Docker rescore reproduced | fail: token limit |
 
 The ring run initially appeared to exclude one positive trace. Curator
 inspection found that the trace referenced an oracle-only helper operator,
@@ -91,6 +93,21 @@ which violated the auxiliary-state/helper equivalence requirement. The trace
 was rewritten using only the public constant `N`, all 40 witnesses and 12
 mutants were re-audited, and the Fable submission then passed every semantic
 gate. This corrected result is retained as an evaluator regression lesson.
+
+The seed-1 snapshot-conflict calibration is deliberately retained as early
+difficulty evidence. Fable 5 produced a valid package in 150.884 seconds and
+11 tool calls; GPT-5.6 Sol did so in 415.213 seconds and 10 tool calls. Both
+packages pass all ten semantic gate families, but both runs officially fail
+the 250,000-token limit. Independent networkless-Docker rescoring reproduced
+task digest
+`sha256:13ef8d40bdff8c4e5df76f912f3be99b0b12e13c3d15da5a4513c410dc9063ca`,
+Fable submission digest
+`sha256:38cd834a370b369d38c4a294935d582afb925db6f18ae5500d36542a3922dad2`,
+and Sol submission digest
+`sha256:12d6d7d25282e218d583a859818b53650783b8592c423daa41b08da698d8f81e`.
+Because both agents reconstructed the intended semantics quickly, this task is
+an anchor/easy-semantic calibration item and must not be counted as evidence
+that the benchmark is intrinsically hard apart from its resource budget.
 
 The term-log submissions were rescored locally after adding exhaustive
 small-scope temporal refinement against the frozen private oracle. Both

@@ -369,6 +369,23 @@ every verdict, and 579,549 states. Both agents officially fail the token
 budget, but the task is another resource-independent semantic-easiness warning
 for Sol and cannot support the less-than-40% semantic target by itself.
 
+Pilot 29 has completed an early seed-1 frontier checkpoint. Fable 5 used
+259,651 tokens, 150.884 seconds, and 11 tool calls; GPT-5.6 Sol used 795,496
+tokens, 415.213 seconds, and 10 tool calls. Both produced valid direct-TLA+
+packages that pass all ten semantic gates, and both officially fail only the
+250,000-token budget. Independent networkless-Docker rescoring reproduced task
+digest
+`sha256:13ef8d40bdff8c4e5df76f912f3be99b0b12e13c3d15da5a4513c410dc9063ca`,
+Fable submission digest
+`sha256:38cd834a370b369d38c4a294935d582afb925db6f18ae5500d36542a3922dad2`
+with 138,000 aggregate distinct states, and Sol submission digest
+`sha256:12d6d7d25282e218d583a859818b53650783b8592c423daa41b08da698d8f81e`
+with 140,098 aggregate distinct states. This is a clear early-calibration
+signal: the task is useful as an anchor but semantically easy for both
+frontier agents. It will remain frozen and valid, while later selection must
+increase protocol composition, fault distinctions, and liveness depth to
+protect the release-wide less-than-40% target.
+
 ### Frontier calibration
 
 The completed pilot tasks have been exercised through external Claude Code and
