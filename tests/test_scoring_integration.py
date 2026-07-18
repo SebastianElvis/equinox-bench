@@ -6,6 +6,7 @@ import pytest
 
 from tla_agent_bench.scoring import (
     _candidate_inclusion_module,
+    _copy_tree_without_overwrite,
     _declared_tla_variables,
     _oracle_refinement_config,
     _oracle_refinement_module,
@@ -13,6 +14,7 @@ from tla_agent_bench.scoring import (
     score_task,
 )
 from tla_agent_bench.toolchain import TlaToolchain
+from tla_agent_bench.validation import ValidationFailure
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -62,6 +64,33 @@ def test_oracle_refinement_artifacts_are_well_formed(tmp_path: Path) -> None:
     assert rewritten.endswith(
         "SPECIFICATION Spec\nPROPERTY RefinesOracle\nCHECK_DEADLOCK FALSE\n"
     )
+
+
+def test_task_public_copy_allows_only_identical_submission_copy(
+    tmp_path: Path,
+) -> None:
+    public = tmp_path / "public"
+    destination = tmp_path / "submission"
+    public.mkdir()
+    destination.mkdir()
+    (public / "Library.tla").write_text("---- MODULE Library ----\n====\n")
+    (destination / "Library.tla").write_text("---- MODULE Library ----\n====\n")
+
+    _copy_tree_without_overwrite(
+        public,
+        destination,
+        allow_identical=True,
+    )
+
+    (destination / "Library.tla").write_text(
+        "---- MODULE Library ----\nChanged == TRUE\n====\n"
+    )
+    with pytest.raises(ValidationFailure, match="collides"):
+        _copy_tree_without_overwrite(
+            public,
+            destination,
+            allow_identical=True,
+        )
 
 
 def test_golden_submission_passes_every_gate() -> None:

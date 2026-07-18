@@ -61,6 +61,8 @@ The current results are pilot diagnostics, not a release score:
 | recoverable-atomic-commit | Codex / GPT-5.6 Sol | 1 | 1,053,516 | 10/10 gates passed | fail: token limit |
 | two-phase-commit-with-backup-manager | Claude Code / Fable 5 | 1 | 280,245 | 10/10 gates passed | fail: token limit |
 | two-phase-commit-with-backup-manager | Codex / GPT-5.6 Sol | 1 | 632,907 | 10/10 gates passed after evaluator correction | fail: token limit |
+| tso-buffered-peterson | Claude Code / Fable 5 | 1 | 255,325 | 10/10 gates passed after evaluator correction | fail: token limit |
+| tso-buffered-peterson | Codex / GPT-5.6 Sol | 1 | 1,339,330 | 10/10 gates passed | fail: token limit |
 
 The ring run initially appeared to exclude one positive trace. Curator
 inspection found that the trace referenced an oracle-only helper operator,
@@ -120,6 +122,17 @@ modules, oracle-only auxiliary state causes unsupported TLC forward refinement
 to be explicitly skipped, and a regression test verifies that an equivalent
 renamed history variable passes. Isolated rescoring then gave both submissions
 10/10 gates.
+
+On TSO-buffered Peterson, both agents reconstructed FIFO store buffering,
+fence drain, snapshot loads, buffered release, and two-round reacquisition.
+Fable used 255,325 tokens and Codex used 1,339,330, so both are official token
+failures despite passing every semantic gate. Fable copied the byte-identical
+supplied `TSO.tla` into its submission so that it could run TLC from that
+directory. The original scorer treated this as a filename collision even
+though generation explicitly exposes supplied modules. The scorer now permits
+only byte-identical copies of public task files and continues to reject altered
+copies and every private-file collision; a regression test covers both
+verdicts. Isolated rescoring then gave Fable 10/10 gates.
 
 These runs show that the 250k total-token limit is already binding, but they do
 not yet show sufficient semantic hardness across the set: Codex reconstructed

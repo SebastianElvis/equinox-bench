@@ -157,13 +157,22 @@ def _outcome_matches(check: CheckSpec, exit_code: int | None, output: str) -> bo
     return matched
 
 
-def _copy_tree_without_overwrite(source: Path, destination: Path) -> None:
+def _copy_tree_without_overwrite(
+    source: Path,
+    destination: Path,
+    *,
+    allow_identical: bool = False,
+) -> None:
     for path in source.rglob("*"):
         if not path.is_file():
             continue
         target = destination / path.relative_to(source)
         if target.exists():
-            raise ValidationFailure(f"private evaluator file collides with submission: {target.name}")
+            if allow_identical and target.read_bytes() == path.read_bytes():
+                continue
+            raise ValidationFailure(
+                f"evaluator file collides with submission: {target.name}"
+            )
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(path, target)
 
@@ -189,7 +198,11 @@ def score_task(
     with tempfile.TemporaryDirectory(prefix=f"tlabench-{task.task_id}-") as raw:
         work = Path(raw)
         shutil.copytree(submission_root, work, dirs_exist_ok=True)
-        _copy_tree_without_overwrite(task_root / "public", work)
+        _copy_tree_without_overwrite(
+            task_root / "public",
+            work,
+            allow_identical=True,
+        )
         _copy_tree_without_overwrite(
             task_root / "private",
             work,

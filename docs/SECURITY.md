@@ -21,8 +21,10 @@ container.
 
 The Python validator rejects symbolic links, path traversal, undeclared files,
 unexpected file types, incorrect entry modules, and evaluator/submission
-filename collisions. These checks are defense in depth and do not replace the
-container boundary.
+filename collisions. A submission may include a byte-identical copy of a
+task-supplied public module so that local module resolution works; altered
+copies and all private-file collisions are rejected. These checks are defense
+in depth and do not replace the container boundary.
 
 The private service must redact evaluator module names, trace states, mutant
 identities, hidden regular expressions, and filesystem paths. Persist exact
