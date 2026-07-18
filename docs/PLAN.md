@@ -221,14 +221,23 @@ review must be recorded before a task advances from `draft`.
 2. Run Fable 5 and GPT-5.6 Sol on pilot 11 using the official offline budget;
    inspect semantic failure modes and harden only predeclared difficulty knobs
    or evaluator defects.
-3. Select and construct pilots 12–30 while maintaining the final pilot ratios:
+3. After every three newly integrated pilots, immediately run a rolling
+   seed-1 checkpoint with both target frontier CLIs on a domain-balanced
+   sample from that batch. Diagnose package, resource, and semantic failures
+   separately. Feed genuine semantic successes and misses into the next task
+   briefs; do not wait for pilot 30 to discover that a task family is too easy
+   or pathologically difficult.
+4. At pilot counts 21 and 27, expand the rolling checkpoint to every task
+   added since the prior checkpoint. Preserve all eligible attempts and never
+   replace a valid hard/easy result merely to tune a reported score.
+5. Select and construct pilots 12–30 while maintaining the final pilot ratios:
    18 distributed / 12 concurrent, 9 artifact-backed / 15 new-oracle / 6
    semantic-variant.
-4. Prefer tasks that fill missing coverage:
+6. Prefer tasks that fill missing coverage:
    Byzantine agreement, snapshots/failure detectors, storage consistency,
    topology coordination, lock/queue variants, work stealing, epoch/RCU
    reclamation, persistent concurrency, and additional weak-memory behavior.
-5. Commit and push after each independently validated task or harness
+7. Commit and push after each independently validated task or harness
    milestone.
 
 Pilot acceptance requires:
@@ -346,14 +355,15 @@ Before claiming completion:
 
 ## Immediate next actions
 
-1. Independently audit and integrate the three parallel tasks now under
-   construction: phased bidirectional election, ABD read-repair register, and
-   drift-fenced quorum lease.
-2. Commit and push each validated task as its own milestone, then immediately
-   refill the worker slot with a task chosen from the remaining
-   domain/provenance quotas.
-3. Continue until the private pilot contains 30 complete tasks, then freeze it
-   and execute the three-seed frontier schedule.
+1. Run the first rolling frontier checkpoint on the newly integrated ABD
+   register, phased bidirectional election, and drift-fenced quorum lease.
+2. Independently audit and integrate the three tasks now under construction:
+   Chase–Lev work stealing, neutralized epoch reclamation, and
+   incarnation-fenced termination detection.
+3. Feed checkpoint findings into pilots 20–22, then repeat this
+   construct–evaluate–adjust loop until the private pilot reaches 30 tasks.
+4. Freeze pilot 30 and execute the complete three-seed frontier schedule; the
+   rolling runs are diagnostics and do not substitute for the frozen score.
 
 ## Incremental repository policy
 
