@@ -1,0 +1,291 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import shutil
+from pathlib import Path
+
+import yaml
+
+
+ROOT = Path(__file__).resolve().parents[1]
+TASK = ROOT / "tasks/private/abd-read-repair-register"
+ORACLE = ROOT / "examples/submissions/abd-read-repair-register/oracle"
+MUTANT_ROOT = ROOT / "curation/mutants/abd-read-repair-register"
+
+
+def step(action: str, *arguments: str, **post: str) -> dict:
+    return {"action": action, "arguments": list(arguments), "post": post}
+
+
+def witness(identifier: str, kind: str, description: str, steps: list[dict], config: str = "small") -> dict:
+    return {
+        "witness_id": identifier,
+        "kind": kind,
+        "description": description,
+        "steps": steps,
+        "config": config,
+        "machine_validated": False,
+        "audit_result_digest": None,
+    }
+
+
+begin_write = [step("BeginWrite", "v0")]
+write_query_one = [*begin_write, step("QueryAck", "c0", "r0")]
+write_query = [*write_query_one, step("QueryAck", "c0", "r1")]
+write_selected = [
+    *write_query,
+    step(
+        "Select",
+        "c0",
+        phase='[phase EXCEPT ![c0] = "propagate"]',
+        propSeq="[propSeq EXCEPT ![c0] = 1]",
+        propValue="[propValue EXCEPT ![c0] = v0]",
+    ),
+]
+write_one_ack = [
+    *write_selected,
+    step(
+        "PropagateAck",
+        "c0",
+        "r0",
+        replicaSeq="[replicaSeq EXCEPT ![r0] = 1]",
+        replicaValue="[replicaValue EXCEPT ![r0] = v0]",
+    ),
+]
+write_quorum = [*write_one_ack, step("PropagateAck", "c0", "r1")]
+write_done = [
+    *write_quorum,
+    step(
+        "Finish",
+        "c0",
+        done="[done EXCEPT ![c0] = TRUE]",
+        lastCompletedSeq="1",
+        lastCompletedValue="v0",
+    ),
+]
+
+begin_read = [step("BeginRead", "c1")]
+empty_read_query = [
+    *begin_read,
+    step("QueryAck", "c1", "r0"),
+    step("QueryAck", "c1", "r1"),
+]
+empty_read_selected = [
+    *empty_read_query,
+    step(
+        "Select",
+        "c1",
+        propSeq="[propSeq EXCEPT ![c1] = 0]",
+        propValue="[propValue EXCEPT ![c1] = Bottom]",
+    ),
+]
+empty_read_done = [
+    *empty_read_selected,
+    step("PropagateAck", "c1", "r0"),
+    step("PropagateAck", "c1", "r1"),
+    step("Finish", "c1", result="[result EXCEPT ![c1] = Bottom]"),
+]
+
+read_after_write = [
+    *write_done,
+    step("BeginRead", "c1", startSeq="[startSeq EXCEPT ![c1] = 1]"),
+    step("QueryAck", "c1", "r0"),
+    step("QueryAck", "c1", "r1"),
+    step(
+        "Select",
+        "c1",
+        propSeq="[propSeq EXCEPT ![c1] = 1]",
+        propValue="[propValue EXCEPT ![c1] = v0]",
+    ),
+]
+read_repair_done = [
+    *read_after_write,
+    step(
+        "PropagateAck",
+        "c1",
+        "r2",
+        replicaSeq="[replicaSeq EXCEPT ![r2] = 1]",
+        replicaValue="[replicaValue EXCEPT ![r2] = v0]",
+    ),
+    step("PropagateAck", "c1", "r0"),
+    step("Finish", "c1", result="[result EXCEPT ![c1] = v0]"),
+]
+
+stale_reader = [
+    *empty_read_query,
+    step("Select", "c1"),
+    *begin_write,
+    step("QueryAck", "c0", "r0"),
+    step("QueryAck", "c0", "r1"),
+    step("Select", "c0"),
+    step("PropagateAck", "c0", "r0"),
+    step("PropagateAck", "c0", "r1"),
+    step("Finish", "c0"),
+]
+stale_ack = [
+    *stale_reader,
+    step(
+        "PropagateAck",
+        "c1",
+        "r0",
+        replicaSeq="replicaSeq",
+        replicaValue="replicaValue",
+        writeAcks="[writeAcks EXCEPT ![c1] = @ \\cup {r0}]",
+    ),
+]
+
+positive = [
+    witness("positive-begin-write", "positive", "The distinguished writer starts a bounded write.", begin_write),
+    witness("positive-write-query-one", "positive", "One available replica freezes a write-query response.", write_query_one),
+    witness("positive-write-query-quorum", "positive", "A strict majority supplies frozen write responses.", write_query),
+    witness("positive-write-select", "positive", "The writer selects the successor timestamp and input value.", write_selected),
+    witness("positive-write-first-propagate", "positive", "A newer pair overwrites one persistent replica.", write_one_ack),
+    witness("positive-write-propagate-quorum", "positive", "A strict majority acknowledges propagation.", write_quorum),
+    witness("positive-write-finish", "positive", "The certified write updates the completed-write summary.", write_done),
+    witness("positive-begin-read", "positive", "A reader starts from the initial register.", begin_read),
+    witness("positive-empty-read-query", "positive", "An empty read obtains a strict-majority query.", empty_read_query),
+    witness("positive-empty-read-select", "positive", "An empty read selects timestamp zero and Bottom.", empty_read_selected),
+    witness("positive-empty-read-finish", "positive", "Even an empty read writes back before returning.", empty_read_done),
+    witness("positive-read-sees-complete", "positive", "A later read records the completed write timestamp at invocation.", read_after_write[:8]),
+    witness("positive-read-selects-value", "positive", "A later read selects the maximum frozen pair.", read_after_write),
+    witness("positive-read-repairs-lagging", "positive", "Read repair installs the value at a lagging replica.", read_repair_done[:13]),
+    witness("positive-read-returns-value", "positive", "A repaired read returns its selected value.", read_repair_done),
+    witness("positive-crash", "positive", "A replica crashes without changing persistent storage.", [*write_done, step("Crash", "r0", up="Replica \\ {r0}")]),
+    witness("positive-recover", "positive", "A replica recovers with its persistent pair intact.", [*write_done, step("Crash", "r0"), step("Recover", "r0", replicaSeq="replicaSeq", replicaValue="replicaValue")]),
+    witness("positive-collected-survives-crash", "positive", "A collected response survives a later replica crash.", [*write_query_one, step("Crash", "r0", responses="responses")]),
+    witness("positive-stale-ack-retains-newer", "positive", "An old read repair is acknowledged without overwriting newer storage.", stale_ack),
+    witness("positive-stale-read-can-finish", "positive", "An overlapping old read can finish after the newer write.", [*stale_ack, step("PropagateAck", "c1", "r1"), step("Finish", "c1")]),
+]
+
+negative = [
+    witness("negative-write-unknown-value", "negative", "A value outside Value cannot be written.", [step("BeginWrite", "x0")]),
+    witness("negative-write-twice", "negative", "The writer cannot invoke twice while active.", [*begin_write, step("BeginWrite", "v0")]),
+    witness("negative-read-unknown-client", "negative", "An unknown client cannot read.", [step("BeginRead", "x0")]),
+    witness("negative-read-after-operation", "negative", "A client cannot change operation while active.", [*begin_read, step("BeginRead", "c1")]),
+    witness("negative-query-before-begin", "negative", "No response is accepted before invocation.", [step("QueryAck", "c1", "r0")]),
+    witness("negative-query-crashed", "negative", "A crashed replica cannot answer a query.", [*begin_read, step("Crash", "r0"), step("QueryAck", "c1", "r0")]),
+    witness("negative-query-duplicate", "negative", "A replica cannot answer the same query twice.", [*begin_read, step("QueryAck", "c1", "r0"), step("QueryAck", "c1", "r0")]),
+    witness("negative-query-not-frozen", "negative", "A query response freezes the current timestamp.", [*write_done, step("BeginRead", "c1"), step("QueryAck", "c1", "r0", responseSeq="responseSeq")]),
+    witness("negative-select-with-one", "negative", "One of three responses is not a quorum.", [*write_query_one, step("Select", "c0")]),
+    witness("negative-write-no-increment", "negative", "A write timestamp must exceed the query maximum.", [*write_query, step("Select", "c0", propSeq="propSeq")]),
+    witness("negative-read-increments", "negative", "A read preserves rather than increments the maximum timestamp.", [*empty_read_query, step("Select", "c1", propSeq="[propSeq EXCEPT ![c1] = 1]")]),
+    witness("negative-propagate-before-select", "negative", "Propagation cannot precede selection.", [*write_query, step("PropagateAck", "c0", "r0")]),
+    witness("negative-propagate-crashed", "negative", "A crashed replica cannot acknowledge propagation.", [*write_selected, step("Crash", "r0"), step("PropagateAck", "c0", "r0")]),
+    witness("negative-propagate-duplicate", "negative", "A replica cannot acknowledge propagation twice.", [*write_one_ack, step("PropagateAck", "c0", "r0")]),
+    witness("negative-stale-overwrites-newer", "negative", "An old repair cannot roll back newer persistent storage.", [*stale_reader, step("PropagateAck", "c1", "r0", replicaSeq="[replicaSeq EXCEPT ![r0] = 0]", replicaValue="[replicaValue EXCEPT ![r0] = Bottom]")]),
+    witness("negative-finish-one-ack", "negative", "One propagation acknowledgement cannot complete.", [*write_one_ack, step("Finish", "c0")]),
+    witness("negative-read-wrong-result", "negative", "A read returns exactly the propagated value.", [*read_repair_done[:-1], step("Finish", "c1", result="[result EXCEPT ![c1] = Bottom]")]),
+    witness("negative-write-wrong-summary", "negative", "Write completion records its selected timestamp.", [*write_quorum, step("Finish", "c0", lastCompletedSeq="0")]),
+    witness("negative-crash-twice", "negative", "An already crashed replica cannot crash again.", [step("Crash", "r0"), step("Crash", "r0")]),
+    witness("negative-recover-erases", "negative", "Recovery cannot erase persistent storage.", [*write_done, step("Crash", "r0"), step("Recover", "r0", replicaSeq="[replicaSeq EXCEPT ![r0] = 0]", replicaValue="[replicaValue EXCEPT ![r0] = Bottom]")]),
+]
+
+
+def replace_once(text: str, old: str, new: str) -> str:
+    changed = text.replace(old, new, 1)
+    if changed == text:
+        raise RuntimeError(f"mutation did not match {old!r}")
+    return changed
+
+
+def mutate_action(text: str, action: str, next_action: str, old: str, new: str) -> str:
+    start = text.index(f"\n{action}")
+    end = text.index(f"\n{next_action}", start + 1)
+    section = text[start:end]
+    changed = section.replace(old, new, 1)
+    if changed == section:
+        raise RuntimeError(f"mutation in {action} did not match {old!r}")
+    return text[:start] + changed + text[end:]
+
+
+oracle_text = (ORACLE / "Solution.tla").read_text(encoding="utf-8")
+mutations = [
+    ("query-while-down", "fault_model_omission", "A crashed replica may answer a query.", "negative-query-crashed",
+     lambda t: mutate_action(t, "QueryAck(c, r) ==", "Select(c) ==", "    /\\ r \\in up\n", "")),
+    ("select-one-response", "quorum_threshold", "Selection accepts any nonempty response set.", "negative-select-with-one",
+     lambda t: mutate_action(t, "Select(c) ==", "PropagateAck(c, r) ==", "    /\\ IsQuorum(responses[c])", "    /\\ responses[c] # {}")),
+    ("write-no-increment", "stale_epoch", "A write reuses the maximum observed timestamp.", "negative-write-no-increment",
+     lambda t: mutate_action(t, "Select(c) ==", "PropagateAck(c, r) ==", "MaxResponse(c) + 1", "MaxResponse(c)")),
+    ("read-increments", "stale_epoch", "A read invents the successor timestamp.", "negative-read-increments",
+     lambda t: mutate_action(t, "Select(c) ==", "PropagateAck(c, r) ==", "[propSeq EXCEPT ![c] = MaxResponse(c)]", "[propSeq EXCEPT ![c] = MaxResponse(c) + 1]")),
+    ("query-captures-zero", "stale_epoch", "Every query freezes timestamp zero.", "negative-query-not-frozen",
+     lambda t: mutate_action(t, "QueryAck(c, r) ==", "Select(c) ==", "[responseSeq EXCEPT ![c][r] = replicaSeq[r]]", "[responseSeq EXCEPT ![c][r] = 0]")),
+    ("stale-overwrites-newer", "stale_epoch", "An older repair rolls a replica backward.", "negative-stale-overwrites-newer",
+     lambda t: mutate_action(mutate_action(t, "PropagateAck(c, r) ==", "Finish(c) ==", "IF propSeq[c] > replicaSeq[r]", "IF TRUE"), "PropagateAck(c, r) ==", "Finish(c) ==", "IF propSeq[c] > replicaSeq[r]", "IF TRUE")),
+    ("stale-refuses-ack", "stale_epoch", "A newer replica refuses to acknowledge an old repair.", "positive-stale-ack-retains-newer",
+     lambda t: mutate_action(t, "PropagateAck(c, r) ==", "Finish(c) ==", "    /\\ propSeq[c] = replicaSeq[r] => propValue[c] = replicaValue[r]", "    /\\ propSeq[c] >= replicaSeq[r]\n    /\\ propSeq[c] = replicaSeq[r] => propValue[c] = replicaValue[r]")),
+    ("propagate-while-down", "fault_model_omission", "A crashed replica may acknowledge propagation.", "negative-propagate-crashed",
+     lambda t: mutate_action(t, "PropagateAck(c, r) ==", "Finish(c) ==", "    /\\ r \\in up\n", "")),
+    ("duplicate-propagation", "duplicate_message", "A duplicate propagation is processed again.", "negative-propagate-duplicate",
+     lambda t: mutate_action(t, "PropagateAck(c, r) ==", "Finish(c) ==", "    /\\ r \\notin writeAcks[c]\n", "")),
+    ("finish-one-ack", "missing_acknowledgement", "One propagation acknowledgement completes an operation.", "negative-finish-one-ack",
+     lambda t: mutate_action(t, "Finish(c) ==", "Crash(r) ==", "    /\\ IsQuorum(writeAcks[c])", "    /\\ writeAcks[c] # {}")),
+    ("read-omits-result", "missing_acknowledgement", "Read completion does not return the propagated value.", "positive-read-returns-value",
+     lambda t: mutate_action(t, "Finish(c) ==", "Crash(r) ==", "result' = [result EXCEPT ![c] = propValue[c]]", "result' = result")),
+    ("write-omits-summary", "missing_acknowledgement", "Write completion leaves the completed-write summary unchanged.", "positive-write-finish",
+     lambda t: mutate_action(t, "Finish(c) ==", "Crash(r) ==", "/\\ lastCompletedSeq' = propSeq[c]\n               /\\ lastCompletedValue' = propValue[c]", "/\\ UNCHANGED <<lastCompletedSeq, lastCompletedValue>>")),
+]
+
+
+def main() -> None:
+    private = TASK / "private"
+    (private / "oracle").mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ORACLE / "Solution.tla", private / "oracle/Solution.tla")
+    (private / "traces.yaml").write_text(
+        yaml.safe_dump(
+            {"schema_version": "1.0", "task_id": "abd-read-repair-register", "witnesses": [*positive, *negative]},
+            sort_keys=False,
+            width=110,
+        ),
+        encoding="utf-8",
+    )
+
+    if MUTANT_ROOT.exists():
+        shutil.rmtree(MUTANT_ROOT)
+    MUTANT_ROOT.mkdir(parents=True)
+    records = []
+    for mutant_id, kind, description, distinguishing_witness, transform in mutations:
+        destination = MUTANT_ROOT / mutant_id
+        destination.mkdir()
+        (destination / "Solution.tla").write_text(transform(oracle_text), encoding="utf-8")
+        shutil.copyfile(ORACLE / "Solution.cfg", destination / "Solution.cfg")
+        shutil.copyfile(ORACLE / "submission.json", destination / "submission.json")
+        records.append({
+            "mutant_id": mutant_id,
+            "kind": kind,
+            "description": description,
+            "changed_assumption": description,
+            "distinguishing_witness": distinguishing_witness,
+            "machine_distinguished": False,
+            "audit_result_digest": None,
+            "failed_gates": [],
+        })
+    (private / "mutants.yaml").write_text(
+        yaml.safe_dump(
+            {"schema_version": "1.0", "task_id": "abd-read-repair-register", "mutants": records},
+            sort_keys=False,
+            width=110,
+        ),
+        encoding="utf-8",
+    )
+    (private / "fairness-lassos.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": "1.0",
+                "task_id": "abd-read-repair-register",
+                "cases": [
+                    {"case_id": "fair-progress", "check_id": "fair-progress", "fairness_variant": "required query, selection, propagation, and finish fairness", "expected_liveness": True, "description": "A stable available majority completes every begun operation."},
+                    {"case_id": "unfair-stutter", "check_id": "unfair-stutter", "fairness_variant": "none", "expected_liveness": False, "description": "An invoked operation may stutter forever."},
+                    {"case_id": "no-query", "check_id": "missing-query-fairness", "fairness_variant": "without query response fairness", "expected_liveness": False, "description": "A query may wait forever despite an available majority."},
+                    {"case_id": "no-propagate", "check_id": "missing-propagate-fairness", "fairness_variant": "without propagation fairness", "expected_liveness": False, "description": "Read repair or a write may wait forever after selection."},
+                ],
+            },
+            sort_keys=False,
+            width=120,
+        ),
+        encoding="utf-8",
+    )
+
+
+if __name__ == "__main__":
+    main()

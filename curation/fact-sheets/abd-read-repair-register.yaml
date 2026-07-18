@@ -1,0 +1,72 @@
+schema_version: "1.0"
+task_id: abd-read-repair-register
+source:
+  source_id: attiya-bar-noy-dolev-register
+  doi: 10.1145/200836.200869
+  venue: Journal of the ACM
+  year: 1995
+  artifact_url: https://doi.org/10.1145/200836.200869
+  license: independently-authored-oracle
+  redistribution_reviewed_by: null
+operational_model:
+  participants:
+    - one distinguished writer and at least one reader
+    - at least three crash-recovery storage replicas
+  constants:
+    Client: finite set with at least two members
+    Replica: finite set with at least three members
+    Value: finite nonempty set
+    Bottom: sentinel outside all identifier and value sets
+    Writer: distinguished member of Client
+    MaxSeq: positive bounded timestamp
+  state_variables:
+    - per-client query and propagation phase
+    - frozen query response maps and responder sets
+    - selected timestamp/value and propagation acknowledgements
+    - persistent replica timestamp/value pairs and availability
+    - invocation timestamp, result, and completed-write summary
+  transitions:
+    - begin a bounded write or read
+    - freeze an available replica response
+    - select a maximum response after a strict-majority query
+    - write back the selected pair to a strict majority
+    - complete only after read repair or write propagation
+    - crash and recover replicas without losing storage
+  communication:
+    delivery: nondeterministic response receipt
+    ordering: unordered asynchronous messages abstracted as receipt actions
+    duplication: idempotent responder and acknowledgement sets
+    authentication: non-Byzantine identities
+  faults:
+    - crash-recovery replicas with persistent storage
+    - clients do not fail
+  timing: asynchronous with a conditional stable-majority progress premise
+  fairness:
+    - weak fairness for query, selection, propagation, and completion actions
+properties:
+  safety:
+    - strict-majority quorum intersection
+    - persistent timestamp monotonicity
+    - equal timestamps never name conflicting values
+    - reads propagate before returning
+    - a read cannot return older than the completed write visible at invocation
+  liveness:
+    - every begun operation completes given an eventually continuously available fixed quorum
+finite_abstraction:
+  small: {clients: 2, replicas: 3, values: 1, max_sequence: 1, oracle_distinct_states: 96392}
+  medium: {clients: 2, replicas: 3, values: 2, max_sequence: 1, oracle_distinct_states: 166792}
+  edge: {clients: 2, replicas: 3, values: 1, identifiers_permuted: true, oracle_distinct_states: 96392}
+  exhaustive_small_under_120_seconds: true
+selection_scores:
+  operational_completeness: 3
+  semantic_richness: 3
+  bounded_modelability: 3
+  oracle_evidence: 2
+  contamination_resistance: 2
+  total: 13
+review:
+  expert_a: benchmark-curator-a
+  expert_b: null
+  expert_c: null
+  disagreements: []
+  disposition: selected_for_private_pilot
