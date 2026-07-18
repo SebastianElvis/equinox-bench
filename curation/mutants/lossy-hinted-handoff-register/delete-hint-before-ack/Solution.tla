@@ -99,6 +99,8 @@ RetryWrite(c, target, holder) ==
   /\ IF target \in up
         THEN holder = target
         ELSE holder \notin Home
+  /\ Cardinality(network \cup {Msg("write", c, NoReplica, holder, target,
+              epoch[c], pending[c])}) <= MaxNetwork
   /\ network' =
        network \cup
          {Msg("write", c, NoReplica, holder, target,
@@ -172,6 +174,8 @@ RetryRead(c, r) ==
   /\ c \in Client
   /\ r \in up
   /\ phase[c] = "reading"
+  /\ Cardinality(network \cup {Msg("read", c, NoReplica, r, NoReplica,
+              epoch[c], {})}) <= MaxNetwork
   /\ network' =
        network \cup
          {Msg("read", c, NoReplica, r, NoReplica,
@@ -223,6 +227,8 @@ RetryRepair(c, r) ==
   /\ phase[c] = "repairing"
   /\ r \in up
   /\ r \in Home \cup readAcks[c]
+  /\ Cardinality(network \cup {Msg("repair", c, NoReplica, r, NoReplica,
+              epoch[c], context[c])}) <= MaxNetwork
   /\ network' =
        network \cup
          {Msg("repair", c, NoReplica, r, NoReplica,
@@ -252,6 +258,7 @@ RetryHint(holder, target, ver) ==
   /\ target \in up
   /\ ver \in Version
   /\ [target |-> target, version |-> ver] \in hints[holder]
+  /\ Cardinality(network \cup {Msg("hint", NoClient, holder, target, target, 0, {ver})}) <= MaxNetwork
   /\ network' =
        network \cup
          {Msg("hint", NoClient, holder, target, target, 0, {ver})}
@@ -415,7 +422,7 @@ Service(m) ==
   \/ DeliverHintAck(m)
 
 MessageServiceFairness ==
-  SF_vars(\E m \in network : Service(m))
+  WF_vars(\E m \in network : Service(m))
 
 CompletionFairness ==
   /\ \A c \in Client : WF_vars(CompleteWrite(c))

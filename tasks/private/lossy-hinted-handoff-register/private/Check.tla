@@ -172,7 +172,7 @@ HiddenRequiredFairness ==
   /\ SF_HiddenVars(\E m \in network : DeliverRepair(m))
   /\ SF_HiddenVars(\E m \in network : DeliverHint(m))
   /\ SF_HiddenVars(\E m \in network : DeliverHintAck(m))
-  /\ SF_HiddenVars(\E m \in network : HiddenService(m))
+  /\ WF_HiddenVars(\E m \in network : HiddenService(m))
   /\ \A c \in Client : WF_HiddenVars(CompleteWrite(c))
   /\ \A c \in Client : WF_HiddenVars(CompleteRead(c))
 

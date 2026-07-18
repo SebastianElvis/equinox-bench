@@ -91,6 +91,8 @@ BeginWrite(c, val) ==
   /\ UNCHANGED <<up, store, hints, context, network>>
 
 RetryWrite(c, target, holder) ==
+  LET msg == Msg("write", c, NoReplica, holder, target,
+                 epoch[c], pending[c]) IN
   /\ c \in Client
   /\ target \in Home
   /\ holder \in up
@@ -99,10 +101,8 @@ RetryWrite(c, target, holder) ==
   /\ IF target \in up
         THEN holder = target
         ELSE holder \notin Home
-  /\ network' =
-       network \cup
-         {Msg("write", c, NoReplica, holder, target,
-              epoch[c], pending[c])}
+  /\ Cardinality(network \cup {msg}) <= MaxNetwork
+  /\ network' = network \cup {msg}
   /\ UNCHANGED <<up, store, hints, phase, epoch, context, pending,
                  writeAcks, readAcks, readSeen>>
 
@@ -169,13 +169,13 @@ BeginRead(c) ==
   /\ UNCHANGED <<up, store, hints, context, network>>
 
 RetryRead(c, r) ==
+  LET msg == Msg("read", c, NoReplica, r, NoReplica,
+                 epoch[c], {}) IN
   /\ c \in Client
   /\ r \in up
   /\ phase[c] = "reading"
-  /\ network' =
-       network \cup
-         {Msg("read", c, NoReplica, r, NoReplica,
-              epoch[c], {})}
+  /\ Cardinality(network \cup {msg}) <= MaxNetwork
+  /\ network' = network \cup {msg}
   /\ UNCHANGED <<up, store, hints, phase, epoch, context, pending,
                  writeAcks, readAcks, readSeen>>
 
@@ -219,14 +219,14 @@ CompleteRead(c) ==
                  readAcks, readSeen, network>>
 
 RetryRepair(c, r) ==
+  LET msg == Msg("repair", c, NoReplica, r, NoReplica,
+                 epoch[c], context[c]) IN
   /\ c \in Client
   /\ phase[c] = "repairing"
   /\ r \in up
   /\ r \in Home \cup readAcks[c]
-  /\ network' =
-       network \cup
-         {Msg("repair", c, NoReplica, r, NoReplica,
-              epoch[c], context[c])}
+  /\ Cardinality(network \cup {msg}) <= MaxNetwork
+  /\ network' = network \cup {msg}
   /\ UNCHANGED <<up, store, hints, phase, epoch, context, pending,
                  writeAcks, readAcks, readSeen>>
 
@@ -248,13 +248,13 @@ FinishRead(c) ==
                  writeAcks, readAcks, readSeen, network>>
 
 RetryHint(holder, target, ver) ==
+  LET msg == Msg("hint", NoClient, holder, target, target, 0, {ver}) IN
   /\ holder \in up
   /\ target \in up
   /\ ver \in Version
   /\ [target |-> target, version |-> ver] \in hints[holder]
-  /\ network' =
-       network \cup
-         {Msg("hint", NoClient, holder, target, target, 0, {ver})}
+  /\ Cardinality(network \cup {msg}) <= MaxNetwork
+  /\ network' = network \cup {msg}
   /\ UNCHANGED <<up, store, hints, phase, epoch, context, pending,
                  writeAcks, readAcks, readSeen>>
 
@@ -410,7 +410,7 @@ Service(m) ==
   \/ DeliverHintAck(m)
 
 MessageServiceFairness ==
-  SF_vars(\E m \in network : Service(m))
+  WF_vars(\E m \in network : Service(m))
 
 CompletionFairness ==
   /\ \A c \in Client : WF_vars(CompleteWrite(c))

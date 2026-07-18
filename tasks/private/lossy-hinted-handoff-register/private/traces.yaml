@@ -699,7 +699,8 @@ witnesses:
     - c0
     - r1
     post:
-      network: '{Msg("repair", c0, NoReplica, r1, NoReplica, epoch[c0], context[c0])}'
+      network: '{[kind |-> "repair", client |-> c0, src |-> NoReplica, dst |-> r1, target |-> NoReplica, epoch |-> epoch[c0],
+        versions |-> context[c0]]}'
   - action: DeliverRepair
     arguments:
     - 'CHOOSE m \in network : m.kind = "repair"'

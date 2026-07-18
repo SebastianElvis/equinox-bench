@@ -100,7 +100,7 @@ store or hint.
 # Fairness
 
 Arbitrary message loss or crashes can prevent progress forever, so there is no
-unconditional availability claim. Aggregate message service is fair: while the
+unconditional availability claim. Aggregate message service is weakly fair: while the
 bounded network remains nonempty, some queued message is eventually either
 delivered when applicable or dropped, with the choice remaining
 nondeterministic. Thus a completely clogged network eventually frees a slot;
@@ -108,8 +108,11 @@ the model does not promise FIFO service or per-message starvation freedom.
 Read retries are strongly fair for every client/replica pair. For every
 client/replica pair's current epoch, matching read-request delivery and
 read-response delivery are also strongly fair, so aggregate service cannot
-defeat a stable read quorum. Other retries and deliveries are strongly fair in
-aggregate. Completion actions are weakly fair; crash, recovery, operation
+defeat a stable read quorum. Each other retry or delivery family is strongly
+fair in aggregate: write retry, write delivery, write-ack delivery, repair
+retry, repair delivery, hint retry, hint delivery, and hint-ack delivery are
+separate fairness obligations. Completion actions are weakly fair; crash,
+recovery, operation
 starts, and optional repair termination are not fair.
 
 The liveness obligation is conditional: if from some point onward at least

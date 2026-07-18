@@ -7,7 +7,7 @@ mutants:
   changed_assumption: One fallback can count twice for two homes.
   distinguishing_witness: negative-single-holder-double-count
   machine_distinguished: true
-  audit_result_digest: sha256:41f19373eb95a9bcffefda32863c18b93cb09f07e2201197859c88d891f460d3
+  audit_result_digest: sha256:d2f63f2437e0eba213b44eefcf1aec01b1739220d76251369bae8d6950cde9b6
   failed_gates:
   - negative_exclusion
   - under_specification
@@ -18,18 +18,17 @@ mutants:
   changed_assumption: Sloppy placement ignores home availability.
   distinguishing_witness: negative-substitute-up-home
   machine_distinguished: true
-  audit_result_digest: sha256:eef4f332709c6f9eb615785b45a5829e06ea3d16db657a1a4b5a68e4e9e182df
+  audit_result_digest: sha256:0f82f4f109a40e719a73a2ac35b9283004b4a96a1a0176d4880ff06d863b5231
   failed_gates:
   - negative_exclusion
   - over_specification
-  - liveness
 - mutant_id: omit-fallback-hint
   kind: missing_acknowledgement
   description: Store a fallback write without persisting its handoff hint.
   changed_assumption: Fallback storage has no handoff obligation.
   distinguishing_witness: positive-fallback-hint
   machine_distinguished: true
-  audit_result_digest: sha256:fb5e2b17d3e861625392031f5cb7a102811039d3b3f924e01702b301bd2c7390
+  audit_result_digest: sha256:5ef232f06af6daa9b37dfb1db790f2b7a7a2f7f87a025af7938769fb34a068cf
   failed_gates:
   - non_vacuity
   - positive_inclusion
@@ -42,7 +41,7 @@ mutants:
   changed_assumption: Handoff delivery is assumed reliable.
   distinguishing_witness: positive-lost-hint-ack
   machine_distinguished: true
-  audit_result_digest: sha256:832bb97059a6ee0e13af05a148c8fe72f2cb8d55be87fef4e284f6c0174dea5c
+  audit_result_digest: sha256:7a0a628413844a9fa2b1cfdf59189f8320005ac3c8fa1d8ad786fa918c32d496
   failed_gates:
   - positive_inclusion
   - negative_exclusion
@@ -54,7 +53,7 @@ mutants:
   changed_assumption: Hint state is volatile.
   distinguishing_witness: positive-retry-hint
   machine_distinguished: true
-  audit_result_digest: sha256:21f75f49432b23cb4714607ceceb3773d59596e339fb8dcff778b7b9fd0711c0
+  audit_result_digest: sha256:a3eb37e7118be02422a50e1b150d8e46f76f204954e74887c4c4f7edeb9a882c
   failed_gates:
   - under_specification
   - over_specification
@@ -64,7 +63,7 @@ mutants:
   changed_assumption: Concurrent versions may be silently resolved.
   distinguishing_witness: positive-concurrent-siblings
   machine_distinguished: true
-  audit_result_digest: sha256:9922079b6fadd54129448be145b9004abcc877eadf0b2c96bdd80257d28070d6
+  audit_result_digest: sha256:deed070fa0be05ad67a6442fb73b93da34f41e19ac68b9f102db830c27793315
   failed_gates:
   - positive_inclusion
   - under_specification
@@ -75,14 +74,13 @@ mutants:
   changed_assumption: Vector-clock dominance never prunes.
   distinguishing_witness: positive-deliver-home-write
   machine_distinguished: true
-  audit_result_digest: sha256:550cf170e6711a27f3d5e4e80bdc03ffca83e65550ee697c9c719a7adb327d5a
+  audit_result_digest: sha256:168a85d4a640a2044fe41531993dcc813d8dc6f81ea2e345a785f83916bd3f1a
   failed_gates:
   - execution
   - negative_exclusion
   - under_specification
   - over_specification
   - safety
-  - liveness
   - robustness
 - mutant_id: repair-one-sibling
   kind: reordered_message
@@ -90,27 +88,26 @@ mutants:
   changed_assumption: Repair may collapse conflicts.
   distinguishing_witness: positive-multi-sibling-read-repair
   machine_distinguished: true
-  audit_result_digest: sha256:16886f463ede73ae226d1e9b501b586b0e4e8caee293e557e1c4685add9c81bf
+  audit_result_digest: sha256:39f965d2ddd427295af8fbc9a29eb2ccf7157feadbd0089577639eab195039a9
   failed_gates:
   - positive_inclusion
-  - liveness
 - mutant_id: accept-stale-read-response
   kind: stale_epoch
   description: Accept read responses without matching the current epoch.
   changed_assumption: Stale responses belong to the current read.
   distinguishing_witness: negative-stale-read-response
   machine_distinguished: true
-  audit_result_digest: sha256:453c70223f1079c5fc1af75e30c500e7ef2e62ddf97400fdf1894703efb3f6c3
+  audit_result_digest: sha256:5e18fe8cd7f82e98b8f1e5dc77234967af814c7e35ce5e1ec74bf308310c365d
   failed_gates:
+  - positive_inclusion
   - negative_exclusion
-  - liveness
 - mutant_id: complete-read-one-response
   kind: quorum_threshold
   description: Complete a read after one response.
   changed_assumption: A singleton response is a read quorum.
   distinguishing_witness: negative-complete-one-read-response
   machine_distinguished: true
-  audit_result_digest: sha256:b13613172436119ae9f9a89189a97db4322d6b2531b669260d60a3e0ee6d5f9e
+  audit_result_digest: sha256:db36a3203fbba3b35c23034027ce77ffb804b0cf69e9299c4b13aa8a917475de
   failed_gates:
   - negative_exclusion
   - over_specification
@@ -120,8 +117,9 @@ mutants:
   changed_assumption: A down-destination message may occupy the final slot forever.
   distinguishing_witness: positive-begin-read
   machine_distinguished: true
-  audit_result_digest: sha256:40137a4ce6e16fdef2dc94fecd44f497ba2f67957e863acdfb12a4b50d3837d7
+  audit_result_digest: sha256:030358df00032e340051f665502ee9a7fcf82802929d04977b1c169b943e8cc9
   failed_gates:
+  - over_specification
   - liveness
 - mutant_id: retry-hint-while-target-down
   kind: dropped_guard
@@ -129,8 +127,7 @@ mutants:
   changed_assumption: Handoff retry ignores target availability.
   distinguishing_witness: negative-hint-to-down-target
   machine_distinguished: true
-  audit_result_digest: sha256:23c4254d96fe1e80b86b557c21677ea5ebcc71e13fa3026095efded71961f770
+  audit_result_digest: sha256:2cc5eddc9e2b306e16d3727c804a7af4a57558bd0d19e320f0ce60e3b3c4fec0
   failed_gates:
   - negative_exclusion
   - over_specification
-  - liveness

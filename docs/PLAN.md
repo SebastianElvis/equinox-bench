@@ -313,6 +313,34 @@ should be reclassified downward rather than discarded. Future hard/expert
 tasks must add discriminators that reduce resource-independent semantic
 success, not manufacture apparent difficulty through token accounting.
 
+The first seed-1 run on pilot 21, `lossy-hinted-handoff-register`, is
+superseded in full because it exercised prompt version 1.0 and task digest
+`sha256:523a3ee4a3b1bec80f55d4af346f450190d00466f8534e3a907b5539aa902e06`,
+not the corrected task. It remains historical resource diagnostics only:
+Fable used 282,284 tokens, nine tool calls, and 663.492 seconds before
+per-invocation termination without a manifest; Sol used 4,540,150 verified
+tokens, 36 tool calls, and 1,492.006 seconds, produced a valid package, and
+was classified post hoc over budget. Neither is an official result for the
+corrected task, and neither contributes semantic-hardness evidence.
+
+That checkpoint found three task defects. One positive trace used the
+oracle-only `Msg` constructor, the oracle retry actions could propose a
+successor beyond `MaxNetwork` before TLC applied the state constraint, and the
+fairness prose did not say whether the non-read action families were separate
+strong-fairness obligations. Prompt version 1.1 now says aggregate message
+service is weakly fair and enumerates the eight separately strongly fair
+retry/delivery families. The trace uses only the public observable record
+schema, and every retry action enforces the network bound directly. The final
+task digest is
+`sha256:a5298557f70da32dcce5d6abefb098c107259b91966655dec9efcb2373779dfc`.
+All 43 traces (21 positive and 22 negative) pass, all 12 retained mutants are
+killed, and the golden oracle passes all ten gate families both locally and in
+the network-disabled container. Both golden runs have submission digest
+`sha256:e828e8dfb534ce18289822aa988132e164ddda7b040d94fb571df1e1584236f3`
+and exactly 1,121,970 aggregate distinct states. Fresh seed-1 Fable and Sol
+runs on prompt version 1.1 are required before reporting an official or
+resource-independent result for pilot 21.
+
 The Codex CLI currently reports authoritative token usage only in its terminal
 `turn.completed` event. The runner cannot preempt at 250,000 tokens within a
 turn; Codex compliance is post-hoc. Claude usage is visible only between model
