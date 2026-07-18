@@ -85,31 +85,17 @@ NoRenewed == ~ReachRenewed
 
 Chosen == CHOOSE c \in Client : TRUE
 
-LiveInit ==
-    /\ realTime = 0
-    /\ clock = [a \in HiddenActor |-> 0]
-    /\ phase =
-         [c \in Client |-> IF c = Chosen THEN "collecting" ELSE "idle"]
-    /\ attemptFence =
-         [c \in Client |-> IF c = Chosen THEN 1 ELSE 0]
-    /\ responses = [c \in Client |-> {}]
-    /\ responseUntil = [c \in Client |-> [s \in Server |-> 0]]
-    /\ deadline = [c \in Client |-> 0]
-    /\ active = {}
-    /\ up = Server
-    /\ grantOwner = [s \in Server |-> NoClient]
-    /\ grantFence = [s \in Server |-> 0]
-    /\ grantUntil = [s \in Server |-> 0]
-    /\ resourceFence = 0
-    /\ uses = [c \in Client |-> 0]
+LiveInit == Init
 
+InvokeSystem == BeginAcquire(Chosen, 1)
 GrantSystem == \E s \in Server : Grant(s, Chosen)
 ActivateSystem == Activate(Chosen)
-LiveNext == GrantSystem \/ ActivateSystem
+LiveNext == InvokeSystem \/ GrantSystem \/ ActivateSystem
 
 FairSpec ==
     /\ LiveInit
     /\ [][LiveNext]_HiddenVars
+    /\ WF_HiddenVars(InvokeSystem)
     /\ WF_HiddenVars(GrantSystem)
     /\ WF_HiddenVars(ActivateSystem)
 
@@ -118,11 +104,13 @@ UnfairSpec == LiveInit /\ [][LiveNext]_HiddenVars
 NoGrantFairSpec ==
     /\ LiveInit
     /\ [][LiveNext]_HiddenVars
+    /\ WF_HiddenVars(InvokeSystem)
     /\ WF_HiddenVars(ActivateSystem)
 
 NoActivateFairSpec ==
     /\ LiveInit
     /\ [][LiveNext]_HiddenVars
+    /\ WF_HiddenVars(InvokeSystem)
     /\ WF_HiddenVars(GrantSystem)
 
 HiddenLiveness == <>(Chosen \in active)

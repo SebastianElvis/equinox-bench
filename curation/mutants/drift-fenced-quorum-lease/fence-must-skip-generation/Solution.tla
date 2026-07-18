@@ -126,7 +126,6 @@ RenewGrant(s, c) ==
     /\ c \in Client
     /\ s \in up
     /\ phase[c] = "renewing"
-    /\ ValidActive(c)
     /\ grantOwner[s] = c
     /\ grantFence[s] = attemptFence[c]
     /\ clock[s] < grantUntil[s]

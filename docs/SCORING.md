@@ -48,6 +48,14 @@ representation: their oracle-inclusion direction is evaluated through the
 projected positive trace basis rather than by forcing an invalid one-to-one
 auxiliary-state mapping.
 
+Curator temporal fixtures conventionally name their state tuple `HiddenVars`.
+Before TLC runs a private fixture, the evaluator expands that tuple to every
+variable declared by the candidate. This preserves candidate auxiliary state
+across fixture stuttering steps; otherwise a correct model with an extra
+history variable can fail because the private temporal specification leaves
+that variable unspecified. Fixture initial predicates must still begin from
+candidate `Init` (or otherwise initialize the full candidate state).
+
 ## Repeated runs
 
 Report mean pass@1 across three fixed seeds as the primary result. Report

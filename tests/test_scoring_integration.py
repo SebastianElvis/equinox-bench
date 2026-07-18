@@ -11,6 +11,7 @@ from tla_agent_bench.scoring import (
     _oracle_refinement_config,
     _oracle_refinement_module,
     _rename_tla_module,
+    _rewrite_hidden_vars,
     score_task,
 )
 from tla_agent_bench.toolchain import TlaToolchain
@@ -49,6 +50,19 @@ def test_oracle_refinement_artifacts_are_well_formed(tmp_path: Path) -> None:
     }
     assert _declared_tla_variables("VARIABLE x\nVARIABLE y\n") == {"x", "y"}
     assert _declared_tla_variables("VARIABLES x, tuple[1]\n") is None
+
+    hidden = """---------------- MODULE Check ----------------
+EXTENDS Solution
+HiddenVars ==
+    <<phase, messages>>
+FairSpec == Init /\\ [][Next]_HiddenVars
+===========================================================
+"""
+    rewritten_hidden = _rewrite_hidden_vars(
+        hidden, {"phase", "messages", "acceptedFence"}
+    )
+    assert "HiddenVars == <<acceptedFence, messages, phase>>" in rewritten_hidden
+    assert "<<phase, messages>>" not in rewritten_hidden
 
     config = tmp_path / "small.cfg"
     config.write_text(

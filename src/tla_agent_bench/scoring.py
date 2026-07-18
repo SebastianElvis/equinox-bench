@@ -97,6 +97,17 @@ def _declared_tla_variables(source: str) -> set[str] | None:
     return variables if found else None
 
 
+def _rewrite_hidden_vars(source: str, declared_variables: set[str]) -> str:
+    """Make curator temporal fixtures stutter over the candidate's full state."""
+    variable_tuple = "<<" + ", ".join(sorted(declared_variables)) + ">>"
+    return re.sub(
+        r"(?ms)^HiddenVars\s*==\s*<<.*?>>",
+        f"HiddenVars == {variable_tuple}",
+        source,
+        count=1,
+    )
+
+
 def _candidate_inclusion_module(observable_variables: list[str]) -> str:
     substitutions = ", ".join(f"{name} <- {name}" for name in observable_variables)
     instance = "C == INSTANCE Candidate"
@@ -220,6 +231,17 @@ def score_task(
             work,
         )
 
+        candidate_source = (work / "Solution.tla").read_text(encoding="utf-8")
+        declared_variables = _declared_tla_variables(candidate_source)
+        if declared_variables is not None:
+            for module_path in work.glob("*.tla"):
+                if module_path.name == "Solution.tla":
+                    continue
+                source = module_path.read_text(encoding="utf-8")
+                rewritten = _rewrite_hidden_vars(source, declared_variables)
+                if rewritten != source:
+                    module_path.write_text(rewritten, encoding="utf-8")
+
         if manifest.mode == SubmissionMode.PLUSCAL:
             translated = toolchain.translate_pluscal("Solution.tla", work)
             results[Gate.PACKAGE_BUILD].append(
@@ -244,7 +266,6 @@ def score_task(
             observable_variables = [
                 variable.name for variable in task.observable.variables
             ]
-            candidate_source = (work / "Solution.tla").read_text(encoding="utf-8")
             (work / "Oracle.tla").write_text(
                 _rename_tla_module(
                     oracle_source.read_text(encoding="utf-8"),
@@ -312,7 +333,6 @@ def score_task(
                     )
                 )
 
-            declared_variables = _declared_tla_variables(candidate_source)
             if declared_variables == set(observable_variables):
                 (work / "Candidate.tla").write_text(
                     _rename_tla_module(candidate_source, "Candidate"),
