@@ -20,7 +20,7 @@ constants:
   MaxPop: positive_integer
 observable:
   variables:
-    - {name: phase, tla_type: "[Proc -> Phase]", description: Per-thread fine-grained operation phase.}
+    - {name: phase, tla_type: "[Proc -> {idle, pushProtectTail, pushValidateTail, pushReadNext, pushCAS, pushFinish, popProtectHead, popValidateHead, popReadNext, popProtectNext, popValidateNext, popReadTail, popCAS, popEmpty, popRetire, scan}]", description: Per-thread fine-grained operation phase using the exact prompt strings.}
     - {name: head, tla_type: "Node", description: Current sentinel address.}
     - {name: tail, tla_type: "Node", description: Shared possibly one-link-lagging tail.}
     - {name: chain, tla_type: "duplicate-free Seq(Node)", description: Physical chain from sentinel through real tail.}

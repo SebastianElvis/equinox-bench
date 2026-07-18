@@ -16,7 +16,11 @@ updates are atomic.
 
 Expose exactly the following state:
 
-- `phase`, each thread's fine-grained control phase;
+- `phase`, each thread's fine-grained control phase. Its exact string values
+  are `idle`, `pushProtectTail`, `pushValidateTail`, `pushReadNext`, `pushCAS`,
+  `pushFinish`, `popProtectHead`, `popValidateHead`, `popReadNext`,
+  `popProtectNext`, `popValidateNext`, `popReadTail`, `popCAS`, `popEmpty`,
+  `popRetire`, and `scan`;
 - `head`, `tail`, and `chain`, where `chain` lists physical addresses from the
   current sentinel through the real tail;
 - `allocated`, `payload`, `next`, and `generation` for the finite allocator;

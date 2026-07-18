@@ -114,6 +114,15 @@ The target remains unproven until all scored tasks exist and both frontier
 agents have completed the published three-run seed schedule under the official
 resource limits.
 
+The first seed-1 pilot-11 calibration exposed an interface-authoring defect:
+`phase` was observable, but its exact string enumeration was absent from the
+prompt while hidden checks compared those values. The prompt and manifest now
+state the exact phase domain. That original run remains diagnostic only and
+must be replaced on the corrected task version. After normalizing only those
+labels, the Codex submission still failed oracle refinement because it
+incorrectly required every unprotected scan candidate to be reclaimed before
+`FinishScan`; the prose explicitly permits protected retired nodes to remain.
+
 ## Per-task definition of done
 
 A task is not a completed milestone until all of the following are true:
