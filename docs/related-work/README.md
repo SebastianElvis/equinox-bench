@@ -46,4 +46,19 @@ to vacuous solutions.
 | [An Evaluation of Requirements Modeling for Cyber-Physical Systems via LLMs](https://arxiv.org/abs/2408.02450) | Technical report, 2024 | Evaluates seven LLMs on requirements-modeling tasks for CPS. | [PDF](2408.02450-cps-requirements-modeling.pdf) |
 | [ARTEMIS: Automating Requirements Formalization](https://doi.org/10.1145/3744916.3787815) | ICSE 2026 | Uses multiple plausible interpretations and low-complexity distinguishing traces to validate NL-to-temporal-logic translations. | [PDF](icse2026-artemis-requirements-formalization.pdf) |
 
-All 23 retained works are stored here as PDFs.
+All 23 retained benchmark works are stored here as PDFs.
+
+## Protocol-source material for dataset construction
+
+These papers are not competing AI benchmarks. They are frozen primary sources
+for the composed hazard-protected Michael–Scott queue pilot:
+
+| Work | Venue | Dataset role | Local copy |
+|---|---|---|---|
+| [Simple, Fast, and Practical Non-Blocking and Blocking Concurrent Queue Algorithms](https://doi.org/10.1145/248052.248106) | PODC 1996 | Queue sentinel, helping, and CAS linearization semantics. | [PDF](1996-michael-scott-queue.pdf) |
+| [Hazard Pointers: Safe Memory Reclamation for Lock-Free Objects](https://doi.org/10.1109/TPDS.2004.8) | IEEE TPDS 2004 | Publish/validate, retirement, scan, reclamation, and ABA-safe reuse semantics. | [PDF](2004-hazard-pointers.pdf) |
+| [Modular Verification of Safe Memory Reclamation in Concurrent Separation Logic](https://doi.org/10.1145/3622827) | OOPSLA 2023 | Mechanized integration oracle evidence for a Michael–Scott queue using two hazard shields and reusable allocation. | [PDF](2023-modular-safe-memory-reclamation.pdf) |
+
+The corresponding artifact is pinned at
+`kaist-cp/smr-verification@53fdc1648c17c5527c2499ed0ad10d55c01e1344`
+and is BSD-3-Clause licensed.

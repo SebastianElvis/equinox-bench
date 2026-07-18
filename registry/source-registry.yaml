@@ -96,3 +96,39 @@ sources:
     license_verified: true
     public_tla_exposure: none
     notes: Pinned source for x86 store-buffering, message-passing, and mfence litmus behavior; used with a newly authored finite TLA+ store-buffer oracle.
+  - source_id: michael-scott-queue-podc-1996
+    title: Simple, Fast, and Practical Non-Blocking and Blocking Concurrent Queue Algorithms
+    kind: paper
+    url: https://doi.org/10.1145/248052.248106
+    revision: null
+    venue: PODC
+    year: 1996
+    doi: 10.1145/248052.248106
+    license: ACM copyright; repository research copy
+    license_verified: true
+    public_tla_exposure: none
+    notes: Defines the linked sentinel queue, lagging-tail helping, and CAS linearization points used by the composed queue/reclamation pilot.
+  - source_id: michael-hazard-pointers-tpds-2004
+    title: "Hazard Pointers: Safe Memory Reclamation for Lock-Free Objects"
+    kind: paper
+    url: https://doi.org/10.1109/TPDS.2004.8
+    revision: null
+    venue: IEEE Transactions on Parallel and Distributed Systems
+    year: 2004
+    doi: 10.1109/TPDS.2004.8
+    license: IEEE copyright; repository research copy
+    license_verified: true
+    public_tla_exposure: none
+    notes: Defines publish-then-validate protection, retirement, hazard scanning, safe reclamation, and reuse without ABA.
+  - source_id: smr-verification-oopsla-2023
+    title: Modular Verification of Safe Memory Reclamation in Concurrent Separation Logic
+    kind: artifact_repository
+    url: https://github.com/kaist-cp/smr-verification
+    revision: 53fdc1648c17c5527c2499ed0ad10d55c01e1344
+    venue: OOPSLA
+    year: 2023
+    doi: 10.1145/3622827
+    license: BSD-3-Clause
+    license_verified: true
+    public_tla_exposure: none
+    notes: Mechanized Iris/Rocq artifact containing the Michael-Scott queue integrated with two hazard shields, retirement, and an allocator that reuses freed locations.

@@ -1,0 +1,108 @@
+schema_version: "1.0"
+task_id: hazard-protected-ms-queue
+source:
+  source_id: smr-verification-oopsla-2023
+  doi: 10.1145/3622827
+  venue: OOPSLA
+  year: 2023
+  artifact_url: https://github.com/kaist-cp/smr-verification/tree/53fdc1648c17c5527c2499ed0ad10d55c01e1344/theories/hazptr
+  license: BSD-3-Clause
+  redistribution_reviewed_by: null
+operational_model:
+  participants:
+    - exactly two worker threads that may push, pop, help, retire, and scan
+    - a finite allocator whose physical node addresses may be reused
+  constants:
+    Proc: finite set of exactly two model values
+    Node: finite set containing at least three reusable addresses
+    Value: finite nonempty set of queue values
+    None: model value outside Node and Value
+    MaxPush: positive per-thread push bound
+    MaxPop: positive per-thread pop bound
+  state_variables:
+    - per-thread operation and fine-grained control phase
+    - head and possibly lagging tail pointers
+    - allocated-address set, node payloads, next links, and generations
+    - two published hazard slots per thread
+    - saved head, tail, next, and generation observations
+    - per-thread newly allocated node and pending value
+    - per-thread retired-address sets and incremental hazard-scan snapshots
+    - per-thread return value and bounded operation counters
+    - abstract FIFO contents changed only at queue linearization points
+  initial_states:
+    - one allocated sentinel is both head and tail
+    - the sentinel next link is None and the abstract queue is empty
+    - every other address is free with an initial generation
+    - all hazard slots, saved pointers, retired sets, and scan snapshots are empty
+    - both threads are idle with zero completed operations
+  transitions:
+    - a push allocates a free address, increments its generation, and initializes payload and next
+    - a pusher protects and validates the current tail before dereferencing it
+    - a pusher either helps a lagging tail or CAS-links its fresh node at the real tail
+    - successful link is the push linearization point; tail swing is best-effort cleanup
+    - a pop publishes the current head then validates that the protected address and generation are still current
+    - a pop reads and protects head.next, validates it, and distinguishes empty, lagging-tail, and removable cases
+    - a pop may help tail before CAS-advancing head to the next sentinel
+    - successful head swing is the nonempty-pop linearization point and returns the next node's payload
+    - the detached old sentinel is retired only after tail no longer names it
+    - a scanner incrementally snapshots both hazard slots of both threads
+    - a retired address may be reclaimed only if absent from the completed scan snapshot
+    - reclamation clears node fields and makes the physical address available for later generation-tagged reuse
+    - failed validation or CAS retries without completing or duplicating an abstract operation
+  communication:
+    delivery: shared-memory atomic reads, writes, and single-location compare-and-swap
+    ordering: sequential consistency in v1; weak-memory composition is reserved for a later semantic variant
+    duplication: not applicable
+    authentication: not applicable
+  faults:
+    - threads may pause indefinitely in designated unfair checks while their published hazards remain visible
+    - there are no crashes that erase shared queue, hazard, retirement, or allocator state
+  timing: asynchronous fine-grained interleaving with arbitrary pauses
+  fairness:
+    - weak fairness for each enabled worker program step
+    - weak fairness for completing each begun finite hazard scan
+properties:
+  safety:
+    - abstract contents are FIFO and agree with the reachable linked nodes after the sentinel
+    - head and tail name allocated reachable nodes and tail lags by at most one link
+    - no free address is reachable, retired, or published in a hazard slot
+    - a node is dereferenced only after its address and generation were protected and validated
+    - retired nodes are unreachable and cannot be reclaimed while present in a completed scan snapshot
+    - reuse increments generation, preventing stale saved observations from succeeding as an ABA CAS
+    - push and pop counters and return values agree with abstract linearization points
+  liveness:
+    - every begun bounded operation completes under worker and scan fairness
+    - a paused thread can delay reclamation of only the nodes named by its hazard slots
+finite_abstraction:
+  small:
+    workers: 2
+    physical_nodes: 3
+    values: 1
+    pushes_per_worker: 1
+    pops_per_worker: 1
+  medium:
+    workers: 2
+    physical_nodes: 3
+    values: 2
+    pushes_per_worker: 1
+    pops_per_worker: 1
+  edge:
+    workers: 2
+    physical_nodes: 3
+    values: 1
+    participant_identifiers_permuted: true
+    emphasizes_reclamation_and_address_reuse: true
+  exhaustive_small_under_120_seconds: false
+selection_scores:
+  operational_completeness: 3
+  semantic_richness: 3
+  bounded_modelability: 3
+  oracle_evidence: 3
+  contamination_resistance: 1
+  total: 13
+review:
+  expert_a: benchmark-curator-a
+  expert_b: null
+  expert_c: null
+  disagreements: []
+  disposition: selected_for_private_pilot
