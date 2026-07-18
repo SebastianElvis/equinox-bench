@@ -1,0 +1,531 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import shutil
+from pathlib import Path
+
+import yaml
+
+
+ROOT = Path(__file__).resolve().parents[1]
+TASK = ROOT / "tasks/private/threshold-relay-dissemination"
+ORACLE = ROOT / "examples/submissions/threshold-relay-dissemination/oracle"
+MUTANT_ROOT = ROOT / "curation/mutants/threshold-relay-dissemination"
+
+
+def step(action: str, *arguments: str, **post: str) -> dict:
+    return {"action": action, "arguments": list(arguments), "post": post}
+
+
+def witness(
+    identifier: str,
+    kind: str,
+    description: str,
+    steps: list[dict],
+    config: str = "small",
+) -> dict:
+    return {
+        "witness_id": identifier,
+        "kind": kind,
+        "description": description,
+        "steps": steps,
+        "config": config,
+        "machine_validated": False,
+        "audit_result_digest": None,
+    }
+
+
+broadcast = [step("Broadcast", "{n0, n1, n2}")]
+send_all = [
+    *broadcast,
+    step("SendEcho", "n0"),
+    step("SendEcho", "n1"),
+    step("SendEcho", "n2"),
+]
+receive_n0 = [
+    *send_all,
+    step("ReceiveEcho", "n0", "n0"),
+    step("ReceiveEcho", "n0", "n1"),
+    step("ReceiveEcho", "n0", "n2"),
+]
+deliver_n0 = [*receive_n0, step("Deliver", "n0")]
+
+positive = [
+    witness(
+        "positive-correct-broadcast",
+        "positive",
+        "A correct sender reaches every correct node exactly.",
+        [step("Broadcast", "{n0, n1, n2}", started="TRUE", initSeen="{n0, n1, n2}")],
+    ),
+    witness(
+        "positive-echo-from-init",
+        "positive",
+        "An initial recipient sends its unique echo.",
+        [*broadcast, step("SendEcho", "n0", sentEcho="{n0}")],
+    ),
+    witness(
+        "positive-all-initial-echoes",
+        "positive",
+        "Every correct initial recipient sends.",
+        send_all,
+    ),
+    witness(
+        "positive-correct-echo-receipt",
+        "positive",
+        "A sent correct echo reaches another correct node.",
+        [*broadcast, step("SendEcho", "n0"), step("ReceiveEcho", "n1", "n0")],
+    ),
+    witness(
+        "positive-self-echo-receipt",
+        "positive",
+        "A correct node may receive its own authenticated echo.",
+        [*broadcast, step("SendEcho", "n0"), step("ReceiveEcho", "n0", "n0")],
+    ),
+    witness(
+        "positive-faulty-echo-before-start",
+        "positive",
+        "A faulty identity selectively echoes before the designated sender acts.",
+        [step("ReceiveEcho", "n0", "n3", received="[received EXCEPT ![n0] = {n3}]")],
+    ),
+    witness(
+        "positive-faulty-selective-two",
+        "positive",
+        "The same faulty identity may selectively reach two correct receivers.",
+        [step("ReceiveEcho", "n0", "n3"), step("ReceiveEcho", "n2", "n3")],
+    ),
+    witness(
+        "positive-deliver-correct-threshold",
+        "positive",
+        "Three distinct correct echoes meet the N minus T threshold.",
+        deliver_n0,
+    ),
+    witness(
+        "positive-deliver-second-node",
+        "positive",
+        "A second correct node independently reaches delivery.",
+        [
+            *send_all,
+            step("ReceiveEcho", "n1", "n0"),
+            step("ReceiveEcho", "n1", "n1"),
+            step("ReceiveEcho", "n1", "n2"),
+            step("Deliver", "n1"),
+        ],
+    ),
+    witness(
+        "positive-full-correct-delivery",
+        "positive",
+        "Every correct node receives all correct echoes and delivers.",
+        [
+            *deliver_n0,
+            step("ReceiveEcho", "n1", "n0"),
+            step("ReceiveEcho", "n1", "n1"),
+            step("ReceiveEcho", "n1", "n2"),
+            step("Deliver", "n1"),
+            step("ReceiveEcho", "n2", "n0"),
+            step("ReceiveEcho", "n2", "n1"),
+            step("ReceiveEcho", "n2", "n2"),
+            step("Deliver", "n2", delivered="{n0, n1, n2}"),
+        ],
+    ),
+    witness(
+        "positive-faulty-sender-empty",
+        "positive",
+        "A faulty designated sender may choose no correct recipients.",
+        [step("Broadcast", "{}", initSeen="{}")],
+        "medium",
+    ),
+    witness(
+        "positive-faulty-sender-subset",
+        "positive",
+        "A faulty designated sender may choose one correct recipient.",
+        [step("Broadcast", "{n0}", initSeen="{n0}")],
+        "medium",
+    ),
+    witness(
+        "positive-relay-threshold",
+        "positive",
+        "A non-recipient relays after one correct and one faulty identity.",
+        [
+            step("Broadcast", "{n0}"),
+            step("SendEcho", "n0"),
+            step("ReceiveEcho", "n1", "n0"),
+            step("ReceiveEcho", "n1", "n3"),
+            step("SendEcho", "n1", sentEcho="{n0, n1}"),
+        ],
+        "medium",
+    ),
+    witness(
+        "positive-second-relay",
+        "positive",
+        "Another non-recipient independently meets the relay threshold.",
+        [
+            step("Broadcast", "{n0}"),
+            step("SendEcho", "n0"),
+            step("ReceiveEcho", "n2", "n0"),
+            step("ReceiveEcho", "n2", "n3"),
+            step("SendEcho", "n2"),
+        ],
+        "medium",
+    ),
+    witness(
+        "positive-deliver-with-faulty-support",
+        "positive",
+        "Two correct identities and one faulty identity meet delivery threshold.",
+        [
+            step("Broadcast", "{n0}"),
+            step("SendEcho", "n0"),
+            step("ReceiveEcho", "n1", "n0"),
+            step("ReceiveEcho", "n1", "n3"),
+            step("SendEcho", "n1"),
+            step("ReceiveEcho", "n2", "n0"),
+            step("ReceiveEcho", "n2", "n1"),
+            step("ReceiveEcho", "n2", "n3"),
+            step("Deliver", "n2"),
+        ],
+        "medium",
+    ),
+    witness(
+        "positive-faulty-echo-after-broadcast",
+        "positive",
+        "Selective faulty echo remains possible after initial dissemination.",
+        [*broadcast, step("ReceiveEcho", "n1", "n3")],
+    ),
+    witness(
+        "positive-receipt-order-independent",
+        "positive",
+        "Correct echoes may arrive in an arbitrary order.",
+        [
+            *send_all,
+            step("ReceiveEcho", "n0", "n2"),
+            step("ReceiveEcho", "n0", "n0"),
+            step("ReceiveEcho", "n0", "n1"),
+            step("Deliver", "n0"),
+        ],
+    ),
+    witness(
+        "positive-singleton-broadcast",
+        "positive",
+        "A fault-free singleton receives the correct initial message.",
+        [step("Broadcast", "{n0}")],
+        "edge",
+    ),
+    witness(
+        "positive-singleton-echo",
+        "positive",
+        "The singleton sends and receives its own echo.",
+        [
+            step("Broadcast", "{n0}"),
+            step("SendEcho", "n0"),
+            step("ReceiveEcho", "n0", "n0"),
+        ],
+        "edge",
+    ),
+    witness(
+        "positive-singleton-deliver",
+        "positive",
+        "The singleton completes delivery at threshold one.",
+        [
+            step("Broadcast", "{n0}"),
+            step("SendEcho", "n0"),
+            step("ReceiveEcho", "n0", "n0"),
+            step("Deliver", "n0"),
+        ],
+        "edge",
+    ),
+]
+
+negative = [
+    witness(
+        "negative-correct-broadcast-subset",
+        "negative",
+        "A correct sender cannot omit a correct recipient.",
+        [step("Broadcast", "{n0, n1}")],
+    ),
+    witness(
+        "negative-broadcast-to-faulty",
+        "negative",
+        "Initial recipients cannot include a faulty node.",
+        [step("Broadcast", "{n0, n1, n2, n3}")],
+    ),
+    witness(
+        "negative-repeat-broadcast",
+        "negative",
+        "The designated sender cannot disseminate twice.",
+        [*broadcast, step("Broadcast", "{n0, n1, n2}")],
+    ),
+    witness(
+        "negative-faulty-protocol-echo",
+        "negative",
+        "A faulty node has no SendEcho protocol transition.",
+        [step("SendEcho", "n3")],
+    ),
+    witness(
+        "negative-echo-without-evidence",
+        "negative",
+        "A correct non-recipient cannot echo without threshold evidence.",
+        [step("SendEcho", "n0")],
+    ),
+    witness(
+        "negative-echo-below-relay-threshold",
+        "negative",
+        "One received identity is below the relay threshold of two.",
+        [step("ReceiveEcho", "n0", "n3"), step("SendEcho", "n0")],
+    ),
+    witness(
+        "negative-receive-unsent-correct",
+        "negative",
+        "A correct identity cannot be received before its owner sends.",
+        [step("ReceiveEcho", "n0", "n1")],
+    ),
+    witness(
+        "negative-receive-non-node",
+        "negative",
+        "An identity outside Node cannot be received.",
+        [step("ReceiveEcho", "n0", "ghost0")],
+    ),
+    witness(
+        "negative-faulty-receiver",
+        "negative",
+        "Faulty-node local receipt state is not controlled by the protocol.",
+        [step("ReceiveEcho", "n3", "n3")],
+    ),
+    witness(
+        "negative-duplicate-faulty-receipt",
+        "negative",
+        "A previously seen faulty identity cannot trigger ReceiveEcho again.",
+        [step("ReceiveEcho", "n0", "n3"), step("ReceiveEcho", "n0", "n3")],
+    ),
+    witness(
+        "negative-duplicate-correct-receipt",
+        "negative",
+        "A previously seen correct identity cannot trigger ReceiveEcho again.",
+        [*broadcast, step("SendEcho", "n0"), step("ReceiveEcho", "n1", "n0"), step("ReceiveEcho", "n1", "n0")],
+    ),
+    witness(
+        "negative-repeat-send",
+        "negative",
+        "A correct node sends at most one echo.",
+        [*broadcast, step("SendEcho", "n0"), step("SendEcho", "n0")],
+    ),
+    witness(
+        "negative-deliver-empty",
+        "negative",
+        "No node delivers without any echo.",
+        [step("Deliver", "n0")],
+    ),
+    witness(
+        "negative-deliver-two-identities",
+        "negative",
+        "Two identities are below the delivery threshold of three.",
+        [
+            *broadcast,
+            step("SendEcho", "n0"),
+            step("ReceiveEcho", "n1", "n0"),
+            step("ReceiveEcho", "n1", "n3"),
+            step("Deliver", "n1"),
+        ],
+    ),
+    witness(
+        "negative-faulty-delivery",
+        "negative",
+        "Faulty nodes have no Deliver transition.",
+        [step("Deliver", "n3")],
+    ),
+    witness(
+        "negative-repeat-delivery",
+        "negative",
+        "A delivered node cannot deliver a second time.",
+        [*deliver_n0, step("Deliver", "n0")],
+    ),
+    witness(
+        "negative-faulty-broadcast-to-faulty",
+        "negative",
+        "Even a faulty designated sender's recipients are restricted to correct nodes.",
+        [step("Broadcast", "{n3}")],
+        "medium",
+    ),
+    witness(
+        "negative-faulty-repeat-broadcast",
+        "negative",
+        "A faulty designated sender still has one initial dissemination.",
+        [step("Broadcast", "{}"), step("Broadcast", "{n0}")],
+        "medium",
+    ),
+    witness(
+        "negative-relay-one-faulty-only",
+        "negative",
+        "A faulty identity alone cannot make a non-recipient relay.",
+        [
+            step("Broadcast", "{}"),
+            step("ReceiveEcho", "n1", "n3"),
+            step("SendEcho", "n1"),
+        ],
+        "medium",
+    ),
+    witness(
+        "negative-singleton-early-deliver",
+        "negative",
+        "The singleton must receive its echo before delivery.",
+        [step("Broadcast", "{n0}"), step("SendEcho", "n0"), step("Deliver", "n0")],
+        "edge",
+    ),
+]
+
+
+mutations = [
+    (
+        "correct-broadcast-partial",
+        "dropped_guard",
+        "A correct sender may omit correct recipients.",
+        "negative-correct-broadcast-subset",
+        "    /\\ IF Sender \\in Correct\n          THEN recipients = Correct\n          ELSE TRUE",
+        "    /\\ TRUE",
+    ),
+    (
+        "repeat-broadcast",
+        "dropped_guard",
+        "The designated sender may broadcast repeatedly.",
+        "negative-repeat-broadcast",
+        "    /\\ ~started\n",
+        "",
+    ),
+    (
+        "faulty-send-echo",
+        "fault_model_omission",
+        "Faulty nodes may execute the correct SendEcho action.",
+        "negative-faulty-protocol-echo",
+        "SendEcho(p) ==\n    /\\ p \\in Correct\n    /\\ p \\notin sentEcho\n    /\\ \\/ p \\in initSeen",
+        "SendEcho(p) ==\n    /\\ p \\in Node\n    /\\ p \\notin sentEcho\n    /\\ \\/ p \\in Faulty\n       \\/ p \\in initSeen",
+    ),
+    (
+        "weak-relay-threshold",
+        "quorum_threshold",
+        "One fewer identity is sufficient to relay.",
+        "negative-echo-below-relay-threshold",
+        "Cardinality(received[p]) >= N - 2 * T",
+        "Cardinality(received[p]) >= N - 2 * T - 1",
+    ),
+    (
+        "strict-relay-threshold",
+        "quorum_threshold",
+        "Relay incorrectly requires the delivery threshold.",
+        "positive-relay-threshold",
+        "Cardinality(received[p]) >= N - 2 * T",
+        "Cardinality(received[p]) >= N - T",
+    ),
+    (
+        "forge-correct-echo",
+        "fault_model_omission",
+        "Any identity may be received before it sends.",
+        "negative-receive-unsent-correct",
+        "    /\\ sender \\in sentEcho \\/ sender \\in Faulty",
+        "    /\\ TRUE",
+    ),
+    (
+        "disallow-faulty-echo",
+        "fault_model_omission",
+        "Faulty identities cannot selectively echo.",
+        "positive-faulty-echo-before-start",
+        "    /\\ sender \\in sentEcho \\/ sender \\in Faulty",
+        "    /\\ sender \\in sentEcho",
+    ),
+    (
+        "duplicate-receive",
+        "missing_acknowledgement",
+        "Duplicate receipt actions remain enabled.",
+        "negative-duplicate-faulty-receipt",
+        "    /\\ sender \\notin received[receiver]\n",
+        "",
+    ),
+    (
+        "weak-delivery-threshold",
+        "quorum_threshold",
+        "The relay threshold is incorrectly sufficient to deliver.",
+        "negative-deliver-two-identities",
+        "Cardinality(received[p]) >= N - T",
+        "Cardinality(received[p]) >= N - 2 * T",
+    ),
+    (
+        "strict-delivery-threshold",
+        "quorum_threshold",
+        "Delivery requires more than N minus T identities.",
+        "positive-deliver-correct-threshold",
+        "Cardinality(received[p]) >= N - T",
+        "Cardinality(received[p]) > N - T",
+    ),
+    (
+        "omit-receive-fairness",
+        "weakened_fairness",
+        "Correct-to-correct echo receipt has no weak fairness.",
+        "no-receive-progress",
+        "Fairness ==\n    /\\ \\A p \\in Correct : WF_vars(SendEcho(p))\n    /\\ \\A receiver, sender \\in Correct :\n          WF_vars(ReceiveEcho(receiver, sender))\n    /\\ \\A p \\in Correct : WF_vars(Deliver(p))",
+        "Fairness ==\n    /\\ \\A p \\in Correct : WF_vars(SendEcho(p))\n    /\\ \\A p \\in Correct : WF_vars(Deliver(p))",
+    ),
+    (
+        "omit-deliver-fairness",
+        "weakened_fairness",
+        "Enabled delivery has no weak fairness.",
+        "no-deliver-progress",
+        "Fairness ==\n    /\\ \\A p \\in Correct : WF_vars(SendEcho(p))\n    /\\ \\A receiver, sender \\in Correct :\n          WF_vars(ReceiveEcho(receiver, sender))\n    /\\ \\A p \\in Correct : WF_vars(Deliver(p))",
+        "Fairness ==\n    /\\ \\A p \\in Correct : WF_vars(SendEcho(p))\n    /\\ \\A receiver, sender \\in Correct :\n          WF_vars(ReceiveEcho(receiver, sender))",
+    ),
+]
+
+
+def main() -> None:
+    (TASK / "private/traces.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": "1.0",
+                "task_id": "threshold-relay-dissemination",
+                "witnesses": positive + negative,
+            },
+            sort_keys=False,
+            width=120,
+        ),
+        encoding="utf-8",
+    )
+    oracle_text = (ORACLE / "Solution.tla").read_text(encoding="utf-8")
+    MUTANT_ROOT.mkdir(parents=True, exist_ok=True)
+    records = []
+    for identifier, kind, description, distinguishing, old, new in mutations:
+        if oracle_text.count(old) != 1:
+            raise RuntimeError(
+                f"{identifier}: mutation target count is {oracle_text.count(old)}"
+            )
+        destination = MUTANT_ROOT / identifier
+        destination.mkdir(parents=True, exist_ok=True)
+        (destination / "Solution.tla").write_text(
+            oracle_text.replace(old, new, 1),
+            encoding="utf-8",
+        )
+        shutil.copy2(ORACLE / "Solution.cfg", destination / "Solution.cfg")
+        shutil.copy2(ORACLE / "submission.json", destination / "submission.json")
+        records.append(
+            {
+                "mutant_id": identifier,
+                "kind": kind,
+                "description": description,
+                "changed_assumption": description,
+                "distinguishing_witness": distinguishing,
+                "machine_distinguished": False,
+                "audit_result_digest": None,
+                "failed_gates": [],
+            }
+        )
+    (TASK / "private/mutants.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": "1.0",
+                "task_id": "threshold-relay-dissemination",
+                "mutants": records,
+            },
+            sort_keys=False,
+            width=120,
+        ),
+        encoding="utf-8",
+    )
+
+
+if __name__ == "__main__":
+    main()

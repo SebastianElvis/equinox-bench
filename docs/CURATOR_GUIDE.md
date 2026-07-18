@@ -40,6 +40,16 @@ recognizes completion and ask TLC to disprove its negation. Use invariants or
 temporal properties for negative witnesses. Full trace constraints should use a
 hidden monitor module and existentially ignore candidate auxiliary state.
 
+Hidden modules may reference only constants, variables, actions, and required
+operators in the observable API, standard or supplied modules, and operators
+they define themselves. They must not rely on convenient oracle helpers such
+as a private variable tuple, threshold alias, or role-set alias. Audit that
+boundary against a generated minimal candidate before collecting evidence:
+
+```sh
+uv run tlabench audit-evaluator-api TASK
+```
+
 After authoring `private/traces.yaml`, audit every witness against the frozen
 oracle and write cryptographic result evidence back into the corpus:
 

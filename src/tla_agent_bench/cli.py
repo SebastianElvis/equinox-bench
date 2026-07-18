@@ -10,7 +10,11 @@ from pydantic import ValidationError
 from .io import dump_json
 from .agents import AgentKind, AgentLimits, run_agent
 from .baselines import summarize_agent_runs
-from .curation import audit_trace_corpus, record_mutant_audit
+from .curation import (
+    audit_evaluator_api,
+    audit_trace_corpus,
+    record_mutant_audit,
+)
 from .models import SourceRegistry
 from .registry import validate_allocation_registry
 from .results import summarize_jsonl
@@ -94,6 +98,10 @@ def _parser() -> argparse.ArgumentParser:
     audit_mutants.add_argument("task", type=Path)
     audit_mutants.add_argument("results", type=Path)
     audit_mutants.add_argument("--output", type=Path, required=True)
+
+    audit_api = sub.add_parser("audit-evaluator-api")
+    audit_api.add_argument("task", type=Path)
+    audit_api.add_argument("--jar", type=Path)
     return parser
 
 
@@ -192,6 +200,13 @@ def main(argv: list[str] | None = None) -> int:
                 args.task,
                 args.results,
                 audit_output=args.output,
+            )
+            print(json.dumps(audit, indent=2, sort_keys=True))
+            return 0
+        if args.command == "audit-evaluator-api":
+            audit = audit_evaluator_api(
+                args.task,
+                TlaToolchain(args.jar),
             )
             print(json.dumps(audit, indent=2, sort_keys=True))
             return 0

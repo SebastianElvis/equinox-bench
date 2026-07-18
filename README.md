@@ -17,12 +17,13 @@ schema. A task passes only when all ten mandatory gates pass.
 This repository contains the evaluator foundation, typed public/private schemas,
 package security checks, a pinned TLA+ toolchain container, hierarchical
 statistics, curator templates, allocation registries, executable fixtures, and
-four machine-validated private-pilot drafts. The 150-task registry is an
+five machine-validated private-pilot drafts. The 150-task registry is an
 allocation plan rather than a fabricated dataset: a task remains `planned` or
 `draft` until every machine audit and independent expert review in the curator
 guide is complete. The current private pilot covers crash-recovery quorum
 reconfiguration, protected-pointer reclamation, asynchronous ring termination
-detection, and term-based replicated-log recovery.
+detection, term-based replicated-log recovery, and authenticated Byzantine
+threshold relay.
 
 ## Quick start
 

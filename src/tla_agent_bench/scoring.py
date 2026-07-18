@@ -17,7 +17,7 @@ from .models import (
     SubmissionMode,
     TaskResult,
 )
-from .toolchain import TlaToolchain
+from .toolchain import TlaToolchain, sany_succeeded
 from .traces import (
     TraceCorpus,
     generate_trace_config,
@@ -209,7 +209,7 @@ def score_task(
         results[Gate.PACKAGE_BUILD].append(
             (
                 None,
-                parsed.exit_code == 0 and not parsed.timed_out,
+                sany_succeeded(parsed),
                 {"sany_exit": parsed.exit_code, "timed_out": parsed.timed_out},
             )
         )

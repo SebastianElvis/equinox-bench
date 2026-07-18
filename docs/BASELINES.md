@@ -51,6 +51,8 @@ The current results are pilot diagnostics, not a release score:
 | ring-credit-termination | Codex / GPT-5.6 Sol | 1 | 579,583 | 10/10 passed | fail: token limit |
 | term-log-recovery | Claude Code / Fable 5 | 1 | 274,625 | 10/10 plus bidirectional refinement passed | fail: token limit |
 | term-log-recovery | Codex / GPT-5.6 Sol | 1 | 1,479,755 | 10/10 plus bidirectional refinement passed | fail: token limit |
+| threshold-relay-dissemination | Claude Code / Fable 5 | 1 | 266,620 | 10/10 plus bidirectional refinement passed after evaluator correction | fail: token limit |
+| threshold-relay-dissemination | Codex / GPT-5.6 Sol | 1 | 878,775 | 10/10 plus bidirectional refinement passed after evaluator correction | fail: token limit |
 
 The ring run initially appeared to exclude one positive trace. Curator
 inspection found that the trace referenced an oracle-only helper operator,
@@ -65,6 +67,13 @@ candidate-to-oracle and oracle-to-candidate checks passed for both agents.
 This rules out hidden-invariant blind spots for that finite scope but confirms
 that these official failures come from resource use, not semantic
 reconstruction errors.
+
+The first threshold-relay scores incorrectly failed because a hidden checker
+used the oracle-only helper `N`. Replacing it with the public expression
+`Cardinality(Node)` made both submissions pass every semantic gate. One
+parallel local rescore also encountered TLC process contention; the required
+isolated single-run rescore passed. The original failed diagnostics are not
+used as calibration evidence.
 
 These runs show that the 250k total-token limit is already binding, but they do
 not yet show sufficient semantic hardness: both frontier agents reconstructed

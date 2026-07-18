@@ -20,6 +20,21 @@ class ToolchainUnavailable(RuntimeError):
     pass
 
 
+def sany_succeeded(result: ProcessResult) -> bool:
+    output = result.stdout + "\n" + result.stderr
+    failure_markers = (
+        "Semantic errors:",
+        "Fatal errors while parsing",
+        "*** Errors:",
+        "AbortException",
+    )
+    return (
+        result.exit_code == 0
+        and not result.timed_out
+        and not any(marker in output for marker in failure_markers)
+    )
+
+
 class TlaToolchain:
     def __init__(self, jar: Path | None = None, java: str = "java") -> None:
         configured = jar or (Path(os.environ["TLAPLUS_JAR"]) if "TLAPLUS_JAR" in os.environ else None)
