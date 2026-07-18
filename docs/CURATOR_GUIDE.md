@@ -26,6 +26,12 @@ Admission requires at least 12/15.
    Fairness, Properties, Observable Interface, and Deliverables.
 6. Do not include pseudocode, TLA+ fragments, citations, protocol names, or
    distinctive identifiers in a scored prompt.
+7. Add a curator-only `RATIONALE.md` with the exact sections `Summary`,
+   `Why selected`, `Key semantic discriminators`, and `Provenance`. Explain
+   what the task models, what capability it contributes to the dataset, which
+   near-miss semantics make it discriminating, and how its source and license
+   support inclusion. This file is required by package validation and is never
+   copied into the agent workspace.
 
 ## Oracle minimum
 
