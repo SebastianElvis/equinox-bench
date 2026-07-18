@@ -8,7 +8,7 @@ bounded Peterson-style acquisition over a shared intent flag per thread and a
 shared victim register.
 
 Stores use x86-TSO-style per-thread FIFO buffers. The supplied `TSO` module
-defines the permitted write-record shapes and basic constructors, but a
+defines the permitted write-record shapes through `Write(Thread)` and basic constructors, but a
 submission may define equivalent helpers.
 
 ## State

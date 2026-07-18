@@ -23,7 +23,7 @@ TypeOK ==
     /\ phase \in [Thread -> Phases]
     /\ memoryIntent \in [Thread -> BOOLEAN]
     /\ memoryVictim \in Thread \cup {None}
-    /\ buffer \in [Thread -> Seq(Write)]
+    /\ buffer \in [Thread -> Seq(Write(Thread))]
     /\ seenIntent \in [Thread -> BOOLEAN]
     /\ seenVictim \in [Thread -> Thread \cup {None}]
     /\ attempts \in [Thread -> 0..MaxRound]

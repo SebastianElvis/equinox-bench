@@ -19,7 +19,7 @@ observable:
     - {name: phase, tla_type: "[Thread -> {outside, storeIntent, storeVictim, fence, readIntent, readVictim, check, critical}]", description: Per-thread control phase.}
     - {name: memoryIntent, tla_type: "[Thread -> BOOLEAN]", description: Shared-memory intent flags.}
     - {name: memoryVictim, tla_type: "Thread union {None}", description: Shared-memory victim register.}
-    - {name: buffer, tla_type: "[Thread -> Seq(Write)]", description: Per-thread FIFO pending stores.}
+    - {name: buffer, tla_type: "[Thread -> Seq(TSO!Write(Thread))]", description: Per-thread FIFO pending stores.}
     - {name: seenIntent, tla_type: "[Thread -> BOOLEAN]", description: Saved load of the other intent flag.}
     - {name: seenVictim, tla_type: "[Thread -> Thread union {None}]", description: Saved load of the victim register.}
     - {name: attempts, tla_type: "[Thread -> 0..MaxRound]", description: Begun acquisition rounds.}

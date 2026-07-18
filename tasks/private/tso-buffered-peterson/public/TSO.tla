@@ -1,15 +1,13 @@
 -------------------------------- MODULE TSO --------------------------------
 EXTENDS Sequences
 
-CONSTANT Thread
+IntentWrite(threads) ==
+    [kind : {"intent"}, owner : threads, flagValue : BOOLEAN]
 
-IntentWrite ==
-    [kind : {"intent"}, owner : Thread, flagValue : BOOLEAN]
+VictimWrite(threads) ==
+    [kind : {"victim"}, victimValue : threads]
 
-VictimWrite ==
-    [kind : {"victim"}, victimValue : Thread]
-
-Write == IntentWrite \cup VictimWrite
+Write(threads) == IntentWrite(threads) \cup VictimWrite(threads)
 
 IntentRecord(p, value) ==
     [kind |-> "intent", owner |-> p, flagValue |-> value]
