@@ -9,6 +9,12 @@ Let `Correct` be the set difference between `Node` and `Faulty`. Require:
 - `Cardinality(Faulty) <= T`;
 - `3*T < Cardinality(Node)`.
 
+Use the exact public type alias:
+
+```tla
+Correct == Node \ Faulty
+```
+
 This task models one candidate value projected from the Bracha–Toueg
 asynchronous Byzantine-agreement broadcast protocol. It is not by itself an
 agreement problem: the symmetric instance for another value, cross-value

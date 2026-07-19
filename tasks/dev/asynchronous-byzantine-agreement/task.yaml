@@ -1,6 +1,6 @@
 schema_version: "1.0"
 task_id: asynchronous-byzantine-agreement
-prompt_version: "1.0"
+prompt_version: "1.1"
 split: dev
 domain: distributed
 category: byzantine-broadcast
@@ -18,14 +18,16 @@ constants:
   MaxEchoReceipts: positive_scope_bound
   MaxReadyReceipts: positive_scope_bound
 observable:
+  type_definitions:
+    Correct: "Node \\ Faulty"
   variables:
     - {name: started, tla_type: BOOLEAN, description: Whether the designated transmitter performed its unique initial send.}
-    - {name: initSeen, tla_type: "SUBSET Node", description: Correct identities that received the candidate value from the transmitter.}
-    - {name: sentEcho, tla_type: "SUBSET Node", description: Correct identities that sent their one ECHO for the candidate value.}
-    - {name: sentReady, tla_type: "SUBSET Node", description: Correct identities that sent their one READY for the candidate value.}
+    - {name: initSeen, tla_type: "SUBSET Correct", description: Correct identities that received the candidate value from the transmitter.}
+    - {name: sentEcho, tla_type: "SUBSET Correct", description: Correct identities that sent their one ECHO for the candidate value.}
+    - {name: sentReady, tla_type: "SUBSET Correct", description: Correct identities that sent their one READY for the candidate value.}
     - {name: receivedEcho, tla_type: "[Correct -> SUBSET Node]", description: Authenticated ECHO identities received by each correct node.}
     - {name: receivedReady, tla_type: "[Correct -> SUBSET Node]", description: Authenticated READY identities received by each correct node.}
-    - {name: decided, tla_type: "SUBSET Node", description: Correct identities that accepted the candidate value.}
+    - {name: decided, tla_type: "SUBSET Correct", description: Correct identities that accepted the candidate value.}
   actions:
     - {name: Broadcast, parameters: [recipients], description: The transmitter performs its unique initial dissemination.}
     - {name: SendEcho, parameters: [p], description: A correct identity sends ECHO after initial receipt or an echo/ready threshold.}
