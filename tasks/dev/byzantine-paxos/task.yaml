@@ -1,6 +1,6 @@
 schema_version: "1.0"
 task_id: byzantine-paxos
-prompt_version: "1.0"
+prompt_version: "1.1"
 split: dev
 domain: distributed
 category: byzantine-agreement-broadcast
@@ -20,13 +20,18 @@ constants:
   WeakQuorum: acceptor_sets_each_containing_a_good_acceptor
   None: model_value_outside_all_sets
 observable:
+  type_definitions:
+    Ballot: "0..MaxBallot"
+    Acceptor: "Good \\cup Faulty"
+    RelayRecord: "[bal : Ballot, val : Value]"
+    Message: '[type : {"1a", "1b", "1c", "2av", "2b"}, bal : Ballot, val : Value \cup {None}, acc : Acceptor \cup {None}, mbal : Ballot \cup {-1}, mval : Value \cup {None}, hist : SUBSET RelayRecord]'
   variables:
-    - {name: maxBal, tla_type: "[Good -> -1..MaxBallot]", description: "Highest ballot in which each good acceptor participated."}
-    - {name: maxVBal, tla_type: "[Good -> -1..MaxBallot]", description: "Highest ballot in which each good acceptor voted."}
-    - {name: maxVVal, tla_type: "[Good -> Value union {None}]", description: "Value of each good acceptor's latest vote."}
-    - {name: relayHistory, tla_type: "[Good -> SUBSET [bal, val]]", description: "Highest relay record retained per value."}
-    - {name: knownPromises, tla_type: "[Good -> SUBSET Message]", description: "Actually sent phase-1b messages known by each good acceptor."}
-    - {name: messages, tla_type: "SUBSET Message", description: "Persistent authenticated message set."}
+    - {name: maxBal, tla_type: "[Good -> Ballot \\cup {-1}]", description: "Highest ballot in which each good acceptor participated."}
+    - {name: maxVBal, tla_type: "[Good -> Ballot \\cup {-1}]", description: "Highest ballot in which each good acceptor voted."}
+    - {name: maxVVal, tla_type: "[Good -> Value \\cup {None}]", description: "Value of each good acceptor's latest vote."}
+    - {name: relayHistory, tla_type: "[Good -> SUBSET RelayRecord]", description: "Highest relay records retained per value, using the exact two-field RelayRecord schema."}
+    - {name: knownPromises, tla_type: "[Good -> SUBSET Message]", description: "Actually sent phase-1b messages known by each good acceptor, using the exact Message schema and quoted tags."}
+    - {name: messages, tla_type: "SUBSET Message", description: "Persistent authenticated message set using the exact Message schema and quoted tags."}
   actions:
     - {name: Phase1a, parameters: [b], description: "Send a prepare at a bounded ballot."}
     - {name: Phase1b, parameters: [a, b], description: "A good acceptor reports its vote and relay history."}

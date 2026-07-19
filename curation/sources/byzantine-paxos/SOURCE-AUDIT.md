@@ -58,3 +58,21 @@ repetition constructs any subset. Uniform message records replace the
 artifact’s union of record types so TLC configurations remain robust. These
 are representational changes, not changes to enabling conditions.
 
+## Observable-contract audit
+
+Prompt version 1.1 publishes the complete representation previously implicit
+in the executable model and private checker. `RelayRecord` is exactly
+`[bal : Ballot, val : Value]`. `Message` is a total seven-field record with
+fields `type`, `bal`, `val`, `acc`, `mbal`, `mval`, and `hist`; its exact
+quoted type tags are `"1a"`, `"1b"`, `"1c"`, `"2av"`, and `"2b"`. The
+manifest also publishes `Ballot == 0..MaxBallot` and
+`Acceptor == Good \cup Faulty`.
+
+This is a contract disclosure, not a semantic change: the oracle, both golden
+models, and `private/Check.tla` already used precisely these domains, fields,
+and tags. `tlabench lint-contract` checks all four public aliases and all six
+observable variables with zero issues.
+
+Candidate-authored `Safety` remains a separate diagnostic-quality follow-up.
+The authoritative safety gate uses the independently defined `HiddenSafety`;
+this contract-repair milestone does not change that scoring policy.

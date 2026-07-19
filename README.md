@@ -100,9 +100,11 @@ gates in networkless Docker, with 53 validated traces, 13 killed mutants, and
 five fairness counterfactuals.
 Byzantine Paxos adds malicious leader and acceptor equivocation,
 good-intersecting Byzantine quorums, weak-quorum carry-over evidence, and
-locally known sent promises. It is deliberately safety-only; direct and
-genuine PlusCal goldens pass all ten gates in networkless Docker across three
-distinct scopes, with 40 validated traces and 14 killed mutants.
+locally known sent promises. Its public API now fixes the exact relay and
+seven-field message record schemas and quoted tags. It is deliberately
+safety-only; direct and genuine PlusCal goldens pass all ten gates in
+networkless Docker across three distinct scopes, with 40 validated traces and
+14 freshly machine-distinguished mutants.
 The public Byzantine Broadcast task adds a correct-or-faulty designated
 transmitter, authenticated distinct-sender evidence, selective Byzantine
 equivocation, separate relay/delivery thresholds, and conditional

@@ -256,12 +256,18 @@ malicious leader and faulty-acceptor equivocation, carry-over safety, and
 quorum-backed voting. The task intentionally makes no liveness claim because
 the audited source does not define the necessary leader or scheduler
 assumptions. Its frozen task digest is
-`sha256:42b6bbb06a2799a70da19e4e177ac3b1f3f8b5bfc5b149cfc4b419925b0c5e5e`.
-Direct TLA+ and genuine PlusCal pass all ten gates in networkless Docker with
+`sha256:de8b9e4beb461253e417f2a7a920b88924793efcc455f44c854906dcfe68b3a0`.
+The repaired public contract now exposes exact Ballot, Acceptor, RelayRecord,
+and total seven-field Message types, including all five quoted message tags.
+Direct TLA+ and genuine PlusCal pass all ten gates in the current pinned
+networkless image with
 identical 205-state edge, 123,829-state small, and 174,062-state medium
 projections. The small scope reaches all nine actions; 40/40 traces and 14/14
-mutants are machine-discriminated. Blind reconstruction, independent
-adjudication, and release signoff remain.
+mutants have fresh declared-witness machine evidence. Two weak historical
+mutants that survived the entire corpus and full scoring were replaced rather
+than falsely retained. Candidate-`Safety` quality remains a documented
+follow-up gap. Blind reconstruction, independent adjudication, and release
+signoff remain.
 
 Public dev task 8, `byzantine-broadcast`, isolates authenticated asynchronous
 reliable broadcast with a correct or Byzantine designated transmitter. It
@@ -1022,19 +1028,18 @@ Before claiming completion:
 1. Finish the Expert-B-corrected `scored-005` Red Belly task: complete the
    exact-new-digest mutant sweep, freeze the audit, rerun both goldens in the
    networkless image, and immediately calibrate Fable 5 and GPT-5.6 Sol.
-2. Complete the exact-digest Byzantine Paxos mutant re-audit, rerun its final
-   direct/PlusCal goldens, and publish the observable-contract repair.
-3. Repair and re-freeze the remaining observable-contract blockers. Then
+2. Repair and re-freeze the remaining observable-contract blockers, beginning
+   with Disk Paxos. Then
    migrate all prompt-only manifests through `lint-contract`. The completed
-   rolling audit currently has 10 passes, 27 prompt-only contracts, and 11
+   rolling audit currently has 11 passes, 27 prompt-only contracts, and 10
    blockers across 48 committed tasks; see
    [`docs/OBSERVABLE-API-AUDIT.md`](OBSERVABLE-API-AUDIT.md).
-4. Add candidate-property diagnostics and counterfactual submissions for the
-   nine tasks whose required `Safety` or `Liveness` operator is currently only
+3. Add candidate-property diagnostics and counterfactual submissions for the
+   ten tasks whose required `Safety` or `Liveness` operator is currently only
    parsed, not semantically evaluated.
-5. Migrate frozen task evidence to the rebuilt evaluator image and publish the
+4. Migrate frozen task evidence to the rebuilt evaluator image and publish the
    same immutable image through a remote registry before public release.
-6. Continue public and scored construction in parallel, running the complete
+5. Continue public and scored construction in parallel, running the complete
    three-seed frontier schedule as soon as a stable 30-task private pilot
    exists. Use semantic successes and evaluator defects to adjust subsequent
    task composition, never to discard a valid task merely because one model

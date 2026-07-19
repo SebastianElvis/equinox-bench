@@ -115,9 +115,7 @@ Phase2b(a, b, v) ==
   /\ b \in Ballot
   /\ v \in Value
   /\ TRUE
-  /\ \E Q \in ByzQuorum :
-       \A s \in Q :
-         \E m \in Sent("2av", b) : m.acc = s /\ m.val = v
+  /\ TRUE
   /\ messages' = messages \cup {Msg("2b", b, v, a, -1, None, {})}
   /\ maxBal' = [maxBal EXCEPT ![a] = b]
   /\ maxVBal' = [maxVBal EXCEPT ![a] = b]

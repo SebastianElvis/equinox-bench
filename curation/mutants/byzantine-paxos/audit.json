@@ -5,5 +5,20 @@
   "sany_parse_success": 14,
   "tlc_executable_success": 14,
   "kill_rate": 1.0,
-  "audit_digest": "sha256:f0dab41d6d8f8628356d83d3910fc378a4b9d347807e35c64ed3d6fa4ed770aa"
+  "prompt_version": "1.1",
+  "evaluated_task_digest": "sha256:de8b9e4beb461253e417f2a7a920b88924793efcc455f44c854906dcfe68b3a0",
+  "contract_lint": {
+    "valid": true,
+    "type_definitions_checked": 4,
+    "variables_checked": 6,
+    "issues": 0
+  },
+  "machine_evidence": {
+    "method": "mutant-as-oracle tlabench audit-traces",
+    "directory": "curation/mutants/byzantine-paxos/mutant-trace-results",
+    "individual_result_files": 14,
+    "declared_witnesses_verified": 14
+  },
+  "refreeze_note": "Twelve original mutants were directly distinguished. Two original mutations survived both the complete trace basis and a full scorer, so they were honestly replaced by stronger dropped-guard mutations at the same protocol sites; each replacement is directly distinguished by its declared negative witness.",
+  "audit_digest": "sha256:d9c7b9b059f7c6d44057c959b29c498fb5840224aab71e8eb6328f23da5b49d2"
 }

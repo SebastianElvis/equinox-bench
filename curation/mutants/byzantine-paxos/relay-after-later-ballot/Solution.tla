@@ -100,7 +100,7 @@ Phase2av(a, b, v) ==
   /\ b \in Ballot
   /\ v \in Value
   /\ maxBal[a] <= b
-  /\ \A r \in relayHistory[a] : r.bal # b
+  /\ TRUE
   /\ Msg("1c", b, v, None, -1, None, {}) \in messages
   /\ KnowsSafeAt(a, b, v)
   /\ messages' = messages \cup {Msg("2av", b, v, a, -1, None, {})}

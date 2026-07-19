@@ -19,6 +19,30 @@ ordinary nonempty intersection.
 Messages are persistent: sending adds to a set and duplicate receipt is
 idempotent. The network can delay or reorder all messages.
 
+Use these exact public type domains and record schemas:
+
+```tla
+Ballot == 0..MaxBallot
+Acceptor == Good \cup Faulty
+RelayRecord == [bal : Ballot, val : Value]
+Message == [
+  type : {"1a", "1b", "1c", "2av", "2b"},
+  bal  : Ballot,
+  val  : Value \cup {None},
+  acc  : Acceptor \cup {None},
+  mbal : Ballot \cup {-1},
+  mval : Value \cup {None},
+  hist : SUBSET RelayRecord
+]
+```
+
+Every message is a total record with exactly the seven fields `type`, `bal`,
+`val`, `acc`, `mbal`, `mval`, and `hist`, even where a field is semantically
+unused. The message-type tags are the exact quoted strings `"1a"`, `"1b"`,
+`"1c"`, `"2av"`, and `"2b"`; unquoted model values or alternative tag names
+do not satisfy the observable contract. Every relay-history element is a
+total record with exactly the two fields `bal` and `val`.
+
 ## State
 
 For each good acceptor, keep its highest participated ballot, highest ballot
@@ -78,5 +102,15 @@ exhaustive checking; it is a scope bound, not a protocol guard.
 Keep the observable variables `maxBal`, `maxVBal`, `maxVVal`,
 `relayHistory`, `knownPromises`, and `messages`; the exact action signatures
 listed in `task.yaml`; and operators `Init`, `Next`, `Spec`, `TypeOK`,
-`Safety`, and `StateConstraint`. Auxiliary state is allowed.
+`Safety`, and `StateConstraint`. Their exact observable types are:
 
+```tla
+maxBal       \in [Good -> Ballot \cup {-1}]
+maxVBal      \in [Good -> Ballot \cup {-1}]
+maxVVal      \in [Good -> Value \cup {None}]
+relayHistory \in [Good -> SUBSET RelayRecord]
+knownPromises \in [Good -> SUBSET Message]
+messages     \subseteq Message
+```
+
+Auxiliary state is allowed.
