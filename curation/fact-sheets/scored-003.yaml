@@ -1,0 +1,53 @@
+schema_version: "1.0"
+task_id: scored-003
+title: versioned-range-traversal-with-reuse
+summary: >
+  A bounded model of an ordered lock-free map whose physical removals install
+  successor representatives, whose immutable prior links support range
+  snapshots, and whose version-based reclamation detects stale address reuse
+  and rolls readers back to source-defined checkpoints.
+selection_rationale: >
+  The task composes update linearization, multi-version traversal, helping,
+  physical deletion, memory retirement, address reuse, and aggregate
+  lock-freedom. Plausible models commonly linearize deletion at marking,
+  omit history links, accept a node from the wrong snapshot, or validate only
+  direct next pointers. Those errors can preserve simple set safety while
+  violating range-query linearizability or reclamation safety.
+references:
+  - title: "EEMARQ: Efficient Lock-Free Range Queries with Memory Reclamation"
+    venue: OPODIS 2022
+    doi: https://doi.org/10.4230/LIPIcs.OPODIS.2022.5
+    paper_url: https://arxiv.org/abs/2210.17086
+    license: CC-BY-4.0
+  - title: Authors' EEMARQ implementation
+    url: https://github.com/galisheffi/EEMARQ
+    pinned_commit: eb016e508308384b62fb2b071ed1dd8d88386169
+    license: no-license-grant
+provenance_kind: new_oracle
+domain: concurrent
+category: concurrent-data-structures
+difficulty: expert
+has_liveness: true
+multiphase: true
+semantics_frozen: false
+required_mechanisms:
+  - marking does not linearize removal
+  - trim replaces the first unmarked successor and links its prior to the victim
+  - update timestamps may be installed by helpers
+  - range traversal selects nodes no newer than its snapshot timestamp
+  - next and prior dereferences use distinct birth/version validation rules
+  - stale reads roll back to the most recent source-valid checkpoint
+  - reclamation safety and aggregate lock-freedom are both checked
+scope_exclusions:
+  - optional external search index
+  - weak-memory reorderings
+  - probabilistic progress
+  - unbounded allocator behavior
+curator_status: draft
+remaining_reviews:
+  - independent finite oracle construction
+  - exhaustive trace and mutant audit
+  - independent source/model review
+  - adjudicator signoff
+  - blind reconstruction
+  - lexical leakage audit
