@@ -90,6 +90,22 @@ The current results are pilot diagnostics, not a release score:
 | certified-branch-locking | Codex / GPT-5.6 Sol | 1 | 1,266,336 | 10/10 gates passed; independent Docker rescore reproduced | fail: token limit |
 | ordered-delta-progress-tracking v1.1 | Claude Code / Fable 5 | 1 | 267,343 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
 | ordered-delta-progress-tracking v1.1 | Codex / GPT-5.6 Sol | 1 | 1,230,385 | 10/10 gates passed; independent Docker rescore reproduced | fail: token limit |
+| byzantine-transaction-fallback | Claude Code / Fable 5 | 1 | 260,437 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
+| byzantine-transaction-fallback | Codex / GPT-5.6 Sol | 1 | 2,749,139 | 10/10 gates passed; networkless runner score | fail: token limit |
+
+The seed-1 Byzantine transaction fallback checkpoint used the frozen
+prompt/task digest
+`sha256:01db18096baa576491529189819050ee617497f66cbe6c1643e04d8f1badb95b`.
+Claude Code 2.1.214 with Fable 5 used 260,437 tokens, 658.263 seconds, and
+eight tool calls before token termination; it did not create the mandatory
+`submission.json`. Codex CLI 0.142.5 with GPT-5.6 Sol used 2,749,139 verified
+tokens, 1,186.730 seconds, and 25 tool calls. Its valid submission passed all
+ten gate families and explored 2,727,651 aggregate distinct states, with
+submission digest
+`sha256:a56bc16eb4ccc799293b4b214ca4514455e226747514903cbbed140e6832d86a`.
+Both attempts are eligible official failures under the 250,000-token rule.
+Sol's unconstrained semantic pass makes this evidence of strong resource
+hardness, but not evidence that this task alone is semantically hard for Sol.
 
 The ring run initially appeared to exclude one positive trace. Curator
 inspection found that the trace referenced an oracle-only helper operator,

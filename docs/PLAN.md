@@ -356,6 +356,16 @@ networkless-Docker golden scores pass all ten gates with identical task and
 submission digests; their aggregate state diagnostics differ only in how soon
 TLC discovers the expected negative-liveness lassos. The frozen task digest is
 `sha256:01db18096baa576491529189819050ee617497f66cbe6c1643e04d8f1badb95b`.
+Its immediate seed-1 frontier checkpoint is complete. Claude Code 2.1.214 with
+Fable 5 used 260,437 tokens, 658.263 seconds, and eight tool calls before token
+termination without a valid manifest. Codex CLI 0.142.5 with GPT-5.6 Sol used
+2,749,139 verified tokens, 1,186.730 seconds, and 25 tool calls. Sol's valid
+submission passed all ten semantic gate families and explored 2,727,651
+aggregate distinct states, with submission digest
+`sha256:a56bc16eb4ccc799293b4b214ca4514455e226747514903cbbed140e6832d86a`.
+Both runs are eligible official failures under the 250,000-token limit. This
+is useful early resource-hardness evidence, but Sol's semantic pass means the
+task must not be used by itself to claim semantic difficulty.
 
 Pilot 27, `certified-branch-locking`, is a faithful finite executable
 abstraction of the MIT-licensed Simplified HotStuff certified-tree artifact
