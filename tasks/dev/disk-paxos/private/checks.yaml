@@ -1,0 +1,38 @@
+schema_version: "1.0"
+task_id: disk-paxos
+positive_trace_count: 23
+negative_trace_count: 24
+minimum_mutants: 12
+fairness_lasso_count: 5
+expected_action_coverage:
+  [RecoveryRead, FinishRecovery, StartBallot, WriteBlock, ReadBlock,
+   RestartAfterConflict, FinishPhase1, FinishPhase2, Fail, Recover,
+   LoseAccess, RestoreAccess]
+checks:
+  - {id: execute-small, gate: execution, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Exhaust three-disk majority behavior."}
+  - {id: execute-medium, gate: execution, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, check_deadlocks: false, description: "Exhaust two values and recovery/restart ballots."}
+  - {id: execute-edge, gate: execution, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Exhaust the singleton-disk abstraction."}
+  - {id: reach-recovery-read, gate: non_vacuity, module: Check.tla, config: reach-recovery-read.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Recovery reads are reachable."}
+  - {id: reach-phase1, gate: non_vacuity, module: Check.tla, config: reach-phase1.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Phase one is reachable."}
+  - {id: reach-write, gate: non_vacuity, module: Check.tla, config: reach-written.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Block writes are reachable."}
+  - {id: reach-read, gate: non_vacuity, module: Check.tla, config: reach-read.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Ordered reads are reachable."}
+  - {id: reach-phase2, gate: non_vacuity, module: Check.tla, config: reach-phase2.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Phase two is reachable."}
+  - {id: reach-decision, gate: non_vacuity, module: Check.tla, config: reach-decision.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Outputs are reachable."}
+  - {id: reach-failure, gate: non_vacuity, module: Check.tla, config: reach-failure.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Processor failure is reachable."}
+  - {id: reach-access-loss, gate: non_vacuity, module: Check.tla, config: reach-access-loss.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Disk inaccessibility is reachable."}
+  - {id: reach-voluntary-restart, gate: non_vacuity, module: Check.tla, config: reach-voluntary-restart.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "A voluntary higher ballot is reachable."}
+  - {id: reach-conflict-restart, gate: non_vacuity, module: Check.tla, config: reach-conflict-restart.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "A conflict-triggered higher ballot is reachable."}
+  - {id: reach-recovery-max-bal, gate: non_vacuity, module: Check.tla, config: reach-recovery-max-bal.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Recovery selects maximum accepted bal rather than an arbitrary equal-mbal block."}
+  - {id: reject-union-quorums, gate: robustness, module: Check.tla, config: invalid-union.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Candidate TypeOK rejects nonintersecting quorums; a union test does not."}
+  - {id: positive-traces, gate: positive_inclusion, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "All intended traces are admitted."}
+  - {id: negative-traces, gate: negative_exclusion, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "All near-miss traces are excluded."}
+  - {id: bounded-inclusion, gate: under_specification, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Candidate includes the bounded oracle basis."}
+  - {id: bounded-exclusion, gate: over_specification, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Candidate behavior refines the bounded oracle."}
+  - {id: hidden-safety, gate: safety, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Independent historical safety checks hold."}
+  - {id: candidate-liveness, gate: liveness, module: Check.tla, config: liveness-candidate.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Completed phase two progresses under candidate Spec."}
+  - {id: required-fairness, gate: liveness, module: Check.tla, config: liveness-required.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Candidate Spec entails per-instance operation fairness."}
+  - {id: stable-leader, gate: liveness, module: Check.tla, config: liveness-stable.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "A fault-free stable scope eventually outputs."}
+  - {id: missing-finish-fairness, gate: liveness, module: Check.tla, config: liveness-no-finish.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: "Without phase-end fairness a completed phase two may stall."}
+  - {id: robustness-three-disks, gate: robustness, module: Check.tla, config: robustness-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Participant and disk symmetry preserve the verdict."}
+  - {id: robustness-values-restarts, gate: robustness, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, check_deadlocks: false, description: "Two values and multiple starts preserve the verdict."}
+  - {id: robustness-single-disk, gate: robustness, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Singleton disk quorums preserve the verdict."}

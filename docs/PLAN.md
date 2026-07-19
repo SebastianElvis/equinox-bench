@@ -207,6 +207,21 @@ mutants, five fairness counterfactuals, and a private evaluator that passes
 the 19-configuration candidate-API isolation audit. Independent
 artifact-to-oracle review, blind reconstruction, and release signoff remain.
 
+Public dev task 5, `disk-paxos`, models one-decree consensus through
+single-writer persistent blocks on shared disks. It distinguishes volatile
+processor failure from persistent disk state, recovers the maximum accepted
+ballot from the owner's blocks, preserves adopted values across fresh
+restarts, enforces write-before-read on one same disk quorum, and records
+historical decisions even when a crash erases the current output. The audited
+model corrects the community transcription's documented
+union-versus-intersection typo. Its final task digest is
+`sha256:8fca07058e418727e428986db9c68e6cb7f48f095fd73569576c2863414a9a91`.
+The task has 47/47 machine-audited traces, 14/14 killed semantic mutants, five
+fairness cases, and a 20-configuration candidate-API isolation audit. Direct
+TLA+ and genuine translated PlusCal exhaust identical 456-state edge
+projections; the three-disk direct scope exhausts 426,240 distinct states in
+66 seconds. Independent blind reconstruction and release signoff remain.
+
 Scored task 1, internally `scored-001`, is an expert PPoPP 2020 Wait-Free
 Eras reclamation task. It preserves indexed per-held-object era reservations,
 tagged slow requests, helper parent and handoff guards, help-before-era

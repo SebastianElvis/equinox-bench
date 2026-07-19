@@ -1,0 +1,18 @@
+schema_version: '1.0'
+task_id: disk-paxos
+cases:
+- case_id: no-operation-fairness
+  omitted: all protocol actions
+  expected: recovery may stutter
+- case_id: no-recovery-read-fairness
+  omitted: RecoveryRead
+  expected: stable leader remains in recovery
+- case_id: no-write-fairness
+  omitted: WriteBlock
+  expected: stable leader cannot complete a phase
+- case_id: no-read-fairness
+  omitted: ReadBlock
+  expected: stable leader cannot complete a disk
+- case_id: no-phase2-fairness
+  omitted: FinishPhase2
+  expected: completed phase two may remain pending

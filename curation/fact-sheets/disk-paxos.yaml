@@ -1,0 +1,58 @@
+schema_version: "1.0"
+task_id: disk-paxos
+source:
+  source_id: disk-paxos-distributed-computing-2003
+  title: Disk Paxos
+  paper:
+    authors: [Eli Gafni, Leslie Lamport]
+    venue: Distributed Computing
+    year: 2003
+    doi: 10.1007/s00446-002-0070-8
+    doi_url: https://doi.org/10.1007/s00446-002-0070-8
+    author_url: https://lamport.azurewebsites.net/pubs/disk-paxos.pdf
+    license: all-rights-reserved-springer
+    archived_sha256: 76bf34456e60f9dc559edc5bf27ed9fb1c5f46d6dea8749317f8efcb558b942d
+  artifact:
+    revision: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+    url: https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/diskpaxos
+    specification_sha256: c3924d65bfedaf991a43f50b1739822543e8e25b39c15854f9bf80cab09902da
+    license: MIT
+operational_model:
+  classification: {domain: distributed, category: consensus-state-machine-replication, difficulty: expert}
+  participants: [processors, persistent disks]
+  assumptions:
+    - each processor owns one single-writer block on every disk
+    - atomic whole-block reads and writes
+    - every two disk quorums intersect
+    - disks may be inaccessible but never corrupt blocks
+    - processor ballot-number sets are disjoint
+  transitions: [recovery read, finish recovery, start ballot, write block, read block, conflict restart, finish phase one, finish phase two, fail, recover]
+  fairness:
+    - weak fairness is per individual protocol operation
+    - end-to-end progress additionally requires a stable leader and accessible quorum
+properties:
+  safety:
+    - historical agreement despite output erasure
+    - historical input validity
+    - write-before-read on the same completed quorum
+    - highest-accepted-ballot adoption
+    - persistent disk state across failures
+  liveness:
+    - conditional stable-leader completion only
+finite_abstraction:
+  small: {processors: 2, disks: 3, values: 1, ballots: 2, max_ballot_starts: 1}
+  medium: {processors: 2, disks: 1, values: 2, ballots: 3, max_ballot_starts: 3}
+  edge: {processors: 2, disks: 1, values: 1, ballots: 2, max_ballot_starts: 1}
+selection_scores:
+  operational_completeness: 3
+  semantic_richness: 3
+  bounded_modelability: 3
+  oracle_evidence: 3
+  contamination_resistance: 1
+  total: 13
+review:
+  expert_a: benchmark-curator-disk-paxos
+  expert_b: source-semantics-audit-agent
+  expert_c: null
+  review_status: source_audited_pending_blind_reconstruction
+  disposition: selected_for_public_development

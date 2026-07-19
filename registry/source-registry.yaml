@@ -420,6 +420,18 @@ sources:
     license_verified: true
     public_tla_exposure: none
     notes: Primary source for Red Belly's composition of binary-value threshold broadcast, auxiliary-set exchange, parity-guided estimate changes, Byzantine sender thresholds, agreement/validity, and parity-good fairness for termination. The paper and its published threshold-automaton verification are archived at docs/related-work/2022-bertrand-et-al-holistic-redbelly-consensus-disc.pdf with SHA-256 9c66e652beb90890df54d8e3539db886a1591552d30157cde41677c62dd2de9f. The scored prompt and executable TLA+ oracle will be independently authored and anonymized.
+  - source_id: disk-paxos-distributed-computing-2003
+    title: Disk Paxos
+    kind: paper_and_executable_artifact_informed_new_oracle
+    url: https://doi.org/10.1007/s00446-002-0070-8
+    revision: "TLA+ Examples 47b0e2cc0268836b89f5ce451f38e5df5f1cf773"
+    venue: Distributed Computing
+    year: 2003
+    doi: 10.1007/s00446-002-0070-8
+    license: Springer paper copyright; MIT TLA+ Examples transcription; newly authored benchmark material
+    license_verified: true
+    public_tla_exposure: full
+    notes: Primary source and artifact evidence for per-processor disk blocks, persistent whole-block writes, volatile crash recovery, disjoint ballot ownership, write-before-read ordering, same-disk quorum completion, highest-accepted-ballot adoption, historical agreement after output erasure, and conditional stable-leader progress. The paper is archived for research at docs/related-work/2003-gafni-lamport-disk-paxos-distributed-computing.pdf with its rights record; the pinned MIT transcription and license are archived separately. The benchmark corrects the community transcription's documented union-versus-intersection typo and uses an independently authored oracle.
   - source_id: opodis14-hybrid-logical-clock
     title: Logical Physical Clocks
     kind: paper_and_pluscal_artifact_informed_new_oracle
