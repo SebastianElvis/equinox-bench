@@ -32,6 +32,17 @@ operational_model:
   transitions: [propose, prepare, promise, safe accept request, accept, learn]
   fairness:
     - weak fairness for every declared action instance
+observable_contract:
+  type_aliases:
+    Ballot: "0..MaxBallot"
+    MaybeBallot: "{-1} \\cup Ballot"
+    MaybeValue: "Value \\cup {None}"
+    PromiseRecord: "[acc : Acceptor, bal : Ballot, prevBal : MaybeBallot, prevVal : MaybeValue]"
+    RequestRecord: "[bal : Ballot, val : Value]"
+    VoteRecord: "[acc : Acceptor, bal : Ballot, val : Value]"
+  variables: [proposed, prepareReq, maxPromised, promises, acceptReq, votes, learned]
+  required_actions: [Propose, Prepare, Promise, AcceptRequest, Accept, Learn]
+  required_diagnostics: [Safety, Liveness]
 properties:
   safety:
     - agreement across ballots
@@ -55,5 +66,21 @@ review:
   expert_a: benchmark-curator-flexible-paxos
   expert_b: null
   expert_c: null
-  review_status: machine_audit_in_progress_pending_independent_expert_review
+  review_status: networkless_docker_verified_pending_independent_expert_review
   disposition: selected_for_public_development
+machine_evidence:
+  task_digest: sha256:e92f613e43ba7003460a23373d424851458dee529f62f7dd0075e49e0ea46f66
+  evaluator_source_commit: 164023f
+  evaluator_image: tla-agent-bench@sha256:7333fbce28926b4835304cffeaf0ad1dbe4fbba01cb7419acbae876d398f8f69
+  execution_mode: networkless_docker
+  workers: 8
+  traces: {positive: 24, negative: 24}
+  retained_mutants: 13
+  fairness_cases: 6
+  direct_submission: examples/submissions/flexible-paxos/golden
+  pluscal_submission: examples/submissions/flexible-paxos/pluscal
+  direct_result: curation/mutants/flexible-paxos/direct-docker-refreeze.json
+  direct_result_sha256: a749f2c1525516f035cdd6ad30896b56826aa8133e04b615746ee010d7f26f85
+  pluscal_result: curation/mutants/flexible-paxos/pluscal-docker-refreeze.json
+  pluscal_result_sha256: 7e977bf3b2ad15fc6264ebdf98f39333e889fcddc714f7f4182bf7a665da9481
+  evidence_directory: curation/mutants/flexible-paxos

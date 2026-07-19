@@ -27,6 +27,20 @@ Use these exact record fields:
 - accept request: `bal`, `val`;
 - vote: `acc`, `bal`, `val`.
 
+The public representation is exact. Define:
+
+- `Ballot == 0..MaxBallot`;
+- `MaybeBallot == {-1} \cup Ballot`;
+- `MaybeValue == Value \cup {None}`;
+- `PromiseRecord == [acc : Acceptor, bal : Ballot,
+  prevBal : MaybeBallot, prevVal : MaybeValue]`;
+- `RequestRecord == [bal : Ballot, val : Value]`; and
+- `VoteRecord == [acc : Acceptor, bal : Ballot, val : Value]`.
+
+`None` is the supplied model value, not the string `"None"`. The record field
+names above and all six public aliases are mandatory; equivalent informal
+descriptions are not part of the contract.
+
 ## State
 
 Initially `proposed`, `prepareReq`, `promises`, `acceptReq`, `votes`, and

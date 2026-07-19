@@ -107,6 +107,13 @@ ten gates in the pinned networkless evaluator at digest
 `sha256:3f8e3c83f3adb08821d1631256459abf14271948f0f63bfc38911f39b173fb1b`,
 with 44 traces, 12/12 mutant kills, eight fairness cases, and 86,793 states per
 official submission.
+Flexible Paxos now exposes exact ballot, nullable-ballot/value, promise,
+request, and vote-record aliases while preserving its defining cross-phase
+intersection rule. Direct TLA+ and genuine PlusCal pass all ten gates in the
+pinned networkless evaluator at digest
+`sha256:e92f613e43ba7003460a23373d424851458dee529f62f7dd0075e49e0ea46f66`,
+with 48 traces, 13/13 mutant kills, six fairness cases, and semantic candidate
+property counterfactuals.
 Raft adds persistent election and log state, delayed unordered RPCs,
 up-to-date voting, conflict truncation, current-term commitment, and
 state-machine application. Its direct and genuine PlusCal goldens pass all ten

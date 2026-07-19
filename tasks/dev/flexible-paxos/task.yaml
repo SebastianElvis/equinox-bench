@@ -1,6 +1,6 @@
 schema_version: "1.0"
 task_id: flexible-paxos
-prompt_version: "1.0"
+prompt_version: "1.1"
 split: dev
 domain: distributed
 category: consensus-state-machine-replication
@@ -18,13 +18,20 @@ constants:
   MaxBallot: nonnegative_integer
   None: model_value_outside_Value
 observable:
+  type_definitions:
+    Ballot: "0..MaxBallot"
+    MaybeBallot: "{-1} \\cup Ballot"
+    MaybeValue: "Value \\cup {None}"
+    PromiseRecord: "[acc : Acceptor, bal : Ballot, prevBal : MaybeBallot, prevVal : MaybeValue]"
+    RequestRecord: "[bal : Ballot, val : Value]"
+    VoteRecord: "[acc : Acceptor, bal : Ballot, val : Value]"
   variables:
     - {name: proposed, tla_type: "SUBSET Value", description: "Client values submitted to the protocol."}
     - {name: prepareReq, tla_type: "SUBSET 0..MaxBallot", description: "Persistent phase-one requests."}
-    - {name: maxPromised, tla_type: "[Acceptor -> {-1} union 0..MaxBallot]", description: "Highest ballot promised or accepted by each acceptor."}
-    - {name: promises, tla_type: "set of acc/bal/prevBal/prevVal records", description: "Persistent phase-one replies reporting the highest prior vote."}
-    - {name: acceptReq, tla_type: "set of bal/val records", description: "One safe phase-two request per ballot."}
-    - {name: votes, tla_type: "set of acc/bal/val records", description: "Persistent phase-two votes."}
+    - {name: maxPromised, tla_type: "[Acceptor -> MaybeBallot]", description: "Highest ballot promised or accepted by each acceptor."}
+    - {name: promises, tla_type: "SUBSET PromiseRecord", description: "Persistent phase-one replies reporting the highest prior vote."}
+    - {name: acceptReq, tla_type: "SUBSET RequestRecord", description: "One safe phase-two request per ballot."}
+    - {name: votes, tla_type: "SUBSET VoteRecord", description: "Persistent phase-two votes."}
     - {name: learned, tla_type: "SUBSET Value", description: "Values learned from phase-two quorum certificates."}
   actions:
     - {name: Propose, parameters: [v], description: "Submit one client value."}

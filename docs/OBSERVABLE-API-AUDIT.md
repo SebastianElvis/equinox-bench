@@ -21,8 +21,8 @@ exact-contract lint and digest-consistent Red Belly evidence freeze.
 
 | Classification | Tasks | Meaning |
 |---|---:|---|
-| PASS | 24 | Manifest and prompt expose the exact representation used privately. |
-| PROMPT-ONLY | 25 | The prompt disambiguates an informal manifest type. Fair to attempt, but contrary to the exact-manifest policy. |
+| PASS | 25 | Manifest and prompt expose the exact representation used privately. |
+| PROMPT-ONLY | 24 | The prompt disambiguates an informal manifest type. Fair to attempt, but contrary to the exact-manifest policy. |
 | BLOCKER | 0 | No remaining hidden representation choice in the audited set. |
 
 No hidden action-name or action-arity mismatch was found.
@@ -38,6 +38,7 @@ No hidden action-name or action-arity mismatch was found.
 - `failover-checkpoint-coordination`
 - `fast-paxos` (repaired and re-frozen)
 - `hazard-snapshot-reclamation` (repaired and re-frozen)
+- `flexible-paxos` (repaired and re-frozen)
 - `ordered-delta-progress-tracking`
 - `paxos-single-decree` (repaired and re-frozen)
 - `overlap-versioned-log-reconfiguration`
@@ -64,7 +65,7 @@ The following tasks publish enough information in prose to avoid a hidden
 choice, but their `tla_type` fields still contain undefined aliases, informal
 record descriptions, or unquoted enums:
 
-- development: `asynchronous-byzantine-agreement`, `flexible-paxos`,
+- development: `asynchronous-byzantine-agreement`,
   `multipaxos-replicated-log`, `raft`, and `readers-writers-fifo`;
 - private: `abd-read-repair-register`, `abortable-queue-lock`,
   `byzantine-transaction-fallback`, `chase-lev-work-stealing-deque`,
@@ -102,8 +103,8 @@ operator from `required_operators`.
    reconfiguration, term/log recovery, scored tasks 3 and 4, TSO Peterson, and
    backup-manager two-phase commit have all been repaired and re-frozen.
 2. Add candidate-property diagnostics and at least one bad-property
-   counterfactual for the five affected tasks.
-3. Promote the 25 prompt-only contracts into exact manifest `tla_type`
+   counterfactual for the four affected tasks.
+3. Promote the 24 prompt-only contracts into exact manifest `tla_type`
    expressions. Undefined records come before enum cleanup.
 4. Apply the implemented `lint-contract` command to every repaired task. It
    rejects undefined type aliases, ambiguous enum atoms, informal prose types,

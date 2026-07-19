@@ -221,11 +221,12 @@ phase-one and phase-two quorum families in both directions. The oracle also
 checks complete single-quorum phase-one reports, maximum-prior recovery,
 strict promise fencing, ballot-local learning, and source-justified weak
 fairness. The final task digest is
-`sha256:8712ad672ab69781bd5f1d6c3a58362821961a508b87cdd0fbdf0c7940361fa9`.
-Direct TLA+, translated PlusCal, and networkless-Docker goldens pass all ten
-gate families. The task has 48/48 audited traces, 13/13 killed semantic
-mutants, five fairness counterfactuals, and a private evaluator that passes
-the 19-configuration candidate-API isolation audit. Independent
+`sha256:e92f613e43ba7003460a23373d424851458dee529f62f7dd0075e49e0ea46f66`.
+Direct TLA+, translated PlusCal, and both networkless-Docker goldens pass all
+ten gate families. The task has 48/48 audited traces, 13/13 killed semantic
+mutants, six fairness cases, semantic candidate-property counterfactuals, and
+a private evaluator that passes the 20-configuration candidate-API isolation
+audit. Independent
 artifact-to-oracle review, blind reconstruction, and release signoff remain.
 
 Public dev task 5, `disk-paxos`, models one-decree consensus through
@@ -1057,11 +1058,11 @@ Before claiming completion:
 2. Repair and re-freeze the remaining observable-contract blockers, beginning
    with Disk Paxos. Then
    migrate all prompt-only manifests through `lint-contract`. The completed
-   rolling audit currently has 24 passes, 25 prompt-only contracts, and 0
+   rolling audit currently has 25 passes, 24 prompt-only contracts, and 0
    blockers across 49 committed tasks; see
    [`docs/OBSERVABLE-API-AUDIT.md`](OBSERVABLE-API-AUDIT.md).
 3. Add candidate-property diagnostics and counterfactual submissions for the
-   five tasks whose required `Safety` or `Liveness` operator is currently only
+   four tasks whose required `Safety` or `Liveness` operator is currently only
    parsed, not semantically evaluated.
 4. Migrate frozen task evidence to the rebuilt evaluator image and publish the
    same immutable image through a remote registry before public release.
