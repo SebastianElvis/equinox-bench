@@ -64,6 +64,19 @@ operational_model:
     - crash-stop or stop/restart behavior abstracted as arbitrary process stuttering
   fairness:
     - weak fairness for every declared action instance in the progress model
+observable_contract:
+  type_aliases:
+    Ballot: "0..MaxBallot"
+    Slot: "1..MaxSlot"
+    MaybeBallot: "{-1} \\cup Ballot"
+    MaybeCommand: "Command \\cup {None}"
+    LeaderBallotRecord: "[leader : Leader, bal : Ballot]"
+    ReportRecord: "[acc : Acceptor, bal : Ballot, slot : Slot, voteBal : MaybeBallot, voteCmd : MaybeCommand]"
+    ProposalRecord: "[leader : Leader, bal : Ballot, slot : Slot, cmd : Command]"
+    VoteRecord: "[acc : Acceptor, bal : Ballot, slot : Slot, cmd : Command]"
+  variables: [proposed, ballotOwner, maxBallot, phase1a, reports, active, phase2a, votes, learned, applied]
+  required_actions: [Propose, Phase1a, Phase1b, Activate, Phase2a, Phase2b, Learn, Apply]
+  required_diagnostics: [Safety, Liveness]
 properties:
   safety:
     - one chosen command per slot across all ballots
@@ -99,3 +112,11 @@ review:
     - the artifact contains no fairness; benchmark liveness is explicitly conditioned on weakly fair nonfaulty actions
   review_status: machine_audited_pending_independent_expert_review
   disposition: selected_for_public_development
+machine_evidence:
+  task_digest: "sha256:28b38689beb205b96a91e8ad28c8cb1660bfb3e86038defeb2e59ef2f2ac5216"
+  traces: {positive: 23, negative: 24}
+  retained_mutants: 12
+  fairness_cases: 9
+  direct_submission: examples/submissions/multipaxos-replicated-log/golden
+  pluscal_submission: examples/submissions/multipaxos-replicated-log/pluscal
+  evidence_directory: curation/mutants/multipaxos-replicated-log

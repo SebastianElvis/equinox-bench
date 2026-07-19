@@ -1,6 +1,6 @@
 schema_version: "1.0"
 task_id: multipaxos-replicated-log
-prompt_version: "1.0"
+prompt_version: "1.1"
 split: dev
 domain: distributed
 category: consensus-state-machine-replication
@@ -19,16 +19,25 @@ constants:
   MaxSlot: positive_integer
   None: model_value_outside_Command
 observable:
+  type_definitions:
+    Ballot: "0..MaxBallot"
+    Slot: "1..MaxSlot"
+    MaybeBallot: "{-1} \\cup Ballot"
+    MaybeCommand: "Command \\cup {None}"
+    LeaderBallotRecord: "[leader : Leader, bal : Ballot]"
+    ReportRecord: "[acc : Acceptor, bal : Ballot, slot : Slot, voteBal : MaybeBallot, voteCmd : MaybeCommand]"
+    ProposalRecord: "[leader : Leader, bal : Ballot, slot : Slot, cmd : Command]"
+    VoteRecord: "[acc : Acceptor, bal : Ballot, slot : Slot, cmd : Command]"
   variables:
     - {name: proposed, tla_type: "SUBSET Command", description: "Client commands submitted to the protocol."}
-    - {name: ballotOwner, tla_type: "[0..MaxBallot -> Leader]", description: "Fixed unique leader assigned to each ballot at initialization."}
-    - {name: maxBallot, tla_type: "[Acceptor -> {-1} union 0..MaxBallot]", description: "Highest ballot promised by each acceptor."}
-    - {name: phase1a, tla_type: "set of leader-ballot records", description: "Started leader ballots."}
-    - {name: reports, tla_type: "set of phase-one per-slot report records", description: "Persistent phase-one replies containing prior accepted votes."}
-    - {name: active, tla_type: "set of leader-ballot records", description: "Ballots activated by one quorum of complete reports."}
-    - {name: phase2a, tla_type: "set of slot-ballot-command proposal records", description: "Unique per-slot proposals sent by active leaders."}
-    - {name: votes, tla_type: "set of acceptor-slot-ballot-command records", description: "Persistent phase-two votes."}
-    - {name: learned, tla_type: "[1..MaxSlot -> Command union {None}]", description: "Per-slot learned decisions."}
+    - {name: ballotOwner, tla_type: "[Ballot -> Leader]", description: "Fixed unique leader assigned to each ballot at initialization."}
+    - {name: maxBallot, tla_type: "[Acceptor -> MaybeBallot]", description: "Highest ballot promised by each acceptor."}
+    - {name: phase1a, tla_type: "SUBSET LeaderBallotRecord", description: "Started leader ballots."}
+    - {name: reports, tla_type: "SUBSET ReportRecord", description: "Persistent phase-one replies containing prior accepted votes."}
+    - {name: active, tla_type: "SUBSET LeaderBallotRecord", description: "Ballots activated by one quorum of complete reports."}
+    - {name: phase2a, tla_type: "SUBSET ProposalRecord", description: "Unique per-slot proposals sent by active leaders."}
+    - {name: votes, tla_type: "SUBSET VoteRecord", description: "Persistent phase-two votes."}
+    - {name: learned, tla_type: "[Slot -> MaybeCommand]", description: "Per-slot learned decisions."}
     - {name: applied, tla_type: "Seq(Command)", description: "Contiguous learned prefix applied in slot order."}
   actions:
     - {name: Propose, parameters: [c], description: "Submit a client command."}

@@ -5,10 +5,12 @@ CONSTANTS Acceptor, Leader, Command, Quorum, MaxBallot, MaxSlot, None
 
 Ballot == 0..MaxBallot
 Slot == 1..MaxSlot
+MaybeBallot == {-1} \cup Ballot
+MaybeCommand == Command \cup {None}
 LeaderBallotRecord == [leader : Leader, bal : Ballot]
 ReportRecord ==
     [acc : Acceptor, bal : Ballot, slot : Slot,
-     voteBal : {-1} \cup Ballot, voteCmd : Command \cup {None}]
+     voteBal : MaybeBallot, voteCmd : MaybeCommand]
 ProposalRecord ==
     [leader : Leader, bal : Ballot, slot : Slot, cmd : Command]
 VoteRecord ==
@@ -389,13 +391,13 @@ TypeOK ==
     /\ Assumptions
     /\ proposed \subseteq Command
     /\ ballotOwner \in [Ballot -> Leader]
-    /\ maxBallot \in [Acceptor -> {-1} \cup Ballot]
+    /\ maxBallot \in [Acceptor -> MaybeBallot]
     /\ phase1a \subseteq LeaderBallotRecord
     /\ reports \subseteq ReportRecord
     /\ active \subseteq LeaderBallotRecord
     /\ phase2a \subseteq ProposalRecord
     /\ votes \subseteq VoteRecord
-    /\ learned \in [Slot -> Command \cup {None}]
+    /\ learned \in [Slot -> MaybeCommand]
     /\ applied \in Seq(Command)
     /\ Len(applied) <= MaxSlot
 

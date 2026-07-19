@@ -21,7 +21,22 @@ stop. Safety is unconditional; the stated liveness relies on the weak
 fairness assumptions below, corresponding to a nonfaulty active leader,
 acceptor quorum, and learner/application path.
 
-Use these exact record schemas:
+The public type aliases are exact TLA+ definitions:
+
+- `Ballot == 0..MaxBallot`;
+- `Slot == 1..MaxSlot`;
+- `MaybeBallot == {-1} \cup Ballot`;
+- `MaybeCommand == Command \cup {None}`;
+- `LeaderBallotRecord == [leader : Leader, bal : Ballot]`;
+- `ReportRecord == [acc : Acceptor, bal : Ballot, slot : Slot,
+  voteBal : MaybeBallot, voteCmd : MaybeCommand]`;
+- `ProposalRecord == [leader : Leader, bal : Ballot, slot : Slot,
+  cmd : Command]`; and
+- `VoteRecord == [acc : Acceptor, bal : Ballot, slot : Slot, cmd : Command]`.
+
+`None` is the supplied model value, not the string `"None"`.
+
+The aliases above expose these exact record schemas:
 
 - leader-ballot: `leader`, `bal`;
 - report: `acc`, `bal`, `slot`, `voteBal`, `voteCmd`;

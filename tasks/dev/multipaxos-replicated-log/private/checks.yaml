@@ -138,6 +138,13 @@ checks:
   expected: success
   timeout_seconds: 120
   description: Per-slot agreement and prefix application hold.
+- id: candidate-safety
+  gate: safety
+  module: Check.tla
+  config: candidate-safety.cfg
+  expected: success
+  timeout_seconds: 120
+  description: The required candidate-authored Safety diagnostic holds.
 - id: candidate-liveness
   gate: liveness
   module: Check.tla
