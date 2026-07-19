@@ -1,0 +1,84 @@
+schema_version: "1.0"
+task_id: token-ring-mutex
+source:
+  source_id: expert-fixture-token-ring
+  title: "Expert-designed complete-graph transferable-token mutual-exclusion abstraction"
+  source_kind: expert_designed_abstraction
+  primary_lineage:
+    title: "Distributed Mutual Exclusion on a Ring of Processes"
+    author: "Alain J. Martin"
+    publisher: "California Institute of Technology"
+    year: 1984
+    doi: 10.7907/t0t4e-aq296
+    doi_url: https://doi.org/10.7907/t0t4e-aq296
+    repository_url: https://authors.library.caltech.edu/records/t0t4e-aq296
+    rights: "Individual educational, research, and non-commercial reproduction, distribution, display, and performance permitted by the repository record."
+  background:
+    title: "Self-stabilizing Systems in Spite of Distributed Control"
+    author: "Edsger W. Dijkstra"
+    venue: "Communications of the ACM"
+    year: 1974
+    doi: 10.1145/361179.361202
+    doi_url: https://doi.org/10.1145/361179.361202
+  benchmark_license:
+    prompt: CC-BY-4.0
+    oracle_and_evidence: Apache-2.0
+operational_model:
+  classification:
+    domain: concurrent
+    category: mutual-exclusion-and-locks
+    difficulty: anchor
+  participants: [processes]
+  assumptions:
+    - exactly one process owns the token
+    - a process requests while idle and enters only while waiting with the token
+    - a critical process exits before it can pass the token
+    - token transfer chooses any different process, abstracting the ring successor relation
+    - there are no failures, channels, or recovery
+  transitions:
+    - request critical-section entry
+    - enter the critical section
+    - exit the critical section
+    - transfer the unique token
+  fairness:
+    - weak fairness for each process's Enter action
+    - weak fairness for each process's Exit action
+    - strong fairness for each process's Pass action
+observable_contract:
+  type_definitions:
+    Control: '{"idle", "waiting", "critical"}'
+  exactness:
+    - phase maps every process to one of the three exact quoted Control strings
+    - token is a member of Proc and denotes the unique owner
+    - Request, Enter, Exit, and Pass are public parameterized actions
+properties:
+  safety:
+    - at most one process is in the critical section
+    - any critical process owns the token
+  liveness:
+    - every waiting process eventually enters the critical section
+finite_abstraction:
+  edge: {processes: 1}
+  small: {processes: 2}
+  medium: {processes: 3}
+selection_scores:
+  operational_completeness: 3
+  semantic_richness: 2
+  bounded_modelability: 3
+  oracle_evidence: 3
+  contamination_resistance: 2
+  total: 13
+review:
+  expert_a: benchmark-curator-token-ring
+  expert_b: null
+  expert_c: null
+  review_status: machine_audited_pending_independent_expert_review
+  evidence:
+    source_audit: curation/sources/token-ring-mutex/SOURCE-AUDIT.md
+    machine_audit: curation/sources/token-ring-mutex/MACHINE-AUDIT.md
+    trace_audit: curation/mutants/token-ring-mutex/trace-audit.json
+    mutant_audit: curation/mutants/token-ring-mutex/audit.json
+    fairness_audit: curation/mutants/token-ring-mutex/fairness-audit.json
+    local_direct_score: curation/mutants/token-ring-mutex/golden-final-score.json
+    local_pluscal_score: curation/mutants/token-ring-mutex/pluscal-final-score.json
+  disposition: selected_for_public_development

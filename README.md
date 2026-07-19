@@ -142,6 +142,14 @@ presentation. Its exact observable API and public identifier operator pass
 contract linting; direct TLA+ and genuine PlusCal pass all ten gates with 40
 traces, 14 freshly rescored mutants, four fairness cases, and focused
 candidate-liveness counterfactuals.
+The transferable-token mutual-exclusion fixture now publishes its exact
+three-state control type and evaluates candidate-authored safety and liveness
+operators. It is explicitly a complete-graph token-transfer abstraction—not a
+faithful fixed-successor token ring—and cites ring algorithms only as lineage
+context. Direct TLA+ and genuine PlusCal pass all ten gates at digest
+`sha256:712faea5c408d900129413610b746f71e3d7f91cb84749c7cd3fdac5ecf1feed`,
+with 40 validated traces, 14/14 distinguished mutants, and four fairness
+cases.
 Scored-set construction now includes an audited expert Wait-Free Eras memory
 reclamation task from PPoPP 2020. It has 40 machine-audited traces, 13 killed
 mutants, five fairness cases, matching local/networkless-Docker all-gate

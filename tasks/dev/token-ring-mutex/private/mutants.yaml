@@ -1,0 +1,115 @@
+schema_version: '1.0'
+task_id: token-ring-mutex
+mutants:
+- mutant_id: request-no-idle
+  kind: dropped_guard
+  description: Allow a non-idle process to request.
+  changed_assumption: Allow a non-idle process to request.
+  distinguishing_witness: negative-request-twice
+  machine_distinguished: true
+  audit_result_digest: sha256:05ec4ae5df0fbf50fc6f454d67877674218188fccfb47cc84c2710f16b42b9ce
+  failed_gates: [negative_exclusion]
+- mutant_id: request-enters
+  kind: split_atomic_action
+  description: Request jumps directly to critical.
+  changed_assumption: Request jumps directly to critical.
+  distinguishing_witness: positive-enter-p0
+  machine_distinguished: true
+  audit_result_digest: sha256:84580c2e89ccdda3d6f2671e2835b8836af78c4ab3a0b6080fc131ce4df9d1e6
+  failed_gates: [positive_inclusion]
+- mutant_id: enter-no-waiting
+  kind: dropped_guard
+  description: Allow an idle holder to enter.
+  changed_assumption: Allow an idle holder to enter.
+  distinguishing_witness: negative-enter-initial
+  machine_distinguished: true
+  audit_result_digest: sha256:1c9a6b2d30376ef71a5ad39cd4dfc074f6515dcf61b4e641b19cb62936203c92
+  failed_gates: [negative_exclusion]
+- mutant_id: enter-no-token
+  kind: dropped_guard
+  description: Allow a waiting nonholder to enter.
+  changed_assumption: Allow a waiting nonholder to enter.
+  distinguishing_witness: negative-enter-nonholder
+  machine_distinguished: true
+  audit_result_digest: sha256:204586d07e606c831386502b9057eaacf80b4c65cc281e4334cf68cf56115196
+  failed_gates: [negative_exclusion]
+- mutant_id: enter-no-critical
+  kind: dropped_guard
+  description: Enter leaves the process idle.
+  changed_assumption: Enter leaves the process idle.
+  distinguishing_witness: positive-exit-p0
+  machine_distinguished: true
+  audit_result_digest: sha256:31dd4c9116b215a18e7f89df1b1c617d391967fa4d2b68d35b025ef36524b34a
+  failed_gates: [positive_inclusion]
+- mutant_id: exit-no-critical
+  kind: dropped_guard
+  description: Allow exit outside the critical section.
+  changed_assumption: Allow exit outside the critical section.
+  distinguishing_witness: negative-exit-initial
+  machine_distinguished: true
+  audit_result_digest: sha256:e289f7e1480862decbe2b04a3ea91fd9c6009a4ff8da97b40ba80ebea322915e
+  failed_gates: [negative_exclusion]
+- mutant_id: exit-stays-critical
+  kind: missing_acknowledgement
+  description: Exit fails to release the critical section.
+  changed_assumption: Exit fails to release the critical section.
+  distinguishing_witness: positive-both-p0-first
+  machine_distinguished: true
+  audit_result_digest: sha256:a7579de74116dfaad6db04badb0e022600433b326ce85f04814abf374d9612b2
+  failed_gates: [positive_inclusion]
+- mutant_id: pass-no-idle
+  kind: dropped_guard
+  description: Allow a waiting or critical holder to pass.
+  changed_assumption: Allow a waiting or critical holder to pass.
+  distinguishing_witness: negative-pass-while-waiting
+  machine_distinguished: true
+  audit_result_digest: sha256:a12781b00cf5ebaf1fa4abb1c1a2917e00e88b1a63f3330ad4f6f6236c78f5bc
+  failed_gates: [negative_exclusion]
+- mutant_id: pass-no-token
+  kind: dropped_guard
+  description: Allow a nonholder to transfer the token.
+  changed_assumption: Allow a nonholder to transfer the token.
+  distinguishing_witness: negative-pass-nonholder
+  machine_distinguished: true
+  audit_result_digest: sha256:5e89f0bdd23270aacd51799c28721a63d486819687d54e96253c4326b13f8c37
+  failed_gates: [negative_exclusion]
+- mutant_id: pass-to-self
+  kind: stale_epoch
+  description: Permit a pass to retain the same holder.
+  changed_assumption: Permit a pass to retain the same holder.
+  distinguishing_witness: negative-pass-nonholder
+  machine_distinguished: true
+  audit_result_digest: sha256:919d0416489795cd2fb38932598edb8de035f38b0919b123c16d591831672492
+  failed_gates: [negative_exclusion]
+- mutant_id: pass-disabled
+  kind: dropped_guard
+  description: Disable token passing.
+  changed_assumption: Disable token passing.
+  distinguishing_witness: positive-pass-p0
+  machine_distinguished: true
+  audit_result_digest: sha256:c5a0df0e8c5ddd52a2f4ea5b5b1731d3351d71b919a54233be8546eea161e63b
+  failed_gates: [positive_inclusion]
+- mutant_id: exit-disabled
+  kind: dropped_guard
+  description: Disable critical-section exit.
+  changed_assumption: Disable critical-section exit.
+  distinguishing_witness: positive-exit-p0
+  machine_distinguished: true
+  audit_result_digest: sha256:414570c1d224b6a0760a2f106f8676913d7e07ef2ef3ec3f2f19428e52fce7ae
+  failed_gates: [positive_inclusion]
+- mutant_id: omit-fairness
+  kind: weakened_fairness
+  description: Remove all action fairness.
+  changed_assumption: Remove all action fairness.
+  distinguishing_witness: candidate-progress
+  machine_distinguished: true
+  audit_result_digest: sha256:365925664a18aac0a2efe8e56c1bac0719d2d90c243218afb7e492d29309ce0e
+  failed_gates: [liveness]
+- mutant_id: weak-pass-fairness
+  kind: weakened_fairness
+  description: Use weak rather than strong fairness for Pass.
+  changed_assumption: Use weak rather than strong fairness for Pass.
+  distinguishing_witness: weak-pass-starvation
+  machine_distinguished: true
+  audit_result_digest: sha256:c3ab131ad67211cfa48ef38466dd1b8d9e8dcb74314dcf07e461f662cd7140ad
+  failed_gates: [liveness]

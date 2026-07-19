@@ -1,0 +1,7 @@
+schema_version: "1.0"
+task_id: token-ring-mutex
+cases:
+  - {case_id: candidate-progress, check_id: candidate-progress, fairness_variant: "candidate-declared weak Enter/Exit and strong Pass fairness", expected_liveness: true, description: "Every waiting process eventually holds the token and enters in the two-process progress scope."}
+  - {case_id: hidden-progress, check_id: waiting-progress, fairness_variant: "source-required fairness", expected_liveness: true, description: "The independent waiting-to-critical property holds."}
+  - {case_id: omitted-fairness-stutter, check_id: candidate-progress, fairness_variant: "no action fairness", expected_liveness: false, description: "A waiting process may stutter forever; the omitted-fairness mutant supplies the controlled counterexample."}
+  - {case_id: weak-pass-starvation, check_id: candidate-progress, fairness_variant: "weak rather than strong Pass fairness", expected_liveness: false, description: "The token holder may repeatedly request, enter, and exit, making Pass recurrently but not continuously enabled while another process waits; the weak-pass mutant supplies the counterexample."}

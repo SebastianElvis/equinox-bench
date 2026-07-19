@@ -2,47 +2,47 @@
 EXTENDS FiniteSets
 
 CONSTANT Proc
-VARIABLES pc, token
+VARIABLES phase, token
 
-vars == <<pc, token>>
+vars == <<phase, token>>
 
 TypeOK ==
-    /\ pc \in [Proc -> {"idle", "waiting", "critical"}]
+    /\ phase \in [Proc -> {"idle", "waiting", "critical"}]
     /\ token \in Proc
 
 Init ==
-    /\ pc = [p \in Proc |-> "idle"]
+    /\ phase = [p \in Proc |-> "idle"]
     /\ token \in Proc
 
 Request(p) ==
-    /\ pc[p] = "idle"
-    /\ pc' = [pc EXCEPT ![p] = "waiting"]
+    /\ phase[p] = "idle"
+    /\ phase' = [phase EXCEPT ![p] = "waiting"]
     /\ UNCHANGED token
 
 Enter(p) ==
-    /\ pc[p] = "waiting"
+    /\ phase[p] = "waiting"
     /\ token = p
-    /\ pc' = [pc EXCEPT ![p] = "critical"]
+    /\ phase' = [phase EXCEPT ![p] = "critical"]
     /\ UNCHANGED token
 
 Exit(p) ==
-    /\ pc[p] = "critical"
-    /\ pc' = [pc EXCEPT ![p] = "idle"]
+    /\ phase[p] = "critical"
+    /\ phase' = [phase EXCEPT ![p] = "idle"]
     /\ UNCHANGED token
 
 Pass(p) ==
-    /\ pc[p] = "idle"
+    /\ phase[p] = "idle"
     /\ token = p
     /\ token' \in Proc \ {p}
-    /\ UNCHANGED pc
+    /\ UNCHANGED phase
 
 Next ==
     \E p \in Proc : Request(p) \/ Enter(p) \/ Exit(p) \/ Pass(p)
 
 Safety ==
     /\ \A p, q \in Proc :
-          (pc[p] = "critical" /\ pc[q] = "critical") => p = q
-    /\ \A p \in Proc : pc[p] = "critical" => token = p
+          (phase[p] = "critical" /\ phase[q] = "critical") => p = q
+    /\ \A p \in Proc : phase[p] = "critical" => token = p
 
 Fairness ==
     \A p \in Proc :
@@ -53,6 +53,6 @@ Fairness ==
 Spec == Init /\ [][Next]_vars /\ Fairness
 
 Liveness ==
-    \A p \in Proc : (pc[p] = "waiting") ~> (pc[p] = "critical")
+    \A p \in Proc : (phase[p] = "waiting") ~> (phase[p] = "critical")
 
 =============================================================================

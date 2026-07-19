@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "task_id": "token-ring-mutex",
+  "task_digest": "sha256:712faea5c408d900129413610b746f71e3d7f91cb84749c7cd3fdac5ecf1feed",
+  "retained_mutants": 14,
+  "machine_distinguished": 14,
+  "kill_rate": 1.0,
+  "records": [
+    {"mutant_id": "request-no-idle", "evidence_kind": "targeted_trace_audit", "witness_id": "negative-request-twice", "failed_gates": ["negative_exclusion"], "result_digest": "sha256:05ec4ae5df0fbf50fc6f454d67877674218188fccfb47cc84c2710f16b42b9ce"},
+    {"mutant_id": "request-enters", "evidence_kind": "targeted_trace_audit", "witness_id": "positive-enter-p0", "failed_gates": ["positive_inclusion"], "result_digest": "sha256:84580c2e89ccdda3d6f2671e2835b8836af78c4ab3a0b6080fc131ce4df9d1e6"},
+    {"mutant_id": "enter-no-waiting", "evidence_kind": "targeted_trace_audit", "witness_id": "negative-enter-initial", "failed_gates": ["negative_exclusion"], "result_digest": "sha256:1c9a6b2d30376ef71a5ad39cd4dfc074f6515dcf61b4e641b19cb62936203c92"},
+    {"mutant_id": "enter-no-token", "evidence_kind": "targeted_trace_audit", "witness_id": "negative-enter-nonholder", "failed_gates": ["negative_exclusion"], "result_digest": "sha256:204586d07e606c831386502b9057eaacf80b4c65cc281e4334cf68cf56115196"},
+    {"mutant_id": "enter-no-critical", "evidence_kind": "targeted_trace_audit", "witness_id": "positive-exit-p0", "failed_gates": ["positive_inclusion"], "result_digest": "sha256:31dd4c9116b215a18e7f89df1b1c617d391967fa4d2b68d35b025ef36524b34a"},
+    {"mutant_id": "exit-no-critical", "evidence_kind": "targeted_trace_audit", "witness_id": "negative-exit-initial", "failed_gates": ["negative_exclusion"], "result_digest": "sha256:e289f7e1480862decbe2b04a3ea91fd9c6009a4ff8da97b40ba80ebea322915e"},
+    {"mutant_id": "exit-stays-critical", "evidence_kind": "targeted_trace_audit", "witness_id": "positive-both-p0-first", "failed_gates": ["positive_inclusion"], "result_digest": "sha256:a7579de74116dfaad6db04badb0e022600433b326ce85f04814abf374d9612b2"},
+    {"mutant_id": "pass-no-idle", "evidence_kind": "targeted_trace_audit", "witness_id": "negative-pass-while-waiting", "failed_gates": ["negative_exclusion"], "result_digest": "sha256:a12781b00cf5ebaf1fa4abb1c1a2917e00e88b1a63f3330ad4f6f6236c78f5bc"},
+    {"mutant_id": "pass-no-token", "evidence_kind": "targeted_trace_audit", "witness_id": "negative-pass-nonholder", "failed_gates": ["negative_exclusion"], "result_digest": "sha256:5e89f0bdd23270aacd51799c28721a63d486819687d54e96253c4326b13f8c37"},
+    {"mutant_id": "pass-to-self", "evidence_kind": "targeted_trace_audit", "witness_id": "negative-pass-nonholder", "failed_gates": ["negative_exclusion"], "result_digest": "sha256:919d0416489795cd2fb38932598edb8de035f38b0919b123c16d591831672492"},
+    {"mutant_id": "pass-disabled", "evidence_kind": "targeted_trace_audit", "witness_id": "positive-pass-p0", "failed_gates": ["positive_inclusion"], "result_digest": "sha256:c5a0df0e8c5ddd52a2f4ea5b5b1731d3351d71b919a54233be8546eea161e63b"},
+    {"mutant_id": "exit-disabled", "evidence_kind": "targeted_trace_audit", "witness_id": "positive-exit-p0", "failed_gates": ["positive_inclusion"], "result_digest": "sha256:414570c1d224b6a0760a2f106f8676913d7e07ef2ef3ec3f2f19428e52fce7ae"},
+    {"mutant_id": "omit-fairness", "evidence_kind": "full_local_score", "evaluated_task_digest": "sha256:323fd2499438a2ddf1e7616721ce91110ed5c57670fd9d81abddcce597453bd1", "witness_id": "candidate-progress", "failed_gates": ["liveness"], "result_digest": "sha256:365925664a18aac0a2efe8e56c1bac0719d2d90c243218afb7e492d29309ce0e"},
+    {"mutant_id": "weak-pass-fairness", "evidence_kind": "full_local_score", "evaluated_task_digest": "sha256:323fd2499438a2ddf1e7616721ce91110ed5c57670fd9d81abddcce597453bd1", "witness_id": "weak-pass-starvation", "failed_gates": ["liveness"], "result_digest": "sha256:c3ab131ad67211cfa48ef38466dd1b8d9e8dcb74314dcf07e461f662cd7140ad"}
+  ]
+}

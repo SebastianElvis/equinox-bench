@@ -1,22 +1,24 @@
 schema_version: "1.0"
 task_id: token-ring-mutex
-prompt_version: "1.0"
+prompt_version: "1.2"
 split: dev
 domain: concurrent
 category: mutual-exclusion-and-locks
 difficulty: anchor
 provenance:
   source_id: expert-fixture-token-ring
-  lineage: token-ring-mutual-exclusion
+  lineage: transferable-token-mutual-exclusion-complete-graph
   license: CC-BY-4.0
   oracle_kind: new_oracle
 constants:
   Proc: finite_set
 observable:
+  type_definitions:
+    Control: '{"idle", "waiting", "critical"}'
   variables:
-    - name: pc
-      tla_type: "[Proc -> {idle, waiting, critical}]"
-      description: Local control state of each process.
+    - name: phase
+      tla_type: "[Proc -> Control]"
+      description: Local control state using exactly the quoted strings "idle", "waiting", and "critical".
     - name: token
       tla_type: "Proc"
       description: The unique process holding the token.
@@ -55,4 +57,3 @@ has_liveness: true
 has_fault_model: false
 multiphase: true
 curator_status: audited
-

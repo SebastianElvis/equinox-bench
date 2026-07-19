@@ -1,10 +1,10 @@
 ---------------------------- MODULE Solution ----------------------------
 CONSTANT Proc
-VARIABLES pc, token
+VARIABLES phase, token
 
-vars == <<pc, token>>
-TypeOK == pc \in [Proc -> {"idle", "waiting", "critical"}] /\ token \in Proc
-Init == pc = [p \in Proc |-> "idle"] /\ token \in Proc
+vars == <<phase, token>>
+TypeOK == phase \in [Proc -> {"idle", "waiting", "critical"}] /\ token \in Proc
+Init == phase = [p \in Proc |-> "idle"] /\ token \in Proc
 Request(p) == FALSE
 Enter(p) == FALSE
 Exit(p) == FALSE

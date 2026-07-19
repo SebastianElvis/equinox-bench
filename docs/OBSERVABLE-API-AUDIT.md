@@ -21,7 +21,7 @@ exact-contract lint and digest-consistent Red Belly evidence freeze.
 
 | Classification | Tasks | Meaning |
 |---|---:|---|
-| PASS | 13 | Manifest and prompt expose the exact representation used privately. |
+| PASS | 14 | Manifest and prompt expose the exact representation used privately. |
 | PROMPT-ONLY | 27 | The prompt disambiguates an informal manifest type. Fair to attempt, but contrary to the exact-manifest policy. |
 | BLOCKER | 10 | A hidden wrapper chooses a representation not fixed publicly. Do not use for baseline scoring before repair. |
 
@@ -41,13 +41,13 @@ No hidden action-name or action-arity mismatch was found.
 - `scored-001`
 - `scored-005`
 - `threshold-relay-dissemination`
+- `token-ring-mutex` (repaired as the documented complete-graph abstraction)
 - `transaction-commit` (repaired and re-frozen after the initial audit)
 
 ### Blockers
 
 | Task | Hidden public-contract defect |
 |---|---|
-| `token-ring-mutex` | Public material gives symbolic control states without declaring their representation; hidden checks require quoted strings. |
 | `worker-cycle` | Public material lists symbolic phases; hidden checks require exact quoted strings. |
 | `hazard-snapshot-reclamation` | Public material does not enumerate the exact quoted control states required privately. |
 | `quorum-reconfiguration` | Public phase atoms are symbolic; hidden checks require quoted strings. |
@@ -88,7 +88,6 @@ record descriptions, or unquoted enums:
 | `multipaxos-replicated-log` | `Safety`, `Liveness` |
 | `paxos-single-decree` | `Safety`, `Liveness` |
 | `readers-writers-fifo` | `Safety`, `Liveness` |
-| `token-ring-mutex` | `Safety`, `Liveness` |
 | `worker-cycle` | `Safety`, `Liveness` |
 | `hazard-snapshot-reclamation` | `Safety` |
 | `quorum-reconfiguration` | `Safety`, `Liveness` |
@@ -102,12 +101,12 @@ operator from `required_operators`.
 
 ## Remediation plan
 
-1. Repair and re-freeze the remaining nine enum/control-state blockers before
+1. Repair and re-freeze the remaining eight enum/control-state blockers before
    further baseline evaluation. Transaction Commit and Byzantine Paxos are
    complete; Disk Paxos is now complete and transferable-token mutual
-   exclusion is next.
+   exclusion is now complete; worker-cycle is next.
 2. Add candidate-property diagnostics and at least one bad-property
-   counterfactual for the eleven affected tasks.
+   counterfactual for the ten affected tasks.
 3. Promote the 27 prompt-only contracts into exact manifest `tla_type`
    expressions. Undefined records come before enum cleanup.
 4. Apply the implemented `lint-contract` command to every repaired task. It

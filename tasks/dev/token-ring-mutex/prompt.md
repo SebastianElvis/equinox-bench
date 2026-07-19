@@ -1,19 +1,30 @@
-# Anonymous token mutual exclusion
+# Transferable-token mutual exclusion (complete-graph abstraction)
 
 ## Model
 
 There is a finite, nonempty set `Proc` of processes. Each process is in exactly
-one of three local states: `idle`, `waiting`, or `critical`. Exactly one process
-holds a unique transferable token.
+one of three local states. Use this exact public type alias:
+
+```tla
+Control == {"idle", "waiting", "critical"}
+```
+
+The three states are the exact quoted TLA+ strings `"idle"`, `"waiting"`, and
+`"critical"`; unquoted model values or alternative spellings do not satisfy
+the observable contract. Exactly one process holds a unique transferable
+token.
 
 ## State
 
-Expose `pc`, a total function from `Proc` to the three local states, and
-`token`, the process currently holding the token.
+Expose `phase`, a total function from `Proc` to the three local states, and
+`token`, the process currently holding the token. Their exact types are
+`phase \in [Proc -> Control]` and `token \in Proc`.
 
 ## Communication
 
 Token transfer is atomic. This bounded abstraction does not model a channel.
+Any holder may transfer directly to any different process; there is no fixed
+ring-successor relation in this task.
 
 ## Transitions
 

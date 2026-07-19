@@ -1,11 +1,11 @@
 schema_version: "1.0"
 task_id: token-ring-mutex
-oracle_digest: null
+oracle_digest: sha256:3483ca0ca04065c86e4003c4daf0cf419feaba343cea1c1e2c6dc9774ae7143f
 expected_action_coverage: [Request, Enter, Exit, Pass]
-minimum_mutants: 0
-positive_trace_count: 3
-negative_trace_count: 1
-fairness_lasso_count: 1
+minimum_mutants: 14
+positive_trace_count: 20
+negative_trace_count: 20
+fairness_lasso_count: 4
 checks:
   - id: execute-small
     gate: execution
@@ -80,6 +80,20 @@ checks:
     expected: success
     timeout_seconds: 300
     description: The hidden progress property holds under the required fairness.
+  - id: candidate-progress
+    gate: liveness
+    module: Check.tla
+    config: candidate-liveness.cfg
+    expected: success
+    timeout_seconds: 300
+    description: The candidate-authored Liveness property holds under candidate Spec.
+  - id: required-fairness
+    gate: liveness
+    module: Check.tla
+    config: required-fairness.cfg
+    expected: success
+    timeout_seconds: 300
+    description: Candidate Spec entails per-process weak Enter/Exit fairness and strong Pass fairness.
   - id: singleton-edge
     gate: robustness
     module: Check.tla

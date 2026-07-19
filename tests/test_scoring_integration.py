@@ -201,7 +201,7 @@ def test_equivalent_private_oracle_passes_refinement_both_ways(
     task = tmp_path / "token-ring-mutex"
     shutil.copytree(ROOT / "tasks/dev/token-ring-mutex", task)
     private_oracle = task / "private/oracle"
-    private_oracle.mkdir()
+    private_oracle.mkdir(exist_ok=True)
     shutil.copy2(
         ROOT / "examples/submissions/token-ring-mutex/golden/Solution.tla",
         private_oracle / "Solution.tla",
@@ -251,7 +251,7 @@ def test_private_oracle_refinement_rejects_extra_behavior(tmp_path: Path) -> Non
     task = tmp_path / "token-ring-mutex"
     shutil.copytree(ROOT / "tasks/dev/token-ring-mutex", task)
     private_oracle = task / "private/oracle"
-    private_oracle.mkdir()
+    private_oracle.mkdir(exist_ok=True)
     golden = ROOT / "examples/submissions/token-ring-mutex/golden"
     shutil.copy2(golden / "Solution.tla", private_oracle / "Solution.tla")
 
@@ -259,7 +259,7 @@ def test_private_oracle_refinement_rejects_extra_behavior(tmp_path: Path) -> Non
     shutil.copytree(golden, submission)
     source = (submission / "Solution.tla").read_text(encoding="utf-8")
     source = source.replace(
-        'Pass(p) ==\n    /\\ pc[p] = "idle"\n    /\\ token = p',
+        'Pass(p) ==\n    /\\ phase[p] = "idle"\n    /\\ token = p',
         "Pass(p) ==\n    /\\ token = p",
     )
     (submission / "Solution.tla").write_text(source, encoding="utf-8")

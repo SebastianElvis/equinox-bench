@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 import shutil
 
 import pytest
@@ -59,13 +60,13 @@ def test_task_rationale_requires_a_reference_link(tmp_path: Path) -> None:
     task_root = tmp_path / "token-ring-mutex"
     shutil.copytree(source, task_root)
     rationale = task_root / "RATIONALE.md"
-    rationale.write_text(
-        rationale.read_text(encoding="utf-8").replace(
-            "https://doi.org/10.1145/361179.361202",
-            "Dijkstra 1974",
-        ),
-        encoding="utf-8",
+    without_links = re.sub(
+        r"\[([^\]]+)\]\(https?://[^)]+\)",
+        r"\1",
+        rationale.read_text(encoding="utf-8"),
     )
+    without_links = re.sub(r"https?://\S+", "reference-removed", without_links)
+    rationale.write_text(without_links, encoding="utf-8")
     with pytest.raises(ValidationFailure, match="source link"):
         validate_task_package(task_root)
 
