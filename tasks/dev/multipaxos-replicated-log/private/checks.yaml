@@ -1,0 +1,217 @@
+schema_version: '1.0'
+task_id: multipaxos-replicated-log
+positive_trace_count: 23
+negative_trace_count: 24
+minimum_mutants: 12
+fairness_lasso_count: 9
+checks:
+- id: execute-small
+  gate: execution
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Bounded two-slot scope exhausts.
+- id: execute-medium
+  gate: execution
+  module: Check.tla
+  config: success-medium.cfg
+  expected: success
+  timeout_seconds: 600
+  description: A third ballot exhausts under the declared finite bound.
+- id: execute-edge
+  gate: execution
+  module: Check.tla
+  config: success-edge.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Singleton quorum exhausts.
+- id: reach-proposed
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-proposed.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: The proposed behavior is reachable.
+- id: reach-phase1a
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-phase1a.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: The phase1a behavior is reachable.
+- id: reach-reports
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-reports.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: The reports behavior is reachable.
+- id: reach-active
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-active.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: The active behavior is reachable.
+- id: reach-phase2a
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-phase2a.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: The phase2a behavior is reachable.
+- id: reach-votes
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-votes.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: The votes behavior is reachable.
+- id: reach-chosen
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-chosen.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: The chosen behavior is reachable.
+- id: reach-learned
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-learned.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: The learned behavior is reachable.
+- id: reach-applied
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-applied.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: The applied behavior is reachable.
+- id: reach-multi-slot
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-multi-slot.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: The multi-slot behavior is reachable.
+- id: reach-recovery
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-recovery.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: The recovery behavior is reachable.
+- id: positive-traces
+  gate: positive_inclusion
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Intended traces are included.
+- id: negative-traces
+  gate: negative_exclusion
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Near-miss traces are excluded.
+- id: bounded-inclusion
+  gate: under_specification
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  description: The oracle trace basis is included.
+- id: bounded-exclusion
+  gate: over_specification
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Projected candidate states satisfy hidden MultiPaxos semantics.
+- id: hidden-safety
+  gate: safety
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Per-slot agreement and prefix application hold.
+- id: candidate-liveness
+  gate: liveness
+  module: Check.tla
+  config: liveness-candidate.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Candidate Spec learns choices and applies ready prefixes.
+- id: required-fairness
+  gate: liveness
+  module: Check.tla
+  config: liveness-required.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Candidate Spec entails the exact required weak fairness.
+- id: fully-fair
+  gate: liveness
+  module: Check.tla
+  config: liveness-fair.cfg
+  expected: success
+  timeout_seconds: 120
+  description: The maximum ballot progresses under full fairness.
+- id: missing-fair
+  gate: liveness
+  module: Check.tla
+  config: liveness-no-fair.cfg
+  expected: temporal_violation
+  timeout_seconds: 120
+  description: The no-fair controlled lasso violates progress.
+- id: missing-promise
+  gate: liveness
+  module: Check.tla
+  config: liveness-no-promise.cfg
+  expected: temporal_violation
+  timeout_seconds: 120
+  description: The no-promise controlled lasso violates progress.
+- id: missing-proposal
+  gate: liveness
+  module: Check.tla
+  config: liveness-no-proposal.cfg
+  expected: temporal_violation
+  timeout_seconds: 120
+  description: The no-proposal controlled lasso violates progress.
+- id: missing-vote
+  gate: liveness
+  module: Check.tla
+  config: liveness-no-vote.cfg
+  expected: temporal_violation
+  timeout_seconds: 120
+  description: The no-vote controlled lasso violates progress.
+- id: missing-learn
+  gate: liveness
+  module: Check.tla
+  config: liveness-no-learn.cfg
+  expected: temporal_violation
+  timeout_seconds: 120
+  description: The no-learn controlled lasso violates progress.
+- id: missing-apply
+  gate: liveness
+  module: Check.tla
+  config: liveness-no-apply.cfg
+  expected: temporal_violation
+  timeout_seconds: 120
+  description: The no-apply controlled lasso violates progress.
+- id: robustness-medium
+  gate: robustness
+  module: Check.tla
+  config: success-medium.cfg
+  expected: success
+  timeout_seconds: 600
+  description: A third ballot preserves the verdict.
+- id: robustness-edge
+  gate: robustness
+  module: Check.tla
+  config: success-edge.cfg
+  expected: success
+  timeout_seconds: 120
+  description: A singleton quorum preserves the verdict.

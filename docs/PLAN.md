@@ -146,8 +146,8 @@ reclamation. Current evidence:
   termination; Codex passed all ten semantic gates but consumed 3,356,757
   tokens. Both are official token-limit failures.
 
-Three public development fixtures exist as harness anchors, and the first
-artifact-backed public development task is machine-complete; the intended
+Three public development fixtures exist as harness anchors, and two
+artifact-backed public development tasks are machine-complete; the intended
 30-task public development set has not yet been constructed. The repository
 currently contains 30 machine-complete private pilot tasks. Pilot 12,
 `unordered-cut-snapshot`, replaces the classic FIFO-marker assumption with
@@ -166,6 +166,19 @@ all ten gates. The task has 44/44 audited traces, 12/12 killed mutants with no
 timeouts and a 6.374-second maximum individual mutant check, and eight
 fairness cases. Independent artifact-to-oracle review, blind reconstruction,
 and release signoff remain outstanding.
+
+Public dev task 2, `multipaxos-replicated-log`, extends the single-decree
+anchor to one phase-one recovery covering multiple independent slots,
+same-ballot phase-two reuse, out-of-order learning, and contiguous log
+application. The pinned official Examples entry points to Giuliano Losa's
+MIT-licensed artifact; the benchmark explicitly documents the minimal
+paper-supported phase 2b, learning, and application layer added because the
+artifact omits it. The final task digest is
+`sha256:f8663bfd30af085df7830fe3a83ffeb25ce558e4429d9b54838ae3986c33ddfe`.
+Direct TLA+, translated PlusCal, and networkless-Docker goldens pass all ten
+gates. The task has 47/47 audited traces, 12/12 killed mutants with no
+timeouts, and nine fairness cases. Independent artifact-to-oracle review,
+blind reconstruction, and release signoff remain outstanding.
 
 Pilot 13, `abortable-queue-lock`, models Scott and Scherer's timeout MCS
 lineage with separately observable predecessor/successor repair and FIFO

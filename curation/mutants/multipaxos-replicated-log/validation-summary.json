@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "task_id": "multipaxos-replicated-log",
+  "final_task_digest": "sha256:f8663bfd30af085df7830fe3a83ffeb25ce558e4429d9b54838ae3986c33ddfe",
+  "digest_transition": {
+    "pre_mutant_freeze_evaluated_digest": "sha256:596c784370259920e43f6b8ea11d61974be69dd93a7de641f7d1efa503b1f5cd",
+    "post_mutant_freeze_normalized_digest": "sha256:f8663bfd30af085df7830fe3a83ffeb25ce558e4429d9b54838ae3986c33ddfe",
+    "reason": "record-mutant-audit normalized the retained-mutant evidence after final task documentation and curator status were frozen"
+  },
+  "trace_audit": {
+    "positive": 23,
+    "negative": 24,
+    "validated": 47,
+    "failed": 0,
+    "audit_file_sha256": "e70cec592305f6c65519c39411b26f34f7863f6e266aa18380a0049922ec9329"
+  },
+  "mutant_audit": {
+    "retained": 12,
+    "killed": 12,
+    "kill_rate": 1.0,
+    "timeouts": 0,
+    "package_build_failures": 0,
+    "maximum_individual_check_seconds": 24.911,
+    "evaluated_task_digest": "sha256:596c784370259920e43f6b8ea11d61974be69dd93a7de641f7d1efa503b1f5cd",
+    "normalized_task_digest": "sha256:f8663bfd30af085df7830fe3a83ffeb25ce558e4429d9b54838ae3986c33ddfe",
+    "audit_file_sha256": "d633852582ea8b6d59637dc3b44712d2d18485917c603f1ec78d4469e592cd47"
+  },
+  "golden_results": {
+    "direct_tla_local": {
+      "passed": true,
+      "mandatory_gates_passed": 10,
+      "mandatory_gates_total": 10,
+      "submission_digest": "sha256:47be0f6639558a4b3612eb42ba0adf75bf767f23a668fb0c16d77593033558e4",
+      "result_file_sha256": "2ea967f142c29b765701c10f4285fb749c2b42f07954e261304b68c67a35afc2"
+    },
+    "pluscal_local": {
+      "passed": true,
+      "mandatory_gates_passed": 10,
+      "mandatory_gates_total": 10,
+      "submission_digest": "sha256:52ebd9f7a2c61a1aa702be846e7c1d303c5a4f1cf4d9329f1fba0045248818ac",
+      "result_file_sha256": "bfb89c818809459ceb7d27c3aca9b89ba4b3851b51262ba9eb9da2da321521b7"
+    },
+    "direct_tla_networkless_docker": {
+      "passed": true,
+      "mandatory_gates_passed": 10,
+      "mandatory_gates_total": 10,
+      "submission_digest": "sha256:47be0f6639558a4b3612eb42ba0adf75bf767f23a668fb0c16d77593033558e4",
+      "result_file_sha256": "ec807685aa9552dd09230d5a302e6f59080c3f920372874047a53bd42e828c54"
+    }
+  },
+  "validation": {
+    "task_schema": true,
+    "direct_submission_schema": true,
+    "pluscal_submission_schema": true,
+    "evaluator_api_audit": true,
+    "evaluator_configs": 23,
+    "pinned_artifact_links_http_status": 200,
+    "microsoft_report_link_http_status": 200,
+    "archived_paper_hashes_match": true,
+    "archived_license_hash_matches": true
+  }
+}

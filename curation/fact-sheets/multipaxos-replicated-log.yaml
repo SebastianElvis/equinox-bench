@@ -1,0 +1,101 @@
+schema_version: "1.0"
+task_id: multipaxos-replicated-log
+source:
+  source_id: tlaplus-examples-multipaxos
+  title: "MultiPaxos"
+  official_index_revision: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  official_index_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/MultiPaxos/README.md
+  external_artifact_revision: 308ddb36fb5374bd95a0b5bfbeb934926234564d
+  abstract_artifact_url: https://github.com/nano-o/MultiPaxos/blob/308ddb36fb5374bd95a0b5bfbeb934926234564d/MultiPaxos.tla
+  distributed_artifact_url: https://github.com/nano-o/MultiPaxos/blob/308ddb36fb5374bd95a0b5bfbeb934926234564d/DistributedMultiPaxos.tla
+  license_url: https://github.com/nano-o/MultiPaxos/blob/308ddb36fb5374bd95a0b5bfbeb934926234564d/LICENSE.md
+  license: MIT
+  paper:
+    title: "Paxos Made Moderately Complex"
+    authors: [Robbert van Renesse, Deniz Altinbuken]
+    venue: ACM Computing Surveys
+    year: 2015
+    doi: 10.1145/2673577
+    doi_url: https://doi.org/10.1145/2673577
+    archived_sha256: d71574471b98a642c96ac4601e2d6092e2795f9c4b15b3706d4893d8277eb140
+  artifact_cited_report:
+    title: "Generalized Consensus and Paxos"
+    author: Leslie Lamport
+    report: MSR-TR-2005-33
+    year: 2005
+    doi: null
+    url: https://www.microsoft.com/en-us/research/publication/generalized-consensus-and-paxos/
+    archived_sha256: da281ed54ef5d8967cfddec6a444911940fcd586d2363ed0c58b7bfaf1bc6492
+  artifact_sha256:
+    MultiPaxos.tla: a74b203e869633174aee663514d5c1cce05046a825d62eb5886e2e4ccecf1951
+    DistributedMultiPaxos.tla: 4a6422f1932ca32553f222ca5aa8ce2da1ac4074a1234625f40f77c5ee23571c
+    LICENSE.md: d70bfebb2814b649687267e6b40e83dc9487102b66f5d6c34a1972aafd342a19
+  redistribution_reviewed_by: benchmark-curator-a
+operational_model:
+  classification:
+    domain: distributed
+    category: consensus-state-machine-replication
+    difficulty: hard
+  participants:
+    - ballot leaders
+    - finite acceptor set
+    - abstract learners and deterministic application path
+  assumptions:
+    - one immutable leader owner per ballot
+    - pairwise-intersecting quorum family
+    - persistent acceptor promises and votes
+    - phase one reports every bounded slot atomically
+    - persistent unordered message-set abstraction
+  transitions:
+    - submit a client command
+    - start a uniquely owned ballot
+    - promise and report the highest prior vote independently per slot
+    - activate one leader ballot after complete quorum reports
+    - send one safe phase-two proposal per ballot and slot
+    - accept only at the acceptor's current promised ballot
+    - learn a same-ballot same-command quorum choice
+    - apply only the next contiguous learned slot
+  communication:
+    delivery: arbitrary delay or loss; progress only on the weakly fair nonfaulty path
+    ordering: unordered
+    duplication: observationally idempotent
+    authentication: non-Byzantine role identities
+  faults:
+    - crash-stop or stop/restart behavior abstracted as arbitrary process stuttering
+  fairness:
+    - weak fairness for every declared action instance in the progress model
+properties:
+  safety:
+    - one chosen command per slot across all ballots
+    - every learned command is chosen
+    - recovery uses each slot's highest reported prior ballot
+    - each ballot-slot has one conservative proposal
+    - the applied log equals a contiguous learned chosen prefix
+  liveness:
+    - every chosen slot is eventually learned
+    - every contiguous learned prefix is eventually applied
+scope_exclusions:
+  - no reconfiguration, snapshots, client deduplication, or state transfer
+  - no Byzantine faults or real-time leases
+  - no promise that competing lower ballots choose commands
+  - no generalized/commutative command structures
+finite_abstraction:
+  small: {acceptors: 3, leaders: 2, commands: 2, ballots: 2, slots: 2}
+  medium: {acceptors: 2, leaders: 2, commands: 2, ballots: 3, slots: 2}
+  edge: {acceptors: 1, leaders: 1, commands: 2, ballots: 2, slots: 2}
+selection_scores:
+  operational_completeness: 3
+  semantic_richness: 3
+  bounded_modelability: 3
+  oracle_evidence: 3
+  contamination_resistance: 1
+  total: 13
+review:
+  expert_a: benchmark-curator-a
+  expert_b: null
+  expert_c: null
+  disagreements:
+    - the artifact omits learners and 2b messages; the benchmark adds the minimal source-supported learning/application layer
+    - the artifact contains no fairness; benchmark liveness is explicitly conditioned on weakly fair nonfaulty actions
+  review_status: machine_audited_pending_independent_expert_review
+  disposition: selected_for_public_development

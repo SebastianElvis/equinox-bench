@@ -1,0 +1,51 @@
+schema_version: "1.0"
+task_id: multipaxos-replicated-log
+prompt_version: "1.0"
+split: dev
+domain: distributed
+category: consensus-state-machine-replication
+difficulty: hard
+provenance:
+  source_id: tlaplus-examples-multipaxos
+  lineage: multipaxos-replicated-log
+  license: MIT
+  oracle_kind: artifact
+constants:
+  Acceptor: finite_nonempty_set
+  Leader: finite_nonempty_set
+  Command: finite_nonempty_set
+  Quorum: nonempty_set_of_pairwise_intersecting_subsets_of_Acceptor
+  MaxBallot: nonnegative_integer
+  MaxSlot: positive_integer
+  None: model_value_outside_Command
+observable:
+  variables:
+    - {name: proposed, tla_type: "SUBSET Command", description: "Client commands submitted to the protocol."}
+    - {name: ballotOwner, tla_type: "[0..MaxBallot -> Leader]", description: "Fixed unique leader assigned to each ballot at initialization."}
+    - {name: maxBallot, tla_type: "[Acceptor -> {-1} union 0..MaxBallot]", description: "Highest ballot promised by each acceptor."}
+    - {name: phase1a, tla_type: "set of leader-ballot records", description: "Started leader ballots."}
+    - {name: reports, tla_type: "set of phase-one per-slot report records", description: "Persistent phase-one replies containing prior accepted votes."}
+    - {name: active, tla_type: "set of leader-ballot records", description: "Ballots activated by one quorum of complete reports."}
+    - {name: phase2a, tla_type: "set of slot-ballot-command proposal records", description: "Unique per-slot proposals sent by active leaders."}
+    - {name: votes, tla_type: "set of acceptor-slot-ballot-command records", description: "Persistent phase-two votes."}
+    - {name: learned, tla_type: "[1..MaxSlot -> Command union {None}]", description: "Per-slot learned decisions."}
+    - {name: applied, tla_type: "Seq(Command)", description: "Contiguous learned prefix applied in slot order."}
+  actions:
+    - {name: Propose, parameters: [c], description: "Submit a client command."}
+    - {name: Phase1a, parameters: [l, b], description: "The unique leader starts ballot b."}
+    - {name: Phase1b, parameters: [a, b], description: "An acceptor promises b and reports its latest vote in every slot."}
+    - {name: Activate, parameters: [l, b], description: "A leader activates b after complete reports from one quorum."}
+    - {name: Phase2a, parameters: [l, b, s], description: "An active leader sends the unique safe proposal for slot s in b."}
+    - {name: Phase2b, parameters: [a, s], description: "An acceptor votes for a current-ballot slot proposal."}
+    - {name: Learn, parameters: [s], description: "Learn the uniquely chosen command for slot s."}
+    - {name: Apply, parameters: [], description: "Append the next contiguous learned slot to the applied log."}
+  required_operators: [Init, Next, Spec, TypeOK, Safety, Liveness, StateConstraint]
+configurations:
+  - {id: small, config: public/small.cfg, kind: small, timeout_seconds: 120, max_states: 400000}
+  - {id: medium, config: public/medium.cfg, kind: medium, timeout_seconds: 600, max_states: 1200000}
+  - {id: edge, config: public/edge.cfg, kind: edge, timeout_seconds: 120, max_states: 100000}
+allowed_modules: [Naturals, Integers, FiniteSets, Sequences, TLC]
+has_liveness: true
+has_fault_model: true
+multiphase: true
+curator_status: audited
