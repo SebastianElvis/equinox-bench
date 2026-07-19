@@ -85,7 +85,7 @@ progress tracking: local occupancy changes, positive-before-negative
 broadcast, reliable FIFO update channels, delayed receiver estimates, exact
 in-transit accounting, vacancy safety, and fair draining.
 Public-set construction now includes audited single-decree Paxos, MultiPaxos
-replicated-log, Fast Paxos, Flexible Paxos, and Disk Paxos tasks with
+replicated-log, Fast Paxos, Flexible Paxos, Disk Paxos, and Raft tasks with
 equivalent direct-TLA+ and PlusCal goldens. Flexible Paxos explicitly permits
 internally disjoint phase-one and phase-two quorum families while requiring
 only cross-phase intersection. Disk Paxos adds persistent shared-disk blocks,
@@ -93,6 +93,11 @@ volatile process recovery, per-disk write-before-read ordering, and historical
 agreement after output-erasing crashes. It has 47 projected traces, 14 killed
 mutants, five fairness cases, and pinned paper, artifact, and license
 references.
+Raft adds persistent election and log state, delayed unordered RPCs,
+up-to-date voting, conflict truncation, current-term commitment, and
+state-machine application. Its direct and genuine PlusCal goldens pass all ten
+gates in networkless Docker, with 53 validated traces, 13 killed mutants, and
+five fairness counterfactuals.
 Scored-set construction now includes an audited expert Wait-Free Eras memory
 reclamation task from PPoPP 2020. It has 40 machine-audited traces, 13 killed
 mutants, five fairness cases, matching local/networkless-Docker all-gate

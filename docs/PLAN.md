@@ -222,6 +222,19 @@ TLA+ and genuine translated PlusCal exhaust identical 456-state edge
 projections; the three-disk direct scope exhausts 426,240 distinct states in
 66 seconds. Independent blind reconstruction and release signoff remain.
 
+Public dev task 6, `raft`, covers bounded leader election, replicated logs,
+current-term commitment, application, crash/recovery, and delayed unordered
+RPCs. It preserves durable term/vote/log state, up-to-date voting,
+previous-index/term checks, conflict truncation, ballot-local acknowledgement
+counting, and Raft's restriction against directly committing an old-term entry.
+Its final task digest is
+`sha256:340c0d6e80e7b50f9797b217ac6a4a071c16729f409349a407d50bf4d4b6bbf6`.
+Direct TLA+ and genuine PlusCal pass all ten gates locally and in networkless
+Docker. The task has 53/53 validated traces, 13/13 killed semantic mutants,
+five fairness counterfactuals, and a 21-configuration candidate-API isolation
+audit. Independent artifact-to-oracle review, blind reconstruction, and
+release signoff remain.
+
 Scored task 1, internally `scored-001`, is an expert PPoPP 2020 Wait-Free
 Eras reclamation task. It preserves indexed per-held-object era reservations,
 tagged slow requests, helper parent and handoff guards, help-before-era

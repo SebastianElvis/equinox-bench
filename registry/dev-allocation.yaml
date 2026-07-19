@@ -64,10 +64,16 @@ tasks:
     - release signoff
 - task_id: dev-06
   original_name: Raft
-  source_id: tlaplus-examples
+  source_id: ongardie-raft-tlaplus-atc-2014
   artifact_path: specifications/raft
   split: dev
-  curator_status: planned
+  executable_task_id: raft
+  golden_oracle_validated: true
+  curator_status: audited
+  remaining_reviews:
+    - independent artifact-to-oracle audit
+    - blind reconstruction
+    - release signoff
 - task_id: dev-07
   original_name: Byzantine Paxos
   source_id: tlaplus-examples

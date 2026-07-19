@@ -1,0 +1,986 @@
+schema_version: '1.0'
+task_id: raft
+witnesses:
+- witness_id: positive-start-election
+  kind: positive
+  description: A follower starts a higher term.
+  steps:
+  - &id001
+    action: StartElection
+    arguments:
+    - n0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:811d82454985f542ef2821067a00c23f540bb5a89f36b0c175b0355cc3aaadf4
+- witness_id: positive-grant-up-to-date
+  kind: positive
+  description: An empty voter grants an up-to-date candidate.
+  steps:
+  - *id001
+  - &id002
+    action: GrantVote
+    arguments:
+    - n1
+    - n0
+    - '1'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:484e9dfecbe43e06281ac821077022cec4a6dd243735c5549c7d91e865895394
+- witness_id: positive-become-leader
+  kind: positive
+  description: A quorum elects one leader.
+  steps:
+  - *id001
+  - *id002
+  - &id003
+    action: BecomeLeader
+    arguments:
+    - n0
+    - '1'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ec10cc8aa0c8009afeb2ef3020a2d26b8b220f5c29c9fa41386fab5e67237ae9
+- witness_id: positive-propose
+  kind: positive
+  description: A client submits a command.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - &id004
+    action: Propose
+    arguments:
+    - c0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:f4e28eed7e07f2a611748e3be5c39ede92af2e69692b1f6a1cc799224487bd6a
+- witness_id: positive-leader-append
+  kind: positive
+  description: The leader appends in its current term.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - &id005
+    action: AppendLocal
+    arguments:
+    - n0
+    - c0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:5a5cea692e8ced9320d877330eb03458eccac7b103e27f4957da3f208e4ecb2d
+- witness_id: positive-send-append
+  kind: positive
+  description: A leader sends a prefix-linked entry.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - &id006
+    action: SendAppend
+    arguments:
+    - n0
+    - n1
+    - '1'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:56e3954b835a9f9e0c141915286c15692ce378a3cbd91029bec3afbf3ee71474
+- witness_id: positive-handle-append
+  kind: positive
+  description: A matching follower appends and acknowledges.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - &id007
+    action: HandleAppend
+    arguments:
+    - n1
+    - n0
+    - '1'
+    - '1'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:9e99703a2fafff64a597eaffba56d65b1fa8c7fbcef0723ed6c8a70d8123bb67
+- witness_id: positive-quorum-commit
+  kind: positive
+  description: The current-term entry commits on a quorum.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - &id008
+    action: Commit
+    arguments:
+    - n0
+    - '1'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:6d4b4c122da94f5faa56cea75f6608063652f872c0ca94738cd993040feead00
+- witness_id: positive-leader-apply
+  kind: positive
+  description: The leader applies its committed entry.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - &id022
+    action: Apply
+    arguments:
+    - n0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:f191779eacb9215a54d9f8c331eb9af5514c5e4e773807fed9a54501a67d67e0
+- witness_id: positive-send-commit-index
+  kind: positive
+  description: A later request carries the leader commit index.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id006
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:452b482b2a0a9ab63be24db4fdab504cea7fa199760a0c80d1af028353a41846
+- witness_id: positive-follower-learns-commit
+  kind: positive
+  description: The follower advances commit knowledge.
+  steps: &id023
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id006
+  - *id007
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:9b4a1b566174017ba47b14439bf5dad47c047dffdfd273082fbb37701577875e
+- witness_id: positive-follower-apply
+  kind: positive
+  description: The follower applies the same committed command.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id006
+  - *id007
+  - &id024
+    action: Apply
+    arguments:
+    - n1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:f44987df84a6b9656b8a77267fb358ed7eb1638e5148e3f49b188841f478dbdc
+- witness_id: positive-crash
+  kind: positive
+  description: A follower crashes after persisting its log.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - &id009
+    action: Crash
+    arguments:
+    - n1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:0cc36b17a887fab6efda7c66ea4a110372841ab4babff2f1f3ae05c26669e412
+- witness_id: positive-recover
+  kind: positive
+  description: The follower recovers with durable state intact.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id009
+  - &id010
+    action: Recover
+    arguments:
+    - n1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:8a2d3a37b1ed02efb3ee081182cf87284289a4faeb7e2b3d6159390c2abfd393
+- witness_id: positive-recover-log-persists
+  kind: positive
+  description: Recovery retains the accepted log entry.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id009
+  - *id010
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:3d0f38d6bfb8c04a1692fd80d64a7a351749ae8cc65214ee7f8595a7669e7bfa
+- witness_id: positive-reordered-other-follower
+  kind: positive
+  description: A later recipient may process before an earlier one.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - action: SendAppend
+    arguments:
+    - n0
+    - n2
+    - '1'
+    post: {}
+  - action: HandleAppend
+    arguments:
+    - n2
+    - n0
+    - '1'
+    - '1'
+    post: {}
+  - *id007
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:c74797934bc674d13c5fec0d067b92598a7594219c8664e3da22984f7940e325
+- witness_id: positive-negative-ack
+  kind: positive
+  description: A missing previous entry produces a negative acknowledgement.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - action: Propose
+    arguments:
+    - c1
+    post: {}
+  - action: AppendLocal
+    arguments:
+    - n0
+    - c1
+    post: {}
+  - action: SendAppend
+    arguments:
+    - n0
+    - n2
+    - '2'
+    post: {}
+  - action: HandleAppend
+    arguments:
+    - n2
+    - n0
+    - '1'
+    - '2'
+    post: {}
+  config: medium
+  machine_validated: true
+  audit_result_digest: sha256:3a48a8fe232ba84478cc23ae54b8c5f9853f266fa533dc6c40b9f13c18f0d531
+- witness_id: positive-medium-new-election
+  kind: positive
+  description: A second term elects another candidate.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - &id011
+    action: StartElection
+    arguments:
+    - n1
+    post: {}
+  - &id012
+    action: GrantVote
+    arguments:
+    - n2
+    - n1
+    - '2'
+    post: {}
+  - &id013
+    action: BecomeLeader
+    arguments:
+    - n1
+    - '2'
+    post: {}
+  config: medium
+  machine_validated: true
+  audit_result_digest: sha256:6a366c942cebe48aed2b3e5336be1980b16a9dec32978082b69d1ce0209f9572
+- witness_id: positive-medium-conflicting-leader-entry
+  kind: positive
+  description: The new leader appends a different entry at the same position.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id011
+  - *id012
+  - *id013
+  - &id014
+    action: Propose
+    arguments:
+    - c1
+    post: {}
+  - &id015
+    action: AppendLocal
+    arguments:
+    - n1
+    - c1
+    post: {}
+  config: medium
+  machine_validated: true
+  audit_result_digest: sha256:443d8aaefbd043e05b8e91aaeb634e4cc1817dff81812be8744ad3d667fe249b
+- witness_id: positive-medium-truncate-conflict
+  kind: positive
+  description: AppendEntries replaces an uncommitted conflicting suffix.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id011
+  - *id012
+  - *id013
+  - *id014
+  - *id015
+  - action: SendAppend
+    arguments:
+    - n1
+    - n0
+    - '1'
+    post: {}
+  - action: HandleAppend
+    arguments:
+    - n0
+    - n1
+    - '2'
+    - '1'
+    post: {}
+  config: medium
+  machine_validated: true
+  audit_result_digest: sha256:aed2a5fc5ea99474f63f8777907c4fb2955d6edf0b8540a66b12bc85e28b67f3
+- witness_id: positive-edge-old-entry-survives-election
+  kind: positive
+  description: A durable old-term entry survives crash and a new election.
+  steps:
+  - *id001
+  - *id003
+  - *id004
+  - *id005
+  - &id016
+    action: Crash
+    arguments:
+    - n0
+    post: {}
+  - &id017
+    action: Recover
+    arguments:
+    - n0
+    post: {}
+  - &id018
+    action: StartElection
+    arguments:
+    - n0
+    post: {}
+  - &id019
+    action: BecomeLeader
+    arguments:
+    - n0
+    - '2'
+    post: {}
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:c5d7f91a1e78cf397ee26cbe24aba6cd02ce923a23e546a4371c46d2d66f10eb
+- witness_id: positive-edge-current-term-entry
+  kind: positive
+  description: The new leader appends a current-term entry after the old one.
+  steps:
+  - *id001
+  - *id003
+  - *id004
+  - *id005
+  - *id016
+  - *id017
+  - *id018
+  - *id019
+  - &id020
+    action: Propose
+    arguments:
+    - c1
+    post: {}
+  - &id021
+    action: AppendLocal
+    arguments:
+    - n0
+    - c1
+    post: {}
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:b961c636064dd1072c035f305622735824f27ebcc4984a7af3be9778a2706ed2
+- witness_id: positive-edge-prefix-commit
+  kind: positive
+  description: Committing the current-term second entry also commits the old prefix.
+  steps:
+  - *id001
+  - *id003
+  - *id004
+  - *id005
+  - *id016
+  - *id017
+  - *id018
+  - *id019
+  - *id020
+  - *id021
+  - action: Commit
+    arguments:
+    - n0
+    - '2'
+    post: {}
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:3795c3dd08e23c71c766c0e5b6c9f3eddab88ce46e7adb59177d954101a3c116
+- witness_id: positive-edge-apply-prefix
+  kind: positive
+  description: The committed two-entry prefix is applied in order.
+  steps:
+  - *id001
+  - *id003
+  - *id004
+  - *id005
+  - *id016
+  - *id017
+  - *id018
+  - *id019
+  - *id020
+  - *id021
+  - action: Commit
+    arguments:
+    - n0
+    - '2'
+    post: {}
+  - *id022
+  - *id022
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:0d75ce7ee0dd4b8c79405c693eba2b1eca3651e9a2403351a1d0947ef2c98d80
+- witness_id: positive-higher-term-vote-clears-prior
+  kind: positive
+  description: A higher-term request supersedes the durable vote from the old term.
+  steps:
+  - *id001
+  - *id002
+  - action: StartElection
+    arguments:
+    - n2
+    post: {}
+  - action: StartElection
+    arguments:
+    - n2
+    post: {}
+  - action: GrantVote
+    arguments:
+    - n1
+    - n2
+    - '2'
+    post: {}
+  config: medium
+  machine_validated: true
+  audit_result_digest: sha256:0cd9d8e912fe71bab0579a11003ca711fd3aa3715f004caa3ae47ca15427e0e8
+- witness_id: positive-delayed-old-append-rejected
+  kind: positive
+  description: An old append processed after newer election traffic is rejected.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - action: SendAppend
+    arguments:
+    - n0
+    - n2
+    - '1'
+    post: {}
+  - action: StartElection
+    arguments:
+    - n2
+    post: {}
+  - action: StartElection
+    arguments:
+    - n2
+    post: {}
+  - action: HandleAppend
+    arguments:
+    - n2
+    - n0
+    - '1'
+    - '1'
+    post: {}
+  config: medium
+  machine_validated: true
+  audit_result_digest: sha256:5d54b3c6fbdeda9cf446c5cf9817f4ab92b2bbb6c91183540c239590b4752719
+- witness_id: positive-identical-append-idempotent
+  kind: positive
+  description: A later same-term request for the identical entry preserves the log.
+  steps: *id023
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:a4a4ac4cb3ba42b67b84ebe0cd57de419caa406a7c614f2f71175e999169e4ee
+- witness_id: positive-later-leader-completeness
+  kind: positive
+  description: A later successful leader's election snapshot contains the committed entry.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - action: StartElection
+    arguments:
+    - n1
+    post: {}
+  - action: GrantVote
+    arguments:
+    - n2
+    - n1
+    - '2'
+    post: {}
+  - action: BecomeLeader
+    arguments:
+    - n1
+    - '2'
+    post: {}
+  config: medium
+  machine_validated: true
+  audit_result_digest: sha256:1dc4fab49c03f766ef75159e7a49e4b52fed7cf90cd5aac98645457ed71b6467
+- witness_id: negative-repeat-propose
+  kind: negative
+  description: A client command is submitted once.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id004
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:d1c43f94f3e2b38d043beabf8da5241eba74332530917f3081abbda861da3cfc
+- witness_id: negative-recover-running
+  kind: negative
+  description: A running server cannot recover.
+  steps:
+  - action: Recover
+    arguments:
+    - n0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:47adc3930a6d502d8d6f53b1f1bfc712929201cdf756e0c59b69608f915b4e34
+- witness_id: negative-repeat-crash
+  kind: negative
+  description: A stopped server cannot crash again.
+  steps:
+  - *id009
+  - *id009
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:b273fb9c223fc83e413bdeb3b958cc61a93a7d86ce2e5de9c8a3612c46c0286f
+- witness_id: negative-start-while-leader
+  kind: negative
+  description: A leader does not start another election directly.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id001
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:4f25a024dda7fdb1aa6ae706a61f4cd1d8c07652871ce41920ff306b510bb4af
+- witness_id: negative-grant-without-request
+  kind: negative
+  description: A vote needs a recorded request.
+  steps:
+  - *id002
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:074271b55c5d96a2302e50d4079ce280939cb3411cceea4bc1c38a05d335f768
+- witness_id: negative-double-vote
+  kind: negative
+  description: A voter cannot support two candidates in one term.
+  steps:
+  - *id001
+  - *id002
+  - action: StartElection
+    arguments:
+    - n2
+    post: {}
+  - action: GrantVote
+    arguments:
+    - n1
+    - n2
+    - '1'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ff458e2f29879e21e9eb64b791e9caa60a4896be302aee8307ed779471b04d30
+- witness_id: negative-leader-one-vote
+  kind: negative
+  description: One vote is not a three-node quorum.
+  steps:
+  - *id001
+  - *id003
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:544a334ac1211bb28946ff028e5642d4019904cbdfe30de4fff028d78c70829b
+- witness_id: negative-leader-wrong-term
+  kind: negative
+  description: Leadership must use the candidate's current term.
+  steps:
+  - *id001
+  - *id002
+  - action: BecomeLeader
+    arguments:
+    - n0
+    - '0'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ef7694db7f431f5c352dce5c6b41a6618dd7c233bc603a6316aced242135107d
+- witness_id: negative-append-follower
+  kind: negative
+  description: A follower cannot append a client command.
+  steps:
+  - *id004
+  - *id005
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:5e1a38fb08b192242e0199cd061dc3d715338bd0f57445f2d30a846074229a6c
+- witness_id: negative-append-unproposed
+  kind: negative
+  description: A leader cannot invent a command.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id005
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:2143aa7b69d46766257980324f5779e66f6b1a615aa8f20000830cd41ecf7da0
+- witness_id: negative-repeat-local-command
+  kind: negative
+  description: The bounded model appends a command once.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id005
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e05092b754684d3de87a503e9819a7987251e151638264d0fac11bc50d887e69
+- witness_id: negative-send-before-entry
+  kind: negative
+  description: Replication needs a local entry.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id006
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:4227b78fa15ee59c831e8af0b9dbb7e376016bfdb4dfea288222a8ce3dd2f9d1
+- witness_id: negative-send-to-self
+  kind: negative
+  description: Append RPCs target another server.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - action: SendAppend
+    arguments:
+    - n0
+    - n0
+    - '1'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:dbb29aa3ec1918fae574dd3cd0f56c5d490ca49629a64038150d9949680079a6
+- witness_id: negative-handle-absent
+  kind: negative
+  description: A follower cannot handle an unsent request.
+  steps:
+  - *id007
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:27984b7ce33f778375015b1dc75ce189577f3e45b9845f6149760be1d580b744
+- witness_id: negative-handle-stopped
+  kind: negative
+  description: A crashed follower does not process traffic.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id009
+  - *id007
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:0e3d169a902bd488d6e0a7b859124c705b2fb84d982fa4a8ee8073369f6f6d5e
+- witness_id: negative-repeat-handle
+  kind: negative
+  description: One concrete request is handled once.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id007
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:4a3086f2156f031103997417f073ed218a3e387e4934da972fb9005428ce012f
+- witness_id: negative-commit-without-replication
+  kind: negative
+  description: The leader alone is not a small quorum.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id008
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:12dc90386117c781b2c57af5c6105725b7c0b6ac18fdd7eb77876ec2943bf24f
+- witness_id: negative-commit-follower
+  kind: negative
+  description: Only a leader advances commitment.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - action: Commit
+    arguments:
+    - n1
+    - '1'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:c2d8b5bddf550c5569315652bdf4a298ad4147b29a0123effb3683108de16531
+- witness_id: negative-apply-before-commit
+  kind: negative
+  description: An uncommitted entry is not applied.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id022
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:37d291480efabb986476943b1e7b523427a801d84f96c8c3eb422d0d1229935f
+- witness_id: negative-apply-follower-before-commit-index
+  kind: negative
+  description: A follower needs propagated commit knowledge.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id024
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:4c72de079d6ff30854264d91d3489119b54d4790942ef7bae596809039a77c0a
+- witness_id: negative-medium-stale-candidate-vote
+  kind: negative
+  description: A voter with a newer last-log term rejects an empty candidate.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - action: StartElection
+    arguments:
+    - n1
+    post: {}
+  - action: GrantVote
+    arguments:
+    - n0
+    - n1
+    - '2'
+    post: {}
+  config: medium
+  machine_validated: true
+  audit_result_digest: sha256:1b2e1446fc19819469dfad1eb70337839a3a870fcf54d6da659dccf4a15ad206
+- witness_id: negative-medium-second-leader-same-term
+  kind: negative
+  description: Intersection prevents another leader in the same term.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - action: StartElection
+    arguments:
+    - n2
+    post: {}
+  - action: GrantVote
+    arguments:
+    - n1
+    - n2
+    - '1'
+    post: {}
+  - action: BecomeLeader
+    arguments:
+    - n2
+    - '1'
+    post: {}
+  config: medium
+  machine_validated: true
+  audit_result_digest: sha256:f524afcbc010225f746771c8a83beb7281443837908617f617b56dd164194f86
+- witness_id: negative-edge-direct-old-term-commit
+  kind: negative
+  description: A new leader cannot directly commit only its old-term first entry.
+  steps:
+  - *id001
+  - *id003
+  - *id004
+  - *id005
+  - *id016
+  - *id017
+  - *id018
+  - *id019
+  - *id020
+  - *id021
+  - action: Commit
+    arguments:
+    - n0
+    - '1'
+    post: {}
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:c8a7e7fcb1cb3a2242fd6d00cfc476319750625bca9b1f2c9ed994a36a40a108
+- witness_id: negative-edge-apply-second-first
+  kind: negative
+  description: Application cannot skip the first committed command.
+  steps:
+  - *id001
+  - *id003
+  - *id004
+  - *id005
+  - *id016
+  - *id017
+  - *id018
+  - *id019
+  - *id020
+  - *id021
+  - action: Commit
+    arguments:
+    - n0
+    - '2'
+    post: {}
+  - *id022
+  - action: Apply
+    arguments:
+    - n1
+    post: {}
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:741dbc660cd338e13c1339153116f1f2eb9e0e61590e2add4796d35962d414ce
+- witness_id: negative-crash-retains-vote
+  kind: negative
+  description: Crash and recovery do not permit a second vote in the same term.
+  steps:
+  - *id001
+  - *id002
+  - *id009
+  - *id010
+  - action: StartElection
+    arguments:
+    - n2
+    post: {}
+  - action: GrantVote
+    arguments:
+    - n1
+    - n2
+    - '1'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:d5f930104606a482dfdb436e42d61d3a46c6cf4f15cc8f1b816583206e5c4fd2

@@ -1,0 +1,18 @@
+schema_version: '1.0'
+task_id: raft
+cases:
+- case_id: no-fair
+  omitted: all protocol fairness
+  expected: election may never start
+- case_id: no-election
+  omitted: StartElection
+  expected: a stable singleton may remain follower
+- case_id: no-apply
+  omitted: Apply
+  expected: known commitment may remain unapplied
+- case_id: no-handle
+  omitted: HandleAppend
+  expected: a live recipient may ignore a request
+- case_id: no-commit
+  omitted: Commit
+  expected: a quorum-replicated current-term entry may remain uncommitted

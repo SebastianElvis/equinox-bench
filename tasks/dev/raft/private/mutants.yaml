@@ -1,0 +1,171 @@
+schema_version: '1.0'
+task_id: raft
+mutants:
+- mutant_id: crash-erases-term
+  kind: omitted_recovery_state
+  description: crash erases term
+  changed_assumption: crash erases term
+  distinguishing_witness: positive-recover
+  machine_distinguished: true
+  audit_result_digest: sha256:771a9c8e5c3a1523a390d10fe9c0f7d5f13848573595c315d591bdf875813d5a
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: crash-erases-log
+  kind: omitted_recovery_state
+  description: crash erases log
+  changed_assumption: crash erases log
+  distinguishing_witness: positive-recover-log-persists
+  machine_distinguished: true
+  audit_result_digest: sha256:9faa2db01fe10ce447e63b1555ed660353eb7a46bb0856914d43e1ad289dc85e
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: ignore-candidate-log
+  kind: dropped_guard
+  description: ignore candidate log
+  changed_assumption: ignore candidate log
+  distinguishing_witness: negative-medium-stale-candidate-vote
+  machine_distinguished: true
+  audit_result_digest: sha256:dbcf5ab9060bd979ee100319cf2b0a1cb2687430bdb601e95d155a6087332d5e
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: double-vote
+  kind: dropped_guard
+  description: double vote
+  changed_assumption: double vote
+  distinguishing_witness: negative-double-vote
+  machine_distinguished: true
+  audit_result_digest: sha256:4d75b98d8deaea59928e35885c6082140cfba6f52a8c0dff424a52cb7d470ea4
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: minority-election
+  kind: quorum_threshold
+  description: minority election
+  changed_assumption: minority election
+  distinguishing_witness: negative-leader-one-vote
+  machine_distinguished: true
+  audit_result_digest: sha256:ff753f1071c7c39480188efd817834b72d7065e25658664dddd81c921ea720f6
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: ignore-prefix-check
+  kind: dropped_guard
+  description: ignore prefix check
+  changed_assumption: ignore prefix check
+  distinguishing_witness: positive-negative-ack
+  machine_distinguished: true
+  audit_result_digest: sha256:6c82de9b89064db36301f2af4a07906d29d0f3cabb97f2afb649c2f50105f1e7
+  failed_gates:
+  - positive_inclusion
+- mutant_id: omit-conflict-truncation
+  kind: omitted_recovery_state
+  description: omit conflict truncation
+  changed_assumption: omit conflict truncation
+  distinguishing_witness: positive-medium-truncate-conflict
+  machine_distinguished: true
+  audit_result_digest: sha256:b4e75145a6cd1e3a9d10aa2f11a223292381148cc3b5b2071fc70409770048a3
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: accept-stale-append
+  kind: stale_epoch
+  description: accept stale append
+  changed_assumption: accept stale append
+  distinguishing_witness: old-term reordering safety check
+  machine_distinguished: true
+  audit_result_digest: sha256:51f3ed1d52a97ab3b593cde2e41c749793a2fe46d6efd66a18fdbd823537e3fb
+  failed_gates:
+  - execution
+  - safety
+  - liveness
+  - robustness
+- mutant_id: count-stale-ack
+  kind: stale_epoch
+  description: count stale ack
+  changed_assumption: count stale ack
+  distinguishing_witness: negative-commit-without-replication
+  machine_distinguished: true
+  audit_result_digest: sha256:a67fc5e260a033bb7cef6baadb1c11c61f861ab5dda29a45f3bbbcbe078bb078
+  failed_gates:
+  - liveness
+- mutant_id: commit-without-quorum
+  kind: quorum_threshold
+  description: commit without quorum
+  changed_assumption: commit without quorum
+  distinguishing_witness: negative-commit-without-replication
+  machine_distinguished: true
+  audit_result_digest: sha256:5f15816f9ef22cd1b2c64f211968db0ba3ed84f035a656050f8a1322a9396f20
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: commit-old-term-directly
+  kind: dropped_guard
+  description: commit old term directly
+  changed_assumption: commit old term directly
+  distinguishing_witness: negative-edge-direct-old-term-commit
+  machine_distinguished: true
+  audit_result_digest: sha256:0b4269634b2c3ec63d8fb3c7d52942d8e33dab08055ce6a171d733e853dbc38b
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - safety
+  - robustness
+- mutant_id: apply-uncommitted
+  kind: dropped_guard
+  description: apply uncommitted
+  changed_assumption: apply uncommitted
+  distinguishing_witness: negative-apply-before-commit
+  machine_distinguished: true
+  audit_result_digest: sha256:5eb4259f849e463644d11f1a1f08aaa2d51d306c5d58a94fc822e1c4cb24eb9c
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: omit-apply-fairness
+  kind: weakened_fairness
+  description: omit apply fairness
+  changed_assumption: omit apply fairness
+  distinguishing_witness: liveness-no-apply
+  machine_distinguished: true
+  audit_result_digest: sha256:4e061bf2130f12d61e1d992e944378a85872bf767a732e6040c37bacddf5a32d
+  failed_gates:
+  - liveness
+  - robustness

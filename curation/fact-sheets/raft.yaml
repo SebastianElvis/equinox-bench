@@ -1,0 +1,48 @@
+schema_version: "1.0"
+task_id: raft
+source:
+  source_id: ongardie-raft-tlaplus-atc-2014
+  title: "In Search of an Understandable Consensus Algorithm"
+  paper:
+    authors: [Diego Ongaro, John Ousterhout]
+    venue: USENIX ATC
+    year: 2014
+    url: https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro
+    archived_sha256: 5a5c679b6a7c88007faeff8c3eef19a77e9e5caa8bd7390922584fe8ecf0ce1f
+  artifact:
+    revision: 6ecbdbcf1bcde2910367cdfd67f31b0bae447ddd
+    url: https://github.com/ongardie/raft.tla/blob/6ecbdbcf1bcde2910367cdfd67f31b0bae447ddd/raft.tla
+    license: CC-BY-4.0
+    archived_sha256: 2cf54dbedc5d81f3b108596a24644279a3bbc94cc0980108ee51590c7461cc3b
+  official_examples_revision: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+operational_model:
+  classification: {domain: distributed, category: consensus-state-machine-replication, difficulty: expert}
+  assumptions:
+    - intersecting election and replication quorums
+    - durable term, vote, and log survive crashes
+    - non-Byzantine identities and unordered messages
+  transitions: [propose, crash, recover, start election, grant vote, become leader, append locally, send append, handle append, commit, apply]
+  fairness:
+    - weak fairness for protocol actions on the selected stable path
+    - no fairness for crash or recovery
+properties:
+  safety: [election safety, log matching, leader completeness, current-term commit, applied-prefix safety]
+  liveness:
+    - known committed entries are applied or the server crashes
+finite_abstraction:
+  small: {servers: 3, commands: 1, terms: 2, slots: 1}
+  medium: {servers: 3, commands: 2, terms: 3, slots: 2}
+  edge: {servers: 1, commands: 2, terms: 3, slots: 2}
+selection_scores:
+  operational_completeness: 3
+  semantic_richness: 3
+  bounded_modelability: 3
+  oracle_evidence: 3
+  contamination_resistance: 1
+  total: 13
+review:
+  expert_a: benchmark-curator-raft
+  expert_b: null
+  expert_c: null
+  review_status: machine_audit_complete_pending_independent_expert_review
+  disposition: selected_for_public_development

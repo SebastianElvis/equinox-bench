@@ -432,6 +432,18 @@ sources:
     license_verified: true
     public_tla_exposure: full
     notes: Primary source and artifact evidence for per-processor disk blocks, persistent whole-block writes, volatile crash recovery, disjoint ballot ownership, write-before-read ordering, same-disk quorum completion, highest-accepted-ballot adoption, historical agreement after output erasure, and conditional stable-leader progress. The paper is archived for research at docs/related-work/2003-gafni-lamport-disk-paxos-distributed-computing.pdf with its rights record; the pinned MIT transcription and license are archived separately. The benchmark corrects the community transcription's documented union-versus-intersection typo and uses an independently authored oracle.
+  - source_id: ongardie-raft-tlaplus-atc-2014
+    title: In Search of an Understandable Consensus Algorithm
+    kind: paper_and_executable_artifact_informed_new_oracle
+    url: https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro
+    revision: "raft.tla 6ecbdbcf1bcde2910367cdfd67f31b0bae447ddd; TLA+ Examples 47b0e2cc0268836b89f5ce451f38e5df5f1cf773"
+    venue: USENIX ATC
+    year: 2014
+    doi: null
+    license: USENIX paper; CC-BY-4.0 TLA+ artifact; newly authored benchmark material
+    license_verified: true
+    public_tla_exposure: full
+    notes: Primary paper and pinned executable artifact evidence for persistent terms, votes, and logs; election quorums; up-to-date voting; previous-index/term validation; conflict truncation; current-term commitment; crash recovery; delayed unordered RPCs; and stable-path weak fairness. The paper is archived at docs/related-work/2014-ongaro-raft-usenix-atc.pdf with its rights record, and the pinned CC BY 4.0 artifact is archived separately. The benchmark oracle and prose are independently authored.
   - source_id: opodis14-hybrid-logical-clock
     title: Logical Physical Clocks
     kind: paper_and_pluscal_artifact_informed_new_oracle
