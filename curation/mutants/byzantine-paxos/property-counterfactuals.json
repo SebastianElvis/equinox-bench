@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "task_id": "byzantine-paxos",
+  "evaluated_task_digest": "sha256:a3aa2cfadfb86795ad2d2eb157243a494eaeaa6bdf6dc53334e3c6da61128e3f",
+  "counterfactuals": [
+    {
+      "id": "safety-false",
+      "changed_operator": "Safety",
+      "expected_failed_gate": "safety",
+      "observed_failed_gates": ["safety"],
+      "hidden_safety_still_passed": true,
+      "candidate_safety_failed": true,
+      "result_digest": "sha256:b26f259318d7667ca5ccd0797f809ccf42e433f2df292364adfb77f8355d800f"
+    }
+  ],
+  "liveness_counterfactual": {
+    "applicable": false,
+    "reason": "The source artifact and benchmark task are explicitly safety-only."
+  },
+  "passed": true
+}

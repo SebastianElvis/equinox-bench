@@ -30,49 +30,57 @@ their declared negative witnesses now distinguish them directly.
 
 ## Frozen evaluator
 
-- Harness source commit: `112cdd3`.
-- Networkless evaluator image:
+- Local harness base commit: `8437e40`.
+- Historical networkless evaluator image, from the preceding contract refreeze:
   `tla-agent-bench@sha256:fa143043805f366c4ff75e892e727fea38646811cec28e4d952fcc4027850347`.
 - Final task digest:
-  `sha256:de8b9e4beb461253e417f2a7a920b88924793efcc455f44c854906dcfe68b3a0`.
+  `sha256:a3aa2cfadfb86795ad2d2eb157243a494eaeaa6bdf6dc53334e3c6da61128e3f`.
 - Direct submission digest:
   `sha256:7923bcbbe3b28db6bc9265eb6f088f8f397802e26cf768cb3c718153202e9920`.
 - PlusCal submission digest:
   `sha256:d68d3bf0b00f84a90e16c56ad1a8130501a6acceefc0d618f9263b45f9d7c6a3`.
 
-The image was rebuilt from committed harness source because the preceding
-image predated public `observable.type_definitions` support. Both final score
-runs used the new image's exact digest with Docker networking disabled.
+The image evidence remains historical because this milestone was explicitly
+run without Docker. All evidence below was regenerated locally against the
+same final task digest. A parent milestone can repeat the two golden scores in
+the pinned networkless image without changing the task.
 
 ## Results
 
-Both the direct TLA+ golden and translated PlusCal golden pass all ten gates:
+Both the direct TLA+ golden and genuine translated PlusCal golden pass all ten gates:
 package/build, execution, non-vacuity, positive inclusion, negative
 exclusion, under-specification, over-specification, safety, liveness-scope,
 and robustness.
 
 - Trace basis: 20 positive plus 20 negative witnesses; 40/40 machine
   validated with per-witness replay digests.
-- Retained mutants: 14/14 machine distinguished by the declared witness;
-  kill rate 1.0. Fourteen individual mutant-as-oracle trace-audit JSON files
-  preserve the machine results and `mutants.yaml` records their exact file
-  digests.
+- Retained mutants: 14/14 were re-executed after the candidate-safety
+  refreeze and machine distinguished by their declared witness; kill rate
+  1.0. Fourteen fresh mutant-as-oracle trace-audit JSON files preserve the
+  results.
 - Liveness/fairness: not applicable. This source task is intentionally
   safety-only.
 
-The authoritative safety gate checks the independent `HiddenSafety`.
-Candidate-authored `Safety` remains required by the public interface, but
-there is no separate candidate-property quality diagnostic or
-`Safety == TRUE` counterfactual in this milestone. That is recorded as a
-follow-up gap rather than silently treated as complete.
+The safety gate now has two independent checks: the authoritative
+`HiddenSafety` oracle and a separate exhaustive check of candidate-authored
+`Safety`. Both direct and PlusCal goldens pass 2/2 safety checks. A controlled
+submission changing only `Safety` to `FALSE` passes the other nine gates and
+the hidden-safety check, while failing candidate safety; its only failed gate
+is `safety`. The task is safety-only, so a `Liveness == FALSE`
+counterfactual and fairness lassos are correctly inapplicable rather than
+invented.
 
 ## Evidence
 
-- `curation/mutants/byzantine-paxos/golden-docker-score.json`
-- `curation/mutants/byzantine-paxos/pluscal-docker-score.json`
-- `curation/mutants/byzantine-paxos/trace-audit.json`
-- `curation/mutants/byzantine-paxos/audit.json`
-- `curation/mutants/byzantine-paxos/mutant-trace-results/*.json`
+- `curation/mutants/byzantine-paxos/direct-final-score.json`
+- `curation/mutants/byzantine-paxos/pluscal-final-score.json`
+- `curation/mutants/byzantine-paxos/trace-audit-final.json`
+- `curation/mutants/byzantine-paxos/safety-false-score.json`
+- `curation/mutants/byzantine-paxos/property-counterfactuals.json`
+- `curation/mutants/byzantine-paxos/fairness-audit.json`
+- `curation/mutants/byzantine-paxos/mutant-audit-final.json`
+- `curation/mutants/byzantine-paxos/mutant-final-results/*.json`
+- `curation/mutants/byzantine-paxos/validation-summary.json`
 
 The two `*-full-score.json` files in that directory preserve the evidence
 that the superseded historical mutations survived and therefore were not

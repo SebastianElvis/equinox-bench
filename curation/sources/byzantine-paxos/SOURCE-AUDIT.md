@@ -73,6 +73,8 @@ models, and `private/Check.tla` already used precisely these domains, fields,
 and tags. `tlabench lint-contract` checks all four public aliases and all six
 observable variables with zero issues.
 
-Candidate-authored `Safety` remains a separate diagnostic-quality follow-up.
-The authoritative safety gate uses the independently defined `HiddenSafety`;
-this contract-repair milestone does not change that scoring policy.
+Candidate-authored `Safety` is now checked separately from the authoritative
+independent `HiddenSafety` oracle. Direct and PlusCal goldens pass both
+checks. A controlled `Safety == FALSE` submission leaves hidden safety and
+the other nine gates intact but fails the candidate-safety check, resolving
+the earlier diagnostic-quality follow-up without weakening hidden scoring.

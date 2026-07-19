@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "task_id": "byzantine-paxos",
+  "review_status": "machine_audited_pending_blind_reconstruction",
+  "task_digest": "sha256:a3aa2cfadfb86795ad2d2eb157243a494eaeaa6bdf6dc53334e3c6da61128e3f",
+  "oracle_sha256": "96f31234624efa78feec4bca32c7a8fa0e8a98998739de6e7b6988bdc471b256",
+  "direct_golden": {
+    "passed": true,
+    "submission_digest": "sha256:7923bcbbe3b28db6bc9265eb6f088f8f397802e26cf768cb3c718153202e9920",
+    "all_ten_gates": true,
+    "safety_checks": 2,
+    "tlc_distinct_states": 428831,
+    "result_sha256": "9cbbd6f199e24d652894f8e5735e1d3ab33bc839182130b581dcd20a1457bb75"
+  },
+  "pluscal_golden": {
+    "passed": true,
+    "submission_digest": "sha256:d68d3bf0b00f84a90e16c56ad1a8130501a6acceefc0d618f9263b45f9d7c6a3",
+    "all_ten_gates": true,
+    "safety_checks": 2,
+    "tlc_distinct_states": 428831,
+    "result_sha256": "dd486d4d9467e2717434f4ab5690159dbfffd73184d1414320f3cc1d6cf24fcf"
+  },
+  "traces": {
+    "positive": 20,
+    "negative": 20,
+    "validated": 40,
+    "failed": 0,
+    "audit_sha256": "d332a953f6a3055068841891917aa72dcef8bcd43199e2f832b9c0f585105b68"
+  },
+  "mutants": {
+    "retained": 14,
+    "killed": 14,
+    "kill_rate": 1.0,
+    "timeouts": 0,
+    "result_directory_digest": "sha256:5ce0125119014d15627da8999c97773dc2b7de88ab856f382402958677394878"
+  },
+  "fairness": {
+    "applicable": false,
+    "cases": 0,
+    "passed": true
+  },
+  "property_counterfactuals": {
+    "safety_false_failed_only": "safety",
+    "hidden_safety_still_passed": true,
+    "passed": true
+  },
+  "api_isolation": {
+    "passed": true,
+    "hidden_modules": ["Check.tla"],
+    "configs": 4
+  }
+}

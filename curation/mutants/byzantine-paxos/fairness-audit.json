@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "task_id": "byzantine-paxos",
+  "task_digest": "sha256:a3aa2cfadfb86795ad2d2eb157243a494eaeaa6bdf6dc53334e3c6da61128e3f",
+  "applicable": false,
+  "declared_case_count": 0,
+  "cases": [],
+  "rationale": "The audited BPCon artifact specifies safety only, contains no fairness assumption, and leaves leader assumptions needed for liveness outside the model.",
+  "declaration": "tasks/dev/byzantine-paxos/private/fairness-lassos.yaml",
+  "declaration_sha256": "c86011bf1da795dab682e081c502c0efd3a82e636e36c96016ae940b3bf3f218",
+  "evidence": "curation/mutants/byzantine-paxos/direct-final-score.json",
+  "evidence_digest": "sha256:9cbbd6f199e24d652894f8e5735e1d3ab33bc839182130b581dcd20a1457bb75",
+  "passed": true
+}
