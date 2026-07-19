@@ -191,6 +191,13 @@ networkless evaluator at digest
 `sha256:dca6c571a7aa307f51b79d084e2172081eeae22a7c199ebb014452b67df4fdc4`,
 with 40 traces, 12/12 mutant kills, four fairness cases, and 17,141 states per
 official submission.
+The audited backup-manager two-phase-commit task preserves the official
+artifact’s asymmetric recovery evidence while neutralizing public names. Its
+exact worker/manager state contract, direct TLA+ oracle, and genuine PlusCal
+model pass all ten gates in the pinned networkless evaluator at digest
+`sha256:5029c5c968e1a1371112cc71e6c29a1341be1afb2099196d6647c11f11be6a6d`,
+with 40 traces, 12/12 mutant kills, four fairness cases, and 1,242 states per
+official submission.
 Scored-set construction now includes an audited expert Wait-Free Eras memory
 reclamation task from PPoPP 2020. It has 40 machine-audited traces, 13 killed
 mutants, five fairness cases, matching local/networkless-Docker all-gate

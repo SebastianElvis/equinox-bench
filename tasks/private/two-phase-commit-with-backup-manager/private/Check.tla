@@ -1,7 +1,7 @@
 -------------------------------- MODULE Check --------------------------------
 EXTENDS Solution, Naturals, FiniteSets
 
-Obs == <<workerState, managerState>>
+HiddenVars == <<workerState, managerState>>
 
 HiddenTerminal == {"finalized", "cancelled", "unavailable"}
 
@@ -44,21 +44,21 @@ NoObscured == ~ObscuredExists
 NoFinalized == ~FinalizedExists
 NotAllTerminal == ~AllTerminal
 
-UnfairSpec == Init /\ [][Next]_Obs
+UnfairSpec == Init /\ [][Next]_HiddenVars
 
 NoApplyFairness ==
-    /\ \A w \in Worker : WF_Obs(Certify(w) \/ LocalCancel(w))
-    /\ WF_Obs(PrimaryFinalize \/ PrimaryCancel)
-    /\ WF_Obs(Obscure)
-    /\ WF_Obs(StandbyFinalize \/ StandbyCancel)
-NoApplyFairSpec == Init /\ [][Next]_Obs /\ NoApplyFairness
+    /\ \A w \in Worker : WF_HiddenVars(Certify(w) \/ LocalCancel(w))
+    /\ WF_HiddenVars(PrimaryFinalize \/ PrimaryCancel)
+    /\ WF_HiddenVars(Obscure)
+    /\ WF_HiddenVars(StandbyFinalize \/ StandbyCancel)
+NoApplyFairSpec == Init /\ [][Next]_HiddenVars /\ NoApplyFairness
 
 NoStandbyFairness ==
     /\ \A w \in Worker :
-         WF_Obs(Certify(w) \/ LocalCancel(w) \/ Stop(w) \/
+         WF_HiddenVars(Certify(w) \/ LocalCancel(w) \/ Stop(w) \/
                 ApplyFinalize(w) \/ ApplyCancel(w))
-    /\ WF_Obs(PrimaryFinalize \/ PrimaryCancel)
-    /\ WF_Obs(Obscure)
-NoStandbyFairSpec == Init /\ [][Next]_Obs /\ NoStandbyFairness
+    /\ WF_HiddenVars(PrimaryFinalize \/ PrimaryCancel)
+    /\ WF_HiddenVars(Obscure)
+NoStandbyFairSpec == Init /\ [][Next]_HiddenVars /\ NoStandbyFairness
 
 =============================================================================

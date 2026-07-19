@@ -2,10 +2,10 @@
 
 ## Model
 
-There is a finite nonempty set `Worker`. A primary coordinator makes the
+`Worker` is a finite nonempty set of model values. `AllowWorkerFailure` and
+`AllowPrimaryFailure` are members of `BOOLEAN`. A primary coordinator makes the
 initial decision and a standby coordinator can reconstruct a decision that
-became hidden. `AllowWorkerFailure` and `AllowPrimaryFailure` are Boolean
-constants.
+became hidden.
 
 Each worker is in exactly one of these states:
 
@@ -20,10 +20,12 @@ Worker states and any applied worker decision remain visible to the standby.
 
 ## State
 
-Expose exactly these observable variables:
+Expose exactly these observable variables and types:
 
-- `workerState`, a total function over `Worker`;
-- `managerState`, the coordinator decision state.
+| Variable | Exact TLA+ type |
+|---|---|
+| `workerState` | `[Worker -> {"ready", "certified", "finalized", "cancelled", "unavailable"}]` |
+| `managerState` | `{"open", "finalize", "cancel", "obscured"}` |
 
 Auxiliary state is allowed but is not part of the observable behavior.
 
@@ -79,7 +81,9 @@ standby progress. Fairness does not require an optional failure to occur.
 
 ## Properties
 
-`TypeOK` states the exact observable variable types and any auxiliary types.
+`TypeOK` states the exact observable variable types, asserts that `Worker` is
+finite and nonempty, asserts that both failure constants are Boolean, and
+checks any auxiliary types.
 `Safety` must imply that finalized and cancelled outcomes never coexist.
 Decision actions must enforce the evidence requirements at the moment they
 occur; later worker failure does not retroactively invalidate a decision.

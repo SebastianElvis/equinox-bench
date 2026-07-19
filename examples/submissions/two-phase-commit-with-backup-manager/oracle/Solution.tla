@@ -12,6 +12,10 @@ ManagerStates == {"open", "finalize", "cancel", "obscured"}
 Terminal == {"finalized", "cancelled", "unavailable"}
 
 TypeOK ==
+    /\ Worker # {}
+    /\ IsFiniteSet(Worker)
+    /\ AllowWorkerFailure \in BOOLEAN
+    /\ AllowPrimaryFailure \in BOOLEAN
     /\ workerState \in [Worker -> WorkerStates]
     /\ managerState \in ManagerStates
     /\ primaryFailed \in BOOLEAN
@@ -22,7 +26,7 @@ NoMixedOutcome ==
     ~(/\ \E w \in Worker : workerState[w] = "finalized"
       /\ \E w \in Worker : workerState[w] = "cancelled")
 
-Safety == NoMixedOutcome
+Safety == TypeOK /\ NoMixedOutcome
 
 Init ==
     /\ workerState = [w \in Worker |-> "ready"]

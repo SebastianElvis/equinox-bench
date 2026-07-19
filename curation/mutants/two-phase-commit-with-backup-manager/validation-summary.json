@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "task_id": "two-phase-commit-with-backup-manager",
+  "execution_mode": "local",
+  "task_digest": "sha256:5029c5c968e1a1371112cc71e6c29a1341be1afb2099196d6647c11f11be6a6d",
+  "evaluator_source_commit": "100bce2",
+  "workers": 8,
+  "direct_golden": {
+    "passed": true,
+    "result_digest": "sha256:4943a1194fc071eb0627886f302811d04bdb7d20dd7e8661be43cabd4ef73002",
+    "submission_digest": "sha256:c3420fcadd03a8649bde110ff5588255f336ea8b717d0742746ceda190bc4c1b"
+  },
+  "pluscal_golden": {
+    "passed": true,
+    "result_digest": "sha256:aa5d33a915ea430ef761d4468bcd844d08fcc10413d9c5aecc35a0315d4ee2fc",
+    "submission_digest": "sha256:94fe283139554bd8d46b1e420020171b9398ba550f22e6b3d880dcbb5f3d78bd"
+  },
+  "traces": {
+    "positive": 20,
+    "negative": 20,
+    "validated": 40,
+    "oracle_pluscal_byte_identical": true,
+    "audit_digest": "sha256:48b509e0c76f61b0fd6f22635002ad788fc3efd05acb617c6988e09573749d15"
+  },
+  "fairness_lasso_cases": 4,
+  "mutants": {
+    "retained": 12,
+    "killed": 12,
+    "kill_rate": 1.0,
+    "audit_digest": "sha256:03a1d1c0ca601295bb9b9eeefeb136e77e63234893d2efe906e79fc38fb716d5"
+  }
+}

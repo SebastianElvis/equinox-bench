@@ -34,3 +34,14 @@ trace basis, and mutation suite are newly curated benchmark material.
 ## References
 
 - [Official TLA+ 2PC with backup transaction-manager artifact](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/transaction_commit)
+- [Pinned `2PCwithBTM.tla` source](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/transaction_commit/2PCwithBTM.tla)
+
+## Review status
+
+The exact public contract, pinned artifact relationship, finite oracle,
+40-trace corpus, candidate-property counterfactuals, and four fairness/lasso
+cases are machine-audited. Direct TLA+ and independently authored PlusCal
+goldens pass the same evaluator gates. All 12 retained mutants have
+machine-generated distinguishing evidence. Independent finite-oracle review,
+blind reconstruction, lexical leakage review, adjudication, and release
+signoff remain pending.
