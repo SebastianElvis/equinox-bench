@@ -117,8 +117,20 @@ property counterfactuals.
 Raft adds persistent election and log state, delayed unordered RPCs,
 up-to-date voting, conflict truncation, current-term commitment, and
 state-machine application. Its direct and genuine PlusCal goldens pass all ten
-gates in networkless Docker, with 53 validated traces, 13 killed mutants, and
-five fairness counterfactuals.
+gates in networkless Docker at digest
+`sha256:c8bda25b4c34cd19155906fe028550bb16d0e39e0a80b93aed6b3d2afa3b8420`,
+with 53 validated traces, 12 killed non-equivalent mutants, five fairness
+counterfactuals, and independent candidate Safety/Liveness checks.
+Multi-Paxos now publishes an exact multi-slot contract and checks candidate
+Safety/Liveness independently. Direct and genuine PlusCal pass all ten pinned
+Docker gates at digest
+`sha256:28b38689beb205b96a91e8ad28c8cb1660bfb3e86038defeb2e59ef2f2ac5216`,
+with 47 validated traces, 12/12 mutants, and nine fairness cases.
+FIFO readers-writers is now a complete artifact-backed task rather than a
+prompt-only fixture. It has 44 validated traces, 12/12 mutants, four fairness
+cases, isolated property counterfactuals, and byte-stable genuine PlusCal;
+both modes pass all pinned Docker gates at digest
+`sha256:a18d33e7148aead6fb5dbd22b95a6a6ae0b5c0fa3134edcd5944b1604036bd59`.
 Byzantine Paxos adds malicious leader and acceptor equivocation,
 good-intersecting Byzantine quorums, weak-quorum carry-over evidence, and
 locally known sent promises. Its public API now fixes the exact relay and

@@ -193,11 +193,13 @@ application. The pinned official Examples entry points to Giuliano Losa's
 MIT-licensed artifact; the benchmark explicitly documents the minimal
 paper-supported phase 2b, learning, and application layer added because the
 artifact omits it. The final task digest is
-`sha256:f8663bfd30af085df7830fe3a83ffeb25ce558e4429d9b54838ae3986c33ddfe`.
+`sha256:28b38689beb205b96a91e8ad28c8cb1660bfb3e86038defeb2e59ef2f2ac5216`.
 Direct TLA+, translated PlusCal, and networkless-Docker goldens pass all ten
 gates. The task has 47/47 audited traces, 12/12 killed mutants with no
-timeouts, and nine fairness cases. Independent artifact-to-oracle review,
-blind reconstruction, and release signoff remain outstanding.
+timeouts, nine fairness cases, exact public aliases, and isolated semantic
+checks for candidate-authored `Safety` and `Liveness`. Independent
+artifact-to-oracle review, blind reconstruction, and release signoff remain
+outstanding.
 
 Public dev task 3, `fast-paxos`, models one initial fast ballot followed by
 classic collision recovery. It preserves distinct quorum families, direct
@@ -251,12 +253,25 @@ RPCs. It preserves durable term/vote/log state, up-to-date voting,
 previous-index/term checks, conflict truncation, ballot-local acknowledgement
 counting, and Raft's restriction against directly committing an old-term entry.
 Its final task digest is
-`sha256:340c0d6e80e7b50f9797b217ac6a4a071c16729f409349a407d50bf4d4b6bbf6`.
+`sha256:c8bda25b4c34cd19155906fe028550bb16d0e39e0a80b93aed6b3d2afa3b8420`.
 Direct TLA+ and genuine PlusCal pass all ten gates locally and in networkless
-Docker. The task has 53/53 validated traces, 13/13 killed semantic mutants,
-five fairness counterfactuals, and a 21-configuration candidate-API isolation
-audit. Independent artifact-to-oracle review, blind reconstruction, and
-release signoff remain.
+Docker. The task has 53/53 validated traces, 12/12 killed non-equivalent
+semantic mutants, five fairness counterfactuals, and a 22-configuration
+candidate-API isolation audit. Candidate-authored `Safety` and `Liveness`
+are checked independently; a behaviorally redundant thirteenth mutant is
+explicitly rejected rather than counted. Independent artifact-to-oracle
+review, blind reconstruction, and release signoff remain.
+
+The FIFO readers-writers development task is now a complete artifact-backed
+concurrency benchmark rather than a prompt-only fixture. It models queued read
+and write requests, FIFO admission, reader batching only at the queue head,
+exclusive writers, and fair request/admission/finish progress. Its exact
+two-alias, three-variable observable contract is frozen at
+`sha256:a18d33e7148aead6fb5dbd22b95a6a6ae0b5c0fa3134edcd5944b1604036bd59`.
+Direct TLA+ and byte-stable genuine PlusCal pass all ten pinned Docker gates;
+44/44 traces pass, 12/12 mutants are killed without timeouts, four fairness
+cases are retained, and false candidate properties fail only their respective
+gates.
 
 Public dev task 7, `byzantine-paxos`, formalizes the safety core of Lamport's
 BPCon refinement. It distinguishes Byzantine-quorum intersection at a good
@@ -525,7 +540,10 @@ durable completion evidence. Its hidden negative basis retains the published
 bad-optimization counterexample in which a newly elected leader incorrectly
 replaces an outstanding lease merely because that lease names itself. The
 oracle passes all ten gates locally and in the network-disabled container with
-40/40 audited traces, 12/12 mutants, and five fairness cases.
+40/40 audited traces, 12/12 mutants, and six fairness cases. Its exact
+`MaybeNode == Node \cup {None}` contract, direct candidate-property checks,
+and genuine translated PlusCal submission are frozen at digest
+`sha256:5b05e98cb9fe78a3843591d9070ccad53c892f2e21443143332bea77fac392d6`.
 
 Pilot 21, `lossy-hinted-handoff-register`, is an artifact-informed new oracle
 grounded in the Dynamo paper and the pinned VoldemortKV lineage from the
@@ -1065,14 +1083,14 @@ Before claiming completion:
    `scored-003`. The current EEMARQ seed-1 pair is complete: Fable failed the
    token limit without a package, while Sol failed the token limit and passed
    only 3/10 semantic gate families under a reproduced networkless score.
-2. Repair and re-freeze the remaining observable-contract blockers, beginning
-   with Disk Paxos. Then
-   migrate all prompt-only manifests through `lint-contract`. The completed
-   rolling audit currently has 25 passes, 24 prompt-only contracts, and 0
+2. Migrate the remaining prompt-only manifests through `lint-contract`,
+   beginning with asynchronous Byzantine agreement and then the private pilot.
+   The completed rolling audit currently has 28 passes, 21 prompt-only
+   contracts, and 0
    blockers across 49 committed tasks; see
    [`docs/OBSERVABLE-API-AUDIT.md`](OBSERVABLE-API-AUDIT.md).
 3. Add candidate-property diagnostics and counterfactual submissions for the
-   four tasks whose required `Safety` or `Liveness` operator is currently only
+   three tasks whose required `Safety` or `Liveness` operator is currently only
    parsed, not semantically evaluated.
 4. Migrate frozen task evidence to the rebuilt evaluator image and publish the
    same immutable image through a remote registry before public release.

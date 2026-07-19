@@ -1,6 +1,6 @@
 # Observable API and candidate-property audit
 
-Date: 2026-07-19
+Date: 2026-07-20
 
 ## Purpose
 
@@ -21,8 +21,8 @@ exact-contract lint and digest-consistent Red Belly evidence freeze.
 
 | Classification | Tasks | Meaning |
 |---|---:|---|
-| PASS | 25 | Manifest and prompt expose the exact representation used privately. |
-| PROMPT-ONLY | 24 | The prompt disambiguates an informal manifest type. Fair to attempt, but contrary to the exact-manifest policy. |
+| PASS | 28 | Manifest and prompt expose the exact representation used privately. |
+| PROMPT-ONLY | 21 | The prompt disambiguates an informal manifest type. Fair to attempt, but contrary to the exact-manifest policy. |
 | BLOCKER | 0 | No remaining hidden representation choice in the audited set. |
 
 No hidden action-name or action-arity mismatch was found.
@@ -39,10 +39,13 @@ No hidden action-name or action-arity mismatch was found.
 - `fast-paxos` (repaired and re-frozen)
 - `hazard-snapshot-reclamation` (repaired and re-frozen)
 - `flexible-paxos` (repaired and re-frozen)
+- `multipaxos-replicated-log` (repaired and re-frozen)
 - `ordered-delta-progress-tracking`
 - `paxos-single-decree` (repaired and re-frozen)
 - `overlap-versioned-log-reconfiguration`
 - `quorum-reconfiguration` (repaired and re-frozen)
+- `raft` (repaired and re-frozen)
+- `readers-writers-fifo` (completed and re-frozen)
 - `scored-001`
 - `scored-003` (repaired and re-frozen)
 - `scored-004` (repaired and re-frozen)
@@ -65,8 +68,7 @@ The following tasks publish enough information in prose to avoid a hidden
 choice, but their `tla_type` fields still contain undefined aliases, informal
 record descriptions, or unquoted enums:
 
-- development: `asynchronous-byzantine-agreement`,
-  `multipaxos-replicated-log`, `raft`, and `readers-writers-fifo`;
+- development: `asynchronous-byzantine-agreement`;
 - private: `abd-read-repair-register`, `abortable-queue-lock`,
   `byzantine-transaction-fallback`, `chase-lev-work-stealing-deque`,
   `dependency-sensitive-leaderless-commit`, `drift-fenced-quorum-lease`,
@@ -85,8 +87,6 @@ record descriptions, or unquoted enums:
 |---|---|
 | `byzantine-paxos` | `Safety` |
 | `disk-paxos` | `Safety` |
-| `multipaxos-replicated-log` | `Safety`, `Liveness` |
-| `readers-writers-fifo` | `Safety`, `Liveness` |
 | `ring-credit-termination` | `Safety`, `Liveness` |
 
 These tasks evaluate authoritative hidden properties, which is correct for
@@ -101,10 +101,11 @@ operator from `required_operators`.
    enter the audited set. Transaction Commit, Byzantine Paxos, Disk Paxos,
    transferable-token exclusion, worker-cycle, hazard reclamation, quorum
    reconfiguration, term/log recovery, scored tasks 3 and 4, TSO Peterson, and
-   backup-manager two-phase commit have all been repaired and re-frozen.
+   backup-manager two-phase commit, Multi-Paxos, Raft, FIFO readers-writers,
+   and failover checkpoint coordination have all been repaired and re-frozen.
 2. Add candidate-property diagnostics and at least one bad-property
-   counterfactual for the four affected tasks.
-3. Promote the 24 prompt-only contracts into exact manifest `tla_type`
+   counterfactual for the three affected tasks.
+3. Promote the 21 prompt-only contracts into exact manifest `tla_type`
    expressions. Undefined records come before enum cleanup.
 4. Apply the implemented `lint-contract` command to every repaired task. It
    rejects undefined type aliases, ambiguous enum atoms, informal prose types,
