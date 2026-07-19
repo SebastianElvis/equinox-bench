@@ -422,6 +422,20 @@ budget-hard rather than a proven expert semantic discriminator. It remains
 valid, but the scaled scored set must not rely on this lineage to establish
 the less-than-40% semantic target.
 
+Pilot 30 has completed seed-1 calibration on the final prompt-version-1.1
+digest. Fable 5 used 267,343 tokens, 224.874 seconds, and 11 tool calls and
+did not produce a valid package before token termination. GPT-5.6 Sol used
+1,230,385 tokens, 472.080 seconds, and 15 tool calls; its valid package passed
+all ten semantic gates. Independent networkless-Docker rescoring reproduced
+task digest
+`sha256:5cebe0872ef23ff547009f2da680a7ebeebb2d57b7829fa11b29dc685c9fc318`,
+Sol submission digest
+`sha256:41983d961d05820424d97d8814b50d346dd64ea1105551659a8f9c6f1e3dde7d`,
+every verdict, and 1,249 aggregate distinct states. Both official seed-1
+outcomes are failures; the Sol semantic pass is consistent with the
+predeclared medium classification and reinforces the need for harder
+compositional tasks in the scaled scored set.
+
 ### Frontier calibration
 
 The completed pilot tasks have been exercised through external Claude Code and

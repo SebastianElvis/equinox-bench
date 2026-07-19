@@ -88,6 +88,8 @@ The current results are pilot diagnostics, not a release score:
 | snapshot-conflict-key-value-transactions | Codex / GPT-5.6 Sol | 1 | 795,496 | 10/10 gates passed; independent Docker rescore reproduced | fail: token limit |
 | certified-branch-locking | Claude Code / Fable 5 | 1 | 258,117 | 10/10 gates passed; independent Docker rescore reproduced | fail: token limit |
 | certified-branch-locking | Codex / GPT-5.6 Sol | 1 | 1,266,336 | 10/10 gates passed; independent Docker rescore reproduced | fail: token limit |
+| ordered-delta-progress-tracking v1.1 | Claude Code / Fable 5 | 1 | 267,343 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
+| ordered-delta-progress-tracking v1.1 | Codex / GPT-5.6 Sol | 1 | 1,230,385 | 10/10 gates passed; independent Docker rescore reproduced | fail: token limit |
 
 The ring run initially appeared to exclude one positive trace. Curator
 inspection found that the trace referenced an oracle-only helper operator,
@@ -126,6 +128,19 @@ and every gate verdict. State totals vary modestly with TLC worker scheduling,
 which does not affect the semantic verdicts or digests. This task is
 budget-hard at seed 1 but not independently semantically expert-level; more
 seeds are required before using it as a release discriminator.
+
+The frozen version-1.1 ordered-delta calibration replaces the pre-freeze
+diagnostic runs. Fable 5 used 267,343 tokens, 224.874 seconds, and 11 tool
+calls and was terminated before producing `submission.json`. GPT-5.6 Sol used
+1,230,385 tokens, 472.080 seconds, and 15 tool calls; its valid package passed
+all ten gate families. Independent networkless-Docker scoring reproduced task
+digest
+`sha256:5cebe0872ef23ff547009f2da680a7ebeebb2d57b7829fa11b29dc685c9fc318`,
+Sol submission digest
+`sha256:41983d961d05820424d97d8814b50d346dd64ea1105551659a8f9c6f1e3dde7d`,
+every verdict, and 1,249 aggregate distinct states. Both seed-1 official
+outcomes are failures, but Sol's unconstrained semantic pass confirms the
+task's calibrated medium—not expert—classification.
 
 The term-log submissions were rescored locally after adding exhaustive
 small-scope temporal refinement against the frozen private oracle. Both
