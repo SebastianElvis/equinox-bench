@@ -146,7 +146,7 @@ reclamation. Current evidence:
   termination; Codex passed all ten semantic gates but consumed 3,356,757
   tokens. Both are official token-limit failures.
 
-Three public development fixtures exist as harness anchors, and two
+Three public development fixtures exist as harness anchors, and three
 artifact-backed public development tasks are machine-complete; the intended
 30-task public development set has not yet been constructed. The repository
 currently contains 30 machine-complete private pilot tasks. Pilot 12,
@@ -214,11 +214,25 @@ tokens and produced a valid package, but failed execution, negative exclusion,
 over-specification, safety, and robustness while passing the other five gate
 families. Both are eligible official token-limit failures, and Sol's stable
 five-gate semantic failure is early evidence that this task is not merely
-resource-hard. Networkless rescoring reproduced all verdicts and digests.
-However, the aggregate distinct-state diagnostic varied across identical
-counterexample runs (21,076, 22,054, and 23,745); deterministic failing-run
-metrics are now an evaluator acceptance blocker even though correctness
-verdicts remained stable.
+resource-hard. Networkless rescoring reproduced all verdicts and digests. The
+aggregate distinct-state diagnostic originally varied across identical
+counterexample runs because it included partial state counts from
+counterexample searches. The scorer now reports only completed exhaustive,
+non-timeout checks in that aggregate; a regression test freezes this
+deterministic definition.
+
+Scored task 3, internally `scored-003`, is a safety-only adaptation of EEMARQ
+from OPODIS 2022. It models successor-copy trimming, immutable prior-history
+links, helped timestamps, versioned range traversal, separate next/prior VBR
+validation rules, address reuse, and operation-specific rollback checkpoints.
+The task intentionally excludes universal completion: Section 3.3 of the
+source permits a range query to starve through repeated rollback after a prior
+target is reused, and TLC reproduced that pattern. The final frozen digest is
+`sha256:3d7137136343513881ccf6a590fe66cdefa754295fc3002ca3292ee159d44324`.
+Its networkless golden passes all ten gate families, all 19 required actions
+are reachable, 44/44 projected traces pass, 14/14 semantic mutants are killed,
+and the private evaluator passes the 24-configuration candidate-API isolation
+audit. Blind reconstruction, leakage review, and release signoff remain.
 
 The first SCQ-derived `scored-002` draft was rejected before freeze. Its
 physical-slot model permitted an earlier pending dequeue to own a subsequently

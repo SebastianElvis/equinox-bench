@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "task_id": "scored-003",
+  "curator_status": "audited",
+  "task_digest": "sha256:3d7137136343513881ccf6a590fe66cdefa754295fc3002ca3292ee159d44324",
+  "oracle_submission_digest": "sha256:92a1de2a249bdb028f3c22192f0aade1a4e62e48f5208b6d35e5daf1d4806418",
+  "final_score_digest": "sha256:f8ce0a72c5995ab0d72f3df8547660aabbd2627752ec0289f7a75e9cd259f174",
+  "trace_audit_digest": "sha256:770c9934704cd571abb06ac745b4e276b27b8004dda43a3190e99c684ce3d006",
+  "mutant_audit_digest": "sha256:5a94daaab06ff503edb1d0d0bbb3beb024a0c9daeb95e84281ec978abc5a6b4b",
+  "checks": {
+    "task_schema": true,
+    "submission_schema": true,
+    "candidate_api_audit": true,
+    "network_disabled": true,
+    "read_only_inputs": true,
+    "writable_temporary_workspace": true,
+    "all_ten_gates": true,
+    "required_actions_reached": 19,
+    "required_actions_total": 19,
+    "positive_traces_validated": 24,
+    "negative_traces_validated": 20,
+    "retained_mutants": 14,
+    "mutant_kill_rate": 1.0,
+    "has_scored_liveness": false
+  },
+  "execution_distinct_states": {
+    "small": 90425,
+    "medium": 90425,
+    "edge": 2583,
+    "aggregate_all_checks": 735650
+  },
+  "notes": [
+    "The task is explicitly safety-only because the source permits repeated range rollback after reuse.",
+    "All three execution checks exhaust the exact declared public constants and candidate StateConstraint.",
+    "A serial trace audit is authoritative after a discarded parallel audit encountered three TLC infrastructure exits."
+  ]
+}

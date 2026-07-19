@@ -1,0 +1,95 @@
+schema_version: "1.0"
+task_id: scored-003
+prompt_version: "1.0"
+split: private
+domain: concurrent
+category: concurrent-data-structures
+difficulty: expert
+provenance:
+  source_id: opodis22-eemarq
+  lineage: versioned-range-map-vbr
+  license: CC-BY-4.0
+  oracle_kind: new_oracle
+constants:
+  Proc: finite_set
+  Node: finite_set
+  Key: finite_set
+  Value: finite_set
+  HeadNode: model_value_in_Node
+  TailNode: model_value_in_Node
+  LowNode: model_value_in_Node
+  HighNode: model_value_in_Node
+  SpareNode: model_value_in_Node
+  LowKey: model_value_in_Key
+  HighKey: model_value_in_Key
+  InitValue: model_value_in_Value
+  MaxTS: positive_natural
+  MaxEpoch: positive_natural
+  "None": distinct_model_value
+observable:
+  variables:
+    - {name: phase, tla_type: "[Proc -> Phase]", description: Fine-grained operation phase.}
+    - {name: op, tla_type: "[Proc -> Op]", description: Active API operation.}
+    - {name: lifecycle, tla_type: "[Node -> {sentinel, live, unlinked, retired, free, prepared}]", description: Address lifecycle.}
+    - {name: nodeKey, tla_type: "[Node -> Key union {None}]", description: Immutable key per incarnation.}
+    - {name: nodeValue, tla_type: "[Node -> Value union {None}]", description: Immutable value per incarnation.}
+    - {name: marked, tla_type: "SUBSET Node", description: Logically marked but not necessarily removed nodes.}
+    - {name: flagged, tla_type: "SUBSET Node", description: Frozen successor representatives.}
+    - {name: next, tla_type: "[Node -> Node union {None}]", description: Current/history successor link.}
+    - {name: prior, tla_type: "[Node -> Node union {None}]", description: Immutable prior-history link.}
+    - {name: timestamp, tla_type: "[Node -> 0..MaxTS union {None}]", description: Helpable update timestamp.}
+    - {name: birth, tla_type: "[Node -> 0..MaxEpoch]", description: VBR birth epoch.}
+    - {name: nextVersion, tla_type: "[Node -> 0..MaxEpoch]", description: Version of each next pointer.}
+    - {name: chain, tla_type: "Seq(Node)", description: Current ordered list from head to tail.}
+    - {name: globalTS, tla_type: "0..MaxTS", description: Range/update timestamp clock.}
+    - {name: globalEpoch, tla_type: "0..MaxEpoch", description: Reclamation epoch.}
+    - {name: abstractMap, tla_type: "[Key -> Value union {None}]", description: Linearized map state.}
+    - {name: mapHistory, tla_type: "[0..MaxTS -> [Key -> Value union {None}]]", description: Bounded immutable versions used to check each captured range timestamp.}
+    - {name: updateKind, tla_type: "[Node -> {none, insert, trim}]", description: Update represented by an unstamped node.}
+    - {name: removedKey, tla_type: "[Node -> Key union {None}]", description: Key removed by a trim representative.}
+    - {name: requestKey, tla_type: "[Proc -> Key union {None}]", description: Active update key.}
+    - {name: requestValue, tla_type: "[Proc -> Value union {None}]", description: Active insertion value.}
+    - {name: pred, tla_type: "[Proc -> Node union {None}]", description: Saved predecessor.}
+    - {name: cursor, tla_type: "[Proc -> Node union {None}]", description: Traversal cursor.}
+    - {name: savedTarget, tla_type: "[Proc -> Node union {None}]", description: Last dereferenced address.}
+    - {name: savedVersion, tla_type: "[Proc -> 0..MaxEpoch]", description: Saved pointer version.}
+    - {name: savedSourceBirth, tla_type: "[Proc -> 0..MaxEpoch]", description: Birth reread baseline for a field access.}
+    - {name: queryTS, tla_type: "[Proc -> 0..MaxTS]", description: Range snapshot timestamp.}
+    - {name: rangeResult, tla_type: "[Proc -> SUBSET Key]", description: Accumulated range keys.}
+    - {name: checkpoint, tla_type: "[Proc -> {start, postMark}]", description: Rollback checkpoint.}
+    - {name: victim, tla_type: "[Proc -> Node union {None}]", description: Marked removal victim.}
+    - {name: replacement, tla_type: "[Proc -> Node union {None}]", description: Prepared successor copy.}
+    - {name: seenEpoch, tla_type: "[Proc -> 0..MaxEpoch]", description: Epoch read at checkpoint.}
+    - {name: validationFailed, tla_type: "SUBSET Proc", description: Readers that must roll back.}
+    - {name: started, tla_type: "Nat", description: Begun operation count.}
+    - {name: completed, tla_type: "Nat", description: Completed operation count.}
+  actions:
+    - {name: BeginInsert, parameters: [p, k, v], description: Start insertion from an operation checkpoint.}
+    - {name: SearchInsert, parameters: [p], description: Find a current predecessor/successor pair.}
+    - {name: LinkInsert, parameters: [p, n], description: Publish a new unstamped node with prior successor.}
+    - {name: BeginRemove, parameters: [p, k], description: Start removal.}
+    - {name: SearchRemove, parameters: [p], description: Locate the current key node.}
+    - {name: MarkRemove, parameters: [p], description: Mark and install the post-mark checkpoint.}
+    - {name: PrepareTrim, parameters: [p, n], description: Copy the first unmarked successor and link prior history.}
+    - {name: CommitTrim, parameters: [p], description: Replace victim and successor with the prepared copy.}
+    - {name: HelpTimestamp, parameters: [p, n], description: Install a missing timestamp and linearize its update.}
+    - {name: BeginRange, parameters: [p], description: Fetch-and-increment the range timestamp.}
+    - {name: ReadNext, parameters: [p], description: Read a versioned next pointer.}
+    - {name: ValidateNext, parameters: [p], description: Validate a next dereference or request rollback.}
+    - {name: FollowPrior, parameters: [p], description: Read immutable prior history for a too-new node.}
+    - {name: ValidatePrior, parameters: [p], description: Validate a prior dereference or request rollback.}
+    - {name: CollectRange, parameters: [p], description: Collect an in-range node from the query version.}
+    - {name: FinishRange, parameters: [p], description: Complete after reaching the tail.}
+    - {name: RetireNode, parameters: [p, n], description: Retire an unlinked address.}
+    - {name: ReallocateNode, parameters: [p, n], description: Reuse a retired address at a fresh birth epoch.}
+    - {name: Rollback, parameters: [p], description: Restore the operation or post-mark checkpoint.}
+  required_operators: [Init, Next, Spec, TypeOK, Safety, Liveness, StateConstraint]
+configurations:
+  - {id: small, config: public/small.cfg, kind: small, timeout_seconds: 120, max_states: 2500000}
+  - {id: medium, config: public/medium.cfg, kind: medium, timeout_seconds: 600, max_states: 5000000}
+  - {id: edge, config: public/edge.cfg, kind: edge, timeout_seconds: 300, max_states: 2500000}
+allowed_modules: [Naturals, Integers, Sequences, FiniteSets, TLC]
+has_liveness: false
+has_fault_model: false
+multiphase: true
+curator_status: audited

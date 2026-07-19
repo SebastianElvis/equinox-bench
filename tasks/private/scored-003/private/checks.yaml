@@ -1,0 +1,268 @@
+schema_version: '1.0'
+task_id: scored-003
+oracle_digest: null
+expected_action_coverage:
+- BeginInsert
+- SearchInsert
+- LinkInsert
+- BeginRemove
+- SearchRemove
+- MarkRemove
+- PrepareTrim
+- CommitTrim
+- HelpTimestamp
+- BeginRange
+- ReadNext
+- ValidateNext
+- FollowPrior
+- ValidatePrior
+- CollectRange
+- FinishRange
+- RetireNode
+- ReallocateNode
+- Rollback
+minimum_mutants: 14
+positive_trace_count: 24
+negative_trace_count: 20
+fairness_lasso_count: 0
+checks:
+- id: execute-small
+  gate: execution
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  max_states: 3000000
+  check_deadlocks: false
+  description: Exhaust the three-operation two-process safety scope.
+- id: execute-medium
+  gate: execution
+  module: Check.tla
+  config: success-medium.cfg
+  expected: success
+  timeout_seconds: 600
+  max_states: 5000000
+  check_deadlocks: false
+  description: Exhaust the exact public renamed longer-clock three-operation scope.
+- id: execute-edge
+  gate: execution
+  module: Check.tla
+  config: success-edge.cfg
+  expected: success
+  timeout_seconds: 300
+  max_states: 3000000
+  check_deadlocks: false
+  description: Exhaust the exact public singleton-process, two-value, three-epoch edge scope.
+- id: reach-begin-insert
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-begin-insert.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: Machine-check reachability of required action evidence NeverBeginInsert.
+- id: reach-search-insert
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-search-insert.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: Machine-check reachability of required action evidence NeverSearchInsert.
+- id: reach-link-insert
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-link-insert.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: Machine-check reachability of required action evidence NeverLinkInsert.
+- id: reach-begin-remove
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-begin-remove.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: Machine-check reachability of required action evidence NeverBeginRemove.
+- id: reach-search-remove
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-search-remove.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: Machine-check reachability of required action evidence NeverSearchRemove.
+- id: reach-mark-remove
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-mark-remove.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: Machine-check reachability of required action evidence NeverMarkRemove.
+- id: reach-prepare-trim
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-prepare-trim.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: Machine-check reachability of required action evidence NeverPrepareTrim.
+- id: reach-commit-trim
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-commit-trim.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: Machine-check reachability of required action evidence NeverCommitTrim.
+- id: reach-help-timestamp
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-help-timestamp.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: Machine-check reachability of required action evidence NeverHelpTimestamp.
+- id: reach-begin-range
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-begin-range.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: Machine-check reachability of required action evidence NeverBeginRange.
+- id: reach-read-next
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-read-next.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: Machine-check reachability of required action evidence NeverReadNext.
+- id: reach-validate-next
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-validate-next.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: Machine-check reachability of required action evidence NeverValidateNext.
+- id: reach-follow-prior
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-follow-prior.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: Machine-check reachability of required action evidence NeverFollowPrior.
+- id: reach-validate-prior
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-validate-prior.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: Machine-check reachability of required action evidence NeverValidatePrior.
+- id: reach-collect-range
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-collect-range.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: Machine-check reachability of required action evidence NeverCollectRange.
+- id: reach-finish-range
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-finish-range.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: Machine-check reachability of required action evidence NeverFinishRange.
+- id: reach-retire
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-retire.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: Machine-check reachability of required action evidence NeverRetire.
+- id: reach-reallocate
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-reallocate.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: Machine-check reachability of required action evidence NeverReallocate.
+- id: reach-rollback
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-rollback.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: Machine-check reachability of required action evidence NeverRollback.
+- id: include-required-prior
+  gate: positive_inclusion
+  module: Check.tla
+  config: reach-follow-prior.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: The intended prior-history traversal is admitted.
+- id: exclude-near-misses
+  gate: negative_exclusion
+  module: Check.tla
+  config: success-core.cfg
+  expected: success
+  timeout_seconds: 120
+  max_states: 1000000
+  check_deadlocks: false
+  description: Hidden safety predicates reject the audited near-miss corpus.
+- id: include-prior-snapshot
+  gate: under_specification
+  module: Check.tla
+  config: reach-validate-prior.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  check_deadlocks: false
+  description: Admit a snapshot reconstructed through immutable prior history.
+- id: reject-invalid-projections
+  gate: over_specification
+  module: Check.tla
+  config: success-core.cfg
+  expected: success
+  timeout_seconds: 120
+  max_states: 1000000
+  check_deadlocks: false
+  description: Exhaust projected behaviors against version and rollback invariants.
+- id: hidden-safety
+  gate: safety
+  module: Check.tla
+  config: success-core.cfg
+  expected: success
+  timeout_seconds: 120
+  max_states: 1000000
+  check_deadlocks: false
+  description: Check range-version equality, lifecycle clearing, and history shape.
+- id: safety-only-liveness
+  gate: liveness
+  module: Check.tla
+  config: liveness-safety-only.cfg
+  expected: success
+  timeout_seconds: 120
+  max_states: 1000000
+  check_deadlocks: false
+  description: Confirm the explicitly scoped Liveness == TRUE contract.
+- id: identity-and-value-robustness
+  gate: robustness
+  module: Check.tla
+  config: success-edge.cfg
+  expected: success
+  timeout_seconds: 300
+  max_states: 3000000
+  check_deadlocks: false
+  description: The exact public singleton-process, two-value, larger-epoch scope preserves safety.

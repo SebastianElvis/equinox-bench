@@ -95,6 +95,14 @@ reclamation task from PPoPP 2020. It has 40 machine-audited traces, 13 killed
 mutants, five fairness cases, matching local/networkless-Docker all-gate
 scores, and a focused 12.5-million-state check of distinct indexed protection
 slots.
+The next audited scored task derives a safety-only versioned range map from
+EEMARQ (OPODIS 2022). It combines successor-copy trimming, immutable prior
+history, helped timestamps, range-snapshot traversal, VBR address-reuse
+validation, and source-defined rollback checkpoints. Its 44 traces and 14
+semantic mutants are fully discriminated, all 19 required actions are
+reachable, and the networkless golden passes all ten gate families. The task
+deliberately makes no universal completion claim because the source documents
+a repeated-rollback starvation case.
 
 ## Quick start
 

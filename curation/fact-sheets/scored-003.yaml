@@ -9,10 +9,10 @@ summary: >
 selection_rationale: >
   The task composes update linearization, multi-version traversal, helping,
   physical deletion, memory retirement, address reuse, and aggregate
-  lock-freedom. Plausible models commonly linearize deletion at marking,
-  omit history links, accept a node from the wrong snapshot, or validate only
-  direct next pointers. Those errors can preserve simple set safety while
-  violating range-query linearizability or reclamation safety.
+  rollback reachability. Plausible models commonly linearize deletion at
+  marking, omit history links, accept a node from the wrong snapshot, or
+  validate only direct next pointers. Those errors can preserve simple set
+  safety while violating range-query linearizability or reclamation safety.
 references:
   - title: "EEMARQ: Efficient Lock-Free Range Queries with Memory Reclamation"
     venue: OPODIS 2022
@@ -27,9 +27,9 @@ provenance_kind: new_oracle
 domain: concurrent
 category: concurrent-data-structures
 difficulty: expert
-has_liveness: true
+has_liveness: false
 multiphase: true
-semantics_frozen: false
+semantics_frozen: true
 required_mechanisms:
   - marking does not linearize removal
   - trim replaces the first unmarked successor and links its prior to the victim
@@ -37,17 +37,14 @@ required_mechanisms:
   - range traversal selects nodes no newer than its snapshot timestamp
   - next and prior dereferences use distinct birth/version validation rules
   - stale reads roll back to the most recent source-valid checkpoint
-  - reclamation safety and aggregate lock-freedom are both checked
+  - reclamation safety and source-defined rollback reachability are checked
 scope_exclusions:
   - optional external search index
   - weak-memory reorderings
   - probabilistic progress
   - unbounded allocator behavior
-curator_status: draft
+curator_status: audited
 remaining_reviews:
-  - independent finite oracle construction
-  - exhaustive trace and mutant audit
-  - independent source/model review
-  - adjudicator signoff
   - blind reconstruction
   - lexical leakage audit
+  - release signoff
