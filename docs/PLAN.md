@@ -426,6 +426,13 @@ distinct states. The task is therefore resource-hard for both agents and
 independently semantically hard for this Sol run. Blind reconstruction,
 leakage review, and release signoff remain.
 
+A seed-2 Fable 5 run independently reached the same official outcome: it used
+266,245 runtime-metered tokens and seven tool calls over 2,285.043 seconds,
+then token enforcement stopped it without `submission.json`. Because the run
+manifest does not independently verify usage and no candidate package exists,
+this is a second resource-hardness result rather than semantic evidence. See
+[`docs/calibration/scored-003-seed2.md`](calibration/scored-003-seed2.md).
+
 Scored task 4, internally `scored-004`, is a Hyaline-S memory-reclamation task
 derived from the PLDI 2021 paper and its file-scoped BSD implementation. It
 models atomic shared-slot entry handles, batch publication and reference debt,
@@ -1079,10 +1086,12 @@ Before claiming completion:
 ## Immediate next actions
 
 1. Continue early calibration on the current refrozen private tasks, beginning
-   with a fresh seed-1 pair for `scored-004` and then additional seeds on
-   `scored-003`. The current EEMARQ seed-1 pair is complete: Fable failed the
-   token limit without a package, while Sol failed the token limit and passed
-   only 3/10 semantic gate families under a reproduced networkless score.
+   with a fresh seed-1 pair for `scored-004` after its current directory is
+   fully refrozen, then complete the remaining seeds on `scored-003`. The
+   EEMARQ seed-1 pair and Fable seed 2 are complete: Fable failed the token
+   limit without a package in both runs, while seed-1 Sol failed the token
+   limit and passed only 3/10 semantic gate families under a reproduced
+   networkless score.
 2. Migrate the remaining prompt-only manifests through `lint-contract`,
    beginning with asynchronous Byzantine agreement and then the private pilot.
    The completed rolling audit currently has 28 passes, 21 prompt-only
