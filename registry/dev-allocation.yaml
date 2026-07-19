@@ -118,10 +118,16 @@ tasks:
   curator_status: planned
 - task_id: dev-11
   original_name: Transaction Commit
-  source_id: tlaplus-examples
+  source_id: gray-lamport-transaction-commit-2006
   artifact_path: specifications/transaction_commit
   split: dev
-  curator_status: planned
+  executable_task_id: transaction-commit
+  golden_oracle_validated: true
+  curator_status: audited
+  remaining_reviews:
+    - independent artifact-to-oracle adjudication
+    - blind reconstruction
+    - release signoff
 - task_id: dev-12
   original_name: Chang-Roberts Election
   source_id: tlaplus-examples

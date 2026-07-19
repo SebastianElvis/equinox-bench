@@ -1,0 +1,442 @@
+schema_version: '1.0'
+task_id: transaction-commit
+witnesses:
+- witness_id: positive-prepare-r1
+  kind: positive
+  description: r1 prepares and sends Prepared.
+  steps:
+  - &id001
+    action: RMPrepare
+    arguments:
+    - r1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:b6002abbd980aa5c021ee840300976cf83d1eda3fd0dcb0b8b1bf2b6c7fcb638
+- witness_id: positive-prepare-r2
+  kind: positive
+  description: r2 prepares independently.
+  steps:
+  - &id002
+    action: RMPrepare
+    arguments:
+    - r2
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:1807f3fcc5a7502a3a8de83f3b129364f2958e55d5049f48042f190c59671c21
+- witness_id: positive-process-r1
+  kind: positive
+  description: The manager processes r1 after send.
+  steps:
+  - *id001
+  - &id004
+    action: TMRcvPrepared
+    arguments:
+    - r1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e3a5915e84db7043cc9f6ee2798d6578c704eb49033dd236ce81eaf332fc9a17
+- witness_id: positive-process-r2
+  kind: positive
+  description: The manager processes r2 after send.
+  steps:
+  - *id002
+  - &id003
+    action: TMRcvPrepared
+    arguments:
+    - r2
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:f0f95bc35939e9a0bb731bec772120d56fb80ad55a2d15c5341421d17ae78ff0
+- witness_id: positive-prepare-both
+  kind: positive
+  description: Both participants prepare.
+  steps:
+  - *id001
+  - *id002
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:4ff6ce9c9695946654172f35bd04427e16ee50a7aabb10dc991f83e1073e1493
+- witness_id: positive-process-reordered
+  kind: positive
+  description: Manager processing order is independent of send order.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:adada1b451c817ce8a1ab6b58280190756292007f9677baafe009d31d225e5d5
+- witness_id: positive-commit
+  kind: positive
+  description: All processed Prepared messages enable commit.
+  steps:
+  - *id001
+  - *id002
+  - *id004
+  - *id003
+  - &id005
+    action: TMCommit
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:454eb718cd9c4643c51b5e3d573fd447bb75d7eb8060e8deb961cff2a5b58b3f
+- witness_id: positive-commit-deliver-r1
+  kind: positive
+  description: r1 observes Commit.
+  steps:
+  - *id001
+  - *id002
+  - *id004
+  - *id003
+  - *id005
+  - &id007
+    action: RMRcvCommitMsg
+    arguments:
+    - r1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:fdb811bf9cf30caaff4fd0d727101dcdde9b03337236502ff1c5724459f0df74
+- witness_id: positive-commit-deliver-r2
+  kind: positive
+  description: r2 observes Commit.
+  steps:
+  - *id001
+  - *id002
+  - *id004
+  - *id003
+  - *id005
+  - &id006
+    action: RMRcvCommitMsg
+    arguments:
+    - r2
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e468fcd98f813ad7184c08b1914dd57d8f94a1ecb0a27ee7aee03861c673823d
+- witness_id: positive-commit-deliver-both
+  kind: positive
+  description: Both RMs commit independently.
+  steps:
+  - *id001
+  - *id002
+  - *id004
+  - *id003
+  - *id005
+  - *id006
+  - *id007
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:37a9bd8995e77d9a7411deaeb2487072c2c8c297f4d09da7a33ad38ed9fd97ef
+- witness_id: positive-repeat-commit-receive
+  kind: positive
+  description: Repeated Commit receipt stutters observably.
+  steps:
+  - *id001
+  - *id002
+  - *id004
+  - *id003
+  - *id005
+  - *id007
+  - *id007
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ab5428ed3183b265b449a195732535ac2177809e9694adb0cd41abb70a23146e
+- witness_id: positive-manager-abort
+  kind: positive
+  description: The undecided manager may abort.
+  steps:
+  - &id008
+    action: TMAbort
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:de877296d1127cc03fb3dafe80a8c50e98743895c61c84c5c50e97cdcc977f56
+- witness_id: positive-manager-abort-after-one-prepared
+  kind: positive
+  description: The manager may abort after partial preparation.
+  steps:
+  - *id001
+  - *id004
+  - *id008
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e09b59484d3b065b6240635c09fac1163baf6fd6978b5381806327e54f0b5f4d
+- witness_id: positive-abort-deliver-r1
+  kind: positive
+  description: r1 observes Abort.
+  steps:
+  - *id008
+  - &id010
+    action: RMRcvAbortMsg
+    arguments:
+    - r1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:cceea1a4dba78e5897598ab8f1d2bb5883ec874c4dc1801b8975636aebd10e69
+- witness_id: positive-abort-deliver-r2
+  kind: positive
+  description: r2 observes Abort.
+  steps:
+  - *id008
+  - &id009
+    action: RMRcvAbortMsg
+    arguments:
+    - r2
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:0d18fdea27ac54dfa71e9037619c5b751fb885117dd275cabd36455b233b1b0b
+- witness_id: positive-abort-deliver-both
+  kind: positive
+  description: Both RMs observe Abort independently.
+  steps:
+  - *id008
+  - *id009
+  - *id010
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:558761684c5940d4a1e24c003d6cca832ffa75a627a64fed4ed195f7a0437a1a
+- witness_id: positive-repeat-abort-receive
+  kind: positive
+  description: Repeated Abort receipt stutters observably.
+  steps:
+  - *id008
+  - *id010
+  - *id010
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:b7afeb1840cf5d3d6ea514a79ec71785c5460cc88ab2fe8ed6b3f5c951b3d16e
+- witness_id: positive-rm-spontaneous-abort-r1
+  kind: positive
+  description: A working RM aborts without a message.
+  steps:
+  - &id011
+    action: RMChooseToAbort
+    arguments:
+    - r1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:b6f5c55aeca80d6b49ab4ca10bbf55c39eec75e4a7d4ce563425bb328e56be4f
+- witness_id: positive-rm-spontaneous-abort-r2
+  kind: positive
+  description: Either working RM may abort.
+  steps:
+  - action: RMChooseToAbort
+    arguments:
+    - r2
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:39b04fbcaf537a46a1b2ccf54916697b1a82984c8b83093d265fbc7f251301f6
+- witness_id: positive-rm-abort-then-manager-abort
+  kind: positive
+  description: A local abort can precede the manager's independent abort.
+  steps:
+  - *id011
+  - *id008
+  - *id009
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:c72962d97ea701773fbe87275c2787ec5a160a7041dd69a0e7f93108c5f5e573
+- witness_id: negative-process-unsent-r1
+  kind: negative
+  description: The manager cannot invent Prepared.
+  steps:
+  - *id004
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:71cc0b5327f3c31e41bc7b5f4eb3703d48c0e882a35223c4b1bafb9046995994
+- witness_id: negative-process-unsent-r2
+  kind: negative
+  description: Prepared provenance is per participant.
+  steps:
+  - *id003
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:165726e51f3b261003515d6749adac88a4c3ceeaff1af4801df75c1ad3d635cc
+- witness_id: negative-commit-none-processed
+  kind: negative
+  description: Commit needs all processed Prepared messages.
+  steps:
+  - *id005
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:b06543bcb48ae66f9610f80a8d90dcb6cfd1f0cbdbc511c7cde61f9af7572fac
+- witness_id: negative-commit-one-of-two
+  kind: negative
+  description: One processed participant is insufficient.
+  steps:
+  - *id001
+  - *id004
+  - *id005
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:2f087f27941243b8358d3012e8f0ae70825b8249ec76520aa07840703e16884c
+- witness_id: negative-commit-sent-not-processed
+  kind: negative
+  description: Sending both Prepared messages is insufficient.
+  steps:
+  - *id001
+  - *id002
+  - *id005
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e1616eb8e0c8ec766818b72eb55fa42f04572d2458aea5814601e70eae472178
+- witness_id: negative-process-after-manager-commit
+  kind: negative
+  description: The manager cannot process Prepared after committing.
+  steps:
+  - *id001
+  - *id002
+  - *id004
+  - *id003
+  - *id005
+  - *id004
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:3c1599c4f380c6f85288f1640b5ef1bfa7b50b7ddf3988cf4035aaed22c7fe14
+- witness_id: negative-second-manager-decision
+  kind: negative
+  description: A committed manager cannot later abort.
+  steps:
+  - *id001
+  - *id002
+  - *id004
+  - *id003
+  - *id005
+  - *id008
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:84215fcc0324bc3e4a93631aa8195e869262566dfc8c9f2c22b4be6f861a97b8
+- witness_id: negative-commit-after-manager-abort
+  kind: negative
+  description: An aborted manager cannot commit.
+  steps:
+  - *id008
+  - *id005
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ef59f624101ebe1b33ad56e69914c750bc60afed67beeabab2b1b4852b6a0231
+- witness_id: negative-process-after-manager-abort
+  kind: negative
+  description: The manager processes Prepared only while undecided.
+  steps:
+  - *id001
+  - *id008
+  - *id004
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:dcb6c73a7f2b17d5c58384282fe871a91dab54dc1b67b386b032fb3a5fc250ea
+- witness_id: negative-manager-abort-twice
+  kind: negative
+  description: The manager decides only once.
+  steps:
+  - *id008
+  - *id008
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:f8e840ff4f9252392212fbee3c3f362dc90de5b388a6d402d72ecb6f9c6246ba
+- witness_id: negative-rm-prepare-after-local-abort
+  kind: negative
+  description: An aborted RM cannot prepare.
+  steps:
+  - *id011
+  - *id001
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ab9b28df88bcb0f5ebdfd7160ffd375cfbf5e05468c8d57587a8e5e02cd3a9e6
+- witness_id: negative-rm-abort-after-prepare
+  kind: negative
+  description: A prepared RM cannot spontaneously abort.
+  steps:
+  - *id001
+  - *id011
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:15613c9ff1bc28ff0c3e78a93d05f0c963a7f0aae27f59ceb5493b27eb3b42ae
+- witness_id: negative-rm-prepare-twice
+  kind: negative
+  description: Preparing is a working-to-prepared transition.
+  steps:
+  - *id001
+  - *id001
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:3613800a2530d8c5edb5c560eeb2b773ab2143b8d6f6104f029ba5bb74ce867c
+- witness_id: negative-commit-receive-without-message
+  kind: negative
+  description: Commit receipt needs the broadcast.
+  steps:
+  - *id007
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e204d8bc99699c485cc0fbb02f4a124225210dec217e0b86923499cda2ac608d
+- witness_id: negative-abort-receive-without-message
+  kind: negative
+  description: Abort receipt needs the broadcast.
+  steps:
+  - *id010
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:b61799f7e9103dac67cbba0717339ca209dd0fe90265653e0724c3db854d30f4
+- witness_id: negative-commit-receive-after-local-abort-only
+  kind: negative
+  description: A local abort sends no Commit.
+  steps:
+  - *id011
+  - *id007
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:22ab162f6ebc30a63268d5b30dd0cf73e9efe75d32aa72bb6e5eb0f92ca5c9c5
+- witness_id: negative-abort-receive-after-local-abort-only
+  kind: negative
+  description: A local abort sends no Abort in this abstraction.
+  steps:
+  - *id011
+  - *id009
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:4e594e6cbebb87a4f68d8f4a869017ec34256fa63b25fe95a543e721d73bf1b8
+- witness_id: negative-prepare-outside-rm
+  kind: negative
+  description: Action parameters must be participants.
+  steps:
+  - action: RMPrepare
+    arguments:
+    - r3
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:cc1993d31259c61d93edcf393104875996e193d019864a968327678f610cae2a
+- witness_id: negative-process-outside-rm
+  kind: negative
+  description: Manager processing is typed by RM.
+  steps:
+  - action: TMRcvPrepared
+    arguments:
+    - r3
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:234518f82d8eb8dd72f4516696297af5be28fff50bbdef60912678fa3c2cd006
+- witness_id: negative-abort-outside-rm
+  kind: negative
+  description: Local abort is typed by RM.
+  steps:
+  - action: RMChooseToAbort
+    arguments:
+    - r3
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e01a543f611c88562c99ab4a25c87e498865e277315c5c8898653e16f50d4363

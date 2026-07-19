@@ -280,6 +280,23 @@ additional four-node liveness scenarios cover both correct and faulty
 transmitters. Independent adjudication, blind reconstruction, and release
 signoff remain.
 
+Public dev task 11, `transaction-commit`, reconstructs the operational,
+safety-only `TwoPhase.tla` state machine and treats the colocated
+`TCommit.tla` as its abstract refinement contract rather than the requested
+protocol itself. It distinguishes persistent Prepared messages from the
+manager's processed-Prepared set, requires all participants before commit,
+and preserves separate spontaneous manager and resource-manager aborts. It
+does not claim coordinator-failure handling, crash recovery, stable storage,
+delivery fairness, or termination. Its frozen task digest is
+`sha256:fe5e7d940290b4d2fc89c84ff72c37fee2dad8ced5e44a6c589967f0c672dc91`.
+Direct TLA+ and genuine PlusCal pass all ten gates in the pinned networkless
+Docker image with exactly matching 12-state edge, 56-state small, and
+288-state medium projections. The task has 20 positive and 20 pairwise
+distinct negative traces, 14/14 killed mutants, and focused counterfactuals
+that reject both `Liveness == FALSE` and an unjustified eventual-decision
+claim. Independent adjudication, blind reconstruction, and release signoff
+remain.
+
 Scored task 1, internally `scored-001`, is an expert PPoPP 2020 Wait-Free
 Eras reclamation task. It preserves indexed per-held-object era reservations,
 tagged slow requests, helper parent and handoff guards, help-before-era

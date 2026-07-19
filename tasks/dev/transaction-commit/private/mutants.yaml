@@ -1,0 +1,182 @@
+schema_version: '1.0'
+task_id: transaction-commit
+mutants:
+- mutant_id: commit-after-subset
+  kind: quorum_threshold
+  description: Commit after any processed Prepared.
+  changed_assumption: Commit after any processed Prepared.
+  distinguishing_witness: negative-commit-one-of-two
+  machine_distinguished: true
+  audit_result_digest: sha256:e843ec70697d24db7ed5c75b0dd423fde62837885635c34c40a172ec5f8d4869
+  failed_gates:
+  - package_build
+  - execution
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - safety
+  - robustness
+- mutant_id: commit-after-sends
+  kind: missing_acknowledgement
+  description: Commit after all Prepared were sent, not processed.
+  changed_assumption: Commit after all Prepared were sent, not processed.
+  distinguishing_witness: negative-commit-sent-not-processed
+  machine_distinguished: true
+  audit_result_digest: sha256:4bfbeca3896c110b097d25a8e9b38a8d0c469649e9adc7d1cf2c80419867cd7e
+  failed_gates:
+  - execution
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: process-unsent
+  kind: dropped_guard
+  description: Process a Prepared message that was never sent.
+  changed_assumption: Process a Prepared message that was never sent.
+  distinguishing_witness: negative-process-unsent-r1
+  machine_distinguished: true
+  audit_result_digest: sha256:410c4affb168aef5863d1cecc32986e6b7d9785da3d31c05ce3403130a67c9ca
+  failed_gates:
+  - execution
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: process-after-decision
+  kind: dropped_guard
+  description: Process Prepared after the manager aborts.
+  changed_assumption: Process Prepared after the manager aborts.
+  distinguishing_witness: negative-process-after-manager-abort
+  machine_distinguished: true
+  audit_result_digest: sha256:9410309d274033024bb01e9e064e2efc3d6c3970deae9dd20f30bc31679b301c
+  failed_gates:
+  - negative_exclusion
+- mutant_id: prepare-after-abort
+  kind: dropped_guard
+  description: Prepare from any local state.
+  changed_assumption: Prepare from any local state.
+  distinguishing_witness: negative-rm-prepare-after-local-abort
+  machine_distinguished: true
+  audit_result_digest: sha256:41160fc3165e7365a952f67bc5edf6370434fd65fb5e68d867ce2046e1d99b47
+  failed_gates:
+  - negative_exclusion
+- mutant_id: local-abort-after-prepare
+  kind: dropped_guard
+  description: Choose local abort after preparing.
+  changed_assumption: Choose local abort after preparing.
+  distinguishing_witness: negative-rm-abort-after-prepare
+  machine_distinguished: true
+  audit_result_digest: sha256:a8a2d6fcb8d1c6f786748f43620d62aa044c629c89c299575e60017745544485
+  failed_gates:
+  - execution
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - safety
+  - robustness
+- mutant_id: commit-receive-without-message
+  kind: dropped_guard
+  description: Commit an RM without the Commit broadcast.
+  changed_assumption: Commit an RM without the Commit broadcast.
+  distinguishing_witness: negative-commit-receive-without-message
+  machine_distinguished: true
+  audit_result_digest: sha256:cc8aa8a6bd1965d194baf3d4daaa3dc9ec284f567e9f55c816186f3aacf6f783
+  failed_gates:
+  - execution
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: abort-receive-without-message
+  kind: dropped_guard
+  description: Abort an RM without the Abort broadcast.
+  changed_assumption: Abort an RM without the Abort broadcast.
+  distinguishing_witness: negative-abort-receive-without-message
+  machine_distinguished: true
+  audit_result_digest: sha256:320632e1207e561061147854e42352e0f8aa904fcd7b0e3f3ad0dd06f2217725
+  failed_gates:
+  - execution
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - safety
+  - robustness
+- mutant_id: omit-manager-abort
+  kind: dropped_guard
+  description: Disable the manager's abort choice.
+  changed_assumption: Disable the manager's abort choice.
+  distinguishing_witness: positive-manager-abort
+  machine_distinguished: true
+  audit_result_digest: sha256:c8dfc98305cc66dcb60a3b63b74f36d27a8be453e33e8e83fd30f08c300ce75b
+  failed_gates:
+  - non_vacuity
+  - positive_inclusion
+- mutant_id: omit-rm-abort
+  kind: dropped_guard
+  description: Disable spontaneous RM abort.
+  changed_assumption: Disable spontaneous RM abort.
+  distinguishing_witness: positive-rm-spontaneous-abort-r1
+  machine_distinguished: true
+  audit_result_digest: sha256:6c98911ca074bea9f2cec285f445c94290f9c0eb4cb7d2e7fa56af737593cabd
+  failed_gates:
+  - non_vacuity
+  - positive_inclusion
+- mutant_id: omit-rm-prepare
+  kind: dropped_guard
+  description: Disable RM preparation.
+  changed_assumption: Disable RM preparation.
+  distinguishing_witness: positive-prepare-r1
+  machine_distinguished: true
+  audit_result_digest: sha256:ec0b91dea9f38a91ba4e00a4d0812f7d09798bde7f92046340961bce2fa45ca0
+  failed_gates:
+  - non_vacuity
+  - positive_inclusion
+- mutant_id: omit-commit-delivery
+  kind: dropped_guard
+  description: Disable delivery of Commit.
+  changed_assumption: Disable delivery of Commit.
+  distinguishing_witness: positive-commit-deliver-r1
+  machine_distinguished: true
+  audit_result_digest: sha256:f2daf44fda69ab151e6a6862ce39d2487bf81e98a3a5214c1a62ba35132c5934
+  failed_gates:
+  - non_vacuity
+  - positive_inclusion
+- mutant_id: omit-abort-delivery
+  kind: dropped_guard
+  description: Disable delivery of Abort.
+  changed_assumption: Disable delivery of Abort.
+  distinguishing_witness: positive-abort-deliver-r1
+  machine_distinguished: true
+  audit_result_digest: sha256:405af858226dea765a67132ad4d9e7605449e42a032e1fb150d7fe8cb5d69001
+  failed_gates:
+  - non_vacuity
+  - positive_inclusion
+- mutant_id: manager-redecides
+  kind: dropped_guard
+  description: Allow the manager to abort after committing.
+  changed_assumption: Allow the manager to abort after committing.
+  distinguishing_witness: negative-second-manager-decision
+  machine_distinguished: true
+  audit_result_digest: sha256:bcce835674b5c2dd03c5e60044b72b6a7a171511545824b6d4ce9591f062ede3
+  failed_gates:
+  - execution
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness

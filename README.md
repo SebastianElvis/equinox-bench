@@ -116,6 +116,14 @@ It explicitly excludes cross-value agreement and randomized or multi-value
 consensus. Its direct and genuine PlusCal goldens pass all ten gates in
 networkless Docker, with 43 validated traces, 14 killed mutants, and
 nontrivial four-node progress scenarios.
+The Transaction Commit development task reconstructs the operational,
+safety-only `TwoPhase.tla` protocol while retaining `TCommit.tla` as its
+abstract refinement contract. It distinguishes sent from manager-processed
+Prepared messages and explicitly excludes crash recovery and invented
+progress. Direct TLA+ and genuine PlusCal pass all ten networkless-Docker
+gates with identical one-, two-, and three-resource-manager projections,
+40 distinct traces, 14 killed mutants, and focused rejection of false or
+unjustified candidate liveness properties.
 Scored-set construction now includes an audited expert Wait-Free Eras memory
 reclamation task from PPoPP 2020. It has 40 machine-audited traces, 13 killed
 mutants, five fairness cases, matching local/networkless-Docker all-gate

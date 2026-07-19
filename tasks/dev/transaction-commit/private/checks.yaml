@@ -1,0 +1,23 @@
+schema_version: "1.0"
+task_id: transaction-commit
+positive_trace_count: 20
+negative_trace_count: 20
+minimum_mutants: 12
+fairness_lasso_count: 0
+expected_action_coverage:
+  [TMRcvPrepared, TMCommit, TMAbort, RMPrepare, RMChooseToAbort,
+   RMRcvCommitMsg, RMRcvAbortMsg]
+checks:
+  - {id: execute-edge, gate: execution, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Exhaust one-participant behavior."}
+  - {id: execute-small, gate: execution, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Exhaust the minimum consistency-sensitive two-participant behavior."}
+  - {id: execute-medium, gate: execution, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, check_deadlocks: false, description: "Exhaust three independent preparation and processing interleavings."}
+  - {id: action-reachability, gate: non_vacuity, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "The audited trace basis reaches every required action."}
+  - {id: positive-traces, gate: positive_inclusion, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Replay twenty intended operational traces."}
+  - {id: negative-traces, gate: negative_exclusion, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Reject twenty close but non-protocol traces."}
+  - {id: bounded-inclusion, gate: under_specification, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Candidate includes the bounded oracle basis after observable projection."}
+  - {id: bounded-exclusion, gate: over_specification, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Candidate projected behavior is accepted by the private oracle."}
+  - {id: hidden-safety, gate: safety, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Independent consistency and provenance invariants hold."}
+  - {id: candidate-trivial-liveness, gate: liveness, module: Check.tla, config: liveness-candidate.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Candidate Liveness must hold on every stuttering safety-only behavior; false or unjustified termination claims are rejected."}
+  - {id: source-faithful-temporal-scope, gate: liveness, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "No fairness or progress assumption is added to the source safety specification."}
+  - {id: retained-mutants, gate: robustness, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "At least twelve executable semantic mutants have audited distinguishing traces."}
+  - {id: participant-scope, gate: robustness, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, check_deadlocks: false, description: "The verdict is preserved with three symmetrically renamed participants."}
