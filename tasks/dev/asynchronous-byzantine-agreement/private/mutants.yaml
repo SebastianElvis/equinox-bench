@@ -7,7 +7,7 @@ mutants:
   changed_assumption: A correct transmitter may initialize only a subset.
   distinguishing_witness: negative-correct-broadcast-subset
   machine_distinguished: true
-  audit_result_digest: sha256:7ed0d1b8e44b413c2fc9b43c1e934d3fbb2a43a253391221e5d285afb45db3b8
+  audit_result_digest: sha256:baa4a4fbcd3082f0945cb0373ae893dadfad9433001c64de1e66ffe0ae9f8537
   failed_gates:
   - execution
   - positive_inclusion
@@ -23,11 +23,10 @@ mutants:
   changed_assumption: The transmitter may initialize the protocol repeatedly.
   distinguishing_witness: negative-repeat-broadcast
   machine_distinguished: true
-  audit_result_digest: sha256:1134363c811ea7a43ba1480786459ba42b8c6c79cac1db89a9a4fdea650bf5d5
+  audit_result_digest: sha256:9f6bd3bc2164f101d1f5c92e3cf0efcd26d4b5e6fb1b6fcdf47c4fbba86aa7a1
   failed_gates:
   - execution
   - negative_exclusion
-  - liveness
   - robustness
 - mutant_id: faulty-send-echo
   kind: fault_model_omission
@@ -35,7 +34,7 @@ mutants:
   changed_assumption: A faulty identity is inserted into the correct sent-ECHO set.
   distinguishing_witness: negative-faulty-send-echo
   machine_distinguished: true
-  audit_result_digest: sha256:a1a35492ee64ecebfb1b23ea4117dc90bac2a531995a0dd577316f0525c6785e
+  audit_result_digest: sha256:7e138ea4739407d1db3f4eadf721e1072c04daf691ecb2d1aeabd10e6546a0d6
   failed_gates:
   - negative_exclusion
 - mutant_id: weak-echo-threshold
@@ -44,7 +43,7 @@ mutants:
   changed_assumption: ECHO amplification is enabled one identity too early.
   distinguishing_witness: negative-ready-insufficient-echo
   machine_distinguished: true
-  audit_result_digest: sha256:d7370a5340aa6cb89f59fc9a17880e7a83faac596fb66e5d7ea8e6ede7bca6b3
+  audit_result_digest: sha256:9bbc7677bd64b7c7ffdbccaf9ed5c58235af1382134d7b5128d374fba6ab9396
   failed_gates:
   - execution
   - robustness
@@ -54,8 +53,9 @@ mutants:
   changed_assumption: ECHO amplification waits for one extra identity.
   distinguishing_witness: positive-echo-after-faulty-threshold
   machine_distinguished: true
-  audit_result_digest: sha256:9832eb8d0923c683848a7199de4dad174eca34954f1cd440adeb72bae057a9df
+  audit_result_digest: sha256:72025dc009a9b26c5eced6558db56d650539085101649e1ef3c793e7c9f8bd24
   failed_gates:
+  - non_vacuity
   - positive_inclusion
 - mutant_id: forge-correct-echo
   kind: fault_model_omission
@@ -63,7 +63,7 @@ mutants:
   changed_assumption: A receiver may invent an ECHO attributed to a correct process.
   distinguishing_witness: negative-unsent-correct-echo
   machine_distinguished: true
-  audit_result_digest: sha256:46456cebdf0f6f769835909131a5534d893e9897218298333b7ea97b17d5830b
+  audit_result_digest: sha256:ca4c0bb3e2f3752ea774beff20b6b3ec81c2e4febcf3c7723ed17e16ea17da64
   failed_gates:
   - execution
   - positive_inclusion
@@ -78,7 +78,7 @@ mutants:
   changed_assumption: READY no longer requires the local ECHO stage.
   distinguishing_witness: negative-ready-before-echo
   machine_distinguished: true
-  audit_result_digest: sha256:b489e740fe3bebcdcfc96244119bc77718282d8eb5c637e77804bc4a3c48b27b
+  audit_result_digest: sha256:c1d5d48c48744ad16c4b2d6dc2e2829404651f8837e7eefb8ea6bcd1638ca7a8
   failed_gates:
   - execution
   - positive_inclusion
@@ -86,6 +86,7 @@ mutants:
   - under_specification
   - over_specification
   - safety
+  - liveness
   - robustness
 - mutant_id: weak-ready-amplification
   kind: quorum_threshold
@@ -93,7 +94,7 @@ mutants:
   changed_assumption: One Byzantine READY is sufficient to amplify READY.
   distinguishing_witness: negative-ready-insufficient-echo
   machine_distinguished: true
-  audit_result_digest: sha256:ce9a8cbdfe8d6fefab1d8f57396456312dfecc2fb991c46452e29421793d1f54
+  audit_result_digest: sha256:91e04ba67e17e9216730563e855d3214e2d0b177b07aa727da0e76f691234793
   failed_gates:
   - execution
   - positive_inclusion
@@ -108,7 +109,7 @@ mutants:
   changed_assumption: A receiver may invent READY attributed to a correct process.
   distinguishing_witness: negative-unsent-correct-ready
   machine_distinguished: true
-  audit_result_digest: sha256:899178514fa137e6bee0c1c776f7518ff6464d1dceb1b5a8fb16092108e832db
+  audit_result_digest: sha256:1e73098f24e62bad8d426895c6835903aee5f014d5d91ae9e2a9e35d0e89afe3
   failed_gates:
   - execution
   - positive_inclusion
@@ -124,7 +125,7 @@ mutants:
   changed_assumption: Two READY identities decide in the four-node scope.
   distinguishing_witness: negative-decide-two-ready
   machine_distinguished: true
-  audit_result_digest: sha256:7a14a1b1596d257dd0478fa10f18bc6a207a4d161d5594f6ba8146bc588de9cc
+  audit_result_digest: sha256:4901283b2507afeb5d780fa34f96cc2a92a6445a015a71381fcfd8b5c90c6219
   failed_gates:
   - execution
   - positive_inclusion
@@ -140,7 +141,7 @@ mutants:
   changed_assumption: Decision waits for one extra identity.
   distinguishing_witness: positive-decision-threshold
   machine_distinguished: true
-  audit_result_digest: sha256:3a4211d0f918626615e0919d35a2f466a59865979ea60fe81be9fb351d169404
+  audit_result_digest: sha256:47aa87fbfc9fbfe599ba78a89ac14af4035771b1515f91a5033cfb028ba5d49e
   failed_gates:
   - execution
   - non_vacuity
@@ -155,19 +156,20 @@ mutants:
   changed_assumption: A duplicate ECHO identity may be counted again.
   distinguishing_witness: negative-duplicate-echo-receipt
   machine_distinguished: true
-  audit_result_digest: sha256:3a55b2780547a34e1334e825b2824e1cadfe1a18bee8fb9d9b83ab2c4657ce38
+  audit_result_digest: sha256:ec5df21be0e26b9cd3d9dd3eb51984a870d5bc32794df7dabc4d6b352b302670
   failed_gates:
   - negative_exclusion
-  - liveness
 - mutant_id: omit-echo-receive-fairness
   kind: weakened_fairness
   description: Correct ECHO delivery need not progress.
   changed_assumption: Correct ECHO delivery need not progress.
   distinguishing_witness: positive-all-ready
   machine_distinguished: true
-  audit_result_digest: sha256:ce4d4fd487eb6f60748dd980c6c6e8db7776c28626e254508ceb6bb4536b3e78
+  audit_result_digest: sha256:7f994915c7be4850f8178bb03b8397d0d18aa474c64b9e34dd0b976906e9e008
   failed_gates:
   - execution
+  - positive_inclusion
+  - over_specification
   - liveness
   - robustness
 - mutant_id: omit-decide-fairness
@@ -176,9 +178,8 @@ mutants:
   changed_assumption: An enabled correct decision need not occur.
   distinguishing_witness: positive-decision-threshold
   machine_distinguished: true
-  audit_result_digest: sha256:2164c8a0be98751ef43b37a874511a0ddb54750a46d00aa4ec970ab8704c7c84
+  audit_result_digest: sha256:11291669b6f797a1ea2e04f48a82832244ec39bc845df892260f327e5a5bb310
   failed_gates:
   - execution
-  - over_specification
   - liveness
   - robustness

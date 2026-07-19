@@ -62,6 +62,9 @@ HiddenRequiredFairness ==
   /\ \A receiver \in HiddenCorrect, sender \in HiddenCorrect :
        WF_Obs(ReceiveReady(receiver, sender))
 
+HiddenFairSpec ==
+  Init /\ [][Next]_Obs /\ HiddenRequiredFairness
+
 NoFairSpec == Init /\ [][Next]_Obs
 
 NoEchoReceiveFairness ==

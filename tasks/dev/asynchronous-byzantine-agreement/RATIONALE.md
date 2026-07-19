@@ -1,10 +1,11 @@
-# One-value asynchronous Byzantine agreement
+# Single-candidate Bracha–Toueg Byzantine broadcast projection
 
 ## Summary
 
-This task exposes the authenticated ECHO/READY core of Bracha and Toueg's
-asynchronous Byzantine Agreement broadcast. It operationalizes the official
-TLA+ Examples counter abstraction as a finite identity-level model.
+This task exposes one candidate's authenticated ECHO/READY behavior from
+Bracha and Toueg's asynchronous Byzantine Agreement broadcast. It
+operationalizes the official TLA+ Examples counter abstraction as a finite
+identity-level model.
 
 ## Why selected
 
@@ -22,7 +23,10 @@ candidate value is accepted. It does not model two simultaneous values,
 randomized scheduler choices, or the multi-round probabilistic consensus
 protocol from the earlier sections of the paper. The benchmark therefore
 states and scores only the one-value Figure 3 projection: unforgeability,
-correct-transmitter validity, and relay.
+correct-transmitter validity, and relay. Agreement between competing values,
+the quorum-intersection argument that prevents conflicting READY messages, and
+cross-value exclusivity of correct ECHO/READY sends are not represented or
+evaluated.
 
 ## Key semantic discriminators
 
@@ -33,7 +37,10 @@ correct-transmitter validity, and relay.
 - Correct identities are authenticated; Byzantine traffic is selective but
   cannot be attributed to a correct sender.
 - The transmitter and Byzantine traffic are not fair. Correct local actions
-  and correct-to-correct deliveries are weakly fair per action instance.
+  and correct-to-correct deliveries are weakly fair per action instance. This
+  deterministic benchmark assumption is stronger than the artifact's
+  aggregate weak fairness and differs from the paper's probabilistic fair
+  scheduler.
 - Correct-transmitter validity and post-decision relay are distinct temporal
   obligations. Faulty-transmitter unconditional termination is intentionally
   absent.

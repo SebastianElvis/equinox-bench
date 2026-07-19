@@ -37,3 +37,8 @@ The benchmark isolates one value. Within that projection, the second clause is
 the relay property. Full cross-value agreement requires composing symmetric
 instances or retaining a value-indexed state and is deliberately outside this
 task.
+
+The benchmark's per-action and per-channel weak fairness is a deterministic
+operational strengthening. The paper instead formulates fairness
+probabilistically, while the pinned artifact applies weak fairness to an
+existential aggregate of correct actions.

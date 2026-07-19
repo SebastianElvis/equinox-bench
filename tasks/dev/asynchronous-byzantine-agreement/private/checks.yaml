@@ -1,9 +1,9 @@
 schema_version: '1.0'
 task_id: asynchronous-byzantine-agreement
-positive_trace_count: 21
+positive_trace_count: 22
 negative_trace_count: 21
 minimum_mutants: 12
-fairness_lasso_count: 6
+fairness_lasso_count: 7
 checks:
 - id: execute-small
   gate: execution
@@ -137,7 +137,21 @@ checks:
   config: liveness-fair.cfg
   expected: success
   timeout_seconds: 120
-  description: The singleton completes under full required fairness.
+  description: The hidden specification completes under independently imposed required fairness.
+- id: correct-four-progress
+  gate: liveness
+  module: BroadcastScenarios.tla
+  config: liveness-correct-four.cfg
+  expected: success
+  timeout_seconds: 120
+  description: A constrained N=4,T=1 correct-transmitter execution reaches decisions at all three correct identities.
+- id: faulty-four-relay
+  gate: liveness
+  module: BroadcastScenarios.tla
+  config: liveness-faulty-relay-four.cfg
+  expected: success
+  timeout_seconds: 120
+  description: After one decision, READY amplification wakes an omitted correct identity and relays to all three.
 - id: missing-all-fairness
   gate: liveness
   module: Check.tla
@@ -145,6 +159,13 @@ checks:
   expected: temporal_violation
   timeout_seconds: 120
   description: Without fairness, broadcast may stutter.
+- id: missing-echo-receive
+  gate: liveness
+  module: Check.tla
+  config: liveness-no-echo-receive.cfg
+  expected: temporal_violation
+  timeout_seconds: 120
+  description: Without ECHO delivery fairness, READY may remain disabled.
 - id: missing-ready-receive
   gate: liveness
   module: Check.tla
@@ -173,3 +194,10 @@ checks:
   expected: success
   timeout_seconds: 120
   description: The no-fault singleton preserves the expected verdict.
+- id: robustness-permuted
+  gate: robustness
+  module: BroadcastScenarios.tla
+  config: robustness-correct-permuted.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Permuting the correct-transmitter and correct-recipient identities preserves all-three completion.

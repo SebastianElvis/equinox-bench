@@ -1,4 +1,4 @@
-# One-value asynchronous Byzantine agreement
+# Single-candidate Bracha–Toueg Byzantine broadcast projection
 
 ## Model
 
@@ -9,9 +9,11 @@ Let `Correct` be the set difference between `Node` and `Faulty`. Require:
 - `Cardinality(Faulty) <= T`;
 - `3*T < Cardinality(Node)`.
 
-This task models one candidate value in one asynchronous Byzantine-agreement
-broadcast instance. The symmetric instance for another value, randomized
-consensus rounds, signatures, and payload representation are out of scope.
+This task models one candidate value projected from the Bracha–Toueg
+asynchronous Byzantine-agreement broadcast protocol. It is not by itself an
+agreement problem: the symmetric instance for another value, cross-value
+exclusivity and quorum intersection, randomized consensus rounds, signatures,
+and payload representation are out of scope.
 
 Point-to-point communication authenticates the immediate sender. A Byzantine
 identity may selectively send ECHO or READY under its own identity to different
@@ -86,6 +88,13 @@ Do not make the transmitter action or Byzantine messages fair. Thus progress
 is conditional on correct-message delivery and correct local scheduling; a
 Byzantine transmitter may cause no correct process to decide.
 
+This per-action, per-channel weak fairness is a deterministic benchmark
+strengthening. It is stronger than the pinned artifact's aggregate weak
+fairness and is not the probabilistic fair-scheduler definition from the
+paper. It restricts the scored behaviors to executions where every
+continuously enabled correct local action and correct-to-correct delivery
+eventually occurs.
+
 ## Properties
 
 `Safety` includes type correctness, authenticated evidence, exact threshold
@@ -100,8 +109,10 @@ decides it.
 - relay: if any correct identity decides, every correct identity eventually
   decides.
 
-These are the one-value projection of asynchronous Byzantine agreement. Do not
-claim full binary consensus or unconditional termination.
+These are single-candidate validity and relay properties projected from the
+paper's asynchronous Byzantine Agreement theorem. Cross-value agreement is
+not represented or evaluated. Do not claim full Byzantine agreement, binary
+consensus, or unconditional termination.
 
 ## Observable interface and bounds
 

@@ -66,7 +66,7 @@ witnesses:
   steps:
   - *id001
   - *id002
-  - &id017
+  - &id021
     action: ReceiveEcho
     arguments:
     - n1
@@ -163,19 +163,19 @@ witnesses:
   - *id009
   - *id010
   - *id011
-  - &id018
+  - &id016
     action: ReceiveReady
     arguments:
     - n2
     - n0
     post: {}
-  - &id019
+  - &id022
     action: ReceiveReady
     arguments:
     - n2
     - n3
     post: {}
-  - &id020
+  - &id017
     action: SendReady
     arguments:
     - n2
@@ -214,7 +214,7 @@ witnesses:
 - witness_id: positive-decision-threshold
   kind: positive
   description: Three distinct READY identities enable a decision.
-  steps: &id016
+  steps: &id020
   - *id001
   - *id002
   - *id003
@@ -271,22 +271,79 @@ witnesses:
   - *id013
   - *id014
   - *id015
-  - action: ReceiveReady
+  - &id018
+    action: ReceiveReady
     arguments:
     - n1
     - n1
     post: {}
-  - action: Decide
+  - &id019
+    action: Decide
     arguments:
     - n1
     post: {}
   config: medium
   machine_validated: true
   audit_result_digest: sha256:9730acd00bb81a6734ddecef7fb621c31a472e902011c41add36104820467c0a
+- witness_id: positive-faulty-sender-relay-all
+  kind: positive
+  description: One decision relays through READY amplification until all three correct identities decide.
+  steps:
+  - action: Broadcast
+    arguments:
+    - '{n0, n1}'
+    post: {}
+  - *id002
+  - *id003
+  - *id005
+  - *id006
+  - action: ReceiveEcho
+    arguments:
+    - n0
+    - n3
+    post: {}
+  - *id008
+  - *id009
+  - action: ReceiveReady
+    arguments:
+    - n1
+    - n3
+    post: {}
+  - *id011
+  - *id012
+  - *id013
+  - action: ReceiveReady
+    arguments:
+    - n0
+    - n3
+    post: {}
+  - *id015
+  - *id016
+  - action: ReceiveReady
+    arguments:
+    - n2
+    - n1
+    post: {}
+  - *id004
+  - *id017
+  - *id018
+  - *id019
+  - action: ReceiveReady
+    arguments:
+    - n2
+    - n2
+    post: {}
+  - action: Decide
+    arguments:
+    - n2
+    post: {}
+  config: medium
+  machine_validated: true
+  audit_result_digest: sha256:922e37768a758d8cb5bedad1d18072aee4d2da0ffb8229a95bd7eb0d875c1ea5
 - witness_id: positive-faulty-sender-decision
   kind: positive
   description: A selective faulty transmitter can still produce a threshold-backed decision.
-  steps: *id016
+  steps: *id020
   config: medium
   machine_validated: true
   audit_result_digest: sha256:8415ec3dd97b93ea82312c64c09f6ed3cbd6790e0a09b42826eccb411dea8f5d
@@ -359,7 +416,7 @@ witnesses:
   - *id002
   - *id003
   - *id004
-  - *id017
+  - *id021
   - action: ReceiveEcho
     arguments:
     - n1
@@ -672,9 +729,9 @@ witnesses:
   - *id009
   - *id010
   - *id011
-  - *id018
-  - *id019
-  - *id020
+  - *id016
+  - *id022
+  - *id017
   - *id012
   - *id013
   - *id015

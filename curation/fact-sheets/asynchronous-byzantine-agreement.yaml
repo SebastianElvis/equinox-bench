@@ -1,6 +1,6 @@
 schema_version: "1.0"
 task_id: asynchronous-byzantine-agreement
-title: one-value-asynchronous-byzantine-agreement
+title: single-candidate-bracha-toueg-byzantine-broadcast-projection
 summary: >
   An identity-level model of the ECHO/READY protocol in Bracha and Toueg
   Figure 3, preserving authenticated distinct senders, three thresholds,
@@ -21,7 +21,7 @@ references:
     license: MIT
 provenance_kind: artifact
 domain: distributed
-category: byzantine-agreement-broadcast
+category: byzantine-broadcast
 difficulty: expert
 has_liveness: true
 multiphase: true
@@ -31,10 +31,11 @@ required_mechanisms:
   - selective Byzantine equivocation without forgery
   - rounded strict-majority, T+1, and 2T+1 thresholds
   - correct-versus-faulty transmitter behavior
-  - conditional correct-message fairness
+  - benchmark-strengthened deterministic per-instance correct-message fairness
 scope_exclusions:
   - full randomized binary consensus
   - simultaneous competing values
+  - cross-value agreement and quorum intersection
   - signatures or payload cryptography
   - probabilistic performance
 curator_status: audited

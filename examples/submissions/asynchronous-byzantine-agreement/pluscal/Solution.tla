@@ -8,7 +8,7 @@ GuardEcho == (Cardinality(Node) + T + 2) \div 2
 GuardReady == T + 1
 GuardDecide == 2 * T + 1
 
-(* --algorithm AsynchronousByzantineAgreement {
+(* --algorithm SingleCandidateBrachaTouegBroadcast {
 variables
   started = FALSE,
   initSeen = {},

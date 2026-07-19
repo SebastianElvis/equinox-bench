@@ -36,7 +36,9 @@ stronger, explicit channel interpretation: weak fairness per correct sender,
 receiver, message kind, and local enabled action. Byzantine messages and the
 transmitter action remain unfair.
 
-This fairness is sufficient for correct-transmitter validity and relay. It
+This is a deterministic benchmark strengthening, not an exact transcription
+of either the artifact fairness or the paper's probabilistic fair-scheduler
+definition. It is sufficient for correct-transmitter validity and relay, but
 does not imply progress for every Byzantine-transmitter behavior.
 
 ## Ambiguity resolution
@@ -46,4 +48,7 @@ module has no value variable and cannot express two correct processes deciding
 different values. Its `Agreement_Ltl` says that if one correct process accepts
 the represented value, all correct processes eventually accept that same
 represented value. We therefore describe it as a one-value projection and do
-not use it to score full binary-consensus agreement.
+not use it to score Byzantine agreement or binary-consensus agreement.
+Cross-value ECHO/READY exclusivity and the quorum-intersection argument that
+prevents correct READY messages for different values are outside the state
+space.

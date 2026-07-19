@@ -263,19 +263,22 @@ mutants, four fairness cases, and an 11-configuration candidate-API isolation
 audit. Independent adjudication, blind reconstruction, and release signoff
 remain.
 
-Public dev task 9, `asynchronous-byzantine-agreement`, preserves the official
-artifact's one-candidate Figure 3 ECHO/READY projection rather than
-overclaiming full randomized or multi-value asynchronous consensus. It tests
+Public dev task 9, `asynchronous-byzantine-agreement`, is explicitly named a
+single-candidate Bracha–Toueg Byzantine broadcast projection. It preserves
+the official artifact's Figure 3 ECHO/READY state machine without
+overclaiming cross-value agreement or randomized consensus. It tests
 non-forgeable distinct senders, selective Byzantine behavior, the rounded
 strict-majority ECHO threshold, `T+1` READY amplification, `2T+1` decision,
-correct-versus-faulty transmitter behavior, and per-instance correct-action
-fairness. Its frozen task digest is
-`sha256:3aa47574013cc2ae976f0a9d30f40ca20bf7a378f85369356da249486f3acc00`.
+correct-versus-faulty transmitter behavior, and benchmark-strengthened
+per-instance correct-action fairness. Its frozen task digest is
+`sha256:8b6695b03bbd016613d571f64d878de90240ed67f6c1fe1174a07b2933113aee`.
 Direct TLA+ and genuine PlusCal pass all ten gates in the pinned networkless
-Docker image. The task has 42/42 validated traces, 14/14 killed mutants, six
-fairness cases, and an 18-configuration candidate-API isolation audit. Its
-four-node exhaustive scopes finish in under three seconds. Independent
-adjudication, blind reconstruction, and release signoff remain.
+Docker image. The task has 43/43 validated traces, 14/14 killed mutants,
+seven fairness cases, and a 21-configuration candidate-API isolation audit.
+Its exhaustive scopes contain 7 edge, 11,076 small, and 74,173 medium states;
+additional four-node liveness scenarios cover both correct and faulty
+transmitters. Independent adjudication, blind reconstruction, and release
+signoff remain.
 
 Scored task 1, internally `scored-001`, is an expert PPoPP 2020 Wait-Free
 Eras reclamation task. It preserves indexed per-held-object era reservations,

@@ -1,7 +1,7 @@
 {
   "failed": [],
   "negative": 21,
-  "positive": 21,
+  "positive": 22,
   "records": {
     "negative-broadcast-to-faulty": {
       "config": "small",
@@ -377,6 +377,17 @@
       "validated": true,
       "witness_id": "positive-faulty-sender-empty"
     },
+    "positive-faulty-sender-relay-all": {
+      "config": "medium",
+      "distinct_states": 23,
+      "exit_code": 12,
+      "kind": "positive",
+      "result_digest": "sha256:922e37768a758d8cb5bedad1d18072aee4d2da0ffb8229a95bd7eb0d875c1ea5",
+      "states_found": 23,
+      "timed_out": false,
+      "validated": true,
+      "witness_id": "positive-faulty-sender-relay-all"
+    },
     "positive-faulty-sender-subset": {
       "config": "medium",
       "distinct_states": 2,
@@ -468,5 +479,5 @@
   },
   "schema_version": "1.0",
   "task_id": "asynchronous-byzantine-agreement",
-  "validated_traces": 42
+  "validated_traces": 43
 }
