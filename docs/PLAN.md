@@ -405,6 +405,23 @@ frontier agents. It will remain frozen and valid, while later selection must
 increase protocol composition, fault distinctions, and liveness depth to
 protect the release-wide less-than-40% target.
 
+Pilot 27 has completed its seed-1 frontier checkpoint on the unchanged frozen
+task. Fable 5 used 258,117 tokens, 187.342 seconds, and 10 tool calls;
+GPT-5.6 Sol used 1,266,336 tokens, 460.054 seconds, and 17 tool calls. Both
+produced valid packages passing all ten semantic gate families and officially
+failed only the 250,000-token budget. Independent networkless-Docker rescoring
+reproduced task digest
+`sha256:9a5c2fc495cc0a0e76c3d0442816ee427a90e02b4b3b89a561ab01fa2759815a`,
+Fable submission digest
+`sha256:90be3ca3ef8f058d62d84a23455545a61c97c94a5a15d7a3855ef6a65a171558`,
+Sol submission digest
+`sha256:557c3abf65f453ae5803e13da50545c79e501e986f1d9310ea190a5498a2e6c8`,
+and every gate verdict. Because Fable exceeded the budget by only 3.25% and
+both unconstrained semantic attempts passed, this task is provisionally
+budget-hard rather than a proven expert semantic discriminator. It remains
+valid, but the scaled scored set must not rely on this lineage to establish
+the less-than-40% semantic target.
+
 ### Frontier calibration
 
 The completed pilot tasks have been exercised through external Claude Code and

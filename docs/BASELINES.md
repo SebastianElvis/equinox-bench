@@ -86,6 +86,8 @@ The current results are pilot diagnostics, not a release score:
 | helped-faa-wait-free-queue | Codex / GPT-5.6 Sol | 1 | 3,437,863 | 10/10 gates passed; independent Docker rescore reproduced | fail: token limit |
 | snapshot-conflict-key-value-transactions | Claude Code / Fable 5 | 1 | 259,651 | 10/10 gates passed; independent Docker rescore reproduced | fail: token limit |
 | snapshot-conflict-key-value-transactions | Codex / GPT-5.6 Sol | 1 | 795,496 | 10/10 gates passed; independent Docker rescore reproduced | fail: token limit |
+| certified-branch-locking | Claude Code / Fable 5 | 1 | 258,117 | 10/10 gates passed; independent Docker rescore reproduced | fail: token limit |
+| certified-branch-locking | Codex / GPT-5.6 Sol | 1 | 1,266,336 | 10/10 gates passed; independent Docker rescore reproduced | fail: token limit |
 
 The ring run initially appeared to exclude one positive trace. Curator
 inspection found that the trace referenced an oracle-only helper operator,
@@ -108,6 +110,22 @@ and Sol submission digest
 Because both agents reconstructed the intended semantics quickly, this task is
 an anchor/easy-semantic calibration item and must not be counted as evidence
 that the benchmark is intrinsically hard apart from its resource budget.
+
+The seed-1 certified-branch-locking calibration also separates official
+resource hardness from semantic discrimination. Fable 5 produced a valid
+all-gates solution in 187.342 seconds and 10 tool calls, exceeding the token
+limit by only 8,117 tokens. GPT-5.6 Sol used 460.054 seconds, 17 tool calls,
+and 1,266,336 tokens for another all-gates solution. Independent networkless
+Docker replays reproduced task digest
+`sha256:9a5c2fc495cc0a0e76c3d0442816ee427a90e02b4b3b89a561ab01fa2759815a`,
+Fable submission digest
+`sha256:90be3ca3ef8f058d62d84a23455545a61c97c94a5a15d7a3855ef6a65a171558`,
+Sol submission digest
+`sha256:557c3abf65f453ae5803e13da50545c79e501e986f1d9310ea190a5498a2e6c8`,
+and every gate verdict. State totals vary modestly with TLC worker scheduling,
+which does not affect the semantic verdicts or digests. This task is
+budget-hard at seed 1 but not independently semantically expert-level; more
+seeds are required before using it as a release discriminator.
 
 The term-log submissions were rescored locally after adding exhaustive
 small-scope temporal refinement against the frozen private oracle. Both
