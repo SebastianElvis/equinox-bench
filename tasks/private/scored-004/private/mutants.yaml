@@ -9,11 +9,10 @@ mutants:
   machine_distinguished: true
   failed_gates:
   - execution
-  - positive_inclusion
   - over_specification
   - safety
   - robustness
-  audit_result_digest: sha256:a6c361c867eb8c849f4581b0ac6accd827c8b5d45cba9c15fa7a57db6038ecb2
+  audit_result_digest: sha256:240308d0ce18a0f0f0fa63eec2353b6c49198eac2b99f78c485a887fb112aaa6
 - mutant_id: skip-equal-access
   kind: dropped_guard
   description: Treat equal access and minimum-birth eras as skippable.
@@ -23,7 +22,7 @@ mutants:
   failed_gates:
   - negative_exclusion
   - over_specification
-  audit_result_digest: sha256:34db5565d9b0089c7afea1848cb5aa80f3ffe9e75db5289056150241e4e62432
+  audit_result_digest: sha256:b1d2d8701321420e8f30c078c1039a0923277022f072e4b185a4d9ecaeb7b224
 - mutant_id: entry-handle-after-insert
   kind: split_atomic_action
   description: Return a handle one position beyond the visible list.
@@ -37,9 +36,8 @@ mutants:
   - under_specification
   - over_specification
   - safety
-  - liveness
   - robustness
-  audit_result_digest: sha256:e0c6ae55b419908f7aef177a98ae387aa30502895cf69ae7c7152c0a5ba08e1a
+  audit_result_digest: sha256:ee21e4c8f527d90bbc9912dd3d79f0b1454522670e176c111605b0fb0c5243ea
 - mutant_id: omit-publication-snapshot
   kind: missing_acknowledgement
   description: Publish without capturing current entrants.
@@ -52,7 +50,7 @@ mutants:
   - negative_exclusion
   - under_specification
   - over_specification
-  audit_result_digest: sha256:ded618f7d4f837bf66a86841410a99f4132662dae1bae3cc32a67377c9de86a9
+  audit_result_digest: sha256:b1a55320f6fb454686479c743f41284adc9e977c720342e707ccda3ca3d69213
 - mutant_id: duplicate-acknowledgement
   kind: duplicate_message
   description: Process a second acknowledgement from the same entrant.
@@ -65,7 +63,7 @@ mutants:
   - over_specification
   - safety
   - robustness
-  audit_result_digest: sha256:2ec590a32b95ec850df2ce0d5f2fc9b91185b354583632d6c73fafa1039b6721
+  audit_result_digest: sha256:54ef17aae16f305db6f9d43ca5606a4866b52b2522f77a6a195d67cc92ca7c75
 - mutant_id: finish-leave-with-debt
   kind: missing_acknowledgement
   description: Return idle with a captured batch unacknowledged.
@@ -75,7 +73,7 @@ mutants:
   failed_gates:
   - negative_exclusion
   - over_specification
-  audit_result_digest: sha256:26a5ddbe904fcd59d67dc3da2c9efe331886e207fc8f12fb9803e89461a702ef
+  audit_result_digest: sha256:205e3e9342ebac1d71bbeb35f9b8a805e2e8f544704da30e24c74b953dc12ebc
 - mutant_id: reclaim-held-batch
   kind: invalid_reclamation
   description: Reclaim while a client still holds the batch.
@@ -88,7 +86,7 @@ mutants:
   - over_specification
   - safety
   - robustness
-  audit_result_digest: sha256:a45584635cffe8e6a6a5b922b43e1fffacb681e71111643f7cf54e18ec96d477
+  audit_result_digest: sha256:ef154e8c3b57ace880756db730c0e1346569b1c9510fcb43825eaaf0e864177a
 - mutant_id: reclaim-with-references
   kind: invalid_reclamation
   description: Reclaim with outstanding captured entrants.
@@ -101,7 +99,7 @@ mutants:
   - over_specification
   - safety
   - robustness
-  audit_result_digest: sha256:c86e94030e025c66e53f2c303292888b2ac52410d5ec3903b328f9d7e5daeb54
+  audit_result_digest: sha256:0de6aa649cad123a8a2d902d6a94060f7561e2d920bdb4ac4120cbb653dd307a
 - mutant_id: mark-without-evidence
   kind: fault_model_omission
   description: Avoid a stalled slot before the acknowledgement threshold.
@@ -114,7 +112,7 @@ mutants:
   - over_specification
   - safety
   - robustness
-  audit_result_digest: sha256:b7ecea1885dc176367a7c784674f5b548681e62832ccd480b1c05ec60b5bea70
+  audit_result_digest: sha256:c22dbfc562f110df97ac5e9f988e75f058c3a78fffe152e08dace12b041ac72c
 - mutant_id: mark-with-running-occupant
   kind: fault_model_omission
   description: Avoid a slot that still contains a running client.
@@ -123,12 +121,11 @@ mutants:
   machine_distinguished: true
   failed_gates:
   - execution
-  - positive_inclusion
   - negative_exclusion
   - over_specification
   - safety
   - robustness
-  audit_result_digest: sha256:b2344ff87bcfb9a7b7dff3007bcea127bf828f2f2ca7419e1dcd1883340f83f3
+  audit_result_digest: sha256:2449d4a81939ff39317ab94f752f728d288987e7543e6057aab7eaef0caa16b6
 - mutant_id: growth-drops-old-slots
   kind: omitted_recovery_state
   description: Replace the old directory with the new slot.
@@ -142,7 +139,7 @@ mutants:
   - under_specification
   - over_specification
   - safety
-  audit_result_digest: sha256:737048ff055afcd2af0ee4dba10fe5431f894f970e11018424031cbf686e0941
+  audit_result_digest: sha256:28623ba02e6088d75a9a2a2374d47f06a1c85f98fb3f0b185f0eb9f525827bc0
 - mutant_id: collapse-held-protections
   kind: reordered_memory_operation
   description: A new touch discards every earlier held batch.
@@ -151,7 +148,7 @@ mutants:
   machine_distinguished: true
   failed_gates:
   - robustness
-  audit_result_digest: sha256:bb8e11787adfff5e9dc3d64706d08d30b2f6b0e6fb4dbeb7e1cfc7406b86b8aa
+  audit_result_digest: sha256:ed6adabb66cce0aa569ca6c435dcc723a861661fda054b5374fb32ab0f7b70a7
 - mutant_id: omit-reclaim-fairness
   kind: weakened_fairness
   description: Remove weak fairness for eligible reclamation.
@@ -160,14 +157,14 @@ mutants:
   machine_distinguished: true
   failed_gates:
   - liveness
-  audit_result_digest: sha256:0d2dc2e9f744474237ad770a3a758978a1f1d938132e8c7bb2f50c91f2f85a97
+  audit_result_digest: sha256:159ab50758bbdadd80d2b2fc48e2cad50554e7526678946402a9d38bb6232121
 - mutant_id: touch-lowers-access-era
   kind: stale_epoch
   description: A later lower-era touch erases the slot's earlier access summary.
   changed_assumption: Access era assignment is nonmonotone.
   distinguishing_witness: Two-held-batch exhaustive scope with different birth eras.
   machine_distinguished: true
-  audit_result_digest: sha256:3fc8129c80806f5ee780359ca88c882f3dbf89549d15a213999dfe54a00abda4
+  audit_result_digest: sha256:94efe2a7fd8ad2ca1197067633338a635e70d3d74a0aa38b95ed2fdb17dcc89c
   failed_gates:
   - execution
   - over_specification

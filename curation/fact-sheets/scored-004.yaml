@@ -29,8 +29,8 @@ difficulty: expert
 has_liveness: true
 multiphase: true
 semantics_frozen: true
-task_digest: sha256:a2ac2895852a7a9d0fa2117845a404006854d25d5541e51b6e2bf6f25a486521
-evaluated_mutant_digest: sha256:f4547897b1032d308eb6dda55601f351ce7052bd4fcf3ddf3d4673a285a46e08
+task_digest: sha256:ca20e999b9480ae61016a02c4985e80523dedf8315acdf169ab76efc5723ae0d
+evaluated_mutant_digest: sha256:622e7ce8deb3781592af7e5715d4dc4c36303ccdb56eb6d3eac59498f7960a46
 observable_contract:
   type_definitions:
     NodeLife: '{"free", "live", "retired", "reclaimed"}'
@@ -55,10 +55,12 @@ scope_exclusions:
   - exact amortized complexity measurement
   - wait-freedom
 machine_evidence:
-  evaluator_source_commit: 164023f
-  evaluator_image: tla-agent-bench@sha256:7333fbce28926b4835304cffeaf0ad1dbe4fbba01cb7419acbae876d398f8f69
-  execution_mode: networkless_docker
-  workers: 8
+  evaluator_source_commit: d0c9b5f57819376dc41a72e87e02dc0d52c78305
+  evaluator_version: 0.1.0
+  execution_mode: local_serial_and_pinned_networkless_docker
+  workers: 1
+  java: OpenJDK 26.0.1
+  tla2tools_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
   traces: {positive: 20, negative: 20, validated: 40}
   mutants: {retained: 14, killed: 14, kill_rate: 1.0}
   fairness_cases: 6
@@ -69,15 +71,25 @@ machine_evidence:
     liveness_false_failed_only: liveness
   evidence:
     direct_score: curation/mutants/scored-004/direct-final-score.json
-    direct_score_sha256: a376fb54a514c8c935b9a52cedd4fead8a46a0fc6827b0c93e2d4c648ed6435e
+    direct_score_sha256: 8f951c12ee909816d2476918d2b5d3de09290e5cef3041aa676bd774bb709f5e
     pluscal_score: curation/mutants/scored-004/pluscal-final-score.json
-    pluscal_score_sha256: 909f4ac77b4f254951d0355a9490c54c931d55637d99f9af17d68cb95b6bcb60
+    pluscal_score_sha256: e9422dd6f279a34183991a2ef12b47fa09c83f7d71a395cb6ec74e985ecbf3fb
+    direct_docker_score: curation/mutants/scored-004/direct-docker-refreeze.json
+    direct_docker_score_sha256: 2e7cb91009a740b1f167a9228b1fe233d37032668fad6affec046e3c5d4e5dd3
+    pluscal_docker_score: curation/mutants/scored-004/pluscal-docker-refreeze.json
+    pluscal_docker_score_sha256: a12d241c2a2a46a39c8b4130c0023dfd3a925a18cb157148dab25eedbe2af3ae
     trace_audit: curation/mutants/scored-004/trace-audit-refreeze.json
+    trace_audit_sha256: f1c3ce601c19b51fce55bd52ad1d52ed360188825bf0a2a82ba2b7e49e57e450
     mutant_audit: curation/mutants/scored-004/audit.json
+    mutant_audit_sha256: 10fef9b67aa07750cdcb55c2ef82d7308b3c763743a345c1bd71bc0734b69501
     mutant_results: curation/mutants/scored-004/results-refreeze
     safety_counterfactual: curation/mutants/scored-004/safety-false-refreeze.json
+    safety_counterfactual_sha256: 830f73e4a4a5d41472b9419a6c35d46eedebf9bef4099d693c56b3debbba6e6c
     liveness_counterfactual: curation/mutants/scored-004/liveness-false-refreeze.json
-curator_status: networkless_docker_verified_pending_blind_reconstruction
+    liveness_counterfactual_sha256: b9e61e956e0e42b079205c2864db264b9cb39f81ade01916e16c44cbdc848682
+    api_audit_final: curation/mutants/scored-004/api-audit-final.json
+    api_audit_final_sha256: 43d9eb94af810970e19b839203c8712b0aafd0e0478d431c6f7d89a32145450e
+curator_status: local_and_networkless_docker_verified_pending_blind_reconstruction
 remaining_reviews:
   - independent source/model review
   - mutant adjudication

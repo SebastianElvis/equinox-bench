@@ -1,4 +1,4 @@
-# `scored-004` digest reconciliation and refreeze plan
+# `scored-004` digest reconciliation and refreeze record
 
 Date: 2026-07-20
 
@@ -7,7 +7,7 @@ updating curation evidence does not mutate the task package it describes.
 
 ## Reconciliation
 
-The clean committed task directory currently hashes to:
+The clean committed task directory before audit normalization hashed to:
 
 `sha256:622e7ce8deb3781592af7e5715d4dc4c36303ccdb56eb6d3eac59498f7960a46`.
 
@@ -42,11 +42,9 @@ documentation files hashes to:
 
 `sha256:a68c298890d777128af521588b51ebdba04dd652a0cac87bc1f7b1075a680050`.
 
-This auxiliary digest is not an official task digest and is not evidence that
-the current executable package was evaluated. An official refreeze is still
-required.
+This auxiliary digest is not an official task digest.
 
-## Evidence that is stale for the current package
+## Superseded historical evidence
 
 - `audit.json`, all 14 files under `results-refreeze/`,
   `validation-summary.json`, `direct-final-score.json`,
@@ -65,44 +63,34 @@ required.
   older `f696...` calibration package. `docs/BASELINES.md` summarizes that
   same run without recording the package digest in its table.
 
-The old results remain useful historical evidence, but none is authoritative
-for `622e...`.
+Those old results remain useful historical evidence, but none is authoritative
+for the refrozen package.
 
-## Post-release execution plan
+## Completed refreeze
 
-Run the following sequence only after the current TLC owner releases the Java
-and TLC resources:
+The honest local serial refreeze completed with one TLC worker:
 
-1. Record `622e...` as the pre-refreeze input and make no further task-owned
-   edits.
-2. Run private task validation, observable-API isolation, and the 40-witness
-   trace audit. The replacement trace-audit artifact must include the input
-   task digest; if the current command does not emit one, wrap it in a
-   digest-bound evidence record.
-3. Score all 14 retained mutants serially with curation mode and one TLC
-   process at a time. Require every raw result to name the same input digest
-   and require a 14/14 kill rate.
-4. Run `tlabench record-mutant-audit` once. This updates
-   `private/mutants.yaml`, so it necessarily creates a new normalized task
-   digest. Call that digest `D_final`; it cannot be predicted honestly before
-   the result hashes are recorded.
-5. At `D_final`, rerun private validation and observable-API isolation, then
-   score the direct TLA+ oracle and the independently translated PlusCal
-   oracle. Both must pass all ten gates.
-6. At the same `D_final`, score the controlled `Safety == FALSE` and
-   `Liveness == FALSE` submissions. Each must fail only its corresponding
-   mandatory gate.
-7. Rewrite `audit.json`, `validation-summary.json`, the fact sheet, and the
-   canonical score/counterfactual artifacts to bind them to `D_final`.
-   Preserve the raw pre-normalization mutant results and identify their common
-   evaluated digest explicitly.
-8. Run the fresh seed-1 Fable 5 and GPT-5.6 Sol early calibration only after
-   `D_final` is frozen. Record agent/model versions, seed, task and submission
-   digests, limits, runtime-metered usage, termination reason, trajectory
-   hashes, and an independent networkless rescore.
-9. Update `docs/calibration/scored-004-seed1.md`, `docs/BASELINES.md`, and
-   `docs/PLAN.md` from that new run. Do not edit task-owned files afterward;
-   any later task edit invalidates the refreeze and calibration.
+1. Private validation, 20 evaluator-API configurations, and all 40 traces
+   passed at pre-normalization digest `622e...`.
+2. All 14 retained mutants were scored serially at `622e...` and killed.
+3. `record-mutant-audit` ran once, changing only
+   `private/mutants.yaml` and producing final digest
+   `sha256:ca20e999b9480ae61016a02c4985e80523dedf8315acdf169ab76efc5723ae0d`.
+4. Private validation and all 20 evaluator-API configurations passed again at
+   the final digest.
+5. Direct TLA+ and genuine translated PlusCal each passed all ten gates at the
+   final digest and each explored 747,390 TLC distinct states.
+6. Fresh `Safety == FALSE` and `Liveness == FALSE` submissions failed only
+   safety and liveness respectively at the final digest.
+7. Canonical evidence and the fact sheet now bind the pre-normalization and
+   final digests explicitly.
 
-No result should be relabeled from `a2ac...` to `D_final` without rerunning
-the operation that produced it.
+The direct and genuine PlusCal packages also pass all ten gates in the pinned,
+network-disabled evaluator image at the same final task and submission
+digests. The Docker evidence hashes are:
+
+- direct: `sha256:2e7cb91009a740b1f167a9228b1fe233d37032668fad6affec046e3c5d4e5dd3`;
+- PlusCal: `sha256:a12d241c2a2a46a39c8b4130c0023dfd3a925a18cb157148dab25eedbe2af3ae`.
+
+Fresh frontier calibration remains. Do not edit task-owned files before
+calibration; any later edit invalidates this refreeze.
