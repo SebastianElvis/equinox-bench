@@ -183,6 +183,14 @@ evaluator at digest
 `sha256:857be05b71a1d92b925ba15c250aab3b7579cf3cae978a8be5b4531216d4a427`,
 with 40 traces, 12/12 mutant kills, four fairness cases, and 335,690 states per
 official submission.
+The expert weak-memory task composes Peterson-style exclusion with explicit
+FIFO x86-TSO store buffers, a drained full fence, saved loads, buffered
+release, and strong flush fairness. Its exact phase and write-record contract,
+direct TLA+ oracle, and genuine PlusCal model pass all ten gates in the pinned
+networkless evaluator at digest
+`sha256:dca6c571a7aa307f51b79d084e2172081eeae22a7c199ebb014452b67df4fdc4`,
+with 40 traces, 12/12 mutant kills, four fairness cases, and 17,141 states per
+official submission.
 Scored-set construction now includes an audited expert Wait-Free Eras memory
 reclamation task from PPoPP 2020. It has 40 machine-audited traces, 13 killed
 mutants, five fairness cases, matching local/networkless-Docker all-gate

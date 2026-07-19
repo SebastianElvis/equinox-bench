@@ -7,165 +7,93 @@ mutants:
   changed_assumption: Begin accepts an identity outside Thread.
   distinguishing_witness: negative-begin-unknown
   machine_distinguished: true
-  audit_result_digest: sha256:45a4d6fb179192e24b0c0a61bf880dce05249233aeb525f5e45f4e711dca51d0
-  failed_gates:
-  - negative_exclusion
+  audit_result_digest: sha256:2f700b34268aecc7d3a077927183c2cc6b7d9378c606937eeb46089f087d3eea
+  failed_gates: [negative_exclusion]
 - mutant_id: intent-wrong-owner
   kind: reordered_memory_operation
   description: The buffered intent write names the other thread.
   changed_assumption: The buffered intent write names the other thread.
   distinguishing_witness: negative-buffer-intent-wrong-owner
   machine_distinguished: true
-  audit_result_digest: sha256:ec2ed0aea377200452e42c86e0e766eb05be8e750999cbd68f62cd3b198f8b01
-  failed_gates:
-  - execution
-  - positive_inclusion
-  - negative_exclusion
-  - under_specification
-  - over_specification
-  - safety
-  - robustness
+  audit_result_digest: sha256:e9149ffbf38893409e3b0f883ad2eb05fd5ea82e0acff73f028937d9c35d4b5d
+  failed_gates: [negative_exclusion]
 - mutant_id: intent-immediate
   kind: reordered_memory_operation
   description: BufferIntent also updates shared memory immediately.
   changed_assumption: BufferIntent also updates shared memory immediately.
   distinguishing_witness: negative-buffer-intent-immediate
   machine_distinguished: true
-  audit_result_digest: sha256:220352fbc589df3e76a24a64a146f23fe5e3475031d6a8511c5c5be1b2cb6f36
-  failed_gates:
-  - positive_inclusion
-  - negative_exclusion
-  - under_specification
-  - over_specification
+  audit_result_digest: sha256:b93425b7349da84423eeeb982fcdb948658b4214f85f4d4c9d8b80539a009a61
+  failed_gates: [negative_exclusion]
 - mutant_id: victim-other
   kind: reordered_memory_operation
   description: The victim store names the other thread.
   changed_assumption: The victim store names the other thread.
   distinguishing_witness: negative-buffer-victim-other
   machine_distinguished: true
-  audit_result_digest: sha256:1ac9d46023c0c50d32c4b142b991debd64328ba8a9488ccc00bd7e2864e58ca4
-  failed_gates:
-  - execution
-  - positive_inclusion
-  - negative_exclusion
-  - under_specification
-  - over_specification
-  - safety
-  - robustness
+  audit_result_digest: sha256:5b454c59377095524be9277f619eae233439cd9d0fb4dabd94e4fc3e4f1f46a4
+  failed_gates: [negative_exclusion]
 - mutant_id: flush-lifo
   kind: reordered_memory_operation
   description: Flush removes the newest buffered write first.
   changed_assumption: Flush removes the newest buffered write first.
   distinguishing_witness: negative-flush-lifo
   machine_distinguished: true
-  audit_result_digest: sha256:5efcb7561f85ef5db8c05888ccca7fcafb988ca8bbfc064ce00a1d057963c054
-  failed_gates:
-  - execution
-  - positive_inclusion
-  - negative_exclusion
-  - under_specification
-  - over_specification
-  - safety
-  - robustness
+  audit_result_digest: sha256:225d05dc1c88126819d5dcacdad2dda89d7d33e75e34b3d128f6a45aa6af1fe6
+  failed_gates: [negative_exclusion]
 - mutant_id: fence-bypass
   kind: reordered_memory_operation
   description: The full fence ignores pending stores.
   changed_assumption: The full fence ignores pending stores.
   distinguishing_witness: negative-fence-nonempty
   machine_distinguished: true
-  audit_result_digest: sha256:7590079ec40795de041d38b8da8f401c69eef084b417aaf7185ad43034c4d094
-  failed_gates:
-  - execution
-  - non_vacuity
-  - negative_exclusion
-  - over_specification
-  - safety
-  - robustness
+  audit_result_digest: sha256:d3bc9cd4fa4d97cb3ff5aacb31f348501a8f154ae8babd765879a8826191bd3c
+  failed_gates: [negative_exclusion]
 - mutant_id: read-own-intent
   kind: reordered_memory_operation
   description: ReadIntent loads the issuer's flag.
   changed_assumption: ReadIntent loads the issuer's flag.
   distinguishing_witness: negative-read-own-intent
   machine_distinguished: true
-  audit_result_digest: sha256:2f16b76500b5b3f892a7605672fc86fb774e8fb58ceefa9a81d1e30b1eb05f61
-  failed_gates:
-  - execution
-  - positive_inclusion
-  - negative_exclusion
-  - under_specification
-  - over_specification
-  - safety
-  - liveness
-  - robustness
+  audit_result_digest: sha256:9597dce00652b8678855300c5b1af5f213add45e59bca9c0ecccd6a23bf7d6ce
+  failed_gates: [negative_exclusion]
 - mutant_id: stale-victim-read
   kind: missing_acknowledgement
   description: ReadVictim does not refresh the saved victim.
   changed_assumption: ReadVictim does not refresh the saved victim.
   distinguishing_witness: negative-read-victim-stale
   machine_distinguished: true
-  audit_result_digest: sha256:972b9ee3d806b20060e192d4d916448dca71494c0390afef6164f78296df90d0
-  failed_gates:
-  - execution
-  - positive_inclusion
-  - negative_exclusion
-  - under_specification
-  - over_specification
-  - safety
-  - robustness
+  audit_result_digest: sha256:a27a0f0f0d4708a0db8d308e15f5a42b43d6f032f23a0e6f95ed5bcc8f6be3b3
+  failed_gates: [negative_exclusion]
 - mutant_id: ignore-victim
   kind: dropped_guard
   description: Entry considers only the other intent flag.
   changed_assumption: Entry considers only the other intent flag.
   distinguishing_witness: positive-contention-winner
   machine_distinguished: true
-  audit_result_digest: sha256:9e0026c3162cab2878629d1f5e03bcf29d5b50ab9606bb413673160bf2b09bca
-  failed_gates:
-  - execution
-  - positive_inclusion
-  - negative_exclusion
-  - under_specification
-  - over_specification
-  - safety
-  - liveness
-  - robustness
+  audit_result_digest: sha256:90c787edff00755f7ecde139640291fdc87519b9b5c896c65120f74fe11f64bb
+  failed_gates: [positive_inclusion]
 - mutant_id: always-enter
   kind: dropped_guard
   description: Every completed check enters the critical section.
   changed_assumption: Every completed check enters the critical section.
   distinguishing_witness: negative-victim-enters
   machine_distinguished: true
-  audit_result_digest: sha256:15981fb82ec9ff7eb93c73b19b1c6464c01e6fd4a80e4f1221168bfb7f5f4650
-  failed_gates:
-  - execution
-  - positive_inclusion
-  - negative_exclusion
-  - under_specification
-  - over_specification
-  - safety
-  - robustness
+  audit_result_digest: sha256:77e256f9b088e20ffc4603d0f2f9c0fa3bc8ce9bc36b67d33dfb1652cfa2dc08
+  failed_gates: [negative_exclusion]
 - mutant_id: release-immediate
   kind: reordered_memory_operation
   description: Exit clears shared intent before its buffered release flushes.
   changed_assumption: Exit clears shared intent before its buffered release flushes.
   distinguishing_witness: negative-release-immediate
   machine_distinguished: true
-  audit_result_digest: sha256:0cffbc8abfc3314b1b9753b18b2a7543acab917a1838f043aa28be4221bea21a
-  failed_gates:
-  - positive_inclusion
-  - negative_exclusion
-  - under_specification
-  - over_specification
+  audit_result_digest: sha256:25a4636883f0fddbdfad584dcc96a9e34cb098bf2f05948f0fedea517455342f
+  failed_gates: [negative_exclusion]
 - mutant_id: omit-flush-fairness
   kind: weakened_fairness
   description: Nonempty buffers have no strong-fairness obligation.
   changed_assumption: Nonempty buffers have no strong-fairness obligation.
   distinguishing_witness: positive-pass-fence
   machine_distinguished: true
-  audit_result_digest: sha256:5d74accafa8a3946d0c5400a64f8f08e45dd16766063a65ce95e9f233f717358
-  failed_gates:
-  - execution
-  - negative_exclusion
-  - over_specification
-  - safety
-  - liveness
-  - robustness
+  audit_result_digest: sha256:d1e5caab8d59df05918b2aa1612da6665896f939a88878dfb3c401e62d640d97
+  failed_gates: [liveness]

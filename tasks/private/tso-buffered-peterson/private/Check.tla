@@ -51,6 +51,10 @@ ProgramActions(p) ==
     Begin(p) \/ BufferIntent(p) \/ BufferVictim(p) \/ PassFence(p) \/
     ReadIntent(p) \/ ReadVictim(p) \/ TryEnter(p) \/ ExitCritical(p)
 
+HiddenRequiredFairness ==
+    /\ \A p \in Thread : WF_Obs(ProgramActions(p))
+    /\ \A p \in Thread : SF_Obs(Flush(p))
+
 UnfairSpec == Init /\ [][Next]_Obs
 
 NoFlushFairness ==

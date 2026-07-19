@@ -13,6 +13,21 @@ submission may define equivalent helpers.
 
 ## State
 
+Use these exact public type aliases:
+
+```tla
+Phase == {"outside", "storeIntent", "storeVictim", "fence",
+          "readIntent", "readVictim", "check", "critical"}
+MaybeThread == Thread \cup {None}
+WriteRecord ==
+    [kind : {"intent"}, owner : Thread, flagValue : BOOLEAN] \cup
+    [kind : {"victim"}, victimValue : Thread]
+```
+
+All phase names and write `kind` fields are the exact quoted strings shown in
+this prompt and the supplied `TSO` module. `None` is the supplied model value,
+not the string `"None"`.
+
 Expose exactly:
 
 - `phase`, mapping each thread to `outside`, `storeIntent`, `storeVictim`,

@@ -13,19 +13,23 @@ VARIABLES phase, memoryIntent, memoryVictim, buffer,
 vars == <<phase, memoryIntent, memoryVictim, buffer,
           seenIntent, seenVictim, attempts, completed>>
 
-Phases ==
+Phase ==
     {"outside", "storeIntent", "storeVictim", "fence",
      "readIntent", "readVictim", "check", "critical"}
+MaybeThread == Thread \cup {None}
+WriteRecord ==
+    [kind : {"intent"}, owner : Thread, flagValue : BOOLEAN] \cup
+    [kind : {"victim"}, victimValue : Thread]
 
 Other(p) == CHOOSE q \in Thread : q # p
 
 TypeOK ==
-    /\ phase \in [Thread -> Phases]
+    /\ phase \in [Thread -> Phase]
     /\ memoryIntent \in [Thread -> BOOLEAN]
-    /\ memoryVictim \in Thread \cup {None}
-    /\ buffer \in [Thread -> Seq(Write(Thread))]
+    /\ memoryVictim \in MaybeThread
+    /\ buffer \in [Thread -> Seq(WriteRecord)]
     /\ seenIntent \in [Thread -> BOOLEAN]
-    /\ seenVictim \in [Thread -> Thread \cup {None}]
+    /\ seenVictim \in [Thread -> MaybeThread]
     /\ attempts \in [Thread -> 0..MaxRound]
     /\ completed \in [Thread -> 0..MaxRound]
 

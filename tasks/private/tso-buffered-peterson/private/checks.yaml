@@ -1,6 +1,6 @@
 schema_version: "1.0"
 task_id: tso-buffered-peterson
-oracle_digest: null
+oracle_digest: sha256:3d1e99eebb63f7a8c5ac5d1549876f0d930808785a4a7f2523ef24377d63f8a9
 expected_action_coverage: [Begin, BufferIntent, BufferVictim, Flush, PassFence, ReadIntent, ReadVictim, TryEnter, ExitCritical]
 minimum_mutants: 12
 positive_trace_count: 20
@@ -18,7 +18,10 @@ checks:
   - {id: accept-buffered-reacquisition, gate: under_specification, module: Check.tla, config: reach-full-buffer.cfg, expected: invariant_violation, timeout_seconds: 600, check_deadlocks: false, description: "A release, next intent, and next victim may coexist in one FIFO."}
   - {id: reject-invalid-projection, gate: over_specification, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: Exhaustive projected behavior preserves TSO ordering and exclusion.}
   - {id: hidden-safety, gate: safety, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, check_deadlocks: false, description: "Mutual exclusion, fence drain, critical evidence, and counter balance hold."}
+  - {id: candidate-safety, gate: safety, module: Check.tla, config: candidate-safety.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: Candidate-authored Safety and StateConstraint hold.}
   - {id: fair-progress, gate: liveness, module: Check.tla, config: liveness-fair.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: Program and flush fairness complete both acquisitions.}
+  - {id: candidate-progress, gate: liveness, module: Check.tla, config: candidate-liveness.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: The candidate-authored Liveness property holds.}
+  - {id: required-fairness, gate: liveness, module: Check.tla, config: required-fairness.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: Candidate Spec entails required weak program fairness and strong flush fairness.}
   - {id: unfair-stutter, gate: liveness, module: Check.tla, config: liveness-unfair.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: Without fairness both threads may remain outside forever.}
   - {id: missing-flush-fairness, gate: liveness, module: Check.tla, config: liveness-no-flush.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: Program fairness cannot pass a fence while buffered writes never flush.}
   - {id: missing-program-fairness, gate: liveness, module: Check.tla, config: liveness-no-program.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: Flush fairness alone cannot force an acquisition to begin.}

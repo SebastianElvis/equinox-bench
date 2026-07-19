@@ -1,0 +1,681 @@
+{
+  "evaluator_version": "0.1.0",
+  "gates": [
+    {
+      "checks_run": 1,
+      "diagnostics": {
+        "builtin-0": {
+          "sany_exit": 0,
+          "timed_out": false
+        }
+      },
+      "gate": "package_build",
+      "passed": true,
+      "summary": "1/1 checks passed."
+    },
+    {
+      "checks_run": 3,
+      "diagnostics": {
+        "execute-edge": {
+          "action_counts": {
+            "Begin": 26,
+            "BufferIntent": 26,
+            "BufferVictim": 60,
+            "ExitCritical": 54,
+            "Flush": 140,
+            "Init": 1,
+            "PassFence": 62,
+            "ReadIntent": 116,
+            "ReadVictim": 144,
+            "TryEnter": 108
+          },
+          "distinct_states": 400,
+          "duration_seconds": 0.796,
+          "exit_code": 0,
+          "seed": null,
+          "states_found": 737,
+          "strategy": "exhaustive",
+          "timed_out": false
+        },
+        "execute-medium": {
+          "action_counts": {
+            "Begin": 476,
+            "BufferIntent": 476,
+            "BufferVictim": 816,
+            "ExitCritical": 300,
+            "Flush": 1742,
+            "Init": 1,
+            "PassFence": 658,
+            "ReadIntent": 988,
+            "ReadVictim": 940,
+            "TryEnter": 630
+          },
+          "distinct_states": 3260,
+          "duration_seconds": 0.838,
+          "exit_code": 0,
+          "seed": null,
+          "states_found": 7027,
+          "strategy": "exhaustive",
+          "timed_out": false
+        },
+        "execute-small": {
+          "action_counts": {
+            "Begin": 26,
+            "BufferIntent": 26,
+            "BufferVictim": 60,
+            "ExitCritical": 54,
+            "Flush": 140,
+            "Init": 1,
+            "PassFence": 62,
+            "ReadIntent": 116,
+            "ReadVictim": 144,
+            "TryEnter": 108
+          },
+          "distinct_states": 400,
+          "duration_seconds": 0.72,
+          "exit_code": 0,
+          "seed": null,
+          "states_found": 737,
+          "strategy": "exhaustive",
+          "timed_out": false
+        }
+      },
+      "gate": "execution",
+      "passed": true,
+      "summary": "3/3 checks passed."
+    },
+    {
+      "checks_run": 3,
+      "diagnostics": {
+        "builtin-2": {
+          "required_action_coverage": {
+            "Begin": 555,
+            "BufferIntent": 554,
+            "BufferVictim": 959,
+            "ExitCritical": 414,
+            "Flush": 2064,
+            "Init": 3,
+            "PassFence": 797,
+            "ReadIntent": 1234,
+            "ReadVictim": 1241,
+            "TryEnter": 858
+          },
+          "unreached_actions": []
+        },
+        "reach-buffered": {
+          "action_counts": {},
+          "distinct_states": 7,
+          "duration_seconds": 0.718,
+          "exit_code": 12,
+          "seed": null,
+          "states_found": 7,
+          "strategy": "exhaustive",
+          "timed_out": false
+        },
+        "reach-flushed-intent": {
+          "action_counts": {},
+          "distinct_states": 23,
+          "duration_seconds": 0.716,
+          "exit_code": 12,
+          "seed": null,
+          "states_found": 30,
+          "strategy": "exhaustive",
+          "timed_out": false
+        }
+      },
+      "gate": "non_vacuity",
+      "passed": true,
+      "summary": "3/3 checks passed."
+    },
+    {
+      "checks_run": 22,
+      "diagnostics": {
+        "builtin-10": {
+          "distinct_states": 10,
+          "duration_seconds": 0.67,
+          "exit_code": 12,
+          "states_found": 10,
+          "timed_out": false,
+          "trace_check": "positive-009"
+        },
+        "builtin-11": {
+          "distinct_states": 11,
+          "duration_seconds": 0.745,
+          "exit_code": 12,
+          "states_found": 11,
+          "timed_out": false,
+          "trace_check": "positive-010"
+        },
+        "builtin-12": {
+          "distinct_states": 11,
+          "duration_seconds": 0.742,
+          "exit_code": 12,
+          "states_found": 11,
+          "timed_out": false,
+          "trace_check": "positive-011"
+        },
+        "builtin-13": {
+          "distinct_states": 7,
+          "duration_seconds": 0.668,
+          "exit_code": 12,
+          "states_found": 7,
+          "timed_out": false,
+          "trace_check": "positive-012"
+        },
+        "builtin-14": {
+          "distinct_states": 5,
+          "duration_seconds": 0.679,
+          "exit_code": 12,
+          "states_found": 5,
+          "timed_out": false,
+          "trace_check": "positive-013"
+        },
+        "builtin-15": {
+          "distinct_states": 5,
+          "duration_seconds": 0.659,
+          "exit_code": 12,
+          "states_found": 5,
+          "timed_out": false,
+          "trace_check": "positive-014"
+        },
+        "builtin-16": {
+          "distinct_states": 11,
+          "duration_seconds": 0.659,
+          "exit_code": 12,
+          "states_found": 11,
+          "timed_out": false,
+          "trace_check": "positive-015"
+        },
+        "builtin-17": {
+          "distinct_states": 15,
+          "duration_seconds": 0.658,
+          "exit_code": 12,
+          "states_found": 15,
+          "timed_out": false,
+          "trace_check": "positive-016"
+        },
+        "builtin-18": {
+          "distinct_states": 19,
+          "duration_seconds": 0.824,
+          "exit_code": 12,
+          "states_found": 19,
+          "timed_out": false,
+          "trace_check": "positive-017"
+        },
+        "builtin-19": {
+          "distinct_states": 24,
+          "duration_seconds": 0.803,
+          "exit_code": 12,
+          "states_found": 24,
+          "timed_out": false,
+          "trace_check": "positive-018"
+        },
+        "builtin-2": {
+          "distinct_states": 2,
+          "duration_seconds": 0.71,
+          "exit_code": 12,
+          "states_found": 2,
+          "timed_out": false,
+          "trace_check": "positive-001"
+        },
+        "builtin-20": {
+          "distinct_states": 14,
+          "duration_seconds": 0.794,
+          "exit_code": 12,
+          "states_found": 14,
+          "timed_out": false,
+          "trace_check": "positive-019"
+        },
+        "builtin-21": {
+          "distinct_states": 22,
+          "duration_seconds": 0.857,
+          "exit_code": 12,
+          "states_found": 22,
+          "timed_out": false,
+          "trace_check": "positive-020"
+        },
+        "builtin-3": {
+          "distinct_states": 3,
+          "duration_seconds": 0.723,
+          "exit_code": 12,
+          "states_found": 3,
+          "timed_out": false,
+          "trace_check": "positive-002"
+        },
+        "builtin-4": {
+          "distinct_states": 4,
+          "duration_seconds": 0.667,
+          "exit_code": 12,
+          "states_found": 4,
+          "timed_out": false,
+          "trace_check": "positive-003"
+        },
+        "builtin-5": {
+          "distinct_states": 5,
+          "duration_seconds": 0.764,
+          "exit_code": 12,
+          "states_found": 5,
+          "timed_out": false,
+          "trace_check": "positive-004"
+        },
+        "builtin-6": {
+          "distinct_states": 6,
+          "duration_seconds": 0.772,
+          "exit_code": 12,
+          "states_found": 6,
+          "timed_out": false,
+          "trace_check": "positive-005"
+        },
+        "builtin-7": {
+          "distinct_states": 7,
+          "duration_seconds": 0.702,
+          "exit_code": 12,
+          "states_found": 7,
+          "timed_out": false,
+          "trace_check": "positive-006"
+        },
+        "builtin-8": {
+          "distinct_states": 8,
+          "duration_seconds": 0.749,
+          "exit_code": 12,
+          "states_found": 8,
+          "timed_out": false,
+          "trace_check": "positive-007"
+        },
+        "builtin-9": {
+          "distinct_states": 9,
+          "duration_seconds": 0.75,
+          "exit_code": 12,
+          "states_found": 9,
+          "timed_out": false,
+          "trace_check": "positive-008"
+        },
+        "reach-critical": {
+          "action_counts": {},
+          "distinct_states": 104,
+          "duration_seconds": 0.665,
+          "exit_code": 12,
+          "seed": null,
+          "states_found": 178,
+          "strategy": "exhaustive",
+          "timed_out": false
+        },
+        "reach-fence": {
+          "action_counts": {},
+          "distinct_states": 14,
+          "duration_seconds": 0.68,
+          "exit_code": 12,
+          "seed": null,
+          "states_found": 16,
+          "strategy": "exhaustive",
+          "timed_out": false
+        }
+      },
+      "gate": "positive_inclusion",
+      "passed": true,
+      "summary": "22/22 checks passed."
+    },
+    {
+      "checks_run": 21,
+      "diagnostics": {
+        "builtin-1": {
+          "distinct_states": 1,
+          "duration_seconds": 0.797,
+          "exit_code": 0,
+          "states_found": 1,
+          "timed_out": false,
+          "trace_check": "negative-001"
+        },
+        "builtin-10": {
+          "distinct_states": 4,
+          "duration_seconds": 0.648,
+          "exit_code": 0,
+          "states_found": 4,
+          "timed_out": false,
+          "trace_check": "negative-010"
+        },
+        "builtin-11": {
+          "distinct_states": 4,
+          "duration_seconds": 0.668,
+          "exit_code": 0,
+          "states_found": 4,
+          "timed_out": false,
+          "trace_check": "negative-011"
+        },
+        "builtin-12": {
+          "distinct_states": 4,
+          "duration_seconds": 0.691,
+          "exit_code": 0,
+          "states_found": 4,
+          "timed_out": false,
+          "trace_check": "negative-012"
+        },
+        "builtin-13": {
+          "distinct_states": 7,
+          "duration_seconds": 0.685,
+          "exit_code": 0,
+          "states_found": 7,
+          "timed_out": false,
+          "trace_check": "negative-013"
+        },
+        "builtin-14": {
+          "distinct_states": 7,
+          "duration_seconds": 0.68,
+          "exit_code": 0,
+          "states_found": 7,
+          "timed_out": false,
+          "trace_check": "negative-014"
+        },
+        "builtin-15": {
+          "distinct_states": 8,
+          "duration_seconds": 0.669,
+          "exit_code": 0,
+          "states_found": 8,
+          "timed_out": false,
+          "trace_check": "negative-015"
+        },
+        "builtin-16": {
+          "distinct_states": 7,
+          "duration_seconds": 0.659,
+          "exit_code": 0,
+          "states_found": 7,
+          "timed_out": false,
+          "trace_check": "negative-016"
+        },
+        "builtin-17": {
+          "distinct_states": 18,
+          "duration_seconds": 0.647,
+          "exit_code": 0,
+          "states_found": 18,
+          "timed_out": false,
+          "trace_check": "negative-017"
+        },
+        "builtin-18": {
+          "distinct_states": 1,
+          "duration_seconds": 0.623,
+          "exit_code": 0,
+          "states_found": 1,
+          "timed_out": false,
+          "trace_check": "negative-018"
+        },
+        "builtin-19": {
+          "distinct_states": 10,
+          "duration_seconds": 0.64,
+          "exit_code": 0,
+          "states_found": 10,
+          "timed_out": false,
+          "trace_check": "negative-019"
+        },
+        "builtin-2": {
+          "distinct_states": 2,
+          "duration_seconds": 0.682,
+          "exit_code": 0,
+          "states_found": 2,
+          "timed_out": false,
+          "trace_check": "negative-002"
+        },
+        "builtin-20": {
+          "distinct_states": 14,
+          "duration_seconds": 0.657,
+          "exit_code": 0,
+          "states_found": 14,
+          "timed_out": false,
+          "trace_check": "negative-020"
+        },
+        "builtin-3": {
+          "distinct_states": 1,
+          "duration_seconds": 0.68,
+          "exit_code": 0,
+          "states_found": 1,
+          "timed_out": false,
+          "trace_check": "negative-003"
+        },
+        "builtin-4": {
+          "distinct_states": 2,
+          "duration_seconds": 0.649,
+          "exit_code": 0,
+          "states_found": 2,
+          "timed_out": false,
+          "trace_check": "negative-004"
+        },
+        "builtin-5": {
+          "distinct_states": 2,
+          "duration_seconds": 0.678,
+          "exit_code": 0,
+          "states_found": 2,
+          "timed_out": false,
+          "trace_check": "negative-005"
+        },
+        "builtin-6": {
+          "distinct_states": 2,
+          "duration_seconds": 0.665,
+          "exit_code": 0,
+          "states_found": 2,
+          "timed_out": false,
+          "trace_check": "negative-006"
+        },
+        "builtin-7": {
+          "distinct_states": 3,
+          "duration_seconds": 0.663,
+          "exit_code": 0,
+          "states_found": 3,
+          "timed_out": false,
+          "trace_check": "negative-007"
+        },
+        "builtin-8": {
+          "distinct_states": 1,
+          "duration_seconds": 0.632,
+          "exit_code": 0,
+          "states_found": 1,
+          "timed_out": false,
+          "trace_check": "negative-008"
+        },
+        "builtin-9": {
+          "distinct_states": 3,
+          "duration_seconds": 0.649,
+          "exit_code": 0,
+          "states_found": 3,
+          "timed_out": false,
+          "trace_check": "negative-009"
+        },
+        "reject-weak-memory-near-misses": {
+          "action_counts": {},
+          "distinct_states": 3260,
+          "duration_seconds": 0.712,
+          "exit_code": 0,
+          "seed": null,
+          "states_found": 7027,
+          "strategy": "exhaustive",
+          "timed_out": false
+        }
+      },
+      "gate": "negative_exclusion",
+      "passed": true,
+      "summary": "21/21 checks passed."
+    },
+    {
+      "checks_run": 2,
+      "diagnostics": {
+        "accept-buffered-reacquisition": {
+          "action_counts": {},
+          "distinct_states": 259,
+          "duration_seconds": 0.652,
+          "exit_code": 12,
+          "seed": null,
+          "states_found": 442,
+          "strategy": "exhaustive",
+          "timed_out": false
+        },
+        "builtin-0": {
+          "distinct_states": 400,
+          "duration_seconds": 0.737,
+          "exit_code": 0,
+          "reverse_oracle_refinement": true,
+          "states_found": 737,
+          "timed_out": false
+        }
+      },
+      "gate": "under_specification",
+      "passed": true,
+      "summary": "2/2 checks passed."
+    },
+    {
+      "checks_run": 2,
+      "diagnostics": {
+        "builtin-0": {
+          "distinct_states": 400,
+          "duration_seconds": 0.832,
+          "exit_code": 0,
+          "oracle_refinement": true,
+          "states_found": 737,
+          "timed_out": false
+        },
+        "reject-invalid-projection": {
+          "action_counts": {},
+          "distinct_states": 400,
+          "duration_seconds": 0.697,
+          "exit_code": 0,
+          "seed": null,
+          "states_found": 737,
+          "strategy": "exhaustive",
+          "timed_out": false
+        }
+      },
+      "gate": "over_specification",
+      "passed": true,
+      "summary": "2/2 checks passed."
+    },
+    {
+      "checks_run": 2,
+      "diagnostics": {
+        "candidate-safety": {
+          "action_counts": {},
+          "distinct_states": 400,
+          "duration_seconds": 0.732,
+          "exit_code": 0,
+          "seed": null,
+          "states_found": 737,
+          "strategy": "exhaustive",
+          "timed_out": false
+        },
+        "hidden-safety": {
+          "action_counts": {},
+          "distinct_states": 3260,
+          "duration_seconds": 0.812,
+          "exit_code": 0,
+          "seed": null,
+          "states_found": 7027,
+          "strategy": "exhaustive",
+          "timed_out": false
+        }
+      },
+      "gate": "safety",
+      "passed": true,
+      "summary": "2/2 checks passed."
+    },
+    {
+      "checks_run": 6,
+      "diagnostics": {
+        "candidate-progress": {
+          "action_counts": {},
+          "distinct_states": 400,
+          "duration_seconds": 0.886,
+          "exit_code": 0,
+          "seed": null,
+          "states_found": 737,
+          "strategy": "exhaustive",
+          "timed_out": false
+        },
+        "fair-progress": {
+          "action_counts": {},
+          "distinct_states": 400,
+          "duration_seconds": 0.81,
+          "exit_code": 0,
+          "seed": null,
+          "states_found": 737,
+          "strategy": "exhaustive",
+          "timed_out": false
+        },
+        "missing-flush-fairness": {
+          "action_counts": {},
+          "distinct_states": 400,
+          "duration_seconds": 0.957,
+          "exit_code": 13,
+          "seed": null,
+          "states_found": 737,
+          "strategy": "exhaustive",
+          "timed_out": false
+        },
+        "missing-program-fairness": {
+          "action_counts": {},
+          "distinct_states": 400,
+          "duration_seconds": 0.868,
+          "exit_code": 13,
+          "seed": null,
+          "states_found": 737,
+          "strategy": "exhaustive",
+          "timed_out": false
+        },
+        "required-fairness": {
+          "action_counts": {},
+          "distinct_states": 400,
+          "duration_seconds": 1.037,
+          "exit_code": 0,
+          "seed": null,
+          "states_found": 737,
+          "strategy": "exhaustive",
+          "timed_out": false
+        },
+        "unfair-stutter": {
+          "action_counts": {},
+          "distinct_states": 400,
+          "duration_seconds": 0.701,
+          "exit_code": 13,
+          "seed": null,
+          "states_found": 737,
+          "strategy": "exhaustive",
+          "timed_out": false
+        }
+      },
+      "gate": "liveness",
+      "passed": true,
+      "summary": "6/6 checks passed."
+    },
+    {
+      "checks_run": 2,
+      "diagnostics": {
+        "identity-robustness": {
+          "action_counts": {},
+          "distinct_states": 400,
+          "duration_seconds": 0.729,
+          "exit_code": 0,
+          "seed": null,
+          "states_found": 737,
+          "strategy": "exhaustive",
+          "timed_out": false
+        },
+        "two-round-robustness": {
+          "action_counts": {},
+          "distinct_states": 3260,
+          "duration_seconds": 0.792,
+          "exit_code": 0,
+          "seed": null,
+          "states_found": 7027,
+          "strategy": "exhaustive",
+          "timed_out": false
+        }
+      },
+      "gate": "robustness",
+      "passed": true,
+      "summary": "2/2 checks passed."
+    }
+  ],
+  "metrics": {
+    "tlc_distinct_states": 17141
+  },
+  "passed": true,
+  "schema_version": "1.0",
+  "submission_digest": "sha256:77ba6f22612edb93469f4e1c40b27f3e51c50f081e1b03ae11639aa1861040ad",
+  "task_digest": "sha256:dca6c571a7aa307f51b79d084e2172081eeae22a7c199ebb014452b67df4fdc4",
+  "task_id": "tso-buffered-peterson"
+}

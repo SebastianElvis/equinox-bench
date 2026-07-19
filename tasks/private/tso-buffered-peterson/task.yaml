@@ -1,6 +1,6 @@
 schema_version: "1.0"
 task_id: tso-buffered-peterson
-prompt_version: "1.0"
+prompt_version: "1.1"
 split: private
 domain: concurrent
 category: weak-memory
@@ -8,20 +8,24 @@ difficulty: expert
 provenance:
   source_id: herdtools7-x86-litmus
   lineage: tso-peterson-mutual-exclusion
-  license: CeCILL-B
+  license: CC-BY-4.0
   oracle_kind: new_oracle
 constants:
   Thread: finite_set_of_exactly_two_model_values
   None: model_value_not_in_Thread
   MaxRound: positive_integer
 observable:
+  type_definitions:
+    Phase: '{"outside", "storeIntent", "storeVictim", "fence", "readIntent", "readVictim", "check", "critical"}'
+    MaybeThread: 'Thread \cup {None}'
+    WriteRecord: '[kind : {"intent"}, owner : Thread, flagValue : BOOLEAN] \cup [kind : {"victim"}, victimValue : Thread]'
   variables:
-    - {name: phase, tla_type: "[Thread -> {outside, storeIntent, storeVictim, fence, readIntent, readVictim, check, critical}]", description: Per-thread control phase.}
+    - {name: phase, tla_type: "[Thread -> Phase]", description: Per-thread control phase using the exact quoted Phase strings.}
     - {name: memoryIntent, tla_type: "[Thread -> BOOLEAN]", description: Shared-memory intent flags.}
-    - {name: memoryVictim, tla_type: "Thread union {None}", description: Shared-memory victim register.}
-    - {name: buffer, tla_type: "[Thread -> Seq(TSO!Write(Thread))]", description: Per-thread FIFO pending stores.}
+    - {name: memoryVictim, tla_type: "MaybeThread", description: Shared-memory victim register.}
+    - {name: buffer, tla_type: "[Thread -> Seq(WriteRecord)]", description: Per-thread FIFO pending stores.}
     - {name: seenIntent, tla_type: "[Thread -> BOOLEAN]", description: Saved load of the other intent flag.}
-    - {name: seenVictim, tla_type: "[Thread -> Thread union {None}]", description: Saved load of the victim register.}
+    - {name: seenVictim, tla_type: "[Thread -> MaybeThread]", description: Saved load of the victim register.}
     - {name: attempts, tla_type: "[Thread -> 0..MaxRound]", description: Begun acquisition rounds.}
     - {name: completed, tla_type: "[Thread -> 0..MaxRound]", description: Completed acquisition rounds.}
   actions:
@@ -43,4 +47,4 @@ allowed_modules: [Naturals, Integers, Sequences, FiniteSets, TLC, TSO]
 has_liveness: true
 has_fault_model: false
 multiphase: true
-curator_status: draft
+curator_status: audited

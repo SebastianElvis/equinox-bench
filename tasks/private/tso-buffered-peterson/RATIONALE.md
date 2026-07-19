@@ -24,15 +24,27 @@ the issuing thread; reads snapshot shared memory after the fence; entry uses
 both snapshots; exit buffers a false intent rather than updating memory
 atomically; and a new round can queue behind that pending release.
 
+## Exact observable contract
+
+The task publishes exact `Phase`, `MaybeThread`, and `WriteRecord` aliases.
+Phases and write kinds are quoted strings; `None` is a model value rather than
+the quoted string `"None"`. Eight observable variables separate program
+control, shared memory, FIFO store buffers, saved loads, and bounded progress
+counters. Nine parameterized actions expose every store, flush, fence, load,
+check, and release boundary.
+
 ## Provenance
 
-The memory behavior is derived from the CeCILL-B Herdtools7 x86 `SB`, `MP`,
-and `mfence` litmus catalogue pinned in the source registry. The lock lineage
-is Peterson mutual exclusion, cross-checked against the MIT-licensed official
-TLA+ Examples model. The prompt, finite TSO module, oracle, traces, and mutants
-are newly authored benchmark material.
+The memory behavior is derived from the x86-TSO FIFO store-buffer model and
+cross-checked against the pinned CeCILL-B Herdtools7 x86 catalogue. The lock
+lineage is Peterson mutual exclusion, cross-checked against the official TLA+
+Examples model. This is a newly authored bounded composition, not a copy of a
+Herdtools test or the sequentially consistent Peterson specification. The
+prompt is CC BY 4.0; the finite TSO module, oracle, traces, and mutants are
+Apache-2.0 benchmark material.
 
 ## References
 
 - [Pinned Herdtools7 x86 litmus catalogue](https://github.com/herd/herdtools7/tree/d7aeb2e97b410e15029133bc37ce287b7068ca89/catalogue/x86)
+- [Sewell et al., x86-TSO: A Rigorous and Usable Programmer's Model](https://www.cl.cam.ac.uk/~pes20/weakmemory/cacm.pdf)
 - [Official TLA+ Peterson model](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/locks_auxiliary_vars/Peterson.tla)
