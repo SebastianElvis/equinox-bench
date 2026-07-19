@@ -1,0 +1,33 @@
+schema_version: "1.0"
+task_id: scored-001
+oracle_digest: null
+expected_action_coverage: [Allocate, BeginProtect, FastSucceed, FastRetry, PublishRequest, SlowRetry, SelfComplete, BeginHelp, RetryHelp, CompleteHelp, EndHelp, ConsumeResult, AdvanceEra, Clear, Retire, BeginScan, FirstScan, ReadScanStart, FinishScan]
+minimum_mutants: 13
+positive_trace_count: 20
+negative_trace_count: 20
+fairness_lasso_count: 5
+checks:
+  - {id: execute-small, gate: execution, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, max_states: 1000000, check_deadlocks: false, description: "Exhaust two threads, one object, two eras, and one bounded operation each."}
+  - {id: execute-medium, gate: execution, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, max_states: 5000000, check_deadlocks: false, description: "Exhaust the renamed three-era scope."}
+  - {id: execute-edge, gate: execution, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, max_states: 500000, check_deadlocks: false, description: "Exhaust the singleton-thread no-helper edge scope."}
+  - {id: reach-fast, gate: non_vacuity, module: Check.tla, config: reach-fast.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "A protection operation enters its bounded fast path."}
+  - {id: reach-slow, gate: non_vacuity, module: Check.tla, config: reach-published.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Repeated era interference reaches a published slow request."}
+  - {id: reach-help, gate: positive_inclusion, module: Check.tla, config: reach-help.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "A distinct thread reserves state for a pending request."}
+  - {id: reach-ready-result, gate: positive_inclusion, module: Check.tla, config: reach-ready.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "A helper publishes a stable tagged result."}
+  - {id: reject-near-misses, gate: negative_exclusion, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, max_states: 1000000, check_deadlocks: false, description: "Hidden safety and negative witnesses reject stale or unsafe behavior."}
+  - {id: accept-held-retirement, gate: under_specification, module: Check.tla, config: reach-held-retired.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Retirement while another thread protects the object is admitted."}
+  - {id: accept-second-pass, gate: under_specification, module: Check.tla, config: reach-second-pass.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "A request can begin between cleanup snapshots and force the second pass."}
+  - {id: reject-invalid-projection, gate: over_specification, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, max_states: 5000000, check_deadlocks: false, description: "Exhaustive projected behaviors preserve tagged reservation semantics."}
+  - {id: hidden-safety, gate: safety, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, max_states: 5000000, check_deadlocks: false, description: "No reclaimed object is returned or held."}
+  - {id: safe-reclamation-reachable, gate: safety, module: Check.tla, config: reach-reclaimed.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "An unprotected retired object can pass the ordered cleanup."}
+  - {id: fair-progress, gate: liveness, module: Check.tla, config: liveness-fair.cfg, expected: success, timeout_seconds: 180, check_deadlocks: false, description: "Candidate fairness completes begun protection, help, and scan work."}
+  - {id: candidate-spec-progress, gate: liveness, module: Check.tla, config: liveness-candidate-spec.cfg, expected: success, timeout_seconds: 180, check_deadlocks: false, description: "The candidate-authored Spec itself completes begun protection, help, and scan work."}
+  - {id: candidate-spec-required-wf, gate: liveness, module: Check.tla, config: liveness-candidate-fairness.cfg, expected: success, timeout_seconds: 180, check_deadlocks: false, description: "Every candidate-Spec behavior satisfies the exact per-continuation weak-fairness contract."}
+  - {id: unfair-stutter, gate: liveness, module: Check.tla, config: liveness-unfair.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: "Without internal fairness a begun operation may stutter."}
+  - {id: missing-protect-fairness, gate: liveness, module: Check.tla, config: liveness-no-protect.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: "Helper and scan fairness cannot complete an ignored requester."}
+  - {id: missing-helper-fairness, gate: liveness, module: Check.tla, config: liveness-no-helper.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: "A helper may retain special reservations without helper-step fairness."}
+  - {id: missing-scan-fairness, gate: liveness, module: Check.tla, config: liveness-no-scan.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: "Protection and helper fairness cannot finish an ignored cleanup scan."}
+  - {id: parent-reservation, gate: robustness, module: Check.tla, config: reach-parent-guard.cfg, expected: invariant_violation, timeout_seconds: 180, check_deadlocks: false, description: "A second bounded operation publishes an already-held parent era for helping."}
+  - {id: nested-slot-safety, gate: robustness, module: Check.tla, config: success-parent.cfg, expected: success, timeout_seconds: 600, max_states: 5000000, check_deadlocks: false, description: "Two operations per thread exhaustively verify that a fresh current slot cannot invalidate the distinct era protecting an already-held parent."}
+  - {id: retirement-reachable, gate: robustness, module: Check.tla, config: reach-retired.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Retire-list ownership and lifespan bounds are exercised."}
+  - {id: identity-robustness, gate: robustness, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, max_states: 500000, check_deadlocks: false, description: "Renamed singleton identities preserve the verdict without a helper."}

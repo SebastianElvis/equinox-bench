@@ -90,6 +90,11 @@ goldens. MultiPaxos adds per-slot phase-one recovery, same-ballot phase-two
 reuse, out-of-order learning, and contiguous application; it has 47 projected
 traces, 12 killed mutants, nine fairness cases, and pinned artifact, paper,
 and license references.
+Scored-set construction now includes an audited expert Wait-Free Eras memory
+reclamation task from PPoPP 2020. It has 40 machine-audited traces, 13 killed
+mutants, five fairness cases, matching local/networkless-Docker all-gate
+scores, and a focused 12.5-million-state check of distinct indexed protection
+slots.
 
 ## Quick start
 

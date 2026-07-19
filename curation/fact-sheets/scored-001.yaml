@@ -1,0 +1,74 @@
+schema_version: "1.0"
+task_id: scored-001
+source:
+  source_id: ppopp20-wait-free-era-reclamation
+  doi: "10.1145/3332466.3374540"
+  venue: PPoPP
+  year: 2020
+  artifact_url: "https://github.com/rusnikola/wfe/tree/936c332e7eb7feb5cc751d5966a1f67e8089d331"
+  license: BSD-2-Clause-and-Apache-2.0-file-scoped
+  redistribution_reviewed_by: curator-license-audit
+operational_model:
+  participants: [bounded application threads, bounded object identities]
+  constants:
+    Proc: nonempty finite set
+    Obj: nonempty finite set
+    MaxEra: positive bounded era
+    MaxFast: bounded fast attempts
+    MaxOps: bounded operations and indexed slots
+    MaxTag: monotone request-tag bound
+  state_variables:
+    - object lifecycle and inclusive lifespan
+    - current and per-held-object indexed era reservations
+    - tagged requester and helper state
+    - start/end handshake counters
+    - ordered cleanup snapshots and guards
+  initial_states:
+    - era one, free objects, empty slots, zero tags and counters
+  transitions:
+    - allocation and retirement
+    - bounded fast protection and tagged slow fallback
+    - helper reservation, retry, tagged completion, and unwind
+    - help-before-era-advance
+    - ordered two-pass cleanup
+  communication:
+    delivery: shared-memory atomic reads and writes
+    ordering: sequentially consistent pseudocode abstraction
+    duplication: not applicable
+    authentication: not applicable
+  faults: []
+  timing: asynchronous interleaving with no realtime bounds
+  fairness:
+    - weak fairness for begun requester continuations
+    - weak fairness for helper continuations
+    - weak fairness for begun cleanup continuations
+properties:
+  safety:
+    - no reclaimed object is held or returned
+    - every held object has a distinct era within its lifespan
+    - tagged results and helper reservations are cycle-coherent
+    - cleanup respects both reservation passes and the counter handshake
+  liveness:
+    - every begun protection completes
+    - every active helper unwinds
+    - every begun cleanup scan terminates
+finite_abstraction:
+  small: {threads: 2, objects: 1, eras: 2, fast_attempts: 2, operations_per_thread: 1, distinct_states: 31847}
+  medium: {threads: 2, objects: 1, eras: 3, fast_attempts: 2, operations_per_thread: 1, distinct_states: 292804}
+  edge: {threads: 1, objects: 1, eras: 2, fast_attempts: 2, operations_per_thread: 1, distinct_states: 303}
+  nested_slot: {threads: 2, objects: 1, eras: 2, fast_attempts: 1, operations_per_thread: 2, distinct_states: 2881965}
+  exhaustive_small_under_120_seconds: true
+selection_scores:
+  operational_completeness: 3
+  semantic_richness: 3
+  bounded_modelability: 3
+  oracle_evidence: 3
+  contamination_resistance: 2
+  total: 14
+review:
+  expert_a: scored-001-curator
+  expert_b: independent-root-abstraction-audit
+  expert_c: evidence-driven-adjudication
+  disagreements:
+    - initial single-era collapse rejected; replaced by indexed per-held-object eras before evidence freeze
+  disposition: audited

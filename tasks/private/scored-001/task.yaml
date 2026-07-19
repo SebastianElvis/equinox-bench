@@ -1,0 +1,84 @@
+schema_version: "1.0"
+task_id: scored-001
+prompt_version: "1.0"
+split: private
+domain: concurrent
+category: memory-reclamation
+difficulty: expert
+provenance:
+  source_id: ppopp20-wait-free-era-reclamation
+  lineage: wait-free-era-reservation-helping
+  license: BSD-2-Clause-and-Apache-2.0-file-scoped
+  oracle_kind: artifact
+constants:
+  Proc: finite_set
+  Obj: finite_set
+  None: model_value_outside_Proc_and_Obj
+  MaxEra: positive_natural
+  MaxFast: positive_natural
+  MaxOps: positive_natural
+  MaxTag: positive_natural
+observable:
+  variables:
+    - {name: globalEra, tla_type: "1..MaxEra", description: "Monotone global allocation and retirement era."}
+    - {name: life, tla_type: "[Obj -> {\"free\", \"live\", \"retired\", \"reclaimed\"}]", description: "Lifecycle of each bounded object identity."}
+    - {name: birthEra, tla_type: "[Obj -> 0..MaxEra]", description: "Allocation era, or zero before allocation."}
+    - {name: retireEra, tla_type: "[Obj -> 0..MaxEra]", description: "Retirement era, or zero before retirement."}
+    - {name: owner, tla_type: "[Obj -> Proc \\cup {None}]", description: "Thread owning each retire list entry."}
+    - {name: reservationEra, tla_type: "[Proc -> 0..MaxEra]", description: "Each thread's normal published era; zero means no reservation."}
+    - {name: reservationTag, tla_type: "[Proc -> 0..MaxTag]", description: "Monotone slow-cycle tag paired with the normal reservation."}
+    - {name: held, tla_type: "[Proc -> SUBSET Obj]", description: "Objects returned protected and not yet cleared by each thread."}
+    - {name: protectedEra, tla_type: "[Proc -> [Obj -> 0..MaxEra]]", description: "Separate indexed-slot era retained for every held object; zero means that object has no completed protection."}
+    - {name: phase, tla_type: "[Proc -> {\"idle\", \"fast\", \"publish\", \"pending\", \"ready\", \"protected\"}]", description: "Per-thread protection operation phase."}
+    - {name: requested, tla_type: "[Proc -> Obj \\cup {None}]", description: "Object identity currently requested for protection."}
+    - {name: parentObj, tla_type: "[Proc -> Obj \\cup {None}]", description: "Already-held parent containing the requested reference, or None for a root reference."}
+    - {name: observedEra, tla_type: "[Proc -> 0..MaxEra]", description: "Last era observed by the requesting thread."}
+    - {name: attempts, tla_type: "[Proc -> 0..MaxFast]", description: "Failed fast-path observations in the current operation."}
+    - {name: requestTag, tla_type: "[Proc -> 0..MaxTag]", description: "Tag captured by the currently published slow request."}
+    - {name: requestParentEra, tla_type: "[Proc -> 0..MaxEra]", description: "Published allocation era of the request's parent, or zero for no parent."}
+    - {name: resultReady, tla_type: "[Proc -> BOOLEAN]", description: "Whether a helper has published a result for the current slow request."}
+    - {name: resultObj, tla_type: "[Proc -> Obj \\cup {None}]", description: "Object returned by a completed helper, or None if no live object remained."}
+    - {name: resultEra, tla_type: "[Proc -> 0..MaxEra]", description: "Era paired with the published helper result."}
+    - {name: startCount, tla_type: "0..(Cardinality(Proc) * MaxOps)", description: "Number of slow requests published."}
+    - {name: endCount, tla_type: "0..(Cardinality(Proc) * MaxOps)", description: "Number of slow requests consumed or self-completed."}
+    - {name: helping, tla_type: "[Proc -> Proc \\cup {None}]", description: "Request currently handled by each helper."}
+    - {name: helperTag, tla_type: "[Proc -> 0..MaxTag]", description: "Slow-cycle tag captured when each helper begins; it prevents stale help from completing a later request."}
+    - {name: helperObservedEra, tla_type: "[Proc -> 0..MaxEra]", description: "Era currently sampled by each helper."}
+    - {name: parentGuard, tla_type: "[Proc -> 0..MaxEra]", description: "Helper's special reservation for a request parent."}
+    - {name: handoffGuard, tla_type: "[Proc -> 0..MaxEra]", description: "Helper's special reservation for result handoff."}
+    - {name: completed, tla_type: "[Proc -> 0..MaxOps]", description: "Completed bounded protection operations per thread."}
+    - {name: scanPhase, tla_type: "[Proc -> {\"idle\", \"normal\", \"start\", \"second\"}]", description: "Ordered retirement-list cleanup phase."}
+    - {name: scanObj, tla_type: "[Proc -> Obj \\cup {None}]", description: "Retired object currently checked by each owner."}
+    - {name: scanEnd, tla_type: "[Proc -> 0..(Cardinality(Proc) * MaxOps)]", description: "End-counter snapshot taken before the first cleanup scan."}
+    - {name: scanStart, tla_type: "[Proc -> 0..(Cardinality(Proc) * MaxOps)]", description: "Start-counter snapshot taken after the first cleanup scan."}
+    - {name: firstClear, tla_type: "[Proc -> BOOLEAN]", description: "Result of scanning normal and parent-helper reservations."}
+  actions:
+    - {name: Allocate, parameters: [thread, obj], description: "Allocate one fresh bounded object at the current era."}
+    - {name: BeginProtect, parameters: [thread, obj, parent], description: "Begin a bounded protection attempt for a live object and an optional already-held parent."}
+    - {name: FastSucceed, parameters: [thread], description: "Complete on the fast path after observing an unchanged era."}
+    - {name: FastRetry, parameters: [thread], description: "Publish a changed era and spend one bounded fast attempt."}
+    - {name: PublishRequest, parameters: [thread], description: "Publish a tagged slow-path request and increment the start counter."}
+    - {name: SlowRetry, parameters: [thread], description: "Refresh the requester reservation after another era change."}
+    - {name: SelfComplete, parameters: [thread], description: "Cancel a pending request after the requester obtains a stable era."}
+    - {name: BeginHelp, parameters: [helper, target], description: "Start helping a pending target and reserve its parent era."}
+    - {name: RetryHelp, parameters: [helper], description: "Refresh the helper's handoff reservation after an era change."}
+    - {name: CompleteHelp, parameters: [helper], description: "Publish a stable tagged result and advance the target's normal reservation."}
+    - {name: EndHelp, parameters: [helper], description: "Clear both special helper reservations."}
+    - {name: ConsumeResult, parameters: [thread], description: "Consume a helper result and complete the protection operation."}
+    - {name: AdvanceEra, parameters: [thread], description: "Advance the bounded global era only after every visible pending result has been completed."}
+    - {name: Clear, parameters: [thread], description: "Release all objects and the normal era reservation held by a protected thread."}
+    - {name: Retire, parameters: [thread, obj], description: "Logically retire a live object at the current era."}
+    - {name: BeginScan, parameters: [thread, obj], description: "Begin ordered cleanup of an object in the caller's retire list."}
+    - {name: FirstScan, parameters: [thread], description: "Check normal reservations and parent-helper reservations."}
+    - {name: ReadScanStart, parameters: [thread], description: "Sample the slow-request start counter after the first scan."}
+    - {name: FinishScan, parameters: [thread], description: "Reclaim only after the counter test or the required second reservation scan."}
+  required_operators: [Init, Next, Spec, TypeOK, Safety, Liveness, StateConstraint]
+configurations:
+  - {id: small, config: public/small.cfg, kind: small, timeout_seconds: 120, max_states: 1000000}
+  - {id: medium, config: public/medium.cfg, kind: medium, timeout_seconds: 600, max_states: 5000000}
+  - {id: edge, config: public/edge.cfg, kind: edge, timeout_seconds: 120, max_states: 500000}
+allowed_modules: [Naturals, FiniteSets, TLC]
+has_liveness: true
+has_fault_model: false
+multiphase: true
+curator_status: draft

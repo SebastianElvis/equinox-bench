@@ -180,6 +180,21 @@ gates. The task has 47/47 audited traces, 12/12 killed mutants with no
 timeouts, and nine fairness cases. Independent artifact-to-oracle review,
 blind reconstruction, and release signoff remain outstanding.
 
+Scored task 1, internally `scored-001`, is an expert PPoPP 2020 Wait-Free
+Eras reclamation task. It preserves indexed per-held-object era reservations,
+tagged slow requests, helper parent and handoff guards, help-before-era
+advance, and ordered two-pass reclamation. An initial single-era abstraction
+was rejected before freeze because a fresh operation could invalidate the
+protection era of an older held parent. The corrected oracle exhausts a
+focused 12,510,119-state nested-slot check. Its final task digest is
+`sha256:d4582da01c081e2c7955622c393a1a8c66d4db89c4c71a9fa14da84dc831a0ea`.
+The 40-witness corpus passes 20/20 positive and 20/20 negative checks; the
+scorer runs 43 trace-related checks after adding task-specific coverage.
+Thirteen of thirteen retained mutants are killed, five fairness cases are
+recorded, and local plus networkless-Docker goldens pass all ten gate
+families. Independent blind reconstruction and release signoff remain
+outstanding.
+
 The first SCQ-derived `scored-002` draft was rejected before freeze. Its
 physical-slot model permitted an earlier pending dequeue to own a subsequently
 published value, but its projected `contents` removed that value only at the
@@ -786,18 +801,19 @@ Before claiming completion:
 
 ## Immediate next actions
 
-1. Audit and integrate public dev task 2, an artifact-backed MultiPaxos
-   replicated log, including direct references, trace/mutant evidence,
-   equivalent submission checks, and networkless Docker scoring.
-2. Audit and integrate the first scored-set tasks: Wait-Free Eras reclamation
-   from PPoPP 2020 and a tagged-slot bounded FIFO derived from the DISC 2019
-   SCQ artifact. Both must retain at least 40 traces and 12
-   machine-distinguished mutants before freezing.
-3. Turn the audited EEMARQ OPODIS 2022 source dossier into the next expert
+1. Complete public dev task 3, artifact-backed Fast Paxos, including direct
+   references, collision/recovery trace and mutant evidence, equivalent
+   direct-TLA+/PlusCal submissions, and networkless Docker scoring.
+2. Replace the rejected SCQ draft with a new source-justified candidate whose
+   abstract history explicitly represents pending-operation ownership.
+3. Complete the audited EEMARQ OPODIS 2022 source dossier as the next expert
    scored task, without copying its unlicensed artifact code. Model the
    interaction of range-query snapshots, historical `prior` links,
-   helper-installed timestamps, address reuse, validation, and rollback.
-4. Run Fable 5 and GPT-5.6 Sol immediately after each task is frozen, then feed
+   helper-installed timestamps, address reuse, validation, and rollback, and
+   retain it as safety-only because paper Section 3.3 admits starvation after
+   adversarial reuse.
+4. Run Fable 5 and GPT-5.6 Sol immediately on frozen `scored-001`, then after
+   every subsequent task freeze; feed
    semantic successes and evaluator defects into the following batch.
 5. Continue building public and scored tasks in parallel while running the
    complete three-seed schedule on the frozen 30-task pilot.
