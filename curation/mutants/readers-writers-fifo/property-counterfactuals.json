@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "task_id": "readers-writers-fifo",
+  "evaluated_task_digest": "sha256:a18d33e7148aead6fb5dbd22b95a6a6ae0b5c0fa3134edcd5944b1604036bd59",
+  "counterfactuals": [
+    {
+      "id": "safety-false",
+      "changed_operator": "Safety",
+      "expected_failed_gate": "safety",
+      "observed_failed_gates": ["safety"],
+      "result_digest": "sha256:a7e6b1be797e1a7cf440d7b74eea9c8f0bbc8aaaa0222cf6e18c04682430bea6"
+    },
+    {
+      "id": "liveness-false",
+      "changed_operator": "Liveness",
+      "expected_failed_gate": "liveness",
+      "observed_failed_gates": ["liveness"],
+      "result_digest": "sha256:72a377437b897452715d924b685d5bd935d5426a820f21caba5d2c54f9045068"
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,507 @@
+schema_version: '1.0'
+task_id: readers-writers-fifo
+witnesses:
+- witness_id: positive-request-read-a0
+  kind: positive
+  description: Actor a0 queues a read.
+  steps:
+  - &id001
+    action: RequestRead
+    arguments:
+    - a0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:24872333b9dc33a95d3d7ce30f46af284387f8cab2b1c8e633751274ebb01345
+- witness_id: positive-request-read-a1
+  kind: positive
+  description: Actor a1 queues a read.
+  steps:
+  - &id005
+    action: RequestRead
+    arguments:
+    - a1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:c1089d00e953c197eb949883eea273691f6c4ba2aa00197b565fa88c906cefff
+- witness_id: positive-request-write-a0
+  kind: positive
+  description: Actor a0 queues a write.
+  steps:
+  - &id002
+    action: RequestWrite
+    arguments:
+    - a0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:da07543739d06672a1b64cef9a2d4b806851111c0b13bca6180a2248acbe2d0b
+- witness_id: positive-request-write-a1
+  kind: positive
+  description: Actor a1 queues a write.
+  steps:
+  - &id006
+    action: RequestWrite
+    arguments:
+    - a1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:101648715db3de66b085ccbc819d2d05d51777d3044debb5cf207d63027e0477
+- witness_id: positive-admit-reader-a0
+  kind: positive
+  description: The head reader is admitted.
+  steps:
+  - *id001
+  - &id003
+    action: Admit
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ae665078f1d041af79d9f65d909f90f2ff3fe2a56b6b9e4f6fda2b498fdbb097
+- witness_id: positive-admit-writer-a0
+  kind: positive
+  description: The head writer is admitted exclusively.
+  steps:
+  - *id002
+  - *id003
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:5a06461fd9fa0269d45c5837dff4d8a9f76e4357f36e6287b962481629db26f9
+- witness_id: positive-reader-cycle-a0
+  kind: positive
+  description: A reader is admitted and finishes.
+  steps:
+  - *id001
+  - *id003
+  - &id004
+    action: Finish
+    arguments:
+    - a0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e26d9b49674dedddaab24a3ebd335d585b40cd7fc77f6073493653e276defcb0
+- witness_id: positive-writer-cycle-a0
+  kind: positive
+  description: A writer is admitted and finishes.
+  steps:
+  - *id002
+  - *id003
+  - *id004
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:8cd8568ac454943bd5b375fcec0b797ab7a3aa5a0e197f6245b7e7020c8b9c04
+- witness_id: positive-two-read-requests
+  kind: positive
+  description: Two readers queue in FIFO order.
+  steps:
+  - *id001
+  - *id005
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:14137d57477bf872460825b74f1ef328109ef3f44553d17aa805cc3c8eb99f20
+- witness_id: positive-first-of-two-readers
+  kind: positive
+  description: The first queued reader is admitted.
+  steps:
+  - *id001
+  - *id005
+  - *id003
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:4d06eeafaca69c31038eb9557b1e5e73d1c6d94e929a46cf0e2dfd810b37276d
+- witness_id: positive-concurrent-readers
+  kind: positive
+  description: Both queued readers are admitted.
+  steps:
+  - *id001
+  - *id005
+  - *id003
+  - *id003
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:fa78e0ee56898a312a301a169a735f98c5a75389e30d5d0c8e5d20aa24396a8b
+- witness_id: positive-one-reader-remains
+  kind: positive
+  description: One of two active readers finishes.
+  steps:
+  - *id001
+  - *id005
+  - *id003
+  - *id003
+  - *id004
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:c3602b2da0d03e3dce4b804a413f1324465789470d7c55b86a667a5d45a6b44a
+- witness_id: positive-both-readers-finish
+  kind: positive
+  description: Both active readers finish.
+  steps:
+  - *id001
+  - *id005
+  - *id003
+  - *id003
+  - *id004
+  - action: Finish
+    arguments:
+    - a1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:4fafea89b676d90b764b1b1acc67f11f461df07006c8e087a1897ffda4195e97
+- witness_id: positive-reader-before-writer
+  kind: positive
+  description: A writer queues behind an active reader.
+  steps:
+  - *id001
+  - *id003
+  - *id006
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:66ed6c5d8ed2338a858d1544a256c6b891adfa8d25d89ff0bc865e1716945615
+- witness_id: positive-reader-then-writer
+  kind: positive
+  description: The writer enters after the reader finishes.
+  steps:
+  - *id001
+  - *id003
+  - *id006
+  - *id004
+  - *id003
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:1d2c09e966b1e6e4c2b0af9d9fc914b5d0e2b478059eeb0a59679420e1464671
+- witness_id: positive-writer-before-reader
+  kind: positive
+  description: A reader queues behind an active writer.
+  steps:
+  - *id002
+  - *id003
+  - *id005
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:b63bb3157229813663f23e85715e7796035044b82deaf3c243375767f02cfe3d
+- witness_id: positive-writer-then-reader
+  kind: positive
+  description: The reader enters after the writer finishes.
+  steps:
+  - *id002
+  - *id003
+  - *id005
+  - *id004
+  - *id003
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:76492d05d79cd34dbaaaebc81b3c71fb5f810ea972810fdbbcf58b84a0d202c3
+- witness_id: positive-write-read-queue-order
+  kind: positive
+  description: A read remains behind an earlier write.
+  steps:
+  - *id002
+  - *id005
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:6676623f9573ba55ca5797a98e4d9564d9eabcc58a2e8cf5343f758f5f385cb0
+- witness_id: positive-read-write-queue-order
+  kind: positive
+  description: A write remains behind an earlier read.
+  steps:
+  - *id001
+  - *id006
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:5cc18a77bd0b5d5bcec63a5490fe7a1205327fc43913331d153ff251a214fcee
+- witness_id: positive-same-actor-both-modes
+  kind: positive
+  description: One actor may queue one request of each mode.
+  steps:
+  - *id001
+  - *id002
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:336ca5fd4b9857d69a870c77b6eaedcff921834bb6a1c346dda2d6b867d0bf0b
+- witness_id: positive-active-reader-requeues
+  kind: positive
+  description: An admitted reader may enqueue its next read.
+  steps:
+  - *id001
+  - *id003
+  - *id001
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e1b50c654b8d3ac6154a6d8c903d06325c30a0bf83d753b88213a2fb1b6316b2
+- witness_id: positive-singleton-alternation
+  kind: positive
+  description: The singleton scope completes read then write.
+  steps:
+  - *id001
+  - *id003
+  - *id004
+  - *id002
+  - *id003
+  - *id004
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:6334f049b38ab7f32f2676ea998293e802e42f7d70c2194be42f14b11943bd3e
+- witness_id: negative-duplicate-read-request
+  kind: negative
+  description: A duplicate queued read is rejected.
+  steps:
+  - *id001
+  - *id001
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:120c55b69b43278ade0ef1e466b9c6340eefed9190542921df74e9e54e5147ef
+- witness_id: negative-duplicate-write-request
+  kind: negative
+  description: A duplicate queued write is rejected.
+  steps:
+  - *id002
+  - *id002
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:a3d283d4854b34bd563ea9f0e85e5bab3e73971c511a5a2cbdbd2429342b11c2
+- witness_id: negative-admit-empty
+  kind: negative
+  description: Admission cannot occur with an empty queue.
+  steps:
+  - *id003
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ae75e5a4a29d62f3c1be4426e9476fae8a435c8a7553e116d24c8d5f346fd7fc
+- witness_id: negative-finish-inactive
+  kind: negative
+  description: An inactive actor cannot finish.
+  steps:
+  - *id004
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:7b2948155ec0e03a23a9daea652e4a56f4c70162efad2d4d5695b89ea829e2ff
+- witness_id: negative-request-read-outsider
+  kind: negative
+  description: An actor outside Actor cannot request a read.
+  steps:
+  - action: RequestRead
+    arguments:
+    - x0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:6bb19458a2b76f895bd19ac2ef8f3e1ba473ca3e9b6fd39a8071cb1c6468ee26
+- witness_id: negative-request-write-outsider
+  kind: negative
+  description: An actor outside Actor cannot request a write.
+  steps:
+  - action: RequestWrite
+    arguments:
+    - x0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:fdf8533ea686d3fa6bc806d26d235eef44dbd78b1800d6da5d2c14df8fb1e83c
+- witness_id: negative-writer-with-reader
+  kind: negative
+  description: A writer cannot enter while a reader is active.
+  steps:
+  - *id001
+  - *id003
+  - *id006
+  - *id003
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:8f041ea59aff8aef960f51983bdd70583c10a28358ac2c8a1a660a743dc98225
+- witness_id: negative-reader-with-writer
+  kind: negative
+  description: A reader cannot enter while a writer is active.
+  steps:
+  - *id002
+  - *id003
+  - *id005
+  - *id003
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:820c23037e563c271aa4cafe372b22aa5e53e16b22e712ed3380b049107aaddd
+- witness_id: negative-bypass-write-head
+  kind: negative
+  description: A read behind a write cannot be admitted first.
+  steps:
+  - *id002
+  - *id005
+  - action: Admit
+    arguments: []
+    post:
+      readers: '{a1}'
+      writers: '{}'
+      waiting: << <<"read", a1>> >>
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:7e7782e0710db37ec3496967cfcc5fb7e1868070ed9507ed683520c35578011f
+- witness_id: negative-bypass-blocked-write
+  kind: negative
+  description: A read cannot bypass a blocked write head.
+  steps:
+  - *id001
+  - *id003
+  - *id006
+  - *id001
+  - *id003
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:b18763da1a98d26cb87b5f10fb42535e5f93fad6b65a1420af807fd8137f66c4
+- witness_id: negative-finish-clears-peer
+  kind: negative
+  description: Finishing one reader cannot clear another.
+  steps:
+  - *id001
+  - *id005
+  - *id003
+  - *id003
+  - action: Finish
+    arguments:
+    - a0
+    post:
+      readers: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:3bd9dadffef2da3459d6b99d1d2f26b6d54f0e0d39b11ea78abf93a5b156c47b
+- witness_id: negative-finish-changes-queue
+  kind: negative
+  description: Finish leaves the waiting queue unchanged.
+  steps:
+  - *id002
+  - *id003
+  - action: Finish
+    arguments:
+    - a0
+    post:
+      waiting: << <<"read", a1>> >>
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e7c2063228d80424f81a6736efb79c1faa19aa094656ee57797751126b2d0997
+- witness_id: negative-read-request-activates
+  kind: negative
+  description: A read request cannot directly activate its actor.
+  steps:
+  - action: RequestRead
+    arguments:
+    - a0
+    post:
+      readers: '{a0}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:da3410f3d9e15802d3e7e7f886194b5ab829de617a1e42fe5ba92823cd3103de
+- witness_id: negative-write-request-activates
+  kind: negative
+  description: A write request cannot directly activate its actor.
+  steps:
+  - action: RequestWrite
+    arguments:
+    - a0
+    post:
+      writers: '{a0}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:c31a7e14dab1986df2e5d5c7a6dc800e95c891c6988c1fa3dc1f639855027d8b
+- witness_id: negative-read-admitted-as-writer
+  kind: negative
+  description: A read head cannot create a writer.
+  steps:
+  - *id001
+  - action: Admit
+    arguments: []
+    post:
+      writers: '{a0}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e3532474fe30bd8fb7f3b761f4d13804b347c36585ed772679e671863403c17f
+- witness_id: negative-write-admitted-as-reader
+  kind: negative
+  description: A write head cannot create a reader.
+  steps:
+  - *id002
+  - action: Admit
+    arguments: []
+    post:
+      readers: '{a0}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ffc6359c27952d020d78ab3e8690a032527057e8f3044709c4a76cf75bf00762
+- witness_id: negative-write-before-reader-finishes
+  kind: negative
+  description: A queued writer remains blocked until all readers finish.
+  steps:
+  - *id001
+  - *id005
+  - *id003
+  - *id003
+  - *id002
+  - *id004
+  - *id003
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:5e1280d614662488595ee3f0b4d79e96e503329d934cfc713d5dd38b4ed6191a
+- witness_id: negative-read-request-wrong-actor
+  kind: negative
+  description: RequestRead appends the requesting actor.
+  steps:
+  - action: RequestRead
+    arguments:
+    - a0
+    post:
+      waiting: << <<"read", a1>> >>
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:9338e0da62f73e7aec84b5b263628e3efe9a17c40e01465420c5961121f50ec3
+- witness_id: negative-write-request-wrong-mode
+  kind: negative
+  description: RequestWrite appends write mode.
+  steps:
+  - action: RequestWrite
+    arguments:
+    - a0
+    post:
+      waiting: << <<"read", a0>> >>
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ca6844a77bd1e049384438aaed8aaec46d36ab6a3164d0c6e2a1d3fae5ebab1f
+- witness_id: negative-admit-keeps-head
+  kind: negative
+  description: Admission must dequeue the head.
+  steps:
+  - *id001
+  - action: Admit
+    arguments: []
+    post:
+      waiting: waiting
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:56add41c26cdd29cfc0b52c6a1a59855c30ef6d5d14f38ab14ade41f994b5979
+- witness_id: negative-read-request-prepends
+  kind: negative
+  description: A later read cannot jump ahead of a write.
+  steps:
+  - *id002
+  - action: RequestRead
+    arguments:
+    - a1
+    post:
+      waiting: << <<"read", a1>>, <<"write", a0>> >>
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:14c208ab921343b486a5ca6d84a8a80f3c30eb0fd166d58bacc5c51b62024aac
+- witness_id: negative-write-request-prepends
+  kind: negative
+  description: A later write cannot jump ahead of a read.
+  steps:
+  - *id001
+  - action: RequestWrite
+    arguments:
+    - a1
+    post:
+      waiting: << <<"write", a1>>, <<"read", a0>> >>
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:9ac6bcccff1401a05fae3b2f37705e22632d01cfd587e301834c2fdad3570b31

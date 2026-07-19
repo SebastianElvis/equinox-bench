@@ -2,9 +2,17 @@
 EXTENDS Solution
 
 Obs == <<readers, writers, waiting>>
+HiddenRequest == {"read", "write"} \X Actor
+
+HQueued(mode) ==
+    {waiting[i][2] :
+       i \in {j \in DOMAIN waiting : waiting[j][1] = mode}}
 
 HiddenSafety ==
-    /\ TypeOK
+    /\ Actor # {}
+    /\ readers \subseteq Actor
+    /\ writers \subseteq Actor
+    /\ waiting \in Seq(HiddenRequest)
     /\ ~(readers # {} /\ writers # {})
     /\ Cardinality(writers) <= 1
     /\ \A a \in Actor :
@@ -16,8 +24,8 @@ HiddenSafety ==
 ReaderExists == readers # {}
 WriterExists == writers # {}
 QueueHasBothModes ==
-    /\ \E a \in Actor : a \in Queued("read")
-    /\ \E a \in Actor : a \in Queued("write")
+    /\ \E a \in Actor : a \in HQueued("read")
+    /\ \E a \in Actor : a \in HQueued("write")
 
 NoReader == ~ReaderExists
 NoWriter == ~WriterExists
@@ -28,5 +36,17 @@ HiddenLiveness ==
     /\ \A a \in Actor : []<>(a \in writers) /\ []<>(a \notin writers)
 
 UnfairSpec == Init /\ [][Next]_Obs
+
+NoAdmitFairness ==
+    /\ \A a \in Actor :
+         WF_Obs(RequestRead(a)) /\ WF_Obs(RequestWrite(a))
+    /\ \A a \in Actor : WF_Obs(Finish(a))
+NoAdmitFairSpec == Init /\ [][Next]_Obs /\ NoAdmitFairness
+
+NoFinishFairness ==
+    /\ \A a \in Actor :
+         WF_Obs(RequestRead(a)) /\ WF_Obs(RequestWrite(a))
+    /\ WF_Obs(Admit)
+NoFinishFairSpec == Init /\ [][Next]_Obs /\ NoFinishFairness
 
 =============================================================================

@@ -1,0 +1,50 @@
+schema_version: "1.0"
+task_id: readers-writers-fifo
+source:
+  source_id: tlaplus-examples
+  title: "The Readers-Writers Problem"
+  revision: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  artifact_url: https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ReadersWriters
+  license_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE
+  license: MIT
+operational_model:
+  classification: {domain: concurrent, category: mutual-exclusion-locks, difficulty: anchor}
+  participants: [readers, writers, FIFO admission service]
+  assumptions:
+    - Actor is finite and nonempty
+    - requests are persistent until admitted
+    - the queue head alone controls admission
+    - readers may overlap but writers are exclusive
+  transitions: [request read, request write, admit head, finish active actor]
+  fairness:
+    - weak fairness for every request action, admission, and every finish action
+properties:
+  safety:
+    - readers and writers never overlap
+    - at most one writer is active
+    - at most one queued request exists per actor and mode
+    - admission preserves FIFO order
+  liveness:
+    - every actor repeatedly enters and leaves both modes under full weak fairness
+observable_contract:
+  type_aliases:
+    Mode: '{"read", "write"}'
+    Request: "Mode \\X Actor"
+  variables: [readers, writers, waiting]
+  required_actions: [RequestRead, RequestWrite, Admit, Finish]
+  required_diagnostics: [Safety, Liveness]
+selection:
+  why_chosen: "A compact concurrency anchor that separates FIFO behavioral fidelity from mutual exclusion alone."
+  semantic_discriminators: [head-only admission, writer exclusion, concurrent readers, per-mode duplicate suppression, finish locality]
+machine_evidence:
+  task_digest: "sha256:a18d33e7148aead6fb5dbd22b95a6a6ae0b5c0fa3134edcd5944b1604036bd59"
+  traces: {positive: 22, negative: 22}
+  retained_mutants: 12
+  fairness_cases: 4
+  direct_submission: examples/submissions/readers-writers-fifo/oracle
+  pluscal_submission: examples/submissions/readers-writers-fifo/pluscal
+review:
+  expert_a: benchmark-curator-readers-writers
+  expert_b: null
+  review_status: machine_audited_pending_independent_expert_review
+  disposition: selected_for_public_development

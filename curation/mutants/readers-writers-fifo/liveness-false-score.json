@@ -1,0 +1,657 @@
+{
+  "evaluator_version": "0.1.0",
+  "gates": [
+    {
+      "checks_run": 1,
+      "diagnostics": {
+        "builtin-0": {
+          "sany_exit": 0,
+          "timed_out": false
+        }
+      },
+      "gate": "package_build",
+      "passed": true,
+      "summary": "1/1 checks passed."
+    },
+    {
+      "checks_run": 3,
+      "diagnostics": {
+        "execute-edge": {
+          "action_counts": {
+            "Admit": 6,
+            "Finish": 10,
+            "Init": 1,
+            "RequestRead": 6,
+            "RequestWrite": 6
+          },
+          "distinct_states": 15,
+          "duration_seconds": 0.764,
+          "exit_code": 0,
+          "seed": null,
+          "states_found": 29,
+          "strategy": "exhaustive",
+          "timed_out": false
+        },
+        "execute-medium": {
+          "action_counts": {
+            "Admit": 8802,
+            "Finish": 29355,
+            "Init": 1,
+            "RequestRead": 10758,
+            "RequestWrite": 10758
+          },
+          "distinct_states": 21527,
+          "duration_seconds": 2.274,
+          "exit_code": 0,
+          "seed": null,
+          "states_found": 59674,
+          "strategy": "exhaustive",
+          "timed_out": false
+        },
+        "execute-small": {
+          "action_counts": {
+            "Admit": 160,
+            "Finish": 390,
+            "Init": 1,
+            "RequestRead": 192,
+            "RequestWrite": 192
+          },
+          "distinct_states": 390,
+          "duration_seconds": 0.859,
+          "exit_code": 0,
+          "seed": null,
+          "states_found": 935,
+          "strategy": "exhaustive",
+          "timed_out": false
+        }
+      },
+      "gate": "execution",
+      "passed": true,
+      "summary": "3/3 checks passed."
+    },
+    {
+      "checks_run": 3,
+      "diagnostics": {
+        "builtin-2": {
+          "required_action_coverage": {
+            "Admit": 8988,
+            "Finish": 29764,
+            "Init": 3,
+            "RequestRead": 10980,
+            "RequestWrite": 10968
+          },
+          "unreached_actions": []
+        },
+        "reach-reader": {
+          "action_counts": {},
+          "distinct_states": 30,
+          "duration_seconds": 0.622,
+          "exit_code": 12,
+          "seed": null,
+          "states_found": 30,
+          "strategy": "exhaustive",
+          "timed_out": false
+        },
+        "reach-writer": {
+          "action_counts": {},
+          "distinct_states": 27,
+          "duration_seconds": 0.952,
+          "exit_code": 12,
+          "seed": null,
+          "states_found": 27,
+          "strategy": "exhaustive",
+          "timed_out": false
+        }
+      },
+      "gate": "non_vacuity",
+      "passed": true,
+      "summary": "3/3 checks passed."
+    },
+    {
+      "checks_run": 23,
+      "diagnostics": {
+        "builtin-1": {
+          "distinct_states": 2,
+          "duration_seconds": 0.678,
+          "exit_code": 12,
+          "states_found": 2,
+          "timed_out": false,
+          "trace_check": "positive-001"
+        },
+        "builtin-10": {
+          "distinct_states": 4,
+          "duration_seconds": 0.579,
+          "exit_code": 12,
+          "states_found": 4,
+          "timed_out": false,
+          "trace_check": "positive-010"
+        },
+        "builtin-11": {
+          "distinct_states": 5,
+          "duration_seconds": 0.7,
+          "exit_code": 12,
+          "states_found": 5,
+          "timed_out": false,
+          "trace_check": "positive-011"
+        },
+        "builtin-12": {
+          "distinct_states": 6,
+          "duration_seconds": 0.704,
+          "exit_code": 12,
+          "states_found": 6,
+          "timed_out": false,
+          "trace_check": "positive-012"
+        },
+        "builtin-13": {
+          "distinct_states": 7,
+          "duration_seconds": 0.625,
+          "exit_code": 12,
+          "states_found": 7,
+          "timed_out": false,
+          "trace_check": "positive-013"
+        },
+        "builtin-14": {
+          "distinct_states": 4,
+          "duration_seconds": 0.52,
+          "exit_code": 12,
+          "states_found": 4,
+          "timed_out": false,
+          "trace_check": "positive-014"
+        },
+        "builtin-15": {
+          "distinct_states": 6,
+          "duration_seconds": 0.702,
+          "exit_code": 12,
+          "states_found": 6,
+          "timed_out": false,
+          "trace_check": "positive-015"
+        },
+        "builtin-16": {
+          "distinct_states": 4,
+          "duration_seconds": 0.557,
+          "exit_code": 12,
+          "states_found": 4,
+          "timed_out": false,
+          "trace_check": "positive-016"
+        },
+        "builtin-17": {
+          "distinct_states": 6,
+          "duration_seconds": 0.569,
+          "exit_code": 12,
+          "states_found": 6,
+          "timed_out": false,
+          "trace_check": "positive-017"
+        },
+        "builtin-18": {
+          "distinct_states": 3,
+          "duration_seconds": 0.929,
+          "exit_code": 12,
+          "states_found": 3,
+          "timed_out": false,
+          "trace_check": "positive-018"
+        },
+        "builtin-19": {
+          "distinct_states": 3,
+          "duration_seconds": 0.57,
+          "exit_code": 12,
+          "states_found": 3,
+          "timed_out": false,
+          "trace_check": "positive-019"
+        },
+        "builtin-2": {
+          "distinct_states": 2,
+          "duration_seconds": 0.554,
+          "exit_code": 12,
+          "states_found": 2,
+          "timed_out": false,
+          "trace_check": "positive-002"
+        },
+        "builtin-20": {
+          "distinct_states": 3,
+          "duration_seconds": 0.562,
+          "exit_code": 12,
+          "states_found": 3,
+          "timed_out": false,
+          "trace_check": "positive-020"
+        },
+        "builtin-21": {
+          "distinct_states": 4,
+          "duration_seconds": 0.697,
+          "exit_code": 12,
+          "states_found": 4,
+          "timed_out": false,
+          "trace_check": "positive-021"
+        },
+        "builtin-22": {
+          "distinct_states": 7,
+          "duration_seconds": 0.575,
+          "exit_code": 12,
+          "states_found": 7,
+          "timed_out": false,
+          "trace_check": "positive-022"
+        },
+        "builtin-3": {
+          "distinct_states": 2,
+          "duration_seconds": 0.54,
+          "exit_code": 12,
+          "states_found": 2,
+          "timed_out": false,
+          "trace_check": "positive-003"
+        },
+        "builtin-4": {
+          "distinct_states": 2,
+          "duration_seconds": 0.735,
+          "exit_code": 12,
+          "states_found": 2,
+          "timed_out": false,
+          "trace_check": "positive-004"
+        },
+        "builtin-5": {
+          "distinct_states": 3,
+          "duration_seconds": 0.524,
+          "exit_code": 12,
+          "states_found": 3,
+          "timed_out": false,
+          "trace_check": "positive-005"
+        },
+        "builtin-6": {
+          "distinct_states": 3,
+          "duration_seconds": 0.678,
+          "exit_code": 12,
+          "states_found": 3,
+          "timed_out": false,
+          "trace_check": "positive-006"
+        },
+        "builtin-7": {
+          "distinct_states": 4,
+          "duration_seconds": 0.567,
+          "exit_code": 12,
+          "states_found": 4,
+          "timed_out": false,
+          "trace_check": "positive-007"
+        },
+        "builtin-8": {
+          "distinct_states": 4,
+          "duration_seconds": 0.616,
+          "exit_code": 12,
+          "states_found": 4,
+          "timed_out": false,
+          "trace_check": "positive-008"
+        },
+        "builtin-9": {
+          "distinct_states": 3,
+          "duration_seconds": 0.883,
+          "exit_code": 12,
+          "states_found": 3,
+          "timed_out": false,
+          "trace_check": "positive-009"
+        },
+        "include-mixed-queue": {
+          "action_counts": {},
+          "distinct_states": 10,
+          "duration_seconds": 0.926,
+          "exit_code": 12,
+          "seed": null,
+          "states_found": 10,
+          "strategy": "exhaustive",
+          "timed_out": false
+        }
+      },
+      "gate": "positive_inclusion",
+      "passed": true,
+      "summary": "23/23 checks passed."
+    },
+    {
+      "checks_run": 23,
+      "diagnostics": {
+        "builtin-1": {
+          "distinct_states": 2,
+          "duration_seconds": 0.534,
+          "exit_code": 0,
+          "states_found": 2,
+          "timed_out": false,
+          "trace_check": "negative-001"
+        },
+        "builtin-10": {
+          "distinct_states": 5,
+          "duration_seconds": 0.595,
+          "exit_code": 0,
+          "states_found": 5,
+          "timed_out": false,
+          "trace_check": "negative-010"
+        },
+        "builtin-11": {
+          "distinct_states": 5,
+          "duration_seconds": 0.597,
+          "exit_code": 0,
+          "states_found": 5,
+          "timed_out": false,
+          "trace_check": "negative-011"
+        },
+        "builtin-12": {
+          "distinct_states": 3,
+          "duration_seconds": 0.568,
+          "exit_code": 0,
+          "states_found": 3,
+          "timed_out": false,
+          "trace_check": "negative-012"
+        },
+        "builtin-13": {
+          "distinct_states": 1,
+          "duration_seconds": 0.544,
+          "exit_code": 0,
+          "states_found": 1,
+          "timed_out": false,
+          "trace_check": "negative-013"
+        },
+        "builtin-14": {
+          "distinct_states": 1,
+          "duration_seconds": 0.617,
+          "exit_code": 0,
+          "states_found": 1,
+          "timed_out": false,
+          "trace_check": "negative-014"
+        },
+        "builtin-15": {
+          "distinct_states": 2,
+          "duration_seconds": 0.6,
+          "exit_code": 0,
+          "states_found": 2,
+          "timed_out": false,
+          "trace_check": "negative-015"
+        },
+        "builtin-16": {
+          "distinct_states": 2,
+          "duration_seconds": 0.631,
+          "exit_code": 0,
+          "states_found": 2,
+          "timed_out": false,
+          "trace_check": "negative-016"
+        },
+        "builtin-17": {
+          "distinct_states": 7,
+          "duration_seconds": 0.571,
+          "exit_code": 0,
+          "states_found": 7,
+          "timed_out": false,
+          "trace_check": "negative-017"
+        },
+        "builtin-18": {
+          "distinct_states": 1,
+          "duration_seconds": 0.557,
+          "exit_code": 0,
+          "states_found": 1,
+          "timed_out": false,
+          "trace_check": "negative-018"
+        },
+        "builtin-19": {
+          "distinct_states": 1,
+          "duration_seconds": 0.57,
+          "exit_code": 0,
+          "states_found": 1,
+          "timed_out": false,
+          "trace_check": "negative-019"
+        },
+        "builtin-2": {
+          "distinct_states": 2,
+          "duration_seconds": 0.554,
+          "exit_code": 0,
+          "states_found": 2,
+          "timed_out": false,
+          "trace_check": "negative-002"
+        },
+        "builtin-20": {
+          "distinct_states": 2,
+          "duration_seconds": 0.638,
+          "exit_code": 0,
+          "states_found": 2,
+          "timed_out": false,
+          "trace_check": "negative-020"
+        },
+        "builtin-21": {
+          "distinct_states": 2,
+          "duration_seconds": 0.582,
+          "exit_code": 0,
+          "states_found": 2,
+          "timed_out": false,
+          "trace_check": "negative-021"
+        },
+        "builtin-22": {
+          "distinct_states": 2,
+          "duration_seconds": 0.546,
+          "exit_code": 0,
+          "states_found": 2,
+          "timed_out": false,
+          "trace_check": "negative-022"
+        },
+        "builtin-3": {
+          "distinct_states": 1,
+          "duration_seconds": 0.712,
+          "exit_code": 0,
+          "states_found": 1,
+          "timed_out": false,
+          "trace_check": "negative-003"
+        },
+        "builtin-4": {
+          "distinct_states": 1,
+          "duration_seconds": 0.555,
+          "exit_code": 0,
+          "states_found": 1,
+          "timed_out": false,
+          "trace_check": "negative-004"
+        },
+        "builtin-5": {
+          "distinct_states": 1,
+          "duration_seconds": 0.54,
+          "exit_code": 0,
+          "states_found": 1,
+          "timed_out": false,
+          "trace_check": "negative-005"
+        },
+        "builtin-6": {
+          "distinct_states": 1,
+          "duration_seconds": 0.562,
+          "exit_code": 0,
+          "states_found": 1,
+          "timed_out": false,
+          "trace_check": "negative-006"
+        },
+        "builtin-7": {
+          "distinct_states": 4,
+          "duration_seconds": 0.632,
+          "exit_code": 0,
+          "states_found": 4,
+          "timed_out": false,
+          "trace_check": "negative-007"
+        },
+        "builtin-8": {
+          "distinct_states": 4,
+          "duration_seconds": 0.611,
+          "exit_code": 0,
+          "states_found": 4,
+          "timed_out": false,
+          "trace_check": "negative-008"
+        },
+        "builtin-9": {
+          "distinct_states": 3,
+          "duration_seconds": 0.54,
+          "exit_code": 0,
+          "states_found": 3,
+          "timed_out": false,
+          "trace_check": "negative-009"
+        },
+        "exclude-unsafe-states": {
+          "action_counts": {},
+          "distinct_states": 390,
+          "duration_seconds": 1.112,
+          "exit_code": 0,
+          "seed": null,
+          "states_found": 935,
+          "strategy": "exhaustive",
+          "timed_out": false
+        }
+      },
+      "gate": "negative_exclusion",
+      "passed": true,
+      "summary": "23/23 checks passed."
+    },
+    {
+      "checks_run": 1,
+      "diagnostics": {
+        "accept-writer-basis": {
+          "action_counts": {},
+          "distinct_states": 33,
+          "duration_seconds": 0.855,
+          "exit_code": 12,
+          "seed": null,
+          "states_found": 33,
+          "strategy": "exhaustive",
+          "timed_out": false
+        }
+      },
+      "gate": "under_specification",
+      "passed": true,
+      "summary": "1/1 checks passed."
+    },
+    {
+      "checks_run": 1,
+      "diagnostics": {
+        "reject-invalid-projection": {
+          "action_counts": {},
+          "distinct_states": 390,
+          "duration_seconds": 0.863,
+          "exit_code": 0,
+          "seed": null,
+          "states_found": 935,
+          "strategy": "exhaustive",
+          "timed_out": false
+        }
+      },
+      "gate": "over_specification",
+      "passed": true,
+      "summary": "1/1 checks passed."
+    },
+    {
+      "checks_run": 2,
+      "diagnostics": {
+        "candidate-safety": {
+          "action_counts": {},
+          "distinct_states": 390,
+          "duration_seconds": 0.911,
+          "exit_code": 0,
+          "seed": null,
+          "states_found": 935,
+          "strategy": "exhaustive",
+          "timed_out": false
+        },
+        "hidden-safety": {
+          "action_counts": {},
+          "distinct_states": 21527,
+          "duration_seconds": 2.407,
+          "exit_code": 0,
+          "seed": null,
+          "states_found": 59674,
+          "strategy": "exhaustive",
+          "timed_out": false
+        }
+      },
+      "gate": "safety",
+      "passed": true,
+      "summary": "2/2 checks passed."
+    },
+    {
+      "checks_run": 5,
+      "diagnostics": {
+        "candidate-liveness": {
+          "action_counts": {},
+          "distinct_states": null,
+          "duration_seconds": 0.365,
+          "exit_code": 151,
+          "seed": null,
+          "states_found": null,
+          "strategy": "exhaustive",
+          "timed_out": false
+        },
+        "fair-progress": {
+          "action_counts": {},
+          "distinct_states": 390,
+          "duration_seconds": 0.969,
+          "exit_code": 0,
+          "seed": null,
+          "states_found": 935,
+          "strategy": "exhaustive",
+          "timed_out": false
+        },
+        "missing-admit-fairness": {
+          "action_counts": {},
+          "distinct_states": 390,
+          "duration_seconds": 0.841,
+          "exit_code": 13,
+          "seed": null,
+          "states_found": 935,
+          "strategy": "exhaustive",
+          "timed_out": false
+        },
+        "missing-finish-fairness": {
+          "action_counts": {},
+          "distinct_states": 390,
+          "duration_seconds": 0.69,
+          "exit_code": 13,
+          "seed": null,
+          "states_found": 935,
+          "strategy": "exhaustive",
+          "timed_out": false
+        },
+        "unfair-stutter": {
+          "action_counts": {},
+          "distinct_states": 390,
+          "duration_seconds": 0.907,
+          "exit_code": 13,
+          "seed": null,
+          "states_found": 935,
+          "strategy": "exhaustive",
+          "timed_out": false
+        }
+      },
+      "gate": "liveness",
+      "passed": false,
+      "summary": "4/5 checks passed."
+    },
+    {
+      "checks_run": 2,
+      "diagnostics": {
+        "actor-permutation": {
+          "action_counts": {},
+          "distinct_states": 21527,
+          "duration_seconds": 1.55,
+          "exit_code": 0,
+          "seed": null,
+          "states_found": 59674,
+          "strategy": "exhaustive",
+          "timed_out": false
+        },
+        "singleton-actor": {
+          "action_counts": {},
+          "distinct_states": 15,
+          "duration_seconds": 0.682,
+          "exit_code": 0,
+          "seed": null,
+          "states_found": 29,
+          "strategy": "exhaustive",
+          "timed_out": false
+        }
+      },
+      "gate": "robustness",
+      "passed": true,
+      "summary": "2/2 checks passed."
+    }
+  ],
+  "metrics": {
+    "tlc_distinct_states": 66614
+  },
+  "passed": false,
+  "schema_version": "1.0",
+  "submission_digest": "sha256:9774f35e091b64ac329002ef9393d0f1b0705adf8d20e0824a48e634644c74eb",
+  "task_digest": "sha256:a18d33e7148aead6fb5dbd22b95a6a6ae0b5c0fa3134edcd5944b1604036bd59",
+  "task_id": "readers-writers-fifo"
+}

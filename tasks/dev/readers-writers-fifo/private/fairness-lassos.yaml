@@ -1,0 +1,7 @@
+schema_version: "1.0"
+task_id: readers-writers-fifo
+cases:
+  - {case_id: fully-fair, check_id: fair-progress, fairness_variant: "all request, admission, and finish actions weakly fair", expected_liveness: true, description: "Every actor cycles through both modes."}
+  - {case_id: no-fair, check_id: unfair-stutter, fairness_variant: "all fairness omitted", expected_liveness: false, description: "Initial stuttering prevents all service."}
+  - {case_id: no-admit, check_id: missing-admit-fairness, fairness_variant: "all required fairness except Admit", expected_liveness: false, description: "A queued head request can remain forever."}
+  - {case_id: no-finish, check_id: missing-finish-fairness, fairness_variant: "all required fairness except Finish", expected_liveness: false, description: "An admitted actor can remain active forever."}

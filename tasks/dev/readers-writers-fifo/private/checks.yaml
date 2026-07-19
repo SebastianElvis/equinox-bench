@@ -1,11 +1,11 @@
 schema_version: "1.0"
 task_id: readers-writers-fifo
-oracle_digest: null
+oracle_digest: sha256:78f31a6e2ac7b950533df10cd99cf78a702a2ab0be3327cf049bcef56d1aba1e
 expected_action_coverage: [RequestRead, RequestWrite, Admit, Finish]
-minimum_mutants: 0
-positive_trace_count: 0
-negative_trace_count: 0
-fairness_lasso_count: 1
+minimum_mutants: 12
+positive_trace_count: 22
+negative_trace_count: 22
+fairness_lasso_count: 4
 checks:
   - {id: execute-small, gate: execution, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, max_states: 100000, description: Exhaust the two-actor model.}
   - {id: execute-medium, gate: execution, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, max_states: 1000000, description: Exhaust the three-actor model.}
@@ -17,7 +17,11 @@ checks:
   - {id: accept-writer-basis, gate: under_specification, module: Check.tla, config: reach-writer.cfg, expected: invariant_violation, timeout_seconds: 120, description: The oracle writer behavior is admitted.}
   - {id: reject-invalid-projection, gate: over_specification, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, description: Candidate states obey hidden FIFO safety constraints.}
   - {id: hidden-safety, gate: safety, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, description: Hidden safety holds for three actors.}
+  - {id: candidate-safety, gate: safety, module: Check.tla, config: candidate-safety.cfg, expected: success, timeout_seconds: 120, description: Execute candidate-authored Safety independently.}
   - {id: fair-progress, gate: liveness, module: Check.tla, config: liveness-fair.cfg, expected: success, timeout_seconds: 600, description: Every actor repeatedly reads and writes under weak fairness.}
+  - {id: candidate-liveness, gate: liveness, module: Check.tla, config: candidate-liveness.cfg, expected: success, timeout_seconds: 600, description: Execute candidate-authored Liveness under candidate Spec.}
   - {id: unfair-stutter, gate: liveness, module: Check.tla, config: liveness-unfair.cfg, expected: temporal_violation, timeout_seconds: 120, description: Removing fairness admits initial-state stuttering.}
+  - {id: missing-admit-fairness, gate: liveness, module: Check.tla, config: liveness-no-admit.cfg, expected: temporal_violation, timeout_seconds: 120, description: Without admission fairness a queued head may remain forever.}
+  - {id: missing-finish-fairness, gate: liveness, module: Check.tla, config: liveness-no-finish.cfg, expected: temporal_violation, timeout_seconds: 120, description: Without finish fairness an admitted actor may remain active forever.}
   - {id: actor-permutation, gate: robustness, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, description: Three symmetric actors preserve the verdict.}
   - {id: singleton-actor, gate: robustness, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, description: A singleton actor can alternate both modes.}

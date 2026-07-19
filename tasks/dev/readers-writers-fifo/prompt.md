@@ -10,7 +10,13 @@ and an actor. A single FIFO queue provides starvation-free service.
 Expose `readers`, `writers`, and `waiting` with the exact interface types.
 Initially both active sets and the request queue are empty.
 
+The representations are exact: `Mode == {"read", "write"}` and
+`Request == Mode \X Actor`; therefore `waiting \in Seq(Request)`. The mode
+values are quoted strings with exactly those spellings.
+
 ## Transitions
+
+Every parameter `a` is required to belong to `Actor`.
 
 - `RequestRead(a)` appends `<<"read", a>>` exactly when no queued read request
   already belongs to `a`. It does not change either active set.

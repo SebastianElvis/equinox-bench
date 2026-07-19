@@ -4,6 +4,9 @@ EXTENDS FiniteSets, Naturals, Sequences
 CONSTANT Actor
 ASSUME Actor # {}
 
+Mode == {"read", "write"}
+Request == Mode \X Actor
+
 VARIABLES readers, writers, waiting
 vars == <<readers, writers, waiting>>
 
@@ -14,11 +17,13 @@ Queued(mode) ==
 Init == /\ readers = {} /\ writers = {} /\ waiting = <<>>
 
 RequestRead(a) ==
+    /\ a \in Actor
     /\ a \notin Queued("read")
     /\ waiting' = Append(waiting, <<"read", a>>)
     /\ UNCHANGED <<readers, writers>>
 
 RequestWrite(a) ==
+    /\ a \in Actor
     /\ a \notin Queued("write")
     /\ waiting' = Append(waiting, <<"write", a>>)
     /\ UNCHANGED <<readers, writers>>
@@ -59,7 +64,7 @@ Spec == Init /\ [][Next]_vars /\ Fairness
 
 TypeOK ==
     /\ readers \subseteq Actor /\ writers \subseteq Actor
-    /\ waiting \in Seq({"read", "write"} \X Actor)
+    /\ waiting \in Seq(Request)
 
 Safety ==
     /\ TypeOK
