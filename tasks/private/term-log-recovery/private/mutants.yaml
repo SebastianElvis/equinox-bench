@@ -7,130 +7,93 @@ mutants:
   changed_assumption: Recovery fails to reset volatile commit progress.
   distinguishing_witness: positive-recovery-resets-commit
   machine_distinguished: true
-  audit_result_digest: sha256:640a29badf50e1e81152cdff5c910a9691cd4dc70a627e4bd951ca0e2d6d1868
-  failed_gates:
-  - positive_inclusion
+  audit_result_digest: sha256:b76b1d0162e42a42f9d0ff1921dd885c94a1906a60dd12de447e3ceb4fa810c9
+  failed_gates: [positive_inclusion]
 - mutant_id: timeout-same-term
   kind: stale_epoch
   description: Timeout does not advance the term.
   changed_assumption: Timeout does not advance the term.
   distinguishing_witness: positive-timeout
   machine_distinguished: true
-  audit_result_digest: sha256:0f6996ddf05a3903cde6f7db20c23b2954a940141dcbf7dfc5656a0d0f948c41
-  failed_gates:
-  - execution
-  - non_vacuity
-  - positive_inclusion
-  - negative_exclusion
-  - over_specification
-  - safety
-  - robustness
+  audit_result_digest: sha256:fc24c1834484f142ff9245e9514cf99308a929d7165ea614641b4e30542208a4
+  failed_gates: [positive_inclusion]
 - mutant_id: timeout-no-self-vote
   kind: missing_acknowledgement
   description: A candidate fails to persist its self-vote.
   changed_assumption: A candidate fails to persist its self-vote.
   distinguishing_witness: positive-timeout
   machine_distinguished: true
-  audit_result_digest: sha256:eb16a861734c48c415bf10b353f2d3f286c0bd32fb31d7f9a3741a323f6f8270
-  failed_gates:
-  - execution
+  audit_result_digest: sha256:21e86323f4f63f5c5aa3cb244310e9ca24cb0c7dd7b02f6d81c5f1373b54cfd4
+  failed_gates: [positive_inclusion]
 - mutant_id: vote-ignores-log-freshness
   kind: dropped_guard
   description: GrantVote ignores log freshness.
   changed_assumption: GrantVote ignores log freshness.
   distinguishing_witness: negative-outdated-log-vote
   machine_distinguished: true
-  audit_result_digest: sha256:34e9e4a71607c116cb5653bb268cc84887bf527db9b93c5b643aa6840c1aae78
-  failed_gates:
-  - execution
-  - negative_exclusion
+  audit_result_digest: sha256:8a4a56195a4aed015fc2852fbe18890ad0da471423c64566e64324cc76f3fdf9
+  failed_gates: [negative_exclusion]
 - mutant_id: vote-allows-double-vote
   kind: dropped_guard
   description: A voter may switch candidates in one term.
   changed_assumption: A voter may switch candidates in one term.
   distinguishing_witness: negative-double-vote
   machine_distinguished: true
-  audit_result_digest: sha256:51b2a0a1c73358ccf1ac42d8d01af6c699dc40e44264d794669cc617f7c8284e
-  failed_gates:
-  - execution
-  - negative_exclusion
+  audit_result_digest: sha256:17a4fbcbfe3c13a2109af1e8299c3ddf837dd3d89e8b60db766fdfdd2255ab09
+  failed_gates: [negative_exclusion]
 - mutant_id: leader-without-quorum
   kind: quorum_threshold
   description: A candidate becomes leader without a strict majority.
   changed_assumption: A candidate becomes leader without a strict majority.
   distinguishing_witness: negative-leader-without-majority
   machine_distinguished: true
-  audit_result_digest: sha256:145f2357a43a0c3344baf617431a57ddebd8fed965880769211cb5e4f4e0dd78
-  failed_gates:
-  - execution
-  - negative_exclusion
-  - over_specification
-  - safety
-  - robustness
+  audit_result_digest: sha256:1a4e84ad6e0f895ef36f947e46b34f8c692e1627c8115717cbc2243048cfa303
+  failed_gates: [negative_exclusion]
 - mutant_id: append-max-term
   kind: stale_epoch
   description: Client entries use MaxTerm instead of the leader's current term.
   changed_assumption: Client entries use MaxTerm instead of the leader's current term.
-  distinguishing_witness: positive-append-client
+  distinguishing_witness: positive-singleton-commit
   machine_distinguished: true
-  audit_result_digest: sha256:b7d3304f1666fc2b8984e1be3c016b1143c8692091c3a79ece6564552117ff67
-  failed_gates:
-  - positive_inclusion
-  - negative_exclusion
+  audit_result_digest: sha256:8405e1b08b5a043ffc06a641215e60ad7b61db7e988d9d3b80d29bca1002cac3
+  failed_gates: [positive_inclusion]
 - mutant_id: replicate-never-backtracks
   kind: dropped_guard
   description: Replication treats every prefix as matching.
   changed_assumption: Replication treats every prefix as matching.
   distinguishing_witness: positive-conflict-replacement
   machine_distinguished: true
-  audit_result_digest: sha256:abd0fd80f91ff1ec54810c64656d60e6840f81db3028da407530ac10bcee8e93
-  failed_gates:
-  - positive_inclusion
+  audit_result_digest: sha256:c4240e4426a8fc4e22914898f58529c98d7c0cf60a008bbffe073d634db6fa41
+  failed_gates: [positive_inclusion]
 - mutant_id: commit-without-majority
   kind: quorum_threshold
   description: AdvanceCommit ignores majority replication.
   changed_assumption: AdvanceCommit ignores majority replication.
   distinguishing_witness: negative-commit-without-majority
   machine_distinguished: true
-  audit_result_digest: sha256:c1a86f50de6ae85815fb7205660a16a97616f3cebbb7006f91de1b9d2c65151d
-  failed_gates:
-  - execution
-  - negative_exclusion
-  - liveness
+  audit_result_digest: sha256:7866b3df22d1340ffb94e3b08de976b11539c0aee7ff2d11aa9a6d425643c4c6
+  failed_gates: [negative_exclusion]
 - mutant_id: commit-older-term
   kind: stale_epoch
   description: An older-term entry may directly justify commit advancement.
   changed_assumption: An older-term entry may directly justify commit advancement.
   distinguishing_witness: negative-commit-older-term-alone
   machine_distinguished: true
-  audit_result_digest: sha256:07de2b21bdb0508e0c351a44ac726154acbbbc86ca97c0c417463b98b72a7f09
-  failed_gates:
-  - negative_exclusion
+  audit_result_digest: sha256:cf4568a7a61745c28907f3ab9099a186ce86b000b9f6e80df64387911743991f
+  failed_gates: [negative_exclusion]
 - mutant_id: omit-replication-fairness
   kind: weakened_fairness
   description: Remove weak fairness for replication.
   changed_assumption: Remove weak fairness for replication.
   distinguishing_witness: no-replication-progress
   machine_distinguished: true
-  audit_result_digest: sha256:710db7b4b8c9c16fe26ae0a1b126d67bd47317480d27d980d71b829d1eebef92
-  failed_gates:
-  - execution
-  - negative_exclusion
-  - over_specification
-  - safety
-  - liveness
-  - robustness
+  audit_result_digest: sha256:6a4e7b071fee27935181998d8efa3da51a65e47d693d864d1c7d0937a1f3e4ec
+  failed_gates: [liveness]
 - mutant_id: omit-advance-fairness
   kind: weakened_fairness
   description: Remove weak fairness for commit advancement.
   changed_assumption: Remove weak fairness for commit advancement.
   distinguishing_witness: no-commit-progress
   machine_distinguished: true
-  audit_result_digest: sha256:a7eafda552dadcd9b2419637e9805e51365645bd43c941145d98b4ebd41c5660
-  failed_gates:
-  - execution
-  - negative_exclusion
-  - over_specification
-  - safety
-  - liveness
-  - robustness
+  audit_result_digest: sha256:39877f356bafbc6aeb938a818537775c3fbf9389333520f65b967b61be495159
+  failed_gates: [liveness]

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "task_id": "term-log-recovery",
+  "evaluated_task_digest": "sha256:857be05b71a1d92b925ba15c250aab3b7579cf3cae978a8be5b4531216d4a427",
+  "counterfactuals": [
+    {
+      "id": "safety-false",
+      "changed_operator": "Safety",
+      "expected_failed_gate": "safety",
+      "observed_failed_gates": ["safety"],
+      "result_digest": "sha256:b22dc276e412fc244bb7e5acea357f5f49f3dbfc2939074995048039e01ec732"
+    },
+    {
+      "id": "liveness-false",
+      "changed_operator": "Liveness",
+      "expected_failed_gate": "liveness",
+      "observed_failed_gates": ["liveness"],
+      "result_digest": "sha256:1dd665d49ed51e7316407ba7cd9d71f6bdba25ad97214c3e4ddc924de5afeaef"
+    }
+  ],
+  "passed": true
+}

@@ -174,6 +174,15 @@ networkless evaluator at digest
 `sha256:d09eaf366fdb5765ad18695eac072b2a8af9540d1650f058c74a9efbe2b44455`,
 with 40 traces, 12/12 mutant kills, five fairness cases, and 187,307 states per
 official submission.
+The artifact-derived term-and-log recovery task preserves Raft’s persistent
+term, vote, and log state while making volatile recovery reset, election
+freshness, prefix repair, current-term commit, and conditional progress
+independently testable. Its exact public record/control contract, direct TLA+
+oracle, and genuine PlusCal model pass all ten gates in the pinned networkless
+evaluator at digest
+`sha256:857be05b71a1d92b925ba15c250aab3b7579cf3cae978a8be5b4531216d4a427`,
+with 40 traces, 12/12 mutant kills, four fairness cases, and 335,690 states per
+official submission.
 Scored-set construction now includes an audited expert Wait-Free Eras memory
 reclamation task from PPoPP 2020. It has 40 machine-audited traces, 13 killed
 mutants, five fairness cases, matching local/networkless-Docker all-gate

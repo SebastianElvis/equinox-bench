@@ -7,8 +7,18 @@
 `[term |-> t, value |-> v]`. A strict majority is any subset of `Server` whose
 cardinality is more than half of `Cardinality(Server)`.
 
-The exact observable variables and action signatures are declared in
-`task/interface.yaml`. State is split into persistent state (`term`,
+Use these exact public type aliases:
+
+```tla
+Role == {"follower", "candidate", "leader"}
+Entry == [term : 1..MaxTerm, value : Value]
+ElectionRecord == [term : 1..MaxTerm, leader : Server]
+CommitRecord == [index : 1..MaxLog, entry : Entry]
+```
+
+All three roles are the exact quoted TLA+ strings above. `Nil` is the supplied
+model constant, not the string `"Nil"`. The exact observable variables and
+action signatures are declared in `task.yaml`. State is split into persistent state (`term`,
 `votedFor`, and `log`), volatile per-server state (`role`, `commitIndex`,
 `votes`, `nextIndex`, and `matchIndex`), availability (`up`), and two monotone
 history variables (`elected` and `committed`).

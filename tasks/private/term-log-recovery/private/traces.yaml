@@ -11,6 +11,8 @@ witnesses:
     post:
       term: '[term EXCEPT ![s0] = 1]'
       role: '[role EXCEPT ![s0] = "candidate"]'
+      votedFor: '[votedFor EXCEPT ![s0] = s0]'
+      votes: '[votes EXCEPT ![s0] = {s0}]'
   config: small
   machine_validated: true
   audit_result_digest: sha256:15d85ea2a8c5236ab3517608cd824a9704148ce93c9cc9514ce3040629533767

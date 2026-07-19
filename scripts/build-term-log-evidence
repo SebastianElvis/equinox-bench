@@ -42,7 +42,11 @@ commit_one = [*append_one, step("AdvanceCommit", "s0")]
 
 positive = [
     witness("positive-timeout", "positive", "A follower starts a higher-term election.", [
-        step("Timeout", "s0", term='[term EXCEPT ![s0] = 1]', role='[role EXCEPT ![s0] = "candidate"]')
+        step("Timeout", "s0",
+             term='[term EXCEPT ![s0] = 1]',
+             role='[role EXCEPT ![s0] = "candidate"]',
+             votedFor='[votedFor EXCEPT ![s0] = s0]',
+             votes='[votes EXCEPT ![s0] = {s0}]')
     ]),
     witness("positive-crash", "positive", "A running server crashes.", [
         step("Crash", "s0", up='[up EXCEPT ![s0] = FALSE]')

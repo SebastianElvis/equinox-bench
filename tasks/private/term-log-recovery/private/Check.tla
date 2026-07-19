@@ -42,6 +42,10 @@ HiddenLiveness ==
     \A l \in Server, q \in SUBSET Server :
       HiddenPending(l, q) ~> HiddenResolved(l, q)
 
+HiddenRequiredFairness ==
+    /\ \A l, f \in Server : WF_Obs(Replicate(l, f))
+    /\ \A l \in Server : WF_Obs(AdvanceCommit(l))
+
 CandidateExists == \E s \in Server : role[s] = "candidate"
 LeaderExists == \E s \in Server : role[s] = "leader"
 DownExists == \E s \in Server : ~up[s]

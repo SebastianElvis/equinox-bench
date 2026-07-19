@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "task_id": "term-log-recovery",
+  "task_digest": "sha256:857be05b71a1d92b925ba15c250aab3b7579cf3cae978a8be5b4531216d4a427",
+  "cases": [
+    {
+      "case_id": "fixed-majority-progress",
+      "variant": "full per-pair Replicate and per-leader AdvanceCommit weak fairness",
+      "expected_liveness": true,
+      "observed_liveness": true,
+      "check_id": "fair-progress",
+      "evidence": "curation/mutants/term-log-recovery/direct-local-score.json",
+      "evidence_digest": "sha256:fb5473fb1c5b069756d876c5d70dc0aec0ac1242be2b47a1844a6537dc528bf6"
+    },
+    {
+      "case_id": "completely-unfair-stutter",
+      "variant": "no action fairness",
+      "expected_liveness": false,
+      "observed_liveness": false,
+      "check_id": "unfair-stutter",
+      "evidence": "curation/mutants/term-log-recovery/direct-local-score.json",
+      "evidence_digest": "sha256:fb5473fb1c5b069756d876c5d70dc0aec0ac1242be2b47a1844a6537dc528bf6"
+    },
+    {
+      "case_id": "no-replication-progress",
+      "variant": "AdvanceCommit fairness without Replicate fairness",
+      "expected_liveness": false,
+      "observed_liveness": false,
+      "check_id": "missing-replication-fairness",
+      "evidence": "curation/mutants/term-log-recovery/direct-local-score.json",
+      "evidence_digest": "sha256:fb5473fb1c5b069756d876c5d70dc0aec0ac1242be2b47a1844a6537dc528bf6"
+    },
+    {
+      "case_id": "no-commit-progress",
+      "variant": "Replicate fairness without AdvanceCommit fairness",
+      "expected_liveness": false,
+      "observed_liveness": false,
+      "check_id": "missing-advance-fairness",
+      "evidence": "curation/mutants/term-log-recovery/direct-local-score.json",
+      "evidence_digest": "sha256:fb5473fb1c5b069756d876c5d70dc0aec0ac1242be2b47a1844a6537dc528bf6"
+    }
+  ],
+  "passed": true
+}
