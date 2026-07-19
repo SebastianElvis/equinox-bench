@@ -20,11 +20,16 @@ Status: `machine_audited_pending_independent_expert_review`.
 - Fairness/lasso cases: 8, comprising three expected-progress cases and five
   controlled missing-fairness violations.
 
-## Networkless Docker results
+## Historical networkless Docker results
 
-Both direct TLA+ and translated PlusCal pass all ten mandatory gates:
+Before the exact-contract remediation, both direct TLA+ and translated PlusCal
+passed all ten mandatory gates:
 package/build, execution, non-vacuity, positive inclusion, negative exclusion,
 under-specification, over-specification, safety, liveness, and robustness.
+
+Those Docker files remain historical evidence at their recorded task digest;
+they must not be presented as results for the remediated digest. The remediated
+package is validated locally pending a future Docker rerun.
 
 The evaluator API independence audit passes with `valid: true` across 23
 private configurations and `Check.tla`. Hidden maximum selection is defined
@@ -48,6 +53,17 @@ The translated PlusCal execution has the same projected distinct-state counts
 in every scope. Its total diagnostic count differs by four states because the
 evaluator also accounts for package/translation diagnostics; projected
 behavior is identical.
+
+## Contract and property diagnostics
+
+The public contract exposes five exact TLA+ aliases and exact types for all
+eight variables. Contract lint checks all five aliases and eight variables
+without relying on prose-only record descriptions.
+
+The evaluator independently checks candidate `Safety` and candidate
+`Liveness`, alongside hidden safety/liveness and required-fairness checks.
+Controlled local `Safety == FALSE` and `Liveness == FALSE` submissions are
+required to fail only their corresponding property gate.
 
 ## Reproduction commands
 

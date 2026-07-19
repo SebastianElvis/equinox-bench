@@ -203,11 +203,13 @@ classic collision recovery. It preserves distinct quorum families, direct
 conflicting fast votes, Lamport's O4 potentially-chosen test over reporting
 and fast-quorum intersections, forced versus free recovery choices, ballot
 fencing, and ballot-local learning. The final task digest is
-`sha256:024b1b6dbc4b172eb1d2f9fdce1f323fae6fbc5d6961a147296f6bfd8aa0eb2b`.
+`sha256:09517c1693d33c96580037da63410426917ba5f73dca238982afac90bb6476b8`.
 Direct TLA+ and translated PlusCal pass all ten gates in networkless Docker
 with identical projected execution scopes. The task has 48/48 audited traces,
 12/12 killed mutants, eight fairness cases, and a private evaluator that
-passes the 23-configuration candidate-API isolation audit. Independent
+passes the 24-configuration candidate-API isolation audit. Candidate-authored
+`Safety` and `Liveness` are now semantically evaluated with isolated false
+counterfactuals. Independent
 artifact-to-oracle review, blind reconstruction, and release signoff remain
 outstanding.
 
@@ -1054,11 +1056,11 @@ Before claiming completion:
 2. Repair and re-freeze the remaining observable-contract blockers, beginning
    with Disk Paxos. Then
    migrate all prompt-only manifests through `lint-contract`. The completed
-   rolling audit currently has 22 passes, 27 prompt-only contracts, and 0
+   rolling audit currently has 23 passes, 26 prompt-only contracts, and 0
    blockers across 49 committed tasks; see
    [`docs/OBSERVABLE-API-AUDIT.md`](OBSERVABLE-API-AUDIT.md).
 3. Add candidate-property diagnostics and counterfactual submissions for the
-   seven tasks whose required `Safety` or `Liveness` operator is currently only
+   six tasks whose required `Safety` or `Liveness` operator is currently only
    parsed, not semantically evaluated.
 4. Migrate frozen task evidence to the rebuilt evaluator image and publish the
    same immutable image through a remote registry before public release.

@@ -32,6 +32,28 @@ Use these exact record fields:
 - promise: `acc`, `bal`, `prevBal`, `prevVal`;
 - classic request: `bal`, `val`.
 
+Expose the following exact public type aliases:
+
+- `Ballot == 0..MaxBallot`;
+- `ClassicBallot == Ballot \ FastBallot`;
+- `VoteRecord == [acc : Acceptor, bal : Ballot, val : Value]`;
+- `PromiseRecord == [acc : Acceptor, bal : ClassicBallot,
+  prevBal : {-1} \cup Ballot, prevVal : Value \cup {None}]`; and
+- `ClassicRequestRecord == [bal : ClassicBallot, val : Value]`.
+
+The exact observable variable types are:
+
+| Variable | Exact TLA+ type |
+|---|---|
+| `proposed` | `SUBSET Value` |
+| `fastStarted` | `SUBSET FastBallot` |
+| `prepareReq` | `SUBSET ClassicBallot` |
+| `maxPromised` | `[Acceptor -> ({-1} \cup Ballot)]` |
+| `votes` | `SUBSET VoteRecord` |
+| `promises` | `SUBSET PromiseRecord` |
+| `classicReq` | `SUBSET ClassicRequestRecord` |
+| `learned` | `SUBSET Value` |
+
 ## Initial state
 
 All observable sets are empty. Every acceptor's `maxPromised` is `-1`.
@@ -81,8 +103,8 @@ Votes from different ballots cannot be combined.
 
 ## Properties and fairness
 
-`TypeOK` checks all constant assumptions, record schemas, bounds, and
-observable variable types.
+`TypeOK` checks all constant assumptions, the exact public aliases and record
+schemas above, bounds, and observable variable types.
 
 `Safety` includes `TypeOK`, agreement across fast and classic ballots, every
 learned value being chosen, every classic request obeying the recovery rule,

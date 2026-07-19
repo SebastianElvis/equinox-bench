@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "task_id": "fast-paxos",
+  "evaluated_task_digest": "sha256:09517c1693d33c96580037da63410426917ba5f73dca238982afac90bb6476b8",
+  "counterfactuals": [
+    {
+      "id": "safety-false",
+      "changed_operator": "Safety",
+      "expected_failed_gate": "safety",
+      "observed_failed_gates": ["safety"],
+      "result": "safety-false-local-score.json",
+      "result_digest": "sha256:27132d4c10e473f21f2469b1ea7d2cf1d8f517f3af2573549345c18504f6d30f"
+    },
+    {
+      "id": "liveness-false",
+      "changed_operator": "Liveness",
+      "expected_failed_gate": "liveness",
+      "observed_failed_gates": ["liveness"],
+      "result": "liveness-false-local-score.json",
+      "result_digest": "sha256:aeee4dd6921f0d702a27582ab529231494b5582a8250375c3db146b914d771bf"
+    }
+  ],
+  "passed": true
+}

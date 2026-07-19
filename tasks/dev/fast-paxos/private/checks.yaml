@@ -145,13 +145,20 @@ checks:
   expected: success
   timeout_seconds: 120
   description: Fast/classic agreement and Lamport's recovery rule hold.
+- id: candidate-safety
+  gate: safety
+  module: Check.tla
+  config: safety-candidate.cfg
+  expected: success
+  timeout_seconds: 120
+  description: The candidate-authored Safety invariant holds independently.
 - id: candidate-liveness
   gate: liveness
   module: Check.tla
   config: liveness-candidate.cfg
   expected: success
   timeout_seconds: 120
-  description: Every chosen value is eventually learned.
+  description: The candidate-authored Liveness property holds independently.
 - id: required-fairness
   gate: liveness
   module: Check.tla

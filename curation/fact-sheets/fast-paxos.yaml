@@ -48,6 +48,22 @@ operational_model:
     authentication: non-Byzantine role identities
   fairness:
     - weak fairness for every declared action instance
+observable_contract:
+  type_definitions:
+    Ballot: 0..MaxBallot
+    ClassicBallot: Ballot \ FastBallot
+    VoteRecord: "[acc : Acceptor, bal : Ballot, val : Value]"
+    PromiseRecord: "[acc : Acceptor, bal : ClassicBallot, prevBal : {-1} \\cup Ballot, prevVal : Value \\cup {None}]"
+    ClassicRequestRecord: "[bal : ClassicBallot, val : Value]"
+  variables:
+    proposed: SUBSET Value
+    fastStarted: SUBSET FastBallot
+    prepareReq: SUBSET ClassicBallot
+    maxPromised: "[Acceptor -> ({-1} \\cup Ballot)]"
+    votes: SUBSET VoteRecord
+    promises: SUBSET PromiseRecord
+    classicReq: SUBSET ClassicRequestRecord
+    learned: SUBSET Value
 properties:
   safety:
     - agreement across fast and classic ballots
@@ -71,5 +87,20 @@ review:
   expert_a: benchmark-curator-fastpaxos
   expert_b: null
   expert_c: null
-  review_status: machine_audited_pending_independent_expert_review
+  review_status: networkless_docker_verified_pending_independent_expert_review
   disposition: selected_for_public_development
+machine_evidence:
+  task_digest: sha256:09517c1693d33c96580037da63410426917ba5f73dca238982afac90bb6476b8
+  evaluator_source_commit: 164023f
+  evaluator_image: tla-agent-bench@sha256:7333fbce28926b4835304cffeaf0ad1dbe4fbba01cb7419acbae876d398f8f69
+  execution_mode: networkless_docker
+  workers: 8
+  direct_result: curation/mutants/fast-paxos/golden-refreeze-docker-score.json
+  direct_result_digest: sha256:12bca4aecc2dc55ee4c465bb47917bef739ebfb3704b730c583d10d094832cac
+  pluscal_result: curation/mutants/fast-paxos/pluscal-refreeze-docker-score.json
+  pluscal_result_digest: sha256:1d9367f52e814b08864afdf34332ed73ef909f1eada9c6f5d9d07d5b1afee12c
+  trace_count: 48
+  fairness_lasso_count: 8
+  retained_mutants: 12
+  mutant_kill_rate: 1.0
+  counterfactuals: curation/mutants/fast-paxos/property-counterfactuals.json

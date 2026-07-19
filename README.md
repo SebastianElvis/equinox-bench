@@ -93,6 +93,13 @@ volatile process recovery, per-disk write-before-read ordering, and historical
 agreement after output-erasing crashes. It has 47 projected traces, 14 killed
 mutants, four fairness cases, and pinned paper, artifact, and license
 references.
+Fast Paxos now exposes exact ballot, vote, promise, and recovery-request
+record aliases and executes candidate-authored safety and liveness
+diagnostics. Its refrozen direct TLA+ and genuine PlusCal submissions pass all
+ten gates in the pinned networkless evaluator at digest
+`sha256:09517c1693d33c96580037da63410426917ba5f73dca238982afac90bb6476b8`,
+with 48 traces, 12/12 mutant kills, eight fairness cases, and 33,323 states per
+official submission.
 Raft adds persistent election and log state, delayed unordered RPCs,
 up-to-date voting, conflict truncation, current-term commitment, and
 state-machine application. Its direct and genuine PlusCal goldens pass all ten

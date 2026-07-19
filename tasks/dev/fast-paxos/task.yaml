@@ -19,14 +19,20 @@ constants:
   MaxBallot: nonnegative_integer
   None: model_value_outside_Value
 observable:
+  type_definitions:
+    Ballot: "0..MaxBallot"
+    ClassicBallot: "Ballot \\ FastBallot"
+    VoteRecord: "[acc : Acceptor, bal : Ballot, val : Value]"
+    PromiseRecord: "[acc : Acceptor, bal : ClassicBallot, prevBal : {-1} \\cup Ballot, prevVal : Value \\cup {None}]"
+    ClassicRequestRecord: "[bal : ClassicBallot, val : Value]"
   variables:
     - {name: proposed, tla_type: "SUBSET Value", description: "Values submitted by clients."}
     - {name: fastStarted, tla_type: "SUBSET FastBallot", description: "Fast ballots opened for direct acceptor voting."}
-    - {name: prepareReq, tla_type: "SUBSET ((0..MaxBallot) minus FastBallot)", description: "Classic recovery prepares."}
-    - {name: maxPromised, tla_type: "[Acceptor -> {-1} union 0..MaxBallot]", description: "Highest ballot promised or voted by each acceptor."}
-    - {name: votes, tla_type: "set of acceptor-ballot-value records", description: "Persistent votes from fast and classic ballots."}
-    - {name: promises, tla_type: "set of acceptor-recovery-ballot-prior-vote records", description: "Persistent phase-one replies."}
-    - {name: classicReq, tla_type: "set of classic-ballot-value records", description: "Coordinator recovery requests."}
+    - {name: prepareReq, tla_type: "SUBSET ClassicBallot", description: "Classic recovery prepares."}
+    - {name: maxPromised, tla_type: "[Acceptor -> ({-1} \\cup Ballot)]", description: "Highest ballot promised or voted by each acceptor."}
+    - {name: votes, tla_type: "SUBSET VoteRecord", description: "Persistent votes from fast and classic ballots."}
+    - {name: promises, tla_type: "SUBSET PromiseRecord", description: "Persistent phase-one replies."}
+    - {name: classicReq, tla_type: "SUBSET ClassicRequestRecord", description: "Coordinator recovery requests."}
     - {name: learned, tla_type: "SUBSET Value", description: "Values learned from valid quorum certificates."}
   actions:
     - {name: Submit, parameters: [v], description: "Submit one client value."}

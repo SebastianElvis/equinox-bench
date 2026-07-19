@@ -7,7 +7,7 @@ mutants:
   changed_assumption: Fast decisions require every member of a fast quorum.
   distinguishing_witness: negative-learn-fast-minority
   machine_distinguished: true
-  audit_result_digest: sha256:375e3fc3679a6fcdf8882d56da9555e93745b6929130c2f12ab20f6c5c2e9c06
+  audit_result_digest: sha256:6234a18571c1817aa26ed412c5a9b0288a6bdf57298bf441501243fd71c6c90e
   failed_gates:
   - execution
   - positive_inclusion
@@ -22,7 +22,7 @@ mutants:
   changed_assumption: A unique potential fast choice constrains recovery.
   distinguishing_witness: negative-forced-recovery-wrong-value
   machine_distinguished: true
-  audit_result_digest: sha256:23ad474a49712e5f0fa3d044bdf3001c4b76b10513466c3700b39a524953ad72
+  audit_result_digest: sha256:1a132cb25f3475952f308385f432c4b229113e6385094d84ba195f4db24dcac5
   failed_gates:
   - execution
   - positive_inclusion
@@ -37,7 +37,7 @@ mutants:
   changed_assumption: Fast values originate in client proposals.
   distinguishing_witness: negative-fast-vote-unproposed
   machine_distinguished: true
-  audit_result_digest: sha256:560ca36017d98a45054d0b44ee46ef8f8f1f55cacc37d813f53c32c8bebda1a3
+  audit_result_digest: sha256:a3491592b61ab7543b248b8df5418a96ec17d8323c0ad15c6702234da063036e
   failed_gates:
   - execution
   - positive_inclusion
@@ -52,7 +52,7 @@ mutants:
   changed_assumption: Promises fence lower fast ballots.
   distinguishing_witness: negative-fast-vote-after-higher-promise
   machine_distinguished: true
-  audit_result_digest: sha256:bfc28931b31759c15af02c8e81b61fd01b74e00741f22bc8c5581fc2bea132cc
+  audit_result_digest: sha256:0507f99eb364ad94a22ef7bfe2364b77f981b6e4ad6693e82c1811bc5eaca989
   failed_gates:
   - execution
   - positive_inclusion
@@ -67,7 +67,7 @@ mutants:
   changed_assumption: Each acceptor casts at most one vote per ballot.
   distinguishing_witness: negative-repeat-fast-vote
   machine_distinguished: true
-  audit_result_digest: sha256:8cff74d3f165b67f018f20d1f2556770428aee01629c5f89b4b0ac9e8bbd01c0
+  audit_result_digest: sha256:e5ffa0d573a01534caa83f4f1bb3669dc029784493e98b542c2231b41592b52c
   failed_gates:
   - execution
   - positive_inclusion
@@ -82,7 +82,7 @@ mutants:
   changed_assumption: Promises strictly raise the promised ballot.
   distinguishing_witness: negative-repeat-promise
   machine_distinguished: true
-  audit_result_digest: sha256:f5112bee332b3f3b1bda911eba21a59e0e26c22bd9b7d66a3c08ecfcc121adab
+  audit_result_digest: sha256:4710fac796f4f066e3ca282aa431d812292e678eb877421618b89ad51926d6b2
   failed_gates:
   - negative_exclusion
 - mutant_id: promise-forgets-vote
@@ -91,7 +91,7 @@ mutants:
   changed_assumption: Recovery reports the acceptor's highest persisted vote.
   distinguishing_witness: positive-forced-recovery
   machine_distinguished: true
-  audit_result_digest: sha256:7381d74cce16da2b129484c0cc8c7535b4b6aaf0353f376c92e4c9e88988c116
+  audit_result_digest: sha256:276e9e7fa49f8b606a4de34f8e2ff5c821ff527c43eb73d166a6cd396ff339ee
   failed_gates:
   - execution
   - non_vacuity
@@ -107,7 +107,7 @@ mutants:
   changed_assumption: One classic ballot carries one recovery value.
   distinguishing_witness: negative-second-recovery-value
   machine_distinguished: true
-  audit_result_digest: sha256:a2fdcdad058127e770e92b1b33221af787c430fe543111d4daf39e227cbc97cb
+  audit_result_digest: sha256:b83f7991aafa6f0e2544513cbd7861f8c3fcb45ba2a0bb8ec2f5a33888263a28
   failed_gates:
   - execution
   - positive_inclusion
@@ -122,7 +122,7 @@ mutants:
   changed_assumption: Classic voting respects the maximum promised ballot.
   distinguishing_witness: negative-classic-vote-after-higher-promise
   machine_distinguished: true
-  audit_result_digest: sha256:4a1863c4034322716804e2e6d5f9b47b007ba6bf65ac3db7f204970cf4debcb8
+  audit_result_digest: sha256:439f46946d010b49ce2d028144fb39e6990d3c93bcaa7d8a70dbbf81ae6dfc63
   failed_gates:
   - execution
   - negative_exclusion
@@ -133,7 +133,7 @@ mutants:
   changed_assumption: Classic votes acknowledge a sent coordinator request.
   distinguishing_witness: negative-classic-vote-before-request
   machine_distinguished: true
-  audit_result_digest: sha256:c40329207b1cef1e274919590b4b244bf8b3f1ff27ae4cf17de378c51b297ac0
+  audit_result_digest: sha256:9436cfb9c000cfa3d3e4e5bb5b34dcf8e2ba46da7dd0008c6cac4002a1a28116
   failed_gates:
   - execution
   - positive_inclusion
@@ -149,7 +149,7 @@ mutants:
   changed_assumption: Learning requires a classic or fast quorum certificate.
   distinguishing_witness: negative-learn-no-votes
   machine_distinguished: true
-  audit_result_digest: sha256:f48aa079fa59e8c5e3e9d263f717cec64069866450cc9d70f4f27f4dba39ad26
+  audit_result_digest: sha256:f8ad6a3cba1687c4744da368ba4e50a5d7b02d9ddead5a53435eb6b7d17ce17c
   failed_gates:
   - execution
   - positive_inclusion
@@ -164,6 +164,6 @@ mutants:
   changed_assumption: Recovery actions are weakly fair.
   distinguishing_witness: positive-edge-recovery
   machine_distinguished: true
-  audit_result_digest: sha256:dc4a31110ef975662c26d5792bfb9a7bc49795fdd0cc817e19fedb185a641a36
+  audit_result_digest: sha256:3f9599cb7bf3e4e8c298488d7195fcfe81e8a6084d067d04d7598ba494630908
   failed_gates:
   - liveness
