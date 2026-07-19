@@ -263,6 +263,13 @@ dedicated multi-hold scope exhausts 18,204 distinct states and checks that one
 touch cannot replace another batch's protection record. The reclamation
 liveness contract is explicitly conditional on a batch eventually remaining
 unheld, preventing environment re-touch from invalidating the claim.
+Seed-1 frontier calibration is complete on this frozen digest. Fable 5
+exhausted 267,328 reported tokens without a valid package. GPT-5.6 Sol
+produced a valid package but exhausted 6,121,542 verified tokens and passed
+only 4/10 gate families, with semantic failures in execution, negative
+exclusion, over-specification, safety, liveness, and robustness. A separate
+network-disabled Docker rescore reproduced the Sol result exactly; see
+[`docs/calibration/scored-004-seed1.md`](calibration/scored-004-seed1.md).
 Independent source/model review, adjudication, leakage review, blind
 reconstruction, and release signoff remain.
 

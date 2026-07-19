@@ -78,6 +78,8 @@ The current results are pilot diagnostics, not a release score:
 | drift-fenced-quorum-lease | Codex / GPT-5.6 Sol | 1 | 3,071,655 | 10/10 gates after task/evaluator correction | fail: token limit |
 | chase-lev-work-stealing-deque | Claude Code / Fable 5 | 1 | 290,009 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
 | chase-lev-work-stealing-deque | Codex / GPT-5.6 Sol | 1 | 1,658,137 | 10/10 gates passed; independent Docker rescore reproduced | fail: token limit |
+| scored-004 (Hyaline-S) | Claude Code / Fable 5 | 1 | 267,328 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
+| scored-004 (Hyaline-S) | Codex / GPT-5.6 Sol | 1 | 6,121,542 | 4/10 gates; independent Docker rescore reproduced | fail: token limit and semantic error |
 | failover-checkpoint-coordination | Claude Code / Fable 5 | 1 | 266,481 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
 | failover-checkpoint-coordination | Codex / GPT-5.6 Sol | 1 | 1,010,734 | 10/10 gates passed; independent Docker rescore reproduced | fail: token limit |
 | lossy-hinted-handoff-register v1.2 | Claude Code / Fable 5 | 1 | 279,787 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
