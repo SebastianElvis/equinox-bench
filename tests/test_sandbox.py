@@ -9,6 +9,7 @@ from tla_agent_bench.sandbox import (
     redact_result,
     score_in_docker,
 )
+from tla_agent_bench.scoring import refinement_timeout_seconds
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,6 +43,10 @@ def test_aggregate_timeout_covers_all_declared_sequential_stages() -> None:
     timeout = aggregate_timeout_seconds(task_root)
     # Forty trace replays alone exceed the obsolete fixed 900-second cap.
     assert timeout > 4_800
+
+
+def test_generated_refinement_gets_two_model_composition_budget() -> None:
+    assert refinement_timeout_seconds(120) == 240
 
 
 def test_timeout_force_removes_named_container(

@@ -27,10 +27,11 @@ def aggregate_timeout_seconds(task_root: Path) -> int:
     declared += sum(check.timeout_seconds for check in private.checks)
 
     # Bidirectional bounded refinement may run twice when a private oracle is
-    # present and has no projected auxiliary state. Budget both conservatively.
+    # present and has no projected auxiliary state. Each evaluator-generated
+    # two-model composition receives twice the small execution timeout.
     if (task_root / "private" / "oracle" / "Solution.tla").is_file():
         small = next(config for config in task.configurations if config.kind == "small")
-        declared += 2 * small.timeout_seconds
+        declared += 4 * small.timeout_seconds
 
     trace_path = task_root / "private" / "traces.yaml"
     if trace_path.is_file():

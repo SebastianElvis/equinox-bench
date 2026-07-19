@@ -29,6 +29,14 @@ sequential private checks, trace replays, and possible bounded-refinement
 stages, with translation and cleanup margin. This outer deadline is not a
 second fixed per-task scoring budget and must never be shorter than the
 declared inner work.
+
+The task's small configuration and the private oracle must still exhaust
+within the declared small-stage limit. Evaluator-generated bidirectional
+refinement modules compose the candidate and oracle transition systems in one
+TLC model, so each such composition receives a derived timeout equal to twice
+the declared small-stage limit. This derived allowance does not relax the
+candidate's execution gate or the task's two-minute small-scope acceptance
+criterion.
 The host `--workers` setting is forwarded into the container and applied to
 every TLC stage; allocating CPUs to the container without forwarding this
 setting would silently leave TLC single-threaded and make declared stage

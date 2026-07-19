@@ -240,6 +240,12 @@ def _copy_tree_without_overwrite(
         shutil.copy2(path, target)
 
 
+def refinement_timeout_seconds(small_timeout_seconds: int) -> int:
+    """Budget evaluator-generated two-model compositions separately."""
+
+    return 2 * small_timeout_seconds
+
+
 def score_task(
     task_root: Path,
     submission_root: Path,
@@ -346,7 +352,7 @@ def score_task(
                     "OracleRefinement.tla",
                     work,
                     "OracleRefinement.cfg",
-                    small.timeout_seconds,
+                    refinement_timeout_seconds(small.timeout_seconds),
                     workers=workers,
                     check_deadlocks=False,
                 )
@@ -393,7 +399,7 @@ def score_task(
                     "CandidateInclusion.tla",
                     work,
                     "CandidateInclusion.cfg",
-                    small.timeout_seconds,
+                    refinement_timeout_seconds(small.timeout_seconds),
                     workers=workers,
                     check_deadlocks=False,
                 )
