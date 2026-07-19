@@ -47,6 +47,26 @@ def _positive_trace_action_counts(
     return dict(counts)
 
 
+def _deterministic_distinct_states(
+    checks: list[tuple[CheckSpec | None, bool, dict]],
+) -> int:
+    """Sum only completed exhaustive TLC explorations.
+
+    Parallel worker scheduling changes how many states TLC explores before it
+    reports a counterexample. Partial counterexample counts are useful in
+    private diagnostics, but cannot contribute to a reproducible public
+    metric. Seeded simulations are excluded because they are not exhaustive
+    state-space sizes.
+    """
+    return sum(
+        int(diagnostic.get("distinct_states") or 0)
+        for _, _, diagnostic in checks
+        if diagnostic.get("exit_code") == 0
+        and not diagnostic.get("timed_out", False)
+        and diagnostic.get("strategy", "exhaustive") == "exhaustive"
+    )
+
+
 def _rename_tla_module(source: str, module_name: str) -> str:
     rewritten, count = re.subn(
         r"(----+\s*MODULE\s+)[A-Za-z][A-Za-z0-9_]*(\s*----+)",
@@ -531,10 +551,7 @@ def score_task(
             (item[0].id if item[0] else f"builtin-{index}"): item[2]
             for index, item in enumerate(checks)
         }
-        total_states += sum(
-            int(item[2].get("distinct_states") or 0)
-            for item in checks
-        )
+        total_states += _deterministic_distinct_states(checks)
         gate_results.append(
             GateResult(
                 gate=gate,

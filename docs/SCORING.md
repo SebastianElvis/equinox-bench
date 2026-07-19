@@ -70,6 +70,13 @@ and resource metrics. The local development scorer includes check IDs for debugg
 leaderboard service must strip them, evaluator filenames, regular expressions,
 and counterexample states.
 
+`tlc_distinct_states` sums only completed exhaustive TLC explorations. Partial
+counts from invariant or temporal counterexamples and counts from simulation
+checks remain in private gate diagnostics but are excluded from the aggregate:
+parallel TLC may discover the same counterexample after different numbers of
+states, so including those partial counts makes otherwise identical redacted
+results nondeterministic.
+
 Curators may set `strategy: simulate` on a hidden check and must then provide a
 fixed seed, trace count, and depth. These parameters are recorded in local
 diagnostics. `cross_check_with_apalache` supports an optional Apalache 0.57

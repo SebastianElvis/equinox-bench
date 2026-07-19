@@ -8,6 +8,7 @@ from tla_agent_bench.scoring import (
     _candidate_inclusion_module,
     _copy_tree_without_overwrite,
     _declared_tla_variables,
+    _deterministic_distinct_states,
     _oracle_refinement_config,
     _oracle_refinement_module,
     _positive_trace_action_counts,
@@ -43,6 +44,53 @@ def test_completed_positive_trace_proves_exact_action_coverage() -> None:
     }
     assert _positive_trace_action_counts(positive, completed=False) == {}
     assert _positive_trace_action_counts(negative, completed=True) == {}
+
+
+def test_state_metric_excludes_partial_counterexamples_and_simulations() -> None:
+    checks = [
+        (
+            None,
+            True,
+            {
+                "exit_code": 0,
+                "timed_out": False,
+                "strategy": "exhaustive",
+                "distinct_states": 101,
+            },
+        ),
+        (
+            None,
+            False,
+            {
+                "exit_code": 12,
+                "timed_out": False,
+                "strategy": "exhaustive",
+                "distinct_states": 37,
+            },
+        ),
+        (
+            None,
+            True,
+            {
+                "exit_code": 0,
+                "timed_out": False,
+                "strategy": "simulate",
+                "distinct_states": 53,
+            },
+        ),
+        (
+            None,
+            False,
+            {
+                "exit_code": None,
+                "timed_out": True,
+                "strategy": "exhaustive",
+                "distinct_states": 19,
+            },
+        ),
+    ]
+
+    assert _deterministic_distinct_states(checks) == 101
 
 
 def _toolchain() -> TlaToolchain:
