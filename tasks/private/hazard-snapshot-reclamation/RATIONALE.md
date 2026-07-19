@@ -21,11 +21,27 @@ validation failure clears protection; scans use a stable snapshot; reclamation
 requires retirement and snapshot absence; and no freed node may be used.
 Moving or omitting any one of these steps creates a realistic bug mutant.
 
+## Exact observable contract
+
+The task publishes two exact aliases:
+
+- `Control == {"idle", "reading", "validating", "using", "retiring",
+  "scanning"}`;
+- `MaybeNode == Node \cup {Null}`, where `Null` is a model constant rather
+  than the quoted string `"Null"`.
+
+The seven observable variables are `head`, `phase`, `observed`, `hazard`,
+`retired`, `freed`, and `scanProtected`. The nine parameterized actions split
+read, publication, validation, retirement, scanning, reclamation, and scan
+completion so that ordering bugs remain observable.
+
 ## Provenance
 
 This is a newly authored CC BY 4.0 task based on the hazard-pointer scan
-lineage. The bounded oracle, traces, and mutation suite are original
-Apache-2.0 benchmark artifacts pending independent technical review.
+lineage described by Michael (2004). It is a benchmark abstraction, not a
+transcription of the paper's algorithm or a redistributed research artifact.
+The bounded oracle, traces, and mutation suite are original Apache-2.0
+benchmark artifacts pending independent technical review.
 
 ## References
 

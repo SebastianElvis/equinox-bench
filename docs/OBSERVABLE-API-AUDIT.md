@@ -21,9 +21,9 @@ exact-contract lint and digest-consistent Red Belly evidence freeze.
 
 | Classification | Tasks | Meaning |
 |---|---:|---|
-| PASS | 15 | Manifest and prompt expose the exact representation used privately. |
+| PASS | 16 | Manifest and prompt expose the exact representation used privately. |
 | PROMPT-ONLY | 27 | The prompt disambiguates an informal manifest type. Fair to attempt, but contrary to the exact-manifest policy. |
-| BLOCKER | 7 | A hidden wrapper chooses a representation not fixed publicly. Do not use for baseline scoring before repair. |
+| BLOCKER | 6 | A hidden wrapper chooses a representation not fixed publicly. Do not use for baseline scoring before repair. |
 
 No hidden action-name or action-arity mismatch was found.
 
@@ -36,6 +36,7 @@ No hidden action-name or action-arity mismatch was found.
 - `certified-branch-locking`
 - `disk-paxos` (repaired and re-frozen after the initial audit)
 - `failover-checkpoint-coordination`
+- `hazard-snapshot-reclamation` (repaired and re-frozen)
 - `ordered-delta-progress-tracking`
 - `overlap-versioned-log-reconfiguration`
 - `scored-001`
@@ -49,7 +50,6 @@ No hidden action-name or action-arity mismatch was found.
 
 | Task | Hidden public-contract defect |
 |---|---|
-| `hazard-snapshot-reclamation` | Public material does not enumerate the exact quoted control states required privately. |
 | `quorum-reconfiguration` | Public phase atoms are symbolic; hidden checks require quoted strings. |
 | `scored-003` | `Phase` and `Op` are undefined, and the prompt does not enumerate private strings such as `"insertSearch"` and `"rangeValidatePrior"`. |
 | `scored-004` | Lifecycle and phase atoms are not fixed as strings in either public artifact; hidden checks require exact quoted values. |
@@ -88,7 +88,6 @@ record descriptions, or unquoted enums:
 | `multipaxos-replicated-log` | `Safety`, `Liveness` |
 | `paxos-single-decree` | `Safety`, `Liveness` |
 | `readers-writers-fifo` | `Safety`, `Liveness` |
-| `hazard-snapshot-reclamation` | `Safety` |
 | `quorum-reconfiguration` | `Safety`, `Liveness` |
 | `ring-credit-termination` | `Safety`, `Liveness` |
 
@@ -100,13 +99,13 @@ operator from `required_operators`.
 
 ## Remediation plan
 
-1. Repair and re-freeze the remaining seven enum/control-state blockers before
+1. Repair and re-freeze the remaining six enum/control-state blockers before
    further baseline evaluation. Transaction Commit and Byzantine Paxos are
    complete; Disk Paxos is now complete and transferable-token mutual
-   exclusion and worker-cycle are now complete; hazard-snapshot reclamation is
-   next.
+   exclusion, worker-cycle, and hazard-snapshot reclamation are now complete;
+   quorum reconfiguration is next.
 2. Add candidate-property diagnostics and at least one bad-property
-   counterfactual for the nine affected tasks.
+   counterfactual for the eight affected tasks.
 3. Promote the 27 prompt-only contracts into exact manifest `tla_type`
    expressions. Undefined records come before enum cleanup.
 4. Apply the implemented `lint-contract` command to every repaired task. It

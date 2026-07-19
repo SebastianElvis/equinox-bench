@@ -1,6 +1,6 @@
 schema_version: "1.0"
 task_id: hazard-snapshot-reclamation
-prompt_version: "1.0"
+prompt_version: "1.1"
 split: private
 domain: concurrent
 category: memory-reclamation
@@ -16,11 +16,14 @@ constants:
   "Null": model_value_not_in_Node
   InitialHead: member_of_Node
 observable:
+  type_definitions:
+    Control: '{"idle", "reading", "validating", "using", "retiring", "scanning"}'
+    MaybeNode: 'Node \cup {Null}'
   variables:
-    - {name: head, tla_type: "Node union {Null}", description: Shared pointer to the currently published node.}
-    - {name: pc, tla_type: "[Thread -> {idle, reading, validating, using, retiring, scanning}]", description: Control state of each thread.}
-    - {name: observed, tla_type: "[Thread -> Node union {Null}]", description: Pointer most recently read or removed by each thread.}
-    - {name: hazard, tla_type: "[Thread -> Node union {Null}]", description: Published hazard slot of each thread.}
+    - {name: head, tla_type: "MaybeNode", description: Shared pointer to the currently published node.}
+    - {name: phase, tla_type: "[Thread -> Control]", description: Control state using exactly the six quoted strings in Control.}
+    - {name: observed, tla_type: "[Thread -> MaybeNode]", description: Pointer most recently read or removed by each thread.}
+    - {name: hazard, tla_type: "[Thread -> MaybeNode]", description: Published hazard slot of each thread.}
     - {name: retired, tla_type: "SUBSET Node", description: Nodes removed from the shared pointer.}
     - {name: freed, tla_type: "SUBSET Node", description: Nodes whose storage has been reclaimed.}
     - {name: scanProtected, tla_type: "[Thread -> SUBSET Node]", description: Per-scan snapshot of nonempty hazard slots.}
@@ -43,4 +46,4 @@ allowed_modules: [FiniteSets, TLC]
 has_liveness: true
 has_fault_model: false
 multiphase: true
-curator_status: draft
+curator_status: audited

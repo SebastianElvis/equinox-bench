@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "task_id": "hazard-snapshot-reclamation",
+  "task_digest": "sha256:7429bebe3d9dd1d749589447d4d819d2636e49d9bd56294aba0d0705eca5b5f4",
+  "cases": [
+    {
+      "case_id": "unfair-retire-stutter",
+      "variant": "no action fairness",
+      "expected_liveness": false,
+      "observed_liveness": false,
+      "check_id": "unfair-stutter",
+      "evidence": "curation/mutants/hazard-snapshot-reclamation/direct-local-score.json",
+      "evidence_digest": "sha256:e25e1658e61f61a1a251fc951551647809d2564a4a15d63620a751fe15b5aeb9"
+    },
+    {
+      "case_id": "no-begin-scan",
+      "variant": "FinishScan and Reclaim fairness without BeginScan fairness",
+      "expected_liveness": false,
+      "observed_liveness": false,
+      "check_id": "missing-begin-scan-fairness",
+      "evidence": "curation/mutants/hazard-snapshot-reclamation/direct-local-score.json",
+      "evidence_digest": "sha256:e25e1658e61f61a1a251fc951551647809d2564a4a15d63620a751fe15b5aeb9"
+    },
+    {
+      "case_id": "no-reclaim",
+      "variant": "BeginScan and FinishScan fairness without Reclaim fairness",
+      "expected_liveness": false,
+      "observed_liveness": false,
+      "check_id": "missing-reclaim-fairness",
+      "evidence": "curation/mutants/hazard-snapshot-reclamation/direct-local-score.json",
+      "evidence_digest": "sha256:e25e1658e61f61a1a251fc951551647809d2564a4a15d63620a751fe15b5aeb9"
+    },
+    {
+      "case_id": "no-finish",
+      "variant": "BeginScan and Reclaim fairness without FinishScan fairness",
+      "expected_liveness": false,
+      "observed_liveness": false,
+      "check_id": "missing-finish-fairness",
+      "evidence": "curation/mutants/hazard-snapshot-reclamation/direct-local-score.json",
+      "evidence_digest": "sha256:e25e1658e61f61a1a251fc951551647809d2564a4a15d63620a751fe15b5aeb9"
+    }
+  ],
+  "passed": true
+}

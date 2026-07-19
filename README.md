@@ -158,6 +158,14 @@ the pinned networkless evaluator at digest
 with 40 validated traces, 14/14 mutant kills, and four fairness cases. It is
 explicitly expert-designed calibration material rather than a paper-derived
 protocol.
+The private snapshot-based hazard-reclamation task now publishes its exact
+control and nullable-node types and models the read–publish–validate and
+snapshot-scan structure from the hazard-pointer lineage. Direct TLA+ and
+genuine PlusCal pass all ten gates in the pinned networkless evaluator at
+digest
+`sha256:7429bebe3d9dd1d749589447d4d819d2636e49d9bd56294aba0d0705eca5b5f4`,
+with 40 traces, 12/12 mutant kills, four fairness cases, and focused
+candidate-property counterfactuals.
 Scored-set construction now includes an audited expert Wait-Free Eras memory
 reclamation task from PPoPP 2020. It has 40 machine-audited traces, 13 killed
 mutants, five fairness cases, matching local/networkless-Docker all-gate

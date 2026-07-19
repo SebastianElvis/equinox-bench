@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "task_id": "hazard-snapshot-reclamation",
+  "evaluated_task_digest": "sha256:7429bebe3d9dd1d749589447d4d819d2636e49d9bd56294aba0d0705eca5b5f4",
+  "counterfactuals": [
+    {
+      "id": "safety-false",
+      "changed_operator": "Safety",
+      "expected_failed_gate": "safety",
+      "observed_failed_gates": ["safety"],
+      "result_digest": "sha256:123fec269c41b8e95ac4acdf80a74bd0df91475152862a5f0f80f4ca9aa837b7"
+    },
+    {
+      "id": "liveness-false",
+      "changed_operator": "Liveness",
+      "expected_failed_gate": "liveness",
+      "observed_failed_gates": ["liveness"],
+      "result_digest": "sha256:654548472edbf433264231002111bc56b3ab3130e75bbf2c73dbd67a5343cf3b"
+    }
+  ],
+  "passed": true
+}

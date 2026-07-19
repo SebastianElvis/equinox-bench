@@ -9,7 +9,16 @@ is permanent.
 
 ## State
 
-Expose the exact variables and types in the interface. Initially `head` is
+Use these exact public type aliases:
+
+```tla
+Control == {"idle", "reading", "validating", "using", "retiring", "scanning"}
+MaybeNode == Node \cup {Null}
+```
+
+All control values are the exact quoted TLA+ strings shown above. `Null` is the
+distinguished constant and is not the string `"Null"`. Expose the exact
+variables and types in the interface. Initially `head` is
 `InitialHead`; every thread is idle; all observed pointers and hazard slots are
 `Null`; the retired and freed sets and every scan snapshot are empty.
 

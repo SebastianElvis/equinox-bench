@@ -1,29 +1,29 @@
 ------------------------------- MODULE Check -------------------------------
 EXTENDS Solution
 
-Obs == <<head, pc, observed, hazard, retired, freed, scanProtected>>
+Obs == <<head, phase, observed, hazard, retired, freed, scanProtected>>
 
 HiddenSafety ==
     /\ TypeOK
     /\ freed \subseteq retired
     /\ retired \cap {head} = {}
     /\ \A t \in Thread :
-         /\ pc[t] = "idle" => hazard[t] = Null
-         /\ pc[t] \in {"reading", "validating", "using"} =>
+         /\ phase[t] = "idle" => hazard[t] = Null
+         /\ phase[t] \in {"reading", "validating", "using"} =>
               observed[t] \in Node
-         /\ pc[t] = "using" =>
+         /\ phase[t] = "using" =>
               /\ observed[t] \notin freed
               /\ hazard[t] = observed[t]
-         /\ pc[t] = "scanning" => scanProtected[t] \subseteq Node
+         /\ phase[t] = "scanning" => scanProtected[t] \subseteq Node
 
-UsingExists == \E t \in Thread : pc[t] = "using"
-ScanningExists == \E t \in Thread : pc[t] = "scanning"
+UsingExists == \E t \in Thread : phase[t] = "using"
+ScanningExists == \E t \in Thread : phase[t] = "scanning"
 ProtectedScanExists ==
-    \E t \in Thread : /\ pc[t] = "scanning" /\ scanProtected[t] # {}
+    \E t \in Thread : /\ phase[t] = "scanning" /\ scanProtected[t] # {}
 FreedExists == freed # {}
 LatePublishExists ==
     \E t \in Thread :
-      /\ pc[t] = "validating"
+      /\ phase[t] = "validating"
       /\ observed[t] \in freed
 
 NoUsing == ~UsingExists
@@ -34,10 +34,10 @@ NoLatePublish == ~LatePublishExists
 
 HiddenActiveReclaimerProgress ==
     \A t \in Thread :
-      [](/\ pc[t] \in {"retiring", "scanning"}
+      [](/\ phase[t] \in {"retiring", "scanning"}
          /\ <>[](\A n \in retired :
                     \A u \in Thread : hazard[u] # n)
-         => <>(pc[t] = "idle"))
+         => <>(phase[t] = "idle"))
 
 HiddenEventuallyUnprotectedFreed ==
     \A n \in Node :
@@ -47,6 +47,12 @@ HiddenEventuallyUnprotectedFreed ==
 
 HiddenLiveness ==
     HiddenActiveReclaimerProgress /\ HiddenEventuallyUnprotectedFreed
+
+HiddenRequiredFairness ==
+    /\ \A t \in Thread :
+         /\ WF_Obs(BeginScan(t))
+         /\ WF_Obs(FinishScan(t))
+    /\ \A t \in Thread, n \in Node : WF_Obs(Reclaim(t, n))
 
 UnfairSpec == Init /\ [][Next]_Obs
 

@@ -1,160 +1,22 @@
 {
+  "schema_version": "1.0",
+  "task_id": "hazard-snapshot-reclamation",
+  "task_digest": "sha256:7429bebe3d9dd1d749589447d4d819d2636e49d9bd56294aba0d0705eca5b5f4",
+  "retained_mutants": 12,
+  "machine_distinguished": 12,
   "kill_rate": 1.0,
   "records": [
-    {
-      "evaluator_version": "0.1.0",
-      "failed_gates": [
-        "execution",
-        "negative_exclusion",
-        "over_specification",
-        "safety",
-        "robustness"
-      ],
-      "mutant_id": "drop-validate-equality",
-      "result_digest": "sha256:32240cbdfdd504dc10ed30291382c5689fa9c18f493f4ecb0fb3660947aa6196",
-      "submission_digest": "sha256:25fd68a816ad433117067d903b7b0039b268215587f38e7037867c6e6ec037ee"
-    },
-    {
-      "evaluator_version": "0.1.0",
-      "failed_gates": [
-        "execution",
-        "negative_exclusion",
-        "over_specification",
-        "safety",
-        "robustness"
-      ],
-      "mutant_id": "ignore-scan-protection",
-      "result_digest": "sha256:639c3fdf5df31d24a44f95669a351932ef1110b5de819e2b2fda3f54bb1240b9",
-      "submission_digest": "sha256:f8a6274b603b7316755299656ed3dbc4675a8f169ae3530a43002afe5a746fd7"
-    },
-    {
-      "evaluator_version": "0.1.0",
-      "failed_gates": [
-        "execution",
-        "positive_inclusion",
-        "negative_exclusion",
-        "over_specification",
-        "safety",
-        "robustness"
-      ],
-      "mutant_id": "empty-scan-snapshot",
-      "result_digest": "sha256:7a585fc6e911cfd0da9221649cb4aa1fc86a55d060264a136cfa2cfbece171c3",
-      "submission_digest": "sha256:c827a12adbe8285528fb5f9805dfe618074a9232b03a7309fbe984e90b64a1d6"
-    },
-    {
-      "evaluator_version": "0.1.0",
-      "failed_gates": [
-        "positive_inclusion"
-      ],
-      "mutant_id": "forbid-late-publication",
-      "result_digest": "sha256:f288e31e54876acd768cedd5ce4ce82c49d227dce22bc7b91efc836738ca0ef6",
-      "submission_digest": "sha256:6323b2695e59335795cc5c27b3d09a9e78c88745421fe35cf261595b7c67fe90"
-    },
-    {
-      "evaluator_version": "0.1.0",
-      "failed_gates": [
-        "execution",
-        "negative_exclusion",
-        "over_specification",
-        "safety",
-        "liveness",
-        "robustness"
-      ],
-      "mutant_id": "finish-without-reclaim",
-      "result_digest": "sha256:469c70ee60986f143d5ca7454fe8c9f65102e9e749c33787616fc792806900dd",
-      "submission_digest": "sha256:d3be6cec080ba238b27388f1837ac26bc78ed63a6db6d2d74a073f823d32b771"
-    },
-    {
-      "evaluator_version": "0.1.0",
-      "failed_gates": [
-        "execution",
-        "positive_inclusion",
-        "negative_exclusion",
-        "over_specification",
-        "safety",
-        "robustness"
-      ],
-      "mutant_id": "retry-keeps-hazard",
-      "result_digest": "sha256:c03ad9db75c6562680f25d3f10b4047905e90614ccaca4fa23df2639417e45fa",
-      "submission_digest": "sha256:20ea24fe0361a83a94fcfa09a5ced43fa598f37f926ad25066e07c4d62be4ffd"
-    },
-    {
-      "evaluator_version": "0.1.0",
-      "failed_gates": [
-        "execution",
-        "non_vacuity",
-        "positive_inclusion",
-        "negative_exclusion",
-        "over_specification",
-        "safety",
-        "robustness"
-      ],
-      "mutant_id": "finish-use-keeps-hazard",
-      "result_digest": "sha256:e2e0ab856151f7d146a91e37fdb3b19d01d9c39fe76bc7d7bcc8f8fbef3e49e9",
-      "submission_digest": "sha256:c4fe4c5a877b9fae0adddc43dee641945ea8a9e9ac1f81ce34425130de589f77"
-    },
-    {
-      "evaluator_version": "0.1.0",
-      "failed_gates": [
-        "non_vacuity",
-        "positive_inclusion",
-        "negative_exclusion",
-        "under_specification",
-        "liveness"
-      ],
-      "mutant_id": "retire-without-record",
-      "result_digest": "sha256:2200b53cfe390fd020587dc16fc001c84baa075beb780660b87def80f2f7ba0c",
-      "submission_digest": "sha256:49b855e0aff6d4f4325c4b38056f2c4cfcb4dae132ce6ad7c23911b66efcf01c"
-    },
-    {
-      "evaluator_version": "0.1.0",
-      "failed_gates": [
-        "negative_exclusion"
-      ],
-      "mutant_id": "reclaim-current-hazards",
-      "result_digest": "sha256:9af8537c35c057d42ae114fc2048e95ee58f8e420858f4142204469a6c1ea0a9",
-      "submission_digest": "sha256:0295bf16305d3dc99eca08fbefa04c012c3f0de683ecce743c596db9b9456055"
-    },
-    {
-      "evaluator_version": "0.1.0",
-      "failed_gates": [
-        "execution",
-        "positive_inclusion",
-        "negative_exclusion",
-        "over_specification",
-        "safety",
-        "liveness",
-        "robustness"
-      ],
-      "mutant_id": "always-idle-after-scan",
-      "result_digest": "sha256:be9529f819b2b8ee9acc3165fb98e16c1a1c69f815c62a4b096f3bb2375d0978",
-      "submission_digest": "sha256:bd7f1f63f3e1ff04aeb73c8a625811782979752a960fbdf4e4f59c5d4f957793"
-    },
-    {
-      "evaluator_version": "0.1.0",
-      "failed_gates": [
-        "execution",
-        "negative_exclusion",
-        "over_specification",
-        "safety",
-        "liveness",
-        "robustness"
-      ],
-      "mutant_id": "omit-reclaim-fairness",
-      "result_digest": "sha256:9db107495c9f07df646c53d5a95193958f0d3b37fae3c7e9b205c0aa06862f5c",
-      "submission_digest": "sha256:9a243414ea15ce1c6f493ac71a02457d82e4f7907992310d0f667c5c16280617"
-    },
-    {
-      "evaluator_version": "0.1.0",
-      "failed_gates": [
-        "positive_inclusion"
-      ],
-      "mutant_id": "publish-current-head",
-      "result_digest": "sha256:6f5b16c7c9130fa186ec4e9786ddb833612bf2bf7f717326192f565f33056eca",
-      "submission_digest": "sha256:b0b5f61f045c98ee671ed2f6a5e31162756303dd168643fe32d0e87570beabb9"
-    }
-  ],
-  "retained_mutants": 12,
-  "schema_version": "1.0",
-  "task_id": "hazard-snapshot-reclamation"
+    {"mutant_id": "drop-validate-equality", "evidence_kind": "targeted_trace_audit", "witness_id": "negative-success-after-retire", "failed_gates": ["negative_exclusion"], "result_digest": "sha256:7b01bd053b0e5674498689fccf7bb008f0beac33a5ab7e8613444457d3a8a09a"},
+    {"mutant_id": "ignore-scan-protection", "evidence_kind": "targeted_trace_audit", "witness_id": "negative-reclaim-protected-snapshot", "failed_gates": ["negative_exclusion"], "result_digest": "sha256:4870556192fa0fa361ba3cdb2c46a8f79cde20f3bd2000465d4504bbbce147cb"},
+    {"mutant_id": "empty-scan-snapshot", "evidence_kind": "targeted_trace_audit", "witness_id": "positive-protected-rescan-t0", "failed_gates": ["positive_inclusion"], "result_digest": "sha256:21fc525c19b41525a354b5ba242678d204addb4a441bd325fb8887126bdc895c"},
+    {"mutant_id": "forbid-late-publication", "evidence_kind": "targeted_trace_audit", "witness_id": "positive-late-publish-t0", "failed_gates": ["positive_inclusion"], "result_digest": "sha256:db1c550f1c9e100157d509827a81c556fde2e8791c42c1353bdfee994b8244e2"},
+    {"mutant_id": "finish-without-reclaim", "evidence_kind": "targeted_trace_audit", "witness_id": "negative-finish-before-eligible-reclaim", "failed_gates": ["negative_exclusion"], "result_digest": "sha256:2889f96790f2e3d97edbb92eb2b1878c7d7baed7192816bfafd80dcc6818ae28"},
+    {"mutant_id": "retry-keeps-hazard", "evidence_kind": "targeted_trace_audit", "witness_id": "positive-protected-rescan-t0", "failed_gates": ["positive_inclusion"], "result_digest": "sha256:c35853ea872896b859306a58a522b4dd6de2296f252b140ebcb9b42c4a2d8f83"},
+    {"mutant_id": "finish-use-keeps-hazard", "evidence_kind": "targeted_trace_audit", "witness_id": "negative-read-while-using", "failed_gates": ["negative_exclusion"], "result_digest": "sha256:816fedcc4e714afed11653ddc99ae7c9b539d0e41d028faaf02995bedf2c8cec"},
+    {"mutant_id": "retire-without-record", "evidence_kind": "targeted_trace_audit", "witness_id": "positive-reclaim-t0", "failed_gates": ["positive_inclusion"], "result_digest": "sha256:5f35d401a5d783da3ddfca95d35c28dec37aa2be50ce89f17c89d365fe28aff3"},
+    {"mutant_id": "reclaim-current-hazards", "evidence_kind": "targeted_trace_audit", "witness_id": "negative-reclaim-protected-snapshot", "failed_gates": ["negative_exclusion"], "result_digest": "sha256:2e5af2700ac65972f22ee443b372ca3f770eac00eebebbe3a84261fb7f3f6a11"},
+    {"mutant_id": "always-idle-after-scan", "evidence_kind": "targeted_trace_audit", "witness_id": "positive-protected-rescan-t0", "failed_gates": ["positive_inclusion"], "result_digest": "sha256:40cf4e0a228cb20c55e538b64e97bb4a2a73e3d467324a4dccec47cc72147d72"},
+    {"mutant_id": "omit-reclaim-fairness", "evidence_kind": "full_local_score", "evaluated_task_digest": "sha256:53498486ce004a84563918f80e7496fe4f49aae98ab8ae8029891b7b0e65358b", "witness_id": "missing-reclaim-fairness", "failed_gates": ["liveness"], "result_digest": "sha256:b4f7c5bd5582cd1de784ab1b3875efe72af3af0c5e892fa4e640fe0c2c785370"},
+    {"mutant_id": "publish-current-head", "evidence_kind": "targeted_trace_audit", "witness_id": "positive-late-publish-t0", "failed_gates": ["positive_inclusion"], "result_digest": "sha256:c7eff9f2ebe261d903ad461be77dfafea2e689cf6a8f63ca47fd37a9d95fb567"}
+  ]
 }
