@@ -246,13 +246,13 @@ all ten gates in the pinned networkless evaluator at digest
 `sha256:19f4d04dff10a1a0654ad301ba11fabe8737ac8857ab19e3eeda0ab3daff83dc`.
 The task deliberately makes no universal completion claim because the source
 documents a repeated-rollback starvation case.
-Scored-set construction also includes a machine-audited Hyaline-S task from
-PLDI 2021. It composes shared entry handles, batch reference debt,
-publication-time snapshots, per-held-batch era protection, evidence-based
-stalled-slot avoidance, and directory growth. Its 40 traces and 14 semantic
-mutants are fully discriminated, including a dedicated two-held-batch scope;
-local and networkless goldens pass all ten gate families. Independent expert
-review and blind reconstruction remain pending.
+Scored-set construction also includes a Hyaline-S task from PLDI 2021. It
+composes shared entry handles, batch reference debt, publication-time
+snapshots, per-held-batch era protection, evidence-based stalled-slot
+avoidance, and directory growth. A digest audit found that its current task
+package no longer matches the old canonical evidence, so an honest 40-trace,
+14-mutant direct/PlusCal refreeze is in progress before any new frontier
+calibration. Old results remain historical and are not relabeled.
 Scored task 5 derives a bounded asynchronous Byzantine binary-agreement model
 from the DISC 2022 Red Belly verification. It composes distinct-sender
 rebroadcast and delivery thresholds, Byzantine equivocation, round-local

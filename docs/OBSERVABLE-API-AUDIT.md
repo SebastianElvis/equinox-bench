@@ -21,14 +21,15 @@ exact-contract lint and digest-consistent Red Belly evidence freeze.
 
 | Classification | Tasks | Meaning |
 |---|---:|---|
-| PASS | 28 | Manifest and prompt expose the exact representation used privately. |
-| PROMPT-ONLY | 21 | The prompt disambiguates an informal manifest type. Fair to attempt, but contrary to the exact-manifest policy. |
+| PASS | 30 | Manifest and prompt expose the exact representation used privately. |
+| PROMPT-ONLY | 19 | The prompt disambiguates an informal manifest type. Fair to attempt, but contrary to the exact-manifest policy. |
 | BLOCKER | 0 | No remaining hidden representation choice in the audited set. |
 
 No hidden action-name or action-arity mismatch was found.
 
 ### Pass
 
+- `asynchronous-byzantine-agreement` (repaired and re-frozen)
 - `bosco`
 - `byzantine-broadcast`
 - `byzantine-paxos` (repaired and re-frozen after the initial audit)
@@ -52,6 +53,8 @@ No hidden action-name or action-arity mismatch was found.
 - `scored-005`
 - `term-log-recovery` (repaired and re-frozen)
 - `threshold-relay-dissemination`
+- `ring-credit-termination` (exact contract and candidate properties repaired;
+  genuine PlusCal parity remains a release blocker)
 - `token-ring-mutex` (repaired as the documented complete-graph abstraction)
 - `transaction-commit` (repaired and re-frozen after the initial audit)
 - `tso-buffered-peterson` (repaired and re-frozen)
@@ -68,7 +71,6 @@ The following tasks publish enough information in prose to avoid a hidden
 choice, but their `tla_type` fields still contain undefined aliases, informal
 record descriptions, or unquoted enums:
 
-- development: `asynchronous-byzantine-agreement`;
 - private: `abd-read-repair-register`, `abortable-queue-lock`,
   `byzantine-transaction-fallback`, `chase-lev-work-stealing-deque`,
   `dependency-sensitive-leaderless-commit`, `drift-fenced-quorum-lease`,
@@ -76,24 +78,19 @@ record descriptions, or unquoted enums:
   `incarnation-fenced-termination`, `lossy-hinted-handoff-register`,
   `neutralized-epoch-reclamation`, `phased-bidirectional-election`,
   `priority-message-resource-pool`, `recoverable-atomic-commit`,
-  `ring-credit-termination`, `sequence-ring-multicast`,
+  `sequence-ring-multicast`,
   `snapshot-conflict-key-value-transactions`,
   `tso-fenced-owner-thief-deque`, `two-turnstile-barrier`, and
   `unordered-cut-snapshot`.
 
-## Required candidate properties not evaluated
+## Required candidate properties
 
-| Task | Required operator not evaluated |
-|---|---|
-| `byzantine-paxos` | `Safety` |
-| `disk-paxos` | `Safety` |
-| `ring-credit-termination` | `Safety`, `Liveness` |
-
-These tasks evaluate authoritative hidden properties, which is correct for
-protocol scoring, but do not test the separate public requirement that the
-candidate write meaningful diagnostic properties. Each task must either add a
-candidate-property configuration and counterfactual submission or remove the
-operator from `required_operators`.
+Every task that requires candidate-authored `Safety` or `Liveness` now
+executes those operators independently of the authoritative hidden
+properties. Byzantine Paxos, Disk Paxos, and ring-credit termination have
+controlled false-property submissions that fail only their corresponding
+gate. Ring-credit additionally tests the candidate liveness formula under an
+unfair stuttering schedule and checks the required system fairness directly.
 
 ## Remediation plan
 
@@ -103,9 +100,9 @@ operator from `required_operators`.
    reconfiguration, term/log recovery, scored tasks 3 and 4, TSO Peterson, and
    backup-manager two-phase commit, Multi-Paxos, Raft, FIFO readers-writers,
    and failover checkpoint coordination have all been repaired and re-frozen.
-2. Add candidate-property diagnostics and at least one bad-property
-   counterfactual for the three affected tasks.
-3. Promote the 21 prompt-only contracts into exact manifest `tla_type`
+2. Preserve the completed candidate-property diagnostics and counterfactuals
+   as task contracts evolve.
+3. Promote the 19 prompt-only contracts into exact manifest `tla_type`
    expressions. Undefined records come before enum cleanup.
 4. Apply the implemented `lint-contract` command to every repaired task. It
    rejects undefined type aliases, ambiguous enum atoms, informal prose types,

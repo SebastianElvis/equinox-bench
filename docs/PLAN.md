@@ -104,8 +104,7 @@ digests, followed by a passing golden run at the normalized final digest.
 ### Private pilot
 
 The private pilot target is 30 tasks: 18 distributed and 12 concurrent.
-Thirty
-tasks are complete, machine-validated, committed, and pushed:
+Thirty executable task packages are committed and pushed:
 
 | Task | Domain | Provenance | Difficulty |
 |---|---|---|---|
@@ -140,10 +139,19 @@ tasks are complete, machine-validated, committed, and pushed:
 | `certified-branch-locking` | distributed | artifact | expert |
 | `ordered-delta-progress-tracking` | distributed | artifact | medium |
 
-Each completed task has at least 20 positive traces, at least 20 negative
-traces, 12 retained
-non-equivalent mutants with 100% machine-verified discrimination, and at least
-four fairness/lasso cases. Each oracle passes all ten mandatory gate families.
+Each package has at least 20 positive traces, at least 20 negative traces, 12
+retained non-equivalent mutants, and at least four fairness/lasso cases in its
+curation corpus. Release readiness is stricter than package presence: 19
+contracts still need exact-manifest promotion, `scored-004` is being honestly
+refrozen after digest drift invalidated its old evidence, and ring-credit
+termination still needs a genuine PlusCal parity oracle.
+
+The target-aware registry validator now checks this pilot independently of the
+150-task final allocation. The 18/12 domain split is correct, but the current
+provenance mix is 12 artifact, 14 new-oracle, and 4 semantic-variant tasks
+instead of the declared 9/15/6 pilot target. The pilot therefore remains
+`in_construction`; scaling must correct this mix rather than treating the
+30-row registry as final.
 
 Pilot 11, `hazard-protected-ms-queue`, is machine-complete. It composes the
 Michael-Scott lock-free queue with generation-tagged hazard-pointer
@@ -239,13 +247,14 @@ restarts, enforces write-before-read on one same disk quorum, and records
 historical decisions even when a crash erases the current output. The audited
 model corrects the community transcription's documented
 union-versus-intersection typo. Its final task digest is
-`sha256:59b73c44b7897b5f58a543e0fde3b655a8e9bfa774f1f958a2ccdff19f3935d7`.
+`sha256:33ba64ca8642d715beb3797b48b55d017e7b87b6e8ba6b8d293101f7d6a8ad22`.
 The task has 47/47 machine-audited traces, 14/14 killed semantic mutants, four
-fairness cases, and a 20-configuration candidate-API isolation audit. Direct
+fairness cases, and a 21-configuration candidate-API isolation audit. Direct
 TLA+ and genuine translated PlusCal pass all ten gates in the current pinned
 networkless image with eight TLC workers; their edge, small, and medium
-execution scopes have identical projected state counts. Independent blind
-reconstruction and release signoff remain.
+execution scopes have identical projected state counts. Candidate `Safety` is
+checked independently, and `Safety == FALSE` fails only the safety gate.
+Independent blind reconstruction and release signoff remain.
 
 Public dev task 6, `raft`, covers bounded leader election, replicated logs,
 current-term commitment, application, crash/recovery, and delayed unordered
@@ -280,7 +289,7 @@ malicious leader and faulty-acceptor equivocation, carry-over safety, and
 quorum-backed voting. The task intentionally makes no liveness claim because
 the audited source does not define the necessary leader or scheduler
 assumptions. Its frozen task digest is
-`sha256:de8b9e4beb461253e417f2a7a920b88924793efcc455f44c854906dcfe68b3a0`.
+`sha256:a3aa2cfadfb86795ad2d2eb157243a494eaeaa6bdf6dc53334e3c6da61128e3f`.
 The repaired public contract now exposes exact Ballot, Acceptor, RelayRecord,
 and total seven-field Message types, including all five quoted message tags.
 Direct TLA+ and genuine PlusCal pass all ten gates in the current pinned
@@ -289,9 +298,9 @@ identical 205-state edge, 123,829-state small, and 174,062-state medium
 projections. The small scope reaches all nine actions; 40/40 traces and 14/14
 mutants have fresh declared-witness machine evidence. Two weak historical
 mutants that survived the entire corpus and full scoring were replaced rather
-than falsely retained. Candidate-`Safety` quality remains a documented
-follow-up gap. Blind reconstruction, independent adjudication, and release
-signoff remain.
+than falsely retained. Candidate `Safety` is checked independently;
+`Safety == FALSE` fails only the safety gate while hidden safety still passes.
+Blind reconstruction, independent adjudication, and release signoff remain.
 
 Public dev task 8, `byzantine-broadcast`, isolates authenticated asynchronous
 reliable broadcast with a correct or Byzantine designated transmitter. It
@@ -315,14 +324,14 @@ non-forgeable distinct senders, selective Byzantine behavior, the rounded
 strict-majority ECHO threshold, `T+1` READY amplification, `2T+1` decision,
 correct-versus-faulty transmitter behavior, and benchmark-strengthened
 per-instance correct-action fairness. Its frozen task digest is
-`sha256:8b6695b03bbd016613d571f64d878de90240ed67f6c1fe1174a07b2933113aee`.
+`sha256:a5769cd2f625d23c91c2cce4ae9bee98af80e075e5bf9a6c01fb3a2444c245c8`.
 Direct TLA+ and genuine PlusCal pass all ten gates in the pinned networkless
-Docker image. The task has 43/43 validated traces, 14/14 killed mutants,
-seven fairness cases, and a 21-configuration candidate-API isolation audit.
-Its exhaustive scopes contain 7 edge, 11,076 small, and 74,173 medium states;
-additional four-node liveness scenarios cover both correct and faulty
-transmitters. Independent adjudication, blind reconstruction, and release
-signoff remain.
+Docker image. The exact contract defines `Correct == Node \ Faulty` and types
+all correct-only sets as `SUBSET Correct`. The task has 43/43 validated
+traces, 14/14 killed mutants, seven fairness cases, and a 22-configuration
+candidate-API isolation audit. Candidate `Safety == FALSE` and
+`Liveness == FALSE` each fail only their corresponding gate. Independent
+adjudication, blind reconstruction, and release signoff remain.
 
 Public dev task 10, `bosco`, reconstructs Bosco's authenticated VOTE front end
 rather than an unspecified underlying consensus protocol. It distinguishes
@@ -439,22 +448,19 @@ models atomic shared-slot entry handles, batch publication and reference debt,
 leave-time acknowledgement, minimum birth eras, monotonically touched access
 eras, distinct protection records for simultaneously held batches,
 evidence-based stalled-slot avoidance, and directory growth retaining old
-slots. Its final task digest is
-`sha256:f696b7c64ba5b001cdb54cd1068373e330e05af3370eb0bd726e05f72c160640`.
-The 40-witness corpus passes 20/20 positive and 20/20 negative checks; 14/14
-semantic mutants are killed, four fairness counterfactuals are retained, and
-the evaluator passes an 18-configuration candidate-API isolation audit. A
-dedicated multi-hold scope exhausts 18,204 distinct states and checks that one
-touch cannot replace another batch's protection record. The reclamation
-liveness contract is explicitly conditional on a batch eventually remaining
-unheld, preventing environment re-touch from invalidating the claim.
-Seed-1 frontier calibration is complete on this frozen digest. Fable 5
-exhausted 267,328 reported tokens without a valid package. GPT-5.6 Sol
-produced a valid package but exhausted 6,121,542 verified tokens and passed
-only 4/10 gate families, with semantic failures in execution, negative
-exclusion, over-specification, safety, liveness, and robustness. A separate
-network-disabled Docker rescore reproduced the Sol result exactly; see
-[`docs/calibration/scored-004-seed1.md`](calibration/scored-004-seed1.md).
+slots. The current committed task directory has pre-refreeze digest
+`sha256:622e7ce8deb3781592af7e5715d4dc4c36303ccdb56eb6d3eac59498f7960a46`.
+Its latest canonical evidence instead names a transient, uncommitted
+`a2ac...` package, so that evidence and the older `f696...` seed-1 calibration
+are historical only. They may not be relabeled to the current package.
+
+The honest refreeze is in progress: validate the current API and 40 witnesses,
+score all 14 mutants at one common digest, record the audit once to obtain a
+new normalized digest, then rerun direct TLA+, genuine PlusCal, and the false
+safety/liveness controls at that final digest. Only then will fresh Fable and
+Sol calibration run. The complete stale-evidence inventory and execution order
+are in
+[`curation/mutants/scored-004/REFREEZE_PLAN.md`](../curation/mutants/scored-004/REFREEZE_PLAN.md).
 Independent source/model review, adjudication, leakage review, blind
 reconstruction, and release signoff remain.
 
@@ -1092,15 +1098,14 @@ Before claiming completion:
    limit without a package in both runs, while seed-1 Sol failed the token
    limit and passed only 3/10 semantic gate families under a reproduced
    networkless score.
-2. Migrate the remaining prompt-only manifests through `lint-contract`,
-   beginning with asynchronous Byzantine agreement and then the private pilot.
-   The completed rolling audit currently has 28 passes, 21 prompt-only
+2. Migrate the remaining prompt-only manifests through `lint-contract`.
+   The completed rolling audit currently has 30 passes, 19 prompt-only
    contracts, and 0
    blockers across 49 committed tasks; see
    [`docs/OBSERVABLE-API-AUDIT.md`](OBSERVABLE-API-AUDIT.md).
-3. Add candidate-property diagnostics and counterfactual submissions for the
-   three tasks whose required `Safety` or `Liveness` operator is currently only
-   parsed, not semantically evaluated.
+3. Translate and verify the genuine PlusCal parity oracle still missing from
+   ring-credit termination. Candidate-property diagnostics are now complete
+   for every task that requires `Safety` or `Liveness`.
 4. Migrate frozen task evidence to the rebuilt evaluator image and publish the
    same immutable image through a remote registry before public release.
 5. Continue public and scored construction in parallel, running the complete
