@@ -1,0 +1,53 @@
+schema_version: "1.0"
+task_id: byzantine-paxos
+source:
+  source_id: tlaplus-examples-byzpaxos
+  title: Byzantizing Paxos by Refinement
+  paper:
+    authors: [Leslie Lamport]
+    venue: DISC
+    year: 2011
+    doi: 10.1007/978-3-642-24100-0_22
+    doi_url: https://doi.org/10.1007/978-3-642-24100-0_22
+    author_url: https://lamport.azurewebsites.net/pubs/web-byzpaxos.pdf
+    archived_sha256: c3f15096babee232a16e8c753b75575775971e7ca57f6532e5dab7505ed3218d
+    license: author-hosted-no-open-license-asserted
+  artifact:
+    revision: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+    url: https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/byzpaxos
+    specification_sha256: daa731dcadf12a892415131881d82d5b23e56c53097e90b986a24b1408a2e3c6
+    license: MIT
+operational_model:
+  classification: {domain: distributed, category: byzantine-agreement-broadcast, difficulty: expert}
+  participants: [good acceptors, faulty acceptors, arbitrary ballot leaders]
+  assumptions:
+    - authenticated acceptor identities cannot be forged
+    - every pair of Byzantine quorums intersects in a good acceptor
+    - every weak quorum contains a good acceptor
+    - messages are persistent, delayed, duplicated, and reordered
+    - leaders and faulty acceptors may behave maliciously
+  transitions: [prepare, promise, arbitrary proposal, learn sent promise, certified relay, quorum vote, fake promise, fake relay, fake vote]
+  fairness: []
+properties:
+  safety:
+    - at most one value is chosen across all ballots
+    - good acceptor ballots and votes are monotonic
+    - leader equivocation and faulty-message fabrication are tolerated
+  liveness: []
+finite_abstraction:
+  small: {good: 1, faulty: 1, values: 1, ballots: 1, max_messages: 8}
+  medium: {good: 1, faulty: 1, values: 2, ballots: 2, max_messages: 2}
+  edge: {good: 1, faulty: 1, values: 1, ballots: 1, max_messages: 2}
+selection_scores:
+  operational_completeness: 3
+  semantic_richness: 3
+  bounded_modelability: 3
+  oracle_evidence: 3
+  contamination_resistance: 1
+  total: 13
+review:
+  expert_a: benchmark-curator-byzantine-paxos
+  expert_b: source-semantics-audit-agent
+  expert_c: null
+  review_status: source_audited_pending_blind_reconstruction
+  disposition: selected_for_public-development

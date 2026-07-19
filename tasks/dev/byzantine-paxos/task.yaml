@@ -1,0 +1,49 @@
+schema_version: "1.0"
+task_id: byzantine-paxos
+prompt_version: "1.0"
+split: dev
+domain: distributed
+category: byzantine-agreement-broadcast
+difficulty: expert
+provenance:
+  source_id: tlaplus-examples-byzpaxos
+  lineage: lamport-bpcon
+  license: MIT-artifact-and-newly-authored-apache-2.0
+  oracle_kind: artifact
+constants:
+  Good: finite_nonempty_set
+  Faulty: finite_set_disjoint_from_Good
+  Value: finite_nonempty_set
+  MaxBallot: nonnegative_integer
+  MaxMessages: positive_integer
+  ByzQuorum: pairwise_good_intersecting_acceptor_quorums
+  WeakQuorum: acceptor_sets_each_containing_a_good_acceptor
+  None: model_value_outside_all_sets
+observable:
+  variables:
+    - {name: maxBal, tla_type: "[Good -> -1..MaxBallot]", description: "Highest ballot in which each good acceptor participated."}
+    - {name: maxVBal, tla_type: "[Good -> -1..MaxBallot]", description: "Highest ballot in which each good acceptor voted."}
+    - {name: maxVVal, tla_type: "[Good -> Value union {None}]", description: "Value of each good acceptor's latest vote."}
+    - {name: relayHistory, tla_type: "[Good -> SUBSET [bal, val]]", description: "Highest relay record retained per value."}
+    - {name: knownPromises, tla_type: "[Good -> SUBSET Message]", description: "Actually sent phase-1b messages known by each good acceptor."}
+    - {name: messages, tla_type: "SUBSET Message", description: "Persistent authenticated message set."}
+  actions:
+    - {name: Phase1a, parameters: [b], description: "Send a prepare at a bounded ballot."}
+    - {name: Phase1b, parameters: [a, b], description: "A good acceptor reports its vote and relay history."}
+    - {name: Phase1c, parameters: [b, v], description: "An unrestricted leader proposes a value."}
+    - {name: Learn1b, parameters: [a, b, sender], description: "Learn actually sent promises from one authenticated sender."}
+    - {name: Phase2av, parameters: [a, b, v], description: "Relay a proposal whose safe-value proof is known."}
+    - {name: Phase2b, parameters: [a, b, v], description: "Vote after a Byzantine quorum of matching relays."}
+    - {name: Fake1b, parameters: [f, b, mb, mv, h], description: "A faulty identity fabricates a promise and relay history."}
+    - {name: Fake2av, parameters: [f, b, v], description: "A faulty identity fabricates a relay."}
+    - {name: Fake2b, parameters: [f, b, v], description: "A faulty identity fabricates a vote."}
+  required_operators: [Init, Next, Spec, TypeOK, Safety, StateConstraint]
+configurations:
+  - {id: small, config: public/small.cfg, kind: small, timeout_seconds: 120, max_states: 500000}
+  - {id: medium, config: public/medium.cfg, kind: medium, timeout_seconds: 600, max_states: 1500000}
+  - {id: edge, config: public/edge.cfg, kind: edge, timeout_seconds: 120, max_states: 250000}
+allowed_modules: [Naturals, Integers, FiniteSets, TLC]
+has_liveness: false
+has_fault_model: true
+multiphase: true
+curator_status: audited

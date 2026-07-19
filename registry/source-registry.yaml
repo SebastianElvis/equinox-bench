@@ -444,6 +444,18 @@ sources:
     license_verified: true
     public_tla_exposure: full
     notes: Primary paper and pinned executable artifact evidence for persistent terms, votes, and logs; election quorums; up-to-date voting; previous-index/term validation; conflict truncation; current-term commitment; crash recovery; delayed unordered RPCs; and stable-path weak fairness. The paper is archived at docs/related-work/2014-ongaro-raft-usenix-atc.pdf with its rights record, and the pinned CC BY 4.0 artifact is archived separately. The benchmark oracle and prose are independently authored.
+  - source_id: tlaplus-examples-byzpaxos
+    title: Byzantizing Paxos by Refinement
+    kind: paper_and_machine_checked_artifact_informed_new_oracle
+    url: https://doi.org/10.1007/978-3-642-24100-0_22
+    revision: "TLA+ Examples 47b0e2cc0268836b89f5ce451f38e5df5f1cf773"
+    venue: DISC
+    year: 2011
+    doi: 10.1007/978-3-642-24100-0_22
+    license: author-hosted paper without asserted open license; MIT TLA+ artifact; newly authored benchmark material
+    license_verified: true
+    public_tla_exposure: full
+    notes: Primary paper and pinned BPCon proof artifact evidence for good/faulty acceptors, malicious leader equivocation, non-forgeable good identities, Byzantine-quorum intersection at a good acceptor, weak-quorum relay evidence, locally known sent promises, carry-over safety, quorum-backed voting, and historical agreement. The task is intentionally safety-only because the audited artifact does not supply leader or scheduler assumptions sufficient for liveness. The paper, rights note, pinned proof module, and MIT notice are archived under docs/related-work.
   - source_id: bcastbyz-srikanth-toueg-1987
     title: Simulating Authenticated Broadcasts to Derive Simple Fault-Tolerant Algorithms
     kind: paper_and_executable_artifact_informed_new_oracle

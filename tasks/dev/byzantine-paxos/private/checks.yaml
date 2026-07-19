@@ -1,0 +1,22 @@
+schema_version: "1.0"
+task_id: byzantine-paxos
+positive_trace_count: 20
+negative_trace_count: 20
+minimum_mutants: 12
+fairness_lasso_count: 0
+expected_action_coverage:
+  [Phase1a, Phase1b, Phase1c, Learn1b, Phase2av, Phase2b,
+   Fake1b, Fake2av, Fake2b]
+checks:
+  - {id: execute-small, gate: execution, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Exhaust one ballot and one value through eight persistent messages; all nine required actions are reachable."}
+  - {id: execute-medium, gate: execution, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, check_deadlocks: false, description: "Exhaust two values and two ballots under a two-message bound."}
+  - {id: execute-edge, gate: execution, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Exhaust one value, one ballot, and at most two persistent messages."}
+  - {id: action-reachability, gate: non_vacuity, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "The audited trace basis reaches every required action."}
+  - {id: positive-traces, gate: positive_inclusion, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Replay twenty intended traces with the independent trace oracle."}
+  - {id: negative-traces, gate: negative_exclusion, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Reject twenty near-miss traces with the independent trace oracle."}
+  - {id: bounded-inclusion, gate: under_specification, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Candidate includes the bounded oracle trace basis."}
+  - {id: bounded-exclusion, gate: over_specification, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Candidate projected behavior is accepted by the oracle."}
+  - {id: hidden-safety, gate: safety, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Independent type, quorum, monotonicity, and agreement invariants hold."}
+  - {id: mutant-suite, gate: robustness, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Fourteen executable mutants are each separated by an audited witness."}
+  - {id: permutation, gate: robustness, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Renaming authenticated identities preserves the verdict."}
+  - {id: safety-only-temporal-scope, gate: liveness, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "No temporal claim is imposed because the source artifact is explicitly safety-only."}

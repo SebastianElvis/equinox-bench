@@ -1,0 +1,129 @@
+schema_version: '1.0'
+task_id: byzantine-paxos
+mutants:
+- mutant_id: promise-nonstrict-ballot
+  kind: stale_epoch
+  description: Allow a repeated promise at the same ballot.
+  changed_assumption: Allow a repeated promise at the same ballot.
+  distinguishing_witness: negative-repeat-promise-ballot
+  machine_distinguished: true
+  audit_result_digest: sha256:41dc611ccfed04e94614ef586818101afaa4adb4728a1dd77fe2d342146e1baf
+  failed_gates:
+  - negative_exclusion
+- mutant_id: learn-unsent
+  kind: knowledge_fabrication
+  description: Learn an authenticated promise that was never sent.
+  changed_assumption: Learn an authenticated promise that was never sent.
+  distinguishing_witness: negative-learn-unsent-faulty
+  machine_distinguished: true
+  audit_result_digest: sha256:0bc2669970fd142d1d3ae8750e068c99e498619ccc990562941bb6193058cdb1
+  failed_gates:
+  - negative_exclusion
+- mutant_id: base-evidence-one-sender
+  kind: quorum_threshold
+  description: Treat one no-vote promise as a Byzantine quorum.
+  changed_assumption: Treat one no-vote promise as a Byzantine quorum.
+  distinguishing_witness: negative-relay-partial-byz-quorum
+  machine_distinguished: true
+  audit_result_digest: sha256:de781f6d2c8c4012fa52c3ca3e9a2b154a0f195200fdd12234f14531c43e1a02
+  failed_gates:
+  - negative_exclusion
+- mutant_id: relay-after-later-ballot
+  kind: stale_epoch
+  description: Only forbid the same relay ballot, not later ballots.
+  changed_assumption: Only forbid the same relay ballot, not later ballots.
+  distinguishing_witness: negative-repeat-good-relay
+  machine_distinguished: true
+  audit_result_digest: sha256:cbca489101c643595a31d085070188df1491b43d2a7c4c3edb80a7a641020d27
+  failed_gates:
+  - negative_exclusion
+- mutant_id: relay-without-safe-proof
+  kind: dropped_guard
+  description: Relay a proposal without safe-value evidence.
+  changed_assumption: Relay a proposal without safe-value evidence.
+  distinguishing_witness: negative-relay-without-knowledge
+  machine_distinguished: true
+  audit_result_digest: sha256:dbdf4e73082053a76b6180d7afca41060f776b93ed675cedc21ff09588a64692
+  failed_gates:
+  - negative_exclusion
+- mutant_id: vote-one-relay
+  kind: quorum_threshold
+  description: Vote after any single matching relay.
+  changed_assumption: Vote after any single matching relay.
+  distinguishing_witness: negative-vote-one-relay
+  machine_distinguished: true
+  audit_result_digest: sha256:088b3d1716fb7030fdc0fc4ce382177aaabc5d2f7d98405fbe7c5c0beb8d9524
+  failed_gates:
+  - negative_exclusion
+- mutant_id: fake-impersonates-good
+  kind: authentication
+  description: Let fake-message actions use any acceptor identity.
+  changed_assumption: Let fake-message actions use any acceptor identity.
+  distinguishing_witness: negative-fake2av-good-identity
+  machine_distinguished: true
+  audit_result_digest: sha256:93f9656a8f2ef5b8213d87a33170a3e9146441cbfa4bcd33db6cd15e2b39f8f4
+  failed_gates:
+  - negative_exclusion
+- mutant_id: proposal-none
+  kind: type_error
+  description: Permit None as a proposed value.
+  changed_assumption: Permit None as a proposed value.
+  distinguishing_witness: negative-proposal-nonvalue
+  machine_distinguished: true
+  audit_result_digest: sha256:69fbb82d7fc8763c2b25b9cdc0dac8b86355204a69d1d65df2c1f2829381d1ad
+  failed_gates:
+  - negative_exclusion
+- mutant_id: vote-without-ballot-fence
+  kind: stale_epoch
+  description: Drop the good voter's maximum-ballot fence.
+  changed_assumption: Drop the good voter's maximum-ballot fence.
+  distinguishing_witness: negative-vote-without-relays
+  machine_distinguished: true
+  audit_result_digest: sha256:bd76832b9ad699e4db59928db4a5b354a71ae61f04bbb926d1fa492670aec7a4
+  failed_gates:
+  - negative_exclusion
+- mutant_id: fake-relay-disabled
+  kind: omitted_fault
+  description: Omit Byzantine relay fabrication.
+  changed_assumption: Omit Byzantine relay fabrication.
+  distinguishing_witness: positive-fake-relay
+  machine_distinguished: true
+  audit_result_digest: sha256:5545452bd6092329a0612967d9dc7f4c5d5105e3d7c3b3ec599c00abeee64ac9
+  failed_gates:
+  - positive_inclusion
+- mutant_id: proposal-requires-prepare
+  kind: extra_guard
+  description: Incorrectly require a prepare before a leader proposal.
+  changed_assumption: Incorrectly require a prepare before a leader proposal.
+  distinguishing_witness: positive-arbitrary-proposal
+  machine_distinguished: true
+  audit_result_digest: sha256:cfffbf4e4c599fe802bf2481bd31855c4ca77d360e30e9977774bcea33ecdab8
+  failed_gates:
+  - positive_inclusion
+- mutant_id: fake-promise-disabled
+  kind: omitted_fault
+  description: Omit Byzantine promise fabrication.
+  changed_assumption: Omit Byzantine promise fabrication.
+  distinguishing_witness: positive-fake-promise
+  machine_distinguished: true
+  audit_result_digest: sha256:470a4c74696ac836c60221b2aca1b66160a1bbd5de1465be8e7c6549db649d4f
+  failed_gates:
+  - positive_inclusion
+- mutant_id: prepare-disabled
+  kind: dropped_action
+  description: Omit phase-one prepare sends.
+  changed_assumption: Omit phase-one prepare sends.
+  distinguishing_witness: positive-prepare
+  machine_distinguished: true
+  audit_result_digest: sha256:c162099c1798b35a2cb23a73f0cbd454b4ad9c45f409a3dc2cae66cd3762f734
+  failed_gates:
+  - positive_inclusion
+- mutant_id: fake-vote-disabled
+  kind: omitted_fault
+  description: Omit Byzantine vote fabrication.
+  changed_assumption: Omit Byzantine vote fabrication.
+  distinguishing_witness: positive-fake-vote
+  machine_distinguished: true
+  audit_result_digest: sha256:2fe9c09f332da2fe95cb8843e7065213bffa70951ed50979f4b4646a77c3e1eb
+  failed_gates:
+  - positive_inclusion

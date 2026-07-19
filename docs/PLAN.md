@@ -235,6 +235,20 @@ five fairness counterfactuals, and a 21-configuration candidate-API isolation
 audit. Independent artifact-to-oracle review, blind reconstruction, and
 release signoff remain.
 
+Public dev task 7, `byzantine-paxos`, formalizes the safety core of Lamport's
+BPCon refinement. It distinguishes Byzantine-quorum intersection at a good
+acceptor, weak-quorum relay evidence, locally known actually sent promises,
+malicious leader and faulty-acceptor equivocation, carry-over safety, and
+quorum-backed voting. The task intentionally makes no liveness claim because
+the audited source does not define the necessary leader or scheduler
+assumptions. Its frozen task digest is
+`sha256:42b6bbb06a2799a70da19e4e177ac3b1f3f8b5bfc5b149cfc4b419925b0c5e5e`.
+Direct TLA+ and genuine PlusCal pass all ten gates in networkless Docker with
+identical 205-state edge, 123,829-state small, and 174,062-state medium
+projections. The small scope reaches all nine actions; 40/40 traces and 14/14
+mutants are machine-discriminated. Blind reconstruction, independent
+adjudication, and release signoff remain.
+
 Public dev task 8, `byzantine-broadcast`, isolates authenticated asynchronous
 reliable broadcast with a correct or Byzantine designated transmitter. It
 distinguishes set-valued identity evidence from duplicate messages, selective

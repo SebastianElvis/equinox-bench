@@ -76,10 +76,16 @@ tasks:
     - release signoff
 - task_id: dev-07
   original_name: Byzantine Paxos
-  source_id: tlaplus-examples
+  source_id: tlaplus-examples-byzpaxos
   artifact_path: specifications/byzpaxos
   split: dev
-  curator_status: planned
+  executable_task_id: byzantine-paxos
+  golden_oracle_validated: true
+  curator_status: audited
+  remaining_reviews:
+    - blind reconstruction
+    - independent source/model adjudication
+    - release signoff
 - task_id: dev-08
   original_name: Byzantine Broadcast
   source_id: bcastbyz-srikanth-toueg-1987
