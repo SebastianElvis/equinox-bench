@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "task_id": "ring-credit-termination",
+  "kind": "pluscal-semantic-mapping",
+  "status": "verified-local-and-pinned-networkless-docker",
+  "genuine_pluscal": true,
+  "observable_variables": [
+    "active",
+    "color",
+    "counter",
+    "pending",
+    "tokenPos",
+    "tokenSum",
+    "tokenColor"
+  ],
+  "action_mapping": {
+    "StartRound": "first branch of the weakly fair singleton System process",
+    "PassToken(i)": "second System branch choosing passive nonzero worker i",
+    "Send(i,j)": "tagged Sender process; self-send identifiers are disabled by the i != j guard",
+    "Receive(i)": "tagged Receiver process",
+    "Deactivate(i)": "tagged Deactivator process"
+  },
+  "intended_generated_shape": {
+    "observable_variables_only": true,
+    "program_counter": false,
+    "local_variables": false,
+    "next": "System or Sender or Receiver or Deactivator",
+    "fairness": "WF_vars(System)",
+    "application_process_fairness": false
+  },
+  "source_repairs": [
+    "Use an independent tagged sender-pair domain because dependent bounds are not scoped within one TLA+ set constructor.",
+    "Disable self-send process identifiers in the PlusCal Sender guard so generated behavior equals the public Send(i,j) action."
+  ],
+  "verification": {
+    "date": "2026-07-20",
+    "task_digest": "sha256:6560b5ee68633da8ae052031c021da0aa9eba20fac413b2e3ffda17e05fb1899",
+    "tla_tools_version": "1.7.4",
+    "tla_tools_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "java": "Eclipse Temurin 21.0.11+10",
+    "evaluator_image": "tla-agent-bench@sha256:7333fbce28926b4835304cffeaf0ad1dbe4fbba01cb7419acbae876d398f8f69",
+    "network": "none",
+    "workers": 1,
+    "translated_sany": "pass",
+    "standalone_tlc": {
+      "verdict": "pass",
+      "small_generated_states": 1678,
+      "small_distinct_states": 400
+    },
+    "local_evaluator": "10/10 gates pass",
+    "docker_evaluator": "10/10 gates pass",
+    "direct_pluscal_semantic_differences": 0,
+    "local_docker_semantic_differences": 0,
+    "trace_verdicts": "20/20 positive admitted and 20/20 negative rejected",
+    "total_distinct_states_metric": 42750
+  }
+}
