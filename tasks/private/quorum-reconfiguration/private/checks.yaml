@@ -5,7 +5,7 @@ expected_action_coverage: [Begin, PrepareAck, InstallView, WriteAck, Commit, Cra
 minimum_mutants: 12
 positive_trace_count: 20
 negative_trace_count: 20
-fairness_lasso_count: 4
+fairness_lasso_count: 5
 checks:
   - {id: execute-small, gate: execution, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, max_states: 200000, description: Exhaust the two-epoch three-node model.}
   - {id: execute-medium, gate: execution, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, max_states: 1500000, description: Exhaust a four-node membership-change model.}
@@ -18,7 +18,10 @@ checks:
   - {id: accept-oracle-basis, gate: under_specification, module: Check.tla, config: reach-carry.cfg, expected: invariant_violation, timeout_seconds: 120, description: The bounded oracle carry-over behavior is admitted.}
   - {id: reject-invalid-projection, gate: over_specification, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, description: Every exhaustive projected state satisfies the hidden oracle constraints.}
   - {id: hidden-safety, gate: safety, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, description: Hidden quorum agreement and persistence safety hold.}
+  - {id: candidate-safety, gate: safety, module: Check.tla, config: candidate-safety.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: The candidate-authored Safety invariant holds on the exhaustive small scope.}
   - {id: fair-progress, gate: liveness, module: Check.tla, config: liveness-fair.cfg, expected: success, timeout_seconds: 300, description: Conditional progress holds with all required fairness.}
+  - {id: candidate-progress, gate: liveness, module: Check.tla, config: candidate-liveness.cfg, expected: success, timeout_seconds: 300, check_deadlocks: false, description: The candidate-authored Liveness operator holds under the required Spec fairness.}
+  - {id: candidate-unfair-counterfactual, gate: liveness, module: Check.tla, config: candidate-liveness-unfair.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: The candidate-authored Liveness operator rejects an active stuttering attempt without fairness.}
   - {id: unfair-stutter-lasso, gate: liveness, module: Check.tla, config: liveness-unfair.cfg, expected: temporal_violation, timeout_seconds: 120, description: Removing all fairness admits a stalled active attempt.}
   - {id: missing-prepare-fairness, gate: liveness, module: Check.tla, config: liveness-no-prepare.cfg, expected: temporal_violation, timeout_seconds: 120, description: Missing prepare fairness admits a prepare-phase lasso.}
   - {id: missing-write-fairness, gate: liveness, module: Check.tla, config: liveness-no-write.cfg, expected: temporal_violation, timeout_seconds: 120, description: Missing write fairness admits a write-phase lasso.}

@@ -166,6 +166,14 @@ digest
 `sha256:7429bebe3d9dd1d749589447d4d819d2636e49d9bd56294aba0d0705eca5b5f4`,
 with 40 traces, 12/12 mutant kills, four fairness cases, and focused
 candidate-property counterfactuals.
+The paper-informed quorum-reconfiguration task composes old-membership
+recovery, value carry, new-membership certification, crash persistence, and
+atomic epoch activation. Its exact public phase contract, direct TLA+ oracle,
+and genuine PlusCal implementation pass all ten gates in the pinned
+networkless evaluator at digest
+`sha256:d09eaf366fdb5765ad18695eac072b2a8af9540d1650f058c74a9efbe2b44455`,
+with 40 traces, 12/12 mutant kills, five fairness cases, and 187,307 states per
+official submission.
 Scored-set construction now includes an audited expert Wait-Free Eras memory
 reclamation task from PPoPP 2020. It has 40 machine-audited traces, 13 killed
 mutants, five fairness cases, matching local/networkless-Docker all-gate

@@ -1054,11 +1054,11 @@ Before claiming completion:
 2. Repair and re-freeze the remaining observable-contract blockers, beginning
    with Disk Paxos. Then
    migrate all prompt-only manifests through `lint-contract`. The completed
-   rolling audit currently has 16 passes, 27 prompt-only contracts, and 6
+   rolling audit currently has 17 passes, 27 prompt-only contracts, and 5
    blockers across 49 committed tasks; see
    [`docs/OBSERVABLE-API-AUDIT.md`](OBSERVABLE-API-AUDIT.md).
 3. Add candidate-property diagnostics and counterfactual submissions for the
-   eight tasks whose required `Safety` or `Liveness` operator is currently only
+   seven tasks whose required `Safety` or `Liveness` operator is currently only
    parsed, not semantically evaluated.
 4. Migrate frozen task evidence to the rebuilt evaluator image and publish the
    same immutable image through a remote registry before public release.

@@ -1,7 +1,7 @@
 ------------------------------- MODULE Check -------------------------------
 EXTENDS Solution
 
-Obs == <<epoch, members, phase, pendingEpoch, pendingMembers,
+HiddenVars == <<epoch, members, phase, pendingEpoch, pendingMembers,
          requested, proposal, oldAcks, newAcks, up,
          acceptedEpoch, acceptedValue, decided>>
 
@@ -63,27 +63,27 @@ HiddenLiveness ==
                   /\ Q \subseteq up)
          => <>(phase = "idle"))
 
-UnfairSpec == Init /\ [][Next]_Obs
+UnfairSpec == Init /\ [][Next]_HiddenVars
 
 FairWithoutPrepare ==
-    /\ \A n \in Node : WF_Obs(WriteAck(n))
-    /\ WF_Obs(InstallView)
-    /\ WF_Obs(Commit)
+    /\ \A n \in Node : WF_HiddenVars(WriteAck(n))
+    /\ WF_HiddenVars(InstallView)
+    /\ WF_HiddenVars(Commit)
 
-NoPrepareFairSpec == Init /\ [][Next]_Obs /\ FairWithoutPrepare
+NoPrepareFairSpec == Init /\ [][Next]_HiddenVars /\ FairWithoutPrepare
 
 FairWithoutWrite ==
-    /\ \A n \in Node : WF_Obs(PrepareAck(n))
-    /\ WF_Obs(InstallView)
-    /\ WF_Obs(Commit)
+    /\ \A n \in Node : WF_HiddenVars(PrepareAck(n))
+    /\ WF_HiddenVars(InstallView)
+    /\ WF_HiddenVars(Commit)
 
-NoWriteFairSpec == Init /\ [][Next]_Obs /\ FairWithoutWrite
+NoWriteFairSpec == Init /\ [][Next]_HiddenVars /\ FairWithoutWrite
 
 FairWithoutCommit ==
-    /\ \A n \in Node : WF_Obs(PrepareAck(n))
-    /\ \A n \in Node : WF_Obs(WriteAck(n))
-    /\ WF_Obs(InstallView)
+    /\ \A n \in Node : WF_HiddenVars(PrepareAck(n))
+    /\ \A n \in Node : WF_HiddenVars(WriteAck(n))
+    /\ WF_HiddenVars(InstallView)
 
-NoCommitFairSpec == Init /\ [][Next]_Obs /\ FairWithoutCommit
+NoCommitFairSpec == Init /\ [][Next]_HiddenVars /\ FairWithoutCommit
 
 =============================================================================

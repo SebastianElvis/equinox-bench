@@ -1,0 +1,68 @@
+schema_version: "1.0"
+task_id: quorum-reconfiguration
+title: epoch-fenced-quorum-reconfiguration
+summary: >
+  A one-decree crash-recovery protocol that reads persistent accepted state
+  from a strict majority of the committed membership, carries the
+  highest-epoch value into a pending membership, writes it to a strict
+  majority there, and atomically activates the new epoch and membership.
+selection_rationale: >
+  The task composes old-view recovery, cross-epoch value carry, new-view
+  certification, atomic membership activation, crash-recovery persistence,
+  and phase-sensitive conditional liveness. Models with the wrong quorum,
+  membership, epoch fence, carry rule, persistence rule, or fairness boundary
+  often remain syntactically valid and executable, making this a strong
+  behavioral-faithfulness discriminator.
+references:
+  - title: "Vertical Paxos and Primary-Backup Replication"
+    authors: "Leslie Lamport, Dahlia Malkhi, and Lidong Zhou"
+    venue: PODC 2009
+    doi: https://doi.org/10.1145/1582716.1582783
+    paper_url: https://lamport.azurewebsites.net/pubs/vertical-paxos.pdf
+    relationship: >
+      Paper-informed expert design. The benchmark uses the paper's
+      configuration-indexed recovery/activation idea but is not an executable
+      transcription of Vertical Paxos I or II.
+provenance_kind: new_oracle
+source_classification: expert-designed-paper-informed
+domain: distributed
+category: reconfiguration-topology-coordination
+difficulty: hard
+has_liveness: true
+multiphase: true
+semantics_frozen: true
+required_mechanisms:
+  - strict-majority old-configuration recovery
+  - highest accepted epoch and value carry
+  - strict-majority pending-configuration write certificate
+  - atomic epoch and membership activation
+  - same-epoch conflict and stale-epoch overwrite fences
+  - persistent accepted state across crash and recovery
+  - phase-sensitive stable-quorum liveness with weak fairness
+scope_exclusions:
+  - a configuration master
+  - Vertical Paxos complete/incomplete configuration machinery
+  - multi-slot replicated logs
+  - Byzantine faults
+  - network message queues or timing bounds
+curator_status: audited
+machine_evidence:
+  task_digest: sha256:d09eaf366fdb5765ad18695eac072b2a8af9540d1650f058c74a9efbe2b44455
+  evaluator_source_commit: 164023f
+  evaluator_image: tla-agent-bench@sha256:7333fbce28926b4835304cffeaf0ad1dbe4fbba01cb7419acbae876d398f8f69
+  execution_mode: networkless_docker
+  workers: 8
+  direct_result: curation/mutants/quorum-reconfiguration/direct-final-score.json
+  direct_result_digest: sha256:d2d24c07920d35615f5f00094314ac31ea04d3cff283c46aa0520efbf1f405b5
+  pluscal_result: curation/mutants/quorum-reconfiguration/pluscal-final-score.json
+  pluscal_result_digest: sha256:4eaaa6cf1ef909283caf813e19ebb3539be6d132ee4059dad9a9a7ee897eca00
+  trace_count: 40
+  fairness_lasso_count: 5
+  retained_mutants: 12
+  mutant_kill_rate: 1.0
+remaining_reviews:
+  - independent finite oracle review
+  - blind reconstruction
+  - lexical leakage audit
+  - adjudicator signoff
+  - release signoff

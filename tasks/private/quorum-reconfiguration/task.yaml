@@ -11,26 +11,26 @@ provenance:
   license: CC-BY-4.0
   oracle_kind: new_oracle
 constants:
-  Node: finite_set
-  Value: finite_set
-  NoValue: model_value_not_in_Value
-  MaxEpoch: natural_number
+  Node: finite_set_with_at_least_three_distinct_model_values
+  Value: finite_nonempty_set_of_model_values
+  NoValue: model_value_distinct_from_Node_and_outside_Value
+  MaxEpoch: nonnegative_integer
   InitialMembers: nonempty_subset_of_Node
 observable:
   variables:
     - {name: epoch, tla_type: "0..MaxEpoch", description: Committed configuration epoch.}
     - {name: members, tla_type: "SUBSET Node", description: Committed configuration membership.}
-    - {name: phase, tla_type: "{idle, preparing, writing}", description: Active operation phase.}
+    - {name: phase, tla_type: "{\"idle\", \"preparing\", \"writing\"}", description: "Active operation phase using exactly these three string literals."}
     - {name: pendingEpoch, tla_type: "0..MaxEpoch", description: Epoch under construction.}
     - {name: pendingMembers, tla_type: "SUBSET Node", description: Membership under construction.}
-    - {name: requested, tla_type: "Value union {NoValue}", description: Client value for the active attempt.}
-    - {name: proposal, tla_type: "Value union {NoValue}", description: Value selected after old-quorum recovery.}
+    - {name: requested, tla_type: "Value \\cup {NoValue}", description: Client value for the active attempt.}
+    - {name: proposal, tla_type: "Value \\cup {NoValue}", description: Value selected after old-quorum recovery.}
     - {name: oldAcks, tla_type: "SUBSET Node", description: Persistent-state responses from the old configuration.}
     - {name: newAcks, tla_type: "SUBSET Node", description: Acceptance acknowledgements from the pending configuration.}
     - {name: up, tla_type: "SUBSET Node", description: Currently non-crashed nodes.}
     - {name: acceptedEpoch, tla_type: "[Node -> 0..MaxEpoch]", description: Persistent accepted epoch at each node.}
-    - {name: acceptedValue, tla_type: "[Node -> Value union {NoValue}]", description: Persistent accepted value at each node.}
-    - {name: decided, tla_type: "Value union {NoValue}", description: "Globally decided value, if any."}
+    - {name: acceptedValue, tla_type: "[Node -> (Value \\cup {NoValue})]", description: Persistent accepted value at each node.}
+    - {name: decided, tla_type: "Value \\cup {NoValue}", description: "Globally decided value, if any."}
   actions:
     - {name: Begin, parameters: [v, newMembers], description: Start a higher-epoch attempt with a requested value and pending membership.}
     - {name: PrepareAck, parameters: [n], description: An available old member contributes its persistent accepted state.}
@@ -48,4 +48,4 @@ allowed_modules: [Naturals, FiniteSets, TLC]
 has_liveness: true
 has_fault_model: true
 multiphase: true
-curator_status: draft
+curator_status: audited

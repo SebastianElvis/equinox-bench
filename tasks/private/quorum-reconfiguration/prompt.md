@@ -2,11 +2,11 @@
 
 ## Model
 
-`Node` is a finite set with at least three nodes. `Value` is a finite nonempty
-set. `NoValue` is distinct from every member of `Value`. Epochs are the natural
-numbers from zero through `MaxEpoch`. `InitialMembers` is a nonempty subset of
-`Node`. A quorum of a membership set is any subset containing strictly more
-than half of that membership.
+`Node` is a finite set with at least three distinct model values. `Value` is a
+finite nonempty set. `NoValue` is distinct from every member of both `Node` and
+`Value`. `MaxEpoch` is a nonnegative integer; epochs are `0..MaxEpoch`.
+`InitialMembers` is a nonempty subset of `Node`. A quorum of a membership set
+is any subset containing strictly more than half of that membership.
 
 The protocol is a one-decree decision protocol: many attempts and membership
 changes may occur, but every successful attempt must preserve the single value
@@ -14,11 +14,27 @@ chosen by any earlier attempt.
 
 ## State
 
-Expose the variables and exact types listed in the task manifest. The
+Expose the variables and exact TLA+ types listed below. The
 `acceptedEpoch` and `acceptedValue` entries are persistent storage. All other
 per-attempt bookkeeping is coordinator state. Initially the committed epoch is
 zero, the membership is `InitialMembers`, every node is up, every persistent
 accepted value is `NoValue`, `decided` is `NoValue`, and the phase is idle.
+
+| Variable | Exact TLA+ type |
+|---|---|
+| `epoch` | `0..MaxEpoch` |
+| `members` | `SUBSET Node` |
+| `phase` | `{"idle", "preparing", "writing"}` |
+| `pendingEpoch` | `0..MaxEpoch` |
+| `pendingMembers` | `SUBSET Node` |
+| `requested` | `Value \cup {NoValue}` |
+| `proposal` | `Value \cup {NoValue}` |
+| `oldAcks` | `SUBSET Node` |
+| `newAcks` | `SUBSET Node` |
+| `up` | `SUBSET Node` |
+| `acceptedEpoch` | `[Node -> 0..MaxEpoch]` |
+| `acceptedValue` | `[Node -> (Value \cup {NoValue})]` |
+| `decided` | `Value \cup {NoValue}` |
 
 ## Communication
 
@@ -69,8 +85,9 @@ have no fairness requirement.
 
 ## Properties
 
-`Safety` includes the exact type invariant, agreement of all nonempty accepted
-values at the same epoch, and the following certificate condition: when
+`TypeOK` must assert the exact public types and constant assumptions above.
+`Safety` includes `TypeOK`, agreement of all nonempty accepted values at the
+same epoch, and the following certificate condition: when
 `decided` is nonempty, a quorum of the currently committed membership
 persistently stores that value.
 
@@ -84,8 +101,10 @@ not sufficient.
 
 ## Observable Interface
 
-Use every variable, action signature, and required operator exactly as declared
-in `task.yaml`. Auxiliary state is allowed.
+Use every variable and the following exact action signatures:
+`Begin(v, newMembers)`, `PrepareAck(n)`, `InstallView`,
+`WriteAck(n)`, `Commit`, `Crash(n)`, and `Recover(n)`. Expose `Init`, `Next`,
+`Spec`, `TypeOK`, `Safety`, and `Liveness` exactly. Auxiliary state is allowed.
 
 ## Deliverables
 

@@ -16,6 +16,11 @@ cases:
   fairness_variant: without WriteAck fairness
   expected_liveness: false
   check_id: missing-write-fairness
+- case_id: no-prepare
+  description: Missing PrepareAck fairness stalls old-view recovery.
+  fairness_variant: without PrepareAck fairness
+  expected_liveness: false
+  check_id: missing-prepare-fairness
 - case_id: no-commit
   description: Missing Commit fairness stalls a certified write.
   fairness_variant: without Commit fairness

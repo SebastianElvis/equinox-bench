@@ -127,9 +127,10 @@ Next ==
     \/ \E n \in Node : Recover(n)
 
 TypeOK ==
-    /\ Node # {}
+    /\ Cardinality(Node) >= 3
     /\ Value # {}
     /\ NoValue \notin Value
+    /\ NoValue \notin Node
     /\ InitialMembers \in SUBSET Node
     /\ InitialMembers # {}
     /\ MaxEpoch \in Nat
