@@ -79,9 +79,24 @@ review:
   review_status: machine_audited_pending_blind_reconstruction
   evidence:
     machine_audit: curation/sources/disk-paxos/MACHINE-AUDIT.md
-    trace_audit: curation/mutants/disk-paxos/trace-audit.json
+    trace_audit: curation/mutants/disk-paxos/final-local-trace-audit.json
+    pluscal_trace_audit: curation/mutants/disk-paxos/final-local-pluscal-trace-audit.json
     targeted_trace_audit: curation/mutants/disk-paxos/targeted-trace-audit.json
-    mutant_audit: curation/mutants/disk-paxos/audit.json
+    mutant_audit: curation/mutants/disk-paxos/final-local-mutant-audit.json
+    direct_local_score: curation/mutants/disk-paxos/final-local-golden-score.json
+    pluscal_local_score: curation/mutants/disk-paxos/final-local-pluscal-score.json
+    safety_false_local_score: curation/mutants/disk-paxos/final-local-safety-false-score.json
     direct_docker_score: curation/mutants/disk-paxos/golden-final-score.json
     pluscal_docker_score: curation/mutants/disk-paxos/pluscal-final-score.json
   disposition: selected_for_public_development
+machine_evidence:
+  task_digest: sha256:33ba64ca8642d715beb3797b48b55d017e7b87b6e8ba6b8d293101f7d6a8ad22
+  evaluator_configurations: 21
+  direct_tla_submission: all_gates_pass
+  genuine_pluscal_submission: all_gates_pass
+  safety_false_counterfactual: fails_only_safety
+  direct_trace_audit: 47_of_47
+  pluscal_trace_audit: 47_of_47
+  retained_mutants: 14
+  retained_mutant_kill_rate: 1.0
+  controlled_fairness_cases: 4

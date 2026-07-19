@@ -6,13 +6,11 @@ Status: `machine_audited_pending_blind_reconstruction`.
 
 - Prompt version: `1.1`.
 - Mutant-evaluation task digest:
-  `sha256:fe7cdfbc2a0596266df23ba31268c088a50cc88537c8449305cd9fa1860eb72c`.
+  `sha256:764bce272d82445ed327e5e94fbe82b9c183f0f49c8d836a890eb972c2bca79d`.
 - Final task digest:
-  `sha256:59b73c44b7897b5f58a543e0fde3b655a8e9bfa774f1f958a2ccdff19f3935d7`.
-- Networkless evaluator image:
-  `tla-agent-bench@sha256:7333fbce28926b4835304cffeaf0ad1dbe4fbba01cb7419acbae876d398f8f69`.
-- Both final golden scores used the official Docker wrapper with networking
-  disabled and `--workers 8`.
+  `sha256:33ba64ca8642d715beb3797b48b55d017e7b87b6e8ba6b8d293101f7d6a8ad22`.
+- The refreshed local evidence used one scorer and one TLC worker. Pinned
+  network-disabled Docker verification is delegated to release signoff.
 
 The direct TLA+ golden and genuine translated PlusCal golden pass all ten
 mandatory gates at the exact final task digest: package/build, execution,
@@ -62,9 +60,9 @@ and robustness gates. The evidence digests are:
 - targeted trace audit:
   `4628fb86f25a6d62ff8a81cfde4dd9a904d28da674d61fad75d87367382442c4`;
 - `private/mutants.yaml`:
-  `1498af4830984a827a48231cbcf8532ca63f4fc7585d8843a489ae23a5aec4dd`;
+  `85679dce3ad501e1bd4558e2316fa788af3376eb0c18aa331f7bbb2ad19a0e91`;
 - aggregate mutant audit:
-  `829c97117ef565a0e193aeed5164438e57b71bbe066fa29ac7ce808a4252743f`.
+  `11ccf57f7f54a762e25941cc3b5fdd469a11cc80c231ef5fed997d37fd5c0f88`.
 
 Recording result digests into `private/mutants.yaml` changed only evidence
 metadata and produced the final task digest above. Every audit record retains
@@ -74,8 +72,8 @@ both the common evaluated digest and the normalized final digest.
 
 | Submission | Digest | TLC distinct states across checks | Score SHA-256 |
 |---|---|---:|---|
-| Direct TLA+ | `sha256:764a4959676ed592a7f51f27b4481a9f88348e47a02fb3dc269f16d94787b61f` | 862,104 | `16edc8a9aff85689a7f7a9d7ba9eaa055c444536a7398a2c8d334f70647dcbe0` |
-| Genuine PlusCal | `sha256:bcdb8d72319242a314d893f94e942b4795b137ea8fbfa2bf99aafb4b54558d7e` | 435,864 | `579e847b7d15cbc4f6cce58fa0e8260f389b77247faf81b32d3afe2f6dc92234` |
+| Direct TLA+ | `sha256:764a4959676ed592a7f51f27b4481a9f88348e47a02fb3dc269f16d94787b61f` | 933,907 | `c1fd071630b49f2a967557adda7ebb5a276bced7375afe77cad44ac07b9f3103` |
+| Genuine PlusCal | `sha256:bcdb8d72319242a314d893f94e942b4795b137ea8fbfa2bf99aafb4b54558d7e` | 501,493 | `42bda59e6625b684c18409eb8c1cf1f16f2346dde40763a12fe3d0d847c8ecd4` |
 
 The three exhaustive execution scopes project identically for both
 submissions:
@@ -116,19 +114,22 @@ The task is a bounded executable abstraction derived from the cited Disk
 Paxos paper and the pinned MIT-licensed TLA+ Examples artifact. It does not
 claim to reproduce every implementation-level detail of either source.
 
-## Candidate-property diagnostic gap
+## Candidate-property diagnostics
 
 Candidate `Liveness` is directly exercised by `candidate-liveness` and the
-related temporal/fairness configurations. Hidden safety remains authoritative,
-so `Safety == TRUE` cannot make an incorrect protocol pass, but this milestone
-does not include an independent candidate-`Safety` property-strength
-diagnostic. That diagnostic gap is recorded explicitly and does not weaken
-the hidden correctness verdict.
+related temporal/fairness configurations. Candidate `Safety` is independently
+executed by `candidate-safety`, while hidden safety remains authoritative.
+A controlled submission retaining the reference formula as `ReferenceSafety`
+but defining `Safety == FALSE` fails only the safety gate. Its final score
+SHA-256 is
+`1e97994499a735ddb30f46e32b3c3f7b012e7e8321f70bbf9a63047329259b22`.
 
 ## Evidence paths
 
-- `curation/mutants/disk-paxos/golden-final-score.json`
-- `curation/mutants/disk-paxos/pluscal-final-score.json`
-- `curation/mutants/disk-paxos/trace-audit.json`
+- `curation/mutants/disk-paxos/final-local-golden-score.json`
+- `curation/mutants/disk-paxos/final-local-pluscal-score.json`
+- `curation/mutants/disk-paxos/final-local-safety-false-score.json`
+- `curation/mutants/disk-paxos/final-local-trace-audit.json`
+- `curation/mutants/disk-paxos/final-local-pluscal-trace-audit.json`
 - `curation/mutants/disk-paxos/targeted-trace-audit.json`
-- `curation/mutants/disk-paxos/audit.json`
+- `curation/mutants/disk-paxos/final-local-mutant-audit.json`
