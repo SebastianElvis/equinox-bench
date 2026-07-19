@@ -704,7 +704,12 @@ def run_agent(
         submission_valid = True
         if score:
             public_score = redact_result(
-                score_in_docker(task_root, submission, image=evaluator_image)
+                score_in_docker(
+                    task_root,
+                    submission,
+                    image=evaluator_image,
+                    workers=limits.cpus,
+                )
             )
     except (ValidationFailure, ValueError, RuntimeError, OSError) as exc:
         submission_error = str(exc)

@@ -16,7 +16,10 @@ model process under the recorded `seatbelt-repository-deny-v1` profile, which
 denies every repository read and write. The workspace is copied into the result
 record only after the model exits. SANY, TLC, and PlusCal calls are brokered
 into a separate container with `--network none`, 8 CPUs, 16 GB RAM, and no
-capabilities. The wall-clock and tool-event limits are supervised live. The
+capabilities. Post-generation scoring forwards that same recorded CPU limit as
+the TLC worker count inside the evaluator container; it does not silently
+revert official agent submissions to the scorer's one-worker library default.
+The wall-clock and tool-event limits are supervised live. The
 250,000-token limit is an official accounting limit, not hard token isolation:
 Claude usage is observable and enforceable only between model invocations,
 while Codex 0.142.5 reports authoritative usage only in the terminal
