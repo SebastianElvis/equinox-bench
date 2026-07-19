@@ -28,7 +28,19 @@ category: memory-reclamation
 difficulty: expert
 has_liveness: true
 multiphase: true
-semantics_frozen: false
+semantics_frozen: true
+task_digest: sha256:a2ac2895852a7a9d0fa2117845a404006854d25d5541e51b6e2bf6f25a486521
+evaluated_mutant_digest: sha256:f4547897b1032d308eb6dda55601f351ce7052bd4fcf3ddf3d4673a285a46e08
+observable_contract:
+  type_definitions:
+    NodeLife: '{"free", "live", "retired", "reclaimed"}'
+    BatchLife: '{"free", "open", "publishing", "published", "reclaimed"}'
+    MaybeClient: "Client \\cup {None}"
+    ClientPhase: '{"idle", "active", "leaving", "stalled"}'
+    MaybeSlot: "Slot \\cup {None}"
+  exactness:
+    - lifecycle and phase values are exact quoted strings
+    - None is the distinguished model value and is not the string "None"
 required_mechanisms:
   - atomic active-count increment and entry-list handle
   - batch publication to every relevant shared slot
@@ -42,7 +54,30 @@ scope_exclusions:
   - unbounded directory growth
   - exact amortized complexity measurement
   - wait-freedom
-curator_status: draft
+machine_evidence:
+  evaluator_source_commit: 164023f
+  evaluator_image: tla-agent-bench@sha256:7333fbce28926b4835304cffeaf0ad1dbe4fbba01cb7419acbae876d398f8f69
+  execution_mode: networkless_docker
+  workers: 8
+  traces: {positive: 20, negative: 20, validated: 40}
+  mutants: {retained: 14, killed: 14, kill_rate: 1.0}
+  fairness_cases: 6
+  direct_all_gates: true
+  pluscal_all_gates: true
+  candidate_property_counterfactuals:
+    safety_false_failed_only: safety
+    liveness_false_failed_only: liveness
+  evidence:
+    direct_score: curation/mutants/scored-004/direct-final-score.json
+    direct_score_sha256: a376fb54a514c8c935b9a52cedd4fead8a46a0fc6827b0c93e2d4c648ed6435e
+    pluscal_score: curation/mutants/scored-004/pluscal-final-score.json
+    pluscal_score_sha256: 909f4ac77b4f254951d0355a9490c54c931d55637d99f9af17d68cb95b6bcb60
+    trace_audit: curation/mutants/scored-004/trace-audit-refreeze.json
+    mutant_audit: curation/mutants/scored-004/audit.json
+    mutant_results: curation/mutants/scored-004/results-refreeze
+    safety_counterfactual: curation/mutants/scored-004/safety-false-refreeze.json
+    liveness_counterfactual: curation/mutants/scored-004/liveness-false-refreeze.json
+curator_status: networkless_docker_verified_pending_blind_reconstruction
 remaining_reviews:
   - independent source/model review
   - mutant adjudication

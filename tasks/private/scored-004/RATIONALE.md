@@ -7,7 +7,11 @@ counts, birth/access eras, stalled-thread evidence, and directory growth.
 ## Why selected
 
 Those interacting mechanisms make it materially different from ordinary
-hazard-pointer and epoch tasks, while remaining finitely model-checkable.
+hazard-pointer and epoch tasks, while remaining finitely model-checkable. It
+was selected as an expert task because a superficially plausible model can
+still get the publication snapshot, strict era boundary, reference debt,
+multi-hold protection, or stalled-slot growth rule wrong; each error has a
+bounded distinguishing execution.
 
 ## Key semantic discriminators
 
@@ -19,8 +23,11 @@ progress.
 
 ## Provenance
 
-The source is Nikolaev and Ravindran, “Snapshot-Free, Transparent, and Robust
-Memory Reclamation for Lock-Free Data Structures,” PLDI 2021:
+The primary source is Nikolaev and Ravindran,
+“Snapshot-Free, Transparent, and Robust Memory Reclamation for Lock-Free Data
+Structures,” PLDI 2021. The [author-hosted arXiv manuscript
+record](https://arxiv.org/abs/1905.07903) and
+[publisher DOI](https://doi.org/10.1145/3453483.3454090) identify the paper.
 
 ## References
 
@@ -35,5 +42,5 @@ as redistributable. The local paper copy is an author manuscript retained only
 in this private research repository and must be replaced by links in a public
 release.
 
-Selection is provisional pending independent source/model review, lexical
-leakage review, adjudication, and blind reconstruction.
+The machine evidence is frozen pending independent source/model review,
+lexical-leakage review, adjudication, and blind reconstruction.

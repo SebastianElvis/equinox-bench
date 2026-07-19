@@ -1,19 +1,31 @@
 {
   "schema_version": "1.0",
   "task_id": "scored-004",
-  "status": "machine_audited_pending_independent_review",
+  "status": "networkless_docker_verified_pending_blind_reconstruction",
   "source_id": "pldi21-hyaline",
-  "task_digest": "sha256:f696b7c64ba5b001cdb54cd1068373e330e05af3370eb0bd726e05f72c160640",
-  "submission_digest": "sha256:5776b0170cef8206c55ce22237a23d3258efa0836a0ec0113f5955f03146bee8",
+  "task_digest": "sha256:a2ac2895852a7a9d0fa2117845a404006854d25d5541e51b6e2bf6f25a486521",
+  "submission_digest": "sha256:733aac6a06e17700de172aace1405de4ea9464bfa8e00502d34ac574aa8cbfbe",
   "required_actions": 17,
-  "evaluator_api_configs": 18,
+  "evaluator_api_configs": 20,
   "positive_traces": 20,
   "negative_traces": 20,
   "validated_traces": 40,
   "retained_mutants": 14,
   "killed_mutants": 14,
   "kill_rate": 1.0,
-  "fairness_cases": 4,
+  "fairness_cases": 6,
+  "candidate_property_diagnostics": {
+    "safety_false_failed_only": "safety",
+    "liveness_false_failed_only": "liveness"
+  },
+  "direct_all_gates": true,
+  "pluscal_all_gates": true,
+  "evaluator_image": "tla-agent-bench@sha256:7333fbce28926b4835304cffeaf0ad1dbe4fbba01cb7419acbae876d398f8f69",
+  "direct_result": "curation/mutants/scored-004/direct-final-score.json",
+  "direct_result_sha256": "a376fb54a514c8c935b9a52cedd4fead8a46a0fc6827b0c93e2d4c648ed6435e",
+  "pluscal_result": "curation/mutants/scored-004/pluscal-final-score.json",
+  "pluscal_result_sha256": "909f4ac77b4f254951d0355a9490c54c931d55637d99f9af17d68cb95b6bcb60",
+  "tlc_distinct_states_across_checks": 747390,
   "exhaustive_scopes": {
     "small": {
       "generated_states": 39769,
@@ -32,7 +44,7 @@
       "distinct_states": 18204
     }
   },
-  "normalization_note": "After all mutants were evaluated, the prompt was clarified to say that reclamation progress requires a batch to eventually remain unheld forever. This matches the already-frozen candidate and hidden temporal formulas and changes no executable semantics. Mutant result digests retain the common evaluated task digest; their normalized task_digest fields identify this final prompt package.",
+  "normalization_note": "All mutants were freshly evaluated at task digest sha256:f4547897b1032d308eb6dda55601f351ce7052bd4fcf3ddf3d4673a285a46e08. Recording their result hashes and final source-audit metadata changes no executable protocol semantics; every normalized audit record identifies the final task digest above.",
   "remaining_reviews": [
     "independent source/model review",
     "mutant adjudication",

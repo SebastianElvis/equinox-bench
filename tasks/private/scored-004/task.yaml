@@ -1,6 +1,6 @@
 schema_version: "1.0"
 task_id: scored-004
-prompt_version: "1.0"
+prompt_version: "1.1"
 split: private
 domain: concurrent
 category: memory-reclamation
@@ -20,12 +20,18 @@ constants:
   InitialSlots: positive_natural
   AckLimit: positive_natural
 observable:
+  type_definitions:
+    NodeLife: '{"free", "live", "retired", "reclaimed"}'
+    BatchLife: '{"free", "open", "publishing", "published", "reclaimed"}'
+    MaybeClient: "Client \\cup {None}"
+    ClientPhase: '{"idle", "active", "leaving", "stalled"}'
+    MaybeSlot: "Slot \\cup {None}"
   variables:
     - {name: globalEra, tla_type: "1..MaxEra", description: "Current allocation era."}
-    - {name: nodeLife, tla_type: "[Node -> {free, live, retired, reclaimed}]", description: "Lifecycle of each bounded node."}
+    - {name: nodeLife, tla_type: "[Node -> NodeLife]", description: "Lifecycle of each bounded node."}
     - {name: birthEra, tla_type: "[Node -> 0..MaxEra]", description: "Allocation era, or zero while free."}
-    - {name: batchState, tla_type: "[Batch -> {free, open, publishing, published, reclaimed}]", description: "Lifecycle of every retirement batch."}
-    - {name: batchOwner, tla_type: "[Batch -> Client union {None}]", description: "Client assembling or publishing the batch."}
+    - {name: batchState, tla_type: "[Batch -> BatchLife]", description: "Lifecycle of every retirement batch."}
+    - {name: batchOwner, tla_type: "[Batch -> MaybeClient]", description: "Client assembling or publishing the batch."}
     - {name: batchMembers, tla_type: "[Batch -> SUBSET Node]", description: "Nodes belonging to each batch."}
     - {name: minBirth, tla_type: "[Batch -> 0..MaxEra]", description: "Minimum member birth era, or zero for an empty batch."}
     - {name: inserted, tla_type: "[Batch -> SUBSET Slot]", description: "Shared slots into which each batch was inserted."}
@@ -39,11 +45,11 @@ observable:
     - {name: activeCount, tla_type: "[Slot -> Nat]", description: "Number of clients currently entered through the slot."}
     - {name: accessEra, tla_type: "[Slot -> 0..MaxEra]", description: "Monotone maximum era touched through the slot."}
     - {name: ackCount, tla_type: "[Slot -> Nat]", description: "Accumulated leave acknowledgements used as stalled-slot evidence."}
-    - {name: phase, tla_type: "[Client -> {idle, active, leaving, stalled}]", description: "Client control phase."}
-    - {name: chosenSlot, tla_type: "[Client -> Slot union {None}]", description: "Slot selected by the current entry."}
+    - {name: phase, tla_type: "[Client -> ClientPhase]", description: "Client control phase."}
+    - {name: chosenSlot, tla_type: "[Client -> MaybeSlot]", description: "Slot selected by the current entry."}
     - {name: entryHandle, tla_type: "[Client -> Nat]", description: "Slot sequence returned atomically with entry."}
     - {name: held, tla_type: "[Client -> SUBSET Batch]", description: "Batches whose nodes a client may still access."}
-    - {name: protectedSlot, tla_type: "[Client -> [Batch -> Slot union {None}]]", description: "Distinct slot protecting each held batch."}
+    - {name: protectedSlot, tla_type: "[Client -> [Batch -> MaybeSlot]]", description: "Distinct slot protecting each held batch."}
     - {name: protectedEra, tla_type: "[Client -> [Batch -> 0..MaxEra]]", description: "Distinct access era protecting each held batch."}
   actions:
     - {name: AdvanceEra, parameters: [], description: "Advance the bounded allocation era."}
@@ -72,4 +78,4 @@ allowed_modules: [Naturals, FiniteSets, TLC]
 has_liveness: true
 has_fault_model: true
 multiphase: true
-curator_status: draft
+curator_status: audited

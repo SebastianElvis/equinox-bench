@@ -8,6 +8,12 @@ ASSUME /\ Client # {} /\ Batch # {} /\ Node # {} /\ Slot # {}
        /\ InitialSlots \in 1..Cardinality(Slot)
        /\ AckLimit \in Nat \ {0}
 
+NodeLife == {"free", "live", "retired", "reclaimed"}
+BatchLife == {"free", "open", "publishing", "published", "reclaimed"}
+MaybeClient == Client \cup {None}
+ClientPhase == {"idle", "active", "leaving", "stalled"}
+MaybeSlot == Slot \cup {None}
+
 VARIABLES globalEra, nodeLife, birthEra,
           batchState, batchOwner, batchMembers, minBirth, inserted,
           publishStamp, owed, acknowledged, batchRefs,
@@ -291,15 +297,12 @@ Fairness ==
 
 Spec == Init /\ [][Next]_vars /\ Fairness
 
-Control == {"idle", "active", "leaving", "stalled"}
-BatchControl == {"free", "open", "publishing", "published", "reclaimed"}
-
 TypeOK ==
     /\ globalEra \in 1..MaxEra
-    /\ nodeLife \in [Node -> {"free", "live", "retired", "reclaimed"}]
+    /\ nodeLife \in [Node -> NodeLife]
     /\ birthEra \in [Node -> 0..MaxEra]
-    /\ batchState \in [Batch -> BatchControl]
-    /\ batchOwner \in [Batch -> Client \cup {None}]
+    /\ batchState \in [Batch -> BatchLife]
+    /\ batchOwner \in [Batch -> MaybeClient]
     /\ batchMembers \in [Batch -> SUBSET Node]
     /\ minBirth \in [Batch -> 0..MaxEra]
     /\ inserted \in [Batch -> SUBSET Slot]
@@ -313,11 +316,11 @@ TypeOK ==
     /\ activeCount \in [Slot -> Nat]
     /\ accessEra \in [Slot -> 0..MaxEra]
     /\ ackCount \in [Slot -> Nat]
-    /\ phase \in [Client -> Control]
-    /\ chosenSlot \in [Client -> Slot \cup {None}]
+    /\ phase \in [Client -> ClientPhase]
+    /\ chosenSlot \in [Client -> MaybeSlot]
     /\ entryHandle \in [Client -> Nat]
     /\ held \in [Client -> SUBSET Batch]
-    /\ protectedSlot \in [Client -> [Batch -> Slot \cup {None}]]
+    /\ protectedSlot \in [Client -> [Batch -> MaybeSlot]]
     /\ protectedEra \in [Client -> [Batch -> 0..MaxEra]]
 
 ReferenceExact ==

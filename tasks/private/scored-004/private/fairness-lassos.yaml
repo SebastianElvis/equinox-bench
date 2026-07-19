@@ -1,6 +1,8 @@
 schema_version: "1.0"
 task_id: scored-004
 cases:
+  - {case_id: fair-hidden, check_id: fair-progress, fairness_variant: "independently defined internal weak fairness", expected_liveness: true, description: "Publication, leave traversal, growth, and reclamation continuations make conditional progress."}
+  - {case_id: fair-candidate-spec, check_id: candidate-spec-progress, fairness_variant: "candidate-authored Spec fairness checked against HiddenLiveness", expected_liveness: true, description: "The candidate transition system supplies the required aggregate progress."}
   - {case_id: unfair-all, check_id: unfair-stutter, fairness_variant: "no internal fairness", expected_liveness: false, description: "A pending internal continuation stutters forever."}
   - {case_id: no-publish, check_id: missing-publish-fairness, fairness_variant: "all internal fairness except publication continuations", expected_liveness: false, description: "A sealed batch never completes publication."}
   - {case_id: no-leave, check_id: missing-leave-fairness, fairness_variant: "all internal fairness except leave continuations", expected_liveness: false, description: "A leaving entrant never acknowledges or finishes."}

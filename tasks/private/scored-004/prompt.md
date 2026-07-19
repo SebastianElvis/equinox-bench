@@ -18,6 +18,18 @@ minimum, not maximum, birth era among its members. A held batch has its own
 recorded protection slot and protection era; protecting another batch must not
 overwrite that record.
 
+The public representations are exact:
+
+- `NodeLife == {"free", "live", "retired", "reclaimed"}`;
+- `BatchLife == {"free", "open", "publishing", "published", "reclaimed"}`;
+- `MaybeClient == Client \cup {None}`;
+- `ClientPhase == {"idle", "active", "leaving", "stalled"}`; and
+- `MaybeSlot == Slot \cup {None}`.
+
+The lifecycle and phase values are quoted strings with exactly those
+spellings. `None` is the supplied distinguished model value, not the string
+`"None"`.
+
 ## Entry and access
 
 `Enter(client, slot)` is one atomic step: it increments the selected enabled,

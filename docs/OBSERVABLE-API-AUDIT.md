@@ -21,9 +21,9 @@ exact-contract lint and digest-consistent Red Belly evidence freeze.
 
 | Classification | Tasks | Meaning |
 |---|---:|---|
-| PASS | 20 | Manifest and prompt expose the exact representation used privately. |
+| PASS | 21 | Manifest and prompt expose the exact representation used privately. |
 | PROMPT-ONLY | 27 | The prompt disambiguates an informal manifest type. Fair to attempt, but contrary to the exact-manifest policy. |
-| BLOCKER | 2 | A hidden wrapper chooses a representation not fixed publicly. Do not use for baseline scoring before repair. |
+| BLOCKER | 1 | A hidden wrapper chooses a representation not fixed publicly. Do not use for baseline scoring before repair. |
 
 No hidden action-name or action-arity mismatch was found.
 
@@ -41,6 +41,7 @@ No hidden action-name or action-arity mismatch was found.
 - `overlap-versioned-log-reconfiguration`
 - `quorum-reconfiguration` (repaired and re-frozen)
 - `scored-001`
+- `scored-004` (repaired and re-frozen)
 - `scored-005`
 - `term-log-recovery` (repaired and re-frozen)
 - `threshold-relay-dissemination`
@@ -55,7 +56,6 @@ No hidden action-name or action-arity mismatch was found.
 | Task | Hidden public-contract defect |
 |---|---|
 | `scored-003` | `Phase` and `Op` are undefined, and the prompt does not enumerate private strings such as `"insertSearch"` and `"rangeValidatePrior"`. |
-| `scored-004` | Lifecycle and phase atoms are not fixed as strings in either public artifact; hidden checks require exact quoted values. |
 
 ### Prompt-only manifest contracts
 
@@ -98,13 +98,13 @@ operator from `required_operators`.
 
 ## Remediation plan
 
-1. Repair and re-freeze the remaining two enum/control-state blockers before
+1. Repair and re-freeze the remaining enum/control-state blocker before
    further baseline evaluation. Transaction Commit and Byzantine Paxos are
    complete; Disk Paxos is now complete and transferable-token mutual
    exclusion, worker-cycle, hazard-snapshot reclamation, and quorum
-   reconfiguration and term/log recovery are now complete; scored task 3 and
-   scored task 4 are being repaired in parallel. TSO Peterson and the
-   backup-manager two-phase-commit task are now complete.
+   reconfiguration, term/log recovery, scored task 4, TSO Peterson, and the
+   backup-manager two-phase-commit task are now complete. Scored task 3 is the
+   final blocker.
 2. Add candidate-property diagnostics and at least one bad-property
    counterfactual for the seven affected tasks.
 3. Promote the 27 prompt-only contracts into exact manifest `tla_type`
