@@ -36,7 +36,7 @@ required_mechanisms:
   - minimum birth era and monotonically touched access era
   - stalled-slot detection from accumulated acknowledgements
   - bounded directory growth that preserves old slot blocks
-  - reclamation safety, aggregate lock-freedom, and stalled-thread robustness
+  - reclamation safety, conditional aggregate progress, and stalled-thread robustness
 scope_exclusions:
   - hardware weak-memory mappings
   - unbounded directory growth
@@ -44,9 +44,8 @@ scope_exclusions:
   - wait-freedom
 curator_status: draft
 remaining_reviews:
-  - independent finite oracle construction
-  - exhaustive trace and mutant audit
   - independent source/model review
+  - mutant adjudication
   - adjudicator signoff
   - blind reconstruction
   - lexical leakage audit

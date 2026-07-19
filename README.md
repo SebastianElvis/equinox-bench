@@ -103,6 +103,13 @@ semantic mutants are fully discriminated, all 19 required actions are
 reachable, and the networkless golden passes all ten gate families. The task
 deliberately makes no universal completion claim because the source documents
 a repeated-rollback starvation case.
+Scored-set construction also includes a machine-audited Hyaline-S task from
+PLDI 2021. It composes shared entry handles, batch reference debt,
+publication-time snapshots, per-held-batch era protection, evidence-based
+stalled-slot avoidance, and directory growth. Its 40 traces and 14 semantic
+mutants are fully discriminated, including a dedicated two-held-batch scope;
+local and networkless goldens pass all ten gate families. Independent expert
+review and blind reconstruction remain pending.
 
 ## Quick start
 

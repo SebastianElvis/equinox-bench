@@ -1,0 +1,1297 @@
+schema_version: '1.0'
+task_id: scored-004
+witnesses:
+- witness_id: pos-allocate
+  kind: positive
+  description: Allocate at era one.
+  config: edge
+  steps:
+  - action: Allocate
+    arguments:
+    - solo0
+    - item0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:f9894bfcc4f92340628213baaadb0a98be1f19831c8ede97ad1cb766fe26887a
+- witness_id: pos-advance-allocate
+  kind: positive
+  description: Advance then allocate at era two.
+  config: edge
+  steps:
+  - action: AdvanceEra
+    arguments: []
+    post: {}
+  - action: Allocate
+    arguments:
+    - solo0
+    - item0
+    post:
+      birthEra: '[birthEra EXCEPT ![item0] = 2]'
+  machine_validated: true
+  audit_result_digest: sha256:1bd447ce32690c727b27e561ece39d21effd44ca6e97f5e47d4b0b2ad64c80a3
+- witness_id: pos-open
+  kind: positive
+  description: Open an empty batch.
+  config: edge
+  steps:
+  - action: OpenBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:3aaa907cc01f280506e0b958a93f7da83a7e7fa68113306c83c84a3cbcea8e14
+- witness_id: pos-add-minimum
+  kind: positive
+  description: Add an allocated node and establish the minimum birth era.
+  config: edge
+  steps:
+  - action: Allocate
+    arguments:
+    - solo0
+    - item0
+    post: {}
+  - action: OpenBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: AddNode
+    arguments:
+    - solo0
+    - bag0
+    - item0
+    post:
+      minBirth: '[minBirth EXCEPT ![bag0] = 1]'
+  machine_validated: true
+  audit_result_digest: sha256:883d9e5a045fa799455a75ae452038560bffe67e264456e9aa23982440de8356
+- witness_id: pos-seal
+  kind: positive
+  description: Seal a nonempty retirement batch.
+  config: edge
+  steps:
+  - action: Allocate
+    arguments:
+    - solo0
+    - item0
+    post: {}
+  - action: OpenBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: AddNode
+    arguments:
+    - solo0
+    - bag0
+    - item0
+    post: {}
+  - action: SealBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:97bfab8ebf8c5fc6a982ae9d609534463c71122b74802eea77b142f315d86a80
+- witness_id: pos-enter
+  kind: positive
+  description: Atomically enter the only slot.
+  config: edge
+  steps:
+  - action: Enter
+    arguments:
+    - solo0
+    - slot0
+    post:
+      activeCount: '[activeCount EXCEPT ![slot0] = 1]'
+      entryHandle: '[entryHandle EXCEPT ![solo0] = 0]'
+  machine_validated: true
+  audit_result_digest: sha256:4d3f223af07ec3051e033c4534f674734559b2f508b43402120a71d2505bd630
+- witness_id: pos-touch
+  kind: positive
+  description: Touch one batch and retain its own era.
+  config: edge
+  steps:
+  - action: Allocate
+    arguments:
+    - solo0
+    - item0
+    post: {}
+  - action: OpenBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: AddNode
+    arguments:
+    - solo0
+    - bag0
+    - item0
+    post: {}
+  - action: Enter
+    arguments:
+    - solo0
+    - slot0
+    post: {}
+  - action: Touch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:04b1d57b40be0a8074ba6daf5a31109e8f951cac5f9121554f2c819f0a3787a0
+- witness_id: pos-release
+  kind: positive
+  description: Release exactly one held batch.
+  config: edge
+  steps:
+  - action: Allocate
+    arguments:
+    - solo0
+    - item0
+    post: {}
+  - action: OpenBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: AddNode
+    arguments:
+    - solo0
+    - bag0
+    - item0
+    post: {}
+  - action: Enter
+    arguments:
+    - solo0
+    - slot0
+    post: {}
+  - action: Touch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: Release
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:5b8e7fbc614248e85648168fb16a11d44345f4c6c5ce438b50906000e2efde4a
+- witness_id: pos-publish-skip
+  kind: positive
+  description: Publish by safely skipping an untouched older slot.
+  config: edge
+  steps:
+  - action: Allocate
+    arguments:
+    - solo0
+    - item0
+    post: {}
+  - action: OpenBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: AddNode
+    arguments:
+    - solo0
+    - bag0
+    - item0
+    post: {}
+  - action: SealBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: FinishPublish
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:a30f6822e9044a84c4170cb570efb2bbbdefc6d6c2fe114702e06df694345377
+- witness_id: pos-publish-insert
+  kind: positive
+  description: Insert a touched batch and capture its entrant.
+  config: edge
+  steps:
+  - action: Allocate
+    arguments:
+    - solo0
+    - item0
+    post: {}
+  - action: OpenBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: AddNode
+    arguments:
+    - solo0
+    - bag0
+    - item0
+    post: {}
+  - action: Enter
+    arguments:
+    - solo0
+    - slot0
+    post: {}
+  - action: Touch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: SealBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: PublishSlot
+    arguments:
+    - solo0
+    - bag0
+    - slot0
+    post:
+      batchRefs: '[batchRefs EXCEPT ![bag0] = 1]'
+  machine_validated: true
+  audit_result_digest: sha256:c5508c675179e1ba3934c72fe722c5dc0e66cbf27d531b494b824b80d8085cbc
+- witness_id: pos-finish-inserted
+  kind: positive
+  description: Complete publication after insertion.
+  config: edge
+  steps:
+  - action: Allocate
+    arguments:
+    - solo0
+    - item0
+    post: {}
+  - action: OpenBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: AddNode
+    arguments:
+    - solo0
+    - bag0
+    - item0
+    post: {}
+  - action: Enter
+    arguments:
+    - solo0
+    - slot0
+    post: {}
+  - action: Touch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: SealBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: PublishSlot
+    arguments:
+    - solo0
+    - bag0
+    - slot0
+    post: {}
+  - action: FinishPublish
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:1ec2cd8f6b87e179d4c3fc550b80509a18f0361a82ade274d21e788acbf01ab5
+- witness_id: pos-leave-empty
+  kind: positive
+  description: Leave an entry with no obligations.
+  config: edge
+  steps:
+  - action: Enter
+    arguments:
+    - solo0
+    - slot0
+    post: {}
+  - action: BeginLeave
+    arguments:
+    - solo0
+    post: {}
+  - action: FinishLeave
+    arguments:
+    - solo0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:2ff5c0c0c941c7f455ace98d01c1a4b488bccc2f76d709a4dac86bb38262397b
+- witness_id: pos-ack
+  kind: positive
+  description: Release, leave, and acknowledge a captured batch.
+  config: edge
+  steps:
+  - action: Allocate
+    arguments:
+    - solo0
+    - item0
+    post: {}
+  - action: OpenBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: AddNode
+    arguments:
+    - solo0
+    - bag0
+    - item0
+    post: {}
+  - action: Enter
+    arguments:
+    - solo0
+    - slot0
+    post: {}
+  - action: Touch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: SealBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: PublishSlot
+    arguments:
+    - solo0
+    - bag0
+    - slot0
+    post: {}
+  - action: FinishPublish
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: Release
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: BeginLeave
+    arguments:
+    - solo0
+    post: {}
+  - action: Acknowledge
+    arguments:
+    - solo0
+    - bag0
+    post:
+      batchRefs: '[batchRefs EXCEPT ![bag0] = 0]'
+  machine_validated: true
+  audit_result_digest: sha256:6a1f5788a0d43606d41e90adb28e48267de27ea0ec606a53361acdaff894532e
+- witness_id: pos-ack-finish
+  kind: positive
+  description: Finish after the unique acknowledgement.
+  config: edge
+  steps:
+  - action: Allocate
+    arguments:
+    - solo0
+    - item0
+    post: {}
+  - action: OpenBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: AddNode
+    arguments:
+    - solo0
+    - bag0
+    - item0
+    post: {}
+  - action: Enter
+    arguments:
+    - solo0
+    - slot0
+    post: {}
+  - action: Touch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: SealBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: PublishSlot
+    arguments:
+    - solo0
+    - bag0
+    - slot0
+    post: {}
+  - action: FinishPublish
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: Release
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: BeginLeave
+    arguments:
+    - solo0
+    post: {}
+  - action: Acknowledge
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: FinishLeave
+    arguments:
+    - solo0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:31abcddff5f6ce418e6e408a91275ea4aa7e9adc14639523130da015860bed3b
+- witness_id: pos-reclaim-skipped
+  kind: positive
+  description: Reclaim a published batch that captured no entrant.
+  config: edge
+  steps:
+  - action: Allocate
+    arguments:
+    - solo0
+    - item0
+    post: {}
+  - action: OpenBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: AddNode
+    arguments:
+    - solo0
+    - bag0
+    - item0
+    post: {}
+  - action: SealBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: FinishPublish
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: Reclaim
+    arguments:
+    - bag0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:91582c8c5dbff071fab53ccd50a8861c939d349a8752fdcbcfb591d55af672b8
+- witness_id: pos-reclaim-acked
+  kind: positive
+  description: Reclaim only after the captured entrant acknowledges.
+  config: edge
+  steps:
+  - action: Allocate
+    arguments:
+    - solo0
+    - item0
+    post: {}
+  - action: OpenBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: AddNode
+    arguments:
+    - solo0
+    - bag0
+    - item0
+    post: {}
+  - action: Enter
+    arguments:
+    - solo0
+    - slot0
+    post: {}
+  - action: Touch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: SealBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: PublishSlot
+    arguments:
+    - solo0
+    - bag0
+    - slot0
+    post: {}
+  - action: FinishPublish
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: Release
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: BeginLeave
+    arguments:
+    - solo0
+    post: {}
+  - action: Acknowledge
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: Reclaim
+    arguments:
+    - bag0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:12a4c2f4daab75182ec64881e6a6daaca84abd0b20cbfdf1333d6b2a13e14185
+- witness_id: pos-stall
+  kind: positive
+  description: An entered client may stall.
+  config: edge
+  steps:
+  - action: Enter
+    arguments:
+    - solo0
+    - slot0
+    post: {}
+  - action: Stall
+    arguments:
+    - solo0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:1ce91349c7cec272285d2fc43fa2644bf38556028b6dc274c644cdfd4f629f61
+- witness_id: pos-mark-unusable
+  kind: positive
+  description: Prior acknowledgement evidence permits avoiding an all-stalled slot.
+  config: small
+  steps:
+  - action: Allocate
+    arguments:
+    - c0
+    - n0
+    post: {}
+  - action: OpenBatch
+    arguments:
+    - c0
+    - b0
+    post: {}
+  - action: AddNode
+    arguments:
+    - c0
+    - b0
+    - n0
+    post: {}
+  - action: Enter
+    arguments:
+    - c0
+    - s0
+    post: {}
+  - action: Touch
+    arguments:
+    - c0
+    - b0
+    post: {}
+  - action: SealBatch
+    arguments:
+    - c0
+    - b0
+    post: {}
+  - action: PublishSlot
+    arguments:
+    - c0
+    - b0
+    - s0
+    post: {}
+  - action: FinishPublish
+    arguments:
+    - c0
+    - b0
+    post: {}
+  - action: Release
+    arguments:
+    - c0
+    - b0
+    post: {}
+  - action: BeginLeave
+    arguments:
+    - c0
+    post: {}
+  - action: Acknowledge
+    arguments:
+    - c0
+    - b0
+    post: {}
+  - action: FinishLeave
+    arguments:
+    - c0
+    post: {}
+  - action: Enter
+    arguments:
+    - c1
+    - s0
+    post: {}
+  - action: Stall
+    arguments:
+    - c1
+    post: {}
+  - action: MarkUnusable
+    arguments:
+    - s0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:0d6f5fea44bc06538d07c7e23e51a6e76b49f416d53fedaa08bad219180e5804
+- witness_id: pos-grow
+  kind: positive
+  description: Enable a fresh slot while preserving the old slot.
+  config: small
+  steps:
+  - action: Allocate
+    arguments:
+    - c0
+    - n0
+    post: {}
+  - action: OpenBatch
+    arguments:
+    - c0
+    - b0
+    post: {}
+  - action: AddNode
+    arguments:
+    - c0
+    - b0
+    - n0
+    post: {}
+  - action: Enter
+    arguments:
+    - c0
+    - s0
+    post: {}
+  - action: Touch
+    arguments:
+    - c0
+    - b0
+    post: {}
+  - action: SealBatch
+    arguments:
+    - c0
+    - b0
+    post: {}
+  - action: PublishSlot
+    arguments:
+    - c0
+    - b0
+    - s0
+    post: {}
+  - action: FinishPublish
+    arguments:
+    - c0
+    - b0
+    post: {}
+  - action: Release
+    arguments:
+    - c0
+    - b0
+    post: {}
+  - action: BeginLeave
+    arguments:
+    - c0
+    post: {}
+  - action: Acknowledge
+    arguments:
+    - c0
+    - b0
+    post: {}
+  - action: FinishLeave
+    arguments:
+    - c0
+    post: {}
+  - action: Enter
+    arguments:
+    - c1
+    - s0
+    post: {}
+  - action: Stall
+    arguments:
+    - c1
+    post: {}
+  - action: MarkUnusable
+    arguments:
+    - s0
+    post: {}
+  - action: GrowDirectory
+    arguments:
+    - s1
+    post:
+      enabledSlots: enabledSlots \cup {s1}
+  machine_validated: true
+  audit_result_digest: sha256:c396daea1e64e0d5d0432ee406d70e2101b078b0a69797fcbc130a74defc9565
+- witness_id: pos-two-clients
+  kind: positive
+  description: Two clients share one enabled slot.
+  config: small
+  steps:
+  - action: Enter
+    arguments:
+    - c0
+    - s0
+    post: {}
+  - action: Enter
+    arguments:
+    - c1
+    - s0
+    post:
+      activeCount: '[activeCount EXCEPT ![s0] = 2]'
+  machine_validated: true
+  audit_result_digest: sha256:e97238a8efd707357a5ba8cfbd61f150bdddbd65f8671fbd53b92636b7c448d2
+- witness_id: neg-add-unallocated
+  kind: negative
+  description: An unallocated node cannot join a batch.
+  config: edge
+  steps:
+  - action: OpenBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: AddNode
+    arguments:
+    - solo0
+    - bag0
+    - item0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:0875c858b80605adcb669b620d19569815fb353a9f51a5924ae1d1a38aa5ead6
+- witness_id: neg-add-before-open
+  kind: negative
+  description: A node cannot join a free batch.
+  config: edge
+  steps:
+  - action: Allocate
+    arguments:
+    - solo0
+    - item0
+    post: {}
+  - action: AddNode
+    arguments:
+    - solo0
+    - bag0
+    - item0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:44a7a57eb716af02acd42c162da51324a19acffedad418b1a7d937b8be73cc72
+- witness_id: neg-seal-empty
+  kind: negative
+  description: An empty batch cannot be sealed.
+  config: edge
+  steps:
+  - action: OpenBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: SealBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:23a4a4c72fc8d303ac240856b6ae141a0f3867a2ece52619b9d1cfa864e61be0
+- witness_id: neg-double-allocate
+  kind: negative
+  description: A live node cannot be allocated twice.
+  config: edge
+  steps:
+  - action: Allocate
+    arguments:
+    - solo0
+    - item0
+    post: {}
+  - action: Allocate
+    arguments:
+    - solo0
+    - item0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:43b9addcbc967635831378a6472b9eabaacaecac65a267374b7498e0d6325b89
+- witness_id: neg-double-open
+  kind: negative
+  description: An open batch cannot be opened again.
+  config: edge
+  steps:
+  - action: OpenBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: OpenBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:aed8780cd3e4ec0504454a6ea5a9423cbd38b3b8ce09391b89f02c79c0febd4a
+- witness_id: neg-enter-twice
+  kind: negative
+  description: Entry requires an idle client.
+  config: edge
+  steps:
+  - action: Enter
+    arguments:
+    - solo0
+    - slot0
+    post: {}
+  - action: Enter
+    arguments:
+    - solo0
+    - slot0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:b58d79d0bb05bced7b377bb8f2eb0b5e3a187c3cd7b203b57ae27457a91cb06a
+- witness_id: neg-touch-idle
+  kind: negative
+  description: An idle client cannot touch a batch.
+  config: edge
+  steps:
+  - action: Allocate
+    arguments:
+    - solo0
+    - item0
+    post: {}
+  - action: OpenBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: AddNode
+    arguments:
+    - solo0
+    - bag0
+    - item0
+    post: {}
+  - action: Touch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:7a175ec7861cb3e88056fef10876e8d156e128f055e34967a178acd9891e7e90
+- witness_id: neg-release-unheld
+  kind: negative
+  description: A client cannot release an unheld batch.
+  config: edge
+  steps:
+  - action: Release
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:8519b72a7f791cf36e652d04181fd34917dbd2b34a188cee9ae5a80f7325366a
+- witness_id: neg-leave-held
+  kind: negative
+  description: Leave cannot begin while a protection remains held.
+  config: edge
+  steps:
+  - action: Allocate
+    arguments:
+    - solo0
+    - item0
+    post: {}
+  - action: OpenBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: AddNode
+    arguments:
+    - solo0
+    - bag0
+    - item0
+    post: {}
+  - action: Enter
+    arguments:
+    - solo0
+    - slot0
+    post: {}
+  - action: Touch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: BeginLeave
+    arguments:
+    - solo0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:c2ba387aa195e92895215fba4ecd3840ea07b845dc2beb8ca605b6722f15b27e
+- witness_id: neg-ack-active
+  kind: negative
+  description: Acknowledgement belongs to leave traversal.
+  config: edge
+  steps:
+  - action: Enter
+    arguments:
+    - solo0
+    - slot0
+    post: {}
+  - action: Acknowledge
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:e0117006cdbd17ab9abd9536a0c5589d0757ccf9823819576536303515951a54
+- witness_id: neg-ack-not-owed
+  kind: negative
+  description: A leaving client cannot acknowledge an uncaptured batch.
+  config: edge
+  steps:
+  - action: Enter
+    arguments:
+    - solo0
+    - slot0
+    post: {}
+  - action: BeginLeave
+    arguments:
+    - solo0
+    post: {}
+  - action: Acknowledge
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:a4d301a2afa4ec6cd40b822ea04ed825c891dff12c00de30394fd1f99b81c729
+- witness_id: neg-double-ack
+  kind: negative
+  description: A captured batch can be acknowledged only once.
+  config: edge
+  steps:
+  - action: Allocate
+    arguments:
+    - solo0
+    - item0
+    post: {}
+  - action: OpenBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: AddNode
+    arguments:
+    - solo0
+    - bag0
+    - item0
+    post: {}
+  - action: Enter
+    arguments:
+    - solo0
+    - slot0
+    post: {}
+  - action: Touch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: SealBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: PublishSlot
+    arguments:
+    - solo0
+    - bag0
+    - slot0
+    post: {}
+  - action: Release
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: BeginLeave
+    arguments:
+    - solo0
+    post: {}
+  - action: Acknowledge
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: Acknowledge
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:20a6d25793ec5ac9d82559eb00a7d4ca6f0472d1bfa363a5d3e576ea8344247e
+- witness_id: neg-finish-with-owed
+  kind: negative
+  description: Leave cannot finish before its acknowledgement.
+  config: edge
+  steps:
+  - action: Allocate
+    arguments:
+    - solo0
+    - item0
+    post: {}
+  - action: OpenBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: AddNode
+    arguments:
+    - solo0
+    - bag0
+    - item0
+    post: {}
+  - action: Enter
+    arguments:
+    - solo0
+    - slot0
+    post: {}
+  - action: Touch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: SealBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: PublishSlot
+    arguments:
+    - solo0
+    - bag0
+    - slot0
+    post: {}
+  - action: Release
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: BeginLeave
+    arguments:
+    - solo0
+    post: {}
+  - action: FinishLeave
+    arguments:
+    - solo0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:5c4acf103ca349cfd1c90551413315586645a794253761ea5b4095531ea456d4
+- witness_id: neg-publish-before-seal
+  kind: negative
+  description: An open batch cannot be inserted.
+  config: edge
+  steps:
+  - action: Allocate
+    arguments:
+    - solo0
+    - item0
+    post: {}
+  - action: OpenBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: AddNode
+    arguments:
+    - solo0
+    - bag0
+    - item0
+    post: {}
+  - action: Enter
+    arguments:
+    - solo0
+    - slot0
+    post: {}
+  - action: Touch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: PublishSlot
+    arguments:
+    - solo0
+    - bag0
+    - slot0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:342429312914c082d3b3f437c70f24f211103aa59819f33fad2f83d584b99b4f
+- witness_id: neg-finish-relevant-uninserted
+  kind: negative
+  description: Publication cannot skip a relevant active slot.
+  config: edge
+  steps:
+  - action: Allocate
+    arguments:
+    - solo0
+    - item0
+    post: {}
+  - action: OpenBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: AddNode
+    arguments:
+    - solo0
+    - bag0
+    - item0
+    post: {}
+  - action: Enter
+    arguments:
+    - solo0
+    - slot0
+    post: {}
+  - action: Touch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: SealBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: FinishPublish
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:071575f2a11fe68a9667df12cbec48c06f026e0d8bd63a695915884d3a8ad6bb
+- witness_id: neg-reclaim-free
+  kind: negative
+  description: A free batch cannot be reclaimed.
+  config: edge
+  steps:
+  - action: Reclaim
+    arguments:
+    - bag0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:b7d90c6315c7085f552511f3ee00abff6d968a40de6b553bd3ccc4ebe09f2553
+- witness_id: neg-reclaim-publishing
+  kind: negative
+  description: A batch must finish publication before reclamation.
+  config: edge
+  steps:
+  - action: Allocate
+    arguments:
+    - solo0
+    - item0
+    post: {}
+  - action: OpenBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: AddNode
+    arguments:
+    - solo0
+    - bag0
+    - item0
+    post: {}
+  - action: SealBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: Reclaim
+    arguments:
+    - bag0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:a768169c5cef0e0f5d63afd6382d3ce46c32565886086d3fb1305a1c0f9d2f35
+- witness_id: neg-reclaim-held
+  kind: negative
+  description: A held batch cannot be reclaimed even with zero references.
+  config: edge
+  steps:
+  - action: Allocate
+    arguments:
+    - solo0
+    - item0
+    post: {}
+  - action: OpenBatch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: AddNode
+    arguments:
+    - solo0
+    - bag0
+    - item0
+    post: {}
+  - action: Enter
+    arguments:
+    - solo0
+    - slot0
+    post: {}
+  - action: Touch
+    arguments:
+    - solo0
+    - bag0
+    post: {}
+  - action: BeginLeave
+    arguments:
+    - solo0
+    post: {}
+  - action: Reclaim
+    arguments:
+    - bag0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:ebdbba77ba38ae11bc0066be99b55b60e9f4b9b4001029c0a7d567c0b92a5689
+- witness_id: neg-mark-without-evidence
+  kind: negative
+  description: A stalled occupant alone is not enough evidence.
+  config: edge
+  steps:
+  - action: Enter
+    arguments:
+    - solo0
+    - slot0
+    post: {}
+  - action: Stall
+    arguments:
+    - solo0
+    post: {}
+  - action: MarkUnusable
+    arguments:
+    - slot0
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:6002f537befd62d18253c452eacd2758f8ae310010a372dcbecc180df0c5afa1
+- witness_id: neg-grow-while-usable
+  kind: negative
+  description: Directory growth is disabled while an enabled slot remains usable.
+  config: small
+  steps:
+  - action: GrowDirectory
+    arguments:
+    - s1
+    post: {}
+  machine_validated: true
+  audit_result_digest: sha256:e2deacebb2c2fd08880c1b29b3f3845df8c3f31aeefc1d63b0430fc10c131a74

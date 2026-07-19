@@ -1,0 +1,7 @@
+schema_version: "1.0"
+task_id: scored-004
+cases:
+  - {case_id: unfair-all, check_id: unfair-stutter, fairness_variant: "no internal fairness", expected_liveness: false, description: "A pending internal continuation stutters forever."}
+  - {case_id: no-publish, check_id: missing-publish-fairness, fairness_variant: "all internal fairness except publication continuations", expected_liveness: false, description: "A sealed batch never completes publication."}
+  - {case_id: no-leave, check_id: missing-leave-fairness, fairness_variant: "all internal fairness except leave continuations", expected_liveness: false, description: "A leaving entrant never acknowledges or finishes."}
+  - {case_id: no-reclaim, check_id: missing-reclaim-fairness, fairness_variant: "all internal fairness except reclamation", expected_liveness: false, description: "An eligible published batch is never reclaimed."}

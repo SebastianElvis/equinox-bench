@@ -248,6 +248,24 @@ are reachable, 44/44 projected traces pass, 14/14 semantic mutants are killed,
 and the private evaluator passes the 24-configuration candidate-API isolation
 audit. Blind reconstruction, leakage review, and release signoff remain.
 
+Scored task 4, internally `scored-004`, is a Hyaline-S memory-reclamation task
+derived from the PLDI 2021 paper and its file-scoped BSD implementation. It
+models atomic shared-slot entry handles, batch publication and reference debt,
+leave-time acknowledgement, minimum birth eras, monotonically touched access
+eras, distinct protection records for simultaneously held batches,
+evidence-based stalled-slot avoidance, and directory growth retaining old
+slots. Its final task digest is
+`sha256:f696b7c64ba5b001cdb54cd1068373e330e05af3370eb0bd726e05f72c160640`.
+The 40-witness corpus passes 20/20 positive and 20/20 negative checks; 14/14
+semantic mutants are killed, four fairness counterfactuals are retained, and
+the evaluator passes an 18-configuration candidate-API isolation audit. A
+dedicated multi-hold scope exhausts 18,204 distinct states and checks that one
+touch cannot replace another batch's protection record. The reclamation
+liveness contract is explicitly conditional on a batch eventually remaining
+unheld, preventing environment re-touch from invalidating the claim.
+Independent source/model review, adjudication, leakage review, blind
+reconstruction, and release signoff remain.
+
 The first SCQ-derived `scored-002` draft was rejected before freeze. Its
 physical-slot model permitted an earlier pending dequeue to own a subsequently
 published value, but its projected `contents` removed that value only at the

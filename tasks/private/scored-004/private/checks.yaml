@@ -1,0 +1,31 @@
+schema_version: "1.0"
+task_id: scored-004
+oracle_digest: null
+expected_action_coverage: [AdvanceEra, Allocate, OpenBatch, AddNode, SealBatch, Enter, Touch, Release, PublishSlot, FinishPublish, BeginLeave, Acknowledge, FinishLeave, Stall, MarkUnusable, GrowDirectory, Reclaim]
+minimum_mutants: 14
+positive_trace_count: 20
+negative_trace_count: 20
+fairness_lasso_count: 4
+checks:
+  - {id: execute-small, gate: execution, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, max_states: 1000000, check_deadlocks: false, description: "Exhaust two clients, one batch, and growth from one to two shared slots."}
+  - {id: execute-medium, gate: execution, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, max_states: 5000000, check_deadlocks: false, description: "Exhaust renamed identities, two node births, and three eras."}
+  - {id: execute-edge, gate: execution, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, max_states: 500000, check_deadlocks: false, description: "Exhaust the singleton client and slot edge case."}
+  - {id: reach-entry, gate: non_vacuity, module: Check.tla, config: reach-entered.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Atomic entry becomes reachable."}
+  - {id: reach-touch, gate: non_vacuity, module: Check.tla, config: reach-touched.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "A per-batch held protection becomes reachable."}
+  - {id: include-publication, gate: positive_inclusion, module: Check.tla, config: reach-inserted.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "A relevant shared slot receives a batch."}
+  - {id: include-acknowledgement, gate: positive_inclusion, module: Check.tla, config: reach-acknowledged.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "A captured entrant acknowledges during leave traversal."}
+  - {id: reject-near-misses, gate: negative_exclusion, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, max_states: 1000000, check_deadlocks: false, description: "Hidden exact-count and lifecycle predicates reject unsafe projections."}
+  - {id: accept-stalled-slot, gate: under_specification, module: Check.tla, config: reach-unusable.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Evidence-based stalled-slot avoidance remains admitted."}
+  - {id: accept-growth, gate: under_specification, module: Check.tla, config: reach-growth.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "A fresh directory slot can be enabled without deleting the old slot."}
+  - {id: reject-invalid-projection, gate: over_specification, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, max_states: 5000000, check_deadlocks: false, description: "Exhaustive renamed traces preserve publication snapshots and eras."}
+  - {id: hidden-safety, gate: safety, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, max_states: 5000000, check_deadlocks: false, description: "Exact references, protection, lifecycle, and directory invariants hold."}
+  - {id: safe-reclamation-reachable, gate: safety, module: Check.tla, config: reach-reclaimed.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "An eligible batch and all of its nodes are reclaimed."}
+  - {id: fair-progress, gate: liveness, module: Check.tla, config: liveness-fair.cfg, expected: success, timeout_seconds: 180, check_deadlocks: false, description: "Internal weak fairness yields conditional publication, leave, and reclamation progress."}
+  - {id: candidate-spec-progress, gate: liveness, module: Check.tla, config: liveness-candidate.cfg, expected: success, timeout_seconds: 180, check_deadlocks: false, description: "The candidate-authored Spec supplies the same aggregate progress."}
+  - {id: unfair-stutter, gate: liveness, module: Check.tla, config: liveness-unfair.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: "No internal fairness admits a stuck continuation."}
+  - {id: missing-publish-fairness, gate: liveness, module: Check.tla, config: liveness-no-publish.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: "Publication can remain stuck without its continuation fairness."}
+  - {id: missing-leave-fairness, gate: liveness, module: Check.tla, config: liveness-no-leave.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: "A leaving client can retain obligations without traversal fairness."}
+  - {id: missing-reclaim-fairness, gate: liveness, module: Check.tla, config: liveness-no-reclaim.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: "An eligible batch can remain allocated without reclamation fairness."}
+  - {id: multi-hold-isolation, gate: robustness, module: Check.tla, config: success-multihold.cfg, expected: success, timeout_seconds: 600, max_states: 500000, check_deadlocks: false, description: "Exhaust two simultaneously held batches and distinct indexed protection records."}
+  - {id: multi-hold-reachable, gate: robustness, module: Check.tla, config: reach-multihold.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "One client can hold two batches without collapsing their eras."}
+  - {id: identity-robustness, gate: robustness, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, max_states: 500000, check_deadlocks: false, description: "Renamed singleton identities preserve the verdict."}

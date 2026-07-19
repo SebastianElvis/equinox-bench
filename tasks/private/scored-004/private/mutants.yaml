@@ -1,0 +1,173 @@
+schema_version: '1.0'
+task_id: scored-004
+mutants:
+- mutant_id: min-birth-is-maximum
+  kind: stale_epoch
+  description: Track the newest member birth rather than the minimum.
+  changed_assumption: Batch skip decisions use a maximum birth era.
+  distinguishing_witness: Two-node medium scope and hidden minimum invariant.
+  machine_distinguished: true
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - robustness
+  audit_result_digest: sha256:e2c9b662d47e3ecbeb7853da9c05666a423361c906f2abc2f5be547e17df5fd0
+- mutant_id: skip-equal-access
+  kind: dropped_guard
+  description: Treat equal access and minimum-birth eras as skippable.
+  changed_assumption: The strictly-older test becomes non-strict.
+  distinguishing_witness: Equal-era publication trace.
+  machine_distinguished: true
+  failed_gates:
+  - negative_exclusion
+  - over_specification
+  audit_result_digest: sha256:44aaa3c5a46ccce1e223041cfa944f66427c50b2b426d4873575b9ab021b74f5
+- mutant_id: entry-handle-after-insert
+  kind: split_atomic_action
+  description: Return a handle one position beyond the visible list.
+  changed_assumption: Entry count and handle no longer describe one atomic snapshot.
+  distinguishing_witness: Atomic entry trace and handle bound.
+  machine_distinguished: true
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+  audit_result_digest: sha256:a8b97dda2ef3f05940ca75893582dab04f85a85ddb798eaf89d3f00778c2f70b
+- mutant_id: omit-publication-snapshot
+  kind: missing_acknowledgement
+  description: Publish without capturing current entrants.
+  changed_assumption: Publication seeds no acknowledgement references.
+  distinguishing_witness: Touched entrant publication trace.
+  machine_distinguished: true
+  failed_gates:
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  audit_result_digest: sha256:e067dde76f924e1dc0b1122262821ec5ca2d3a35981b785e12b9f878b98339c3
+- mutant_id: duplicate-acknowledgement
+  kind: duplicate_message
+  description: Process a second acknowledgement from the same entrant.
+  changed_assumption: Acknowledgements are not idempotent.
+  distinguishing_witness: Duplicate acknowledgement negative trace.
+  machine_distinguished: true
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - robustness
+  audit_result_digest: sha256:9ebbf36d7016dff32a36221b0a45a02c6a13e263da35b7bbb7ec4fd01835c8d7
+- mutant_id: finish-leave-with-debt
+  kind: missing_acknowledgement
+  description: Return idle with a captured batch unacknowledged.
+  changed_assumption: Leave completion ignores outstanding traversal obligations.
+  distinguishing_witness: Finish-with-owed negative trace.
+  machine_distinguished: true
+  failed_gates:
+  - negative_exclusion
+  - over_specification
+  audit_result_digest: sha256:3a5dd281739a6c873803bd19e55d2b1c871738420980ddd3d8b43512dacb7945
+- mutant_id: reclaim-held-batch
+  kind: invalid_reclamation
+  description: Reclaim while a client still holds the batch.
+  changed_assumption: Held protections do not block reclamation.
+  distinguishing_witness: Held-batch safety state.
+  machine_distinguished: true
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - robustness
+  audit_result_digest: sha256:f24193607d8853ddde95550dcda2167628498f57b0e8bd565fdcf7a750852323
+- mutant_id: reclaim-with-references
+  kind: invalid_reclamation
+  description: Reclaim with outstanding captured entrants.
+  changed_assumption: Reference count is ignored at reclamation.
+  distinguishing_witness: Published batch with one owed acknowledgement.
+  machine_distinguished: true
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - robustness
+  audit_result_digest: sha256:6d2cd8c31deda85697c6d74844e52aa9849e626e76f399074c10867808b33c38
+- mutant_id: mark-without-evidence
+  kind: fault_model_omission
+  description: Avoid a stalled slot before the acknowledgement threshold.
+  changed_assumption: Stall evidence threshold is omitted.
+  distinguishing_witness: Mark-without-evidence negative trace.
+  machine_distinguished: true
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - robustness
+  audit_result_digest: sha256:259ac48687c4a8a711fc8f2d34c2c120783b12feb62302472ac82674f5ea2899
+- mutant_id: mark-with-running-occupant
+  kind: fault_model_omission
+  description: Avoid a slot that still contains a running client.
+  changed_assumption: All-current-occupants-stalled condition is omitted.
+  distinguishing_witness: Hidden unusable-slot invariant.
+  machine_distinguished: true
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - robustness
+  audit_result_digest: sha256:554dab5679aaafe4bbc5b82ee462cb7090f8ca0e716bee2a69d85f71cf398048
+- mutant_id: growth-drops-old-slots
+  kind: omitted_recovery_state
+  description: Replace the old directory with the new slot.
+  changed_assumption: Growth discards old slot blocks.
+  distinguishing_witness: Initial directory retention invariant.
+  machine_distinguished: true
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  audit_result_digest: sha256:8c841238260cdf7701b5906852c377288ef26fa1c083af198e3e16fcfdd7c6a8
+- mutant_id: collapse-held-protections
+  kind: reordered_memory_operation
+  description: A new touch discards every earlier held batch.
+  changed_assumption: One current protection substitutes for distinct held records.
+  distinguishing_witness: Two-held-batch robustness trace.
+  machine_distinguished: true
+  failed_gates:
+  - robustness
+  audit_result_digest: sha256:c2119c588e6d3308ae073cda2a679dc84baccb68316754e705a8fe32345b7391
+- mutant_id: omit-reclaim-fairness
+  kind: weakened_fairness
+  description: Remove weak fairness for eligible reclamation.
+  changed_assumption: An enabled eligible batch may remain forever.
+  distinguishing_witness: Candidate-Spec liveness check.
+  machine_distinguished: true
+  failed_gates:
+  - liveness
+  audit_result_digest: sha256:b3ad10a09154e869d96f4d199042fc195c5c50917834ef8b1a334ff544ded2f5
+- mutant_id: touch-lowers-access-era
+  kind: stale_epoch
+  description: A later lower-era touch erases the slot's earlier access summary.
+  changed_assumption: Access era assignment is nonmonotone.
+  distinguishing_witness: Two-held-batch exhaustive scope with different birth eras.
+  machine_distinguished: true
+  audit_result_digest: sha256:de3e04ba71b051bc869e9d18b9419b49cae97f0b21b0c073fa6446022253db5e
+  failed_gates:
+  - execution
+  - over_specification
+  - safety
+  - robustness

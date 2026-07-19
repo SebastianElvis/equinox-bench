@@ -1,0 +1,75 @@
+schema_version: "1.0"
+task_id: scored-004
+prompt_version: "1.0"
+split: private
+domain: concurrent
+category: memory-reclamation
+difficulty: expert
+provenance:
+  source_id: pldi21-hyaline
+  lineage: robust-shared-slot-batch-reclamation
+  license: CC-BY-4.0-prompt-and-new-oracle
+  oracle_kind: new_oracle
+constants:
+  Client: finite_set
+  Batch: finite_set
+  Node: finite_set
+  Slot: finite_set
+  None: model_value_outside_all_sets
+  MaxEra: positive_natural
+  InitialSlots: positive_natural
+  AckLimit: positive_natural
+observable:
+  variables:
+    - {name: globalEra, tla_type: "1..MaxEra", description: "Current allocation era."}
+    - {name: nodeLife, tla_type: "[Node -> {free, live, retired, reclaimed}]", description: "Lifecycle of each bounded node."}
+    - {name: birthEra, tla_type: "[Node -> 0..MaxEra]", description: "Allocation era, or zero while free."}
+    - {name: batchState, tla_type: "[Batch -> {free, open, publishing, published, reclaimed}]", description: "Lifecycle of every retirement batch."}
+    - {name: batchOwner, tla_type: "[Batch -> Client union {None}]", description: "Client assembling or publishing the batch."}
+    - {name: batchMembers, tla_type: "[Batch -> SUBSET Node]", description: "Nodes belonging to each batch."}
+    - {name: minBirth, tla_type: "[Batch -> 0..MaxEra]", description: "Minimum member birth era, or zero for an empty batch."}
+    - {name: inserted, tla_type: "[Batch -> SUBSET Slot]", description: "Shared slots into which each batch was inserted."}
+    - {name: publishStamp, tla_type: "[Batch -> [Slot -> Nat]]", description: "Per-slot insertion sequence, zero when absent."}
+    - {name: owed, tla_type: "[Batch -> SUBSET Client]", description: "Entrants captured by publication that still require leave acknowledgement."}
+    - {name: acknowledged, tla_type: "[Batch -> SUBSET Client]", description: "Captured entrants that traversed and acknowledged the batch."}
+    - {name: batchRefs, tla_type: "[Batch -> Nat]", description: "Outstanding acknowledgement reference count."}
+    - {name: enabledSlots, tla_type: "SUBSET Slot", description: "All directory slots made reachable so far; growth never removes old slots."}
+    - {name: usable, tla_type: "[Slot -> BOOLEAN]", description: "Whether new batches may use the slot."}
+    - {name: slotSeq, tla_type: "[Slot -> Nat]", description: "Monotone insertion sequence at each slot."}
+    - {name: activeCount, tla_type: "[Slot -> Nat]", description: "Number of clients currently entered through the slot."}
+    - {name: accessEra, tla_type: "[Slot -> 0..MaxEra]", description: "Monotone maximum era touched through the slot."}
+    - {name: ackCount, tla_type: "[Slot -> Nat]", description: "Accumulated leave acknowledgements used as stalled-slot evidence."}
+    - {name: phase, tla_type: "[Client -> {idle, active, leaving, stalled}]", description: "Client control phase."}
+    - {name: chosenSlot, tla_type: "[Client -> Slot union {None}]", description: "Slot selected by the current entry."}
+    - {name: entryHandle, tla_type: "[Client -> Nat]", description: "Slot sequence returned atomically with entry."}
+    - {name: held, tla_type: "[Client -> SUBSET Batch]", description: "Batches whose nodes a client may still access."}
+    - {name: protectedSlot, tla_type: "[Client -> [Batch -> Slot union {None}]]", description: "Distinct slot protecting each held batch."}
+    - {name: protectedEra, tla_type: "[Client -> [Batch -> 0..MaxEra]]", description: "Distinct access era protecting each held batch."}
+  actions:
+    - {name: AdvanceEra, parameters: [], description: "Advance the bounded allocation era."}
+    - {name: Allocate, parameters: [client, node], description: "Allocate a fresh node at the current era."}
+    - {name: OpenBatch, parameters: [client, batch], description: "Start an empty retirement batch."}
+    - {name: AddNode, parameters: [client, batch, node], description: "Move a live node into an open batch and update its minimum birth era."}
+    - {name: SealBatch, parameters: [client, batch], description: "Freeze a nonempty batch for publication."}
+    - {name: Enter, parameters: [client, slot], description: "Atomically increment the active count and return the current slot-list handle."}
+    - {name: Touch, parameters: [client, batch], description: "Touch a batch through the entry slot and record a separate protection era for it."}
+    - {name: Release, parameters: [client, batch], description: "Release one held batch without disturbing other held protections."}
+    - {name: PublishSlot, parameters: [client, batch, slot], description: "Insert a batch into one relevant usable slot and capture its current entrants."}
+    - {name: FinishPublish, parameters: [client, batch], description: "Finish after every enabled slot was inserted or is provably irrelevant."}
+    - {name: BeginLeave, parameters: [client], description: "Stop contributing to the active count and begin traversing post-handle batches."}
+    - {name: Acknowledge, parameters: [client, batch], description: "Acknowledge one batch captured by this entry and decrement its reference count."}
+    - {name: FinishLeave, parameters: [client], description: "Return idle only after acknowledging every captured batch."}
+    - {name: Stall, parameters: [client], description: "Model an indefinitely paused entered client."}
+    - {name: MarkUnusable, parameters: [slot], description: "Stop publishing through a slot only with acknowledgement evidence and only stalled occupants."}
+    - {name: GrowDirectory, parameters: [slot], description: "Enable a fresh slot when no current slot is usable, retaining all old slots."}
+    - {name: Reclaim, parameters: [batch], description: "Reclaim a fully published batch with no outstanding entrants or held protections."}
+  required_operators: [Init, Next, Spec, TypeOK, Safety, Liveness, StateConstraint]
+configurations:
+  - {id: small, config: public/small.cfg, kind: small, timeout_seconds: 120, max_states: 1000000}
+  - {id: medium, config: public/medium.cfg, kind: medium, timeout_seconds: 600, max_states: 5000000}
+  - {id: edge, config: public/edge.cfg, kind: edge, timeout_seconds: 120, max_states: 500000}
+allowed_modules: [Naturals, FiniteSets, TLC]
+has_liveness: true
+has_fault_model: true
+multiphase: true
+curator_status: draft
