@@ -21,9 +21,9 @@ Forty-seven committed executable tasks were compared against their private
 
 | Classification | Tasks | Meaning |
 |---|---:|---|
-| PASS | 8 | Manifest and prompt expose the exact representation used privately. |
+| PASS | 9 | Manifest and prompt expose the exact representation used privately. |
 | PROMPT-ONLY | 27 | The prompt disambiguates an informal manifest type. Fair to attempt, but contrary to the exact-manifest policy. |
-| BLOCKER | 12 | A hidden wrapper chooses a representation not fixed publicly. Do not use for baseline scoring before repair. |
+| BLOCKER | 11 | A hidden wrapper chooses a representation not fixed publicly. Do not use for baseline scoring before repair. |
 
 No hidden action-name or action-arity mismatch was found.
 
@@ -37,6 +37,7 @@ No hidden action-name or action-arity mismatch was found.
 - `overlap-versioned-log-reconfiguration`
 - `scored-001`
 - `threshold-relay-dissemination`
+- `transaction-commit` (repaired and re-frozen after the initial audit)
 
 ### Blockers
 
@@ -45,7 +46,6 @@ No hidden action-name or action-arity mismatch was found.
 | `byzantine-paxos` | `task.yaml` leaves `Message` and relay records undefined; `Check.tla` privately fixes message fields and the tags `"1a"`, `"1b"`, `"1c"`, `"2av"`, and `"2b"`. |
 | `disk-paxos` | The manifest uses an undefined `phase`; hidden checks require the quoted strings `"recovery"`, `"phase1"`, `"phase2"`, `"done"`, and `"crashed"`. |
 | `token-ring-mutex` | Public material gives symbolic control states without declaring their representation; hidden checks require quoted strings. |
-| `transaction-commit` | The manifest leaves `Message` undefined and the prompt omits the exact `type` field and quoted tags required by hidden record constructors. |
 | `worker-cycle` | Public material lists symbolic phases; hidden checks require exact quoted strings. |
 | `hazard-snapshot-reclamation` | Public material does not enumerate the exact quoted control states required privately. |
 | `quorum-reconfiguration` | Public phase atoms are symbolic; hidden checks require quoted strings. |
@@ -98,15 +98,16 @@ operator from `required_operators`.
 
 ## Remediation plan
 
-1. Repair and re-freeze all 12 blockers before further baseline evaluation.
-   Start with the two record-schema defects, `transaction-commit` and
-   `byzantine-paxos`, then fix the ten enum/control-state defects.
+1. Repair and re-freeze the remaining 11 blockers before further baseline
+   evaluation. Transaction Commit is complete; next repair Byzantine Paxos,
+   then the ten enum/control-state defects.
 2. Add candidate-property diagnostics and at least one bad-property
    counterfactual for the nine affected tasks.
 3. Promote the 27 prompt-only contracts into exact manifest `tla_type`
    expressions. Undefined records come before enum cleanup.
-4. Add a manifest schema-lint command that rejects undefined type aliases and
-   ambiguous enum atoms unless an explicit public type-definition section
+4. Apply the implemented `lint-contract` command to every repaired task. It
+   rejects undefined type aliases, ambiguous enum atoms, informal prose types,
+   and cyclic aliases unless an explicit public type-definition section
    defines them.
 5. For every changed task, regenerate trace and mutant audit evidence and
    rerun direct TLA+ and PlusCal goldens at the final task digest. A prose-only

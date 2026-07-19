@@ -7,16 +7,27 @@ transaction-commit protocol.
 
 A nonempty finite set `RM` contains resource managers. One transaction
 manager coordinates one transaction. Each resource manager is in exactly one
-of `working`, `prepared`, `committed`, or `aborted`; the manager is in `init`,
-`committed`, or `aborted`.
+of the exact quoted TLA+ string values `"working"`, `"prepared"`,
+`"committed"`, or `"aborted"`; the manager is in `"init"`, `"committed"`, or
+`"aborted"`.
 
 This is a safety abstraction of message passing. `msgs` is the set of all
-messages ever sent, and messages are never removed. A `Prepared` message has
-an `rm` field. `Commit` and `Abort` have no resource-manager field and
-represent broadcasts. Receipt is not a separate state: an action enabled by a
-message may occur whenever that message is in `msgs`. Repeated receipt may
-therefore stutter. Do not add delivery queues, message loss, failures, stable
-storage, recovery, timeouts, or retries.
+messages ever sent, and messages are never removed. Its exact heterogeneous
+record schema is:
+
+- `[type |-> "Prepared", rm |-> r]` for each `r \in RM`;
+- `[type |-> "Commit"]`; and
+- `[type |-> "Abort"]`.
+
+Thus `msgs` is a subset of
+`{[type |-> "Prepared", rm |-> r] : r \in RM} \cup
+{[type |-> "Commit"], [type |-> "Abort"]}`. A Prepared record has exactly the
+fields `type` and `rm`; Commit and Abort records have exactly the field `type`.
+The capitalization, quoted tags, field names, and absence of `rm` on Commit
+and Abort are part of the observable interface. Receipt is not a separate
+state: an action enabled by a message may occur whenever that message is in
+`msgs`. Repeated receipt may therefore stutter. Do not add delivery queues,
+message loss, failures, stable storage, recovery, timeouts, or retries.
 
 ## Transitions
 

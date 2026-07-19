@@ -309,10 +309,12 @@ safety-only `TwoPhase.tla` state machine and treats the colocated
 `TCommit.tla` as its abstract refinement contract rather than the requested
 protocol itself. It distinguishes persistent Prepared messages from the
 manager's processed-Prepared set, requires all participants before commit,
-and preserves separate spontaneous manager and resource-manager aborts. It
+and preserves separate spontaneous manager and resource-manager aborts. Its
+public contract now fixes the quoted state atoms and the exact heterogeneous
+Prepared, Commit, and Abort record schemas used by the hidden evaluator. It
 does not claim coordinator-failure handling, crash recovery, stable storage,
-delivery fairness, or termination. Its frozen task digest is
-`sha256:fe5e7d940290b4d2fc89c84ff72c37fee2dad8ced5e44a6c589967f0c672dc91`.
+delivery fairness, or termination. Its corrected frozen task digest is
+`sha256:29a519e0775f4845b9e88882bc6ddd8ac01fd455c2ddf1f3f73e3c64e3b3c1cf`.
 Direct TLA+ and genuine PlusCal pass all ten gates in the pinned networkless
 Docker image with exactly matching 12-state edge, 56-state small, and
 288-state medium projections. The task has 20 positive and 20 pairwise

@@ -1,6 +1,6 @@
 schema_version: "1.0"
 task_id: transaction-commit
-prompt_version: "1.0"
+prompt_version: "1.1"
 split: dev
 domain: distributed
 category: transactions-storage-replication-consistency
@@ -14,10 +14,10 @@ constants:
   RM: finite_nonempty_set
 observable:
   variables:
-    - {name: rmState, tla_type: "[RM -> {working, prepared, committed, aborted}]", description: "Current abstract state of every resource manager."}
-    - {name: tmState, tla_type: "{init, committed, aborted}", description: "Current transaction-manager decision state."}
+    - {name: rmState, tla_type: '[RM -> {"working", "prepared", "committed", "aborted"}]', description: "Current abstract state of every resource manager, using the exact quoted string literals shown."}
+    - {name: tmState, tla_type: '{"init", "committed", "aborted"}', description: "Current transaction-manager decision state, using the exact quoted string literals shown."}
     - {name: tmPrepared, tla_type: "SUBSET RM", description: "Resource managers whose persistent Prepared messages the manager has processed."}
-    - {name: msgs, tla_type: "SUBSET Message", description: "Set of all Prepared, Commit, and Abort messages ever sent."}
+    - {name: msgs, tla_type: 'SUBSET ({[type |-> "Prepared", rm |-> r] : r \in RM} \cup {[type |-> "Commit"], [type |-> "Abort"]})', description: 'Set of all messages ever sent: Prepared records have exactly fields type and rm; Commit and Abort records have exactly the type field.'}
   actions:
     - {name: TMRcvPrepared, parameters: [rm], description: "The undecided manager processes rm's already-sent Prepared message."}
     - {name: TMCommit, parameters: [], description: "The manager commits after processing Prepared from every resource manager."}
