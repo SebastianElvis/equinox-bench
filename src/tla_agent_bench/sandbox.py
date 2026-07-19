@@ -54,6 +54,7 @@ def score_in_docker(
     image: str = "tla-agent-bench:local",
     timeout_seconds: int | None = None,
     curation: bool = False,
+    workers: int = 1,
 ) -> dict:
     """Score an untrusted submission in a separate networkless container."""
     container_name = f"tlabench-{uuid.uuid4().hex}"
@@ -86,6 +87,8 @@ def score_in_docker(
         "score",
         "/input/task",
         "/input/submission",
+        "--workers",
+        str(workers),
     ]
     if curation:
         command.append("--curation")

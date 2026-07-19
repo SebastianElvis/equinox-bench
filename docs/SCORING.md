@@ -29,6 +29,10 @@ sequential private checks, trace replays, and possible bounded-refinement
 stages, with translation and cleanup margin. This outer deadline is not a
 second fixed per-task scoring budget and must never be shorter than the
 declared inner work.
+The host `--workers` setting is forwarded into the container and applied to
+every TLC stage; allocating CPUs to the container without forwarding this
+setting would silently leave TLC single-threaded and make declared stage
+timeouts depend on the invocation path.
 
 For private scored tasks, the evaluator also loads the audited 20-positive and
 20-negative trace corpus automatically. It generates a synchronized monitor

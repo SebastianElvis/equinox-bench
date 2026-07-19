@@ -27,6 +27,9 @@ startup and cleanup margin; it therefore cannot preempt a healthy inner stage.
 If that aggregate backstop is reached, the wrapper force-removes the named
 Docker container. Killing only the Docker CLI is insufficient because the
 daemon-owned evaluator would otherwise continue with private mounts attached.
+The requested TLC worker count is an explicit inner scorer argument and is
+forwarded through the Docker boundary. The container CPU quota and TLC worker
+count are separate controls and both are recorded by the scoring invocation.
 
 The Python validator rejects symbolic links, path traversal, undeclared files,
 unexpected file types, incorrect entry modules, and evaluator/submission

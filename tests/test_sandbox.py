@@ -71,3 +71,32 @@ def test_timeout_force_removes_named_container(
         ["docker", "rm", "--force", container_name],
         30,
     )
+
+
+def test_docker_score_forwards_tlc_workers(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    command_seen: list[str] = []
+
+    def fake_run(command: list[str], **kwargs):
+        command_seen.extend(command)
+        return subprocess.CompletedProcess(
+            command,
+            0,
+            '{"passed": true}',
+            "",
+        )
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    result = score_in_docker(
+        tmp_path / "task",
+        tmp_path / "submission",
+        timeout_seconds=17,
+        workers=4,
+    )
+
+    image_index = command_seen.index("tla-agent-bench:local")
+    inner_command = command_seen[image_index + 1 :]
+    assert inner_command[-2:] == ["--workers", "4"]
+    assert result["passed"] is True

@@ -132,6 +132,7 @@ def main(argv: list[str] | None = None) -> int:
                     args.submission,
                     image=args.image,
                     curation=args.curation,
+                    workers=args.workers,
                 )
                 payload = redact_result(result) if args.redacted else result
                 text = dump_json(payload, args.output)
