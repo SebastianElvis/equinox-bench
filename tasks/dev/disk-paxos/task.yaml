@@ -1,6 +1,6 @@
 schema_version: "1.0"
 task_id: disk-paxos
-prompt_version: "1.0"
+prompt_version: "1.1"
 split: dev
 domain: distributed
 category: consensus-state-machine-replication
@@ -21,19 +21,22 @@ constants:
   MaxOps: positive_integer
   None: model_value_outside_all_sets
 observable:
+  type_definitions:
+    Phase: '{"recovery", "phase1", "phase2", "done", "crashed"}'
+    MaybeValue: "Value \\cup {None}"
   variables:
-    - {name: phase, tla_type: "[Proc -> phase]", description: "Volatile recovery, ballot, completion, or crashed phase."}
+    - {name: phase, tla_type: "[Proc -> Phase]", description: "Volatile control phase using exactly the five quoted Phase literals."}
     - {name: input, tla_type: "[Proc -> Value]", description: "Current volatile input of each processor."}
     - {name: ballot, tla_type: "[Proc -> 0..MaxBallot]", description: "Current owned ballot, or zero before recovery."}
     - {name: localAcceptedBallot, tla_type: "[Proc -> 0..MaxBallot]", description: "Volatile recovered or adopted accepted ballot."}
-    - {name: localAcceptedValue, tla_type: "[Proc -> Value union {None}]", description: "Volatile recovered or adopted value."}
+    - {name: localAcceptedValue, tla_type: "[Proc -> MaybeValue]", description: "Volatile recovered or adopted value, or the exact model value None."}
     - {name: promise, tla_type: "[Disk -> [Proc -> 0..MaxBallot]]", description: "Persistent per-owner block mbal fields."}
     - {name: acceptedBallot, tla_type: "[Disk -> [Proc -> 0..MaxBallot]]", description: "Persistent per-owner block bal fields."}
-    - {name: acceptedValue, tla_type: "[Disk -> [Proc -> Value union {None}]]", description: "Persistent per-owner block inp fields."}
+    - {name: acceptedValue, tla_type: "[Disk -> [Proc -> MaybeValue]]", description: "Persistent per-owner block inp fields."}
     - {name: written, tla_type: "[Proc -> SUBSET Disk]", description: "Disks written in the current ballot phase."}
     - {name: readFrom, tla_type: "[Proc -> [Disk -> SUBSET Proc]]", description: "Owner blocks read after the current write on each disk."}
     - {name: recoveryRead, tla_type: "[Proc -> SUBSET Disk]", description: "Own blocks read during recovery."}
-    - {name: decision, tla_type: "[Proc -> Value union {None}]", description: "Current volatile output, erased by failure."}
+    - {name: decision, tla_type: "[Proc -> MaybeValue]", description: "Current volatile output, erased by failure; None means no current output."}
     - {name: chosenHistory, tla_type: "SUBSET Value", description: "Ghost history of all outputs for historical agreement."}
     - {name: inputHistory, tla_type: "SUBSET Value", description: "Ghost history of values ever supplied as inputs."}
     - {name: online, tla_type: "SUBSET Proc", description: "Processors currently able to step."}

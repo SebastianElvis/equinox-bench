@@ -233,12 +233,13 @@ restarts, enforces write-before-read on one same disk quorum, and records
 historical decisions even when a crash erases the current output. The audited
 model corrects the community transcription's documented
 union-versus-intersection typo. Its final task digest is
-`sha256:8fca07058e418727e428986db9c68e6cb7f48f095fd73569576c2863414a9a91`.
-The task has 47/47 machine-audited traces, 14/14 killed semantic mutants, five
+`sha256:59b73c44b7897b5f58a543e0fde3b655a8e9bfa774f1f958a2ccdff19f3935d7`.
+The task has 47/47 machine-audited traces, 14/14 killed semantic mutants, four
 fairness cases, and a 20-configuration candidate-API isolation audit. Direct
-TLA+ and genuine translated PlusCal exhaust identical 456-state edge
-projections; the three-disk direct scope exhausts 426,240 distinct states in
-66 seconds. Independent blind reconstruction and release signoff remain.
+TLA+ and genuine translated PlusCal pass all ten gates in the current pinned
+networkless image with eight TLC workers; their edge, small, and medium
+execution scopes have identical projected state counts. Independent blind
+reconstruction and release signoff remain.
 
 Public dev task 6, `raft`, covers bounded leader election, replicated logs,
 current-term commitment, application, crash/recovery, and delayed unordered
@@ -1053,11 +1054,11 @@ Before claiming completion:
 2. Repair and re-freeze the remaining observable-contract blockers, beginning
    with Disk Paxos. Then
    migrate all prompt-only manifests through `lint-contract`. The completed
-   rolling audit currently has 12 passes, 27 prompt-only contracts, and 10
+   rolling audit currently has 13 passes, 27 prompt-only contracts, and 9
    blockers across 49 committed tasks; see
    [`docs/OBSERVABLE-API-AUDIT.md`](OBSERVABLE-API-AUDIT.md).
 3. Add candidate-property diagnostics and counterfactual submissions for the
-   ten tasks whose required `Safety` or `Liveness` operator is currently only
+   eleven tasks whose required `Safety` or `Liveness` operator is currently only
    parsed, not semantically evaluated.
 4. Migrate frozen task evidence to the rebuilt evaluator image and publish the
    same immutable image through a remote registry before public release.

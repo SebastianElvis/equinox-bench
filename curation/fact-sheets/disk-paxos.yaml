@@ -30,6 +30,14 @@ operational_model:
   fairness:
     - weak fairness is per individual protocol operation
     - end-to-end progress additionally requires a stable leader and accessible quorum
+observable_contract:
+  type_definitions:
+    Phase: '{"recovery", "phase1", "phase2", "done", "crashed"}'
+    MaybeValue: "Value \\cup {None}"
+  exactness:
+    - phase values are the five exact quoted strings in Phase
+    - None is the distinguished model value for absence, not the string "None"
+    - localAcceptedValue, acceptedValue, and decision use MaybeValue
 properties:
   safety:
     - historical agreement despite output erasure
@@ -39,6 +47,20 @@ properties:
     - persistent disk state across failures
   liveness:
     - conditional stable-leader completion only
+curated_scope:
+  included:
+    - crash-recovery Disk Paxos over processors and persistent single-writer disk blocks
+    - inaccessible but noncorrupt disks and pairwise-intersecting disk quorums
+    - processor-owned ballot namespaces, recovery, both ballot phases, conflicts, failure, and recovery
+    - volatile-output erasure with persistent disk state
+    - historical agreement and input validity
+    - write-before-read ordering and highest-accepted-ballot adoption
+    - conditional stable-leader progress under the published fairness assumptions
+  excluded:
+    - implementation source-code recovery, byte-level I/O, torn writes, and disk corruption
+    - Byzantine faults, disk repair, and dynamic membership
+    - probabilistic, real-time, performance, and unbounded-state claims
+    - unconditional termination without stable leadership and disk accessibility
 finite_abstraction:
   small: {processors: 2, disks: 3, values: 1, ballots: 2, max_ballot_starts: 1}
   medium: {processors: 2, disks: 1, values: 2, ballots: 3, max_ballot_starts: 3}
@@ -54,5 +76,12 @@ review:
   expert_a: benchmark-curator-disk-paxos
   expert_b: source-semantics-audit-agent
   expert_c: null
-  review_status: source_audited_pending_blind_reconstruction
+  review_status: machine_audited_pending_blind_reconstruction
+  evidence:
+    machine_audit: curation/sources/disk-paxos/MACHINE-AUDIT.md
+    trace_audit: curation/mutants/disk-paxos/trace-audit.json
+    targeted_trace_audit: curation/mutants/disk-paxos/targeted-trace-audit.json
+    mutant_audit: curation/mutants/disk-paxos/audit.json
+    direct_docker_score: curation/mutants/disk-paxos/golden-final-score.json
+    pluscal_docker_score: curation/mutants/disk-paxos/pluscal-final-score.json
   disposition: selected_for_public_development

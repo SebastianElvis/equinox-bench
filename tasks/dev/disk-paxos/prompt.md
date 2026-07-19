@@ -18,6 +18,14 @@ belong to `FirstProc`, even ballots to `SecondProc`. Every two members of
 
 ## State and recovery
 
+The observable representation is exact. Define the public type aliases
+`Phase == {"recovery", "phase1", "phase2", "done", "crashed"}` and
+`MaybeValue == Value \cup {None}`. Every `phase[p]` uses exactly one of those
+five quoted strings, with the stated spelling and capitalization.
+`localAcceptedValue`, every persistent `acceptedValue[d][p]`, and `decision`
+range over `MaybeValue`; `None` is the distinguished constant for absence,
+not the string `"None"`.
+
 Initially disk blocks contain zero, zero, and `None`; processors start in
 recovery. During recovery, a processor reads its own block on every disk in
 one quorum. It copies the value belonging to the maximum accepted ballot

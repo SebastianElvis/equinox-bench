@@ -91,7 +91,7 @@ internally disjoint phase-one and phase-two quorum families while requiring
 only cross-phase intersection. Disk Paxos adds persistent shared-disk blocks,
 volatile process recovery, per-disk write-before-read ordering, and historical
 agreement after output-erasing crashes. It has 47 projected traces, 14 killed
-mutants, five fairness cases, and pinned paper, artifact, and license
+mutants, four fairness cases, and pinned paper, artifact, and license
 references.
 Raft adds persistent election and log state, delayed unordered RPCs,
 up-to-date voting, conflict truncation, current-term commitment, and

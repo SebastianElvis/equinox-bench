@@ -2,8 +2,8 @@ schema_version: "1.0"
 task_id: disk-paxos
 positive_trace_count: 23
 negative_trace_count: 24
-minimum_mutants: 12
-fairness_lasso_count: 5
+minimum_mutants: 14
+fairness_lasso_count: 4
 expected_action_coverage:
   [RecoveryRead, FinishRecovery, StartBallot, WriteBlock, ReadBlock,
    RestartAfterConflict, FinishPhase1, FinishPhase2, Fail, Recover,

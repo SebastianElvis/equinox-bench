@@ -7,8 +7,9 @@ mutants:
   changed_assumption: Replace quorum intersection with a vacuous union test.
   distinguishing_witness: negative-disjoint-quorums
   machine_distinguished: true
-  audit_result_digest: sha256:fc48e567894c540e4c2f972e6f0fc6c2a1aeda378898a3acd0a0dc1844a05ad2
+  audit_result_digest: sha256:e07d79cd4146372cf9d479a3e03f19288e6be05c56e633a3ea409608ed5f7a7a
   failed_gates:
+  - over_specification
   - robustness
 - mutant_id: recovery-without-quorum
   kind: dropped_guard
@@ -16,19 +17,20 @@ mutants:
   changed_assumption: Finish recovery after any one read.
   distinguishing_witness: negative-finish-majority-one-disk
   machine_distinguished: true
-  audit_result_digest: sha256:51ae86d18f4bb878a7505da3ec65526934e25095b2c2e7dc5548107dd6388bc7
+  audit_result_digest: sha256:07c59e2bc8a798ff18dacdae85e83c5ba81c0d2c8f614515a0a4450d6142a8aa
   failed_gates:
   - negative_exclusion
-  - over_specification
 - mutant_id: recover-by-mbal-tie
   kind: stale_epoch
   description: Break equal-mbal recovery ties by the minimum bal.
   changed_assumption: Break equal-mbal recovery ties by the minimum bal.
   distinguishing_witness: reach-recovery-max-bal
   machine_distinguished: true
-  audit_result_digest: sha256:25d84e5cc4e9128549425a0ccdae0f7c5d5e2f72359cf020e3d7ae3d0e5990a2
+  audit_result_digest: sha256:b8344952350ffb8679b839ed85483fda0ec376e7a15a2fb7b7c17baf8817e860
   failed_gates:
   - execution
+  - under_specification
+  - over_specification
   - robustness
 - mutant_id: wrong-ballot-owner
   kind: stale_epoch
@@ -36,60 +38,43 @@ mutants:
   changed_assumption: Allow either processor to use any ballot.
   distinguishing_witness: negative-wrong-ballot-owner-p0
   machine_distinguished: true
-  audit_result_digest: sha256:ef3db1bde4a663e4cfc3449af2538801814bdc6ab04c8b181d8d72853e457c02
+  audit_result_digest: sha256:8a099dd040a429c46003376f8c62138ae5e5a1631bb71404dde3ba08c42413cd
   failed_gates:
-  - execution
-  - positive_inclusion
   - negative_exclusion
-  - under_specification
-  - over_specification
-  - safety
-  - robustness
 - mutant_id: start-non-increasing-ballot
   kind: stale_epoch
   description: Permit reusing the current ballot.
   changed_assumption: Permit reusing the current ballot.
   distinguishing_witness: negative-restart-same-ballot
   machine_distinguished: true
-  audit_result_digest: sha256:bda976497b6f66f0c28d41e59dce519fcb15e1aca558eefec4d81781cd8644e9
+  audit_result_digest: sha256:a138b18abf16e58837bc94ddc65e07f9622dcffe5ba710c7a4f9f149b965de12
   failed_gates:
-  - execution
-  - positive_inclusion
   - negative_exclusion
-  - under_specification
-  - over_specification
-  - safety
-  - liveness
-  - robustness
 - mutant_id: write-during-recovery
   kind: dropped_guard
   description: Allow persistent writes in recovery.
   changed_assumption: Allow persistent writes in recovery.
   distinguishing_witness: negative-write-in-recovery
   machine_distinguished: true
-  audit_result_digest: sha256:44fa3eba6bfcc3d904e88741350c53e02493eaa189708f932b2e566f229e3327
+  audit_result_digest: sha256:33d04823c8311f02f320ad1bc683961bf07537b89918d46ab365e5703e8b4471
   failed_gates:
   - negative_exclusion
-  - over_specification
 - mutant_id: read-before-write
   kind: split_atomic_action
   description: Read another block without first writing on that disk.
   changed_assumption: Read another block without first writing on that disk.
   distinguishing_witness: negative-read-before-write
   machine_distinguished: true
-  audit_result_digest: sha256:729743422670f17bf109f9b126d521b25cffd21b2875dd12f115950fa247a75c
+  audit_result_digest: sha256:4d8697fbad59fedeac015b1b5b9622472a8e28adcb278ff2d109ca3088c8bfa9
   failed_gates:
-  - execution
   - negative_exclusion
-  - over_specification
-  - robustness
 - mutant_id: read-nonlower-promise
   kind: stale_epoch
   description: Record an equal-or-higher competing promise.
   changed_assumption: Record an equal-or-higher competing promise.
   distinguishing_witness: negative-conflicting-read
   machine_distinguished: true
-  audit_result_digest: sha256:509b8768be96ec40fc19097cd9579746ae14ec555814ee7e6a63ec36eb57d19e
+  audit_result_digest: sha256:997e43f031a5dbcee366bdac26d6a282cb6b4f4e28211d9100fc417f763ae173
   failed_gates:
   - non_vacuity
   - positive_inclusion
@@ -101,21 +86,19 @@ mutants:
   changed_assumption: Complete a disk without reading every other owner.
   distinguishing_witness: negative-split-majority-phase1
   machine_distinguished: true
-  audit_result_digest: sha256:8b1b8e25ea8f35255e225391786df174da0b58dd802dad06bab326085ab348d4
+  audit_result_digest: sha256:d56962f52b3172fe45428825e8646660dbc7a4e87239531fd1379786de0e09c7
   failed_gates:
-  - execution
   - negative_exclusion
-  - over_specification
-  - robustness
 - mutant_id: phase1-always-input
   kind: stale_epoch
   description: Ignore recovered accepted values.
   changed_assumption: Ignore recovered accepted values.
   distinguishing_witness: negative-ignore-recovered-value
   machine_distinguished: true
-  audit_result_digest: sha256:98531cb6d5d13ce634bc3e917e162f5d883c8eaa58d30f076521ebd5766498b1
+  audit_result_digest: sha256:eeb8ec54c9b6fdc6106c072020a53d8c6a4c821053fd9717ce5983a15758f858
   failed_gates:
   - execution
+  - over_specification
   - robustness
 - mutant_id: phase2-without-quorum
   kind: dropped_guard
@@ -123,41 +106,34 @@ mutants:
   changed_assumption: Output before phase two has a completed quorum.
   distinguishing_witness: negative-finish-phase2-early
   machine_distinguished: true
-  audit_result_digest: sha256:b376a78e783196422f2bc7248592094ce8b230297775ef5500f385ae2beec247
+  audit_result_digest: sha256:d896b0153d3b2c274e1cb8d0a2018a237604503c27c9256c4ee89111e0bb6265
   failed_gates:
-  - execution
   - negative_exclusion
-  - over_specification
-  - robustness
 - mutant_id: failure-erases-disk
   kind: omitted_recovery_state
   description: Erase the failed processor's persistent blocks.
   changed_assumption: Erase the failed processor's persistent blocks.
   distinguishing_witness: negative-failure-erases-persistence
   machine_distinguished: true
-  audit_result_digest: sha256:0df6f66f09d8d458e3ed4f193e4f3ce8d44a4e4a1e6bcbb6fcbbe7214b380e7d
+  audit_result_digest: sha256:c91b6b10bf7657b603ee21bc0930e0304351aa1f52b6a1077ef55f92e7c42801
   failed_gates:
   - negative_exclusion
-  - under_specification
-  - over_specification
 - mutant_id: failure-retains-output
   kind: omitted_recovery_state
   description: Retain the volatile output across failure.
   changed_assumption: Retain the volatile output across failure.
   distinguishing_witness: negative-failure-retains-output
   machine_distinguished: true
-  audit_result_digest: sha256:7100cb130760766fbc8de79ea0032ddc75050efaa8f238d85193ae4180e174e1
+  audit_result_digest: sha256:e586e0f0787678cba915f44121cd3888f9d4a83cf7b739425009a7aa0c38fa98
   failed_gates:
   - negative_exclusion
-  - under_specification
-  - over_specification
 - mutant_id: omit-phase2-fairness
   kind: weakened_fairness
   description: Omit weak fairness for phase-two completion.
   changed_assumption: Omit weak fairness for phase-two completion.
   distinguishing_witness: liveness-no-phase2-fairness
   machine_distinguished: true
-  audit_result_digest: sha256:fef12094455f860f6cf553928a92b9edc9a661dbd36f3b8e75395002ab83e3ea
+  audit_result_digest: sha256:f2c8f00304c0e445696febe89200e8b139d56c122ad9e799c77db8f2b985db87
   failed_gates:
   - execution
   - positive_inclusion
