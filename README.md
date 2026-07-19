@@ -172,6 +172,9 @@ uv run pytest
 
 `scripts/fetch-tools` downloads TLA+ Tools 1.7.4 and verifies its SHA-256 digest.
 Set `TLAPLUS_JAR` to use another local copy of that pinned artifact.
+The currently frozen evaluator image, source commit, toolchain hashes, and
+reproduction command are recorded in
+[`docs/EVALUATOR-IMAGE.md`](docs/EVALUATOR-IMAGE.md).
 
 ## Repository layout
 

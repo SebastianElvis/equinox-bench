@@ -58,6 +58,11 @@ cover malicious layouts and collisions with public/private evaluator modules.
 
 The source registry, curator guide, scoring documentation, security
 documentation, baseline instructions, and related-work archive are in place.
+The current evaluator was rebuilt from committed source `112cdd3` and pinned
+locally as
+`tla-agent-bench@sha256:fa143043805f366c4ff75e892e727fea38646811cec28e4d952fcc4027850347`;
+[`docs/EVALUATOR-IMAGE.md`](EVALUATOR-IMAGE.md) records its contents,
+reproduction command, and the remaining remote-publication requirement.
 Every dataset task is required by validation and tests to contain a
 `RATIONALE.md` explaining:
 
