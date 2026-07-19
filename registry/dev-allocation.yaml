@@ -94,10 +94,16 @@ tasks:
     - release signoff
 - task_id: dev-09
   original_name: Asynchronous Byzantine Agreement
-  source_id: tlaplus-examples
+  source_id: tlaplus-examples-aba-asyn-byz
   artifact_path: specifications/aba-asyn-byz
   split: dev
-  curator_status: planned
+  executable_task_id: asynchronous-byzantine-agreement
+  golden_oracle_validated: true
+  curator_status: audited
+  remaining_reviews:
+    - independent artifact-to-oracle adjudication
+    - blind reconstruction
+    - release signoff
 - task_id: dev-10
   original_name: Bosco
   source_id: tlaplus-examples

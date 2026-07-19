@@ -104,6 +104,12 @@ equivocation, separate relay/delivery thresholds, and conditional
 correct-action progress. Direct and genuine PlusCal goldens match exactly
 across every scope and pass all ten gates, with 40 validated traces and 12
 killed mutants.
+The one-candidate Asynchronous Byzantine Agreement task adds the
+ECHO/READY protocol's rounded strict-majority, `T+1`, and `2T+1` thresholds,
+selective Byzantine delivery, and separate validity and relay obligations.
+It explicitly does not claim to model full randomized or multi-value
+consensus. Its direct and genuine PlusCal goldens pass all ten gates in
+networkless Docker, with 42 validated traces and 14 killed mutants.
 Scored-set construction now includes an audited expert Wait-Free Eras memory
 reclamation task from PPoPP 2020. It has 40 machine-audited traces, 13 killed
 mutants, five fairness cases, matching local/networkless-Docker all-gate

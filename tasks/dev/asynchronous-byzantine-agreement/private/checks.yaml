@@ -1,0 +1,175 @@
+schema_version: '1.0'
+task_id: asynchronous-byzantine-agreement
+positive_trace_count: 21
+negative_trace_count: 21
+minimum_mutants: 12
+fairness_lasso_count: 6
+checks:
+- id: execute-small
+  gate: execution
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Correct-transmitter four-node scope exhausts.
+- id: execute-medium
+  gate: execution
+  module: Check.tla
+  config: success-medium.cfg
+  expected: success
+  timeout_seconds: 600
+  description: Faulty-transmitter four-node scope exhausts.
+- id: execute-edge
+  gate: execution
+  module: Check.tla
+  config: success-edge.cfg
+  expected: success
+  timeout_seconds: 120
+  description: No-fault singleton scope exhausts.
+- id: reach-broadcast
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-broadcast.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: The broadcast behavior is reachable.
+- id: reach-echo
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-echo.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: The echo behavior is reachable.
+- id: reach-echo-receipt
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-echo-receipt.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: The echo-receipt behavior is reachable.
+- id: reach-ready
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-ready.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: The ready behavior is reachable.
+- id: reach-ready-receipt
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-ready-receipt.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: The ready-receipt behavior is reachable.
+- id: reach-decision
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-decision.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: The decision behavior is reachable.
+- id: reach-faulty-echo
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-faulty-echo.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: The faulty-echo behavior is reachable.
+- id: reach-faulty-ready
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-faulty-ready.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: The faulty-ready behavior is reachable.
+- id: positive-traces
+  gate: positive_inclusion
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  description: All intended trace witnesses are admitted.
+- id: negative-traces
+  gate: negative_exclusion
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  description: All near-miss traces are excluded.
+- id: bounded-inclusion
+  gate: under_specification
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  description: The oracle bounded basis is included.
+- id: bounded-exclusion
+  gate: over_specification
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Projected candidate behavior stays inside the oracle.
+- id: hidden-safety
+  gate: safety
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Authentication, thresholds, validity, and unforgeability hold.
+- id: candidate-liveness
+  gate: liveness
+  module: Check.tla
+  config: liveness-candidate.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Candidate fairness proves validity and relay.
+- id: required-fairness
+  gate: liveness
+  module: Check.tla
+  config: liveness-required.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Candidate entails every required weak-fairness formula.
+- id: fully-fair
+  gate: liveness
+  module: Check.tla
+  config: liveness-fair.cfg
+  expected: success
+  timeout_seconds: 120
+  description: The singleton completes under full required fairness.
+- id: missing-all-fairness
+  gate: liveness
+  module: Check.tla
+  config: liveness-no-fair.cfg
+  expected: temporal_violation
+  timeout_seconds: 120
+  description: Without fairness, broadcast may stutter.
+- id: missing-ready-receive
+  gate: liveness
+  module: Check.tla
+  config: liveness-no-ready-receive.cfg
+  expected: temporal_violation
+  timeout_seconds: 120
+  description: Without READY delivery fairness, decision may remain disabled.
+- id: missing-decide
+  gate: liveness
+  module: Check.tla
+  config: liveness-no-decide.cfg
+  expected: temporal_violation
+  timeout_seconds: 120
+  description: Without decision fairness, acceptance may stall.
+- id: robustness-medium
+  gate: robustness
+  module: Check.tla
+  config: success-medium.cfg
+  expected: success
+  timeout_seconds: 600
+  description: A faulty transmitter preserves the expected verdict.
+- id: robustness-edge
+  gate: robustness
+  module: Check.tla
+  config: success-edge.cfg
+  expected: success
+  timeout_seconds: 120
+  description: The no-fault singleton preserves the expected verdict.

@@ -1,0 +1,43 @@
+schema_version: "1.0"
+task_id: asynchronous-byzantine-agreement
+title: one-value-asynchronous-byzantine-agreement
+summary: >
+  An identity-level model of the ECHO/READY protocol in Bracha and Toueg
+  Figure 3, preserving authenticated distinct senders, three thresholds,
+  selective Byzantine messages, and conditional validity and relay.
+selection_rationale: >
+  The official artifact provides executable and historical provenance, while
+  the identity-level reconstruction forces agents to formalize semantic
+  details hidden by its aggregate counters.
+references:
+  - title: Asynchronous Consensus and Broadcast Protocols
+    venue: Journal of the ACM 1985
+    doi: https://doi.org/10.1145/4221.214134
+    paper_url: https://dl.acm.org/doi/10.1145/4221.214134
+    license: publisher-copyright-research-copy
+  - title: Official TLA+ Examples aba-asyn-byz artifact
+    venue: TLA+ Examples
+    artifact_url: https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/aba-asyn-byz
+    license: MIT
+provenance_kind: artifact
+domain: distributed
+category: byzantine-agreement-broadcast
+difficulty: expert
+has_liveness: true
+multiphase: true
+semantics_frozen: true
+required_mechanisms:
+  - authenticated identity sets for ECHO and READY
+  - selective Byzantine equivocation without forgery
+  - rounded strict-majority, T+1, and 2T+1 thresholds
+  - correct-versus-faulty transmitter behavior
+  - conditional correct-message fairness
+scope_exclusions:
+  - full randomized binary consensus
+  - simultaneous competing values
+  - signatures or payload cryptography
+  - probabilistic performance
+curator_status: audited
+remaining_reviews:
+  - blind reconstruction
+  - independent source/model adjudication

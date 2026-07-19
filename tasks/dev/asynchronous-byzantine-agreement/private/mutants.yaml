@@ -1,0 +1,184 @@
+schema_version: '1.0'
+task_id: asynchronous-byzantine-agreement
+mutants:
+- mutant_id: partial-correct-broadcast
+  kind: dropped_guard
+  description: A correct transmitter may initialize only a subset.
+  changed_assumption: A correct transmitter may initialize only a subset.
+  distinguishing_witness: negative-correct-broadcast-subset
+  machine_distinguished: true
+  audit_result_digest: sha256:7ed0d1b8e44b413c2fc9b43c1e934d3fbb2a43a253391221e5d285afb45db3b8
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: repeat-broadcast
+  kind: dropped_guard
+  description: The transmitter may initialize the protocol repeatedly.
+  changed_assumption: The transmitter may initialize the protocol repeatedly.
+  distinguishing_witness: negative-repeat-broadcast
+  machine_distinguished: true
+  audit_result_digest: sha256:1134363c811ea7a43ba1480786459ba42b8c6c79cac1db89a9a4fdea650bf5d5
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - liveness
+  - robustness
+- mutant_id: faulty-send-echo
+  kind: fault_model_omission
+  description: A faulty identity is inserted into the correct sent-ECHO set.
+  changed_assumption: A faulty identity is inserted into the correct sent-ECHO set.
+  distinguishing_witness: negative-faulty-send-echo
+  machine_distinguished: true
+  audit_result_digest: sha256:a1a35492ee64ecebfb1b23ea4117dc90bac2a531995a0dd577316f0525c6785e
+  failed_gates:
+  - negative_exclusion
+- mutant_id: weak-echo-threshold
+  kind: quorum_threshold
+  description: ECHO amplification is enabled one identity too early.
+  changed_assumption: ECHO amplification is enabled one identity too early.
+  distinguishing_witness: negative-ready-insufficient-echo
+  machine_distinguished: true
+  audit_result_digest: sha256:d7370a5340aa6cb89f59fc9a17880e7a83faac596fb66e5d7ea8e6ede7bca6b3
+  failed_gates:
+  - execution
+  - robustness
+- mutant_id: strict-echo-threshold
+  kind: quorum_threshold
+  description: ECHO amplification waits for one extra identity.
+  changed_assumption: ECHO amplification waits for one extra identity.
+  distinguishing_witness: positive-echo-after-faulty-threshold
+  machine_distinguished: true
+  audit_result_digest: sha256:9832eb8d0923c683848a7199de4dad174eca34954f1cd440adeb72bae057a9df
+  failed_gates:
+  - positive_inclusion
+- mutant_id: forge-correct-echo
+  kind: fault_model_omission
+  description: A receiver may invent an ECHO attributed to a correct process.
+  changed_assumption: A receiver may invent an ECHO attributed to a correct process.
+  distinguishing_witness: negative-unsent-correct-echo
+  machine_distinguished: true
+  audit_result_digest: sha256:46456cebdf0f6f769835909131a5534d893e9897218298333b7ea97b17d5830b
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: ready-before-echo
+  kind: split_atomic_action
+  description: READY no longer requires the local ECHO stage.
+  changed_assumption: READY no longer requires the local ECHO stage.
+  distinguishing_witness: negative-ready-before-echo
+  machine_distinguished: true
+  audit_result_digest: sha256:b489e740fe3bebcdcfc96244119bc77718282d8eb5c637e77804bc4a3c48b27b
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: weak-ready-amplification
+  kind: quorum_threshold
+  description: One Byzantine READY is sufficient to amplify READY.
+  changed_assumption: One Byzantine READY is sufficient to amplify READY.
+  distinguishing_witness: negative-ready-insufficient-echo
+  machine_distinguished: true
+  audit_result_digest: sha256:ce9a8cbdfe8d6fefab1d8f57396456312dfecc2fb991c46452e29421793d1f54
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: forge-correct-ready
+  kind: fault_model_omission
+  description: A receiver may invent READY attributed to a correct process.
+  changed_assumption: A receiver may invent READY attributed to a correct process.
+  distinguishing_witness: negative-unsent-correct-ready
+  machine_distinguished: true
+  audit_result_digest: sha256:899178514fa137e6bee0c1c776f7518ff6464d1dceb1b5a8fb16092108e832db
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: weak-decision-threshold
+  kind: quorum_threshold
+  description: Two READY identities decide in the four-node scope.
+  changed_assumption: Two READY identities decide in the four-node scope.
+  distinguishing_witness: negative-decide-two-ready
+  machine_distinguished: true
+  audit_result_digest: sha256:7a14a1b1596d257dd0478fa10f18bc6a207a4d161d5594f6ba8146bc588de9cc
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: strict-decision-threshold
+  kind: quorum_threshold
+  description: Decision waits for one extra identity.
+  changed_assumption: Decision waits for one extra identity.
+  distinguishing_witness: positive-decision-threshold
+  machine_distinguished: true
+  audit_result_digest: sha256:3a4211d0f918626615e0919d35a2f466a59865979ea60fe81be9fb351d169404
+  failed_gates:
+  - execution
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - liveness
+  - robustness
+- mutant_id: duplicate-echo-counting
+  kind: duplicate_message
+  description: A duplicate ECHO identity may be counted again.
+  changed_assumption: A duplicate ECHO identity may be counted again.
+  distinguishing_witness: negative-duplicate-echo-receipt
+  machine_distinguished: true
+  audit_result_digest: sha256:3a55b2780547a34e1334e825b2824e1cadfe1a18bee8fb9d9b83ab2c4657ce38
+  failed_gates:
+  - negative_exclusion
+  - liveness
+- mutant_id: omit-echo-receive-fairness
+  kind: weakened_fairness
+  description: Correct ECHO delivery need not progress.
+  changed_assumption: Correct ECHO delivery need not progress.
+  distinguishing_witness: positive-all-ready
+  machine_distinguished: true
+  audit_result_digest: sha256:ce4d4fd487eb6f60748dd980c6c6e8db7776c28626e254508ceb6bb4536b3e78
+  failed_gates:
+  - execution
+  - liveness
+  - robustness
+- mutant_id: omit-decide-fairness
+  kind: weakened_fairness
+  description: An enabled correct decision need not occur.
+  changed_assumption: An enabled correct decision need not occur.
+  distinguishing_witness: positive-decision-threshold
+  machine_distinguished: true
+  audit_result_digest: sha256:2164c8a0be98751ef43b37a874511a0ddb54750a46d00aa4ec970ab8704c7c84
+  failed_gates:
+  - execution
+  - over_specification
+  - liveness
+  - robustness
