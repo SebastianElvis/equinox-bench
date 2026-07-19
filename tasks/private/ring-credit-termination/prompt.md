@@ -11,19 +11,28 @@ A single control token circulates from worker `N-1` down to worker `0`.
 Worker `0` starts a new probe round. The protocol detects global termination
 only after a complete, conclusive circulation.
 
-Use the exact observable variables and parameterized action names declared in
-`task/interface.yaml`. The strings `"white"` and `"black"` are ordinary TLA+
-strings.
+Use these exact public type aliases:
+
+```tla
+Worker == 0..(N - 1)
+Color == {"white", "black"}
+```
+
+The values `"white"` and `"black"` are exact quoted TLA+ strings, not unquoted
+model values. Use the observable variables and parameterized action names
+declared in the task manifest without renaming them.
 
 ## State
 
-- `active[i]` says whether worker `i` is active.
-- `color[i]` is worker `i`'s current color.
-- `counter[i]` is the number of messages sent by `i` minus the number of
-  messages received by `i`. It may be negative.
-- `pending[i]` is the number of messages currently awaiting worker `i`.
-- `tokenPos`, `tokenSum`, and `tokenColor` are the token owner, accumulated
-  credit, and accumulated color.
+- `active \in [Worker -> BOOLEAN]`; `active[i]` says whether worker `i` is
+  active.
+- `color \in [Worker -> Color]`; `color[i]` is worker `i`'s current color.
+- `counter \in [Worker -> Int]`; `counter[i]` is the number of messages sent by
+  `i` minus the number of messages received by `i`. It may be negative.
+- `pending \in [Worker -> Nat]`; `pending[i]` is the number of messages
+  currently awaiting worker `i`.
+- `tokenPos \in Worker`, `tokenSum \in Int`, and `tokenColor \in Color` are
+  the token owner, accumulated credit, and accumulated color.
 
 Initially, each worker's activity and color are chosen nondeterministically.
 Every counter and pending-message count is zero. The token is at worker zero,

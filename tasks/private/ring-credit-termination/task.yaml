@@ -1,6 +1,6 @@
 schema_version: "1.0"
 task_id: ring-credit-termination
-prompt_version: "1.0"
+prompt_version: "1.1"
 split: private
 domain: distributed
 category: election-membership-clocks-snapshots-termination
@@ -13,14 +13,17 @@ provenance:
 constants:
   N: positive_integer
 observable:
+  type_definitions:
+    Worker: "0..(N - 1)"
+    Color: '{"white", "black"}'
   variables:
-    - {name: active, tla_type: "[0..N-1 -> BOOLEAN]", description: Whether each worker may emit application messages.}
-    - {name: color, tla_type: "[0..N-1 -> {white, black}]", description: Per-worker probe color.}
-    - {name: counter, tla_type: "[0..N-1 -> Int]", description: Per-worker sent-minus-received credit.}
-    - {name: pending, tla_type: "[0..N-1 -> Nat]", description: Number of application messages awaiting each worker.}
-    - {name: tokenPos, tla_type: "0..N-1", description: Current owner of the circulating control token.}
+    - {name: active, tla_type: "[Worker -> BOOLEAN]", description: Whether each worker may emit application messages.}
+    - {name: color, tla_type: "[Worker -> Color]", description: Per-worker probe color using the exact quoted strings "white" and "black".}
+    - {name: counter, tla_type: "[Worker -> Int]", description: Per-worker sent-minus-received credit.}
+    - {name: pending, tla_type: "[Worker -> Nat]", description: Number of application messages awaiting each worker.}
+    - {name: tokenPos, tla_type: "Worker", description: Current owner of the circulating control token.}
     - {name: tokenSum, tla_type: "Int", description: Credit accumulated by the token.}
-    - {name: tokenColor, tla_type: "{white, black}", description: Color accumulated by the token.}
+    - {name: tokenColor, tla_type: "Color", description: Color accumulated by the token using the exact quoted strings "white" and "black".}
   actions:
     - {name: StartRound, parameters: [], description: Restart an inconclusive probe round at worker zero.}
     - {name: PassToken, parameters: [i], description: A passive nonzero worker contributes its state and passes the token backward.}

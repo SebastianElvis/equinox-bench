@@ -29,6 +29,11 @@ HiddenSafety ==
 
 HiddenLiveness == HiddenTerminated ~> HiddenDetected
 
+HiddenSystem ==
+    StartRound \/ \E i \in 1..(N - 1) : PassToken(i)
+
+HiddenRequiredFairness == WF_Obs(HiddenSystem)
+
 TokenAway == tokenPos # 0
 TrafficExists == \E i \in 0..(N - 1) : pending[i] > 0
 NegativeCreditExists == \E i \in 0..(N - 1) : counter[i] < 0

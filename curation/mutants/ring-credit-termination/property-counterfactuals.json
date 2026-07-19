@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "task_id": "ring-credit-termination",
+  "evaluated_task_digest": "sha256:6560b5ee68633da8ae052031c021da0aa9eba20fac413b2e3ffda17e05fb1899",
+  "counterfactuals": [
+    {
+      "id": "safety-false",
+      "changed_operator": "Safety",
+      "observed_failed_gates": ["safety"],
+      "result_sha256": "ca0b466b7d6bbeeb77f7b3bb9303a6e4016c1ce380a020f37b16a0400a2d0c0c"
+    },
+    {
+      "id": "liveness-false",
+      "changed_operator": "Liveness",
+      "observed_failed_gates": ["liveness"],
+      "result_sha256": "e050bc183456543e24958665d4a6d85f81913cdacc9244e452595e1949158eaf"
+    }
+  ],
+  "passed": true
+}
