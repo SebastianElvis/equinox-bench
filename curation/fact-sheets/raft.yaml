@@ -25,6 +25,20 @@ operational_model:
   fairness:
     - weak fairness for protocol actions on the selected stable path
     - no fairness for crash or recovery
+observable_contract:
+  type_aliases:
+    - Term
+    - LogEntry
+    - RequestVoteRecord
+    - VoteRecord
+    - AppendRecord
+    - AckRecord
+    - CommittedRecord
+    - ElectionHistoryRecord
+    - CommitHistoryRecord
+  observable_variables: 15
+  required_actions: 11
+  candidate_property_diagnostics: [Safety, Liveness]
 properties:
   safety: [election safety, log matching, leader completeness, current-term commit, applied-prefix safety]
   liveness:
@@ -46,3 +60,17 @@ review:
   expert_c: null
   review_status: machine_audit_complete_pending_independent_expert_review
   disposition: selected_for_public_development
+machine_evidence:
+  intended_projected_traces: 28
+  distinguishing_projected_traces: 25
+  retained_mutants: 12
+  controlled_fairness_cases: 5
+  evaluator_configurations: 22
+  task_digest: sha256:c8bda25b4c34cd19155906fe028550bb16d0e39e0a80b93aed6b3d2afa3b8420
+  direct_tla_submission: all_gates_pass
+  genuine_pluscal_submission: all_gates_pass
+  safety_false_counterfactual: fails_only_safety
+  liveness_false_counterfactual: fails_only_liveness
+  retained_mutant_kill_rate: 1.0
+  direct_trace_audit: 53_of_53
+  pluscal_trace_audit: 53_of_53

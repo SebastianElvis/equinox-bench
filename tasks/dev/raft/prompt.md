@@ -11,8 +11,42 @@ nonempty family of subsets of `Server`, and every two supplied quorums
 intersect. `Follower`, `Candidate`, and `Leader` are distinct role values.
 `None` is not a server.
 
-Each log entry has fields `term` and `cmd`. Use the exact message and history
-record fields described by `task.yaml`:
+Use these exact public type aliases and TLA+ set expressions:
+
+- `Term == 0..MaxTerm`;
+- `LogEntry == [term : Term, cmd : Command]`;
+- `RequestVoteRecord == [cand : Server, term : Term, lastIndex : 0..MaxSlot,
+  lastTerm : Term]`;
+- `VoteRecord == [voter : Server, cand : Server, term : Term]`;
+- `AppendRecord == [leader : Server, follower : Server, term : Term,
+  prevIndex : 0..MaxSlot, prevTerm : Term, index : 1..MaxSlot,
+  entryTerm : Term, cmd : Command, leaderCommit : 0..MaxSlot]`;
+- `AckRecord == [follower : Server, leader : Server, term : Term,
+  index : 1..MaxSlot, leaderCommit : 0..MaxSlot, success : BOOLEAN]`;
+- `CommittedRecord == [index : 1..MaxSlot, term : Term, cmd : Command]`;
+- `ElectionHistoryRecord == [leader : Server, term : Term,
+  log : Seq(LogEntry)]`; and
+- `CommitHistoryRecord == [leader : Server, term : Term,
+  index : 1..MaxSlot, log : Seq(LogEntry)]`.
+
+The required observable variables have these exact types:
+
+- `proposed \in SUBSET Command`, `up \in SUBSET Server`;
+- `currentTerm \in [Server -> Term]`;
+- `votedFor \in [Server -> (Server \cup {None})]`;
+- `role \in [Server -> {Follower, Candidate, Leader}]`;
+- `log \in [Server -> Seq(LogEntry)]`;
+- `electionReq \in SUBSET RequestVoteRecord`;
+- `voteResp \in SUBSET VoteRecord`;
+- `appendReq \in SUBSET AppendRecord`;
+- `appendResp \in SUBSET AckRecord`;
+- `commitIndex \in [Server -> 0..MaxSlot]`;
+- `committed \in SUBSET CommittedRecord`;
+- `elections \in SUBSET ElectionHistoryRecord`;
+- `commitEvents \in SUBSET CommitHistoryRecord`; and
+- `applied \in [Server -> Seq(Command)]`.
+
+The exact message and history record fields are therefore:
 
 - vote request: `cand`, `term`, `lastIndex`, `lastTerm`;
 - vote response: `voter`, `cand`, `term`;

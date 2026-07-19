@@ -21,21 +21,31 @@ constants:
   Leader: distinct_model_value
   None: model_value_outside_Server
 observable:
+  type_definitions:
+    Term: "0..MaxTerm"
+    LogEntry: "[term : Term, cmd : Command]"
+    RequestVoteRecord: "[cand : Server, term : Term, lastIndex : 0..MaxSlot, lastTerm : Term]"
+    VoteRecord: "[voter : Server, cand : Server, term : Term]"
+    AppendRecord: "[leader : Server, follower : Server, term : Term, prevIndex : 0..MaxSlot, prevTerm : Term, index : 1..MaxSlot, entryTerm : Term, cmd : Command, leaderCommit : 0..MaxSlot]"
+    AckRecord: "[follower : Server, leader : Server, term : Term, index : 1..MaxSlot, leaderCommit : 0..MaxSlot, success : BOOLEAN]"
+    CommittedRecord: "[index : 1..MaxSlot, term : Term, cmd : Command]"
+    ElectionHistoryRecord: "[leader : Server, term : Term, log : Seq(LogEntry)]"
+    CommitHistoryRecord: "[leader : Server, term : Term, index : 1..MaxSlot, log : Seq(LogEntry)]"
   variables:
     - {name: proposed, tla_type: "SUBSET Command", description: "Client commands submitted to the cluster."}
     - {name: up, tla_type: "SUBSET Server", description: "Servers currently running."}
-    - {name: currentTerm, tla_type: "[Server -> 0..MaxTerm]", description: "Persistent current term."}
-    - {name: votedFor, tla_type: "[Server -> Server union {None}]", description: "Persistent vote in the current term."}
-    - {name: role, tla_type: "[Server -> {Follower,Candidate,Leader}]", description: "Volatile server role."}
-    - {name: log, tla_type: "[Server -> Seq([term,cmd])]", description: "Persistent replicated log."}
-    - {name: electionReq, tla_type: "set of cand/term/lastIndex/lastTerm records", description: "Persistent RequestVote messages."}
-    - {name: voteResp, tla_type: "set of voter/cand/term records", description: "Granted votes."}
-    - {name: appendReq, tla_type: "set of AppendEntries records", description: "Possibly delayed and reordered replication messages."}
-    - {name: appendResp, tla_type: "set of replication acknowledgement records", description: "Success and rejection replies."}
+    - {name: currentTerm, tla_type: "[Server -> Term]", description: "Persistent current term."}
+    - {name: votedFor, tla_type: "[Server -> (Server \\cup {None})]", description: "Persistent vote in the current term."}
+    - {name: role, tla_type: "[Server -> {Follower, Candidate, Leader}]", description: "Volatile server role."}
+    - {name: log, tla_type: "[Server -> Seq(LogEntry)]", description: "Persistent replicated log."}
+    - {name: electionReq, tla_type: "SUBSET RequestVoteRecord", description: "Persistent RequestVote messages."}
+    - {name: voteResp, tla_type: "SUBSET VoteRecord", description: "Granted votes."}
+    - {name: appendReq, tla_type: "SUBSET AppendRecord", description: "Possibly delayed and reordered replication messages."}
+    - {name: appendResp, tla_type: "SUBSET AckRecord", description: "Success and rejection replies."}
     - {name: commitIndex, tla_type: "[Server -> 0..MaxSlot]", description: "Known committed prefix at each server."}
-    - {name: committed, tla_type: "set of index/term/cmd records", description: "Global history of committed entries."}
-    - {name: elections, tla_type: "set of leader/term/log records", description: "Successful election history."}
-    - {name: commitEvents, tla_type: "set of leader/term/index/log records", description: "Commit history retaining the current-term witness."}
+    - {name: committed, tla_type: "SUBSET CommittedRecord", description: "Global history of committed entries."}
+    - {name: elections, tla_type: "SUBSET ElectionHistoryRecord", description: "Successful election history."}
+    - {name: commitEvents, tla_type: "SUBSET CommitHistoryRecord", description: "Commit history retaining the current-term witness."}
     - {name: applied, tla_type: "[Server -> Seq(Command)]", description: "Volatile applied command prefix."}
   actions:
     - {name: Propose, parameters: [c], description: "Submit one client command."}
@@ -58,4 +68,4 @@ allowed_modules: [Naturals, Integers, FiniteSets, Sequences, TLC]
 has_liveness: true
 has_fault_model: true
 multiphase: true
-curator_status: draft
+curator_status: audited

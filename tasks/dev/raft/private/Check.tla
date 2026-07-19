@@ -74,6 +74,19 @@ HiddenCurrentTermCommit ==
                cmd |-> x.log[j].cmd] \in committed
     /\ \A r, s \in committed : r.index = s.index => r = s
 
+HiddenCommitQuorum ==
+    \A x \in commitEvents :
+      \E Q \in Quorum :
+        Q \subseteq
+          ({x.leader} \cup
+            {n \in Server :
+               \E a \in appendResp :
+                 /\ a.follower = n
+                 /\ a.leader = x.leader
+                 /\ a.term = x.term
+                 /\ a.success
+                 /\ a.index >= x.index})
+
 HiddenAckSoundness ==
     \A a \in appendResp :
       a.success =>
@@ -93,6 +106,7 @@ HiddenSafety ==
     /\ HiddenLogMatching
     /\ HiddenLeaderCompleteness
     /\ HiddenCurrentTermCommit
+    /\ HiddenCommitQuorum
     /\ HiddenAckSoundness
     /\ HiddenAppliedSafety
 

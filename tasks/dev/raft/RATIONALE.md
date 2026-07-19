@@ -44,10 +44,9 @@ Raft terminology.
 
 ## Review status
 
-Machine audit is complete: direct TLA+ and genuine PlusCal submissions pass all
-ten gates locally and in the network-disabled evaluator at task digest
-`sha256:340c0d6e80e7b50f9797b217ac6a4a071c16729f409349a407d50bf4d4b6bbf6`.
-The evidence contains 53/53 validated projected traces, 13/13
-machine-distinguished mutants, five fairness counterfactuals, and a
-21-configuration candidate-API isolation audit. Independent source-to-oracle
-review, blind reconstruction, and release signoff remain pending.
+The exact observable contract, direct TLA+ oracle, genuine PlusCal oracle,
+projected trace suite, retained-mutant suite, and controlled fairness cases
+have machine-audit coverage. Candidate-authored `Safety` and `Liveness` are
+executed as independent diagnostics; hidden properties remain authoritative.
+Independent source-to-oracle review, blind reconstruction, network-disabled
+release verification, and release signoff remain pending.

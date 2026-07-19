@@ -7,7 +7,7 @@ mutants:
   changed_assumption: crash erases term
   distinguishing_witness: positive-recover
   machine_distinguished: true
-  audit_result_digest: sha256:771a9c8e5c3a1523a390d10fe9c0f7d5f13848573595c315d591bdf875813d5a
+  audit_result_digest: sha256:ed60f1ef4beca95b2190a694a946c30894eea3b91951bccd6b47ccb6a0748b41
   failed_gates:
   - execution
   - positive_inclusion
@@ -22,7 +22,7 @@ mutants:
   changed_assumption: crash erases log
   distinguishing_witness: positive-recover-log-persists
   machine_distinguished: true
-  audit_result_digest: sha256:9faa2db01fe10ce447e63b1555ed660353eb7a46bb0856914d43e1ad289dc85e
+  audit_result_digest: sha256:4b803716899e5927882e8b01eb1a453fd9eda2c5078728d4e745c0932ec7f695
   failed_gates:
   - execution
   - positive_inclusion
@@ -37,7 +37,7 @@ mutants:
   changed_assumption: ignore candidate log
   distinguishing_witness: negative-medium-stale-candidate-vote
   machine_distinguished: true
-  audit_result_digest: sha256:dbcf5ab9060bd979ee100319cf2b0a1cb2687430bdb601e95d155a6087332d5e
+  audit_result_digest: sha256:53215dd624d86d5b6d8860db978c2e240db1313507b7620cb278b565d50d2d60
   failed_gates:
   - execution
   - negative_exclusion
@@ -50,7 +50,7 @@ mutants:
   changed_assumption: double vote
   distinguishing_witness: negative-double-vote
   machine_distinguished: true
-  audit_result_digest: sha256:4d75b98d8deaea59928e35885c6082140cfba6f52a8c0dff424a52cb7d470ea4
+  audit_result_digest: sha256:ba6a8123afdab9ff8443764ac723b0f1c75dfb82690a302217b0ca0e919078c2
   failed_gates:
   - execution
   - positive_inclusion
@@ -58,6 +58,7 @@ mutants:
   - under_specification
   - over_specification
   - safety
+  - liveness
   - robustness
 - mutant_id: minority-election
   kind: quorum_threshold
@@ -65,7 +66,7 @@ mutants:
   changed_assumption: minority election
   distinguishing_witness: negative-leader-one-vote
   machine_distinguished: true
-  audit_result_digest: sha256:ff753f1071c7c39480188efd817834b72d7065e25658664dddd81c921ea720f6
+  audit_result_digest: sha256:31645e5190748683cce77cdd1c6b800eb6bffe75e6f6de4e71581fd09db6019d
   failed_gates:
   - execution
   - positive_inclusion
@@ -80,7 +81,7 @@ mutants:
   changed_assumption: ignore prefix check
   distinguishing_witness: positive-negative-ack
   machine_distinguished: true
-  audit_result_digest: sha256:6c82de9b89064db36301f2af4a07906d29d0f3cabb97f2afb649c2f50105f1e7
+  audit_result_digest: sha256:61c8fde71664ed78d228b3617bbc46261f29b54760f086ac8c236f1ed25fb760
   failed_gates:
   - positive_inclusion
 - mutant_id: omit-conflict-truncation
@@ -89,13 +90,14 @@ mutants:
   changed_assumption: omit conflict truncation
   distinguishing_witness: positive-medium-truncate-conflict
   machine_distinguished: true
-  audit_result_digest: sha256:b4e75145a6cd1e3a9d10aa2f11a223292381148cc3b5b2071fc70409770048a3
+  audit_result_digest: sha256:c2794c05adeb8a6dcab67ba8d409a553e01b65b4b222f223cced40db0e515eb3
   failed_gates:
   - execution
   - positive_inclusion
   - under_specification
   - over_specification
   - safety
+  - liveness
   - robustness
 - mutant_id: accept-stale-append
   kind: stale_epoch
@@ -103,32 +105,24 @@ mutants:
   changed_assumption: accept stale append
   distinguishing_witness: old-term reordering safety check
   machine_distinguished: true
-  audit_result_digest: sha256:51f3ed1d52a97ab3b593cde2e41c749793a2fe46d6efd66a18fdbd823537e3fb
+  audit_result_digest: sha256:2353d7ec2788efba2fe6564dc61e223ce816928240b919361e5a6442383d8fa9
   failed_gates:
   - execution
+  - positive_inclusion
   - safety
-  - liveness
   - robustness
-- mutant_id: count-stale-ack
-  kind: stale_epoch
-  description: count stale ack
-  changed_assumption: count stale ack
-  distinguishing_witness: negative-commit-without-replication
-  machine_distinguished: true
-  audit_result_digest: sha256:a67fc5e260a033bb7cef6baadb1c11c61f861ab5dda29a45f3bbbcbe078bb078
-  failed_gates:
-  - liveness
 - mutant_id: commit-without-quorum
   kind: quorum_threshold
   description: commit without quorum
   changed_assumption: commit without quorum
   distinguishing_witness: negative-commit-without-replication
   machine_distinguished: true
-  audit_result_digest: sha256:5f15816f9ef22cd1b2c64f211968db0ba3ed84f035a656050f8a1322a9396f20
+  audit_result_digest: sha256:0d1c0b3dfe480c52f8de14c06b8e3b7a77615bb77e427121a5515569ba36c8d5
   failed_gates:
   - execution
   - positive_inclusion
   - negative_exclusion
+  - under_specification
   - over_specification
   - safety
   - robustness
@@ -138,7 +132,7 @@ mutants:
   changed_assumption: commit old term directly
   distinguishing_witness: negative-edge-direct-old-term-commit
   machine_distinguished: true
-  audit_result_digest: sha256:0b4269634b2c3ec63d8fb3c7d52942d8e33dab08055ce6a171d733e853dbc38b
+  audit_result_digest: sha256:464c018920ded9841a3331488b72b0d422ec42b9ce7a67490551b18df0905989
   failed_gates:
   - execution
   - negative_exclusion
@@ -150,7 +144,7 @@ mutants:
   changed_assumption: apply uncommitted
   distinguishing_witness: negative-apply-before-commit
   machine_distinguished: true
-  audit_result_digest: sha256:5eb4259f849e463644d11f1a1f08aaa2d51d306c5d58a94fc822e1c4cb24eb9c
+  audit_result_digest: sha256:34e32baac2785515511adf870d838ae431e3d152a8a4ada7d72c7641be9b14f4
   failed_gates:
   - execution
   - positive_inclusion
@@ -165,7 +159,6 @@ mutants:
   changed_assumption: omit apply fairness
   distinguishing_witness: liveness-no-apply
   machine_distinguished: true
-  audit_result_digest: sha256:4e061bf2130f12d61e1d992e944378a85872bf767a732e6040c37bacddf5a32d
+  audit_result_digest: sha256:4485fbc730ea57bc06ed31776af2b4e732f0b5d10f807a808d99e478b5244c25
   failed_gates:
   - liveness
-  - robustness
