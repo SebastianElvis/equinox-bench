@@ -180,6 +180,16 @@ gates. The task has 47/47 audited traces, 12/12 killed mutants with no
 timeouts, and nine fairness cases. Independent artifact-to-oracle review,
 blind reconstruction, and release signoff remain outstanding.
 
+The first SCQ-derived `scored-002` draft was rejected before freeze. Its
+physical-slot model permitted an earlier pending dequeue to own a subsequently
+published value, but its projected `contents` removed that value only at the
+later physical consume step. This made source-valid later empty returns
+inconsistent with the abstract FIFO history. The task and oracle were removed
+from the dataset; the pinned paper/artifact dossier and full rejection reason
+remain under `curation/rejected/scored-002`. Any replacement must introduce a
+source-justified pending-operation ownership/history abstraction and receive a
+new task ID.
+
 Pilot 13, `abortable-queue-lock`, models Scott and Scherer's timeout MCS
 lineage with separately observable predecessor/successor repair and FIFO
 handoff. It passes all ten gates with 40/40 audited traces, 12/12 mutants, and
