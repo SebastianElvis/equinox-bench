@@ -1,6 +1,6 @@
 schema_version: "1.0"
 task_id: paxos-single-decree
-prompt_version: "1.0"
+prompt_version: "1.1"
 split: dev
 domain: distributed
 category: consensus-state-machine-replication
@@ -17,14 +17,20 @@ constants:
   MaxBallot: nonnegative_integer
   None: model_value_outside_Value
 observable:
+  type_definitions:
+    Ballot: "0..MaxBallot"
+    MaybeValue: "Value \\cup {None}"
+    PromiseRecord: "[acc : Acceptor, bal : Ballot, prevBal : {-1} \\cup Ballot, prevVal : MaybeValue]"
+    ProposalRecord: "[bal : Ballot, val : Value]"
+    AcceptedRecord: "[acc : Acceptor, bal : Ballot, val : Value]"
   variables:
     - {name: maxPromised, tla_type: "[Acceptor -> -1..MaxBallot]", description: Highest prepare ballot promised by each acceptor.}
     - {name: acceptedBallot, tla_type: "[Acceptor -> -1..MaxBallot]", description: Highest ballot accepted by each acceptor.}
-    - {name: acceptedValue, tla_type: "[Acceptor -> Value union {None}]", description: Value accepted at acceptedBallot or None.}
-    - {name: prepareReq, tla_type: "SUBSET 0..MaxBallot", description: Prepare requests that have been sent.}
-    - {name: promises, tla_type: "set of promise records", description: "Persistent phase-one replies with acceptor, ballot, and prior vote."}
-    - {name: acceptReq, tla_type: "set of proposal records", description: Persistent phase-two accept requests.}
-    - {name: accepted, tla_type: "set of accepted-vote records", description: Persistent phase-two replies.}
+    - {name: acceptedValue, tla_type: "[Acceptor -> MaybeValue]", description: Value accepted at acceptedBallot or None.}
+    - {name: prepareReq, tla_type: "SUBSET Ballot", description: Prepare requests that have been sent.}
+    - {name: promises, tla_type: "SUBSET PromiseRecord", description: "Persistent phase-one replies with acceptor, ballot, and prior vote."}
+    - {name: acceptReq, tla_type: "SUBSET ProposalRecord", description: Persistent phase-two accept requests.}
+    - {name: accepted, tla_type: "SUBSET AcceptedRecord", description: Persistent phase-two replies.}
     - {name: learned, tla_type: "SUBSET Value", description: Values learned as chosen.}
   actions:
     - {name: Phase1a, parameters: [b], description: Send one prepare request for ballot b.}

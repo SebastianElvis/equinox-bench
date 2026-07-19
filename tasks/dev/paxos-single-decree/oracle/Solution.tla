@@ -4,9 +4,10 @@ EXTENDS Naturals, Integers, FiniteSets, TLC
 CONSTANTS Acceptor, Value, Quorum, MaxBallot, None
 
 Ballot == 0..MaxBallot
+MaybeValue == Value \cup {None}
 PromiseRecord ==
     [acc : Acceptor, bal : Ballot,
-     prevBal : {-1} \cup Ballot, prevVal : Value \cup {None}]
+     prevBal : {-1} \cup Ballot, prevVal : MaybeValue]
 ProposalRecord == [bal : Ballot, val : Value]
 AcceptedRecord == [acc : Acceptor, bal : Ballot, val : Value]
 
@@ -32,7 +33,7 @@ TypeOK ==
     /\ Assumptions
     /\ maxPromised \in [Acceptor -> {-1} \cup Ballot]
     /\ acceptedBallot \in [Acceptor -> {-1} \cup Ballot]
-    /\ acceptedValue \in [Acceptor -> Value \cup {None}]
+    /\ acceptedValue \in [Acceptor -> MaybeValue]
     /\ prepareReq \subseteq Ballot
     /\ promises \subseteq PromiseRecord
     /\ acceptReq \subseteq ProposalRecord

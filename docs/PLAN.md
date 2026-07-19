@@ -178,9 +178,10 @@ official MIT-licensed TLA+ Examples Paxos artifact and Lamport's *Paxos Made
 Simple*. It preserves prepare, persistent promise snapshots, highest-prior
 safe-value selection, proposal and acceptance, quorum learning, agreement,
 and the source-compatible fairness boundary. The final task digest is
-`sha256:9cf34684c924cfced451d24e3042fc8215bd5cbef5f4c99dd44116243b54eada`.
-Direct-TLA+, equivalent PlusCal, and networkless-Docker direct goldens pass
-all ten gates. The task has 44/44 audited traces, 12/12 killed mutants with no
+`sha256:3f8e3c83f3adb08821d1631256459abf14271948f0f63bfc38911f39b173fb1b`.
+Direct TLA+, genuine PlusCal, and both networkless-Docker goldens pass all ten
+gates. Candidate-authored `Safety` and `Liveness` have isolated semantic
+counterfactuals. The task has 44/44 audited traces, 12/12 killed mutants with no
 timeouts and a 6.374-second maximum individual mutant check, and eight
 fairness cases. Independent artifact-to-oracle review, blind reconstruction,
 and release signoff remain outstanding.
@@ -1056,11 +1057,11 @@ Before claiming completion:
 2. Repair and re-freeze the remaining observable-contract blockers, beginning
    with Disk Paxos. Then
    migrate all prompt-only manifests through `lint-contract`. The completed
-   rolling audit currently has 23 passes, 26 prompt-only contracts, and 0
+   rolling audit currently has 24 passes, 25 prompt-only contracts, and 0
    blockers across 49 committed tasks; see
    [`docs/OBSERVABLE-API-AUDIT.md`](OBSERVABLE-API-AUDIT.md).
 3. Add candidate-property diagnostics and counterfactual submissions for the
-   six tasks whose required `Safety` or `Liveness` operator is currently only
+   five tasks whose required `Safety` or `Liveness` operator is currently only
    parsed, not semantically evaluated.
 4. Migrate frozen task evidence to the rebuilt evaluator image and publish the
    same immutable image through a remote registry before public release.

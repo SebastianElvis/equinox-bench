@@ -100,6 +100,13 @@ ten gates in the pinned networkless evaluator at digest
 `sha256:09517c1693d33c96580037da63410426917ba5f73dca238982afac90bb6476b8`,
 with 48 traces, 12/12 mutant kills, eight fairness cases, and 33,323 states per
 official submission.
+Single-decree Paxos now exposes exact ballot, nullable-value, promise,
+proposal, and accepted-vote record aliases and evaluates candidate-authored
+safety and liveness. Its direct TLA+ and genuine PlusCal submissions pass all
+ten gates in the pinned networkless evaluator at digest
+`sha256:3f8e3c83f3adb08821d1631256459abf14271948f0f63bfc38911f39b173fb1b`,
+with 44 traces, 12/12 mutant kills, eight fairness cases, and 86,793 states per
+official submission.
 Raft adds persistent election and log state, delayed unordered RPCs,
 up-to-date voting, conflict truncation, current-term commitment, and
 state-machine application. Its direct and genuine PlusCal goldens pass all ten

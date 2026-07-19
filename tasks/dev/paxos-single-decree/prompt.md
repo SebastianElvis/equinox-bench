@@ -20,6 +20,16 @@ records have fields `bal` and `val`. Accepted-vote records have fields `acc`,
 `bal`, and `val`. Use exactly these field names and the observable state from
 `task.yaml`.
 
+The public representations are exact:
+
+- `Ballot == 0..MaxBallot`;
+- `MaybeValue == Value \cup {None}`;
+- `PromiseRecord == [acc : Acceptor, bal : Ballot, prevBal : {-1} \cup Ballot, prevVal : MaybeValue]`;
+- `ProposalRecord == [bal : Ballot, val : Value]`; and
+- `AcceptedRecord == [acc : Acceptor, bal : Ballot, val : Value]`.
+
+`None` is the supplied distinguished model value, not the string `"None"`.
+
 ## Initial state
 
 For every acceptor, `maxPromised` and `acceptedBallot` are `-1`, and

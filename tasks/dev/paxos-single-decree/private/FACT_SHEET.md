@@ -15,3 +15,9 @@ The public evidence comprises 22 positive and 22 negative traces, 12
 machine-killed semantic mutants, three finite configurations, and eight
 fairness/lasso cases. Both the direct-TLA+ and PlusCal golden submissions pass
 the same ten mandatory gate families.
+
+Prompt version 1.1 publishes the exact `Ballot`, `MaybeValue`,
+`PromiseRecord`, `ProposalRecord`, and `AcceptedRecord` aliases. The private
+evaluator has 20 configurations, including independent execution of the
+candidate-authored `Safety` and `Liveness` operators. Hidden properties remain
+authoritative.

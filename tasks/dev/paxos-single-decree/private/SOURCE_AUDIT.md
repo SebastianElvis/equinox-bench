@@ -26,3 +26,10 @@ leader, or reconfiguration behavior.
 
 The public prompt intentionally retains the original protocol name because
 this is a development task rather than a contamination-resistant scored task.
+
+Prompt version 1.1 exposes the exact bounded ballot domain, distinguished
+absence-value union, and all three record schemas used by the source-derived
+oracle. No transition, quorum, safe-value, or fairness semantics were changed
+by this contract-only repair. Candidate `Safety` and `Liveness` now have
+dedicated evaluator configurations in addition to the independent hidden
+properties.

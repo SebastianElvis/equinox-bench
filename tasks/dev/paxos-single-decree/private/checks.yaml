@@ -110,6 +110,13 @@ checks:
   expected: success
   timeout_seconds: 120
   description: Agreement, vote consistency, and safe-value selection hold.
+- id: candidate-safety
+  gate: safety
+  module: Check.tla
+  config: candidate-safety.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Execute the candidate-authored Safety invariant independently.
 - id: candidate-liveness
   gate: liveness
   module: Check.tla
@@ -117,6 +124,13 @@ checks:
   expected: success
   timeout_seconds: 120
   description: A chosen value is eventually learned under candidate fairness.
+- id: candidate-liveness-operator
+  gate: liveness
+  module: Check.tla
+  config: candidate-liveness.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Execute the candidate-authored Liveness formula under candidate Spec.
 - id: required-fairness
   gate: liveness
   module: Check.tla

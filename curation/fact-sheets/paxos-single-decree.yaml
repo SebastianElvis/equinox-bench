@@ -54,6 +54,17 @@ operational_model:
   timing: asynchronous interleaving
   fairness:
     - weak fairness for every parameterized phase and learner action
+observable_contract:
+  prompt_version: "1.1"
+  type_definitions:
+    Ballot: "0..MaxBallot"
+    MaybeValue: "Value \\cup {None}"
+    PromiseRecord: "[acc : Acceptor, bal : Ballot, prevBal : {-1} \\cup Ballot, prevVal : MaybeValue]"
+    ProposalRecord: "[bal : Ballot, val : Value]"
+    AcceptedRecord: "[acc : Acceptor, bal : Ballot, val : Value]"
+  exactness:
+    - record field names and shapes are exact
+    - None is the distinguished model value and not the string "None"
 properties:
   safety:
     - at most one value is chosen
@@ -83,5 +94,28 @@ review:
   expert_b: null
   expert_c: null
   disagreements: []
-  review_status: machine_audited_pending_independent_expert_review
+  review_status: networkless_docker_verified_pending_independent_expert_review
   disposition: selected_for_public_development
+machine_evidence:
+  final_task_digest: sha256:3f8e3c83f3adb08821d1631256459abf14271948f0f63bfc38911f39b173fb1b
+  traces: {positive: 22, negative: 22, validated: 44}
+  mutants: {retained: 12, killed: 12, kill_rate: 1.0}
+  fairness_cases: 8
+  evaluator_api_configs: 20
+  evaluator_source_commit: 164023f
+  evaluator_image: tla-agent-bench@sha256:7333fbce28926b4835304cffeaf0ad1dbe4fbba01cb7419acbae876d398f8f69
+  execution_mode: networkless_docker
+  workers: 8
+  direct_all_gates: true
+  pluscal_all_gates: true
+  candidate_safety_counterfactual_failed_only: safety
+  candidate_liveness_counterfactual_failed_only: liveness
+  evidence:
+    direct_score: curation/mutants/paxos-single-decree/golden-docker-refreeze.json
+    direct_score_sha256: 33f964088a10a9176d6264bd85530fa201eca379ad32119af25852544bec9fc6
+    pluscal_score: curation/mutants/paxos-single-decree/pluscal-docker-refreeze.json
+    pluscal_score_sha256: 23ca303dc0e48008b1b96ad4e6a71ad026869262c3a3e25eb692c9687ae60e4a
+    trace_audit: curation/mutants/paxos-single-decree/trace-audit.json
+    mutant_audit: curation/mutants/paxos-single-decree/audit.json
+    safety_counterfactual: curation/mutants/paxos-single-decree/safety-false-refreeze.json
+    liveness_counterfactual: curation/mutants/paxos-single-decree/liveness-false-refreeze.json
