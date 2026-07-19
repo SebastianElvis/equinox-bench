@@ -614,30 +614,28 @@ review must be recorded before a task advances from `draft`.
 
 ## Execution roadmap
 
-### Phase 1: finish the 30-task private pilot
+### Phase 1: calibrate and curate the completed 30-task private pilot
 
-1. Finish pilot 11 mutant validation, acceptance tests, registry entry, and
-   push.
-2. Run Fable 5 and GPT-5.6 Sol on pilot 11 using the official offline budget;
-   inspect semantic failure modes and harden only predeclared difficulty knobs
-   or evaluator defects.
-3. After every three newly integrated pilots, immediately run a rolling
+Task construction is complete at the required 18-distributed /
+12-concurrent ratio. The remaining work in this phase is full frozen-set
+calibration and human curation:
+
+1. Continue the rolling
    seed-1 checkpoint with both target frontier CLIs on a domain-balanced
    sample from that batch. Diagnose package, resource, and semantic failures
    separately. Feed genuine semantic successes and misses into the next task
    briefs; do not wait for pilot 30 to discover that a task family is too easy
    or pathologically difficult.
-4. At pilot counts 21 and 27, expand the rolling checkpoint to every task
-   added since the prior checkpoint. Preserve all eligible attempts and never
-   replace a valid hard/easy result merely to tune a reported score.
-5. Select and construct pilots 12–30 while maintaining the final pilot ratios:
-   18 distributed / 12 concurrent, 9 artifact-backed / 15 new-oracle / 6
-   semantic-variant.
-6. Prefer tasks that fill missing coverage:
-   Byzantine agreement, snapshots/failure detectors, storage consistency,
-   topology coordination, lock/queue variants, work stealing, epoch/RCU
-   reclamation, persistent concurrency, and additional weak-memory behavior.
-7. Commit and push after each independently validated task or harness
+2. Execute the complete three-seed schedule for all 30 frozen tasks and retain
+   every eligible attempt. Rolling runs remain diagnostic and do not replace
+   the official frozen score.
+3. Complete Expert B review, Expert C adjudication where needed, blind
+   reconstruction, and lexical-leakage review.
+4. Classify failures as package, resource-budget, evaluator-interface, or
+   semantic failures. Treat only the last category as direct evidence of
+   semantic hardness.
+5. Commit and push after each independently validated task, calibration, or
+   curation
    milestone.
 
 Pilot acceptance requires:
@@ -755,13 +753,21 @@ Before claiming completion:
 
 ## Immediate next actions
 
-1. Independently audit and integrate the remaining task now under construction:
-   Chase–Lev work stealing.
-2. Feed the completed pilots 14–16 checkpoint findings into pilots 19–21,
-   then repeat this
-   construct–evaluate–adjust loop until the private pilot reaches 30 tasks.
-3. Freeze pilot 30 and execute the complete three-seed frontier schedule; the
-   rolling runs are diagnostics and do not substitute for the frozen score.
+1. Audit and integrate public dev task 2, an artifact-backed MultiPaxos
+   replicated log, including direct references, trace/mutant evidence,
+   equivalent submission checks, and networkless Docker scoring.
+2. Audit and integrate the first scored-set tasks: Wait-Free Eras reclamation
+   from PPoPP 2020 and a tagged-slot bounded FIFO derived from the DISC 2019
+   SCQ artifact. Both must retain at least 40 traces and 12
+   machine-distinguished mutants before freezing.
+3. Turn the audited EEMARQ OPODIS 2022 source dossier into the next expert
+   scored task, without copying its unlicensed artifact code. Model the
+   interaction of range-query snapshots, historical `prior` links,
+   helper-installed timestamps, address reuse, validation, and rollback.
+4. Run Fable 5 and GPT-5.6 Sol immediately after each task is frozen, then feed
+   semantic successes and evaluator defects into the following batch.
+5. Continue building public and scored tasks in parallel while running the
+   complete three-seed schedule on the frozen 30-task pilot.
 
 ## Incremental repository policy
 
