@@ -13,6 +13,39 @@ may write; any client may read.
 
 ## State
 
+Use these exact public aliases and TLA+ set expressions:
+
+- `Phase == {"idle", "query", "propagate"}`;
+- `Operation == {"none", "read", "write"}`;
+- `Timestamp == 0..MaxSeq`;
+- `MaybeValue == Value \cup {Bottom}`;
+- `ReplicaTimestampMap == [Replica -> Timestamp]`; and
+- `ReplicaValueMap == [Replica -> MaybeValue]`.
+
+The required observable variables have these exact types:
+
+- `phase \in [Client -> Phase]`;
+- `operation \in [Client -> Operation]`;
+- `pendingValue \in [Client -> MaybeValue]`;
+- `responses \in [Client -> SUBSET Replica]`;
+- `responseSeq \in [Client -> ReplicaTimestampMap]`;
+- `responseValue \in [Client -> ReplicaValueMap]`;
+- `propSeq \in [Client -> Timestamp]`;
+- `propValue \in [Client -> MaybeValue]`;
+- `writeAcks \in [Client -> SUBSET Replica]`;
+- `replicaSeq \in ReplicaTimestampMap`;
+- `replicaValue \in ReplicaValueMap`;
+- `up \in SUBSET Replica`;
+- `result \in [Client -> MaybeValue]`;
+- `done \in [Client -> BOOLEAN]`;
+- `startSeq \in [Client -> Timestamp]`;
+- `lastCompletedSeq \in Timestamp`; and
+- `lastCompletedValue \in MaybeValue`.
+
+The quoted operation literal `"none"` is distinct from the supplied model
+value `Bottom`, even if a TLC configuration prints `Bottom` using the model
+value identifier `none`.
+
 Expose every variable and exact type listed in `task.yaml`. Replica
 timestamps and values are persistent. Each client has a phase in exactly
 `{"idle", "query", "propagate"}` and an operation in exactly
@@ -89,6 +122,10 @@ represented by `lastCompletedSeq` and `lastCompletedValue`.
 
 `Liveness` is conditional: if a begun operation eventually has one fixed
 quorum of replicas continuously up, it eventually becomes done.
+
+The evaluator executes candidate-authored `Safety` and `Liveness` directly as
+diagnostic properties. Independent hidden safety and progress properties
+remain authoritative.
 
 ## Observable Interface
 

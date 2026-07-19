@@ -1,6 +1,6 @@
 schema_version: "1.0"
 task_id: lossy-hinted-handoff-register
-oracle_digest: null
+oracle_digest: sha256:e828e8dfb534ce18289822aa988132e164ddda7b040d94fb571df1e1584236f3
 expected_action_coverage: [BeginWrite, RetryWrite, DeliverWrite, DeliverWriteAck, CompleteWrite, BeginRead, RetryRead, DeliverRead, DeliverReadResp, CompleteRead, RetryRepair, DeliverRepair, FinishRead, RetryHint, DeliverHint, DeliverHintAck, Drop, Crash, Recover]
 minimum_mutants: 12
 positive_trace_count: 21
@@ -22,6 +22,7 @@ checks:
   - {id: accept-oracle-basis, gate: under_specification, module: Check.tla, config: reach-handoff.cfg, expected: invariant_violation, timeout_seconds: 120, description: The handoff basis is admitted.}
   - {id: reject-invalid-projection, gate: over_specification, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, description: Edge projections satisfy hidden semantics.}
   - {id: hidden-safety, gate: safety, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, description: Canonical siblings and typed hints hold.}
+  - {id: candidate-safety, gate: safety, module: Check.tla, config: candidate-safety.cfg, expected: success, timeout_seconds: 120, max_states: 300000, check_deadlocks: false, description: Candidate-authored Safety holds independently of hidden canonical-sibling safety.}
   - {id: candidate-spec-liveness, gate: liveness, module: Check.tla, config: liveness-candidate.cfg, expected: success, timeout_seconds: 120, description: Candidate Spec satisfies its conditional stable-quorum Liveness.}
   - {id: candidate-required-fairness, gate: liveness, module: Check.tla, config: liveness-required-fairness.cfg, expected: success, timeout_seconds: 120, description: Candidate Spec includes the exact retry delivery service and completion fairness contract.}
   - {id: fully-fair-read, gate: liveness, module: Check.tla, config: liveness-fair.cfg, expected: success, timeout_seconds: 120, description: Stable fair retry and delivery complete a read.}

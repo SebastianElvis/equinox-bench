@@ -16,17 +16,22 @@ constants:
   Size: positive_integer
   MaxSeq: positive_integer
 observable:
+  type_definitions:
+    Participants: "Producers \\cup Consumers"
+    Indices: "0..(Size - 1)"
+    Sequences: "0..(MaxSeq - 1)"
+    Phases: '{"advance", "access"}'
   variables:
-    - {name: slots, tla_type: "[0..Size-1 -> -1..MaxSeq-1]", description: Ring slots containing a sequence number or initial sentinel -1.}
-    - {name: slotReaders, tla_type: "[0..Size-1 -> SUBSET Consumers]", description: Consumers currently accessing each slot.}
-    - {name: slotWriters, tla_type: "[0..Size-1 -> SUBSET Producers]", description: Producers currently accessing each slot.}
+    - {name: slots, tla_type: "[Indices -> -1..(MaxSeq - 1)]", description: Ring slots containing a sequence number or initial sentinel -1.}
+    - {name: slotReaders, tla_type: "[Indices -> SUBSET Consumers]", description: Consumers currently accessing each slot.}
+    - {name: slotWriters, tla_type: "[Indices -> SUBSET Producers]", description: Producers currently accessing each slot.}
     - {name: nextSeq, tla_type: "0..MaxSeq", description: Next globally claimable sequence number.}
-    - {name: claimed, tla_type: "[Producers -> -1..MaxSeq-1]", description: Most recently claimed sequence per producer.}
-    - {name: publishedParity, tla_type: "[0..Size-1 -> BOOLEAN]", description: Per-slot wrap parity marking the currently published round.}
-    - {name: cursor, tla_type: "[Consumers -> -1..MaxSeq-1]", description: Last sequence fully consumed by each consumer.}
-    - {name: phase, tla_type: "[Producers union Consumers -> {advance, access}]", description: Split-operation phase of every participant.}
-    - {name: consumed, tla_type: "[Consumers -> Seq(0..MaxSeq-1)]", description: Multicast consumption history for every consumer.}
-    - {name: publishedSeq, tla_type: "SUBSET 0..MaxSeq-1", description: Monotone history of completed publications.}
+    - {name: claimed, tla_type: "[Producers -> -1..(MaxSeq - 1)]", description: Most recently claimed sequence per producer.}
+    - {name: publishedParity, tla_type: "[Indices -> BOOLEAN]", description: Per-slot wrap parity marking the currently published round.}
+    - {name: cursor, tla_type: "[Consumers -> -1..(MaxSeq - 1)]", description: Last sequence fully consumed by each consumer.}
+    - {name: phase, tla_type: "[Participants -> Phases]", description: Split-operation phase of every participant.}
+    - {name: consumed, tla_type: "[Consumers -> Seq(Sequences)]", description: Multicast consumption history for every consumer.}
+    - {name: publishedSeq, tla_type: "SUBSET Sequences", description: Monotone history of completed publications.}
   actions:
     - {name: BeginWrite, parameters: [writer], description: Atomically claim the next sequence and begin exclusive access to its slot.}
     - {name: EndWrite, parameters: [writer], description: End slot access and publish the claimed sequence by flipping wrap parity.}

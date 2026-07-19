@@ -1,6 +1,6 @@
 schema_version: "1.0"
 task_id: lossy-hinted-handoff-register
-prompt_version: "1.2"
+prompt_version: "1.3"
 split: private
 domain: distributed
 category: transactions-storage-replication-consistency
@@ -24,11 +24,18 @@ constants:
   MaxEpoch: natural_number
   MaxNetwork: natural_number
 observable:
+  type_definitions:
+    Clock: "[Client -> 0..MaxCounter]"
+    Version: "[value : Value, clock : Clock]"
+    Hint: "[target : Replica, version : Version]"
+    Kind: '{"write", "writeAck", "read", "readResp", "repair", "hint", "hintAck"}'
+    Message: "[kind : Kind, client : Client \\cup {NoClient}, src : Replica \\cup {NoReplica}, dst : Replica \\cup {NoReplica}, target : Replica \\cup {NoReplica}, epoch : 0..MaxEpoch, versions : SUBSET Version]"
+    Phase: '{"idle", "writing", "reading", "repairing"}'
   variables:
     - {name: up, tla_type: "SUBSET Replica", description: Currently non-crashed replicas.}
     - {name: store, tla_type: "[Replica -> SUBSET Version]", description: "Persistent maximal version siblings at each actual holder; Version is exactly [value: Value, clock: [Client -> 0..MaxCounter]]."}
     - {name: hints, tla_type: "[Replica -> SUBSET Hint]", description: "Persistent handoff obligations held by fallback replicas; Hint is exactly [target: Replica, version: Version]."}
-    - {name: phase, tla_type: "[Client -> {idle, writing, reading, repairing}]", description: Per-client operation phase.}
+    - {name: phase, tla_type: "[Client -> Phase]", description: Per-client operation phase using the four exact quoted strings.}
     - {name: epoch, tla_type: "[Client -> 0..MaxEpoch]", description: Per-client operation identifier used to reject stale replies.}
     - {name: context, tla_type: "[Client -> SUBSET Version]", description: Maximal sibling set returned by the last completed operation.}
     - {name: pending, tla_type: "[Client -> SUBSET Version]", description: Empty or singleton version of the current write.}

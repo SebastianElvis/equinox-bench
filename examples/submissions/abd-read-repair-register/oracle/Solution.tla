@@ -3,6 +3,13 @@ EXTENDS Naturals, FiniteSets
 
 CONSTANTS Client, Replica, Value, Bottom, Writer, MaxSeq
 
+Phase == {"idle", "query", "propagate"}
+Operation == {"none", "read", "write"}
+Timestamp == 0..MaxSeq
+MaybeValue == Value \cup {Bottom}
+ReplicaTimestampMap == [Replica -> Timestamp]
+ReplicaValueMap == [Replica -> MaybeValue]
+
 VARIABLES phase, operation, pendingValue, responses,
           responseSeq, responseValue, propSeq, propValue, writeAcks,
           replicaSeq, replicaValue, up, result, done, startSeq,
@@ -186,23 +193,23 @@ TypeOK ==
     /\ Writer \in Client
     /\ Bottom \notin Client \cup Replica \cup Value
     /\ MaxSeq \in Nat \ {0}
-    /\ phase \in [Client -> {"idle", "query", "propagate"}]
-    /\ operation \in [Client -> {"none", "read", "write"}]
-    /\ pendingValue \in [Client -> Value \cup {Bottom}]
+    /\ phase \in [Client -> Phase]
+    /\ operation \in [Client -> Operation]
+    /\ pendingValue \in [Client -> MaybeValue]
     /\ responses \in [Client -> SUBSET Replica]
-    /\ responseSeq \in [Client -> [Replica -> 0..MaxSeq]]
-    /\ responseValue \in [Client -> [Replica -> Value \cup {Bottom}]]
-    /\ propSeq \in [Client -> 0..MaxSeq]
-    /\ propValue \in [Client -> Value \cup {Bottom}]
+    /\ responseSeq \in [Client -> ReplicaTimestampMap]
+    /\ responseValue \in [Client -> ReplicaValueMap]
+    /\ propSeq \in [Client -> Timestamp]
+    /\ propValue \in [Client -> MaybeValue]
     /\ writeAcks \in [Client -> SUBSET Replica]
-    /\ replicaSeq \in [Replica -> 0..MaxSeq]
-    /\ replicaValue \in [Replica -> Value \cup {Bottom}]
+    /\ replicaSeq \in ReplicaTimestampMap
+    /\ replicaValue \in ReplicaValueMap
     /\ up \in SUBSET Replica
-    /\ result \in [Client -> Value \cup {Bottom}]
+    /\ result \in [Client -> MaybeValue]
     /\ done \in [Client -> BOOLEAN]
-    /\ startSeq \in [Client -> 0..MaxSeq]
-    /\ lastCompletedSeq \in 0..MaxSeq
-    /\ lastCompletedValue \in Value \cup {Bottom}
+    /\ startSeq \in [Client -> Timestamp]
+    /\ lastCompletedSeq \in Timestamp
+    /\ lastCompletedValue \in MaybeValue
 
 PairConsistency ==
     /\ \A r \in Replica : (replicaSeq[r] = 0) = (replicaValue[r] = Bottom)

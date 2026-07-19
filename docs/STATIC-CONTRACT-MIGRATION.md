@@ -1,0 +1,242 @@
+# Static contract migration inventory
+
+Date: 2026-07-20
+
+## Scope and evidence status
+
+This document inventories the 19 tasks that entered this migration as
+`PROMPT-ONLY` in
+[`OBSERVABLE-API-AUDIT.md`](OBSERVABLE-API-AUDIT.md). It records the committed
+static-contract milestone, not an executable evidence freeze.
+
+**Every digest, trace count, mutant count, fairness count, candidate-property
+result, and PlusCal status below is provisional.** The `P:` prefix means
+“observed statically in the current worktree, not regenerated and verified at
+this task digest.” No Java, SANY, PlusCal translator, TLC, evaluator API, or
+Docker command was run to produce this inventory. A static `PASS` means only
+that `validate-task --private` and `lint-contract` accept the current files.
+
+The current static migration has:
+
+- 19/19 tasks passing task-schema validation and exact-contract lint;
+- 19/19 tasks declaring direct candidate `Safety` and `Liveness` diagnostics;
+- 9/19 tasks with a task-specific `PRE-TLC-AUDIT.md`;
+- 5/19 tasks with a non-null oracle digest in `checks.yaml`;
+- 1/19 tasks with a local benchmark PlusCal submission package; and
+- 0/19 tasks executable-refrozen at their proposed digest during this
+  migration.
+
+These tasks move from `PROMPT-ONLY` to `STATIC-READY`, not release-ready
+`PASS`, until each completes its serial executable refreeze.
+
+## Status and provisional evidence
+
+Candidate diagnostics use these abbreviations:
+
+- `S`: candidate-authored `Safety` is checked directly;
+- `L`: candidate-authored `Liveness` is checked directly;
+- `HP`: candidate `Spec` is checked against hidden/source progress; and
+- `WF`: candidate `Spec` is checked against required fairness.
+
+All diagnostic entries describe the current check plan, not a verified result.
+
+| Task | Static migration status | Proposed task digest | Aliases / variables | Provisional evidence | Candidate diagnostics |
+|---|---|---|---|---|---|
+| `abd-read-repair-register` | PASS; audit note pending; oracle digest unpinned | P: `sha256:ba018f49bde2caa8eabdbfedd3ca93e07839bc59be2a2c298617b8ce5b247efa` | 6 aliases / 17 variables | P: 20+ / 20- traces; 12 mutants; 4 fairness cases | P: S, L, HP, WF |
+| `abortable-queue-lock` | PASS; audit note pending; oracle digest unpinned | P: `sha256:dee3822da32317b305cece5f5e17d04fafe721fa1b8c1c697b4c8763bdc90473` | 7 aliases / 17 variables | P: 20+ / 20-; 12; 4 | P: S, L |
+| `byzantine-transaction-fallback` | PASS; audit note pending; oracle digest unpinned | P: `sha256:8d2e78eee16a50632d38cef9504c5b712caabbc790c4b65898c1798f766c3f8b` | 4 aliases / 19 variables | P: 27+ / 24-; 15; 5 | P: S, L, HP, WF |
+| `chase-lev-work-stealing-deque` | PASS; audit note pending; oracle digest unpinned | P: `sha256:3909cbaec1b430f956c5650d347973b86d8acbe0e3c52b25fadaf9bada0f6c2d` | 3 aliases / 17 variables | P: 20+ / 20-; 12; 4 | P: S, L, HP |
+| `dependency-sensitive-leaderless-commit` | PASS; pre-TLC audit present; oracle digest populated | P: `sha256:5e7620ff406d406fc4b5c943240c9c335c75db85912fee836db16868627fd457` | 3 aliases / 13 variables | P: 20+ / 22-; 13; 6 | P: S, L, HP, WF |
+| `drift-fenced-quorum-lease` | PASS; audit note pending; oracle digest unpinned | P: `sha256:f7771a26d0a53fbbbce54880fb218a799437a898206b8231553073efbb759fdb` | 1 alias / 14 variables | P: 20+ / 20-; 12; 4 | P: S, L, HP, WF |
+| `hazard-protected-ms-queue` | PASS; pre-TLC audit present; oracle digest populated | P: `sha256:051ec1cbc9b31503ba95783779f35c2c64b9f8a0e38ceac0db52bb287d527624` | 4 aliases / 26 variables | P: 20+ / 20-; 12; 5 | P: S, L, HP, WF |
+| `helped-faa-wait-free-queue` | PASS; pre-TLC audit present; oracle digest unpinned | P: `sha256:faf7b036dad7be561812d9e71bbbac9fd57fcc57499ec3b948026de26b59a962` | 10 aliases / 17 variables | P: 23+ / 22-; 13; 5 | P: S, L, HP, WF |
+| `incarnation-fenced-termination` | PASS; audit note pending; oracle digest unpinned | P: `sha256:94c6958f7e63ddef6ce5eff2d53803213ca071ec818086d7bcd10a7522174aad` | 2 aliases / 11 variables | P: 20+ / 20-; 12; 4 | P: S, L, HP |
+| `lossy-hinted-handoff-register` | PASS; pre-TLC audit present; oracle digest populated | P: `sha256:8dcfa5f717accd9d43526cb8e58450096e3885239b2a6331ec8a5d4bcf7d674e` | 6 aliases / 11 variables | P: 21+ / 22-; 12; 7 | P: S, L, WF |
+| `neutralized-epoch-reclamation` | PASS; pre-TLC audit present; oracle digest unpinned | P: `sha256:241db8f3b41977050e69cafee5ce5096fc8818afe581f90f8a68acc201d7c915` | 5 aliases / 13 variables | P: 20+ / 20-; 12; 4 | P: S, L, HP, WF |
+| `phased-bidirectional-election` | PASS; audit note pending; oracle digest unpinned | P: `sha256:b3415ef8dc98b16ccb596bcda063641da0c49da4a3d73123549a37bb62b90382` | 5 aliases / 4 variables | P: 20+ / 20-; 12; 4 | P: S, L |
+| `priority-message-resource-pool` | PASS; pre-TLC audit present; oracle digest populated | P: `sha256:17afbc719e690ae9f5d88a94ffa7a6a9e8dd7226f97a80a6b8f05965eca1d1a8` | 1 alias / 6 variables | P: 20+ / 20-; 12; 8 | P: S, L, HP, WF |
+| `recoverable-atomic-commit` | PASS; pre-TLC audit present; oracle digest unpinned | P: `sha256:5c40c59f726432bdeca49c573ac4c2e215bc5d25a514c62124bb38f6f76e8fe2` | 10 aliases / 12 variables | P: 20+ / 20-; 12; 4 | P: S, L |
+| `sequence-ring-multicast` | PASS; audit note pending; oracle digest unpinned | P: `sha256:c28f18d9a5482f79a1f03145a78502093ed8418a7457d9858937078551395e10` | 4 aliases / 10 variables | P: 20+ / 20-; 12; 4 | P: S, L |
+| `snapshot-conflict-key-value-transactions` | PASS; pre-TLC audit present; oracle digest populated | P: `sha256:fc0d1e4d9ac9d04fccfd1cac23b17a3a34aa6e6c9d323b342eacfd0406aaeb6b` | 5 aliases / 10 variables | P: 21+ / 22-; 12; 5 | P: S, L, WF |
+| `tso-fenced-owner-thief-deque` | PASS; audit note pending; oracle digest unpinned | P: `sha256:198fe358b68f82f60b18e76b726229c8b0095d8298a7e949d72199c6fca30585` | 5 aliases / 16 variables | P: 20+ / 20-; 12; 5 | P: S, L, HP, WF |
+| `two-turnstile-barrier` | PASS; pre-TLC audit present; oracle digest unpinned | P: `sha256:3133adf4bb62f87415d67ce5871eb4caa46ddf84aa1721abfc72c42ee66226f5` | 4 aliases / 7 variables | P: 20+ / 20-; 12; 4 | P: S, L |
+| `unordered-cut-snapshot` | PASS; audit note pending; oracle digest unpinned | P: `sha256:4c9dece96c9815023f772ea4026fbd5b612c2289b12c6615f205bb762a5ca478` | 3 aliases / 10 variables | P: 20+ / 20-; 12; 4 | P: S, L, HP, WF |
+
+## Observable contract inventory
+
+These alias and variable names are the current public manifest contract. They
+are statically linted but remain provisional until executable refreeze.
+
+- `abd-read-repair-register` — aliases: `Phase`, `Operation`, `Timestamp`,
+  `MaybeValue`, `ReplicaTimestampMap`, `ReplicaValueMap`; variables: `phase`,
+  `operation`, `pendingValue`, `responses`, `responseSeq`, `responseValue`,
+  `propSeq`, `propValue`, `writeAcks`, `replicaSeq`, `replicaValue`, `up`,
+  `result`, `done`, `startSeq`, `lastCompletedSeq`, `lastCompletedValue`.
+- `abortable-queue-lock` — aliases: `Phase`, `Outcome`, `MaybeProc`,
+  `AttemptCount`, `Delay`, `ProcSeq`, `LinkMap`; variables: `phase`, `queue`,
+  `tail`, `pred`, `succ`, `owner`, `repairing`, `prevFixed`, `nextFixed`,
+  `budget`, `grant`, `outcome`, `attempts`, `acquisitions`, `timeouts`,
+  `entered`, `cancelled`.
+- `byzantine-transaction-fallback` — aliases: `Phases`, `Decisions`, `Routes`,
+  `RealDecisions`; variables: `phase`, `commitVotes`, `abortVotes`, `decision`,
+  `route`, `loggedCommit`, `loggedAbort`, `certificate`, `recoverer`,
+  `recoveryReplies`, `seenCommit`, `seenAbort`, `view`, `electionVotes`,
+  `leaderCorrect`, `proposal`, `adoptions`, `writtenBack`, `completed`.
+- `chase-lev-work-stealing-deque` — aliases: `Phases`, `Results`, `Indices`;
+  variables: `phase`, `top`, `bottom`, `capacity`, `slots`, `contents`,
+  `pending`, `result`, `savedTop`, `savedBottom`, `savedItem`, `pushes`,
+  `pops`, `steals`, `begunSteals`, `grown`, `growthTop`.
+- `dependency-sensitive-leaderless-commit` — aliases: `Status`, `Phase`,
+  `MaybeCommand`; variables: `phase`, `command`, `known`, `preDeps`, `preSeq`,
+  `seq`, `acceptedBy`, `decided`, `learned`, `ballot`, `coordinator`,
+  `savedPhase`, `prepareVotes`.
+- `drift-fenced-quorum-lease` — alias: `Actor`; variables: `realTime`,
+  `clock`, `phase`, `attemptFence`, `responses`, `responseUntil`, `deadline`,
+  `active`, `up`, `grantOwner`, `grantFence`, `grantUntil`, `resourceFence`,
+  `uses`.
+- `hazard-protected-ms-queue` — aliases: `Phases`, `Addr`, `MaybeValue`,
+  `PopResult`; variables: `phase`, `head`, `tail`, `chain`, `allocated`,
+  `payload`, `next`, `generation`, `hazardPrimary`, `hazardNext`, `savedHead`,
+  `savedHeadGen`, `savedTail`, `savedTailGen`, `savedNext`, `savedNextGen`,
+  `newNode`, `pendingValue`, `result`, `retired`, `scanCandidates`,
+  `scanRemaining`, `scanSeen`, `pushes`, `pops`, `contents`.
+- `helped-faa-wait-free-queue` — aliases: `Phase`, `OpKind`, `RequestStage`,
+  `MaybeValue`, `ResultDomain`, `CellDomain`, `MaybeThread`, `Ticket`,
+  `CellPosition`, `AllocationIndex`; variables: `phase`, `op`, `input`,
+  `output`, `ticket`, `retries`, `enqIndex`, `deqIndex`, `cellValue`,
+  `cellTaken`, `cellEnqReq`, `cellDeqReq`, `reqStage`, `reqTicket`,
+  `reqResult`, `claimedBy`, `completed`.
+- `incarnation-fenced-termination` — aliases: `Work`, `WorkKey`; variables:
+  `active`, `up`, `inc`, `parent`, `debt`, `nextId`, `seen`, `completed`,
+  `workNet`, `ackNet`, `declared`.
+- `lossy-hinted-handoff-register` — aliases: `Clock`, `Version`, `Hint`,
+  `Kind`, `Message`, `Phase`; variables: `up`, `store`, `hints`, `phase`,
+  `epoch`, `context`, `pending`, `writeAcks`, `readAcks`, `readSeen`,
+  `network`.
+- `neutralized-epoch-reclamation` — aliases: `Phase`, `Epoch`, `Incarnation`,
+  `MaybeEpoch`, `MaybeThread`; variables: `phase`, `globalEpoch`,
+  `incarnation`, `announcedEpoch`, `announcedIncarnation`, `held`, `live`,
+  `bags`, `retiredAt`, `retireOwner`, `pendingSignal`, `signalFrom`,
+  `reclaimed`.
+- `phased-bidirectional-election` — aliases: `Node`, `Direction`, `Status`,
+  `Kind`, `MessageType`; variables: `status`, `phase`, `awaiting`, `messages`.
+- `priority-message-resource-pool` — alias: `Message`; variables: `pending`,
+  `granted`, `order`, `wanted`, `owned`, `mail`.
+- `recoverable-atomic-commit` — aliases: `Coordinator`, `Actor`, `Epoch`,
+  `CoordinatorPhase`, `Vote`, `RMState`, `Decision`, `TerminalDecision`,
+  `Message`, `CrashCount`; variables: `up`, `epoch`, `leader`, `coordPhase`,
+  `rmVote`, `rmState`, `reports`, `observedVote`, `observedState`,
+  `coordDecision`, `messages`, `crashes`.
+- `sequence-ring-multicast` — aliases: `Participants`, `Indices`, `Sequences`,
+  `Phases`; variables: `slots`, `slotReaders`, `slotWriters`, `nextSeq`,
+  `claimed`, `publishedParity`, `cursor`, `phase`, `consumed`, `publishedSeq`.
+- `snapshot-conflict-key-value-transactions` — aliases: `DBValue`,
+  `StoreType`, `Phase`, `Outcome`, `ReadMap`; variables: `store`, `active`,
+  `phase`, `snapshot`, `readKeys`, `writeKeys`, `readValues`, `staged`,
+  `missed`, `outcome`.
+- `tso-fenced-owner-thief-deque` — aliases: `Thief`, `Index`, `Bound`,
+  `Phases`, `Results`; variables: `phase`, `memTop`, `memBottom`, `memSlots`,
+  `storeBuffer`, `contents`, `pending`, `result`, `savedTop`, `savedBottom`,
+  `savedItem`, `pushes`, `pops`, `steals`, `begunSteals`, `fences`.
+- `two-turnstile-barrier` — aliases: `Phase`, `MaybeThread`,
+  `ParticipantCount`, `Round`; variables: `phase`, `lockOwner`, `count`,
+  `entryPermits`, `exitPermits`, `arrivals`, `completed`.
+- `unordered-cut-snapshot` — aliases: `Phase`, `Message`, `Marker`; variables:
+  `app`, `sentSeq`, `network`, `phase`, `localSnap`, `postRecord`, `cutKnown`,
+  `cut`, `channelSnap`, `markers`.
+
+## PlusCal availability and next executable step
+
+“Available” here means only that a file or cited source exists. It does not
+mean translation or semantic parity has been verified at the proposed digest.
+
+| Task | Provisional PlusCal availability or blocker | Next executable step |
+|---|---|---|
+| `abd-read-repair-register` | P: local benchmark `pluscal/` package exists; translation and direct/PlusCal parity unverified | Translate the local PlusCal source, SANY both modes, then run one-worker direct and PlusCal goldens before trace/mutant replay. |
+| `abortable-queue-lock` | P: no benchmark PlusCal package identified | SANY and one-worker direct golden; refreeze traces/mutants/fairness; then author a PlusCal model with the exact declared action API or record an action-boundary blocker. |
+| `byzantine-transaction-fallback` | P: no benchmark PlusCal package identified | One-worker direct golden first because it has the largest witness/mutant inventory; then replay 51 traces, 15 mutants, five fairness cases, and candidate false-property controls. |
+| `chase-lev-work-stealing-deque` | P: no benchmark PlusCal package identified | SANY and direct golden, replay evidence and candidate properties, then test whether CAS-level action boundaries survive PlusCal translation. |
+| `dependency-sensitive-leaderless-commit` | P: no benchmark PlusCal package identified; audit records parity as pending | SANY and direct golden at the proposed digest; replay 42 traces, 13 mutants, six fairness cases, and false-property controls before PlusCal authoring. |
+| `drift-fenced-quorum-lease` | P: no benchmark PlusCal package identified | SANY and direct golden, with special attention to clock/drift finite scopes and liveness; refreeze evidence before attempting PlusCal. |
+| `hazard-protected-ms-queue` | P: no benchmark PlusCal package identified; exact low-level action boundaries are a likely blocker | SANY and direct golden; replay reclamation witnesses, mutants, and five fairness cases; then prototype translation without collapsing CAS/hazard actions. |
+| `helped-faa-wait-free-queue` | P: direct TLA+ golden only; audit explicitly records missing genuine PlusCal parity | Pin the golden digest, run SANY/direct one-worker, replay 45 traces and 13 mutants, run false-property controls, then author PlusCal. |
+| `incarnation-fenced-termination` | P: no benchmark PlusCal package identified | SANY/direct golden and evidence replay; verify incarnation-fencing and fairness counterexamples before PlusCal work. |
+| `lossy-hinted-handoff-register` | P: cited upstream PlusCal artifact exists, but no benchmark PlusCal package | SANY/direct golden and evidence replay first; adapt the pinned upstream PlusCal source to the exact public record/action API and compare projections. |
+| `neutralized-epoch-reclamation` | P: direct TLA+ golden only; audit explicitly records missing genuine PlusCal parity | Pin golden digest, run SANY/direct one-worker, replay 40 traces/12 mutants/four fairness cases and false controls, then author PlusCal. |
+| `phased-bidirectional-election` | P: no benchmark PlusCal package identified | SANY/direct golden and evidence replay; verify tuple/record message projection before constructing PlusCal. |
+| `priority-message-resource-pool` | P: no benchmark PlusCal package identified; seven-action API must be preserved | SANY/direct one-worker smoke test, replay 40 traces/12 mutants/eight fairness cases, run false controls, then attempt exact-action PlusCal. |
+| `recoverable-atomic-commit` | P: direct TLA+ golden only; audit explicitly records missing genuine PlusCal parity | Pin golden digest, run SANY/direct one-worker and crash/recovery evidence, run false controls, then author recovery-preserving PlusCal. |
+| `sequence-ring-multicast` | P: no benchmark PlusCal package identified | SANY/direct golden and evidence replay; verify sequence/index alias bounds and producer/consumer fairness before PlusCal. |
+| `snapshot-conflict-key-value-transactions` | P: pinned upstream PlusCal snapshot module exists, but no benchmark PlusCal package | SANY/direct golden and 43-trace/12-mutant/five-fairness replay; adapt the source PlusCal while preserving the exact five public actions. |
+| `tso-fenced-owner-thief-deque` | P: no benchmark PlusCal package identified; supplied TSO module/action granularity may block direct translation | SANY/direct golden and weak-memory evidence replay first; only then prototype PlusCal against the supplied memory model. |
+| `two-turnstile-barrier` | P: direct TLA+ golden only; audit explicitly records missing genuine PlusCal parity | Pin golden digest, run the small direct golden and evidence/false controls as a low-cost pipeline canary, then author PlusCal. |
+| `unordered-cut-snapshot` | P: no benchmark PlusCal package identified | SANY/direct golden and trace/mutant/fairness replay; verify marker/channel projection before PlusCal authoring. |
+
+## Serial refreeze priority
+
+The refreeze should remain serial so a task digest, oracle digest, generated
+evidence, and score artifacts cannot be mixed with concurrent edits. The
+recommended order deliberately starts with inexpensive pipeline canaries, then
+pulls semantically risky tasks forward so evaluator defects and difficulty
+problems are found early.
+
+1. `priority-message-resource-pool` — small pinned-digest canary with the
+   largest fairness-case count.
+2. `abd-read-repair-register` — the only local PlusCal package; use it as the
+   direct/translated parity canary.
+3. `snapshot-conflict-key-value-transactions` — pinned digest plus upstream
+   PlusCal source; validates artifact adaptation and write-skew witnesses.
+4. `dependency-sensitive-leaderless-commit` — complex recovery/quorum model
+   with 13 mutants and six fairness cases.
+5. `hazard-protected-ms-queue` — largest observable state and a likely PlusCal
+   action-boundary stress test.
+6. `lossy-hinted-handoff-register` — lossy delivery, recovery, records, and
+   seven fairness cases; refreeze early rather than deferring semantic risk.
+7. `two-turnstile-barrier` — low-cost unpinned-digest canary for the second
+   integration batch.
+8. `recoverable-atomic-commit` — crash/recovery semantics and ten aliases.
+9. `neutralized-epoch-reclamation` — reclamation safety plus liveness/fairness.
+10. `helped-faa-wait-free-queue` — 45 traces, 13 mutants, and high alias
+    surface.
+11. `phased-bidirectional-election` — compact state, message-schema check.
+12. `sequence-ring-multicast` — bounded sequence/index validation.
+13. `unordered-cut-snapshot` — marker/channel projection and fairness.
+14. `incarnation-fenced-termination` — fencing and stale-message witnesses.
+15. `abortable-queue-lock` — cancellation/repair lifecycle.
+16. `chase-lev-work-stealing-deque` — resize and CAS interleavings.
+17. `tso-fenced-owner-thief-deque` — weak-memory integration risk.
+18. `drift-fenced-quorum-lease` — clock/drift state-space and temporal checks.
+19. `byzantine-transaction-fallback` — largest evidence suite; run after the
+    pipeline has survived the earlier fault, recovery, and fairness tasks.
+
+The last position is not a low priority for benchmark value. It is a
+resource-ordering choice: its 51 traces and 15 mutants make it the most
+expensive final integration check.
+
+## Required refreeze protocol
+
+For each task, complete and publish one standalone milestone before starting
+the next:
+
+1. stop edits and recompute the task and direct-golden directory digests;
+2. ensure the task rationale has a pinned source link and task-specific
+   “why selected” section; add a pre-TLC audit if one is missing;
+3. rerun static validation and contract lint;
+4. run SANY over candidate, wrapper, oracle, and any PlusCal-generated module;
+5. run the direct golden with one TLC worker before evaluator or parallel runs;
+6. regenerate and verify every positive/negative trace, retained mutant, and
+   fairness/lasso case at the final task digest;
+7. run controlled `Safety == FALSE` and `Liveness == FALSE` submissions where
+   applicable, checking that only the intended candidate diagnostic fails;
+8. translate and score a genuine PlusCal package, or record a precise
+   observable-action/type blocker;
+9. rerun direct and PlusCal packages through the evaluator API and pinned
+   networkless container;
+10. update evidence digests and the fact sheet only after all verdicts are
+    stable; then commit and push that single task milestone.
+
+Early agent calibration should begin after tasks 1–3, not after all 19 are
+finished. Run a small fixed-seed frontier sample at that point and again after
+tasks 6 and 10. Use the gate profile to detect evaluator defects and tune the
+remaining task mix; do not discard a semantically valid task merely because a
+particular model solves it.

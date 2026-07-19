@@ -11,6 +11,14 @@ not duplicated.
 One client identity represents at most one logical request at a time. There
 are no crashes, timeouts, request cancellation, or resource failures.
 
+Use this exact public type alias:
+
+```tla
+Message == [kind : {"request", "allocate", "return"},
+            client : Client,
+            resources : SUBSET Resource]
+```
+
 ## State
 
 The allocator owns:
@@ -27,6 +35,8 @@ Each client owns:
 `mail` is a set of records. Each record has exactly the fields `kind`,
 `client`, and `resources`; `kind` is `"request"`, `"allocate"`, or `"return"`,
 `client` is in `Client`, and `resources` is a subset of `Resource`.
+The quoted message-kind strings and all three field names are part of the
+observable API and may not be renamed.
 
 Initially all six collections are empty.
 

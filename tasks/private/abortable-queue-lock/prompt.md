@@ -13,6 +13,35 @@ The exact phase values are `outside`, `queued`, `timeoutRepair`, `detached`,
 
 ## State
 
+Use these exact public aliases and TLA+ set expressions:
+
+- `Phase == {"outside", "queued", "timeoutRepair", "detached", "granted",
+  "critical", "releasing", "done"}`;
+- `Outcome == {"none", "acquired", "timeout"}`;
+- `MaybeProc == Proc \cup {None}`;
+- `AttemptCount == 0..MaxAttempt`;
+- `Delay == 0..MaxDelay`;
+- `ProcSeq == Seq(Proc)`; and
+- `LinkMap == [Proc -> MaybeProc]`.
+
+The required observable variables have these exact types:
+
+- `phase \in [Proc -> Phase]`;
+- `queue \in ProcSeq`;
+- `tail`, `owner`, and `repairing` are in `MaybeProc`;
+- `pred`, `succ \in LinkMap`;
+- `prevFixed`, `nextFixed`, and `grant` are in `[Proc -> BOOLEAN]`;
+- `budget \in [Proc -> Delay]`;
+- `outcome \in [Proc -> Outcome]`;
+- `attempts`, `acquisitions`, and `timeouts` are in
+  `[Proc -> AttemptCount]`; and
+- `entered`, `cancelled \in ProcSeq`.
+
+Duplicate-freedom is a safety invariant over `queue`, not part of the
+representation type `ProcSeq`.
+The outcome string `"none"` is distinct from the supplied model value `None`
+used by `MaybeProc`.
+
 `queue` is a duplicate-free sequence containing the current owner, if any,
 followed by live waiters in FIFO enqueue order. `tail` is the last queued
 thread, or `None` for an empty queue. `pred` and `succ` are the explicit
@@ -103,6 +132,10 @@ outcome/counter consistency, and no acquisition by a cancelled attempt.
 exactly one acquisition or timeout outcome, and requires every acquired,
 releasing, done, or detached attempt eventually to return its thread to
 `outside`.
+
+The evaluator executes candidate-authored `Safety` and `Liveness` directly as
+diagnostic properties. Independent hidden safety and liveness properties
+remain authoritative.
 
 ## Observable Interface
 

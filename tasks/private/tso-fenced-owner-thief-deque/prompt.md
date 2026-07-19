@@ -24,6 +24,30 @@ The exact phase strings are `idle`, `pushSlot`, `pushBottom`,
 
 ## State
 
+Use these exact public aliases and TLA+ set expressions:
+
+- `Thief == Proc \ {Owner}`;
+- `Index == 0..(Capacity - 1)`;
+- `Bound == 2 * MaxOps`;
+- `Phases == {"idle", "pushSlot", "pushBottom", "pushDrain", "popBottom",
+  "popFence", "popTop", "popClaim", "popFinish", "stealTop",
+  "stealBottom", "stealItem", "stealClaim", "stealFinish"}`; and
+- `Results == Item \cup {None, Empty}`.
+
+The required observable variables have these exact types:
+
+- `phase \in [Proc -> Phases]`;
+- `memTop`, `memBottom \in 0..Bound`;
+- `memSlots \in [Index -> Item \cup {None}]`;
+- `storeBuffer \in [Proc -> Seq(TSO!Write(Item, None, Index, Bound))]`;
+- `contents \in Seq(Item)`;
+- `pending \in Item \cup {None}`;
+- `result \in [Proc -> Results]`;
+- `savedTop`, `savedBottom \in [Proc -> 0..Bound]`;
+- `savedItem \in [Proc -> Item \cup {None}]`;
+- `pushes`, `pops`, `steals`, `begunSteals \in 0..MaxOps`; and
+- `fences \in [Proc -> 0..Bound]`.
+
 `memTop` and `memBottom` are globally visible monotone logical indices.
 Normally they delimit the published interval. During an owner pop,
 `memBottom` may already be decremented while the reserved last element remains
@@ -152,6 +176,10 @@ push, and coherent bounded counters.
 
 `Liveness` requires every begun operation eventually to return its participant
 to `idle` and every nonempty store buffer eventually to become empty.
+
+The evaluator executes candidate-authored `Safety` and `Liveness` directly as
+diagnostic properties. Independent hidden safety and liveness properties
+remain authoritative.
 
 ## Observable Interface
 

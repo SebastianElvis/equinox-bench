@@ -21,6 +21,24 @@ and domains are exact, but this prose is not implementation pseudocode.
 
 ## State
 
+Use these exact public aliases and TLA+ record-set expressions:
+
+- `Work == [src : Proc, dst : Proc, id : 1..MaxWork,
+  sinc : 0..MaxInc, dinc : 0..MaxInc]`; and
+- `WorkKey == [src : Proc, dst : Proc, id : 1..MaxWork]`.
+
+The required observable variables have these exact types:
+
+- `active \in [Proc -> BOOLEAN]`;
+- `up \in SUBSET Proc`;
+- `inc \in [Proc -> 0..MaxInc]`;
+- `parent \in [Proc -> Work \cup {NoWork}]`;
+- `debt \in [Proc -> SUBSET Work]`;
+- `nextId \in [Proc -> 1..(MaxWork + 1)]`;
+- `seen`, `completed \in [Proc -> SUBSET WorkKey]`;
+- `workNet`, `ackNet \in SUBSET Work`; and
+- `declared \in BOOLEAN`.
+
 - `active[p]` is persistent local activity. Initially only `Root` is active.
 - `up` contains the currently running workers.
 - `inc[p]` is persistent and begins at zero.
@@ -124,6 +142,10 @@ satisfy fairness by a no-op.
 - `StateConstraint` requires `completed[p] \subseteq seen[p]`, every parent's
   destination to be its owner, every debt record's source to be its owner, and
   `nextId[p]` to remain in `1..(MaxWork+1)`.
+
+The evaluator executes candidate-authored `Safety` and `Liveness` directly as
+diagnostic properties. Independent hidden safety and liveness properties
+remain authoritative.
 
 ## Observable interface and deliverables
 

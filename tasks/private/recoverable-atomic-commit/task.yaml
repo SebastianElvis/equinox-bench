@@ -1,6 +1,6 @@
 schema_version: "1.0"
 task_id: recoverable-atomic-commit
-prompt_version: "1.0"
+prompt_version: "1.1"
 split: private
 domain: distributed
 category: transactions-storage-replication-consistency
@@ -18,19 +18,30 @@ constants:
   MaxEpoch: positive_integer
   MaxCrashes: positive_integer
 observable:
+  type_definitions:
+    Coordinator: "{Primary, Backup}"
+    Actor: "RM \\cup Coordinator"
+    Epoch: "0..MaxEpoch"
+    CoordinatorPhase: '{"collecting", "decided"}'
+    Vote: '{"none", "yes", "no"}'
+    RMState: '{"working", "prepared", "committed", "aborted"}'
+    Decision: '{"none", "commit", "abort"}'
+    TerminalDecision: '{"commit", "abort"}'
+    Message: "[epoch: Epoch, decision: TerminalDecision, target: RM]"
+    CrashCount: "0..MaxCrashes"
   variables:
-    - {name: up, tla_type: "[RM union {Primary, Backup} -> BOOLEAN]", description: Whether each participant or coordinator is running.}
-    - {name: epoch, tla_type: "0..MaxEpoch", description: Current coordinator epoch.}
-    - {name: leader, tla_type: "{Primary, Backup}", description: Coordinator currently authorized to decide.}
-    - {name: coordPhase, tla_type: "{collecting, decided}", description: Volatile phase of the current coordinator epoch.}
-    - {name: rmVote, tla_type: "[RM -> {none, yes, no}]", description: Persistent vote of every participant.}
-    - {name: rmState, tla_type: "[RM -> {working, prepared, committed, aborted}]", description: Persistent participant transaction state.}
+    - {name: up, tla_type: "[Actor -> BOOLEAN]", description: Whether each participant or coordinator is running.}
+    - {name: epoch, tla_type: "Epoch", description: Current coordinator epoch.}
+    - {name: leader, tla_type: "Coordinator", description: Coordinator currently authorized to decide.}
+    - {name: coordPhase, tla_type: "CoordinatorPhase", description: Volatile phase of the current coordinator epoch.}
+    - {name: rmVote, tla_type: "[RM -> Vote]", description: Persistent vote of every participant.}
+    - {name: rmState, tla_type: "[RM -> RMState]", description: Persistent participant transaction state.}
     - {name: reports, tla_type: "SUBSET RM", description: Participants whose state the current coordinator has collected.}
-    - {name: observedVote, tla_type: "[RM -> {none, yes, no}]", description: Vote snapshot collected in the current epoch.}
-    - {name: observedState, tla_type: "[RM -> {working, prepared, committed, aborted}]", description: State snapshot collected in the current epoch.}
-    - {name: coordDecision, tla_type: "[{Primary, Backup} -> {none, commit, abort}]", description: Persistent local decision record of each coordinator.}
-    - {name: messages, tla_type: "SUBSET [epoch: 0..MaxEpoch, decision: {commit, abort}, target: RM]", description: Durable decision announcements already sent.}
-    - {name: crashes, tla_type: "0..MaxCrashes", description: Number of crash actions consumed from the finite fault budget.}
+    - {name: observedVote, tla_type: "[RM -> Vote]", description: Vote snapshot collected in the current epoch.}
+    - {name: observedState, tla_type: "[RM -> RMState]", description: State snapshot collected in the current epoch.}
+    - {name: coordDecision, tla_type: "[Coordinator -> Decision]", description: Persistent local decision record of each coordinator.}
+    - {name: messages, tla_type: "SUBSET Message", description: Durable decision announcements already sent.}
+    - {name: crashes, tla_type: "CrashCount", description: Number of crash actions consumed from the finite fault budget.}
   actions:
     - {name: CastYes, parameters: [rm], description: A working participant persistently votes yes and prepares.}
     - {name: CastNo, parameters: [rm], description: A working participant persistently votes no and aborts locally.}

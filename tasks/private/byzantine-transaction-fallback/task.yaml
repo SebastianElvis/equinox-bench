@@ -20,26 +20,31 @@ constants:
   MaxActive: positive_integer
   NoTx: model_value_outside_Tx
 observable:
+  type_definitions:
+    Phases: '{"idle", "voting", "logging", "stalled", "recovering", "fallback", "electing", "proposing", "certified", "complete"}'
+    Decisions: '{"none", "commit", "abort"}'
+    Routes: '{"none", "fast", "slow", "fallback"}'
+    RealDecisions: '{"commit", "abort"}'
   variables:
-    - {name: phase, tla_type: "[Tx -> Phase]", description: "Per-transaction progress through prepare, durable logging, recovery, fallback, and completion."}
+    - {name: phase, tla_type: "[Tx -> Phases]", description: "Per-transaction progress through prepare, durable logging, recovery, fallback, and completion."}
     - {name: commitVotes, tla_type: "[Tx -> [Shard -> 0..ReplicaCount]]", description: Authenticated commit replies observed at each shard.}
     - {name: abortVotes, tla_type: "[Tx -> [Shard -> 0..ReplicaCount]]", description: Authenticated abort replies observed at each shard.}
-    - {name: decision, tla_type: "[Tx -> {none, commit, abort}]", description: Tentative cross-shard decision.}
-    - {name: route, tla_type: "[Tx -> {none, fast, slow, fallback}]", description: Route that established the current decision.}
+    - {name: decision, tla_type: "[Tx -> Decisions]", description: Tentative cross-shard decision.}
+    - {name: route, tla_type: "[Tx -> Routes]", description: Route that established the current decision.}
     - {name: loggedCommit, tla_type: "[Tx -> 0..ReplicaCount]", description: Logging-shard replicas that durably recorded commit.}
     - {name: loggedAbort, tla_type: "[Tx -> 0..ReplicaCount]", description: Logging-shard replicas that durably recorded abort.}
-    - {name: certificate, tla_type: "[Tx -> {none, commit, abort}]", description: "Durable decision certificate, if one exists."}
-    - {name: recoverer, tla_type: "[Tx -> Tx union {NoTx}]", description: Correct owner currently trying to finish the transaction.}
-    - {name: recoveryReplies, tla_type: "[Tx -> 0..ReplicaCount]", description: Recovery-probe replies collected from the logging shard.}
-    - {name: seenCommit, tla_type: "[Tx -> 0..ReplicaCount]", description: Recovery replies reporting a logged commit decision.}
-    - {name: seenAbort, tla_type: "[Tx -> 0..ReplicaCount]", description: Recovery replies reporting a logged abort decision.}
+    - {name: certificate, tla_type: "[Tx -> Decisions]", description: "Durable decision certificate, if one exists."}
+    - {name: recoverer, tla_type: "[Tx -> Tx \\cup {NoTx}]", description: Correct owner currently trying to finish the transaction.}
+    - {name: recoveryReplies, tla_type: "[Tx -> 0..(ReplicaCount - FaultBound)]", description: Recovery-probe replies collected from the logging shard.}
+    - {name: seenCommit, tla_type: "[Tx -> 0..(ReplicaCount - FaultBound)]", description: Recovery replies reporting a logged commit decision.}
+    - {name: seenAbort, tla_type: "[Tx -> 0..(ReplicaCount - FaultBound)]", description: Recovery replies reporting a logged abort decision.}
     - {name: view, tla_type: "[Tx -> 0..MaxView]", description: Per-transaction fallback view.}
-    - {name: electionVotes, tla_type: "[Tx -> 0..ReplicaCount]", description: Matching election messages collected by the fallback leader.}
+    - {name: electionVotes, tla_type: "[Tx -> 0..(ReplicaCount - FaultBound)]", description: Matching election messages collected by the fallback leader.}
     - {name: leaderCorrect, tla_type: "[Tx -> BOOLEAN]", description: Whether the installed fallback leader is correct.}
-    - {name: proposal, tla_type: "[Tx -> {none, commit, abort}]", description: Reconciled fallback proposal.}
-    - {name: adoptions, tla_type: "[Tx -> 0..ReplicaCount]", description: Logging-shard replicas adopting the fallback proposal.}
+    - {name: proposal, tla_type: "[Tx -> Decisions]", description: Reconciled fallback proposal.}
+    - {name: adoptions, tla_type: "[Tx -> 0..(ReplicaCount - FaultBound)]", description: Logging-shard replicas adopting the fallback proposal.}
     - {name: writtenBack, tla_type: "[Tx -> SUBSET Shard]", description: Participating shards that received the certificate.}
-    - {name: completed, tla_type: "duplicate-free Seq(Tx)", description: Transaction completion order.}
+    - {name: completed, tla_type: "Seq(Tx)", description: Duplicate-free transaction completion order.}
   actions:
     - {name: StartTransaction, parameters: [t], description: Start the prepare phase for one transaction.}
     - {name: CollectVote, parameters: [t, s, d], description: Add one authenticated replica vote for commit or abort.}

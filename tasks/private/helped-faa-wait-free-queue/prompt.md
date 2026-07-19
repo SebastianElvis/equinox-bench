@@ -23,6 +23,11 @@ consistent. Threads do not crash.
 ## State
 
 The exact observable variables and their types are listed in `task.yaml`.
+The named aliases `Phase`, `OpKind`, `RequestStage`, `MaybeValue`,
+`ResultDomain`, `CellDomain`, `MaybeThread`, `Ticket`, `CellPosition`, and
+`AllocationIndex` are closed, exact types; do not add phase, operation, or
+request-stage values. `completed` has type `Seq(Thread)`, and its required
+duplicate-freedom is a safety property rather than an informal type modifier.
 Use these phase strings:
 
 `idle`, `reserving`, `trying`, `waiting`, and `complete`.

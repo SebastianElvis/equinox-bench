@@ -16,6 +16,11 @@ retired too near the bound can remain unreclaimed in a finite run.
 The exact phase strings are `quiescent`, `active`, `neutralized`,
 `recovering`, and `crashed`.
 
+The observable interface in `task.yaml` names the closed aliases `Phase`,
+`Epoch`, `Incarnation`, `MaybeEpoch`, and `MaybeThread`. These are exact
+types: do not add phase values, use modular epochs or incarnations, represent
+`None` as a quoted string, or admit any other sentinel.
+
 ## State
 
 Initially every thread is quiescent in incarnation zero. Both fields of its

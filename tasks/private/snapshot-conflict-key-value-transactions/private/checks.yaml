@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: snapshot-conflict-key-value-transactions
-oracle_digest: null
+oracle_digest: sha256:cdef1953db34e10fbba75d89493b4384e18196fd9c667983df11072ff236828b
 expected_action_coverage:
 - Start
 - ReadSnapshot
@@ -120,6 +120,14 @@ checks:
   expected: success
   timeout_seconds: 120
   description: Lifecycle and first-committer-wins invariants hold.
+- id: candidate-safety
+  gate: safety
+  module: Check.tla
+  config: candidate-safety.cfg
+  expected: success
+  timeout_seconds: 120
+  max_states: 300000
+  description: Candidate-authored Safety holds independently of hidden isolation safety.
 - id: candidate-spec-liveness
   gate: liveness
   module: Check.tla

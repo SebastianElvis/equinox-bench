@@ -1,6 +1,6 @@
 schema_version: "1.0"
 task_id: helped-faa-wait-free-queue
-prompt_version: "1.0"
+prompt_version: "1.1"
 split: private
 domain: concurrent
 category: concurrent-data-structures
@@ -23,24 +23,35 @@ constants:
   SkippedCell: distinct_model_value
   NoThread: model_value_outside_Thread
 observable:
+  type_definitions:
+    Phase: '{"idle", "reserving", "trying", "waiting", "complete"}'
+    OpKind: '{"none", "enqueue", "dequeue"}'
+    RequestStage: '{"inactive", "announced", "claimed", "reserved", "installed", "done"}'
+    MaybeValue: "Value \\cup {NoValue}"
+    ResultDomain: "Value \\cup {NoValue, EmptyResult, OkResult}"
+    CellDomain: "Value \\cup {EmptyCell, SkippedCell}"
+    MaybeThread: "Thread \\cup {NoThread}"
+    Ticket: "0..MaxTicket"
+    CellPosition: "1..MaxTicket"
+    AllocationIndex: "1..(MaxTicket + 1)"
   variables:
-    - {name: phase, tla_type: "[Thread -> Phase]", description: Per-thread operation phase using the exact prompt strings.}
-    - {name: op, tla_type: "[Thread -> {none, enqueue, dequeue}]", description: Operation announced by each thread.}
-    - {name: input, tla_type: "[Thread -> Value union {NoValue}]", description: Enqueue argument or NoValue.}
-    - {name: output, tla_type: "[Thread -> Value union {NoValue, EmptyResult, OkResult}]", description: Completed result.}
-    - {name: ticket, tla_type: "[Thread -> 0..MaxTicket]", description: Current fast-path ticket; zero means none.}
+    - {name: phase, tla_type: "[Thread -> Phase]", description: Per-thread operation phase using exactly the five Phase strings.}
+    - {name: op, tla_type: "[Thread -> OpKind]", description: Operation announced by each thread using exactly the three OpKind strings.}
+    - {name: input, tla_type: "[Thread -> MaybeValue]", description: Enqueue argument or NoValue.}
+    - {name: output, tla_type: "[Thread -> ResultDomain]", description: Completed result.}
+    - {name: ticket, tla_type: "[Thread -> Ticket]", description: Current fast-path ticket; zero means none.}
     - {name: retries, tla_type: "[Thread -> 0..RetryLimit]", description: Failed fast attempts already consumed.}
-    - {name: enqIndex, tla_type: "1..(MaxTicket + 1)", description: Next enqueue fetch-and-add ticket.}
-    - {name: deqIndex, tla_type: "1..(MaxTicket + 1)", description: Next dequeue fetch-and-add ticket.}
-    - {name: cellValue, tla_type: "[1..MaxTicket -> Value union {EmptyCell, SkippedCell}]", description: Infinite-array prefix cell contents.}
-    - {name: cellTaken, tla_type: "[1..MaxTicket -> BOOLEAN]", description: Whether a value cell has been claimed by a dequeue.}
-    - {name: cellEnqReq, tla_type: "[1..MaxTicket -> Thread union {NoThread}]", description: Slow enqueue request installed in each cell.}
-    - {name: cellDeqReq, tla_type: "[1..MaxTicket -> Thread union {NoThread}]", description: Slow dequeue request installed in each cell.}
-    - {name: reqStage, tla_type: "[Thread -> RequestStage]", description: Published helping-request stage.}
-    - {name: reqTicket, tla_type: "[Thread -> 0..MaxTicket]", description: Cell currently reserved for a slow request.}
-    - {name: reqResult, tla_type: "[Thread -> Value union {NoValue, EmptyResult, OkResult}]", description: Result written by a helper.}
-    - {name: claimedBy, tla_type: "[Thread -> Thread union {NoThread}]", description: Helper currently responsible for a request.}
-    - {name: completed, tla_type: "duplicate-free Seq(Thread)", description: Operation completion order.}
+    - {name: enqIndex, tla_type: "AllocationIndex", description: Next enqueue fetch-and-add ticket.}
+    - {name: deqIndex, tla_type: "AllocationIndex", description: Next dequeue fetch-and-add ticket.}
+    - {name: cellValue, tla_type: "[CellPosition -> CellDomain]", description: Infinite-array prefix cell contents.}
+    - {name: cellTaken, tla_type: "[CellPosition -> BOOLEAN]", description: Whether a value cell has been claimed by a dequeue.}
+    - {name: cellEnqReq, tla_type: "[CellPosition -> MaybeThread]", description: Slow enqueue request installed in each cell.}
+    - {name: cellDeqReq, tla_type: "[CellPosition -> MaybeThread]", description: Slow dequeue request installed in each cell.}
+    - {name: reqStage, tla_type: "[Thread -> RequestStage]", description: Published helping-request stage using exactly the six RequestStage strings.}
+    - {name: reqTicket, tla_type: "[Thread -> Ticket]", description: Cell currently reserved for a slow request.}
+    - {name: reqResult, tla_type: "[Thread -> ResultDomain]", description: Result written by a helper.}
+    - {name: claimedBy, tla_type: "[Thread -> MaybeThread]", description: Helper currently responsible for a request.}
+    - {name: completed, tla_type: "Seq(Thread)", description: Operation completion order; Safety enforces duplicate-freedom.}
   actions:
     - {name: BeginEnqueue, parameters: [p, v], description: Begin one enqueue operation.}
     - {name: BeginDequeue, parameters: [p], description: Begin one dequeue operation.}

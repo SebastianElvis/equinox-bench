@@ -1,0 +1,52 @@
+schema_version: "1.0"
+task_id: two-turnstile-barrier
+title: Reusable two-turnstile barrier
+summary: >
+  A bounded reusable rendezvous whose split arrival/departure critical sections
+  feed two counting turnstiles, allowing one generation to drain without
+  mixing it with the next.
+selection_rationale: >
+  The lineage is compact but semantically demanding: a specification must
+  preserve lock ownership, exact permit accounting, split arrival history,
+  generation separation, and progress through both gates rather than replacing
+  the protocol with an atomic one-shot barrier.
+references:
+  - title: Official TLA+ barrier artifacts
+    url: https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/barriers
+    license: MIT
+provenance_kind: artifact
+domain: concurrent
+category: scheduling-work-stealing-barriers
+difficulty: expert
+has_liveness: true
+multiphase: true
+curator_status: exact_contract_pending_machine_revalidation
+contract_migration:
+  prompt_version: "1.1"
+  current_unverified_task_digest: sha256:3133adf4bb62f87415d67ce5871eb4caa46ddf84aa1721abfc72c42ee66226f5
+  type_aliases: 4
+  observable_variables: 7
+  required_actions: 10
+  evaluator_checks: 19
+  candidate_property_configs:
+    - private/candidate-safety.cfg
+    - private/candidate-liveness.cfg
+  structural_validation: passed
+  contract_lint: passed
+  machine_revalidation: pending
+historical_machine_evidence:
+  warning: This evidence and the published seed-1 baseline predate prompt version 1.1 and are not authoritative for the current task digest.
+  normalized_task_digest: sha256:0ccbc6473ac9ed9ccc2161a14b6d43d3fbed6006fa17133fd46afccf84f1996e
+  evaluated_mutant_digest: sha256:b7e5fcf2a6def9d5219fde51bfdba101f03eee19c592928f60aa3d89bb3bf008
+  traces: {positive: 20, negative: 20, validated: 40}
+  mutants: {retained: 12, killed: 12, kill_rate: 1.0}
+  fairness_cases: 4
+remaining_reviews:
+  - exact-contract machine revalidation
+  - candidate Safety and Liveness counterfactual isolation
+  - genuine PlusCal equivalence
+  - fresh frontier calibration
+  - independent source/model review
+  - adjudicator signoff
+  - blind reconstruction
+  - lexical leakage audit

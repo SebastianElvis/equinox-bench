@@ -41,3 +41,32 @@ curation_risk:
   - "The paper's concrete signal handler and data-structure-specific recovery are abstracted to atomic delivery and two recovery actions."
   - "Unbounded epoch arithmetic is represented by bounded monotone arithmetic, not modular wrap."
   - "Crash-stop makes old pointers unusable; recovery always starts a fresh incarnation."
+curator_status: exact_contract_pending_machine_revalidation
+contract_migration:
+  prompt_version: "1.1"
+  current_unverified_task_digest: sha256:241db8f3b41977050e69cafee5ce5096fc8818afe581f90f8a68acc201d7c915
+  type_aliases: 5
+  observable_variables: 13
+  required_actions: 11
+  evaluator_checks: 24
+  candidate_property_configs:
+    - private/candidate-safety.cfg
+    - private/candidate-liveness.cfg
+  structural_validation: passed
+  contract_lint: passed
+  machine_revalidation: pending
+historical_machine_evidence:
+  warning: This evidence predates prompt version 1.1 and is not authoritative for the current task digest.
+  normalized_task_digest: sha256:eec812518f8be2555832434824fd563af06446277e17067cce18659705446774
+  evaluated_mutant_digest: sha256:6f2726f9b3af3e15813a98639f99f0cf5abfd31539f053db4e32cad98d131504
+  traces: {positive: 20, negative: 20, validated: 40}
+  mutants: {retained: 12, killed: 12, kill_rate: 1.0}
+  fairness_cases: 4
+remaining_reviews:
+  - exact-contract machine revalidation
+  - candidate Safety and Liveness counterfactual isolation
+  - genuine PlusCal equivalence
+  - independent source/model review
+  - adjudicator signoff
+  - blind reconstruction
+  - lexical leakage audit

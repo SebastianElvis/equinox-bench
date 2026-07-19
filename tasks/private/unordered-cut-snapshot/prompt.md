@@ -89,19 +89,24 @@ finite bounds needed by the three model configurations.
 
 ## Observable Interface
 
+Use these exact public type aliases:
+
+- `Phase == {"idle", "recorded", "done"}`
+- `Message == [src: Proc, dst: Proc, seq: 1..MaxSend, val: Value]`
+- `Marker == [src: Proc, dst: Proc, limit: 0..MaxSend]`
+
 The module must expose these variables with these exact types:
 
 - `app`: `[Proc -> Nat]`
 - `sentSeq`: `[Proc -> [Proc -> 0..MaxSend]]`
-- `network`: a set of application-message records with fields `src`, `dst`,
-  `seq`, and `val`
-- `phase`: `[Proc -> {"idle", "recorded", "done"}]`
+- `network`: `SUBSET Message`
+- `phase`: `[Proc -> Phase]`
 - `localSnap`: `[Proc -> Nat]`
 - `postRecord`: `[Proc -> [Proc -> SUBSET Message]]`
 - `cutKnown`: `[Proc -> [Proc -> BOOLEAN]]`
 - `cut`: `[Proc -> [Proc -> 0..MaxSend]]`
 - `channelSnap`: `[Proc -> [Proc -> SUBSET Message]]`
-- `markers`: a set of cut records with fields `src`, `dst`, and `limit`
+- `markers`: `SUBSET Marker`
 
 It must expose actions `Send(p,q,v)`, `Deliver(p,q,s)`,
 `StartSnapshot(r)`, `DeliverCut(p,q)`, and `FinishSnapshot(p)`, plus
@@ -111,9 +116,12 @@ operators `Init`, `Next`, `Spec`, `TypeOK`, `Safety`, `Liveness`, and
 Auxiliary variables and operators are allowed, but the required observable
 variables and action signatures may not be renamed or omitted.
 
+The evaluator runs candidate-authored `Safety` and `Liveness` diagnostically.
+Hidden evaluator properties remain authoritative, so trivial candidate
+properties cannot make an incorrect protocol pass.
+
 ## Deliverables
 
 Submit `Solution.tla`, `Solution.cfg`, `submission.json`, and any declared
 local helper modules.  Direct TLA+ and PlusCal are accepted; PlusCal is scored
 after translation.
-

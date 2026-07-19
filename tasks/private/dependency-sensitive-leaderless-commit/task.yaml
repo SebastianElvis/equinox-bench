@@ -1,6 +1,6 @@
 schema_version: "1.0"
 task_id: dependency-sensitive-leaderless-commit
-prompt_version: "1.0"
+prompt_version: "1.1"
 split: private
 domain: distributed
 category: consensus-state-machine-replication
@@ -19,19 +19,23 @@ constants:
   MaxBallot: nonnegative_integer
   NoCommand: model_value_outside_Command
 observable:
+  type_definitions:
+    Status: '{"idle", "preaccepted", "accepted", "committed"}'
+    Phase: 'Status \cup {"preparing"}'
+    MaybeCommand: "Command \\cup {NoCommand}"
   variables:
-    - {name: phase, tla_type: "[Node -> Status]", description: "Per-owner instance phase, including preparation during recovery."}
-    - {name: command, tla_type: "[Node -> Command union NoCommand]", description: Command selected for each owner's single instance.}
+    - {name: phase, tla_type: "[Node -> Phase]", description: "Per-owner instance phase, including the exact preparing label during recovery."}
+    - {name: command, tla_type: "[Node -> MaybeCommand]", description: Command selected for each owner's single instance.}
     - {name: known, tla_type: "[Node -> SUBSET Node]", description: Instance owners whose records each replica has observed.}
     - {name: preDeps, tla_type: "[Node -> [Node -> SUBSET Node]]", description: Per-instance dependency reply reported by each replica.}
     - {name: preSeq, tla_type: "[Node -> [Node -> Nat]]", description: Per-instance sequence reply reported by each replica.}
     - {name: seq, tla_type: "[Node -> Nat]", description: Current selected sequence number for each instance.}
     - {name: acceptedBy, tla_type: "[Node -> SUBSET Node]", description: Replicas that accepted the current instance attributes.}
-    - {name: decided, tla_type: "[Node -> Command union NoCommand]", description: Decided command for each instance.}
-    - {name: learned, tla_type: "[Node -> [Node -> Command union NoCommand]]", description: Decisions learned by every replica.}
+    - {name: decided, tla_type: "[Node -> MaybeCommand]", description: Decided command for each instance.}
+    - {name: learned, tla_type: "[Node -> [Node -> MaybeCommand]]", description: Decisions learned by every replica.}
     - {name: ballot, tla_type: "[Node -> Nat]", description: Recovery ballot for each instance.}
     - {name: coordinator, tla_type: "[Node -> Node]", description: Current coordinator for each instance.}
-    - {name: savedPhase, tla_type: "[Node -> Status]", description: Phase observed when recovery started.}
+    - {name: savedPhase, tla_type: "[Node -> Status]", description: Non-preparing phase observed when recovery started.}
     - {name: prepareVotes, tla_type: "[Node -> SUBSET Node]", description: Replicas whose recovery replies were collected.}
   actions:
     - {name: Submit, parameters: [p, c], description: Start an owner instance with a command and local dependency attributes.}

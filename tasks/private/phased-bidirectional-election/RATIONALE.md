@@ -51,5 +51,5 @@ CC BY 4.0 documentation terms.
 
 - D. S. Hirschberg and J. B. Sinclair, “Decentralized extrema-finding in
   circular configurations of processors,” *Communications of the ACM* 23(11),
-  1980: [DOI landing page](https://doi.org/10.1145/358818.358823).
-- [ACM Digital Library record](https://dl.acm.org/doi/10.1145/358818.358823).
+  1980: [DOI landing page](https://doi.org/10.1145/359024.359029).
+- [ACM Digital Library record](https://dl.acm.org/doi/10.1145/359024.359029).

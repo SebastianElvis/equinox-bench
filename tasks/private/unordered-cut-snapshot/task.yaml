@@ -16,17 +16,21 @@ constants:
   Value: finite_nonempty_set
   MaxSend: positive_integer
 observable:
+  type_definitions:
+    Phase: '{"idle", "recorded", "done"}'
+    Message: "[src: Proc, dst: Proc, seq: 1..MaxSend, val: Value]"
+    Marker: "[src: Proc, dst: Proc, limit: 0..MaxSend]"
   variables:
     - {name: app, tla_type: "[Proc -> Nat]", description: Delivered application-message count at each process.}
     - {name: sentSeq, tla_type: "[Proc -> [Proc -> 0..MaxSend]]", description: Per-directed-link last assigned sequence number.}
-    - {name: network, tla_type: "SUBSET [src: Proc, dst: Proc, seq: 1..MaxSend, val: Value]", description: Unordered in-flight application messages.}
-    - {name: phase, tla_type: "[Proc -> {idle, recorded, done}]", description: Per-process snapshot phase.}
+    - {name: network, tla_type: "SUBSET Message", description: Unordered in-flight application messages.}
+    - {name: phase, tla_type: "[Proc -> Phase]", description: Per-process snapshot phase.}
     - {name: localSnap, tla_type: "[Proc -> Nat]", description: Frozen application counter at local recording.}
     - {name: postRecord, tla_type: "[Proc -> [Proc -> SUBSET Message]]", description: Messages delivered after the receiver recorded.}
     - {name: cutKnown, tla_type: "[Proc -> [Proc -> BOOLEAN]]", description: Whether each incoming advertised cut has arrived.}
     - {name: cut, tla_type: "[Proc -> [Proc -> 0..MaxSend]]", description: Frozen advertised sender prefix per incoming link.}
     - {name: channelSnap, tla_type: "[Proc -> [Proc -> SUBSET Message]]", description: Classified in-transit snapshot messages.}
-    - {name: markers, tla_type: "SUBSET [src: Proc, dst: Proc, limit: 0..MaxSend]", description: Unordered in-flight cut advertisements.}
+    - {name: markers, tla_type: "SUBSET Marker", description: Unordered in-flight cut advertisements.}
   actions:
     - {name: Send, parameters: [p, q, v], description: Send a capacity-bounded sequenced application message.}
     - {name: Deliver, parameters: [p, q, s], description: Deliver one chosen sequenced application message out of order.}

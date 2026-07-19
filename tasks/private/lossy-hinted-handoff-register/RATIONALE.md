@@ -1,9 +1,9 @@
 # Lossy Hinted-Handoff Register
 
-The public prompt is at version 1.2. It explicitly fixes the field names and
-types of every record that appears inside the observable `store`, `hints`, and
-`network` values. This prevents a hidden evaluator from mistaking a reasonable
-record-field alias for a protocol error.
+The public prompt is at version 1.3. It explicitly fixes the executable type
+aliases, field names, and domains of every record that appears inside the
+observable `store`, `hints`, and `network` values. This prevents a hidden
+evaluator from mistaking a reasonable record-field alias for a protocol error.
 
 ## Summary
 

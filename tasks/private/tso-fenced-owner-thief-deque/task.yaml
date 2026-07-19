@@ -20,23 +20,29 @@ constants:
   Capacity: integer_equal_to_3
   MaxOps: positive_integer
 observable:
+  type_definitions:
+    Thief: "Proc \\ {Owner}"
+    Index: "0..(Capacity - 1)"
+    Bound: "2 * MaxOps"
+    Phases: '{"idle", "pushSlot", "pushBottom", "pushDrain", "popBottom", "popFence", "popTop", "popClaim", "popFinish", "stealTop", "stealBottom", "stealItem", "stealClaim", "stealFinish"}'
+    Results: "Item \\cup {None, Empty}"
   variables:
-    - {name: phase, tla_type: "[Proc -> fixed phase-string set]", description: Exact per-participant control phase.}
-    - {name: memTop, tla_type: "0..2*MaxOps", description: Globally visible oldest logical index.}
-    - {name: memBottom, tla_type: "0..2*MaxOps", description: Globally visible bottom logical index.}
-    - {name: memSlots, tla_type: "[0..Capacity-1 -> Item union {None}]", description: Globally visible circular cells.}
-    - {name: storeBuffer, tla_type: "[Proc -> Seq(TSO!Write(Item, None, 0..Capacity-1, 0..2*MaxOps))]", description: Per-participant FIFO pending stores.}
+    - {name: phase, tla_type: "[Proc -> Phases]", description: Exact per-participant control phase.}
+    - {name: memTop, tla_type: "0..Bound", description: Globally visible oldest logical index.}
+    - {name: memBottom, tla_type: "0..Bound", description: Globally visible bottom logical index.}
+    - {name: memSlots, tla_type: "[Index -> Item \\cup {None}]", description: Globally visible circular cells.}
+    - {name: storeBuffer, tla_type: "[Proc -> Seq(TSO!Write(Item, None, Index, Bound))]", description: Per-participant FIFO pending stores.}
     - {name: contents, tla_type: "Seq(Item)", description: Exact oldest-to-newest published deque.}
-    - {name: pending, tla_type: "Item union {None}", description: Owner push payload while its operation continues.}
-    - {name: result, tla_type: "[Proc -> Item union {None, Empty}]", description: Sticky per-participant result.}
-    - {name: savedTop, tla_type: "[Proc -> 0..2*MaxOps]", description: Sticky saved top loads.}
-    - {name: savedBottom, tla_type: "[Proc -> 0..2*MaxOps]", description: Sticky saved bottom loads.}
-    - {name: savedItem, tla_type: "[Proc -> Item union {None}]", description: Sticky saved circular-cell loads.}
+    - {name: pending, tla_type: "Item \\cup {None}", description: Owner push payload while its operation continues.}
+    - {name: result, tla_type: "[Proc -> Results]", description: Sticky per-participant result.}
+    - {name: savedTop, tla_type: "[Proc -> 0..Bound]", description: Sticky saved top loads.}
+    - {name: savedBottom, tla_type: "[Proc -> 0..Bound]", description: Sticky saved bottom loads.}
+    - {name: savedItem, tla_type: "[Proc -> Item \\cup {None}]", description: Sticky saved circular-cell loads.}
     - {name: pushes, tla_type: "0..MaxOps", description: Completed pushes.}
     - {name: pops, tla_type: "0..MaxOps", description: Completed owner pop attempts.}
     - {name: steals, tla_type: "0..MaxOps", description: Completed thief attempts.}
     - {name: begunSteals, tla_type: "0..MaxOps", description: Reserved bounded thief attempts.}
-    - {name: fences, tla_type: "[Proc -> 0..2*MaxOps]", description: Passed owner pop fences; every thief entry remains zero.}
+    - {name: fences, tla_type: "[Proc -> 0..Bound]", description: Passed owner pop fences; every thief entry remains zero.}
   actions:
     - {name: BeginPush, parameters: [v], description: Owner begins a bounded push.}
     - {name: BufferPushSlot, parameters: [], description: Buffer the circular slot store.}

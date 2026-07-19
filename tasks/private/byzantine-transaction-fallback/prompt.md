@@ -25,7 +25,33 @@ transactions still count toward this finite-scope bound.
 
 ## State
 
-Expose exactly the variables and value strings listed in `task.yaml`.
+Use these exact public aliases and TLA+ set expressions:
+
+- `Phases == {"idle", "voting", "logging", "stalled", "recovering",
+  "fallback", "electing", "proposing", "certified", "complete"}`;
+- `Decisions == {"none", "commit", "abort"}`;
+- `Routes == {"none", "fast", "slow", "fallback"}`; and
+- `RealDecisions == {"commit", "abort"}`.
+
+The required observable variables have these exact types:
+
+- `phase \in [Tx -> Phases]`;
+- `commitVotes`, `abortVotes \in
+  [Tx -> [Shard -> 0..ReplicaCount]]`;
+- `decision`, `certificate`, `proposal \in [Tx -> Decisions]`;
+- `route \in [Tx -> Routes]`;
+- `loggedCommit`, `loggedAbort \in [Tx -> 0..ReplicaCount]`;
+- `recoverer \in [Tx -> Tx \cup {NoTx}]`;
+- `recoveryReplies`, `seenCommit`, `seenAbort`, `electionVotes`, and
+  `adoptions` are in `[Tx -> 0..(ReplicaCount - FaultBound)]`;
+- `view \in [Tx -> 0..MaxView]`;
+- `leaderCorrect \in [Tx -> BOOLEAN]`;
+- `writtenBack \in [Tx -> SUBSET Shard]`; and
+- `completed \in Seq(Tx)`.
+
+Duplicate-freedom of `completed` is a safety invariant, not part of its
+representation type.
+
 Initially every transaction is `idle`; all counts and views are zero; decisions,
 routes, certificates, and proposals are `none`; recoverers are `NoTx`; Boolean
 leader flags are false; writeback sets and the completion sequence are empty.
@@ -145,6 +171,10 @@ consistent or divergent recovery; election, proposal, adoption, and fallback
 certification; and writeback and completion. A weakly fair union may be used
 where alternatives are mutually exclusive. `Liveness` says every transaction
 that leaves `idle` eventually reaches `complete`.
+
+The evaluator executes candidate-authored `Safety` and `Liveness` directly as
+diagnostic properties. Independent hidden safety and progress properties
+remain authoritative.
 
 ## Deliverables
 

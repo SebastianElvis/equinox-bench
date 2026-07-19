@@ -12,17 +12,32 @@ may name the real tail or lag exactly one link behind it. Memory is sequentially
 consistent and individual reads, writes, and successful compare-and-swap
 updates are atomic.
 
+Use these exact public type aliases:
+
+```tla
+Phases == {
+  "idle",
+  "pushProtectTail", "pushValidateTail", "pushReadNext", "pushCAS", "pushFinish",
+  "popProtectHead", "popValidateHead", "popReadNext", "popProtectNext",
+  "popValidateNext", "popReadTail", "popCAS", "popEmpty", "popRetire",
+  "scan"
+}
+Addr == Node \cup {None}
+MaybeValue == Value \cup {None}
+PopResult == Value \cup {Empty, None}
+```
+
+The phase values are exact quoted TLA+ strings. `None` and `Empty` are the
+supplied unquoted model-value sentinels.
+
 ## State
 
 Expose exactly the following state:
 
-- `phase`, each thread's fine-grained control phase. Its exact string values
-  are `idle`, `pushProtectTail`, `pushValidateTail`, `pushReadNext`, `pushCAS`,
-  `pushFinish`, `popProtectHead`, `popValidateHead`, `popReadNext`,
-  `popProtectNext`, `popValidateNext`, `popReadTail`, `popCAS`, `popEmpty`,
-  `popRetire`, and `scan`;
-- `head`, `tail`, and `chain`, where `chain` lists physical addresses from the
-  current sentinel through the real tail;
+- `phase \in [Proc -> Phases]`, each thread's fine-grained control phase;
+- `head \in Node`, `tail \in Node`, and `chain \in Seq(Node)`, where `chain`
+  lists distinct physical addresses from the current sentinel through the real
+  tail;
 - `allocated`, `payload`, `next`, and `generation` for the finite allocator;
 - two published slots per thread, `hazardPrimary` and `hazardNext`;
 - `savedHead`, `savedHeadGen`, `savedTail`, `savedTailGen`, `savedNext`, and

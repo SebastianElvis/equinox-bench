@@ -1,6 +1,6 @@
 schema_version: "1.0"
 task_id: hazard-protected-ms-queue
-prompt_version: "1.0"
+prompt_version: "1.1"
 split: private
 domain: concurrent
 category: concurrent-data-structures
@@ -19,26 +19,31 @@ constants:
   MaxPush: positive_integer
   MaxPop: positive_integer
 observable:
+  type_definitions:
+    Phases: '{"idle", "pushProtectTail", "pushValidateTail", "pushReadNext", "pushCAS", "pushFinish", "popProtectHead", "popValidateHead", "popReadNext", "popProtectNext", "popValidateNext", "popReadTail", "popCAS", "popEmpty", "popRetire", "scan"}'
+    Addr: "Node \\cup {None}"
+    MaybeValue: "Value \\cup {None}"
+    PopResult: "Value \\cup {Empty, None}"
   variables:
-    - {name: phase, tla_type: "[Proc -> {idle, pushProtectTail, pushValidateTail, pushReadNext, pushCAS, pushFinish, popProtectHead, popValidateHead, popReadNext, popProtectNext, popValidateNext, popReadTail, popCAS, popEmpty, popRetire, scan}]", description: Per-thread fine-grained operation phase using the exact prompt strings.}
+    - {name: phase, tla_type: "[Proc -> Phases]", description: Per-thread fine-grained operation phase using the exact quoted prompt strings.}
     - {name: head, tla_type: "Node", description: Current sentinel address.}
     - {name: tail, tla_type: "Node", description: Shared possibly one-link-lagging tail.}
-    - {name: chain, tla_type: "duplicate-free Seq(Node)", description: Physical chain from sentinel through real tail.}
+    - {name: chain, tla_type: "Seq(Node)", description: Duplicate-free physical chain from sentinel through real tail; uniqueness is a safety invariant.}
     - {name: allocated, tla_type: "SUBSET Node", description: Currently allocated physical addresses.}
-    - {name: payload, tla_type: "[Node -> Value union {None}]", description: Node payload memory.}
-    - {name: next, tla_type: "[Node -> Node union {None}]", description: Node next-link memory.}
+    - {name: payload, tla_type: "[Node -> MaybeValue]", description: Node payload memory.}
+    - {name: next, tla_type: "[Node -> Addr]", description: Node next-link memory.}
     - {name: generation, tla_type: "[Node -> Nat]", description: Allocation generation per physical address.}
-    - {name: hazardPrimary, tla_type: "[Proc -> Node union {None}]", description: Published head-or-tail hazard slot.}
-    - {name: hazardNext, tla_type: "[Proc -> Node union {None}]", description: Published successor hazard slot.}
-    - {name: savedHead, tla_type: "[Proc -> Node union {None}]", description: Saved head address.}
+    - {name: hazardPrimary, tla_type: "[Proc -> Addr]", description: Published head-or-tail hazard slot.}
+    - {name: hazardNext, tla_type: "[Proc -> Addr]", description: Published successor hazard slot.}
+    - {name: savedHead, tla_type: "[Proc -> Addr]", description: Saved head address.}
     - {name: savedHeadGen, tla_type: "[Proc -> Nat]", description: Saved head generation.}
-    - {name: savedTail, tla_type: "[Proc -> Node union {None}]", description: Saved tail address.}
+    - {name: savedTail, tla_type: "[Proc -> Addr]", description: Saved tail address.}
     - {name: savedTailGen, tla_type: "[Proc -> Nat]", description: Saved tail generation.}
-    - {name: savedNext, tla_type: "[Proc -> Node union {None}]", description: Saved successor address.}
+    - {name: savedNext, tla_type: "[Proc -> Addr]", description: Saved successor address.}
     - {name: savedNextGen, tla_type: "[Proc -> Nat]", description: Saved successor generation.}
-    - {name: newNode, tla_type: "[Proc -> Node union {None}]", description: Fresh node held by a push.}
-    - {name: pendingValue, tla_type: "[Proc -> Value union {None}]", description: Value held by a push.}
-    - {name: result, tla_type: "[Proc -> Value union {Empty, None}]", description: Most recent pop result or no result.}
+    - {name: newNode, tla_type: "[Proc -> Addr]", description: Fresh node held by a push.}
+    - {name: pendingValue, tla_type: "[Proc -> MaybeValue]", description: Value held by a push.}
+    - {name: result, tla_type: "[Proc -> PopResult]", description: Most recent pop result or no result.}
     - {name: retired, tla_type: "[Proc -> SUBSET Node]", description: Detached sentinels retired by each thread.}
     - {name: scanCandidates, tla_type: "[Proc -> SUBSET Node]", description: Remaining work set initialized from the retired batch frozen when each scan begins.}
     - {name: scanRemaining, tla_type: "[Proc -> SUBSET Proc]", description: Workers not yet observed by each active scan.}

@@ -18,24 +18,31 @@ constants:
   Writer: member_of_Client
   MaxSeq: positive_natural_number
 observable:
+  type_definitions:
+    Phase: '{"idle", "query", "propagate"}'
+    Operation: '{"none", "read", "write"}'
+    Timestamp: "0..MaxSeq"
+    MaybeValue: "Value \\cup {Bottom}"
+    ReplicaTimestampMap: "[Replica -> Timestamp]"
+    ReplicaValueMap: "[Replica -> MaybeValue]"
   variables:
-    - {name: phase, tla_type: "[Client -> {idle, query, propagate}]", description: Per-client control phase.}
-    - {name: operation, tla_type: "[Client -> {none, read, write}]", description: Per-client operation kind.}
-    - {name: pendingValue, tla_type: "[Client -> Value union {Bottom}]", description: Pending writer input.}
+    - {name: phase, tla_type: "[Client -> Phase]", description: Per-client control phase using the exact quoted Phase literals.}
+    - {name: operation, tla_type: "[Client -> Operation]", description: Per-client operation kind using the exact quoted Operation literals.}
+    - {name: pendingValue, tla_type: "[Client -> MaybeValue]", description: Pending writer input.}
     - {name: responses, tla_type: "[Client -> SUBSET Replica]", description: Frozen-query responders.}
-    - {name: responseSeq, tla_type: "[Client -> [Replica -> 0..MaxSeq]]", description: Frozen response timestamps.}
-    - {name: responseValue, tla_type: "[Client -> [Replica -> Value union {Bottom}]]", description: Frozen response values.}
-    - {name: propSeq, tla_type: "[Client -> 0..MaxSeq]", description: Selected propagation timestamp.}
-    - {name: propValue, tla_type: "[Client -> Value union {Bottom}]", description: Selected propagation value.}
+    - {name: responseSeq, tla_type: "[Client -> ReplicaTimestampMap]", description: Frozen response timestamps.}
+    - {name: responseValue, tla_type: "[Client -> ReplicaValueMap]", description: Frozen response values.}
+    - {name: propSeq, tla_type: "[Client -> Timestamp]", description: Selected propagation timestamp.}
+    - {name: propValue, tla_type: "[Client -> MaybeValue]", description: Selected propagation value.}
     - {name: writeAcks, tla_type: "[Client -> SUBSET Replica]", description: Propagation acknowledgements.}
-    - {name: replicaSeq, tla_type: "[Replica -> 0..MaxSeq]", description: Persistent replica timestamps.}
-    - {name: replicaValue, tla_type: "[Replica -> Value union {Bottom}]", description: Persistent replica values.}
+    - {name: replicaSeq, tla_type: "ReplicaTimestampMap", description: Persistent replica timestamps.}
+    - {name: replicaValue, tla_type: "ReplicaValueMap", description: Persistent replica values.}
     - {name: up, tla_type: "SUBSET Replica", description: Currently available replicas.}
-    - {name: result, tla_type: "[Client -> Value union {Bottom}]", description: Completed read result.}
+    - {name: result, tla_type: "[Client -> MaybeValue]", description: Completed read result.}
     - {name: done, tla_type: "[Client -> BOOLEAN]", description: One-operation completion flag.}
-    - {name: startSeq, tla_type: "[Client -> 0..MaxSeq]", description: Last completed write timestamp observed at invocation.}
-    - {name: lastCompletedSeq, tla_type: "0..MaxSeq", description: Timestamp of the latest completed write.}
-    - {name: lastCompletedValue, tla_type: "Value union {Bottom}", description: Value of the latest completed write.}
+    - {name: startSeq, tla_type: "[Client -> Timestamp]", description: Last completed write timestamp observed at invocation.}
+    - {name: lastCompletedSeq, tla_type: "Timestamp", description: Timestamp of the latest completed write.}
+    - {name: lastCompletedValue, tla_type: "MaybeValue", description: Value of the latest completed write.}
   actions:
     - {name: BeginWrite, parameters: [v], description: The distinguished writer invokes its one bounded write.}
     - {name: BeginRead, parameters: [c], description: A client invokes its one bounded read.}

@@ -22,7 +22,8 @@ exact-contract lint and digest-consistent Red Belly evidence freeze.
 | Classification | Tasks | Meaning |
 |---|---:|---|
 | PASS | 30 | Manifest and prompt expose the exact representation used privately. |
-| PROMPT-ONLY | 19 | The prompt disambiguates an informal manifest type. Fair to attempt, but contrary to the exact-manifest policy. |
+| STATIC-READY | 19 | Exact manifest contract passes static lint; digest-bound traces, mutants, goldens, and property controls still require executable refreeze. |
+| PROMPT-ONLY | 0 | No remaining task relies on prose to repair an informal manifest type. |
 | BLOCKER | 0 | No remaining hidden representation choice in the audited set. |
 
 No hidden action-name or action-arity mismatch was found.
@@ -65,11 +66,12 @@ No hidden action-name or action-arity mismatch was found.
 
 No blockers remain in the audited 49-task set.
 
-### Prompt-only manifest contracts
+### Static-ready contracts awaiting executable refreeze
 
-The following tasks publish enough information in prose to avoid a hidden
-choice, but their `tla_type` fields still contain undefined aliases, informal
-record descriptions, or unquoted enums:
+The following tasks now publish exact, lint-clean aliases and `tla_type`
+expressions. Their previous machine evidence predates the contract change, so
+they remain non-release-ready until the serial refreeze described in
+[`STATIC-CONTRACT-MIGRATION.md`](STATIC-CONTRACT-MIGRATION.md):
 
 - private: `abd-read-repair-register`, `abortable-queue-lock`,
   `byzantine-transaction-fallback`, `chase-lev-work-stealing-deque`,
@@ -102,8 +104,8 @@ unfair stuttering schedule and checks the required system fairness directly.
    and failover checkpoint coordination have all been repaired and re-frozen.
 2. Preserve the completed candidate-property diagnostics and counterfactuals
    as task contracts evolve.
-3. Promote the 19 prompt-only contracts into exact manifest `tla_type`
-   expressions. Undefined records come before enum cleanup.
+3. Executably refreeze the 19 static-ready contracts in the predeclared serial
+   order. Do not relabel pre-migration evidence.
 4. Apply the implemented `lint-contract` command to every repaired task. It
    rejects undefined type aliases, ambiguous enum atoms, informal prose types,
    and cyclic aliases unless an explicit public type-definition section

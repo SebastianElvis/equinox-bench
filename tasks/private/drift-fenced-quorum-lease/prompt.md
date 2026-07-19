@@ -12,6 +12,8 @@ than `MaxFence`. Time values range from zero through `MaxTime`.
 
 # State
 
+Use the exact public alias `Actor == Server \cup Client`.
+
 For each client, record a phase from exactly `"idle"`, `"collecting"`,
 `"active"`, or `"renewing"`; its attempted fencing token; the servers whose
 responses belong to the current phase; the returned server deadlines; and its
@@ -126,12 +128,16 @@ justified by a quorum of matching persisted-or-returned grants.
 `Liveness` states the conditional acquisition progress property described
 above.
 
+The evaluator executes candidate-authored `Safety` and `Liveness` directly as
+diagnostic properties. Independent hidden safety and liveness properties
+remain authoritative.
+
 # Observable Interface
 
 Expose exactly these variables with these types:
 
 - `realTime`: `0..MaxTime`
-- `clock`: `[Server \cup Client -> 0..MaxTime]`
+- `clock`: `[Actor -> 0..MaxTime]`
 - `phase`: `[Client -> {"idle", "collecting", "active", "renewing"}]`
 - `attemptFence`: `[Client -> 0..MaxFence]`
 - `responses`: `[Client -> SUBSET Server]`

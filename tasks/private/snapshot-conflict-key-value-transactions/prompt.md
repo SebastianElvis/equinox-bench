@@ -10,6 +10,16 @@ The source artifact has no replication, crash, timeout, message, or retry
 layer. Do not invent one. Its progress assumption is fair local scheduling of
 each finite transaction.
 
+Use these exact public type aliases:
+
+```tla
+DBValue == Tx \cup {NoValue}
+StoreType == [Key -> DBValue]
+Phase == {"ready", "reading", "updating", "checking", "done"}
+Outcome == {"none", "committed", "aborted"}
+ReadMap == [Key -> SUBSET DBValue]
+```
+
 # State
 
 `store` is the current committed map `[Key -> Tx \cup {NoValue}]`. `active` is
@@ -90,8 +100,9 @@ Expose exactly these variables:
 `store`, `active`, `phase`, `snapshot`, `readKeys`, `writeKeys`, `readValues`,
 `staged`, `missed`, and `outcome`.
 
-The string enumerations and nested map/set types stated above are part of the
-observable API. Hidden checks select no undeclared auxiliary field.
+The aliases, quoted string enumerations, and nested map/set types stated above
+are part of the observable API. Hidden checks select no undeclared auxiliary
+field.
 
 Expose exactly these parameterized actions:
 

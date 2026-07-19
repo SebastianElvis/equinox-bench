@@ -52,14 +52,14 @@ fairness while giving every scored observation an explicit public type.
   [DOI](https://doi.org/10.1145/3087801.3087802), and
   [PODC proceedings entry](https://www.podc.org/podc2017/proceedings/).
 - TLA+ Examples snapshot key-value-store artifact:
-  [directory](https://github.com/tlaplus/Examples/tree/master/specifications/KeyValueStore),
-  [direct operational TLA+ module](https://github.com/tlaplus/Examples/blob/master/specifications/KeyValueStore/KeyValueStore.tla),
-  [direct PlusCal snapshot module](https://github.com/tlaplus/Examples/blob/master/specifications/KeyValueStore/KVsnap.tla), and
-  [client-centric isolation module](https://github.com/tlaplus/Examples/blob/master/specifications/KeyValueStore/ClientCentric.tla).
+  [directory](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/KeyValueStore),
+  [direct operational TLA+ module](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/KeyValueStore/KeyValueStore.tla),
+  [direct PlusCal snapshot module](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/KeyValueStore/KVsnap.tla), and
+  [client-centric isolation module](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/KeyValueStore/ClientCentric.tla).
 - Redistribution terms:
-  [repository MIT license](https://github.com/tlaplus/Examples/blob/master/LICENSE.md)
+  [repository MIT license](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md)
   and the artifact's
-  [BSD-2-Clause license](https://github.com/tlaplus/Examples/blob/master/specifications/KeyValueStore/LICENSE).
+  [BSD-2-Clause license](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/KeyValueStore/LICENSE).
 
 The archived paper and license texts are recorded in `private/SOURCE_AUDIT.md`.
 

@@ -1,6 +1,6 @@
 schema_version: "1.0"
 task_id: two-turnstile-barrier
-prompt_version: "1.0"
+prompt_version: "1.1"
 split: private
 domain: concurrent
 category: scheduling-work-stealing-barriers
@@ -15,14 +15,19 @@ constants:
   None: model_value_not_in_Thread
   MaxRound: positive_integer
 observable:
+  type_definitions:
+    Phase: '{"outside", "arrivalCS", "arrivalCounted", "arrivalOpen", "entryWait", "inside", "departureCS", "departureCounted", "departureOpen", "exitWait"}'
+    MaybeThread: "Thread \\cup {None}"
+    ParticipantCount: "0..Cardinality(Thread)"
+    Round: "0..MaxRound"
   variables:
-    - {name: phase, tla_type: "[Thread -> Phase]", description: Fine-grained control phase of every thread.}
-    - {name: lockOwner, tla_type: "Thread union {None}", description: Owner of the shared accounting lock or None.}
-    - {name: count, tla_type: "0..Cardinality(Thread)", description: Threads counted into the current barrier generation.}
-    - {name: entryPermits, tla_type: "0..Cardinality(Thread)", description: Permits remaining at the entry turnstile.}
-    - {name: exitPermits, tla_type: "0..Cardinality(Thread)", description: Permits remaining at the exit turnstile.}
-    - {name: arrivals, tla_type: "[Thread -> 0..MaxRound]", description: Barrier generations entered by each thread.}
-    - {name: completed, tla_type: "[Thread -> 0..MaxRound]", description: Barrier generations fully completed by each thread.}
+    - {name: phase, tla_type: "[Thread -> Phase]", description: Fine-grained control phase using exactly the ten Phase strings.}
+    - {name: lockOwner, tla_type: "MaybeThread", description: Owner of the shared accounting lock or None.}
+    - {name: count, tla_type: "ParticipantCount", description: Threads counted into the current barrier generation.}
+    - {name: entryPermits, tla_type: "ParticipantCount", description: Permits remaining at the entry turnstile.}
+    - {name: exitPermits, tla_type: "ParticipantCount", description: Permits remaining at the exit turnstile.}
+    - {name: arrivals, tla_type: "[Thread -> Round]", description: Barrier generations entered by each thread.}
+    - {name: completed, tla_type: "[Thread -> Round]", description: Barrier generations fully completed by each thread.}
   actions:
     - {name: AcquireArrival, parameters: [thread], description: Start a new generation and acquire the accounting lock.}
     - {name: RecordArrival, parameters: [thread], description: Count the lock-owning thread into its new generation.}

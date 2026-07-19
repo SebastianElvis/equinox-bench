@@ -23,6 +23,28 @@ The exact phase strings are `idle`, `pushReady`, `pushPublish`, `popRead`,
 
 ## State
 
+Use these exact public aliases and TLA+ set expressions:
+
+- `Phases == {"idle", "pushReady", "pushPublish", "popRead", "popClaim",
+  "popFinish", "stealTop", "stealBottom", "stealItem", "stealClaim",
+  "stealFinish"}`;
+- `Results == Item \cup {None, Empty}`; and
+- `Indices == 0..(MaxCapacity - 1)`.
+
+The required observable variables have these exact types:
+
+- `phase \in [Proc -> Phases]`;
+- `top`, `bottom`, and `growthTop` are in `Nat`;
+- `capacity \in {InitialCapacity, MaxCapacity}`;
+- `slots \in [Indices -> Item \cup {None}]`;
+- `contents \in Seq(Item)`;
+- `pending \in Item \cup {None}`;
+- `result \in [Proc -> Results]`;
+- `savedTop`, `savedBottom \in [Proc -> Nat]`;
+- `savedItem \in [Proc -> Item \cup {None}]`;
+- `pushes`, `pops`, `steals`, and `begunSteals` are in `0..MaxOps`; and
+- `grown \in BOOLEAN`.
+
 `top` is the oldest live logical index. `bottom` is normally one past the
 newest published logical index. During an owner pop it may already be
 decremented while a thief is racing for the same final item. `capacity` is
@@ -144,6 +166,10 @@ saved steal bounds to be coherent.
 
 `Liveness` requires every participant that has left `idle` eventually to
 return to `idle`.
+
+The evaluator executes candidate-authored `Safety` and `Liveness` directly as
+diagnostic properties. Independent hidden safety and liveness properties
+remain authoritative.
 
 ## Observable Interface
 

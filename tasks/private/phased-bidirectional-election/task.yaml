@@ -14,11 +14,17 @@ constants:
   N: integer_at_least_two
   MaxPhase: nonnegative_integer_sufficient_for_ring_traversal
 observable:
+  type_definitions:
+    Node: "0..(N - 1)"
+    Direction: '{"cw", "ccw"}'
+    Status: '{"active", "passive", "leader"}'
+    Kind: '{"probe", "reply"}'
+    MessageType: "[kind : Kind, origin : Node, round : 0..MaxPhase, dir : Direction, hops : Nat, at : Node]"
   variables:
-    - {name: status, tla_type: "[0..N-1 -> {active, passive, leader}]", description: Exact local election status.}
-    - {name: phase, tla_type: "[0..N-1 -> 0..MaxPhase]", description: Current exploration phase.}
-    - {name: awaiting, tla_type: "[0..N-1 -> SUBSET {cw, ccw}]", description: Reply directions still awaited in the current phase.}
-    - {name: messages, tla_type: "SUBSET [kind:{probe,reply}, origin:0..N-1, round:0..MaxPhase, dir:{cw,ccw}, hops:Nat, at:0..N-1]", description: Reliable asynchronous in-flight records.}
+    - {name: status, tla_type: "[Node -> Status]", description: Exact local election status.}
+    - {name: phase, tla_type: "[Node -> 0..MaxPhase]", description: Current exploration phase.}
+    - {name: awaiting, tla_type: "[Node -> SUBSET Direction]", description: Reply directions still awaited in the current phase.}
+    - {name: messages, tla_type: "SUBSET MessageType", description: Reliable asynchronous in-flight records.}
   actions:
     - {name: Launch, parameters: [p], description: Launch both probes for an active participant's current phase.}
     - {name: SuppressProbe, parameters: [p], description: Consume a lower-priority probe at an active contender.}

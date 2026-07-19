@@ -16,24 +16,32 @@ constants:
   MaxAttempt: positive_integer
   MaxDelay: positive_integer
 observable:
+  type_definitions:
+    Phase: '{"outside", "queued", "timeoutRepair", "detached", "granted", "critical", "releasing", "done"}'
+    Outcome: '{"none", "acquired", "timeout"}'
+    MaybeProc: "Proc \\cup {None}"
+    AttemptCount: "0..MaxAttempt"
+    Delay: "0..MaxDelay"
+    ProcSeq: "Seq(Proc)"
+    LinkMap: "[Proc -> MaybeProc]"
   variables:
-    - {name: phase, tla_type: "[Proc -> {outside, queued, timeoutRepair, detached, granted, critical, releasing, done}]", description: Per-thread phase using the exact prompt strings.}
-    - {name: queue, tla_type: "duplicate-free Seq(Proc)", description: FIFO physical queue containing the owner and live waiters.}
-    - {name: tail, tla_type: "Proc union {None}", description: Last queue node or None.}
-    - {name: pred, tla_type: "[Proc -> Proc union {None}]", description: Explicit predecessor links.}
-    - {name: succ, tla_type: "[Proc -> Proc union {None}]", description: Explicit successor links.}
-    - {name: owner, tla_type: "Proc union {None}", description: Unique lock owner or None.}
-    - {name: repairing, tla_type: "Proc union {None}", description: Unique timeout unlink in progress.}
+    - {name: phase, tla_type: "[Proc -> Phase]", description: Per-thread phase using the exact quoted Phase literals.}
+    - {name: queue, tla_type: "ProcSeq", description: Duplicate-free FIFO physical queue containing the owner and live waiters.}
+    - {name: tail, tla_type: "MaybeProc", description: Last queue node or None.}
+    - {name: pred, tla_type: "LinkMap", description: Explicit predecessor links.}
+    - {name: succ, tla_type: "LinkMap", description: Explicit successor links.}
+    - {name: owner, tla_type: "MaybeProc", description: Unique lock owner or None.}
+    - {name: repairing, tla_type: "MaybeProc", description: Unique timeout unlink in progress.}
     - {name: prevFixed, tla_type: "[Proc -> BOOLEAN]", description: Whether predecessor repair completed.}
     - {name: nextFixed, tla_type: "[Proc -> BOOLEAN]", description: Whether successor repair completed.}
-    - {name: budget, tla_type: "[Proc -> 0..MaxDelay]", description: Remaining patience for a queued attempt.}
+    - {name: budget, tla_type: "[Proc -> Delay]", description: Remaining patience for a queued attempt.}
     - {name: grant, tla_type: "[Proc -> BOOLEAN]", description: Local-spin handoff notification.}
-    - {name: outcome, tla_type: "[Proc -> {none, acquired, timeout}]", description: Last completed attempt outcome.}
-    - {name: attempts, tla_type: "[Proc -> 0..MaxAttempt]", description: Begun attempts.}
-    - {name: acquisitions, tla_type: "[Proc -> 0..MaxAttempt]", description: Successful acquisitions.}
-    - {name: timeouts, tla_type: "[Proc -> 0..MaxAttempt]", description: Completed timeouts.}
-    - {name: entered, tla_type: "Seq(Proc)", description: Acquisition log.}
-    - {name: cancelled, tla_type: "Seq(Proc)", description: Timeout-completion log.}
+    - {name: outcome, tla_type: "[Proc -> Outcome]", description: Last completed attempt outcome.}
+    - {name: attempts, tla_type: "[Proc -> AttemptCount]", description: Begun attempts.}
+    - {name: acquisitions, tla_type: "[Proc -> AttemptCount]", description: Successful acquisitions.}
+    - {name: timeouts, tla_type: "[Proc -> AttemptCount]", description: Completed timeouts.}
+    - {name: entered, tla_type: "ProcSeq", description: Acquisition log.}
+    - {name: cancelled, tla_type: "ProcSeq", description: Timeout-completion log.}
   actions:
     - {name: BeginTry, parameters: [p], description: Append a fresh attempt to the FIFO link chain.}
     - {name: WaitTick, parameters: [p], description: Spend one unit of patience while not eligible.}

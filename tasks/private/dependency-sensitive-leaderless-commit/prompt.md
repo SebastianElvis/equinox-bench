@@ -16,19 +16,34 @@ A slow quorum is any responsive set of at least floor(|Node|/2)+1 replicas. A
 fast quorum for owner `p` is a responsive set containing `p` whose size is at
 least floor(|Node|/2)+floor((floor(|Node|/2)+1)/2).
 
+Use these exact public type aliases:
+
+```tla
+Status == {"idle", "preaccepted", "accepted", "committed"}
+Phase == Status \cup {"preparing"}
+MaybeCommand == Command \cup {NoCommand}
+```
+
+All phase values are the exact quoted TLA+ strings shown above. `NoCommand` is
+the supplied model-value sentinel, not a quoted string.
+
 ## State
 
 Expose exactly these observable variables. You may add auxiliary state.
 
-- `phase[p]` is `idle`, `preaccepted`, `accepted`, `committed`, or `preparing`.
-- `command[p]` is the command in instance `p`, or a sentinel outside `Command`.
+- `phase \in [Node -> Phase]`; `phase[p]` is `"idle"`, `"preaccepted"`,
+  `"accepted"`, `"committed"`, or `"preparing"`.
+- `command \in [Node -> MaybeCommand]`; `command[p]` is the command in
+  instance `p`, or the sentinel outside `Command`.
 - `known[r]` is the set of owner instances observed by replica `r`.
 - `preDeps[p][r]` and `preSeq[p][r]` are replica `r`'s dependency and sequence
   replies for instance `p`.
 - `seq[p]` is the selected sequence number for instance `p`.
 - `acceptedBy[p]` is the set of replicas that accepted its current attributes.
-- `decided[p]` is its decided command or the sentinel.
-- `learned[r][p]` is the decision for `p` learned by `r`, or the sentinel.
+- `decided \in [Node -> MaybeCommand]`; `decided[p]` is its decided command or
+  the sentinel.
+- `learned \in [Node -> [Node -> MaybeCommand]]`; `learned[r][p]` is the
+  decision for `p` learned by `r`, or the sentinel.
 - `ballot[p]`, `coordinator[p]`, `savedPhase[p]`, and `prepareVotes[p]` record
   the bounded prepare-based recovery state.
 

@@ -1,6 +1,6 @@
 schema_version: "1.0"
 task_id: neutralized-epoch-reclamation
-prompt_version: "1.0"
+prompt_version: "1.1"
 split: private
 domain: concurrent
 category: memory-reclamation
@@ -17,19 +17,25 @@ constants:
   MaxIncarnation: positive_natural
   "None": model_value_not_in_Thread_Record_or_Epoch
 observable:
+  type_definitions:
+    Phase: '{"quiescent", "active", "neutralized", "recovering", "crashed"}'
+    Epoch: "0..MaxEpoch"
+    Incarnation: "0..MaxIncarnation"
+    MaybeEpoch: "Epoch \\cup {None}"
+    MaybeThread: "Thread \\cup {None}"
   variables:
-    - {name: phase, tla_type: "[Thread -> {quiescent, active, neutralized, recovering, crashed}]", description: Lifecycle state of each participating thread.}
-    - {name: globalEpoch, tla_type: "0..MaxEpoch", description: Monotone bounded global epoch; it never wraps.}
-    - {name: incarnation, tla_type: "[Thread -> 0..MaxIncarnation]", description: Current recovery incarnation of each thread.}
-    - {name: announcedEpoch, tla_type: "[Thread -> 0..MaxEpoch]", description: Epoch announced by the thread's last completed quiescent transition or operation entry.}
-    - {name: announcedIncarnation, tla_type: "[Thread -> 0..MaxIncarnation]", description: Incarnation paired atomically with announcedEpoch.}
+    - {name: phase, tla_type: "[Thread -> Phase]", description: Lifecycle state using exactly the five Phase strings.}
+    - {name: globalEpoch, tla_type: "Epoch", description: Monotone bounded global epoch; it never wraps.}
+    - {name: incarnation, tla_type: "[Thread -> Incarnation]", description: Current recovery incarnation of each thread.}
+    - {name: announcedEpoch, tla_type: "[Thread -> Epoch]", description: Epoch announced by the thread's last completed quiescent transition or operation entry.}
+    - {name: announcedIncarnation, tla_type: "[Thread -> Incarnation]", description: Incarnation paired atomically with announcedEpoch.}
     - {name: held, tla_type: "[Thread -> SUBSET Record]", description: Records that an active operation may still dereference.}
     - {name: live, tla_type: "SUBSET Record", description: Records still reachable from the abstract data structure.}
-    - {name: bags, tla_type: "[Thread -> [0..MaxEpoch -> SUBSET Record]]", description: Per-thread retirement bags indexed by the epoch at unlink time.}
-    - {name: retiredAt, tla_type: "[Record -> (0..MaxEpoch) union {None}]", description: Immutable retirement epoch while a record remains retired or reclaimed.}
-    - {name: retireOwner, tla_type: "[Record -> Thread union {None}]", description: Thread whose private bag owns each retired or reclaimed record.}
+    - {name: bags, tla_type: "[Thread -> [Epoch -> SUBSET Record]]", description: Per-thread retirement bags indexed by the epoch at unlink time.}
+    - {name: retiredAt, tla_type: "[Record -> MaybeEpoch]", description: Immutable retirement epoch while a record remains retired or reclaimed.}
+    - {name: retireOwner, tla_type: "[Record -> MaybeThread]", description: Thread whose private bag owns each retired or reclaimed record.}
     - {name: pendingSignal, tla_type: "[Thread -> BOOLEAN]", description: Whether a neutralization signal is pending for a thread.}
-    - {name: signalFrom, tla_type: "[Thread -> Thread union {None}]", description: Reclaimer that requested the pending or most recently delivered neutralization.}
+    - {name: signalFrom, tla_type: "[Thread -> MaybeThread]", description: Reclaimer that requested the pending or most recently delivered neutralization.}
     - {name: reclaimed, tla_type: "SUBSET Record", description: Records whose storage has been reclaimed.}
   actions:
     - {name: BeginOperation, parameters: [t], description: "Leave quiescence, announce the current epoch and incarnation, and begin with no held records."}

@@ -6,6 +6,11 @@
 `MaxRound` is a positive integer. Let `N` be the number of threads. Every
 thread may execute at most `MaxRound` barrier generations.
 
+The observable interface in `task.yaml` defines the closed aliases `Phase`,
+`MaybeThread`, `ParticipantCount`, and `Round`. These are exact: do not add
+control phases, treat `None` as a quoted string, or admit counter values
+outside the stated finite ranges.
+
 The implementation has one shared accounting lock and two counting
 turnstiles. Splitting arrival and departure across explicit actions is part of
 the required behavior.

@@ -24,8 +24,31 @@ category: concurrent-data-structures
 difficulty: expert
 has_liveness: true
 multiphase: true
-curator_status: draft
+curator_status: exact_contract_pending_machine_revalidation
+contract_migration:
+  prompt_version: "1.1"
+  current_unverified_task_digest: sha256:faf7b036dad7be561812d9e71bbbac9fd57fcc57499ec3b948026de26b59a962
+  type_aliases: 10
+  observable_variables: 17
+  required_actions: 15
+  evaluator_checks: 28
+  candidate_property_configs:
+    - private/candidate-safety.cfg
+    - private/candidate-liveness.cfg
+  structural_validation: passed
+  contract_lint: passed
+  machine_revalidation: pending
+historical_machine_evidence:
+  warning: This evidence predates prompt version 1.1 and is not authoritative for the current task digest.
+  normalized_task_digest: sha256:cde3af2ce1728acce34d2a323979bc8b41feb6e3a86fc722308a13413d847c49
+  evaluated_mutant_digest: sha256:1ae0482a844c64169a4299363e44661f52e601d6485b1a5f9021f0135ec3811b
+  traces: {positive: 23, negative: 22, validated: 45}
+  mutants: {retained: 13, killed: 13, kill_rate: 1.0}
+  fairness_cases: 5
 remaining_reviews:
+  - exact-contract machine revalidation
+  - candidate Safety and Liveness counterfactual isolation
+  - genuine PlusCal equivalence
   - independent source/model review
   - adjudicator signoff
   - blind reconstruction

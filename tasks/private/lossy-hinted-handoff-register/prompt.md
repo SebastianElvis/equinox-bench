@@ -1,5 +1,27 @@
 # Model
 
+Use these exact public type aliases:
+
+```tla
+Clock == [Client -> 0..MaxCounter]
+Version == [value : Value, clock : Clock]
+Hint == [target : Replica, version : Version]
+Kind == {"write", "writeAck", "read", "readResp", "repair", "hint", "hintAck"}
+Message == [
+  kind : Kind,
+  client : Client \cup {NoClient},
+  src : Replica \cup {NoReplica},
+  dst : Replica \cup {NoReplica},
+  target : Replica \cup {NoReplica},
+  epoch : 0..MaxEpoch,
+  versions : SUBSET Version
+]
+Phase == {"idle", "writing", "reading", "repairing"}
+```
+
+The phase and message-kind values are exact quoted TLA+ strings. The supplied
+`NoClient` and `NoReplica` sentinels are unquoted model values.
+
 Specify a finite one-key replicated register. `Replica`, `Client`, and `Value`
 are finite nonempty sets. `InitialValue` belongs to `Value`. `NoClient` and
 `NoReplica` are sentinels outside their respective role sets. `Home` is the
@@ -24,10 +46,10 @@ each replica's persistent set of handoff hints. A hint is exactly the record
 `[target : Replica, version : Version]`; the field names are `target` and
 `version`.
 
-For every client record phase `"idle"`, `"writing"`, `"reading"`, or
-`"repairing"`; current operation epoch; returned causal context; the empty or
-singleton pending write; distinct actual write-ack holders; distinct read
-responders; and versions accumulated by the current read.
+For every client record `phase \in Phase`; current operation epoch; returned
+causal context; the empty or singleton pending write; distinct actual
+write-ack holders; distinct read responders; and versions accumulated by the
+current read.
 
 Use one uniform unordered set `network` of messages. Every message has exactly
 these seven record fields (these spellings are part of the observable API):

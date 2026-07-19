@@ -7,6 +7,12 @@ distinct coordinator identities outside `RM`. `MaxEpoch` and `MaxCrashes` are
 positive integers. All state explicitly described as persistent survives
 crash and recovery.
 
+The observable interface in `task.yaml` defines the closed aliases
+`Coordinator`, `Actor`, `Epoch`, `CoordinatorPhase`, `Vote`, `RMState`,
+`Decision`, `TerminalDecision`, `Message`, and `CrashCount`. These are exact:
+do not add lifecycle, vote, or decision strings, and do not represent any of
+the quoted values as unquoted model values.
+
 ## State
 
 `up` records which actors are running. `epoch` and `leader` identify the

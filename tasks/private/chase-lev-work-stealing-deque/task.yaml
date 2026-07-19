@@ -20,18 +20,22 @@ constants:
   InitialCapacity: integer_equal_to_2
   MaxCapacity: integer_equal_to_4
 observable:
+  type_definitions:
+    Phases: '{"idle", "pushReady", "pushPublish", "popRead", "popClaim", "popFinish", "stealTop", "stealBottom", "stealItem", "stealClaim", "stealFinish"}'
+    Results: "Item \\cup {None, Empty}"
+    Indices: "0..(MaxCapacity - 1)"
   variables:
-    - {name: phase, tla_type: "[Proc -> {idle, pushReady, pushPublish, popRead, popClaim, popFinish, stealTop, stealBottom, stealItem, stealClaim, stealFinish}]", description: Exact per-thread phase strings.}
+    - {name: phase, tla_type: "[Proc -> Phases]", description: Exact per-thread phase strings.}
     - {name: top, tla_type: "Nat", description: Monotone logical index of the oldest live item.}
     - {name: bottom, tla_type: "Nat", description: "Logical index one past the newest published item, except temporary owner decrement during pop."}
     - {name: capacity, tla_type: "{InitialCapacity, MaxCapacity}", description: Current circular-array capacity.}
-    - {name: slots, tla_type: "[0..MaxCapacity-1 -> Item union {None}]", description: Circular storage; stale non-live cells may retain values.}
+    - {name: slots, tla_type: "[Indices -> Item \\cup {None}]", description: Circular storage; stale non-live cells may retain values.}
     - {name: contents, tla_type: "Seq(Item)", description: Exact logical oldest-to-newest deque contents.}
-    - {name: pending, tla_type: "Item union {None}", description: Owner item between BeginPush and PublishBottom.}
-    - {name: result, tla_type: "[Proc -> Item union {None, Empty}]", description: Sticky last completed or in-progress operation result.}
+    - {name: pending, tla_type: "Item \\cup {None}", description: Owner item between BeginPush and PublishBottom.}
+    - {name: result, tla_type: "[Proc -> Results]", description: Sticky last completed or in-progress operation result.}
     - {name: savedTop, tla_type: "[Proc -> Nat]", description: Per-thread saved top observation.}
     - {name: savedBottom, tla_type: "[Proc -> Nat]", description: Per-thread saved bottom observation.}
-    - {name: savedItem, tla_type: "[Proc -> Item union {None}]", description: Per-thread item read from a circular slot.}
+    - {name: savedItem, tla_type: "[Proc -> Item \\cup {None}]", description: Per-thread item read from a circular slot.}
     - {name: pushes, tla_type: "0..MaxOps", description: Published pushes.}
     - {name: pops, tla_type: "0..MaxOps", description: Completed owner pop attempts including empty or lost races.}
     - {name: steals, tla_type: "0..MaxOps", description: Completed thief steal attempts including empty or failed CAS.}

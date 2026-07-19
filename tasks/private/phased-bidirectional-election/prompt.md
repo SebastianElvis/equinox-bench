@@ -13,6 +13,22 @@ participant to send a probe around the whole ring.
 
 ## State
 
+Use these exact public aliases and TLA+ set expressions:
+
+- `Node == 0..(N - 1)`;
+- `Direction == {"cw", "ccw"}`;
+- `Status == {"active", "passive", "leader"}`;
+- `Kind == {"probe", "reply"}`; and
+- `MessageType == [kind : Kind, origin : Node, round : 0..MaxPhase,
+  dir : Direction, hops : Nat, at : Node]`.
+
+The required observable variables have these exact types:
+
+- `status \in [Node -> Status]`;
+- `phase \in [Node -> 0..MaxPhase]`;
+- `awaiting \in [Node -> SUBSET Direction]`; and
+- `messages \in SUBSET MessageType`.
+
 Each participant has an exact status string from `{"active", "passive",
 "leader"}`, a current phase in `0..MaxPhase`, and a set of directions from
 which it is still awaiting replies.  The exact direction strings are `"cw"`
@@ -113,6 +129,10 @@ leader under the stated fairness.
 
 `StateConstraint` provides only finite-state exploration bounds and must not
 weaken the protocol.
+
+The evaluator executes candidate-authored `Safety` and `Liveness` directly as
+diagnostic properties. Independent hidden safety and liveness properties
+remain authoritative.
 
 ## Observable Interface
 

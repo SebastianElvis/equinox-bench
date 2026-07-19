@@ -1,13 +1,13 @@
 schema_version: "1.0"
 task_id: dependency-sensitive-leaderless-commit
-oracle_digest: null
+oracle_digest: sha256:ac9066874605827104713f024b1468913988eefa10ceb17e94281c220eff6f4b
 expected_action_coverage:
   [Submit, ReceivePreAccept, FastCommit, EnterSlow, ReceiveAccept, SlowCommit,
    Learn, StartRecovery, ReplyPrepare, FinishRecovery]
 minimum_mutants: 13
 positive_trace_count: 20
 negative_trace_count: 22
-fairness_lasso_count: 5
+fairness_lasso_count: 6
 checks:
   - {id: execute-small, gate: execution, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, max_states: 200000, check_deadlocks: false, description: "Exhaust two interfering owner instances with fast, slow, and recovery interleavings."}
   - {id: execute-medium, gate: execution, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 120, max_states: 200000, check_deadlocks: false, description: Exhaust the same workload with one unavailable replica.}
@@ -26,7 +26,9 @@ checks:
   - {id: accept-oracle-basis, gate: under_specification, module: Check.tla, config: reach-recovery-finish.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: The complete prepare recovery basis remains admitted.}
   - {id: reject-extra-behavior, gate: over_specification, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: Exhaustive projected behaviors satisfy the frozen hidden schema.}
   - {id: hidden-safety, gate: safety, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: Conflict ordering survives one unavailable replica.}
+  - {id: candidate-safety, gate: safety, module: Check.tla, config: candidate-safety.cfg, expected: success, timeout_seconds: 120, max_states: 200000, check_deadlocks: false, description: Candidate-authored Safety holds independently of HiddenSafety.}
   - {id: candidate-spec-progress, gate: liveness, module: Check.tla, config: liveness-candidate-spec.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: Candidate Spec itself forces decision and dissemination progress.}
+  - {id: candidate-liveness, gate: liveness, module: Check.tla, config: candidate-liveness.cfg, expected: success, timeout_seconds: 120, max_states: 200000, check_deadlocks: false, description: Candidate-authored Liveness holds under candidate Spec.}
   - {id: candidate-exact-fairness, gate: liveness, module: Check.tla, config: liveness-candidate-fairness.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: Candidate Spec entails every required fairness obligation.}
   - {id: unfair-stutter, gate: liveness, module: Check.tla, config: liveness-unfair.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: No fairness permits an active instance to stall.}
   - {id: missing-resolve-fairness, gate: liveness, module: Check.tla, config: liveness-no-resolve.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: Reply delivery alone cannot force fast or slow resolution.}

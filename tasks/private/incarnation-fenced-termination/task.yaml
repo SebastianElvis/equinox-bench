@@ -18,6 +18,9 @@ constants:
   MaxWork: positive_integer
   MaxInc: natural_number
 observable:
+  type_definitions:
+    Work: "[src : Proc, dst : Proc, id : 1..MaxWork, sinc : 0..MaxInc, dinc : 0..MaxInc]"
+    WorkKey: "[src : Proc, dst : Proc, id : 1..MaxWork]"
   variables:
     - {name: active, tla_type: "[Proc -> BOOLEAN]", description: Persistent local activity of each worker.}
     - {name: up, tla_type: "SUBSET Proc", description: Workers whose current incarnation is running.}

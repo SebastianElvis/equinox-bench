@@ -15,6 +15,26 @@ write flips the marker.
 
 ## State
 
+Use these exact public aliases and TLA+ set expressions:
+
+- `Participants == Producers \cup Consumers`;
+- `Indices == 0..(Size - 1)`;
+- `Sequences == 0..(MaxSeq - 1)`; and
+- `Phases == {"advance", "access"}`.
+
+The required observable variables have these exact types:
+
+- `slots \in [Indices -> -1..(MaxSeq - 1)]`;
+- `slotReaders \in [Indices -> SUBSET Consumers]`;
+- `slotWriters \in [Indices -> SUBSET Producers]`;
+- `nextSeq \in 0..MaxSeq`;
+- `claimed \in [Producers -> -1..(MaxSeq - 1)]`;
+- `publishedParity \in [Indices -> BOOLEAN]`;
+- `cursor \in [Consumers -> -1..(MaxSeq - 1)]`;
+- `phase \in [Participants -> Phases]`;
+- `consumed \in [Consumers -> Seq(Sequences)]`; and
+- `publishedSeq \in SUBSET Sequences`.
+
 - `slots` stores the sequence value currently written in every ring slot.
 - `slotReaders[i]` and `slotWriters[i]` track participants currently accessing
   slot `i`.
@@ -91,6 +111,10 @@ through `i` is published, every consumer eventually has a history of length at
 least `i+1`.
 
 `StateConstraint` bounds only `nextSeq <= MaxSeq`.
+
+The evaluator executes candidate-authored `Safety` and `Liveness` directly as
+diagnostic properties. Independent hidden safety and liveness properties
+remain authoritative.
 
 ## Observable interface
 

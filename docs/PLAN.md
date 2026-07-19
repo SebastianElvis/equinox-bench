@@ -142,9 +142,9 @@ Thirty executable task packages are committed and pushed:
 Each package has at least 20 positive traces, at least 20 negative traces, 12
 retained non-equivalent mutants, and at least four fairness/lasso cases in its
 curation corpus. Release readiness is stricter than package presence: 19
-contracts still need exact-manifest promotion, `scored-004` is being honestly
-refrozen after digest drift invalidated its old evidence, and ring-credit
-termination still needs a genuine PlusCal parity oracle.
+contracts are statically exact but still need digest-bound executable
+refreezes, and ring-credit termination still needs its newly authored genuine
+PlusCal package translated and verified.
 
 The target-aware registry validator now checks this pilot independently of the
 150-task final allocation. The 18/12 domain split is correct, but the current
@@ -1098,8 +1098,9 @@ Before claiming completion:
    limit without a package in both runs, while seed-1 Sol failed the token
    limit and passed only 3/10 semantic gate families under a reproduced
    networkless score.
-2. Migrate the remaining prompt-only manifests through `lint-contract`.
-   The completed rolling audit currently has 30 passes, 19 prompt-only
+2. Executably refreeze the 19 statically exact migrated contracts in the order
+   recorded by `docs/STATIC-CONTRACT-MIGRATION.md`. The rolling audit currently
+   has 30 executable passes, 19 static-ready contracts, 0 prompt-only
    contracts, and 0
    blockers across 49 committed tasks; see
    [`docs/OBSERVABLE-API-AUDIT.md`](OBSERVABLE-API-AUDIT.md).

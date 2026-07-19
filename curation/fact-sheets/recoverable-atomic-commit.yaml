@@ -1,0 +1,56 @@
+schema_version: "1.0"
+task_id: recoverable-atomic-commit
+title: Recoverable atomic commit with backup coordination
+summary: >
+  A bounded semantic variant of two-phase commit in which persistent resource
+  manager votes and transaction states survive bounded crashes while a primary
+  or backup reconstructs a safe decision certificate in a fenced epoch.
+selection_rationale: >
+  Recovery separates persistent evidence from volatile coordinator snapshots.
+  A plausible model can execute while permitting stale reports across epochs,
+  unsafe unilateral abort, incompatible coordinator decisions, or application
+  of a durable decision to an invalid participant state.
+references:
+  - title: Official TLA+ transaction-commit artifacts
+    url: https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/transaction_commit
+    license: MIT
+  - title: Consensus on Transaction Commit
+    authors: Jim Gray and Leslie Lamport
+    doi: https://doi.org/10.1145/289224.289230
+provenance_kind: semantic_variant
+semantic_variant_of: two-phase-commit-with-backup-manager
+domain: distributed
+category: transactions-storage-replication-consistency
+difficulty: expert
+has_liveness: true
+multiphase: true
+curator_status: exact_contract_pending_machine_revalidation
+contract_migration:
+  prompt_version: "1.1"
+  current_unverified_task_digest: sha256:5c40c59f726432bdeca49c573ac4c2e215bc5d25a514c62124bb38f6f76e8fe2
+  type_aliases: 10
+  observable_variables: 12
+  required_actions: 10
+  evaluator_checks: 19
+  candidate_property_configs:
+    - private/candidate-safety.cfg
+    - private/candidate-liveness.cfg
+  structural_validation: passed
+  contract_lint: passed
+  machine_revalidation: pending
+historical_machine_evidence:
+  warning: This evidence and the published seed-1 baseline predate prompt version 1.1 and are not authoritative for the current task digest.
+  normalized_task_digest: sha256:b84b4201e7e071d46544d98e01292366fce7888b1fb8f2ccdd66ba8a6dfe218c
+  evaluated_mutant_digest: sha256:bac5ea92d8e27b6684d8267098e4925559d8b804ffa4d166a27d60ca03aa5ddc
+  traces: {positive: 20, negative: 20, validated: 40}
+  mutants: {retained: 12, killed: 12, kill_rate: 1.0}
+  fairness_cases: 4
+remaining_reviews:
+  - exact-contract machine revalidation
+  - candidate Safety and Liveness counterfactual isolation
+  - genuine PlusCal equivalence
+  - fresh frontier calibration
+  - independent source/model review
+  - adjudicator signoff
+  - blind reconstruction
+  - lexical leakage audit
