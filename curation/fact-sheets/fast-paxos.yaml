@@ -1,0 +1,75 @@
+schema_version: "1.0"
+task_id: fast-paxos
+source:
+  source_id: tlaplus-examples-simplified-fast-paxos
+  title: "Fast Paxos"
+  official_examples_revision: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  artifact_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/SimplifiedFastPaxos/FastPaxos.tla
+  license_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
+  license: MIT
+  paper:
+    title: "Fast Paxos"
+    author: Leslie Lamport
+    venue: Distributed Computing
+    year: 2006
+    doi: 10.1007/s00446-006-0005-x
+    doi_url: https://doi.org/10.1007/s00446-006-0005-x
+    author_url: https://www.microsoft.com/en-us/research/publication/fast-paxos/
+    archived_sha256: d7d0d6f8c8d7a328e055350b569e853dcb1ee057f4ce271895bd6fac92ffea46
+  artifact_sha256:
+    FastPaxos.tla: a02b8b22a53640ad5184b0c6cc7484f2aeb5ce5f91c1b05c4753bf4909446687
+    FastPaxos.pdf: 08f222040f21dd0f9326f7e349a0943d0c8dc5431a1503c166a338ccb99c0229
+    LICENSE.md: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+operational_model:
+  classification:
+    domain: distributed
+    category: consensus-state-machine-replication
+    difficulty: hard
+  participants: [clients, acceptors, recovery coordinator, learner]
+  assumptions:
+    - ballot zero is the single initial fast ballot and every later ballot is classic
+    - classic quorums intersect classic and fast quorums
+    - every classic quorum intersects every pair of fast quorums
+    - every three fast quorums intersect
+    - acceptor votes and promises persist across pauses
+  transitions:
+    - submit a client value
+    - open a fast ballot
+    - vote directly and possibly collide
+    - start a classic recovery ballot
+    - promise and report the highest prior vote
+    - select the only safe potentially chosen value or choose freely
+    - cast classic votes
+    - learn a ballot-local quorum choice
+  communication:
+    delivery: arbitrary delay or loss; weakly fair delivery on the progress path
+    ordering: unordered
+    duplication: idempotent persistent sets
+    authentication: non-Byzantine role identities
+  fairness:
+    - weak fairness for every declared action instance
+properties:
+  safety:
+    - agreement across fast and classic ballots
+    - learned values have valid ballot-specific certificates
+    - recovery preserves any value that could already have been fast-chosen
+    - one vote per acceptor and ballot
+  liveness:
+    - every chosen value is eventually learned
+finite_abstraction:
+  small: {acceptors: 3, values: 2, fast_ballots: 1, classic_ballots: 1}
+  medium: {acceptors: 2, values: 2, fast_ballots: 1, classic_ballots: 2}
+  edge: {acceptors: 1, values: 2, fast_ballots: 1, classic_ballots: 1}
+selection_scores:
+  operational_completeness: 3
+  semantic_richness: 3
+  bounded_modelability: 3
+  oracle_evidence: 3
+  contamination_resistance: 1
+  total: 13
+review:
+  expert_a: benchmark-curator-fastpaxos
+  expert_b: null
+  expert_c: null
+  review_status: machine_audited_pending_independent_expert_review
+  disposition: selected_for_public_development

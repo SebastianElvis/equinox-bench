@@ -84,11 +84,11 @@ Pilot 30 adds the SOSP 2013 Naiad clock protocol as ordered-delta distributed
 progress tracking: local occupancy changes, positive-before-negative
 broadcast, reliable FIFO update channels, delayed receiver estimates, exact
 in-transit accounting, vacancy safety, and fair draining.
-Public-set construction now includes audited single-decree Paxos and
-MultiPaxos replicated-log tasks with equivalent direct-TLA+ and PlusCal
-goldens. MultiPaxos adds per-slot phase-one recovery, same-ballot phase-two
-reuse, out-of-order learning, and contiguous application; it has 47 projected
-traces, 12 killed mutants, nine fairness cases, and pinned artifact, paper,
+Public-set construction now includes audited single-decree Paxos, MultiPaxos
+replicated-log, and Fast Paxos tasks with equivalent direct-TLA+ and PlusCal
+goldens. Fast Paxos adds distinct fast/classic quorum families, direct
+collision, and O4-style potentially-chosen recovery; it has 48 projected
+traces, 12 killed mutants, eight fairness cases, and pinned artifact, paper,
 and license references.
 Scored-set construction now includes an audited expert Wait-Free Eras memory
 reclamation task from PPoPP 2020. It has 40 machine-audited traces, 13 killed

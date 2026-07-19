@@ -31,7 +31,13 @@ tasks:
   source_id: tlaplus-examples
   artifact_path: specifications/fastpaxos
   split: dev
-  curator_status: planned
+  executable_task_id: fast-paxos
+  golden_oracle_validated: true
+  curator_status: audited
+  remaining_reviews:
+    - independent artifact-to-oracle audit
+    - blind reconstruction
+    - release signoff
 - task_id: dev-04
   original_name: Flexible Paxos
   source_id: tlaplus-examples

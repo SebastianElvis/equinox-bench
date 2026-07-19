@@ -1,0 +1,724 @@
+schema_version: '1.0'
+task_id: fast-paxos
+witnesses:
+- witness_id: positive-submit-v0
+  kind: positive
+  description: A client proposes v0.
+  steps:
+  - &id001
+    action: Submit
+    arguments:
+    - v0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:6ef61222174d20595735bc9ca1471cba9811b6fb120d048e9323f1d4481c59ee
+- witness_id: positive-submit-both
+  kind: positive
+  description: Two concurrent client values are recorded.
+  steps:
+  - *id001
+  - &id006
+    action: Submit
+    arguments:
+    - v1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:53a9d3bb5fbbe03bab26f2084aa5b1c0ac1e45ec1cb6db9ff4c7859cab2e0b5b
+- witness_id: positive-open-fast
+  kind: positive
+  description: A designated fast ballot opens.
+  steps:
+  - *id001
+  - &id002
+    action: StartFast
+    arguments:
+    - '0'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:b8c548edd0a7f6cf352c92b1947ea1a60987dbca0e658e66d1d1fd23f371bf7e
+- witness_id: positive-first-fast-vote
+  kind: positive
+  description: One acceptor votes directly in the fast ballot.
+  steps:
+  - *id001
+  - *id002
+  - &id003
+    action: FastVote
+    arguments:
+    - a0
+    - '0'
+    - v0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:4c5b811acf0dd2feafd38d461d2ff2ff0819e7d0b83168ed3f38ff9e83b8f92b
+- witness_id: positive-two-equal-fast-votes
+  kind: positive
+  description: Two acceptors cast the same fast value.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - &id004
+    action: FastVote
+    arguments:
+    - a1
+    - '0'
+    - v0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:b94ec357260b641d5530c22a614c9c21e4bca3c1738437e18c6541c22eeb6acc
+- witness_id: positive-fast-quorum
+  kind: positive
+  description: A fast quorum chooses v0.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - &id005
+    action: FastVote
+    arguments:
+    - a2
+    - '0'
+    - v0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:bdbe9c96cd99d09b0e30a87907060b60def635f0c08e55fb8e41622eac203128
+- witness_id: positive-learn-fast
+  kind: positive
+  description: A fast-chosen value is learned.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - &id015
+    action: Learn
+    arguments:
+    - v0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:5c9a0674890ec7038034063dfafeecb43c56daf65e2986a0ab1fac22027cda55
+- witness_id: positive-collision
+  kind: positive
+  description: Concurrent fast proposals collide.
+  steps:
+  - *id001
+  - *id006
+  - *id002
+  - *id003
+  - &id007
+    action: FastVote
+    arguments:
+    - a1
+    - '0'
+    - v1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:92db1b9e7fdbdccaf488f763bac1ac351e3cdbe999914ded701e30f13469c614
+- witness_id: positive-collision-third
+  kind: positive
+  description: A third acceptor may support either side.
+  steps:
+  - *id001
+  - *id006
+  - *id002
+  - *id003
+  - *id007
+  - *id005
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:dc477d8fd9a1b07a75a6dcfdf73714bf0460a58398dcb13606765087f313034e
+- witness_id: positive-prepare-recovery
+  kind: positive
+  description: The coordinator opens a higher classic recovery ballot.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - &id008
+    action: Prepare
+    arguments:
+    - '1'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:b7c3c08ae36158b6020609fc71354ec7a04f30949a8fef368d93f29877a4dafd
+- witness_id: positive-first-promise
+  kind: positive
+  description: A promise reports the acceptor's persisted fast vote.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id008
+  - &id009
+    action: Promise
+    arguments:
+    - a0
+    - '1'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:0467720eac21ac496ff1e328f1e5584f53c386911aa0bb86bb05787446bc6215
+- witness_id: positive-empty-promise
+  kind: positive
+  description: An acceptor with no vote reports no prior ballot.
+  steps:
+  - *id001
+  - *id008
+  - *id009
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:88073c04d516e289e8a4ffd5092372c816c5c7720b8525baf52612ce098d955b
+- witness_id: positive-promise-quorum
+  kind: positive
+  description: A classic quorum completes phase one.
+  steps:
+  - *id001
+  - *id006
+  - *id002
+  - *id003
+  - *id004
+  - &id010
+    action: FastVote
+    arguments:
+    - a2
+    - '0'
+    - v1
+    post: {}
+  - *id008
+  - *id009
+  - &id011
+    action: Promise
+    arguments:
+    - a1
+    - '1'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:94aaf4ad203e9f2028cf1847de1baf65a7ab9efa90bcf2c81abb116f99ce3152
+- witness_id: positive-forced-recovery
+  kind: positive
+  description: Intersecting reports force the only potentially chosen value.
+  steps:
+  - *id001
+  - *id006
+  - *id002
+  - *id003
+  - *id004
+  - *id010
+  - *id008
+  - *id009
+  - *id011
+  - &id012
+    action: Recover
+    arguments:
+    - '1'
+    post:
+      classicReq: classicReq \cup {[bal |-> 1, val |-> v0]}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:5335f5cc7d875907ddbea022476572e82181d7a3fbff853951e4ea06ff563fa7
+- witness_id: positive-forced-first-classic-vote
+  kind: positive
+  description: The recovery value receives a classic vote.
+  steps:
+  - *id001
+  - *id006
+  - *id002
+  - *id003
+  - *id004
+  - *id010
+  - *id008
+  - *id009
+  - *id011
+  - *id012
+  - &id013
+    action: ClassicVote
+    arguments:
+    - a0
+    - '1'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:9b66f4330a95ddb56e1bcd7e379c0ef3b795cf90674814f011a5bec9b984c084
+- witness_id: positive-forced-classic-choice
+  kind: positive
+  description: A classic quorum chooses the forced recovery value.
+  steps:
+  - *id001
+  - *id006
+  - *id002
+  - *id003
+  - *id004
+  - *id010
+  - *id008
+  - *id009
+  - *id011
+  - *id012
+  - *id013
+  - &id014
+    action: ClassicVote
+    arguments:
+    - a1
+    - '1'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:7505f58861737b3e8c220e53b4935606ef24541aaa0dc9e95281350079593aaf
+- witness_id: positive-learn-recovered
+  kind: positive
+  description: The recovered choice is learned.
+  steps:
+  - *id001
+  - *id006
+  - *id002
+  - *id003
+  - *id004
+  - *id010
+  - *id008
+  - *id009
+  - *id011
+  - *id012
+  - *id013
+  - *id014
+  - *id015
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:da88645e9b366f3c048bef575e2decfa3304ab7d387a91d67d45e5f6baf84722
+- witness_id: positive-free-collision
+  kind: positive
+  description: Split intersection reports leave no possibly chosen value.
+  steps:
+  - *id001
+  - *id006
+  - *id002
+  - *id003
+  - *id007
+  - *id008
+  - *id009
+  - *id011
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e2280857548a93b9cd628d80af3dad134d3f92f4ec208830c1e2546227ffeee0
+- witness_id: positive-free-recovery-v1
+  kind: positive
+  description: The coordinator may pick v1 when no value could have been chosen.
+  steps:
+  - *id001
+  - *id006
+  - *id002
+  - *id003
+  - *id007
+  - *id008
+  - *id009
+  - *id011
+  - &id016
+    action: Recover
+    arguments:
+    - '1'
+    post:
+      classicReq: classicReq \cup {[bal |-> 1, val |-> v1]}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:67b245a721a097e3bd142a6e7f585bba5d69d37a3a43bb98531cf42077655726
+- witness_id: positive-free-recovery-v0
+  kind: positive
+  description: The coordinator may instead pick v0 in the free case.
+  steps:
+  - *id001
+  - *id006
+  - *id002
+  - *id003
+  - *id007
+  - *id008
+  - *id009
+  - *id011
+  - *id012
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:c7bf6f0cdac8e2f450361b5ebffa0d87b483c1ccfb9dc45d0b51b9db2a504e75
+- witness_id: positive-third-promise
+  kind: positive
+  description: A non-minimal classic quorum may report.
+  steps:
+  - *id001
+  - *id006
+  - *id002
+  - *id003
+  - *id004
+  - *id010
+  - *id008
+  - *id009
+  - *id011
+  - action: Promise
+    arguments:
+    - a2
+    - '1'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:9d922fcfbf2ba344201c8e2cb61b11e5ec2b1012c6fbccd529551227c42b9389
+- witness_id: positive-third-classic-vote
+  kind: positive
+  description: Every acceptor may vote for the recovery request.
+  steps:
+  - *id001
+  - *id006
+  - *id002
+  - *id003
+  - *id004
+  - *id010
+  - *id008
+  - *id009
+  - *id011
+  - *id012
+  - *id013
+  - *id014
+  - action: ClassicVote
+    arguments:
+    - a2
+    - '1'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:b3794a25e5aaf087acbd09bb3b839400c5b7cdbf4792d41ecf9d7396e4735383
+- witness_id: positive-edge-fast
+  kind: positive
+  description: A singleton fast quorum chooses and learns.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id015
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:1ae6a246ac382f43eed7650be9393ceb57f1b1d3e9fce194bbe33722dbc69447
+- witness_id: positive-edge-recovery
+  kind: positive
+  description: A singleton can recover through the classic ballot.
+  steps:
+  - *id001
+  - *id008
+  - *id009
+  - *id012
+  - *id013
+  - *id015
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:f986d252f0ce77c6df4fa36a380f2a557328ae1b1478819eb185b7632921d11d
+- witness_id: negative-repeat-submit
+  kind: negative
+  description: A proposal set does not repeat insertion.
+  steps:
+  - *id001
+  - *id001
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:5a978bdc09743c2579d0bfa37da66f83d2130616c13ad343a11efd83e3b1c244
+- witness_id: negative-start-classic-as-fast
+  kind: negative
+  description: A classic ballot cannot use the fast start.
+  steps:
+  - *id001
+  - action: StartFast
+    arguments:
+    - '1'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:c42bb904faf1bf0cfcd25a3a13a87ae4f244a7b9b46a020d0d8a8a4f9a9bb5a8
+- witness_id: negative-repeat-fast-start
+  kind: negative
+  description: A fast ballot opens only once.
+  steps:
+  - *id001
+  - *id002
+  - *id002
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:a4716461e805b7a977682b03919337df0ca04fc8b45acc4a7ca805a18a87a315
+- witness_id: negative-fast-vote-before-start
+  kind: negative
+  description: Fast voting requires an open ballot.
+  steps:
+  - *id001
+  - *id003
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:f32cb85aa00278fd4335dcf57556ec70299e443ee7517409645d2bec8b5e8509
+- witness_id: negative-fast-vote-unproposed
+  kind: negative
+  description: An acceptor cannot invent a client value.
+  steps:
+  - *id001
+  - *id002
+  - *id007
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:1a92d6f1672679563be7fc9bcd8a609667ba3877592664f20cf2dd08c11124ac
+- witness_id: negative-repeat-fast-vote
+  kind: negative
+  description: An acceptor votes once per ballot.
+  steps:
+  - *id001
+  - *id006
+  - *id002
+  - *id003
+  - action: FastVote
+    arguments:
+    - a0
+    - '0'
+    - v1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:f85de7674e8edc053b85b395d06eb79371f61540bf11224d6a95ca4b0f0bea99
+- witness_id: negative-fast-vote-after-higher-promise
+  kind: negative
+  description: A higher promise fences an old fast ballot.
+  steps:
+  - *id001
+  - *id002
+  - *id008
+  - *id009
+  - *id003
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:902a25ec9a13eb6017f092a391a249e8895cd8edacf03bf2d4b284f343081bc5
+- witness_id: negative-prepare-fast-ballot
+  kind: negative
+  description: Recovery uses a classic ballot.
+  steps:
+  - action: Prepare
+    arguments:
+    - '0'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:5cc6d082f973fe063f9dec2299d8839b53a69e3e18ea8d841ba2a8c989c05848
+- witness_id: negative-repeat-prepare
+  kind: negative
+  description: A recovery prepare is sent once.
+  steps:
+  - *id008
+  - *id008
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:7acc6b4f9fa9f5c958395c0ede614cb83ee3af2955243ed13a8598b552d7558d
+- witness_id: negative-promise-before-prepare
+  kind: negative
+  description: A promise requires a prepare request.
+  steps:
+  - *id009
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:288ad2052cfa2076454e8686338aaa4bf4cf9891e1f60f8e31f08c5029f2f258
+- witness_id: negative-repeat-promise
+  kind: negative
+  description: A promise strictly raises the acceptor's ballot.
+  steps:
+  - *id008
+  - *id009
+  - *id009
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ac4b61293c8be37f4203e81df024a3ac69829dcb1072bcc9b5dbbc416c66c5db
+- witness_id: negative-recover-one-promise
+  kind: negative
+  description: One of three promises is not a classic quorum.
+  steps:
+  - *id001
+  - *id008
+  - *id009
+  - *id012
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:c6173f48abc3d1b64441e2990c8a6410a1ef91e0d083da9b4bf697341272b73d
+- witness_id: negative-recover-before-prepare
+  kind: negative
+  description: Recovery needs quorum promises.
+  steps:
+  - *id001
+  - *id012
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:caf8b184c5d7ca5db5c2ac89325bc6764c347c37db5ef0754601f87456e27e8f
+- witness_id: negative-forced-recovery-wrong-value
+  kind: negative
+  description: Recovery cannot discard the only potentially chosen value.
+  steps:
+  - *id001
+  - *id006
+  - *id002
+  - *id003
+  - *id004
+  - *id010
+  - *id008
+  - *id009
+  - *id011
+  - *id016
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:546d900520944e3a94d13331b97af974d875a716970a5e6867b033080268150e
+- witness_id: negative-repeat-recovery
+  kind: negative
+  description: A classic ballot has one coordinator request.
+  steps:
+  - *id001
+  - *id006
+  - *id002
+  - *id003
+  - *id004
+  - *id010
+  - *id008
+  - *id009
+  - *id011
+  - *id012
+  - *id012
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:3f99aeff78704982ad1bc0f80651226ac0fdf60ce9883492a1704df0410ce45d
+- witness_id: negative-second-recovery-value
+  kind: negative
+  description: A coordinator cannot send two values in one classic ballot.
+  steps:
+  - *id001
+  - *id006
+  - *id002
+  - *id003
+  - *id004
+  - *id010
+  - *id008
+  - *id009
+  - *id011
+  - *id012
+  - *id016
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:d64241595bad0e2c1b6cfcd8074718306def1cdb68aaa77847e099331aa479bc
+- witness_id: negative-classic-vote-before-request
+  kind: negative
+  description: A classic vote needs the recovery request.
+  steps:
+  - *id013
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:276a0352fc5a26c16ac6afcc029d96c9ad144b5015612843d124a6cd857d9a1e
+- witness_id: negative-classic-vote-fast-ballot
+  kind: negative
+  description: Classic voting cannot target a fast ballot.
+  steps:
+  - action: ClassicVote
+    arguments:
+    - a0
+    - '0'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:11ad6cb0e9ee6dd054cfea14c22f7f71aa95221da08f30fd06dab68e8f32a3aa
+- witness_id: negative-classic-vote-after-higher-promise
+  kind: negative
+  description: A vote below a later promise is fenced.
+  steps:
+  - *id001
+  - *id008
+  - *id009
+  - *id011
+  - *id012
+  - action: Prepare
+    arguments:
+    - '2'
+    post: {}
+  - action: Promise
+    arguments:
+    - a0
+    - '2'
+    post: {}
+  - *id013
+  config: medium
+  machine_validated: true
+  audit_result_digest: sha256:440175abdbcadc5e610cf07218e89ffdf70e907eacfd12e0784d9dec26e68661
+- witness_id: negative-repeat-classic-vote
+  kind: negative
+  description: An acceptor casts one classic vote per ballot.
+  steps:
+  - *id001
+  - *id006
+  - *id002
+  - *id003
+  - *id004
+  - *id010
+  - *id008
+  - *id009
+  - *id011
+  - *id012
+  - *id013
+  - *id013
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:2a2d9f5a492f904dfa98e11870e23ef173300abd4386b82e0425d7199da2ff90
+- witness_id: negative-learn-no-votes
+  kind: negative
+  description: Opening a fast ballot does not choose.
+  steps:
+  - *id001
+  - *id002
+  - *id015
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:954474d7719287bcfc85f336dc3b0b2ba0f01d4ae6f49dd40083b2aaacc3ed4c
+- witness_id: negative-learn-fast-minority
+  kind: negative
+  description: Two votes are short of the three-node fast quorum.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id015
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:2d17262ec4c0eab35a282c341ff5f9c2945103f357067fcfa235d44d8c91a75f
+- witness_id: negative-learn-collision
+  kind: negative
+  description: A collision without recovery is not learned.
+  steps:
+  - *id001
+  - *id006
+  - *id002
+  - *id003
+  - *id007
+  - *id015
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:6b5945305782c5f5bd89baad85604d1f4ab2683a2ffccd47e9c6c577e8e19d22
+- witness_id: negative-learn-classic-minority
+  kind: negative
+  description: One classic vote is not a classic quorum.
+  steps:
+  - *id001
+  - *id006
+  - *id002
+  - *id003
+  - *id004
+  - *id010
+  - *id008
+  - *id009
+  - *id011
+  - *id012
+  - *id013
+  - *id015
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:7a96f3d8509530eefade38072496aa354afa2640cf1d1e6b41a43a9da155f6b0

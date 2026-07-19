@@ -180,6 +180,19 @@ gates. The task has 47/47 audited traces, 12/12 killed mutants with no
 timeouts, and nine fairness cases. Independent artifact-to-oracle review,
 blind reconstruction, and release signoff remain outstanding.
 
+Public dev task 3, `fast-paxos`, models one initial fast ballot followed by
+classic collision recovery. It preserves distinct quorum families, direct
+conflicting fast votes, Lamport's O4 potentially-chosen test over reporting
+and fast-quorum intersections, forced versus free recovery choices, ballot
+fencing, and ballot-local learning. The final task digest is
+`sha256:024b1b6dbc4b172eb1d2f9fdce1f323fae6fbc5d6961a147296f6bfd8aa0eb2b`.
+Direct TLA+ and translated PlusCal pass all ten gates in networkless Docker
+with identical projected execution scopes. The task has 48/48 audited traces,
+12/12 killed mutants, eight fairness cases, and a private evaluator that
+passes the 23-configuration candidate-API isolation audit. Independent
+artifact-to-oracle review, blind reconstruction, and release signoff remain
+outstanding.
+
 Scored task 1, internally `scored-001`, is an expert PPoPP 2020 Wait-Free
 Eras reclamation task. It preserves indexed per-held-object era reservations,
 tagged slow requests, helper parent and handoff guards, help-before-era
@@ -801,9 +814,9 @@ Before claiming completion:
 
 ## Immediate next actions
 
-1. Complete public dev task 3, artifact-backed Fast Paxos, including direct
-   references, collision/recovery trace and mutant evidence, equivalent
-   direct-TLA+/PlusCal submissions, and networkless Docker scoring.
+1. Construct public dev task 4 from the pinned Flexible Paxos artifact,
+   preserving phase-specific quorum intersection and recovery semantics with
+   equivalent direct-TLA+/PlusCal evidence.
 2. Replace the rejected SCQ draft with a new source-justified candidate whose
    abstract history explicitly represents pending-operation ownership.
 3. Complete the audited EEMARQ OPODIS 2022 source dossier as the next expert

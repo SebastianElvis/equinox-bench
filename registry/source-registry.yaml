@@ -444,3 +444,15 @@ sources:
     license_verified: true
     public_tla_exposure: none
     notes: Primary source for indexed era reservations, bounded fast protection, tagged published slow requests, helper parent/handoff reservations, help-before-era-advance, and ordered two-pass cleanup. The artifact has no root license, so redistribution is restricted to files with complete notices. The paper is archived at docs/related-work/2020-universal-wait-free-memory-reclamation-ppopp.pdf with SHA-256 089003cf035399ae2b7165c601b3052f6b8bb277d3ea9e1464d9090851c440b4; adjacent paper and artifact rights records preserve the licensing boundary.
+  - source_id: tlaplus-examples-simplified-fast-paxos
+    title: Fast Paxos
+    kind: paper_and_executable_artifact
+    url: https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/SimplifiedFastPaxos
+    revision: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+    venue: Distributed Computing
+    year: 2006
+    doi: 10.1007/s00446-006-0005-x
+    license: MIT artifact; author-hosted paper has no asserted open-content license
+    license_verified: true
+    public_tla_exposure: full
+    notes: The benchmark preserves the initial fast ballot, direct conflicting votes, separate classic and fast quorum families, Lamport's O4 potentially-chosen recovery test, forced/free collision recovery, ballot fencing, and ballot-local learning. The author-hosted paper is archived privately at docs/related-work/2006-lamport-fast-paxos-distributed-computing.pdf with SHA-256 d7d0d6f8c8d7a328e055350b569e853dcb1ee057f4ce271895bd6fac92ffea46 and requires redistribution review. The pinned artifact TLA+ and MIT license are archived separately.
