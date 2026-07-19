@@ -235,6 +235,20 @@ five fairness counterfactuals, and a 21-configuration candidate-API isolation
 audit. Independent artifact-to-oracle review, blind reconstruction, and
 release signoff remain.
 
+Public dev task 8, `byzantine-broadcast`, isolates authenticated asynchronous
+reliable broadcast with a correct or Byzantine designated transmitter. It
+distinguishes set-valued identity evidence from duplicate messages, selective
+Byzantine equivocation from identity forgery, the `N-2T` relay threshold from
+the `N-T` delivery threshold, and correct-action fairness from Byzantine
+cooperation. Its final task digest is
+`sha256:bc6b9a0127d92f42f22add3e0d8ca07a4a9763b3644cde2a381deeb465316ed1`.
+Direct TLA+ and genuine PlusCal pass all ten gates in networkless Docker and
+produce exactly matching projected scopes: 5 edge, 11,656 small, and 42,969
+medium distinct states. The task has 40/40 validated traces, 12/12 killed
+mutants, four fairness cases, and an 11-configuration candidate-API isolation
+audit. Independent adjudication, blind reconstruction, and release signoff
+remain.
+
 Scored task 1, internally `scored-001`, is an expert PPoPP 2020 Wait-Free
 Eras reclamation task. It preserves indexed per-held-object era reservations,
 tagged slow requests, helper parent and handoff guards, help-before-era

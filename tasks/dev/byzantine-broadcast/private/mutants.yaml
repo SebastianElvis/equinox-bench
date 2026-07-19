@@ -1,0 +1,155 @@
+schema_version: '1.0'
+task_id: byzantine-broadcast
+mutants:
+- mutant_id: correct-broadcast-partial
+  kind: dropped_guard
+  description: A correct sender may omit correct recipients.
+  changed_assumption: A correct sender may omit correct recipients.
+  distinguishing_witness: negative-correct-broadcast-subset
+  machine_distinguished: true
+  audit_result_digest: sha256:7b2f7e94abc6182c72c2179c399f94692174a562f21dd2605bb3e10fe05c00ec
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - liveness
+  - robustness
+- mutant_id: repeat-broadcast
+  kind: dropped_guard
+  description: The designated sender may broadcast repeatedly.
+  changed_assumption: The designated sender may broadcast repeatedly.
+  distinguishing_witness: negative-repeat-broadcast
+  machine_distinguished: true
+  audit_result_digest: sha256:7bd3f532a8856c5fb5ccd4be123e7fee62563d4bfbcc924e5932a3fa0f2c5ab5
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - safety
+  - robustness
+- mutant_id: faulty-send-echo
+  kind: fault_model_omission
+  description: Faulty nodes may execute the correct SendEcho action.
+  changed_assumption: Faulty nodes may execute the correct SendEcho action.
+  distinguishing_witness: negative-faulty-protocol-echo
+  machine_distinguished: true
+  audit_result_digest: sha256:a0cb43b48cadb2a3124c02770e02f57c5851c8c3ccdbe0be688ad0042fd68248
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: weak-relay-threshold
+  kind: quorum_threshold
+  description: One fewer identity is sufficient to relay.
+  changed_assumption: One fewer identity is sufficient to relay.
+  distinguishing_witness: negative-echo-below-relay-threshold
+  machine_distinguished: true
+  audit_result_digest: sha256:b961627d5c2ca53e413f5f9ea9e14a0cd2574889f9104b8dd0cc1aa2ac43f803
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: strict-relay-threshold
+  kind: quorum_threshold
+  description: Relay incorrectly requires the delivery threshold.
+  changed_assumption: Relay incorrectly requires the delivery threshold.
+  distinguishing_witness: positive-relay-threshold
+  machine_distinguished: true
+  audit_result_digest: sha256:86ecc2fa04a6aa6f3030d49ed8d9fd1616d216f741693ec11c1cc2a8672df2e0
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - safety
+  - robustness
+- mutant_id: forge-correct-echo
+  kind: fault_model_omission
+  description: Any identity may be received before it sends.
+  changed_assumption: Any identity may be received before it sends.
+  distinguishing_witness: negative-receive-unsent-correct
+  machine_distinguished: true
+  audit_result_digest: sha256:ca3c9304721b7ca7424056e6f85ad28e7a040bffdf6171efb663a77fbffd3db3
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: disallow-faulty-echo
+  kind: fault_model_omission
+  description: Faulty identities cannot selectively echo.
+  changed_assumption: Faulty identities cannot selectively echo.
+  distinguishing_witness: positive-faulty-echo-before-start
+  machine_distinguished: true
+  audit_result_digest: sha256:6a7f4a1afdee21e182873a4f690bc6bedbbfb894e304776d3e209e01a6e03220
+  failed_gates:
+  - positive_inclusion
+  - under_specification
+- mutant_id: duplicate-receive
+  kind: missing_acknowledgement
+  description: Duplicate receipt actions remain enabled.
+  changed_assumption: Duplicate receipt actions remain enabled.
+  distinguishing_witness: negative-duplicate-faulty-receipt
+  machine_distinguished: true
+  audit_result_digest: sha256:a3b147aacd33fe449539f6128e0b2cffec526e7352db613da10f0cd6fee67f57
+  failed_gates:
+  - negative_exclusion
+- mutant_id: weak-delivery-threshold
+  kind: quorum_threshold
+  description: The relay threshold is incorrectly sufficient to deliver.
+  changed_assumption: The relay threshold is incorrectly sufficient to deliver.
+  distinguishing_witness: negative-deliver-two-identities
+  machine_distinguished: true
+  audit_result_digest: sha256:9de796747aa0d6be191540099014f0125198e56da2a867be3ee4e0d3fd2d0778
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: strict-delivery-threshold
+  kind: quorum_threshold
+  description: Delivery requires more than N minus T identities.
+  changed_assumption: Delivery requires more than N minus T identities.
+  distinguishing_witness: positive-deliver-correct-threshold
+  machine_distinguished: true
+  audit_result_digest: sha256:ff55165af805d0ed01ecd88d910ba1ae99e3c81a2035c00489501f55a0b19127
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: omit-receive-fairness
+  kind: weakened_fairness
+  description: Correct-to-correct echo receipt has no weak fairness.
+  changed_assumption: Correct-to-correct echo receipt has no weak fairness.
+  distinguishing_witness: no-receive-progress
+  machine_distinguished: true
+  audit_result_digest: sha256:ff5079443dc5c55beb93e107cbcff8c7a1f9971058e4333ebf77156fd6ece835
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: omit-deliver-fairness
+  kind: weakened_fairness
+  description: Enabled delivery has no weak fairness.
+  changed_assumption: Enabled delivery has no weak fairness.
+  distinguishing_witness: no-deliver-progress
+  machine_distinguished: true
+  audit_result_digest: sha256:ef328952a459569c940d9c28227304f7123d7cc9959d026a11b1b5334ea95421
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+  - robustness

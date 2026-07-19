@@ -98,6 +98,12 @@ up-to-date voting, conflict truncation, current-term commitment, and
 state-machine application. Its direct and genuine PlusCal goldens pass all ten
 gates in networkless Docker, with 53 validated traces, 13 killed mutants, and
 five fairness counterfactuals.
+The public Byzantine Broadcast task adds a correct-or-faulty designated
+transmitter, authenticated distinct-sender evidence, selective Byzantine
+equivocation, separate relay/delivery thresholds, and conditional
+correct-action progress. Direct and genuine PlusCal goldens match exactly
+across every scope and pass all ten gates, with 40 validated traces and 12
+killed mutants.
 Scored-set construction now includes an audited expert Wait-Free Eras memory
 reclamation task from PPoPP 2020. It has 40 machine-audited traces, 13 killed
 mutants, five fairness cases, matching local/networkless-Docker all-gate

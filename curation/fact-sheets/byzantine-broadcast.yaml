@@ -1,0 +1,50 @@
+schema_version: "1.0"
+task_id: byzantine-broadcast
+title: authenticated-byzantine-broadcast
+summary: >
+  A one-round asynchronous Byzantine broadcast in which authenticated
+  identities relay one echo at N-2T and deliver at N-T, with selective
+  Byzantine equivocation and conditional correct-process progress.
+selection_rationale: >
+  The task makes authentication, distinct-sender counting, two nearby
+  thresholds, faulty-transmitter behavior, reliable correct channels, and
+  fairness all independently observable. The pinned TLA+ artifact and primary
+  paper provide an unusually strong audit trail for an NL-to-TLA+ benchmark.
+references:
+  - title: Simulating Authenticated Broadcasts to Derive Simple Fault-Tolerant Algorithms
+    venue: Distributed Computing 1987
+    doi: https://doi.org/10.1007/BF01667080
+    paper_url: https://cseweb.ucsd.edu/classes/wi09/cse223a/srikanthTouegNew.pdf
+    license: publisher-copyright-research-copy
+  - title: Official TLA+ Examples bcastByz artifact
+    venue: TLA+ Examples
+    artifact_url: https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/bcastByz
+    license: MIT
+  - title: Counter Attack on Byzantine Generals
+    venue: FMCAD 2013
+    doi: https://doi.org/10.1109/FMCAD.2013.6679411
+    paper_url: https://arxiv.org/abs/1210.3846
+    license: arXiv-nonexclusive-distribution
+provenance_kind: artifact
+domain: distributed
+category: byzantine-agreement-broadcast
+difficulty: hard
+has_liveness: true
+multiphase: true
+semantics_frozen: true
+required_mechanisms:
+  - authenticated distinct-sender echo evidence
+  - selective Byzantine equivocation without identity forgery
+  - N-2T relay and N-T delivery thresholds
+  - correct-versus-Byzantine transmitter behavior
+  - conditional validity and relay under correct-action fairness
+scope_exclusions:
+  - signatures and cryptographic verification
+  - multi-value or multi-instance reliable broadcast
+  - total-order broadcast
+  - probabilistic Byzantine agreement
+curator_status: audited
+remaining_reviews:
+  - blind reconstruction
+  - independent source/model adjudication
+

@@ -82,10 +82,16 @@ tasks:
   curator_status: planned
 - task_id: dev-08
   original_name: Byzantine Broadcast
-  source_id: tlaplus-examples
+  source_id: bcastbyz-srikanth-toueg-1987
   artifact_path: specifications/bcastByz
   split: dev
-  curator_status: planned
+  executable_task_id: byzantine-broadcast
+  golden_oracle_validated: true
+  curator_status: audited
+  remaining_reviews:
+    - independent artifact-to-oracle adjudication
+    - blind reconstruction
+    - release signoff
 - task_id: dev-09
   original_name: Asynchronous Byzantine Agreement
   source_id: tlaplus-examples
