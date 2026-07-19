@@ -15,6 +15,7 @@ from .curation import (
     audit_trace_corpus,
     record_mutant_audit,
 )
+from .contracts import lint_task_contract
 from .models import SourceRegistry
 from .registry import validate_allocation_registry
 from .results import summarize_jsonl
@@ -35,6 +36,9 @@ def _parser() -> argparse.ArgumentParser:
     validate_sub = sub.add_parser("validate-submission")
     validate_sub.add_argument("task", type=Path)
     validate_sub.add_argument("submission", type=Path)
+
+    lint_contract = sub.add_parser("lint-contract")
+    lint_contract.add_argument("task", type=Path)
 
     score = sub.add_parser("score")
     score.add_argument("task", type=Path)
@@ -117,6 +121,10 @@ def main(argv: list[str] | None = None) -> int:
             manifest = validate_submission(task, args.submission)
             print(json.dumps({"valid": True, "mode": manifest.mode}, indent=2))
             return 0
+        if args.command == "lint-contract":
+            result = lint_task_contract(args.task)
+            print(json.dumps(result, indent=2, sort_keys=True))
+            return 0 if result["valid"] else 2
         if args.command == "score":
             if args.docker:
                 result = score_in_docker(

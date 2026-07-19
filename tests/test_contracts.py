@@ -1,0 +1,66 @@
+from __future__ import annotations
+
+from copy import deepcopy
+from pathlib import Path
+
+import yaml
+
+from tla_agent_bench.contracts import lint_observable_contract
+from tla_agent_bench.models import TaskSpec
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _bosco_payload() -> dict:
+    return yaml.safe_load((ROOT / "tasks/dev/bosco/task.yaml").read_text())
+
+
+def test_exact_observable_contract_passes() -> None:
+    task = TaskSpec.model_validate(_bosco_payload())
+    result = lint_observable_contract(task)
+    assert result["valid"], result["issues"]
+
+
+def test_undefined_alias_and_unquoted_enum_fail() -> None:
+    payload = deepcopy(_bosco_payload())
+    payload["observable"]["variables"][0]["tla_type"] = "[Node -> Phase]"
+    payload["observable"]["variables"][1]["tla_type"] = "[Node -> {idle, ready}]"
+    result = lint_observable_contract(TaskSpec.model_validate(payload))
+    assert not result["valid"]
+    messages = " ".join(issue["message"] for issue in result["issues"])
+    assert "Phase" in messages
+    assert "idle" in messages
+    assert "ready" in messages
+
+
+def test_explicit_public_alias_passes() -> None:
+    payload = deepcopy(_bosco_payload())
+    payload["observable"]["type_definitions"] = {
+        "Phase": '{"idle", "ready"}',
+        "Envelope": "[sender : Node, phase : Phase]",
+    }
+    payload["observable"]["variables"][0]["tla_type"] = "[Node -> Phase]"
+    payload["observable"]["variables"][1]["tla_type"] = "SUBSET Envelope"
+    task = TaskSpec.model_validate(payload)
+    result = lint_observable_contract(task)
+    assert result["valid"], result["issues"]
+
+
+def test_informal_record_description_fails() -> None:
+    payload = deepcopy(_bosco_payload())
+    payload["observable"]["variables"][0]["tla_type"] = "set of sender/value records"
+    result = lint_observable_contract(TaskSpec.model_validate(payload))
+    codes = {issue["code"] for issue in result["issues"]}
+    assert "informal-type-syntax" in codes
+    assert "undefined-type-name" in codes
+
+
+def test_cyclic_public_aliases_fail() -> None:
+    payload = deepcopy(_bosco_payload())
+    payload["observable"]["type_definitions"] = {
+        "Left": "Right",
+        "Right": "Left",
+    }
+    result = lint_observable_contract(TaskSpec.model_validate(payload))
+    assert any(issue["code"] == "cyclic-type-alias" for issue in result["issues"])

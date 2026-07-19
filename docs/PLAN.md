@@ -34,11 +34,20 @@ typed task/submission/result schemas and the following CLIs:
 
 - `validate-task`
 - `validate-submission`
+- `lint-contract`
 - `score`
 - `audit-traces`
 - `record-mutant-audit`
 - `audit-evaluator-api`
 - registry/source validation and agent-run summarization commands
+
+`lint-contract` is now a non-legacy corpus gate for the public observable API.
+It rejects undefined type aliases, unquoted enum atoms, prose-shaped type
+descriptions, unbalanced expressions, and cyclic aliases. Curators may publish
+reusable aliases only through `observable.type_definitions`. The command is
+separate from `validate-task` while the 39 known legacy contract defects are
+being migrated, so it can guide repair without making unrelated historical
+task packages unloadable.
 
 The evaluator has package/build, execution, non-vacuity, positive-inclusion,
 negative-exclusion, under-specification, over-specification, safety, liveness,
@@ -991,18 +1000,18 @@ Before claiming completion:
 1. Finish the Expert-B-corrected `scored-005` Red Belly task: complete the
    exact-new-digest mutant sweep, freeze the audit, rerun both goldens in the
    networkless image, and immediately calibrate Fable 5 and GPT-5.6 Sol.
-2. Finish the corrected Bosco development task after its exact observable
-   record schema is public, then publish the direct/PlusCal evidence without
-   counting Docker-contention timeouts as semantic failures.
-3. Complete dev task 12 from the pinned Chang–Roberts ring-election artifact
+2. Complete dev task 12 from the pinned Chang–Roberts ring-election artifact
    and primary paper, with source-justified fairness and exact observable
    types.
-4. Audit every already constructed task for hidden record layouts, enum
-   encodings, or aliases that are only implicit in evaluator wrappers. Repair
-   and re-freeze any task whose public manifest does not give an exact
-   candidate-facing representation. The completed first audit found 8 passes,
-   27 prompt-only contracts, and 12 blockers across 47 committed tasks; see
+3. Repair and re-freeze the remaining observable-contract blockers, starting
+   with Byzantine Paxos after the corrected Transaction Commit package. Then
+   migrate all prompt-only manifests through `lint-contract`. The completed
+   first audit found 8 passes, 27 prompt-only contracts, and 12 blockers across
+   47 committed tasks; see
    [`docs/OBSERVABLE-API-AUDIT.md`](OBSERVABLE-API-AUDIT.md).
+4. Add candidate-property diagnostics and counterfactual submissions for the
+   nine tasks whose required `Safety` or `Liveness` operator is currently only
+   parsed, not semantically evaluated.
 5. Rebuild and digest-pin the evaluator image from the current source, then
    regenerate golden evidence. The current frozen image predates the
    deterministic state-metric aggregation fix even though its correctness

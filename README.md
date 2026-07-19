@@ -159,6 +159,7 @@ review and blind reconstruction remain pending.
 uv sync --extra dev
 ./scripts/fetch-tools
 uv run tlabench validate-task tasks/dev/token-ring-mutex --private
+uv run tlabench lint-contract tasks/dev/bosco
 uv run tlabench validate-submission \
   tasks/dev/token-ring-mutex \
   examples/submissions/token-ring-mutex/golden

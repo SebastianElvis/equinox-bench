@@ -78,6 +78,7 @@ class RequiredAction(StrictModel):
 
 
 class ObservableInterface(StrictModel):
+    type_definitions: dict[Identifier, str] = Field(default_factory=dict)
     variables: list[ObservableVariable]
     actions: list[RequiredAction]
     required_operators: list[Identifier] = Field(
@@ -93,6 +94,8 @@ class ObservableInterface(StrictModel):
         ):
             if len(values) != len(set(values)):
                 raise ValueError(f"duplicate {label} name")
+        if any(not value.strip() for value in self.type_definitions.values()):
+            raise ValueError("observable type definitions may not be empty")
         return self
 
 
