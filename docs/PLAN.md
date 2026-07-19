@@ -208,6 +208,18 @@ recorded, and local plus networkless-Docker goldens pass all ten gate
 families. Independent blind reconstruction and release signoff remain
 outstanding.
 
+Its immediate seed-1 frontier checkpoint is complete. Fable 5 used 311,678
+tokens and produced no valid package. GPT-5.6 Sol used 4,293,002 verified
+tokens and produced a valid package, but failed execution, negative exclusion,
+over-specification, safety, and robustness while passing the other five gate
+families. Both are eligible official token-limit failures, and Sol's stable
+five-gate semantic failure is early evidence that this task is not merely
+resource-hard. Networkless rescoring reproduced all verdicts and digests.
+However, the aggregate distinct-state diagnostic varied across identical
+counterexample runs (21,076, 22,054, and 23,745); deterministic failing-run
+metrics are now an evaluator acceptance blocker even though correctness
+verdicts remained stable.
+
 The first SCQ-derived `scored-002` draft was rejected before freeze. Its
 physical-slot model permitted an earlier pending dequeue to own a subsequently
 published value, but its projected `contents` removed that value only at the
@@ -830,6 +842,9 @@ Before claiming completion:
    semantic successes and evaluator defects into the following batch.
 5. Continue building public and scored tasks in parallel while running the
    complete three-seed schedule on the frozen 30-task pilot.
+6. Make diagnostic state metrics deterministic for early-counterexample runs,
+   then add a regression test that repeated scoring produces byte-equivalent
+   redacted results.
 
 ## Incremental repository policy
 

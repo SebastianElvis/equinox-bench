@@ -92,6 +92,28 @@ The current results are pilot diagnostics, not a release score:
 | ordered-delta-progress-tracking v1.1 | Codex / GPT-5.6 Sol | 1 | 1,230,385 | 10/10 gates passed; independent Docker rescore reproduced | fail: token limit |
 | byzantine-transaction-fallback | Claude Code / Fable 5 | 1 | 260,437 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
 | byzantine-transaction-fallback | Codex / GPT-5.6 Sol | 1 | 2,749,139 | 10/10 gates passed; networkless runner score | fail: token limit |
+| scored-001 Wait-Free Eras | Claude Code / Fable 5 | 1 | 311,678 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
+| scored-001 Wait-Free Eras | Codex / GPT-5.6 Sol | 1 | 4,293,002 | 5/10 gates passed; semantic failures reproduced networklessly | fail: token limit and semantic error |
+
+The seed-1 Wait-Free Eras checkpoint used frozen task digest
+`sha256:d4582da01c081e2c7955622c393a1a8c66d4db89c4c71a9fa14da84dc831a0ea`.
+Claude Code 2.1.214 with Fable 5 used 311,678 tokens, 646.615 seconds, and
+six tool calls before token termination without a manifest, so its semantic
+quality is unmeasured. Codex CLI 0.142.5 with GPT-5.6 Sol used 4,293,002
+verified tokens, 1,296.420 seconds, and 28 tool calls. Its valid submission
+passed package/build, non-vacuity, positive inclusion, under-specification,
+and liveness, but failed execution, negative exclusion, over-specification,
+safety, and robustness. Its submission digest is
+`sha256:ce4c39060ed618ec3661ef76b4eb4e562c346e3cdc1d8acd8b9e2e6e7bba3737`.
+Independent networkless rescoring reproduced every gate verdict and both
+digests. Thus the task is resource-hard for both target models and also
+semantically hard for this Sol run; Fable's semantic hardness remains unknown.
+
+The redacted `tlc_distinct_states` diagnostic varied across the Sol score and
+two identical networkless rescores: 21,076, 22,054, and 23,745. Every verdict
+and digest remained stable, and the non-redacted audit found no timeout. This
+is an evaluator determinism defect in aggregating early-counterexample state
+counts, not an eligibility problem. It must be fixed before release acceptance.
 
 The seed-1 Byzantine transaction fallback checkpoint used the frozen
 prompt/task digest
