@@ -1,0 +1,39 @@
+schema_version: "1.0"
+task_id: hybrid-logical-clock
+title: Hybrid Logical Clock
+summary: >
+  A finite distributed-clock model that combines imperfect synchronized
+  physical clocks with a logical tie-breaking counter, independently delayed
+  messages, lexicographic causality, and bounded displacement.
+selection_rationale: >
+  This is a recognizable medium public anchor with a published PlusCal model
+  and a documented long counterexample to a plausible naive design. It tests
+  case-complete receive logic and causal reasoning without the additional
+  complexity of consensus, storage, or faults.
+references:
+  - title: Logical Physical Clocks
+    venue: OPODIS 2014
+    doi: https://doi.org/10.1007/978-3-319-14472-6_2
+    paper_url: https://cse.buffalo.edu/tech-reports/2014-04.pdf
+  - title: Official TLA+ Examples HLC index
+    url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/HLC/README.md
+    pinned_commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+    license: MIT index
+  - title: Author's HLC PlusCal models
+    url: https://github.com/muratdem/HLC
+    pinned_commit: 8af59b54db44656f34166019d8d0eb74314c0256
+    license: incomplete MIT declaration; do not redistribute code
+provenance_kind: new_oracle
+domain: distributed
+category: election-membership-clocks-snapshots-termination
+difficulty: medium
+has_liveness: true
+multiphase: false
+semantics_frozen: false
+curator_status: draft
+remaining_reviews:
+  - independent finite oracle construction
+  - exhaustive trace and mutant audit
+  - independent source/model review
+  - blind reconstruction
+  - release signoff
