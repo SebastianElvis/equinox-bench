@@ -1000,7 +1000,9 @@ Before claiming completion:
 4. Audit every already constructed task for hidden record layouts, enum
    encodings, or aliases that are only implicit in evaluator wrappers. Repair
    and re-freeze any task whose public manifest does not give an exact
-   candidate-facing representation.
+   candidate-facing representation. The completed first audit found 8 passes,
+   27 prompt-only contracts, and 12 blockers across 47 committed tasks; see
+   [`docs/OBSERVABLE-API-AUDIT.md`](OBSERVABLE-API-AUDIT.md).
 5. Rebuild and digest-pin the evaluator image from the current source, then
    regenerate golden evidence. The current frozen image predates the
    deterministic state-metric aggregation fix even though its correctness
