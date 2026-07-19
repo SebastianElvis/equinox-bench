@@ -112,10 +112,16 @@ tasks:
     - release signoff
 - task_id: dev-10
   original_name: Bosco
-  source_id: tlaplus-examples
+  source_id: tlaplus-examples-bosco
   artifact_path: specifications/bosco
   split: dev
-  curator_status: planned
+  executable_task_id: bosco
+  golden_oracle_validated: true
+  curator_status: audited
+  remaining_reviews:
+    - independent artifact-to-oracle adjudication
+    - blind reconstruction
+    - release signoff
 - task_id: dev-11
   original_name: Transaction Commit
   source_id: gray-lamport-transaction-commit-2006

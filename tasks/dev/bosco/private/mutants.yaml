@@ -1,0 +1,208 @@
+schema_version: '1.0'
+task_id: bosco
+mutants:
+- mutant_id: weak-response-threshold
+  kind: quorum_threshold
+  description: One fewer distinct responder completes collection.
+  changed_assumption: One fewer distinct responder completes collection.
+  distinguishing_witness: negative-fallback-two-responders
+  machine_distinguished: true
+  audit_result_digest: sha256:36dace732aa0138409ec964b21d407310a0ad249e05044479dd7c67d42d68cb1
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: count-records-as-responders
+  kind: duplicate_message
+  description: Equivocating records count as separate responding identities.
+  changed_assumption: Equivocating records count as separate responding identities.
+  distinguishing_witness: negative-fallback-two-responders
+  machine_distinguished: true
+  audit_result_digest: sha256:18bb6bac620a7dba4be26ac783260f795966d912ed4be402e0da67ad2b847c31
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: weak-high-threshold
+  kind: quorum_threshold
+  description: Three matching records decide in the four-node scope.
+  changed_assumption: Three matching records decide in the four-node scope.
+  distinguishing_witness: negative-early-three-votes
+  machine_distinguished: true
+  audit_result_digest: sha256:ac7110a62b7efc9042e74e4b02f42ac600869b50053abd55c576eefed95e6a50
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: strict-high-threshold
+  kind: quorum_threshold
+  description: The fast path waits for one extra matching record.
+  changed_assumption: The fast path waits for one extra matching record.
+  distinguishing_witness: positive-high-threshold-zero
+  machine_distinguished: true
+  audit_result_digest: sha256:fa2e07dd5bbb5792369a845a0c43a2f2f734c96642ba4d9b7d044a71fd0a7cb6
+  failed_gates:
+  - execution
+  - non_vacuity
+  - positive_inclusion
+  - under_specification
+  - over_specification
+  - liveness
+  - robustness
+- mutant_id: weak-low-threshold
+  kind: quorum_threshold
+  description: One matching record is treated as a fallback majority.
+  changed_assumption: One matching record is treated as a fallback majority.
+  distinguishing_witness: positive-tie-retains-zero
+  machine_distinguished: true
+  audit_result_digest: sha256:d19d2c6a901982faacbd2da7286e105d0b9146110690284b988c95d00c9fd44b
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+- mutant_id: strict-low-threshold
+  kind: quorum_threshold
+  description: A valid two-record fallback estimate is ignored.
+  changed_assumption: A valid two-record fallback estimate is ignored.
+  distinguishing_witness: positive-unique-zero-fallback
+  machine_distinguished: true
+  audit_result_digest: sha256:f2b2686aa74efa1da3d3f87f224c712735fa6400a57c54985a3898e98dee44a0
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: forge-correct-vote
+  kind: fault_model_omission
+  description: A receiver may invent a vote under a correct identity.
+  changed_assumption: A receiver may invent a vote under a correct identity.
+  distinguishing_witness: negative-unsent-correct-vote
+  machine_distinguished: true
+  audit_result_digest: sha256:3d7f4fcd7ccd1c34d2b09598a9b471eb3f965dbf4706ef3d2f88cd188d1b0e7d
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: disallow-byzantine-equivocation
+  kind: fault_model_omission
+  description: A Byzantine identity may expose only one value per receiver.
+  changed_assumption: A Byzantine identity may expose only one value per receiver.
+  distinguishing_witness: positive-faulty-equivocation
+  machine_distinguished: true
+  audit_result_digest: sha256:70260cc811d4a848ffcebdb8ae9c7f69febc8edb9a2cc70a0b6b3b3ace4810a2
+  failed_gates:
+  - non_vacuity
+  - positive_inclusion
+  - under_specification
+  - liveness
+- mutant_id: fallback-ignores-fast-priority
+  kind: dropped_guard
+  description: Fallback remains enabled when a high-threshold value exists.
+  changed_assumption: Fallback remains enabled when a high-threshold value exists.
+  distinguishing_witness: negative-fallback-overrides-high
+  machine_distinguished: true
+  audit_result_digest: sha256:461d80252443504ec44a275da1e99180f72ce8f6f072c19f8b48d2aa922a7fc0
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: fallback-always-proposal
+  kind: dropped_guard
+  description: A unique low-threshold value never updates the estimate.
+  changed_assumption: A unique low-threshold value never updates the estimate.
+  distinguishing_witness: positive-unique-zero-fallback
+  machine_distinguished: true
+  audit_result_digest: sha256:cf1752ff97d4f6140653ec65a1ef6420409627ab783064b476dca085c7baaf74
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: fallback-arbitrary-tie
+  kind: dropped_guard
+  description: A tie may change the local estimate arbitrarily.
+  changed_assumption: A tie may change the local estimate arbitrarily.
+  distinguishing_witness: negative-tie-changes-proposal
+  machine_distinguished: true
+  audit_result_digest: sha256:2d34614a676ddf8c46c4f532321b5a74f99a6167c7b73a9f376565d2ba060cec
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: send-arbitrary-value
+  kind: fault_model_omission
+  description: A correct sender may vote for a value other than its proposal.
+  changed_assumption: A correct sender may vote for a value other than its proposal.
+  distinguishing_witness: negative-forged-correct-value
+  machine_distinguished: true
+  audit_result_digest: sha256:213759399acde8bef8a88d491dd1e9806dc51395b2084fd35a999dd08dccb32b
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: omit-receive-fairness
+  kind: weakened_fairness
+  description: Correct vote delivery need not progress.
+  changed_assumption: Correct vote delivery need not progress.
+  distinguishing_witness: positive-edge-early-zero
+  machine_distinguished: true
+  audit_result_digest: sha256:b73e9a8994daa94093b3252e7572a255c229f51770d47587ae9bccb4bfece3dc
+  failed_gates:
+  - execution
+  - under_specification
+  - over_specification
+  - liveness
+  - robustness
+- mutant_id: omit-completion-fairness
+  kind: weakened_fairness
+  description: Enabled early and fallback completion actions may stutter forever.
+  changed_assumption: Enabled early and fallback completion actions may stutter forever.
+  distinguishing_witness: positive-edge-early-zero
+  machine_distinguished: true
+  audit_result_digest: sha256:e5eccc1496962eed58465a7d589fc4aad34a2efe8e4ea94333383689c3679bcb
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - under_specification
+  - liveness
+  - robustness

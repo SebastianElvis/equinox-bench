@@ -1,0 +1,48 @@
+schema_version: "1.0"
+task_id: bosco
+title: bosco-consensus-front-end
+summary: >
+  Identity-level reconstruction of Bosco's authenticated VOTE collection,
+  one-step early decision, and estimate handoff to underlying consensus.
+selection_rationale: >
+  Two close strict thresholds, distinct-sender response counting, Byzantine
+  equivocation, fast-path priority, and conditional one-step bounds create
+  many executable but semantically incorrect specifications.
+references:
+  - title: "Bosco: One-Step Byzantine Asynchronous Consensus"
+    venue: DISC 2008
+    doi: https://doi.org/10.1007/978-3-540-87779-0_30
+    paper_url: https://research.cs.cornell.edu/Quicksilver/public_pdfs/52180438.pdf
+    license: publisher-copyright-author-copy
+  - title: Official TLA+ Examples bosco artifact
+    venue: TLA+ Examples
+    artifact_url: https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/bosco
+    license: MIT
+provenance_kind: artifact
+domain: distributed
+category: byzantine-consensus-fast-path
+difficulty: expert
+has_liveness: true
+multiphase: true
+semantics_frozen: true
+required_mechanisms:
+  - authenticated binary vote records
+  - distinct responder counting despite Byzantine equivocation
+  - strict high and low thresholds
+  - early-decision priority
+  - estimate retention for zero or two low-threshold values
+  - conditional strong and weak one-step progress
+scope_exclusions:
+  - implementation of underlying consensus
+  - deterministic end-to-end asynchronous termination
+  - RS-Bosco rounds and local random coins
+  - probabilistic performance or termination claims
+known_source_divergence:
+  - >
+    The official artifact omits the even-parity case in which neither binary
+    value strictly exceeds half of N-T; the paper retains the local estimate,
+    and the benchmark follows the paper.
+curator_status: audited
+remaining_reviews:
+  - blind reconstruction
+  - independent source/model adjudication

@@ -1,0 +1,168 @@
+schema_version: '1.0'
+task_id: bosco
+positive_trace_count: 21
+negative_trace_count: 21
+minimum_mutants: 12
+fairness_lasso_count: 7
+checks:
+- id: execute-small
+  gate: execution
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Optimal-resilience Byzantine scope exhausts.
+- id: execute-medium
+  gate: execution
+  module: Check.tla
+  config: success-medium.cfg
+  expected: success
+  timeout_seconds: 600
+  description: Failure-free parity scope exhausts.
+- id: execute-edge
+  gate: execution
+  module: Check.tla
+  config: success-edge.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Singleton one-step scope exhausts.
+- id: reach-sent
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-sent.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: The sent behavior is reachable.
+- id: reach-receipt
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-receipt.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: The receipt behavior is reachable.
+- id: reach-early
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-early.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: The early behavior is reachable.
+- id: reach-fallback
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-fallback.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: The fallback behavior is reachable.
+- id: reach-equivocation
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-equivocation.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: The equivocation behavior is reachable.
+- id: reach-parity
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-parity.cfg
+  expected: invariant_violation
+  timeout_seconds: 600
+  description: The parity behavior is reachable.
+- id: positive-traces
+  gate: positive_inclusion
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Every intended exact trace is admitted.
+- id: negative-traces
+  gate: negative_exclusion
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Every near-miss exact trace is excluded.
+- id: bounded-inclusion
+  gate: under_specification
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  description: The candidate includes the bounded oracle basis.
+- id: bounded-exclusion
+  gate: over_specification
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Projected candidate behavior refines the oracle.
+- id: hidden-safety
+  gate: safety
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Agreement, compatibility, unanimity, validity, and evidence hold.
+- id: candidate-liveness
+  gate: liveness
+  module: Check.tla
+  config: liveness-candidate.cfg
+  expected: success
+  timeout_seconds: 120
+  description: The candidate front end terminates with exact fairness.
+- id: required-fairness
+  gate: liveness
+  module: Check.tla
+  config: liveness-required.cfg
+  expected: success
+  timeout_seconds: 120
+  description: The candidate entails all required fairness formulas.
+- id: fully-fair
+  gate: liveness
+  module: Check.tla
+  config: liveness-fair.cfg
+  expected: success
+  timeout_seconds: 120
+  description: The singleton decides in one step under full fairness.
+- id: missing-all-fairness
+  gate: liveness
+  module: Check.tla
+  config: liveness-no-fair.cfg
+  expected: temporal_violation
+  timeout_seconds: 120
+  description: Without fairness the initial send may stutter.
+- id: missing-send
+  gate: liveness
+  module: Check.tla
+  config: liveness-no-send.cfg
+  expected: temporal_violation
+  timeout_seconds: 120
+  description: Without send fairness collection never starts.
+- id: missing-receive
+  gate: liveness
+  module: Check.tla
+  config: liveness-no-receive.cfg
+  expected: temporal_violation
+  timeout_seconds: 120
+  description: Without delivery fairness collection may stall.
+- id: missing-complete
+  gate: liveness
+  module: Check.tla
+  config: liveness-no-complete.cfg
+  expected: temporal_violation
+  timeout_seconds: 120
+  description: Without completion fairness an enabled fast path may stall.
+- id: robustness-medium
+  gate: robustness
+  module: Check.tla
+  config: success-medium.cfg
+  expected: success
+  timeout_seconds: 600
+  description: The five-node even-parity scope preserves the verdict.
+- id: robustness-edge
+  gate: robustness
+  module: Check.tla
+  config: success-edge.cfg
+  expected: success
+  timeout_seconds: 120
+  description: The singleton scope preserves the verdict.

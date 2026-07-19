@@ -280,6 +280,21 @@ additional four-node liveness scenarios cover both correct and faulty
 transmitters. Independent adjudication, blind reconstruction, and release
 signoff remain.
 
+Public dev task 10, `bosco`, reconstructs Bosco's authenticated VOTE front end
+rather than an unspecified underlying consensus protocol. It distinguishes
+vote records from responding identities under Byzantine equivocation, gives
+the strict high-threshold path priority, and retains the local proposal when
+zero or two values exceed the low threshold. That last zero-qualifier case is
+present in the paper but omitted by the official example; the source audit
+records the deliberate choice. The task's observable record fields and stage
+literals are now exact in the public interface. Its frozen digest is
+`sha256:e0d731bc42c97e0f6e42c53742e98f35233bf37cff048d51b3c57309c41b2b78`.
+Direct TLA+ and genuine PlusCal pass all ten gates in the pinned networkless
+image after contention-free reruns. The task has 21 positive and 21 negative
+traces, 14/14 killed mutants, seven fairness cases, and distinct 8-state edge,
+89,038-state Byzantine small, and 10,274-state even-split medium scopes.
+Independent adjudication, blind reconstruction, and release signoff remain.
+
 Public dev task 11, `transaction-commit`, reconstructs the operational,
 safety-only `TwoPhase.tla` state machine and treats the colocated
 `TCommit.tla` as its abstract refinement contract rather than the requested

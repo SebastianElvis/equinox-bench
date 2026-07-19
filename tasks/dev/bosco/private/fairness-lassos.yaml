@@ -1,0 +1,38 @@
+schema_version: '1.0'
+task_id: bosco
+cases:
+- case_id: candidate
+  check_id: candidate-liveness
+  fairness_variant: candidate fairness
+  expected_liveness: true
+  description: 'Controlled Bosco front-end lasso: candidate fairness.'
+- case_id: required
+  check_id: required-fairness
+  fairness_variant: required fairness
+  expected_liveness: true
+  description: 'Controlled Bosco front-end lasso: required fairness.'
+- case_id: fully-fair
+  check_id: fully-fair
+  fairness_variant: all required fairness
+  expected_liveness: true
+  description: 'Controlled Bosco front-end lasso: all required fairness.'
+- case_id: no-fair
+  check_id: missing-all-fairness
+  fairness_variant: no fairness
+  expected_liveness: false
+  description: 'Controlled Bosco front-end lasso: no fairness.'
+- case_id: no-send
+  check_id: missing-send
+  fairness_variant: send fairness omitted
+  expected_liveness: false
+  description: 'Controlled Bosco front-end lasso: send fairness omitted.'
+- case_id: no-receive
+  check_id: missing-receive
+  fairness_variant: delivery fairness omitted
+  expected_liveness: false
+  description: 'Controlled Bosco front-end lasso: delivery fairness omitted.'
+- case_id: no-complete
+  check_id: missing-complete
+  fairness_variant: completion fairness omitted
+  expected_liveness: false
+  description: 'Controlled Bosco front-end lasso: completion fairness omitted.'

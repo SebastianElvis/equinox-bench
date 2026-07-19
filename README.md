@@ -116,6 +116,14 @@ It explicitly excludes cross-value agreement and randomized or multi-value
 consensus. Its direct and genuine PlusCal goldens pass all ten gates in
 networkless Docker, with 43 validated traces, 14 killed mutants, and
 nontrivial four-node progress scenarios.
+The Bosco development task models its authenticated VOTE front end, including
+distinct responder identities under Byzantine equivocation, two close strict
+thresholds, fast-path priority, and estimate handoff to an abstract underlying
+consensus protocol. It follows the paper for the even-split fallback case
+omitted by the official artifact and does not claim end-to-end deterministic
+asynchronous termination. Its exact public record schema, direct TLA+ oracle,
+and genuine PlusCal implementation pass all ten gates with 42 traces, 14
+killed mutants, and seven fairness counterfactuals.
 The Transaction Commit development task reconstructs the operational,
 safety-only `TwoPhase.tla` protocol while retaining `TCommit.tla` as its
 abstract refinement contract. It distinguishes sent from manager-processed

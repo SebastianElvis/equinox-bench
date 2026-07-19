@@ -492,6 +492,18 @@ sources:
     license_verified: true
     public_tla_exposure: full
     notes: The pinned TCommit.tla supplies the abstract transaction-commit contract and TwoPhase.tla supplies the selected operational safety-only protocol. The benchmark preserves persistent sent messages, manager-side processing of Prepared messages, all-participant commit, spontaneous manager and resource-manager aborts, and refinement-level consistency. It explicitly excludes coordinator failure, crash recovery, stable storage, delivery guarantees, fairness, and termination. The arXiv paper and both pinned MIT modules are archived under docs/related-work with rights and source records.
+  - source_id: tlaplus-examples-bosco
+    title: "Bosco: One-Step Byzantine Asynchronous Consensus"
+    kind: paper_and_executable_artifact_informed_new_oracle
+    url: https://doi.org/10.1007/978-3-540-87779-0_30
+    revision: "TLA+ Examples 47b0e2cc0268836b89f5ce451f38e5df5f1cf773"
+    venue: DISC
+    year: 2008
+    doi: 10.1007/978-3-540-87779-0_30
+    license: Springer author-hosted paper; MIT TLA+ Examples artifact; newly authored benchmark material
+    license_verified: true
+    public_tla_exposure: full
+    notes: Primary paper and pinned official artifact evidence for authenticated binary votes, distinct-responder counting under Byzantine equivocation, the strict high and low thresholds, fast-path priority, fallback-estimate compatibility, and conditional one-step resilience. The official artifact omits the even N-T split where neither value exceeds the low threshold; the benchmark follows the paper and retains the process proposal in that case. The task models only Bosco's VOTE front end and does not claim deterministic end-to-end asynchronous consensus or RS-Bosco probability properties. The paper, rights record, pinned module, source record, and MIT notice are archived under docs/related-work.
   - source_id: opodis14-hybrid-logical-clock
     title: Logical Physical Clocks
     kind: paper_and_pluscal_artifact_informed_new_oracle
