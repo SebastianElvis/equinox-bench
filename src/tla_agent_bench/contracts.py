@@ -52,13 +52,21 @@ def _unknown_identifiers(
     *,
     constants: set[str],
     aliases: set[str],
+    public_operators: set[str],
 ) -> list[str]:
     without_strings = _STRING_RE.sub("", expression)
     without_qualified = _QUALIFIED_OPERATOR_RE.sub("", without_strings)
     locally_defined = set(_BOUND_RE.findall(without_qualified))
     field_names = set(_FIELD_RE.findall(without_qualified))
     without_operators = _BACKSLASH_OPERATOR_RE.sub("", without_qualified)
-    permitted = constants | aliases | locally_defined | field_names | _BUILTINS
+    permitted = (
+        constants
+        | aliases
+        | public_operators
+        | locally_defined
+        | field_names
+        | _BUILTINS
+    )
     return sorted(set(_IDENTIFIER_RE.findall(without_operators)) - permitted)
 
 
@@ -104,6 +112,7 @@ def lint_observable_contract(task: TaskSpec) -> dict[str, Any]:
     constants = set(task.constants)
     definitions = task.observable.type_definitions
     aliases = set(definitions)
+    public_operators = set(task.observable.required_operators)
     issues: list[dict[str, str]] = []
 
     collisions = sorted((constants | _BUILTINS) & aliases)
@@ -147,6 +156,7 @@ def lint_observable_contract(task: TaskSpec) -> dict[str, Any]:
             expression,
             constants=constants,
             aliases=aliases,
+            public_operators=public_operators,
         )
         if unknown:
             issues.append(

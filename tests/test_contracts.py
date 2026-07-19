@@ -47,6 +47,14 @@ def test_explicit_public_alias_passes() -> None:
     assert result["valid"], result["issues"]
 
 
+def test_required_public_operator_may_define_a_type_domain() -> None:
+    payload = deepcopy(_bosco_payload())
+    payload["observable"]["required_operators"].append("Id")
+    payload["observable"]["variables"][0]["tla_type"] = "SUBSET {Id[i] : i \\in Node}"
+    result = lint_observable_contract(TaskSpec.model_validate(payload))
+    assert result["valid"], result["issues"]
+
+
 def test_informal_record_description_fails() -> None:
     payload = deepcopy(_bosco_payload())
     payload["observable"]["variables"][0]["tla_type"] = "set of sender/value records"
