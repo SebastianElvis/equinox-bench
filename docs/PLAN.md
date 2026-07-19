@@ -55,6 +55,10 @@ and robustness gates. It supports direct TLA+ and PlusCal, private oracle
 wrappers, deterministic trace replay, action coverage, mutation evidence,
 redacted output, and networkless Docker execution. Security regression tests
 cover malicious layouts and collisions with public/private evaluator modules.
+The Docker wrapper now derives its aggregate timeout from every sequential
+inner stage and force-removes named containers on timeout; this replaced a
+fixed 900-second cap that could preempt a healthy large private suite and leak
+its daemon-owned container.
 
 The source registry, curator guide, scoring documentation, security
 documentation, baseline instructions, and related-work archive are in place.

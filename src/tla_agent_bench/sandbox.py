@@ -2,11 +2,49 @@ from __future__ import annotations
 
 import json
 import subprocess
+import uuid
 from pathlib import Path
+
+from .io import load_model
+from .models import PrivateTaskSpec, TaskSpec
+from .traces import TraceCorpus
 
 
 class SandboxFailure(RuntimeError):
     pass
+
+
+def aggregate_timeout_seconds(task_root: Path) -> int:
+    """Return a container deadline that cannot preempt declared inner stages."""
+
+    task = load_model(task_root / "task.yaml", TaskSpec)
+    private = load_model(task_root / "private" / "checks.yaml", PrivateTaskSpec)
+
+    # PlusCal translation, candidate SANY, Docker startup, result encoding, and
+    # cleanup. Direct submissions use less, but one deterministic bound keeps
+    # the outer isolation policy independent of submission mode.
+    declared = 180
+    declared += sum(check.timeout_seconds for check in private.checks)
+
+    # Bidirectional bounded refinement may run twice when a private oracle is
+    # present and has no projected auxiliary state. Budget both conservatively.
+    if (task_root / "private" / "oracle" / "Solution.tla").is_file():
+        small = next(config for config in task.configurations if config.kind == "small")
+        declared += 2 * small.timeout_seconds
+
+    trace_path = task_root / "private" / "traces.yaml"
+    if trace_path.is_file():
+        traces = load_model(trace_path, TraceCorpus)
+        config_timeouts = {
+            config.kind: config.timeout_seconds for config in task.configurations
+        }
+        declared += sum(
+            config_timeouts[witness.config] for witness in traces.witnesses
+        )
+
+    # Inner processes enforce every declared stage timeout. The outer deadline
+    # is only a final containment backstop, with 10% scheduling/cleanup margin.
+    return max(900, declared + max(120, declared // 10))
 
 
 def score_in_docker(
@@ -14,14 +52,17 @@ def score_in_docker(
     submission_root: Path,
     *,
     image: str = "tla-agent-bench:local",
-    timeout_seconds: int = 900,
+    timeout_seconds: int | None = None,
     curation: bool = False,
 ) -> dict:
     """Score an untrusted submission in a separate networkless container."""
+    container_name = f"tlabench-{uuid.uuid4().hex}"
     command = [
         "docker",
         "run",
         "--rm",
+        "--name",
+        container_name,
         "--network",
         "none",
         "--read-only",
@@ -48,15 +89,33 @@ def score_in_docker(
     ]
     if curation:
         command.append("--curation")
+    effective_timeout = (
+        timeout_seconds
+        if timeout_seconds is not None
+        else aggregate_timeout_seconds(task_root)
+    )
     try:
         process = subprocess.run(
             command,
             text=True,
             capture_output=True,
-            timeout=timeout_seconds,
+            timeout=effective_timeout,
             check=False,
         )
     except subprocess.TimeoutExpired as exc:
+        # Killing the Docker CLI does not stop its daemon-owned container.
+        # Explicitly remove it so timeout handling cannot leak an evaluator
+        # with mounted task/private inputs.
+        try:
+            subprocess.run(
+                ["docker", "rm", "--force", container_name],
+                text=True,
+                capture_output=True,
+                timeout=30,
+                check=False,
+            )
+        except (subprocess.SubprocessError, OSError):
+            pass
         raise SandboxFailure("evaluator container timed out") from exc
     if process.returncode not in {0, 2}:
         raise SandboxFailure(

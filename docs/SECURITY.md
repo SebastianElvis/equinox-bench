@@ -19,6 +19,15 @@ filesystem. Production deployment must additionally enforce a 45-minute wall
 clock limit, 250,000 model-token budget, and 100 agent tool calls outside the
 container.
 
+The 45-minute limit applies to agent generation, not to the trusted
+post-generation scorer. The scorer runs many TLC stages sequentially, each
+with its task-declared timeout. Its outer Docker deadline is derived from the
+sum of those check, trace-replay, and possible refinement limits plus bounded
+startup and cleanup margin; it therefore cannot preempt a healthy inner stage.
+If that aggregate backstop is reached, the wrapper force-removes the named
+Docker container. Killing only the Docker CLI is insufficient because the
+daemon-owned evaluator would otherwise continue with private mounts attached.
+
 The Python validator rejects symbolic links, path traversal, undeclared files,
 unexpected file types, incorrect entry modules, and evaluator/submission
 filename collisions. A submission may include a byte-identical copy of a

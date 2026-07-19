@@ -23,6 +23,13 @@ outcome. An expected invariant or temporal violation is useful for hidden
 reachability tests; it counts as a successful evaluator check only when the
 correct violation marker appears.
 
+Every TLC invocation enforces its own declared timeout. The networkless Docker
+wrapper computes a separate aggregate containment deadline from the sum of all
+sequential private checks, trace replays, and possible bounded-refinement
+stages, with translation and cleanup margin. This outer deadline is not a
+second fixed per-task scoring budget and must never be shorter than the
+declared inner work.
+
 For private scored tasks, the evaluator also loads the audited 20-positive and
 20-negative trace corpus automatically. It generates a synchronized monitor
 for each action sequence. Positive traces must reach completion while allowing

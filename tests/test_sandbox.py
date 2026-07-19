@@ -1,4 +1,17 @@
-from tla_agent_bench.sandbox import redact_result
+from pathlib import Path
+import subprocess
+
+import pytest
+
+from tla_agent_bench.sandbox import (
+    SandboxFailure,
+    aggregate_timeout_seconds,
+    redact_result,
+    score_in_docker,
+)
+
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_public_result_redacts_check_ids_and_diagnostics() -> None:
@@ -23,3 +36,38 @@ def test_public_result_redacts_check_ids_and_diagnostics() -> None:
     assert "diagnostics" not in public["gates"][0]
     assert "secret-mutant" not in str(public)
 
+
+def test_aggregate_timeout_covers_all_declared_sequential_stages() -> None:
+    task_root = ROOT / "tasks/dev/transaction-commit"
+    timeout = aggregate_timeout_seconds(task_root)
+    # Forty trace replays alone exceed the obsolete fixed 900-second cap.
+    assert timeout > 4_800
+
+
+def test_timeout_force_removes_named_container(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    calls: list[tuple[list[str], int | float | None]] = []
+
+    def fake_run(command: list[str], **kwargs):
+        calls.append((command, kwargs.get("timeout")))
+        if command[:2] == ["docker", "run"]:
+            raise subprocess.TimeoutExpired(command, kwargs["timeout"])
+        return subprocess.CompletedProcess(command, 0, "", "")
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    with pytest.raises(SandboxFailure, match="timed out"):
+        score_in_docker(
+            tmp_path / "task",
+            tmp_path / "submission",
+            timeout_seconds=17,
+        )
+
+    run_command, run_timeout = calls[0]
+    container_name = run_command[run_command.index("--name") + 1]
+    assert run_timeout == 17
+    assert calls[1] == (
+        ["docker", "rm", "--force", container_name],
+        30,
+    )
