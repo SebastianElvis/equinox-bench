@@ -744,10 +744,13 @@ compositional tasks in the scaled scored set.
 
 The completed pilot tasks have been exercised through external Claude Code and
 Codex CLI runs, with trajectories and scorer outputs stored under `results/`.
-The most recent completed calibration is `tso-buffered-peterson`; both requested
-frontier agents failed the official token-budget gate even though their
-generated models passed the semantic gates. These per-task outcomes are useful
-difficulty evidence but do not yet prove the release-wide less-than-40% target.
+The most recent completed calibration is `scored-005`. Fable 5 exhausted
+289,258 tokens without a valid package. GPT-5.6 Sol exhausted 6,220,200
+verified tokens and its valid package passed only package/build, failing the
+other nine semantic gate families. This is early evidence that the
+paper-derived Byzantine-agreement composition is both resource-hard and
+semantically discriminating. These per-task outcomes do not yet prove the
+release-wide less-than-40% target.
 
 The target remains unproven until all scored tasks exist and both frontier
 agents have completed the published three-run seed schedule under the official

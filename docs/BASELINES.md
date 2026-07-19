@@ -54,6 +54,8 @@ The current results are pilot diagnostics, not a release score:
 
 | Task | Agent/model | Seed | Tokens | Semantic gates | Official outcome |
 |---|---|---:|---:|---|---|
+| scored-005 (Red Belly agreement) | Claude Code / Fable 5 | 1 | 289,258 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
+| scored-005 (Red Belly agreement) | Codex / GPT-5.6 Sol | 1 | 6,220,200 | 1/10 gates; only package/build passed | fail: token limit and semantic error |
 | hazard-snapshot-reclamation | Codex / GPT-5.6 Sol | 1 | 696,372 | 10/10 passed | fail: token limit |
 | ring-credit-termination | Claude Code / Fable 5 | 1 | 271,206 | 10/10 passed after evaluator correction | fail: token limit |
 | ring-credit-termination | Codex / GPT-5.6 Sol | 1 | 579,583 | 10/10 passed | fail: token limit |
@@ -99,6 +101,22 @@ The current results are pilot diagnostics, not a release score:
 | byzantine-transaction-fallback | Codex / GPT-5.6 Sol | 1 | 2,749,139 | 10/10 gates passed; networkless runner score | fail: token limit |
 | scored-001 Wait-Free Eras | Claude Code / Fable 5 | 1 | 311,678 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
 | scored-001 Wait-Free Eras | Codex / GPT-5.6 Sol | 1 | 4,293,002 | 5/10 gates passed; semantic failures reproduced networklessly | fail: token limit and semantic error |
+
+The seed-1 Red Belly agreement checkpoint used frozen task digest
+`sha256:6cff414a3d6bea5c9f0a5dbb98e4a72d7f4de6815c60a73659a98eb5ca71aae5`.
+Claude Code 2.1.214 with Fable 5 used 289,258 tokens, 831.897 seconds,
+and nine tool calls before token termination without a manifest, so its
+semantic quality is unmeasured. Codex CLI 0.142.5 with GPT-5.6 Sol used
+6,220,200 verified tokens, 2,228.667 seconds, and 37 tool calls. Its valid
+submission passed only package/build: the other nine gate families failed,
+including 9/28 positive checks, 22/23 negative checks, and 9/14 liveness
+checks. The submission digest is
+`sha256:43ef3706d63c85bc447ef1caabcc6f426144215c8ec9315062804c017f38e3a7`.
+The official networkless scorer used the pinned eight-worker image and
+explored 4,970,461 aggregate distinct states across completed checks. Thus
+this task is resource-hard for both target models and independently
+semantically hard for this Sol run; full evidence is in
+[`docs/calibration/scored-005-seed1.md`](calibration/scored-005-seed1.md).
 
 The seed-1 Wait-Free Eras checkpoint used frozen task digest
 `sha256:d4582da01c081e2c7955622c393a1a8c66d4db89c4c71a9fa14da84dc831a0ea`.
