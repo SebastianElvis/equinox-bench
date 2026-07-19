@@ -70,6 +70,97 @@ def _confined_files(root: Path) -> list[Path]:
     return files
 
 
+def _validate_development_evidence(
+    task_root: Path,
+    task: TaskSpec,
+    checks: PrivateTaskSpec,
+    *,
+    require_evidence: bool,
+) -> None:
+    """Apply evidence consistency checks to audited development packages.
+
+    Development tasks may still be early fixtures with no retained corpus.
+    Once either corpus file exists, however, both are required and their
+    declared counts and machine evidence must be internally consistent.
+    """
+
+    trace_path = task_root / "private" / "traces.yaml"
+    mutant_path = task_root / "private" / "mutants.yaml"
+    if not trace_path.exists() and not mutant_path.exists():
+        return
+    if not trace_path.is_file() or not mutant_path.is_file():
+        raise ValidationFailure(
+            "development evidence requires both traces.yaml and mutants.yaml"
+        )
+    traces = load_model(trace_path, TraceCorpus)
+    mutants = load_model(mutant_path, MutantCorpus)
+    if traces.task_id != task.task_id or mutants.task_id != task.task_id:
+        raise ValidationFailure("oracle evidence task IDs differ from task.yaml")
+    positive = sum(witness.kind == "positive" for witness in traces.witnesses)
+    negative = sum(witness.kind == "negative" for witness in traces.witnesses)
+    if positive != checks.positive_trace_count or negative != checks.negative_trace_count:
+        raise ValidationFailure("declared trace counts do not match traces.yaml")
+    if len(mutants.mutants) < checks.minimum_mutants:
+        raise ValidationFailure("retained mutant count is below minimum_mutants")
+    if require_evidence and not all(
+        witness.machine_validated and witness.audit_result_digest
+        for witness in traces.witnesses
+    ):
+        raise ValidationFailure("every retained trace must have machine audit evidence")
+    if require_evidence and not all(
+        mutant.machine_distinguished and mutant.audit_result_digest
+        for mutant in mutants.mutants
+    ):
+        raise ValidationFailure("every retained mutant must have machine audit evidence")
+
+    witness_ids = [witness.witness_id for witness in traces.witnesses]
+    if len(witness_ids) != len(set(witness_ids)):
+        raise ValidationFailure("trace witness IDs must be unique")
+    actions = {
+        action.name: len(action.parameters)
+        for action in task.observable.actions
+    }
+    variables = {variable.name for variable in task.observable.variables}
+    config_kinds = {config.kind for config in task.configurations}
+    for witness in traces.witnesses:
+        if witness.config not in config_kinds:
+            raise ValidationFailure(
+                f"trace {witness.witness_id} references an unavailable config kind"
+            )
+        for step in witness.steps:
+            if step.action not in actions:
+                raise ValidationFailure(
+                    f"trace {witness.witness_id} references unknown action {step.action}"
+                )
+            if len(step.arguments) != actions[step.action]:
+                raise ValidationFailure(
+                    f"trace {witness.witness_id} gives {step.action} the wrong arity"
+                )
+            if set(step.post) - variables:
+                raise ValidationFailure(
+                    f"trace {witness.witness_id} constrains unknown observable variables"
+                )
+
+    if task.has_liveness:
+        lasso_path = task_root / "private" / "fairness-lassos.yaml"
+        if not lasso_path.is_file():
+            raise ValidationFailure(
+                "development liveness evidence requires fairness-lassos.yaml"
+            )
+        lassos = load_model(lasso_path, FairnessLassoCorpus)
+        if lassos.task_id != task.task_id:
+            raise ValidationFailure("fairness lasso task ID differs from task.yaml")
+        if len(lassos.cases) != checks.fairness_lasso_count:
+            raise ValidationFailure("declared fairness/lasso count does not match evidence")
+        configured_ids = {check.id for check in checks.checks}
+        if any(
+            case.check_id not in configured_ids
+            and not case.check_id.startswith("curation-")
+            for case in lassos.cases
+        ):
+            raise ValidationFailure("fairness/lasso case references an unknown check")
+
+
 def validate_task_package(
     task_root: Path,
     require_private: bool = False,
@@ -163,8 +254,8 @@ def validate_task_package(
                         raise ValidationFailure(
                             f"trace {witness.witness_id} constrains unknown observable variables"
                         )
-            if len(mutants.mutants) != checks.minimum_mutants:
-                raise ValidationFailure("declared mutant count does not match mutants.yaml")
+            if len(mutants.mutants) < checks.minimum_mutants:
+                raise ValidationFailure("retained mutant count is below minimum_mutants")
             if len(mutants.mutants) < 12:
                 raise ValidationFailure("private scored tasks require at least 12 mutants")
             if require_evidence and not all(
@@ -183,6 +274,13 @@ def validate_task_package(
                 configured_ids = {check.id for check in checks.checks}
                 if any(case.check_id not in configured_ids for case in lassos.cases):
                     raise ValidationFailure("fairness/lasso case references an unknown check")
+        else:
+            _validate_development_evidence(
+                task_root,
+                task,
+                checks,
+                require_evidence=require_evidence,
+            )
     return task
 
 

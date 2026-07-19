@@ -68,3 +68,27 @@ def test_task_rationale_requires_a_reference_link(tmp_path: Path) -> None:
     )
     with pytest.raises(ValidationFailure, match="source link"):
         validate_task_package(task_root)
+
+
+def test_development_evidence_counts_are_validated(tmp_path: Path) -> None:
+    source = ROOT / "tasks/dev/transaction-commit"
+    task_root = tmp_path / "transaction-commit"
+    shutil.copytree(source, task_root)
+    checks = task_root / "private/checks.yaml"
+    checks.write_text(
+        checks.read_text(encoding="utf-8").replace(
+            "positive_trace_count: 20",
+            "positive_trace_count: 21",
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValidationFailure, match="declared trace counts"):
+        validate_task_package(task_root, require_private=True)
+
+
+def test_minimum_mutants_is_a_lower_bound(tmp_path: Path) -> None:
+    source = ROOT / "tasks/dev/transaction-commit"
+    task_root = tmp_path / "transaction-commit"
+    shutil.copytree(source, task_root)
+    task = validate_task_package(task_root, require_private=True)
+    assert task.task_id == "transaction-commit"
