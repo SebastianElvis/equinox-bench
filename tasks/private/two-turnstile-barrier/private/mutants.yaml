@@ -7,7 +7,7 @@ mutants:
   changed_assumption: Arrival acquisition ignores an existing lock owner.
   distinguishing_witness: negative-acquire-busy-lock
   machine_distinguished: true
-  audit_result_digest: sha256:2298c301480b5734b34e85a8e697830aa396b86a358ce421fc0cf0a225b396ea
+  audit_result_digest: sha256:44dcc7e821e2ab46faa71562c1de56681afa4a5fd37f479aaf044b2418865e27
   failed_gates:
   - execution
   - negative_exclusion
@@ -21,12 +21,10 @@ mutants:
   changed_assumption: Arrival accounting does not require lock ownership.
   distinguishing_witness: negative-record-without-lock
   machine_distinguished: true
-  audit_result_digest: sha256:0f7b5aad9033b994b5eadf2c24bb444dc590998fda2427b83928878eadefdd77
+  audit_result_digest: sha256:db222b6a67e1d92da6ff52401b5122f802389ee511671be2e9d6a69236402a0b
   failed_gates:
   - execution
-  - non_vacuity
   - negative_exclusion
-  - under_specification
   - over_specification
   - safety
   - liveness
@@ -37,10 +35,9 @@ mutants:
   changed_assumption: Shared count advances without the per-thread arrival record.
   distinguishing_witness: positive-record-arrival
   machine_distinguished: true
-  audit_result_digest: sha256:301a82750518f439719277419e9eb501cfeffb83f6a2a0d2b945c42504b3d08c
+  audit_result_digest: sha256:5a685d8ae867e1edef7d971a0638499eedfa919523e3bd4cc8de1087a553a9e9
   failed_gates:
   - execution
-  - non_vacuity
   - positive_inclusion
   - negative_exclusion
   - under_specification
@@ -54,7 +51,7 @@ mutants:
   changed_assumption: The entry gate opens one arrival before the full rendezvous.
   distinguishing_witness: negative-open-entry-early
   machine_distinguished: true
-  audit_result_digest: sha256:fc5ba35e357063a613aff9bb024a40ee7197be928491c48e5403a58c3189f2d2
+  audit_result_digest: sha256:602a7fe441cce1e822f7d77fa33951df1c2a7f77ba8974fa70f763815d42b7ea
   failed_gates:
   - execution
   - negative_exclusion
@@ -68,7 +65,7 @@ mutants:
   changed_assumption: Opening the entry gate creates one too few permits.
   distinguishing_witness: positive-last-arrival-opens-entry
   machine_distinguished: true
-  audit_result_digest: sha256:60c59fa0ff42f4cc478b6661f70f5c85ab280de530600cec13e604dbc09cc30f
+  audit_result_digest: sha256:fc3a2e302a2ddbefaa26d2a5e3b6e4e8374a5540b25f6540495c13e46f2510c8
   failed_gates:
   - execution
   - non_vacuity
@@ -85,7 +82,7 @@ mutants:
   changed_assumption: Entry passage does not consume its permit.
   distinguishing_witness: negative-pass-entry-twice
   machine_distinguished: true
-  audit_result_digest: sha256:460d7f69a1e5bd7ddab62aca27bb05d3662e037a31b1d5ad088e8319ca4b4de7
+  audit_result_digest: sha256:c32301ed8bc813054218d5fd0298a12ecf3c4a58e5018fc9bb790363320e86cb
   failed_gates:
   - execution
   - non_vacuity
@@ -102,10 +99,9 @@ mutants:
   changed_assumption: Departure accounting does not require lock ownership.
   distinguishing_witness: negative-record-departure-without-lock
   machine_distinguished: true
-  audit_result_digest: sha256:5a15c0de031682103104fbe5345c868b6bc2e05ae25942e81ea85ccc4cc775bf
+  audit_result_digest: sha256:8fb4d4bebf5c32d73c0cd0881a672e657c2895d7a1dec163502bce1b79adb338
   failed_gates:
   - execution
-  - non_vacuity
   - negative_exclusion
   - over_specification
   - safety
@@ -117,7 +113,7 @@ mutants:
   changed_assumption: A departure leaves the shared count unchanged.
   distinguishing_witness: positive-record-nonlast-departure
   machine_distinguished: true
-  audit_result_digest: sha256:910890e3ded1bc5db37b3151697c3a7aba57746cbde76e9806ad729f737ca672
+  audit_result_digest: sha256:6da2a2272c60494a7bc62fef3c052949858a6a47de76199408ad0af1735122ba
   failed_gates:
   - execution
   - non_vacuity
@@ -134,7 +130,7 @@ mutants:
   changed_assumption: The exit gate opens before the last departure.
   distinguishing_witness: negative-open-exit-early
   machine_distinguished: true
-  audit_result_digest: sha256:a72a702abd5beb7036c75ab95e6a7513d566ca8d7894fa0b1ced8df44527f8a4
+  audit_result_digest: sha256:7c661950c31436f4b083f4fbe77801bacc347de8a51167e01a3612fbea623486
   failed_gates:
   - execution
   - negative_exclusion
@@ -148,7 +144,7 @@ mutants:
   changed_assumption: Exit passage fails to advance the generation counter.
   distinguishing_witness: positive-first-completion
   machine_distinguished: true
-  audit_result_digest: sha256:d822059550a774b50744fa7fa61c3813214220f54d2ab96f503089532ee30540
+  audit_result_digest: sha256:4e40f72c9735ad201c16ea5401651b9ab722d8d29a058bc1ae402ffb609a8c49
   failed_gates:
   - execution
   - positive_inclusion
@@ -163,7 +159,7 @@ mutants:
   changed_assumption: Entry passage has no weak fairness obligation.
   distinguishing_witness: positive-waiter-passes-entry
   machine_distinguished: true
-  audit_result_digest: sha256:e661ddab58887533b7a7b9b4e7beaa2013e54cc6fd4fefd5bf0d63f66e88d70e
+  audit_result_digest: sha256:962e08e878b6f64178f77c1216845d04e4258f8c5dabc9a05b555a679e2d9d62
   failed_gates:
   - execution
   - negative_exclusion
@@ -177,7 +173,7 @@ mutants:
   changed_assumption: Exit passage has no weak fairness obligation.
   distinguishing_witness: positive-first-completion
   machine_distinguished: true
-  audit_result_digest: sha256:4ce01c0f4031547bb593d28d194415ce7a9d16f94d06df119f45704590b1c5de
+  audit_result_digest: sha256:f844fa1fe7ec327c6524d3b2cb5c873fd0a3d931377e8c5ce894cd82db468f13
   failed_gates:
   - execution
   - negative_exclusion

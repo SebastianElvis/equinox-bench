@@ -61,8 +61,9 @@ curator evidence enabled.
   process family. The ten required public wrappers remain callable.
 - Generated `Spec` has strong fairness for both acquisition families and weak
   fairness for the other eight families.
-- Both direct and PlusCal packages pass all ten gate families at task digest
-  `sha256:4fb73ea1fcd99c5ae1d795495fae62d87e225947ee010e4d5ebaebf9bfaa0d11`.
+- Both direct and PlusCal packages pass all ten gate families at final task
+  digest
+  `sha256:35f7522425111dbcfbd495e7a406d465713bf4200565d99681762eceb44bb8e8`.
 - Both modes explore the same 43 small, 143 medium, and 21 edge distinct
   states and the same 1,078 aggregate distinct states across all checks.
 - Both admit all 20 frozen positive traces, reject all 20 frozen negative
@@ -73,7 +74,8 @@ curator evidence enabled.
 - PlusCal submission digest:
   `sha256:9ae9c668d13e334344bb65ee857ff2b3180ef2ac2acc71398e2c90acdc97802a`.
 
-The 12 retained mutants and controlled false candidate-property submissions
-still require fresh common-digest scoring before the whole task can be called
-executably refrozen. This document therefore closes the genuine PlusCal
-parity blocker only; it does not promote the task beyond static-ready status.
+All 12 retained mutants were freshly killed at the common pre-normalization
+digest. Controlled false candidate-property submissions still require
+scoring before the whole task can be called executably refrozen. This
+document therefore closes genuine PlusCal parity and mutant discrimination,
+but does not yet promote the task beyond static-ready status.

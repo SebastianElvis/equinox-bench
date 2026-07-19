@@ -1,15 +1,15 @@
-# Two-turnstile barrier exact-contract milestone
+# Two-turnstile barrier refreeze audit
 
 Date: 2026-07-20
 
-This is a prompt-only, non-Java milestone. No SANY, TLC, PlusCal translator,
-evaluator-API audit, or Docker command was run.
+The exact contract has now been exercised with SANY, TLC, the pinned PlusCal
+translator, the evaluator API, and the pinned networkless Docker image.
 
-## Current package
+## Frozen package
 
-The current unverified task digest is:
+The normalized task digest after refreshing the mutant evidence is:
 
-`sha256:3133adf4bb62f87415d67ce5871eb4caa46ddf84aa1721abfc72c42ee66226f5`.
+`sha256:35f7522425111dbcfbd495e7a406d465713bf4200565d99681762eceb44bb8e8`.
 
 The exact contract declares four closed aliases for the ten control phases,
 the optional lock owner, participant-count bounds, and generation counters.
@@ -20,56 +20,43 @@ contract exposes ten parameterized actions and 19 evaluator checks.
 required candidate-authored property operators. The existing fair-progress
 check continues to evaluate hidden progress under candidate `Spec`.
 
-Pure structural results:
+Structural results:
 
 - `tlabench lint-contract`: four aliases and seven variables checked, zero issues;
 - `tlabench validate-task --private`: valid;
 - whitespace/error check: clean.
 
-## Historical evidence boundary
+## Refreshed executable evidence
 
-The task-owned corpus contains 20 positive and 20 negative traces, all marked
-machine validated, and 12 retained mutants, all marked machine distinguished.
-The external audit reports 12/12 kills. That evidence predates prompt version
-1.1:
+All 12 retained mutants were rescored at the common pre-normalization task
+digest
+`sha256:3133adf4bb62f87415d67ce5871eb4caa46ddf84aa1721abfc72c42ee66226f5`
+and all 12 were killed. Recording their new result hashes produced the frozen
+digest above. The audit file digest is
+`sha256:e4f84d4547f7a9a15a04a32a0f0a236f4e3352be5c2d8f8766cec044e7581c7a`.
 
-- historical evaluated-mutant digest
-  `sha256:b7e5fcf2a6def9d5219fde51bfdba101f03eee19c592928f60aa3d89bb3bf008`;
-- historical normalized task digest
-  `sha256:0ccbc6473ac9ed9ccc2161a14b6d43d3fbed6006fa17133fd46afccf84f1996e`;
-- four fairness/lasso cases.
+At the frozen digest, direct TLA+ and genuine translated PlusCal both pass all
+ten gate families in the pinned networkless image. Each mode admits all 20
+positive traces, rejects all 20 negative traces, passes all required-action
+and phase coverage, passes both refinement directions, and passes two safety,
+five liveness/fairness, and two robustness checks. Both produce 43 small, 143
+medium, and 21 edge distinct states and 1,078 aggregate distinct states.
 
-The external trace audit reports 40 validated traces but does not bind its
-result to a task digest. None of that evidence is authoritative for
-`3133...`, and the two new candidate-property checks have never been
-executed. The repository has a direct TLA+ oracle submission but no genuine
-PlusCal equivalent and no controlled `Safety == FALSE` or
-`Liveness == FALSE` submissions for this task.
+- Direct result digest:
+  `sha256:ededbf74e99b3de1e65551502b838906c344d74c3140cb038605dd5e8dbf4b6d`.
+- PlusCal result digest:
+  `sha256:bede94922d1741069d29c46078887d2e195d8fa09b01b6a66b4ccc7bdc8bec22`.
 
-The existing seed-1 frontier baseline also predates prompt version 1.1 and
-must not be reported as calibration for the refrozen task.
+The old seed-1 frontier baseline predates prompt version 1.1 and remains
+historical. It must not be reported as calibration for this frozen task.
 
-## Serialized post-run plan
+## Remaining release blocker
 
-After the active calibration releases Java/TLC:
-
-1. Reconfirm `3133...`, run private validation and evaluator-API isolation,
-   and preserve digest-bound results.
-2. Audit all 40 traces serially against the direct oracle submission.
-3. Score all 12 retained mutants at one common pre-normalization digest with
-   one scorer and one TLC worker. Require 12/12 kills.
-4. Record the mutant audit exactly once, producing a new final normalized
-   digest. Do not predict or relabel that digest.
-5. At the final digest, rerun private validation and evaluator-API isolation,
-   then score the direct oracle through all ten gates.
-6. Author and translate a genuine PlusCal implementation and require the same
-   observable behavior and all-gates verdict.
-7. Add controlled candidate-property submissions; require `Safety == FALSE`
-   to fail only safety and `Liveness == FALSE` to fail only liveness.
-8. Update the fact sheet and canonical evidence with exact artifact hashes.
-   Keep current audit and trace files explicitly historical.
-9. Rerun the complete early-calibration seed schedule only after the final
-   task digest is frozen. Do not edit task-owned files afterward.
+Controlled candidate-property submissions remain to be added and scored.
+`Safety == FALSE` must fail only the candidate safety gate, and
+`Liveness == FALSE` must fail only the candidate liveness gate. Until those
+counterfactuals pass, this task remains static-ready plus executable evidence;
+it is not counted as fully refrozen in the global readiness totals.
 
 ## Provenance
 
