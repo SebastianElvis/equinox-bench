@@ -82,6 +82,15 @@
           "title": "Required Operators",
           "type": "array"
         },
+        "type_definitions": {
+          "patternProperties": {
+            "^[A-Za-z][A-Za-z0-9_]*$": {
+              "type": "string"
+            }
+          },
+          "title": "Type Definitions",
+          "type": "object"
+        },
         "variables": {
           "items": {
             "$ref": "#/$defs/ObservableVariable"
