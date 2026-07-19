@@ -133,6 +133,13 @@ genuine PlusCal pass all ten networkless-Docker gates with identical one-,
 two-, and three-resource-manager projections, 40 distinct traces, 14 killed
 mutants, and focused rejection of false or unjustified candidate liveness
 properties.
+The Chang–Roberts development task adds asynchronous election on a reliable
+unidirectional ring, explicitly following the pinned artifact's
+minimum-identifier order dual while documenting the paper's maximum-ID
+presentation. Its exact observable API and public identifier operator pass
+contract linting; direct TLA+ and genuine PlusCal pass all ten gates with 40
+traces, 14 freshly rescored mutants, four fairness cases, and focused
+candidate-liveness counterfactuals.
 Scored-set construction now includes an audited expert Wait-Free Eras memory
 reclamation task from PPoPP 2020. It has 40 machine-audited traces, 13 killed
 mutants, five fairness cases, matching local/networkless-Docker all-gate

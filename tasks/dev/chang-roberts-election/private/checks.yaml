@@ -1,0 +1,22 @@
+schema_version: "1.0"
+task_id: chang-roberts-election
+positive_trace_count: 20
+negative_trace_count: 20
+minimum_mutants: 14
+fairness_lasso_count: 4
+expected_action_coverage: [Start, Handle]
+checks:
+  - {id: execute-edge, gate: execution, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Exhaust the singleton ring."}
+  - {id: execute-small, gate: execution, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Exhaust the official three-node identifier order."}
+  - {id: execute-medium, gate: execution, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, check_deadlocks: false, description: "Exhaust four-node forwarding and extinction interleavings."}
+  - {id: action-coverage, gate: non_vacuity, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Trace basis reaches startup and parameterized handling."}
+  - {id: positive-traces, gate: positive_inclusion, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Replay twenty intended traces."}
+  - {id: negative-traces, gate: negative_exclusion, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Reject twenty distinct near misses."}
+  - {id: bounded-inclusion, gate: under_specification, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Include the bounded oracle basis."}
+  - {id: bounded-exclusion, gate: over_specification, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Projected candidate behavior refines the oracle."}
+  - {id: hidden-safety, gate: safety, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Independent uniqueness and minimum-initiator predicates hold."}
+  - {id: candidate-liveness, gate: liveness, module: Check.tla, config: liveness-candidate.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Candidate property has the source-conditional scope."}
+  - {id: hidden-liveness, gate: liveness, module: Check.tla, config: liveness-hidden.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "An initiator eventually yields a winner."}
+  - {id: required-fairness, gate: liveness, module: Check.tla, config: liveness-required.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Spec entails per-node weak fairness."}
+  - {id: retained-mutants, gate: robustness, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "At least twelve retained semantic mutants are killed."}
+  - {id: participant-scope, gate: robustness, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, check_deadlocks: false, description: "Four-node scope preserves verdicts."}

@@ -1,0 +1,86 @@
+schema_version: "1.0"
+task_id: chang-roberts-election
+source:
+  source_id: tlaplus-examples
+  title: "Chang–Roberts ring election"
+  official_examples_revision: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  artifact_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/chang_roberts/ChangRoberts.tla
+  artifact_directory_url: https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/chang_roberts
+  license_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
+  license: MIT
+  paper:
+    title: "An Improved Algorithm for Decentralized Extrema-Finding in Circular Configurations of Processes"
+    authors: ["Ernest J. H. Chang", "Rosemary Roberts"]
+    venue: "Communications of the ACM"
+    year: 1979
+    doi: 10.1145/359104.359108
+    doi_url: https://doi.org/10.1145/359104.359108
+    archived_sha256: 3f0edb776bb51ddf7375c2a1e448b515b8fd7d6ba25a35fff623b31432f89379
+  artifact_sha256:
+    ChangRoberts.tla: 867fa5151013b9999f4f0337e813a48255840ff438a5d0498524ea313ed83937
+    README.md: 951ce4f2d8a5acfb58f35459ad868fa4afe363d727791e075519930321e7e532
+    LICENSE.md: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+operational_model:
+  classification:
+    domain: distributed
+    category: election-membership-clocks-snapshots-termination
+    difficulty: hard
+  participants: [ring nodes]
+  assumptions:
+    - nodes form a static unidirectional ring
+    - identifiers are distinct
+    - any subset of nodes may initiate
+    - channels neither lose nor fabricate messages
+    - artifact uses the minimum-order dual of the paper's maximum convention
+  transitions:
+    - perform one-time startup and optionally inject the local identifier
+    - forward every message at a lost node
+    - forward a smaller identifier and become lost
+    - discard a greater identifier
+    - win when one's own identifier returns
+  communication:
+    delivery: asynchronous reliable set-valued channels
+    ordering: unordered
+    duplication: absent in the model
+    authentication: identifiers are values, not authenticated principals
+  fairness:
+    - weak fairness for each node's combined startup/handling step
+observable_contract:
+  pc_values: ["Start", "Receive"]
+  state_values: ["cand", "lost", "won"]
+  message_values: "Each msgs[n] is a subset of {Id[i] : i \\in 1..N}, using the required public Id operator."
+  exactness:
+    - control locations and election states are quoted strings with the stated capitalization
+    - messages contain identifier values from Id, not node indices or tagged records
+properties:
+  safety:
+    - at most one winner
+    - a winner initiated
+    - all other initiators have larger identifiers and are lost
+  liveness:
+    - if any node initially participates, eventually some node wins
+finite_abstraction:
+  edge: {nodes: 1, ids: [7]}
+  small: {nodes: 3, ids: [3, 1, 2]}
+  medium: {nodes: 4, ids: [4, 1, 3, 2]}
+selection_scores:
+  operational_completeness: 3
+  semantic_richness: 2
+  bounded_modelability: 3
+  oracle_evidence: 3
+  contamination_resistance: 1
+  total: 12
+review:
+  expert_a: benchmark-curator-chang-roberts
+  expert_b: null
+  expert_c: null
+  review_status: machine_audited_pending_independent_expert_review
+  evidence:
+    machine_audit: curation/sources/chang-roberts-election/MACHINE-AUDIT.md
+    trace_audit: curation/mutants/chang-roberts-election/trace-audit.json
+    mutant_audit: curation/mutants/chang-roberts-election/audit.json
+    validation_summary: curation/mutants/chang-roberts-election/validation-summary.json
+    fairness_audit: curation/mutants/chang-roberts-election/fairness-audit.json
+    direct_docker_score: curation/mutants/chang-roberts-election/direct-final-docker-score.json
+    pluscal_docker_score: curation/mutants/chang-roberts-election/pluscal-final-docker-score.json
+  disposition: selected_for_public_development

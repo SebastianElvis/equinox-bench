@@ -13,15 +13,16 @@ The audit also checks whether required candidate-authored `Safety` and
 `Liveness` operators are actually evaluated. Merely requiring the operator to
 parse is not a property-quality test.
 
-Forty-seven committed executable tasks were compared against their private
+Forty-eight committed executable tasks were compared against their private
 `Check.tla` modules and configurations. Current uncommitted work on
-`scored-005` and Chang–Roberts was excluded.
+`scored-005` was excluded. Chang–Roberts was added after its exact-contract
+lint and digest-consistent evidence freeze.
 
 ## Results
 
 | Classification | Tasks | Meaning |
 |---|---:|---|
-| PASS | 9 | Manifest and prompt expose the exact representation used privately. |
+| PASS | 10 | Manifest and prompt expose the exact representation used privately. |
 | PROMPT-ONLY | 27 | The prompt disambiguates an informal manifest type. Fair to attempt, but contrary to the exact-manifest policy. |
 | BLOCKER | 11 | A hidden wrapper chooses a representation not fixed publicly. Do not use for baseline scoring before repair. |
 
@@ -31,6 +32,7 @@ No hidden action-name or action-arity mismatch was found.
 
 - `bosco`
 - `byzantine-broadcast`
+- `chang-roberts-election`
 - `certified-branch-locking`
 - `failover-checkpoint-coordination`
 - `ordered-delta-progress-tracking`

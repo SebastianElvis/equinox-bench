@@ -139,7 +139,13 @@ tasks:
   source_id: tlaplus-examples
   artifact_path: specifications/chang_roberts
   split: dev
-  curator_status: planned
+  executable_task_id: chang-roberts-election
+  golden_oracle_validated: true
+  curator_status: audited
+  remaining_reviews:
+    - independent artifact-to-oracle adjudication
+    - blind reconstruction
+    - release signoff
 - task_id: dev-13
   original_name: Termination Detection EWD 687a
   source_id: tlaplus-examples

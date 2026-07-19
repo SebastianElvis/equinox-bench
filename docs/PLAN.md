@@ -160,10 +160,10 @@ reclamation. Current evidence:
   termination; Codex passed all ten semantic gates but consumed 3,356,757
   tokens. Both are official token-limit failures.
 
-Three public development fixtures exist as harness anchors, and four
-artifact-backed public development tasks are machine-complete; the intended
-30-task public development set has not yet been constructed. The repository
-currently contains 30 machine-complete private pilot tasks. Pilot 12,
+Twelve artifact-backed public development tasks are machine-complete; three
+legacy harness fixtures remain outside the curated 30-task allocation. The
+intended 30-task public development set has not yet been constructed. The
+repository currently contains 30 machine-complete private pilot tasks. Pilot 12,
 `unordered-cut-snapshot`, replaces the classic FIFO-marker assumption with
 reliable unordered delivery and frozen sequence-prefix advertisements; its
 oracle passes all ten gates in Docker with 40/40 audited traces and 12/12
@@ -327,6 +327,21 @@ distinct negative traces, 14/14 killed mutants, and focused counterfactuals
 that reject both `Liveness == FALSE` and an unjustified eventual-decision
 claim. Independent adjudication, blind reconstruction, and release signoff
 remain.
+
+Public dev task 12, `chang-roberts-election`, reconstructs asynchronous
+leader election on a reliable unidirectional ring with any subset of nodes
+initiating. The benchmark explicitly follows the pinned official TLA+
+artifact's minimum-identifier order dual, while documenting that the 1979
+paper presents maximum-identifier election. Its exact string-valued observable
+API, public `Id` operator, per-node weak fairness, and initiator-conditional
+liveness contract pass `lint-contract` and the evaluator-API audit. The frozen
+task digest is
+`sha256:d1cba761f2fb12f4f557f115d1a8bcdf86f75ca5713cdfeff2cc9ec826f8b001`.
+Direct TLA+ and genuine PlusCal pass all ten gates in the current pinned
+networkless image with identical aggregate state counts. The task has 20
+positive and 20 negative traces, 14/14 freshly rescored mutants, four fairness
+cases, and two candidate-liveness counterfactuals that fail only liveness.
+Independent adjudication, blind reconstruction, and release signoff remain.
 
 Scored task 1, internally `scored-001`, is an expert PPoPP 2020 Wait-Free
 Eras reclamation task. It preserves indexed per-held-object era reservations,
@@ -1007,22 +1022,18 @@ Before claiming completion:
 1. Finish the Expert-B-corrected `scored-005` Red Belly task: complete the
    exact-new-digest mutant sweep, freeze the audit, rerun both goldens in the
    networkless image, and immediately calibrate Fable 5 and GPT-5.6 Sol.
-2. Complete dev task 12 from the pinned Chang–Roberts ring-election artifact
-   and primary paper, with source-justified fairness and exact observable
-   types.
-3. Repair and re-freeze the remaining observable-contract blockers, starting
-   with Byzantine Paxos after the corrected Transaction Commit package. Then
+2. Complete the exact-digest Byzantine Paxos mutant re-audit, rerun its final
+   direct/PlusCal goldens, and publish the observable-contract repair.
+3. Repair and re-freeze the remaining observable-contract blockers. Then
    migrate all prompt-only manifests through `lint-contract`. The completed
-   first audit found 8 passes, 27 prompt-only contracts, and 12 blockers across
-   47 committed tasks; see
+   rolling audit currently has 10 passes, 27 prompt-only contracts, and 11
+   blockers across 48 committed tasks; see
    [`docs/OBSERVABLE-API-AUDIT.md`](OBSERVABLE-API-AUDIT.md).
 4. Add candidate-property diagnostics and counterfactual submissions for the
    nine tasks whose required `Safety` or `Liveness` operator is currently only
    parsed, not semantically evaluated.
-5. Rebuild and digest-pin the evaluator image from the current source, then
-   regenerate golden evidence. The current frozen image predates the
-   deterministic state-metric aggregation fix even though its correctness
-   verdicts remain usable.
+5. Migrate frozen task evidence to the rebuilt evaluator image and publish the
+   same immutable image through a remote registry before public release.
 6. Continue public and scored construction in parallel, running the complete
    three-seed frontier schedule as soon as a stable 30-task private pilot
    exists. Use semantic successes and evaluator defects to adjust subsequent
