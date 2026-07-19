@@ -448,19 +448,22 @@ models atomic shared-slot entry handles, batch publication and reference debt,
 leave-time acknowledgement, minimum birth eras, monotonically touched access
 eras, distinct protection records for simultaneously held batches,
 evidence-based stalled-slot avoidance, and directory growth retaining old
-slots. The current committed task directory has pre-refreeze digest
-`sha256:622e7ce8deb3781592af7e5715d4dc4c36303ccdb56eb6d3eac59498f7960a46`.
-Its latest canonical evidence instead names a transient, uncommitted
-`a2ac...` package, so that evidence and the older `f696...` seed-1 calibration
-are historical only. They may not be relabeled to the current package.
-
-The honest refreeze is in progress: validate the current API and 40 witnesses,
-score all 14 mutants at one common digest, record the audit once to obtain a
-new normalized digest, then rerun direct TLA+, genuine PlusCal, and the false
-safety/liveness controls at that final digest. Only then will fresh Fable and
-Sol calibration run. The complete stale-evidence inventory and execution order
-are in
+slots. Its honestly refrozen digest is
+`sha256:ca20e999b9480ae61016a02c4985e80523dedf8315acdf169ab76efc5723ae0d`.
+All 40 witnesses pass, all 14 mutants were freshly killed at the common
+pre-normalization digest, and direct TLA+ and genuine PlusCal pass all ten
+gates locally and in the pinned networkless image. False candidate safety and
+liveness submissions fail only their respective gates. The complete
+reconciliation record is in
 [`curation/mutants/scored-004/REFREEZE_PLAN.md`](../curation/mutants/scored-004/REFREEZE_PLAN.md).
+
+Fresh seed-1 calibration on that exact digest is complete. Fable 5 used
+320,314 runtime-metered tokens and eight tool calls before token enforcement
+stopped it without a package. GPT-5.6 Sol used 2,574,692 verified tokens,
+produced a valid package, and passed only 4/10 gate families. An isolated
+networkless replay reproduced both package digests, all verdicts, and 245
+aggregate states; see
+[`docs/calibration/scored-004-seed1.md`](calibration/scored-004-seed1.md).
 Independent source/model review, adjudication, leakage review, blind
 reconstruction, and release signoff remain.
 
@@ -1091,13 +1094,12 @@ Before claiming completion:
 
 ## Immediate next actions
 
-1. Continue early calibration on the current refrozen private tasks, beginning
-   with a fresh seed-1 pair for `scored-004` after its current directory is
-   fully refrozen, then complete the remaining seeds on `scored-003`. The
-   EEMARQ seed-1 pair and Fable seed 2 are complete: Fable failed the token
-   limit without a package in both runs, while seed-1 Sol failed the token
-   limit and passed only 3/10 semantic gate families under a reproduced
-   networkless score.
+1. Continue early calibration on the current refrozen private tasks. Fresh
+   seed-1 pairs are complete for `scored-003` and `scored-004`, and Fable seed
+   2 is complete for `scored-003`. Fable failed the token limit without a
+   package in all three runs; Sol failed the token limit and passed only 3/10
+   and 4/10 semantic gate families respectively under reproduced networkless
+   scores. Complete the remaining predeclared seeds next.
 2. Executably refreeze the 19 statically exact migrated contracts in the order
    recorded by `docs/STATIC-CONTRACT-MIGRATION.md`. The rolling audit currently
    has 30 executable passes, 19 static-ready contracts, 0 prompt-only

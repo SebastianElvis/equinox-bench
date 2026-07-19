@@ -249,10 +249,11 @@ documents a repeated-rollback starvation case.
 Scored-set construction also includes a Hyaline-S task from PLDI 2021. It
 composes shared entry handles, batch reference debt, publication-time
 snapshots, per-held-batch era protection, evidence-based stalled-slot
-avoidance, and directory growth. A digest audit found that its current task
-package no longer matches the old canonical evidence, so an honest 40-trace,
-14-mutant direct/PlusCal refreeze is in progress before any new frontier
-calibration. Old results remain historical and are not relabeled.
+avoidance, and directory growth. Its honestly refrozen `ca20e9...` package
+passes 40/40 traces, kills 14/14 mutants, and passes all ten direct and genuine
+PlusCal gates locally and in pinned networkless Docker. Fresh seed-1 Fable and
+Sol attempts both fail the official token limit; Sol also passes only 4/10
+semantic gate families under an independently reproduced score.
 Scored task 5 derives a bounded asynchronous Byzantine binary-agreement model
 from the DISC 2022 Red Belly verification. It composes distinct-sender
 rebroadcast and delivery thresholds, Byzantine equivocation, round-local
