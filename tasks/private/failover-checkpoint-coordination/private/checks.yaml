@@ -5,7 +5,7 @@ expected_action_coverage: [Fail, Recover, BreakLink, RestoreLink, Elect, IssueLe
 minimum_mutants: 12
 positive_trace_count: 20
 negative_trace_count: 20
-fairness_lasso_count: 5
+fairness_lasso_count: 6
 checks:
   - {id: execute-small, gate: execution, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, max_states: 1000000, check_deadlocks: false, description: "Exhaust three nodes, two lease slots, and one injected fault."}
   - {id: execute-medium, gate: execution, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, max_states: 5000000, check_deadlocks: false, description: "Exhaust the two-fault crash/recovery and partition scope."}
@@ -17,7 +17,9 @@ checks:
   - {id: accept-checkpoint, gate: under_specification, module: Check.tla, config: reach-finished.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "The full checkpoint completion path is admitted."}
   - {id: reject-invalid-projection, gate: over_specification, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, max_states: 1000000, check_deadlocks: false, description: "Exhaustive projected behavior remains within the hidden semantics."}
   - {id: hidden-safety, gate: safety, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, max_states: 5000000, check_deadlocks: false, description: "Prefix agreement and unique checkpoint permission survive two faults."}
+  - {id: candidate-safety, gate: safety, module: Check.tla, config: candidate-safety.cfg, expected: success, timeout_seconds: 120, max_states: 1000000, check_deadlocks: false, description: "The candidate's own Safety operator must hold over the bounded protocol."}
   - {id: candidate-spec-progress, gate: liveness, module: Check.tla, config: liveness-candidate-spec.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "The candidate's own Spec must include the required fairness."}
+  - {id: candidate-liveness, gate: liveness, module: Check.tla, config: candidate-liveness.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "The candidate's own Liveness operator must hold under the intended hidden fairness."}
   - {id: fair-progress, gate: liveness, module: Check.tla, config: liveness-fair.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "The intended fairness discharges checkpoint progress."}
   - {id: unfair-stutter, gate: liveness, module: Check.tla, config: liveness-unfair.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: "Without fairness a permission can stutter forever."}
   - {id: missing-start, gate: liveness, module: Check.tla, config: liveness-no-start.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: "Omitting start fairness violates permission progress."}

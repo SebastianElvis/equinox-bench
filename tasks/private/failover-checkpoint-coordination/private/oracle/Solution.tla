@@ -3,6 +3,8 @@ EXTENDS Naturals, Sequences, FiniteSets, TLC
 
 CONSTANTS Node, MaxLease, MaxFaults, Majority, None
 
+MaybeNode == Node \cup {None}
+
 VARIABLES up, reachable, leader, log, replicas, executed,
           currentLease, leaseTarget, canCheckpoint, takingCheckpoint,
           timedOut, votePayload, checkpoint, faultsUsed
@@ -180,12 +182,12 @@ Next ==
 TypeOK ==
     /\ up \in [Node -> BOOLEAN]
     /\ reachable \in [Node -> BOOLEAN]
-    /\ leader \in Node \cup {None}
+    /\ leader \in MaybeNode
     /\ log \in Seq(Node) /\ Len(log) <= MaxLease
     /\ replicas \in [Node -> Seq(Node)]
     /\ executed \in [Node -> 0..MaxLease]
     /\ currentLease \in [Node -> 0..MaxLease]
-    /\ leaseTarget \in [Node -> Node \cup {None}]
+    /\ leaseTarget \in [Node -> MaybeNode]
     /\ canCheckpoint \in [Node -> BOOLEAN]
     /\ takingCheckpoint \in [Node -> BOOLEAN]
     /\ timedOut \subseteq 1..MaxLease

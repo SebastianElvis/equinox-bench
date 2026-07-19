@@ -1,6 +1,6 @@
 schema_version: "1.0"
 task_id: failover-checkpoint-coordination
-prompt_version: "1.0"
+prompt_version: "1.1"
 split: private
 domain: distributed
 category: election-membership-clocks-snapshots-termination
@@ -17,15 +17,17 @@ constants:
   Majority: positive_natural
   "None": model_value_not_in_Node_or_Naturals
 observable:
+  type_definitions:
+    MaybeNode: "Node \\cup {None}"
   variables:
     - {name: up, tla_type: "[Node -> BOOLEAN]", description: "Whether each replica process is running."}
     - {name: reachable, tla_type: "[Node -> BOOLEAN]", description: "Whether each replica is presently in the mutually connected component used for quorum communication."}
-    - {name: leader, tla_type: "Node union {None}", description: "The elected leader, if any."}
+    - {name: leader, tla_type: "MaybeNode", description: "The elected leader, if any."}
     - {name: log, tla_type: "Seq(Node)", description: "The globally chosen bounded sequence of checkpoint-lease targets."}
     - {name: replicas, tla_type: "[Node -> Seq(Node)]", description: "Each node's durable prefix of the chosen request log."}
     - {name: executed, tla_type: "[Node -> 0..MaxLease]", description: "Number of local replicated requests executed by each node."}
     - {name: currentLease, tla_type: "[Node -> 0..MaxLease]", description: "Log index of each node's current lease, or zero."}
-    - {name: leaseTarget, tla_type: "[Node -> Node union {None}]", description: "Target named by each node's current lease."}
+    - {name: leaseTarget, tla_type: "[Node -> MaybeNode]", description: "Target named by each node's current lease."}
     - {name: canCheckpoint, tla_type: "[Node -> BOOLEAN]", description: "Whether a node has executed a valid self-targeting lease and may start a checkpoint."}
     - {name: takingCheckpoint, tla_type: "[Node -> BOOLEAN]", description: "Whether a node is currently creating a checkpoint."}
     - {name: timedOut, tla_type: "SUBSET 1..MaxLease", description: "Lease indices whose timeout has fired."}

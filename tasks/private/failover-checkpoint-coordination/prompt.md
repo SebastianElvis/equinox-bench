@@ -19,6 +19,16 @@ component. A quorum exists exactly when at least `Majority` nodes are both up
 and reachable. This finite abstraction deliberately does not model asymmetric
 links.
 
+Use the exact public type alias:
+
+```tla
+MaybeNode == Node \cup {None}
+```
+
+Thus `leader` has type `MaybeNode` and `leaseTarget` has type
+`[Node -> MaybeNode]`. `None` is the supplied distinguished model value, not
+the string `"None"`.
+
 ## Initial state
 
 Initially all nodes are up and reachable, there is no leader, and the chosen
