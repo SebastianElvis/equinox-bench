@@ -91,6 +91,37 @@ uv run tlabench validate-task TASK --private
 The ordinary scorer never enables curation mode. Once the audit is recorded,
 normal validation requires all trace digests and all mutant failure evidence.
 
+## Abstraction soundness audit
+
+A finite oracle may omit implementation detail, but it must not silently
+change which histories are legal. Before freezing an oracle, write down the
+linearization point or temporal interpretation of every operation result and
+every abstract-history update. Then exercise overlapping operations where a
+physical reservation precedes a delayed data access, another operation
+overtakes it, and one participant stops. Check both the physical state and the
+abstract history at every return action.
+
+In particular:
+
+- do not equate occupied physical cells with logical queue contents unless the
+  source proves that relationship under pending reservations;
+- represent committed-but-not-yet-returned operations explicitly when they can
+  justify a later empty or failure result;
+- do not update an abstract FIFO only at a convenient physical action if the
+  source permits a different linearization ordering;
+- do not collapse several hazard, era, epoch, or reference-count slots into
+  one scalar reservation when a thread may retain several protected objects;
+- preserve source-distinct parent, target, helper, and handoff reservations
+  whenever reclamation scans observe them separately; and
+- treat environment admission guards, such as bounded capacity or a finite
+  allocator, as explicit scope assumptions rather than protocol transitions.
+
+For each such abstraction, retain at least one positive overlapping trace and
+one near-miss negative trace. If the source proof relies on completing a
+pending invocation in a history extension, the oracle must carry enough
+observable or hidden history to validate that completion; a cardinality-only
+invariant is not sufficient evidence.
+
 ## Prompt/oracle consistency
 
 Run the golden submission through all gates, then test stutter-only,
