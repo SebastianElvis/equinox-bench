@@ -319,11 +319,15 @@ over-specification, safety, and robustness while passing the other five gate
 families. Both are eligible official token-limit failures, and Sol's stable
 five-gate semantic failure is early evidence that this task is not merely
 resource-hard. Networkless rescoring reproduced all verdicts and digests. The
-aggregate distinct-state diagnostic originally varied across identical
-counterexample runs because it included partial state counts from
-counterexample searches. The scorer now reports only completed exhaustive,
-non-timeout checks in that aggregate; a regression test freezes this
-deterministic definition.
+aggregate distinct-state diagnostic still differs between the original run
+and the pinned container rescore because that frozen image predates the
+current aggregation fix and includes worker-order-dependent partial
+counterexample counts. The source scorer now reports only completed
+exhaustive, non-timeout checks, with a regression test for that definition.
+Release evidence must be regenerated after rebuilding and repinning the image;
+no exact aggregate state-count claim is made for this calibration. Full
+evidence is recorded in
+[`docs/calibration/scored-001-seed1.md`](calibration/scored-001-seed1.md).
 
 Scored task 3, internally `scored-003`, is a safety-only adaptation of EEMARQ
 from OPODIS 2022. It models successor-copy trimming, immutable prior-history
