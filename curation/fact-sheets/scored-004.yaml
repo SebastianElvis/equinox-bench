@@ -1,0 +1,52 @@
+schema_version: "1.0"
+task_id: scored-004
+title: shared-slot-batch-reclamation
+summary: >
+  A bounded model of robust shared-slot reclamation with atomic entry handles,
+  batch publication and reference-count adjustment, leave-time traversal,
+  birth/access eras, stalled-slot acknowledgement, and directory growth.
+selection_rationale: >
+  The lineage combines reference-count safety with epoch-style access
+  summaries while allowing several clients to share a reservation slot.
+  Correctness depends on publication-time snapshots, per-batch membership,
+  strict era comparisons, and retaining old slot arrays during growth. These
+  mechanisms are distinct from hazard-pointer, epoch-bag, and Wait-Free Eras
+  tasks already selected.
+references:
+  - title: "Snapshot-Free, Transparent, and Robust Memory Reclamation for Lock-Free Data Structures"
+    venue: PLDI 2021
+    doi: https://doi.org/10.1145/3453483.3454090
+    paper_url: https://arxiv.org/abs/1905.07903
+    license: author manuscript restricted to personal use
+  - title: Authors' Hyaline implementation
+    url: https://github.com/rusnikola/lfsmr
+    pinned_commit: 64f944145184e8fb13c3ca12584f8f5ee7e6ff9c
+    license: BSD-2-Clause for hyaline files
+provenance_kind: new_oracle
+domain: concurrent
+category: memory-reclamation
+difficulty: expert
+has_liveness: true
+multiphase: true
+semantics_frozen: false
+required_mechanisms:
+  - atomic active-count increment and entry-list handle
+  - batch publication to every relevant shared slot
+  - reference-count adjustment and leave-time batch acknowledgement
+  - minimum birth era and monotonically touched access era
+  - stalled-slot detection from accumulated acknowledgements
+  - bounded directory growth that preserves old slot blocks
+  - reclamation safety, aggregate lock-freedom, and stalled-thread robustness
+scope_exclusions:
+  - hardware weak-memory mappings
+  - unbounded directory growth
+  - exact amortized complexity measurement
+  - wait-freedom
+curator_status: draft
+remaining_reviews:
+  - independent finite oracle construction
+  - exhaustive trace and mutant audit
+  - independent source/model review
+  - adjudicator signoff
+  - blind reconstruction
+  - lexical leakage audit

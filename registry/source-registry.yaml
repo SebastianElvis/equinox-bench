@@ -372,3 +372,15 @@ sources:
     license_verified: true
     public_tla_exposure: none
     notes: The paper supplies the successor-copy trim, immutable prior-history links, helped timestamps, range-query snapshot traversal, and modified VBR validation/rollback rules. It is archived at docs/related-work/2022-sheffi-ramalhete-petrank-eemarq-opodis.pdf with SHA-256 175155d3254080737365a19df5042e81a407bcc67d557de08d2143fa23c091ea. The authors' repository is pinned for evidence but contains no license at the audited revision, so no artifact code is redistributed. The source audit records the exact scope and proposed mutant obligations.
+  - source_id: pldi21-hyaline
+    title: "Snapshot-Free, Transparent, and Robust Memory Reclamation for Lock-Free Data Structures"
+    kind: paper_and_file_scoped_artifact_informed_new_oracle
+    url: https://doi.org/10.1145/3453483.3454090
+    revision: "artifact 64f944145184e8fb13c3ca12584f8f5ee7e6ff9c"
+    venue: PLDI
+    year: 2021
+    doi: 10.1145/3453483.3454090
+    license: author-manuscript personal-use restriction; BSD-2-Clause Hyaline source files; newly authored benchmark material only
+    license_verified: true
+    public_tla_exposure: none
+    notes: Primary source for shared-slot entry handles, batch reference counts, leave-time acknowledgement, birth/access eras, stalled-slot detection, and adaptive slot-directory growth. The author manuscript is retained privately at docs/related-work/2021-nikolaev-ravindran-hyaline-pldi.pdf with SHA-256 b00279686cccbc4eb4e5f149fc314155aba2892cc1ed5d8026e2c49d50aa1019 and must not ship publicly without a broader grant. Hyaline artifact files carry BSD-2-Clause notices, but no repository-wide license is inferred.
