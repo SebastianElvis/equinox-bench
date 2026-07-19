@@ -1,0 +1,45 @@
+schema_version: "1.0"
+task_id: flexible-paxos
+prompt_version: "1.0"
+split: dev
+domain: distributed
+category: consensus-state-machine-replication
+difficulty: hard
+provenance:
+  source_id: fpaxos-tlaplus-opodis-2016
+  lineage: flexible-paxos
+  license: MIT
+  oracle_kind: artifact
+constants:
+  Acceptor: finite_nonempty_set
+  Value: finite_nonempty_set
+  Phase1Quorum: nonempty_phase_one_quorum_family
+  Phase2Quorum: nonempty_phase_two_quorum_family
+  MaxBallot: nonnegative_integer
+  None: model_value_outside_Value
+observable:
+  variables:
+    - {name: proposed, tla_type: "SUBSET Value", description: "Client values submitted to the protocol."}
+    - {name: prepareReq, tla_type: "SUBSET 0..MaxBallot", description: "Persistent phase-one requests."}
+    - {name: maxPromised, tla_type: "[Acceptor -> {-1} union 0..MaxBallot]", description: "Highest ballot promised or accepted by each acceptor."}
+    - {name: promises, tla_type: "set of acc/bal/prevBal/prevVal records", description: "Persistent phase-one replies reporting the highest prior vote."}
+    - {name: acceptReq, tla_type: "set of bal/val records", description: "One safe phase-two request per ballot."}
+    - {name: votes, tla_type: "set of acc/bal/val records", description: "Persistent phase-two votes."}
+    - {name: learned, tla_type: "SUBSET Value", description: "Values learned from phase-two quorum certificates."}
+  actions:
+    - {name: Propose, parameters: [v], description: "Submit one client value."}
+    - {name: Prepare, parameters: [b], description: "Send a phase-one request once."}
+    - {name: Promise, parameters: [a, b], description: "Promise a higher ballot and report the highest prior vote."}
+    - {name: AcceptRequest, parameters: [b], description: "Select the uniquely safe inherited value or a submitted fresh value."}
+    - {name: Accept, parameters: [a, b], description: "Cast one fenced phase-two vote for the ballot request."}
+    - {name: Learn, parameters: [v], description: "Learn a value certified by one phase-two quorum in one ballot."}
+  required_operators: [Init, Next, Spec, TypeOK, Safety, Liveness, StateConstraint]
+configurations:
+  - {id: small, config: public/small.cfg, kind: small, timeout_seconds: 120, max_states: 500000}
+  - {id: medium, config: public/medium.cfg, kind: medium, timeout_seconds: 600, max_states: 1000000}
+  - {id: edge, config: public/edge.cfg, kind: edge, timeout_seconds: 120, max_states: 100000}
+allowed_modules: [Naturals, Integers, FiniteSets, TLC]
+has_liveness: true
+has_fault_model: true
+multiphase: true
+curator_status: audited

@@ -1,0 +1,59 @@
+schema_version: "1.0"
+task_id: flexible-paxos
+source:
+  source_id: fpaxos-tlaplus-opodis-2016
+  title: "Flexible Paxos: Quorum Intersection Revisited"
+  paper:
+    authors: [Heidi Howard, Dahlia Malkhi, Alexander Spiegelman]
+    venue: OPODIS
+    year: 2016
+    doi: 10.4230/LIPIcs.OPODIS.2016.25
+    doi_url: https://doi.org/10.4230/LIPIcs.OPODIS.2016.25
+    license: CC-BY-3.0
+    archived_sha256: 546c308aaf585e30a22e7998207e52659a0c01a5f1cd16f47d113d7a1c43eacc
+  artifact:
+    revision: 89cab546f62172c8f346673983b09f7315561024
+    url: https://github.com/fpaxos/fpaxos-tlaplus/tree/89cab546f62172c8f346673983b09f7315561024
+    specification_sha256: 3bba1569379052cf9c7259d15b44962807d19eaeb264aa0e6af6eb528a898568
+    license: MIT
+    license_sha256: ab7584fabec7e840a6669e2bcf029776eb87df4e1d531be835e95d9cb0385c97
+  official_examples_revision: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+operational_model:
+  classification:
+    domain: distributed
+    category: consensus-state-machine-replication
+    difficulty: hard
+  participants: [clients, coordinators, acceptors, learner]
+  assumptions:
+    - every phase-one quorum intersects every phase-two quorum
+    - neither quorum family is required to intersect itself
+    - acceptor promises and votes persist
+    - participants are crash-fault, not Byzantine
+  transitions: [propose, prepare, promise, safe accept request, accept, learn]
+  fairness:
+    - weak fairness for every declared action instance
+properties:
+  safety:
+    - agreement across ballots
+    - safe recovery of the maximum reported prior vote
+    - phase-two ballot-local certificates
+    - ballot fencing and one vote per acceptor per ballot
+  liveness:
+    - every chosen value is eventually learned
+finite_abstraction:
+  small: {acceptors: 3, values: 2, ballots: 2, internally_disjoint: phase_one}
+  medium: {acceptors: 3, values: 2, ballots: 3, internally_disjoint: phase_two}
+  edge: {acceptors: 1, values: 2, ballots: 2}
+selection_scores:
+  operational_completeness: 3
+  semantic_richness: 3
+  bounded_modelability: 3
+  oracle_evidence: 3
+  contamination_resistance: 1
+  total: 13
+review:
+  expert_a: benchmark-curator-flexible-paxos
+  expert_b: null
+  expert_c: null
+  review_status: machine_audit_in_progress_pending_independent_expert_review
+  disposition: selected_for_public_development

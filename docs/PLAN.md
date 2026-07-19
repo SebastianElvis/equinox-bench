@@ -146,7 +146,7 @@ reclamation. Current evidence:
   termination; Codex passed all ten semantic gates but consumed 3,356,757
   tokens. Both are official token-limit failures.
 
-Three public development fixtures exist as harness anchors, and three
+Three public development fixtures exist as harness anchors, and four
 artifact-backed public development tasks are machine-complete; the intended
 30-task public development set has not yet been constructed. The repository
 currently contains 30 machine-complete private pilot tasks. Pilot 12,
@@ -192,6 +192,20 @@ with identical projected execution scopes. The task has 48/48 audited traces,
 passes the 23-configuration candidate-API isolation audit. Independent
 artifact-to-oracle review, blind reconstruction, and release signoff remain
 outstanding.
+
+Public dev task 4, `flexible-paxos`, isolates the exact cross-phase quorum
+intersection requirement from the stronger same-family intersection commonly
+assumed in classic Paxos. Its public scopes include internally disjoint
+phase-one and phase-two quorum families in both directions. The oracle also
+checks complete single-quorum phase-one reports, maximum-prior recovery,
+strict promise fencing, ballot-local learning, and source-justified weak
+fairness. The final task digest is
+`sha256:8712ad672ab69781bd5f1d6c3a58362821961a508b87cdd0fbdf0c7940361fa9`.
+Direct TLA+, translated PlusCal, and networkless-Docker goldens pass all ten
+gate families. The task has 48/48 audited traces, 13/13 killed semantic
+mutants, five fairness counterfactuals, and a private evaluator that passes
+the 19-configuration candidate-API isolation audit. Independent
+artifact-to-oracle review, blind reconstruction, and release signoff remain.
 
 Scored task 1, internally `scored-001`, is an expert PPoPP 2020 Wait-Free
 Eras reclamation task. It preserves indexed per-held-object era reservations,

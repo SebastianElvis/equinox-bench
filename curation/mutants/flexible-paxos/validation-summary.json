@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "task_id": "flexible-paxos",
+  "review_status": "machine_audited_pending_independent_expert_review",
+  "task_digest": "sha256:8712ad672ab69781bd5f1d6c3a58362821961a508b87cdd0fbdf0c7940361fa9",
+  "direct_golden": {
+    "passed": true,
+    "submission_digest": "sha256:ff674d8bf5486852fb23c2288702897bdbced4fca6434eca32b317ee6f7d994b",
+    "all_ten_gates": true,
+    "tlc_distinct_states": 448140,
+    "result_sha256": "ab45c82198121e8a9f0411a8ea62f85a9d5cb47c382b8aed876dbaefb0c3ccdc"
+  },
+  "pluscal_golden": {
+    "passed": true,
+    "submission_digest": "sha256:b753dade24fc278fd78e2ef558104078c6a9c97c6d46c080c5714185ba3ffae9",
+    "all_ten_gates": true,
+    "tlc_distinct_states": 426888,
+    "result_sha256": "42bb2adf1caddc45776dfceaeb68acadd3eb489c0fab2dfe1525c05d92503497"
+  },
+  "networkless_docker": {
+    "passed": true,
+    "network_mode": "none",
+    "read_only_root": true,
+    "cpus": 8,
+    "memory_gib": 16,
+    "pids_limit": 256,
+    "capabilities_dropped": "ALL",
+    "image_digest": "sha256:e1085480517b37f2d2234795588c2dd288d298f9ea73ec2e5c68085cabc9c462",
+    "submission_digest": "sha256:ff674d8bf5486852fb23c2288702897bdbced4fca6434eca32b317ee6f7d994b",
+    "all_ten_gates": true,
+    "tlc_distinct_states": 450365,
+    "result_sha256": "ec3af34e24f089f3e54026a6b36903fb3570162bd9c63d3bcdac9da417e2c647"
+  },
+  "traces": {
+    "positive": 24,
+    "negative": 24,
+    "validated": 48,
+    "failed": 0,
+    "audit_sha256": "b9fab6c0b564b3324b61554f13e6c8a6cb9c84b0d24efe76fd55fb5a509db587"
+  },
+  "mutants": {
+    "retained": 13,
+    "sany_clean": 13,
+    "killed": 13,
+    "kill_rate": 1.0,
+    "evaluated_task_digest": "sha256:9152c215e73240fe0eb6e3e7b196844c224437d5a3a5766e74ad70f8c2ff62b1",
+    "audit_sha256": "6da52d57348fcc8c84ad708571c7976c36d7dee693e6a731a818f0a662be50ab"
+  },
+  "api_isolation": {
+    "passed": true,
+    "hidden_modules": ["Check.tla"],
+    "configs": 19,
+    "audit_sha256": "8c2c6f2b1b15d21f7db6fb38e8c6d2ce302d672725dbe6b6ba60d00ced58aa24"
+  },
+  "source_rights": {
+    "paper": "CC-BY-3.0",
+    "artifact": "MIT",
+    "paper_sha256": "546c308aaf585e30a22e7998207e52659a0c01a5f1cd16f47d113d7a1c43eacc",
+    "artifact_sha256": "3bba1569379052cf9c7259d15b44962807d19eaeb264aa0e6af6eb528a898568"
+  }
+}

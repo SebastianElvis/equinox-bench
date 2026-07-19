@@ -1,0 +1,36 @@
+schema_version: "1.0"
+task_id: flexible-paxos
+positive_trace_count: 24
+negative_trace_count: 24
+minimum_mutants: 12
+fairness_lasso_count: 5
+expected_action_coverage:
+  [Propose, Prepare, Promise, AcceptRequest, Accept, Learn]
+checks:
+  - {id: execute-small, gate: execution, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Exhaust internally disjoint phase-one quorums."}
+  - {id: execute-medium, gate: execution, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, check_deadlocks: false, description: "Exhaust internally disjoint phase-two quorums over three ballots."}
+  - {id: execute-edge, gate: execution, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Exhaust singleton legal quorum families."}
+  - {id: reach-proposed, gate: non_vacuity, module: Check.tla, config: reach-proposed.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Client submission is reachable."}
+  - {id: reach-prepare, gate: non_vacuity, module: Check.tla, config: reach-prepare.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Phase one starts."}
+  - {id: reach-promises, gate: non_vacuity, module: Check.tla, config: reach-promises.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Promises are reachable."}
+  - {id: reach-requests, gate: non_vacuity, module: Check.tla, config: reach-requests.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Safe phase two starts."}
+  - {id: reach-votes, gate: non_vacuity, module: Check.tla, config: reach-votes.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Votes are reachable."}
+  - {id: reach-chosen, gate: non_vacuity, module: Check.tla, config: reach-chosen.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "A phase-two quorum chooses."}
+  - {id: reach-learned, gate: non_vacuity, module: Check.tla, config: reach-learned.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "Learning is reachable."}
+  - {id: reach-recovery, gate: non_vacuity, module: Check.tla, config: reach-recovery.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: "A later ballot recovers."}
+  - {id: positive-traces, gate: positive_inclusion, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "The intended bounded basis is admitted."}
+  - {id: negative-traces, gate: negative_exclusion, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Protocol near misses are excluded by trace replay."}
+  - {id: bounded-inclusion, gate: under_specification, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "The candidate includes the oracle behavior."}
+  - {id: bounded-exclusion, gate: over_specification, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Projected candidate behavior refines the oracle."}
+  - {id: hidden-safety, gate: safety, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Independent Flexible Paxos invariants hold."}
+  - {id: candidate-liveness, gate: liveness, module: Check.tla, config: liveness-candidate.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Chosen values are learned."}
+  - {id: required-fairness, gate: liveness, module: Check.tla, config: liveness-required.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Candidate entails every required weak fairness conjunct."}
+  - {id: fully-fair, gate: liveness, module: Check.tla, config: liveness-fair.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "A singleton top ballot progresses."}
+  - {id: missing-all-fairness, gate: liveness, module: Check.tla, config: liveness-no-fair.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: "Without fairness preparation may stall."}
+  - {id: missing-promise-fairness, gate: liveness, module: Check.tla, config: liveness-no-promise.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: "Without promise fairness phase one may stall."}
+  - {id: missing-request-fairness, gate: liveness, module: Check.tla, config: liveness-no-request.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: "Without request fairness phase two may not start."}
+  - {id: missing-accept-fairness, gate: liveness, module: Check.tla, config: liveness-no-accept.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: "Without accept fairness a request may not be chosen."}
+  - {id: missing-learn-fairness, gate: liveness, module: Check.tla, config: liveness-no-learn.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: "Without learner fairness a choice may remain hidden."}
+  - {id: robustness-phase1-disjoint, gate: robustness, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Disjoint phase-one families preserve the verdict."}
+  - {id: robustness-phase2-disjoint, gate: robustness, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, check_deadlocks: false, description: "Disjoint phase-two families preserve the verdict."}
+  - {id: robustness-singleton, gate: robustness, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: "Singleton scope preserves the verdict."}

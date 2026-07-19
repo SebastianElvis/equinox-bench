@@ -85,11 +85,11 @@ progress tracking: local occupancy changes, positive-before-negative
 broadcast, reliable FIFO update channels, delayed receiver estimates, exact
 in-transit accounting, vacancy safety, and fair draining.
 Public-set construction now includes audited single-decree Paxos, MultiPaxos
-replicated-log, and Fast Paxos tasks with equivalent direct-TLA+ and PlusCal
-goldens. Fast Paxos adds distinct fast/classic quorum families, direct
-collision, and O4-style potentially-chosen recovery; it has 48 projected
-traces, 12 killed mutants, eight fairness cases, and pinned artifact, paper,
-and license references.
+replicated-log, Fast Paxos, and Flexible Paxos tasks with equivalent
+direct-TLA+ and PlusCal goldens. Flexible Paxos explicitly permits internally
+disjoint phase-one and phase-two quorum families while requiring only
+cross-phase intersection. It has 48 projected traces, 13 killed mutants, five
+fairness counterfactuals, and pinned paper, artifact, and license references.
 Scored-set construction now includes an audited expert Wait-Free Eras memory
 reclamation task from PPoPP 2020. It has 40 machine-audited traces, 13 killed
 mutants, five fairness cases, matching local/networkless-Docker all-gate

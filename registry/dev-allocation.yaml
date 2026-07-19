@@ -40,10 +40,16 @@ tasks:
     - release signoff
 - task_id: dev-04
   original_name: Flexible Paxos
-  source_id: tlaplus-examples
+  source_id: fpaxos-tlaplus-opodis-2016
   artifact_path: specifications/fpaxos
   split: dev
-  curator_status: planned
+  executable_task_id: flexible-paxos
+  golden_oracle_validated: true
+  curator_status: audited
+  remaining_reviews:
+    - independent artifact-to-oracle audit
+    - blind reconstruction
+    - release signoff
 - task_id: dev-05
   original_name: Disk Paxos
   source_id: tlaplus-examples

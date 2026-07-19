@@ -1,0 +1,18 @@
+schema_version: '1.0'
+task_id: flexible-paxos
+cases:
+- case_id: no-fair
+  omitted: all action fairness
+  expected: prepare may stutter forever
+- case_id: no-promise
+  omitted: Promise
+  expected: phase one may remain incomplete
+- case_id: no-request
+  omitted: AcceptRequest
+  expected: phase two may not begin
+- case_id: no-accept
+  omitted: Accept
+  expected: a request may remain unchosen
+- case_id: no-learn
+  omitted: Learn
+  expected: a chosen value may remain unlearned

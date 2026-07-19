@@ -1,0 +1,174 @@
+schema_version: '1.0'
+task_id: flexible-paxos
+mutants:
+- mutant_id: promise-not-strict
+  kind: stale_epoch
+  description: promise not strict
+  changed_assumption: promise not strict
+  distinguishing_witness: negative-repeat-promise
+  machine_distinguished: true
+  audit_result_digest: sha256:6e7cbe7d0a1100799d866898c1dab2461b928de1e95aeccd853b12b5252591e8
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: accept-old-ballot
+  kind: stale_epoch
+  description: accept old ballot
+  changed_assumption: accept old ballot
+  distinguishing_witness: negative-old-accept-after-promise
+  machine_distinguished: true
+  audit_result_digest: sha256:b7b5d5e35ab18630fc5e13da88fca97539023a136daa72757314ed0db7b84b22
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: duplicate-acceptor-vote
+  kind: duplicate_message
+  description: duplicate acceptor vote
+  changed_assumption: duplicate acceptor vote
+  distinguishing_witness: negative-repeat-accept
+  machine_distinguished: true
+  audit_result_digest: sha256:1ca769f111b1e7f2102e26bc686204528dc7695b8ba255f34162ad501555e26c
+  failed_gates:
+  - negative_exclusion
+- mutant_id: request-with-partial-phase1
+  kind: quorum_threshold
+  description: request with partial phase1
+  changed_assumption: request with partial phase1
+  distinguishing_witness: negative-medium-one-promise
+  machine_distinguished: true
+  audit_result_digest: sha256:6bae64a4a2c501637be995c703cde67855cff861095f7ca0ac74cb909462cdc9
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - under_specification
+  - robustness
+- mutant_id: ignore-prior-vote
+  kind: omitted_recovery_state
+  description: ignore prior vote
+  changed_assumption: ignore prior vote
+  distinguishing_witness: negative-wrong-recovery-value
+  machine_distinguished: true
+  audit_result_digest: sha256:c4fc95d17a2dfa9c339b8e94faf3600cf3ba892eb6f087ae666a6a79cda214b7
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: choose-lowest-prior
+  kind: omitted_recovery_state
+  description: choose lowest prior
+  changed_assumption: choose lowest prior
+  distinguishing_witness: negative-wrong-recovery-value
+  machine_distinguished: true
+  audit_result_digest: sha256:8ac29a2160e09ae705c0428653daa98b84ad2e76b3bc930c2aaefd0281b5ffc9
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - robustness
+- mutant_id: mix-promise-ballots
+  kind: reordered_message
+  description: mix promise ballots
+  changed_assumption: mix promise ballots
+  distinguishing_witness: negative-request-before-promise
+  machine_distinguished: true
+  audit_result_digest: sha256:74eb6cf4774c61509b860c026c1788ca44a97320b74db8a430294dc28950090b
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+- mutant_id: duplicate-request
+  kind: duplicate_message
+  description: duplicate request
+  changed_assumption: duplicate request
+  distinguishing_witness: negative-second-request-value
+  machine_distinguished: true
+  audit_result_digest: sha256:3035132c09e17ee2a1388fd9af335b11879bfdd92b427076b001b8859520a99f
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: weak-learn-quorum
+  kind: quorum_threshold
+  description: weak learn quorum
+  changed_assumption: weak learn quorum
+  distinguishing_witness: negative-learn-phase2-minority
+  machine_distinguished: true
+  audit_result_digest: sha256:55f990f642ae094efd2ef876306202df7732a182322dac97143158e5d8aeedc8
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: combine-ballots-to-learn
+  kind: reordered_message
+  description: combine ballots to learn
+  changed_assumption: combine ballots to learn
+  distinguishing_witness: negative-mix-ballots-to-learn
+  machine_distinguished: true
+  audit_result_digest: sha256:984569a654e1de645df935bcc126cb0d64a4a11401e38d6a95c89bde12efbf00
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: allow-unproposed-request
+  kind: dropped_guard
+  description: allow unproposed request
+  changed_assumption: allow unproposed request
+  distinguishing_witness: negative-request-no-proposal
+  machine_distinguished: true
+  audit_result_digest: sha256:2e8baefbf22fcb7865c28dc68f9a46d38b1c2c1412c7b280f1c6ba298a670eb6
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - robustness
+- mutant_id: omit-request-fairness
+  kind: weakened_fairness
+  description: omit request fairness
+  changed_assumption: omit request fairness
+  distinguishing_witness: liveness-no-request
+  machine_distinguished: true
+  audit_result_digest: sha256:5f2db7a298a0809778e43b3388c3e31fc6d0a4ac72399e87ced9391a08e8468b
+  failed_gates:
+  - liveness
+- mutant_id: omit-learn-fairness
+  kind: weakened_fairness
+  description: omit learn fairness
+  changed_assumption: omit learn fairness
+  distinguishing_witness: liveness-no-learn
+  machine_distinguished: true
+  audit_result_digest: sha256:7639b5be72d85bde3a3debf1bcf914d40c9d8deeb4fcef457b4006d2d62f86ae
+  failed_gates:
+  - liveness
