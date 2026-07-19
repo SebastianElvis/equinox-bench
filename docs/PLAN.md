@@ -396,12 +396,17 @@ links, helped timestamps, versioned range traversal, separate next/prior VBR
 validation rules, address reuse, and operation-specific rollback checkpoints.
 The task intentionally excludes universal completion: Section 3.3 of the
 source permits a range query to starve through repeated rollback after a prior
-target is reused, and TLC reproduced that pattern. The final frozen digest is
-`sha256:3d7137136343513881ccf6a590fe66cdefa754295fc3002ca3292ee159d44324`.
+target is reused, and TLC reproduced that pattern. The current frozen digest is
+`sha256:19f4d04dff10a1a0654ad301ba11fabe8737ac8857ab19e3eeda0ab3daff83dc`.
 Its networkless golden passes all ten gate families, all 19 required actions
 are reachable, 44/44 projected traces pass, 14/14 semantic mutants are killed,
 and the private evaluator passes the 24-configuration candidate-API isolation
-audit. Blind reconstruction, leakage review, and release signoff remain.
+audit. A fresh seed-1 Fable 5 run on this digest used 254,777 tokens,
+2,394.622 seconds, and seven tool calls before token termination without
+creating a submission package. It is an eligible official resource failure
+whose semantic quality is unknown; the matching GPT-5.6 Sol run is the next
+calibration action. Blind reconstruction, leakage review, and release signoff
+remain.
 
 Scored task 4, internally `scored-004`, is a Hyaline-S memory-reclamation task
 derived from the PLDI 2021 paper and its file-scoped BSD implementation. It
@@ -1052,9 +1057,10 @@ Before claiming completion:
 
 ## Immediate next actions
 
-1. Run the immediate seed-1 Fable 5 and GPT-5.6 Sol calibration on the frozen
-   `scored-005` Red Belly task, classify resource and semantic failures
-   separately, and record the exact trajectories and networkless rescores.
+1. Complete the matching seed-1 GPT-5.6 Sol calibration on the current frozen
+   `scored-003` EEMARQ task. Its Fable 5 run is now an eligible token-limit
+   failure without a valid package; classify the Sol resource and semantic
+   verdicts separately and retain exact trajectory hashes.
 2. Repair and re-freeze the remaining observable-contract blockers, beginning
    with Disk Paxos. Then
    migrate all prompt-only manifests through `lint-contract`. The completed

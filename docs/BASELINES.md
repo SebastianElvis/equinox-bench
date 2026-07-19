@@ -56,6 +56,7 @@ The current results are pilot diagnostics, not a release score:
 |---|---|---:|---:|---|---|
 | scored-005 (Red Belly agreement) | Claude Code / Fable 5 | 1 | 289,258 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
 | scored-005 (Red Belly agreement) | Codex / GPT-5.6 Sol | 1 | 6,220,200 | 1/10 gates; only package/build passed | fail: token limit and semantic error |
+| scored-003 (EEMARQ) | Claude Code / Fable 5 | 1 | 254,777 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
 | hazard-snapshot-reclamation | Codex / GPT-5.6 Sol | 1 | 696,372 | 10/10 passed | fail: token limit |
 | ring-credit-termination | Claude Code / Fable 5 | 1 | 271,206 | 10/10 passed after evaluator correction | fail: token limit |
 | ring-credit-termination | Codex / GPT-5.6 Sol | 1 | 579,583 | 10/10 passed | fail: token limit |
@@ -117,6 +118,14 @@ explored 4,970,461 aggregate distinct states across completed checks. Thus
 this task is resource-hard for both target models and independently
 semantically hard for this Sol run; full evidence is in
 [`docs/calibration/scored-005-seed1.md`](calibration/scored-005-seed1.md).
+
+The current-digest seed-1 EEMARQ checkpoint has begun. Claude Code 2.1.214
+with Fable 5 used 254,777 reported tokens, 2,394.622 seconds, and seven tool
+calls before per-invocation token enforcement terminated it. It created no
+submission files, including the mandatory `submission.json`, so no semantic
+score is assigned. This is an eligible official resource failure with
+semantic quality unknown. The matching GPT-5.6 Sol run remains pending; see
+[`docs/calibration/scored-003-seed1.md`](calibration/scored-003-seed1.md).
 
 The seed-1 Wait-Free Eras checkpoint used frozen task digest
 `sha256:d4582da01c081e2c7955622c393a1a8c66d4db89c4c71a9fa14da84dc831a0ea`.
