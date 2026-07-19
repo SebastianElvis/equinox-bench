@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "task_id": "worker-cycle",
+  "task_digest": "sha256:bff1c3c9e22b24c2b3773b2bd984aeff54580e175aa8b6ce8ca02e8685d23830",
+  "cases": [
+    {"case_id": "candidate-ready-progress", "variant": "per-worker weak Start/Finish/Reset fairness", "expected_liveness": true, "observed_liveness": true, "evidence": "curation/mutants/worker-cycle/direct-local-score.json", "evidence_digest": "sha256:f032bcaab83f9badb341423eaeaafd081180133b172decabe446528cdb867fb5"},
+    {"case_id": "hidden-cycle-progress", "variant": "per-worker weak Start/Finish/Reset fairness", "expected_liveness": true, "observed_liveness": true, "evidence": "curation/mutants/worker-cycle/direct-local-score.json", "evidence_digest": "sha256:f032bcaab83f9badb341423eaeaafd081180133b172decabe446528cdb867fb5"},
+    {"case_id": "omitted-fairness-stutter", "variant": "no action fairness", "expected_liveness": false, "observed_liveness": false, "checks_failed": ["candidate-progress", "cycle-progress", "ready-progress", "required-fairness"], "evidence": "curation/mutants/worker-cycle/mutant-results/omit-fairness-score.json", "evidence_digest": "sha256:7fbd0e9dac1de55570964d76ace2d1268cdfdc8f9e44d6ef80cecfaba42393a1"},
+    {"case_id": "omitted-finish-fairness", "variant": "weak Start/Reset fairness but no Finish fairness", "expected_liveness": false, "observed_liveness": false, "checks_failed": ["candidate-progress", "ready-progress", "required-fairness"], "evidence": "curation/mutants/worker-cycle/mutant-results/omit-finish-fairness-score.json", "evidence_digest": "sha256:d7c26ebd1b80166e8c702fe4e3dbb08c5ce579a1ee7768314dbbbcfa250b305c"}
+  ],
+  "passed": true
+}

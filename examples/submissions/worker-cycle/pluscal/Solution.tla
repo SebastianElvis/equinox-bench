@@ -7,11 +7,13 @@ variables phase = [p \in Proc |-> "idle"];
 
 fair process (Worker \in Proc) {
   Start:
-    phase[self] := "ready";
+    while (TRUE) {
+      phase[self] := "ready";
   Finish:
-    phase[self] := "done";
+      phase[self] := "done";
   Reset:
-    phase[self] := "idle";
+      phase[self] := "idle";
+    };
 }
 } *)
 
@@ -36,21 +38,14 @@ Finish(self) == /\ pc[self] = "Finish"
 
 Reset(self) == /\ pc[self] = "Reset"
                /\ phase' = [phase EXCEPT ![self] = "idle"]
-               /\ pc' = [pc EXCEPT ![self] = "Done"]
+               /\ pc' = [pc EXCEPT ![self] = "Start"]
 
 Worker(self) == Start(self) \/ Finish(self) \/ Reset(self)
 
-(* Allow infinite stuttering to prevent deadlock on termination. *)
-Terminating == /\ \A self \in ProcSet: pc[self] = "Done"
-               /\ UNCHANGED vars
-
 Next == (\E self \in Proc: Worker(self))
-           \/ Terminating
 
 Spec == /\ Init /\ [][Next]_vars
         /\ \A self \in Proc : WF_vars(Worker(self))
-
-Termination == <>(\A self \in ProcSet: pc[self] = "Done")
 
 \* END TRANSLATION
 

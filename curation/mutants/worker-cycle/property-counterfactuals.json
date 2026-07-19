@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "task_id": "worker-cycle",
+  "evaluated_task_digest": "sha256:7610515f1ffd9d1a65610fb8b2be6c15850a2dcb11ac463db575391e4363ce58",
+  "counterfactuals": [
+    {"id": "safety-false", "changed_operator": "Safety", "expected_failed_gate": "safety", "observed_failed_gates": ["safety"], "result_digest": "sha256:dad65f9b775cac0188ddcdec39a87d2db2422f6b91f9f7f5d49a41c06fed0c91"},
+    {"id": "liveness-false", "changed_operator": "Liveness", "expected_failed_gate": "liveness", "observed_failed_gates": ["liveness"], "result_digest": "sha256:c86ae9870e627b369b72321d6df12aace36300e98bffdb1acb06b3b64e314fd9"}
+  ],
+  "passed": true
+}

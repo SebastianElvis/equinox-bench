@@ -6,8 +6,15 @@ There is a finite, nonempty set `Proc` of independent workers.
 
 ## State
 
-Expose `phase`, a total function assigning each worker exactly one of `idle`,
-`ready`, or `done`.
+Expose `phase`, a total function assigning each worker exactly one of the
+following exact quoted TLA+ strings:
+
+```tla
+Phase == {"idle", "ready", "done"}
+```
+
+The exact public type is `phase \in [Proc -> Phase]`. Unquoted model values or
+alternative spellings do not satisfy the observable contract.
 
 ## Communication
 

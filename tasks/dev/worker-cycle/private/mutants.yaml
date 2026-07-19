@@ -1,0 +1,115 @@
+schema_version: '1.0'
+task_id: worker-cycle
+mutants:
+- mutant_id: start-no-idle
+  kind: dropped_guard
+  description: Allow a non-idle worker to start.
+  changed_assumption: Allow a non-idle worker to start.
+  distinguishing_witness: negative-start-twice
+  machine_distinguished: true
+  audit_result_digest: sha256:b7a3e714885ca7f4ec27673b2b630ec0d1a6837af6ba8cd11088aac39a8eabbd
+  failed_gates: [negative_exclusion]
+- mutant_id: start-skips-ready
+  kind: split_atomic_action
+  description: Start moves directly to done.
+  changed_assumption: Start moves directly to done.
+  distinguishing_witness: positive-finish-p0
+  machine_distinguished: true
+  audit_result_digest: sha256:0147ea7f6bb07f419afc826191ca0e7d13083a106b52c9aa65950fab7e6b02d0
+  failed_gates: [positive_inclusion]
+- mutant_id: finish-no-ready
+  kind: dropped_guard
+  description: Allow a non-ready worker to finish.
+  changed_assumption: Allow a non-ready worker to finish.
+  distinguishing_witness: negative-finish-initial
+  machine_distinguished: true
+  audit_result_digest: sha256:2b574df4a7828583f33e053d0c2cb9e4fcfa6fd822f3b2367e7b0909d51b4854
+  failed_gates: [negative_exclusion]
+- mutant_id: finish-skips-done
+  kind: split_atomic_action
+  description: Finish moves directly to idle.
+  changed_assumption: Finish moves directly to idle.
+  distinguishing_witness: positive-cycle-p0
+  machine_distinguished: true
+  audit_result_digest: sha256:bac2c927281649cb35f24893762ea4841a59db967dd43dc1cadd768d8509248f
+  failed_gates: [positive_inclusion]
+- mutant_id: reset-no-done
+  kind: dropped_guard
+  description: Allow a non-done worker to reset.
+  changed_assumption: Allow a non-done worker to reset.
+  distinguishing_witness: negative-reset-initial
+  machine_distinguished: true
+  audit_result_digest: sha256:bce4b0050ce7e6c089f2c875253beea5f3b7d20feb06a166c79ccbe4b782e7b3
+  failed_gates: [negative_exclusion]
+- mutant_id: reset-to-ready
+  kind: split_atomic_action
+  description: Reset moves to ready rather than idle.
+  changed_assumption: Reset moves to ready rather than idle.
+  distinguishing_witness: positive-restart-p0
+  machine_distinguished: true
+  audit_result_digest: sha256:39c6f53594326aa479836f7e17ae8bc8bf1db9b336b2731925770faea603b7c2
+  failed_gates: [positive_inclusion]
+- mutant_id: start-disabled
+  kind: dropped_guard
+  description: Disable Start.
+  changed_assumption: Disable Start.
+  distinguishing_witness: positive-start-p0
+  machine_distinguished: true
+  audit_result_digest: sha256:b8eafd762b01955601e9d8a5a6ab22f3c5dee5f9e63f6d9b65f02b17961998d2
+  failed_gates: [positive_inclusion]
+- mutant_id: finish-disabled
+  kind: dropped_guard
+  description: Disable Finish.
+  changed_assumption: Disable Finish.
+  distinguishing_witness: positive-finish-p0
+  machine_distinguished: true
+  audit_result_digest: sha256:239ca5f7faf49216b90c8eec399facc7ff7fea745eb3cae11ee49f2d6bf9aa75
+  failed_gates: [positive_inclusion]
+- mutant_id: reset-disabled
+  kind: dropped_guard
+  description: Disable Reset.
+  changed_assumption: Disable Reset.
+  distinguishing_witness: positive-cycle-p0
+  machine_distinguished: true
+  audit_result_digest: sha256:1ab225fd8635deaa03b2db9e70d94f1654476d4cd36720c687fb2009aaeb90bc
+  failed_gates: [positive_inclusion]
+- mutant_id: reset-stays-done
+  kind: missing_acknowledgement
+  description: Reset leaves the worker done.
+  changed_assumption: Reset leaves the worker done.
+  distinguishing_witness: positive-restart-p0
+  machine_distinguished: true
+  audit_result_digest: sha256:9552ac30402c610a4d0de7154e650648c22ee5ba6dfb213ff11a8bb6726faa42
+  failed_gates: [positive_inclusion]
+- mutant_id: nondeterministic-init
+  kind: dropped_guard
+  description: Allow any well-typed initial phase.
+  changed_assumption: Allow any well-typed initial phase.
+  distinguishing_witness: negative-finish-initial
+  machine_distinguished: true
+  audit_result_digest: sha256:26c603da59eab109a91f161d05b4d5317cd5939d9ab21440df4df17950e5eb3b
+  failed_gates: [negative_exclusion]
+- mutant_id: coupled-start
+  kind: split_atomic_action
+  description: Starting one worker also makes every worker ready.
+  changed_assumption: Starting one worker also makes every worker ready.
+  distinguishing_witness: positive-both-start
+  machine_distinguished: true
+  audit_result_digest: sha256:010e5749e1af01a8c9a3e56c0c4ede54fe4425e64dd76beaa0c5a62052b8f4dd
+  failed_gates: [positive_inclusion]
+- mutant_id: omit-fairness
+  kind: weakened_fairness
+  description: Remove all action fairness.
+  changed_assumption: Remove all action fairness.
+  distinguishing_witness: candidate-ready-progress
+  machine_distinguished: true
+  audit_result_digest: sha256:7fbd0e9dac1de55570964d76ace2d1268cdfdc8f9e44d6ef80cecfaba42393a1
+  failed_gates: [liveness]
+- mutant_id: omit-finish-fairness
+  kind: weakened_fairness
+  description: Remove weak fairness for Finish.
+  changed_assumption: Remove weak fairness for Finish.
+  distinguishing_witness: omitted-finish-fairness
+  machine_distinguished: true
+  audit_result_digest: sha256:d7c26ebd1b80166e8c702fe4e3dbb08c5ce579a1ee7768314dbbbcfa250b305c
+  failed_gates: [liveness]

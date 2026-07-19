@@ -150,6 +150,14 @@ context. Direct TLA+ and genuine PlusCal pass all ten gates at digest
 `sha256:712faea5c408d900129413610b746f71e3d7f91cb84749c7cd3fdac5ecf1feed`,
 with 40 validated traces, 14/14 distinguished mutants, and four fairness
 cases.
+The independent worker-cycle development anchor now fixes its exact
+three-value control-state representation and checks both candidate-authored
+properties. Direct TLA+ and genuinely translated PlusCal pass all ten gates in
+the pinned networkless evaluator at digest
+`sha256:bff1c3c9e22b24c2b3773b2bd984aeff54580e175aa8b6ce8ca02e8685d23830`,
+with 40 validated traces, 14/14 mutant kills, and four fairness cases. It is
+explicitly expert-designed calibration material rather than a paper-derived
+protocol.
 Scored-set construction now includes an audited expert Wait-Free Eras memory
 reclamation task from PPoPP 2020. It has 40 machine-audited traces, 13 killed
 mutants, five fairness cases, matching local/networkless-Docker all-gate

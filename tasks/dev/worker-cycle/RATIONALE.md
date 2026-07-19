@@ -4,7 +4,8 @@
 
 Independent workers repeatedly move through idle, ready, and done phases. The
 task is a deliberately small state-machine formalization exercise with no
-communication or shared resource contention.
+communication or shared resource contention. The public observable uses the
+exact quoted strings `"idle"`, `"ready"`, and `"done"`.
 
 ## Why selected
 
@@ -25,6 +26,8 @@ are rejected.
 This is a newly authored CC BY 4.0 benchmark fixture with a corresponding
 Apache-2.0 oracle implementation. It is not derived from a named research
 protocol and is retained only as a development-set calibration anchor.
+Lamport's book is a reference for the TLA+ state-machine and fairness notation,
+not claimed as the source of this three-state worker algorithm.
 
 ## References
 
