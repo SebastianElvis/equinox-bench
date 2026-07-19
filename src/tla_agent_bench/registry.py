@@ -61,6 +61,71 @@ def validate_allocation_registry(path: Path) -> dict[str, object]:
             "counts": {"source_id": dict(counts("source_id"))},
         }
 
+    if "target_task_count" in payload or "requirements" in payload:
+        target = payload.get("target_task_count")
+        if not isinstance(target, int) or isinstance(target, bool) or target < 0:
+            errors.append("target_task_count must be a nonnegative integer")
+        elif len(tasks) != target:
+            errors.append(
+                f"pilot target: expected {target} tasks, found {len(tasks)}"
+            )
+
+        requirements = payload.get("requirements")
+        if not isinstance(requirements, dict):
+            errors.append("requirements must be a mapping")
+            requirements = {}
+        requirement_actuals = {
+            "distributed_tasks": counts("domain")["distributed"],
+            "concurrent_tasks": counts("domain")["concurrent"],
+            "artifact_backed": counts("provenance_kind")["artifact"],
+            "new_oracle": counts("provenance_kind")["new_oracle"],
+            "semantic_variant": counts("provenance_kind")["semantic_variant"],
+        }
+        for name, expected in requirements.items():
+            if name not in requirement_actuals:
+                errors.append(f"unsupported pilot requirement: {name}")
+                continue
+            if (
+                not isinstance(expected, int)
+                or isinstance(expected, bool)
+                or expected < 0
+            ):
+                errors.append(
+                    f"requirement {name} must be a nonnegative integer"
+                )
+                continue
+            actual = requirement_actuals[name]
+            if actual != expected:
+                errors.append(
+                    f"requirement {name}: expected {expected}, found {actual}"
+                )
+
+        ids = [task.get("task_id") for task in tasks]
+        if len(ids) != len(set(ids)):
+            errors.append("task IDs are not unique")
+        lineages = set(task.get("lineage_id") for task in tasks)
+        return {
+            "valid": not errors,
+            "errors": errors,
+            "task_count": len(tasks),
+            "target_task_count": target,
+            "lineage_count": len(lineages),
+            "requirements": requirements,
+            "requirement_counts": {
+                name: requirement_actuals.get(name)
+                for name in requirements
+            },
+            "counts": {
+                field: dict(counts(field))
+                for field in (
+                    "domain",
+                    "provenance_kind",
+                    "difficulty",
+                    "category",
+                )
+            },
+        }
+
     if len(tasks) != 150:
         errors.append(f"expected 150 tasks, found {len(tasks)}")
     expected_simple = {
