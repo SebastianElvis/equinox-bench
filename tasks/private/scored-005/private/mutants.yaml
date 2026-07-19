@@ -1,0 +1,137 @@
+schema_version: '1.0'
+task_id: scored-005
+mutants:
+- mutant_id: rebroadcast-at-t
+  kind: quorum_threshold
+  description: Rebroadcast after T identities.
+  changed_assumption: Rebroadcast after T identities.
+  distinguishing_witness: trace:neg-rebroadcast-below-threshold
+  machine_distinguished: true
+  failed_gates:
+  - negative_exclusion
+  audit_result_digest: sha256:b4ebedb68fb707c99be87f43309f780fd8bba4e166ba731aeaddecaaab9b3430
+- mutant_id: deliver-at-two-t
+  kind: quorum_threshold
+  description: Deliver after 2T identities.
+  changed_assumption: Deliver after 2T identities.
+  distinguishing_witness: trace:neg-deliver-two-senders
+  machine_distinguished: true
+  failed_gates:
+  - negative_exclusion
+  audit_result_digest: sha256:b78db12380891472cde7e9af5c467182e2b5ae3d3ba3149e44afa5386d17ef22
+- mutant_id: finish-at-n-minus-t-minus-one
+  kind: quorum_threshold
+  description: Finish with one fewer auxiliary sender.
+  changed_assumption: Finish with one fewer auxiliary sender.
+  distinguishing_witness: trace:neg-finish-n-minus-t-minus-one
+  machine_distinguished: true
+  failed_gates:
+  - negative_exclusion
+  audit_result_digest: sha256:7d70bbd194050f04594ef9207a603fdcc55838bb5cf4c0b874db7f1c4496058a
+- mutant_id: rebroadcast-does-not-publish
+  kind: missing_acknowledgement
+  description: A threshold rebroadcast updates local evidence but is not published
+    to other receivers.
+  changed_assumption: A threshold rebroadcast updates local evidence but is not published
+    to other receivers.
+  distinguishing_witness: trace:pos-rebroadcast-published
+  machine_distinguished: true
+  failed_gates:
+  - positive_inclusion
+  audit_result_digest: sha256:52d2ec39e50501fbfb1f025d89d41c529d71b36733f52b153502b9e59f8fef18
+- mutant_id: rebroadcast-omits-self-evidence
+  kind: missing_acknowledgement
+  description: A threshold rebroadcast is published but does not count the sender's
+    own support locally.
+  changed_assumption: A threshold rebroadcast is published but does not count the
+    sender's own support locally.
+  distinguishing_witness: trace:pos-rebroadcast-self-evidence
+  machine_distinguished: true
+  failed_gates:
+  - positive_inclusion
+  audit_result_digest: sha256:f976c7af0e5b2bd84f14425eed560a37e4e1bb2e8145a20b3b78204b3d034f04
+- mutant_id: allow-empty-aux
+  kind: dropped_guard
+  description: Allow an empty correct auxiliary payload.
+  changed_assumption: Allow an empty correct auxiliary payload.
+  distinguishing_witness: trace:neg-send-empty-aux
+  machine_distinguished: true
+  failed_gates:
+  - negative_exclusion
+  audit_result_digest: sha256:1697c241088eee398f4d9f82275f8be181d70fa10a3ac5c182f063259c60d337
+- mutant_id: omit-qualifier-containment
+  kind: dropped_guard
+  description: Finish with values not locally delivered.
+  changed_assumption: Finish with values not locally delivered.
+  distinguishing_witness: trace:neg-finish-with-uncontained-qualifier
+  machine_distinguished: true
+  failed_gates:
+  - negative_exclusion
+  audit_result_digest: sha256:552a65d1d357b5808b292c46ac762607c7b66db427177ee195121509ca1c87c7
+- mutant_id: mutable-decision
+  kind: stale_epoch
+  description: Clear an earlier first decision when a later round has no parity-matching
+    singleton.
+  changed_assumption: Clear an earlier first decision when a later round has no parity-matching
+    singleton.
+  distinguishing_witness: trace:pos-decision-immutable-after-continuation
+  machine_distinguished: true
+  failed_gates:
+  - positive_inclusion
+  audit_result_digest: sha256:70f807070298d28736f929f776e6529b24d4fe8fd0154e9b075b061e7c9fdf70
+- mutant_id: wrong-even-parity
+  kind: stale_epoch
+  description: Use One in even rounds.
+  changed_assumption: Use One in even rounds.
+  distinguishing_witness: trace:pos-decide-even
+  machine_distinguished: true
+  failed_gates:
+  - positive_inclusion
+  audit_result_digest: sha256:817fc436ce237e7ae4a29ac6318f7cf9820bf75fe18f06e175826afdb03c25b5
+- mutant_id: two-bit-keeps-estimate
+  kind: stale_epoch
+  description: Keep the old estimate for a two-bit qualifier.
+  changed_assumption: Keep the old estimate for a two-bit qualifier.
+  distinguishing_witness: trace:pos-two-bit-changes-opposite-estimate
+  machine_distinguished: true
+  failed_gates:
+  - positive_inclusion
+  audit_result_digest: sha256:7c7d04652274e6032d9248246fecbbf8ff244d78e6523c02278a396c886d1ad1
+- mutant_id: overwrite-first-delivery
+  kind: stale_epoch
+  description: Overwrite the first-delivered bit when the other bit is delivered later.
+  changed_assumption: Overwrite the first-delivered bit when the other bit is delivered
+    later.
+  distinguishing_witness: trace:pos-first-delivery-stable
+  machine_distinguished: true
+  failed_gates:
+  - positive_inclusion
+  audit_result_digest: sha256:0389efb7bdd3d05d88d8af3b3c7230980e82dd85c63b4c74a58cdb74b296ade0
+- mutant_id: forbid-byzantine-equivocation
+  kind: fault_model_omission
+  description: A Byzantine identity may support only one bit.
+  changed_assumption: A Byzantine identity may support only one bit.
+  distinguishing_witness: trace:pos-byzantine-bv-equivocation
+  machine_distinguished: true
+  failed_gates:
+  - positive_inclusion
+  audit_result_digest: sha256:5d08257f5997158d7014a07457f3ff49c58109be08f50fcccd2e25da3537c6a7
+- mutant_id: decide-any-singleton
+  kind: dropped_guard
+  description: Decide the sole value of any singleton rather than only the round parity.
+  changed_assumption: Decide the sole value of any singleton rather than only the
+    round parity.
+  distinguishing_witness: trace:pos-opposite-singleton-no-decision
+  machine_distinguished: true
+  failed_gates:
+  - positive_inclusion
+  audit_result_digest: sha256:60211bb02f338757010427f090a009da3717ea295f5db90f1b9c4807becaaf64
+- mutant_id: omit-finish-fairness
+  kind: weakened_fairness
+  description: Remove weak fairness for round completion.
+  changed_assumption: Remove weak fairness for round completion.
+  distinguishing_witness: lasso:missing-finish-fairness
+  machine_distinguished: true
+  failed_gates:
+  - liveness
+  audit_result_digest: sha256:966c5870612fb8eb3bf5e48d47d967274a4decc6806b233b3de322ad7cf71a2c

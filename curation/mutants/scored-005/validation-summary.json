@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "task_id": "scored-005",
+  "task_digest": "sha256:6cff414a3d6bea5c9f0a5dbb98e4a72d7f4de6815c60a73659a98eb5ca71aae5",
+  "evaluator": {
+    "image": "tla-agent-bench@sha256:7333fbce28926b4835304cffeaf0ad1dbe4fbba01cb7419acbae876d398f8f69",
+    "source_commit": "164023f",
+    "workers": 8,
+    "network": "none"
+  },
+  "goldens": {
+    "direct_tla": {
+      "passed": true,
+      "result": "golden-docker-score.json",
+      "result_digest": "sha256:e0088a992c69bc91268effaba2d642f4d68784844002768f835a0dc94b396b35",
+      "submission_digest": "sha256:ecc9bed57efc7b82ff4da06994f477aed5a11aa49da43c369437e5231f747faf",
+      "gates_passed": 10,
+      "gates_total": 10
+    },
+    "pluscal": {
+      "passed": true,
+      "result": "pluscal-docker-score.json",
+      "result_digest": "sha256:43f013073fc0b2798059c3d0465aa5de9f99304b36009769a537ee8e1809d7f1",
+      "submission_digest": "sha256:c312397e1c7d841a293c993c8ec6fe6b98dc762fdc77a37d1e4cce317113afd5",
+      "gates_passed": 10,
+      "gates_total": 10
+    }
+  },
+  "traces": {
+    "positive": 26,
+    "negative": 22,
+    "validated": 48,
+    "direct_result_digest": "sha256:cb10d61d221506b7f2f6b821bd77e80ba16f3dc0fb2ad2814690ad299a0d306b",
+    "pluscal_result_digest": "sha256:cb10d61d221506b7f2f6b821bd77e80ba16f3dc0fb2ad2814690ad299a0d306b"
+  },
+  "mutants": {
+    "retained": 14,
+    "machine_distinguished": 14,
+    "kill_rate": 1.0,
+    "evaluated_task_digest": "sha256:a7c186272e946fac7b04706a32970c8bbb9d68945bba64f3dc2a4ef512b7263c",
+    "normalized_task_digest": "sha256:6cff414a3d6bea5c9f0a5dbb98e4a72d7f4de6815c60a73659a98eb5ca71aae5",
+    "audit": "targeted-mutant-audit.json",
+    "audit_digest": "sha256:6b80f855c2396f40d5035be35f3f67d9c96fb876c7bb0e30872a24ab78d353c3"
+  },
+  "validation": {
+    "private_task": true,
+    "contract_lint": {
+      "valid": true,
+      "variables_checked": 13,
+      "type_definitions_checked": 1
+    },
+    "evaluator_api": {
+      "valid": true,
+      "configs": 24,
+      "modules": [
+        "Check.tla",
+        "ParityScenarios.tla"
+      ]
+    }
+  }
+}

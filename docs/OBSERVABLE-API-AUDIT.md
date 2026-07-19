@@ -13,16 +13,15 @@ The audit also checks whether required candidate-authored `Safety` and
 `Liveness` operators are actually evaluated. Merely requiring the operator to
 parse is not a property-quality test.
 
-Forty-eight committed executable tasks were compared against their private
-`Check.tla` modules and configurations. Current uncommitted work on
-`scored-005` was excluded. Chang–Roberts was added after its exact-contract
-lint and digest-consistent evidence freeze.
+Forty-nine committed executable tasks were compared against their private
+`Check.tla` modules and configurations. Scored task 5 was added after its
+exact-contract lint and digest-consistent Red Belly evidence freeze.
 
 ## Results
 
 | Classification | Tasks | Meaning |
 |---|---:|---|
-| PASS | 11 | Manifest and prompt expose the exact representation used privately. |
+| PASS | 12 | Manifest and prompt expose the exact representation used privately. |
 | PROMPT-ONLY | 27 | The prompt disambiguates an informal manifest type. Fair to attempt, but contrary to the exact-manifest policy. |
 | BLOCKER | 10 | A hidden wrapper chooses a representation not fixed publicly. Do not use for baseline scoring before repair. |
 
@@ -39,6 +38,7 @@ No hidden action-name or action-arity mismatch was found.
 - `ordered-delta-progress-tracking`
 - `overlap-versioned-log-reconfiguration`
 - `scored-001`
+- `scored-005`
 - `threshold-relay-dissemination`
 - `transaction-commit` (repaired and re-frozen after the initial audit)
 

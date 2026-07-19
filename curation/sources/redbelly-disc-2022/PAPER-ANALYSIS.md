@@ -15,6 +15,9 @@
 
 ## Problem statement
 
+This task uses the hash-pinned paper as its source. No executable author
+artifact is pinned; all benchmark TLA+ modules are newly authored.
+
 The paper verifies the deterministic binary Byzantine consensus protocol used
 by Red Belly Blockchain. Its contribution is holistic in the paper's precise
 sense: begin with protocol pseudocode, derive an operational threshold

@@ -1,0 +1,60 @@
+schema_version: "1.0"
+task_id: scored-005
+prompt_version: "1.0"
+split: private
+domain: distributed
+category: byzantine-agreement-broadcast
+difficulty: expert
+provenance:
+  source_id: disc22-holistic-redbelly-consensus
+  lineage: parity-guided-binary-byzantine-consensus
+  license: CC-BY-4.0-prompt-and-new-oracle
+  oracle_kind: new_oracle
+constants:
+  Node: finite_nonempty_set
+  Faulty: bounded_byzantine_identity_subset
+  T: nonnegative_fault_bound
+  MaxRound: nonnegative_integer
+  MaxBVEvents: positive_scope_bound
+  MaxAuxEvents: positive_scope_bound
+  MaxCorrectSends: positive_scope_bound
+  Zero: distinct_bit_value
+  One: distinct_bit_value
+  None: model_value_outside_all_sets
+observable:
+  type_definitions:
+    Correct: "Node \\ Faulty"
+  variables:
+    - {name: input, tla_type: "[Correct -> {Zero, One}]", description: "Initial proposal of each correct identity."}
+    - {name: round, tla_type: "[Correct -> 0..MaxRound]", description: "Current asynchronous round."}
+    - {name: estimate, tla_type: "[Correct -> {Zero, One}]", description: "Bit broadcast at the start of the current round."}
+    - {name: stage, tla_type: "[Correct -> {\"start\", \"broadcast\", \"auxiliary\", \"terminal\"}]", description: "Round-local control stage using exactly these four string literals."}
+    - {name: bvSent, tla_type: "SUBSET [sender : Correct, round : 0..MaxRound, bit : {Zero, One}]", description: "Correct binary-value broadcasts using exactly the record fields sender, round, and bit."}
+    - {name: bvSeen, tla_type: "[Correct -> [0..MaxRound -> [{Zero, One} -> SUBSET Node]]]", description: "Distinct sender identities received for each bit."}
+    - {name: contestants, tla_type: "[Correct -> [0..MaxRound -> SUBSET {Zero, One}]]", description: "Bits delivered by threshold broadcast."}
+    - {name: firstDelivered, tla_type: "[Correct -> [0..MaxRound -> {Zero, One, None}]]", description: "First delivered bit in every round."}
+    - {name: auxSent, tla_type: "[Correct -> [0..MaxRound -> SUBSET {Zero, One}]]", description: "One correct auxiliary payload per round; empty means unsent."}
+    - {name: auxSeen, tla_type: "[Correct -> [0..MaxRound -> [Node -> SUBSET {Zero, One}]]]", description: "Round-tagged auxiliary values received from each identity."}
+    - {name: qualifier, tla_type: "[Correct -> [0..MaxRound -> SUBSET {Zero, One}]]", description: "Recorded union used to finish a round."}
+    - {name: decision, tla_type: "[Correct -> {Zero, One, None}]", description: "Immutable first decision."}
+    - {name: decisionRound, tla_type: "[Correct -> ((0..MaxRound) \\cup {None})]", description: "Round of the immutable first decision."}
+  actions:
+    - {name: StartBroadcast, parameters: [p], description: "Broadcast the current estimate once in the current round."}
+    - {name: ReceiveCorrectBV, parameters: [p, sender, r, v], description: "Receive one round-tagged correct binary-value message."}
+    - {name: ByzantineBV, parameters: [faulty, p, r, v], description: "Deliver an equivocating Byzantine bit under its real identity."}
+    - {name: Rebroadcast, parameters: [p, v], description: "Rebroadcast after T+1 distinct identities support a bit."}
+    - {name: Deliver, parameters: [p, v], description: "Deliver after 2T+1 distinct identities support a bit."}
+    - {name: SendAux, parameters: [p], description: "Send one nonempty contestant snapshot for the current round."}
+    - {name: ReceiveCorrectAux, parameters: [p, sender, r], description: "Receive a correct sender's round-local auxiliary snapshot."}
+    - {name: ByzantineAux, parameters: [faulty, p, r, values], description: "Receive an arbitrary nonempty Byzantine auxiliary set."}
+    - {name: FinishRound, parameters: [p, senders], description: "Use |Node|-T distinct contained auxiliary senders and apply the parity rule."}
+  required_operators: [Init, Next, Spec, TypeOK, Safety, Liveness, StateConstraint]
+configurations:
+  - {id: small, config: public/small.cfg, kind: small, timeout_seconds: 120, max_states: 1500000}
+  - {id: medium, config: public/medium.cfg, kind: medium, timeout_seconds: 600, max_states: 5000000}
+  - {id: edge, config: public/edge.cfg, kind: edge, timeout_seconds: 120, max_states: 500000}
+allowed_modules: [Naturals, Integers, FiniteSets, Sequences, TLC]
+has_liveness: true
+has_fault_model: true
+multiphase: true
+curator_status: audited

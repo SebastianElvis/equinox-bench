@@ -1,0 +1,10 @@
+schema_version: "1.0"
+task_id: scored-005
+cases:
+  - {case_id: fair-singleton-decision, check_id: fair-progress, fairness_variant: "all correct protocol continuations weakly fair", expected_liveness: true, description: "A parity-good singleton round decides."}
+  - {case_id: candidate-singleton-decision, check_id: candidate-progress, fairness_variant: "candidate-authored Spec fairness", expected_liveness: true, description: "Candidate Spec must progress in a parity-good singleton round."}
+  - {case_id: fair-without-good-round, check_id: no-good-round, fairness_variant: "all correct actions weakly fair but no parity-good round", expected_liveness: false, description: "A minimal bounded analogue confirms that generic fair scheduling alone does not establish unconditional termination; it is not the paper's infinite alternating execution."}
+  - {case_id: unfair-start-stutter, check_id: unfair-stutter, fairness_variant: "no fairness", expected_liveness: false, description: "Pure stuttering can postpone the first correct broadcast forever."}
+  - {case_id: threshold-starvation, check_id: missing-threshold-fairness, fairness_variant: "all correct fairness except threshold continuations", expected_liveness: false, description: "A threshold-enabled delivery may remain untaken."}
+  - {case_id: round-finish-starvation, check_id: missing-finish-fairness, fairness_variant: "all correct fairness except round completion", expected_liveness: false, description: "A complete auxiliary quorum may remain unfinished."}
+  - {case_id: selective-fault-missing-correct-relay, check_id: missing-correct-rbc-relay, fairness_variant: "forced selective Byzantine prefix followed by stuttering instead of enabled correct relay propagation", expected_liveness: false, description: "One correct delivery does not become uniform when the required correct rebroadcast chain is omitted."}

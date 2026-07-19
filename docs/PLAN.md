@@ -423,6 +423,21 @@ network-disabled Docker rescore reproduced the Sol result exactly; see
 Independent source/model review, adjudication, leakage review, blind
 reconstruction, and release signoff remain.
 
+Scored task 5, internally `scored-005`, is an expert bounded adaptation of the
+binary Byzantine-agreement composition verified for Red Belly at DISC 2022.
+It models distinct-sender `t+1` rebroadcast and `2t+1` delivery, Byzantine
+equivocation without correct-identity forgery, round-local auxiliary-set
+exchange, parity-guided estimate changes, immutable first decisions, and the
+source-specific parity-good fairness boundary. Its frozen digest is
+`sha256:6cff414a3d6bea5c9f0a5dbb98e4a72d7f4de6815c60a73659a98eb5ca71aae5`.
+Direct TLA+ and genuine PlusCal pass all ten gates with eight TLC workers in
+the current networkless image. Both modes validate the same 26 positive and 22
+negative traces; all 14 retained mutants have machine-generated distinguishing
+evidence. The small scope deliberately retains the complete two-bit qualifier
+witness and exhausts in under two minutes. Independent review, blind
+reconstruction, lexical-leakage audit, adjudication, and release signoff
+remain.
+
 The first SCQ-derived `scored-002` draft was rejected before freeze. Its
 physical-slot model permitted an earlier pending dequeue to own a subsequently
 published value, but its projected `contents` removed that value only at the
@@ -1029,14 +1044,14 @@ Before claiming completion:
 
 ## Immediate next actions
 
-1. Finish the Expert-B-corrected `scored-005` Red Belly task: complete the
-   exact-new-digest mutant sweep, freeze the audit, rerun both goldens in the
-   networkless image, and immediately calibrate Fable 5 and GPT-5.6 Sol.
+1. Run the immediate seed-1 Fable 5 and GPT-5.6 Sol calibration on the frozen
+   `scored-005` Red Belly task, classify resource and semantic failures
+   separately, and record the exact trajectories and networkless rescores.
 2. Repair and re-freeze the remaining observable-contract blockers, beginning
    with Disk Paxos. Then
    migrate all prompt-only manifests through `lint-contract`. The completed
-   rolling audit currently has 11 passes, 27 prompt-only contracts, and 10
-   blockers across 48 committed tasks; see
+   rolling audit currently has 12 passes, 27 prompt-only contracts, and 10
+   blockers across 49 committed tasks; see
    [`docs/OBSERVABLE-API-AUDIT.md`](OBSERVABLE-API-AUDIT.md).
 3. Add candidate-property diagnostics and counterfactual submissions for the
    ten tasks whose required `Safety` or `Liveness` operator is currently only

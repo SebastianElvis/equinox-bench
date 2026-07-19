@@ -1,0 +1,222 @@
+{
+  "audit_kind": "targeted_retained_mutant_audit",
+  "evaluated_task_digest": "sha256:a7c186272e946fac7b04706a32970c8bbb9d68945bba64f3dc2a4ef512b7263c",
+  "final_task_digest": "sha256:6cff414a3d6bea5c9f0a5dbb98e4a72d7f4de6815c60a73659a98eb5ca71aae5",
+  "kill_rate": 1.0,
+  "machine_distinguished": 14,
+  "records": [
+    {
+      "audit_kind": "targeted_exact_trace",
+      "elapsed_seconds": 46,
+      "evaluated_task_digest": "sha256:a7c186272e946fac7b04706a32970c8bbb9d68945bba64f3dc2a4ef512b7263c",
+      "evaluator_image_digest": null,
+      "evidence_digest": "sha256:b4ebedb68fb707c99be87f43309f780fd8bba4e166ba731aeaddecaaab9b3430",
+      "evidence_path": "curation/mutants/scored-005/targeted-audits/rebroadcast-at-t.json",
+      "failed_gates": [
+        "negative_exclusion"
+      ],
+      "machine_distinguished": true,
+      "mutant_id": "rebroadcast-at-t",
+      "task_digest": "sha256:6cff414a3d6bea5c9f0a5dbb98e4a72d7f4de6815c60a73659a98eb5ca71aae5",
+      "witness": "trace:neg-rebroadcast-below-threshold"
+    },
+    {
+      "audit_kind": "targeted_exact_trace",
+      "elapsed_seconds": 46,
+      "evaluated_task_digest": "sha256:a7c186272e946fac7b04706a32970c8bbb9d68945bba64f3dc2a4ef512b7263c",
+      "evaluator_image_digest": null,
+      "evidence_digest": "sha256:b78db12380891472cde7e9af5c467182e2b5ae3d3ba3149e44afa5386d17ef22",
+      "evidence_path": "curation/mutants/scored-005/targeted-audits/deliver-at-two-t.json",
+      "failed_gates": [
+        "negative_exclusion"
+      ],
+      "machine_distinguished": true,
+      "mutant_id": "deliver-at-two-t",
+      "task_digest": "sha256:6cff414a3d6bea5c9f0a5dbb98e4a72d7f4de6815c60a73659a98eb5ca71aae5",
+      "witness": "trace:neg-deliver-two-senders"
+    },
+    {
+      "audit_kind": "targeted_exact_trace",
+      "elapsed_seconds": 50,
+      "evaluated_task_digest": "sha256:a7c186272e946fac7b04706a32970c8bbb9d68945bba64f3dc2a4ef512b7263c",
+      "evaluator_image_digest": null,
+      "evidence_digest": "sha256:7d70bbd194050f04594ef9207a603fdcc55838bb5cf4c0b874db7f1c4496058a",
+      "evidence_path": "curation/mutants/scored-005/targeted-audits/finish-at-n-minus-t-minus-one.json",
+      "failed_gates": [
+        "negative_exclusion"
+      ],
+      "machine_distinguished": true,
+      "mutant_id": "finish-at-n-minus-t-minus-one",
+      "task_digest": "sha256:6cff414a3d6bea5c9f0a5dbb98e4a72d7f4de6815c60a73659a98eb5ca71aae5",
+      "witness": "trace:neg-finish-n-minus-t-minus-one"
+    },
+    {
+      "audit_kind": "targeted_exact_trace",
+      "elapsed_seconds": 40,
+      "evaluated_task_digest": "sha256:a7c186272e946fac7b04706a32970c8bbb9d68945bba64f3dc2a4ef512b7263c",
+      "evaluator_image_digest": null,
+      "evidence_digest": "sha256:52d2ec39e50501fbfb1f025d89d41c529d71b36733f52b153502b9e59f8fef18",
+      "evidence_path": "curation/mutants/scored-005/targeted-audits/rebroadcast-does-not-publish.json",
+      "failed_gates": [
+        "positive_inclusion"
+      ],
+      "machine_distinguished": true,
+      "mutant_id": "rebroadcast-does-not-publish",
+      "task_digest": "sha256:6cff414a3d6bea5c9f0a5dbb98e4a72d7f4de6815c60a73659a98eb5ca71aae5",
+      "witness": "trace:pos-rebroadcast-published"
+    },
+    {
+      "audit_kind": "targeted_exact_trace",
+      "elapsed_seconds": 39,
+      "evaluated_task_digest": "sha256:a7c186272e946fac7b04706a32970c8bbb9d68945bba64f3dc2a4ef512b7263c",
+      "evaluator_image_digest": null,
+      "evidence_digest": "sha256:f976c7af0e5b2bd84f14425eed560a37e4e1bb2e8145a20b3b78204b3d034f04",
+      "evidence_path": "curation/mutants/scored-005/targeted-audits/rebroadcast-omits-self-evidence.json",
+      "failed_gates": [
+        "positive_inclusion"
+      ],
+      "machine_distinguished": true,
+      "mutant_id": "rebroadcast-omits-self-evidence",
+      "task_digest": "sha256:6cff414a3d6bea5c9f0a5dbb98e4a72d7f4de6815c60a73659a98eb5ca71aae5",
+      "witness": "trace:pos-rebroadcast-self-evidence"
+    },
+    {
+      "audit_kind": "targeted_exact_trace",
+      "elapsed_seconds": 34,
+      "evaluated_task_digest": "sha256:a7c186272e946fac7b04706a32970c8bbb9d68945bba64f3dc2a4ef512b7263c",
+      "evaluator_image_digest": null,
+      "evidence_digest": "sha256:1697c241088eee398f4d9f82275f8be181d70fa10a3ac5c182f063259c60d337",
+      "evidence_path": "curation/mutants/scored-005/targeted-audits/allow-empty-aux.json",
+      "failed_gates": [
+        "negative_exclusion"
+      ],
+      "machine_distinguished": true,
+      "mutant_id": "allow-empty-aux",
+      "task_digest": "sha256:6cff414a3d6bea5c9f0a5dbb98e4a72d7f4de6815c60a73659a98eb5ca71aae5",
+      "witness": "trace:neg-send-empty-aux"
+    },
+    {
+      "audit_kind": "targeted_exact_trace",
+      "elapsed_seconds": 39,
+      "evaluated_task_digest": "sha256:a7c186272e946fac7b04706a32970c8bbb9d68945bba64f3dc2a4ef512b7263c",
+      "evaluator_image_digest": null,
+      "evidence_digest": "sha256:552a65d1d357b5808b292c46ac762607c7b66db427177ee195121509ca1c87c7",
+      "evidence_path": "curation/mutants/scored-005/targeted-audits/omit-qualifier-containment.json",
+      "failed_gates": [
+        "negative_exclusion"
+      ],
+      "machine_distinguished": true,
+      "mutant_id": "omit-qualifier-containment",
+      "task_digest": "sha256:6cff414a3d6bea5c9f0a5dbb98e4a72d7f4de6815c60a73659a98eb5ca71aae5",
+      "witness": "trace:neg-finish-with-uncontained-qualifier"
+    },
+    {
+      "audit_kind": "targeted_exact_trace",
+      "elapsed_seconds": 39,
+      "evaluated_task_digest": "sha256:a7c186272e946fac7b04706a32970c8bbb9d68945bba64f3dc2a4ef512b7263c",
+      "evaluator_image_digest": null,
+      "evidence_digest": "sha256:70f807070298d28736f929f776e6529b24d4fe8fd0154e9b075b061e7c9fdf70",
+      "evidence_path": "curation/mutants/scored-005/targeted-audits/mutable-decision.json",
+      "failed_gates": [
+        "positive_inclusion"
+      ],
+      "machine_distinguished": true,
+      "mutant_id": "mutable-decision",
+      "task_digest": "sha256:6cff414a3d6bea5c9f0a5dbb98e4a72d7f4de6815c60a73659a98eb5ca71aae5",
+      "witness": "trace:pos-decision-immutable-after-continuation"
+    },
+    {
+      "audit_kind": "targeted_exact_trace",
+      "elapsed_seconds": 37,
+      "evaluated_task_digest": "sha256:a7c186272e946fac7b04706a32970c8bbb9d68945bba64f3dc2a4ef512b7263c",
+      "evaluator_image_digest": null,
+      "evidence_digest": "sha256:817fc436ce237e7ae4a29ac6318f7cf9820bf75fe18f06e175826afdb03c25b5",
+      "evidence_path": "curation/mutants/scored-005/targeted-audits/wrong-even-parity.json",
+      "failed_gates": [
+        "positive_inclusion"
+      ],
+      "machine_distinguished": true,
+      "mutant_id": "wrong-even-parity",
+      "task_digest": "sha256:6cff414a3d6bea5c9f0a5dbb98e4a72d7f4de6815c60a73659a98eb5ca71aae5",
+      "witness": "trace:pos-decide-even"
+    },
+    {
+      "audit_kind": "targeted_exact_trace",
+      "elapsed_seconds": 37,
+      "evaluated_task_digest": "sha256:a7c186272e946fac7b04706a32970c8bbb9d68945bba64f3dc2a4ef512b7263c",
+      "evaluator_image_digest": null,
+      "evidence_digest": "sha256:7c7d04652274e6032d9248246fecbbf8ff244d78e6523c02278a396c886d1ad1",
+      "evidence_path": "curation/mutants/scored-005/targeted-audits/two-bit-keeps-estimate.json",
+      "failed_gates": [
+        "positive_inclusion"
+      ],
+      "machine_distinguished": true,
+      "mutant_id": "two-bit-keeps-estimate",
+      "task_digest": "sha256:6cff414a3d6bea5c9f0a5dbb98e4a72d7f4de6815c60a73659a98eb5ca71aae5",
+      "witness": "trace:pos-two-bit-changes-opposite-estimate"
+    },
+    {
+      "audit_kind": "targeted_exact_trace",
+      "elapsed_seconds": 33,
+      "evaluated_task_digest": "sha256:a7c186272e946fac7b04706a32970c8bbb9d68945bba64f3dc2a4ef512b7263c",
+      "evaluator_image_digest": null,
+      "evidence_digest": "sha256:0389efb7bdd3d05d88d8af3b3c7230980e82dd85c63b4c74a58cdb74b296ade0",
+      "evidence_path": "curation/mutants/scored-005/targeted-audits/overwrite-first-delivery.json",
+      "failed_gates": [
+        "positive_inclusion"
+      ],
+      "machine_distinguished": true,
+      "mutant_id": "overwrite-first-delivery",
+      "task_digest": "sha256:6cff414a3d6bea5c9f0a5dbb98e4a72d7f4de6815c60a73659a98eb5ca71aae5",
+      "witness": "trace:pos-first-delivery-stable"
+    },
+    {
+      "audit_kind": "targeted_exact_trace",
+      "elapsed_seconds": 37,
+      "evaluated_task_digest": "sha256:a7c186272e946fac7b04706a32970c8bbb9d68945bba64f3dc2a4ef512b7263c",
+      "evaluator_image_digest": null,
+      "evidence_digest": "sha256:5d08257f5997158d7014a07457f3ff49c58109be08f50fcccd2e25da3537c6a7",
+      "evidence_path": "curation/mutants/scored-005/targeted-audits/forbid-byzantine-equivocation.json",
+      "failed_gates": [
+        "positive_inclusion"
+      ],
+      "machine_distinguished": true,
+      "mutant_id": "forbid-byzantine-equivocation",
+      "task_digest": "sha256:6cff414a3d6bea5c9f0a5dbb98e4a72d7f4de6815c60a73659a98eb5ca71aae5",
+      "witness": "trace:pos-byzantine-bv-equivocation"
+    },
+    {
+      "audit_kind": "targeted_exact_trace",
+      "elapsed_seconds": 36,
+      "evaluated_task_digest": "sha256:a7c186272e946fac7b04706a32970c8bbb9d68945bba64f3dc2a4ef512b7263c",
+      "evaluator_image_digest": null,
+      "evidence_digest": "sha256:60211bb02f338757010427f090a009da3717ea295f5db90f1b9c4807becaaf64",
+      "evidence_path": "curation/mutants/scored-005/targeted-audits/decide-any-singleton.json",
+      "failed_gates": [
+        "positive_inclusion"
+      ],
+      "machine_distinguished": true,
+      "mutant_id": "decide-any-singleton",
+      "task_digest": "sha256:6cff414a3d6bea5c9f0a5dbb98e4a72d7f4de6815c60a73659a98eb5ca71aae5",
+      "witness": "trace:pos-opposite-singleton-no-decision"
+    },
+    {
+      "audit_kind": "targeted_tlc_lasso",
+      "elapsed_seconds": null,
+      "evaluated_task_digest": "sha256:a7c186272e946fac7b04706a32970c8bbb9d68945bba64f3dc2a4ef512b7263c",
+      "evaluator_image_digest": "sha256:fa143043805f366c4ff75e892e727fea38646811cec28e4d952fcc4027850347",
+      "evidence_digest": "sha256:966c5870612fb8eb3bf5e48d47d967274a4decc6806b233b3de322ad7cf71a2c",
+      "evidence_path": "curation/mutants/scored-005/targeted-audits/omit-finish-fairness.json",
+      "failed_gates": [
+        "liveness"
+      ],
+      "machine_distinguished": true,
+      "mutant_id": "omit-finish-fairness",
+      "task_digest": "sha256:6cff414a3d6bea5c9f0a5dbb98e4a72d7f4de6815c60a73659a98eb5ca71aae5",
+      "witness": "lasso:missing-finish-fairness"
+    }
+  ],
+  "retained_mutants": 14,
+  "schema_version": "1.0",
+  "task_id": "scored-005"
+}

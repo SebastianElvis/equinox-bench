@@ -11,9 +11,12 @@
 - License: CC BY 4.0
 - Local paper SHA-256: `9c66e652beb90890df54d8e3539db886a1591552d30157cde41677c62dd2de9f`
 
-## Oracle evidence
+## Paper evidence and oracle basis
 
-The paper derives disambiguated threshold automata directly from the
+This task is paper-derived. No executable author artifact is pinned or claimed
+as benchmark evidence; the local, hash-pinned CC BY paper is the authoritative
+source, and the TLA+ oracle is newly authored. The paper derives disambiguated
+threshold automata directly from the
 pseudocode of a production blockchain's deterministic binary Byzantine
 consensus. It verifies the inner binary-value broadcast and then uses its
 properties to simplify and verify the outer decision loop.
@@ -45,10 +48,15 @@ Lemma 7 supplies a nonterminating execution without it.
 
 ## Proposed finite abstraction
 
-Use four replicas with one Byzantine identity for the main small model, plus a
-three-replica no-fault edge configuration and a five-replica medium
-configuration. Bound rounds to two superrounds while keeping round-tagged
-messages and allowing correct replicas to advance asynchronously.
+Use four identities with one Byzantine identity for the main small model, a
+five-identity/one-Byzantine medium configuration, and a singleton boundary
+configuration that exhausts three rounds. A separate hidden robustness scope
+uses three correct identities and no faults. The nontrivial four- and
+five-identity exhaustive scopes use one round; the multi-round singleton and
+targeted temporal scopes check round advancement, parity changes, immutable
+decisions, and bounded termination without making the Byzantine state space
+intractable. All messages remain round-tagged and correct identities may
+advance asynchronously.
 
 Expose correct-replica phases, estimates, first decisions, per-round
 broadcast/rebroadcast/delivery state, contestant and qualifier sets,
@@ -61,6 +69,22 @@ only the four derived properties. This is necessary to distinguish threshold,
 sender-identity, equivocation, and first-delivery mutants. A second wrapper
 may use the verified abstraction to cross-check the outer loop, but it must
 not be the sole scorer.
+
+The finite oracle records one nonempty Byzantine auxiliary payload per
+sender/recipient/round. This is an observational abstraction of arbitrary
+Byzantine AUX traffic, not a restriction to consistent Byzantine senders:
+payloads remain independent across recipients and may be `{0}`, `{1}`, or
+`{0,1}`. Since round completion counts each sender once and uses only the union
+of the selected payloads, any relevant per-recipient contribution can be
+represented by that one stored set.
+
+The bounded `UniformDelivery` temporal predicate permits a receiver that has
+advanced beyond the relevant round, or reached the terminal cutoff, to
+discharge the observable obligation. This is deliberately weaker than the
+paper's complete unbounded BV-Uniformity and BV-Termination contract. Targeted
+four-identity scenarios separately exercise the source's parity-good
+convergence argument without attempting exhaustive multi-round Byzantine
+exploration.
 
 ## Initial distinguishing obligations
 
@@ -78,9 +102,11 @@ not be the sole scorer.
 - overwrite a process's first decision in a later round; and
 - replace parity-good broadcast fairness with generic action fairness.
 
-Every retained mutant must have a machine-generated projected distinguishing
-trace. At least one lasso must demonstrate the source's nontermination
-scenario without the parity-good fairness case.
+Every retained mutant must have machine-generated distinguishing evidence.
+The minimal bounded no-good-round case demonstrates that generic scheduler
+fairness alone does not force a decision; it is an analogue of, not a finite
+reconstruction of, the source's infinite alternating nontermination
+execution.
 
 ## Rights and contamination
 
@@ -91,7 +117,20 @@ scan must check the prompt against the paper before freezing.
 
 ## Curation status
 
-Source identity, rights, operational rules, verified properties, and fairness
-boundary are audited. The task remains a candidate until its independent
-oracle, prompt, traces, mutants, finite configurations, source/model review,
-and blind reconstruction are complete.
+Source identity, rights, operational rules, paper-reported verified
+properties, fairness boundary, finite oracle, prompt, traces, retained
+mutants, and finite configurations are audited. Blind reconstruction,
+lexical-leakage review, adjudication, and release signoff remain pending.
+
+## Machine audit
+
+The frozen benchmark package has digest
+`sha256:6cff414a3d6bea5c9f0a5dbb98e4a72d7f4de6815c60a73659a98eb5ca71aae5`.
+Direct TLA+ and equivalent PlusCal goldens both pass all ten gates using eight
+TLC workers, evaluator source commit `164023f`, and networkless image
+`tla-agent-bench@sha256:7333fbce28926b4835304cffeaf0ad1dbe4fbba01cb7419acbae876d398f8f69`.
+The oracle and PlusCal trace audits independently validate the same 26
+positive and 22 negative traces. All 14 retained mutants have
+machine-generated distinguishing evidence. Exact result hashes and
+calibration details are recorded in
+`curation/mutants/scored-005/MACHINE-AUDIT.md`.

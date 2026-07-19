@@ -162,6 +162,15 @@ stalled-slot avoidance, and directory growth. Its 40 traces and 14 semantic
 mutants are fully discriminated, including a dedicated two-held-batch scope;
 local and networkless goldens pass all ten gate families. Independent expert
 review and blind reconstruction remain pending.
+Scored task 5 derives a bounded asynchronous Byzantine binary-agreement model
+from the DISC 2022 Red Belly verification. It composes distinct-sender
+rebroadcast and delivery thresholds, Byzantine equivocation, round-local
+auxiliary sets, parity-guided estimates, immutable first decisions, and the
+source's parity-good fairness boundary. Its exact public contract, direct TLA+
+oracle, and genuine PlusCal implementation pass all ten networkless-Docker
+gates at frozen digest
+`sha256:6cff414a3d6bea5c9f0a5dbb98e4a72d7f4de6815c60a73659a98eb5ca71aae5`,
+with 48 validated traces and 14/14 machine-distinguished mutants.
 
 ## Quick start
 
