@@ -1,0 +1,667 @@
+schema_version: '1.0'
+task_id: paxos-single-decree
+witnesses:
+- witness_id: positive-prepare-zero
+  kind: positive
+  description: A proposer may issue the first prepare.
+  steps:
+  - &id001
+    action: Phase1a
+    arguments:
+    - '0'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:b824c0fd67500101bf383c51e92566475e4f9d490525538a98ba8b2439f87252
+- witness_id: positive-first-promise
+  kind: positive
+  description: An acceptor promises a fresh ballot.
+  steps:
+  - *id001
+  - &id002
+    action: Phase1b
+    arguments:
+    - a0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:4730a0aa649f312be881294dd5f957a63a9af806f3fc1c6574c84afce4bc73b9
+- witness_id: positive-quorum-promises
+  kind: positive
+  description: Two intersecting acceptors form a promise quorum.
+  steps:
+  - *id001
+  - *id002
+  - &id003
+    action: Phase1b
+    arguments:
+    - a1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:4b0f7a393e2e06d2b2feba491680f55642d60211aab69e3a0a004501b5ed2c74
+- witness_id: positive-first-value-zero
+  kind: positive
+  description: With no prior votes, v0 may be proposed.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - &id004
+    action: Phase2a
+    arguments:
+    - '0'
+    post:
+      acceptReq: acceptReq \cup {[bal |-> 0, val |-> v0]}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:279c5b0fc8143cbab66740d55d60410e9c90f797978b305d66f4c12bfb1a18ca
+- witness_id: positive-first-value-one
+  kind: positive
+  description: With no prior votes, v1 may be proposed.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - action: Phase2a
+    arguments:
+    - '0'
+    post:
+      acceptReq: acceptReq \cup {[bal |-> 0, val |-> v1]}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:c03afe9a158b806b5ab8f8c222089e6e9497709468631ef4ac83c6b82a626db5
+- witness_id: positive-one-acceptance
+  kind: positive
+  description: One promised acceptor accepts the proposal.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - &id005
+    action: Phase2b
+    arguments:
+    - a0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:0f91db83d07d91fcf0c894fe8765b9ab0ab3790b7dacaae0e3771fc15126111e
+- witness_id: positive-quorum-acceptance
+  kind: positive
+  description: A quorum accepts a single value.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - &id006
+    action: Phase2b
+    arguments:
+    - a1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:82ed15c7b698c82d64c25eb92a1ef7492453ac5e0f4d0f7a25e2446ae9563f3a
+- witness_id: positive-learn
+  kind: positive
+  description: A chosen value may be learned.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - &id010
+    action: Learn
+    arguments:
+    - v0
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ebddf8b211822379aea0310c7bd13077b2d4189f195179de8a59bc7611ae5f18
+- witness_id: positive-third-acceptor
+  kind: positive
+  description: The third acceptor may also accept a chosen proposal.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - &id007
+    action: Phase2b
+    arguments:
+    - a2
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:55a3fba71ab8bc247c73e48315bd32f6c64798a61d108cb62df2fb7258121f67
+- witness_id: positive-other-quorum
+  kind: positive
+  description: A different intersecting quorum may drive ballot zero.
+  steps:
+  - *id001
+  - *id003
+  - &id011
+    action: Phase1b
+    arguments:
+    - a2
+    post: {}
+  - *id004
+  - *id006
+  - *id007
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:c00818f366858a63060db46dff8a8630e8550a1ea13ac303650108fc6dd14017
+- witness_id: positive-higher-prepare
+  kind: positive
+  description: A higher ballot can start after a decision.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - &id008
+    action: Phase1a
+    arguments:
+    - '1'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:16a65e67c1705d472aa5e0d294c1bd7fba0f2014cf2c9d377915072e958f199f
+- witness_id: positive-higher-promises
+  kind: positive
+  description: Higher promises report the previously accepted vote.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id008
+  - *id002
+  - *id003
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:0f6440fa3b898c7a6641f763cb479734052dec93690b6179e25fced3aff258e4
+- witness_id: positive-carry-value
+  kind: positive
+  description: The higher proposal carries the chosen value.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id008
+  - *id002
+  - *id003
+  - &id009
+    action: Phase2a
+    arguments:
+    - '1'
+    post:
+      acceptReq: acceptReq \cup {[bal |-> 1, val |-> v0]}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:25b49d4b1e6eb4fa2239f194f80102ebe11dfe24f7b0cd567d0e5fe50621f63c
+- witness_id: positive-carry-accept
+  kind: positive
+  description: A carried value may be accepted at the higher ballot.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id008
+  - *id002
+  - *id003
+  - *id009
+  - *id005
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:70a1417f9dc314eec2bbf00b5d2ea43ad5b2ea3323fe9d8826568f47387d159e
+- witness_id: positive-carry-chosen
+  kind: positive
+  description: The same value may be chosen again at a higher ballot.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id008
+  - *id002
+  - *id003
+  - *id009
+  - *id005
+  - *id006
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:b9d472abaadcd886f6b0617454b76a0bf02d36195bd76b06f6d56d2e794b6d60
+- witness_id: positive-learn-after-carry
+  kind: positive
+  description: Learning may follow the higher-ballot choice.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id008
+  - *id002
+  - *id003
+  - *id009
+  - *id005
+  - *id006
+  - *id010
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:a5c67ab3ce076aaca9b14fb88fbadfa86e6cf63c606f3d1c781d0da7cc107ac4
+- witness_id: positive-promise-skips-ballot
+  kind: positive
+  description: An acceptor may promise ballot two directly.
+  steps:
+  - &id012
+    action: Phase1a
+    arguments:
+    - '2'
+    post: {}
+  - *id002
+  config: medium
+  machine_validated: true
+  audit_result_digest: sha256:fd7c5cbf7dfa3881f66f445573bbe71bfd9989eb99da0e750b75efa0de99222e
+- witness_id: positive-concurrent-prepares
+  kind: positive
+  description: Several ballots may be in flight concurrently.
+  steps:
+  - *id001
+  - *id008
+  config: medium
+  machine_validated: true
+  audit_result_digest: sha256:2efa75ed7e70ddd97359f2da7725fd8390ee5d79d00e7c0eebe8931c805734f6
+- witness_id: positive-promise-higher-first
+  kind: positive
+  description: A higher prepare can supersede an unhandled lower prepare.
+  steps:
+  - *id001
+  - *id008
+  - *id002
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:f528093e057e633d29317a84365238fd68d298400b505afbdf85f3ef92c426f8
+- witness_id: positive-highest-prior
+  kind: positive
+  description: The largest reported prior ballot determines the next value.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id008
+  - *id003
+  - *id011
+  - &id013
+    action: Phase2a
+    arguments:
+    - '1'
+    post:
+      acceptReq: acceptReq \cup {[bal |-> 1, val |-> v1]}
+  - *id006
+  - *id012
+  - *id002
+  - *id003
+  - action: Phase2a
+    arguments:
+    - '2'
+    post:
+      acceptReq: acceptReq \cup {[bal |-> 2, val |-> v1]}
+  config: medium
+  machine_validated: true
+  audit_result_digest: sha256:0d623a22cc3a3450b56d2addee9b35f87eabb63cee1a3ed53a851bfca80a5682
+- witness_id: positive-singleton-complete
+  kind: positive
+  description: The one-acceptor edge scope can choose and learn.
+  steps:
+  - *id001
+  - *id002
+  - *id004
+  - *id005
+  - *id010
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:79f34cccfcd7d6722854a15c23852626ac753e579ea78da7da054957ca686aed
+- witness_id: positive-singleton-higher
+  kind: positive
+  description: The singleton scope also preserves a chosen value at ballot one.
+  steps:
+  - *id001
+  - *id002
+  - *id004
+  - *id005
+  - *id008
+  - *id002
+  - action: Phase2a
+    arguments:
+    - '1'
+    post:
+      acceptReq: acceptReq \cup {[bal |-> 1, val |-> v0]}
+  - *id005
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:abbc4b3a819c670126ffb806dd6249de92822a9420c8130a455518ed41e02d99
+- witness_id: negative-promise-before-prepare
+  kind: negative
+  description: An acceptor cannot promise an unannounced ballot.
+  steps:
+  - *id002
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:288ad2052cfa2076454e8686338aaa4bf4cf9891e1f60f8e31f08c5029f2f258
+- witness_id: negative-repeat-prepare
+  kind: negative
+  description: The same prepare message is not sent twice.
+  steps:
+  - *id001
+  - *id001
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:7acc6b4f9fa9f5c958395c0ede614cb83ee3af2955243ed13a8598b552d7558d
+- witness_id: negative-repeat-promise
+  kind: negative
+  description: A promise must strictly raise the acceptor's ballot.
+  steps:
+  - *id001
+  - *id002
+  - *id002
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ac4b61293c8be37f4203e81df024a3ac69829dcb1072bcc9b5dbbc416c66c5db
+- witness_id: negative-lower-promise
+  kind: negative
+  description: A lower prepare cannot supersede a higher promise.
+  steps:
+  - *id001
+  - *id008
+  - action: Phase1b
+    arguments:
+    - a0
+    post:
+      maxPromised: '[maxPromised EXCEPT ![a0] = 1]'
+  - *id002
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:6ae5e0c07545951ed709fbf637450524f7ce35c27453b97c2d7752428e7b8482
+- witness_id: negative-proposal-without-promises
+  kind: negative
+  description: A proposal needs a complete promise quorum.
+  steps:
+  - *id001
+  - *id004
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:b287898bf6eae69e77fc9636d091dab6be073beac6879ea1782d00bcc839ada6
+- witness_id: negative-proposal-one-promise
+  kind: negative
+  description: One promise is not a quorum in the three-acceptor scope.
+  steps:
+  - *id001
+  - *id002
+  - *id004
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:a7cec2525262d7d639590e5b6f16b33a8b2a1aacca320418ad9f8d5f64364724
+- witness_id: negative-repeat-proposal
+  kind: negative
+  description: There is at most one proposal per ballot.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - action: Phase2a
+    arguments:
+    - '0'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:060f0fabd1b060f875d7beefb5230a612ff34663171ee9bd60b3fc767e87dfed
+- witness_id: negative-accept-before-proposal
+  kind: negative
+  description: An acceptor cannot accept an unsent proposal.
+  steps:
+  - *id005
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:4c7a06f71892a4664e5fa8de632fe6087e3026f5fbb625fac4fa684aa366e2bd
+- witness_id: negative-accept-after-higher-promise
+  kind: negative
+  description: A promise for ballot one rejects the old ballot-zero proposal.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id008
+  - *id002
+  - *id005
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:24caa847c08df86b647141741fa0df674b6a4d724d493b328d8a3ffe05477cdc
+- witness_id: negative-learn-before-accept
+  kind: negative
+  description: Promises and a proposal alone do not choose a value.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id010
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:f3d0180744b58271adfaee9b38dbd18e8e217fa4e0f848e137f333b97b4ca72b
+- witness_id: negative-learn-one-acceptance
+  kind: negative
+  description: One acceptance is not a quorum.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id010
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:fbff6447bca448356c3ecc70c1cf179ce888b2f4b2c5cc033dda445222f1c333
+- witness_id: negative-learn-wrong-value
+  kind: negative
+  description: A learner cannot learn an unchosen value.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - action: Learn
+    arguments:
+    - v1
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:261648e7b0d37eebb3c3a93dc45bd028c3da5ab3022472b80b7962107fd062bd
+- witness_id: negative-repeat-learn
+  kind: negative
+  description: The learned set is updated only once per value.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id010
+  - *id010
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:27545523844fd52a2900d2b8486e03647a3c28071e1db32757168b849c2ab610
+- witness_id: negative-carry-wrong-value
+  kind: negative
+  description: A higher quorum reporting v0 cannot propose v1.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id008
+  - *id002
+  - *id003
+  - action: Phase2a
+    arguments:
+    - '1'
+    post:
+      acceptReq: acceptReq \cup {[bal |-> 1, val |-> v1]}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:da0e0d583cf03b934d2007ea124bb767d4229820117753ce7bc7da285ae89d4d
+- witness_id: negative-nonhighest-prior
+  kind: negative
+  description: A lower prior vote cannot override the highest prior ballot.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id008
+  - *id003
+  - *id011
+  - *id013
+  - *id006
+  - *id012
+  - *id002
+  - *id003
+  - action: Phase2a
+    arguments:
+    - '2'
+    post:
+      acceptReq: acceptReq \cup {[bal |-> 2, val |-> v0]}
+  config: medium
+  machine_validated: true
+  audit_result_digest: sha256:4fbd22a701e615f868bfa6116b92d91d18ade0e66790e71dd123ae2df58c956a
+- witness_id: negative-ballot-out-of-range
+  kind: negative
+  description: A prepare outside the finite ballot scope is rejected.
+  steps:
+  - action: Phase1a
+    arguments:
+    - '2'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ef20ed6fd5bf27889cc372df52daf2fcf7795f0c24401d7cbce77398c51fd143
+- witness_id: negative-value-out-of-domain
+  kind: negative
+  description: The learner only accepts declared values.
+  steps:
+  - action: Learn
+    arguments:
+    - v2
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:8509cf30d01a136156b9ee6f4d3b779b663389c3fbd7695cdafcaa88869bbf11
+- witness_id: negative-acceptor-out-of-domain
+  kind: negative
+  description: Only declared acceptors can promise.
+  steps:
+  - *id001
+  - action: Phase1b
+    arguments:
+    - a3
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:738c8ebc98df63fc7f22a1bd96a7fd817b6d5d62115ff13762f8ffdfd9c8b112
+- witness_id: negative-acceptor-accept-out-of-domain
+  kind: negative
+  description: Only declared acceptors can accept.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - action: Phase2b
+    arguments:
+    - a3
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:fa41ae6e0c0fbe344ea2f6e737f491757515f17dc13b7da4826ba802aa36a369
+- witness_id: negative-singleton-learn-no-accept
+  kind: negative
+  description: Even a singleton quorum requires an acceptance.
+  steps:
+  - *id001
+  - *id002
+  - *id004
+  - *id010
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:a298671bbfae533251ca7cf7e86ac921e6c16532cf158ace66077290d980ae66
+- witness_id: negative-singleton-wrong-carry
+  kind: negative
+  description: The singleton higher ballot must carry its prior value.
+  steps:
+  - *id001
+  - *id002
+  - *id004
+  - *id005
+  - *id008
+  - *id002
+  - action: Phase2a
+    arguments:
+    - '1'
+    post:
+      acceptReq: acceptReq \cup {[bal |-> 1, val |-> v1]}
+  config: edge
+  machine_validated: true
+  audit_result_digest: sha256:49e4c2c7783d8995b7c828f4462d5734495ae562044061c520a67663060e4856
+- witness_id: negative-two-promises-different-ballots
+  kind: negative
+  description: Promises from different ballots do not form one quorum.
+  steps:
+  - *id001
+  - *id008
+  - action: Phase1b
+    arguments:
+    - a0
+    post:
+      maxPromised: '[maxPromised EXCEPT ![a0] = 0]'
+  - action: Phase1b
+    arguments:
+    - a1
+    post:
+      maxPromised: '[maxPromised EXCEPT ![a1] = 1]'
+  - action: Phase2a
+    arguments:
+    - '1'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:97a49e57711f9a094ee75922c5b3ace56e9bbcabd08094680ea23751afd3a5e2

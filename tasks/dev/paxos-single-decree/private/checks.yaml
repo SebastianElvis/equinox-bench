@@ -1,0 +1,182 @@
+schema_version: '1.0'
+task_id: paxos-single-decree
+positive_trace_count: 22
+negative_trace_count: 22
+minimum_mutants: 12
+fairness_lasso_count: 8
+checks:
+- id: execute-small
+  gate: execution
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Three acceptors and two ballots exhaust.
+- id: execute-medium
+  gate: execution
+  module: Check.tla
+  config: success-medium.cfg
+  expected: success
+  timeout_seconds: 600
+  description: A third ballot exhausts.
+- id: execute-edge
+  gate: execution
+  module: Check.tla
+  config: success-edge.cfg
+  expected: success
+  timeout_seconds: 120
+  description: A singleton quorum exhausts.
+- id: reach-prepare
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-prepare.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: The prepare phase is reachable.
+- id: reach-promise
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-promise.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: The promise phase is reachable.
+- id: reach-proposal
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-proposal.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: The proposal phase is reachable.
+- id: reach-accepted
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-accepted.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: The accepted phase is reachable.
+- id: reach-chosen
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-chosen.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: The chosen phase is reachable.
+- id: reach-learned
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-learned.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: The learned phase is reachable.
+- id: reach-carried
+  gate: non_vacuity
+  module: Check.tla
+  config: reach-carried.cfg
+  expected: invariant_violation
+  timeout_seconds: 120
+  description: The carried phase is reachable.
+- id: positive-traces
+  gate: positive_inclusion
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  description: All intended trace witnesses are admitted.
+- id: negative-traces
+  gate: negative_exclusion
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  description: All near-miss trace witnesses are excluded.
+- id: bounded-inclusion
+  gate: under_specification
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  description: The oracle bounded basis is included.
+- id: bounded-exclusion
+  gate: over_specification
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Projected candidate states obey the hidden model.
+- id: hidden-safety
+  gate: safety
+  module: Check.tla
+  config: success-small.cfg
+  expected: success
+  timeout_seconds: 120
+  description: Agreement, vote consistency, and safe-value selection hold.
+- id: candidate-liveness
+  gate: liveness
+  module: Check.tla
+  config: liveness-candidate.cfg
+  expected: success
+  timeout_seconds: 120
+  description: A chosen value is eventually learned under candidate fairness.
+- id: required-fairness
+  gate: liveness
+  module: Check.tla
+  config: liveness-required.cfg
+  expected: success
+  timeout_seconds: 120
+  description: The candidate entails every required per-action weak fairness formula.
+- id: fully-fair
+  gate: liveness
+  module: Check.tla
+  config: liveness-fair.cfg
+  expected: success
+  timeout_seconds: 120
+  description: All protocol phases progress under full weak fairness.
+- id: missing-all-fairness
+  gate: liveness
+  module: Check.tla
+  config: liveness-no-fair.cfg
+  expected: temporal_violation
+  timeout_seconds: 120
+  description: Without fairness even prepare may never occur.
+- id: missing-promise
+  gate: liveness
+  module: Check.tla
+  config: liveness-no-promise.cfg
+  expected: temporal_violation
+  timeout_seconds: 120
+  description: Without promise fairness a prepare may stall.
+- id: missing-proposal
+  gate: liveness
+  module: Check.tla
+  config: liveness-no-proposal.cfg
+  expected: temporal_violation
+  timeout_seconds: 120
+  description: Without proposal fairness promises may stall.
+- id: missing-accept
+  gate: liveness
+  module: Check.tla
+  config: liveness-no-accept.cfg
+  expected: temporal_violation
+  timeout_seconds: 120
+  description: Without accept fairness a proposal may stall.
+- id: missing-learn
+  gate: liveness
+  module: Check.tla
+  config: liveness-no-learn.cfg
+  expected: temporal_violation
+  timeout_seconds: 120
+  description: Without learner fairness a choice may remain unknown.
+- id: robustness-medium
+  gate: robustness
+  module: Check.tla
+  config: success-medium.cfg
+  expected: success
+  timeout_seconds: 120
+  description: The third ballot preserves the verdict.
+- id: robustness-edge
+  gate: robustness
+  module: Check.tla
+  config: success-edge.cfg
+  expected: success
+  timeout_seconds: 120
+  description: The singleton quorum preserves the verdict.

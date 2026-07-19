@@ -1,0 +1,44 @@
+schema_version: "1.0"
+task_id: paxos-single-decree
+prompt_version: "1.0"
+split: dev
+domain: distributed
+category: consensus-state-machine-replication
+difficulty: medium
+provenance:
+  source_id: tlaplus-examples
+  lineage: paxos-single-decree
+  license: MIT
+  oracle_kind: artifact
+constants:
+  Acceptor: finite_nonempty_set
+  Value: finite_nonempty_set
+  Quorum: nonempty_set_of_pairwise_intersecting_subsets_of_Acceptor
+  MaxBallot: nonnegative_integer
+  None: model_value_outside_Value
+observable:
+  variables:
+    - {name: maxPromised, tla_type: "[Acceptor -> -1..MaxBallot]", description: Highest prepare ballot promised by each acceptor.}
+    - {name: acceptedBallot, tla_type: "[Acceptor -> -1..MaxBallot]", description: Highest ballot accepted by each acceptor.}
+    - {name: acceptedValue, tla_type: "[Acceptor -> Value union {None}]", description: Value accepted at acceptedBallot or None.}
+    - {name: prepareReq, tla_type: "SUBSET 0..MaxBallot", description: Prepare requests that have been sent.}
+    - {name: promises, tla_type: "set of promise records", description: "Persistent phase-one replies with acceptor, ballot, and prior vote."}
+    - {name: acceptReq, tla_type: "set of proposal records", description: Persistent phase-two accept requests.}
+    - {name: accepted, tla_type: "set of accepted-vote records", description: Persistent phase-two replies.}
+    - {name: learned, tla_type: "SUBSET Value", description: Values learned as chosen.}
+  actions:
+    - {name: Phase1a, parameters: [b], description: Send one prepare request for ballot b.}
+    - {name: Phase1b, parameters: [a], description: An acceptor promises a higher observed ballot and reports its prior vote.}
+    - {name: Phase2a, parameters: [b], description: Send the unique safe proposal for a prepared ballot.}
+    - {name: Phase2b, parameters: [a], description: An acceptor accepts one proposal not below its promise.}
+    - {name: Learn, parameters: [v], description: Learn a value accepted by a quorum in one ballot.}
+  required_operators: [Init, Next, Spec, TypeOK, Safety, Liveness, StateConstraint]
+configurations:
+  - {id: small, config: public/small.cfg, kind: small, timeout_seconds: 120, max_states: 300000}
+  - {id: medium, config: public/medium.cfg, kind: medium, timeout_seconds: 120, max_states: 800000}
+  - {id: edge, config: public/edge.cfg, kind: edge, timeout_seconds: 120, max_states: 50000}
+allowed_modules: [Naturals, Integers, FiniteSets, TLC]
+has_liveness: true
+has_fault_model: true
+multiphase: true
+curator_status: audited

@@ -84,6 +84,10 @@ Pilot 30 adds the SOSP 2013 Naiad clock protocol as ordered-delta distributed
 progress tracking: local occupancy changes, positive-before-negative
 broadcast, reliable FIFO update channels, delayed receiver estimates, exact
 in-transit accounting, vacancy safety, and fair draining.
+Public-set construction now includes an audited single-decree Paxos task with
+equivalent direct-TLA+ and PlusCal goldens, 44 projected traces, 12 killed
+mutants, eight fairness cases, and pinned artifact, paper, and license
+references.
 
 ## Quick start
 

@@ -1,0 +1,87 @@
+schema_version: "1.0"
+task_id: paxos-single-decree
+source:
+  source_id: tlaplus-examples
+  title: "Paxos (single decree)"
+  doi: null
+  venue: null
+  year: 2001
+  paper_url: https://lamport.azurewebsites.net/pubs/paxos-simple.pdf
+  artifact_revision: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  artifact_url: https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/Paxos
+  artifact_module_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/Paxos/Paxos.tla
+  license_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
+  license: MIT artifact; copyrighted paper
+  redistribution:
+    artifact: permitted under MIT
+    paper: archived for research curation; public release should preserve the source link
+  local_paper_sha256: c83b5141257730d6fd20097ef17ebd02a02dfcb1809bad5873b7739659bb3f2b
+  local_artifact_module_sha256: cda7cef60840dd587f317de41ed25abaaa828f988a51a0b9c502ea6b4e4c0db0
+  local_license_sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+  redistribution_reviewed_by: benchmark-curator-a
+operational_model:
+  classification:
+    domain: distributed
+    category: consensus-state-machine-replication
+    difficulty: medium
+  participants:
+    - finite nonempty set of acceptors
+    - abstract proposers represented by ballot actions
+    - abstract learners represented by value actions
+  assumptions:
+    - finite integer ballot interval for exhaustive checking
+    - nonempty pairwise-intersecting quorum family
+    - non-Byzantine acceptors with persistent promise and accepted-vote state
+    - asynchronous persistent message-set abstraction
+  state_variables:
+    - highest promised ballot per acceptor
+    - highest accepted ballot and value per acceptor
+    - prepare, promise, proposal, and accepted-vote message sets
+    - learned values
+  transitions:
+    - send a unique prepare
+    - promise a strictly higher ballot while reporting the prior vote
+    - select the safe value after one quorum of promises
+    - accept a proposal no lower than the persistent promise
+    - learn a quorum-chosen value
+  communication:
+    delivery: arbitrary delay or loss abstracted by persistent sent-message sets
+    ordering: unordered
+    duplication: observationally idempotent
+    authentication: non-Byzantine sender identities
+  faults:
+    - crash-stop or stop/restart behavior is abstracted by arbitrary process stuttering
+  timing: asynchronous interleaving
+  fairness:
+    - weak fairness for every parameterized phase and learner action
+properties:
+  safety:
+    - at most one value is chosen
+    - every learned value is chosen
+    - every proposal follows the highest-prior-vote safe-value rule
+    - every accepted vote corresponds to a sent proposal
+  liveness:
+    - every chosen value is eventually learned under the declared weak fairness
+scope_exclusions:
+  - no MultiPaxos log, slots, stable leader, leases, or reconfiguration
+  - no Byzantine behavior
+  - no inevitable-choice claim under competing proposers
+finite_abstraction:
+  small: {acceptors: 3, values: 2, ballots: 2}
+  medium: {acceptors: 3, values: 2, ballots: 3, hidden_proposal_bound: 1}
+  edge: {acceptors: 1, values: 2, ballots: 2}
+  exhaustive_small_under_120_seconds: true
+selection_scores:
+  operational_completeness: 3
+  semantic_richness: 3
+  bounded_modelability: 3
+  oracle_evidence: 3
+  contamination_resistance: 1
+  total: 13
+review:
+  expert_a: benchmark-curator-a
+  expert_b: null
+  expert_c: null
+  disagreements: []
+  review_status: machine_audited_pending_independent_expert_review
+  disposition: selected_for_public_development

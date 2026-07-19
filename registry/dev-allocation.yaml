@@ -7,7 +7,13 @@ tasks:
   source_id: tlaplus-examples
   artifact_path: specifications/Paxos
   split: dev
-  curator_status: planned
+  executable_task_id: paxos-single-decree
+  golden_oracle_validated: true
+  curator_status: draft
+  remaining_reviews:
+    - independent artifact-to-oracle audit
+    - blind reconstruction
+    - release signoff
 - task_id: dev-02
   original_name: MultiPaxos
   source_id: tlaplus-examples

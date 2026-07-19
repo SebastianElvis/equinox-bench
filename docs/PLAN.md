@@ -146,13 +146,26 @@ reclamation. Current evidence:
   termination; Codex passed all ten semantic gates but consumed 3,356,757
   tokens. Both are official token-limit failures.
 
-Three public development fixtures exist as harness anchors; the intended
+Three public development fixtures exist as harness anchors, and the first
+artifact-backed public development task is machine-complete; the intended
 30-task public development set has not yet been constructed. The repository
 currently contains 30 machine-complete private pilot tasks. Pilot 12,
 `unordered-cut-snapshot`, replaces the classic FIFO-marker assumption with
 reliable unordered delivery and frozen sequence-prefix advertisements; its
 oracle passes all ten gates in Docker with 40/40 audited traces and 12/12
 retained mutants.
+
+Public dev task 1, `paxos-single-decree`, is a bounded adaptation of the
+official MIT-licensed TLA+ Examples Paxos artifact and Lamport's *Paxos Made
+Simple*. It preserves prepare, persistent promise snapshots, highest-prior
+safe-value selection, proposal and acceptance, quorum learning, agreement,
+and the source-compatible fairness boundary. The final task digest is
+`sha256:9cf34684c924cfced451d24e3042fc8215bd5cbef5f4c99dd44116243b54eada`.
+Direct-TLA+, equivalent PlusCal, and networkless-Docker direct goldens pass
+all ten gates. The task has 44/44 audited traces, 12/12 killed mutants with no
+timeouts and a 6.374-second maximum individual mutant check, and eight
+fairness cases. Independent artifact-to-oracle review, blind reconstruction,
+and release signoff remain outstanding.
 
 Pilot 13, `abortable-queue-lock`, models Scott and Scherer's timeout MCS
 lineage with separately observable predecessor/successor repair and FIFO
