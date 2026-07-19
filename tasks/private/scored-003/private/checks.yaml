@@ -1,6 +1,6 @@
 schema_version: '1.0'
 task_id: scored-003
-oracle_digest: null
+oracle_digest: sha256:9368886d4a5522d09584eab6040ffcf111f24d3565890bb19b217b9b3375aa61
 expected_action_coverage:
 - BeginInsert
 - SearchInsert
@@ -248,6 +248,15 @@ checks:
   max_states: 1000000
   check_deadlocks: false
   description: Check range-version equality, lifecycle clearing, and history shape.
+- id: candidate-safety
+  gate: safety
+  module: Check.tla
+  config: candidate-safety.cfg
+  expected: success
+  timeout_seconds: 120
+  max_states: 1000000
+  check_deadlocks: false
+  description: Confirm that the candidate-authored Safety operator holds independently.
 - id: safety-only-liveness
   gate: liveness
   module: Check.tla

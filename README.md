@@ -206,11 +206,13 @@ slots.
 The next audited scored task derives a safety-only versioned range map from
 EEMARQ (OPODIS 2022). It combines successor-copy trimming, immutable prior
 history, helped timestamps, range-snapshot traversal, VBR address-reuse
-validation, and source-defined rollback checkpoints. Its 44 traces and 14
-semantic mutants are fully discriminated, all 19 required actions are
-reachable, and the networkless golden passes all ten gate families. The task
-deliberately makes no universal completion claim because the source documents
-a repeated-rollback starvation case.
+validation, and source-defined rollback checkpoints. Its exact nine-alias,
+35-variable contract, 44 traces, and 14 semantic mutants are fully validated;
+all 19 required actions are reachable. Direct TLA+ and genuine PlusCal pass
+all ten gates in the pinned networkless evaluator at digest
+`sha256:19f4d04dff10a1a0654ad301ba11fabe8737ac8857ab19e3eeda0ab3daff83dc`.
+The task deliberately makes no universal completion claim because the source
+documents a repeated-rollback starvation case.
 Scored-set construction also includes a machine-audited Hyaline-S task from
 PLDI 2021. It composes shared entry handles, batch reference debt,
 publication-time snapshots, per-held-batch era protection, evidence-based

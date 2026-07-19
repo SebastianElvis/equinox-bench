@@ -57,8 +57,26 @@ NeverRetire == ~ReachRetire
 NeverReallocate == ~ReachReallocate
 NeverRollback == ~ReachRollback
 
+HiddenBaseSafety ==
+  /\ TypeOK
+  /\ chain[1] = HeadNode /\ chain[Len(chain)] = TailNode
+  /\ \A i \in 1..(Len(chain)-1) : next[chain[i]] = chain[i+1]
+  /\ Cardinality(HiddenCurrentNodes) = Len(chain)
+  /\ \A i \in 2..(Len(chain)-2) :
+       nodeKey[chain[i]] = LowKey /\ nodeKey[chain[i+1]] = HighKey
+  /\ \A n \in HiddenCurrentNodes \ {HeadNode,TailNode} :
+       lifecycle[n] = "live"
+  /\ \A n \in Node : nextVersion[n] >= birth[n]
+  /\ completed <= started
+  /\ abstractMap = mapHistory[globalTS]
+  /\ \A p \in Proc :
+       p \in validationFailed =>
+         phase[p] \in {"rangeValidateNext","rangeValidatePrior"}
+  /\ \A n \in HiddenOrdinary :
+       updateKind[n] = "trim" /\ lifecycle[n] = "live" => prior[n] # None
+
 HiddenSafety ==
-  /\ Safety
+  /\ HiddenBaseSafety
   /\ \A p \in Proc :
        op[p] = "none" /\ queryTS[p] > 0 =>
          rangeResult[p] = {k \in Key : mapHistory[queryTS[p]][k] # None}

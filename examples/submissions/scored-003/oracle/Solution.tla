@@ -12,6 +12,9 @@ ASSUME /\ Proc # {} /\ Value # {}
        /\ MaxTS >= 2 /\ MaxEpoch >= 1
 
 Addr == Node \cup {None}
+MaybeKey == Key \cup {None}
+MaybeValue == Value \cup {None}
+MaybeTimestamp == (0..MaxTS) \cup {None}
 Phase == {"idle", "insertSearch", "insertLink", "waitStamp",
           "removeSearch", "removeMark", "trimPrepare", "trimCommit",
           "rangeNext", "rangeValidateNext", "rangePrior",
@@ -391,18 +394,18 @@ Next ==
 
 TypeOK ==
   /\ phase\in[Proc->Phase] /\ op\in[Proc->Op] /\ lifecycle\in[Node->Life]
-  /\ nodeKey\in[Node->Key\cup{None}] /\ nodeValue\in[Node->Value\cup{None}]
+  /\ nodeKey\in[Node->MaybeKey] /\ nodeValue\in[Node->MaybeValue]
   /\ marked\subseteq Node /\ flagged\subseteq Node
   /\ next\in[Node->Addr] /\ prior\in[Node->Addr]
-  /\ timestamp\in[Node->(0..MaxTS)\cup{None}]
+  /\ timestamp\in[Node->MaybeTimestamp]
   /\ birth\in[Node->0..MaxEpoch] /\ nextVersion\in[Node->0..MaxEpoch]
   /\ chain\in Seq(Node) /\ globalTS\in0..MaxTS /\ globalEpoch\in0..MaxEpoch
-  /\ abstractMap\in[Key->Value\cup{None}]
-  /\ mapHistory\in[0..MaxTS->[Key->Value\cup{None}]]
+  /\ abstractMap\in[Key->MaybeValue]
+  /\ mapHistory\in[0..MaxTS->[Key->MaybeValue]]
   /\ updateKind\in[Node->Kind]
-  /\ removedKey\in[Node->Key\cup{None}]
-  /\ requestKey\in[Proc->Key\cup{None}]
-  /\ requestValue\in[Proc->Value\cup{None}]
+  /\ removedKey\in[Node->MaybeKey]
+  /\ requestKey\in[Proc->MaybeKey]
+  /\ requestValue\in[Proc->MaybeValue]
   /\ pred\in[Proc->Addr] /\ cursor\in[Proc->Addr]
   /\ savedTarget\in[Proc->Addr] /\ savedVersion\in[Proc->0..MaxEpoch]
   /\ savedSourceBirth\in[Proc->0..MaxEpoch]

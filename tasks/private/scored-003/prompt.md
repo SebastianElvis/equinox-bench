@@ -28,6 +28,23 @@ earlier versions remain immutable. `updateKind` identifies
 whether an unstamped node represents insertion or successor-copy trim;
 `removedKey` records the key removed by a trim representative.
 
+The observable representation is exact. Define these public aliases:
+
+- `Phase` is exactly the set of the fourteen quoted phase strings `idle`,
+  `insertSearch`, `insertLink`, `waitStamp`, `removeSearch`, `removeMark`,
+  `trimPrepare`, `trimCommit`, `rangeNext`, `rangeValidateNext`,
+  `rangePrior`, `rangeValidatePrior`, `rangeCollect`, and `rangeFinish`;
+- `Op == {"none", "insert", "remove", "range"}`;
+- `Life == {"sentinel", "live", "prepared", "unlinked", "retired", "free"}`;
+- `Addr == Node \cup {None}`, `MaybeKey == Key \cup {None}`,
+  `MaybeValue == Value \cup {None}`, and
+  `MaybeTimestamp == (0..MaxTS) \cup {None}`;
+- `Kind == {"none", "insert", "trim"}`; and
+- `Checkpoint == {"start", "postMark"}`.
+
+All quoted values are TLA+ strings. `None` is the supplied model value, not
+the string `"None"`.
+
 ## Insert
 
 `BeginInsert(p,k,v)` is admitted only when `k` is absent and establishes an
