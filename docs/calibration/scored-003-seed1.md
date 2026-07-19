@@ -26,7 +26,35 @@ semantically wrong.
 
 ## Codex / GPT-5.6 Sol
 
-Pending on the same frozen task digest and seed.
+- Codex CLI 0.142.5 with `gpt-5.6-sol`
+- 3,949,498 verified tokens, 22 tool calls, and 1,456.419 seconds
+- completed a valid direct-TLA+ package, then failed the official post-hoc
+  token check
+- submission digest:
+  `sha256:ee8f9b4a4b204b813cf00da48163074c788dbdba6879f6910a7bd39f9f164b6a`
+
+| Gate | Verdict | Checks |
+|---|---|---:|
+| Package/build | pass | 1/1 |
+| Execution | fail | 0/3 |
+| Non-vacuity | fail | 19/20 |
+| Positive inclusion | pass | 25/25 |
+| Negative exclusion | fail | 19/21 |
+| Under-specification | pass | 1/1 |
+| Over-specification | fail | 0/2 |
+| Safety | fail | 1/2 |
+| Liveness/fairness | fail | 0/1 |
+| Robustness | fail | 0/1 |
+
+The submission includes every intended trace in the hidden positive basis, but
+admits two distinguishing near-misses and behavior outside the bounded oracle.
+It also misses one required action, fails the authoritative safety and
+liveness checks, and does not survive the robustness scope. This is both an
+official resource failure and a broad semantic failure.
+
+An isolated replay in the pinned networkless image exactly reproduced the task
+digest, submission digest, all gate verdicts, and 9,967 aggregate distinct
+states.
 
 ## Evidence hashes
 
@@ -34,6 +62,13 @@ Pending on the same frozen task digest and seed.
   `sha256:efd0e3ab6784df36d6b734bb69f8c65ced2299d8b1a2f999158f7c85a00d1884`
 - Claude trajectory:
   `sha256:82fdd4026a98c496651413098e945e2f4233c01bf641891fb03a10abad9ef8f4`
+- Codex run JSON:
+  `sha256:42698915e2134c7b0815d933911d50eec8b570146ec315cc0308ba87e2c8095d`
+- Codex trajectory:
+  `sha256:f54d92de1e0ed7c54e0c364554843518a2b87f1953ab55a6b3c21a8425876c9d`
+- isolated Docker rescore:
+  `sha256:4715763a64900ef6fbb9188e0a7273e3da6a5b8a2e39cbfa35a24650762cc62d`
 
-The raw trajectory, run manifest, stderr log, and anonymous workspace remain
-under the ignored local `results/baselines/` evidence store.
+The raw trajectories, run manifests, stderr logs, generated workspaces, and
+isolated rescore remain under the ignored local `results/baselines/` evidence
+store.

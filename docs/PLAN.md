@@ -404,9 +404,12 @@ and the private evaluator passes the 24-configuration candidate-API isolation
 audit. A fresh seed-1 Fable 5 run on this digest used 254,777 tokens,
 2,394.622 seconds, and seven tool calls before token termination without
 creating a submission package. It is an eligible official resource failure
-whose semantic quality is unknown; the matching GPT-5.6 Sol run is the next
-calibration action. Blind reconstruction, leakage review, and release signoff
-remain.
+whose semantic quality is unknown. The matching GPT-5.6 Sol run used
+3,949,498 verified tokens and passed only 3/10 gate families. An isolated
+networkless replay reproduced all verdicts, both digests, and 9,967 aggregate
+distinct states. The task is therefore resource-hard for both agents and
+independently semantically hard for this Sol run. Blind reconstruction,
+leakage review, and release signoff remain.
 
 Scored task 4, internally `scored-004`, is a Hyaline-S memory-reclamation task
 derived from the PLDI 2021 paper and its file-scoped BSD implementation. It
@@ -1057,10 +1060,11 @@ Before claiming completion:
 
 ## Immediate next actions
 
-1. Complete the matching seed-1 GPT-5.6 Sol calibration on the current frozen
-   `scored-003` EEMARQ task. Its Fable 5 run is now an eligible token-limit
-   failure without a valid package; classify the Sol resource and semantic
-   verdicts separately and retain exact trajectory hashes.
+1. Continue early calibration on the current refrozen private tasks, beginning
+   with a fresh seed-1 pair for `scored-004` and then additional seeds on
+   `scored-003`. The current EEMARQ seed-1 pair is complete: Fable failed the
+   token limit without a package, while Sol failed the token limit and passed
+   only 3/10 semantic gate families under a reproduced networkless score.
 2. Repair and re-freeze the remaining observable-contract blockers, beginning
    with Disk Paxos. Then
    migrate all prompt-only manifests through `lint-contract`. The completed
