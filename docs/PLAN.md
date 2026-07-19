@@ -62,9 +62,9 @@ its daemon-owned container.
 
 The source registry, curator guide, scoring documentation, security
 documentation, baseline instructions, and related-work archive are in place.
-The current evaluator was rebuilt from committed source `a5b29b4` and pinned
+The current evaluator was rebuilt from committed source `164023f` and pinned
 locally as
-`tla-agent-bench@sha256:978292d42f94bc8f1be38665fec1d997085e267d893c10fc43d83d78e383f9f6`;
+`tla-agent-bench@sha256:7333fbce28926b4835304cffeaf0ad1dbe4fbba01cb7419acbae876d398f8f69`;
 [`docs/EVALUATOR-IMAGE.md`](EVALUATOR-IMAGE.md) records its contents,
 reproduction command, and the remaining remote-publication requirement.
 Every dataset task is required by validation and tests to contain a

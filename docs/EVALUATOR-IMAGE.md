@@ -5,22 +5,22 @@
 The current evaluator image is:
 
 ```text
-tla-agent-bench@sha256:978292d42f94bc8f1be38665fec1d997085e267d893c10fc43d83d78e383f9f6
+tla-agent-bench@sha256:7333fbce28926b4835304cffeaf0ad1dbe4fbba01cb7419acbae876d398f8f69
 ```
 
 Its Docker image ID and local repository digest are the same SHA-256 value.
-The image is also tagged `tla-agent-bench:stage-timeouts` and
+The image is also tagged `tla-agent-bench:refinement-budget` and
 `tla-agent-bench:local`. It was built on 2026-07-19 from evaluator source
-commit `a5b29b4` (`Derive sandbox timeout from task stages`).
+commit `164023f` (`Budget generated refinement compositions`).
 
 This pin replaces
-`sha256:fa143043805f366c4ff75e892e727fea38646811cec28e4d952fcc4027850347`.
-That image correctly implemented observable type definitions and deterministic
-state-count aggregation, but imposed a fixed 900-second host timeout on every
-scoring run. The current image derives the outer deadline from all declared
-stages, trace replays, and refinement checks. It also names each container and
-force-removes it if that outer deadline is exceeded, preventing a killed Docker
-client from leaving a daemon-owned evaluator container behind.
+`sha256:978292d42f94bc8f1be38665fec1d997085e267d893c10fc43d83d78e383f9f6`.
+The current image retains that version's task-derived outer deadline, named
+container cleanup, observable type contracts, and deterministic state-count
+aggregation. It additionally forwards the requested TLC worker count through
+the Docker boundary and gives evaluator-generated candidate/oracle refinement
+compositions twice the task's small-stage timeout. The candidate and oracle
+small executions themselves retain the task's strict declared timeout.
 
 ## Toolchain contents
 
@@ -38,27 +38,36 @@ capabilities, a PID limit, and explicit CPU and memory limits.
 ## Reproduction and inspection
 
 ```sh
-git checkout a5b29b4
-docker build -f docker/Dockerfile -t tla-agent-bench:stage-timeouts .
-docker image inspect tla-agent-bench:stage-timeouts --format '{{.Id}}'
-docker tag tla-agent-bench:stage-timeouts tla-agent-bench:local
+git checkout 164023f
+docker build -f docker/Dockerfile -t tla-agent-bench:refinement-budget .
+docker image inspect tla-agent-bench:refinement-budget --format '{{.Id}}'
+docker tag tla-agent-bench:refinement-budget tla-agent-bench:local
 ```
 
 The expected inspection result is:
 
 ```text
-sha256:978292d42f94bc8f1be38665fec1d997085e267d893c10fc43d83d78e383f9f6
+sha256:7333fbce28926b4835304cffeaf0ad1dbe4fbba01cb7419acbae876d398f8f69
 ```
 
-Host-side validation at the source commit passed all 48 tests. An official
-Red Belly golden run remained under wrapper control for approximately 18
-minutes, past the former 900-second limit, and terminated normally with
-structured results. Its semantic trace, safety, liveness, and robustness
-checks passed; three declared 120-second small-scope checks timed out and
-therefore correctly made the task fail. This run validates the repaired
-outer-wrapper behavior while also demonstrating that task-local stage limits
-remain authoritative. Task-specific evidence records retain their own exact
-image and task digests.
+The sandbox, agent-runner, toolchain, contract, curation, registry, result,
+statistics, and trace regression suites pass at this source revision.
+Exact-image Red Belly goldens at task digest
+`sha256:6cff414a3d6bea5c9f0a5dbb98e4a72d7f4de6815c60a73659a98eb5ca71aae5`
+pass all ten gates with eight TLC workers:
+
+- direct TLA+ result SHA-256
+  `e0088a992c69bc91268effaba2d642f4d68784844002768f835a0dc94b396b35`;
+- genuine PlusCal result SHA-256
+  `43f013073fc0b2798059c3d0465aa5de9f99304b36009769a537ee8e1809d7f1`.
+
+The direct small execution and both refinement directions each exhaust
+817,284 distinct states in 55–63 seconds. The PlusCal small execution remains
+under the public 120-second limit; its generated two-model refinement uses the
+separate derived allowance. Both modes admit all 28 scored positive checks,
+reject all 23 negative checks, and pass the same safety, liveness, and
+robustness gates. Task-specific evidence records retain their own exact image
+and task digests.
 
 This is currently a local content-addressed image, not a remotely published
 registry artifact. Before public release, push an immutable registry manifest
