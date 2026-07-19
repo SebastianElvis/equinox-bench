@@ -973,25 +973,28 @@ Before claiming completion:
 
 ## Immediate next actions
 
-1. Construct public dev task 4 from the pinned Flexible Paxos artifact,
-   preserving phase-specific quorum intersection and recovery semantics with
-   equivalent direct-TLA+/PlusCal evidence.
-2. Replace the rejected SCQ draft with a new source-justified candidate whose
-   abstract history explicitly represents pending-operation ownership.
-3. Complete the audited EEMARQ OPODIS 2022 source dossier as the next expert
-   scored task, without copying its unlicensed artifact code. Model the
-   interaction of range-query snapshots, historical `prior` links,
-   helper-installed timestamps, address reuse, validation, and rollback, and
-   retain it as safety-only because paper Section 3.3 admits starvation after
-   adversarial reuse.
-4. Run Fable 5 and GPT-5.6 Sol immediately on frozen `scored-001`, then after
-   every subsequent task freeze; feed
-   semantic successes and evaluator defects into the following batch.
-5. Continue building public and scored tasks in parallel while running the
-   complete three-seed schedule on the frozen 30-task pilot.
-6. Make diagnostic state metrics deterministic for early-counterexample runs,
-   then add a regression test that repeated scoring produces byte-equivalent
-   redacted results.
+1. Finish the Expert-B-corrected `scored-005` Red Belly task: complete the
+   exact-new-digest mutant sweep, freeze the audit, rerun both goldens in the
+   networkless image, and immediately calibrate Fable 5 and GPT-5.6 Sol.
+2. Finish the corrected Bosco development task after its exact observable
+   record schema is public, then publish the direct/PlusCal evidence without
+   counting Docker-contention timeouts as semantic failures.
+3. Complete dev task 12 from the pinned Chang–Roberts ring-election artifact
+   and primary paper, with source-justified fairness and exact observable
+   types.
+4. Audit every already constructed task for hidden record layouts, enum
+   encodings, or aliases that are only implicit in evaluator wrappers. Repair
+   and re-freeze any task whose public manifest does not give an exact
+   candidate-facing representation.
+5. Rebuild and digest-pin the evaluator image from the current source, then
+   regenerate golden evidence. The current frozen image predates the
+   deterministic state-metric aggregation fix even though its correctness
+   verdicts remain usable.
+6. Continue public and scored construction in parallel, running the complete
+   three-seed frontier schedule as soon as a stable 30-task private pilot
+   exists. Use semantic successes and evaluator defects to adjust subsequent
+   task composition, never to discard a valid task merely because one model
+   solved it.
 
 ## Incremental repository policy
 
