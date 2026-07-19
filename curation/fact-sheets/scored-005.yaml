@@ -1,0 +1,49 @@
+schema_version: "1.0"
+task_id: scored-005
+title: parity-guided-byzantine-binary-agreement
+summary: >
+  A bounded asynchronous binary Byzantine-consensus model that composes
+  threshold rebroadcast/delivery, round-local auxiliary-set exchange,
+  parity-guided estimate updates, immutable first decisions, and an
+  existential good-broadcast fairness boundary.
+selection_rationale: >
+  The protocol forces an agent to distinguish sender-count thresholds from
+  message multiplicity, model Byzantine equivocation without identity
+  forgery, prevent cross-round leakage, and express a source-specific
+  liveness assumption that is materially stronger than generic action
+  fairness. The inner and outer subprotocols have separately published
+  formal evidence, making a new finite oracle auditable.
+references:
+  - title: Holistic Verification of Blockchain Consensus
+    venue: DISC 2022
+    doi: https://doi.org/10.4230/LIPIcs.DISC.2022.10
+    paper_url: https://arxiv.org/abs/2206.04489
+    license: CC-BY-4.0
+provenance_kind: new_oracle
+domain: distributed
+category: byzantine-agreement-broadcast
+difficulty: expert
+has_liveness: true
+multiphase: true
+semantics_frozen: false
+required_mechanisms:
+  - distinct-sender rebroadcast and delivery thresholds
+  - bounded Byzantine equivocation without correct-identity forgery
+  - asynchronous round-tagged inner broadcast and auxiliary exchange
+  - qualifier containment in locally delivered contestants
+  - parity-guided estimate and immutable first-decision rules
+  - unconditional agreement and validity
+  - parity-good broadcast fairness for termination
+scope_exclusions:
+  - randomized consensus
+  - cryptographic authentication details beyond sender identity
+  - unbounded parameterized verification
+  - performance or message-complexity scoring
+curator_status: draft
+remaining_reviews:
+  - independent finite oracle construction
+  - exhaustive trace and mutant audit
+  - independent source/model review
+  - adjudicator signoff
+  - blind reconstruction
+  - lexical leakage audit

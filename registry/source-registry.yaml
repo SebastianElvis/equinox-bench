@@ -384,3 +384,15 @@ sources:
     license_verified: true
     public_tla_exposure: none
     notes: Primary source for shared-slot entry handles, batch reference counts, leave-time acknowledgement, birth/access eras, stalled-slot detection, and adaptive slot-directory growth. The author manuscript is retained privately at docs/related-work/2021-nikolaev-ravindran-hyaline-pldi.pdf with SHA-256 b00279686cccbc4eb4e5f149fc314155aba2892cc1ed5d8026e2c49d50aa1019 and must not ship publicly without a broader grant. Hyaline artifact files carry BSD-2-Clause notices, but no repository-wide license is inferred.
+  - source_id: disc22-holistic-redbelly-consensus
+    title: Holistic Verification of Blockchain Consensus
+    kind: paper_and_formal_model_informed_new_oracle
+    url: https://doi.org/10.4230/LIPIcs.DISC.2022.10
+    revision: "LIPIcs.DISC.2022.10"
+    venue: DISC
+    year: 2022
+    doi: 10.4230/LIPIcs.DISC.2022.10
+    license: CC-BY-4.0 paper; newly authored benchmark material
+    license_verified: true
+    public_tla_exposure: none
+    notes: Primary source for Red Belly's composition of binary-value threshold broadcast, auxiliary-set exchange, parity-guided estimate changes, Byzantine sender thresholds, agreement/validity, and parity-good fairness for termination. The paper and its published threshold-automaton verification are archived at docs/related-work/2022-bertrand-et-al-holistic-redbelly-consensus-disc.pdf with SHA-256 9c66e652beb90890df54d8e3539db886a1591552d30157cde41677c62dd2de9f. The scored prompt and executable TLA+ oracle will be independently authored and anonymized.
