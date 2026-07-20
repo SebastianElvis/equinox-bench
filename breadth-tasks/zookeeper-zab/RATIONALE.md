@@ -19,4 +19,6 @@ It is chosen because it contributes a production atomic-broadcast protocol from 
 
 The importer copied the root, its locally resolved TLA+ dependency closure, cited documentation, and license material byte-for-byte. The manifest pins the exact commit and SHA-256 digests.
 
-Package status: `imported`. Upstream supplies no TLC configuration for this root, and no `PROMPT.md` is included before a prose-sufficiency audit.
+Package status: `prompt_ready`. The operational prompt is grounded in the
+pinned protocol model and ZooKeeper protocol documentation. Upstream supplies
+no TLC configuration for this root.

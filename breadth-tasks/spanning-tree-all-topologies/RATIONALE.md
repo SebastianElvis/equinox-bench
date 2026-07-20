@@ -17,4 +17,7 @@ It is a genuine semantic variant that quantifies over topology rather than chang
 
 ## Artifact and prompt status
 
-The package preserves the official root, exhaustive configuration, explanatory files, dependency closure, and license byte-for-byte. The pinned four-node exhaustive configuration passes TLA+ Tools 1.7.4 with 3,984 distinct states, so package status is `smoke_validated`; no complete NL reconstruction prompt is claimed yet.
+The package preserves the official root, exhaustive configuration,
+explanatory files, dependency closure, and license byte-for-byte. The pinned
+four-node exhaustive configuration passes TLA+ Tools 1.7.4 with 3,984
+distinct states. Package status is `prompt_ready`.

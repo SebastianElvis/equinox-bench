@@ -18,4 +18,9 @@ It adds a classic termination-detection lineage distinct from ring-token and sna
 
 ## Artifact and prompt status
 
-The importer copied and hashed the root, dependency closure, configuration, documentation, and licenses byte-for-byte. The graph library is pinned from the official TLA+ CommunityModules repository because the protocol uses its `Transpose` operator. SANY succeeds under TLA+ Tools 1.7.4; TLC reaches states but encounters an upstream non-enumerable-sequence predicate. Package status remains `imported`.
+The importer copied and hashed the root, dependency closure, configuration,
+documentation, and licenses byte-for-byte. The graph library is pinned from
+the official TLA+ CommunityModules repository because the protocol uses its
+`Transpose` operator. SANY succeeds under TLA+ Tools 1.7.4; TLC reaches states
+but encounters an upstream non-enumerable-sequence predicate. Package status
+is `prompt_ready`.

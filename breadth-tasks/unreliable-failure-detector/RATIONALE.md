@@ -21,13 +21,15 @@ dependency closure, every declared TLC configuration, the prose document, and
 the MIT license byte-for-byte. `breadth-task.yaml` records a SHA-256 digest for
 every copied file.
 
-The semantic paragraph in `prompt.md` is derived only from the linked upstream
-prose. No TLA+ comments or executable expressions were used to author that
-paragraph. The Observable Interface was mechanically extracted after import:
+The operational prompt is grounded in the linked upstream modules and
+documentation. The Observable Interface was mechanically extracted after
+import:
 
 - constants: `Messages, Boxes, Proc, d0, SendPoint, PredictPoint, N, T, DELTA, PHI`
 - variables: `inTransit, inDelivery, suspected, delta, fromLastHeard, localClock, outgoingMessages, procPause, moved, failed, F`
 - detected Init/Next/Spec-family definitions: `Init, Next, Spec`
 - checker entry points: `SPECIFICATION Spec`
 
-Package status: `imported`: the byte-preserving artifact is validated, but the local upstream prose is too terse for a complete operational NL task. `prompt.md` is only a source-grounded draft and must be enriched from the linked paper or project documentation before promotion.
+Package status: `prompt_ready`: the byte-preserving artifact is validated and
+the prompt now states the timing model, process schedule, heartbeat behavior,
+adaptive suspicion rule, and required temporal properties.
