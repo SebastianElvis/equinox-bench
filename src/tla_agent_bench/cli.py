@@ -18,6 +18,7 @@ from .breadth_eval import (
     pinned_toolchain,
     smoke_breadth_task,
 )
+from .breadth_agents import run_breadth_agent
 from .curation import (
     audit_evaluator_api,
     audit_trace_corpus,
@@ -136,6 +137,51 @@ def _parser() -> argparse.ArgumentParser:
         "--timeout-seconds", type=int, default=DEFAULT_TIMEOUT_SECONDS
     )
     diagnose_candidate.add_argument("--output", type=Path)
+
+    run_breadth_cli_agent = sub.add_parser("run-breadth-agent")
+    run_breadth_cli_agent.add_argument("manifest", type=Path)
+    run_breadth_cli_agent.add_argument(
+        "--root",
+        type=Path,
+        help="package root containing the prompt (defaults to manifest directory)",
+    )
+    run_breadth_cli_agent.add_argument(
+        "--agent",
+        required=True,
+        choices=[item.value for item in AgentKind],
+    )
+    run_breadth_cli_agent.add_argument("--model")
+    run_breadth_cli_agent.add_argument("--run-seed", type=int, default=1)
+    run_breadth_cli_agent.add_argument(
+        "--results",
+        type=Path,
+        default=Path("results/breadth-agents"),
+    )
+    run_breadth_cli_agent.add_argument(
+        "--wall-time-seconds",
+        type=int,
+        default=2700,
+    )
+    run_breadth_cli_agent.add_argument(
+        "--token-limit",
+        type=int,
+        default=250_000,
+    )
+    run_breadth_cli_agent.add_argument(
+        "--tool-call-limit",
+        type=int,
+        default=100,
+    )
+    run_breadth_cli_agent.add_argument("--jar", type=Path)
+    run_breadth_cli_agent.add_argument(
+        "--evaluator-image",
+        default="tla-agent-bench:local",
+    )
+    run_breadth_cli_agent.add_argument(
+        "--diagnostic-timeout-seconds",
+        type=int,
+        default=DEFAULT_TIMEOUT_SECONDS,
+    )
 
     summarize = sub.add_parser("summarize")
     summarize.add_argument("results", type=Path)
@@ -295,6 +341,29 @@ def main(argv: list[str] | None = None) -> int:
             if args.output is None:
                 print(text, end="")
             return 0 if result["diagnostic_passed"] else 2
+        if args.command == "run-breadth-agent":
+            result = run_breadth_agent(
+                args.manifest,
+                args.results,
+                agent=AgentKind(args.agent),
+                package_root=args.root,
+                model=args.model,
+                run_seed=args.run_seed,
+                limits=AgentLimits(
+                    wall_time_seconds=args.wall_time_seconds,
+                    token_limit=args.token_limit,
+                    tool_call_limit=args.tool_call_limit,
+                ),
+                tool_jar=args.jar,
+                evaluator_image=args.evaluator_image,
+                diagnostic_timeout_seconds=args.diagnostic_timeout_seconds,
+            )
+            print(dump_json(result), end="")
+            passed = bool(
+                result.diagnostic
+                and result.diagnostic.get("diagnostic_passed")
+            )
+            return 0 if passed else 2
         if args.command == "summarize":
             text = summarize_jsonl(args.results, args.bootstrap_replicates)
             if args.output:
