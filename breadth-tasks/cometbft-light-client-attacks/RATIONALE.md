@@ -19,4 +19,6 @@ It is chosen because it represents source-authored adversarial verification scen
 
 The artifact importer copied the root, its locally resolved TLA+ dependency closure, every selected upstream configuration, the cited documentation, and license material byte-for-byte. The manifest pins the exact commit and SHA-256 digests.
 
-Package status: `imported`. No `PROMPT.md` is included because the upstream prose has not been certified as a complete operational natural-language specification.
+Package status: `prompt_ready`. The verification-interface reconstruction is
+grounded in the pinned executable API and light-client documentation. Hidden
+semantic tests are not yet attached.
