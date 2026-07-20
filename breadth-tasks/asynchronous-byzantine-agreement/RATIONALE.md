@@ -30,4 +30,7 @@ paragraph. The Observable Interface was mechanically extracted after import:
 - detected Init/Next/Spec-family definitions: `Init, Init0, Init1, Next, Spec, Spec0`
 - checker entry points: `SPECIFICATION Spec`
 
-Package status: `imported`: the byte-preserving artifact is validated, but the local upstream prose is too terse for a complete operational NL task. `prompt.md` is only a source-grounded draft and must be enriched from the linked paper or project documentation before promotion.
+Package status: `prompt_ready`: the operational prompt has been reconstructed
+from the pinned protocol module and accompanying provenance, while the upstream
+artifact remains byte-for-byte unchanged. Hidden semantic tests are not yet
+attached.
