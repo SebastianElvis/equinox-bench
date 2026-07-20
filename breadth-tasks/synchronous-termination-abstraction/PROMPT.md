@@ -52,6 +52,8 @@ Expose the following names exactly:
 
 - Constant: `N`
 - Variables: `active`, `terminationDetected`
+- Required actions: `Terminate(i)`, `Wakeup(i, j)`, and the nullary
+  `DetectTermination`
 - Required operators: `Init`, `Next`, `Spec`, `TypeOK`, `TDCorrect`,
   `Quiescence`, `Liveness`
 

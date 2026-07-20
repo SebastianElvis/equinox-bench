@@ -9,12 +9,15 @@ two-phase election on that hidden topology.
 ## State
 
 Expose `active`, `phase`, oriented `incoming`/`outgoing`, and set `mailbox`.
-The observable orientation itself encodes the chosen graph.
+Each `phase` value is exactly `"down"` or `"up"`. The derived `kind(n)` value
+is exactly one of `"leader"`, `"source"`, `"sink"`, and `"internal"`. The
+observable orientation itself encodes the chosen graph.
 
 ## Communication
 
-Down messages carry sender/candidate; up messages carry yes/no and prune.
-At most one message per phase/neighbor is pending.
+Down messages have phase string `"down"` and carry sender/candidate; up
+messages have phase string `"up"` and carry reply string `"yes"` or `"no"`
+plus a Boolean prune flag. At most one message per phase/neighbor is pending.
 
 ## Transitions
 
@@ -33,14 +36,33 @@ Weak fairness applies to `Next`.
 
 ## Properties
 
-Require `TypeOK`, `NeighborInv`, `Termination`, `Liveness`,
-`FinishIffTerminated`, and diagnostic `MoreThanOneSource`.
+`TypeOK` gives the state domains and requires each pending down or up message
+to correspond to the source orientation, with at most one message of that
+phase from a given neighbor. Diagnostic `MoreThanOneSource` says that two
+distinct nodes are both classified as sources. `NeighborInv` says that an
+outgoing relation is matched by the reverse incoming relation, except while a
+negative unpruned reply witnesses edge reversal or a pruned reply witnesses
+edge removal. `Termination` requires the minimum-identity node to be the
+isolated leader, every other node to be inactive, and every mailbox to be
+empty. `Liveness` requires eventual `Termination`.
+`FinishIffTerminated` says that `Next` is disabled exactly in a termination
+state.
 
 ## Observable Interface
 
-Expose constant `N`; derived `Nodes`, `Edges`; variables `active`, `phase`,
-`incoming`, `outgoing`, `mailbox`; every message helper and `Down*`/`Up*`
-action; `Init`, `Next`, `Spec`, and all Properties operators.
+Expose exactly:
+
+- Constant: `N`
+- Variables: `active`, `phase`, `incoming`, `outgoing`, `mailbox`
+- Actions: `DownSource(n)`, `DownOther(n)`, `Down(n)`, `UpSource(n)`,
+  `UpOther(n)`, `Up(n)`
+- Message and classification helpers: `kind(n)`, `Messages`, `downMsg(s, v)`,
+  `upMsg(s, r, p)`
+- Other operators: `Nodes`, `Edges`, `Min(S)`, `Init`, `Next`, `Spec`,
+  `TypeOK`, `MoreThanOneSource`, `NeighborInv`, `Termination`, `Liveness`,
+  `FinishIffTerminated`
+
+Names, capitalization, and parameter order are exact.
 
 ## Deliverables
 

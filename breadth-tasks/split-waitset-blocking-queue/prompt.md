@@ -58,7 +58,17 @@ Expose exactly:
 
 - Constants: `Producers`, `Consumers`, `BufCapacity`
 - Variables: `buffer`, `waitSetC`, `waitSetP`
-- Operators: `Init`, `Next`, `Spec`
+- Actions: `NotifyOther(ws)`, `Wait(ws, t)`, `Put(t, d)`, `Get(t)`
+- State and behavior operators: `RunningThreads`, `TypeInv`, `Init`, `Next`,
+  `Spec`
+- Derived refinement operators: `A`, the instance of the abstract
+  `BlockingQueue` with its single wait set mapped to
+  the union of `waitSetC` and `waitSetP`, and `ASpec`, which equals that
+  instance's abstract specification
+
+Names and parameter order are exact. `NotifyOther`, `Wait`, `Put`, and `Get`
+are actions; `RunningThreads`, `TypeInv`, `A`, and `ASpec` are derived
+operators.
 
 ## Deliverables
 

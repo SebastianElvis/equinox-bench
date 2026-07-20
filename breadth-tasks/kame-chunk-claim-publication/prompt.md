@@ -10,9 +10,10 @@ whether offsets are published before or only after a successful claim.
 
 ## State
 
-`claim` maps each unit to `"p2"`, `"p4"`, or `FREE`. `backoff` maps each unit
-to its distance from a chunk base. `phase` records each process as idle,
-scanned, wrote, claimed, or done. `myBase` records its chosen base.
+`FREE` is exactly the string `"FREE"`. `claim` maps each unit to `"p2"`,
+`"p4"`, or `FREE`. `backoff` maps each unit to its distance from a chunk base.
+`phase` records each process using exactly the strings `"idle"`, `"scanned"`,
+`"wrote"`, `"claimed"`, and `"done"`. `myBase` records its chosen base.
 
 Initially all units are free, offsets and bases are zero, and processes are
 idle.

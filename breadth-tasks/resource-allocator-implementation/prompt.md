@@ -3,16 +3,19 @@
 ## Model
 
 Model a message-passing implementation of the scheduling resource allocator.
-Clients maintain local requests and holdings; the allocator maintains
-outstanding requests, allocations, and a schedule; a shared unordered network
-set carries request, allocation, and return records.
+`Clients` and `Resources` are sets of client and resource identifiers,
+respectively, and `Resources` is finite. Clients maintain local requests and
+holdings; the allocator maintains outstanding requests, allocations, and a
+schedule; a shared unordered network set carries request, allocation, and
+return records.
 
 ## State
 
 `unsat`, `alloc`, and `sched` are allocator state. `requests` and `holding`
 map each client to local pending and held resource sets. `network` is a set of
-records with `type`, `clt`, and resource-subset `rsrc` fields. Initially all
-sets, mappings, the schedule, and the network are empty.
+records with `type`, `clt`, and resource-subset `rsrc` fields. The `type` field
+uses exactly the strings `"request"`, `"allocate"`, and `"return"`.
+Initially all sets, mappings, the schedule, and the network are empty.
 
 ## Communication
 
@@ -48,12 +51,18 @@ remains enabled.
 ## Properties
 
 `RequestsInTransit(c)`, `AllocsInTransit(c)`, and `ReturnsInTransit(c)`
-project message payloads. `Invariant` combines the scheduling invariant with
-accounting equations connecting local state, allocator state, and in-transit
-messages. `ResourceMutex` requires exclusive local holdings. The three client
-progress properties require eventual return, eventual acquisition, and
-infinitely repeated satisfaction. `SchedAllocator` exposes the abstract
-scheduling behavior refined by `Specification`.
+project payloads of the corresponding message type for client `c`.
+`TypeInvariant` combines the scheduling allocator's type invariant with
+client-indexed resource-subset functions for `requests` and `holding`, and
+requires `network` to be a subset of `Messages`. `Invariant` combines the
+scheduling invariant with accounting equations connecting local state,
+allocator state, and in-transit messages, with at most one distinct request
+payload in transit per client. `ResourceMutex` requires any two clients with
+overlapping holdings to be the same client. `ClientsWillReturn` says that a
+client with no requests eventually has no holdings. `ClientsWillObtain` says
+that every requested resource is eventually held. `InfOftenSatisfied` says
+each client has an empty request set infinitely often. `SchedAllocator`
+exposes the abstract scheduling behavior refined by `Specification`.
 
 ## Observable Interface
 

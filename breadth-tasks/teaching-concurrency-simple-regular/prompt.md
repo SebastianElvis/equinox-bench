@@ -11,10 +11,11 @@ also owns atomic local register `y[i]`.
 A regular register is represented by a nonempty subset of zero and one. A
 singleton is a stable value; the two-value set represents an in-progress
 write that overlaps a possible read. `x` stores these register sets, `y`
-stores local read results, and `pc` is each process's control state.
+stores local read results, and `pc` is each process's control state, ranging
+exactly over the strings `"a1"`, `"a2"`, `"b"`, and `"Done"`.
 
 Initially every `x[i]` contains only zero, every `y[i]` is zero, and every
-process starts before its write.
+process starts at control state `"a1"`, before its write.
 
 ## Communication
 
