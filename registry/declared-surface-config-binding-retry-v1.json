@@ -1,0 +1,825 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "audited_config_binding_retry": true,
+    "audited_nullary_self_override_retry": false,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-21",
+  "official_pass": null,
+  "probe_version": "declared-surface-config-binding-retry-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "9fe342f55ff67aff061c45f0ea0026cb974e9a6b5ad5e873c283f0c2dd80540c",
+    "classification": "high_confidence_declared_surface",
+    "count": 3,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "frozen_input": "registry/declared-surface-gold-probe-smallest7-v6.json",
+    "frozen_input_sha256": "91dce10b5b07816aca9a3dce267bf78045580e7af7e711c300be2876d3bfbeed",
+    "frozen_task_ids": [
+      "pingcap-distributed-transaction",
+      "bookkeeper-ledger-recovery",
+      "dfinity-ckbtc"
+    ],
+    "init_next_resolution_policy": "textual_root_definitions_only",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true
+  },
+  "summary": {
+    "by_classification": {
+      "infrastructure_error": 1,
+      "timeout": 2
+    },
+    "tasks": 3
+  },
+  "tasks": [
+    {
+      "classification": "timeout",
+      "config_binding_evidence": {
+        "assignments": [
+          {
+            "absent_from_local_source_names": false,
+            "assigned_value": "c1",
+            "config_line": 4,
+            "config_text": "c1 = c1",
+            "declaration_line": 5,
+            "declaration_module": "Test1",
+            "declaration_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test1.tla",
+            "declaration_text": "CONSTANT c1, c2, c3",
+            "kind": "config_scope_model_value",
+            "name": "c1"
+          },
+          {
+            "absent_from_local_source_names": false,
+            "assigned_value": "c2",
+            "config_line": 5,
+            "config_text": "c2 = c2",
+            "declaration_line": 5,
+            "declaration_module": "Test1",
+            "declaration_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test1.tla",
+            "declaration_text": "CONSTANT c1, c2, c3",
+            "kind": "config_scope_model_value",
+            "name": "c2"
+          },
+          {
+            "absent_from_local_source_names": false,
+            "assigned_value": "c3",
+            "config_line": 6,
+            "config_text": "c3 = c3",
+            "declaration_line": 5,
+            "declaration_module": "Test1",
+            "declaration_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test1.tla",
+            "declaration_text": "CONSTANT c1, c2, c3",
+            "kind": "config_scope_model_value",
+            "name": "c3"
+          },
+          {
+            "absent_from_local_source_names": false,
+            "assigned_value": "k1",
+            "config_line": 2,
+            "config_text": "k1 = k1",
+            "declaration_line": 4,
+            "declaration_module": "Test1",
+            "declaration_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test1.tla",
+            "declaration_text": "CONSTANT k1, k2",
+            "kind": "config_scope_model_value",
+            "name": "k1"
+          },
+          {
+            "absent_from_local_source_names": false,
+            "assigned_value": "k2",
+            "config_line": 3,
+            "config_text": "k2 = k2",
+            "declaration_line": 4,
+            "declaration_module": "Test1",
+            "declaration_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test1.tla",
+            "declaration_text": "CONSTANT k1, k2",
+            "kind": "config_scope_model_value",
+            "name": "k2"
+          }
+        ],
+        "config_local_path": "upstream/DistributedTransaction/Test1.cfg",
+        "config_operator_scope": {
+          "directly_extends_oracle": true,
+          "extends": [
+            "DistributedTransaction",
+            "TLC"
+          ],
+          "module": "Test1",
+          "operators": [
+            {
+              "config_line": 14,
+              "config_text": "CLIENT_PRIMARY <- ClientPrimary",
+              "constant": "CLIENT_PRIMARY",
+              "nullary": true,
+              "operator": "ClientPrimary",
+              "single_line": true,
+              "source_line": 12,
+              "source_text": "ClientPrimary == c1 :> k1 @@ c2 :> k1 @@ c3 :> k2"
+            },
+            {
+              "config_line": 12,
+              "config_text": "CLIENT_READ_KEY <- ClientReadKeys",
+              "constant": "CLIENT_READ_KEY",
+              "nullary": true,
+              "operator": "ClientReadKeys",
+              "single_line": true,
+              "source_line": 10,
+              "source_text": "ClientReadKeys == c1 :> {} @@ c2 :> {} @@ c3 :> {k1, k2}"
+            },
+            {
+              "config_line": 13,
+              "config_text": "CLIENT_WRITE_KEY <- ClientWriteKeys",
+              "constant": "CLIENT_WRITE_KEY",
+              "nullary": true,
+              "operator": "ClientWriteKeys",
+              "single_line": true,
+              "source_line": 11,
+              "source_text": "ClientWriteKeys == c1 :> {k1, k2} @@ c2 :> {k1} @@ c3 :> {k1, k2}"
+            },
+            {
+              "config_line": 9,
+              "config_text": "KEY <- Keys",
+              "constant": "KEY",
+              "nullary": true,
+              "operator": "Keys",
+              "single_line": true,
+              "source_line": 7,
+              "source_text": "Keys == {k1, k2}"
+            },
+            {
+              "config_line": 10,
+              "config_text": "OPTIMISTIC_CLIENT <- OptimistiicClient",
+              "constant": "OPTIMISTIC_CLIENT",
+              "nullary": true,
+              "operator": "OptimistiicClient",
+              "single_line": true,
+              "source_line": 8,
+              "source_text": "OptimistiicClient == {c3}"
+            },
+            {
+              "config_line": 11,
+              "config_text": "PESSIMISTIC_CLIENT <- PessimisticClient",
+              "constant": "PESSIMISTIC_CLIENT",
+              "nullary": true,
+              "operator": "PessimisticClient",
+              "single_line": true,
+              "source_line": 9,
+              "source_text": "PessimisticClient == {c1, c2}"
+            }
+          ],
+          "source_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test1.tla",
+          "source_sha256": "b20e6b4f545ad276c10bd932f561bdaafb8254411dca04147fa90b51d7cd3f49",
+          "stateless": true
+        },
+        "config_sha256": "469913b6060a6ceca52c9d83c218e25cb15ef7ae0a4fa779f8272ec08f2fb309",
+        "direct_local_modules": [],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "scanned_local_modules": [
+          {
+            "module": "DistributedTransaction",
+            "source_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla",
+            "source_sha256": "19ce09ec5c10fff030ebdfa92bc9b049a86dc02aceddcbbf345640124a32c9ba"
+          },
+          {
+            "module": "Test1",
+            "source_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test1.tla",
+            "source_sha256": "b20e6b4f545ad276c10bd932f561bdaafb8254411dca04147fa90b51d7cd3f49"
+          }
+        ],
+        "source_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla",
+        "source_sha256": "19ce09ec5c10fff030ebdfa92bc9b049a86dc02aceddcbbf345640124a32c9ba"
+      },
+      "config_local_path": "upstream/DistributedTransaction/Test1.cfg",
+      "config_model_values": {
+        "c1": "c1",
+        "c2": "c2",
+        "c3": "c3",
+        "k1": "k1",
+        "k2": "k2"
+      },
+      "config_scope_constants": [
+        "c1",
+        "c2",
+        "c3",
+        "k1",
+        "k2"
+      ],
+      "config_scope_operators": {
+        "ClientPrimary": "c1 :> k1 @@ c2 :> k1 @@ c3 :> k2",
+        "ClientReadKeys": "c1 :> {} @@ c2 :> {} @@ c3 :> {k1, k2}",
+        "ClientWriteKeys": "c1 :> {k1, k2} @@ c2 :> {k1} @@ c3 :> {k1, k2}",
+        "Keys": "{k1, k2}",
+        "OptimistiicClient": "{c3}",
+        "PessimisticClient": "{c1, c2}"
+      },
+      "config_sha256": "469913b6060a6ceca52c9d83c218e25cb15ef7ae0a4fa779f8272ec08f2fb309",
+      "config_upstream_path": "DistributedTransaction/Test1.cfg",
+      "constants": [
+        "CLIENT_PRIMARY",
+        "CLIENT_READ_KEY",
+        "CLIENT_WRITE_KEY",
+        "KEY",
+        "OPTIMISTIC_CLIENT",
+        "PESSIMISTIC_CLIENT"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-pingcap-distributed-transaction-thnfreii/SemanticCandidateToOracle.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-pingcap-distributed-transaction-thnfreii/Solution.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-pingcap-distributed-transaction-thnfreii/DistributedTransaction.tla\nParsing file /tmp/Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module Solution\nSemantic processing of module DistributedTransaction\nSemantic processing of module SemanticCandidateToOracle\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 84 and seed -2815531039208783714 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 100] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-pingcap-distributed-transaction-thnfreii/SemanticCandidateToOracle.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-pingcap-distributed-transaction-thnfreii/Solution.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-pingcap-distributed-transaction-thnfreii/DistributedTransaction.tla\nParsing file /tmp/Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module Solution\nSemantic processing of module DistributedTransaction\nSemantic processing of module SemanticCandidateToOracle\nStarting... (2026-07-20 21:30:54)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-07-20 21:30:54.\nProgress(13) at 2026-07-20 21:30:57: 249,030 states generated (249,030 s/min), 36,560 distinct states found (36,560 ds/min), 14,960 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 60.016641902,
+          "states_generated": null,
+          "verdict": "timeout"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-pingcap-distributed-transaction-thnfreii/SemanticOracleToCandidate.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-pingcap-distributed-transaction-thnfreii/DistributedTransaction.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-pingcap-distributed-transaction-thnfreii/Solution.tla\nParsing file /tmp/Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module DistributedTransaction\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 110 and seed -2926795561641155114 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 32] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-pingcap-distributed-transaction-thnfreii/SemanticOracleToCandidate.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-pingcap-distributed-transaction-thnfreii/DistributedTransaction.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-pingcap-distributed-transaction-thnfreii/Solution.tla\nParsing file /tmp/Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module DistributedTransaction\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\nStarting... (2026-07-20 21:29:53)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-07-20 21:29:53.\nProgress(13) at 2026-07-20 21:29:56: 253,280 states generated (253,280 s/min), 37,160 distinct states found (37,160 ds/min), 15,181 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 60.050283319,
+          "states_generated": null,
+          "verdict": "timeout"
+        }
+      },
+      "docker_returncode": 2,
+      "domain": "distributed",
+      "error": null,
+      "header_rename": {
+        "byte_start": 31,
+        "candidate_sha256": "cdb14d75b07e225038ed2c8ad4f1e7d1c61a33c8d444a2c3adc420e51339d796",
+        "from": "DistributedTransaction",
+        "reversible_header_only": true,
+        "source_sha256": "19ce09ec5c10fff030ebdfa92bc9b049a86dc02aceddcbbf345640124a32c9ba",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {},
+      "manifest_path": "breadth-tasks/pingcap-distributed-transaction/breadth-task.yaml",
+      "module_name": "DistributedTransaction",
+      "official_pass": null,
+      "package_path": "breadth-tasks/pingcap-distributed-transaction",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANT\n  k1 = k1\n  k2 = k2\n  c1 = c1\n  c2 = c2\n  c3 = c3\n\nCONSTANT\n  KEY <- Keys\n  OPTIMISTIC_CLIENT <- OptimistiicClient\n  PESSIMISTIC_CLIENT <- PessimisticClient\n  CLIENT_READ_KEY <- ClientReadKeys\n  CLIENT_WRITE_KEY <- ClientWriteKeys\n  CLIENT_PRIMARY <- ClientPrimary",
+        "constants_only_sha256": "1dca76e235b5397e545fce3bca745a8e271444225d33e9a8f82cb7c9e28613d9",
+        "source_config_local_path": "upstream/DistributedTransaction/Test1.cfg",
+        "source_config_sha256": "469913b6060a6ceca52c9d83c218e25cb15ef7ae0a4fa779f8272ec08f2fb309",
+        "source_config_upstream_path": "DistributedTransaction/Test1.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": false,
+      "semantic_pass": null,
+      "source_bytes": 43222,
+      "source_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla",
+      "source_sha256": "19ce09ec5c10fff030ebdfa92bc9b049a86dc02aceddcbbf345640124a32c9ba",
+      "task_id": "pingcap-distributed-transaction",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "client_key",
+        "client_read",
+        "client_stage",
+        "client_ts",
+        "key_data",
+        "key_lock",
+        "key_write",
+        "next_ts",
+        "req_msgs",
+        "resp_msgs"
+      ]
+    },
+    {
+      "classification": "timeout",
+      "config_binding_evidence": {
+        "assignments": [
+          {
+            "assigned_value": "AddEntryRequestMessage",
+            "config_line": 10,
+            "config_text": "AddEntryRequestMessage = AddEntryRequestMessage",
+            "declaration_line": 4,
+            "declaration_module": "MessagePassing",
+            "declaration_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
+            "declaration_text": "CONSTANTS AddEntryRequestMessage,",
+            "kind": "directly_extended_constant",
+            "name": "AddEntryRequestMessage"
+          },
+          {
+            "assigned_value": "AddEntryResponseMessage",
+            "config_line": 11,
+            "config_text": "AddEntryResponseMessage = AddEntryResponseMessage",
+            "declaration_line": 4,
+            "declaration_module": "MessagePassing",
+            "declaration_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
+            "declaration_text": "CONSTANTS AddEntryRequestMessage,",
+            "kind": "directly_extended_constant",
+            "name": "AddEntryResponseMessage"
+          },
+          {
+            "assigned_value": "FenceRequestMessage",
+            "config_line": 12,
+            "config_text": "FenceRequestMessage = FenceRequestMessage",
+            "declaration_line": 4,
+            "declaration_module": "MessagePassing",
+            "declaration_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
+            "declaration_text": "CONSTANTS AddEntryRequestMessage,",
+            "kind": "directly_extended_constant",
+            "name": "FenceRequestMessage"
+          },
+          {
+            "assigned_value": "FenceResponseMessage",
+            "config_line": 13,
+            "config_text": "FenceResponseMessage = FenceResponseMessage",
+            "declaration_line": 4,
+            "declaration_module": "MessagePassing",
+            "declaration_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
+            "declaration_text": "CONSTANTS AddEntryRequestMessage,",
+            "kind": "directly_extended_constant",
+            "name": "FenceResponseMessage"
+          },
+          {
+            "assigned_value": "ReadRequestMessage",
+            "config_line": 14,
+            "config_text": "ReadRequestMessage = ReadRequestMessage",
+            "declaration_line": 4,
+            "declaration_module": "MessagePassing",
+            "declaration_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
+            "declaration_text": "CONSTANTS AddEntryRequestMessage,",
+            "kind": "directly_extended_constant",
+            "name": "ReadRequestMessage"
+          },
+          {
+            "assigned_value": "ReadResponseMessage",
+            "config_line": 15,
+            "config_text": "ReadResponseMessage = ReadResponseMessage",
+            "declaration_line": 4,
+            "declaration_module": "MessagePassing",
+            "declaration_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
+            "declaration_text": "CONSTANTS AddEntryRequestMessage,",
+            "kind": "directly_extended_constant",
+            "name": "ReadResponseMessage"
+          },
+          {
+            "assigned_value": "messages",
+            "declaration_line": 11,
+            "declaration_module": "MessagePassing",
+            "declaration_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
+            "declaration_text": "VARIABLES messages",
+            "kind": "directly_extended_variable",
+            "name": "messages"
+          }
+        ],
+        "config_local_path": "upstream/BookKeeperProtocol.cfg",
+        "config_sha256": "79e2bcff3b6adbf503fba80ef5fa1da3d746ede4addbb94fbf65fd86eecdc5bf",
+        "direct_local_modules": [
+          {
+            "module": "MessagePassing",
+            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
+            "source_sha256": "640d7f5eba85b3f4afd952024f307679f87776fed31ea51b0eaa6e76f728e3cb"
+          },
+          {
+            "module": "FiniteSetsExt",
+            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "source_sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
+          },
+          {
+            "module": "SequencesExt",
+            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/SequencesExt.tla",
+            "source_sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
+          }
+        ],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "scanned_local_modules": [
+          {
+            "module": "BookKeeperProtocol",
+            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/BookKeeperProtocol.tla",
+            "source_sha256": "c0576516d5e92977d103cfaec9d21b4c72ee578c34408930c2b576c7abdbe8db"
+          },
+          {
+            "module": "MessagePassing",
+            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
+            "source_sha256": "640d7f5eba85b3f4afd952024f307679f87776fed31ea51b0eaa6e76f728e3cb"
+          },
+          {
+            "module": "FiniteSetsExt",
+            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "source_sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
+          },
+          {
+            "module": "Folds",
+            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/Folds.tla",
+            "source_sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
+          },
+          {
+            "module": "Functions",
+            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/Functions.tla",
+            "source_sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
+          },
+          {
+            "module": "SequencesExt",
+            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/SequencesExt.tla",
+            "source_sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
+          }
+        ],
+        "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/BookKeeperProtocol.tla",
+        "source_sha256": "c0576516d5e92977d103cfaec9d21b4c72ee578c34408930c2b576c7abdbe8db"
+      },
+      "config_local_path": "upstream/BookKeeperProtocol.cfg",
+      "config_model_values": {},
+      "config_sha256": "79e2bcff3b6adbf503fba80ef5fa1da3d746ede4addbb94fbf65fd86eecdc5bf",
+      "config_upstream_path": "BookKeeperProtocol.cfg",
+      "constants": [
+        "AckQuorum",
+        "Bookies",
+        "CLIENT_WITHDRAWN",
+        "Clients",
+        "InflightLimit",
+        "NeedMoreResponses",
+        "Nil",
+        "NoSuchEntry",
+        "OK",
+        "RECOVERY_ABORTED",
+        "STATUS_CLOSED",
+        "STATUS_IN_RECOVERY",
+        "STATUS_OPEN",
+        "SendLimit",
+        "Unknown",
+        "WriteQuorum",
+        "AddEntryRequestMessage",
+        "AddEntryResponseMessage",
+        "FenceRequestMessage",
+        "FenceResponseMessage",
+        "ReadRequestMessage",
+        "ReadResponseMessage"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-bookkeeper-ledger-recovery-18oaayg2/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-bookkeeper-ledger-recovery-18oaayg2/Solution.tla\nParsing file /tmp/tlabench-semantic-bookkeeper-ledger-recovery-18oaayg2/MessagePassing.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/tlabench-semantic-bookkeeper-ledger-recovery-18oaayg2/FiniteSetsExt.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/tlabench-semantic-bookkeeper-ledger-recovery-18oaayg2/SequencesExt.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-bookkeeper-ledger-recovery-18oaayg2/Folds.tla\nParsing file /tmp/tlabench-semantic-bookkeeper-ledger-recovery-18oaayg2/Functions.tla\nParsing file /tmp/Bags.tla\nParsing file /tmp/tlabench-semantic-bookkeeper-ledger-recovery-18oaayg2/BookKeeperProtocol.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Integers\nSemantic processing of module Folds\nSemantic processing of module Functions\nSemantic processing of module FiniteSetsExt\nSemantic processing of module TLC\nSemantic processing of module Bags\nSemantic processing of module SequencesExt\nSemantic processing of module MessagePassing\nSemantic processing of module Solution\nSemantic processing of module BookKeeperProtocol\nSemantic processing of module SemanticCandidateToOracle\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "hecking with fp 50 and seed 1216017473164979770 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 97] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-bookkeeper-ledger-recovery-18oaayg2/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-bookkeeper-ledger-recovery-18oaayg2/Solution.tla\nParsing file /tmp/tlabench-semantic-bookkeeper-ledger-recovery-18oaayg2/MessagePassing.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/tlabench-semantic-bookkeeper-ledger-recovery-18oaayg2/FiniteSetsExt.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/tlabench-semantic-bookkeeper-ledger-recovery-18oaayg2/SequencesExt.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-bookkeeper-ledger-recovery-18oaayg2/Folds.tla\nParsing file /tmp/tlabench-semantic-bookkeeper-ledger-recovery-18oaayg2/Functions.tla\nParsing file /tmp/Bags.tla\nParsing file /tmp/tlabench-semantic-bookkeeper-ledger-recovery-18oaayg2/BookKeeperProtocol.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Integers\nSemantic processing of module Folds\nSemantic processing of module Functions\nSemantic processing of module FiniteSetsExt\nSemantic processing of module TLC\nSemantic processing of module Bags\nSemantic processing of module SequencesExt\nSemantic processing of module MessagePassing\nSemantic processing of module Solution\nSemantic processing of module BookKeeperProtocol\nSemantic processing of module SemanticCandidateToOracle\nStarting... (2026-07-20 21:32:54)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-07-20 21:32:55.\nProgress(8) at 2026-07-20 21:32:58: 97,709 states generated (97,709 s/min), 36,021 distinct states found (36,021 ds/min), 22,142 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 60.06275265300002,
+          "states_generated": null,
+          "verdict": "timeout"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-bookkeeper-ledger-recovery-18oaayg2/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-bookkeeper-ledger-recovery-18oaayg2/BookKeeperProtocol.tla\nParsing file /tmp/tlabench-semantic-bookkeeper-ledger-recovery-18oaayg2/MessagePassing.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/tlabench-semantic-bookkeeper-ledger-recovery-18oaayg2/FiniteSetsExt.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/tlabench-semantic-bookkeeper-ledger-recovery-18oaayg2/SequencesExt.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-bookkeeper-ledger-recovery-18oaayg2/Folds.tla\nParsing file /tmp/tlabench-semantic-bookkeeper-ledger-recovery-18oaayg2/Functions.tla\nParsing file /tmp/Bags.tla\nParsing file /tmp/tlabench-semantic-bookkeeper-ledger-recovery-18oaayg2/Solution.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Integers\nSemantic processing of module Folds\nSemantic processing of module Functions\nSemantic processing of module FiniteSetsExt\nSemantic processing of module TLC\nSemantic processing of module Bags\nSemantic processing of module SequencesExt\nSemantic processing of module MessagePassing\nSemantic processing of module BookKeeperProtocol\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "Checking with fp 42 and seed 368841583838644134 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 32] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-bookkeeper-ledger-recovery-18oaayg2/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-bookkeeper-ledger-recovery-18oaayg2/BookKeeperProtocol.tla\nParsing file /tmp/tlabench-semantic-bookkeeper-ledger-recovery-18oaayg2/MessagePassing.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/tlabench-semantic-bookkeeper-ledger-recovery-18oaayg2/FiniteSetsExt.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/tlabench-semantic-bookkeeper-ledger-recovery-18oaayg2/SequencesExt.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-bookkeeper-ledger-recovery-18oaayg2/Folds.tla\nParsing file /tmp/tlabench-semantic-bookkeeper-ledger-recovery-18oaayg2/Functions.tla\nParsing file /tmp/Bags.tla\nParsing file /tmp/tlabench-semantic-bookkeeper-ledger-recovery-18oaayg2/Solution.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Integers\nSemantic processing of module Folds\nSemantic processing of module Functions\nSemantic processing of module FiniteSetsExt\nSemantic processing of module TLC\nSemantic processing of module Bags\nSemantic processing of module SequencesExt\nSemantic processing of module MessagePassing\nSemantic processing of module BookKeeperProtocol\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\nStarting... (2026-07-20 21:31:54)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-07-20 21:31:54.\nProgress(8) at 2026-07-20 21:31:57: 96,311 states generated (96,311 s/min), 35,632 distinct states found (35,632 ds/min), 22,026 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 60.05681044400001,
+          "states_generated": null,
+          "verdict": "timeout"
+        }
+      },
+      "docker_returncode": 2,
+      "domain": "distributed",
+      "error": null,
+      "header_rename": {
+        "byte_start": 33,
+        "candidate_sha256": "aad65f6284da7a62ab309284306386df6da8f541bdecb558bb745c16e6a58f2e",
+        "from": "BookKeeperProtocol",
+        "reversible_header_only": true,
+        "source_sha256": "c0576516d5e92977d103cfaec9d21b4c72ee578c34408930c2b576c7abdbe8db",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {
+        "AddEntryRequestMessage": "AddEntryRequestMessage",
+        "AddEntryResponseMessage": "AddEntryResponseMessage",
+        "FenceRequestMessage": "FenceRequestMessage",
+        "FenceResponseMessage": "FenceResponseMessage",
+        "ReadRequestMessage": "ReadRequestMessage",
+        "ReadResponseMessage": "ReadResponseMessage"
+      },
+      "inherited_variable_bindings": {
+        "messages": "messages"
+      },
+      "manifest_path": "breadth-tasks/bookkeeper-ledger-recovery/breadth-task.yaml",
+      "module_name": "BookKeeperProtocol",
+      "official_pass": null,
+      "package_path": "breadth-tasks/bookkeeper-ledger-recovery",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANTS\n    Bookies = {b1, b2, b3, b4}\n    Clients = {c1, c2}\n    WriteQuorum = 3\n    AckQuorum = 2\n    SendLimit = 1\n    InflightLimit = 1\n\nCONSTANTS\n    AddEntryRequestMessage = AddEntryRequestMessage\n    AddEntryResponseMessage = AddEntryResponseMessage\n    FenceRequestMessage = FenceRequestMessage\n    FenceResponseMessage = FenceResponseMessage\n    ReadRequestMessage = ReadRequestMessage\n    ReadResponseMessage = ReadResponseMessage\n    STATUS_OPEN = STATUS_OPEN\n    STATUS_CLOSED = STATUS_CLOSED\n    STATUS_IN_RECOVERY = STATUS_IN_RECOVERY\n    CLIENT_WITHDRAWN = CLIENT_WITHDRAWN\n    RECOVERY_ABORTED = RECOVERY_ABORTED\n    NeedMoreResponses = NeedMoreResponses\n    Nil = Nil\n    NoSuchEntry = NoSuchEntry\n    Unknown = Unknown\n    OK = OK",
+        "constants_only_sha256": "5d660e2ae978d11b327ce4a80d0d9e0340eaa1edac36a3ff91581bb7a84ac0bf",
+        "source_config_local_path": "upstream/BookKeeperProtocol.cfg",
+        "source_config_sha256": "79e2bcff3b6adbf503fba80ef5fa1da3d746ede4addbb94fbf65fd86eecdc5bf",
+        "source_config_upstream_path": "BookKeeperProtocol.cfg"
+      },
+      "selection_rank": 2,
+      "semantic_equivalence_assessed": false,
+      "semantic_pass": null,
+      "source_bytes": 54021,
+      "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/BookKeeperProtocol.tla",
+      "source_sha256": "c0576516d5e92977d103cfaec9d21b4c72ee578c34408930c2b576c7abdbe8db",
+      "task_id": "bookkeeper-ledger-recovery",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "b_entries",
+        "b_fenced",
+        "b_lac",
+        "clients",
+        "meta_fragments",
+        "meta_last_entry",
+        "meta_status",
+        "meta_version",
+        "messages"
+      ]
+    },
+    {
+      "classification": "infrastructure_error",
+      "config_binding_evidence": {
+        "assignments": [
+          {
+            "arity": 1,
+            "assigned_operator": "BTC_To_W",
+            "config_line": 32,
+            "config_text": "BTC_TO_WITHDRAWAL <- BTC_To_W",
+            "declaration_line": 64,
+            "declaration_text": "CONSTANTS",
+            "kind": "root_parameterized_constant",
+            "name": "BTC_TO_WITHDRAWAL",
+            "single_line": true,
+            "target_expression": "[owner |-> MINTER_PRINCIPAL, subaccount |-> btc_addr]",
+            "target_line": 131,
+            "target_parameters": [
+              "btc_addr"
+            ],
+            "target_text": "BTC_To_W(btc_addr) == [owner |-> MINTER_PRINCIPAL, subaccount |-> btc_addr]"
+          },
+          {
+            "absent_from_local_source_names": true,
+            "assigned_value": "PID_INGEST",
+            "config_line": 24,
+            "config_text": "INGEST_BTC_STATE_PROCESS_ID = PID_INGEST",
+            "kind": "config_only_model_value",
+            "name": "INGEST_BTC_STATE_PROCESS_ID"
+          },
+          {
+            "absent_from_local_source_names": true,
+            "assigned_value": "PID_CK_BTC_XFER",
+            "config_line": 26,
+            "config_text": "USER_CK_BTC_TRANSFER_PROCESS_ID = PID_CK_BTC_XFER",
+            "kind": "config_only_model_value",
+            "name": "USER_CK_BTC_TRANSFER_PROCESS_ID"
+          }
+        ],
+        "config_local_path": "upstream/tla/ckbtc/Ck_BTC.cfg",
+        "config_sha256": "0e788cc3ce713952b50ac5482a5d5743a70907eebec67bc8b46b2ced3bea5b4e",
+        "direct_local_modules": [
+          {
+            "module": "FiniteSetsExt",
+            "source_path": "breadth-tasks/dfinity-ckbtc/upstream/tla/ledger-archive/FiniteSetsExt.tla",
+            "source_sha256": "934d904da22191cabced82cff7343013b4472f77d60e498590203800d3abdd54"
+          },
+          {
+            "module": "SequencesExt",
+            "source_path": "breadth-tasks/dfinity-ckbtc/upstream/tla/ledger-archive/SequencesExt.tla",
+            "source_sha256": "5fb2e7442092115dcf7c1b6414dd3de92787cd324fea1fef3bbc0d410de2d6a7"
+          },
+          {
+            "module": "Functions",
+            "source_path": "breadth-tasks/dfinity-ckbtc/upstream/tla/ledger-archive/Functions.tla",
+            "source_sha256": "f011ab68a14e2c7f5af19c69a7d9005a4dbb8b953653c9d10c590c28b4837c20"
+          },
+          {
+            "module": "TLA_Hash",
+            "source_path": "breadth-tasks/dfinity-ckbtc/upstream/tla/ckbtc/TLA_Hash.tla",
+            "source_sha256": "a60fba2b73a68435eb9cce63e401c3156457c657572876015c89916743827b55"
+          }
+        ],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "root_operator_environment": {
+          "module": "Ck_BTC",
+          "operators": [
+            {
+              "expression": "[owner |-> MINTER_PRINCIPAL, subaccount |-> btc_addr]",
+              "name": "BTC_To_W",
+              "parameters": [
+                "btc_addr"
+              ]
+            }
+          ],
+          "source_path": "breadth-tasks/dfinity-ckbtc/upstream/tla/ckbtc/Ck_BTC.tla",
+          "source_sha256": "e006f4208406d4b61fec5fe6396ca6e15b76184a9e4c659dc3fd4e7e75736791"
+        },
+        "scanned_local_modules": [
+          {
+            "module": "Ck_BTC",
+            "source_path": "breadth-tasks/dfinity-ckbtc/upstream/tla/ckbtc/Ck_BTC.tla",
+            "source_sha256": "e006f4208406d4b61fec5fe6396ca6e15b76184a9e4c659dc3fd4e7e75736791"
+          },
+          {
+            "module": "TLA_Hash",
+            "source_path": "breadth-tasks/dfinity-ckbtc/upstream/tla/ckbtc/TLA_Hash.tla",
+            "source_sha256": "a60fba2b73a68435eb9cce63e401c3156457c657572876015c89916743827b55"
+          },
+          {
+            "module": "FiniteSetsExt",
+            "source_path": "breadth-tasks/dfinity-ckbtc/upstream/tla/ledger-archive/FiniteSetsExt.tla",
+            "source_sha256": "934d904da22191cabced82cff7343013b4472f77d60e498590203800d3abdd54"
+          },
+          {
+            "module": "Folds",
+            "source_path": "breadth-tasks/dfinity-ckbtc/upstream/tla/ledger-archive/Folds.tla",
+            "source_sha256": "96e23360c9a51dd3fa0304e9496fc398ebee8b6b115f81fc8387e6d70af99506"
+          },
+          {
+            "module": "Functions",
+            "source_path": "breadth-tasks/dfinity-ckbtc/upstream/tla/ledger-archive/Functions.tla",
+            "source_sha256": "f011ab68a14e2c7f5af19c69a7d9005a4dbb8b953653c9d10c590c28b4837c20"
+          },
+          {
+            "module": "SequencesExt",
+            "source_path": "breadth-tasks/dfinity-ckbtc/upstream/tla/ledger-archive/SequencesExt.tla",
+            "source_sha256": "5fb2e7442092115dcf7c1b6414dd3de92787cd324fea1fef3bbc0d410de2d6a7"
+          }
+        ],
+        "source_path": "breadth-tasks/dfinity-ckbtc/upstream/tla/ckbtc/Ck_BTC.tla",
+        "source_sha256": "e006f4208406d4b61fec5fe6396ca6e15b76184a9e4c659dc3fd4e7e75736791"
+      },
+      "config_local_path": "upstream/tla/ckbtc/Ck_BTC.cfg",
+      "config_model_values": {
+        "INGEST_BTC_STATE_PROCESS_ID": "PID_INGEST",
+        "USER_CK_BTC_TRANSFER_PROCESS_ID": "PID_CK_BTC_XFER"
+      },
+      "config_scope_operator_parameters": {
+        "BTC_To_W": [
+          "btc_addr"
+        ]
+      },
+      "config_scope_operators": {
+        "BTC_To_W": "[owner |-> MINTER_PRINCIPAL, subaccount |-> btc_addr]"
+      },
+      "config_sha256": "0e788cc3ce713952b50ac5482a5d5743a70907eebec67bc8b46b2ced3bea5b4e",
+      "config_upstream_path": "tla/ckbtc/Ck_BTC.cfg",
+      "constants": [
+        "BTC_CANISTER_PROCESS_ID",
+        "BTC_PROCESS_ID",
+        "BTC_SUPPLY",
+        "BTC_TO_WITHDRAWAL",
+        "HEARTBEAT_PROCESS_ID",
+        "LEDGER_PROCESS_ID",
+        "MAX_USER_BTC_TRANSFERS",
+        "MINTER_INITIAL_SUPPLY",
+        "MINTER_PRINCIPAL",
+        "MINTER_SUBACCOUNT",
+        "PRINCIPALS",
+        "RESUBMIT_RETRIEVE_BTC_PROCESS_IDS",
+        "RETRIEVE_BTC_PROCESS_IDS",
+        "SUBACCOUNTS",
+        "UPDATE_BALANCE_PROCESS_IDS",
+        "USER_BTC_ADDRESS"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-dfinity-ckbtc-72agtpbf/SemanticCandidateToOracle.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-dfinity-ckbtc-72agtpbf/Solution.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/tlabench-semantic-dfinity-ckbtc-72agtpbf/FiniteSetsExt.tla\nParsing file /tmp/tlabench-semantic-dfinity-ckbtc-72agtpbf/SequencesExt.tla\nParsing file /tmp/tlabench-semantic-dfinity-ckbtc-72agtpbf/Functions.tla\nParsing file /tmp/tlabench-semantic-dfinity-ckbtc-72agtpbf/TLA_Hash.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-dfinity-ckbtc-72agtpbf/Ck_BTC.tla\nParsing file /tmp/tlabench-semantic-dfinity-ckbtc-72agtpbf/Folds.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module Folds\nSemantic processing of module Functions\nSemantic processing of module FiniteSetsExt\nSemantic processing of module SequencesExt\nSemantic processing of module TLA_Hash\nSemantic processing of module Solution\nSemantic processing of module Ck_BTC\nSemantic processing of module SemanticCandidateToOracle\n",
+            "tlc_exit_code": 75,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "\\ outputs = (HEARTBEAT_PROCESS_ID :> <<>>)\n/\\ submitted_transactions = {}\n/\\ balance = << >>\n/\\ available_utxos = {}\n/\\ caller_account = (PID_UPDATE_1 :> [owner |-> MINTER, subaccount |-> S3] @@ PID_UPDATE_2 :> [owner |-> MINTER, subaccount |-> S3])\n/\\ finalized_utxos = << >>\n/\\ next_request_id = 1\n/\\ minter_to_ledger = <<>>\n/\\ utxos_states_addresses = << >>\n/\\ nr_user_transfers = 0\n/\\ btc_canister = {}\n/\\ submitted = (HEARTBEAT_PROCESS_ID :> <<[amount |-> 0, address |-> [owner |-> MINTER, subaccount |-> S3], request_id |-> 0]>>)\n/\\ submitted_ids = (HEARTBEAT_PROCESS_ID :> <<>>)\n/\\ spent = (HEARTBEAT_PROCESS_ID :> {})\n/\\ minter_to_btc_canister = <<>>\n/\\ locks = {}\n/\\ pending = <<>>\n/\\ amount = (PID_RETRIEVE_1 :> 0)\n/\\ btc = {[amount |-> 1, owner |-> [owner |-> MINTER, subaccount |-> S3], id |-> <<0, 1>>], [amount |-> 3, owner |-> USER_BTC, id |-> <<0, 0>>]}\n/\\ new_transaction = (HEARTBEAT_PROCESS_ID :> <<>>)\n/\\ btc_canister_to_btc = {}\n/\\ pc = (PID_UPDATE_1 :> \"Update_Balance_Start\" @@ PID_UPDATE_2 :> \"Update_Balance_Start\" @@ PID_RETRIEVE_1 :> \"Retrieve_BTC_Start\" @@ PID_BTC :> \"BTC_Loop\" @@ PID_LEDGER :> \"Ledger_Loop\" @@ BTC_CANISTER_PROCESS_ID :> \"BTC_Canister_Loop\" @@ HEARTBEAT_PROCESS_ID :> \"Heartbeat_Start\")\n/\\ resubmit_count = 1\n/\\ btc_canister_to_minter = {}\n/\\ ledger_to_minter = {}\n/\\ semanticViolation = FALSE\n/\\ new_utxos = (PID_UPDATE_1 :> {} @@ PID_UPDATE_2 :> {})\n\nError: TLC was unable to fingerprint.\n\nFingerprint Stack Trace:\n2) line 814, col 47 to line 814, col 190 of module Solution\n1) line 236, col 19 to line 236, col 34 of module Solution\n0) line 816, col 44 to line 816, col 59 of module Solution\n\nReason:\nAttempted to compare record:\n[consumed_utxos |-> {[amount |-> 3, owner |-> USER_BTC, id |-> <<0, 0>>]}, outputs |-> <<[amount |-> 1, owner |-> [owner |-> MINTER, subaccount |-> S3]], [amount |-> 2, owner |-> USER_BTC]>>]\nwith non-record\n0\n1 states generated, 1 distinct states found, 0 states left on queue.\nFinished in 00s at (2026-07-20 21:33:56)\n"
+          },
+          "distinct_states": 1,
+          "duration_seconds": 0.736255916999994,
+          "states_generated": 1,
+          "verdict": "infrastructure_error"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-dfinity-ckbtc-72agtpbf/SemanticOracleToCandidate.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-dfinity-ckbtc-72agtpbf/Ck_BTC.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/tlabench-semantic-dfinity-ckbtc-72agtpbf/FiniteSetsExt.tla\nParsing file /tmp/tlabench-semantic-dfinity-ckbtc-72agtpbf/SequencesExt.tla\nParsing file /tmp/tlabench-semantic-dfinity-ckbtc-72agtpbf/Functions.tla\nParsing file /tmp/tlabench-semantic-dfinity-ckbtc-72agtpbf/TLA_Hash.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-dfinity-ckbtc-72agtpbf/Solution.tla\nParsing file /tmp/tlabench-semantic-dfinity-ckbtc-72agtpbf/Folds.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module Folds\nSemantic processing of module Functions\nSemantic processing of module FiniteSetsExt\nSemantic processing of module SequencesExt\nSemantic processing of module TLA_Hash\nSemantic processing of module Ck_BTC\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\n",
+            "tlc_exit_code": 75,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "ate>\n/\\ outputs = (HEARTBEAT_PROCESS_ID :> <<>>)\n/\\ submitted_transactions = {}\n/\\ balance = << >>\n/\\ available_utxos = {}\n/\\ caller_account = (PID_UPDATE_1 :> [owner |-> MINTER, subaccount |-> S3] @@ PID_UPDATE_2 :> [owner |-> MINTER, subaccount |-> S3])\n/\\ finalized_utxos = << >>\n/\\ next_request_id = 1\n/\\ minter_to_ledger = <<>>\n/\\ utxos_states_addresses = << >>\n/\\ nr_user_transfers = 0\n/\\ btc_canister = {}\n/\\ submitted = (HEARTBEAT_PROCESS_ID :> <<[amount |-> 0, address |-> [owner |-> MINTER, subaccount |-> S3], request_id |-> 0]>>)\n/\\ submitted_ids = (HEARTBEAT_PROCESS_ID :> <<>>)\n/\\ spent = (HEARTBEAT_PROCESS_ID :> {})\n/\\ minter_to_btc_canister = <<>>\n/\\ locks = {}\n/\\ pending = <<>>\n/\\ amount = (PID_RETRIEVE_1 :> 0)\n/\\ btc = {[amount |-> 1, owner |-> [owner |-> MINTER, subaccount |-> S3], id |-> <<0, 1>>], [amount |-> 3, owner |-> USER_BTC, id |-> <<0, 0>>]}\n/\\ new_transaction = (HEARTBEAT_PROCESS_ID :> <<>>)\n/\\ btc_canister_to_btc = {}\n/\\ pc = (PID_UPDATE_1 :> \"Update_Balance_Start\" @@ PID_UPDATE_2 :> \"Update_Balance_Start\" @@ PID_RETRIEVE_1 :> \"Retrieve_BTC_Start\" @@ PID_BTC :> \"BTC_Loop\" @@ PID_LEDGER :> \"Ledger_Loop\" @@ BTC_CANISTER_PROCESS_ID :> \"BTC_Canister_Loop\" @@ HEARTBEAT_PROCESS_ID :> \"Heartbeat_Start\")\n/\\ resubmit_count = 1\n/\\ btc_canister_to_minter = {}\n/\\ ledger_to_minter = {}\n/\\ semanticViolation = FALSE\n/\\ new_utxos = (PID_UPDATE_1 :> {} @@ PID_UPDATE_2 :> {})\n\nError: TLC was unable to fingerprint.\n\nFingerprint Stack Trace:\n2) line 814, col 47 to line 814, col 190 of module Ck_BTC\n1) line 236, col 19 to line 236, col 34 of module Ck_BTC\n0) line 816, col 44 to line 816, col 59 of module Ck_BTC\n\nReason:\nAttempted to compare record:\n[consumed_utxos |-> {[amount |-> 3, owner |-> USER_BTC, id |-> <<0, 0>>]}, outputs |-> <<[amount |-> 1, owner |-> [owner |-> MINTER, subaccount |-> S3]], [amount |-> 2, owner |-> USER_BTC]>>]\nwith non-record\n0\n1 states generated, 1 distinct states found, 0 states left on queue.\nFinished in 00s at (2026-07-20 21:33:55)\n"
+          },
+          "distinct_states": 1,
+          "duration_seconds": 0.7189774170000192,
+          "states_generated": 1,
+          "verdict": "infrastructure_error"
+        }
+      },
+      "docker_returncode": 2,
+      "domain": "distributed",
+      "error": "exact identity probe did not pass: infrastructure_error, infrastructure_error",
+      "header_rename": {
+        "byte_start": 2619,
+        "candidate_sha256": "39c8fe10d92ac64f1da3bdd546759dc370d9e65dd0b04e8cb6d78cd40fd9802f",
+        "from": "Ck_BTC",
+        "reversible_header_only": true,
+        "source_sha256": "e006f4208406d4b61fec5fe6396ca6e15b76184a9e4c659dc3fd4e7e75736791",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {},
+      "manifest_path": "breadth-tasks/dfinity-ckbtc/breadth-task.yaml",
+      "module_name": "Ck_BTC",
+      "official_pass": null,
+      "package_path": "breadth-tasks/dfinity-ckbtc",
+      "parameterized_constant_arities": {
+        "BTC_TO_WITHDRAWAL": 1
+      },
+      "scope": {
+        "constants_only": "CONSTANTS \n    \\* The following parameters control the size of the model\n    BTC_SUPPLY = 4\n    \\* Initial minter balance is 1\n    MINTER_INITIAL_SUPPLY = 1\n    PRINCIPALS = {P1}\n    SUBACCOUNTS = {S0} \n    MAX_USER_BTC_TRANSFERS = 3\n    UPDATE_BALANCE_PROCESS_IDS = {PID_UPDATE_1, PID_UPDATE_2}\n    RETRIEVE_BTC_PROCESS_IDS = {PID_RETRIEVE_1}\n    RESUBMIT_RETRIEVE_BTC_PROCESS_IDS = {PID_RESUBMIT_1} \\*, PID_RESUBMIT_2}\n    \\* These are just there to introduce model values\n    USER_BTC_ADDRESS = USER_BTC\n    \\* Minter principal\n    MINTER_PRINCIPAL = MINTER\n    \\* Minter subaccount\n    MINTER_SUBACCOUNT = S3\n    \\* TODO: is there going to be an initial minter balance, an inital supply of ckBTC?\n    \\* If yes, should the ckBTC supply stay constant?\n    INGEST_BTC_STATE_PROCESS_ID = PID_INGEST\n    BTC_PROCESS_ID = PID_BTC\n    USER_CK_BTC_TRANSFER_PROCESS_ID = PID_CK_BTC_XFER\n    LEDGER_PROCESS_ID = PID_LEDGER\n    BTC_CANISTER_PROCESS_ID = BTC_CANISTER_PROCESS_ID\n    HEARTBEAT_PROCESS_ID = {HEARTBEAT_PROCESS_ID}\n    \\* Addresses under the control of the minter; we assume a finite number of such\n    \\* addresses, to keep the state space bounded.\n    BTC_TO_WITHDRAWAL <- BTC_To_W\n    \n\n\\* Use INIT/NEXT for checking safety, and SPECIFICATION for checking liveness",
+        "constants_only_sha256": "694f93af1f850435170d8ce86331d664dc53b2cafea4292919e008a2550773e2",
+        "source_config_local_path": "upstream/tla/ckbtc/Ck_BTC.cfg",
+        "source_config_sha256": "0e788cc3ce713952b50ac5482a5d5743a70907eebec67bc8b46b2ced3bea5b4e",
+        "source_config_upstream_path": "tla/ckbtc/Ck_BTC.cfg"
+      },
+      "selection_rank": 3,
+      "semantic_equivalence_assessed": false,
+      "semantic_pass": null,
+      "source_bytes": 84468,
+      "source_path": "breadth-tasks/dfinity-ckbtc/upstream/tla/ckbtc/Ck_BTC.tla",
+      "source_sha256": "e006f4208406d4b61fec5fe6396ca6e15b76184a9e4c659dc3fd4e7e75736791",
+      "task_id": "dfinity-ckbtc",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "amount",
+        "available_utxos",
+        "balance",
+        "btc",
+        "btc_canister",
+        "btc_canister_to_btc",
+        "btc_canister_to_minter",
+        "caller_account",
+        "finalized_utxos",
+        "ledger_to_minter",
+        "locks",
+        "minter_to_btc_canister",
+        "minter_to_ledger",
+        "new_transaction",
+        "new_utxos",
+        "next_request_id",
+        "nr_user_transfers",
+        "outputs",
+        "pc",
+        "pending",
+        "resubmit_count",
+        "spent",
+        "submitted",
+        "submitted_ids",
+        "submitted_transactions",
+        "utxos_states_addresses"
+      ]
+    }
+  ]
+}
