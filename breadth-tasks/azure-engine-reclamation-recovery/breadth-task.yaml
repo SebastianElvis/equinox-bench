@@ -44,10 +44,10 @@ local_files:
   local_path: upstream/cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.tla
   sha256: 55c847ae88b1f317b4a9f0de52c6c510367a62d3370a9bb41e21f5ad00e855c4
 prompt_path: prompt.md
-status: smoke_validated
+status: prompt_ready
 notes: >-
   Byte-preserving import of Azure's executable engine allocator-reclamation
   and crash-time bitmap-rebuild model. SANY and the declared upstream TLC
   configuration pass with pinned TLA+ Tools 1.7.4 (808 distinct states).
-  Prompt authoring is intentionally deferred pending an independent
-  prose-sufficiency audit.
+  The reconstruction prompt is grounded in the pinned module's detailed
+  production-abstraction and transition commentary.
