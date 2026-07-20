@@ -46,13 +46,13 @@ def test_contract_scaffolding_audit_summary_and_non_claims() -> None:
         "tasks": 150,
         "parser_supported": 147,
         "parser_unsupported": 3,
-            "semantic_contract_present": 31,
-            "remaining_without_contract": 119,
-            "high_confidence_without_contract": 75,
+        "semantic_contract_present": 35,
+        "remaining_without_contract": 115,
+        "high_confidence_without_contract": 71,
         "by_classification": {
-            "high_confidence_declared_surface": 103,
-            "partial_declared_surface_mentions": 17,
-            "no_declared_surface_mentions": 12,
+            "high_confidence_declared_surface": 105,
+            "partial_declared_surface_mentions": 16,
+            "no_declared_surface_mentions": 11,
             "empty_top_level_surface": 15,
             "unsupported_parser_case": 3,
         },
@@ -113,7 +113,7 @@ def test_known_vsr_surface_is_parsed_without_inference() -> None:
         "rep_view_number",
         "replicas",
     ]
-    assert record["classification"] == "partial_declared_surface_mentions"
+    assert record["classification"] == "high_confidence_declared_surface"
 
 
 def test_known_azure_surfaces_are_complete_mentions() -> None:
@@ -163,14 +163,14 @@ def test_known_azure_surfaces_are_complete_mentions() -> None:
     assert cow["classification"] == "high_confidence_declared_surface"
 
 
-def test_known_ccf_surface_records_missing_exact_mentions() -> None:
+def test_known_ccf_wrapper_surface_has_exact_prompt_mentions() -> None:
     record = _records()["ccf-raft-model-checking"]
     assert record["root"]["module_name"] == "MCccfraft"
     assert record["declared_surface"] == {
         "constants": ["NodeOne", "NodeThree", "NodeTwo"],
         "variables": [],
     }
-    assert record["classification"] == "no_declared_surface_mentions"
+    assert record["classification"] == "high_confidence_declared_surface"
 
 
 def test_unsupported_cases_are_explicit_and_stable() -> None:

@@ -17,13 +17,13 @@ summary:
   tasks: 150
   parser_supported: 147
   parser_unsupported: 3
-  semantic_contract_present: 31
-  remaining_without_contract: 119
-  high_confidence_without_contract: 75
+  semantic_contract_present: 35
+  remaining_without_contract: 115
+  high_confidence_without_contract: 71
   by_classification:
-    high_confidence_declared_surface: 103
-    partial_declared_surface_mentions: 17
-    no_declared_surface_mentions: 12
+    high_confidence_declared_surface: 105
+    partial_declared_surface_mentions: 16
+    no_declared_surface_mentions: 11
     empty_top_level_surface: 15
     unsupported_parser_case: 3
 tasks:
@@ -811,21 +811,30 @@ tasks:
     prompt_path: breadth-tasks/asyncio-lock-cancel-holder-bug/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
+    - Acquire
+    - Actions
+    - Cancel
     - Constants
     - Expose
+    - Finished
     - Init
     - Next
     - Operators
+    - Release
     - Spec
     - Tasks
     - Variables
+    - WakeUp
     - acquired
+    - and
     - canceled
     - done
     - exactly
     - lockState
     - locked
+    - nullary
     - running
+    - task
     - taskStates
     - unlocked
     - waiters
@@ -1580,8 +1589,8 @@ tasks:
       declared: 15
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/azure-engine-reclamation-recovery/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: azure-fabric-completion-recovery
@@ -1687,8 +1696,8 @@ tasks:
       declared: 14
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/azure-fabric-completion-recovery/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: bookkeeper-ledger-recovery
@@ -2102,33 +2111,42 @@ tasks:
     manifest_path_case_mismatch: false
     identifiers:
     - API
+    - Actions
     - Auxiliary
     - BufCapacity
     - Constants
     - Consumers
     - FairSpec
+    - Get
     - Init
     - Initialization
     - Next
+    - NotifyOther
+    - Others
     - Preserve
     - Producers
+    - Put
     - SPECIFICATION
     - Upstream
     - Variables
+    - Wait
     - allowed
     - and
     - are
     - buffer
     - checker
+    - d
     - entry
     - exactly
     - helper
+    - helpers
     - legacy
     - observable
     - operators
     - points
     - specification
     - state
+    - t
     - this
     - transition
     - waitSet
@@ -2944,65 +2962,111 @@ tasks:
     prompt_path: breadth-tasks/ccf-raft-model-checking/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
+    - Active
     - AdvanceCommitIndex
     - AppendEntries
+    - AppendEntriesRequest
+    - AppendEntriesResponse
     - AppendRetiredCommitted
     - BecomeCandidate
     - BecomeCandidateFromPreVoteCandidate
     - BecomeLeader
     - BecomePreVoteCandidate
+    - Candidate
     - ChangeConfiguration
     - ChangeConfigurationInt
     - CheckQuorum
     - ClientRequest
+    - DropIgnoredMessage
+    - DropResponseWhenNotInState
+    - DropStaleResponse
     - Expose
     - Fairness
-    - Handle
+    - Follower
+    - Guarantee
+    - HandleAppendEntriesRequest
+    - HandleAppendEntriesResponse
+    - HandleRequestVoteRequest
+    - HandleRequestVoteResponse
     - Init
+    - Leader
     - Next
     - NextInt
-    - Properties
-    - Rcv
+    - Nil
+    - NodeOne
+    - NodeThree
+    - NodeTwo
+    - None
+    - Ordered
+    - OrderedNoDup
+    - PreVoteCandidate
+    - PreVoteCapable
+    - PreVoteDisabled
+    - PreVoteEnabled
+    - ProposeVoteRequest
+    - RcvAppendEntriesRequest
+    - RcvAppendEntriesResponse
+    - RcvDropIgnoredMessage
+    - RcvProposeVoteRequest
+    - RcvRequestVoteRequest
+    - RcvRequestVoteResponse
+    - RcvUpdateTerm
     - Receive
+    - Reordered
+    - ReorderedNoDup
     - RequestVote
+    - RequestVoteRequest
+    - RequestVoteResponse
     - Required
+    - RetiredCommitted
+    - RetirementCompleted
+    - RetirementOrdered
+    - RetirementSigned
+    - Servers
+    - SigTermProposeVote
     - SignCommittableMessages
     - Spec
+    - StartTerm
     - State
     - Timeout
-    - TypeInv
-    - actions
-    - all
+    - TypeEntry
+    - TypeReconfiguration
+    - TypeRetired
+    - TypeSignature
+    - UpdateTerm
+    - above
+    - action
     - and
     - are
     - constants
     - every
+    - exactly
     - i
     - in
     - j
     - listed
-    - message
-    - named
+    - m
     - newConfiguration
+    - operator
     - operators
     - property
-    - source
-    - stale
-    - term
+    - semantics
+    - signatures
+    - specified
     - the
-    - update
     - variables
-    mentioned_constants: []
-    mentioned_variables: []
-    missing_constants:
+    - whose
+    mentioned_constants:
     - NodeOne
     - NodeThree
     - NodeTwo
+    mentioned_variables: []
+    missing_constants: []
     missing_variables: []
     coverage:
-      mentioned: 0
+      mentioned: 3
       declared: 3
-  classification: no_declared_surface_mentions
+  classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
     path: breadth-tasks/ccf-raft-model-checking/semantic-contract.yaml
@@ -6600,24 +6664,34 @@ tasks:
     prompt_path: breadth-tasks/ewd840-ring-termination/PROMPT.md
     manifest_path_case_mismatch: false
     identifiers:
+    - Actions
     - Constant
+    - Deactivate
+    - Environment
     - Expose
     - Init
+    - InitiateProbe
     - Inv
     - Liveness
     - N
     - Next
+    - PassToken
     - Required
+    - SendMsg
     - Spec
+    - System
     - TDSpec
     - TerminationDetection
     - TypeOK
     - Variables
     - active
     - color
+    - combinators
     - exactly
     - following
+    - i
     - names
+    - nullary
     - operators
     - tcolor
     - the
@@ -7826,8 +7900,8 @@ tasks:
       declared: 20
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/kame-chunk-recycle-microscopic/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: kame-orphan-chain-adoption
@@ -8188,8 +8262,8 @@ tasks:
       declared: 22
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/kame-thread-epoch-seqlock-reclamation/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: kayadb-wal-crash-recovery
@@ -12078,20 +12152,62 @@ tasks:
     prompt_path: breadth-tasks/split-waitset-blocking-queue/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
+    - A
+    - ASpec
+    - Actions
+    - BlockingQueue
     - BufCapacity
     - Constants
     - Consumers
+    - Derived
     - Expose
+    - Get
     - Init
+    - Names
     - Next
-    - Operators
+    - NotifyOther
     - Producers
+    - Put
+    - RunningThreads
     - Spec
+    - State
+    - TypeInv
     - Variables
+    - Wait
+    - abstract
+    - actions
+    - and
+    - are
+    - behavior
     - buffer
+    - d
+    - derived
+    - equals
+    - exact
     - exactly
+    - instance
+    - its
+    - mapped
+    - of
+    - operators
+    - order
+    - parameter
+    - refinement
+    - s
+    - set
+    - single
+    - specification
+    - t
+    - that
+    - the
+    - to
+    - union
+    - wait
     - waitSetC
     - waitSetP
+    - which
+    - with
+    - ws
     mentioned_constants:
     - BufCapacity
     - Consumers
@@ -12265,6 +12381,7 @@ tasks:
     manifest_path_case_mismatch: false
     identifiers:
     - Constant
+    - DetectTermination
     - Expose
     - Init
     - Liveness
@@ -12274,12 +12391,19 @@ tasks:
     - Required
     - Spec
     - TDCorrect
+    - Terminate
     - TypeOK
     - Variables
+    - Wakeup
+    - actions
     - active
+    - and
     - exactly
     - following
+    - i
+    - j
     - names
+    - nullary
     - operators
     - terminationDetected
     - the
@@ -12958,16 +13082,22 @@ tasks:
     - AcknowledgedWritesExistOnMajority
     - AllReplicasMoveToSameView
     - ClientCount
+    - CommitMsg
     - CompleteRecovery
+    - DoViewChangeMsg
     - ExecuteOp
     - Expose
+    - GetStateMsg
     - HighestLog
     - Init
     - IsPrimary
+    - NewStateMsg
     - Next
     - Nil
     - NoLogDivergence
     - Normal
+    - PrepareMsg
+    - PrepareOkMsg
     - Primary
     - ReceiveClientRequest
     - ReceiveGetState
@@ -12982,57 +13112,74 @@ tasks:
     - ReceivesRecoveryMsg
     - ReceivesRecoveryResponseMsg
     - Recovering
+    - RecoveryMsg
+    - RecoveryResponseMsg
     - ReplicaCount
+    - ReplyMsg
+    - RequestMsg
     - RestartEmpty
     - RestartEmptyLimit
     - SendDVC
     - SendGetState
     - SendSV
     - Spec
+    - StartViewChangeMsg
+    - StartViewMsg
     - StartViewOnTimerLimit
-    - State
     - TimerSendSVC
     - Values
     - ViewChange
     - ViewChangeCompletes
     - actions
-    - all
     - and
+    - aux_client_acked
+    - aux_restart
+    - aux_svc
+    - clients
     - constants
-    - in
-    - listed
-    - message
+    - messages
     - operators
     - r
-    - twelve
-    - type
+    - rep_client_table
+    - rep_commit_number
+    - rep_dvc_recv
+    - rep_last_normal_view
+    - rep_log
+    - rep_op_number
+    - rep_peer_op_number
+    - rep_rec_number
+    - rep_rec_recv
+    - rep_sent_dvc
+    - rep_sent_sv
+    - rep_status
+    - rep_svc_recv
+    - rep_view_number
+    - replicas
     - v
     - variables
     mentioned_constants:
     - ClientCount
-    - Nil
-    - Normal
-    - Recovering
-    - ReplicaCount
-    - RestartEmptyLimit
-    - StartViewOnTimerLimit
-    - Values
-    - ViewChange
-    mentioned_variables: []
-    missing_constants:
     - CommitMsg
     - DoViewChangeMsg
     - GetStateMsg
     - NewStateMsg
+    - Nil
+    - Normal
     - PrepareMsg
     - PrepareOkMsg
+    - Recovering
     - RecoveryMsg
     - RecoveryResponseMsg
+    - ReplicaCount
     - ReplyMsg
     - RequestMsg
+    - RestartEmptyLimit
     - StartViewChangeMsg
     - StartViewMsg
-    missing_variables:
+    - StartViewOnTimerLimit
+    - Values
+    - ViewChange
+    mentioned_variables:
     - aux_client_acked
     - aux_restart
     - aux_svc
@@ -13053,10 +13200,12 @@ tasks:
     - rep_svc_recv
     - rep_view_number
     - replicas
+    missing_constants: []
+    missing_variables: []
     coverage:
-      mentioned: 9
+      mentioned: 41
       declared: 41
-  classification: partial_declared_surface_mentions
+  classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
     path: breadth-tasks/vsr-revisited/semantic-contract.yaml
@@ -13137,6 +13286,7 @@ tasks:
     - StartViewChangeMsg
     - StartViewMsg
     - StartViewOnTimerLimit
+    - TestInv
     - TimerSendSVC
     - ValidDvc
     - Values
@@ -13257,6 +13407,10 @@ tasks:
     identifiers:
     - AcknowledgedWriteNotLost
     - AcknowledgedWritesExistOnMajority
+    - AllReplicasMoveToSameView
+    - Also
+    - BlockedOnLastViewChange
+    - ConvergenceToView
     - DoViewChangeMsg
     - ExecuteOp
     - Expose
@@ -13269,7 +13423,9 @@ tasks:
     - NoLogDivergence
     - NoProgressChange
     - NoProgressChangeLimit
+    - NoReplicaMoreThanOneViewAheadOfMajority
     - Normal
+    - OpEventuallyAllOrNothing
     - PrepareMsg
     - PrepareOkMsg
     - ReceiveClientRequest
@@ -13297,10 +13453,16 @@ tasks:
     - and
     - constants
     - every
+    - expose
+    - helpers
     - in
     - listed
+    - liveness
     - m
+    - property
     - r
+    - source
+    - the
     - variable
     mentioned_constants:
     - DoViewChangeMsg
@@ -13563,31 +13725,57 @@ tasks:
     prompt_path: breadth-tasks/yoyo-election-all-graphs/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
+    - Actions
+    - Constant
     - Down
+    - DownOther
+    - DownSource
     - Edges
     - Expose
+    - FinishIffTerminated
     - Init
+    - Liveness
+    - Message
+    - Messages
+    - Min
+    - MoreThanOneSource
     - N
+    - Names
+    - NeighborInv
     - Next
     - Nodes
-    - Properties
+    - Other
+    - S
     - Spec
+    - Termination
+    - TypeOK
     - Up
-    - action
+    - UpOther
+    - UpSource
+    - Variables
     - active
-    - all
     - and
-    - constant
-    - derived
-    - every
-    - helper
+    - are
+    - capitalization
+    - classification
+    - downMsg
+    - exact
+    - exactly
+    - helpers
     - incoming
+    - kind
     - mailbox
-    - message
+    - n
     - operators
+    - order
     - outgoing
+    - p
+    - parameter
     - phase
-    - variables
+    - r
+    - s
+    - upMsg
+    - v
     mentioned_constants:
     - N
     mentioned_variables:

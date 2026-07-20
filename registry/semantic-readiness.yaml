@@ -16,14 +16,14 @@ policy:
 summary:
   tasks: 150
   by_classification:
-    contract_mapping_available: 31
-    bounded_config_available: 104
+    contract_mapping_available: 35
+    bounded_config_available: 100
     oracle_only: 15
   semantic_blockers:
     missing_imported_config: 15
     missing_observable_interface: 147
     missing_finite_evaluation_dossier: 147
-    missing_semantic_contract: 119
+    missing_semantic_contract: 115
   release_blockers:
     license_pending_private_calibration_only: 6
 tasks:
@@ -583,7 +583,7 @@ tasks:
   domain: concurrent
   category: persistent_recoverable_concurrency
   manifest_path: breadth-tasks/azure-engine-reclamation-recovery/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -603,20 +603,19 @@ tasks:
       present: false
       path: null
     semantic_contract:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/azure-engine-reclamation-recovery/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
 - task_id: azure-fabric-completion-recovery
   domain: concurrent
   category: persistent_recoverable_concurrency
   manifest_path: breadth-tasks/azure-fabric-completion-recovery/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -636,15 +635,14 @@ tasks:
       present: false
       path: null
     semantic_contract:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/azure-fabric-completion-recovery/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
 - task_id: bookkeeper-ledger-recovery
   domain: distributed
   category: transactions_storage_replication_consistency
@@ -2772,7 +2770,7 @@ tasks:
   domain: concurrent
   category: memory_reclamation
   manifest_path: breadth-tasks/kame-chunk-recycle-microscopic/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -2792,15 +2790,14 @@ tasks:
       present: false
       path: null
     semantic_contract:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/kame-chunk-recycle-microscopic/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
 - task_id: kame-orphan-chain-adoption
   domain: concurrent
   category: memory_reclamation
@@ -2869,7 +2866,7 @@ tasks:
   domain: concurrent
   category: memory_reclamation
   manifest_path: breadth-tasks/kame-thread-epoch-seqlock-reclamation/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -2889,15 +2886,14 @@ tasks:
       present: false
       path: null
     semantic_contract:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/kame-thread-epoch-seqlock-reclamation/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
 - task_id: kayadb-wal-crash-recovery
   domain: concurrent
   category: persistent_recoverable_concurrency

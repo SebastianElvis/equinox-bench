@@ -40,15 +40,15 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     assert data["summary"] == {
         "tasks": 150,
         "by_classification": {
-            "contract_mapping_available": 31,
-            "bounded_config_available": 104,
+            "contract_mapping_available": 35,
+            "bounded_config_available": 100,
             "oracle_only": 15,
         },
         "semantic_blockers": {
             "missing_imported_config": 15,
             "missing_observable_interface": 147,
             "missing_finite_evaluation_dossier": 147,
-            "missing_semantic_contract": 119,
+            "missing_semantic_contract": 115,
         },
         "release_blockers": {
             "license_pending_private_calibration_only": 6,
@@ -64,6 +64,8 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         "abstract-thread-barrier",
         "asyncio-lock-cancel-holder-bug",
         "auxiliary-variable-lock",
+        "azure-engine-reclamation-recovery",
+        "azure-fabric-completion-recovery",
         "azure-bufferpool-wake-before-release-wedge",
         "azure-cow-btree-crash-consistency",
         "bounded-blocking-queue",
@@ -76,7 +78,9 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         "ewd840-ring-termination",
         "kame-chunk-allocation",
         "kame-atomic-shared-orphan-chain",
+        "kame-chunk-recycle-microscopic",
         "kame-chunk-claim-publication",
+        "kame-thread-epoch-seqlock-reclamation",
         "kame-orphan-chain-adoption",
         "kame-separate-counts-orphan-chain",
         "kayadb-wal-crash-recovery",
