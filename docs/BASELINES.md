@@ -151,11 +151,15 @@ Independent networkless rescoring reproduced every gate verdict and both
 digests. Thus the task is resource-hard for both target models and also
 semantically hard for this Sol run; Fable's semantic hardness remains unknown.
 
-The redacted `tlc_distinct_states` diagnostic varied across the Sol score and
-two identical networkless rescores: 21,076, 22,054, and 23,745. Every verdict
-and digest remained stable, and the non-redacted audit found no timeout. This
-is an evaluator determinism defect in aggregating early-counterexample state
-counts, not an eligibility problem. It must be fixed before release acceptance.
+The original redacted `tlc_distinct_states` diagnostic varied across the Sol
+score and two identical networkless rescores: 21,076, 22,054, and 23,745.
+Every verdict and digest remained stable, and the non-redacted audit found no
+timeout. This exposed an evaluator reporting defect: TLC worker scheduling
+changes the partial state count observed before a counterexample. The scorer
+now excludes partial counterexample runs and seeded simulations from the
+public aggregate, retaining only completed exhaustive explorations. A
+regression test freezes that rule; the historical raw totals above remain
+useful diagnostic evidence but are not release metrics.
 
 The seed-1 Byzantine transaction fallback checkpoint used the frozen
 prompt/task digest
