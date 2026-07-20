@@ -11,9 +11,14 @@ part of the observable interface but are not free semantic choices.
 
 ## State
 
-`st` records each task's stage: initial, wanting a slot, leader awaiting a
-page, FIFO page waiter, performing I/O, parked subscriber, reader, or done.
+`st` records each task's stage using these exact string literals: `"init"`
+means not started, `"want"` means wanting a slot, `"lead"` means leader
+awaiting a page, `"needpg"` means FIFO page waiter, `"io"` means performing
+I/O, `"park"` means parked subscriber, `"read"` means reader, and `"done"`
+means finished.
 `tkey` records its chosen key. Per key, `ss` is Idle, Loading, Ready, or Error;
+those slot states are the exact strings `"Idle"`, `"Loading"`, `"Ready"`, and
+`"Error"`.
 `ldr` is the leader; `slotPage` records an attached stripe; `orphanPage`
 records a detached but unreleased stripe; `parked` is the subscriber set;
 `holds` counts active readers; and `teePending` records an unfinished

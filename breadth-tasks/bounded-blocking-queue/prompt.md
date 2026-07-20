@@ -26,6 +26,10 @@ otherwise it joins `waitSet`. Successful opposite-side activity removes one
 nondeterministically selected blocked thread of the appropriate role.
 `Next` interleaves producer and consumer operations.
 
+The exact source action/helper signatures are `NotifyOther(Others)`,
+`Wait(t)`, `Put(t, d)`, and `Get(t)`. In `Next`, a producer `p` executes
+`Put(p, p)`, so the enqueued data argument is the acting producer identifier.
+
 ## Faults
 
 There are no crashes, spurious wakeups, lost queue elements, or weak-memory
@@ -50,6 +54,7 @@ and consumer operation to recur.
 
 - Constants: `Producers`, `Consumers`, `BufCapacity`
 - Variables: `buffer`, `waitSet`
+- Actions/helpers: `NotifyOther(Others)`, `Wait(t)`, `Put(t, d)`, `Get(t)`
 - Initialization/transition/specification operators: `Init`, `Next`, `FairSpec`
 - Upstream checker entry points: `SPECIFICATION FairSpec`
 

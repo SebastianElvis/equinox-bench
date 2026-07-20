@@ -7,9 +7,10 @@ leaf pages. `Key`, `Data`, and `LBA` are finite sets. `MetaSlots` is a
 two-element subset of `LBA`; all other addresses are leaf slots. `MaxTxn`
 bounds transaction identifiers, and `NONE` is an absent sentinel.
 
-Meta pages contain a transaction number, a root address, and a checksum-valid
-flag. Leaf pages contain a transaction number, a total key-to-value-or-absent
-map, and a checksum-valid flag.
+Meta pages have exact kind string `"meta"` and contain a transaction number, a
+root address, and a checksum-valid flag. Leaf pages have exact kind string
+`"leaf"` and contain a transaction number, a total key-to-value-or-absent map,
+and a checksum-valid flag.
 
 ## State
 
@@ -37,16 +38,19 @@ validated durable metadata or scans validated leaves.
 - `FlushOne` nondeterministically makes one pending write durable and removes
   it from `inflight`.
 - `Crash` independently treats every pending write as clean, torn, or dropped.
-  Clean and torn writes reach their address, with torn pages marked invalid;
-  dropped writes leave old durable contents. It clears `inflight` and unloads
-  the root.
+  These outcomes are represented by the exact strings `"clean"`, `"torn"`,
+  and `"drop"`. Clean and torn writes reach their address, with torn pages
+  marked invalid; dropped writes leave old durable contents. It clears
+  `inflight` and unloads the root.
 - `Recover` requires no loaded root and at least one checksum-valid meta page.
   It loads the root named by a valid meta page having maximal transaction id.
 - `Rebuild` applies only when no meta page is valid. It loads the
   checksum-valid leaf with maximal transaction id.
 
-`ReadResult(k)` returns a miss when no root is loaded, the root leaf is invalid,
-or the key is absent; otherwise it returns a hit containing that leaf value.
+`ReadResult(k)` returns a record whose exact kind string is `"miss"` when no
+root is loaded, the root leaf is invalid, or the key is absent; otherwise it
+returns a record whose exact kind string is `"hit"` and whose `data` field
+contains that leaf value.
 
 ## Faults
 

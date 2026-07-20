@@ -34,6 +34,9 @@ designated termination stutter step. Cancellation has no state precondition
 and changes only the chosen task to `canceled`. The termination stutter is
 enabled once every task is done or canceled.
 
+The corresponding source action signatures are `Acquire(task)`,
+`Release(task)`, `WakeUp(task)`, `Cancel(task)`, and nullary `Finished`.
+
 ## Faults
 
 Cancellation is the modeled fault and may strike a running, waiting, woken,
@@ -61,6 +64,8 @@ Expose exactly:
 - Constants: `Tasks`, `running`, `acquired`, `waiting`, `wakeup`, `canceled`,
   `done`, `locked`, `unlocked`
 - Variables: `waiters`, `lockState`, `taskStates`
+- Actions: `Acquire(task)`, `Release(task)`, `WakeUp(task)`, `Cancel(task)`,
+  and nullary `Finished`
 - Operators: `Init`, `Next`, `Spec`
 
 ## Deliverables

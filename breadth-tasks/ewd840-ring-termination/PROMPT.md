@@ -9,10 +9,11 @@ environment may activate and deactivate nodes independently of the detector.
 
 ## State
 
-Record whether each node is active, whether each node is white or black, the
-token position, and whether the token is white or black. Initially all
-type-correct combinations of node activity, node colors, and token position
-are possible, but the token is black.
+Record whether each node is active, its color from the exact literal strings
+`"white"` and `"black"`, the token position, and the token's value from that
+same two-string color domain. Initially all type-correct combinations of node
+activity, node colors, and token position are possible, but the token is
+`"black"`.
 
 ## Communication
 
@@ -53,8 +54,23 @@ impose fairness on application sends or deactivations.
 Termination is detected exactly when node 0 is inactive and white while
 holding a white token. `TerminationDetection` requires detected termination
 to imply actual termination. `Liveness` requires actual termination to lead
-eventually to detected termination. Also expose the source invariant `Inv`
-and the refinement property `TDSpec` used by the checker.
+eventually to detected termination.
+
+The source invariant `Inv` is a three-way disjunction. It holds when at least
+one of these statements is true: every node whose number is greater than the
+current token position is inactive; some node from 0 through the current token
+position is `"black"`; or the token itself is `"black"`. Its role is the
+algorithm's inductive safety invariant.
+
+`TDSpec` is the source's refinement behavior obtained by instantiating the
+pinned synchronous termination-detection specification. The abstract
+`active` state maps directly to this algorithm's `active` state. The abstract
+Boolean `terminationDetected` maps to the derived condition that node 0 is
+inactive and `"white"` while a `"white"` token is at node 0. Under that
+mapping, `TDSpec` includes the abstract initial states; abstract node
+termination, wakeup, and explicit detection steps with stuttering; and weak
+fairness of abstract detection. It is a behavior/refinement property, not an
+additional state invariant.
 
 ## Observable Interface
 
@@ -62,6 +78,8 @@ Expose the following names exactly:
 
 - Constant: `N`
 - Variables: `active`, `color`, `tpos`, `tcolor`
+- Actions/combinators: nullary `InitiateProbe`, `PassToken(i)`, nullary
+  `System`, `SendMsg(i)`, `Deactivate(i)`, nullary `Environment`
 - Required operators: `Init`, `Next`, `Spec`, `TypeOK`,
   `TerminationDetection`, `Liveness`, `Inv`, `TDSpec`
 

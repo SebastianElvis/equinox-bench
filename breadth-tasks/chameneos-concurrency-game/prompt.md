@@ -4,8 +4,9 @@
 
 Model the Chameneos concurrency game with `M` creatures and exactly `N`
 completed pairwise meetings, where both constants are positive natural
-numbers. Each creature has one of three colors—blue, red, or yellow—until it
-fades, and the meeting place can hold at most one waiting creature.
+numbers. `Color` is exactly the set of literal strings
+`{"blue", "red", "yellow"}`. Each creature has one of those three colors
+until it fades, and the meeting place can hold at most one waiting creature.
 
 ## State
 

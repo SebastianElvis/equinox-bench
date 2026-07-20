@@ -9,9 +9,10 @@ names.
 
 ## State
 
-`dict` is a total map from keys to values or `MISSING`. `op` is get, insert,
-delete, update, or `NIL`; `args` holds one key or a key/value pair; `ret` is a
-value, status, missing, or nil; and `state` is `"ready"` or `"working"`.
+`dict` is a total map from keys to values or `MISSING`. `Ops` is exactly the
+set of literal strings `{"get", "insert", "delete", "update"}`, and `op`
+ranges over `Ops` or `NIL`; `args` holds one key or a key/value pair; `ret` is
+a value, status, missing, or nil; and `state` is `"ready"` or `"working"`.
 Initially every key is missing and no operation is active.
 
 ## Shared-memory interaction
