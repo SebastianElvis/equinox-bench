@@ -18,6 +18,12 @@ operators are diagnostic inputs, never a bypass.
 9. Liveness: hidden temporal checks agree across fair and designated unfair cases.
 10. Robustness: permutations and allowed finite-scope changes preserve verdicts.
 
+In PlusCal mode, `Solution.tla` must contain a real `--algorithm` or
+`--fair algorithm` block. The required action signatures are the benchmark's
+logical API rather than the translator's uniform `Action(self)` ABI, so
+transparent generated-action adapters are permitted under the
+[PlusCal observable-interface policy](PLUSCAL-INTERFACE-POLICY.md).
+
 The executable check format maps each check to a gate and an expected TLC
 outcome. An expected invariant or temporal violation is useful for hidden
 reachability tests; it counts as a successful evaluator check only when the

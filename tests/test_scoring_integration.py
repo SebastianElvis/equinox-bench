@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 
 from tla_agent_bench.scoring import (
+    _candidate_interface_module,
     _candidate_inclusion_module,
     _copy_tree_without_overwrite,
     _declared_tla_variables,
@@ -18,9 +19,51 @@ from tla_agent_bench.scoring import (
 )
 from tla_agent_bench.traces import TraceStep, TraceWitness
 from tla_agent_bench.toolchain import TlaToolchain
-from tla_agent_bench.validation import ValidationFailure
+from tla_agent_bench.validation import (
+    ValidationFailure,
+    validate_task_package,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_candidate_interface_sany_rejects_comment_only_required_name(
+    tmp_path: Path,
+) -> None:
+    task = validate_task_package(ROOT / "tasks/dev/worker-cycle")
+    source = (
+        ROOT / "examples/submissions/worker-cycle/direct/Solution.tla"
+    ).read_text(encoding="utf-8")
+    (tmp_path / "Solution.tla").write_text(
+        source.replace("Safety == TypeOK", r"\* Safety == TypeOK"),
+        encoding="utf-8",
+    )
+    (tmp_path / "CandidateInterface.tla").write_text(
+        _candidate_interface_module(task),
+        encoding="utf-8",
+    )
+    result = _toolchain().sany("CandidateInterface.tla", tmp_path)
+    assert result.exit_code == 0
+    assert "Semantic errors:" in result.stdout + result.stderr
+
+
+def test_candidate_interface_sany_rejects_wrong_action_arity(
+    tmp_path: Path,
+) -> None:
+    task = validate_task_package(ROOT / "tasks/dev/worker-cycle")
+    source = (
+        ROOT / "examples/submissions/worker-cycle/direct/Solution.tla"
+    ).read_text(encoding="utf-8")
+    source = source.replace("Start(p) ==", "Start(p, q) ==")
+    source = source.replace("Start(p)", "Start(p, p)")
+    (tmp_path / "Solution.tla").write_text(source, encoding="utf-8")
+    (tmp_path / "CandidateInterface.tla").write_text(
+        _candidate_interface_module(task),
+        encoding="utf-8",
+    )
+    assert "Semantic errors:" in (
+        _toolchain().sany("CandidateInterface.tla", tmp_path).stdout
+    )
 
 
 def test_completed_positive_trace_proves_exact_action_coverage() -> None:

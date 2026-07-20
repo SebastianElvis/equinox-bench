@@ -44,6 +44,58 @@ def test_submission_rejects_undeclared_file(tmp_path: Path) -> None:
         validate_submission(task, tmp_path)
 
 
+def test_pluscal_mode_requires_an_algorithm_block(tmp_path: Path) -> None:
+    source = ROOT / "examples/submissions/token-ring-mutex/golden"
+    for path in source.iterdir():
+        (tmp_path / path.name).write_bytes(path.read_bytes())
+    manifest = tmp_path / "submission.json"
+    manifest.write_text(
+        manifest.read_text(encoding="utf-8").replace('"tla"', '"pluscal"'),
+        encoding="utf-8",
+    )
+    task = validate_task_package(ROOT / "tasks/dev/token-ring-mutex")
+    with pytest.raises(ValidationFailure, match="requires a PlusCal"):
+        validate_submission(task, tmp_path)
+
+
+def test_pluscal_marker_in_tla_string_is_not_an_algorithm(tmp_path: Path) -> None:
+    source = ROOT / "examples/submissions/token-ring-mutex/golden"
+    for path in source.iterdir():
+        (tmp_path / path.name).write_bytes(path.read_bytes())
+    solution = tmp_path / "Solution.tla"
+    solution.write_text(
+        solution.read_text(encoding="utf-8").replace(
+            "TypeOK ==",
+            'DeceptiveMarker == "--algorithm NotReal {"\n\nTypeOK ==',
+        ),
+        encoding="utf-8",
+    )
+    manifest = tmp_path / "submission.json"
+    manifest.write_text(
+        manifest.read_text(encoding="utf-8").replace('"tla"', '"pluscal"'),
+        encoding="utf-8",
+    )
+    task = validate_task_package(ROOT / "tasks/dev/token-ring-mutex")
+    with pytest.raises(ValidationFailure, match="requires a PlusCal"):
+        validate_submission(task, tmp_path)
+
+
+def test_fair_pluscal_algorithm_is_accepted(tmp_path: Path) -> None:
+    source = ROOT / "examples/submissions/worker-cycle/pluscal"
+    for path in source.iterdir():
+        (tmp_path / path.name).write_bytes(path.read_bytes())
+    solution = tmp_path / "Solution.tla"
+    solution.write_text(
+        solution.read_text(encoding="utf-8").replace(
+            "--algorithm WorkerCycle",
+            "--fair algorithm WorkerCycle",
+        ),
+        encoding="utf-8",
+    )
+    task = validate_task_package(ROOT / "tasks/dev/worker-cycle")
+    assert validate_submission(task, tmp_path).mode.value == "pluscal"
+
+
 def test_every_dataset_task_has_a_valid_rationale() -> None:
     task_roots = sorted((ROOT / "tasks").glob("*/*"))
     assert task_roots

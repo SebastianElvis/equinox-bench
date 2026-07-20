@@ -15,6 +15,7 @@ from .models import (
     GateResult,
     PrivateTaskSpec,
     SubmissionMode,
+    TaskSpec,
     TaskResult,
 )
 from .toolchain import TlaToolchain, sany_succeeded
@@ -173,6 +174,39 @@ def _candidate_inclusion_module(observable_variables: list[str]) -> str:
     )
 
 
+def _candidate_interface_module(task: TaskSpec) -> str:
+    """Force SANY to resolve every required public name at its exact arity."""
+
+    variables = [item.name for item in task.observable.variables]
+    lines = [
+        "--------------- MODULE CandidateInterface ---------------",
+        "EXTENDS Solution",
+        "",
+    ]
+    for action in task.observable.actions:
+        suffix = (
+            f"({', '.join(action.parameters)})"
+            if action.parameters
+            else ""
+        )
+        lines.append(
+            f"TlaAgentBenchReservedAction_{action.name}{suffix} == "
+            f"{action.name}{suffix}"
+        )
+    for operator in task.observable.required_operators:
+        lines.append(
+            f"TlaAgentBenchReservedOperator_{operator} == {operator}"
+        )
+    if variables:
+        lines.append(
+            "TlaAgentBenchReservedObservableVariables == <<"
+            + ", ".join(variables)
+            + ">>"
+        )
+    lines.extend(["", "=" * 64, ""])
+    return "\n".join(lines)
+
+
 def _oracle_refinement_config(source: Path) -> str:
     directive = re.compile(
         r"^\s*(SPECIFICATION|INVARIANT|PROPERTY|CHECK_DEADLOCK)\b"
@@ -304,6 +338,21 @@ def score_task(
                 None,
                 sany_succeeded(parsed),
                 {"sany_exit": parsed.exit_code, "timed_out": parsed.timed_out},
+            )
+        )
+        (work / "CandidateInterface.tla").write_text(
+            _candidate_interface_module(task),
+            encoding="utf-8",
+        )
+        interface = toolchain.sany("CandidateInterface.tla", work)
+        results[Gate.PACKAGE_BUILD].append(
+            (
+                None,
+                sany_succeeded(interface),
+                {
+                    "interface_sany_exit": interface.exit_code,
+                    "timed_out": interface.timed_out,
+                },
             )
         )
 
