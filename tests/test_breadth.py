@@ -85,6 +85,42 @@ def _checkout(tmp_path: Path) -> tuple[Path, str]:
     return checkout, _git("rev-parse", "HEAD", cwd=checkout)
 
 
+def test_dependency_closure_treats_nested_module_as_local(tmp_path: Path) -> None:
+    checkout = tmp_path / "checkout"
+    checkout.mkdir()
+    (checkout / "Outer.tla").write_text(
+        "---- MODULE Outer ----\n"
+        "NestedInstance == INSTANCE Inner\n"
+        "---------------- MODULE Inner ----------------\n"
+        "Value == 1\n"
+        "=============================================================\n",
+        encoding="utf-8",
+    )
+
+    assert dependency_closure(checkout, "Outer.tla") == [
+        (checkout / "Outer.tla").resolve()
+    ]
+
+
+def test_dependency_closure_rejects_concatenated_module_as_dependency(
+    tmp_path: Path,
+) -> None:
+    checkout = tmp_path / "checkout"
+    checkout.mkdir()
+    (checkout / "Outer.tla").write_text(
+        "---- MODULE Outer ----\n"
+        "EXTENDS Later\n"
+        "====\n"
+        "---- MODULE Later ----\n"
+        "Value == 1\n"
+        "====\n",
+        encoding="utf-8",
+    )
+
+    with pytest.raises(ValueError, match="cannot resolve imported module 'Later'"):
+        dependency_closure(checkout, "Outer.tla")
+
+
 def _external_checkout(tmp_path: Path) -> tuple[Path, str]:
     checkout = tmp_path / "external-checkout"
     (checkout / "modules").mkdir(parents=True)
@@ -206,6 +242,26 @@ def test_dependency_scanner_ignores_raw_prose_before_module(tmp_path: Path) -> N
     closure = dependency_closure(checkout, "spec/Protocol.tla")
 
     assert [path.name for path in closure] == ["Helper.tla", "Protocol.tla"]
+
+
+def test_dependency_scanner_follows_multiline_extends(tmp_path: Path) -> None:
+    checkout, _ = _checkout(tmp_path)
+    root = checkout / "spec" / "Protocol.tla"
+    root.write_text(
+        "---- MODULE Protocol ----\n"
+        "EXTENDS Naturals, Helper,\n"
+        "        Nested\n"
+        "====\n",
+        encoding="utf-8",
+    )
+
+    closure = dependency_closure(checkout, "spec/Protocol.tla")
+
+    assert [path.name for path in closure] == [
+        "Helper.tla",
+        "Nested.tla",
+        "Protocol.tla",
+    ]
 
 
 def test_standard_modules_match_pinned_174_jar_inventory() -> None:

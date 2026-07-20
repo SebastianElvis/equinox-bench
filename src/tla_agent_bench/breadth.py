@@ -448,9 +448,27 @@ def _module_references(text: str) -> set[str]:
         raise ValueError("TLA+ module terminator not found")
     body = stripped[header.end() : end.start()]
     names = set(_INSTANCE_RE.findall(body))
-    for match in _EXTENDS_RE.finditer(body):
-        names.update(_MODULE_NAME_RE.findall(match.group(1)))
-    return names.difference(STANDARD_MODULES)
+    lines = body.splitlines()
+    for index, line in enumerate(lines):
+        match = _EXTENDS_RE.match(line)
+        if match is None:
+            continue
+        declaration = match.group(1)
+        while declaration.rstrip().endswith(",") and index + 1 < len(lines):
+            continuation = lines[index + 1].strip()
+            if not continuation or not re.fullmatch(
+                r"[A-Za-z][A-Za-z0-9_]*(?:\s*,\s*[A-Za-z][A-Za-z0-9_]*)*\s*,?",
+                continuation,
+            ):
+                break
+            declaration += " " + continuation
+            index += 1
+        names.update(_MODULE_NAME_RE.findall(declaration))
+    # A TLA+ file may define nested modules and instantiate them from its outer
+    # module (for example, `INSTANCE Inner`).  Those names are provided by the
+    # same immutable source file, not by a separately maintained dependency.
+    locally_defined = set(_MODULE_HEADER_RE.findall(body))
+    return names.difference(STANDARD_MODULES).difference(locally_defined)
 
 
 def _find_module(
