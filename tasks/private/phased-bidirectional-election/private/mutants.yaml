@@ -7,7 +7,7 @@ mutants:
   changed_assumption: Launch gives every probe one extra remaining hop.
   distinguishing_witness: positive-turn-clockwise
   machine_distinguished: true
-  audit_result_digest: sha256:acc84a4db1fcb1c5356d01e8a602170c6dcb641c2fdb6d4a959e99dc191895fe
+  audit_result_digest: sha256:65d91819f32397dd55cc41151f220294fd56bb4949068f3964172a39982da0bf
   failed_gates:
   - positive_inclusion
   - negative_exclusion
@@ -19,10 +19,9 @@ mutants:
   changed_assumption: Launch sends and awaits only the clockwise direction.
   distinguishing_witness: positive-advance-phase-one
   machine_distinguished: true
-  audit_result_digest: sha256:c5925b1ab870c5aa6de6063eb75302528b299e10810b158c531c9823e6b618ea
+  audit_result_digest: sha256:37442eb004be178adddef63b7a9fb734f0973b7b395ac28db4507b458ee6e56b
   failed_gates:
   - positive_inclusion
-  - negative_exclusion
   - under_specification
   - over_specification
 - mutant_id: reverse-suppression
@@ -31,7 +30,7 @@ mutants:
   changed_assumption: An active lower identifier suppresses a higher-origin probe.
   distinguishing_witness: negative-suppress-higher-origin
   machine_distinguished: true
-  audit_result_digest: sha256:9bca56dcf7565378701d5e7b91f99e4b11a5a26002d0f66b12e4e29a37553d39
+  audit_result_digest: sha256:d859f3afcf6c300d1c7c2be07f1b034d0346a526a31da5c60707732efb26794d
   failed_gates:
   - execution
   - non_vacuity
@@ -48,7 +47,7 @@ mutants:
   changed_assumption: Passive participants also suppress lower-origin probes.
   distinguishing_witness: positive-discard-obsolete-reply
   machine_distinguished: true
-  audit_result_digest: sha256:8dde58b7b529a1a3e8c54a26ad05b06159e084e3dda542d18966759c8a4c94c6
+  audit_result_digest: sha256:78140ddc5b15746c37b8dcc9ed2798320a195f69d6d17e98cb52c5ca1f5a09ae
   failed_gates:
   - under_specification
   - over_specification
@@ -58,10 +57,11 @@ mutants:
   changed_assumption: Forwarding preserves the remaining distance.
   distinguishing_witness: positive-turn-after-forward
   machine_distinguished: true
-  audit_result_digest: sha256:cab4c749332b4b0ac24d83876e222ebcfb02d5803bffb25d4b7e644402ae49d5
+  audit_result_digest: sha256:73e5c6dd7cbe7cd3a9ae17ed481af2c4c912652c61334728136b4c02c0ce0b9e
   failed_gates:
   - non_vacuity
   - positive_inclusion
+  - negative_exclusion
   - under_specification
   - over_specification
 - mutant_id: forward-wrong-direction
@@ -70,7 +70,7 @@ mutants:
   changed_assumption: A probe moves opposite its declared exploration direction.
   distinguishing_witness: positive-forward-clockwise
   machine_distinguished: true
-  audit_result_digest: sha256:c01868f4ffce80d35df2ca6d5f4fec63602ff20e4bc393159f3a26e661f5e2a8
+  audit_result_digest: sha256:9fed51bcf25710e04564f792dffb331e8c6327c4cdd35e641b1bccf5ac2d3cb1
   failed_gates:
   - execution
   - non_vacuity
@@ -86,7 +86,7 @@ mutants:
   changed_assumption: A radius-complete probe is moved backward without becoming a reply.
   distinguishing_witness: positive-accept-first
   machine_distinguished: true
-  audit_result_digest: sha256:efcaa001e40b82312246094087e8f865ffcf8ecff5126b80b562e59b6d046a82
+  audit_result_digest: sha256:826989c1a612e6e889e35f78480afaf462e633096e1e7fd5ee189a82f295ae1e
   failed_gates:
   - execution
   - non_vacuity
@@ -102,7 +102,7 @@ mutants:
   changed_assumption: A reply starts by continuing in the original direction.
   distinguishing_witness: positive-turn-after-forward
   machine_distinguished: true
-  audit_result_digest: sha256:d2e5d4a844f62fab6db6e0752348449a220305e31e5a0e57c8bca247baf33092
+  audit_result_digest: sha256:e6e2cb74a1b8535e1d79733efa1077c76043c4072998882fbb8bcf5509d02136
   failed_gates:
   - positive_inclusion
   - under_specification
@@ -113,11 +113,10 @@ mutants:
   changed_assumption: A returned probe elects only if its unused radius is exactly zero.
   distinguishing_witness: positive-elect-maximum
   machine_distinguished: true
-  audit_result_digest: sha256:0145136092538ac5ea03b598772f66be9ccb9d29ee3be433ebbcac3c3f8046ba
+  audit_result_digest: sha256:6e615bc32b18796eaf35e4c55525f484375934a8b902aa8c0b3d4f22aeb70872
   failed_gates:
   - positive_inclusion
   - under_specification
-  - over_specification
   - liveness
 - mutant_id: advance-after-first-reply
   kind: missing_acknowledgement
@@ -125,7 +124,7 @@ mutants:
   changed_assumption: The first accepted direction advances the phase.
   distinguishing_witness: positive-accept-first
   machine_distinguished: true
-  audit_result_digest: sha256:96eb3cd13c6d4447f78c1dddca7f8cb7774e74f46e245c55996fd3ee6f87733b
+  audit_result_digest: sha256:49a0aa41bafe03f1b69a0c504933f3f560ee8437cc0381c5c744fb327618a78f
   failed_gates:
   - non_vacuity
   - positive_inclusion
@@ -138,7 +137,7 @@ mutants:
   changed_assumption: Replies are forwarded in the original probe direction.
   distinguishing_witness: positive-forward-reply
   machine_distinguished: true
-  audit_result_digest: sha256:c8f184c9d321833465b2b3c1ccc0a7626363a11deb0d8f9faa5746f9ea47a1e1
+  audit_result_digest: sha256:b83c5978c83a6ba3267a068564e733d89dc11c6f0ef715f8f437ab1bdc0f48c2
   failed_gates:
   - positive_inclusion
   - under_specification
@@ -149,7 +148,6 @@ mutants:
   changed_assumption: Radius-boundary probe turning has no weak fairness.
   distinguishing_witness: no-turn-progress
   machine_distinguished: true
-  audit_result_digest: sha256:c12fba61e1fd842bc66aaa7eda552862f7f504ffa4a8fd51f1a2db452e4b6efa
+  audit_result_digest: sha256:9064734b8d120974c5715b3b93a228496c914149d8ae1b6a190d48eb774741fb
   failed_gates:
-  - over_specification
   - liveness

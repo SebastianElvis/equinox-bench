@@ -5,8 +5,20 @@ HiddenVars == <<status, phase, awaiting, messages>>
 HiddenNode == 0..(N - 1)
 HighestNode == N - 1
 
+RECURSIVE HiddenPow2(_)
+HiddenPow2(k) == IF k = 0 THEN 1 ELSE 2 * HiddenPow2(k - 1)
+
 HiddenMessageOrigins ==
     \A m \in messages : m.origin \in HiddenNode
+
+HiddenMessageWellFormed ==
+    \A m \in messages :
+      /\ m.round <= MaxPhase
+      /\ m.hops <= HiddenPow2(m.round)
+      /\ m.kind = "probe" \/ m.hops = 0
+
+HiddenLeaderUniqueness ==
+    Cardinality({p \in HiddenNode : status[p] = "leader"}) <= 1
 
 HiddenLeaderSoundness ==
     \A p \in HiddenNode : status[p] = "leader" => p = HighestNode
@@ -17,7 +29,8 @@ HiddenCleanup ==
 
 HiddenSafety ==
     /\ TypeOK
-    /\ Safety
+    /\ HiddenMessageWellFormed
+    /\ HiddenLeaderUniqueness
     /\ HiddenMessageOrigins
     /\ HiddenLeaderSoundness
     /\ HiddenCleanup
