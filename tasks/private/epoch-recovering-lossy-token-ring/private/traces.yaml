@@ -1,0 +1,469 @@
+schema_version: '1.0'
+task_id: epoch-recovering-lossy-token-ring
+witnesses:
+- witness_id: positive-request-coord
+  kind: positive
+  description: Coordinator requests.
+  steps:
+  - &id001
+    action: Request
+    arguments:
+    - '0'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:93b952606de791c75c6d4ee09e44260b81447b2e81c6440096445b0803967dab
+- witness_id: positive-request-peer
+  kind: positive
+  description: Peer requests.
+  steps:
+  - &id004
+    action: Request
+    arguments:
+    - '1'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:209d74a561068302e3692d12fd7f382e632c3cb30999df67de531d042c03ac22
+- witness_id: positive-enter-coord
+  kind: positive
+  description: Initial holder enters.
+  steps:
+  - *id001
+  - &id002
+    action: Enter
+    arguments:
+    - '0'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:37165e838c03ae99b63d1d1c647f44cda2bc7ded8a03b1f3b3838b3cf6d2a567
+- witness_id: positive-exit-coord
+  kind: positive
+  description: Initial holder exits.
+  steps:
+  - *id001
+  - *id002
+  - &id012
+    action: Exit
+    arguments:
+    - '0'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:2ae6664594895ba49ecce9464119eb0b85e05b737ad70dba6f02311e4d6eab77
+- witness_id: positive-send
+  kind: positive
+  description: Idle holder sends clockwise.
+  steps:
+  - &id003
+    action: Send
+    arguments:
+    - '0'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:34fb3635fcf70246809651ee3119e9f4c4bae66664acf1714d173bef8ea5bbf9
+- witness_id: positive-deliver
+  kind: positive
+  description: A sent token is delivered.
+  steps:
+  - *id003
+  - &id005
+    action: Deliver
+    arguments:
+    - '1'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:9731f8177c02af8768c8da41a9c39b8cceceb18023201ca5634903599a8dce91
+- witness_id: positive-peer-enters
+  kind: positive
+  description: Waiting successor receives and enters.
+  steps:
+  - *id004
+  - *id003
+  - *id005
+  - &id006
+    action: Enter
+    arguments:
+    - '1'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:207b588354b861552f152761e08dcf7c31178f36ced839a139e4bba8843bfe8c
+- witness_id: positive-peer-exits
+  kind: positive
+  description: Successor completes its critical section.
+  steps:
+  - *id004
+  - *id003
+  - *id005
+  - *id006
+  - &id013
+    action: Exit
+    arguments:
+    - '1'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:d7cb94d83d8364e4385461de0c70a08a14154f3afc12ad8a377d42ebdee51e5b
+- witness_id: positive-roundtrip
+  kind: positive
+  description: The token completes one ring circuit.
+  steps:
+  - *id003
+  - *id005
+  - &id010
+    action: Send
+    arguments:
+    - '1'
+    post: {}
+  - &id011
+    action: Deliver
+    arguments:
+    - '0'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:855dac0f9ce64ecc60bf4de4db31c83ccca987a5a1d3746582edfb67ded81fc7
+- witness_id: positive-drop
+  kind: positive
+  description: A pre-final token message is lost.
+  steps:
+  - *id003
+  - &id007
+    action: Drop
+    arguments:
+    - '1'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:8699f9c5859764f589380f8cbd5b4ac21253353eeb47f0546f952946a0e9ab85
+- witness_id: positive-timeout
+  kind: positive
+  description: The detector advances after loss.
+  steps:
+  - *id003
+  - *id007
+  - &id008
+    action: TickTimeout
+    arguments: []
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ed372fc901f60739fe040f43284e21a2670c64b793690d74c2d621f753378612
+- witness_id: positive-regenerate
+  kind: positive
+  description: Coordinator regenerates the next epoch.
+  steps:
+  - *id003
+  - *id007
+  - *id008
+  - &id009
+    action: Regenerate
+    arguments:
+    - '2'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:f547140df0629011909259a7ca07b3d24f76345326389c7b88609970d7cb7444
+- witness_id: positive-final-delivery
+  kind: positive
+  description: A final-epoch token is delivered.
+  steps:
+  - *id003
+  - *id007
+  - *id008
+  - *id009
+  - *id003
+  - *id005
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:bbee66dd689a577750f4eb3812bb6592aa5710f13013b69746546e5c657d68ed
+- witness_id: positive-final-peer-service
+  kind: positive
+  description: Peer enters under recovered epoch.
+  steps:
+  - *id004
+  - *id003
+  - *id007
+  - *id008
+  - *id009
+  - *id003
+  - *id005
+  - *id006
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:98be289df7e182681004ec0b2eb468c3133314f709db9b5e1b74ba83c966fe00
+- witness_id: positive-request-survives-loss
+  kind: positive
+  description: A request remains pending through recovery.
+  steps:
+  - *id004
+  - *id003
+  - *id007
+  - *id008
+  - *id009
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:05e11bbdbf448bf638e4dc7cdd902ce9fba704d53759a2c6f68463fbe35688cd
+- witness_id: positive-coord-after-roundtrip
+  kind: positive
+  description: Coordinator enters after a complete circuit.
+  steps:
+  - *id003
+  - *id005
+  - *id010
+  - *id011
+  - *id001
+  - *id002
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:31c893d9a8d39a5a0b15b58c680c1a2b1f1225b6b0bcc7e6607be9ec8be7256c
+- witness_id: positive-two-services
+  kind: positive
+  description: Both processes are served in order.
+  steps:
+  - *id001
+  - *id002
+  - *id012
+  - *id003
+  - *id005
+  - *id004
+  - *id006
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:da1b68b19d2c57ef9d529316efe59d6dfa56be22a1094627f9fb191a33bb3de8
+- witness_id: positive-loss-after-request
+  kind: positive
+  description: Holder requests and exits before a later loss.
+  steps:
+  - *id001
+  - *id002
+  - *id012
+  - *id003
+  - *id007
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:d2dd9e7b011b6d8043300d1c8c0140d14352777d3b7f8c9112e6b3af0a026330
+- witness_id: positive-final-circuit
+  kind: positive
+  description: Recovered token completes a circuit.
+  steps:
+  - *id003
+  - *id007
+  - *id008
+  - *id009
+  - *id003
+  - *id005
+  - *id010
+  - *id011
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:26a3a91f8c7dcdfa8bee28482c24dd5de0b52330eec8a50280a8bca2f798c285
+- witness_id: positive-recovered-coord-service
+  kind: positive
+  description: Coordinator enters immediately after regeneration.
+  steps:
+  - *id003
+  - *id007
+  - *id008
+  - *id009
+  - *id001
+  - *id002
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:6f9f5c7a245c9555e2e98212d05a6ed7c2b5176aa57600b8c09967da8bada965
+- witness_id: negative-enter-peer-initial
+  kind: negative
+  description: A nonholder cannot enter.
+  steps:
+  - *id004
+  - *id006
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:4035b11a28254d4dfa2a42b5b313a5c56614c237046b999afd678f7bc68965c4
+- witness_id: negative-exit-idle
+  kind: negative
+  description: An idle process cannot exit.
+  steps:
+  - *id012
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:43f6e32fc0eb7f193845214430f56ef6a2fe1161109a4af9e7496c87eab890a5
+- witness_id: negative-request-twice
+  kind: negative
+  description: A waiting process cannot request twice.
+  steps:
+  - *id001
+  - *id001
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:0078d96f0d71bb2b5b56274d37d8293fc9f54fbe0d1d09508651bbb650562c25
+- witness_id: negative-send-waiting
+  kind: negative
+  description: A waiting holder cannot send.
+  steps:
+  - *id001
+  - *id003
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:2940b006813a9238e2dbe0e4f8e204c7134eb331f4262d55ab96193916b3f016
+- witness_id: negative-send-critical
+  kind: negative
+  description: A critical holder cannot send.
+  steps:
+  - *id001
+  - *id002
+  - *id003
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ccef5545e5bd0af3459fd1a0d31c29c0a416e4eb883c843149d11765956f15cc
+- witness_id: negative-send-nonholder
+  kind: negative
+  description: A nonholder cannot send.
+  steps:
+  - *id003
+  - *id003
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:e7453972e78e68498b99ef0e9bcb5441230bbdd6cde5c975632af5bf8406164f
+- witness_id: negative-deliver-without-message
+  kind: negative
+  description: Delivery needs an addressed message.
+  steps:
+  - *id005
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:f61e132cc815f62cdd7e2e7f4161fba5aa8098c0b17a35d5420fd4eeef6e9bbe
+- witness_id: negative-deliver-wrong-destination
+  kind: negative
+  description: Only the addressed successor can receive.
+  steps:
+  - *id003
+  - *id011
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:0f5e89281a83e6645f8966caf21cd33f27f351a8635a00f96d521aa28bdc5294
+- witness_id: negative-drop-without-message
+  kind: negative
+  description: Loss needs an in-flight token.
+  steps:
+  - *id007
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:f7e396a8eb6d425e4b9323f8de9e68862316fcbcccc6e98829b9705d37984e0e
+- witness_id: negative-drop-wrong-destination
+  kind: negative
+  description: Only the addressed message can be lost.
+  steps:
+  - *id003
+  - action: Drop
+    arguments:
+    - '0'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:407b69ae26a33231c877363f8942234a00d87420f22a8af8df80b0c716a41074
+- witness_id: negative-timeout-with-holder
+  kind: negative
+  description: Detector cannot advance while token held.
+  steps:
+  - *id008
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:dd4f16994a914d6669b035276dbaa74faddadc3c19aa89dc6cf05663c9486dab
+- witness_id: negative-timeout-inflight
+  kind: negative
+  description: Detector cannot advance while token is in flight.
+  steps:
+  - *id003
+  - *id008
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:4615e4908c1a512bd77ec20e194b8c0cb0952d2ef06324ecfe8b075c2718842d
+- witness_id: negative-regenerate-before-timeout
+  kind: negative
+  description: Recovery cannot occur immediately after loss.
+  steps:
+  - *id003
+  - *id007
+  - *id009
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:5aef38f0fc7ffe60974058797f98e9a88dac9a708c6951160c98a18fd0d27c65
+- witness_id: negative-regenerate-with-token
+  kind: negative
+  description: Recovery cannot duplicate a held token.
+  steps:
+  - *id009
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:db745b1429012e93bf83267aa780ccafeecc758bc6d789546573f09af386c70a
+- witness_id: negative-regenerate-wrong-epoch
+  kind: negative
+  description: Recovery must use the exact next epoch.
+  steps:
+  - *id003
+  - *id007
+  - *id008
+  - action: Regenerate
+    arguments:
+    - '1'
+    post: {}
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:8caf4f4da82bd23bc2f8a8a8b23880fc6cdae4272844be9c1f359c8e33a02585
+- witness_id: negative-drop-final
+  kind: negative
+  description: The final epoch is loss-free.
+  steps:
+  - *id003
+  - *id007
+  - *id008
+  - *id009
+  - *id003
+  - *id007
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:c0cdfc78e55f666cbd1e13f845f6d42c442ba7ed1581720d864ae7f602091da1
+- witness_id: negative-enter-after-send
+  kind: negative
+  description: A sender no longer holds the token.
+  steps:
+  - *id001
+  - *id003
+  - *id002
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:1a7bc697d5bd34cfe606152c58d898c0caa597a91dbff25f89864c03c9c3dda5
+- witness_id: negative-enter-before-delivery
+  kind: negative
+  description: A waiting destination cannot enter while message is in flight.
+  steps:
+  - *id004
+  - *id003
+  - *id006
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:63c50321dd791b61127786a816af596a6e72947751f7e2941af624d7385e0fd7
+- witness_id: negative-exit-waiting
+  kind: negative
+  description: A waiting process cannot exit.
+  steps:
+  - *id004
+  - *id013
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:f965da762968d0aaf32a47786d42c798f1e5066e9d8f1871b352febcd11401ed
+- witness_id: negative-deliver-twice
+  kind: negative
+  description: Delivery does not duplicate a token.
+  steps:
+  - *id003
+  - *id005
+  - *id005
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:7532453c540ba5cf689afd3b08f74a0ac7ff160eddccc0a9fecd8d02876862eb

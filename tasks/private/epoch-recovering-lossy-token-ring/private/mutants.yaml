@@ -1,0 +1,169 @@
+schema_version: '1.0'
+task_id: epoch-recovering-lossy-token-ring
+mutants:
+- mutant_id: request-no-idle
+  kind: dropped_guard
+  description: Allow repeated requests.
+  changed_assumption: Allow repeated requests.
+  distinguishing_witness: negative-request-twice
+  machine_distinguished: true
+  audit_result_digest: sha256:09011f585131b4c2b491e44d317f580ba3ae53ce709ae44ea7c58d9167a5aece
+  failed_gates:
+  - negative_exclusion
+  - over_specification
+  - liveness
+- mutant_id: enter-no-holder
+  kind: dropped_guard
+  description: Allow a waiting nonholder to enter.
+  changed_assumption: Allow a waiting nonholder to enter.
+  distinguishing_witness: negative-enter-peer-initial
+  machine_distinguished: true
+  audit_result_digest: sha256:5b01161504c09fcb076cbafa169eb8d2c002c51fe8028368b0d962f5f1755101
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+- mutant_id: exit-no-critical
+  kind: dropped_guard
+  description: Allow exit outside critical.
+  changed_assumption: Allow exit outside critical.
+  distinguishing_witness: negative-exit-idle
+  machine_distinguished: true
+  audit_result_digest: sha256:890cef0cc82ff238c1d1e50cd76b8ee6de69e521f707ae30e6f756a50cf2b969
+  failed_gates:
+  - negative_exclusion
+  - over_specification
+  - liveness
+- mutant_id: send-no-idle
+  kind: dropped_guard
+  description: Allow a waiting or critical holder to send.
+  changed_assumption: Allow a waiting or critical holder to send.
+  distinguishing_witness: negative-send-waiting
+  machine_distinguished: true
+  audit_result_digest: sha256:826e3510e8c31ba81eed84127fb84e8eaa9d2d3712cb3fad63bd89da702d8a68
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+- mutant_id: send-no-holder
+  kind: dropped_guard
+  description: Allow a nonholder to send.
+  changed_assumption: Allow a nonholder to send.
+  distinguishing_witness: negative-send-nonholder
+  machine_distinguished: true
+  audit_result_digest: sha256:ecef7fc293a19c25904bb2d85337f52a16717718281d9f7594cdd09ca9a088b3
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+- mutant_id: send-to-self
+  kind: reordered_message
+  description: Address a send back to its sender.
+  changed_assumption: Address a send back to its sender.
+  distinguishing_witness: positive-deliver
+  machine_distinguished: true
+  audit_result_digest: sha256:e3a01d3b0e3bc07ffeb4cea7706bfda3808034b0ed7facd4e33839d7489806af
+  failed_gates:
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - liveness
+- mutant_id: deliver-wrong-address
+  kind: reordered_message
+  description: Deliver any in-flight token to any process.
+  changed_assumption: Deliver any in-flight token to any process.
+  distinguishing_witness: negative-deliver-wrong-destination
+  machine_distinguished: true
+  audit_result_digest: sha256:fd3a2c78710647037ce68c89ac3009ae4bfd4bcb6875530d8a4b42cc44b00588
+  failed_gates:
+  - negative_exclusion
+  - over_specification
+- mutant_id: deliver-duplicates
+  kind: duplicate_message
+  description: Delivery leaves the message in flight.
+  changed_assumption: Delivery leaves the message in flight.
+  distinguishing_witness: negative-deliver-twice
+  machine_distinguished: true
+  audit_result_digest: sha256:7c7d3a2a1674b0c45534797af8fee7bfe8ad356238d44e547a55ef9aab388470
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+- mutant_id: drop-final
+  kind: fault_model_omission
+  description: Permit loss in the final epoch.
+  changed_assumption: Permit loss in the final epoch.
+  distinguishing_witness: negative-drop-final
+  machine_distinguished: true
+  audit_result_digest: sha256:e6fd499ed4ca449c56f3c38ccaf6cfea7ef8c058a36ed19e92453e75db2d856f
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - over_specification
+  - safety
+  - liveness
+- mutant_id: timeout-with-token
+  kind: dropped_guard
+  description: Advance timeout even while a token exists.
+  changed_assumption: Advance timeout even while a token exists.
+  distinguishing_witness: negative-timeout-with-holder
+  machine_distinguished: true
+  audit_result_digest: sha256:d814d755b10088fb0effd995ad2aacc5f87a0a6f67bc72f8eab24a13b382ca2a
+  failed_gates:
+  - negative_exclusion
+  - over_specification
+- mutant_id: regenerate-early
+  kind: dropped_guard
+  description: Regenerate before the threshold.
+  changed_assumption: Regenerate before the threshold.
+  distinguishing_witness: negative-regenerate-before-timeout
+  machine_distinguished: true
+  audit_result_digest: sha256:f8a3dc9a48040cfffbc0a33614d907491b6de1a1c6659b59d5779d9fa2833876
+  failed_gates:
+  - positive_inclusion
+  - negative_exclusion
+  - over_specification
+  - robustness
+- mutant_id: regenerate-same-epoch
+  kind: stale_epoch
+  description: Regenerate without advancing the epoch.
+  changed_assumption: Regenerate without advancing the epoch.
+  distinguishing_witness: negative-regenerate-wrong-epoch
+  machine_distinguished: true
+  audit_result_digest: sha256:33c45f341225b9a6a9f73cb3d9385aac62ed61ffafca97c7609f2587c1ec56f8
+  failed_gates:
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - robustness
+- mutant_id: omit-delivery-fairness
+  kind: weakened_fairness
+  description: Remove strong delivery fairness.
+  changed_assumption: Remove strong delivery fairness.
+  distinguishing_witness: candidate-liveness
+  machine_distinguished: true
+  audit_result_digest: sha256:b264d4e054a3d5d4c91936e2fc8a8c723424b1b6b958866005f850dcdc3880c1
+  failed_gates:
+  - positive_inclusion
+  - negative_exclusion
+  - liveness
+- mutant_id: weak-send-fairness
+  kind: weakened_fairness
+  description: Use weak rather than strong send fairness.
+  changed_assumption: Use weak rather than strong send fairness.
+  distinguishing_witness: candidate-liveness
+  machine_distinguished: true
+  audit_result_digest: sha256:1288b8d6f1db348264ddeb348efec38df0ce3aced0c324305f261cc585dbaa0b
+  failed_gates:
+  - liveness

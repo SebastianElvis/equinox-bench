@@ -600,3 +600,15 @@ sources:
     license_verified: true
     public_tla_exposure: none
     notes: Archival artifact candidate for the worker wake/sleep coordination protocol used by several OpenCilk runtime variants. The task opportunity is the concurrency-control state machine, not performance reproduction; an operational paper audit and a small finite scheduler abstraction are required before admission.
+  - source_id: expert-variant-token-ring-loss-recovery
+    title: Epoch-Recovering Lossy Token Ring
+    kind: newly_authored_semantic_variant
+    url: https://www.cs.utexas.edu/~EWD/transcriptions/EWD04xx/EWD426.html
+    revision: null
+    venue: TLA-AgentBench expert-designed variant
+    year: 2026
+    doi: null
+    license: CC-BY-4.0 prompt; Apache-2.0 oracle and curation code
+    license_verified: true
+    public_tla_exposure: full
+    notes: A genuine semantic variant of reliable token-ring mutual exclusion. It adds split lossy transfer, a bounded absence detector, monotonically increasing recovery epochs, and a loss-free final epoch needed for finite-scope liveness. Dijkstra EWD426 and the MIT-licensed TLA+ Examples corpus establish the lineage and recovery motivation; the operational variant is newly authored.

@@ -1,6 +1,6 @@
 # TLA-AgentBench construction plan
 
-Last updated: 2026-07-19
+Last updated: 2026-07-20
 
 ## Objective
 
@@ -55,6 +55,12 @@ and robustness gates. It supports direct TLA+ and PlusCal, private oracle
 wrappers, deterministic trace replay, action coverage, mutation evidence,
 redacted output, and networkless Docker execution. Security regression tests
 cover malicious layouts and collisions with public/private evaluator modules.
+PlusCal mode now requires an actual embedded algorithm block, and a generated
+post-translation interface module makes SANY resolve every required action at
+its exact arity. Transparent, injective adapters from public parameters to
+distinct `PC*` generated labels are allowed; they do not bypass any semantic
+gate. This removes compiler-ABI blockers while preserving the requirement that
+the observable transition itself come from the PlusCal label.
 The Docker wrapper now derives its aggregate timeout from every sequential
 inner stage and force-removes named containers on timeout; this replaced a
 fixed 900-second cap that could preempt a healthy large private suite and leak
@@ -173,6 +179,16 @@ The two current artifact tasks remain valid curated tasks outside the
 composition-frozen 30-task pilot. The replacements must not enter the registry
 until their prompts, independent oracles, traces, mutants, fairness cases,
 source links, and Docker goldens are complete.
+
+Outside the composition-frozen pilot, `epoch-recovering-lossy-token-ring` is
+now the fiftieth committed task package. It is a distributed semantic variant
+with split lossy delivery, bounded absence detection, epoch-fenced
+regeneration, and a loss-free final epoch. At final digest `e2adb924...`,
+direct TLA+ and genuine PlusCal both pass all ten local gates, all 40 projected
+traces validate, the evaluator API audit passes, and 14/14 retained mutants
+are killed. Its rationale describes what it models, why it was selected, and
+links both the reliable TLA+ lineage and Dijkstra's recovery source. Pinned
+networkless-Docker refreezes remain required before release acceptance.
 
 Pilot 11, `hazard-protected-ms-queue`, is machine-complete. It composes the
 Michael-Scott lock-free queue with generation-tagged hazard-pointer

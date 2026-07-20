@@ -1,0 +1,7 @@
+schema_version: "1.0"
+task_id: epoch-recovering-lossy-token-ring
+cases:
+  - {case_id: fully-fair-final-epoch, description: "All declared fairness plus loss-free final epoch serves every waiter.", fairness_variant: "declared weak and strong fairness", expected_liveness: true, check_id: hidden-liveness}
+  - {case_id: holder-stutters, description: "Without strong send fairness an idle holder can stutter while a successor waits.", fairness_variant: "omit Send fairness", expected_liveness: false, check_id: hidden-liveness}
+  - {case_id: delivery-starves, description: "Without strong delivery fairness repeatedly addressed messages can lose every scheduling race.", fairness_variant: "omit Deliver fairness", expected_liveness: false, check_id: hidden-liveness}
+  - {case_id: timeout-stutters, description: "Without timeout fairness the system can remain empty forever after loss.", fairness_variant: "omit TickTimeout fairness", expected_liveness: false, check_id: hidden-liveness}
