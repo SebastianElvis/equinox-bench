@@ -1,0 +1,346 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [
+    {
+      "operator_export_candidate_rank": 1,
+      "reason": "configured_spec_alias_not_verified",
+      "source_bytes": 243,
+      "task_id": "lamport-fast-mutual-exclusion"
+    },
+    {
+      "operator_export_candidate_rank": 2,
+      "reason": "configured_spec_alias_not_verified",
+      "source_bytes": 304,
+      "task_id": "boulangerie-model-checker"
+    },
+    {
+      "operator_export_candidate_rank": 3,
+      "reason": "configured_spec_alias_not_verified",
+      "source_bytes": 546,
+      "task_id": "bosco-byzantine-consensus"
+    },
+    {
+      "operator_export_candidate_rank": 4,
+      "reason": "configured_spec_alias_not_verified",
+      "source_bytes": 600,
+      "task_id": "ringmaster-checkpoint-coordination"
+    },
+    {
+      "operator_export_candidate_rank": 5,
+      "reason": "configured_spec_alias_not_verified",
+      "source_bytes": 612,
+      "task_id": "crash-fault-folklore-broadcast"
+    },
+    {
+      "operator_export_candidate_rank": 6,
+      "reason": "configured_spec_alias_not_verified",
+      "source_bytes": 635,
+      "task_id": "lamport-clocked-mutual-exclusion"
+    },
+    {
+      "operator_export_candidate_rank": 7,
+      "reason": "configured_spec_alias_not_verified",
+      "source_bytes": 1467,
+      "task_id": "disruptor-spmc-apalache"
+    },
+    {
+      "operator_export_candidate_rank": 8,
+      "reason": "configured_spec_alias_not_verified",
+      "source_bytes": 1493,
+      "task_id": "one-communication-step-consensus"
+    },
+    {
+      "operator_export_candidate_rank": 9,
+      "reason": "configured_spec_alias_not_verified",
+      "source_bytes": 1595,
+      "task_id": "disruptor-mpmc-apalache"
+    },
+    {
+      "operator_export_candidate_rank": 10,
+      "reason": "init_next_not_verified",
+      "source_bytes": 1704,
+      "task_id": "cometbft-light-client-supervisor"
+    },
+    {
+      "operator_export_candidate_rank": 11,
+      "reason": "excluded_by_report",
+      "source_bytes": 4783,
+      "task_id": "asynchronous-termination-abstraction"
+    },
+    {
+      "operator_export_candidate_rank": 12,
+      "reason": "excluded_by_report",
+      "source_bytes": 5858,
+      "task_id": "asynchronous-byzantine-agreement"
+    },
+    {
+      "operator_export_candidate_rank": 13,
+      "reason": "excluded_by_report",
+      "source_bytes": 6272,
+      "task_id": "simplified-fast-paxos"
+    },
+    {
+      "operator_export_candidate_rank": 14,
+      "reason": "excluded_by_report",
+      "source_bytes": 6607,
+      "task_id": "disruptor-spmc"
+    },
+    {
+      "operator_export_candidate_rank": 15,
+      "reason": "init_next_not_verified",
+      "source_bytes": 7522,
+      "task_id": "cometbft-light-client-attacks"
+    },
+    {
+      "operator_export_candidate_rank": 16,
+      "reason": "excluded_by_report",
+      "source_bytes": 8615,
+      "task_id": "safra-asynchronous-termination"
+    },
+    {
+      "operator_export_candidate_rank": 17,
+      "reason": "excluded_by_report",
+      "source_bytes": 8832,
+      "task_id": "bosco-one-step-core"
+    },
+    {
+      "operator_export_candidate_rank": 18,
+      "reason": "excluded_by_report",
+      "source_bytes": 9143,
+      "task_id": "disruptor-mpmc"
+    },
+    {
+      "operator_export_candidate_rank": 19,
+      "reason": "excluded_by_report",
+      "source_bytes": 10374,
+      "task_id": "herlihy-wing-prophecy-queue"
+    },
+    {
+      "operator_export_candidate_rank": 20,
+      "reason": "excluded_by_report",
+      "source_bytes": 13871,
+      "task_id": "ccf-consistency-generic"
+    },
+    {
+      "operator_export_candidate_rank": 21,
+      "reason": "excluded_by_report",
+      "source_bytes": 13880,
+      "task_id": "lock-based-linked-list-queue"
+    }
+  ],
+  "execution": {
+    "audited_config_binding_retry": false,
+    "audited_configured_spec_alias_retry": true,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "config_binding_policy": "disabled",
+    "configured_spec_alias_policy": "source_grounded_configured_spec_alias_v1",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-21",
+  "official_pass": null,
+  "probe_version": "declared-surface-configured-spec-percolator-alias-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "b79c8c31bc0f0dbb47455a9d109d73c7562680e52de584199882e14c507930b2",
+    "classification": "high_confidence_declared_surface",
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "exclude_reports": [
+      {
+        "path": "registry/declared-surface-configured-spec-first10-v1.json",
+        "sha256": "2b9f1ed4874820093e28bb99c9dadd01c52e589edbd8960c2e5b86bf438af2bf"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-second5-v1.json",
+        "sha256": "51d2b36e807931f326564f011a880709d0c1a19825c91e744562c8b1691467d2"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-third4-v1.json",
+        "sha256": "57d76d4acf0ca0250e7df9c1226a379c4e81a854ffdda1668554ffd15d6bc81c"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-btree-override-v1.json",
+        "sha256": "67047ca870fb6a1e78fa7631c389666c0dd70bb8a539977bccd5c3193603d121"
+      }
+    ],
+    "excluded_task_ids": [
+      "aiorwlock-current-production",
+      "asynchronous-byzantine-agreement",
+      "asynchronous-termination-abstraction",
+      "asyncio-lock-canceled-waiter-bug",
+      "asyncio-lock-canceled-waiter-fix",
+      "bosco-one-step-core",
+      "bounded-btree-operations",
+      "ccf-consistency-generic",
+      "ccf-multi-node-consistency",
+      "disruptor-mpmc",
+      "disruptor-spmc",
+      "hazmat-secret-store-recovery",
+      "herlihy-wing-prophecy-queue",
+      "lock-based-linked-list-queue",
+      "multiple-consumer-single-producer-queue",
+      "poison-pill-blocking-queue",
+      "safra-asynchronous-termination",
+      "simplified-fast-paxos",
+      "two-phase-commit-protocol",
+      "voucher-transaction-lifecycle"
+    ],
+    "frozen_input": null,
+    "frozen_input_sha256": null,
+    "frozen_task_ids": null,
+    "init_next_resolution_policy": "source_grounded_configured_spec_alias_v1",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true
+  },
+  "summary": {
+    "by_classification": {
+      "infrastructure_error": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "candidate_init_operator_path": [
+        "Init"
+      ],
+      "candidate_next_operator_path": [
+        "Next"
+      ],
+      "classification": "infrastructure_error",
+      "config_local_path": "upstream/Percolator/Test1.cfg",
+      "config_sha256": "50bd414f342d5d27cb9ca135f63f6cf28494a3d0c666e2819746e39ba1137072",
+      "config_upstream_path": "Percolator/Test1.cfg",
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/Percolator/Test1.cfg",
+          "sha256": "50bd414f342d5d27cb9ca135f63f6cf28494a3d0c666e2819746e39ba1137072",
+          "specification": {
+            "directive_line": 14,
+            "line": 14,
+            "name": "PercolatorSpec",
+            "name_line": 15,
+            "name_text": "PercolatorSpec",
+            "text": "SPECIFICATION"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 15022,
+            "local_path": "breadth-tasks/pingcap-percolator/upstream/Percolator/Percolator.tla",
+            "module": "Percolator",
+            "sha256": "a7f3d8327966c5b1cb715cc80b06392f750757f28c97d9bc61e6a30fb600a114"
+          }
+        ],
+        "operators": {
+          "init": {
+            "module": "Percolator",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 275,
+            "source_path": "breadth-tasks/pingcap-percolator/upstream/Percolator/Percolator.tla",
+            "source_sha256": "a7f3d8327966c5b1cb715cc80b06392f750757f28c97d9bc61e6a30fb600a114",
+            "source_text": "Init =="
+          },
+          "next": {
+            "module": "Percolator",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 273,
+            "source_path": "breadth-tasks/pingcap-percolator/upstream/Percolator/Percolator.tla",
+            "source_sha256": "a7f3d8327966c5b1cb715cc80b06392f750757f28c97d9bc61e6a30fb600a114",
+            "source_text": "Next == \\E c \\in CLIENT : ClientOp(c)"
+          }
+        },
+        "root": {
+          "module": "Percolator",
+          "source_path": "breadth-tasks/pingcap-percolator/upstream/Percolator/Percolator.tla",
+          "source_sha256": "a7f3d8327966c5b1cb715cc80b06392f750757f28c97d9bc61e6a30fb600a114"
+        },
+        "specification_definition": {
+          "body_end_line": 298,
+          "line": 296,
+          "name": "PercolatorSpec",
+          "text": "PercolatorSpec == Init /\\ [][Next]_vars"
+        }
+      },
+      "constants": [
+        "CLIENT",
+        "CLIENT_PRIMARY_KEY",
+        "KEY"
+      ],
+      "directions": {},
+      "docker_returncode": 1,
+      "domain": "distributed",
+      "error": "{\n  \"valid\": false,\n  \"error\": \"undeclared root-level finite operator override: c1, c2, c3\"\n}\n",
+      "header_rename": {
+        "byte_start": 39,
+        "candidate_sha256": "eb22428f21261820abe2f3a84edba4bd56090012de5e03a2b7f997db16ec3972",
+        "from": "Percolator",
+        "reversible_header_only": true,
+        "source_sha256": "a7f3d8327966c5b1cb715cc80b06392f750757f28c97d9bc61e6a30fb600a114",
+        "to": "Solution"
+      },
+      "init_next_operator_evidence": null,
+      "manifest_path": "breadth-tasks/pingcap-percolator/breadth-task.yaml",
+      "module_name": "Percolator",
+      "official_pass": null,
+      "operator_export_candidate_rank": 22,
+      "oracle_init_operator_path": [
+        "Init"
+      ],
+      "oracle_next_operator_path": [
+        "Next"
+      ],
+      "package_path": "breadth-tasks/pingcap-percolator",
+      "scope": {
+        "constants_only": "CONSTANT\n  c1 = c1\n  c2 = c2\n  c3 = c3\n  KEY <- Key\n  CLIENT <- Client\n  CLIENT_PRIMARY_KEY <- ClientPrimaryKey",
+        "constants_only_sha256": "4f5f917549226502e71c9a88d018b20ededdc7b8fd99f8b38ddc10cda6cbcd15",
+        "source_config_local_path": "upstream/Percolator/Test1.cfg",
+        "source_config_sha256": "50bd414f342d5d27cb9ca135f63f6cf28494a3d0c666e2819746e39ba1137072",
+        "source_config_upstream_path": "Percolator/Test1.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": null,
+      "semantic_pass": null,
+      "source_bytes": 15022,
+      "source_path": "breadth-tasks/pingcap-percolator/upstream/Percolator/Percolator.tla",
+      "source_sha256": "a7f3d8327966c5b1cb715cc80b06392f750757f28c97d9bc61e6a30fb600a114",
+      "task_id": "pingcap-percolator",
+      "toolchain": null,
+      "variables": [
+        "client_key",
+        "client_state",
+        "client_ts",
+        "key_data",
+        "key_last_read_ts",
+        "key_lock",
+        "key_si",
+        "key_write",
+        "next_ts"
+      ]
+    }
+  ]
+}
