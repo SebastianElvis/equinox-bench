@@ -25,6 +25,7 @@ The external closure is exactly `FiniteSetsExt`, `Folds`, `Functions`, and
 
 ## Status
 
-The importer copied both repositories byte-for-byte. The primary upstream
-configuration completed under the pinned TLC toolchain, so the package is
-`smoke_validated`; its source-grounded prompt remains uncertified.
+The importer copied both repositories byte-for-byte, and the primary upstream
+configuration completed under the pinned TLC toolchain. The operational
+reconstruction is complete, so the package is `prompt_ready`; hidden semantic
+tests are not yet attached.

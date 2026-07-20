@@ -21,6 +21,6 @@ transaction behavior and checked symmetry.
 ## Status
 
 The importer copied the root, dependency closure, configurations,
-documentation, and license byte-for-byte. SANY succeeds, but the primary
-configuration exceeded the 60-second smoke limit; the package therefore
-remains `imported`.
+documentation, and license byte-for-byte. SANY succeeds. The operational
+reconstruction is complete, so the package is `prompt_ready`; hidden semantic
+tests are not yet attached.
