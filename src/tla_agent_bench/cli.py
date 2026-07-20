@@ -11,6 +11,7 @@ from .io import dump_json
 from .agents import AgentKind, AgentLimits, run_agent
 from .artifact_provenance import validate_artifact_provenance
 from .baselines import summarize_agent_runs
+from .breadth import import_breadth_task, validate_breadth_task
 from .curation import (
     audit_evaluator_api,
     audit_trace_corpus,
@@ -73,6 +74,19 @@ def _parser() -> argparse.ArgumentParser:
         type=Path,
         help="task root containing declared files (defaults to manifest directory)",
     )
+
+    validate_breadth = sub.add_parser("validate-breadth-task")
+    validate_breadth.add_argument("manifest", type=Path)
+    validate_breadth.add_argument(
+        "--root",
+        type=Path,
+        help="package root containing imported files (defaults to manifest directory)",
+    )
+
+    import_breadth = sub.add_parser("import-breadth-task")
+    import_breadth.add_argument("manifest", type=Path)
+    import_breadth.add_argument("--checkout", type=Path, required=True)
+    import_breadth.add_argument("--output", type=Path, required=True)
 
     summarize = sub.add_parser("summarize")
     summarize.add_argument("results", type=Path)
@@ -179,6 +193,18 @@ def main(argv: list[str] | None = None) -> int:
             _, result = validate_artifact_provenance(
                 args.manifest,
                 task_root=args.root,
+            )
+            print(json.dumps(result, indent=2, sort_keys=True))
+            return 0
+        if args.command == "validate-breadth-task":
+            _, result = validate_breadth_task(args.manifest, package_root=args.root)
+            print(json.dumps(result, indent=2, sort_keys=True))
+            return 0
+        if args.command == "import-breadth-task":
+            _, result = import_breadth_task(
+                args.manifest,
+                checkout=args.checkout,
+                output=args.output,
             )
             print(json.dumps(result, indent=2, sort_keys=True))
             return 0

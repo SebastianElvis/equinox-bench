@@ -1,0 +1,21 @@
+schema_version: "1.0"
+task_id: upstream-protocol-family
+domain: distributed
+category: consensus
+source:
+  repository: https://github.com/example/protocol
+  commit: 0123456789abcdef0123456789abcdef01234567
+  root: spec/Protocol.tla
+  configs:
+    - spec/Protocol.cfg
+  documents:
+    - spec/README.md
+  module_search_paths: []
+  license:
+    identifier: Apache-2.0
+    url: https://github.com/example/protocol/blob/0123456789abcdef0123456789abcdef01234567/LICENSE
+    upstream_path: LICENSE
+local_files: []
+prompt_path: prompt.md
+status: inventoried
+notes: Example only; not a benchmark task.
