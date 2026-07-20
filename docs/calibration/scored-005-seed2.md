@@ -83,3 +83,36 @@ Sol:
 
 The raw trajectories, run manifests, generated workspaces, and logs remain
 under the ignored local `results/baselines/` evidence store.
+
+## Resource-attested Fable rerun
+
+The first post-attestation seed-2 launch ended after 147,191 verified tokens,
+seven tool calls, and 525.719 seconds because the provider closed the
+response mid-stream. Claude Code reported `terminal_reason: api_error` and
+“Connection closed mid-response.” The runner correctly classified this as an
+ineligible provider transport failure. Its preserved evidence hashes are:
+
+- `run.json`:
+  `sha256:faac7e821bde3937bbc68fc85c7681f49c351f8f9e6d40361cc43043df04b606`
+- `trajectory.jsonl`:
+  `sha256:092c9c7da405aef2286c3ffdf834f850a58ccf45ff6e871bc76693ce671adda4`
+- empty `stderr.log`:
+  `sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
+
+The immediate same-seed retry now occupies the official slot. Its preflight
+recorded 10 effective CPUs and 17,250,099,200 effective bytes against the
+requested 8 CPUs and 17,179,869,184 bytes. Fable 5 used 303,187
+runtime-metered tokens, eight tool calls, and 803.640 seconds before official
+per-invocation enforcement terminated it without `submission.json`. This is
+an eligible token-limit and invalid-package failure with no semantic score.
+
+- Attested retry `run.json`:
+  `sha256:b6151ee106edd1536a9a146a0a156050405d9cdee1cd2d3271272107fd975e8c`
+- Attested retry `trajectory.jsonl`:
+  `sha256:fa9b2f1c0825cfb55d81eecee7b8587374560d3ce00e36140464746b8b618e47`
+- Attested retry empty `stderr.log`:
+  `sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
+
+Together with attested seeds 1 and 3, this establishes Fable 5's first
+verified three-run task score: 0% mean pass@1 on `scored-005`. All three
+eligible attempts exhausted the token budget without a valid package.
