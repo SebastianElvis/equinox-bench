@@ -21,8 +21,8 @@ exact-contract lint and digest-consistent Red Belly evidence freeze.
 
 | Classification | Tasks | Meaning |
 |---|---:|---|
-| PASS | 41 | Manifest and prompt expose the exact representation used privately, with current executable evidence. |
-| STATIC-READY | 8 | Exact manifest contract passes static lint; digest-bound traces, mutants, goldens, and property controls still require executable refreeze. |
+| PASS | 42 | Manifest and prompt expose the exact representation used privately, with current executable evidence. |
+| STATIC-READY | 7 | Exact manifest contract passes static lint; digest-bound traces, mutants, goldens, and property controls still require executable refreeze. |
 | PROMPT-ONLY | 0 | No remaining task relies on prose to repair an informal manifest type. |
 | BLOCKER | 0 | No remaining hidden representation choice in the audited set. |
 
@@ -77,6 +77,8 @@ No hidden action-name or action-arity mismatch was found.
 - `token-ring-mutex` (repaired as the documented complete-graph abstraction)
 - `transaction-commit` (repaired and re-frozen after the initial audit)
 - `tso-buffered-peterson` (repaired and re-frozen)
+- `tso-fenced-owner-thief-deque` (repaired and re-frozen with genuine PlusCal
+  weak-memory parity)
 - `two-turnstile-barrier` (repaired and re-frozen with genuine PlusCal parity
   and isolated candidate-property controls)
 - `two-phase-commit-with-backup-manager` (repaired and re-frozen)
@@ -98,7 +100,7 @@ they remain non-release-ready until the serial refreeze described in
 - private: `byzantine-transaction-fallback`, `chase-lev-work-stealing-deque`,
   `dependency-sensitive-leaderless-commit`, `drift-fenced-quorum-lease`,
   `hazard-protected-ms-queue`, `helped-faa-wait-free-queue`,
-  `lossy-hinted-handoff-register`, and `tso-fenced-owner-thief-deque`.
+  and `lossy-hinted-handoff-register`.
 
 ## Required candidate properties
 
