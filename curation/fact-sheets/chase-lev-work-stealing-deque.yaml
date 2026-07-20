@@ -100,4 +100,16 @@ review:
   disagreements:
     - resolved current-top versus saved-top classification for a multi-item pop
     - resolved wrapped growth copying and saved-bottom last-item CAS semantics
-  disposition: selected_for_private_pilot
+  disposition: executable_refreeze_complete
+executable_refreeze:
+  final_task_digest: sha256:8e0aca3c4c09a6df1e6c3ea2ffa7e48196d66853e11f35a60f9bca770dae16c2
+  evaluator_image: tla-agent-bench@sha256:7333fbce28926b4835304cffeaf0ad1dbe4fbba01cb7419acbae876d398f8f69
+  direct_submission_digest: sha256:933dd930ec493cc950ca8c67d4d4058ee7dce78c1bacfe002f3f4d6930454d31
+  pluscal_submission_digest: sha256:272964336a67c8d335f85e13544b7cb21644bee720795c1ce1b614d514c4244a
+  direct_and_pluscal_all_gates: passed
+  aggregate_distinct_states_per_mode: 60161
+  traces: {positive: 20, negative: 20, validated: 40}
+  mutants: {retained: 12, killed: 12, kill_rate: 1.0}
+  property_controls:
+    safety_false_failed_only: safety
+    liveness_false_failed_only: liveness

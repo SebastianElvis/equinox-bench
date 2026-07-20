@@ -21,8 +21,8 @@ exact-contract lint and digest-consistent Red Belly evidence freeze.
 
 | Classification | Tasks | Meaning |
 |---|---:|---|
-| PASS | 43 | Manifest and prompt expose the exact representation used privately, with current executable evidence. |
-| STATIC-READY | 6 | Exact manifest contract passes static lint; digest-bound traces, mutants, goldens, and property controls still require executable refreeze. |
+| PASS | 44 | Manifest and prompt expose the exact representation used privately, with current executable evidence. |
+| STATIC-READY | 5 | Exact manifest contract passes static lint; digest-bound traces, mutants, goldens, and property controls still require executable refreeze. |
 | PROMPT-ONLY | 0 | No remaining task relies on prose to repair an informal manifest type. |
 | BLOCKER | 0 | No remaining hidden representation choice in the audited set. |
 
@@ -40,6 +40,8 @@ No hidden action-name or action-arity mismatch was found.
 - `byzantine-paxos` (repaired and re-frozen after the initial audit)
 - `chang-roberts-election`
 - `certified-branch-locking`
+- `chase-lev-work-stealing-deque` (repaired and re-frozen with genuine PlusCal
+  parity)
 - `disk-paxos` (repaired and re-frozen after the initial audit)
 - `drift-fenced-quorum-lease` (repaired and re-frozen with fixed-quorum
   liveness and genuine PlusCal parity)
@@ -99,7 +101,7 @@ expressions. Their previous machine evidence predates the contract change, so
 they remain non-release-ready until the serial refreeze described in
 [`STATIC-CONTRACT-MIGRATION.md`](STATIC-CONTRACT-MIGRATION.md):
 
-- private: `byzantine-transaction-fallback`, `chase-lev-work-stealing-deque`,
+- private: `byzantine-transaction-fallback`,
   `dependency-sensitive-leaderless-commit`, `hazard-protected-ms-queue`,
   `helped-faa-wait-free-queue`,
   and `lossy-hinted-handoff-register`.

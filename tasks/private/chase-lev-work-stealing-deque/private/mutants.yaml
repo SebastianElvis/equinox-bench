@@ -7,7 +7,7 @@ mutants:
   changed_assumption: WriteBottom also publishes bottom.
   distinguishing_witness: negative-write-publishes
   machine_distinguished: true
-  audit_result_digest: sha256:e58b9392f29820331de2963c924bf6d78ec69dc89e8a4668d437c40cb4d41e09
+  audit_result_digest: sha256:7f3b899f80628754a32c93e7523ec97fc5a5b40cbb14b56966e97c5bd0c41777
   failed_gates:
   - execution
   - non_vacuity
@@ -24,7 +24,7 @@ mutants:
   changed_assumption: ClaimSteal checks current bottom instead of saved bottom.
   distinguishing_witness: positive-thief-wins-last
   machine_distinguished: true
-  audit_result_digest: sha256:e18df1d4baf12f03691bac8c319f0d5af55224dc5f6f191d1728a27a3dfcc38f
+  audit_result_digest: sha256:5d5d1109735cacad250423bf5b71f1add978cb3b5cf13972a1f54aa0779a5e76
   failed_gates:
   - positive_inclusion
   - negative_exclusion
@@ -36,7 +36,7 @@ mutants:
   changed_assumption: ClaimSteal ignores saved-top equality.
   distinguishing_witness: negative-stale-thief-succeeds
   machine_distinguished: true
-  audit_result_digest: sha256:47d724f339369d601a443cb4360cf65f2488274aedee873fef6ec7522f2cec9e
+  audit_result_digest: sha256:2982ea5a88b6d72daf1c204f097a6761b277332a2779b25ba383f409d062ee3f
   failed_gates:
   - execution
   - positive_inclusion
@@ -51,7 +51,7 @@ mutants:
   changed_assumption: Multi-item owner pop increments top.
   distinguishing_witness: negative-owner-multipop-advances-top
   machine_distinguished: true
-  audit_result_digest: sha256:c0dd2ced0539595bfd00d772a78b8e81ece4de6f001f8ae6cf863f034ea31183
+  audit_result_digest: sha256:cb1df2cba473b28d10c35dd4c125bdb832c08a55d9c06e9dd66e4e522740da95
   failed_gates:
   - execution
   - positive_inclusion
@@ -65,7 +65,7 @@ mutants:
   changed_assumption: Owner reclassifies a saved multi-item pop using current top.
   distinguishing_witness: positive-concurrent-two-success
   machine_distinguished: true
-  audit_result_digest: sha256:097c9db1bd211c80b881784e113934b0b940055cbebe62c240cf5d1bd33021da
+  audit_result_digest: sha256:fed5a4374a0912abeda0d2dd55d62baf7384d815dc0941e1361f3ba6d6ec2dd7
   failed_gates:
   - positive_inclusion
 - mutant_id: grow-without-copy
@@ -74,7 +74,7 @@ mutants:
   changed_assumption: Growth changes capacity without copying wrapped live cells.
   distinguishing_witness: positive-wrapped-growth
   machine_distinguished: true
-  audit_result_digest: sha256:3bf5c3174a77084a9160f99490d2630a8aff8db8a56e7cafcf01e921caa9b35c
+  audit_result_digest: sha256:9f4b18363faa9093518092f8b473e33204a0e65f4cf9ffe30e258462ecc22a3e
   failed_gates:
   - positive_inclusion
 - mutant_id: grow-clears-stale
@@ -83,16 +83,17 @@ mutants:
   changed_assumption: Growth clears every non-live physical cell.
   distinguishing_witness: positive-grow-retains-stale-cell
   machine_distinguished: true
-  audit_result_digest: sha256:f137024236e45bf8d13248896812d17729b3294fcfe6709758cbce14d4324431
+  audit_result_digest: sha256:9648c7af17dd1d824fd151ba02fb6ac812b398f5602ec7c556a687eb1f10a1aa
   failed_gates:
   - positive_inclusion
+  - negative_exclusion
 - mutant_id: physical-counter-wrap
   kind: stale_epoch
   description: Logical top wraps with capacity.
   changed_assumption: Logical top wraps with capacity.
   distinguishing_witness: positive-circular-reuse
   machine_distinguished: true
-  audit_result_digest: sha256:68fd810322ab92e8a54a9299fb02b22cd2cf79a7ab6325c23e4426f2cf3d68bc
+  audit_result_digest: sha256:1e9c490ce377790e3831821568ef105a306dcf926f391223fe994818c0063c60
   failed_gates:
   - execution
   - positive_inclusion
@@ -106,10 +107,9 @@ mutants:
   changed_assumption: Thief reads a slot before establishing a nonempty snapshot.
   distinguishing_witness: negative-thief-item-before-bottom
   machine_distinguished: true
-  audit_result_digest: sha256:394e7451412a5dd4c674a4c5c9f9e46a6cc1b8c0e2b516d9b2cdfb14507275f7
+  audit_result_digest: sha256:39b2cf2dee84173dd658672ad165514601dc09e0521d6a383ba9dd8ef14888f7
   failed_gates:
   - execution
-  - non_vacuity
   - negative_exclusion
   - over_specification
   - safety
@@ -120,9 +120,10 @@ mutants:
   changed_assumption: Concurrent begins can overflow completed steal bound.
   distinguishing_witness: negative-beyond-steal-reservations
   machine_distinguished: true
-  audit_result_digest: sha256:3b0be7521e87084e27b36df95005f9c5072e57946577ce54c05b641dd86d883b
+  audit_result_digest: sha256:1bc331720225dcd0a9907e0f79ed0da6e10b36986b284ce61f4cc3fd150736b2
   failed_gates:
   - execution
+  - over_specification
   - robustness
 - mutant_id: clear-saved-on-finish
   kind: stale_epoch
@@ -130,7 +131,7 @@ mutants:
   changed_assumption: FinishSteal clears sticky saved observations.
   distinguishing_witness: positive-sticky-observation
   machine_distinguished: true
-  audit_result_digest: sha256:c68b6100791f17567bd1957e8a7c38c21a7e36804152d6988ef48996ca2f843c
+  audit_result_digest: sha256:e04885106773b703aaeb9ad335441a4af6066adbdb354f04571a206457df1106
   failed_gates:
   - positive_inclusion
   - under_specification
@@ -141,6 +142,6 @@ mutants:
   changed_assumption: ClaimSteal has no weak-fairness obligation.
   distinguishing_witness: positive-steal-read
   machine_distinguished: true
-  audit_result_digest: sha256:07e7be3376b659c46dd8c2e776eaad8f300e62a58ba53e9612392631f362ca9e
+  audit_result_digest: sha256:7f0a5eeed63c416c80e190ac0047bc392869862b912c2f1c05eeb58f98d436b8
   failed_gates:
   - liveness
