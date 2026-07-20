@@ -8,15 +8,20 @@ networkless evaluator image
 `tla-agent-bench@sha256:7333fbce28926b4835304cffeaf0ad1dbe4fbba01cb7419acbae876d398f8f69`.
 The direct and translated PlusCal packages both pass all ten gates at task
 digest
-`sha256:fc0d1e4d9ac9d04fccfd1cac23b17a3a34aa6e6c9d323b342eacfd0406aaeb6b`.
-All 43 trace witnesses were separately replayed successfully. Retained-mutant
-refreezing is incomplete: two of twelve mutants were rerun and killed before
-the batch was deliberately stopped for handoff.
+`sha256:e681997c42d8430c2c3cebb05b58c9e138d00662d387ab7493bc37e6c2df47a9`.
+All 43 trace witnesses were separately replayed successfully. All twelve
+retained mutants were rerun at the common pre-audit digest
+`sha256:fc0d1e4d9ac9d04fccfd1cac23b17a3a34aa6e6c9d323b342eacfd0406aaeb6b`
+and killed, giving a consolidated mutation kill rate of 100%.
 
 The verified PlusCal source digest is
 `sha256:2044ff1c44e71d80b32204d5b01f524b00dc544d47482515d84b44d7378a2e2e`;
 its all-gates result digest is
-`sha256:d4d28240c2e94c28029695c7e74ae9fdada28d6627695dbde30b9d0cf36e8c75`.
+`sha256:b3d89b0297c2fd7a1b836f2fb0baa73ceca31502ed54402cebfac90ee74ababe`.
+The exact-final direct-TLA+ result digest is
+`sha256:873080838ed36a90f0ffa4ad8b2e1aede8ef76c210caeb54fd3b197a42ef770e`,
+and the consolidated mutant-audit digest is
+`sha256:1667b053f122c61317beb5f45a315b6ef708a2016d650237f771a21810890582`.
 
 ## Executable repair
 
@@ -114,10 +119,8 @@ Completed:
 8. Replayed all 43 trace witnesses and confirmed direct/PlusCal all-gate
    parity in the pinned networkless image.
 
-Remaining:
-
-1. Rerun and record the other ten retained mutants. The refreshed
-   `allow-empty-sets` mutant failed negative exclusion and over-specification;
-   `omit-step-fairness` failed liveness.
-2. Record the complete twelve-mutant audit only after all retained mutants
-   fail at least one gate at the current task digest.
+9. Reran all twelve retained mutants at one common task digest, confirmed that
+   every mutant failed at least one mandatory gate, and recorded the
+   consolidated 100%-kill audit exactly once.
+10. Reran ordinary direct-TLA+ and PlusCal goldens after that audit write; both
+    pass all ten gates at the exact final task digest.

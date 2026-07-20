@@ -7,7 +7,7 @@ mutants:
   changed_assumption: Nonempty transaction access sets.
   distinguishing_witness: negative-empty-read-set
   machine_distinguished: true
-  audit_result_digest: sha256:ee2d6eb6b51eef41721b46914e89d9941bada483dbaddafcd903423b6d8a1d65
+  audit_result_digest: sha256:902f14fc0254341eb273f06f88b6aaf54ab183b2ea2623e659affa448ba86aa2
   failed_gates:
   - negative_exclusion
   - over_specification
@@ -17,7 +17,7 @@ mutants:
   changed_assumption: Snapshot reads are frozen at start.
   distinguishing_witness: positive-old-snapshot-read
   machine_distinguished: true
-  audit_result_digest: sha256:563b8a824eff75f0496e5fc1939331e7511ee2a2f18d0a71f49c272122de35c5
+  audit_result_digest: sha256:9bc2699717696228ecd6d663e6d70963d1aec44f3078dd011396243472f7f76f
   failed_gates:
   - execution
   - negative_exclusion
@@ -31,7 +31,7 @@ mutants:
   changed_assumption: Successful commit publishes its write set to active transactions.
   distinguishing_witness: positive-mark-missed
   machine_distinguished: true
-  audit_result_digest: sha256:fd73430dc2a600fcc5578f851c19199248d582ec7f0261975c4cd4ff2bbe6967
+  audit_result_digest: sha256:9203ec2a7ba847c233ca4c6195ad7ce185a8fb8e698cc52b6d94ff59f7dd8b39
   failed_gates:
   - non_vacuity
   - positive_inclusion
@@ -44,7 +44,7 @@ mutants:
   changed_assumption: First-committer-wins checks write-write conflicts.
   distinguishing_witness: negative-commit-conflict
   machine_distinguished: true
-  audit_result_digest: sha256:5e1f9e37a4041495b4aa262cc956ce80e9a4e5d3e9fa7d90c7df6915db1eb51e
+  audit_result_digest: sha256:49d1bf829ad59dac2551eff5246a998c48c9299f4bc44d6af83b3da63160a38b
   failed_gates:
   - positive_inclusion
   - under_specification
@@ -55,18 +55,17 @@ mutants:
   changed_assumption: A missed write-write conflict aborts.
   distinguishing_witness: negative-commit-conflict
   machine_distinguished: true
-  audit_result_digest: sha256:c16d328a043dd0ac09343c6dbbc798c507169ee7bcdd180c05a886d07eec30fb
+  audit_result_digest: sha256:2ad4e9eff71695b20592780c5cd82a8a94007b1876fb269ba3c2343e543d6425
   failed_gates:
   - negative_exclusion
   - over_specification
-  - robustness
 - mutant_id: abort-without-conflict
   kind: dropped_guard
   description: Permit abort without a conflict.
   changed_assumption: Abort is the conflict outcome.
   distinguishing_witness: negative-abort-no-conflict
   machine_distinguished: true
-  audit_result_digest: sha256:c8d06ea67d21904ae557d7eb7dc5127fccc707462745b3d71daa63f015ced2a7
+  audit_result_digest: sha256:0ef0d5a76c1b1b6b7f23bb949dc65e11d5ee3dfa3a64dbdfa8e17416e0221a87
   failed_gates:
   - negative_exclusion
   - over_specification
@@ -76,7 +75,7 @@ mutants:
   changed_assumption: Commit updates only declared write keys.
   distinguishing_witness: positive-disjoint-commit-b
   machine_distinguished: true
-  audit_result_digest: sha256:cf2e100f1c32e2c04efc0a703035fb8f2b4ab03dce9c10fe096f1cb59f7a4225
+  audit_result_digest: sha256:cc3e6f16d5989bd5bcfc98565404734d3891b0191b23984bb13c531a74f160ed
   failed_gates:
   - under_specification
   - over_specification
@@ -86,7 +85,7 @@ mutants:
   changed_assumption: All declared writes are staged atomically.
   distinguishing_witness: positive-multi-write
   machine_distinguished: true
-  audit_result_digest: sha256:0d1c77dbcda7fdd0a73b7bfbee4e19de2c02d3d3786fc65abffe0e53816f57c2
+  audit_result_digest: sha256:29990f42e131b1e08feae6b98c2dbac64794c6bc14d2ff739fbe918dd66db0ee
   failed_gates:
   - execution
   - negative_exclusion
@@ -100,7 +99,7 @@ mutants:
   changed_assumption: Abort leaves storage unchanged.
   distinguishing_witness: positive-abort-no-store-change
   machine_distinguished: true
-  audit_result_digest: sha256:7aa9c6906c0d5aad9834c8762c6cce4d3a584f90073cfd01f44633f2290a19fa
+  audit_result_digest: sha256:8bfe56c2dd3bc695db06d3d04827124d0d27f92fc38b22f5380fcd0ac4237e72
   failed_gates:
   - under_specification
   - over_specification
@@ -110,7 +109,7 @@ mutants:
   changed_assumption: Each finite transaction identifier starts once.
   distinguishing_witness: negative-double-start
   machine_distinguished: true
-  audit_result_digest: sha256:c67ad3afc6eb0dde9ad67b2c820d803ef26a5531500dfaa30adb87704e1a8b7e
+  audit_result_digest: sha256:6996d5d246a31757bd6c5c262a7b64101d442d513ce59ae3ddb376ccc13648e9
   failed_gates:
   - negative_exclusion
   - over_specification
@@ -120,7 +119,7 @@ mutants:
   changed_assumption: Every continuously enabled transaction step is weakly fair.
   distinguishing_witness: positive-start
   machine_distinguished: true
-  audit_result_digest: sha256:3f749b646dca5b9620c033b00cbf17f78196ba42d5a1b160091176845082e6c2
+  audit_result_digest: sha256:cf8131dc0d9b7de071d83715b8d2ab481e9c72238e4be20b529e0d5afd7c5493
   failed_gates:
   - liveness
 - mutant_id: abort-any-missed
@@ -129,6 +128,6 @@ mutants:
   changed_assumption: Only overlap with the write set conflicts.
   distinguishing_witness: positive-missed-disjoint
   machine_distinguished: true
-  audit_result_digest: sha256:490e74f3694758259f0558710c95bd693bafa51c967cf32c9cdb262c516ca192
+  audit_result_digest: sha256:ccb7dc83cc453a176dc8181321ba5281cecf7daa2246165490a8f33d2ef35be2
   failed_gates:
   - over_specification
