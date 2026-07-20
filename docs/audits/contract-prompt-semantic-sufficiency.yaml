@@ -1,0 +1,606 @@
+schema_version: "1.0"
+audit_id: contract-prompt-semantic-sufficiency-2026-07-21
+basis_commit: bfb94d9f09fb95066fa72b7733a0ee3951f2a271
+selection: committed scored-slate tasks with committed semantic-contract.yaml and semantic-small.cfg
+task_count: 29
+summary:
+  pass: 9
+  needs_fix: 20
+criteria:
+  observable_literals: >
+    Every source-defined string or model-value atom reachable in a contracted
+    variable is named exactly and its role is stated.
+  action_signatures: >
+    Every source action the prompt requires the candidate to expose has an
+    exact name, arity, and parameter order; wildcard families are insufficient.
+  finite_constant_types: >
+    The structured NL states the source-derived type/domain assumptions needed
+    for the hidden finite assignments, without revealing hidden cardinalities.
+  pass_definition: all three criteria are sufficient for complete-state bounded comparison
+notes:
+  - This is a prompt sufficiency audit, not a semantic verdict on an agent submission.
+  - Proposed clarifications are summaries of pinned source declarations only; they are not curator-authored protocol transitions.
+  - A needs_fix result does not imply that the oracle or semantic sidecar is defective.
+tasks:
+  - task_id: abstract-thread-barrier
+    status: needs_fix
+    prompt_evidence:
+      - breadth-tasks/abstract-thread-barrier/prompt.md:5-12
+      - breadth-tasks/abstract-thread-barrier/prompt.md:40-52
+    oracle_evidence:
+      - breadth-tasks/abstract-thread-barrier/upstream/specifications/barriers/Barrier.tla:11-20
+      - breadth-tasks/abstract-thread-barrier/semantic-small.cfg:1
+    findings:
+      observable_literals: pass
+      action_signatures: pass
+      finite_constant_types: needs_fix
+    issue: >
+      The corrected prompt names "b0"/"b1" and both action signatures, but says
+      only "N processes"; the oracle defines ProcSet as the integer interval
+      1..N. A zero-based reconstruction has a different complete pc function.
+    proposed_clarification: >
+      State in Model that N is a positive integer and the process identifiers
+      are exactly 1 through N, citing Barrier!ProcSet.
+
+  - task_id: asyncio-lock-cancel-holder-bug
+    status: needs_fix
+    prompt_evidence:
+      - breadth-tasks/asyncio-lock-cancel-holder-bug/prompt.md:5-15
+      - breadth-tasks/asyncio-lock-cancel-holder-bug/prompt.md:29-35
+      - breadth-tasks/asyncio-lock-cancel-holder-bug/prompt.md:57-64
+    oracle_evidence:
+      - breadth-tasks/asyncio-lock-cancel-holder-bug/upstream/asyncio-lock/step1.tla:21-87
+      - breadth-tasks/asyncio-lock-cancel-holder-bug/semantic-small.cfg:1-13
+    findings:
+      observable_literals: pass
+      action_signatures: needs_fix
+      finite_constant_types: pass
+    issue: >
+      State atoms and the finite Tasks set are clear, but the observable section
+      omits source actions Acquire(task), Release(task), WakeUp(task),
+      Cancel(task), and the nullary Finished action.
+    proposed_clarification: >
+      Add the exact five source signatures and identify Finished as the
+      terminal unchanged action; retain the existing source-grounded transition prose.
+
+  - task_id: auxiliary-variable-lock
+    status: pass
+    prompt_evidence:
+      - breadth-tasks/auxiliary-variable-lock/prompt.md:5-11
+      - breadth-tasks/auxiliary-variable-lock/prompt.md:18-24
+      - breadth-tasks/auxiliary-variable-lock/prompt.md:41-48
+    oracle_evidence:
+      - breadth-tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla:38-78
+    findings:
+      observable_literals: pass
+      action_signatures: pass
+      finite_constant_types: pass
+    issue: null
+    proposed_clarification: null
+
+  - task_id: azure-bufferpool-wake-before-release-wedge
+    status: needs_fix
+    prompt_evidence:
+      - breadth-tasks/azure-bufferpool-wake-before-release-wedge/prompt.md:5-24
+      - breadth-tasks/azure-bufferpool-wake-before-release-wedge/prompt.md:96-110
+    oracle_evidence:
+      - breadth-tasks/azure-bufferpool-wake-before-release-wedge/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla:100-156
+      - breadth-tasks/azure-bufferpool-wake-before-release-wedge/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla:182-206
+      - breadth-tasks/azure-bufferpool-wake-before-release-wedge/semantic-small.cfg:1-9
+    findings:
+      observable_literals: needs_fix
+      action_signatures: pass
+      finite_constant_types: pass
+    issue: >
+      The prompt describes stages in prose but does not bind them to the exact
+      pc atoms "init", "want", "lead", "needpg", "io", "park", "read",
+      "done", or bind slot states to "Idle", "Loading", "Ready", "Error".
+    proposed_clarification: >
+      Add a source-derived literal table for st and ss using the comments at
+      source lines 113-127; do not change transition behavior.
+
+  - task_id: azure-cow-btree-crash-consistency
+    status: needs_fix
+    prompt_evidence:
+      - breadth-tasks/azure-cow-btree-crash-consistency/prompt.md:5-22
+      - breadth-tasks/azure-cow-btree-crash-consistency/prompt.md:30-49
+      - breadth-tasks/azure-cow-btree-crash-consistency/prompt.md:67-75
+    oracle_evidence:
+      - breadth-tasks/azure-cow-btree-crash-consistency/upstream/cmd/unbounded-storage/models/copy-on-write/CowBtreeCrash.tla:25-57
+      - breadth-tasks/azure-cow-btree-crash-consistency/upstream/cmd/unbounded-storage/models/copy-on-write/CowBtreeCrash.tla:98-115
+      - breadth-tasks/azure-cow-btree-crash-consistency/semantic-small.cfg:1-7
+    findings:
+      observable_literals: needs_fix
+      action_signatures: pass
+      finite_constant_types: pass
+    issue: >
+      Record shapes are described, but exact reachable atoms for page kind,
+      crash outcome, and ReadResult ("meta"/"leaf", "clean"/"torn"/"drop",
+      "hit"/"miss") are not declared as literals.
+    proposed_clarification: >
+      Add the exact source record tags and crash/read-result atoms, including
+      case, while preserving the current operational prose.
+
+  - task_id: bounded-blocking-queue
+    status: needs_fix
+    prompt_evidence:
+      - breadth-tasks/bounded-blocking-queue/prompt.md:5-13
+      - breadth-tasks/bounded-blocking-queue/prompt.md:21-27
+      - breadth-tasks/bounded-blocking-queue/prompt.md:49-57
+    oracle_evidence:
+      - breadth-tasks/bounded-blocking-queue/upstream/BlockingQueue.tla:19-55
+      - breadth-tasks/bounded-blocking-queue/upstream/BlockingQueue.tla:72-93
+      - breadth-tasks/bounded-blocking-queue/semantic-small.cfg:1-4
+    findings:
+      observable_literals: pass
+      action_signatures: needs_fix
+      finite_constant_types: pass
+    issue: >
+      The interface lists only Init/Next/FairSpec even though the source action
+      surface includes NotifyOther(Others), Wait(t), Put(t,d), and Get(t).
+    proposed_clarification: >
+      State those exact signatures and identify that producer data d is the
+      acting producer identity in Next.
+
+  - task_id: btree-key-value-store-core
+    status: needs_fix
+    prompt_evidence:
+      - breadth-tasks/btree-key-value-store-core/PROMPT.md:5-15
+      - breadth-tasks/btree-key-value-store-core/PROMPT.md:22-32
+      - breadth-tasks/btree-key-value-store-core/PROMPT.md:48-57
+    oracle_evidence:
+      - breadth-tasks/btree-key-value-store-core/upstream/specifications/btree/kvstore.tla:29-47
+      - breadth-tasks/btree-key-value-store-core/upstream/specifications/btree/kvstore.tla:54-126
+      - breadth-tasks/btree-key-value-store-core/semantic-small.cfg:1-12
+    findings:
+      observable_literals: needs_fix
+      action_signatures: pass
+      finite_constant_types: pass
+    issue: >
+      Response and control strings are exact, but op is described using
+      unquoted prose names; complete-state comparison requires "get",
+      "insert", "delete", and "update" exactly.
+    proposed_clarification: >
+      Declare Ops as exactly those four literal strings and state that op ranges
+      over Ops union {NIL}, matching source lines 29 and 40-45.
+
+  - task_id: byzantine-paxos-consensus
+    status: pass
+    prompt_evidence:
+      - breadth-tasks/byzantine-paxos-consensus/prompt.md:5-12
+      - breadth-tasks/byzantine-paxos-consensus/prompt.md:18-22
+      - breadth-tasks/byzantine-paxos-consensus/prompt.md:39-45
+    oracle_evidence:
+      - breadth-tasks/byzantine-paxos-consensus/upstream/specifications/byzpaxos/Consensus.tla:83-108
+      - breadth-tasks/byzantine-paxos-consensus/semantic-small.cfg:1
+    findings:
+      observable_literals: pass
+      action_signatures: pass
+      finite_constant_types: pass
+    issue: null
+    proposed_clarification: null
+
+  - task_id: ccf-raft-model-checking
+    status: needs_fix
+    prompt_evidence:
+      - breadth-tasks/ccf-raft-model-checking/prompt.md:5-18
+      - breadth-tasks/ccf-raft-model-checking/prompt.md:63-74
+    oracle_evidence:
+      - breadth-tasks/ccf-raft-model-checking/upstream/tla/consensus/MCccfraft.tla:4-39
+      - breadth-tasks/ccf-raft-model-checking/upstream/tla/consensus/MCccfraft.tla:47-115
+      - breadth-tasks/ccf-raft-model-checking/upstream/tla/consensus/ccfraft.tla:47-183
+      - breadth-tasks/ccf-raft-model-checking/upstream/tla/consensus/ccfraft.tla:629-1377
+      - breadth-tasks/ccf-raft-model-checking/semantic-small.cfg:1-51
+    findings:
+      observable_literals: needs_fix
+      action_signatures: needs_fix
+      finite_constant_types: needs_fix
+    issue: >
+      "Source constants", "all Handle*", and "all Rcv*" are wildcard
+      requirements, not an exact API. The prompt also omits the precise
+      model-value partitions and the finite MC wrapper domains/aliases used by
+      the semantic configuration.
+    proposed_clarification: >
+      Generate a source-derived appendix enumerating every contracted constant
+      with its distinct model-value family, every required action signature,
+      and the MC wrapper's server/configuration/count domains. Do not summarize
+      action families with wildcards.
+
+  - task_id: chameneos-concurrency-game
+    status: needs_fix
+    prompt_evidence:
+      - breadth-tasks/chameneos-concurrency-game/prompt.md:5-18
+      - breadth-tasks/chameneos-concurrency-game/prompt.md:27-38
+      - breadth-tasks/chameneos-concurrency-game/prompt.md:57-66
+    oracle_evidence:
+      - breadth-tasks/chameneos-concurrency-game/upstream/specifications/Chameneos/Chameneos.tla:9-47
+      - breadth-tasks/chameneos-concurrency-game/semantic-small.cfg:1-5
+    findings:
+      observable_literals: needs_fix
+      action_signatures: pass
+      finite_constant_types: pass
+    issue: >
+      The colors are named as English words but not declared as the exact
+      source strings "blue", "red", and "yellow"; these values occur inside
+      the complete chameneoses record.
+    proposed_clarification: >
+      Quote the three exact Color string literals and retain Faded and
+      MeetingPlaceEmpty as distinct nullary model-value operators.
+
+  - task_id: dining-philosophers
+    status: pass
+    prompt_evidence:
+      - breadth-tasks/dining-philosophers/prompt.md:5-14
+      - breadth-tasks/dining-philosophers/prompt.md:22-29
+      - breadth-tasks/dining-philosophers/prompt.md:45-55
+    oracle_evidence:
+      - breadth-tasks/dining-philosophers/upstream/specifications/DiningPhilosophers/DiningPhilosophers.tla:120-155
+      - breadth-tasks/dining-philosophers/upstream/specifications/DiningPhilosophers/DiningPhilosophers.tla:177-230
+      - breadth-tasks/dining-philosophers/semantic-small.cfg:1-2
+    findings:
+      observable_literals: pass
+      action_signatures: pass
+      finite_constant_types: pass
+    issue: null
+    proposed_clarification: null
+
+  - task_id: ewd426-self-stabilizing-token-ring
+    status: pass
+    prompt_evidence:
+      - breadth-tasks/ewd426-self-stabilizing-token-ring/prompt.md:5-12
+      - breadth-tasks/ewd426-self-stabilizing-token-ring/prompt.md:19-25
+      - breadth-tasks/ewd426-self-stabilizing-token-ring/prompt.md:44-51
+    oracle_evidence:
+      - breadth-tasks/ewd426-self-stabilizing-token-ring/upstream/specifications/ewd426/TokenRing.tla:14-44
+      - breadth-tasks/ewd426-self-stabilizing-token-ring/semantic-small.cfg:1-3
+    findings:
+      observable_literals: pass
+      action_signatures: pass
+      finite_constant_types: pass
+    issue: null
+    proposed_clarification: null
+
+  - task_id: ewd840-ring-termination
+    status: needs_fix
+    prompt_evidence:
+      - breadth-tasks/ewd840-ring-termination/PROMPT.md:5-15
+      - breadth-tasks/ewd840-ring-termination/PROMPT.md:23-38
+      - breadth-tasks/ewd840-ring-termination/PROMPT.md:59-66
+    oracle_evidence:
+      - breadth-tasks/ewd840-ring-termination/upstream/specifications/ewd840/EWD840.tla:15-39
+      - breadth-tasks/ewd840-ring-termination/upstream/specifications/ewd840/EWD840.tla:57-102
+      - breadth-tasks/ewd840-ring-termination/semantic-small.cfg:1-2
+    findings:
+      observable_literals: needs_fix
+      action_signatures: needs_fix
+      finite_constant_types: pass
+    issue: >
+      White/black are not identified as exact string atoms, and the observable
+      interface omits InitiateProbe, PassToken(i), System, SendMsg(i),
+      Deactivate(i), and Environment.
+    proposed_clarification: >
+      Quote "white"/"black" and add the exact source action signatures,
+      identifying System and Environment as nullary action combinators.
+
+  - task_id: kame-chunk-allocation
+    status: needs_fix
+    prompt_evidence:
+      - breadth-tasks/kame-chunk-allocation/prompt.md:5-26
+      - breadth-tasks/kame-chunk-allocation/prompt.md:37-57
+      - breadth-tasks/kame-chunk-allocation/prompt.md:78-96
+    oracle_evidence:
+      - breadth-tasks/kame-chunk-allocation/upstream/kamepoolalloc/tests/tlaplus/ChunkAlloc_microscopic.tla:100-160
+      - breadth-tasks/kame-chunk-allocation/upstream/kamepoolalloc/tests/tlaplus/ChunkAlloc_microscopic.tla:174-232
+      - breadth-tasks/kame-chunk-allocation/semantic-small.cfg:1-7
+    findings:
+      observable_literals: needs_fix
+      action_signatures: pass
+      finite_constant_types: needs_fix
+    issue: >
+      pc is contracted complete state, but the fifteen exact source pc strings
+      are replaced by descriptive stage prose. The prompt also does not
+      explicitly require NumWords and BitsPerWord >= 1 or MaxOps to be a
+      nonnegative integer operation budget.
+    proposed_clarification: >
+      Copy the source-derived PCs literal set into State and state the numeric
+      assumptions/ranges that define Words, BitsInWord, and opsLeft.
+
+  - task_id: kame-chunk-claim-publication
+    status: needs_fix
+    prompt_evidence:
+      - breadth-tasks/kame-chunk-claim-publication/prompt.md:5-18
+      - breadth-tasks/kame-chunk-claim-publication/prompt.md:28-41
+      - breadth-tasks/kame-chunk-claim-publication/prompt.md:60-71
+    oracle_evidence:
+      - breadth-tasks/kame-chunk-claim-publication/upstream/kamepoolalloc/tests/tlaplus/ChunkClaim.tla:64-101
+      - breadth-tasks/kame-chunk-claim-publication/semantic-small.cfg:1
+    findings:
+      observable_literals: needs_fix
+      action_signatures: pass
+      finite_constant_types: pass
+    issue: >
+      Process IDs are exact, but phase values and FREE are not declared as
+      exact source string literals; phase is part of complete contracted state.
+    proposed_clarification: >
+      State that FREE equals "FREE" and phase ranges exactly over "idle",
+      "scanned", "wrote", "claimed", and "done".
+
+  - task_id: kame-separate-counts-orphan-chain
+    status: pass
+    prompt_evidence:
+      - breadth-tasks/kame-separate-counts-orphan-chain/prompt.md:5-23
+      - breadth-tasks/kame-separate-counts-orphan-chain/prompt.md:35-44
+      - breadth-tasks/kame-separate-counts-orphan-chain/prompt.md:68-82
+    oracle_evidence:
+      - breadth-tasks/kame-separate-counts-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla:62-111
+      - breadth-tasks/kame-separate-counts-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla:118-189
+      - breadth-tasks/kame-separate-counts-orphan-chain/semantic-small.cfg:1-9
+    findings:
+      observable_literals: pass
+      action_signatures: pass
+      finite_constant_types: pass
+    issue: null
+    proposed_clarification: null
+
+  - task_id: kayadb-wal-crash-recovery
+    status: pass
+    prompt_evidence:
+      - breadth-tasks/kayadb-wal-crash-recovery/prompt.md:5-18
+      - breadth-tasks/kayadb-wal-crash-recovery/prompt.md:26-37
+      - breadth-tasks/kayadb-wal-crash-recovery/prompt.md:56-65
+    oracle_evidence:
+      - breadth-tasks/kayadb-wal-crash-recovery/upstream/spec/specs/wal/WalCrash.tla:21-69
+      - breadth-tasks/kayadb-wal-crash-recovery/semantic-small.cfg:1
+    findings:
+      observable_literals: pass
+      action_signatures: pass
+      finite_constant_types: pass
+    issue: null
+    proposed_clarification: null
+
+  - task_id: peterson-lock-refinement
+    status: pass
+    prompt_evidence:
+      - breadth-tasks/peterson-lock-refinement/prompt.md:5-13
+      - breadth-tasks/peterson-lock-refinement/prompt.md:22-32
+      - breadth-tasks/peterson-lock-refinement/prompt.md:49-57
+    oracle_evidence:
+      - breadth-tasks/peterson-lock-refinement/upstream/specifications/locks_auxiliary_vars/Peterson.tla:14-41
+      - breadth-tasks/peterson-lock-refinement/upstream/specifications/locks_auxiliary_vars/Peterson.tla:46-109
+    findings:
+      observable_literals: pass
+      action_signatures: pass
+      finite_constant_types: pass
+    issue: null
+    proposed_clarification: null
+
+  - task_id: resource-allocator-implementation
+    status: needs_fix
+    prompt_evidence:
+      - breadth-tasks/resource-allocator-implementation/prompt.md:5-15
+      - breadth-tasks/resource-allocator-implementation/prompt.md:27-32
+      - breadth-tasks/resource-allocator-implementation/prompt.md:58-70
+    oracle_evidence:
+      - breadth-tasks/resource-allocator-implementation/upstream/specifications/allocator/AllocatorImplementation.tla:17-59
+      - breadth-tasks/resource-allocator-implementation/upstream/specifications/allocator/AllocatorImplementation.tla:64-120
+      - breadth-tasks/resource-allocator-implementation/semantic-small.cfg:1-3
+    findings:
+      observable_literals: needs_fix
+      action_signatures: pass
+      finite_constant_types: needs_fix
+    issue: >
+      Message records use exact type strings "request", "allocate", and
+      "return", but the prompt names only conceptual record kinds. It also does
+      not explicitly state the source assumption that Resources is finite.
+    proposed_clarification: >
+      Add the exact three type atoms, identify Clients and Resources as
+      identifier sets, and state the source assumption that Resources is finite.
+
+  - task_id: reusable-thread-barrier-core
+    status: pass
+    prompt_evidence:
+      - breadth-tasks/reusable-thread-barrier-core/PROMPT.md:5-12
+      - breadth-tasks/reusable-thread-barrier-core/PROMPT.md:20-25
+      - breadth-tasks/reusable-thread-barrier-core/PROMPT.md:42-50
+    oracle_evidence:
+      - breadth-tasks/reusable-thread-barrier-core/upstream/specifications/barriers/Barrier.tla:9-37
+      - breadth-tasks/reusable-thread-barrier-core/semantic-small.cfg:1
+    findings:
+      observable_literals: pass
+      action_signatures: pass
+      finite_constant_types: pass
+    issue: null
+    proposed_clarification: null
+
+  - task_id: spanning-tree-all-topologies
+    status: pass
+    prompt_evidence:
+      - breadth-tasks/spanning-tree-all-topologies/prompt.md:5-15
+      - breadth-tasks/spanning-tree-all-topologies/prompt.md:22-27
+      - breadth-tasks/spanning-tree-all-topologies/prompt.md:47-54
+    oracle_evidence:
+      - breadth-tasks/spanning-tree-all-topologies/upstream/specifications/SpanningTree/SpanTreeTest.tla:19-44
+      - breadth-tasks/spanning-tree-all-topologies/semantic-small.cfg:1-4
+    findings:
+      observable_literals: pass
+      action_signatures: pass
+      finite_constant_types: pass
+    issue: null
+    proposed_clarification: null
+
+  - task_id: spanning-tree-topology
+    status: needs_fix
+    prompt_evidence:
+      - breadth-tasks/spanning-tree-topology/breadth-task.yaml:50
+      - breadth-tasks/spanning-tree-topology/prompt.md:5-35
+    oracle_evidence:
+      - breadth-tasks/spanning-tree-topology/upstream/specifications/SpanningTree/SpanTree.tla:54-76
+      - breadth-tasks/spanning-tree-topology/upstream/specifications/SpanningTree/SpanTree.tla:92-118
+      - breadth-tasks/spanning-tree-topology/semantic-small.cfg:1-5
+    findings:
+      observable_literals: needs_fix
+      action_signatures: needs_fix
+      finite_constant_types: needs_fix
+    issue: >
+      The tracked prompt is prompt.md, but the manifest names PROMPT.md. A
+      case-sensitive checkout therefore cannot deliver it. The tracked
+      transition prose also suggests installing the neighbor's distance plus
+      one, while source Next may choose any integer from dist[m]+1 through
+      dist[n]-1.
+    proposed_clarification: >
+      Change prompt_path to the exact tracked lowercase name. State that the
+      chosen new distance is any integer in the inclusive source range while
+      retaining the existing Nodes/Edges/Root/MaxCardinality domains and exact
+      Nbrs(n), Init, Next, Spec, TypeOK, PostCondition, Safety, and Liveness
+      signatures.
+
+  - task_id: split-waitset-blocking-queue
+    status: needs_fix
+    prompt_evidence:
+      - breadth-tasks/split-waitset-blocking-queue/prompt.md:5-16
+      - breadth-tasks/split-waitset-blocking-queue/prompt.md:29-34
+      - breadth-tasks/split-waitset-blocking-queue/prompt.md:55-61
+    oracle_evidence:
+      - breadth-tasks/split-waitset-blocking-queue/upstream/BlockingQueueSplit.tla:17-69
+      - breadth-tasks/split-waitset-blocking-queue/semantic-small.cfg:1-4
+    findings:
+      observable_literals: pass
+      action_signatures: needs_fix
+      finite_constant_types: pass
+    issue: >
+      The prompt lists only Init/Next/Spec, omitting RunningThreads,
+      NotifyOther(ws), Wait(ws,t), Put(t,d), Get(t), and the exposed refinement
+      operators A and ASpec.
+    proposed_clarification: >
+      Add the exact source signatures and say which are actions versus derived
+      refinement operators; retain the existing queue semantics.
+
+  - task_id: synchronous-termination-abstraction
+    status: needs_fix
+    prompt_evidence:
+      - breadth-tasks/synchronous-termination-abstraction/PROMPT.md:5-14
+      - breadth-tasks/synchronous-termination-abstraction/PROMPT.md:21-31
+      - breadth-tasks/synchronous-termination-abstraction/PROMPT.md:49-56
+    oracle_evidence:
+      - breadth-tasks/synchronous-termination-abstraction/upstream/specifications/ewd840/SyncTerminationDetection.tla:11-53
+      - breadth-tasks/synchronous-termination-abstraction/semantic-small.cfg:1-2
+    findings:
+      observable_literals: pass
+      action_signatures: needs_fix
+      finite_constant_types: pass
+    issue: >
+      The three transition cases are behaviorally described but their exact
+      source signatures Terminate(i), Wakeup(i,j), and DetectTermination are
+      absent from the observable interface.
+    proposed_clarification: >
+      Add those signatures and identify DetectTermination as nullary.
+
+  - task_id: teaching-concurrency-simple-regular
+    status: needs_fix
+    prompt_evidence:
+      - breadth-tasks/teaching-concurrency-simple-regular/prompt.md:5-17
+      - breadth-tasks/teaching-concurrency-simple-regular/prompt.md:25-34
+      - breadth-tasks/teaching-concurrency-simple-regular/prompt.md:53-60
+    oracle_evidence:
+      - breadth-tasks/teaching-concurrency-simple-regular/upstream/specifications/TeachingConcurrency/SimpleRegular.tla:74-108
+      - breadth-tasks/teaching-concurrency-simple-regular/semantic-small.cfg:1
+    findings:
+      observable_literals: needs_fix
+      action_signatures: pass
+      finite_constant_types: pass
+    issue: >
+      The process domain and register values are clear, but pc is complete
+      observable state and its exact source strings "a1", "a2", "b", "Done"
+      are not declared as the control domain.
+    proposed_clarification: >
+      Add the exact four pc literals and state that initialization uses "a1".
+
+  - task_id: vsr-revisited
+    status: needs_fix
+    prompt_evidence:
+      - breadth-tasks/vsr-revisited/prompt.md:5-17
+      - breadth-tasks/vsr-revisited/prompt.md:63-77
+    oracle_evidence:
+      - breadth-tasks/vsr-revisited/upstream/vsr-revisited/paper/VSR.tla:91-151
+      - breadth-tasks/vsr-revisited/upstream/vsr-revisited/paper/VSR.tla:157-217
+      - breadth-tasks/vsr-revisited/upstream/vsr-revisited/paper/VSR.tla:287-323
+      - breadth-tasks/vsr-revisited/semantic-small.cfg:1-22
+    findings:
+      observable_literals: pass
+      action_signatures: pass
+      finite_constant_types: needs_fix
+    issue: >
+      Names and nullary/parameterized signatures are mostly explicit, but the
+      prompt does not state that replica/client IDs are the source integer
+      intervals derived from positive counts, that bounds are naturals, or the
+      exact finite record/domain shapes needed for complete messages and logs.
+    proposed_clarification: >
+      Add a source-derived type appendix for identifier intervals, natural
+      bounds, status/message model values, Nil separation, and record fields
+      from the source type operators; do not disclose hidden cardinalities.
+
+  - task_id: vsr-view-change-assume-new-view-change
+    status: needs_fix
+    prompt_evidence:
+      - breadth-tasks/vsr-view-change-assume-new-view-change/prompt.md:5-17
+      - breadth-tasks/vsr-view-change-assume-new-view-change/prompt.md:60-74
+    oracle_evidence:
+      - breadth-tasks/vsr-view-change-assume-new-view-change/upstream/vsr-revisited/paper/analysis/01-view-changes/VR_ASSUME_NEWVIEWCHANGE.tla:50-98
+      - breadth-tasks/vsr-view-change-assume-new-view-change/upstream/vsr-revisited/paper/analysis/01-view-changes/VR_ASSUME_NEWVIEWCHANGE.tla:104-149
+      - breadth-tasks/vsr-view-change-assume-new-view-change/semantic-small.cfg:1-13
+    findings:
+      observable_literals: pass
+      action_signatures: pass
+      finite_constant_types: needs_fix
+    issue: >
+      The integer-indexed group is mentioned, but exact ReplicaCount-derived
+      identifier range, natural limiter types, message record domains, and Nil
+      separation are not stated sufficiently for complete-state reconstruction.
+    proposed_clarification: >
+      Add a source-derived finite type appendix covering replica IDs, bounds,
+      log/message record fields, status/message model values, and Nil.
+
+  - task_id: vsr-view-change-incremental-resend
+    status: needs_fix
+    prompt_evidence:
+      - breadth-tasks/vsr-view-change-incremental-resend/prompt.md:5-17
+      - breadth-tasks/vsr-view-change-incremental-resend/prompt.md:59-70
+    oracle_evidence:
+      - breadth-tasks/vsr-view-change-incremental-resend/upstream/vsr-revisited/paper/analysis/01-view-changes/VR_INC_RESEND.tla:49-100
+      - breadth-tasks/vsr-view-change-incremental-resend/upstream/vsr-revisited/paper/analysis/01-view-changes/VR_INC_RESEND.tla:106-151
+      - breadth-tasks/vsr-view-change-incremental-resend/semantic-small.cfg:1-13
+    findings:
+      observable_literals: pass
+      action_signatures: pass
+      finite_constant_types: needs_fix
+    issue: >
+      The same complete-state type gap exists as in the assume-new-view-change
+      variant, including replica intervals, natural bounds, record domains,
+      model-value separation, and Nil.
+    proposed_clarification: >
+      Add the corresponding source-derived finite type appendix and explicitly
+      include the rep_recv_dvc set element type.
+
+  - task_id: yoyo-election-all-graphs
+    status: needs_fix
+    prompt_evidence:
+      - breadth-tasks/yoyo-election-all-graphs/prompt.md:5-12
+      - breadth-tasks/yoyo-election-all-graphs/prompt.md:19-24
+      - breadth-tasks/yoyo-election-all-graphs/prompt.md:39-43
+    oracle_evidence:
+      - breadth-tasks/yoyo-election-all-graphs/upstream/specifications/YoYo/YoYoAllGraphs.tla:17-59
+      - breadth-tasks/yoyo-election-all-graphs/upstream/specifications/YoYo/YoYoAllGraphs.tla:79-120
+      - breadth-tasks/yoyo-election-all-graphs/semantic-small.cfg:1
+    findings:
+      observable_literals: needs_fix
+      action_signatures: needs_fix
+      finite_constant_types: pass
+    issue: >
+      Contracted phase/mailbox state contains exact atoms "down", "up",
+      "yes", and "no", while kind derives "leader", "source", "sink", and
+      "internal"; none are declared exactly. "Every Down*/Up* action" is also
+      a wildcard rather than the source signatures.
+    proposed_clarification: >
+      Declare the exact phase/reply/kind strings and enumerate DownSource(n),
+      DownOther(n), Down(n), UpSource(n), UpOther(n), and Up(n), plus exact
+      message-helper signatures.
