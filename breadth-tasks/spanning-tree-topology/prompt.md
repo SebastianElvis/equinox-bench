@@ -2,9 +2,11 @@
 
 ## Model
 
-Model connected undirected graph `Nodes`,`Edges` with distinguished `Root`
-and finite distance bound `MaxCardinality`. Each node asynchronously improves
-its parent/distance estimate toward the root.
+Model a connected undirected graph. `Nodes` is a finite nonempty set,
+`Edges` is a set of two-element subsets of `Nodes`, and `Root` is a member of
+`Nodes`. `MaxCardinality` is a natural number at least as large as the number
+of nodes. Each node asynchronously improves its parent/distance estimate
+toward the root.
 
 ## State
 
@@ -19,9 +21,11 @@ updates one node.
 
 ## Transitions
 
-`Next` chooses a non-root node and a neighbor whose finite distance plus one
-is strictly smaller than the node's current distance; it sets that neighbor
-as parent and installs the improved distance. The root never changes.
+`Next` chooses a node `n` and a neighbor `m` whose distance is strictly less
+than `dist[n] + 1`. It then nondeterministically chooses an integer `d` in the
+inclusive range from `dist[m] + 1` through `dist[n] - 1`, sets `mom[n]` to
+`m`, and sets `dist[n]` to `d`. The enabling range is empty for the root, so
+the root never changes.
 
 ## Faults
 
