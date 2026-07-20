@@ -186,7 +186,8 @@ direct TLA+ and genuine PlusCal both pass all ten local gates, all 40 projected
 traces validate, the evaluator API audit passes, and 14/14 retained mutants
 are killed. Its rationale describes what it models, why it was selected, and
 links both the reliable TLA+ lineage and Dijkstra's recovery source. Pinned
-networkless-Docker refreezes remain required before release acceptance.
+networkless-Docker direct and PlusCal refreezes now reproduce both local
+verdicts, task/submission digests, and the 1,601/1,515 state totals.
 
 `forgeable-echo-dissemination` is the fifty-first committed package and now
 occupies the pilot's distributed semantic-variant slot. A faulty actual source

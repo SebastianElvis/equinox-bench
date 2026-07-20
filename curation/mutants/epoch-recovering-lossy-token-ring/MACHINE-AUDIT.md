@@ -9,12 +9,13 @@
 - PlusCal submission digest:
   `sha256:e832ad551d48b53c54f2c501ef692f7f8fd9ab49ce61772cf15a8e76954652ea`
 
-The direct TLA+ submission passes all ten mandatory gates locally with 1,601
-aggregate completed-exhaustive states. The genuine translated PlusCal
-submission passes the same ten gates with 1,515. Its public action operators
-are transparent single-call adapters over distinct `PC*` generated labels,
-using injective tagged process identifiers as required by the benchmark's
-PlusCal interface policy.
+The direct TLA+ submission passes all ten mandatory gates locally and in the
+pinned networkless image with 1,601 aggregate completed-exhaustive states. The
+genuine translated PlusCal submission passes the same ten gates locally and
+in the pinned image with 1,515. Its public action operators are transparent
+single-call adapters over distinct `PC*` generated labels, using injective
+tagged process identifiers as required by the benchmark's PlusCal interface
+policy.
 
 ## Distinguishing evidence
 
@@ -38,5 +39,13 @@ reliable-token lineage and recovery motivation. The benchmark prompt is
 authoritative for lossy delivery, bounded absence detection, epoch fencing,
 the loss-free final epoch, and the stated fairness boundary.
 
-Pinned networkless-Docker goldens remain to be recorded before release
-acceptance; the checked-in scores in this milestone are local.
+Pinned networkless-Docker evidence:
+
+- direct score SHA-256:
+  `e8420eed3b219554e1640cd4bc4c78d0c6c8970c750ec61314ca3619b5d0fa5f`;
+- PlusCal score SHA-256:
+  `11301e6c397f29903cf1f94a93396a1d9fa6921c923494e90783f0966ec7c370`.
+
+Both use evaluator image
+`tla-agent-bench@sha256:7333fbce28926b4835304cffeaf0ad1dbe4fbba01cb7419acbae876d398f8f69`
+with networking disabled and four TLC workers.
