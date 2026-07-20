@@ -64,4 +64,27 @@ explored 4,970,461 aggregate distinct states across its completed checks.
   `sha256:bcfa1c1b12e9c05e359bf0e942cf1ff7a716c71d04bb00742a734a05818c1b78`
 
 The raw trajectories, run manifests, stderr logs, and generated workspaces
-remain under the ignored local `results/baselines/` evidence store.
+remain under the ignored local `results/baselines/` evidence store. This
+original run predated Docker resource attestation and is retained only as
+diagnostic history.
+
+## Resource-attested Fable rerun
+
+The post-attestation Fable seed-1 rerun now occupies the official seed slot.
+The runner recorded 10 effective CPUs and 17,250,099,200 effective bytes
+against the requested 8 CPUs and 17,179,869,184 bytes before launching Claude
+Code 2.1.214. Fable 5 used 256,031 runtime-metered tokens, seven tool calls,
+and 718.610 seconds. Official per-invocation enforcement terminated it with
+`termination_reason: token_limit` before it produced `submission.json`.
+
+This is an eligible token-limit and invalid-package failure with no semantic
+score. Terminal provider usage is unavailable because the agent was killed
+between invocations (`usage_verified: false`), as permitted by the published
+Claude accounting rule.
+
+- Attested `run.json`:
+  `sha256:90ec17995c286615c860e5b50ac9abef8fceb1b8f988f84cef3a519391dd2ef5`
+- Attested `trajectory.jsonl`:
+  `sha256:f4e27ada78f70f29ea8588c8964160c59b0852357b7e0b70b1ee92e6716dc32a`
+- Attested empty `stderr.log`:
+  `sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`

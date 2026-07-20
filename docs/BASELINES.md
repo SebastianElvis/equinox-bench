@@ -65,16 +65,17 @@ first results eligible for the new official denominator:
 
 | Task | Agent/model | Seed | Tokens | Semantic gates | Official outcome |
 |---|---|---:|---:|---|---|
+| scored-005 (Red Belly agreement) | Claude Code 2.1.214 / Fable 5 | 1 | 256,031 runtime-metered | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
 | scored-005 (Red Belly agreement) | Claude Code 2.1.214 / Fable 5 | 3 | 259,358 runtime-metered | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
 
-The seed-3 run used nine tool calls and 598.072 seconds. Its resource
-attestation recorded 10 effective CPUs and 17,250,099,200 effective bytes
-against the requested 8 CPUs and 17,179,869,184 bytes. The runner terminated
-the agent between invocations after the cumulative meter exceeded 250,000
-tokens, before a provider terminal usage event could be emitted. This is an
-eligible budget failure under the published per-invocation Claude accounting
-rule. With one eligible seed, the task does not yet have a verified three-run
-mean.
+Seed 1 used seven tool calls and 718.610 seconds; seed 3 used nine tool calls
+and 598.072 seconds. Both resource attestations recorded 10 effective CPUs and
+17,250,099,200 effective bytes against the requested 8 CPUs and
+17,179,869,184 bytes. The runner terminated each agent between invocations
+after the cumulative meter exceeded 250,000 tokens, before a provider terminal
+usage event could be emitted. These are eligible budget failures under the
+published per-invocation Claude accounting rule. With two eligible seeds, the
+task does not yet have a verified three-run mean.
 
 ## Current calibration evidence
 

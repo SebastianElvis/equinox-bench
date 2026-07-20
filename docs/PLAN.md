@@ -892,13 +892,13 @@ The most recent completed calibration is `scored-005`. Fable 5 exhausted
 289,258 and 296,939 metered tokens in seeds 1 and 2 without a valid package.
 Its first seed-3 attempt was interrupted after 99,660 verified tokens by a
 provider `out_of_credits` rejection, so the runner correctly marked that
-attempt ineligible. The subsequent post-attestation seed-3 rerun used 259,358
-runtime-metered tokens, nine tool calls, and 598.072 seconds before official
-per-invocation enforcement terminated it without a manifest. The recorded
-10-CPU/17,250,099,200-byte daemon capacity satisfies the requested
-8-CPU/16-GiB profile, making this an eligible official token-limit and invalid
-package failure. It is currently the only post-attestation seed, so no
-three-run task score is reported yet.
+attempt ineligible. Post-attestation reruns now occupy seeds 1 and 3. They
+used 256,031 and 259,358 runtime-metered tokens respectively and were both
+terminated by official per-invocation enforcement without a manifest. Each
+recorded 10-CPU/17,250,099,200-byte daemon capacity against the requested
+8-CPU/16-GiB profile, making both eligible official token-limit and invalid
+package failures. Seed 2 remains before the three-run task score can be
+reported.
 GPT-5.6 Sol exhausted 6,220,200 and 7,578,458 verified tokens in seeds 1 and 2;
 both valid but independently generated packages passed only package/build and
 failed the other nine semantic gate families. An isolated networkless replay
@@ -1208,8 +1208,8 @@ Before claiming completion:
    seed-1 pairs are complete for `scored-003` and `scored-004`; Fable seed 2
    is complete for `scored-003`; and both frontier seed-2 runs are complete for
    `scored-005`. Fable failed the token limit without a package in every one of
-   the eligible runs. The resource-attested Fable seed-3 rerun is now an
-   official token-limit/invalid-package failure; rerun seeds 1 and 2 under the
+   the eligible runs. The resource-attested Fable seed-1 and seed-3 reruns are
+   now official token-limit/invalid-package failures; rerun seed 2 under the
    same attested profile to complete its three-run checkpoint. Sol failed
    the token limit and passed only 3/10 and 4/10
    semantic gate families on `scored-003` and `scored-004`; both
