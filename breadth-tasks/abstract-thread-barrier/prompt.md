@@ -38,11 +38,13 @@ cannot leave while any other process remains outside.
 
 ## Observable Interface
 
-- Constants: `N, VARIABLES, pc`
+- Constants: `N`
 - Variables: `pc`
 - Initialization/transition/specification operators present upstream:
   `Init, Next, Spec`
+- Property operators present upstream: `TypeOK, BarrierProperty`
 - Upstream checker entry points: `SPECIFICATION Spec`
+  and `INVARIANT TypeOK`
 
 Preserve this legacy observable API exactly. Auxiliary state and helper
 operators are allowed.

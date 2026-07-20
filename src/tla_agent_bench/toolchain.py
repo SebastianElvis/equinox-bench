@@ -26,9 +26,10 @@ class ToolchainUnavailable(RuntimeError):
 
 
 def sany_succeeded(result: ProcessResult) -> bool:
+    """Accept exit-zero SANY runs with warnings, but fail closed on errors."""
+
     output = result.stdout + "\n" + result.stderr
     failure_markers = (
-        "Semantic errors:",
         "Fatal errors while parsing",
         "*** Errors:",
         "AbortException",
