@@ -562,6 +562,13 @@ the entire benchmark is finished.
   with exact observable interfaces and pinned provenance.
 - [x] Prompt-readiness validation enforces the ten-section NL contract and
   rejects fenced code/TLA fragments; every committed package passes.
+- [x] Semantic-readiness and contract-scaffolding inventories cover the exact
+  150-task slate from committed Git blobs. Seventeen tasks currently have
+  bounded contracts; 118 have an imported configuration but no contract, and
+  15 still need a source-grounded finite environment.
+- [x] The first automatic declared-surface gold batch validated nine permanent
+  promotion candidates bidirectionally and classified one operator-override
+  case as evaluator infrastructure rather than semantic failure.
 - [ ] Thirty public development tasks completed.
 - [ ] 150 private scored tasks completed.
 - [ ] Final lineage deduplication and upstream-version accounting validated.
@@ -588,6 +595,12 @@ authoritative for provenance.
 - [x] First paired hard-task breadth pilot completed on VSR Revisited: both
   named systems failed resource and exact-interface requirements; semantic
   equivalence remained unassessed and no complete-set claim was made.
+- [x] Four current hard-task Fable 5 pilots completed. All four failed the
+  planned token/package gates, for selected-sample package success 0/4;
+  none reached behavioral comparison, so this is not a semantic or 150-task
+  score.
+- [ ] Rerun the ineligible Azure Sol seed after provider capacity returns; it
+  produced no model output and cannot enter a denominator.
 - [ ] Full 150-task first-pass evaluation completed for both named systems.
 - [ ] Full three-seed schedule completed for both named frontier systems.
 - [ ] Strong open-weight, one-shot, and verifier-enabled baselines completed.
@@ -679,6 +692,9 @@ sharing private scored lineages.
 - [x] Add artifact and candidate build/TLC diagnostics before 150 tasks.
 - [x] Complete the first artifact-only Sol/Fable semantic pilot on the retained
   fully scored upstream-derived tasks.
+- [x] Add deterministic, network-disabled automatic gold probing and promote
+  the first nine passing declared-surface tasks; 17 task-local bounded
+  contracts are now committed in total.
 - [ ] Run the full frontier evaluation immediately after all 150 are runnable.
 
 **Exit criterion:** 150 artifact-derived tasks execute and the first complete
@@ -763,7 +779,9 @@ Work resumes in this order after this plan revision:
 
 1. obtain redistribution permission for the six Wildfire Challenge scopes or
    replace them with explicitly licensed weak-memory artifacts;
-2. freeze the three scheduling reserves outside the 150-task scored slate;
+2. expand the 17 validated bounded contracts using the 89 remaining
+   high-confidence declaration-surface candidates and successive automatic
+   gold-probe batches;
 3. add source-grounded finite environments for provisional weak-memory
    calibration only when they can be derived without curator-authored
    protocol semantics;
