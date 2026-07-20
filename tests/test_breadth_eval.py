@@ -1,0 +1,219 @@
+from __future__ import annotations
+
+import hashlib
+from pathlib import Path
+
+import pytest
+import yaml
+
+from tla_agent_bench.breadth_eval import (
+    TLAPLUS_TOOLS_SHA256,
+    diagnose_breadth_candidate,
+    smoke_breadth_task,
+)
+from tla_agent_bench.models import ProcessResult
+
+
+class FakeToolchain:
+    def __init__(self, jar: Path, *, fail_tlc: bool = False) -> None:
+        self.jar = jar
+        self.fail_tlc = fail_tlc
+        self.calls: list[tuple[str, str, int, int | None]] = []
+
+    def sany(self, module: str, cwd: Path, timeout: int = 60) -> ProcessResult:
+        assert (cwd / module).is_file()
+        self.calls.append(("sany", module, timeout, None))
+        return ProcessResult(
+            command=["fake-sany", module],
+            exit_code=0,
+            duration_seconds=0.1,
+            stdout="parse ok",
+        )
+
+    def tlc(
+        self,
+        module: str,
+        cwd: Path,
+        config: str | None,
+        timeout: int,
+        workers: int = 1,
+        **_: object,
+    ) -> ProcessResult:
+        assert (cwd / module).is_file()
+        assert config is not None and (cwd / config).is_file()
+        self.calls.append(("tlc", config, timeout, workers))
+        return ProcessResult(
+            command=["fake-tlc", module],
+            exit_code=1 if self.fail_tlc else 0,
+            duration_seconds=0.2,
+            stdout="failure" if self.fail_tlc else "ok",
+            states_found=7,
+            distinct_states=5,
+        )
+
+
+def _make_pinned_jar(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    jar = tmp_path / "tla2tools.jar"
+    jar.write_bytes(b"test jar")
+    monkeypatch.setattr(
+        "tla_agent_bench.breadth_eval.TLAPLUS_TOOLS_SHA256",
+        hashlib.sha256(b"test jar").hexdigest(),
+    )
+    return jar
+
+
+def _package(
+    tmp_path: Path, *, configs: bool = True, status: str = "imported"
+) -> Path:
+    package = tmp_path / "task"
+    upstream = package / "upstream/spec"
+    upstream.mkdir(parents=True)
+    root = b"---- MODULE Protocol ----\nEXTENDS Helper\n====\n"
+    helper = b"---- MODULE Helper ----\n====\n"
+    config = b"SPECIFICATION Spec\n"
+    readme = b"Protocol.\n"
+    license_text = b"License.\n"
+    (upstream / "Protocol.tla").write_bytes(root)
+    (upstream / "Helper.tla").write_bytes(helper)
+    (upstream / "README.md").write_bytes(readme)
+    (package / "upstream/LICENSE").write_bytes(license_text)
+    if configs:
+        (upstream / "Protocol.cfg").write_bytes(config)
+
+    def local(role: str, path: str, data: bytes) -> dict[str, str]:
+        return {
+            "role": role,
+            "upstream_path": path,
+            "local_path": f"upstream/{path}",
+            "sha256": hashlib.sha256(data).hexdigest(),
+        }
+
+    config_paths = ["spec/Protocol.cfg"] if configs else []
+    local_files = [
+        local("license", "LICENSE", license_text),
+        local("dependency", "spec/Helper.tla", helper),
+        local("document", "spec/README.md", readme),
+        local("root", "spec/Protocol.tla", root),
+    ]
+    if configs:
+        local_files.append(local("config", "spec/Protocol.cfg", config))
+    manifest = {
+        "schema_version": "1.0",
+        "task_id": "sample",
+        "domain": "distributed",
+        "category": "consensus",
+        "source": {
+            "repository": "https://github.com/example/protocol",
+            "commit": "0" * 40,
+            "root": "spec/Protocol.tla",
+            "configs": config_paths,
+            "documents": ["spec/README.md"],
+            "module_search_paths": [],
+            "license": {
+                "identifier": "MIT",
+                "url": "https://github.com/example/protocol/blob/main/LICENSE",
+                "upstream_path": "LICENSE",
+            },
+        },
+        "local_files": local_files,
+        "prompt_path": "prompt.md",
+        "status": status,
+        "notes": "",
+    }
+    if status in {"prompt_ready", "eval_ready"}:
+        (package / "prompt.md").write_text("Write the protocol.\n", encoding="utf-8")
+    path = package / "breadth-task.yaml"
+    path.write_text(yaml.safe_dump(manifest), encoding="utf-8")
+    return path
+
+
+def test_smoke_runs_sany_and_all_declared_configs(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    manifest = _package(tmp_path, status="prompt_ready")
+    toolchain = FakeToolchain(_make_pinned_jar(tmp_path, monkeypatch))
+
+    result = smoke_breadth_task(manifest, toolchain, timeout_seconds=17)
+
+    assert result["diagnostic_passed"] is True
+    assert result["official_pass"] is None
+    assert result["semantic_score"] is None
+    assert result["execution_attempted"] is True
+    assert [call[0] for call in toolchain.calls] == ["sany", "tlc"]
+    assert toolchain.calls[1][2:] == (17, 1)
+    assert result["tlc"][0]["config"] == "spec/Protocol.cfg"
+
+
+def test_smoke_without_config_is_parse_only(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    manifest = _package(tmp_path, configs=False)
+    toolchain = FakeToolchain(_make_pinned_jar(tmp_path, monkeypatch))
+
+    result = smoke_breadth_task(manifest, toolchain)
+
+    assert result["diagnostic_passed"] is True
+    assert result["execution_attempted"] is False
+    assert result["tlc"] == []
+
+
+def test_smoke_rejects_unpinned_jar(tmp_path: Path) -> None:
+    manifest = _package(tmp_path)
+    jar = tmp_path / "wrong.jar"
+    jar.write_bytes(b"wrong")
+
+    with pytest.raises(ValueError, match=TLAPLUS_TOOLS_SHA256):
+        smoke_breadth_task(manifest, FakeToolchain(jar))
+
+
+def test_candidate_diagnostic_never_claims_semantics(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    manifest = _package(tmp_path, status="prompt_ready")
+    candidate = tmp_path / "candidate"
+    candidate.mkdir()
+    (candidate / "Solution.tla").write_text(
+        "---- MODULE Solution ----\n====\n", encoding="utf-8"
+    )
+    (candidate / "Solution.cfg").write_text(
+        "SPECIFICATION Spec\n", encoding="utf-8"
+    )
+    toolchain = FakeToolchain(_make_pinned_jar(tmp_path, monkeypatch))
+
+    result = diagnose_breadth_candidate(manifest, candidate, toolchain)
+
+    assert result["diagnostic_passed"] is True
+    assert result["semantic_equivalence_assessed"] is False
+    assert result["official_pass"] is None
+    assert result["semantic_score"] is None
+    assert result["tlc"]["config"] == "Solution.cfg"
+
+
+def test_candidate_rejects_symlink(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    manifest = _package(tmp_path, status="prompt_ready")
+    candidate = tmp_path / "candidate"
+    candidate.mkdir()
+    target = tmp_path / "outside.tla"
+    target.write_text("---- MODULE Solution ----\n====\n", encoding="utf-8")
+    (candidate / "Solution.tla").symlink_to(target)
+    toolchain = FakeToolchain(_make_pinned_jar(tmp_path, monkeypatch))
+
+    with pytest.raises(ValueError, match="symlinks"):
+        diagnose_breadth_candidate(manifest, candidate, toolchain)
+
+
+def test_candidate_requires_prompt_ready_task(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    manifest = _package(tmp_path)
+    candidate = tmp_path / "candidate"
+    candidate.mkdir()
+    (candidate / "Solution.tla").write_text(
+        "---- MODULE Solution ----\n====\n", encoding="utf-8"
+    )
+    toolchain = FakeToolchain(_make_pinned_jar(tmp_path, monkeypatch))
+
+    with pytest.raises(ValueError, match="status=prompt_ready"):
+        diagnose_breadth_candidate(manifest, candidate, toolchain)

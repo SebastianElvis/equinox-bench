@@ -1,0 +1,381 @@
+from __future__ import annotations
+
+import hashlib
+import shutil
+import tempfile
+from pathlib import Path, PurePosixPath
+from typing import Any, Protocol
+
+from .breadth import (
+    BreadthFileRole,
+    BreadthStatus,
+    BreadthTask,
+    _resolve_inside,
+    validate_breadth_task,
+)
+from .models import ProcessResult
+from .toolchain import TlaToolchain, sany_succeeded
+
+
+TLAPLUS_TOOLS_VERSION = "1.7.4"
+TLAPLUS_TOOLS_SHA256 = (
+    "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88"
+)
+DEFAULT_TIMEOUT_SECONDS = 120
+MAX_TIMEOUT_SECONDS = 600
+MAX_CANDIDATE_FILES = 100
+MAX_CANDIDATE_BYTES = 10 * 1024 * 1024
+OUTPUT_TAIL_CHARS = 4_000
+
+
+class _Toolchain(Protocol):
+    jar: Path
+
+    def sany(self, module: str, cwd: Path, timeout: int = 60) -> ProcessResult: ...
+
+    def tlc(
+        self,
+        module: str,
+        cwd: Path,
+        config: str | None,
+        timeout: int,
+        workers: int = 1,
+        coverage: bool = False,
+        simulation_seed: int | None = None,
+        simulation_traces: int | None = None,
+        simulation_depth: int | None = None,
+        check_deadlocks: bool = True,
+    ) -> ProcessResult: ...
+
+
+def _validate_timeout(timeout_seconds: int) -> None:
+    if not 1 <= timeout_seconds <= MAX_TIMEOUT_SECONDS:
+        raise ValueError(
+            f"timeout_seconds must be between 1 and {MAX_TIMEOUT_SECONDS}"
+        )
+
+
+def _jar_attestation(toolchain: _Toolchain) -> dict[str, Any]:
+    jar = Path(toolchain.jar)
+    if not jar.is_file():
+        raise ValueError(f"TLA+ Tools JAR does not exist: {jar}")
+    digest = hashlib.sha256(jar.read_bytes()).hexdigest()
+    if digest != TLAPLUS_TOOLS_SHA256:
+        raise ValueError(
+            "breadth diagnostics require pinned TLA+ Tools "
+            f"{TLAPLUS_TOOLS_VERSION}: expected SHA-256 "
+            f"{TLAPLUS_TOOLS_SHA256}, got {digest}"
+        )
+    return {
+        "version": TLAPLUS_TOOLS_VERSION,
+        "sha256": digest,
+        "pinned": True,
+    }
+
+
+def _tail(value: str) -> str:
+    if len(value) <= OUTPUT_TAIL_CHARS:
+        return value
+    return value[-OUTPUT_TAIL_CHARS:]
+
+
+def _process_summary(result: ProcessResult, *, passed: bool) -> dict[str, Any]:
+    return {
+        "passed": passed,
+        "exit_code": result.exit_code,
+        "timed_out": result.timed_out,
+        "duration_seconds": result.duration_seconds,
+        "states_found": result.states_found,
+        "distinct_states": result.distinct_states,
+        "action_counts": result.action_counts,
+        "stdout_tail": _tail(result.stdout),
+        "stderr_tail": _tail(result.stderr),
+    }
+
+
+def _tlc_succeeded(result: ProcessResult) -> bool:
+    return result.exit_code == 0 and not result.timed_out
+
+
+def _copy_flat(
+    files: list[tuple[Path, str]],
+    destination: Path,
+) -> dict[str, str]:
+    """Copy TLA modules by module filename, rejecting ambiguous collisions."""
+
+    copied: dict[str, str] = {}
+    for source, relative in files:
+        name = PurePosixPath(relative).name
+        digest = hashlib.sha256(source.read_bytes()).hexdigest()
+        previous = copied.get(name)
+        if previous is not None:
+            if previous != digest:
+                raise ValueError(
+                    f"ambiguous module filename {name!r} has different contents"
+                )
+            continue
+        shutil.copyfile(source, destination / name)
+        copied[name] = digest
+    return copied
+
+
+def _imported_module_files(
+    task: BreadthTask, package_root: Path
+) -> list[tuple[Path, str]]:
+    module_roles = {BreadthFileRole.ROOT, BreadthFileRole.DEPENDENCY}
+    return [
+        (
+            _resolve_inside(package_root, item.local_path, label="local module"),
+            item.upstream_path,
+        )
+        for item in task.local_files
+        if item.role in module_roles and item.local_path.endswith(".tla")
+    ]
+
+
+def _local_file_for_upstream(
+    task: BreadthTask, package_root: Path, upstream_path: str
+) -> Path:
+    matches = [
+        item.local_path
+        for item in task.local_files
+        if item.upstream_path == upstream_path
+    ]
+    if len(matches) != 1:
+        raise ValueError(
+            f"expected exactly one imported file for {upstream_path!r}"
+        )
+    return _resolve_inside(package_root, matches[0], label="local imported file")
+
+
+def smoke_breadth_task(
+    manifest_path: Path,
+    toolchain: _Toolchain,
+    *,
+    package_root: Path | None = None,
+    configs: list[str] | None = None,
+    timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
+) -> dict[str, Any]:
+    """Parse and execute a byte-verified upstream artifact.
+
+    This is an ingestion diagnostic. It does not evaluate an NL-to-TLA+
+    candidate and must not contribute to an official benchmark score.
+    """
+
+    _validate_timeout(timeout_seconds)
+    root = (package_root or manifest_path.parent).resolve()
+    task, validation = validate_breadth_task(manifest_path, package_root=root)
+    attestation = _jar_attestation(toolchain)
+
+    selected_configs = list(task.source.configs if configs is None else configs)
+    unknown = sorted(set(selected_configs).difference(task.source.configs))
+    if unknown:
+        raise ValueError(
+            "requested configs are not declared by the task: " + ", ".join(unknown)
+        )
+    if len(selected_configs) != len(set(selected_configs)):
+        raise ValueError("requested configs must be unique")
+
+    module_files = _imported_module_files(task, root)
+    root_name = PurePosixPath(task.source.root).name
+    with tempfile.TemporaryDirectory(prefix=f"tlabench-breadth-{task.task_id}-") as raw:
+        work = Path(raw)
+        copied_modules = _copy_flat(module_files, work)
+        if root_name not in copied_modules:
+            raise ValueError(f"imported root module is missing: {task.source.root}")
+
+        sany = toolchain.sany(
+            root_name,
+            work,
+            timeout=min(60, timeout_seconds),
+        )
+        sany_ok = sany_succeeded(sany)
+        runs: list[dict[str, Any]] = []
+        if sany_ok:
+            for config in selected_configs:
+                source = _local_file_for_upstream(task, root, config)
+                config_name = PurePosixPath(config).name
+                shutil.copyfile(source, work / config_name)
+                result = toolchain.tlc(
+                    root_name,
+                    work,
+                    config_name,
+                    timeout_seconds,
+                    workers=1,
+                )
+                runs.append(
+                    {
+                        "config": config,
+                        **_process_summary(
+                            result,
+                            passed=_tlc_succeeded(result),
+                        ),
+                    }
+                )
+                (work / config_name).unlink()
+
+    execution_attempted = sany_ok and bool(selected_configs)
+    diagnostic_passed = sany_ok and all(run["passed"] for run in runs)
+    return {
+        "schema_version": "1.0",
+        "kind": "upstream_artifact_smoke_diagnostic",
+        "diagnostic_only": True,
+        "official_pass": None,
+        "semantic_score": None,
+        "task_id": task.task_id,
+        "task_status": task.status.value,
+        "artifact_validation": validation,
+        "toolchain": attestation,
+        "limits": {
+            "sany_timeout_seconds": min(60, timeout_seconds),
+            "tlc_timeout_seconds_per_config": timeout_seconds,
+            "workers": 1,
+            "configs": selected_configs,
+        },
+        "sany": _process_summary(sany, passed=sany_ok),
+        "tlc": runs,
+        "execution_attempted": execution_attempted,
+        "diagnostic_passed": diagnostic_passed,
+        "limitations": [
+            "This checks artifact integrity, parsing, and declared TLC configurations only.",
+            "It does not test natural-language reconstruction or behavioral equivalence.",
+            "It must not be counted as a benchmark task pass.",
+        ],
+    }
+
+
+def _candidate_files(candidate_root: Path) -> list[Path]:
+    if not candidate_root.is_dir():
+        raise ValueError(f"candidate directory does not exist: {candidate_root}")
+    files = sorted(
+        path for path in candidate_root.rglob("*") if path.is_file() or path.is_symlink()
+    )
+    if any(path.is_symlink() for path in files):
+        raise ValueError("candidate packages may not contain symlinks")
+    selected = [path for path in files if path.suffix in {".tla", ".cfg"}]
+    if len(selected) > MAX_CANDIDATE_FILES:
+        raise ValueError(
+            f"candidate exceeds the {MAX_CANDIDATE_FILES}-file diagnostic limit"
+        )
+    total = sum(path.stat().st_size for path in selected)
+    if total > MAX_CANDIDATE_BYTES:
+        raise ValueError(
+            f"candidate exceeds the {MAX_CANDIDATE_BYTES}-byte diagnostic limit"
+        )
+    return selected
+
+
+def diagnose_breadth_candidate(
+    manifest_path: Path,
+    candidate_root: Path,
+    toolchain: _Toolchain,
+    *,
+    package_root: Path | None = None,
+    config: str | None = None,
+    timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
+) -> dict[str, Any]:
+    """Build and optionally run a candidate without making semantic claims."""
+
+    _validate_timeout(timeout_seconds)
+    task_root = (package_root or manifest_path.parent).resolve()
+    task, _ = validate_breadth_task(manifest_path, package_root=task_root)
+    if task.status not in {BreadthStatus.PROMPT_READY, BreadthStatus.EVAL_READY}:
+        raise ValueError(
+            "candidate diagnostics require a task with status=prompt_ready or "
+            "status=eval_ready"
+        )
+    attestation = _jar_attestation(toolchain)
+    candidate_root = candidate_root.resolve()
+    files = _candidate_files(candidate_root)
+
+    solutions = [path for path in files if path.name == "Solution.tla"]
+    if len(solutions) != 1 or solutions[0] != candidate_root / "Solution.tla":
+        raise ValueError("candidate must contain exactly one top-level Solution.tla")
+
+    selected_config: Path | None
+    if config is None:
+        default = candidate_root / "Solution.cfg"
+        selected_config = default if default.is_file() else None
+    else:
+        relative = PurePosixPath(config)
+        if relative.is_absolute() or ".." in relative.parts or "\\" in config:
+            raise ValueError("candidate config must be a safe relative path")
+        selected_config = (candidate_root / config).resolve()
+        try:
+            selected_config.relative_to(candidate_root)
+        except ValueError as exc:
+            raise ValueError("candidate config escapes candidate root") from exc
+        if not selected_config.is_file() or selected_config.suffix != ".cfg":
+            raise ValueError(f"candidate config does not exist: {config}")
+        if selected_config.is_symlink():
+            raise ValueError("candidate config may not be a symlink")
+
+    module_files = [
+        (path, path.relative_to(candidate_root).as_posix())
+        for path in files
+        if path.suffix == ".tla"
+    ]
+    with tempfile.TemporaryDirectory(
+        prefix=f"tlabench-candidate-{task.task_id}-"
+    ) as raw:
+        work = Path(raw)
+        _copy_flat(module_files, work)
+        sany = toolchain.sany(
+            "Solution.tla",
+            work,
+            timeout=min(60, timeout_seconds),
+        )
+        sany_ok = sany_succeeded(sany)
+        tlc_summary: dict[str, Any] | None = None
+        if sany_ok and selected_config is not None:
+            shutil.copyfile(selected_config, work / selected_config.name)
+            result = toolchain.tlc(
+                "Solution.tla",
+                work,
+                selected_config.name,
+                timeout_seconds,
+                workers=1,
+            )
+            tlc_summary = {
+                "config": selected_config.relative_to(candidate_root).as_posix(),
+                **_process_summary(result, passed=_tlc_succeeded(result)),
+            }
+
+    execution_attempted = sany_ok and selected_config is not None
+    diagnostic_passed = sany_ok and (
+        tlc_summary is None or bool(tlc_summary["passed"])
+    )
+    return {
+        "schema_version": "1.0",
+        "kind": "candidate_build_execution_diagnostic",
+        "diagnostic_only": True,
+        "official_pass": None,
+        "semantic_score": None,
+        "semantic_equivalence_assessed": False,
+        "task_id": task.task_id,
+        "toolchain": attestation,
+        "limits": {
+            "sany_timeout_seconds": min(60, timeout_seconds),
+            "tlc_timeout_seconds": timeout_seconds,
+            "workers": 1,
+            "max_candidate_files": MAX_CANDIDATE_FILES,
+            "max_candidate_bytes": MAX_CANDIDATE_BYTES,
+        },
+        "sany": _process_summary(sany, passed=sany_ok),
+        "tlc": tlc_summary,
+        "execution_attempted": execution_attempted,
+        "diagnostic_passed": diagnostic_passed,
+        "limitations": [
+            "The candidate is not compared with the upstream artifact or a hidden oracle.",
+            "A parsing or TLC-clean candidate may still be vacuous, under-specified, or wrong.",
+            "This result must not be converted into an official pass or semantic score.",
+        ],
+    }
+
+
+def pinned_toolchain(jar: Path | None = None) -> TlaToolchain:
+    """Create and attest the local toolchain before starting diagnostics."""
+
+    toolchain = TlaToolchain(jar)
+    _jar_attestation(toolchain)
+    return toolchain

@@ -12,6 +12,12 @@ from .agents import AgentKind, AgentLimits, run_agent
 from .artifact_provenance import validate_artifact_provenance
 from .baselines import summarize_agent_runs
 from .breadth import import_breadth_task, validate_breadth_task
+from .breadth_eval import (
+    DEFAULT_TIMEOUT_SECONDS,
+    diagnose_breadth_candidate,
+    pinned_toolchain,
+    smoke_breadth_task,
+)
 from .curation import (
     audit_evaluator_api,
     audit_trace_corpus,
@@ -87,6 +93,42 @@ def _parser() -> argparse.ArgumentParser:
     import_breadth.add_argument("manifest", type=Path)
     import_breadth.add_argument("--checkout", type=Path, required=True)
     import_breadth.add_argument("--output", type=Path, required=True)
+
+    smoke_breadth = sub.add_parser("smoke-breadth-task")
+    smoke_breadth.add_argument("manifest", type=Path)
+    smoke_breadth.add_argument(
+        "--root",
+        type=Path,
+        help="package root containing imported files (defaults to manifest directory)",
+    )
+    smoke_breadth.add_argument(
+        "--config",
+        action="append",
+        help="declared upstream config to run; repeat to select multiple (default: all)",
+    )
+    smoke_breadth.add_argument("--jar", type=Path)
+    smoke_breadth.add_argument(
+        "--timeout-seconds", type=int, default=DEFAULT_TIMEOUT_SECONDS
+    )
+    smoke_breadth.add_argument("--output", type=Path)
+
+    diagnose_candidate = sub.add_parser("diagnose-breadth-candidate")
+    diagnose_candidate.add_argument("manifest", type=Path)
+    diagnose_candidate.add_argument("candidate", type=Path)
+    diagnose_candidate.add_argument(
+        "--root",
+        type=Path,
+        help="package root containing imported files (defaults to manifest directory)",
+    )
+    diagnose_candidate.add_argument(
+        "--config",
+        help="candidate-relative config (default: Solution.cfg when present)",
+    )
+    diagnose_candidate.add_argument("--jar", type=Path)
+    diagnose_candidate.add_argument(
+        "--timeout-seconds", type=int, default=DEFAULT_TIMEOUT_SECONDS
+    )
+    diagnose_candidate.add_argument("--output", type=Path)
 
     summarize = sub.add_parser("summarize")
     summarize.add_argument("results", type=Path)
@@ -208,6 +250,31 @@ def main(argv: list[str] | None = None) -> int:
             )
             print(json.dumps(result, indent=2, sort_keys=True))
             return 0
+        if args.command == "smoke-breadth-task":
+            result = smoke_breadth_task(
+                args.manifest,
+                pinned_toolchain(args.jar),
+                package_root=args.root,
+                configs=args.config,
+                timeout_seconds=args.timeout_seconds,
+            )
+            text = dump_json(result, args.output)
+            if args.output is None:
+                print(text, end="")
+            return 0 if result["diagnostic_passed"] else 2
+        if args.command == "diagnose-breadth-candidate":
+            result = diagnose_breadth_candidate(
+                args.manifest,
+                args.candidate,
+                pinned_toolchain(args.jar),
+                package_root=args.root,
+                config=args.config,
+                timeout_seconds=args.timeout_seconds,
+            )
+            text = dump_json(result, args.output)
+            if args.output is None:
+                print(text, end="")
+            return 0 if result["diagnostic_passed"] else 2
         if args.command == "summarize":
             text = summarize_jsonl(args.results, args.bootstrap_replicates)
             if args.output:
