@@ -135,13 +135,19 @@ HiddenAcquisitionReady(c) ==
          /\ \A s \in Q :
               HiddenEligible(s, c) \/ HiddenUsableResponse(s, c)
 
+HiddenQuorumReady(c, Q) ==
+    /\ phase[c] = "collecting"
+    /\ HiddenIsQuorum(Q)
+    /\ \A s \in Q :
+         HiddenEligible(s, c) \/ HiddenUsableResponse(s, c)
+
 HiddenActivationReady(c) ==
     ENABLED Activate(c)
 
 HiddenCandidateLiveness ==
-    /\ \A c \in Client :
-         HiddenAcquisitionReady(c)
-           ~> (~HiddenAcquisitionReady(c) \/ c \in active)
+    /\ \A c \in Client, Q \in SUBSET Server :
+         HiddenQuorumReady(c, Q)
+           ~> (~HiddenQuorumReady(c, Q) \/ c \in active)
     /\ \A c \in Client :
          HiddenActivationReady(c) ~> (c \in active)
 

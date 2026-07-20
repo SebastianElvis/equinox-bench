@@ -37,7 +37,8 @@ claimed_properties:
     - Resource fencing tokens never decrease.
     - Crash/recovery preserves grants.
   liveness:
-    - A continuously eligible collecting client eventually activates under weak fairness.
+    - A collecting client that continuously retains one fixed ready quorum
+      eventually activates under per-action weak fairness.
 finite_abstraction:
   rationale: >
     Bounds time, fence values, use counts, and participants while retaining

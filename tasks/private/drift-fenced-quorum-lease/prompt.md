@@ -109,11 +109,13 @@ relinquishment are not fair.
 The liveness obligation is conditional. During acquisition, an up server is
 ready for the attempt either while its old grant is expired and its token is
 lower, or after it has returned a still-matching response for that attempt.
-From any collecting state that has a ready quorum, the protocol must
-eventually either activate the client or cease to have such a ready quorum.
-Consequently, a client that continuously retains a ready quorum eventually
-becomes active; a later crash, token supersession, or loss of readiness
-discharges the premise rather than creating an unconditional progress promise.
+For each particular quorum, if a collecting client has that ready quorum, the
+protocol must eventually either activate the client or cease to have that
+same quorum ready. Consequently, a client that continuously retains one fixed
+ready quorum eventually becomes active; a later crash, token supersession, or
+loss of readiness at a member of that quorum discharges its premise. Merely
+rotating availability among different quorums does not create an
+unconditional progress promise under per-action weak fairness.
 
 # Properties
 

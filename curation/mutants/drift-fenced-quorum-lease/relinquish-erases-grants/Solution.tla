@@ -54,6 +54,11 @@ AcquisitionReady(c) ==
          /\ IsQuorum(Q)
          /\ \A s \in Q : Eligible(s, c) \/ UsableResponse(s, c)
 
+QuorumReady(c, Q) ==
+    /\ phase[c] = "collecting"
+    /\ IsQuorum(Q)
+    /\ \A s \in Q : Eligible(s, c) \/ UsableResponse(s, c)
+
 Init ==
     /\ realTime = 0
     /\ clock = [a \in Actor |-> 0]
@@ -285,8 +290,8 @@ Fairness == GrantFairness /\ RenewFairness /\ FinishFairness
 Spec == Init /\ [][Next]_Vars /\ Fairness
 
 Liveness ==
-    \A c \in Client :
-      AcquisitionReady(c) ~> (~AcquisitionReady(c) \/ c \in active)
+    \A c \in Client, Q \in SUBSET Server :
+      QuorumReady(c, Q) ~> (~QuorumReady(c, Q) \/ c \in active)
 
 StateConstraint ==
     /\ realTime <= MaxTime
