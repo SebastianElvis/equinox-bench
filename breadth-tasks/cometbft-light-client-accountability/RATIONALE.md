@@ -20,4 +20,6 @@ It is chosen because it captures Byzantine accountability and amnesia-style faul
 
 The artifact importer copied the root, its locally resolved TLA+ dependency closure, every selected upstream configuration, the cited documentation, and license material byte-for-byte. The manifest pins the exact commit and SHA-256 digests.
 
-Package status: `imported`. No `PROMPT.md` is included because the upstream prose has not been certified as a complete operational natural-language specification.
+Package status: `prompt_ready`. The operational prompt is reconstructed from
+the pinned executable model and accompanying design documentation; imported
+upstream bytes remain unchanged. Hidden semantic tests are not yet attached.
