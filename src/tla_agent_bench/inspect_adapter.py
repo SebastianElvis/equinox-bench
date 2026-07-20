@@ -1,16 +1,53 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import json
 import tempfile
 from pathlib import Path
 from typing import Any
 
+import yaml
+
+from .agents import _prompt_text
 from .models import SubmissionManifest
 from .sandbox import redact_result, score_in_docker
 
 SUBMISSION_ROOT = "/workspace/submission"
 MAX_SUBMISSION_BYTES = 2_000_000
+
+
+def _inspect_public_interface(task_root: Path) -> dict[str, Any]:
+    """Return only fields an offline solver is allowed to observe."""
+
+    manifest = yaml.safe_load(
+        (task_root / "task.yaml").read_text(encoding="utf-8")
+    )
+    return {
+        "schema_version": manifest["schema_version"],
+        "prompt_version": manifest["prompt_version"],
+        "constants": manifest["constants"],
+        "observable": manifest["observable"],
+        "configurations": manifest["configurations"],
+        "allowed_modules": manifest["allowed_modules"],
+        "has_liveness": manifest["has_liveness"],
+        "has_fault_model": manifest["has_fault_model"],
+        "multiphase": manifest["multiphase"],
+    }
+
+
+def _inspect_delivery_id(task_root: Path) -> str:
+    """Use a stable opaque per-task label at the solver/scorer boundary."""
+
+    manifest = yaml.safe_load(
+        (task_root / "task.yaml").read_text(encoding="utf-8")
+    )
+    if manifest.get("split") != "private":
+        return task_root.name
+    digest = hashlib.sha256(
+        f"tla-agent-bench-private-v1:{manifest['task_id']}".encode()
+    ).hexdigest()
+    return f"scored-{digest[:16]}"
 
 
 def build_inspect_task(
@@ -38,15 +75,17 @@ def build_inspect_task(
         if source.is_file():
             relative = source.relative_to(task_root / "public").as_posix()
             public_files[f"/workspace/task/{relative}"] = source.read_text(encoding="utf-8")
-    public_files["/workspace/task/task.yaml"] = (task_root / "task.yaml").read_text(
-        encoding="utf-8"
+    public_files["/workspace/task/interface.yaml"] = yaml.safe_dump(
+        _inspect_public_interface(task_root),
+        sort_keys=False,
+        width=100,
     )
     quick_reference = Path(__file__).resolve().parents[2] / "docs/agent/TLA_QUICK_REFERENCE.md"
     if quick_reference.is_file():
         public_files["/workspace/docs/TLA_QUICK_REFERENCE.md"] = quick_reference.read_text(
             encoding="utf-8"
         )
-    prompt = (task_root / "prompt.md").read_text(encoding="utf-8")
+    prompt = _prompt_text(task_root)
     prompt += (
         "\n\nWork offline. Write the final package under /workspace/submission. "
         "Do not stop after explaining it; create Solution.tla, Solution.cfg, "
@@ -89,22 +128,24 @@ def build_inspect_task(
                         image=evaluator_image,
                     )
                 public = redact_result(result)
+                public["task_id"] = delivery_id
                 return Score(
                     value=CORRECT if result["passed"] else INCORRECT,
                     explanation=json.dumps(public, sort_keys=True),
-                    metadata={"task_id": result["task_id"], "passed": result["passed"]},
+                    metadata={"task_id": delivery_id, "passed": result["passed"]},
                 )
             except Exception as exc:
                 return Score(value=INCORRECT, explanation=f"Evaluation failed: {exc}")
 
         return score
 
+    delivery_id = _inspect_delivery_id(task_root)
     sample = Sample(
-        id=task_root.name,
+        id=delivery_id,
         input=prompt,
         target="behaviorally faithful TLA+ package",
         files=public_files,
-        metadata={"task_root": str(task_root), "offline": True},
+        metadata={"offline": True},
         sandbox=("docker", sandbox_config),
     )
     return Task(
@@ -122,6 +163,6 @@ def build_inspect_task(
             "network": "none",
             "evaluator_image": evaluator_image,
         },
-        name=f"tla_agent_bench_{task_root.name.replace('-', '_')}",
+        name=f"tla_agent_bench_{delivery_id.replace('-', '_')}",
         version="1.0",
     )

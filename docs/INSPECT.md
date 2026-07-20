@@ -33,8 +33,14 @@ out of that sandbox and launches a separate, networkless evaluator container
 with the private task. Private checks are never mounted into the agent
 container.
 
+Private Inspect samples use a stable opaque `scored-<digest>` label. They omit
+the descriptive task ID, provenance, difficulty, repository path, and prompt
+title from the sample, files, metadata, and redacted scorer result. The
+delivered `interface.yaml` contains only the same solver-visible fields as the
+supervised CLI runner. This prevents the Inspect path from becoming a
+side-channel that identifies an anonymized private protocol.
+
 Inspect enforces the 45-minute and 250,000-token limits. The adapter records the
 100-tool-call budget and uses a 100-message hard limit; experiment launchers
 using bridge agents must additionally enforce the exact tool-event count,
 because message count is not identical to tool calls.
-

@@ -55,6 +55,10 @@ and robustness gates. It supports direct TLA+ and PlusCal, private oracle
 wrappers, deterministic trace replay, action coverage, mutation evidence,
 redacted output, and networkless Docker execution. Security regression tests
 cover malicious layouts and collisions with public/private evaluator modules.
+The Inspect adapter now matches the supervised CLI's private delivery boundary:
+it assigns a stable opaque scored ID and omits descriptive task IDs, provenance,
+difficulty, prompt titles, and repository paths from agent-visible inputs and
+redacted results.
 PlusCal mode now requires an actual embedded algorithm block, and a generated
 post-translation interface module makes SANY resolve every required action at
 its exact arity. Transparent, injective adapters from public parameters to
