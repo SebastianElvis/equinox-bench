@@ -29,6 +29,10 @@ If the target cannot complete, the source may append and apply rollback,
 restoring normal status. Each region continues ordinary append/commit/apply
 actions around these phases.
 
+The candidate `Init` must admit the same initial states as the source `Init`.
+The candidate `Next` must implement the same transition relation as the source
+`Next`.
+
 ## Faults
 
 No Byzantine stores or explicit crashes are modeled. Nondeterministic
@@ -48,10 +52,11 @@ their conjunction `RaftMergeInvariant`.
 ## Observable Interface
 
 Expose every source constant; variables `client_requests_index`, `messages`,
-`raft`, `region`; and `Init`, `AppendEntries(i,j,r)`,
+`raft`, `region`; candidate semantic entry points `Init`, `Next`; and
+`AppendEntries(i,j,r)`,
 `AdvanceCommitIndex(i,r)`, append handlers, `ClientRequest(i,r,log)`,
 `InternalRequest(i,r,log)`, `ProposeMergeRequest(i)`,
-`PerformRollbackRequest(i)`, all `Apply*` actions, `Next`, `Spec`, and every
+`PerformRollbackRequest(i)`, all `Apply*` actions, `Spec`, and every
 Properties operator.
 
 ## Deliverables

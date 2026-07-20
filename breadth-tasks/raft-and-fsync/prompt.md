@@ -29,6 +29,10 @@ follower policy. `Restart(i)` truncates `log[i]` to `fsyncIndex[i]`, resets
 volatile role state, and preserves durable contents. Commitment and client
 acknowledgment remain separate from fsync.
 
+The candidate `Init` must admit the same initial states as the source `Init`.
+The candidate `Next` must implement the same transition relation as the source
+`Next`.
+
 ## Faults
 
 Messages may be lost/duplicated and servers restart, losing every entry past
@@ -48,10 +52,11 @@ policy constants.
 
 Expose every source constant; variables `messages`, `acked`, `electionCtr`,
 `restartCtr`, `currentTerm`, `state`, `votedFor`, `log`, `commitIndex`,
-`fsyncIndex`, `votesGranted`, `nextIndex`, `matchIndex`; and `Init`,
+`fsyncIndex`, `votesGranted`, `nextIndex`, `matchIndex`; candidate semantic
+entry points `Init`, `Next`; and
 `Restart(i)`, `Timeout(i)`, `RequestVote(i,j)`, `AppendEntries(i,j)`,
 `BecomeLeader(i)`, `ClientRequest(i,v)`, `AdvanceCommitIndex(i)`,
-`AdvanceFsyncIndex(i)`, all source handlers, duplicate/drop actions, `Next`,
+`AdvanceFsyncIndex(i)`, all source handlers, duplicate/drop actions,
 `Spec`, and all Properties operators.
 
 ## Deliverables

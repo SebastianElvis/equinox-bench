@@ -30,6 +30,10 @@ enters `critical`, later releases and removes its file. The expiry process
 nondeterministically marks an eligible file expired. The killing/idling
 variant may mark clients dead or suppress their progress.
 
+The candidate `Init` must admit the same initial states as the source `Init`.
+The candidate `Next` must implement the same transition relation as the source
+`Next`.
+
 ## Faults
 
 Clients may die at arbitrary control locations in the killing variant.
@@ -52,7 +56,8 @@ Expose constant `PROCESSES`; variables `pc`, `files`, `result_buffer`,
 `critical`, `dead`, `idx`; filesystem helpers `Remove_File`, `Is_Expired`,
 `Already_Exists`, `Move`; every named client control action from
 `Lease_Begin(self)` through `Release(self)`, `Loop_Expiry`, `Mark_Expired`,
-`Init`, `Next`, `Next_With_Killing_And_Idling`, `Fairness`, `Spec`,
+candidate semantic entry points `Init`, `Next`; `Next_With_Killing_And_Idling`,
+`Fairness`, `Spec`,
 `Spec_With_Fairness`, and all Properties operators.
 
 ## Deliverables

@@ -30,6 +30,10 @@ work leaves its slice count unchanged, while poison decrements it. An empty
 queue blocks it. Threads with zero remaining counts take no further queue
 steps. `Next` interleaves producer and consumer actions.
 
+The candidate `Init` must admit the same initial states as the source `Init`.
+The candidate `Next` must implement the same transition relation as the source
+`Next`.
+
 ## Faults
 
 There are no crashes, spurious wakeups, element loss, or external janitor.
@@ -55,6 +59,7 @@ inactive.
 
 - Constants: `Producers`, `Consumers`, `BufCapacity`
 - Variables: `prod`, `cons`, `buffer`, `waitSet`
+- Candidate semantic entry points: `Init`, `Next`
 - Initialization/transition/specification operators: `Init`, `Next`, `Spec`, `SSpec`
 - Upstream checker entry points: `SPECIFICATION SSpec`
 

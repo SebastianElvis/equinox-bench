@@ -27,6 +27,10 @@ bound, or rejects. Success truncates conflicts, appends entries, and advances
 commit; failure uses `LastCommonEntry` to retry earlier. Leaders append client
 values; restart preserves logs.
 
+The candidate `Init` must admit the same initial states as the source `Init`.
+The candidate `Next` must implement the same transition relation as the source
+`Next`.
+
 ## Faults
 
 Messages may be lost/duplicated and servers restart. No Byzantine behavior.
@@ -43,11 +47,12 @@ Require committed-prefix `NoLogDivergence`, majority replication, and
 ## Observable Interface
 
 Expose all source constants and variables, including `leader`,
-`votesLastEntry`, and `matchIndex`; require `Init`, `Restart(i)`,
+`votesLastEntry`, and `matchIndex`; require candidate semantic entry points
+`Init`, `Next`; `Restart(i)`,
 `UpdateTerm`, `RequestVote(i)`, vote handlers, `BecomeLeader(i)`,
 `ClientRequest(i,v)`, `LearnOfLeader`, `SendPullEntriesRequest(i,j)`,
 `RejectPullEntriesRequest`, `AcceptPullEntriesRequest`, success/failure
-response handlers, duplicate/drop actions, `Next`, `Spec`, and all Properties
+response handlers, duplicate/drop actions, `Spec`, and all Properties
 operators.
 
 ## Deliverables

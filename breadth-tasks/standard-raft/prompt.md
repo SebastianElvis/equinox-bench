@@ -32,6 +32,10 @@ first conflict, or append entries. Responses update next/match indices.
 acknowledge client values. `Restart(i)` resets volatile state without erasing
 the log. `Next` also permits message duplication and loss.
 
+The candidate `Init` must admit the same initial states as the source `Init`.
+The candidate `Next` must implement the same transition relation as the source
+`Next`.
+
 ## Faults
 
 Servers may restart and messages may be lost or duplicated. Stable logs
@@ -53,11 +57,12 @@ are liveness diagnostics; `TestInv` combines safety checks.
 
 Expose all source constants; variables `messages`, `acked`, `electionCtr`,
 `restartCtr`, `currentTerm`, `state`, `votedFor`, `log`, `commitIndex`,
-`votesGranted`, `nextIndex`, `matchIndex`, `pendingResponse`; and `Quorum`,
-`Init`, `Restart(i)`, `RequestVote(i)`, `AppendEntries(i,j)`,
+`votesGranted`, `nextIndex`, `matchIndex`, `pendingResponse`; candidate semantic
+entry points `Init`, `Next`; and `Quorum`, `Restart(i)`, `RequestVote(i)`,
+`AppendEntries(i,j)`,
 `BecomeLeader(i)`, `ClientRequest(i,v)`, `AdvanceCommitIndex(i)`,
 `UpdateTerm`, all four message handlers, `DuplicateMessage(m)`,
-`DropMessage(m)`, `Next`, `NoStuttering`, `Spec`, `LivenessSpec`, and every
+`DropMessage(m)`, `NoStuttering`, `Spec`, `LivenessSpec`, and every
 property named above.
 
 ## Deliverables
