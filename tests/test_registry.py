@@ -26,7 +26,7 @@ def test_pilot_uses_its_own_target_and_requirement_counts() -> None:
 
     result = validate_allocation_registry(ROOT / "registry/private-pilot.yaml")
     json.dumps(result, sort_keys=True)
-    assert not result["valid"]
+    assert result["valid"], result["errors"]
     assert result["task_count"] == 30
     assert result["target_task_count"] == 30
     assert result["counts"]["domain"] == {
@@ -34,22 +34,19 @@ def test_pilot_uses_its_own_target_and_requirement_counts() -> None:
         "distributed": 18,
     }
     assert result["counts"]["provenance_kind"] == {
-        "artifact": 11,
+        "artifact": 9,
         "new_oracle": 15,
-        "semantic_variant": 4,
+        "semantic_variant": 6,
     }
     assert result["requirement_counts"] == {
         "distributed_tasks": 18,
         "concurrent_tasks": 12,
-        "artifact_backed": 11,
+        "artifact_backed": 9,
         "new_oracle": 15,
-        "semantic_variant": 4,
+        "semantic_variant": 6,
     }
     assert "unspecified" not in result["counts"]["domain"]
-    assert result["errors"] == [
-        "requirement artifact_backed: expected 9, found 11",
-        "requirement semantic_variant: expected 6, found 4",
-    ]
+    assert result["errors"] == []
     assert all("expected 150" not in error for error in result["errors"])
 
 
