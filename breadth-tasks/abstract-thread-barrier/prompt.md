@@ -7,8 +7,9 @@ reach the barrier before any process can leave it and begin the next phase.
 
 ## State
 
-`pc` maps each process to either the outside-barrier location or the
-at-barrier location. Initially every process is outside.
+`pc` maps each process to one of two string-valued control locations. The
+literal string `"b0"` denotes outside the barrier and `"b1"` denotes waiting
+at the barrier. Initially every process is at `"b0"`.
 
 ## Communication
 
@@ -17,10 +18,10 @@ their barrier locations.
 
 ## Transitions
 
-An outside process may independently arrive at the barrier. The release step
-is enabled only when every process is at the barrier; it moves all processes
-back outside simultaneously for the next phase. `Next` combines arrival and
-release.
+The required parameterized action `b0(self)` lets process `self` move from
+the `"b0"` location to `"b1"`. The required nullary action `b1` is enabled
+only when every process is at `"b1"`; it moves all processes back to `"b0"`
+simultaneously for the next phase. `Next` combines these two actions.
 
 ## Faults
 
@@ -40,6 +41,7 @@ cannot leave while any other process remains outside.
 
 - Constants: `N`
 - Variables: `pc`
+- Required actions and signatures: `b0(self)` and nullary `b1`
 - Initialization/transition/specification operators present upstream:
   `Init, Next, Spec`
 - Property operators present upstream: `TypeOK, BarrierProperty`

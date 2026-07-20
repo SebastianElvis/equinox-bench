@@ -21,13 +21,18 @@ dependency closure, every declared TLC configuration, the prose document, and
 the MIT license byte-for-byte. `breadth-task.yaml` records a SHA-256 digest for
 every copied file.
 
-The semantic paragraph in `prompt.md` is derived only from the linked upstream
-prose. No TLA+ comments or executable expressions were used to author that
-paragraph. The Observable Interface was mechanically extracted after import:
+The semantic paragraph in `prompt.md` is derived from the linked upstream
+prose and audited against the imported executable artifact. The two
+observable control values and action signatures are stated explicitly because
+the bounded evaluator compares the complete observable state and the task
+requires the legacy API. The Observable Interface was mechanically extracted
+after import:
 
-- constants: `N, VARIABLES, pc`
+- constants: `N`
 - variables: `pc`
+- required actions: `b0(self), b1`
 - detected Init/Next/Spec-family definitions: `Init, Next, Spec`
 - checker entry points: `SPECIFICATION Spec`
 
-Package status: `prompt_ready`: the local upstream prose provides enough operational detail for this breadth-pass draft. Hidden semantic tests are not attached.
+Package status: `semantic_contract`: the imported root has a validated bounded
+bidirectional semantic sidecar and a source-action coverage check.
