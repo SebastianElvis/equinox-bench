@@ -670,6 +670,10 @@ authoritative for provenance.
   equivalence is unassessed and this remains selected-task evidence only.
 - [ ] Rerun the ineligible Azure Sol seed after provider capacity returns; it
   produced no model output and cannot enter a denominator.
+- [ ] Rerun Lamport-Bakery Sol seed 1 after provider capacity returns on
+  2026-07-25. Codex CLI was upgraded from 0.142.5 to 0.144.6, after which the
+  provider rejected the turn at zero tokens solely for account capacity; the
+  attempt is excluded.
 - [ ] Full 150-task first-pass evaluation completed for both named systems.
 - [ ] Full three-seed schedule completed for both named frontier systems.
 - [ ] Strong open-weight, one-shot, and verifier-enabled baselines completed.
