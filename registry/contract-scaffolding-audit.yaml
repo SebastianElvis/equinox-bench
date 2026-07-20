@@ -3,7 +3,7 @@ audit_version: contract-scaffolding-surface-150-v1
 generated_at: '2026-07-21'
 source_slate:
   path: registry/scored-slate.yaml
-  sha256: bf3f1c2781a853cfffcd8f6ede3f892143a9ca57cc513a93e71498f83f4e9a1c
+  sha256: 5f24805180825981a067234197151871e79b5e63368e4b89c1d5f68333e7781f
   slate_version: breadth-calibration-150-v1
 policy:
   basis: Committed HEAD bytes of each imported root and structured prompt Observable
@@ -4497,11 +4497,13 @@ tasks:
     - action
     - all
     - and
+    - candidate
     - client
     - constant
     - control
     - critical
     - dead
+    - entry
     - every
     - files
     - filesystem
@@ -4511,8 +4513,10 @@ tasks:
     - named
     - operators
     - pc
+    - points
     - result_buffer
     - self
+    - semantic
     - through
     - variables
     mentioned_constants:
@@ -5147,6 +5151,7 @@ tasks:
     - SWAP_PRINCIPAL
     - Spec
     - Spec_Liveness
+    - The
     - USERS
     - Variables
     - account
@@ -5154,6 +5159,8 @@ tasks:
     - and
     - are
     - buyers
+    - candidate
+    - entry
     - exact
     - icp_balances
     - icp_ledger_to_swap
@@ -5165,10 +5172,12 @@ tasks:
     - order
     - parameter
     - pc
+    - points
     - refund_args
     - remaining_buyers
     - remaining_investors
     - self
+    - semantic
     - sns_balances
     - sns_ledger_to_swap
     - swap_to_icp_ledger
@@ -7165,29 +7174,38 @@ tasks:
     - Next
     - Properties
     - Spec
+    - The
     - actions
     - all
     - and
+    - are
     - assignment
     - bad
     - builders
     - by
+    - candidate
     - client
     - constants
     - coordinator
     - crash
     - declared
+    - entry
     - every
+    - exact
     - expiry
     - handlers
     - heartbeat
     - leave
+    - names
     - operator
+    - points
     - reconciliation
     - regular
     - require
+    - semantic
     - source
     - the
+    - these
     - variables
     mentioned_constants: []
     mentioned_variables: []
@@ -7442,6 +7460,7 @@ tasks:
     - SendAlterPartitionRequest
     - SendFetchRequest
     - Spec
+    - The
     - UncleanShutdown
     - UncleanShutdownLimit
     - UnfenceBroker
@@ -7459,10 +7478,12 @@ tasks:
     - broker_fetchers
     - broker_metadata_log
     - broker_state
+    - candidate
     - con_broker_reg
     - con_metadata_log
     - con_partition_metadata
     - con_unfenced
+    - entry
     - exact
     - inv_consumed
     - inv_neg_acked
@@ -7480,6 +7501,8 @@ tasks:
     - partition_pending_ap
     - partition_replica_state
     - partition_status
+    - points
+    - semantic
     - state
     mentioned_constants: []
     mentioned_variables: []
@@ -8432,16 +8455,21 @@ tasks:
     - Restart
     - SendFetchRequest
     - Spec
+    - The
     - accept
     - acked
     - actions
     - all
     - and
+    - are
+    - candidate
     - constants
     - currentEpoch
     - diverge
     - electionCtr
     - endOffset
+    - entry
+    - exact
     - fetch
     - handlers
     - highWatermark
@@ -8451,13 +8479,17 @@ tasks:
     - log
     - m
     - messages
+    - names
     - operators
     - pendingFetch
+    - points
     - reject
     - response
     - restartCtr
+    - semantic
     - source
     - state
+    - these
     - v
     - variables
     - vote
@@ -10202,8 +10234,10 @@ tasks:
     - all
     - and
     - append
+    - candidate
     - client_requests_index
     - constant
+    - entry
     - every
     - handlers
     - i
@@ -10211,9 +10245,11 @@ tasks:
     - log
     - messages
     - operator
+    - points
     - r
     - raft
     - region
+    - semantic
     - source
     - variables
     mentioned_constants: []
@@ -10359,6 +10395,7 @@ tasks:
     - API
     - Auxiliary
     - BufCapacity
+    - Candidate
     - Constants
     - Consumers
     - Init
@@ -10385,6 +10422,7 @@ tasks:
     - operators
     - points
     - prod
+    - semantic
     - specification
     - state
     - this
@@ -10776,9 +10814,11 @@ tasks:
     - actions
     - all
     - and
+    - candidate
     - constants
     - drop
     - duplicate
+    - entry
     - failure
     - handlers
     - i
@@ -10787,8 +10827,10 @@ tasks:
     - leader
     - matchIndex
     - operators
+    - points
     - require
     - response
+    - semantic
     - source
     - success
     - v
@@ -10902,12 +10944,14 @@ tasks:
     - actions
     - all
     - and
+    - candidate
     - commitIndex
     - constant
     - currentTerm
     - drop
     - duplicate
     - electionCtr
+    - entry
     - every
     - fsyncIndex
     - handlers
@@ -10918,7 +10962,9 @@ tasks:
     - messages
     - nextIndex
     - operators
+    - points
     - restartCtr
+    - semantic
     - source
     - state
     - v
@@ -11049,11 +11095,14 @@ tasks:
     - Restart
     - SendSnapshot
     - Spec
+    - The
     - actions
     - addReconfigCtr
     - all
     - and
     - append
+    - are
+    - candidate
     - client
     - commit
     - config
@@ -11061,16 +11110,22 @@ tasks:
     - drop
     - duplicate
     - election
+    - entry
     - every
+    - exact
     - handlers
     - i
     - including
     - j
+    - names
     - operators
+    - points
     - protocol
     - removeReconfigCtr
+    - semantic
     - snapshot
     - source
+    - these
     - variable
     mentioned_constants: []
     mentioned_variables:
@@ -11209,10 +11264,13 @@ tasks:
     - Require
     - SendSnapshot
     - Spec
+    - The
     - actions
     - all
     - and
     - append
+    - are
+    - candidate
     - client
     - commit
     - config
@@ -11220,20 +11278,26 @@ tasks:
     - drop
     - duplicate
     - election
+    - entry
     - every
+    - exact
     - handlers
     - i
     - including
     - j
+    - names
     - network
     - operators
+    - points
     - protocol
     - reconfigCtr
     - reset
     - restart
+    - semantic
     - snapshot
     - source
     - standard
+    - these
     - variable
     mentioned_constants:
     - ReconfigType
@@ -12322,10 +12386,12 @@ tasks:
     - acked
     - all
     - and
+    - candidate
     - commitIndex
     - constants
     - currentTerm
     - electionCtr
+    - entry
     - every
     - four
     - handlers
@@ -12339,8 +12405,10 @@ tasks:
     - named
     - nextIndex
     - pendingResponse
+    - points
     - property
     - restartCtr
+    - semantic
     - source
     - state
     - v
