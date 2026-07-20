@@ -21,6 +21,15 @@ dependency closure, every declared TLC configuration, the prose document, and
 the MIT license byte-for-byte. `breadth-task.yaml` records a SHA-256 digest for
 every copied file.
 
+The historical proof-oriented root also imports modules maintained outside
+the Examples directory. The executable closure therefore uses the repository's
+already standardized immutable providers: [CommunityModules at
+`a20cc8e`](https://github.com/tlaplus/CommunityModules/tree/a20cc8eb2ee6e7140848ca511040cf283e9d7256)
+for `Functions`, `Folds`, and `FunctionTheorems`, and [TLAPM at
+`fd3988f`](https://github.com/tlaplus/tlapm/tree/fd3988fc4e930565e0fa118158055448673dbcd2/library)
+for the proof-library modules. Their licenses, source paths, revisions, and
+byte-level hashes are all recorded in the task manifest.
+
 The structured prompt is a faithful prose paraphrase of the model,
 authentication abstraction, thresholds, transition branches, fairness, and
 properties documented in the immutable upstream `bcastByz.tla` comments and
