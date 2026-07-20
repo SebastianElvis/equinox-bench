@@ -16,14 +16,14 @@ policy:
 summary:
   tasks: 150
   by_classification:
-    contract_mapping_available: 42
-    bounded_config_available: 93
+    contract_mapping_available: 45
+    bounded_config_available: 90
     oracle_only: 15
   semantic_blockers:
     missing_imported_config: 15
     missing_observable_interface: 147
     missing_finite_evaluation_dossier: 147
-    missing_semantic_contract: 108
+    missing_semantic_contract: 105
   release_blockers:
     license_pending_private_calibration_only: 6
 tasks:
@@ -1232,7 +1232,7 @@ tasks:
   domain: concurrent
   category: scheduling_work_stealing_barriers
   manifest_path: breadth-tasks/cigarette-smokers-synchronization/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -1252,15 +1252,14 @@ tasks:
       present: false
       path: null
     semantic_contract:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/cigarette-smokers-synchronization/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
 - task_id: cometbft-light-client-accountability
   domain: distributed
   category: byzantine_agreement_broadcast
@@ -2167,7 +2166,7 @@ tasks:
   domain: distributed
   category: reconfiguration_topology_coordination
   manifest_path: breadth-tasks/distributed-spanning-tree/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -2187,15 +2186,14 @@ tasks:
       present: false
       path: null
     semantic_contract:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/distributed-spanning-tree/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
 - task_id: echo-wave-checker
   domain: distributed
   category: election_membership_clocks_snapshots_termination
@@ -3289,7 +3287,7 @@ tasks:
   domain: concurrent
   category: scheduling_work_stealing_barriers
   manifest_path: breadth-tasks/parallel-misra-reachability/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -3309,15 +3307,14 @@ tasks:
       present: false
       path: null
     semantic_contract:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/parallel-misra-reachability/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
 - task_id: paxos-commit-protocol
   domain: distributed
   category: transactions_storage_replication_consistency

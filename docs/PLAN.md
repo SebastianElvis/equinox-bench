@@ -563,8 +563,8 @@ the entire benchmark is finished.
 - [x] Prompt-readiness validation enforces the ten-section NL contract and
   rejects fenced code/TLA fragments; every committed package passes.
 - [x] Semantic-readiness and contract-scaffolding inventories cover the exact
-  150-task slate from committed Git blobs. Forty-two tasks currently have
-  bounded contracts; 93 have an imported configuration but no contract, and
+  150-task slate from committed Git blobs. Forty-five tasks currently have
+  bounded contracts; 90 have an imported configuration but no contract, and
   15 still need a source-grounded finite environment.
 - [x] The first automatic declared-surface gold batch validated nine permanent
   promotion candidates bidirectionally and classified one operator-override
@@ -758,8 +758,8 @@ sharing private scored lineages.
 - [x] Complete the first artifact-only Sol/Fable semantic pilot on the retained
   fully scored upstream-derived tasks.
 - [x] Add deterministic, network-disabled automatic gold probing and promote
-  34 passing declared-surface and transitive-export tasks;
-  42 task-local bounded contracts are now committed in total.
+  37 passing declared-surface, transitive-export, and audited-config tasks;
+  45 task-local bounded contracts are now committed in total.
 - [ ] Run the full frontier evaluation immediately after all 150 are runnable.
 
 **Exit criterion:** 150 artifact-derived tasks execute and the first complete
@@ -844,7 +844,7 @@ Work resumes in this order after this plan revision:
 
 1. obtain redistribution permission for the six Wildfire Challenge scopes or
    replace them with explicitly licensed weak-memory artifacts;
-2. expand the 42 validated bounded contracts using the 64 remaining
+2. expand the 45 validated bounded contracts using the 61 remaining
    high-confidence declaration-surface candidates and successive automatic
    gold-probe batches;
 3. add source-grounded finite environments for provisional weak-memory
