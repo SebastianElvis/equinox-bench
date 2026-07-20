@@ -62,11 +62,31 @@ The under-40% release criterion applies separately to both requested frontier
 models on the complete scored set, not to the public anchors or an incomplete
 pilot.
 
-## Post-attestation official runs
+## Artifact-only post-attestation pilot
+
+The first artifact-only paired pilot used the retained
+`priority-message-resource-pool` task, which is mechanically derived from the
+pinned official TLA+ Examples allocator artifact. Both agents officially
+failed the 250,000-token limit. GPT-5.6 Sol nevertheless produced a valid
+submission that passed all ten semantic gates after 1,298,048 verified tokens;
+Fable 5 used 279,546 runtime-metered tokens and produced no valid package.
+Consequently the task is an anchor/easy-semantic item for Sol, not evidence
+that the benchmark is already difficult. See the full
+[seed-1 artifact calibration record](calibration/artifact-priority-resource-pool-seed1.md).
+
+| Task | Agent/model | Seed | Tokens | Semantic gates | Official outcome |
+|---|---|---:|---:|---|---|
+| priority message resource pool | Codex 0.142.5 / GPT-5.6 Sol | 1 | 1,298,048 verified | 10/10 passed | fail: token limit |
+| priority message resource pool | Claude Code 2.1.214 / Fable 5 | 1 | 279,546 runtime-metered | no valid package | fail: token limit and invalid submission |
+
+This one-task, one-seed result is a pilot diagnostic, not a release score.
+
+## Historical post-attestation runner evidence
 
 The following runs were launched only after the runner verified the official
-8-CPU/16-GiB evaluator allocation against the Docker daemon. These are the
-first results eligible for the new official denominator:
+8-CPU/16-GiB evaluator allocation against the Docker daemon. They validate
+resource attestation and accounting, but their retired task does not enter the
+artifact-only benchmark denominator:
 
 | Task | Agent/model | Seed | Tokens | Semantic gates | Official outcome |
 |---|---|---:|---:|---|---|

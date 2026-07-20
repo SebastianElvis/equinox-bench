@@ -529,10 +529,11 @@ the entire benchmark is finished.
   with the exact category quotas in Section 3.1.
 - [x] 107 of 150 breadth packages imported from pinned upstream artifacts;
   every imported package has a short what/why rationale and immutable links.
-- [ ] 43 breadth packages remain before the 150-package target: 32 slots have
-  selected sources that still need dependency/license/import resolution, and
-  11 slots lack qualifying sources (six weak-memory and five
-  persistent/recoverable-concurrency).
+- [ ] The quota-conforming slate needs 46 category-specific additions and
+  removal of three over-quota scheduling reserves:
+  `107 - 3 + 46 = 150`. This is more precise than the raw 43-package physical
+  shortfall. The largest unresolved source gaps are six weak-memory and six
+  persistent/recoverable-concurrency tasks.
 - [ ] Resolve 19 selected TLA+ Examples roots whose pinned repository omits
   required proof, graph, or visualization modules; resolve 12 industrial roots
   that depend on separately distributed CommunityModules; fix two safe parser
@@ -566,8 +567,8 @@ authoritative for provenance.
   the same seed slot.
 - [x] Historical Sol `scored-005` runs reproduced evaluator behavior; they are
   excluded from artifact-only benchmark claims.
-- [ ] First artifact-only frontier smoke evaluation completed before the
-  breadth pass reaches 150.
+- [x] First artifact-only frontier semantic smoke evaluation completed before
+  the breadth pass reaches 150.
 - [ ] Full 150-task first-pass evaluation completed for both named systems.
 - [ ] Full three-seed schedule completed for both named frontier systems.
 - [ ] Strong open-weight, one-shot, and verifier-enabled baselines completed.
@@ -631,6 +632,8 @@ submissions receive deterministic expected verdicts.
 - [x] Six remaining packages pass the initial file-level provenance audit.
 - [x] Artifact importer and provenance checker implemented.
 - [x] 107 byte-preserving breadth packages imported and validated.
+- [x] Canonical quota audit completed: 46 category-specific additions remain
+  and three scheduling packages are reserves.
 
 **Exit criterion:** the repository cannot admit a scored task without a pinned
 upstream executable artifact and reproducible derivation record.
@@ -653,7 +656,7 @@ sharing private scored lineages.
 - [ ] Require the fast admission bar: source/license record, pinned commit,
   executable oracle, structured prompt, rationale, and one bounded run.
 - [x] Add artifact and candidate build/TLC diagnostics before 150 tasks.
-- [ ] Complete the first artifact-only Sol/Fable semantic pilot on the retained
+- [x] Complete the first artifact-only Sol/Fable semantic pilot on the retained
   fully scored upstream-derived tasks.
 - [ ] Run the full frontier evaluation immediately after all 150 are runnable.
 
@@ -737,16 +740,17 @@ required before release.
 
 Work resumes in this order after this plan revision:
 
-1. finish the current artifact-only Sol/Fable semantic pilot and publish its
-   eligible gate-level result;
-2. add pinned multi-repository dependency support for CommunityModules and
+1. add pinned multi-repository dependency support for CommunityModules and
    retry the blocked artifact imports;
+2. import category-specific persistent/recoverable candidates without
+   relaxing source, authorship, or license requirements;
 3. promote only source-sufficient packages to `prompt_ready`, prioritizing a
    domain-balanced early-evaluation slice;
-4. import the remaining 32 selected roots and source the 11 currently blocked
-   category slots without relaxing the license or upstream-authorship rules;
+4. fill the 46 canonical category deficits, then retire the three over-quota
+   scheduling reserves to obtain exactly 150 tasks;
 5. smoke every package with SANY and at least one bounded TLC configuration;
-6. run both named frontier systems across the 150-task set;
+6. continue paired semantic pilots during ingestion, then run both named
+   frontier systems across the 150-task set;
 7. replace or strengthen solved/easy strata until both scores are below 40%;
 8. complete deep hidden-gate, mutant, liveness, and expert audits.
 
