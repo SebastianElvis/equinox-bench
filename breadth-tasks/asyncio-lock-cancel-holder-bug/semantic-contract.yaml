@@ -1,0 +1,20 @@
+schema_version: "1.0"
+oracle_module: step1
+candidate_module: Solution
+constants:
+  - Tasks
+  - acquired
+  - canceled
+  - done
+  - locked
+  - running
+  - unlocked
+  - waiting
+  - wakeup
+variables:
+  - lockState
+  - taskStates
+  - waiters
+init_operator: Init
+next_operator: Next
+allow_stuttering: true

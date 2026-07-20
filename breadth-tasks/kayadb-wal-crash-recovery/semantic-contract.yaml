@@ -1,0 +1,14 @@
+schema_version: "1.0"
+oracle_module: WalCrash
+candidate_module: Solution
+constants:
+  - MaxRecords
+variables:
+  - acked
+  - log
+  - phase
+  - recovered
+  - stableLen
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
