@@ -223,7 +223,12 @@ sources:
       - id: dfinity-ckbtc
         category: transactions_storage_replication_consistency
         root: "tla/ckbtc/Ck_BTC.tla"
-        protocol_modules: ["tla/ckbtc/TLA_Hash.tla"]
+        protocol_modules:
+          - "tla/ckbtc/TLA_Hash.tla"
+          - "tla/ledger-archive/FiniteSetsExt.tla"
+          - "tla/ledger-archive/Folds.tla"
+          - "tla/ledger-archive/Functions.tla"
+          - "tla/ledger-archive/SequencesExt.tla"
         configs: ["tla/ckbtc/Ck_BTC.cfg"]
         docs: ["tla/README.md", "prose preamble in tla/ckbtc/Ck_BTC.tla"]
         status: cfg_ready
