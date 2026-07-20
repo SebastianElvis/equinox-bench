@@ -54,6 +54,7 @@ The current results are pilot diagnostics, not a release score:
 
 | Task | Agent/model | Seed | Tokens | Semantic gates | Official outcome |
 |---|---|---:|---:|---|---|
+| scored-005 (Red Belly agreement) | Claude Code / Fable 5 | 3 | 99,660 | no candidate; provider rejected for exhausted credits | ineligible: rerun seed 3 |
 | scored-005 (Red Belly agreement) | Codex / GPT-5.6 Sol | 2 | 7,578,458 | 1/10 gates; only package/build passed; isolated replay pending | fail: token limit and semantic error |
 | scored-005 (Red Belly agreement) | Claude Code / Fable 5 | 2 | 296,939 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
 | scored-005 (Red Belly agreement) | Claude Code / Fable 5 | 1 | 289,258 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
@@ -132,6 +133,14 @@ eligible official token-limit and semantic failure. Its submission digest is
 Because a curator golden briefly overlapped the scoring window, the semantic
 result remains provisional until an isolated networkless replay reproduces
 the verdicts; the resource-limit failure is unaffected.
+
+The first Fable seed-3 attempt is not an official result. Claude Code 2.1.214
+used 99,660 verified tokens and seven tool calls before the provider returned
+HTTP 429 with `overageDisabledReason: out_of_credits`. It had only created an
+empty submission directory. The runner correctly marked the attempt
+ineligible, so seed 3 must be rerun with Fable 5 when provider capacity or
+credits are available. See
+[`docs/calibration/scored-005-seed3.md`](calibration/scored-005-seed3.md).
 
 The current-digest seed-1 EEMARQ checkpoint is complete. Claude Code 2.1.214
 with Fable 5 used 254,777 reported tokens, 2,394.622 seconds, and seven tool

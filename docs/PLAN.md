@@ -866,6 +866,9 @@ The completed pilot tasks have been exercised through external Claude Code and
 Codex CLI runs, with trajectories and scorer outputs stored under `results/`.
 The most recent completed calibration is `scored-005`. Fable 5 exhausted
 289,258 and 296,939 metered tokens in seeds 1 and 2 without a valid package.
+Its first seed-3 attempt was interrupted after 99,660 verified tokens by a
+provider `out_of_credits` rejection, so the runner correctly marked that
+attempt ineligible and the seed remains pending.
 GPT-5.6 Sol exhausted 6,220,200 and 7,578,458 verified tokens in seeds 1 and 2;
 both valid but independently generated packages passed only package/build and
 failed the other nine semantic gate families. The second semantic score awaits
@@ -1173,7 +1176,9 @@ Before claiming completion:
    seed-1 pairs are complete for `scored-003` and `scored-004`; Fable seed 2
    is complete for `scored-003`; and both frontier seed-2 runs are complete for
    `scored-005`. Fable failed the token limit without a package in every one of
-   these runs. Sol failed the token limit and passed only 3/10 and 4/10
+   the eligible runs. A Fable seed-3 attempt was ineligible because the
+   provider rejected it for exhausted credits and must be rerun. Sol failed
+   the token limit and passed only 3/10 and 4/10
    semantic gate families on `scored-003` and `scored-004`; both
    `scored-005` Sol seeds passed only package/build. First replay the seed-2
    Sol package in isolation, then complete the remaining predeclared seeds.
