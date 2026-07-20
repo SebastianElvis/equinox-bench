@@ -672,6 +672,10 @@ authoritative for provenance.
   directions at 396 generated and 26 distinct states, but used 251,972 tokens
   and failed the mandatory budget by 1,972. It is an anchor semantic success
   and resource failure, not a hard-task or complete-set score.
+- [x] Parallel-Misra-reachability Fable 5 seed 1 used 281,715 tokens over
+  612.098 seconds and four tool calls, then terminated without `Solution.tla`.
+  It fails the mandatory resource and package gates; semantic equivalence is
+  unassessed and this is selected-task evidence only.
 - [ ] Rerun the ineligible Azure Sol seed after provider capacity returns; it
   produced no model output and cannot enter a denominator.
 - [ ] Rerun Lamport-Bakery Sol seed 1 after provider capacity returns on

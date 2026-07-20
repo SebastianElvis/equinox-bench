@@ -695,3 +695,10 @@ seconds and six tool calls, so it fails the mandatory 250,000-token gate by
 pass, and the task is classified as an anchor rather than hard semantic
 evidence. See
 [`calibration/distributed-spanning-tree-fable-seed1.md`](calibration/distributed-spanning-tree-fable-seed1.md).
+
+Parallel Misra reachability produced the opposite outcome in the same newly
+promoted AP batch. Fable 5 seed 1 used 281,715 runtime-metered tokens over
+612.098 seconds and four tool calls, then terminated without `Solution.tla`.
+It fails the mandatory resource and package gates; semantic equivalence is
+unassessed. Details are frozen in
+[`calibration/parallel-misra-reachability-fable-seed1.md`](calibration/parallel-misra-reachability-fable-seed1.md).
