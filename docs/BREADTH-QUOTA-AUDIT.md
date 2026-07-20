@@ -11,8 +11,8 @@ It is not an admission or semantic-evaluation-readiness claim.
   concurrent.
 - All manifests use one of the 12 canonical categories, and every category
   agrees with its domain.
-- 82 packages are `prompt_ready`, 62 are `imported`, and 2 are
-  `smoke_validated`. These status labels do not imply hidden semantic gates.
+- All 146 packages are `prompt_ready` under the enforced structured-prompt
+  contract. This status does not imply hidden semantic gates.
 - Nine categories have reached their exact quotas. Every distributed category
   is full, as are mutual exclusion and locks, concurrent data structures,
   memory reclamation, and concurrent miscellaneous.
