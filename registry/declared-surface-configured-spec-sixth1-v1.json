@@ -1,0 +1,583 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [
+    {
+      "operator_export_candidate_rank": 1,
+      "reason": "configured_spec_alias_not_verified",
+      "source_bytes": 243,
+      "task_id": "lamport-fast-mutual-exclusion"
+    },
+    {
+      "operator_export_candidate_rank": 2,
+      "reason": "configured_spec_alias_not_verified",
+      "source_bytes": 304,
+      "task_id": "boulangerie-model-checker"
+    },
+    {
+      "operator_export_candidate_rank": 3,
+      "reason": "configured_spec_alias_not_verified",
+      "source_bytes": 546,
+      "task_id": "bosco-byzantine-consensus"
+    },
+    {
+      "operator_export_candidate_rank": 4,
+      "reason": "configured_spec_alias_not_verified",
+      "source_bytes": 600,
+      "task_id": "ringmaster-checkpoint-coordination"
+    },
+    {
+      "operator_export_candidate_rank": 5,
+      "reason": "configured_spec_alias_not_verified",
+      "source_bytes": 612,
+      "task_id": "crash-fault-folklore-broadcast"
+    },
+    {
+      "operator_export_candidate_rank": 6,
+      "reason": "configured_spec_alias_not_verified",
+      "source_bytes": 635,
+      "task_id": "lamport-clocked-mutual-exclusion"
+    },
+    {
+      "operator_export_candidate_rank": 7,
+      "reason": "configured_spec_alias_not_verified",
+      "source_bytes": 1467,
+      "task_id": "disruptor-spmc-apalache"
+    },
+    {
+      "operator_export_candidate_rank": 8,
+      "reason": "configured_spec_alias_not_verified",
+      "source_bytes": 1493,
+      "task_id": "one-communication-step-consensus"
+    },
+    {
+      "operator_export_candidate_rank": 9,
+      "reason": "configured_spec_alias_not_verified",
+      "source_bytes": 1595,
+      "task_id": "disruptor-mpmc-apalache"
+    },
+    {
+      "operator_export_candidate_rank": 10,
+      "reason": "init_next_not_verified",
+      "source_bytes": 1704,
+      "task_id": "cometbft-light-client-supervisor"
+    },
+    {
+      "operator_export_candidate_rank": 11,
+      "reason": "excluded_by_report",
+      "source_bytes": 4783,
+      "task_id": "asynchronous-termination-abstraction"
+    },
+    {
+      "operator_export_candidate_rank": 12,
+      "reason": "excluded_by_report",
+      "source_bytes": 5858,
+      "task_id": "asynchronous-byzantine-agreement"
+    },
+    {
+      "operator_export_candidate_rank": 13,
+      "reason": "excluded_by_report",
+      "source_bytes": 6272,
+      "task_id": "simplified-fast-paxos"
+    },
+    {
+      "operator_export_candidate_rank": 14,
+      "reason": "excluded_by_report",
+      "source_bytes": 6607,
+      "task_id": "disruptor-spmc"
+    },
+    {
+      "operator_export_candidate_rank": 15,
+      "reason": "init_next_not_verified",
+      "source_bytes": 7522,
+      "task_id": "cometbft-light-client-attacks"
+    },
+    {
+      "operator_export_candidate_rank": 16,
+      "reason": "excluded_by_report",
+      "source_bytes": 8615,
+      "task_id": "safra-asynchronous-termination"
+    },
+    {
+      "operator_export_candidate_rank": 17,
+      "reason": "excluded_by_report",
+      "source_bytes": 8832,
+      "task_id": "bosco-one-step-core"
+    },
+    {
+      "operator_export_candidate_rank": 18,
+      "reason": "excluded_by_report",
+      "source_bytes": 9143,
+      "task_id": "disruptor-mpmc"
+    },
+    {
+      "operator_export_candidate_rank": 19,
+      "reason": "excluded_by_report",
+      "source_bytes": 10374,
+      "task_id": "herlihy-wing-prophecy-queue"
+    },
+    {
+      "operator_export_candidate_rank": 20,
+      "reason": "excluded_by_report",
+      "source_bytes": 13871,
+      "task_id": "ccf-consistency-generic"
+    },
+    {
+      "operator_export_candidate_rank": 21,
+      "reason": "excluded_by_report",
+      "source_bytes": 13880,
+      "task_id": "lock-based-linked-list-queue"
+    },
+    {
+      "operator_export_candidate_rank": 22,
+      "reason": "excluded_by_report",
+      "source_bytes": 15022,
+      "task_id": "pingcap-percolator"
+    },
+    {
+      "operator_export_candidate_rank": 23,
+      "reason": "excluded_by_report",
+      "source_bytes": 15762,
+      "task_id": "cosmos-anomalies"
+    },
+    {
+      "operator_export_candidate_rank": 24,
+      "reason": "init_next_not_verified",
+      "source_bytes": 16001,
+      "task_id": "cometbft-light-client-detection"
+    },
+    {
+      "operator_export_candidate_rank": 25,
+      "reason": "excluded_by_report",
+      "source_bytes": 16133,
+      "task_id": "paxos-commit-protocol"
+    },
+    {
+      "operator_export_candidate_rank": 26,
+      "reason": "excluded_by_report",
+      "source_bytes": 17112,
+      "task_id": "cartesi-preemptive-batch-recovery"
+    },
+    {
+      "operator_export_candidate_rank": 27,
+      "reason": "excluded_by_report",
+      "source_bytes": 17863,
+      "task_id": "unreliable-failure-detector"
+    },
+    {
+      "operator_export_candidate_rank": 28,
+      "reason": "excluded_by_report",
+      "source_bytes": 18320,
+      "task_id": "cartesi-optimistic-batch-recovery"
+    },
+    {
+      "operator_export_candidate_rank": 29,
+      "reason": "excluded_by_report",
+      "source_bytes": 18605,
+      "task_id": "pingcap-collapse-rollbacks"
+    },
+    {
+      "operator_export_candidate_rank": 30,
+      "reason": "init_next_not_verified",
+      "source_bytes": 21059,
+      "task_id": "cometbft-light-client-verification"
+    },
+    {
+      "operator_export_candidate_rank": 31,
+      "reason": "init_next_not_verified",
+      "source_bytes": 22095,
+      "task_id": "cometbft-light-client-accountability"
+    },
+    {
+      "operator_export_candidate_rank": 32,
+      "reason": "configured_spec_alias_not_verified",
+      "source_bytes": 23040,
+      "task_id": "dfinity-people-parties"
+    },
+    {
+      "operator_export_candidate_rank": 33,
+      "reason": "configured_spec_alias_not_verified",
+      "source_bytes": 23393,
+      "task_id": "flexible-raft"
+    },
+    {
+      "operator_export_candidate_rank": 34,
+      "reason": "configured_spec_alias_not_verified",
+      "source_bytes": 25616,
+      "task_id": "pull-raft"
+    },
+    {
+      "operator_export_candidate_rank": 35,
+      "reason": "init_next_not_verified",
+      "source_bytes": 30106,
+      "task_id": "cometbft-proposer-based-timestamp"
+    }
+  ],
+  "execution": {
+    "audited_config_binding_retry": true,
+    "audited_configured_spec_alias_retry": true,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "configured_spec_alias_policy": "source_grounded_configured_spec_alias_v1",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-21",
+  "official_pass": null,
+  "probe_version": "declared-surface-configured-spec-sixth1-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "3d71433e96f2fe90371b53a1d5c6028c1253e7acf85052d8692647ac8a40fe63",
+    "classification": "high_confidence_declared_surface",
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "exclude_reports": [
+      {
+        "path": "registry/declared-surface-configured-spec-first10-v1.json",
+        "sha256": "2b9f1ed4874820093e28bb99c9dadd01c52e589edbd8960c2e5b86bf438af2bf"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-second5-v1.json",
+        "sha256": "51d2b36e807931f326564f011a880709d0c1a19825c91e744562c8b1691467d2"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-third4-v1.json",
+        "sha256": "57d76d4acf0ca0250e7df9c1226a379c4e81a854ffdda1668554ffd15d6bc81c"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-btree-override-v1.json",
+        "sha256": "67047ca870fb6a1e78fa7631c389666c0dd70bb8a539977bccd5c3193603d121"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-percolator-alias-v1.json",
+        "sha256": "b870c23f1efab473c8fbf26fb7d0cbd4e878474b3e308c99cd0fb8c0e552ed67"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-cosmos-alias-v1.json",
+        "sha256": "dba0c9a49225f9018e7f8cfa49b4be5288026cb1e72bf3a5b99c753937e21b16"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-fourth4-v1.json",
+        "sha256": "5e23c7fddd543a2b1f776bc81b1285434f5502c26800286a883c94639b553dd0"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-fifth1-v1.json",
+        "sha256": "114bd5d75bd4854863b1c93a6f67950a74bd41db4078a7f0974408758cdb6ebe"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-collapse-alias-v1.json",
+        "sha256": "593d4931ca933d1dccfbef6c6d141daccb06daa93933140ee6aa14f371c38390"
+      }
+    ],
+    "excluded_task_ids": [
+      "aiorwlock-current-production",
+      "asynchronous-byzantine-agreement",
+      "asynchronous-termination-abstraction",
+      "asyncio-lock-canceled-waiter-bug",
+      "asyncio-lock-canceled-waiter-fix",
+      "bosco-one-step-core",
+      "bounded-btree-operations",
+      "cartesi-optimistic-batch-recovery",
+      "cartesi-preemptive-batch-recovery",
+      "ccf-consistency-generic",
+      "ccf-multi-node-consistency",
+      "cosmos-anomalies",
+      "disruptor-mpmc",
+      "disruptor-spmc",
+      "hazmat-secret-store-recovery",
+      "herlihy-wing-prophecy-queue",
+      "lock-based-linked-list-queue",
+      "lock-history-prophecy-refinement",
+      "multiple-consumer-single-producer-queue",
+      "paxos-commit-protocol",
+      "pingcap-collapse-rollbacks",
+      "pingcap-percolator",
+      "poison-pill-blocking-queue",
+      "safra-asynchronous-termination",
+      "simplified-fast-paxos",
+      "two-phase-commit-protocol",
+      "unreliable-failure-detector",
+      "voucher-transaction-lifecycle"
+    ],
+    "frozen_input": null,
+    "frozen_input_sha256": null,
+    "frozen_task_ids": null,
+    "init_next_resolution_policy": "source_grounded_configured_spec_alias_v1",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true
+  },
+  "summary": {
+    "by_classification": {
+      "timeout": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "candidate_init_operator_path": [
+        "Init"
+      ],
+      "candidate_next_operator_path": [
+        "Next"
+      ],
+      "classification": "timeout",
+      "config_binding_evidence": {
+        "assignments": [
+          {
+            "absent_from_local_source_names": true,
+            "assigned_value": "tid1",
+            "config_line": 16,
+            "config_text": "tid1 = tid1",
+            "kind": "config_only_model_value",
+            "name": "tid1"
+          },
+          {
+            "absent_from_local_source_names": true,
+            "assigned_value": "tid2",
+            "config_line": 17,
+            "config_text": "tid2 = tid2",
+            "kind": "config_only_model_value",
+            "name": "tid2"
+          },
+          {
+            "absent_from_local_source_names": true,
+            "assigned_value": "uid1",
+            "config_line": 12,
+            "config_text": "uid1 = uid1",
+            "kind": "config_only_model_value",
+            "name": "uid1"
+          },
+          {
+            "absent_from_local_source_names": true,
+            "assigned_value": "uid2",
+            "config_line": 13,
+            "config_text": "uid2 = uid2",
+            "kind": "config_only_model_value",
+            "name": "uid2"
+          },
+          {
+            "absent_from_local_source_names": true,
+            "assigned_value": "wid1",
+            "config_line": 8,
+            "config_text": "wid1 = wid1",
+            "kind": "config_only_model_value",
+            "name": "wid1"
+          },
+          {
+            "absent_from_local_source_names": true,
+            "assigned_value": "wid2",
+            "config_line": 9,
+            "config_text": "wid2 = wid2",
+            "kind": "config_only_model_value",
+            "name": "wid2"
+          }
+        ],
+        "config_local_path": "upstream/tla/TaskScheduler.cfg",
+        "config_sha256": "6e62487b978b2f09608eebfad1903e967fa65f0d45ba0325d71c7406645391e3",
+        "direct_local_modules": [],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "TaskScheduler",
+            "source_path": "breadth-tasks/ubisoft-task-scheduler/upstream/tla/TaskScheduler.tla",
+            "source_sha256": "be8a61139cb2ad3f99b1dbc379fa0deedc42c9da1e300dbb20e117bc2946cc63"
+          }
+        ],
+        "scanned_local_modules": [
+          {
+            "module": "TaskScheduler",
+            "source_path": "breadth-tasks/ubisoft-task-scheduler/upstream/tla/TaskScheduler.tla",
+            "source_sha256": "be8a61139cb2ad3f99b1dbc379fa0deedc42c9da1e300dbb20e117bc2946cc63"
+          }
+        ],
+        "source_path": "breadth-tasks/ubisoft-task-scheduler/upstream/tla/TaskScheduler.tla",
+        "source_sha256": "be8a61139cb2ad3f99b1dbc379fa0deedc42c9da1e300dbb20e117bc2946cc63"
+      },
+      "config_local_path": "upstream/tla/TaskScheduler.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {
+        "tid1": "tid1",
+        "tid2": "tid2",
+        "uid1": "uid1",
+        "uid2": "uid2",
+        "wid1": "wid1",
+        "wid2": "wid2"
+      },
+      "config_scope_substitutions": {},
+      "config_sha256": "6e62487b978b2f09608eebfad1903e967fa65f0d45ba0325d71c7406645391e3",
+      "config_upstream_path": "tla/TaskScheduler.cfg",
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/tla/TaskScheduler.cfg",
+          "sha256": "6e62487b978b2f09608eebfad1903e967fa65f0d45ba0325d71c7406645391e3",
+          "specification": {
+            "directive_line": 22,
+            "line": 22,
+            "name": "Spec",
+            "name_line": 22,
+            "text": "SPECIFICATION Spec"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 30843,
+            "local_path": "breadth-tasks/ubisoft-task-scheduler/upstream/tla/TaskScheduler.tla",
+            "module": "TaskScheduler",
+            "sha256": "be8a61139cb2ad3f99b1dbc379fa0deedc42c9da1e300dbb20e117bc2946cc63"
+          }
+        ],
+        "operators": {
+          "init": {
+            "module": "TaskScheduler",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 276,
+            "source_path": "breadth-tasks/ubisoft-task-scheduler/upstream/tla/TaskScheduler.tla",
+            "source_sha256": "be8a61139cb2ad3f99b1dbc379fa0deedc42c9da1e300dbb20e117bc2946cc63",
+            "source_text": "Init =="
+          },
+          "next": {
+            "module": "TaskScheduler",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 711,
+            "source_path": "breadth-tasks/ubisoft-task-scheduler/upstream/tla/TaskScheduler.tla",
+            "source_sha256": "be8a61139cb2ad3f99b1dbc379fa0deedc42c9da1e300dbb20e117bc2946cc63",
+            "source_text": "Next =="
+          }
+        },
+        "root": {
+          "module": "TaskScheduler",
+          "source_path": "breadth-tasks/ubisoft-task-scheduler/upstream/tla/TaskScheduler.tla",
+          "source_sha256": "be8a61139cb2ad3f99b1dbc379fa0deedc42c9da1e300dbb20e117bc2946cc63"
+        },
+        "specification_definition": {
+          "body_end_line": 755,
+          "line": 750,
+          "name": "Spec",
+          "text": "Spec =="
+        }
+      },
+      "constants": [
+        "ExecTarget",
+        "NULL",
+        "TaskIDs",
+        "UserThreadIDs",
+        "WorkerThreadIDs"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-ubisoft-task-scheduler-4yefqzvo/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-ubisoft-task-scheduler-4yefqzvo/Solution.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-ubisoft-task-scheduler-4yefqzvo/TaskScheduler.tla\nParsing file /tmp/FiniteSets.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module Solution\nSemantic processing of module TaskScheduler\nSemantic processing of module SemanticCandidateToOracle\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 99 and seed 3463095195024712863 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 86] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-ubisoft-task-scheduler-4yefqzvo/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-ubisoft-task-scheduler-4yefqzvo/Solution.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-ubisoft-task-scheduler-4yefqzvo/TaskScheduler.tla\nParsing file /tmp/FiniteSets.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module Solution\nSemantic processing of module TaskScheduler\nSemantic processing of module SemanticCandidateToOracle\nStarting... (2026-07-20 23:40:56)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-07-20 23:40:56.\nProgress(13) at 2026-07-20 23:40:59: 376,242 states generated (376,242 s/min), 84,564 distinct states found (84,564 ds/min), 27,469 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 60.030553026999996,
+          "states_generated": null,
+          "verdict": "timeout"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-ubisoft-task-scheduler-4yefqzvo/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-ubisoft-task-scheduler-4yefqzvo/TaskScheduler.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-ubisoft-task-scheduler-4yefqzvo/Solution.tla\nParsing file /tmp/FiniteSets.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module TaskScheduler\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 57 and seed 6250903293096421742 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 27] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-ubisoft-task-scheduler-4yefqzvo/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-ubisoft-task-scheduler-4yefqzvo/TaskScheduler.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-ubisoft-task-scheduler-4yefqzvo/Solution.tla\nParsing file /tmp/FiniteSets.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module TaskScheduler\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\nStarting... (2026-07-20 23:39:55)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-07-20 23:39:56.\nProgress(13) at 2026-07-20 23:39:59: 377,339 states generated (377,339 s/min), 84,771 distinct states found (84,771 ds/min), 27,501 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 60.064573611000014,
+          "states_generated": null,
+          "verdict": "timeout"
+        }
+      },
+      "docker_returncode": 2,
+      "domain": "concurrent",
+      "error": null,
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 37,
+        "candidate_sha256": "40b73310f5fedd749a54771cf34caa247bb24b15e5cf41df699afd06d8e507d1",
+        "from": "TaskScheduler",
+        "reversible_header_only": true,
+        "source_sha256": "be8a61139cb2ad3f99b1dbc379fa0deedc42c9da1e300dbb20e117bc2946cc63",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {},
+      "init_next_operator_evidence": null,
+      "manifest_path": "breadth-tasks/ubisoft-task-scheduler/breadth-task.yaml",
+      "module_name": "TaskScheduler",
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 36,
+      "oracle_init_operator_path": [
+        "Init"
+      ],
+      "oracle_next_operator_path": [
+        "Next"
+      ],
+      "package_path": "breadth-tasks/ubisoft-task-scheduler",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANTS\n\nExecTarget = 2\nNULL = NULL\n\nwid1 = wid1\nwid2 = wid2\nWorkerThreadIDs = {wid1, wid2}\n\nuid1 = uid1\nuid2 = uid2\nUserThreadIDs = {uid1, uid2}\n\ntid1 = tid1\ntid2 = tid2\nTaskIDs = {tid1, tid2}",
+        "constants_only_sha256": "5db9125f3f8cab3ac9c28074d1fea16e39431ef5ea5a82e9d15d1d58d911ef51",
+        "source_config_local_path": "upstream/tla/TaskScheduler.cfg",
+        "source_config_sha256": "6e62487b978b2f09608eebfad1903e967fa65f0d45ba0325d71c7406645391e3",
+        "source_config_upstream_path": "tla/TaskScheduler.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": false,
+      "semantic_pass": null,
+      "source_bytes": 30843,
+      "source_path": "breadth-tasks/ubisoft-task-scheduler/upstream/tla/TaskScheduler.tla",
+      "source_sha256": "be8a61139cb2ad3f99b1dbc379fa0deedc42c9da1e300dbb20e117bc2946cc63",
+      "task_id": "ubisoft-task-scheduler",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "FrontQueue",
+        "IsFrontSignaled",
+        "IsReadySignaled",
+        "IsSchedulerTaken",
+        "ReadyQueue",
+        "TaskPool",
+        "Tasks",
+        "UserSignalCount",
+        "UserThreads",
+        "WaitingQueue",
+        "WorkerThreads"
+      ]
+    }
+  ]
+}
