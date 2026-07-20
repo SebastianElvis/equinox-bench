@@ -1109,9 +1109,13 @@ Before claiming completion:
    `e2378d...` with 40/40 traces, 12/12 mutant kills, eight fairness cases,
    exact direct/PlusCal state parity, and all ten gates passing in the pinned
    networkless image.
-3. Complete lossy hinted-handoff's corrected common-digest refreeze, then
-   prototype the exact PlusCal boundaries documented for the direct-complete
-   tasks. Hazard-protected MS queue now has final direct evidence at
+3. Prototype the exact PlusCal boundaries documented for the direct-complete
+   tasks, then continue recoverable atomic commit. Lossy hinted-handoff now
+   has final direct evidence at `f5c438...`—43/43 traces, 12/12 mutants, seven
+   fairness cases, isolated property controls, and identical 1,116,743-state
+   local/Docker goldens—but needs a new PlusCal algorithm because the pinned
+   upstream artifacts omit its lossy network, hints/acks, vector-clock
+   siblings, epochs, and repair. Hazard-protected MS queue has direct evidence at
    `faabd2...`—40/40 traces, 12/12 mutants, isolated property controls, and
    identical 1,101,185-state local/Docker goldens—but remains static-ready
    until a genuine PlusCal model preserves its parameterized CAS and hazard

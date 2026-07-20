@@ -51,7 +51,7 @@ All diagnostic entries describe the current check plan, not a verified result.
 | `hazard-protected-ms-queue` | DIRECT EVIDENCE PASS; genuine PlusCal blocker remains | V: `sha256:faabd27b516f0b80c8f6a5b3c451bae8cb695882de4edfb9d6a76e3088dda4d6` | 4 aliases / 26 variables | V: 20+ / 20-; 12/12 killed; 5 fairness cases | V: S, L, HP, WF |
 | `helped-faa-wait-free-queue` | PASS; pre-TLC audit present; oracle digest unpinned | P: `sha256:faf7b036dad7be561812d9e71bbbac9fd57fcc57499ec3b948026de26b59a962` | 10 aliases / 17 variables | P: 23+ / 22-; 13; 5 | P: S, L, HP, WF |
 | `incarnation-fenced-termination` | PASS; audit note pending; oracle digest unpinned | P: `sha256:94c6958f7e63ddef6ce5eff2d53803213ca071ec818086d7bcd10a7522174aad` | 2 aliases / 11 variables | P: 20+ / 20-; 12; 4 | P: S, L, HP |
-| `lossy-hinted-handoff-register` | PASS; pre-TLC audit present; oracle digest populated | P: `sha256:8dcfa5f717accd9d43526cb8e58450096e3885239b2a6331ec8a5d4bcf7d674e` | 6 aliases / 11 variables | P: 21+ / 22-; 12; 7 | P: S, L, WF |
+| `lossy-hinted-handoff-register` | DIRECT EVIDENCE PASS; genuine PlusCal blocker remains | V: `sha256:f5c438734e038ebf1122c4155e7d22cdd72ae4bc2ee518a856f583541f6281b5` | 6 aliases / 11 variables | V: 21+ / 22-; 12/12 killed; 7 fairness cases | V: S, L, WF |
 | `neutralized-epoch-reclamation` | PASS; pre-TLC audit present; oracle digest unpinned | P: `sha256:241db8f3b41977050e69cafee5ce5096fc8818afe581f90f8a68acc201d7c915` | 5 aliases / 13 variables | P: 20+ / 20-; 12; 4 | P: S, L, HP, WF |
 | `phased-bidirectional-election` | PASS; audit note pending; oracle digest unpinned | P: `sha256:b3415ef8dc98b16ccb596bcda063641da0c49da4a3d73123549a37bb62b90382` | 5 aliases / 4 variables | P: 20+ / 20-; 12; 4 | P: S, L |
 | `priority-message-resource-pool` | EXECUTABLE PASS; direct/PlusCal/Docker parity | V: `sha256:e2378dd8393934710326cd8f03ec1ef27ed11df67981904727c120869c2ddeb1` | 1 alias / 6 variables | V: 20+ / 20-; 12/12 killed; 8/8 fairness | V: S, L, HP, WF |
@@ -161,7 +161,7 @@ mean translation or semantic parity has been verified at the proposed digest.
 | `hazard-protected-ms-queue` | V: direct local/Docker refreeze passes at `faabd2...`; no genuine PlusCal package; parameterized CAS/hazard-publication boundaries remain unresolved | Prototype exact signatures and atomic boundaries without exposing projected intermediate states; retain as static-ready until parity passes. |
 | `helped-faa-wait-free-queue` | P: direct TLA+ golden only; audit explicitly records missing genuine PlusCal parity | Pin the golden digest, run SANY/direct one-worker, replay 45 traces and 13 mutants, run false-property controls, then author PlusCal. |
 | `incarnation-fenced-termination` | P: no benchmark PlusCal package identified | SANY/direct golden and evidence replay; verify incarnation-fencing and fairness counterexamples before PlusCal work. |
-| `lossy-hinted-handoff-register` | P: cited upstream PlusCal artifact exists, but no benchmark PlusCal package | SANY/direct golden and evidence replay first; adapt the pinned upstream PlusCal source to the exact public record/action API and compare projections. |
+| `lossy-hinted-handoff-register` | V: direct local/Docker refreeze passes at `f5c438...`; pinned upstream PlusCal models omit lossy delivery, hinted obligations/acks, vector-clock siblings, epochs, and repair | Author a new exact PlusCal algorithm; retain as static-ready until behavioral parity passes. |
 | `neutralized-epoch-reclamation` | P: direct TLA+ golden only; audit explicitly records missing genuine PlusCal parity | Pin golden digest, run SANY/direct one-worker, replay 40 traces/12 mutants/four fairness cases and false controls, then author PlusCal. |
 | `phased-bidirectional-election` | P: no benchmark PlusCal package identified | SANY/direct golden and evidence replay; verify tuple/record message projection before constructing PlusCal. |
 | `priority-message-resource-pool` | V: genuine local PlusCal package; exact seven-action API; direct and PlusCal pass all ten pinned-Docker gates at `e2378d...` | Complete; retain as the first refreeze and calibration canary. |
@@ -196,8 +196,10 @@ problems are found early.
    with 40/40 traces, 12/12 mutants, isolated property controls, and identical
    1,101,185-state local/Docker goldens; genuine PlusCal CAS/hazard action
    parity remains a documented blocker.
-6. `lossy-hinted-handoff-register` — lossy delivery, recovery, records, and
-   seven fairness cases; refreeze early rather than deferring semantic risk.
+6. `lossy-hinted-handoff-register` — direct evidence **complete** at
+   `f5c438...` with 43/43 traces, 12/12 mutants, isolated property controls,
+   and identical 1,116,743-state local/Docker goldens; upstream PlusCal lacks
+   the benchmark's essential semantics, so a new exact model remains required.
 7. `two-turnstile-barrier` — low-cost unpinned-digest canary for the second
    integration batch.
 8. `recoverable-atomic-commit` — crash/recovery semantics and ten aliases.
