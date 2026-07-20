@@ -17,9 +17,9 @@ summary:
   tasks: 150
   parser_supported: 147
   parser_unsupported: 3
-  semantic_contract_present: 7
-  remaining_without_contract: 143
-  high_confidence_without_contract: 99
+  semantic_contract_present: 8
+  remaining_without_contract: 142
+  high_confidence_without_contract: 98
   by_classification:
     high_confidence_declared_surface: 103
     partial_declared_surface_mentions: 17
@@ -50,16 +50,19 @@ tasks:
     identifiers:
     - API
     - Auxiliary
+    - BarrierProperty
     - Constants
+    - INVARIANT
     - Init
     - Initialization
     - N
     - Next
     - Preserve
+    - Property
     - SPECIFICATION
     - Spec
+    - TypeOK
     - Upstream
-    - VARIABLES
     - Variables
     - allowed
     - and
@@ -90,8 +93,8 @@ tasks:
       declared: 2
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/abstract-thread-barrier/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: aiorwlock-current-production
