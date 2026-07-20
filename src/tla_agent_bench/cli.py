@@ -19,6 +19,7 @@ from .breadth_eval import (
     smoke_breadth_task,
 )
 from .breadth_agents import run_breadth_agent
+from .breadth_semantic import evaluate_breadth_semantics
 from .curation import (
     audit_evaluator_api,
     audit_trace_corpus,
@@ -137,6 +138,24 @@ def _parser() -> argparse.ArgumentParser:
         "--timeout-seconds", type=int, default=DEFAULT_TIMEOUT_SECONDS
     )
     diagnose_candidate.add_argument("--output", type=Path)
+
+    semantic_breadth = sub.add_parser("evaluate-breadth-semantics")
+    semantic_breadth.add_argument("manifest", type=Path)
+    semantic_breadth.add_argument("candidate", type=Path)
+    semantic_breadth.add_argument("contract", type=Path)
+    semantic_breadth.add_argument("config", type=Path)
+    semantic_breadth.add_argument(
+        "--root",
+        type=Path,
+        help="task package root (defaults to manifest directory)",
+    )
+    semantic_breadth.add_argument("--jar", type=Path)
+    semantic_breadth.add_argument(
+        "--timeout-seconds",
+        type=int,
+        default=DEFAULT_TIMEOUT_SECONDS,
+    )
+    semantic_breadth.add_argument("--output", type=Path)
 
     run_breadth_cli_agent = sub.add_parser("run-breadth-agent")
     run_breadth_cli_agent.add_argument("manifest", type=Path)
@@ -341,6 +360,23 @@ def main(argv: list[str] | None = None) -> int:
             if args.output is None:
                 print(text, end="")
             return 0 if result["diagnostic_passed"] else 2
+        if args.command == "evaluate-breadth-semantics":
+            result = evaluate_breadth_semantics(
+                args.manifest,
+                args.candidate,
+                args.contract,
+                args.config,
+                pinned_toolchain(args.jar),
+                package_root=args.root,
+                timeout_seconds=args.timeout_seconds,
+            )
+            text = dump_json(result)
+            if args.output:
+                args.output.parent.mkdir(parents=True, exist_ok=True)
+                args.output.write_text(text, encoding="utf-8")
+            else:
+                print(text, end="")
+            return 0 if result["semantic_pass"] is True else 2
         if args.command == "run-breadth-agent":
             result = run_breadth_agent(
                 args.manifest,

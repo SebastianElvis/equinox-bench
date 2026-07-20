@@ -14,6 +14,7 @@ from tla_agent_bench.breadth_semantic import (
     render_refinement_wrapper,
     render_semantic_config,
 )
+from tla_agent_bench.cli import _parser
 from tla_agent_bench.models import ProcessResult
 
 
@@ -268,3 +269,20 @@ def test_end_to_end_semantic_pass_is_not_an_official_pass(
     assert len(toolchain.wrappers) == 2
     assert "Source == INSTANCE Protocol" in toolchain.wrappers[0]
     assert "Source == INSTANCE Solution" in toolchain.wrappers[1]
+
+
+def test_cli_exposes_bounded_semantic_evaluator() -> None:
+    args = _parser().parse_args(
+        [
+            "evaluate-breadth-semantics",
+            "task/breadth-task.yaml",
+            "candidate",
+            "task/semantic-contract.yaml",
+            "task/upstream/Protocol.cfg",
+            "--timeout-seconds",
+            "45",
+        ]
+    )
+
+    assert args.command == "evaluate-breadth-semantics"
+    assert args.timeout_seconds == 45
