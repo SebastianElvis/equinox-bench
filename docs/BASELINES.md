@@ -231,6 +231,22 @@ evidence, though the resource overrun remains diagnostic. `official_pass` and
 score. See the full
 [EWD 840 seed-1 calibration record](calibration/ewd840-ring-termination-fable-seed1.md).
 
+The newly promoted Azure buffer-pool singleflight recovery task was also run
+immediately rather than waiting for the complete 150-task evaluator. Claude
+Code 2.1.214 with Fable 5 seed 1 used 251,341 runtime-metered tokens in
+647.019 seconds and five tool calls. It hit the 250,000-token limit without
+producing `Solution.tla`; package validation failed and semantic equivalence
+could not be assessed.
+
+| Task | Agent/model | Seed | Runtime / tokens | Diagnostic outcome |
+|---|---|---:|---|---|
+| Azure buffer-pool singleflight recovery | Claude Code 2.1.214 / Fable 5 | 1 | 647.019 s / 251,341 runtime-metered | fail: token limit; no `Solution.tla`; semantic comparison not reached |
+
+Docker capacity was sufficient. Under the planned mandatory resource and
+package gates this seed fails, while diagnostic `official_pass` and
+`semantic_score` remain null. See the
+[full calibration record](calibration/azure-bufferpool-singleflight-recovery-fable-seed1.md).
+
 ## Historical post-attestation runner evidence
 
 The following runs were launched only after the runner verified the official

@@ -647,6 +647,12 @@ authoritative for provenance.
   task-difficulty evidence and requires a current-prompt rerun. Docker
   capacity was sufficient; diagnostic `official_pass` and `semantic_score`
   remain null. This is not a completed hard pilot or a complete score.
+- [x] Azure-bufferpool-singleflight-recovery Fable 5 seed 1 was launched
+  immediately after semantic promotion. It used 251,341 runtime-metered
+  tokens in 647.019 seconds and five tool calls, hit the 250,000-token gate,
+  and produced no `Solution.tla`; package and semantic evaluation therefore
+  did not complete. Docker capacity was sufficient. This is a selected-task
+  resource/package failure, not a complete-set score.
 - [ ] Rerun the ineligible Azure Sol seed after provider capacity returns; it
   produced no model output and cannot enter a denominator.
 - [ ] Full 150-task first-pass evaluation completed for both named systems.
