@@ -503,7 +503,13 @@ the entire benchmark is finished.
 - [x] Fail-closed 8-CPU/16-GiB resource attestation.
 - [x] Historical unattested baselines excluded by the summarizer.
 - [x] Evaluator image pinned locally as
-  `sha256:7333fbce28926b4835304cffeaf0ad1dbe4fbba01cb7419acbae876d398f8f69`.
+  `sha256:40032db6f50d4eaa0b79c8ca6a66567e156347a965da623dde33341d88bcd8d0`
+  after the 2026-07-20 diagnostic-evaluator rebuild.
+- [x] Artifact smoke evaluator verifies imported hashes, attests TLA+ Tools
+  1.7.4, and runs SANY plus declared TLC configurations without conflating
+  execution success with semantic correctness.
+- [x] Candidate build/execution diagnostic reports `official_pass: null` and
+  `semantic_score: null` until a task has authoritative conformance tests.
 - [ ] Evaluator image published to a remote immutable registry.
 - [ ] Clean-checkout end-to-end release rehearsal completed.
 
@@ -517,10 +523,21 @@ the entire benchmark is finished.
   transcriptions mislabeled as artifact-backed.
 - [x] Six mechanical upstream derivations retained: three development and
   three private.
-- [ ] 147 additional private artifact tasks remain before the 150-task
-  breadth-pass target is populated.
-- [ ] Fast import ledger contains 150 slots at 90 distributed / 60 concurrent
+- [x] Byte-preserving breadth importer and artifact-only provenance validator
+  implemented and regression-tested.
+- [x] Fast import ledger contains 150 slots at 90 distributed / 60 concurrent
   with the exact category quotas in Section 3.1.
+- [x] 107 of 150 breadth packages imported from pinned upstream artifacts;
+  every imported package has a short what/why rationale and immutable links.
+- [ ] 43 breadth packages remain before the 150-package target: 32 slots have
+  selected sources that still need dependency/license/import resolution, and
+  11 slots lack qualifying sources (six weak-memory and five
+  persistent/recoverable-concurrency).
+- [ ] Resolve 19 selected TLA+ Examples roots whose pinned repository omits
+  required proof, graph, or visualization modules; resolve 12 industrial roots
+  that depend on separately distributed CommunityModules; fix two safe parser
+  false positives; do not redistribute seven MongoDB wrappers without the
+  license confirmation recorded by the source audit.
 - [ ] All 150 slots have a pinned source URL, commit, executable root,
   redistribution record, and short what/why rationale.
 - [ ] All 150 breadth-pass packages parse and execute at least one bounded
@@ -612,7 +629,8 @@ submissions receive deterministic expected verdicts.
 - [x] Hand-authored task inventory completed.
 - [x] Fifty hand-authored or independently transcribed families retired.
 - [x] Six remaining packages pass the initial file-level provenance audit.
-- [ ] Artifact importer and provenance checker implemented.
+- [x] Artifact importer and provenance checker implemented.
+- [x] 107 byte-preserving breadth packages imported and validated.
 
 **Exit criterion:** the repository cannot admit a scored task without a pinned
 upstream executable artifact and reproducible derivation record.
@@ -630,10 +648,14 @@ sharing private scored lineages.
 
 - [ ] Fill 150 slots from upstream artifacts while preserving exact category
   and 90/60 domain quotas.
+- [x] Preserve a machine-checked 150-slot allocation with exact category and
+  90/60 domain quotas even while source gaps remain explicit.
 - [ ] Require the fast admission bar: source/license record, pinned commit,
   executable oracle, structured prompt, rationale, and one bounded run.
-- [ ] Run early smoke calibration on stable batches and the full frontier
-  evaluation immediately after all 150 are runnable.
+- [x] Add artifact and candidate build/TLC diagnostics before 150 tasks.
+- [ ] Complete the first artifact-only Sol/Fable semantic pilot on the retained
+  fully scored upstream-derived tasks.
+- [ ] Run the full frontier evaluation immediately after all 150 are runnable.
 
 **Exit criterion:** 150 artifact-derived tasks execute and the first complete
 frontier score identifies which strata are too easy.
@@ -715,13 +737,15 @@ required before release.
 
 Work resumes in this order after this plan revision:
 
-1. commit the removal of all identified hand-authored task packages;
-2. add source-hash and mechanical-transform attestations to the six verified
-   survivors;
-3. implement the fast artifact importer, provenance record, and hash checker;
-4. fill a 150-slot ledger at the exact domain/category quotas;
-5. ingest upstream specs breadth-first until every slot has a runnable bounded
-   package;
+1. finish the current artifact-only Sol/Fable semantic pilot and publish its
+   eligible gate-level result;
+2. add pinned multi-repository dependency support for CommunityModules and
+   retry the blocked artifact imports;
+3. promote only source-sufficient packages to `prompt_ready`, prioritizing a
+   domain-balanced early-evaluation slice;
+4. import the remaining 32 selected roots and source the 11 currently blocked
+   category slots without relaxing the license or upstream-authorship rules;
+5. smoke every package with SANY and at least one bounded TLC configuration;
 6. run both named frontier systems across the 150-task set;
 7. replace or strengthen solved/easy strata until both scores are below 40%;
 8. complete deep hidden-gate, mutant, liveness, and expert audits.
