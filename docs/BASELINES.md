@@ -204,6 +204,33 @@ abstract consensus model and is therefore an easy, anchor-like datapoint, not
 a fifth hard pilot or a complete benchmark score. See the
 [Byzantine Paxos consensus seed-1 calibration record](calibration/byzantine-paxos-consensus-fable-seed1.md).
 
+The EWD 840 ring-termination seed-1 run is a pre-clarification resource
+diagnostic. Claude Code 2.1.214 with Fable 5 ran for 451.877 seconds, made five
+tool calls, and used 274,591 runtime-metered tokens. SANY accepted the
+candidate, but its post-run configuration failed TLC with exit code 255 after
+1,025 generated and 1,025 distinct states. The candidate treated the derived
+`terminationDetected` operator as state in an invented `TDSpec`; TLC reported
+identifier `tpos` undefined at line 113.
+
+| Task | Agent/model | Seed | Runtime / tokens | Diagnostic outcome |
+|---|---|---:|---|---|
+| EWD 840 ring termination | Claude Code 2.1.214 / Fable 5 | 1 | 451.877 s / 274,591 runtime-metered | bounded Init/Next equivalence passed; fail: token limit; candidate property TLC error |
+
+The main hidden bounded `Init`/`Next` comparison nevertheless passed in both
+directions with 2,303 generated and 302 distinct states each. The run exceeded
+the 250,000-token gate by 24,591 tokens and was killed between invocations, so
+`usage_verified`, `agent_completed`, and `budget_compliant` are false. Docker
+capacity was sufficient: 10 CPUs and 17,250,099,200 bytes were available for
+the requested 8 CPUs and 16 GiB.
+
+The run used the prompt from before commit `5f3eaa5`, which added exact color
+literals and action signatures and defined the source `Inv` and `TDSpec`
+semantics. The candidate's property failure is therefore not task-difficulty
+evidence, though the resource overrun remains diagnostic. `official_pass` and
+`semantic_score` are null. This is not a completed hard pilot or a complete
+score. See the full
+[EWD 840 seed-1 calibration record](calibration/ewd840-ring-termination-fable-seed1.md).
+
 ## Historical post-attestation runner evidence
 
 The following runs were launched only after the runner verified the official

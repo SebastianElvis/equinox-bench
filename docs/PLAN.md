@@ -626,6 +626,17 @@ authoritative for provenance.
   sufficient. Diagnostic `official_pass` and `semantic_score` remain null.
   This small abstract consensus task is not a fifth hard pilot or a complete
   score.
+- [x] EWD-840-ring-termination Fable 5 seed 1 recorded as a
+  pre-clarification resource diagnostic. The attempt used 274,591
+  runtime-metered tokens in 451.877 seconds and five tool calls, failing the
+  planned token gate by 24,591 tokens. Its main hidden bounded `Init`/`Next`
+  comparison passed in both directions at 2,303 generated and 302 distinct
+  states, but the candidate's invented `TDSpec` failed TLC after treating a
+  derived operator as state. Commit `5f3eaa5` later clarified the exact
+  colors/actions and `Inv`/`TDSpec` semantics, so the property failure is not
+  task-difficulty evidence and requires a current-prompt rerun. Docker
+  capacity was sufficient; diagnostic `official_pass` and `semantic_score`
+  remain null. This is not a completed hard pilot or a complete score.
 - [ ] Rerun the ineligible Azure Sol seed after provider capacity returns; it
   produced no model output and cannot enter a denominator.
 - [ ] Full 150-task first-pass evaluation completed for both named systems.
