@@ -3,7 +3,7 @@ inventory_version: semantic-evidence-150-v1
 generated_at: '2026-07-21'
 source_slate:
   path: registry/scored-slate.yaml
-  sha256: d3cb464dc47d157fc9ebaeb11561b5b9bcc1659c3c02f445b8bc16c3332c7f44
+  sha256: bf3f1c2781a853cfffcd8f6ede3f892143a9ca57cc513a93e71498f83f4e9a1c
   slate_version: breadth-calibration-150-v1
 policy:
   basis: 'Committed HEAD package evidence only: imported oracle root, imported declared
@@ -16,14 +16,14 @@ policy:
 summary:
   tasks: 150
   by_classification:
-    contract_mapping_available: 36
-    bounded_config_available: 99
+    contract_mapping_available: 42
+    bounded_config_available: 93
     oracle_only: 15
   semantic_blockers:
     missing_imported_config: 15
     missing_observable_interface: 147
     missing_finite_evaluation_dossier: 147
-    missing_semantic_contract: 114
+    missing_semantic_contract: 108
   release_blockers:
     license_pending_private_calibration_only: 6
 tasks:
@@ -1200,7 +1200,7 @@ tasks:
   domain: distributed
   category: election_membership_clocks_snapshots_termination
   manifest_path: breadth-tasks/chang-roberts-ring-election-checker/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -1220,15 +1220,14 @@ tasks:
       present: false
       path: null
     semantic_contract:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/chang-roberts-ring-election-checker/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
 - task_id: cigarette-smokers-synchronization
   domain: concurrent
   category: scheduling_work_stealing_barriers
@@ -2338,7 +2337,7 @@ tasks:
   domain: distributed
   category: election_membership_clocks_snapshots_termination
   manifest_path: breadth-tasks/ewd840-apalache-instance/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -2358,15 +2357,14 @@ tasks:
       present: false
       path: null
     semantic_contract:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/ewd840-apalache-instance/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
 - task_id: ewd840-json-trace-export
   domain: distributed
   category: election_membership_clocks_snapshots_termination
@@ -2995,7 +2993,7 @@ tasks:
   domain: concurrent
   category: mutual_exclusion_locks
   manifest_path: breadth-tasks/lamport-bakery-model-checker/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -3015,15 +3013,14 @@ tasks:
       present: false
       path: null
     semantic_contract:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/lamport-bakery-model-checker/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
 - task_id: lamport-clocked-mutual-exclusion
   domain: concurrent
   category: mutual_exclusion_locks
@@ -4419,7 +4416,7 @@ tasks:
   domain: distributed
   category: election_membership_clocks_snapshots_termination
   manifest_path: breadth-tasks/synchronous-termination-apalache-instance/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -4439,15 +4436,14 @@ tasks:
       present: false
       path: null
     semantic_contract:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/synchronous-termination-apalache-instance/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
 - task_id: teaching-concurrency-simple-regular
   domain: concurrent
   category: concurrent_transactions_misc
@@ -4840,7 +4836,7 @@ tasks:
   domain: distributed
   category: election_membership_clocks_snapshots_termination
   manifest_path: breadth-tasks/yoyo-election-with-pruning/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -4860,20 +4856,19 @@ tasks:
       present: false
       path: null
     semantic_contract:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/yoyo-election-with-pruning/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
 - task_id: yoyo-election-without-pruning
   domain: distributed
   category: election_membership_clocks_snapshots_termination
   manifest_path: breadth-tasks/yoyo-election-without-pruning/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -4893,15 +4888,14 @@ tasks:
       present: false
       path: null
     semantic_contract:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/yoyo-election-without-pruning/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
 - task_id: zookeeper-fast-leader-election
   domain: distributed
   category: election_membership_clocks_snapshots_termination

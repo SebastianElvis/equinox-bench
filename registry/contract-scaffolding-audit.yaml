@@ -3,7 +3,7 @@ audit_version: contract-scaffolding-surface-150-v1
 generated_at: '2026-07-21'
 source_slate:
   path: registry/scored-slate.yaml
-  sha256: d3cb464dc47d157fc9ebaeb11561b5b9bcc1659c3c02f445b8bc16c3332c7f44
+  sha256: bf3f1c2781a853cfffcd8f6ede3f892143a9ca57cc513a93e71498f83f4e9a1c
   slate_version: breadth-calibration-150-v1
 policy:
   basis: Committed HEAD bytes of each imported root and structured prompt Observable
@@ -17,9 +17,9 @@ summary:
   tasks: 150
   parser_supported: 147
   parser_unsupported: 3
-  semantic_contract_present: 36
-  remaining_without_contract: 114
-  high_confidence_without_contract: 70
+  semantic_contract_present: 42
+  remaining_without_contract: 108
+  high_confidence_without_contract: 64
   by_classification:
     high_confidence_declared_surface: 105
     partial_declared_surface_mentions: 16
@@ -3290,8 +3290,8 @@ tasks:
       declared: 5
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/chang-roberts-ring-election-checker/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: cigarette-smokers-synchronization
@@ -6588,8 +6588,8 @@ tasks:
       declared: 5
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/ewd840-apalache-instance/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: ewd840-json-trace-export
@@ -8739,8 +8739,8 @@ tasks:
       declared: 1
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/lamport-bakery-model-checker/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: lamport-clocked-mutual-exclusion
@@ -12479,8 +12479,8 @@ tasks:
       declared: 3
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/synchronous-termination-apalache-instance/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: teaching-concurrency-simple-regular
@@ -13857,8 +13857,8 @@ tasks:
       declared: 5
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/yoyo-election-with-pruning/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: yoyo-election-without-pruning
@@ -13920,8 +13920,8 @@ tasks:
       declared: 4
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/yoyo-election-without-pruning/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: zookeeper-fast-leader-election
