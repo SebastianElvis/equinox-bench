@@ -40,15 +40,15 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     assert data["summary"] == {
         "tasks": 150,
         "by_classification": {
-            "contract_mapping_available": 29,
-            "bounded_config_available": 106,
+            "contract_mapping_available": 31,
+            "bounded_config_available": 104,
             "oracle_only": 15,
         },
         "semantic_blockers": {
             "missing_imported_config": 15,
             "missing_observable_interface": 147,
             "missing_finite_evaluation_dossier": 147,
-            "missing_semantic_contract": 121,
+            "missing_semantic_contract": 119,
         },
         "release_blockers": {
             "license_pending_private_calibration_only": 6,
@@ -75,7 +75,9 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         "ewd426-self-stabilizing-token-ring",
         "ewd840-ring-termination",
         "kame-chunk-allocation",
+        "kame-atomic-shared-orphan-chain",
         "kame-chunk-claim-publication",
+        "kame-orphan-chain-adoption",
         "kame-separate-counts-orphan-chain",
         "kayadb-wal-crash-recovery",
         "peterson-lock-refinement",

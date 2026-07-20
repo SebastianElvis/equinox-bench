@@ -16,14 +16,14 @@ policy:
 summary:
   tasks: 150
   by_classification:
-    contract_mapping_available: 29
-    bounded_config_available: 106
+    contract_mapping_available: 31
+    bounded_config_available: 104
     oracle_only: 15
   semantic_blockers:
     missing_imported_config: 15
     missing_observable_interface: 147
     missing_finite_evaluation_dossier: 147
-    missing_semantic_contract: 121
+    missing_semantic_contract: 119
   release_blockers:
     license_pending_private_calibration_only: 6
 tasks:
@@ -2676,7 +2676,7 @@ tasks:
   domain: concurrent
   category: memory_reclamation
   manifest_path: breadth-tasks/kame-atomic-shared-orphan-chain/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -2696,15 +2696,14 @@ tasks:
       present: false
       path: null
     semantic_contract:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/kame-atomic-shared-orphan-chain/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
 - task_id: kame-chunk-allocation
   domain: concurrent
   category: memory_reclamation
@@ -2806,7 +2805,7 @@ tasks:
   domain: concurrent
   category: memory_reclamation
   manifest_path: breadth-tasks/kame-orphan-chain-adoption/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -2826,15 +2825,14 @@ tasks:
       present: false
       path: null
     semantic_contract:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/kame-orphan-chain-adoption/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
 - task_id: kame-separate-counts-orphan-chain
   domain: concurrent
   category: memory_reclamation

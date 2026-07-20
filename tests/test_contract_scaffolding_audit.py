@@ -46,9 +46,9 @@ def test_contract_scaffolding_audit_summary_and_non_claims() -> None:
         "tasks": 150,
         "parser_supported": 147,
         "parser_unsupported": 3,
-            "semantic_contract_present": 29,
-            "remaining_without_contract": 121,
-            "high_confidence_without_contract": 77,
+            "semantic_contract_present": 31,
+            "remaining_without_contract": 119,
+            "high_confidence_without_contract": 75,
         "by_classification": {
             "high_confidence_declared_surface": 103,
             "partial_declared_surface_mentions": 17,
