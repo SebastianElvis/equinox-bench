@@ -229,6 +229,140 @@ def test_audited_retry_infers_exact_root_nullary_self_assignment(
     assert "nullary_operator_overrides" not in module.semantic_contract(probe)
 
 
+def test_audited_config_binding_retry_classifies_v6_failures() -> None:
+    module = probe_module()
+    report = json.loads(
+        (
+            ROOT
+            / "registry/declared-surface-gold-probe-smallest7-v6.json"
+        ).read_text(encoding="utf-8")
+    )
+    tasks = {task["task_id"]: task for task in report["tasks"]}
+
+    pingcap, _ = module.infer_audited_config_bindings(
+        tasks["pingcap-distributed-transaction"]
+    )
+    assert pingcap["config_model_values"] == {
+        "c1": "c1",
+        "c2": "c2",
+        "c3": "c3",
+        "k1": "k1",
+        "k2": "k2",
+    }
+    assert pingcap["inherited_constant_bindings"] == {}
+
+    bookkeeper, evidence = module.infer_audited_config_bindings(
+        tasks["bookkeeper-ledger-recovery"]
+    )
+    message_constants = {
+        "AddEntryRequestMessage",
+        "AddEntryResponseMessage",
+        "FenceRequestMessage",
+        "FenceResponseMessage",
+        "ReadRequestMessage",
+        "ReadResponseMessage",
+    }
+    assert set(bookkeeper["inherited_constant_bindings"]) == message_constants
+    assert message_constants.issubset(bookkeeper["constants"])
+    message_module = next(
+        item
+        for item in evidence["direct_local_modules"]
+        if item["module"] == "MessagePassing"
+    )
+    assert message_module == {
+        "module": "MessagePassing",
+        "source_path": (
+            "breadth-tasks/bookkeeper-ledger-recovery/"
+            "upstream/MessagePassing.tla"
+        ),
+        "source_sha256": (
+            "640d7f5eba85b3f4afd952024f307679f87776fed31ea51b0eaa6e76f728e3cb"
+        ),
+    }
+    scanned_paths = [
+        item["source_path"] for item in evidence["scanned_local_modules"]
+    ]
+    assert scanned_paths == sorted(scanned_paths)
+    assert (
+        "breadth-tasks/bookkeeper-ledger-recovery/"
+        "upstream/BookKeeperProtocol.tla"
+    ) in scanned_paths
+    assert (
+        "breadth-tasks/bookkeeper-ledger-recovery/"
+        "upstream/MessagePassing.tla"
+    ) in scanned_paths
+
+    ckbtc, _ = module.infer_audited_config_bindings(tasks["dfinity-ckbtc"])
+    assert ckbtc["config_model_values"] == {
+        "INGEST_BTC_STATE_PROCESS_ID": "PID_INGEST",
+        "USER_CK_BTC_TRANSFER_PROCESS_ID": "PID_CK_BTC_XFER",
+    }
+    assert ckbtc["inherited_constant_bindings"] == {}
+
+
+def test_audited_config_binding_retry_rejects_unknown_compound_value(
+    tmp_path: Path,
+) -> None:
+    module = probe_module()
+    probe = _override_fixture(
+        tmp_path,
+        definition="Known == 1",
+        assignment="Typo = {v1, v2}",
+    )
+    with pytest.raises(ValueError, match="not a simple identifier"):
+        module.infer_audited_config_bindings(probe, root=tmp_path)
+
+
+def test_audited_config_binding_retry_rejects_transitive_local_collision(
+    tmp_path: Path,
+) -> None:
+    module = probe_module()
+    package = tmp_path / "breadth-tasks/example"
+    imported = package / "upstream/spec"
+    imported.mkdir(parents=True)
+    source = (
+        "---- MODULE Example ----\n"
+        "EXTENDS Bridge\n"
+        "VARIABLE state\n"
+        "Init == state = 0\n"
+        "Next == state' = state\n"
+        "====\n"
+    ).encode()
+    bridge = (
+        "---- MODULE Bridge ----\n"
+        "EXTENDS Hidden\n"
+        "BridgeValue == 1\n"
+        "====\n"
+    ).encode()
+    hidden = (
+        "---- MODULE Hidden ----\n"
+        "CONSTANT Typo\n"
+        "====\n"
+    ).encode()
+    config = b"CONSTANT Typo = Typo\n"
+    (imported / "Example.tla").write_bytes(source)
+    (imported / "Bridge.tla").write_bytes(bridge)
+    (imported / "Hidden.tla").write_bytes(hidden)
+    (imported / "Example.cfg").write_bytes(config)
+    probe = {
+        "task_id": "example",
+        "package_path": "breadth-tasks/example",
+        "source_path": "breadth-tasks/example/upstream/spec/Example.tla",
+        "source_sha256": module.sha256(source),
+        "module_name": "Example",
+        "constants": [],
+        "variables": ["state"],
+        "config_local_path": "upstream/spec/Example.cfg",
+        "config_sha256": module.sha256(config),
+    }
+
+    with pytest.raises(
+        ValueError,
+        match="config-only model-value name exists in another local module",
+    ):
+        module.infer_audited_config_bindings(probe, root=tmp_path)
+
+
 @pytest.mark.parametrize(
     ("definition", "assignment", "constants", "error"),
     [

@@ -63,6 +63,9 @@ class ObservableSemanticContract(StrictModel):
     nullary_operator_overrides: dict[Identifier, Identifier] = Field(
         default_factory=dict
     )
+    config_model_values: dict[Identifier, Identifier] = Field(
+        default_factory=dict
+    )
     init_operator: Identifier = "Init"
     next_operator: Identifier = "Next"
     oracle_state_constraint: Identifier | None = None
@@ -85,6 +88,7 @@ class ObservableSemanticContract(StrictModel):
                 "constants and variables must be disjoint: " + ", ".join(overlap)
             )
         override_names = set(self.nullary_operator_overrides)
+        config_model_value_names = set(self.config_model_values)
         declaration_overlap = sorted(
             override_names.intersection([*self.constants, *self.variables])
         )
@@ -92,6 +96,17 @@ class ObservableSemanticContract(StrictModel):
             raise ValueError(
                 "nullary operator overrides must be disjoint from constants "
                 "and variables: " + ", ".join(declaration_overlap)
+            )
+        config_declaration_overlap = sorted(
+            config_model_value_names.intersection(
+                [*self.constants, *self.variables, *override_names]
+            )
+        )
+        if config_declaration_overlap:
+            raise ValueError(
+                "config model-value declarations must be disjoint from "
+                "constants, variables, and nullary overrides: "
+                + ", ".join(config_declaration_overlap)
             )
         unsafe_names = {
             self.init_operator,
@@ -129,6 +144,16 @@ class ObservableSemanticContract(StrictModel):
                 "unsafe or reserved nullary operator override: "
                 + ", ".join(unsafe_overrides)
             )
+        unsafe_config_values = sorted(
+            config_model_value_names.intersection(
+                _WRAPPER_RESERVED_IDENTIFIERS.union(unsafe_names)
+            )
+        )
+        if unsafe_config_values:
+            raise ValueError(
+                "unsafe or reserved config model-value declaration: "
+                + ", ".join(unsafe_config_values)
+            )
         generated_bindings = {
             _operator_override_binding(name) for name in override_names
         }
@@ -138,6 +163,7 @@ class ObservableSemanticContract(StrictModel):
                     *self.constants,
                     *self.variables,
                     *override_names,
+                    *config_model_value_names,
                     *_WRAPPER_RESERVED_IDENTIFIERS,
                 }
             )
@@ -181,14 +207,17 @@ def render_semantic_config(
     *,
     state_constraint: str | None = None,
     nullary_operator_overrides: dict[str, str] | None = None,
+    config_model_values: dict[str, str] | None = None,
     declared_constants: Sequence[str] | None = None,
     instantiated_modules: Sequence[str] | None = None,
 ) -> str:
     constants = extract_constant_config(finite_config)
     overrides = nullary_operator_overrides or {}
+    model_values = config_model_values or {}
     validate_nullary_operator_overrides(
         constants,
         overrides,
+        config_model_values=model_values,
         declared_constants=declared_constants,
     )
     if overrides:
@@ -267,13 +296,15 @@ def validate_nullary_operator_overrides(
     constants_config: str,
     overrides: dict[str, str],
     *,
+    config_model_values: dict[str, str] | None = None,
     declared_constants: Sequence[str] | None = None,
 ) -> None:
-    """Require audited nullary overrides to be exact model-value assignments."""
+    """Validate audited operator overrides and config-only model values."""
 
     assignments = _simple_config_assignments(constants_config)
+    model_values = config_model_values or {}
     if declared_constants is not None:
-        allowed_equals = set(declared_constants).union(overrides)
+        allowed_equals = set(declared_constants).union(overrides, model_values)
         undeclared = sorted(
             name
             for name, values in assignments.items()
@@ -284,6 +315,24 @@ def validate_nullary_operator_overrides(
             raise ValueError(
                 "undeclared root-level finite operator override: "
                 + ", ".join(undeclared)
+            )
+    for declaration_name, expected_value in model_values.items():
+        declaration_assignments = assignments.get(declaration_name, [])
+        if len(declaration_assignments) != 1:
+            raise ValueError(
+                "finite config must assign config model-value declaration "
+                f"{declaration_name} exactly once"
+            )
+        assignment_operator, actual_value = declaration_assignments[0]
+        if assignment_operator != "=":
+            raise ValueError(
+                f"config model-value declaration {declaration_name} must "
+                "use '='"
+            )
+        if actual_value != expected_value:
+            raise ValueError(
+                f"config model-value declaration {declaration_name} must "
+                f"equal {expected_value}, got {actual_value}"
             )
     for operator_name, expected_value in overrides.items():
         operator_assignments = assignments.get(operator_name, [])
@@ -551,6 +600,7 @@ def evaluate_breadth_semantics(
                     nullary_operator_overrides=(
                         contract.nullary_operator_overrides
                     ),
+                    config_model_values=contract.config_model_values,
                     declared_constants=contract.constants,
                     instantiated_modules=(
                         contract.oracle_module,

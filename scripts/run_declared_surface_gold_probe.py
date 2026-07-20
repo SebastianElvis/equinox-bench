@@ -68,6 +68,7 @@ WRAPPER_RESERVED_IDENTIFIERS = {
     "semanticViolation",
 }
 NULLARY_OVERRIDE_RETRY_MODE = "audited_root_nullary_self_assignment_v1"
+CONFIG_BINDING_RETRY_MODE = "audited_source_grounded_config_bindings_v1"
 
 
 def sha256(content: bytes) -> str:
@@ -312,6 +313,309 @@ def _root_operator_definitions(source_text: str) -> dict[str, list[dict[str, Any
     return definitions
 
 
+def _root_constant_declarations(source_text: str) -> dict[str, dict[str, Any]]:
+    """Return conservative outer-module constant declaration evidence."""
+
+    stripped = _strip_tla_comments_and_strings(source_text)
+    original = source_text.splitlines()
+    lines = stripped.splitlines()
+    declarations: dict[str, dict[str, Any]] = {}
+    depth = 0
+    index = 0
+    while index < len(lines):
+        line = lines[index]
+        if MODULE_HEADER_TEXT.fullmatch(line):
+            depth += 1
+            index += 1
+            continue
+        if MODULE_END_TEXT.fullmatch(line):
+            depth -= 1
+            index += 1
+            continue
+        match = re.match(r"^CONSTANTS?\b(.*)$", line) if depth == 1 else None
+        if match is None:
+            index += 1
+            continue
+        pieces = [match.group(1)]
+        start = index + 1
+        index += 1
+        while index < len(lines) and (
+            not lines[index].strip() or lines[index][:1].isspace()
+        ):
+            pieces.append(lines[index])
+            index += 1
+        declaration_text = "\n".join(pieces)
+        names = re.findall(r"\b([A-Za-z][A-Za-z0-9_]*)\b", declaration_text)
+        for name in names:
+            if name in declarations:
+                raise ValueError(f"duplicate root constant declaration: {name}")
+            declarations[name] = {
+                "line": start,
+                "text": original[start - 1].strip(),
+            }
+    if depth != 0:
+        raise ValueError("source module nesting is unbalanced")
+    return declarations
+
+
+def _direct_extended_modules(source_text: str) -> list[str]:
+    stripped = _strip_tla_comments_and_strings(source_text)
+    depth = 0
+    modules: list[str] = []
+    for line in stripped.splitlines():
+        if MODULE_HEADER_TEXT.fullmatch(line):
+            depth += 1
+            continue
+        if MODULE_END_TEXT.fullmatch(line):
+            depth -= 1
+            continue
+        match = re.match(r"^EXTENDS\s+(.+)$", line) if depth == 1 else None
+        if match is not None:
+            modules.extend(
+                item.strip() for item in match.group(1).split(",") if item.strip()
+            )
+    if depth != 0:
+        raise ValueError("source module nesting is unbalanced")
+    return modules
+
+
+def infer_audited_config_bindings(
+    probe: dict[str, Any],
+    *,
+    root: Path = ROOT,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Classify non-root config bindings from exact local source evidence.
+
+    Eligible bindings are either constants declared by a directly extended
+    local module or config-only model-value declarations whose left-hand name
+    occurs in no local source declaration or definition. Everything else is
+    rejected rather than guessed.
+    """
+
+    source_path = root / probe["source_path"]
+    package = root / probe["package_path"]
+    config_path = package / probe["config_local_path"]
+    source_bytes = source_path.read_bytes()
+    config_bytes = config_path.read_bytes()
+    if sha256(source_bytes) != probe["source_sha256"]:
+        raise ValueError(f"{probe['task_id']}: source hash drift")
+    if sha256(config_bytes) != probe["config_sha256"]:
+        raise ValueError(f"{probe['task_id']}: config hash drift")
+    source_text = source_bytes.decode("utf-8")
+    root_constants = _root_constant_declarations(source_text)
+    definitions = _root_operator_definitions(source_text)
+
+    scanned_local_modules: list[dict[str, Any]] = []
+    all_local_constant_declarations: dict[str, list[dict[str, Any]]] = {}
+    all_local_operator_definitions: dict[str, list[dict[str, Any]]] = {}
+    local_tla_paths = sorted(
+        package.rglob("*.tla"),
+        key=lambda path: path.relative_to(package).as_posix(),
+    )
+    if not local_tla_paths:
+        raise ValueError(f"{probe['task_id']}: package has no local TLA modules")
+    for module_path in local_tla_paths:
+        if module_path.is_symlink() or not module_path.is_file():
+            raise ValueError(
+                f"{probe['task_id']}: local TLA module must be a regular file: "
+                f"{module_path.relative_to(package).as_posix()}"
+            )
+        module_bytes = module_path.read_bytes()
+        module_text = module_bytes.decode("utf-8")
+        headers = [
+            match
+            for line in module_text.splitlines()
+            if (match := MODULE_HEADER_TEXT.fullmatch(line)) is not None
+        ]
+        if len(headers) != 1:
+            raise ValueError(
+                f"{probe['task_id']}: local TLA module must have exactly one "
+                f"outer header: {module_path.relative_to(package).as_posix()}"
+            )
+        module_name = headers[0].group(1)
+        relative = module_path.relative_to(root).as_posix()
+        scanned_local_modules.append(
+            {
+                "module": module_name,
+                "source_path": relative,
+                "source_sha256": sha256(module_bytes),
+            }
+        )
+        for name, declaration in _root_constant_declarations(module_text).items():
+            all_local_constant_declarations.setdefault(name, []).append(
+                {
+                    **declaration,
+                    "module": module_name,
+                    "source_path": relative,
+                }
+            )
+        for name, operator_definitions in _root_operator_definitions(
+            module_text
+        ).items():
+            for definition in operator_definitions:
+                all_local_operator_definitions.setdefault(name, []).append(
+                    {
+                        **definition,
+                        "module": module_name,
+                        "source_path": relative,
+                    }
+                )
+
+    local_module_constants: dict[str, list[dict[str, Any]]] = {}
+    module_evidence: list[dict[str, Any]] = []
+    for module in _direct_extended_modules(source_text):
+        matches = sorted(package.rglob(f"{module}.tla"))
+        if not matches:
+            continue  # standard-library module, unavailable in the package
+        if len(matches) != 1:
+            raise ValueError(
+                f"{probe['task_id']}: ambiguous directly extended module {module}"
+            )
+        module_path = matches[0]
+        module_bytes = module_path.read_bytes()
+        module_text = module_bytes.decode("utf-8")
+        headers = [
+            match
+            for line in module_text.splitlines()
+            if (match := MODULE_HEADER_TEXT.fullmatch(line)) is not None
+        ]
+        if len(headers) != 1 or headers[0].group(1) != module:
+            raise ValueError(
+                f"{probe['task_id']}: local EXTENDS module header mismatch: {module}"
+            )
+        declarations = _root_constant_declarations(module_text)
+        relative = module_path.relative_to(root).as_posix()
+        module_evidence.append(
+            {
+                "module": module,
+                "source_path": relative,
+                "source_sha256": sha256(module_bytes),
+            }
+        )
+        for name, declaration in declarations.items():
+            local_module_constants.setdefault(name, []).append(
+                {**declaration, "module": module, "source_path": relative}
+            )
+
+    all_local_names = set(all_local_constant_declarations).union(
+        all_local_operator_definitions
+    )
+    assignments = _constant_assignment_evidence(config_bytes.decode("utf-8"))
+    by_name: dict[str, list[dict[str, Any]]] = {}
+    for assignment in assignments:
+        by_name.setdefault(assignment["name"], []).append(assignment)
+
+    inherited: dict[str, str] = {}
+    model_values: dict[str, str] = {}
+    entries: list[dict[str, Any]] = []
+    for name in sorted(by_name):
+        if name in root_constants:
+            continue
+        occurrences = by_name[name]
+        if len(occurrences) != 1:
+            raise ValueError(
+                f"{probe['task_id']}: ambiguous config assignment for {name}"
+            )
+        assignment = occurrences[0]
+        if assignment["operator"] != "=":
+            if name in all_local_names:
+                raise ValueError(
+                    f"{probe['task_id']}: non-root source binding must use '=': {name}"
+                )
+            continue
+        inherited_declarations = local_module_constants.get(name, [])
+        if inherited_declarations:
+            all_constant_occurrences = all_local_constant_declarations.get(
+                name, []
+            )
+            if (
+                len(inherited_declarations) != 1
+                or len(all_constant_occurrences) != 1
+                or name in all_local_operator_definitions
+            ):
+                raise ValueError(
+                    f"{probe['task_id']}: ambiguous inherited constant: {name}"
+                )
+            inherited[name] = assignment["value"]
+            declaration = inherited_declarations[0]
+            entries.append(
+                {
+                    "kind": "directly_extended_constant",
+                    "name": name,
+                    "assigned_value": assignment["value"],
+                    "config_line": assignment["line"],
+                    "config_text": assignment["text"],
+                    "declaration_module": declaration["module"],
+                    "declaration_path": declaration["source_path"],
+                    "declaration_line": declaration["line"],
+                    "declaration_text": declaration["text"],
+                }
+            )
+            continue
+        if name in definitions:
+            raise ValueError(
+                f"{probe['task_id']}: root operator requires the nullary "
+                f"override retry: {name}"
+            )
+        if name in all_local_names:
+            locations = sorted(
+                {
+                    item["source_path"]
+                    for item in [
+                        *all_local_constant_declarations.get(name, []),
+                        *all_local_operator_definitions.get(name, []),
+                    ]
+                }
+            )
+            raise ValueError(
+                f"{probe['task_id']}: config-only model-value name exists "
+                f"in another local module: {name} ({', '.join(locations)})"
+            )
+        value = assignment["value"]
+        if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", value):
+            raise ValueError(
+                f"{probe['task_id']}: config-only model value is not a "
+                f"simple identifier: {name}"
+            )
+        model_values[name] = value
+        entries.append(
+            {
+                "kind": "config_only_model_value",
+                "name": name,
+                "assigned_value": value,
+                "config_line": assignment["line"],
+                "config_text": assignment["text"],
+                "absent_from_local_source_names": True,
+            }
+        )
+
+    original_constants = list(probe["constants"])
+    original_set = set(original_constants)
+    if original_set != set(root_constants) and original_set != set(
+        root_constants
+    ).union(inherited):
+        raise ValueError(f"{probe['task_id']}: declared constant evidence drift")
+    enriched = {
+        "constants": [
+            *original_constants,
+            *sorted(set(inherited) - set(original_constants)),
+        ],
+        "config_model_values": model_values,
+        "inherited_constant_bindings": inherited,
+    }
+    evidence = {
+        "mode": CONFIG_BINDING_RETRY_MODE,
+        "source_path": probe["source_path"],
+        "source_sha256": probe["source_sha256"],
+        "config_local_path": probe["config_local_path"],
+        "config_sha256": probe["config_sha256"],
+        "direct_local_modules": module_evidence,
+        "scanned_local_modules": scanned_local_modules,
+        "assignments": entries,
+    }
+    return enriched, evidence
+
+
 def _constant_assignment_evidence(config_text: str) -> list[dict[str, Any]]:
     """Parse simple identifier assignments in TLC CONSTANT(S) blocks."""
 
@@ -476,6 +780,9 @@ def semantic_contract(probe: dict[str, Any]) -> dict[str, Any]:
     overrides = probe.get("nullary_operator_overrides", {})
     if overrides:
         contract["nullary_operator_overrides"] = overrides
+    model_values = probe.get("config_model_values", {})
+    if model_values:
+        contract["config_model_values"] = model_values
     return contract
 
 
@@ -795,10 +1102,13 @@ def build_report(
     frozen_input: Path | None = None,
     probe_version: str = "declared-surface-smallest10-v1",
     audited_nullary_self_override_retry: bool = False,
+    audited_config_binding_retry: bool = False,
     probe_count: int = PROBE_COUNT,
 ) -> dict[str, Any]:
     if probe_count < 1 or probe_count > PROBE_COUNT:
         raise ValueError(f"probe_count must be between 1 and {PROBE_COUNT}")
+    if audited_nullary_self_override_retry and audited_config_binding_retry:
+        raise ValueError("audited retry modes are mutually exclusive")
     if exclude_report is not None and exclude_reports is not None:
         raise ValueError(
             "exclude_report and exclude_reports cannot be used together"
@@ -841,6 +1151,13 @@ def build_report(
                 **probe,
                 "nullary_operator_overrides": overrides,
                 "nullary_operator_override_evidence": evidence,
+            }
+        elif audited_config_binding_retry:
+            bindings, evidence = infer_audited_config_bindings(probe)
+            probe = {
+                **probe,
+                **bindings,
+                "config_binding_evidence": evidence,
             }
         result = run_one(
             probe,
@@ -907,6 +1224,12 @@ def build_report(
                 if audited_nullary_self_override_retry
                 else "disabled"
             ),
+            "audited_config_binding_retry": audited_config_binding_retry,
+            "config_binding_policy": (
+                CONFIG_BINDING_RETRY_MODE
+                if audited_config_binding_retry
+                else "disabled"
+            ),
         },
         "summary": {"tasks": len(results), "by_classification": counts},
         "eligible_exclusions_before_cutoff": [
@@ -955,6 +1278,21 @@ def validate_report(report: dict[str, Any]) -> None:
     )
     if retry_policy != expected_policy:
         raise ValueError("audited nullary retry policy differs")
+    config_retry_enabled = report["execution"].get(
+        "audited_config_binding_retry", False
+    )
+    if config_retry_enabled not in {True, False}:
+        raise ValueError("audited config-binding retry flag must be boolean")
+    if retry_enabled and config_retry_enabled:
+        raise ValueError("audited retry modes must be mutually exclusive")
+    config_retry_policy = report["execution"].get(
+        "config_binding_policy", "disabled"
+    )
+    expected_config_policy = (
+        CONFIG_BINDING_RETRY_MODE if config_retry_enabled else "disabled"
+    )
+    if config_retry_policy != expected_config_policy:
+        raise ValueError("audited config-binding retry policy differs")
     _validate_selection_exclusions(report["selection"], root=ROOT)
     for task in report["tasks"]:
         if task.get("official_pass", "missing") is not None:
@@ -982,6 +1320,28 @@ def validate_report(report: dict[str, Any]) -> None:
             if overrides != expected_overrides or evidence != expected_evidence:
                 raise ValueError(
                     f"{task['task_id']} nullary override evidence drift"
+                )
+        binding_evidence = task.get("config_binding_evidence")
+        if binding_evidence is not None and not config_retry_enabled:
+            raise ValueError(
+                f"{task['task_id']} config-binding evidence requires explicit retry"
+            )
+        if config_retry_enabled and binding_evidence is None:
+            raise ValueError(
+                f"{task['task_id']} explicit config-binding retry lacks evidence"
+            )
+        if config_retry_enabled:
+            expected_bindings, expected_evidence = infer_audited_config_bindings(
+                task
+            )
+            for key, value in expected_bindings.items():
+                if task.get(key, {}) != value:
+                    raise ValueError(
+                        f"{task['task_id']} config-binding mapping drift: {key}"
+                    )
+            if binding_evidence != expected_evidence:
+                raise ValueError(
+                    f"{task['task_id']} config-binding evidence drift"
                 )
 
 
@@ -1012,6 +1372,14 @@ def main() -> int:
             "bindings; default probing remains fail-closed"
         ),
     )
+    parser.add_argument(
+        "--audited-config-binding-retry",
+        action="store_true",
+        help=(
+            "explicitly infer source-verified directly inherited constants "
+            "and source-absent config-only model values"
+        ),
+    )
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     if args.timeout_seconds < 1 or args.timeout_seconds > TIMEOUT_SECONDS:
@@ -1029,6 +1397,11 @@ def main() -> int:
         ]
     if args.exclude_report and args.frozen_input is not None:
         parser.error("--exclude-report and --frozen-input are mutually exclusive")
+    if (
+        args.audited_nullary_self_override_retry
+        and args.audited_config_binding_retry
+    ):
+        parser.error("audited retry modes are mutually exclusive")
     if args.check:
         validate_report(json.loads(args.output.read_text(encoding="utf-8")))
         return 0
@@ -1052,6 +1425,7 @@ def main() -> int:
         audited_nullary_self_override_retry=(
             args.audited_nullary_self_override_retry
         ),
+        audited_config_binding_retry=args.audited_config_binding_retry,
         probe_count=args.probe_count,
     )
     validate_report(report)

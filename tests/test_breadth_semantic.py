@@ -194,6 +194,33 @@ def test_undeclared_root_level_operator_override_fails_closed() -> None:
         )
 
 
+def test_audited_config_only_model_values_are_explicit_and_exact() -> None:
+    config = "CONSTANTS\n  Node = n1\n  n1 = n1"
+    rendered = render_semantic_config(
+        config,
+        config_model_values={"n1": "n1"},
+        declared_constants=["Node"],
+    )
+    assert "n1 = n1" in rendered
+
+    with pytest.raises(ValueError, match="must equal n1"):
+        render_semantic_config(
+            "CONSTANTS\n  Node = n1\n  n1 = n2",
+            config_model_values={"n1": "n1"},
+            declared_constants=["Node"],
+        )
+
+
+def test_contract_rejects_config_model_value_name_collisions() -> None:
+    with pytest.raises(ValueError, match="must be disjoint"):
+        ObservableSemanticContract(
+            oracle_module="Protocol",
+            constants=["Node"],
+            variables=["state"],
+            config_model_values={"Node": "n1"},
+        )
+
+
 def test_operator_overrides_require_explicit_unique_instance_modules() -> None:
     with pytest.raises(ValueError, match="instantiated_modules are required"):
         render_semantic_config(

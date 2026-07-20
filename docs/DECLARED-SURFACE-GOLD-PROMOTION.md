@@ -187,6 +187,40 @@ The flag performs a real network-disabled diagnostic rerun. Documentation and
 unit tests do not invoke it automatically, and it still cannot produce an
 official benchmark verdict.
 
+## Audited imported-config binding retry
+
+Some upstream TLC configurations contain bindings that are neither constants
+declared in the root module nor root nullary-operator overrides. The diagnostic
+probe keeps rejecting these by default. A frozen batch may opt into the
+separate `--audited-config-binding-retry` mode.
+
+This mode recognizes only two source-grounded cases:
+
+- a constant declared exactly once by a directly `EXTENDS`-imported local
+  module, which is added to the semantic contract's shared constant surface;
+  or
+- a configuration-only model-value declaration `Name = Value`, where both
+  sides are simple identifiers and `Name` is absent from root declarations,
+  root operators, and directly imported local constant declarations.
+
+The inference records exact configuration lines, root/configuration hashes,
+and a deterministic path/hash inventory of every task-local `.tla` file in the
+package, including directly extended, transitive, and helper modules. Every
+file is scanned for outer-module constant and operator declarations before a
+name can be attested as configuration-only. Ambiguous module resolution,
+duplicate assignments or source declarations, compound right-hand sides,
+names found anywhere in that local source closure, and root operators all
+reject the entire retry before Docker starts. Root operators remain the
+responsibility of the distinct nullary self-assignment retry; the two modes
+are mutually exclusive.
+
+The resulting semantic sidecar records configuration-only model values
+explicitly. The evaluator permits only those exact name/value assignments and
+continues to reject every undeclared `=` binding. Promotion recomputes all
+binding classifications and evidence from pinned files rather than trusting
+the report. This is evaluator plumbing for upstream TLC configuration
+semantics; it does not add or reconstruct protocol transitions.
+
 For two or more reports, the generated selection metadata contains an ordered
 `exclude_reports` list of objects with exact repository-relative `path` and
 `sha256` fields. The legacy `exclude_report` and

@@ -21,6 +21,7 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 from build_contract_scaffolding_audit import parse_top_level_surface  # noqa: E402
 from run_declared_surface_gold_probe import (  # noqa: E402
+    infer_audited_config_bindings,
     infer_audited_nullary_self_overrides,
 )
 from tla_agent_bench.breadth_semantic import (  # noqa: E402
@@ -359,12 +360,29 @@ def _validate_record(
                 f"{task_id}: nullary operator override evidence differs from "
                 "audited source/config evidence"
             )
+    config_model_values = record.get("config_model_values", {})
+    if record.get("config_binding_evidence") is not None:
+        expected_bindings, expected_evidence = infer_audited_config_bindings(
+            record, root=root
+        )
+        for key, value in expected_bindings.items():
+            if record.get(key, {}) != value:
+                raise ValueError(
+                    f"{task_id}: config-binding mapping differs from "
+                    f"audited source/config evidence: {key}"
+                )
+        if record.get("config_binding_evidence") != expected_evidence:
+            raise ValueError(
+                f"{task_id}: config-binding evidence differs from "
+                "audited source/config evidence"
+            )
     contract = ObservableSemanticContract(
         oracle_module=module_name,
         candidate_module="Solution",
         constants=record.get("constants"),
         variables=record.get("variables"),
         nullary_operator_overrides=overrides,
+        config_model_values=config_model_values,
         init_operator="Init",
         next_operator="Next",
         allow_stuttering=True,
@@ -391,6 +409,11 @@ def _render_contract(contract: ObservableSemanticContract) -> bytes:
         payload["nullary_operator_overrides"] = {
             str(name): str(value)
             for name, value in contract.nullary_operator_overrides.items()
+        }
+    if contract.config_model_values:
+        payload["config_model_values"] = {
+            str(name): str(value)
+            for name, value in contract.config_model_values.items()
         }
     payload.update(
         {
@@ -471,6 +494,9 @@ def plan_promotions(
     retry_enabled = execution.get(
         "audited_nullary_self_override_retry", False
     )
+    config_retry_enabled = execution.get(
+        "audited_config_binding_retry", False
+    )
     records: list[dict[str, Any]] = []
     seen: set[str] = set()
     for value in report["tasks"]:
@@ -489,6 +515,14 @@ def plan_promotions(
                 raise ValueError(
                     f"{task_id}: nullary operator overrides require an "
                     "explicit audited retry report"
+                )
+            if (
+                record.get("config_binding_evidence")
+                and config_retry_enabled is not True
+            ):
+                raise ValueError(
+                    f"{task_id}: config bindings require an explicit "
+                    "audited retry report"
                 )
             records.append(record)
 

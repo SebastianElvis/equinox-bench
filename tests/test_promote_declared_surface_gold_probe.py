@@ -30,6 +30,19 @@ def _sha256(content: bytes) -> str:
     return hashlib.sha256(content).hexdigest()
 
 
+def test_render_contract_preserves_audited_config_model_values() -> None:
+    module = _module()
+    contract = module.ObservableSemanticContract(
+        oracle_module="Protocol",
+        candidate_module="Solution",
+        constants=["Node"],
+        variables=["state"],
+        config_model_values={"n1": "n1"},
+    )
+    rendered = yaml.safe_load(module._render_contract(contract))
+    assert rendered["config_model_values"] == {"n1": "n1"}
+
+
 def _pass_record(
     root: Path,
     task_id: str,
