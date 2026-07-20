@@ -1102,16 +1102,17 @@ Before claiming completion:
    scores. Complete the remaining predeclared seeds next.
 2. Executably refreeze the 19 statically exact migrated contracts in the order
    recorded by `docs/STATIC-CONTRACT-MIGRATION.md`. The rolling audit currently
-   has 33 executable passes, 16 static-ready contracts, 0 prompt-only
-   contracts, and 0
-   blockers across 49 committed tasks; see
+   has 34 executable passes, 15 static-ready contracts, 0 prompt-only
+   contracts, and 0 blockers across 49 committed tasks; see
    [`docs/OBSERVABLE-API-AUDIT.md`](OBSERVABLE-API-AUDIT.md).
    The first promoted task, `priority-message-resource-pool`, is frozen at
    `e2378d...` with 40/40 traces, 12/12 mutant kills, eight fairness cases,
    exact direct/PlusCal state parity, and all ten gates passing in the pinned
    networkless image.
-3. Complete snapshot-conflict's remaining mutant replay, then continue the
-   dependency-sensitive leaderless-commit refreeze. ABD is now frozen at
+3. Complete the dependency-sensitive leaderless-commit refreeze, then move to
+   hazard-protected MS queue. Snapshot-conflict is now frozen at `e68199...`
+   after 43/43 traces, 12/12 mutant kills, and a repaired stale PlusCal
+   commit-decision race. ABD is frozen at
    `48974c...` with 40/40 traces, 12/12 mutant kills, evaluator-API validation,
    and exact 1,166,958-state direct/PlusCal parity locally and in pinned
    networkless Docker. Two-turnstile barrier is frozen at `35f752...`, and
