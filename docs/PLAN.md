@@ -1109,7 +1109,13 @@ Before claiming completion:
    `e2378d...` with 40/40 traces, 12/12 mutant kills, eight fairness cases,
    exact direct/PlusCal state parity, and all ten gates passing in the pinned
    networkless image.
-3. Complete hazard-protected MS queue and lossy hinted-handoff refreezes.
+3. Complete lossy hinted-handoff's corrected common-digest refreeze, then
+   prototype the exact PlusCal boundaries documented for the direct-complete
+   tasks. Hazard-protected MS queue now has final direct evidence at
+   `faabd2...`—40/40 traces, 12/12 mutants, isolated property controls, and
+   identical 1,101,185-state local/Docker goldens—but remains static-ready
+   until a genuine PlusCal model preserves its parameterized CAS and hazard
+   publication boundaries.
    Dependency-sensitive leaderless commit now has final direct evidence at
    `282064...`—42/42 traces, 13/13 mutants, isolated property controls, and
    identical local/Docker goldens—but remains static-ready because a genuine
