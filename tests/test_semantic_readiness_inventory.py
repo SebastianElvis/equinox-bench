@@ -40,15 +40,15 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     assert data["summary"] == {
         "tasks": 150,
         "by_classification": {
-            "contract_mapping_available": 22,
-            "bounded_config_available": 113,
+            "contract_mapping_available": 29,
+            "bounded_config_available": 106,
             "oracle_only": 15,
         },
         "semantic_blockers": {
             "missing_imported_config": 15,
             "missing_observable_interface": 147,
             "missing_finite_evaluation_dossier": 147,
-            "missing_semantic_contract": 128,
+            "missing_semantic_contract": 121,
         },
         "release_blockers": {
             "license_pending_private_calibration_only": 6,
@@ -68,21 +68,28 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         "azure-cow-btree-crash-consistency",
         "bounded-blocking-queue",
         "btree-key-value-store-core",
+        "byzantine-paxos-consensus",
         "ccf-raft-model-checking",
         "chameneos-concurrency-game",
         "dining-philosophers",
         "ewd426-self-stabilizing-token-ring",
+        "ewd840-ring-termination",
         "kame-chunk-allocation",
+        "kame-chunk-claim-publication",
+        "kame-separate-counts-orphan-chain",
         "kayadb-wal-crash-recovery",
         "peterson-lock-refinement",
         "resource-allocator-implementation",
         "reusable-thread-barrier-core",
         "spanning-tree-all-topologies",
         "split-waitset-blocking-queue",
+        "spanning-tree-topology",
         "synchronous-termination-abstraction",
+        "teaching-concurrency-simple-regular",
         "vsr-revisited",
         "vsr-view-change-assume-new-view-change",
         "vsr-view-change-incremental-resend",
+        "yoyo-election-all-graphs",
     }
     assert all(
         record["evidence"]["imported_oracle_root"]["present"]
