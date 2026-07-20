@@ -273,7 +273,21 @@ def _validate_record(
             f"{task_id}: audited declaration parser is unsupported: "
             + ", ".join(surface["issues"])
         )
+    expected_constants = surface["constants"]
     expected_variables = surface["variables"]
+    config_binding_evidence = record.get("config_binding_evidence")
+    audited_config_bindings: dict[str, Any] | None = None
+    audited_config_evidence: dict[str, Any] | None = None
+    if config_binding_evidence is not None:
+        audited_config_bindings, audited_config_evidence = (
+            infer_audited_config_bindings(record, root=root)
+        )
+        expected_constants = audited_config_bindings.get(
+            "constants", expected_constants
+        )
+        expected_variables = audited_config_bindings.get(
+            "variables", expected_variables
+        )
     operator_evidence = record.get("init_next_operator_evidence")
     if (
         isinstance(operator_evidence, dict)
@@ -284,10 +298,17 @@ def _validate_record(
             raise ValueError(
                 f"{task_id}: exported-state declaration evidence differs"
             )
+        if (
+            config_binding_evidence is not None
+            and expected_variables != exported["names"]
+        ):
+            raise ValueError(
+                f"{task_id}: config-binding and exported-state surfaces differ"
+            )
         expected_variables = exported["names"]
     if (
         surface["module_name"] != module_name
-        or surface["constants"] != record.get("constants")
+        or expected_constants != record.get("constants")
         or expected_variables != record.get("variables")
     ):
         raise ValueError(
@@ -361,7 +382,6 @@ def _validate_record(
 
     overrides = record.get("nullary_operator_overrides", {})
     nullary_evidence = record.get("nullary_operator_override_evidence")
-    config_binding_evidence = record.get("config_binding_evidence")
     if nullary_evidence is not None:
         expected_overrides, expected_evidence = (
             infer_audited_nullary_self_overrides(record, root=root)
@@ -382,16 +402,15 @@ def _validate_record(
         )
     config_model_values = record.get("config_model_values", {})
     if config_binding_evidence is not None:
-        expected_bindings, expected_evidence = infer_audited_config_bindings(
-            record, root=root
-        )
-        for key, value in expected_bindings.items():
+        assert audited_config_bindings is not None
+        assert audited_config_evidence is not None
+        for key, value in audited_config_bindings.items():
             if record.get(key, {}) != value:
                 raise ValueError(
                     f"{task_id}: config-binding mapping differs from "
                     f"audited source/config evidence: {key}"
                 )
-        if config_binding_evidence != expected_evidence:
+        if config_binding_evidence != audited_config_evidence:
             raise ValueError(
                 f"{task_id}: config-binding evidence differs from "
                 "audited source/config evidence"

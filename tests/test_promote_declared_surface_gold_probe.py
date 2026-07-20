@@ -73,6 +73,33 @@ def test_render_contract_preserves_parameterized_config_environment() -> None:
     }
 
 
+def test_real_transitive_config_binding_pass_validates_for_promotion() -> None:
+    module = _module()
+    report = json.loads(
+        (
+            ROOT
+            / "registry/declared-surface-sany-export-binding-retry-v2.json"
+        ).read_text(encoding="utf-8")
+    )
+    record = next(
+        item
+        for item in report["tasks"]
+        if item["task_id"] == "lamport-bakery-model-checker"
+    )
+
+    task_id, package, contract, constants_only = module._validate_record(
+        record,
+        root=ROOT,
+    )
+
+    assert task_id == "lamport-bakery-model-checker"
+    assert package == ROOT / "breadth-tasks/lamport-bakery-model-checker"
+    assert contract.constants == ["MaxNat", "N"]
+    assert contract.variables == ["num", "flag", "pc", "unchecked", "max", "nxt"]
+    assert contract.config_scope_operators == {"NatOverride": "0 .. MaxNat"}
+    assert "N = 2" in constants_only
+
+
 def _pass_record(
     root: Path,
     task_id: str,
