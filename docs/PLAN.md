@@ -664,6 +664,10 @@ authoritative for provenance.
   but the run used 267,361 runtime-metered tokens and was terminated beyond
   the mandatory 250,000-token limit. It is an ineligible resource failure and
   an anchor semantic success, not a complete-set score.
+- [x] Lamport-Bakery Fable 5 seed 1 used 292,869 runtime-metered tokens in
+  600.444 seconds and four tool calls, then terminated without producing
+  `Solution.tla`. It fails the mandatory resource and package gates; semantic
+  equivalence is unassessed and this remains selected-task evidence only.
 - [ ] Rerun the ineligible Azure Sol seed after provider capacity returns; it
   produced no model output and cannot enter a denominator.
 - [ ] Full 150-task first-pass evaluation completed for both named systems.

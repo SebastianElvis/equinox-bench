@@ -677,3 +677,12 @@ diagnostic run and a mandatory-resource failure, while its
 resource-independent semantic pass marks Chang–Roberts as an anchor rather
 than a hard task. Frozen details and artifact hashes are in
 [`calibration/chang-roberts-ring-election-fable-seed1.md`](calibration/chang-roberts-ring-election-fable-seed1.md).
+
+The next newly promoted task, Lamport Bakery, did not reach candidate
+evaluation. Claude Code 2.1.214 with Fable 5, seed 1, used 292,869
+runtime-metered tokens over 600.444 seconds and four tool calls before
+token-limit termination, without producing `Solution.tla`. It therefore fails
+the mandatory resource and package gates; semantic equivalence is unassessed.
+The requested sidecar failed closed on the missing candidate. Frozen details
+and artifact hashes are in
+[`calibration/lamport-bakery-fable-seed1.md`](calibration/lamport-bakery-fable-seed1.md).
