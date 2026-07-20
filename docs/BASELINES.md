@@ -666,3 +666,14 @@ reconfiguration, delivery variants, stale state, and weak-memory interactions;
 at least one hidden discriminator must require more than reproducing a
 well-known core algorithm. No sub-40% claim is valid until three eligible seeds
 exist for every task in a frozen complete scored set.
+
+The first post-transitive-promotion frontier run targeted the upstream
+Chang–Roberts ring-election checker. Claude Code 2.1.214 with Fable 5, seed 1,
+produced a SANY/TLC-clean candidate that passed both bounded refinement
+directions (364 generated and 137 distinct states in each direction). It
+nevertheless used 267,361 runtime-metered tokens in 235.861 seconds and was
+terminated beyond the 250,000-token limit. It is therefore an ineligible
+diagnostic run and a mandatory-resource failure, while its
+resource-independent semantic pass marks Chang–Roberts as an anchor rather
+than a hard task. Frozen details and artifact hashes are in
+[`calibration/chang-roberts-ring-election-fable-seed1.md`](calibration/chang-roberts-ring-election-fable-seed1.md).
