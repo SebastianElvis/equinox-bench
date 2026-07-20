@@ -14,7 +14,7 @@ sources:
     notes: Initial source index for audited artifact-backed development candidates.
   - source_id: tlaplus-examples-multipaxos
     title: MultiPaxos
-    kind: paper_and_executable_artifact
+    kind: paper_and_executable_artifact_informed_new_oracle
     url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/MultiPaxos/README.md
     revision: "Examples index 47b0e2cc0268836b89f5ce451f38e5df5f1cf773; external artifact 308ddb36fb5374bd95a0b5bfbeb934926234564d"
     venue: ACM Computing Surveys
@@ -575,7 +575,7 @@ sources:
     license: CC-BY-4.0 Zenodo record
     license_verified: true
     public_tla_exposure: none
-    notes: Archival artifact candidate for distinct HazardPtrPOP, HazardEraPOP, and EpochPOP tasks. The artifact identifies ping-triggered reservation publication as its central mechanism and supplies C++ implementations; file-level source licensing and finite operational abstractions must be audited before redistribution or task admission. The arXiv paper is archived at docs/related-work/2025-singh-brown-publish-on-ping-ppopp.pdf with SHA-256 d01f88784f3ac210571f393e4ab96bfbd3b688d31dc9d72ec0689d9cab1747e6.
+    notes: Admitted source for the newly authored bounded HazardPtrPOP oracle. The task preserves private reservations, counter snapshots before ping, publish-then-acknowledge handlers, per-requester wait sets, and protection-aware reclamation; it explicitly excludes POSIX details, weak-memory instructions, allocator reuse, performance claims, and the empirical bounded-response assumption. The artifact is evidence only and is not redistributed because file-level source rights remain unaudited. The arXiv paper is archived at docs/related-work/2025-singh-brown-publish-on-ping-ppopp.pdf with SHA-256 d01f88784f3ac210571f393e4ab96bfbd3b688d31dc9d72ec0689d9cab1747e6.
   - source_id: ppopp25-balanced-relaxed-fifo
     title: "Balanced Allocations over Efficient Queues: A Fast Relaxed FIFO Queue"
     kind: paper_and_executable_artifact

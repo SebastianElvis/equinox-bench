@@ -13,16 +13,16 @@ The audit also checks whether required candidate-authored `Safety` and
 `Liveness` operators are actually evaluated. Merely requiring the operator to
 parse is not a property-quality test.
 
-Fifty-one committed tasks were compared against their private `Check.tla`
-modules and configurations. The two newest additions are the
-epoch-recovering lossy token-ring variant and the forgeable-identity
-threshold-dissemination variant.
+Fifty-two committed tasks were compared against their private `Check.tla`
+modules and configurations. The newest additions are the epoch-recovering
+lossy token-ring variant, the forgeable-identity threshold-dissemination
+variant, and Publish-on-Ping reclamation.
 
 ## Results
 
 | Classification | Tasks | Meaning |
 |---|---:|---|
-| PASS | 46 | Manifest and prompt expose the exact representation used privately, with current executable evidence. |
+| PASS | 47 | Manifest and prompt expose the exact representation used privately, with current executable evidence. |
 | STATIC-READY | 5 | Exact manifest contract passes static lint; digest-bound traces, mutants, goldens, and property controls still require executable refreeze. |
 | PROMPT-ONLY | 0 | No remaining task relies on prose to repair an informal manifest type. |
 | BLOCKER | 0 | No remaining hidden representation choice in the audited set. |
@@ -63,6 +63,7 @@ No hidden action-name or action-arity mismatch was found.
   parity and isolated candidate-property controls)
 - `priority-message-resource-pool` (repaired and re-frozen with genuine
   PlusCal parity)
+- `publish-on-ping-reclamation`
 - `overlap-versioned-log-reconfiguration`
 - `quorum-reconfiguration` (repaired and re-frozen)
 - `raft` (repaired and re-frozen)
@@ -95,7 +96,7 @@ No hidden action-name or action-arity mismatch was found.
 
 ### Blockers
 
-No blockers remain in the audited 51-task set.
+No blockers remain in the audited 52-task set.
 
 ### Static-ready contracts awaiting executable refreeze
 

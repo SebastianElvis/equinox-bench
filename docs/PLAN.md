@@ -207,6 +207,18 @@ gates locally and in the pinned networkless image with exact 774,437-state
 parity. All 40 traces validate, 13/13 mutants are killed, and the evaluator
 API audit passes all 11 hidden configurations.
 
+`publish-on-ping-reclamation` is the fifty-second committed package. It is a
+new bounded HazardPtrPOP oracle grounded in the PPoPP 2025 paper and archival
+artifact: reservations remain private until a ping handler publishes and then
+acknowledges them, while concurrent reclaimers retain separate counter
+snapshots and wait sets. At final digest `b41f95...`, direct TLA+ and genuine
+PlusCal each pass all ten gates locally and in the pinned networkless image
+with exact 7,720-state parity. All 40 traces validate, 12/12 serially
+evaluated mutants are killed without timeouts, five fairness cases are
+present, and the evaluator API audit passes 19 configurations. The rationale
+and source audit state the finite SC abstraction and exclude POSIX, full C11,
+allocator reuse, and performance claims.
+
 Pilot 11, `hazard-protected-ms-queue`, is machine-complete. It composes the
 Michael-Scott lock-free queue with generation-tagged hazard-pointer
 reclamation. Current evidence:
@@ -1166,9 +1178,9 @@ Before claiming completion:
    `scored-005` Sol seeds passed only package/build. First replay the seed-2
    Sol package in isolation, then complete the remaining predeclared seeds.
 2. Promote the five remaining static-ready contracts in the order recorded by
-   `docs/STATIC-CONTRACT-MIGRATION.md`. The rolling audit currently has 46
+   `docs/STATIC-CONTRACT-MIGRATION.md`. The rolling audit currently has 47
    executable passes, 5 static-ready contracts, 0 prompt-only contracts, and
-   0 blockers across 51 committed tasks; see
+   0 blockers across 52 committed tasks; see
    [`docs/OBSERVABLE-API-AUDIT.md`](OBSERVABLE-API-AUDIT.md).
    The first promoted task, `priority-message-resource-pool`, is frozen at
    `e2378d...` with 40/40 traces, 12/12 mutant kills, eight fairness cases,

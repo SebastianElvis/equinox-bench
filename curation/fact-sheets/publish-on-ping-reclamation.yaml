@@ -1,0 +1,62 @@
+schema_version: "1.0"
+task_id: publish-on-ping-reclamation
+lineage: hazardptrpop
+domain: concurrent
+category: memory-reclamation
+provenance: new_oracle
+primary_source:
+  title: "Publish on Ping: A Better Way to Publish Reservations in Memory Reclamation for Concurrent Data Structures"
+  authors: [Ajay Singh, Trevor Brown]
+  venue: PPoPP
+  year: 2025
+  doi: "10.1145/3710848.3710890"
+  url: https://doi.org/10.1145/3710848.3710890
+  arxiv: "2501.04250"
+  arxiv_url: https://arxiv.org/abs/2501.04250
+  local_copy: docs/related-work/2025-singh-brown-publish-on-ping-ppopp.pdf
+  local_copy_sha256: d01f88784f3ac210571f393e4ab96bfbd3b688d31dc9d72ec0689d9cab1747e6
+artifact_evidence:
+  zenodo: https://doi.org/10.5281/zenodo.14219155
+  revision: "Zenodo v1; pop_setbench.zip md5 2067241e96ef6209528dcf04066e2ccc"
+  audit_note: "The artifact supplies executable C++ HazardPtrPOP/EpochPOP implementations; the benchmark does not redistribute them and the TLA+ oracle is newly authored."
+source_facts:
+  - "Readers keep reservations private and publish them on demand after a ping."
+  - "A reclaimer records publication counters before pinging."
+  - "The signal handler copies local reservations to shared slots and then increments its counter."
+  - "A reclaimer waits for every post-snapshot counter increment before scanning."
+  - "Signal handling does not restart the recipient's operation."
+  - "Reclamation skips every node in the completed shared reservation snapshot."
+finite_abstraction:
+  reservation_slots: "One local and one shared node slot per thread."
+  counter_policy: "Monotone 0..MaxCounter, no wrap; scan start requires increment capacity."
+  signal_policy: "Explicit per-requester wait sets; one PublishOnPing acknowledges one pending request."
+  lifecycle_policy: "Finite live/retired/freed nodes, immutable retirement owner, no reuse."
+  memory_model: "Sequentially consistent atomic transitions; fences and POSIX implementation details omitted."
+claimed_properties:
+  safety:
+    - no freeing of a node in the completed publication snapshot
+    - no private reservation of a freed node
+    - lifecycle partition and immutable retirement ownership
+  liveness:
+    - fair pending publication handlers complete
+    - fair scans reclaim every unprotected owned node and finish
+excluded_claims:
+  - empirical throughput improvements
+  - bounded real-time signal delivery
+  - asymptotic robustness beyond the finite scope
+curator_status: exact_contract_machine_revalidated
+machine_evidence:
+  normalized_task_digest: sha256:b41f95fa681be8e4d41a002e1c7c495dc8ccfe4fd43c3cc827aab60c72ad8ffe
+  evaluated_mutant_digest: sha256:ed575d44be61a4eb26851d6be92bd00337128a6913e9b3c4e04f54b3639e34ea
+  traces: {positive: 20, negative: 20, validated: 40}
+  mutants: {retained: 12, killed: 12, kill_rate: 1.0, timeout_kills: 0}
+  fairness_cases: 5
+  direct_and_pluscal_all_gates: true
+  local_and_pinned_docker: true
+  tlc_distinct_states_per_mode: 7720
+  evaluator_image: tla-agent-bench@sha256:7333fbce28926b4835304cffeaf0ad1dbe4fbba01cb7419acbae876d398f8f69
+remaining_reviews:
+  - independent source/model review
+  - adjudicator signoff
+  - blind reconstruction
+  - lexical leakage audit
