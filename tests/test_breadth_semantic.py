@@ -13,6 +13,7 @@ from tla_agent_bench.breadth_semantic import (
     extract_constant_config,
     render_refinement_wrapper,
     render_semantic_config,
+    validate_nullary_operator_overrides,
 )
 from tla_agent_bench.cli import _parser
 from tla_agent_bench.models import ProcessResult
@@ -93,6 +94,143 @@ def test_wrapper_can_use_a_shared_evaluator_scope_module() -> None:
     assert "state <- state" in wrapper
     assert "SemanticStateConstraint == StateConstraint" in wrapper
     assert "Source!StateConstraint" not in wrapper
+
+
+def test_wrapper_propagates_audited_nullary_operator_overrides() -> None:
+    contract = ObservableSemanticContract(
+        oracle_module="Protocol",
+        constants=["Node"],
+        variables=["state"],
+        nullary_operator_overrides={
+            "Faded": "FiniteFaded",
+            "Empty": "FiniteEmpty",
+        },
+    )
+
+    wrapper = render_refinement_wrapper(
+        module_name="SemanticOracleToCandidate",
+        source_module="Protocol",
+        target_module="Solution",
+        contract=contract,
+    )
+    config = render_semantic_config(
+        """\
+CONSTANTS
+  Node = n1
+  Faded = FiniteFaded
+  Empty = FiniteEmpty
+""",
+        nullary_operator_overrides=contract.nullary_operator_overrides,
+        declared_constants=contract.constants,
+        instantiated_modules=("Protocol", "Solution"),
+    )
+
+    assert (
+        "CONSTANTS Node, SemanticOverride_Faded, SemanticOverride_Empty"
+        in wrapper
+    )
+    assert "Faded <- Faded" not in wrapper
+    assert "Empty <- Empty" not in wrapper
+    assert "SemanticOverride_Faded = FiniteFaded" in config
+    assert "SemanticOverride_Empty = FiniteEmpty" in config
+    assert (
+        "Faded <- [Protocol] SemanticOverride_Faded"
+        in config
+    )
+    assert (
+        "Faded <- [Solution] SemanticOverride_Faded"
+        in config
+    )
+    assert "Empty <- [Protocol] SemanticOverride_Empty" in config
+    assert "Empty <- [Solution] SemanticOverride_Empty" in config
+
+
+@pytest.mark.parametrize(
+    ("config", "overrides", "message"),
+    [
+        (
+            "CONSTANT Node = n1\n",
+            {"Faded": "FiniteFaded"},
+            "missing nullary operator override Faded",
+        ),
+        (
+            "CONSTANT Faded <- FiniteFaded\n",
+            {"Faded": "FiniteFaded"},
+            "must use a model-value '=' assignment",
+        ),
+        (
+            "CONSTANT Faded = Other\n",
+            {"Faded": "FiniteFaded"},
+            "must equal FiniteFaded",
+        ),
+        (
+            "CONSTANTS\n  Faded = FiniteFaded\n  Faded = FiniteFaded\n",
+            {"Faded": "FiniteFaded"},
+            "exactly once",
+        ),
+    ],
+)
+def test_nullary_operator_overrides_fail_closed(
+    config: str,
+    overrides: dict[str, str],
+    message: str,
+) -> None:
+    with pytest.raises(ValueError, match=message):
+        validate_nullary_operator_overrides(
+            extract_constant_config(config),
+            overrides,
+            declared_constants=["Node"],
+        )
+
+
+def test_undeclared_root_level_operator_override_fails_closed() -> None:
+    with pytest.raises(
+        ValueError, match="undeclared root-level finite operator override: Faded"
+    ):
+        validate_nullary_operator_overrides(
+            "CONSTANTS\n  Node = n1\n  Faded = FiniteFaded",
+            {},
+            declared_constants=["Node"],
+        )
+
+
+def test_operator_overrides_require_explicit_unique_instance_modules() -> None:
+    with pytest.raises(ValueError, match="instantiated_modules are required"):
+        render_semantic_config(
+            "CONSTANT Faded = FiniteFaded",
+            nullary_operator_overrides={"Faded": "FiniteFaded"},
+            declared_constants=[],
+        )
+    with pytest.raises(ValueError, match="nonempty and unique"):
+        render_semantic_config(
+            "CONSTANT Faded = FiniteFaded",
+            nullary_operator_overrides={"Faded": "FiniteFaded"},
+            declared_constants=[],
+            instantiated_modules=("Protocol", "Protocol"),
+        )
+
+
+@pytest.mark.parametrize("override", ["Node", "state", "Init", "Spec", "Source"])
+def test_contract_rejects_override_declaration_and_wrapper_collisions(
+    override: str,
+) -> None:
+    with pytest.raises(ValueError):
+        ObservableSemanticContract(
+            oracle_module="Protocol",
+            constants=["Node"],
+            variables=["state"],
+            nullary_operator_overrides={override: "FiniteValue"},
+        )
+
+
+def test_contract_rejects_generated_override_binding_collision() -> None:
+    with pytest.raises(ValueError, match="generated.*binding collides"):
+        ObservableSemanticContract(
+            oracle_module="Protocol",
+            constants=["SemanticOverride_Faded"],
+            variables=["state"],
+            nullary_operator_overrides={"Faded": "FiniteFaded"},
+        )
 
 
 def test_tlc_result_classification_is_honest() -> None:

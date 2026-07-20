@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 import tempfile
 from pathlib import Path, PurePosixPath
-from typing import Any, Literal
+from typing import Any, Literal, Sequence
 
 from pydantic import Field, model_validator
 
@@ -29,9 +29,27 @@ _CFG_DIRECTIVE = re.compile(
     re.IGNORECASE,
 )
 _CFG_ASSIGNMENT = re.compile(r"^[A-Za-z][A-Za-z0-9_]*\s*(?:=|<-)")
+_SIMPLE_CFG_ASSIGNMENT = re.compile(
+    r"^([A-Za-z][A-Za-z0-9_]*)\s*(=|<-)\s*(.*?)\s*$"
+)
 _SEMANTIC_VIOLATION = re.compile(
     r"Invariant\s+SemanticAgreement\s+is\s+violated", re.IGNORECASE
 )
+_WRAPPER_RESERVED_IDENTIFIERS = {
+    "Source",
+    "Target",
+    "Spec",
+    "SemanticAgreement",
+    "SemanticStateConstraint",
+    "allVars",
+    "observableVars",
+    "semanticViolation",
+}
+_OPERATOR_OVERRIDE_BINDING_PREFIX = "SemanticOverride_"
+
+
+def _operator_override_binding(operator_name: str) -> str:
+    return f"{_OPERATOR_OVERRIDE_BINDING_PREFIX}{operator_name}"
 
 
 class ObservableSemanticContract(StrictModel):
@@ -42,6 +60,9 @@ class ObservableSemanticContract(StrictModel):
     candidate_module: Identifier = "Solution"
     constants: list[Identifier] = Field(default_factory=list)
     variables: list[Identifier] = Field(min_length=1)
+    nullary_operator_overrides: dict[Identifier, Identifier] = Field(
+        default_factory=dict
+    )
     init_operator: Identifier = "Init"
     next_operator: Identifier = "Next"
     oracle_state_constraint: Identifier | None = None
@@ -62,6 +83,69 @@ class ObservableSemanticContract(StrictModel):
         if overlap:
             raise ValueError(
                 "constants and variables must be disjoint: " + ", ".join(overlap)
+            )
+        override_names = set(self.nullary_operator_overrides)
+        declaration_overlap = sorted(
+            override_names.intersection([*self.constants, *self.variables])
+        )
+        if declaration_overlap:
+            raise ValueError(
+                "nullary operator overrides must be disjoint from constants "
+                "and variables: " + ", ".join(declaration_overlap)
+            )
+        unsafe_names = {
+            self.init_operator,
+            self.next_operator,
+            self.oracle_module,
+            self.candidate_module,
+            *(
+                [self.oracle_state_constraint]
+                if self.oracle_state_constraint is not None
+                else []
+            ),
+            *(
+                [self.candidate_state_constraint]
+                if self.candidate_state_constraint is not None
+                else []
+            ),
+            *(
+                [self.shared_scope_module]
+                if self.shared_scope_module is not None
+                else []
+            ),
+            *(
+                [self.shared_scope_state_constraint]
+                if self.shared_scope_state_constraint is not None
+                else []
+            ),
+        }
+        unsafe_overrides = sorted(
+            override_names.intersection(
+                _WRAPPER_RESERVED_IDENTIFIERS.union(unsafe_names)
+            )
+        )
+        if unsafe_overrides:
+            raise ValueError(
+                "unsafe or reserved nullary operator override: "
+                + ", ".join(unsafe_overrides)
+            )
+        generated_bindings = {
+            _operator_override_binding(name) for name in override_names
+        }
+        binding_collisions = sorted(
+            generated_bindings.intersection(
+                {
+                    *self.constants,
+                    *self.variables,
+                    *override_names,
+                    *_WRAPPER_RESERVED_IDENTIFIERS,
+                }
+            )
+        )
+        if binding_collisions:
+            raise ValueError(
+                "generated nullary operator override binding collides with "
+                "a contract identifier: " + ", ".join(binding_collisions)
             )
         if (self.shared_scope_module is None) != (
             self.shared_scope_state_constraint is None
@@ -93,14 +177,137 @@ def extract_constant_config(finite_config: str) -> str:
 
 
 def render_semantic_config(
-    finite_config: str, *, state_constraint: str | None = None
+    finite_config: str,
+    *,
+    state_constraint: str | None = None,
+    nullary_operator_overrides: dict[str, str] | None = None,
+    declared_constants: Sequence[str] | None = None,
+    instantiated_modules: Sequence[str] | None = None,
 ) -> str:
     constants = extract_constant_config(finite_config)
+    overrides = nullary_operator_overrides or {}
+    validate_nullary_operator_overrides(
+        constants,
+        overrides,
+        declared_constants=declared_constants,
+    )
+    if overrides:
+        constants = _rewrite_nullary_operator_assignments(constants, overrides)
+        if instantiated_modules is None:
+            raise ValueError(
+                "instantiated_modules are required for nullary operator overrides"
+            )
+        modules = list(instantiated_modules)
+        if len(modules) != len(set(modules)) or not modules:
+            raise ValueError(
+                "instantiated_modules for nullary operator overrides must "
+                "be nonempty and unique"
+            )
+        module_overrides = [
+            f"  {operator_name} <- [{module}] "
+            f"{_operator_override_binding(operator_name)}"
+            for module in modules
+            for operator_name in overrides
+        ]
+        constants = "\n".join([constants, *module_overrides])
     sections = [constants] if constants else []
     sections.extend(["SPECIFICATION Spec", "INVARIANT SemanticAgreement"])
     if state_constraint is not None:
         sections.append("CONSTRAINT SemanticStateConstraint")
     return "\n\n".join(sections) + "\n"
+
+
+def _rewrite_nullary_operator_assignments(
+    constants_config: str,
+    overrides: dict[str, str],
+) -> str:
+    """Rename audited config LHS names to collision-free wrapper constants."""
+
+    rewritten = constants_config
+    for operator_name in overrides:
+        pattern = re.compile(
+            rf"^(\s*(?:CONSTANTS?\s+)?)"
+            rf"{re.escape(operator_name)}(\s*=)",
+            re.IGNORECASE | re.MULTILINE,
+        )
+        rewritten, count = pattern.subn(
+            rf"\1{_operator_override_binding(operator_name)}\2",
+            rewritten,
+        )
+        if count != 1:
+            raise ValueError(
+                f"could not safely rewrite nullary operator override "
+                f"{operator_name}"
+            )
+    return rewritten
+
+
+def _simple_config_assignments(
+    constants_config: str,
+) -> dict[str, list[tuple[str, str]]]:
+    """Parse one-line, unqualified assignments from a TLC constants block."""
+
+    assignments: dict[str, list[tuple[str, str]]] = {}
+    for raw_line in constants_config.splitlines():
+        line = raw_line.strip()
+        directive = re.match(r"^CONSTANTS?\b(.*)$", line, re.IGNORECASE)
+        if directive is not None:
+            line = directive.group(1).strip()
+            if not line:
+                continue
+        match = _SIMPLE_CFG_ASSIGNMENT.fullmatch(line)
+        if match is None:
+            continue
+        name, operator, value = match.groups()
+        assignments.setdefault(name, []).append((operator, value))
+    return assignments
+
+
+def validate_nullary_operator_overrides(
+    constants_config: str,
+    overrides: dict[str, str],
+    *,
+    declared_constants: Sequence[str] | None = None,
+) -> None:
+    """Require audited nullary overrides to be exact model-value assignments."""
+
+    assignments = _simple_config_assignments(constants_config)
+    if declared_constants is not None:
+        allowed_equals = set(declared_constants).union(overrides)
+        undeclared = sorted(
+            name
+            for name, values in assignments.items()
+            if any(operator == "=" for operator, _ in values)
+            and name not in allowed_equals
+        )
+        if undeclared:
+            raise ValueError(
+                "undeclared root-level finite operator override: "
+                + ", ".join(undeclared)
+            )
+    for operator_name, expected_value in overrides.items():
+        operator_assignments = assignments.get(operator_name, [])
+        if not operator_assignments:
+            raise ValueError(
+                f"finite config is missing nullary operator override "
+                f"{operator_name}"
+            )
+        if len(operator_assignments) != 1:
+            raise ValueError(
+                f"finite config must assign nullary operator override "
+                f"{operator_name} exactly once"
+            )
+        assignment_operator, actual_value = operator_assignments[0]
+        if assignment_operator != "=":
+            raise ValueError(
+                f"nullary operator override {operator_name} must use a "
+                "model-value '=' assignment"
+            )
+        if actual_value != expected_value:
+            raise ValueError(
+                f"nullary operator override {operator_name} must equal "
+                f"{expected_value}, got {actual_value}"
+            )
 
 
 def _instance(
@@ -125,8 +332,17 @@ def render_refinement_wrapper(
 ) -> str:
     """Generate an exhaustive source-to-target action-inclusion checker."""
 
+    wrapper_constants = [
+        *contract.constants,
+        *(
+            _operator_override_binding(name)
+            for name in contract.nullary_operator_overrides
+        ),
+    ]
     constants = (
-        f"CONSTANTS {', '.join(contract.constants)}\n" if contract.constants else ""
+        f"CONSTANTS {', '.join(wrapper_constants)}\n"
+        if wrapper_constants
+        else ""
     )
     variables = ", ".join([*contract.variables, "semanticViolation"])
     observable = ", ".join(contract.variables)
@@ -142,7 +358,10 @@ def render_refinement_wrapper(
             f"    WITH "
             + ",\n        ".join(
                 f"{name} <- {name}"
-                for name in [*contract.constants, *contract.variables]
+                for name in [
+                    *contract.constants,
+                    *contract.variables,
+                ]
             )
             + "\n\n"
             f"SemanticStateConstraint == "
@@ -328,6 +547,14 @@ def evaluate_breadth_semantics(
                     finite_config,
                     state_constraint=(
                         contract.shared_scope_state_constraint or constraint
+                    ),
+                    nullary_operator_overrides=(
+                        contract.nullary_operator_overrides
+                    ),
+                    declared_constants=contract.constants,
+                    instantiated_modules=(
+                        contract.oracle_module,
+                        contract.candidate_module,
                     ),
                 ),
                 encoding="utf-8",
