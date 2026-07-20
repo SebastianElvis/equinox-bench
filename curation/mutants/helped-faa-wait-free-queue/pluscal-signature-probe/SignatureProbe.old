@@ -1,0 +1,17 @@
+------------------------- MODULE SignatureProbe -------------------------
+EXTENDS Naturals
+
+CONSTANTS Thread, Value
+
+(* --algorithm SignatureProbe {
+variables phase = [p \in Thread |-> "idle"];
+
+process (Enqueuer \in {<<"enqueue", p, v>> :
+                         p \in Thread, v \in Value}) {
+BeginEnqueue:
+  await phase[self[2]] = "idle";
+  phase[self[2]] := "reserving";
+}
+} *)
+
+=======================================================================

@@ -24,10 +24,12 @@ category: concurrent-data-structures
 difficulty: expert
 has_liveness: true
 multiphase: true
-curator_status: exact_contract_pending_machine_revalidation
+curator_status: exact_contract_direct_validated_pluscal_blocked
 contract_migration:
   prompt_version: "1.1"
-  current_unverified_task_digest: sha256:faf7b036dad7be561812d9e71bbbac9fd57fcc57499ec3b948026de26b59a962
+  normalized_task_digest: sha256:471d5aad3b1fe2ae60477db049b8304697f5449c1810dff6225484cbc76609ec
+  evaluated_mutant_digest: sha256:4f080a8c2e064e37fd7a965d9276f6763da22f082e2e56d6055c21a7de1be0df
+  direct_submission_digest: sha256:89dd0ed162be52193adcb9da07bf32debe1b51aea9aeca43ea42478824b21aca
   type_aliases: 10
   observable_variables: 17
   required_actions: 15
@@ -37,7 +39,16 @@ contract_migration:
     - private/candidate-liveness.cfg
   structural_validation: passed
   contract_lint: passed
-  machine_revalidation: pending
+  machine_revalidation: passed
+  local_golden: all_10_gates_passed
+  docker_golden: all_10_gates_passed
+  traces: {positive: 23, negative: 22, validated: 45}
+  mutants: {retained: 13, killed: 13, kill_rate: 1.0}
+  fairness_cases: 5
+  property_controls:
+    false_safety: failed_only_safety
+    false_liveness: failed_only_liveness
+  pluscal_status: exact_generated_action_signatures_blocked
 historical_machine_evidence:
   warning: This evidence predates prompt version 1.1 and is not authoritative for the current task digest.
   normalized_task_digest: sha256:cde3af2ce1728acce34d2a323979bc8b41feb6e3a86fc722308a13413d847c49
@@ -46,9 +57,7 @@ historical_machine_evidence:
   mutants: {retained: 13, killed: 13, kill_rate: 1.0}
   fairness_cases: 5
 remaining_reviews:
-  - exact-contract machine revalidation
-  - candidate Safety and Liveness counterfactual isolation
-  - genuine PlusCal equivalence
+  - genuine PlusCal equivalence or an explicit interface-policy exception
   - independent source/model review
   - adjudicator signoff
   - blind reconstruction
