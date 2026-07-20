@@ -6,4 +6,6 @@ This artifact models concurrent chunk acquisition in KAME's long-lived pool allo
 - Immutable source revision: [0cd6abf](https://github.com/northriv/KAME/tree/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc)
 - Artifact maturity: `provisional_recent`
 
-The package remains `imported`: its prose has not yet passed the independent NL reconstruction sufficiency audit.
+The package is `prompt_ready`: its source-grounded prompt now states the
+complete observable controls, domains, actions, and safety-property meanings
+needed for bounded semantic reconstruction.

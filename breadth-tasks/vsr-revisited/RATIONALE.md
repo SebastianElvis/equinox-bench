@@ -18,4 +18,4 @@ It contributes a mature, independently authored state-machine-replication lineag
 
 ## Artifact and prompt status
 
-The artifact importer copied the root, dependency closure, upstream configuration, documentation, and license byte-for-byte from pinned revisions. SANY succeeds under TLA+ Tools 1.7.4; TLC exposes the upstream model's undefined `client_vars` successor-state defect, so the package honestly remains `imported`. No benchmark prompt is claimed yet.
+The artifact importer copied the root, dependency closure, upstream configuration, documentation, and license byte-for-byte from pinned revisions. SANY succeeds under TLA+ Tools 1.7.4; the benchmark records the upstream model's undefined `client_vars` successor-state defect and evaluates through a validated bounded sidecar. The source-grounded reconstruction prompt is `prompt_ready`.

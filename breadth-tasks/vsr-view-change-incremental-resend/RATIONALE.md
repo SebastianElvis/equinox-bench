@@ -18,4 +18,4 @@ The task is paired with the assume-mode model because the two encode different o
 
 ## Artifact and prompt status
 
-The imported files and all third-party modules are pinned and hashed byte-for-byte. SANY succeeds under TLA+ Tools 1.7.4; the upstream TLC configuration exceeded the 30-second diagnostic cap. Package status remains `imported`, and prompt certification is intentionally deferred.
+The imported files and all third-party modules are pinned and hashed byte-for-byte. SANY succeeds under TLA+ Tools 1.7.4; the upstream TLC configuration exceeded the 30-second diagnostic cap, so bounded evaluation uses the task sidecar. The source-grounded reconstruction prompt is `prompt_ready`.

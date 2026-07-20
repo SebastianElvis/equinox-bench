@@ -16,12 +16,77 @@ received start/do-view-change messages, sent flags, and recovery nonce and
 responses. `aux_svc`, `aux_restart`, and `aux_client_acked` bound exploration
 and retain acknowledged-write history.
 
+`replicas` is exactly the positive integer interval ending at
+`ReplicaCount`, and `clients` is exactly the positive integer interval ending
+at `ClientCount`; both counts are positive integers. View, operation, commit,
+last-normal-view, recovery-number, request-number, and message-count data are
+natural numbers. `StartViewOnTimerLimit` and `RestartEmptyLimit` are natural
+bounds.
+
+The per-replica state has these source-level shapes: `rep_status` maps
+replicas to the three status values; `rep_log` maps replicas to sequences of
+log-entry records; the view, operation, commit, last-normal-view, and recovery
+number variables map replicas to naturals; `rep_peer_op_number` maps each
+replica to a replica-to-natural function; and `rep_client_table` maps each
+replica and client to a record with natural `request_number`, natural
+`op_number`, and Boolean `executed`. `rep_svc_recv`, `rep_dvc_recv`, and
+`rep_rec_recv` map replicas to sets of the corresponding message records;
+`rep_sent_dvc` and `rep_sent_sv` map replicas to Booleans. `messages` is a
+finite bag represented as a function from message records to positive pending
+delivery counts. `aux_svc` and `aux_restart` are naturals, and
+`aux_client_acked` is a finite partial function from `Values` to Booleans.
+
+Initially, `replicas` contains the positive integers through `ReplicaCount` and
+`clients` contains the positive integers through `ClientCount`. Every replica
+is `Normal`, has view number one, operation and commit numbers zero, an empty
+log, a zero peer-operation number for every replica, last-normal-view zero,
+recovery number zero, empty received start-view-change, do-view-change, and
+recovery-response sets, and false sent-do-view-change and sent-start-view
+flags. Every replica's row for every client has request number zero, operation
+number zero, and `executed` true. The message bag and acknowledged-command map
+are empty, and both `aux_svc` and `aux_restart` are zero.
+
 ## Communication
 
-Requests, replies, prepares, prepare acknowledgments, commits, three
-view-change messages, state transfer messages, and recovery messages travel
-through a lossy duplicating bag network. `SendOnce` prevents duplicate
-insertion of the same record where required.
+Prepares, prepare acknowledgments, the three view-change messages, state
+transfer messages, and recovery messages travel through a lossy duplicating
+bag network. `SendOnce` prevents duplicate insertion of the same record where
+required. Although the legacy API declares `RequestMsg`, `ReplyMsg`, and
+`CommitMsg`, no action in this pinned model sends or receives those three
+message types: client requests are injected directly by
+`ReceiveClientRequest`, and client replies are abstracted away.
+
+The status constants `Normal`, `ViewChange`, and `Recovering` are distinct
+model values. The twelve message-type constants are another pairwise-distinct
+family. `Nil` is a separate sentinel, not a replica, client, command, status,
+or message-type value.
+
+Every log-entry record has exactly the fields `view_number` (natural),
+`operation` (in `Values`), `client_id` (natural), and `request_number`
+(natural). Message records have exactly these fields:
+
+- prepare: `type`, `view_number`, `message` (a log entry), `op_number`,
+  `commit_number`, `dest`, and `source`;
+- prepare acknowledgment: `type`, `view_number`, `op_number`, `dest`, and
+  `source`;
+- commit: `type`, `view_number`, `commit_number`, `dest`, and `source`;
+- start-view-change: `type`, `view_number`, `dest`, and `source`;
+- do-view-change: `type`, `view_number`, `log`, `last_normal_vn`,
+  `op_number`, `commit_number`, `dest`, and `source`;
+- start-view: `type`, `view_number`, `log`, `op_number`, `commit_number`,
+  `dest`, and `source`;
+- get-state: `type`, `view_number`, `op_number`, `dest`, and `source`;
+- new-state: `type`, `view_number`, `log`, `first_op`, `op_number`,
+  `commit_number`, `dest`, and `source`;
+- recovery request: `type`, `x`, `dest`, and `source`;
+- recovery response: `type`, `view_number`, `x`, `log`, `op_number`,
+  `commit_number`, `dest`, and `source`.
+
+All message view, operation, commit, and first-operation numbers, identifiers,
+and recovery nonce `x` are naturals. A message `log` is a finite function
+from natural indices to log entries; in a recovery response, `log`,
+`op_number`, and `commit_number` may instead carry `Nil` when the responder
+is not the primary.
 
 ## Transitions
 
@@ -51,21 +116,38 @@ duplicate messages. There are no Byzantine faults.
 
 ## Fairness
 
-`Spec` allows stuttering and requires weak fairness of the combined `Next`.
+`Spec` allows stuttering and applies weak fairness to the single combined
+`Next` action: if some `Next` step remains continuously enabled, a `Next`
+step must eventually occur.
 
 ## Properties
 
-`NoLogDivergence` compares committed prefixes. `AcknowledgedWritesExistOnMajority`
-and `AcknowledgedWriteNotLost` protect replied-to commands. Liveness formulas
-`AllReplicasMoveToSameView` and `ViewChangeCompletes` describe convergence
-under their antecedents.
+`NoLogDivergence`, as written in the pinned source, quantifies operation
+indices present in two replica logs but compares the selected entry of the
+first replica with itself; preserve that literal (vacuous) source behavior.
+`AcknowledgedWritesExistOnMajority` requires every command marked
+acknowledged in `aux_client_acked` to occur in the log of a strict majority
+of replicas. `AcknowledgedWriteNotLost` requires each such command to remain
+in at least one replica log. `AllReplicasMoveToSameView` is a state predicate
+requiring every pair of replicas to have equal view numbers and both be
+`Normal`; `ViewChangeCompletes` requires that state to recur infinitely
+often.
 
 ## Observable Interface
 
 Expose constants `ReplicaCount`, `ClientCount`, `Values`,
 `StartViewOnTimerLimit`, `RestartEmptyLimit`, `Normal`, `ViewChange`,
-`Recovering`, all twelve message-type constants, and `Nil`; all variables
-listed in State; and actions/operators `Init`, `Primary(v)`, `IsPrimary(r)`,
+`Recovering`, `RequestMsg`, `ReplyMsg`, `PrepareMsg`, `PrepareOkMsg`,
+`CommitMsg`, `StartViewChangeMsg`, `DoViewChangeMsg`, `StartViewMsg`,
+`GetStateMsg`, `NewStateMsg`, `RecoveryMsg`, `RecoveryResponseMsg`, and
+`Nil`.
+
+Expose variables `replicas`, `rep_status`, `rep_log`, `rep_view_number`,
+`rep_op_number`, `rep_commit_number`, `rep_peer_op_number`,
+`rep_client_table`, `rep_last_normal_view`, `rep_svc_recv`, `rep_dvc_recv`,
+`rep_sent_dvc`, `rep_sent_sv`, `rep_rec_number`, `rep_rec_recv`, `clients`,
+`messages`, `aux_svc`, `aux_restart`, and `aux_client_acked`; and
+actions/operators `Init`, `Primary(v)`, `IsPrimary(r)`,
 `ReceiveClientRequest`, `ReceivePrepareMsg`, `ReceivePrepareOkMsg`,
 `ExecuteOp`, `SendGetState`, `ReceiveGetState`, `ReceiveNewState`,
 `TimerSendSVC`, `ReceiveHigherSVC`, `ReceiveMatchingSVC`, `SendDVC`,

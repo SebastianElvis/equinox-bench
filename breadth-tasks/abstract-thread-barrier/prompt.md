@@ -2,8 +2,10 @@
 
 ## Model
 
-Specify an abstract reusable barrier for `N` processes. Every process must
-reach the barrier before any process can leave it and begin the next phase.
+Specify an abstract reusable barrier for `N` processes. `N` is a positive
+integer, and the process identifiers are exactly the integers from one
+through `N`, inclusive. Every process must reach the barrier before any
+process can leave it and begin the next phase.
 
 ## State
 

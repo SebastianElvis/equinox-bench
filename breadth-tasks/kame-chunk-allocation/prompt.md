@@ -5,8 +5,10 @@
 Model one allocator chunk at bitmap-word granularity with one owning thread
 and cross-thread free/flush operations. `Threads` is finite, `OwnerThread` is
 its member, and each slot is a word/bit pair drawn from the ranges defined by
-`NumWords` and `BitsPerWord`. `MaxOps` bounds
-each thread's allocation budget, and `Null` is an absent local slot.
+`NumWords` and `BitsPerWord`. Both `NumWords` and `BitsPerWord` are positive
+integers. `MaxOps` is a nonnegative integer that bounds each thread's
+allocation budget, so a reachable `opsLeft[t]` is an integer from zero
+through `MaxOps`, inclusive. `Null` is an absent local slot.
 
 ## State
 
@@ -74,6 +76,28 @@ No fairness condition is imposed; the model is safety-only.
 At quiescent controls, `Inv_FlagsPackedConsistency` equates packed count with
 nonempty bitmap words and `Inv_BitmapAccountedFor` locates every set bit in an
 owned, TLS-free, or cross-batch set.
+
+The exact `PCs` control-location set is:
+
+- `"idle"`, `"alloc_read"`, `"alloc_pick"`, `"alloc_cas"`, `"alloc_bump"`,
+  `"alloc_done"`, `"free_owner_push"`, `"free_cross_enq"`, `"flush_cas"`,
+  `"flush_check_rel"`, `"owner_exit_and"`, `"owner_exit_check"`, `"reclaim"`,
+  and `"exited"`.
+
+The property operators have the following source semantics:
+
+- `Inv_NoDoubleClaim` requires the per-thread `owned` sets to be pairwise
+  disjoint.
+- `Inv_AtMostOneReclaim` limits the reclaim history to at most one entry.
+- `Inv_NoUseAfterReclaim` requires every per-thread `owned` set to be empty
+  once `flagsPacked.alive` is false; bookkeeping may still remain in
+  `tlsFree` or `crossBatch`.
+- `Quiescent` means every thread is at `"idle"` or `"exited"`.
+- `Inv_FlagsPackedConsistency` requires, at quiescence, that
+  `flagsPacked.count` equal the number of bitmap words containing at least
+  one set slot.
+- `Inv_BitmapAccountedFor` requires, at quiescence, that each set bitmap slot
+  occur in some thread's `owned`, `tlsFree`, or `crossBatch` set.
 
 ## Observable Interface
 
