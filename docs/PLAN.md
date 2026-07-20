@@ -29,6 +29,16 @@ The planned release contains:
 - three independent pass@1 runs per task as the official measurement;
 - pass@3 and gate-level diagnostics as secondary measurements.
 
+The breadth-construction milestone is already complete at the package level:
+the frozen scored slate contains exactly 150 upstream-derived tasks, with 90
+distributed and 60 concurrent tasks and every category quota in Section 3.1
+preserved. Current work is therefore not task-count expansion. It is the
+fast conversion of those packages into runnable semantic bindings, followed
+by immediate frontier measurement. As of 2026-07-21, 56 tasks have bounded
+semantic contracts, 79 have imported bounded configurations but still need a
+contract binding, and 15 have only the imported oracle and need both a finite
+environment and a binding. Thus 94 scored tasks remain to be bound.
+
 The release calibration target is deliberately demanding:
 
 \[
@@ -215,6 +225,46 @@ precise enough that uncontrolled ambiguity is a dataset defect. V1 excludes
 tasks whose essential correctness depends on unsupported unbounded real time
 or probability.
 
+### 2.6 Adaptive calibration objective
+
+Let the fixed quota vector be $q=(q_1,\ldots,q_{12})$, with the components
+defined by Section 3.1, and let $T^{(k)}$ be the scored slate at calibration
+round $k$. Construction and hardening preserve
+
+\[
+|T^{(k)}|=150,\qquad
+(|T^{(k)}_{\mathrm{distributed}}|,
+ |T^{(k)}_{\mathrm{concurrent}}|)=(90,60),\qquad
+\operatorname{quota}(T^{(k)})=q.
+\]
+
+The first complete pass@1 round is run as soon as all tasks have executable
+bounded semantic bindings; it is not delayed until every task has its final
+mutant, temporal, and expert-review dossier. Let $p_{m,j}^{(k)}$ denote the
+measured pass@1 of model $m$ in category $j$. A category becomes a hardening
+candidate only from measured eligible pass@1: globally when
+\(\operatorname{Score}(m,T^{(k)})\ge 0.40\) for either named frontier model,
+or locally when $p_{m,j}^{(k)}$ identifies an easy stratum. Gate profiles are
+then used to diagnose why that measured stratum is easy, not to select a
+category in the absence of pass@1 evidence. Replacement is quota-preserving
+and source-grounded: a removed task is
+replaced by a harder upstream task in the same category and domain, or its
+tests/scopes are strengthened using semantics already present in the pinned
+source. Curators may not invent protocol transitions to lower a score.
+
+This produces a closed empirical loop:
+
+\[
+\text{bind the fixed slate}
+\rightarrow \text{measure pass@1}
+\rightarrow \text{locate solved strata}
+\rightarrow \text{source-grounded hardening}
+\rightarrow \text{remeasure}.
+\]
+
+All preliminary rounds remain explicitly provisional. The publication score
+still requires the frozen complete evaluator and three independent runs.
+
 ## 3. Benchmark design
 
 ### 3.1 Dataset allocation
@@ -347,6 +397,35 @@ Mutation families include dropped guards, wrong quorum thresholds, stale
 epochs, duplicate/reordered messages, missing acknowledgements, invalid
 action splitting, omitted recovery state, reclamation errors, reordered memory
 operations, and weakened fairness.
+
+### 3.7 Fast-fill and early-evaluation protocol
+
+Dataset work proceeds in three deliberately separated readiness levels:
+
+1. **Physical slate:** an upstream oracle, pinned identity, prompt, rationale,
+   source reference, domain, and quota slot. This level is complete for all
+   150 scored tasks.
+2. **Calibration-ready binding:** an executable finite environment and an
+   observable `Init`/`Next` contract sufficient for bounded bidirectional
+   comparison. Fifty-six tasks have this level; 94 remain.
+3. **Release-complete dossier:** all configurations, traces, mutants,
+   temporal checks, robustness checks, and independent review required by
+   Sections 3.4 and 3.6.
+
+The immediate construction objective is Level 2 for all 150 tasks. Automatic,
+fail-closed extraction from upstream modules and checker configurations is
+preferred because it is fast and reproducible. A binding is promoted only
+after both refinement directions pass against the pinned source artifact;
+timeouts and evaluator/configuration defects remain diagnostics, never model
+failures. No benchmark-authored protocol transition relation is permitted at
+any level.
+
+Frontier runs occur continuously while binding proceeds, and the first
+complete 150-task pass@1 round begins immediately at Level 2 completion.
+Level 3 work is then prioritized by measured model success, evaluator risk,
+and publication requirements. This ordering obtains useful difficulty data
+early without treating a shallow calibration binding as a release-complete
+oracle.
 
 ## 4. Semantic evaluation
 
@@ -550,7 +629,7 @@ the entire benchmark is finished.
 - [ ] All 150 breadth-pass packages parse and execute at least one bounded
   configuration.
 - [ ] Full hidden semantic gates are completed after the first 150-task
-  frontier calibration, prioritizing solved and high-risk strata.
+  frontier calibration, prioritizing measured solved and high-risk strata.
 - [x] Strict weak-memory audit rejected SC-only, generated, AI-attributed,
   and paper-only substitutes. The six count gaps are provisionally filled
   from exact TLA+ bytes in the 2000 Wildfire Challenge archive, while its
@@ -563,9 +642,10 @@ the entire benchmark is finished.
 - [x] Prompt-readiness validation enforces the ten-section NL contract and
   rejects fenced code/TLA fragments; every committed package passes.
 - [x] Semantic-readiness and contract-scaffolding inventories cover the exact
-  150-task slate from committed Git blobs. Forty-five tasks currently have
-  bounded contracts; 90 have an imported configuration but no contract, and
-  15 still need a source-grounded finite environment.
+  150-task slate from committed Git blobs. Fifty-six tasks currently have
+  bounded semantic contracts; 79 have an imported bounded configuration but
+  no contract binding, and 15 remain oracle-only and need a source-grounded
+  finite environment. Exactly 94 bindings remain.
 - [x] The first automatic declared-surface gold batch validated nine permanent
   promotion candidates bidirectionally and classified one operator-override
   case as evaluator infrastructure rather than semantic failure.
@@ -594,8 +674,22 @@ the entire benchmark is finished.
   closures. Five transitive roots passed and were promoted in the first
   ten-task batch; inherited config binding then promoted Lamport Bakery.
   Later timeouts and source/config runtime failures remain diagnostic.
+- [x] Configured-`SPECIFICATION` alias decomposition, audited configuration
+  substitution, and exact nullary model-value overrides extended automatic
+  promotion to ten further upstream tasks. This includes CCF consistency,
+  asyncio and reader/writer-lock models, transaction and queue protocols,
+  recovery, and bounded B-tree operations. Every promoted task passed both
+  bounded refinement directions; timeouts and source/config defects were
+  retained as non-semantic diagnostics.
+- [x] The next configured-specification batch promoted the prophecy-based lock
+  history refinement after both bounded directions passed; finite operator
+  gaps in other roots remain explicit source/config diagnostics.
+- [x] The fast-fill/early-evaluation policy is frozen: preserve the exact
+  150-task quota slate, finish the remaining 94 semantic bindings, run the
+  first complete pass@1 immediately, and strengthen or replace same-category
+  tasks only in response to measured eligible results.
 - [ ] Thirty public development tasks completed.
-- [ ] 150 private scored tasks completed.
+- [ ] All 150 private scored tasks are calibration-ready and release-complete.
 - [ ] Final lineage deduplication and upstream-version accounting validated.
 - [x] Final 60/40 domain allocation validated by the deterministic scored-slate
   registry and regression tests.
@@ -608,6 +702,9 @@ authoritative for provenance.
 ### 7.4 Frontier calibration
 
 - [x] Offline frontier-run protocol implemented.
+- [x] Continuous early calibration is part of ingestion: newly promoted tasks
+  are sampled with Fable 5 and Sol before the complete slate is ready, while
+  selected-task diagnostics remain separate from benchmark-wide pass@1.
 - [x] Historical resource-attested Fable 5 seeds completed on the now-retired
   hand-authored `scored-005`; this validates the runner but is not benchmark
   calibration evidence.
@@ -662,26 +759,35 @@ authoritative for provenance.
   transitive semantic promotion. Its candidate passed SANY, TLC, and both
   bounded refinement directions at 364 generated and 137 distinct states,
   but the run used 267,361 runtime-metered tokens and was terminated beyond
-  the mandatory 250,000-token limit. It is an ineligible resource failure and
-  an anchor semantic success, not a complete-set score.
+  the mandatory 250,000-token limit. It is an eligible mandatory-budget
+  failure and an anchor semantic success, not a complete-set score.
 - [x] Lamport-Bakery Fable 5 seed 1 used 292,869 runtime-metered tokens in
   600.444 seconds and four tool calls, then terminated without producing
   `Solution.tla`. It fails the mandatory resource and package gates; semantic
   equivalence is unassessed and this remains selected-task evidence only.
 - [x] Distributed-spanning-tree Fable 5 seed 1 passed both bounded refinement
   directions at 396 generated and 26 distinct states, but used 251,972 tokens
-  and failed the mandatory budget by 1,972. It is an anchor semantic success
-  and resource failure, not a hard-task or complete-set score.
+  and failed the mandatory budget by 1,972. It is an eligible anchor/resource
+  failure and a bounded semantic success, not a hard-task or complete-set
+  score.
 - [x] Parallel-Misra-reachability Fable 5 seed 1 used 281,715 tokens over
   612.098 seconds and four tool calls, then terminated without `Solution.tla`.
   It fails the mandatory resource and package gates; semantic equivalence is
   unassessed and this is selected-task evidence only.
+- [x] CCF-multi-node-consistency Fable 5 seed 1 is retained only as a
+  pre-API-alignment resource diagnostic. It used 288,598 tokens over
+  1,394.584 seconds and four tool calls, exceeded the mandatory budget, and
+  produced a SANY-valid module. Its semantic sidecar is excluded because the
+  archived prompt did not require the candidate-level `Next` expected by the
+  wrapper; commit `1a60960` corrected that prompt defect, so a current-prompt
+  rerun is required for semantic evidence.
 - [ ] Rerun the ineligible Azure Sol seed after provider capacity returns; it
   produced no model output and cannot enter a denominator.
 - [ ] Rerun Lamport-Bakery Sol seed 1 after provider capacity returns on
   2026-07-25. Codex CLI was upgraded from 0.142.5 to 0.144.6, after which the
-  provider rejected the turn at zero tokens solely for account capacity; the
-  attempt is excluded.
+  provider rejected the turn at zero tokens and zero tool calls solely for
+  account capacity; the attempt is excluded from every denominator and is not
+  evidence of benchmark difficulty.
 - [ ] Full 150-task first-pass evaluation completed for both named systems.
 - [ ] Full three-seed schedule completed for both named frontier systems.
 - [ ] Strong open-weight, one-shot, and verifier-enabled baselines completed.
@@ -774,9 +880,13 @@ sharing private scored lineages.
 - [x] Complete the first artifact-only Sol/Fable semantic pilot on the retained
   fully scored upstream-derived tasks.
 - [x] Add deterministic, network-disabled automatic gold probing and promote
-  37 passing declared-surface, transitive-export, and audited-config tasks;
-  45 task-local bounded contracts are now committed in total.
-- [ ] Run the full frontier evaluation immediately after all 150 are runnable.
+  48 passing declared-surface, transitive-export, configured-specification,
+  and audited-config tasks; 56 task-local bounded contracts are now committed
+  in total.
+- [ ] Bind the remaining 94 tasks: 79 bounded-config-only tasks need contract
+  mappings and 15 oracle-only tasks need finite environments plus mappings.
+- [ ] Run the full frontier pass@1 evaluation immediately after all 150 have
+  calibration-ready semantic bindings.
 
 **Exit criterion:** 150 artifact-derived tasks execute and the first complete
 frontier score identifies which strata are too easy.
@@ -808,13 +918,18 @@ do not disclose hidden task identities or tests.
 ## 10. Difficulty-control policy
 
 Early evaluation is mandatory. The initial construction pass optimizes for
-coverage and executable provenance, not exhaustive curation. Once 150 tasks
-run, both named frontier systems are evaluated. If either score is at least
-40%, the easiest solved strata are replaced or strengthened using harder
+quota-complete coverage, executable provenance, and the minimum sound bounded
+binding needed to measure behavior; exhaustive release curation is not on the
+critical path to the first full pass@1. Once all 150 tasks have those bindings,
+both named frontier systems are evaluated immediately. If either complete-set
+pass@1 is at least 40%, or a category-level breakdown reveals a concentrated
+easy stratum, affected tasks are replaced or strengthened using harder
 upstream algorithms, upstream protocol versions, source-justified
 fairness/liveness obligations, configurations that activate rare transitions,
-and additional source-derived tests. Curators may not make a task harder by
-inventing new transition semantics.
+and additional source-derived tests. Every replacement preserves the domain
+and category quota. Curators may not make a task harder by inventing new
+transition semantics, and no task is removed merely because one model solved
+it in one seed.
 
 ## 11. Threats to validity
 
@@ -858,20 +973,24 @@ required before release.
 
 Work resumes in this order after this plan revision:
 
-1. obtain redistribution permission for the six Wildfire Challenge scopes or
-   replace them with explicitly licensed weak-memory artifacts;
-2. expand the 45 validated bounded contracts using the 61 remaining
-   high-confidence declaration-surface candidates and successive automatic
-   gold-probe batches;
-3. add source-grounded finite environments for provisional weak-memory
-   calibration only when they can be derived without curator-authored
-   protocol semantics;
-4. smoke every scored package with SANY and at least one bounded TLC
-   configuration;
-5. continue paired semantic pilots during ingestion, then run both named
-   frontier systems across the 150-task set;
-6. replace or strengthen solved/easy strata until both scores are below 40%;
-7. complete deep hidden-gate, mutant, liveness, and expert audits.
+1. preserve the frozen 150-task selection, exact category quotas, and 90/60
+   domain split; do not expand task count merely to accumulate candidates;
+2. bind the 79 bounded-config-only packages using automatic audited extraction
+   and bidirectional source-oracle probes;
+3. derive source-grounded finite environments and bindings for the 15
+   oracle-only packages without authoring protocol transitions;
+4. continue Fable 5 calibration on promoted tasks and resume Sol calibration
+   after the documented provider-capacity reset; exclude capacity failures;
+5. run the first eligible 150-task pass@1 for each named frontier system as
+   soon as all bindings are ready, before completing every deep dossier;
+6. if either measured pass@1 is at least 40%, identify the solved categories
+   from gate-level results and replace or strengthen tasks within those same
+   quotas using only upstream semantics;
+7. rerun every affected task, iterate until both named systems are below 40%,
+   then complete the three-seed schedule and the deep hidden-gate, mutant,
+   liveness, license, and expert audits;
+8. obtain redistribution permission for the six Wildfire Challenge scopes or
+   replace them with explicitly licensed weak-memory artifacts before release.
 
 No overall less-than-40% claim is made until the complete scored set and
 three-seed schedule exist.
