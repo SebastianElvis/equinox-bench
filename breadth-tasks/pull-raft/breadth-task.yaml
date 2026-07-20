@@ -1,0 +1,38 @@
+schema_version: '1.0'
+task_id: pull-raft
+domain: distributed
+category: consensus_smr
+source:
+  repository: https://github.com/Vanlightly/raft-tlaplus
+  commit: 69ad9d6092f1ff32536726e4dd945e306bc1b73d
+  root: specifications/pull-raft/PullRaft.tla
+  configs:
+  - specifications/pull-raft/PullRaft.cfg
+  documents:
+  - README.md
+  module_search_paths: []
+  license:
+    identifier: MIT
+    url: https://github.com/Vanlightly/raft-tlaplus/blob/69ad9d6092f1ff32536726e4dd945e306bc1b73d/LICENSE
+    upstream_path: LICENSE
+local_files:
+- role: license
+  upstream_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: b19eed37047d46b1e3316a9985809dbd4de86a06fc1dc6f8a9ab8d67057db0a7
+- role: document
+  upstream_path: README.md
+  local_path: upstream/README.md
+  sha256: f8d76695d5c4565ccd83bac6b81ee137e326a13cd13a69f9d17a6711bc8262c3
+- role: config
+  upstream_path: specifications/pull-raft/PullRaft.cfg
+  local_path: upstream/specifications/pull-raft/PullRaft.cfg
+  sha256: fe0ce0ab7404bd6ff5ec49af96511c37a9832a6ad11b64a46ce1e3bcb1cc2b7c
+- role: root
+  upstream_path: specifications/pull-raft/PullRaft.tla
+  local_path: upstream/specifications/pull-raft/PullRaft.tla
+  sha256: f8d9c09f1bedc563e38eff5aa238496ab96cbd56ecc7dced58c387ab7d21aad9
+prompt_path: prompt.md
+status: imported
+notes: Breadth-pass import from a pinned upstream artifact. Prompt remains unprepared
+  pending a separate prose-sufficiency audit.
