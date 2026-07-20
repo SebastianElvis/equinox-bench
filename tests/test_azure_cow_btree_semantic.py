@@ -1,0 +1,75 @@
+from __future__ import annotations
+
+from pathlib import Path
+
+from tla_agent_bench.breadth import validate_breadth_task
+from tla_agent_bench.breadth_semantic import (
+    ObservableSemanticContract,
+    extract_constant_config,
+)
+from tla_agent_bench.io import load_model
+
+
+ROOT = Path(__file__).resolve().parents[1]
+PACKAGE = ROOT / "breadth-tasks/azure-cow-btree-crash-consistency"
+ORACLE = (
+    PACKAGE
+    / "upstream/cmd/unbounded-storage/models/copy-on-write/CowBtreeCrash.tla"
+)
+
+
+def test_cow_btree_sidecar_covers_the_complete_upstream_state() -> None:
+    task, result = validate_breadth_task(PACKAGE / "breadth-task.yaml")
+    contract = load_model(
+        PACKAGE / "semantic-contract.yaml", ObservableSemanticContract
+    )
+
+    assert task.task_id == "azure-cow-btree-crash-consistency"
+    assert result["prompt_verified"] is True
+    assert contract.oracle_module == "CowBtreeCrash"
+    assert contract.candidate_module == "Solution"
+    assert contract.constants == [
+        "Key",
+        "Data",
+        "LBA",
+        "MetaSlots",
+        "MaxTxn",
+        "NONE",
+    ]
+    assert contract.variables == [
+        "truth",
+        "durable",
+        "inflight",
+        "next_txn",
+        "loaded_root",
+    ]
+    assert contract.oracle_state_constraint == "StateConstraint"
+    assert contract.candidate_state_constraint == "StateConstraint"
+
+
+def test_cow_btree_scope_retains_two_meta_slots_and_one_leaf() -> None:
+    finite_config = (PACKAGE / "semantic-small.cfg").read_text(encoding="utf-8")
+    constants = extract_constant_config(finite_config)
+
+    assert "Key = {k1}" in constants
+    assert "Data = {d1}" in constants
+    assert "LBA = {m1, m2, l1}" in constants
+    assert "MetaSlots = {m1, m2}" in constants
+    assert "MaxTxn = 1" in constants
+    assert "NONE = NONE" in constants
+    assert "SPECIFICATION" not in constants
+    assert "INVARIANT" not in constants
+
+
+def test_cow_btree_gold_candidate_is_a_module_header_rename_only() -> None:
+    oracle = ORACLE.read_text(encoding="utf-8")
+    old_header = "MODULE CowBtreeCrash"
+    new_header = "MODULE Solution"
+
+    assert oracle.count(old_header) == 1
+    gold = oracle.replace(old_header, new_header, 1)
+    assert gold.count(new_header) == 1
+    assert gold.replace(new_header, old_header, 1) == oracle
+    assert "\nCrash ==" in oracle
+    assert "\nRecover ==" in oracle
+    assert "\nRebuild ==" in oracle
