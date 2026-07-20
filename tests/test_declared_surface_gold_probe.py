@@ -5,6 +5,8 @@ import json
 import re
 from pathlib import Path
 
+import pytest
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/run_declared_surface_gold_probe.py"
@@ -121,3 +123,171 @@ def test_probe_report_is_diagnostic_and_matches_current_selection() -> None:
         in direction["diagnostic"]["tlc_stdout_tail"]
         for direction in chameneos["directions"].values()
     )
+
+
+def test_default_report_rejects_unrequested_override_evidence() -> None:
+    module = probe_module()
+    report = json.loads(REPORT.read_text(encoding="utf-8"))
+    report["tasks"][0]["nullary_operator_override_evidence"] = {
+        "mode": module.NULLARY_OVERRIDE_RETRY_MODE,
+        "assignments": [],
+    }
+
+    with pytest.raises(ValueError, match="requires explicit retry"):
+        module.validate_report(report)
+
+
+def _override_fixture(
+    tmp_path: Path,
+    *,
+    definition: str = "NoVal == CHOOSE x : TRUE",
+    assignment: str = "NoVal = NoVal",
+    constants: list[str] | None = None,
+) -> dict:
+    package = tmp_path / "breadth-tasks/example"
+    imported = package / "upstream/spec"
+    imported.mkdir(parents=True)
+    source = (
+        "---- MODULE Example ----\n"
+        + ("CONSTANTS " + ", ".join(constants) + "\n" if constants else "")
+        + "VARIABLE state\n"
+        + definition
+        + "\nInit == state = 0\n"
+        + "Next == state' = state\n"
+        + "====\n"
+    ).encode()
+    config = ("CONSTANTS\n  " + assignment + "\n").encode()
+    source_path = imported / "Example.tla"
+    config_path = imported / "Example.cfg"
+    source_path.write_bytes(source)
+    config_path.write_bytes(config)
+    module = probe_module()
+    return {
+        "task_id": "example",
+        "package_path": "breadth-tasks/example",
+        "source_path": "breadth-tasks/example/upstream/spec/Example.tla",
+        "source_sha256": module.sha256(source),
+        "module_name": "Example",
+        "constants": constants or [],
+        "variables": ["state"],
+        "config_local_path": "upstream/spec/Example.cfg",
+        "config_sha256": module.sha256(config),
+    }
+
+
+def test_audited_retry_infers_exact_root_nullary_self_assignment(
+    tmp_path: Path,
+) -> None:
+    module = probe_module()
+    probe = _override_fixture(tmp_path)
+
+    overrides, evidence = module.infer_audited_nullary_self_overrides(
+        probe, root=tmp_path
+    )
+
+    assert overrides == {"NoVal": "NoVal"}
+    assert evidence["mode"] == module.NULLARY_OVERRIDE_RETRY_MODE
+    assert evidence["source_sha256"] == probe["source_sha256"]
+    assert evidence["config_sha256"] == probe["config_sha256"]
+    assert evidence["assignments"] == [
+        {
+            "operator": "NoVal",
+            "assigned_value": "NoVal",
+            "config_line": 2,
+            "config_text": "NoVal = NoVal",
+            "source_line": 3,
+            "source_text": "NoVal == CHOOSE x : TRUE",
+            "root_level": True,
+            "nullary": True,
+            "self_assignment": True,
+        }
+    ]
+    enriched = {**probe, "nullary_operator_overrides": overrides}
+    assert module.semantic_contract(enriched)["nullary_operator_overrides"] == {
+        "NoVal": "NoVal"
+    }
+    assert "nullary_operator_overrides" not in module.semantic_contract(probe)
+
+
+@pytest.mark.parametrize(
+    ("definition", "assignment", "constants", "error"),
+    [
+        (
+            "NoVal == CHOOSE x : TRUE",
+            "NoVal = Other",
+            [],
+            "not an exact self assignment",
+        ),
+        (
+            "NoVal == CHOOSE x : TRUE",
+            "NoVal = 1",
+            [],
+            "not an exact self assignment",
+        ),
+        (
+            "NoVal == CHOOSE x : TRUE",
+            "NoVal <- NoVal",
+            [],
+            "not an exact self assignment",
+        ),
+        (
+            "NoVal == CHOOSE x : TRUE",
+            "NoVal = NoVal\n  NoVal = NoVal",
+            [],
+            "ambiguous config assignment",
+        ),
+        (
+            "NoVal == CHOOSE x : TRUE",
+            "NoVal = NoVal",
+            ["NoVal"],
+            "declared constant",
+        ),
+        (
+            "NoVal(x) == x",
+            "NoVal = NoVal",
+            [],
+            "not one unambiguous root-level nullary operator",
+        ),
+        (
+            "NoVal == 1\nNoVal == 2",
+            "NoVal = NoVal",
+            [],
+            "not one unambiguous root-level nullary operator",
+        ),
+        (
+            "  NoVal == CHOOSE x : TRUE",
+            "NoVal = NoVal",
+            [],
+            "not one unambiguous root-level nullary operator",
+        ),
+        (
+            "Spec == TRUE",
+            "Spec = Spec",
+            [],
+            "unsafe nullary operator collision",
+        ),
+        (
+            "NoVal == CHOOSE x : TRUE",
+            "NoVal = NoVal",
+            ["SemanticOverride_NoVal"],
+            "generated nullary operator binding collision",
+        ),
+    ],
+)
+def test_audited_retry_rejects_unsafe_or_ambiguous_assignments(
+    tmp_path: Path,
+    definition: str,
+    assignment: str,
+    constants: list[str],
+    error: str,
+) -> None:
+    module = probe_module()
+    probe = _override_fixture(
+        tmp_path,
+        definition=definition,
+        assignment=assignment,
+        constants=constants,
+    )
+
+    with pytest.raises(ValueError, match=error):
+        module.infer_audited_nullary_self_overrides(probe, root=tmp_path)

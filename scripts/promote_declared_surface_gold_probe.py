@@ -20,6 +20,9 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 from build_contract_scaffolding_audit import parse_top_level_surface  # noqa: E402
+from run_declared_surface_gold_probe import (  # noqa: E402
+    infer_audited_nullary_self_overrides,
+)
 from tla_agent_bench.breadth_semantic import (  # noqa: E402
     ObservableSemanticContract,
     extract_constant_config,
@@ -342,6 +345,20 @@ def _validate_record(
         raise ValueError(f"{task_id}: constants-only scope differs from config")
 
     overrides = record.get("nullary_operator_overrides", {})
+    if overrides:
+        expected_overrides, expected_evidence = (
+            infer_audited_nullary_self_overrides(record, root=root)
+        )
+        if overrides != expected_overrides:
+            raise ValueError(
+                f"{task_id}: nullary operator override mapping differs from "
+                "audited source/config evidence"
+            )
+        if record.get("nullary_operator_override_evidence") != expected_evidence:
+            raise ValueError(
+                f"{task_id}: nullary operator override evidence differs from "
+                "audited source/config evidence"
+            )
     contract = ObservableSemanticContract(
         oracle_module=module_name,
         candidate_module="Solution",
@@ -448,6 +465,12 @@ def plan_promotions(
     report_path = report_path.resolve()
     report, report_content = _load_report(report_path, root)
     report_relative = PurePosixPath(report_path.relative_to(root).as_posix())
+    execution = report.get("execution", {})
+    if not isinstance(execution, dict):
+        raise ValueError("frozen probe report execution must be a mapping")
+    retry_enabled = execution.get(
+        "audited_nullary_self_override_retry", False
+    )
     records: list[dict[str, Any]] = []
     seen: set[str] = set()
     for value in report["tasks"]:
@@ -459,6 +482,14 @@ def plan_promotions(
             raise ValueError(f"duplicate probe task_id: {task_id}")
         seen.add(task_id)
         if record.get("classification") == "pass":
+            if (
+                record.get("nullary_operator_overrides")
+                and retry_enabled is not True
+            ):
+                raise ValueError(
+                    f"{task_id}: nullary operator overrides require an "
+                    "explicit audited retry report"
+                )
             records.append(record)
 
     planned: list[PlannedFile] = []

@@ -36,6 +36,7 @@ def _pass_record(
     *,
     module_name: str,
     constant: bool,
+    nullary_override: bool = False,
 ) -> dict:
     package = root / "breadth-tasks" / task_id
     imported = package / "upstream/spec"
@@ -45,11 +46,18 @@ def _pass_record(
         f"---- MODULE {module_name} ----\n"
         f"{constant_line}"
         "VARIABLE state\n"
-        "Init == state = 0\n"
+        + ("NoVal == CHOOSE x : TRUE\n" if nullary_override else "")
+        + "Init == state = 0\n"
         "Next == state' = 1 - state\n"
         "====\n"
     ).encode()
-    config = b"CONSTANT Node = {n1}\nSPECIFICATION Spec\n" if constant else b""
+    config_lines = []
+    if constant:
+        config_lines.append("CONSTANT Node = {n1}")
+    if nullary_override:
+        config_lines.append("CONSTANT NoVal = NoVal")
+    config_lines.append("SPECIFICATION Spec")
+    config = ("\n".join(config_lines) + "\n").encode()
     source_path = imported / f"{module_name}.tla"
     config_path = imported / f"{module_name}.cfg"
     source_path.write_bytes(source)
@@ -85,7 +93,12 @@ def _pass_record(
         + b"Solution"
         + source[module_start + len(module_name) :]
     )
-    constants_only = "CONSTANT Node = {n1}" if constant else ""
+    constant_scope = []
+    if constant:
+        constant_scope.append("CONSTANT Node = {n1}")
+    if nullary_override:
+        constant_scope.append("CONSTANT NoVal = NoVal")
+    constants_only = "\n".join(constant_scope)
     directions = {
         "oracle_behavior_in_candidate": {
             "verdict": "pass",
@@ -102,7 +115,7 @@ def _pass_record(
             "duration_seconds": 0.2,
         },
     }
-    return {
+    record = {
         "task_id": task_id,
         "classification": "pass",
         "package_path": f"breadth-tasks/{task_id}",
@@ -137,6 +150,25 @@ def _pass_record(
         "semantic_equivalence_assessed": True,
         "official_pass": None,
     }
+    if nullary_override:
+        probe = probe_module_for_test()
+        overrides, evidence = probe.infer_audited_nullary_self_overrides(
+            record, root=root
+        )
+        record["nullary_operator_overrides"] = overrides
+        record["nullary_operator_override_evidence"] = evidence
+    return record
+
+
+def probe_module_for_test():
+    script = ROOT / "scripts/run_declared_surface_gold_probe.py"
+    spec = importlib.util.spec_from_file_location(
+        "declared_surface_probe_for_promotion_test", script
+    )
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def _fixture(root: Path) -> tuple[Path, list[dict]]:
@@ -333,3 +365,69 @@ def test_dry_run_cli_validates_without_writing(tmp_path: Path) -> None:
         tmp_path / "breadth-tasks/pass-one/semantic-contract.yaml"
     ).exists()
     assert not (tmp_path / "docs").exists()
+
+
+def test_promotion_preserves_rederived_nullary_override_mapping(
+    tmp_path: Path,
+) -> None:
+    module = _module()
+    record = _pass_record(
+        tmp_path,
+        "override-pass",
+        module_name="OverrideProtocol",
+        constant=False,
+        nullary_override=True,
+    )
+    report = {
+        "schema_version": "1.0",
+        "probe_version": "override-fixture-v1",
+        "diagnostic_only": True,
+        "official_pass": None,
+        "execution": {"audited_nullary_self_override_retry": True},
+        "tasks": [record],
+    }
+    report_path = tmp_path / "override-report.json"
+    report_path.write_text(json.dumps(report), encoding="utf-8")
+
+    planned, _ = module.plan_promotions(report_path, root=tmp_path)
+    contract_file = next(
+        item for item in planned if item.kind == "semantic_contract"
+    )
+    contract = yaml.safe_load(contract_file.content)
+
+    assert contract["nullary_operator_overrides"] == {"NoVal": "NoVal"}
+
+
+def test_promotion_rejects_tampered_nullary_override_evidence(
+    tmp_path: Path,
+) -> None:
+    module = _module()
+    record = _pass_record(
+        tmp_path,
+        "override-pass",
+        module_name="OverrideProtocol",
+        constant=False,
+        nullary_override=True,
+    )
+    record["nullary_operator_override_evidence"]["assignments"][0][
+        "source_line"
+    ] += 1
+    report_path = tmp_path / "override-report.json"
+    report_path.write_text(
+        json.dumps(
+            {
+                "schema_version": "1.0",
+                "probe_version": "override-fixture-v1",
+                "diagnostic_only": True,
+                "official_pass": None,
+                "execution": {
+                    "audited_nullary_self_override_retry": True
+                },
+                "tasks": [record],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(ValueError, match="override evidence differs"):
+        module.plan_promotions(report_path, root=tmp_path)

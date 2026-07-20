@@ -35,8 +35,9 @@ limitations. It is an evidence stub, not a new evaluation.
 Contract constants and variables preserve the frozen report order. The finite
 configuration is the report's exact `constants_only` extraction followed by
 one conventional final newline when nonempty; an empty extraction produces a
-zero-byte file. Audited `nullary_operator_overrides`, when present in a future
-report record, are preserved in the contract.
+zero-byte file. Audited `nullary_operator_overrides`, when present, are
+re-derived from the frozen source and configuration and preserved in the
+contract.
 
 The JSON summary printed by the command includes the frozen report digest,
 probe version, ordered promoted task IDs, every planned path, and the SHA-256
@@ -61,9 +62,12 @@ Before writing any file, the utility validates the entire batch:
 6. The report's finite scope SHA-256 and source-configuration metadata must
    agree, and extracting constants again from the imported configuration must
    reproduce the exact scope text.
-7. The semantic contract must pass its typed identifier, uniqueness,
+7. Any nullary-operator override mapping and line-level evidence must exactly
+   match a fresh conservative inference from the frozen source and imported
+   configuration.
+8. The semantic contract must pass its typed identifier, uniqueness,
    disjointness, and operator-override collision validation.
-8. Every destination parent must remain inside the workspace, all destination
+9. Every destination parent must remain inside the workspace, all destination
    paths must be unique, and no destination file or symlink may already
    exist.
 
@@ -137,6 +141,44 @@ uv run python scripts/run_declared_surface_gold_probe.py \
 This command is illustrative; creating a new probe report still runs the
 network-disabled Docker evaluator and should be done as a separately reviewed
 calibration milestone.
+
+## Audited nullary self-assignment retry
+
+The default probe remains fail-closed and does not infer operator overrides.
+An explicit retry may be requested with:
+
+```sh
+uv run python scripts/run_declared_surface_gold_probe.py \
+  --frozen-input registry/frozen-probe.json \
+  --audited-nullary-self-override-retry \
+  --probe-version declared-surface-nullary-retry-v1 \
+  --output registry/declared-surface-nullary-retry-v1.json
+```
+
+This mode exists for imported TLC configurations that assign a model value to
+a root-module nullary operator, such as `NoVal = NoVal`. It accepts an
+assignment only when all of the following hold:
+
+- the imported `CONSTANT` or `CONSTANTS` block contains exactly one simple
+  `Name = Name` assignment;
+- the name is verified at source line level as exactly one unindented,
+  outer-module, nullary `Name == ...` definition;
+- the name is not a declared constant or variable;
+- the name does not collide with `Init`, `Next`, either module name, evaluator
+  wrapper identifiers, or generated override-binding names; and
+- the exact source/configuration hashes still match the frozen probe input.
+
+Non-self assignments, `<-` substitutions, duplicate assignments, unknown or
+parameterized definitions, declared constants, and collisions reject the
+whole retry before Docker starts. The report records the inferred mapping and
+an attestation containing the policy version, source and configuration hashes,
+and exact source/configuration line numbers and text. Promotion never trusts
+this attestation alone: it recomputes the mapping and evidence from the frozen
+files and requires byte-for-byte structured equality.
+
+The flag performs a real network-disabled diagnostic rerun. Documentation and
+unit tests do not invoke it automatically, and it still cannot produce an
+official benchmark verdict.
 
 For two or more reports, the generated selection metadata contains an ordered
 `exclude_reports` list of objects with exact repository-relative `path` and

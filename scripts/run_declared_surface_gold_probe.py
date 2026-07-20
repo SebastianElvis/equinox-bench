@@ -38,6 +38,36 @@ MODULE_HEADER = re.compile(
 OPERATOR = re.compile(
     rb"(?m)^[ \t]*(Init|Next)[ \t]*(?:\\([^\\r\\n]*\\))?[ \t]*=="
 )
+CONFIG_DIRECTIVE = re.compile(
+    r"^(CONSTANTS?|SPECIFICATION|INIT|NEXT|INVARIANTS?|PROPERTIES?|"
+    r"CONSTRAINTS?|ACTION_CONSTRAINTS?|VIEW|SYMMETRY|ALIAS|CHECK_DEADLOCK)\b",
+    re.IGNORECASE,
+)
+SIMPLE_CONFIG_ASSIGNMENT = re.compile(
+    r"^([A-Za-z][A-Za-z0-9_]*)\s*(=|<-)\s*(.*?)\s*$"
+)
+ROOT_NULLARY_OPERATOR = re.compile(
+    r"^([A-Za-z][A-Za-z0-9_]*)[ \t]*=="
+)
+ROOT_PARAMETERIZED_OPERATOR = re.compile(
+    r"^([A-Za-z][A-Za-z0-9_]*)[ \t]*\("
+)
+MODULE_HEADER_TEXT = re.compile(
+    r"^[ \t]*-{4,}[ \t]+MODULE[ \t]+"
+    r"([A-Za-z][A-Za-z0-9_]*)[ \t]+-{4,}[ \t]*$"
+)
+MODULE_END_TEXT = re.compile(r"^[ \t]*={4,}[ \t]*$")
+WRAPPER_RESERVED_IDENTIFIERS = {
+    "Source",
+    "Target",
+    "Spec",
+    "SemanticAgreement",
+    "SemanticStateConstraint",
+    "allVars",
+    "observableVars",
+    "semanticViolation",
+}
+NULLARY_OVERRIDE_RETRY_MODE = "audited_root_nullary_self_assignment_v1"
 
 
 def sha256(content: bytes) -> str:
@@ -181,8 +211,259 @@ def constants_only(config_text: str) -> str:
     return extract_constant_config(config_text)
 
 
+def _strip_tla_comments_and_strings(text: str) -> str:
+    """Blank comments and strings while retaining line and column positions."""
+
+    output: list[str] = []
+    index = 0
+    block_depth = 0
+    in_string = False
+    while index < len(text):
+        pair = text[index : index + 2]
+        char = text[index]
+        if block_depth:
+            if pair == "(*":
+                block_depth += 1
+                output.extend("  ")
+                index += 2
+            elif pair == "*)":
+                block_depth -= 1
+                output.extend("  ")
+                index += 2
+            else:
+                output.append("\n" if char == "\n" else " ")
+                index += 1
+        elif in_string:
+            if char == "\\" and index + 1 < len(text):
+                output.extend("  ")
+                index += 2
+            elif char == '"':
+                in_string = False
+                output.append(" ")
+                index += 1
+            else:
+                output.append("\n" if char == "\n" else " ")
+                index += 1
+        elif pair == "\\*":
+            newline = text.find("\n", index)
+            if newline == -1:
+                output.extend(" " * (len(text) - index))
+                break
+            output.extend(" " * (newline - index))
+            index = newline
+        elif pair == "(*":
+            block_depth = 1
+            output.extend("  ")
+            index += 2
+        elif char == '"':
+            in_string = True
+            output.append(" ")
+            index += 1
+        else:
+            output.append(char)
+            index += 1
+    if block_depth or in_string:
+        raise ValueError("source has an unterminated comment or string")
+    return "".join(output)
+
+
+def _root_operator_definitions(source_text: str) -> dict[str, list[dict[str, Any]]]:
+    """Return conservative root-module operator evidence.
+
+    Only unindented definitions in the outer module are eligible. This
+    deliberately excludes LET-local definitions and unusual formatting rather
+    than guessing about their scope.
+    """
+
+    stripped = _strip_tla_comments_and_strings(source_text)
+    original_lines = source_text.splitlines()
+    definitions: dict[str, list[dict[str, Any]]] = {}
+    depth = 0
+    for line_number, line in enumerate(stripped.splitlines(), start=1):
+        if MODULE_HEADER_TEXT.fullmatch(line):
+            depth += 1
+            continue
+        if MODULE_END_TEXT.fullmatch(line):
+            depth -= 1
+            continue
+        if depth != 1 or line[:1].isspace():
+            continue
+        match = ROOT_NULLARY_OPERATOR.match(line)
+        if match is not None:
+            definitions.setdefault(match.group(1), []).append(
+                {
+                    "line": line_number,
+                    "text": original_lines[line_number - 1].strip(),
+                    "arity": 0,
+                }
+            )
+            continue
+        parameterized = ROOT_PARAMETERIZED_OPERATOR.match(line)
+        if parameterized is not None:
+            definitions.setdefault(parameterized.group(1), []).append(
+                {
+                    "line": line_number,
+                    "text": original_lines[line_number - 1].strip(),
+                    "arity": "parameterized",
+                }
+            )
+    if depth != 0:
+        raise ValueError("source module nesting is unbalanced")
+    return definitions
+
+
+def _constant_assignment_evidence(config_text: str) -> list[dict[str, Any]]:
+    """Parse simple identifier assignments in TLC CONSTANT(S) blocks."""
+
+    assignments: list[dict[str, Any]] = []
+    collecting = False
+    for line_number, raw_line in enumerate(config_text.splitlines(), start=1):
+        line = raw_line.strip()
+        directive = CONFIG_DIRECTIVE.match(line)
+        assignment_after_directive = (
+            re.match(r"^[A-Za-z][A-Za-z0-9_]*\s*(?:=|<-)", line)
+            if collecting
+            else None
+        )
+        if directive is not None and assignment_after_directive is None:
+            collecting = directive.group(1).upper() in {"CONSTANT", "CONSTANTS"}
+        if not collecting:
+            continue
+        constant_prefix = re.match(r"^CONSTANTS?\b(.*)$", line, re.IGNORECASE)
+        if constant_prefix is not None:
+            line = constant_prefix.group(1).strip()
+            if not line:
+                continue
+        match = SIMPLE_CONFIG_ASSIGNMENT.fullmatch(line)
+        if match is None:
+            continue
+        assignments.append(
+            {
+                "name": match.group(1),
+                "operator": match.group(2),
+                "value": match.group(3),
+                "line": line_number,
+                "text": raw_line.strip(),
+            }
+        )
+    return assignments
+
+
+def infer_audited_nullary_self_overrides(
+    probe: dict[str, Any],
+    *,
+    root: Path = ROOT,
+) -> tuple[dict[str, str], dict[str, Any]]:
+    """Infer exact, source-verified `Op = Op` TLC model-value bindings.
+
+    The inference is intentionally fail-closed. Any assignment that looks like
+    an override candidate but is not an unambiguous root-level nullary
+    operator self-assignment rejects the retry instead of being ignored.
+    """
+
+    source_path = root / probe["source_path"]
+    package = root / probe["package_path"]
+    config_path = package / probe["config_local_path"]
+    source_bytes = source_path.read_bytes()
+    config_bytes = config_path.read_bytes()
+    if sha256(source_bytes) != probe["source_sha256"]:
+        raise ValueError(f"{probe['task_id']}: source hash drift")
+    if sha256(config_bytes) != probe["config_sha256"]:
+        raise ValueError(f"{probe['task_id']}: config hash drift")
+    source_text = source_bytes.decode("utf-8")
+    config_text = config_bytes.decode("utf-8")
+    definitions = _root_operator_definitions(source_text)
+    assignments = _constant_assignment_evidence(config_text)
+    by_name: dict[str, list[dict[str, Any]]] = {}
+    for assignment in assignments:
+        by_name.setdefault(assignment["name"], []).append(assignment)
+
+    declared_constants = set(probe["constants"])
+    declared_variables = set(probe["variables"])
+    unsafe = {
+        *WRAPPER_RESERVED_IDENTIFIERS,
+        probe["module_name"],
+        "Solution",
+        "Init",
+        "Next",
+        *declared_variables,
+    }
+    overrides: dict[str, str] = {}
+    entries: list[dict[str, Any]] = []
+    candidate_names = {
+        assignment["name"]
+        for assignment in assignments
+        if assignment["name"] in definitions
+        or assignment["name"] == assignment["value"]
+    }
+    for name in sorted(candidate_names):
+        occurrences = by_name[name]
+        if len(occurrences) != 1:
+            raise ValueError(
+                f"{probe['task_id']}: ambiguous config assignment for {name}"
+            )
+        assignment = occurrences[0]
+        if name in declared_constants:
+            raise ValueError(
+                f"{probe['task_id']}: {name} is a declared constant, not a "
+                "nullary operator override"
+            )
+        if name in unsafe or name.startswith("SemanticOverride_"):
+            raise ValueError(
+                f"{probe['task_id']}: unsafe nullary operator collision: {name}"
+            )
+        generated_binding = f"SemanticOverride_{name}"
+        if generated_binding in {
+            *declared_constants,
+            *declared_variables,
+            *candidate_names,
+            *WRAPPER_RESERVED_IDENTIFIERS,
+        }:
+            raise ValueError(
+                f"{probe['task_id']}: generated nullary operator binding "
+                f"collision: {generated_binding}"
+            )
+        if assignment["operator"] != "=" or assignment["value"] != name:
+            raise ValueError(
+                f"{probe['task_id']}: {name} is not an exact self assignment"
+            )
+        operator_definitions = definitions.get(name, [])
+        if (
+            len(operator_definitions) != 1
+            or operator_definitions[0]["arity"] != 0
+        ):
+            raise ValueError(
+                f"{probe['task_id']}: {name} is not one unambiguous "
+                "root-level nullary operator"
+            )
+        definition = operator_definitions[0]
+        overrides[name] = name
+        entries.append(
+            {
+                "operator": name,
+                "assigned_value": name,
+                "config_line": assignment["line"],
+                "config_text": assignment["text"],
+                "source_line": definition["line"],
+                "source_text": definition["text"],
+                "root_level": True,
+                "nullary": True,
+                "self_assignment": True,
+            }
+        )
+    evidence = {
+        "mode": NULLARY_OVERRIDE_RETRY_MODE,
+        "source_path": probe["source_path"],
+        "source_sha256": probe["source_sha256"],
+        "config_local_path": probe["config_local_path"],
+        "config_sha256": probe["config_sha256"],
+        "assignments": entries,
+    }
+    return overrides, evidence
+
+
 def semantic_contract(probe: dict[str, Any]) -> dict[str, Any]:
-    return {
+    contract = {
         "schema_version": "1.0",
         "oracle_module": probe["module_name"],
         "candidate_module": "Solution",
@@ -192,6 +473,10 @@ def semantic_contract(probe: dict[str, Any]) -> dict[str, Any]:
         "next_operator": "Next",
         "allow_stuttering": True,
     }
+    overrides = probe.get("nullary_operator_overrides", {})
+    if overrides:
+        contract["nullary_operator_overrides"] = overrides
+    return contract
 
 
 def classify_result(
@@ -509,6 +794,7 @@ def build_report(
     exclude_reports: Sequence[Path] | None = None,
     frozen_input: Path | None = None,
     probe_version: str = "declared-surface-smallest10-v1",
+    audited_nullary_self_override_retry: bool = False,
 ) -> dict[str, Any]:
     if exclude_report is not None and exclude_reports is not None:
         raise ValueError(
@@ -534,6 +820,13 @@ def build_report(
         probes, excluded = select_probes(exclude_task_ids=exclude_ids)
     results = []
     for rank, probe in enumerate(probes, start=1):
+        if audited_nullary_self_override_retry:
+            overrides, evidence = infer_audited_nullary_self_overrides(probe)
+            probe = {
+                **probe,
+                "nullary_operator_overrides": overrides,
+                "nullary_operator_override_evidence": evidence,
+            }
         result = run_one(
             probe,
             image=image,
@@ -591,6 +884,14 @@ def build_report(
             "network": "none",
             "docker_image": image,
             "timeout_seconds_per_direction": timeout_seconds,
+            "audited_nullary_self_override_retry": (
+                audited_nullary_self_override_retry
+            ),
+            "nullary_operator_override_policy": (
+                NULLARY_OVERRIDE_RETRY_MODE
+                if audited_nullary_self_override_retry
+                else "disabled"
+            ),
         },
         "summary": {"tasks": len(results), "by_classification": counts},
         "eligible_exclusions_before_cutoff": [
@@ -615,6 +916,20 @@ def validate_report(report: dict[str, Any]) -> None:
         raise ValueError("report must preserve official_pass=null")
     if report["execution"]["timeout_seconds_per_direction"] > TIMEOUT_SECONDS:
         raise ValueError("probe timeout exceeds 60 seconds per direction")
+    retry_enabled = report["execution"].get(
+        "audited_nullary_self_override_retry", False
+    )
+    if retry_enabled not in {True, False}:
+        raise ValueError("audited nullary retry flag must be boolean")
+    retry_policy = report["execution"].get(
+        "nullary_operator_override_policy",
+        "disabled",
+    )
+    expected_policy = (
+        NULLARY_OVERRIDE_RETRY_MODE if retry_enabled else "disabled"
+    )
+    if retry_policy != expected_policy:
+        raise ValueError("audited nullary retry policy differs")
     _validate_selection_exclusions(report["selection"], root=ROOT)
     for task in report["tasks"]:
         if task.get("official_pass", "missing") is not None:
@@ -625,6 +940,24 @@ def validate_report(report: dict[str, Any]) -> None:
             raise ValueError(f"{task['task_id']} source drift")
         if not task["header_rename"]["reversible_header_only"]:
             raise ValueError(f"{task['task_id']} rename was not verified")
+        overrides = task.get("nullary_operator_overrides", {})
+        evidence = task.get("nullary_operator_override_evidence")
+        if evidence is not None and not retry_enabled:
+            raise ValueError(
+                f"{task['task_id']} override evidence requires explicit retry"
+            )
+        if retry_enabled and evidence is None:
+            raise ValueError(
+                f"{task['task_id']} explicit retry lacks audit evidence"
+            )
+        if retry_enabled:
+            expected_overrides, expected_evidence = (
+                infer_audited_nullary_self_overrides(task)
+            )
+            if overrides != expected_overrides or evidence != expected_evidence:
+                raise ValueError(
+                    f"{task['task_id']} nullary override evidence drift"
+                )
 
 
 def main() -> int:
@@ -636,6 +969,14 @@ def main() -> int:
     parser.add_argument("--frozen-input", type=Path)
     parser.add_argument(
         "--probe-version", default="declared-surface-smallest10-v1"
+    )
+    parser.add_argument(
+        "--audited-nullary-self-override-retry",
+        action="store_true",
+        help=(
+            "explicitly infer only source-verified root nullary `Op = Op` "
+            "bindings; default probing remains fail-closed"
+        ),
     )
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
@@ -672,6 +1013,9 @@ def main() -> int:
         exclude_reports=multi_excludes,
         frozen_input=args.frozen_input,
         probe_version=args.probe_version,
+        audited_nullary_self_override_retry=(
+            args.audited_nullary_self_override_retry
+        ),
     )
     validate_report(report)
     args.output.parent.mkdir(parents=True, exist_ok=True)
