@@ -527,13 +527,12 @@ the entire benchmark is finished.
   implemented and regression-tested.
 - [x] Fast import ledger contains 150 slots at 90 distributed / 60 concurrent
   with the exact category quotas in Section 3.1.
-- [x] 146 breadth packages imported from pinned upstream artifacts;
+- [x] 147 breadth packages imported from pinned upstream artifacts;
   every imported package has a short what/why rationale and immutable links.
-- [ ] The quota-conforming slate needs seven category-specific additions and
+- [ ] The quota-conforming slate needs six category-specific additions and
   removal of three over-quota scheduling reserves:
-  `146 - 3 + 7 = 150`. All distributed and other concurrent categories are
-  full; the remaining gaps are one persistent/recoverable-concurrency and six
-  weak-memory tasks.
+  `147 - 3 + 6 = 150`. All distributed and non-weak-memory concurrent
+  categories are full; the remaining gaps are six weak-memory tasks.
 - [x] Pinned multi-repository dependencies added for 16 official Examples
   roots and 9 industrial roots; 21 quota-aligned packages were admitted.
 - [ ] Do not redistribute seven MongoDB wrappers without the license
@@ -637,8 +636,8 @@ submissions receive deterministic expected verdicts.
 - [x] Fifty hand-authored or independently transcribed families retired.
 - [x] Six remaining packages pass the initial file-level provenance audit.
 - [x] Artifact importer and provenance checker implemented.
-- [x] 146 byte-preserving breadth packages imported and validated.
-- [x] Canonical quota audit completed: seven category-specific additions remain
+- [x] 147 byte-preserving breadth packages imported and validated.
+- [x] Canonical quota audit completed: six category-specific additions remain
   and three scheduling packages are reserves.
 
 **Exit criterion:** the repository cannot admit a scored task without a pinned

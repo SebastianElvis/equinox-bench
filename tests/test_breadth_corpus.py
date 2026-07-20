@@ -46,10 +46,10 @@ def test_committed_breadth_corpus_is_prompt_ready_and_quota_accounted() -> None:
         categories[task.category.value] += 1
         domains[task.domain.value] += 1
 
-    assert len(manifests) == 146
-    assert domains == {"distributed": 90, "concurrent": 56}
+    assert len(manifests) == 147
+    assert domains == {"distributed": 90, "concurrent": 57}
     assert categories["scheduling_work_stealing_barriers"] == 11
-    assert categories["persistent_recoverable_concurrency"] == 5
+    assert categories["persistent_recoverable_concurrency"] == 6
     assert categories["weak_memory"] == 0
 
     additions = sum(
@@ -60,6 +60,6 @@ def test_committed_breadth_corpus_is_prompt_ready_and_quota_accounted() -> None:
         max(0, categories[category] - quota)
         for category, quota in QUOTAS.items()
     )
-    assert additions == 7
+    assert additions == 6
     assert reserves == 3
     assert len(manifests) - reserves + additions == 150

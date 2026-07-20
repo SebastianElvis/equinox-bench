@@ -19,17 +19,21 @@ policy:
     satisfy a category quota.
 
 summary:
-  candidates_audited: 11
-  accepted_imports: 1
-  accepted_independent_lineages: 1
+  candidates_audited: 12
+  accepted_imports: 2
+  accepted_independent_lineages: 2
+  paired_upstream_semantic_variants: 1
   rejected: 10
-  remaining_category_slots_after_import: 3
+  remaining_category_slots_after_import: 0
   conclusion: >-
     Azure's allocator-lifecycle model is a valid concurrent-reclamation and
-    crash-rebuild artifact. The other audited sources either explicitly credit
-    LLM authorship, lack a redistribution license, lack executable TLA+, or
-    belong honestly to distributed/storage-recovery categories. The remaining
-    quota is deliberately left open.
+    crash-rebuild artifact. Azure's single-flight model also defines an honest
+    alternate cleanup configuration whose false/false constants strand an
+    orphaned page and distinguish safety from waiter liveness. Together with
+    the other admitted package inventories, this fills the six physical
+    persistent/recoverable slots. The other audited sources either explicitly
+    credit LLM authorship, lack a redistribution license, lack executable
+    TLA+, or belong honestly to distributed/storage-recovery categories.
 
 accepted:
   - source_id: azure-unbounded-engine-reclamation
@@ -55,6 +59,41 @@ accepted:
     immutable_links:
       root: https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.tla
       config: https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.cfg
+      license: https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/LICENSE
+
+  - source_id: azure-unbounded-bufferpool-wake-before-release
+    task_id: azure-bufferpool-wake-before-release-wedge
+    repository: https://github.com/Azure/unbounded
+    commit: 158bc99c9084edfb9135fc25375a623c2e46e00b
+    commit_date: "2026-07-17"
+    root: cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
+    configs:
+      - cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.cfg
+    documents:
+      - README.md
+      - cmd/unbounded-storage/README.md
+    license: {spdx: MIT, path: LICENSE}
+    provenance: >-
+      The root and configuration were introduced by Jordan Olshevski in
+      upstream pull request 193. Neither file history contains an LLM
+      co-author or generation marker. The task reuses the already imported
+      azure-bufferpool-singleflight-recovery bytes and changes no transition
+      or configuration file.
+    semantics: >-
+      Fixes the source-defined ReleaseBeforeWake and PreserveOnCancel controls
+      to FALSE. Cancellation detaches the held stripe, wakes a subscriber, and
+      permits takeover to return the slot to Loading; the orphan drain then
+      remains disabled, so safety invariants hold while WaiterLiveness has the
+      intended counterexample.
+    semantic_variant_of: azure-bufferpool-singleflight-recovery
+    semantic_difference: >-
+      The upstream reference configuration uses TRUE/TRUE and satisfies
+      bounded waiter liveness. This task selects the source-defined FALSE/FALSE
+      branch and requires the documented wake-before-release wedge.
+    immutable_links:
+      root: https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
+      config: https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.cfg
+      documentation: https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/README.md
       license: https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/LICENSE
 
 rejected:
