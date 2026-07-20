@@ -39,6 +39,10 @@ Later status replies report that ID committed or invalid.
   or belongs to a future position already ruled out.
 - The bounded checker actions additionally enforce history and view limits.
 
+The candidate `Init` must admit the same initial states as the source `Init`.
+The candidate `Next` must implement the same transition relation as the
+source checker action `MCNextMultiNodeAction`.
+
 ## Faults
 
 Leaders may change after exposing uncommitted transactions, rolling them back
@@ -62,7 +66,8 @@ form compatible prefixes, and view changes retain every committed entry.
   TxStatusReceived, CommittedStatus, InvalidStatus, FirstBranch, HistoryLimit,
   ViewLimit`
 - Variables: `history, ledgerBranches`
-- Required operators: `Init, TypeOK, LedgerTypeOK, LedgersMonoProp,
+- Candidate semantic entry points: `Init`, `Next`
+- Required source-compatible operators: `TypeOK, LedgerTypeOK, LedgersMonoProp,
   MCNextMultiNodeAction, MCSpecMultiNode`
 - Required actions: `RwTxRequestAction, RwTxExecuteAction,
   RwTxResponseAction, StatusCommittedResponseAction, AppendOtherTxnAction,

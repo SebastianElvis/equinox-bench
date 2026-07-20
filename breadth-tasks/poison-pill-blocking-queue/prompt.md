@@ -30,6 +30,9 @@ enqueue poison values for remaining consumers using a fixed producer as the
 janitor. `Next` interleaves puts, gets, producer termination, and cleanup
 while preserving `B`, `P`, and `C`.
 
+The candidate `Init` must admit the source `Init` initial states, and the
+candidate `Next` must implement the source `Next` transition relation.
+
 ## Faults
 
 There are no crashes beyond modeled voluntary producer and poison-triggered
@@ -54,7 +57,8 @@ refines the ordinary bounded queue after poison values are hidden.
 
 - Constants: `Producers`, `Consumers`, `BufCapacity`
 - Variables: `B`, `P`, `C`, `buffer`, `waitSet`, `prod`, `cons`
-- Initialization/transition/specification operators: `ConstInit`, `Init`, `Next`, `Spec`
+- Candidate semantic entry points: `Init`, `Next`
+- Other initialization/specification operators: `ConstInit`, `Spec`
 - Upstream checker entry points: `SPECIFICATION Spec`
 
 Preserve this legacy observable API exactly. Auxiliary state and helper

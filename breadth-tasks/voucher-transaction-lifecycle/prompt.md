@@ -29,6 +29,10 @@ different vouchers may interleave independently.
 - `VNext` chooses one voucher and one enabled lifecycle action. Redeemed and
   cancelled vouchers have no outgoing nonstuttering lifecycle action.
 
+The candidate `Init` must admit the same initial states as source operator
+`VInit`; the candidate `Next` must implement the source `VNext` transition
+relation.
+
 ## Faults
 
 There are no failures, rollback, voucher resurrection, or duplicate issue.
@@ -49,7 +53,8 @@ or cancelled.
 - Constant: `V`
 - Variables: `vState, vlcState`
 - Required actions: `Issue(v), Transfer(v), Redeem(v), Cancel(v)`
-- Required operators: `VTypeOK, VInit, VNext, VConsistent, VSpec`
+- Candidate semantic entry points: `Init`, `Next`
+- Required source-compatible operators: `VTypeOK, VInit, VNext, VConsistent, VSpec`
 
 Names and parameter order are exact. Auxiliary helper operators are allowed.
 

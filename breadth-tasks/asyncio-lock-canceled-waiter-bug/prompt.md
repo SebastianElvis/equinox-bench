@@ -33,6 +33,10 @@ stutter enabled after all tasks are done or canceled. A running task faced
 with an unlocked lock and a sequence containing only canceled entries still
 takes the waiting branch and appends itself.
 
+The candidate `Init` must admit the same initial states as the source
+instance's inherited `Init` operator, and the candidate `Next` must implement
+the same transition relation as the source `Next`.
+
 ## Faults
 
 Only waiting tasks may be canceled. There are no holder cancellations,
@@ -60,7 +64,8 @@ Expose exactly:
 - Constants: `Tasks`, `running`, `acquired`, `waiting`, `wakeup`, `canceled`,
   `done`, `locked`, `unlocked`
 - Variables: `waiters`, `lockState`, `taskStates`
-- Operators: `Init`, `Next`, `Spec`
+- Candidate semantic entry points: `Init`, `Next`
+- Required specification operator: `Spec`
 
 ## Deliverables
 

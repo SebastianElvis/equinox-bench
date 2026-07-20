@@ -43,6 +43,10 @@ Each transition preserves all state not explicitly mentioned. `TPNext` is
 exactly the disjunction of these transitions; the behavior permits
 stuttering.
 
+The candidate `Init` must admit the same initial states as source operator
+`TPInit`; the candidate `Next` must implement the source `TPNext` transition
+relation.
+
 ## Faults
 
 No explicit faults or recovery are modeled. Message non-receipt is already
@@ -65,7 +69,8 @@ Expose the following names exactly:
 
 - Constant: `RM`
 - Variables: `rmState`, `tmState`, `tmPrepared`, `msgs`
-- Required operators: `TPInit`, `TPNext`, `TPSpec`, `TPTypeOK`
+- Candidate semantic entry points: `Init`, `Next`
+- Required source-compatible operators: `TPInit`, `TPNext`, `TPSpec`, `TPTypeOK`
 
 ## Deliverables
 

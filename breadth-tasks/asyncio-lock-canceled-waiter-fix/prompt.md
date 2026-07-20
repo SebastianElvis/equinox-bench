@@ -34,6 +34,10 @@ essential semantic change from the buggy variant is that an empty sequence is
 not required for immediate acquisition: a sequence whose entire range is
 canceled is also admissible.
 
+The candidate `Init` must admit the same initial states as the source
+instance's inherited `Init` operator, and the candidate `Next` must implement
+the same transition relation as the source `Next`.
+
 ## Faults
 
 Only waiting tasks may be canceled. There are no holder or post-wakeup
@@ -61,7 +65,8 @@ Expose exactly:
 - Constants: `Tasks`, `running`, `acquired`, `waiting`, `wakeup`, `canceled`,
   `done`, `locked`, `unlocked`
 - Variables: `waiters`, `lockState`, `taskStates`
-- Operators: `Init`, `Next`, `Spec`
+- Candidate semantic entry points: `Init`, `Next`
+- Required specification operator: `Spec`
 
 ## Deliverables
 

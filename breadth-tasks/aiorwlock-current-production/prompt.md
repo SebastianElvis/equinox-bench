@@ -36,6 +36,10 @@ the combined state; releases from the combined state retain the other mode.
 `Next` existentially chooses a task and one of those actions. `Spec` allows
 stuttering.
 
+The candidate `Init` must admit the same initial states as the source
+`LockInit`; the candidate `Next` must implement the source `Next` transition
+relation.
+
 ## Faults
 
 There are no cancellation, timeout, crash, reentrancy beyond write-to-read
@@ -59,8 +63,9 @@ Expose exactly:
 - Variables: `RState`, `WState`, `Lock`
 - Actions: `RAquire(t)`, `WAquire(t)`, `RRelease(t)`, `WRelease(t)`,
   `Finished`
-- Operators: `TypeOK`, `LockInit`, `Rlocked`, `Wlocked`, `Unlocked`,
-  `WOwn(t)`, `Next`, `Spec`, `LockInv`
+- Candidate semantic entry points: `Init`, `Next`
+- Required source-compatible operators: `TypeOK`, `LockInit`, `Rlocked`, `Wlocked`,
+  `Unlocked`, `WOwn(t)`, `Spec`, `LockInv`
 
 ## Deliverables
 
