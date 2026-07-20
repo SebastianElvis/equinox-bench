@@ -13,7 +13,7 @@ The audit also checks whether required candidate-authored `Safety` and
 `Liveness` operators are actually evaluated. Merely requiring the operator to
 parse is not a property-quality test.
 
-Forty-nine committed executable tasks were compared against their private
+Forty-nine committed tasks were compared against their private
 `Check.tla` modules and configurations. Scored task 5 was added after its
 exact-contract lint and digest-consistent Red Belly evidence freeze.
 
@@ -21,8 +21,8 @@ exact-contract lint and digest-consistent Red Belly evidence freeze.
 
 | Classification | Tasks | Meaning |
 |---|---:|---|
-| PASS | 30 | Manifest and prompt expose the exact representation used privately. |
-| STATIC-READY | 19 | Exact manifest contract passes static lint; digest-bound traces, mutants, goldens, and property controls still require executable refreeze. |
+| PASS | 31 | Manifest and prompt expose the exact representation used privately, with current executable evidence. |
+| STATIC-READY | 18 | Exact manifest contract passes static lint; digest-bound traces, mutants, goldens, and property controls still require executable refreeze. |
 | PROMPT-ONLY | 0 | No remaining task relies on prose to repair an informal manifest type. |
 | BLOCKER | 0 | No remaining hidden representation choice in the audited set. |
 
@@ -44,6 +44,8 @@ No hidden action-name or action-arity mismatch was found.
 - `multipaxos-replicated-log` (repaired and re-frozen)
 - `ordered-delta-progress-tracking`
 - `paxos-single-decree` (repaired and re-frozen)
+- `priority-message-resource-pool` (repaired and re-frozen with genuine
+  PlusCal parity)
 - `overlap-versioned-log-reconfiguration`
 - `quorum-reconfiguration` (repaired and re-frozen)
 - `raft` (repaired and re-frozen)
@@ -54,8 +56,8 @@ No hidden action-name or action-arity mismatch was found.
 - `scored-005`
 - `term-log-recovery` (repaired and re-frozen)
 - `threshold-relay-dissemination`
-- `ring-credit-termination` (exact contract and candidate properties repaired;
-  genuine PlusCal parity remains a release blocker)
+- `ring-credit-termination` (exact contract, candidate properties, and genuine
+  PlusCal parity repaired)
 - `token-ring-mutex` (repaired as the documented complete-graph abstraction)
 - `transaction-commit` (repaired and re-frozen after the initial audit)
 - `tso-buffered-peterson` (repaired and re-frozen)
@@ -79,7 +81,7 @@ they remain non-release-ready until the serial refreeze described in
   `hazard-protected-ms-queue`, `helped-faa-wait-free-queue`,
   `incarnation-fenced-termination`, `lossy-hinted-handoff-register`,
   `neutralized-epoch-reclamation`, `phased-bidirectional-election`,
-  `priority-message-resource-pool`, `recoverable-atomic-commit`,
+  `recoverable-atomic-commit`,
   `sequence-ring-multicast`,
   `snapshot-conflict-key-value-transactions`,
   `tso-fenced-owner-thief-deque`, `two-turnstile-barrier`, and

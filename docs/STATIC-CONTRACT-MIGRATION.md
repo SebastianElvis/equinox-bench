@@ -9,12 +9,13 @@ This document inventories the 19 tasks that entered this migration as
 [`OBSERVABLE-API-AUDIT.md`](OBSERVABLE-API-AUDIT.md). It records the committed
 static-contract milestone, not an executable evidence freeze.
 
-**Every digest, trace count, mutant count, fairness count, candidate-property
-result, and PlusCal status below is provisional.** The `P:` prefix means
+Unless explicitly marked `V:`, every digest, trace count, mutant count,
+fairness count, candidate-property result, and PlusCal status below remains
+provisional. The `P:` prefix means
 “observed statically in the current worktree, not regenerated and verified at
-this task digest.” No Java, SANY, PlusCal translator, TLC, evaluator API, or
-Docker command was run to produce this inventory. A static `PASS` means only
-that `validate-task --private` and `lint-contract` accept the current files.
+this task digest.” `V:` records a later executable refreeze with SANY, TLC,
+evaluator, and pinned-Docker evidence. A static `PASS` means only that
+`validate-task --private` and `lint-contract` accept the current files.
 
 The current static migration has:
 
@@ -22,12 +23,11 @@ The current static migration has:
 - 19/19 tasks declaring direct candidate `Safety` and `Liveness` diagnostics;
 - 9/19 tasks with a task-specific `PRE-TLC-AUDIT.md`;
 - 5/19 tasks with a non-null oracle digest in `checks.yaml`;
-- 1/19 tasks with a local benchmark PlusCal submission package; and
-- 0/19 tasks executable-refrozen at their proposed digest during this
-  migration.
+- 4/19 tasks with a local benchmark PlusCal submission package; and
+- 1/19 tasks executably refrozen at an exact final digest.
 
-These tasks move from `PROMPT-ONLY` to `STATIC-READY`, not release-ready
-`PASS`, until each completes its serial executable refreeze.
+The remaining 18 tasks move from `PROMPT-ONLY` to `STATIC-READY`, not
+release-ready `PASS`, until each completes its serial executable refreeze.
 
 ## Status and provisional evidence
 
@@ -54,7 +54,7 @@ All diagnostic entries describe the current check plan, not a verified result.
 | `lossy-hinted-handoff-register` | PASS; pre-TLC audit present; oracle digest populated | P: `sha256:8dcfa5f717accd9d43526cb8e58450096e3885239b2a6331ec8a5d4bcf7d674e` | 6 aliases / 11 variables | P: 21+ / 22-; 12; 7 | P: S, L, WF |
 | `neutralized-epoch-reclamation` | PASS; pre-TLC audit present; oracle digest unpinned | P: `sha256:241db8f3b41977050e69cafee5ce5096fc8818afe581f90f8a68acc201d7c915` | 5 aliases / 13 variables | P: 20+ / 20-; 12; 4 | P: S, L, HP, WF |
 | `phased-bidirectional-election` | PASS; audit note pending; oracle digest unpinned | P: `sha256:b3415ef8dc98b16ccb596bcda063641da0c49da4a3d73123549a37bb62b90382` | 5 aliases / 4 variables | P: 20+ / 20-; 12; 4 | P: S, L |
-| `priority-message-resource-pool` | PASS; pre-TLC audit present; oracle digest populated | P: `sha256:17afbc719e690ae9f5d88a94ffa7a6a9e8dd7226f97a80a6b8f05965eca1d1a8` | 1 alias / 6 variables | P: 20+ / 20-; 12; 8 | P: S, L, HP, WF |
+| `priority-message-resource-pool` | EXECUTABLE PASS; direct/PlusCal/Docker parity | V: `sha256:e2378dd8393934710326cd8f03ec1ef27ed11df67981904727c120869c2ddeb1` | 1 alias / 6 variables | V: 20+ / 20-; 12/12 killed; 8/8 fairness | V: S, L, HP, WF |
 | `recoverable-atomic-commit` | PASS; pre-TLC audit present; oracle digest unpinned | P: `sha256:5c40c59f726432bdeca49c573ac4c2e215bc5d25a514c62124bb38f6f76e8fe2` | 10 aliases / 12 variables | P: 20+ / 20-; 12; 4 | P: S, L |
 | `sequence-ring-multicast` | PASS; audit note pending; oracle digest unpinned | P: `sha256:c28f18d9a5482f79a1f03145a78502093ed8418a7457d9858937078551395e10` | 4 aliases / 10 variables | P: 20+ / 20-; 12; 4 | P: S, L |
 | `snapshot-conflict-key-value-transactions` | PASS; pre-TLC audit present; oracle digest populated | P: `sha256:fc0d1e4d9ac9d04fccfd1cac23b17a3a34aa6e6c9d323b342eacfd0406aaeb6b` | 5 aliases / 10 variables | P: 21+ / 22-; 12; 5 | P: S, L, WF |
@@ -164,12 +164,12 @@ mean translation or semantic parity has been verified at the proposed digest.
 | `lossy-hinted-handoff-register` | P: cited upstream PlusCal artifact exists, but no benchmark PlusCal package | SANY/direct golden and evidence replay first; adapt the pinned upstream PlusCal source to the exact public record/action API and compare projections. |
 | `neutralized-epoch-reclamation` | P: direct TLA+ golden only; audit explicitly records missing genuine PlusCal parity | Pin golden digest, run SANY/direct one-worker, replay 40 traces/12 mutants/four fairness cases and false controls, then author PlusCal. |
 | `phased-bidirectional-election` | P: no benchmark PlusCal package identified | SANY/direct golden and evidence replay; verify tuple/record message projection before constructing PlusCal. |
-| `priority-message-resource-pool` | P: no benchmark PlusCal package identified; seven-action API must be preserved | SANY/direct one-worker smoke test, replay 40 traces/12 mutants/eight fairness cases, run false controls, then attempt exact-action PlusCal. |
+| `priority-message-resource-pool` | V: genuine local PlusCal package; exact seven-action API; direct and PlusCal pass all ten pinned-Docker gates at `e2378d...` | Complete; retain as the first refreeze and calibration canary. |
 | `recoverable-atomic-commit` | P: direct TLA+ golden only; audit explicitly records missing genuine PlusCal parity | Pin golden digest, run SANY/direct one-worker and crash/recovery evidence, run false controls, then author recovery-preserving PlusCal. |
 | `sequence-ring-multicast` | P: no benchmark PlusCal package identified | SANY/direct golden and evidence replay; verify sequence/index alias bounds and producer/consumer fairness before PlusCal. |
-| `snapshot-conflict-key-value-transactions` | P: pinned upstream PlusCal snapshot module exists, but no benchmark PlusCal package | SANY/direct golden and 43-trace/12-mutant/five-fairness replay; adapt the source PlusCal while preserving the exact five public actions. |
+| `snapshot-conflict-key-value-transactions` | P: genuine local PlusCal adaptation and pinned upstream source exist; translation and parity are unverified | Translate and inspect the five-label action mapping, then run SANY/direct golden and 43-trace/12-mutant/five-fairness parity. |
 | `tso-fenced-owner-thief-deque` | P: no benchmark PlusCal package identified; supplied TSO module/action granularity may block direct translation | SANY/direct golden and weak-memory evidence replay first; only then prototype PlusCal against the supplied memory model. |
-| `two-turnstile-barrier` | P: direct TLA+ golden only; audit explicitly records missing genuine PlusCal parity | Pin golden digest, run the small direct golden and evidence/false controls as a low-cost pipeline canary, then author PlusCal. |
+| `two-turnstile-barrier` | V: genuine PlusCal parity and 12/12 mutant kills at `35f752...`; controlled false-property submissions pending | Score isolated `Safety == FALSE` and `Liveness == FALSE` packages, then promote. |
 | `unordered-cut-snapshot` | P: no benchmark PlusCal package identified | SANY/direct golden and trace/mutant/fairness replay; verify marker/channel projection before PlusCal authoring. |
 
 ## Serial refreeze priority
@@ -180,12 +180,14 @@ recommended order deliberately starts with inexpensive pipeline canaries, then
 pulls semantically risky tasks forward so evaluator defects and difficulty
 problems are found early.
 
-1. `priority-message-resource-pool` — small pinned-digest canary with the
-   largest fairness-case count.
-2. `abd-read-repair-register` — the only local PlusCal package; use it as the
-   direct/translated parity canary.
-3. `snapshot-conflict-key-value-transactions` — pinned digest plus upstream
-   PlusCal source; validates artifact adaptation and write-skew witnesses.
+1. `priority-message-resource-pool` — **complete** at `e2378d...`; the direct
+   and genuine PlusCal packages pass all ten pinned-Docker gates, all 40
+   traces, all 12 mutants, and all eight fairness cases.
+2. `abd-read-repair-register` — use the existing local PlusCal package as the
+   first direct/translated parity canary.
+3. `snapshot-conflict-key-value-transactions` — pinned digest plus a genuine
+   unverified adaptation of the upstream PlusCal source; validates artifact
+   adaptation and write-skew witnesses.
 4. `dependency-sensitive-leaderless-commit` — complex recovery/quorum model
    with 13 mutants and six fairness cases.
 5. `hazard-protected-ms-queue` — largest observable state and a likely PlusCal
