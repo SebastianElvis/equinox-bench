@@ -81,6 +81,17 @@ that the benchmark is already difficult. See the full
 
 This one-task, one-seed result is a pilot diagnostic, not a release score.
 
+The matched seed-2 sequence-ring multicast pilot produced valid packages from
+both agents. Sol passed all ten gates after 1,242,210 verified tokens. Fable 5
+used 293,594 runtime-metered tokens and passed nine gates, but admitted three
+of 21 forbidden traces. Both officially failed the token limit. See the
+[sequence-ring calibration record](calibration/artifact-sequence-ring-multicast-seed2.md).
+
+| Task | Agent/model | Seed | Tokens | Semantic gates | Official outcome |
+|---|---|---:|---:|---|---|
+| sequence-ring multicast | Codex 0.142.5 / GPT-5.6 Sol | 2 | 1,242,210 verified | 10/10 passed | fail: token limit |
+| sequence-ring multicast | Claude Code 2.1.214 / Fable 5 | 2 | 293,594 runtime-metered | 9/10; 18/21 negative traces rejected | fail: token limit and semantic error |
+
 ## Historical post-attestation runner evidence
 
 The following runs were launched only after the runner verified the official

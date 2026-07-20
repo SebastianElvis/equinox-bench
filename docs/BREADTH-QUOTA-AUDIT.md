@@ -2,79 +2,62 @@
 
 Audit date: 2026-07-20.
 
-This is a count and identity audit of the physical packages under
-`breadth-tasks/`. It is not an admission or evaluation-readiness claim. Of the
-107 packages currently present, 85 have status `imported` and 22 have status
-`prompt_ready`.
+This is a count audit of committed physical packages under `breadth-tasks/`.
+It is not an admission or semantic-evaluation-readiness claim.
 
 ## Result
 
-- 107 physical artifact packages are present: 65 distributed and 42
+- 134 byte-preserving artifact packages are committed: 83 distributed and 51
   concurrent.
-- All 107 manifests use one of the 12 canonical categories and their `domain`
-  agrees with that category.
-- 87 packages exactly match a selected slot in
-  `registry/breadth-selection.yaml` by repository, immutable revision, and
-  executable root. All 87 also match the slot's category and domain.
-- 20 supplemental imports do not yet have an exact identity in the selection
-  ledger. They must be deliberately assigned to a compatible slot or retained
-  as reserves; an importer must not silently treat them as selected.
-- Scheduling has 11 packages for 8 slots. Three must remain reserves or move
-  only after a curator establishes that another canonical category is
-  semantically correct.
-- After reserving that scheduling overage, 46 category-specific additions are
-  required to produce a quota-conforming 150-package slate. This reconciles
-  the apparent 43-package raw shortfall: `107 - 3 reserves + 46 additions =
-  150`.
+- All manifests use one of the 12 canonical categories, and every category
+  agrees with its domain.
+- 22 packages are `prompt_ready`, 106 are `imported`, and 6 are
+  `smoke_validated`. These status labels do not imply hidden semantic gates.
+- Five categories have reached their exact quotas: Byzantine agreement and
+  broadcast; transactions, storage, replication, and consistency; mutual
+  exclusion and locks; memory reclamation; and concurrent miscellaneous.
+- Scheduling has 11 packages for 8 slots. Three must remain reserves.
+- The quota-conforming slate needs 19 category-specific additions and removal
+  of the three scheduling reserves: `134 - 3 + 19 = 150`.
+- Those operations also produce the exact domain allocation:
+  `83 + 7 = 90` distributed and `51 - 3 + 12 = 60` concurrent.
 
 ## Canonical counts
 
-| Category | Quota | Physical | Scored-slate deficit | Exact ledger matches |
+| Category | Quota | Committed | Addition needed | Reserve |
 |---|---:|---:|---:|---:|
-| `consensus_smr` | 20 | 12 | 8 | 11 |
-| `byzantine_agreement_broadcast` | 12 | 10 | 2 | 9 |
-| `election_membership_clocks_snapshots_termination` | 20 | 15 | 5 | 14 |
-| `transactions_storage_replication_consistency` | 22 | 14 | 8 | 12 |
-| `reconfiguration_topology_coordination` | 16 | 14 | 2 | 13 |
-| `mutual_exclusion_locks` | 14 | 9 | 5 | 5 |
-| `concurrent_data_structures` | 14 | 12 | 2 | 8 |
-| `scheduling_work_stealing_barriers` | 8 | 11 | 0 (3 reserves) | 7 |
-| `memory_reclamation` | 8 | 8 | 0 | 8 |
-| `persistent_recoverable_concurrency` | 6 | 0 | 6 | 0 |
+| `consensus_smr` | 20 | 16 | 4 | 0 |
+| `byzantine_agreement_broadcast` | 12 | 12 | 0 | 0 |
+| `election_membership_clocks_snapshots_termination` | 20 | 19 | 1 | 0 |
+| `transactions_storage_replication_consistency` | 22 | 22 | 0 | 0 |
+| `reconfiguration_topology_coordination` | 16 | 14 | 2 | 0 |
+| `mutual_exclusion_locks` | 14 | 14 | 0 | 0 |
+| `concurrent_data_structures` | 14 | 12 | 2 | 0 |
+| `scheduling_work_stealing_barriers` | 8 | 11 | 0 | 3 |
+| `memory_reclamation` | 8 | 8 | 0 | 0 |
+| `persistent_recoverable_concurrency` | 6 | 2 | 4 | 0 |
 | `weak_memory` | 6 | 0 | 6 | 0 |
-| `concurrent_transactions_misc` | 4 | 2 | 2 | 0 |
-| **Total** | **150** | **107** | **46 (plus 3 reserves)** | **87** |
+| `concurrent_transactions_misc` | 4 | 4 | 0 | 0 |
+| **Total** | **150** | **134** | **19** | **3** |
 
-The 46 additions comprise 25 distributed and 21 category-specific concurrent
-additions. Because three existing concurrent scheduling packages are reserves,
-the net concurrent growth is 18, reaching the required 90 distributed / 60
-concurrent composition.
+The seven remaining distributed additions are four consensus, one
+election/membership/clocks/snapshots/termination, and two
+reconfiguration/topology/coordination tasks. The twelve net concurrent
+additions are two concurrent data structures, four persistent/recoverable
+concurrency tasks, and six weak-memory tasks.
 
-## Supplemental imports awaiting ledger assignment
+The weak-memory slots are a strict source gap. The audit in
+[`registry/import-sources/weak-memory-artifact-hunt.yaml`](../registry/import-sources/weak-memory-artifact-hunt.yaml)
+found no publicly redistributable, human-authored, executable upstream TLA+
+artifact with genuine weak-memory semantics. Sequentially consistent,
+generated, AI-attributed, unlicensed, or paper-only candidates are not counted
+as substitutes.
 
-The following 20 packages have no exact repository/revision/executable-root
-match in the current selection ledger:
+## Selection reconciliation
 
-- `asyncio-lock-cancel-holder-bug`
-- `asyncio-lock-canceled-waiter-bug`
-- `asyncio-lock-canceled-waiter-fix`
-- `chameneos-concurrency-game`
-- `cigarette-smokers-synchronization`
-- `crash-fault-folklore-broadcast`
-- `dining-philosophers`
-- `distributed-spanning-tree`
-- `multiple-consumer-single-producer-queue`
-- `one-communication-step-consensus`
-- `parallel-misra-reachability`
-- `pingcap-collapse-rollbacks`
-- `poison-apple-blocking-queue`
-- `poison-pill-blocking-queue`
-- `readers-writers-lock`
-- `ringmaster-checkpoint-coordination`
-- `single-lane-bridge-coordination`
-- `snapshot-isolation-key-value-store`
-- `voucher-transaction-lifecycle`
-- `write-through-cache-refinement`
-
-Exact matching intentionally uses all three immutable identity fields. A
-similar family name, repository, or category is not sufficient to claim a slot.
+The original 150-slot selection ledger predates several supplemental imports.
+It must be regenerated from the committed package identities before the scored
+slate is frozen. Reconciliation must match repository URL, immutable revision,
+executable root, category, and domain; similar names are insufficient. The
+three scheduling reserves and any future over-quota artifact remain outside
+the scored slate.

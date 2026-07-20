@@ -527,26 +527,26 @@ the entire benchmark is finished.
   implemented and regression-tested.
 - [x] Fast import ledger contains 150 slots at 90 distributed / 60 concurrent
   with the exact category quotas in Section 3.1.
-- [x] 107 of 150 breadth packages imported from pinned upstream artifacts;
+- [x] 134 breadth packages imported from pinned upstream artifacts;
   every imported package has a short what/why rationale and immutable links.
-- [ ] The quota-conforming slate needs 46 category-specific additions and
+- [ ] The quota-conforming slate needs 19 category-specific additions and
   removal of three over-quota scheduling reserves:
-  `107 - 3 + 46 = 150`. This is more precise than the raw 43-package physical
-  shortfall. The largest unresolved source gaps are six weak-memory and six
-  persistent/recoverable-concurrency tasks.
-- [ ] Resolve 19 selected TLA+ Examples roots whose pinned repository omits
-  required proof, graph, or visualization modules; resolve 12 industrial roots
-  that depend on separately distributed CommunityModules; fix two safe parser
-  false positives; do not redistribute seven MongoDB wrappers without the
-  license confirmation recorded by the source audit.
+  `134 - 3 + 19 = 150`. Remaining gaps are four consensus, one
+  election/membership/clocks/snapshots/termination, two reconfiguration, two
+  concurrent data-structure, four persistent/recoverable-concurrency, and six
+  weak-memory tasks.
+- [x] Pinned multi-repository dependencies added for 16 official Examples
+  roots and 9 industrial roots; 21 quota-aligned packages were admitted.
+- [ ] Do not redistribute seven MongoDB wrappers without the license
+  confirmation recorded by the source audit.
 - [ ] All 150 slots have a pinned source URL, commit, executable root,
   redistribution record, and short what/why rationale.
 - [ ] All 150 breadth-pass packages parse and execute at least one bounded
   configuration.
 - [ ] Full hidden semantic gates are completed after the first 150-task
   frontier calibration, prioritizing solved and high-risk strata.
-- [x] PPoPP 2022 detectable-recovery linked-list source candidate identified
-  at 14/15 for the persistent/recoverable-concurrency gap.
+- [x] Strict weak-memory audit rejected SC-only, generated, AI-attributed,
+  unlicensed, and paper-only substitutes; all six source gaps remain explicit.
 - [ ] Thirty public development tasks completed.
 - [ ] 150 private scored tasks completed.
 - [ ] Final lineage deduplication and upstream-version accounting validated.
@@ -631,8 +631,8 @@ submissions receive deterministic expected verdicts.
 - [x] Fifty hand-authored or independently transcribed families retired.
 - [x] Six remaining packages pass the initial file-level provenance audit.
 - [x] Artifact importer and provenance checker implemented.
-- [x] 107 byte-preserving breadth packages imported and validated.
-- [x] Canonical quota audit completed: 46 category-specific additions remain
+- [x] 134 byte-preserving breadth packages imported and validated.
+- [x] Canonical quota audit completed: 19 category-specific additions remain
   and three scheduling packages are reserves.
 
 **Exit criterion:** the repository cannot admit a scored task without a pinned
@@ -746,7 +746,7 @@ Work resumes in this order after this plan revision:
    relaxing source, authorship, or license requirements;
 3. promote only source-sufficient packages to `prompt_ready`, prioritizing a
    domain-balanced early-evaluation slice;
-4. fill the 46 canonical category deficits, then retire the three over-quota
+4. fill the 19 canonical category deficits, then retire the three over-quota
    scheduling reserves to obtain exactly 150 tasks;
 5. smoke every package with SANY and at least one bounded TLC configuration;
 6. continue paired semantic pilots during ingestion, then run both named
