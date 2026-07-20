@@ -1,0 +1,50 @@
+schema_version: '1.0'
+task_id: azure-fabric-completion-recovery
+domain: concurrent
+category: persistent_recoverable_concurrency
+source:
+  repository: https://github.com/Azure/unbounded
+  commit: 158bc99c9084edfb9135fc25375a623c2e46e00b
+  root: cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla
+  configs:
+  - cmd/unbounded-storage/models/fabric-completion/FabricCompletion.cfg
+  documents:
+  - README.md
+  - cmd/unbounded-storage/README.md
+  module_search_paths: []
+  external_sources: []
+  license:
+    identifier: MIT
+    url: https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/LICENSE
+    upstream_path: LICENSE
+local_files:
+- source_id: primary
+  role: license
+  upstream_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: 7df20dcdf9197e9945c14858d41c60f11b52b93e5b69e2b63416b874d598d322
+- source_id: primary
+  role: document
+  upstream_path: README.md
+  local_path: upstream/README.md
+  sha256: a32d99f7501c3d828b3818ae2d2031110a78c892d99dfc7e4174ae3c594054cd
+- source_id: primary
+  role: document
+  upstream_path: cmd/unbounded-storage/README.md
+  local_path: upstream/cmd/unbounded-storage/README.md
+  sha256: a2ed6d7d79372b8a905ba96b143ade80ee6d6729a8788c93accbb013ca49f76a
+- source_id: primary
+  role: config
+  upstream_path: cmd/unbounded-storage/models/fabric-completion/FabricCompletion.cfg
+  local_path: upstream/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.cfg
+  sha256: dda9bca789a32ab5cf12f49fb8cfc5ffb458a1a166d7fda11c6500a83043a2de
+- source_id: primary
+  role: root
+  upstream_path: cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla
+  local_path: upstream/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla
+  sha256: 6aa01cc01ec2ada301fd0b259fe1274730831da6f364f8dfe63daf200db00aa6
+prompt_path: prompt.md
+status: smoke_validated
+notes: The committed upstream configuration passed pinned TLA+ Tools 1.7.4 with
+  11,625 distinct states. This models recoverable concurrency, not persistent
+  memory; prompt certification remains pending.
