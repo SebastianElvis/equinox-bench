@@ -40,15 +40,15 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     assert data["summary"] == {
         "tasks": 150,
         "by_classification": {
-            "contract_mapping_available": 35,
-            "bounded_config_available": 100,
+            "contract_mapping_available": 36,
+            "bounded_config_available": 99,
             "oracle_only": 15,
         },
         "semantic_blockers": {
             "missing_imported_config": 15,
             "missing_observable_interface": 147,
             "missing_finite_evaluation_dossier": 147,
-            "missing_semantic_contract": 115,
+            "missing_semantic_contract": 114,
         },
         "release_blockers": {
             "license_pending_private_calibration_only": 6,
@@ -67,6 +67,7 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         "azure-engine-reclamation-recovery",
         "azure-fabric-completion-recovery",
         "azure-bufferpool-wake-before-release-wedge",
+        "azure-bufferpool-singleflight-recovery",
         "azure-cow-btree-crash-consistency",
         "bounded-blocking-queue",
         "btree-key-value-store-core",

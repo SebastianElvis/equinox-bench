@@ -563,8 +563,8 @@ the entire benchmark is finished.
 - [x] Prompt-readiness validation enforces the ten-section NL contract and
   rejects fenced code/TLA fragments; every committed package passes.
 - [x] Semantic-readiness and contract-scaffolding inventories cover the exact
-  150-task slate from committed Git blobs. Thirty-five tasks currently have
-  bounded contracts; 100 have an imported configuration but no contract, and
+  150-task slate from committed Git blobs. Thirty-six tasks currently have
+  bounded contracts; 99 have an imported configuration but no contract, and
   15 still need a source-grounded finite environment.
 - [x] The first automatic declared-surface gold batch validated nine permanent
   promotion candidates bidirectionally and classified one operator-override
@@ -585,6 +585,10 @@ the entire benchmark is finished.
 - [x] An explicit fail-closed retry mode now audits root-level nullary
   self-assignments from imported checker files and preserves line-level
   evidence through contract promotion.
+- [x] The final seven-task declared-surface batch promoted one additional
+  Azure recovery task, recorded one timeout and five infrastructure cases,
+  and exhausted the currently eligible automatic surface pool without
+  recording any semantic mismatch.
 - [ ] Thirty public development tasks completed.
 - [ ] 150 private scored tasks completed.
 - [ ] Final lineage deduplication and upstream-version accounting validated.
@@ -737,8 +741,8 @@ sharing private scored lineages.
 - [x] Complete the first artifact-only Sol/Fable semantic pilot on the retained
   fully scored upstream-derived tasks.
 - [x] Add deterministic, network-disabled automatic gold probing and promote
-  27 passing declared-surface tasks across the first five batches;
-  35 task-local bounded contracts are now committed in total.
+  28 passing declared-surface tasks across six batches;
+  36 task-local bounded contracts are now committed in total.
 - [ ] Run the full frontier evaluation immediately after all 150 are runnable.
 
 **Exit criterion:** 150 artifact-derived tasks execute and the first complete
@@ -823,7 +827,7 @@ Work resumes in this order after this plan revision:
 
 1. obtain redistribution permission for the six Wildfire Challenge scopes or
    replace them with explicitly licensed weak-memory artifacts;
-2. expand the 35 validated bounded contracts using the 71 remaining
+2. expand the 36 validated bounded contracts using the 70 remaining
    high-confidence declaration-surface candidates and successive automatic
    gold-probe batches;
 3. add source-grounded finite environments for provisional weak-memory
