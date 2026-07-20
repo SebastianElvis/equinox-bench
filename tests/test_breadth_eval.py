@@ -121,7 +121,26 @@ def _package(
         "notes": "",
     }
     if status in {"prompt_ready", "eval_ready"}:
-        (package / "prompt.md").write_text("Write the protocol.\n", encoding="utf-8")
+        sections = [
+            "Model",
+            "State",
+            "Communication",
+            "Transitions",
+            "Faults",
+            "Fairness",
+            "Properties",
+            "Observable Interface",
+            "Deliverables",
+            "Provenance",
+        ]
+        (package / "prompt.md").write_text(
+            "# Natural-language task\n\n"
+            + "\n\n".join(
+                f"## {section}\n\nSource-grounded prose for {section}."
+                for section in sections
+            ),
+            encoding="utf-8",
+        )
     path = package / "breadth-task.yaml"
     path.write_text(yaml.safe_dump(manifest), encoding="utf-8")
     return path

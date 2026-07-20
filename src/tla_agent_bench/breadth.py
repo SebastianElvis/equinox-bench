@@ -19,6 +19,18 @@ _COMMIT_PATTERN = r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
 _SHA256_PATTERN = r"^[0-9a-f]{64}$"
 _TASK_ID_PATTERN = r"^[a-z0-9][a-z0-9-]*$"
 _SOURCE_ID_PATTERN = r"^[a-z][a-z0-9-]*$"
+_PROMPT_REQUIRED_SECTIONS = (
+    "Model",
+    "State",
+    "Transitions",
+    "Faults",
+    "Fairness",
+    "Properties",
+    "Observable Interface",
+    "Deliverables",
+    "Provenance",
+)
+_PROMPT_INTERACTION_SECTIONS = ("Communication", "Shared-memory interaction")
 
 # Modules actually present in the pinned TLA+ Tools 1.7.4 JAR.  In particular,
 # Functions, Json, and TLCExt are not bundled in that artifact and must resolve
@@ -342,6 +354,37 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _validate_prompt_contract(path: Path) -> None:
+    text = path.read_text(encoding="utf-8")
+    headings = re.findall(r"(?im)^##\s+(.+?)\s*$", text)
+    normalized = [heading.casefold() for heading in headings]
+    missing = [
+        section
+        for section in _PROMPT_REQUIRED_SECTIONS
+        if normalized.count(section.casefold()) != 1
+    ]
+    interaction_count = sum(
+        normalized.count(section.casefold())
+        for section in _PROMPT_INTERACTION_SECTIONS
+    )
+    if missing or interaction_count != 1:
+        details = []
+        if missing:
+            details.append(
+                "required sections must appear exactly once: " + ", ".join(missing)
+            )
+        if interaction_count != 1:
+            details.append(
+                "exactly one interaction section is required: Communication "
+                "or Shared-memory interaction"
+            )
+        raise ValueError("invalid prompt contract: " + "; ".join(details))
+    if "```" in text:
+        raise ValueError(
+            "invalid prompt contract: fenced code is forbidden in NL task prompts"
+        )
+
+
 def validate_breadth_task(
     manifest_path: Path, *, package_root: Path | None = None
 ) -> tuple[BreadthTask, dict[str, Any]]:
@@ -363,6 +406,7 @@ def validate_breadth_task(
         prompt = _resolve_inside(root, task.prompt_path, label="prompt")
         if not prompt.is_file():
             raise ValueError(f"prompt does not exist: {task.prompt_path}")
+        _validate_prompt_contract(prompt)
 
     return task, {
         "valid": True,

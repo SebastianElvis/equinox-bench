@@ -416,6 +416,67 @@ def test_prompt_ready_requires_prompt_file(tmp_path: Path) -> None:
         validate_breadth_task(manifest)
 
 
+def _valid_prompt() -> str:
+    sections = [
+        "Model",
+        "State",
+        "Communication",
+        "Transitions",
+        "Faults",
+        "Fairness",
+        "Properties",
+        "Observable Interface",
+        "Deliverables",
+        "Provenance",
+    ]
+    return "# Natural-language task\n\n" + "\n\n".join(
+        f"## {section}\n\nSource-grounded prose for {section}."
+        for section in sections
+    )
+
+
+def test_prompt_ready_requires_structured_contract(tmp_path: Path) -> None:
+    checkout, commit = _checkout(tmp_path)
+    inventory = tmp_path / "inventory.yaml"
+    inventory.write_text(yaml.safe_dump(_payload(commit)), encoding="utf-8")
+    output = tmp_path / "package"
+    task, _ = import_breadth_task(inventory, checkout=checkout, output=output)
+    updated = task.model_copy(update={"status": BreadthStatus.PROMPT_READY})
+    manifest = output / "breadth-task.yaml"
+    manifest.write_text(
+        yaml.safe_dump(updated.model_dump(mode="json")),
+        encoding="utf-8",
+    )
+    (output / "prompt.md").write_text(
+        _valid_prompt().replace("## Fairness", "## Scheduling"),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(ValueError, match="Fairness"):
+        validate_breadth_task(manifest)
+
+
+def test_prompt_ready_rejects_fenced_code(tmp_path: Path) -> None:
+    checkout, commit = _checkout(tmp_path)
+    inventory = tmp_path / "inventory.yaml"
+    inventory.write_text(yaml.safe_dump(_payload(commit)), encoding="utf-8")
+    output = tmp_path / "package"
+    task, _ = import_breadth_task(inventory, checkout=checkout, output=output)
+    updated = task.model_copy(update={"status": BreadthStatus.PROMPT_READY})
+    manifest = output / "breadth-task.yaml"
+    manifest.write_text(
+        yaml.safe_dump(updated.model_dump(mode="json")),
+        encoding="utf-8",
+    )
+    (output / "prompt.md").write_text(
+        _valid_prompt() + "\n\n```tla\nInit == TRUE\n```\n",
+        encoding="utf-8",
+    )
+
+    with pytest.raises(ValueError, match="fenced code"):
+        validate_breadth_task(manifest)
+
+
 def test_validate_breadth_cli(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     payload = _payload("0" * 40)
     manifest = tmp_path / "breadth-task.yaml"
