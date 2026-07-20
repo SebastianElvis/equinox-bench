@@ -792,12 +792,12 @@ compositional tasks in the scaled scored set.
 The completed pilot tasks have been exercised through external Claude Code and
 Codex CLI runs, with trajectories and scorer outputs stored under `results/`.
 The most recent completed calibration is `scored-005`. Fable 5 exhausted
-289,258 tokens without a valid package. GPT-5.6 Sol exhausted 6,220,200
-verified tokens and its valid package passed only package/build, failing the
-other nine semantic gate families. This is early evidence that the
-paper-derived Byzantine-agreement composition is both resource-hard and
-semantically discriminating. These per-task outcomes do not yet prove the
-release-wide less-than-40% target.
+289,258 and 296,939 metered tokens in seeds 1 and 2 without a valid package.
+GPT-5.6 Sol exhausted 6,220,200 verified tokens in seed 1 and its valid package
+passed only package/build, failing the other nine semantic gate families.
+This is early evidence that the paper-derived Byzantine-agreement composition
+is both resource-hard and semantically discriminating. These per-task outcomes
+do not yet prove the release-wide less-than-40% target.
 
 The target remains unproven until all scored tasks exist and both frontier
 agents have completed the published three-run seed schedule under the official
@@ -1096,10 +1096,11 @@ Before claiming completion:
 
 1. Continue early calibration on the current refrozen private tasks. Fresh
    seed-1 pairs are complete for `scored-003` and `scored-004`, and Fable seed
-   2 is complete for `scored-003`. Fable failed the token limit without a
-   package in all three runs; Sol failed the token limit and passed only 3/10
-   and 4/10 semantic gate families respectively under reproduced networkless
-   scores. Complete the remaining predeclared seeds next.
+   2 is complete for both `scored-003` and `scored-005`. Fable failed the token
+   limit without a package in every one of these runs; Sol failed the token
+   limit and passed only 3/10 and 4/10 semantic gate families on `scored-003`
+   and `scored-004`, while its `scored-005` package passed only package/build.
+   Complete the remaining predeclared seeds next.
 2. Executably refreeze the 19 statically exact migrated contracts in the order
    recorded by `docs/STATIC-CONTRACT-MIGRATION.md`. The rolling audit currently
    has 34 executable passes, 15 static-ready contracts, 0 prompt-only
