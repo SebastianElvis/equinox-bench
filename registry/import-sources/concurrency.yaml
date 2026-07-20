@@ -1,0 +1,743 @@
+schema_version: 1
+inventory_id: concurrency-artifact-imports-v1
+generated_at: "2026-07-20"
+scope: shared-memory concurrency
+policy:
+  oracle_rule: >-
+    Import executable upstream transition systems only. Benchmark code may add
+    wrappers, finite configurations, and hidden properties, but may not author
+    or change protocol transitions.
+  independence_rule: >-
+    Count an upstream algorithm, documented bug/fix pair, implementation level,
+    or refinement level as a separate candidate only when its transition
+    relation is semantically distinct. Do not count checker wrappers, proof
+    modules, simulation modules, or paraphrases as independent tasks.
+  licensing_rule: >-
+    Preserve each source's license and attribution. GPL-2.0-only material is
+    isolated for license review before vendoring.
+
+# This inventory deliberately records exact repository revisions and paths.
+# candidate_task_count values are conservative import estimates, not admitted
+# benchmark-task counts.
+summary:
+  sources: 10
+  conservative_candidate_tasks: 48
+  optimistic_candidate_tasks: 58
+  target_concurrency_tasks: 60
+  category_supply:
+    mutual_exclusion_and_locks: {conservative: 19, optimistic: 19}
+    concurrent_data_structures: {conservative: 17, optimistic: 22}
+    scheduling_work_stealing_and_barriers: {conservative: 8, optimistic: 10}
+    memory_reclamation: {conservative: 0, optimistic: 0}
+    persistent_and_recoverable_concurrency: {conservative: 0, optimistic: 1}
+    weak_memory: {conservative: 0, optimistic: 0}
+    concurrent_transactions_and_miscellaneous: {conservative: 4, optimistic: 6}
+  gaps:
+    - memory_reclamation
+    - weak_memory
+  note: >-
+    The inventory nearly fills the 60-task concurrency allocation, but it is
+    intentionally honest about three empty categories. Those categories need
+    additional artifact mining rather than relabeling lock or queue variants.
+
+sources:
+  - source_id: tlaplus-examples-concurrency
+    repository: https://github.com/tlaplus/Examples
+    commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+    commit_date: "2026-05-24"
+    license:
+      spdx: MIT
+      path: LICENSE.md
+    maturity: official-curated-corpus
+    candidate_task_count: {conservative: 22, optimistic: 24}
+    roots:
+      - root_id: bakery-boulangerie
+        category: mutual_exclusion_and_locks
+        root_path: specifications/Bakery-Boulangerie
+        root_modules:
+          - specifications/Bakery-Boulangerie/Bakery.tla
+          - specifications/Bakery-Boulangerie/Boulanger.tla
+        checker_modules:
+          - specifications/Bakery-Boulangerie/MCBakery.tla
+          - specifications/Bakery-Boulangerie/MCBoulanger.tla
+        configs:
+          - specifications/Bakery-Boulangerie/MCBakery.cfg
+          - specifications/Bakery-Boulangerie/MCBoulanger.cfg
+        docs:
+          - specifications/Bakery-Boulangerie/README.md
+          - specifications/Bakery-Boulangerie/manifest.json
+        independent_lineages:
+          - bakery-mutual-exclusion
+          - boulangerie-mutual-exclusion
+        rationale: >-
+          The bakery and boulangerie algorithms are distinct upstream mutual
+          exclusion transition systems, not wrappers around one model.
+
+      - root_id: dining-philosophers
+        category: mutual_exclusion_and_locks
+        root_path: specifications/DiningPhilosophers
+        root_modules:
+          - specifications/DiningPhilosophers/DiningPhilosophers.tla
+        checker_modules:
+          - specifications/DiningPhilosophers/APDiningPhilosophers.tla
+        configs:
+          - specifications/DiningPhilosophers/DiningPhilosophers.cfg
+          - specifications/DiningPhilosophers/APDiningPhilosophers.cfg
+        docs:
+          - specifications/DiningPhilosophers/manifest.json
+        independent_lineages: [dining-philosophers]
+        rationale: Classic resource-allocation synchronization with deadlock behavior.
+
+      - root_id: cigarette-smokers
+        category: mutual_exclusion_and_locks
+        root_path: specifications/CigaretteSmokers
+        root_modules:
+          - specifications/CigaretteSmokers/CigaretteSmokers.tla
+        checker_modules:
+          - specifications/CigaretteSmokers/APCigaretteSmokers.tla
+        proof_modules:
+          - specifications/CigaretteSmokers/CigaretteSmokers_proof.tla
+        configs:
+          - specifications/CigaretteSmokers/CigaretteSmokers.cfg
+          - specifications/CigaretteSmokers/APCigaretteSmokers.cfg
+        docs:
+          - specifications/CigaretteSmokers/README.md
+          - specifications/CigaretteSmokers/CigaretteSmokers.pdf
+          - specifications/CigaretteSmokers/manifest.json
+        independent_lineages: [cigarette-smokers]
+        rationale: Time-tested synchronization problem with executable and proof artifacts.
+
+      - root_id: lamport-fast-mutex
+        category: mutual_exclusion_and_locks
+        root_path: specifications/lamport_mutex
+        root_modules:
+          - specifications/lamport_mutex/LamportMutex.tla
+        checker_modules:
+          - specifications/lamport_mutex/MCLamportMutex.tla
+          - specifications/lamport_mutex/APLamportMutex.tla
+        proof_modules:
+          - specifications/lamport_mutex/LamportMutex_proofs.tla
+        configs:
+          - specifications/lamport_mutex/MCLamportMutex.cfg
+          - specifications/lamport_mutex/APLamportMutex.cfg
+        docs:
+          - specifications/lamport_mutex/README.md
+          - specifications/lamport_mutex/manifest.json
+        independent_lineages: [lamport-fast-mutual-exclusion]
+        rationale: Published fast mutual-exclusion algorithm with TLC and TLAPS evidence.
+
+      - root_id: dijkstra-mutex
+        category: mutual_exclusion_and_locks
+        root_path: specifications/dijkstra-mutex
+        root_modules:
+          - specifications/dijkstra-mutex/DijkstraMutex.tla
+        checker_modules:
+          - specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.tla
+          - specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.tla
+        configs:
+          - specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.cfg
+          - specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.cfg
+        docs:
+          - specifications/dijkstra-mutex/manifest.json
+        independent_lineages: [dijkstra-mutual-exclusion]
+        rationale: Independent classic mutual-exclusion algorithm and two upstream scopes.
+
+      - root_id: auxiliary-variable-locks
+        category: mutual_exclusion_and_locks
+        root_path: specifications/locks_auxiliary_vars
+        root_modules:
+          - specifications/locks_auxiliary_vars/Lock.tla
+          - specifications/locks_auxiliary_vars/LockHS.tla
+          - specifications/locks_auxiliary_vars/Peterson.tla
+        support_modules:
+          - specifications/locks_auxiliary_vars/Stuttering.tla
+        configs:
+          - specifications/locks_auxiliary_vars/Lock.cfg
+          - specifications/locks_auxiliary_vars/LockHS.cfg
+          - specifications/locks_auxiliary_vars/Peterson.cfg
+        docs:
+          - specifications/locks_auxiliary_vars/README.md
+          - specifications/locks_auxiliary_vars/manifest.json
+        independent_lineages:
+          - abstract-lock
+          - history-sensitive-lock
+          - peterson-mutual-exclusion
+        rationale: >-
+          The upstream root explicitly presents separate lock transition
+          systems and an implementation/refinement example; final import must
+          confirm Lock and LockHS are behaviorally distinct before counting both.
+
+      - root_id: disruptor-ring-buffer
+        category: concurrent_data_structures
+        root_path: specifications/Disruptor
+        root_modules:
+          - specifications/Disruptor/RingBuffer.tla
+          - specifications/Disruptor/Disruptor_SPMC.tla
+          - specifications/Disruptor/Disruptor_MPMC.tla
+        checker_modules:
+          - specifications/Disruptor/APRingBuffer.tla
+          - specifications/Disruptor/APDisruptor_SPMC.tla
+          - specifications/Disruptor/APDisruptor_MPMC.tla
+        configs:
+          - specifications/Disruptor/Disruptor_SPMC.cfg
+          - specifications/Disruptor/APDisruptor_SPMC.cfg
+          - specifications/Disruptor/Disruptor_MPMC.cfg
+          - specifications/Disruptor/APDisruptor_MPMC.cfg
+          - specifications/Disruptor/Disruptor_MPMC_liveliness.cfg
+        docs:
+          - specifications/Disruptor/README.md
+          - specifications/Disruptor/manifest.json
+        independent_lineages:
+          - disruptor-single-producer-multiple-consumer
+          - disruptor-multiple-producer-multiple-consumer
+        rationale: >-
+          SPMC and MPMC have different upstream synchronization protocols;
+          abstract-property modules and liveness configs are oracle evidence,
+          not additional tasks.
+
+      - root_id: buffered-random-access-file
+        category: concurrent_data_structures
+        root_path: specifications/braf
+        root_modules:
+          - specifications/braf/BufferedRandomAccessFile.tla
+        configs:
+          - specifications/braf/BufferedRandomAccessFile.cfg
+        docs:
+          - specifications/braf/README.md
+          - specifications/braf/manifest.json
+        independent_lineages: [buffered-random-access-file]
+        rationale: Executable concurrent buffering and file-position state machine.
+
+      - root_id: barriers
+        category: scheduling_work_stealing_and_barriers
+        root_path: specifications/barriers
+        root_modules:
+          - specifications/barriers/Barrier.tla
+          - specifications/barriers/Barriers.tla
+        checker_modules:
+          - specifications/barriers/APBarrier.tla
+        configs:
+          - specifications/barriers/Barrier.cfg
+          - specifications/barriers/Barriers.cfg
+          - specifications/barriers/APBarrier.cfg
+        docs:
+          - specifications/barriers/README.md
+          - specifications/barriers/manifest.json
+        independent_lineages:
+          - reusable-barrier
+          - multiple-barriers
+        rationale: >-
+          The two upstream roots model one reusable barrier and processes
+          traversing multiple barriers; retain both only after semantic audit.
+
+      - root_id: allocators
+        category: scheduling_work_stealing_and_barriers
+        root_path: specifications/allocator
+        root_modules:
+          - specifications/allocator/SimpleAllocator.tla
+          - specifications/allocator/SchedulingAllocator.tla
+          - specifications/allocator/AllocatorImplementation.tla
+          - specifications/allocator/AllocatorRefinement.tla
+        proof_modules:
+          - specifications/allocator/SimpleAllocator_proof.tla
+          - specifications/allocator/SchedulingAllocator_proof.tla
+          - specifications/allocator/AllocatorImplementation_proof.tla
+        configs:
+          - specifications/allocator/SimpleAllocator.cfg
+          - specifications/allocator/SchedulingAllocator.cfg
+          - specifications/allocator/AllocatorImplementation.cfg
+          - specifications/allocator/AllocatorRefinement.cfg
+        docs:
+          - specifications/allocator/README
+          - specifications/allocator/allocator.pdf
+          - specifications/allocator/manifest.json
+        independent_lineages:
+          - simple-resource-allocator
+          - scheduling-resource-allocator
+          - allocator-implementation
+        rationale: >-
+          Upstream supplies distinct abstract, scheduling, and implementation
+          transition systems plus refinement and proof evidence.
+
+      - root_id: single-lane-bridge
+        category: scheduling_work_stealing_and_barriers
+        root_path: specifications/SingleLaneBridge
+        root_modules:
+          - specifications/SingleLaneBridge/SingleLaneBridge.tla
+        checker_modules:
+          - specifications/SingleLaneBridge/MC.tla
+          - specifications/SingleLaneBridge/APSingleLaneBridge.tla
+        configs:
+          - specifications/SingleLaneBridge/MC.cfg
+        docs:
+          - specifications/SingleLaneBridge/manifest.json
+        independent_lineages: [single-lane-bridge-coordination]
+        rationale: Direction-sensitive admission and scheduling protocol.
+
+      - root_id: readers-writers
+        category: concurrent_transactions_and_miscellaneous
+        root_path: specifications/ReadersWriters
+        root_modules:
+          - specifications/ReadersWriters/ReadersWriters.tla
+        checker_modules:
+          - specifications/ReadersWriters/MC.tla
+          - specifications/ReadersWriters/APReadersWriters.tla
+        proof_modules:
+          - specifications/ReadersWriters/ReadersWriters_proof.tla
+        configs:
+          - specifications/ReadersWriters/MC.cfg
+          - specifications/ReadersWriters/APReadersWriters.cfg
+        docs:
+          - specifications/ReadersWriters/manifest.json
+        independent_lineages: [readers-writers-lock]
+        rationale: Read/write coordination with model-checking and proof artifacts.
+
+      - root_id: teaching-concurrency
+        category: concurrent_transactions_and_miscellaneous
+        root_path: specifications/TeachingConcurrency
+        root_modules:
+          - specifications/TeachingConcurrency/Simple.tla
+          - specifications/TeachingConcurrency/SimpleRegular.tla
+        proof_modules:
+          - specifications/TeachingConcurrency/Simple_proof.tla
+          - specifications/TeachingConcurrency/SimpleRegular_proof.tla
+        configs:
+          - specifications/TeachingConcurrency/Simple.cfg
+          - specifications/TeachingConcurrency/SimpleRegular.cfg
+        docs:
+          - specifications/TeachingConcurrency/README.txt
+          - specifications/TeachingConcurrency/Simple.pdf
+          - specifications/TeachingConcurrency/SimpleRegular.pdf
+          - specifications/TeachingConcurrency/manifest.json
+        independent_lineages:
+          - simple-concurrent-memory
+          - regular-register-concurrent-memory
+        rationale: >-
+          Two upstream semantic levels for concurrent memory; use both only if
+          the prompt describes their distinct guarantees.
+
+      - root_id: chameneos
+        category: concurrent_transactions_and_miscellaneous
+        root_path: specifications/Chameneos
+        root_modules:
+          - specifications/Chameneos/Chameneos.tla
+        checker_modules:
+          - specifications/Chameneos/APChameneos.tla
+        configs:
+          - specifications/Chameneos/Chameneos.cfg
+        docs:
+          - specifications/Chameneos/README.md
+          - specifications/Chameneos/Chameneos.pdf
+          - specifications/Chameneos/manifest.json
+        independent_lineages: [chameneos-rendezvous]
+        rationale: Multi-thread rendezvous and color-state interaction benchmark.
+
+  - source_id: blocking-queue
+    repository: https://github.com/lemmy/BlockingQueue
+    commit: 68715979666344cbcc66fa621b27039f281bdd5c
+    commit_date: "2026-04-22"
+    license: {spdx: MIT, path: LICENSE}
+    maturity: maintained-history-driven-case-study
+    upstream_link: >-
+      The same commit is pinned as the specifications/BlockingQueue submodule
+      in tlaplus/Examples; import it once from this canonical repository.
+    candidate_task_count: {conservative: 5, optimistic: 7}
+    roots:
+      - root_id: bounded-blocking-queue
+        category: concurrent_data_structures
+        root_path: .
+        root_modules:
+          - BlockingQueue.tla
+          - BlockingQueueFair.tla
+          - BlockingQueueSplit.tla
+          - BlockingQueuePoisonPill.tla
+          - BlockingQueuePoisonApple.tla
+        checker_modules:
+          - BlockingQueueMC.tla
+          - BlockingQueueDebug.tla
+          - BlockingQueueAnim.tla
+          - BlockingQueueTrace.tla
+          - BlockingQueueSplitTrace.tla
+          - SimBlockingQueue.tla
+          - SpecTE.tla
+        proof_modules:
+          - BlockingQueue_proofs.tla
+          - BlockingQueueFair_proofs.tla
+          - BlockingQueueSplit_proofs.tla
+          - BlockingQueuePoisonApple_proofs.tla
+        configs:
+          - BlockingQueue.cfg
+          - BlockingQueueFair.cfg
+          - BlockingQueueSplit.cfg
+          - BlockingQueuePoisonPill.cfg
+          - BlockingQueuePoisonApple.cfg
+          - BlockingQueueDebug.cfg
+          - BlockingQueueTrace.cfg
+          - SimBlockingQueue.cfg
+          - SpecTE.cfg
+        docs:
+          - README.md
+          - BlockingQueue.swud.md
+          - .github/notes.md
+        independent_lineages:
+          - bounded-blocking-queue
+          - fair-bounded-blocking-queue
+          - split-put-take-blocking-queue
+          - poison-pill-termination
+          - poison-apple-termination
+        rationale: >-
+          The repository evolves one production-inspired queue through
+          separately maintained fairness, split-operation, and termination
+          protocols. Debug, trace, simulation, statistics, and proof modules
+          are evidence only and must not inflate the task count.
+
+  - source_id: tla-prophecy
+    repository: https://github.com/lorin/tla-prophecy
+    commit: 764fd974441d78594b86aaa32a6870eb58e0ca2c
+    commit_date: "2024-09-22"
+    license: {spdx: Apache-2.0, path: LICENSE}
+    maturity: published-algorithm-reconstruction-with-refinement-chain
+    candidate_task_count: {conservative: 4, optimistic: 6}
+    roots:
+      - root_id: herlihy-wing-and-prophecy-queues
+        category: concurrent_data_structures
+        root_path: .
+        root_modules:
+          - HWQueue.tla
+          - HWQueueIds.tla
+          - HWQueueProphecy.tla
+          - Queue.tla
+          - QueueAbs.tla
+          - QueueRep.tla
+          - QueueRepIds.tla
+          - QueueRepProphecy.tla
+          - LinearizableQueue.tla
+          - LLLQueue.tla
+          - Fifo.tla
+          - POFifo.tla
+          - POFifop.tla
+          - POFifopq.tla
+        configs:
+          - HWQueueProphecy.cfg
+          - Queue.cfg
+          - QueueRep.cfg
+          - QueueRepIds.cfg
+          - QueueRepProphecy.cfg
+          - LinearizableQueue.cfg
+          - LLLQueue.cfg
+          - POFifopq.cfg
+        docs: [README.md]
+        independent_lineages:
+          - herlihy-wing-lock-free-queue
+          - queue-representation-refinement
+          - prophecy-augmented-queue-refinement
+          - linearizable-linked-list-queue
+        optional_semantic_levels:
+          - partial-order-fifo
+          - prophecy-partial-order-fifo
+        rationale: >-
+          The Herlihy-Wing algorithm is externally published and the repository
+          provides executable implementation, abstraction, history-variable,
+          and prophecy-variable levels. Refinement helpers are not automatically
+          independent tasks; a semantic audit decides which levels expose
+          genuinely different NL-to-transition-system obligations.
+
+  - source_id: tla-linearizability
+    repository: https://github.com/lorin/tla-linearizability
+    commit: 4a5e1b2dd296f6b70f16aded1a1706ef62b74a9d
+    commit_date: "2022-04-24"
+    license: {spdx: Apache-2.0, path: LICENSE}
+    maturity: direct-formalization-of-herlihy-wing-1990
+    candidate_task_count: {conservative: 1, optimistic: 2}
+    roots:
+      - root_id: queue-linearizability
+        category: concurrent_data_structures
+        root_path: .
+        root_modules:
+          - Linearizability.tla
+          - LinQueue.tla
+          - LinQueuePlusCal.tla
+        support_modules:
+          - Utilities.tla
+        checker_modules:
+          - TestLegalQueue.tla
+          - TestLinQueue.tla
+          - TestLinearizability.tla
+          - TestRespectsPrecedenceOrdering.tla
+        configs: []
+        docs: [README.md]
+        independent_lineages: [queue-history-linearizability]
+        optional_semantic_levels: [linearization-search-pluscal]
+        rationale: >-
+          Faithful executable formalization of the original linearizability
+          definition. The PlusCal search form is a second task only if its
+          transition semantics, rather than its derived predicate, is used.
+
+  - source_id: alexander-n-tla-specs
+    repository: https://github.com/Alexander-N/tla-specs
+    commit: e17070a97205ced3b306bfb80268517781578b7c
+    commit_date: "2021-11-07"
+    license: {spdx: MIT, path: LICENSE}
+    maturity: documented-real-bug-case-studies
+    candidate_task_count: {conservative: 5, optimistic: 6}
+    roots:
+      - root_id: aiorwlock-history
+        category: mutual_exclusion_and_locks
+        root_path: aiorwlock
+        root_modules:
+          - aiorwlock/aiorwlock_bug.tla
+          - aiorwlock/aiorwlock.tla
+        configs:
+          - aiorwlock/aiorwlock_bug.cfg
+          - aiorwlock/aiorwlock.cfg
+        docs:
+          - aiorwlock/README.md
+        independent_lineages:
+          - aiorwlock-historical-bug
+          - aiorwlock-fixed
+        rationale: >-
+          Upstream explicitly links the before/fix models to production issue
+          and commit history; this is a valid semantic bug/fix pair.
+
+      - root_id: asyncio-lock-history
+        category: mutual_exclusion_and_locks
+        root_path: asyncio-lock
+        root_modules:
+          - asyncio-lock/step1.tla
+          - asyncio-lock/step2.tla
+          - asyncio-lock/step3.tla
+          - asyncio-lock/step4.tla
+        configs:
+          - asyncio-lock/step1.cfg
+          - asyncio-lock/step2.cfg
+          - asyncio-lock/step3.cfg
+          - asyncio-lock/step4.cfg
+        docs:
+          - asyncio-lock/README.md
+        independent_lineages:
+          - asyncio-lock-step1
+          - asyncio-lock-step2
+          - asyncio-lock-step3
+        optional_semantic_levels:
+          - asyncio-lock-step4
+        rationale: >-
+          The upstream sequence models distinct historical Python asyncio lock
+          bugs/fixes. Import only steps whose README supplies sufficient NL and
+          a source issue/commit.
+
+      - root_id: crdt-bug-fix
+        category: concurrent_transactions_and_miscellaneous
+        root_path: crdt-bug
+        root_modules:
+          - crdt-bug/crdt/crdt.tla
+          - crdt-bug/crdt_fixed/crdt_fixed.tla
+        configs:
+          - crdt-bug/crdt/crdt.cfg
+          - crdt-bug/crdt_fixed/crdt_fixed.cfg
+        docs:
+          - crdt-bug/README.md
+          - crdt-bug/crdt/crdt.pdf
+          - crdt-bug/crdt_fixed/crdt_fixed.pdf
+        independent_lineages:
+          - crdt-historical-bug
+          - crdt-fixed
+        rationale: Documented semantic bug/fix pair; classify finally after source audit.
+
+  - source_id: aiorwlock-production
+    repository: https://github.com/aio-libs/aiorwlock
+    commit: 62c1978c406fba5517b26f1b12d346b7579104c4
+    commit_date: "2026-07-01"
+    license: {spdx: Apache-2.0, path: LICENSE}
+    maturity: production-library-owned-spec
+    candidate_task_count: {conservative: 1, optimistic: 1}
+    roots:
+      - root_id: aiorwlock-current
+        category: mutual_exclusion_and_locks
+        root_path: spec
+        root_modules:
+          - spec/aiorwlock.tla
+        configs:
+          - spec/aiorwlock.cfg
+        docs:
+          - README.rst
+        independent_lineages: [aiorwlock-current-production]
+        rationale: >-
+          Current TLA+ model lives in the production implementation repository.
+          It is not byte-identical to Alexander-N's fixed historical model and
+          therefore needs a semantic-deduplication check before both are counted.
+
+  - source_id: ubisoft-task-scheduler
+    repository: https://github.com/ubisoft/task-scheduler
+    commit: 77e74e7b3e3c783d9c47955deadf158fcc183f39
+    commit_date: "2024-07-28"
+    license: {spdx: MIT, path: LICENSE}
+    maturity: production-concurrency-library-with-models
+    candidate_task_count: {conservative: 2, optimistic: 2}
+    roots:
+      - root_id: task-scheduler-queues
+        category: scheduling_work_stealing_and_barriers
+        root_path: tla
+        root_modules:
+          - tla/MCSPQueue.tla
+          - tla/TaskScheduler.tla
+        configs:
+          - tla/MCSPQueue.cfg
+          - tla/TaskScheduler.cfg
+        docs:
+          - tla/README.md
+          - README.md
+        independent_lineages:
+          - multiple-consumer-single-producer-queue
+          - task-scheduler
+        rationale: >-
+          Models correspond to a production task-scheduler library and specify
+          different queue and scheduler transition systems.
+
+  - source_id: tlaplus-open-addressing
+    repository: https://github.com/tlaplus/tlaplus
+    commit: 30cc3601321c3fc02e044d0ecb5c58d8921e18df
+    commit_date: "2026-07-15"
+    license: {spdx: MIT, path: LICENSE}
+    maturity: model-of-tlc-production-data-structure
+    candidate_task_count: {conservative: 1, optimistic: 2}
+    roots:
+      - root_id: tlc-open-addressing
+        category: concurrent_data_structures
+        root_path: tlatools/org.lamport.tlatools/src/tlc2/tool/fp
+        root_modules:
+          - tlatools/org.lamport.tlatools/src/tlc2/tool/fp/OpenAddressing.tla
+          - tlatools/org.lamport.tlatools/src/tlc2/tool/fp/OpenAddressing.ConcurrentFlusher.tla
+        configs: []
+        docs:
+          - tlatools/org.lamport.tlatools/src/tlc2/tool/fp/OffHeapDiskFPSet.java
+        independent_lineages: [tlc-concurrent-open-addressing]
+        optional_semantic_levels: [tlc-open-addressing-concurrent-flusher]
+        rationale: >-
+          The specs model TLC's own production fingerprint-set implementation
+          and cite an independent refinement proof. Upstream has no CFG, so the
+          benchmark may supply a finite checker configuration without altering
+          the transition system.
+
+  - source_id: pgo-omnilink-concurrency
+    repository: https://github.com/DistCompiler/pgo
+    commit: 401674a6901d6d306ce4ca22566880e876f2708f
+    commit_date: "2025-12-17"
+    license: {spdx: Apache-2.0, path: LICENSE}
+    maturity: research-artifact-plus-implementation-trace-validation
+    candidate_task_count: {conservative: 3, optimistic: 4}
+    roots:
+      - root_id: omnilink-atomic
+        category: concurrent_data_structures
+        root_path: omnilink/atomic
+        root_modules:
+          - omnilink/atomic/Atomic.tla
+        checker_modules:
+          - omnilink/atomic/MCAtomic.tla
+          - omnilink/atomic/MCAtomicValidate.tla
+        configs:
+          - omnilink/atomic/MCAtomic.cfg
+          - omnilink/atomic/MCAtomicValidate.cfg
+        docs:
+          - omnilink/README.md
+        independent_lineages: [omnilink-atomic-object]
+        rationale: Small concurrency-control anchor backed by implementation traces.
+
+      - root_id: omnilink-concurrentqueue
+        category: concurrent_data_structures
+        root_path: omnilink/concurrentqueue
+        root_modules:
+          - omnilink/concurrentqueue/ConcurrentQueue.tla
+        checker_modules:
+          - omnilink/concurrentqueue/MCConcurrentQueue.tla
+          - omnilink/concurrentqueue/MCConcurrentQueueValidate.tla
+        configs:
+          - omnilink/concurrentqueue/MCConcurrentQueue.cfg
+          - omnilink/concurrentqueue/MCConcurrentQueueValidate.cfg
+        docs:
+          - omnilink/README.md
+        independent_lineages: [moodycamel-concurrentqueue]
+        rationale: >-
+          API-level model validated against the mature ConcurrentQueue
+          implementation; trace-validation wrappers are oracle evidence.
+
+      - root_id: omnilink-setbench
+        category: concurrent_data_structures
+        root_path: omnilink/setbench
+        root_modules:
+          - omnilink/setbench/SetBench.tla
+        checker_modules:
+          - omnilink/setbench/MCSetBenchValidate.tla
+        configs:
+          - omnilink/setbench/SetBench.cfg
+          - omnilink/setbench/MCSetBenchValidate.cfg
+        docs:
+          - omnilink/README.md
+        independent_lineages: [balanced-augmented-tree-set]
+        rationale: >-
+          Lock-free set model validated against SetBench/BAT. The implementation
+          checkout is private, but the TLA+ oracle is in this Apache repository;
+          require redistribution and prompt-source review.
+
+      - root_id: omnilink-wiredtiger
+        category: persistent_and_recoverable_concurrency
+        root_path: omnilink/wiredtiger
+        root_modules:
+          - omnilink/wiredtiger/Storage.tla
+          - omnilink/wiredtiger/Storage2.tla
+          - omnilink/wiredtiger/RefLocking.tla
+        support_modules:
+          - omnilink/wiredtiger/Util.tla
+        checker_modules:
+          - omnilink/wiredtiger/MCStorageValidate.tla
+          - omnilink/wiredtiger/MCStorage2.tla
+          - omnilink/wiredtiger/MCStorage2Validate.tla
+          - omnilink/wiredtiger/MCStorage2Verso.tla
+          - omnilink/wiredtiger/MCRefLockingValidate.tla
+        configs:
+          - omnilink/wiredtiger/MCStorageValidate.cfg
+          - omnilink/wiredtiger/MCStorage2.cfg
+          - omnilink/wiredtiger/MCStorage2Validate.cfg
+          - omnilink/wiredtiger/MCStorage2Verso.cfg
+          - omnilink/wiredtiger/MCRefLockingValidate.cfg
+        docs:
+          - omnilink/README.md
+        independent_lineages: [wiredtiger-concurrent-storage]
+        rationale: >-
+          Industrial storage-layer concurrency model tested against WiredTiger
+          traces. Storage and Storage2 are refinement/evolution levels and must
+          not be counted separately without semantic and provenance review.
+
+  - source_id: linux-kernel-tla-locks
+    repository: https://github.com/rs3lab/kernel-tla
+    commit: c8aff149b069ec39e1f676166bcd6285b222c227
+    commit_date: "2026-02-11"
+    license:
+      spdx: GPL-2.0-only
+      path: COPYING
+      review_required: true
+    maturity: linux-kernel-algorithm-models
+    candidate_task_count: {conservative: 4, optimistic: 4}
+    roots:
+      - root_id: kernel-locks
+        category: mutual_exclusion_and_locks
+        root_path: .
+        root_modules:
+          - qrwlock.tla
+          - qspinlock.tla
+          - rqspinlock.tla
+          - ticketlock.tla
+        configs:
+          - qrwlock.cfg
+          - qspinlock.cfg
+          - rqspinlock.cfg
+          - ticketlock.cfg
+        docs: []
+        independent_lineages:
+          - linux-queued-reader-writer-lock
+          - linux-queued-spinlock
+          - linux-recursive-queued-spinlock
+          - linux-ticket-lock
+        rationale: >-
+          Direct models of mature Linux locking algorithms fill a hard
+          low-level concurrency niche. Keep quarantined until GPL redistribution
+          and prompt-source obligations are reviewed.
