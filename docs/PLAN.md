@@ -111,7 +111,7 @@ Thirty executable task packages are committed and pushed:
 | `quorum-reconfiguration` | distributed | new oracle | hard |
 | `hazard-snapshot-reclamation` | concurrent | new oracle | hard |
 | `ring-credit-termination` | distributed | artifact | expert |
-| `term-log-recovery` | distributed | artifact | expert |
+| `term-log-recovery` | distributed | new oracle | expert |
 | `threshold-relay-dissemination` | distributed | artifact | hard |
 | `sequence-ring-multicast` | concurrent | artifact | expert |
 | `two-turnstile-barrier` | concurrent | artifact | expert |
@@ -147,11 +147,32 @@ refreezes, and ring-credit termination still needs its newly authored genuine
 PlusCal package translated and verified.
 
 The target-aware registry validator now checks this pilot independently of the
-150-task final allocation. The 18/12 domain split is correct, but the current
-provenance mix is 12 artifact, 14 new-oracle, and 4 semantic-variant tasks
-instead of the declared 9/15/6 pilot target. The pilot therefore remains
-`in_construction`; scaling must correct this mix rather than treating the
-30-row registry as final.
+150-task final allocation. The 18/12 domain split is correct. A provenance
+audit found that `term-log-recovery` had been incorrectly counted as
+artifact-backed in this registry even though its manifest, rationale, fact
+sheet, and source audit all classify its independently authored bounded model
+as `new_oracle`. After correcting that mismatch, the evidence-honest mix is 11
+artifact, 15 new-oracle, and 4 semantic-variant tasks, rather than the declared
+9/15/6 pilot target.
+
+No other current task supports a provenance-only relabel: each remaining
+artifact task is directly grounded in an executable source artifact, and the
+four existing variants make an actual semantic change. The pilot therefore
+remains `in_construction`. To reach 9/15/6 without falsifying provenance,
+replace one distributed artifact slot and one concurrent artifact slot with
+newly constructed variants in the same domains:
+
+- replace `threshold-relay-dissemination` in the pilot with an
+  unauthenticated-message variant of that lineage, preserving the participant
+  and threshold structure while changing the authentication assumption; and
+- replace `sequence-ring-multicast` in the pilot with a weak-memory
+  release/acquire variant of that lineage using the supplied memory-model
+  module.
+
+The two current artifact tasks remain valid curated tasks outside the
+composition-frozen 30-task pilot. The replacements must not enter the registry
+until their prompts, independent oracles, traces, mutants, fairness cases,
+source links, and Docker goldens are complete.
 
 Pilot 11, `hazard-protected-ms-queue`, is machine-complete. It composes the
 Michael-Scott lock-free queue with generation-tagged hazard-pointer

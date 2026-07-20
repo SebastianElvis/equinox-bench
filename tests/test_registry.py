@@ -34,24 +34,44 @@ def test_pilot_uses_its_own_target_and_requirement_counts() -> None:
         "distributed": 18,
     }
     assert result["counts"]["provenance_kind"] == {
-        "artifact": 12,
-        "new_oracle": 14,
+        "artifact": 11,
+        "new_oracle": 15,
         "semantic_variant": 4,
     }
     assert result["requirement_counts"] == {
         "distributed_tasks": 18,
         "concurrent_tasks": 12,
-        "artifact_backed": 12,
-        "new_oracle": 14,
+        "artifact_backed": 11,
+        "new_oracle": 15,
         "semantic_variant": 4,
     }
     assert "unspecified" not in result["counts"]["domain"]
     assert result["errors"] == [
-        "requirement artifact_backed: expected 9, found 12",
-        "requirement new_oracle: expected 15, found 14",
+        "requirement artifact_backed: expected 9, found 11",
         "requirement semantic_variant: expected 6, found 4",
     ]
     assert all("expected 150" not in error for error in result["errors"])
+
+
+def test_pilot_provenance_matches_task_manifests() -> None:
+    payload = yaml.safe_load(
+        (ROOT / "registry/private-pilot.yaml").read_text(encoding="utf-8")
+    )
+
+    for task in payload["tasks"]:
+        manifest = yaml.safe_load(
+            (
+                ROOT
+                / "tasks"
+                / "private"
+                / task["task_id"]
+                / "task.yaml"
+            ).read_text(encoding="utf-8")
+        )
+        assert (
+            task["provenance_kind"]
+            == manifest["provenance"]["oracle_kind"]
+        ), task["task_id"]
 
 
 def test_pilot_count_error_uses_declared_target(
