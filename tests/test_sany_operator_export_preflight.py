@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -182,6 +184,7 @@ def _selection_fixture(tmp_path: Path) -> Path:
                 "domain": "distributed",
                 "manifest_path": manifest_path.relative_to(tmp_path).as_posix(),
                 "classification": module.CLASSIFICATION,
+                "parser": {"supported": True, "issues": []},
                 "semantic_contract_evidence": {"present": False},
                 "root": {
                     "local_path": source_path.relative_to(tmp_path).as_posix(),
@@ -240,6 +243,123 @@ def test_selector_keeps_default_fail_closed_and_bounds_preflight_to_rank_18(
         item for item in excluded if item["operator_export_candidate_rank"] == 19
     )
     assert rank_19["reason"] == "init_next_not_verified"
+
+
+def test_broad_surface_selector_is_explicit_and_fail_closed(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    module = probe_module()
+    audit_path = _selection_fixture(tmp_path)
+    audit = yaml.safe_load(audit_path.read_text(encoding="utf-8"))
+    by_id = {task["task_id"]: task for task in audit["tasks"]}
+    by_id["task-01"]["classification"] = "partial_declared_surface_mentions"
+    by_id["task-02"]["classification"] = "unsupported_parser_case"
+    by_id["task-02"]["parser"] = {
+        "supported": False,
+        "issues": ["fixture parser failure"],
+    }
+    by_id["task-03"]["classification"] = "no_declared_surface_mentions"
+    no_config_manifest = tmp_path / by_id["task-03"]["manifest_path"]
+    manifest = yaml.safe_load(no_config_manifest.read_text(encoding="utf-8"))
+    manifest["local_files"] = [
+        item for item in manifest["local_files"] if item["role"] != "config"
+    ]
+    no_config_manifest.write_text(yaml.safe_dump(manifest), encoding="utf-8")
+    audit_path.write_text(yaml.safe_dump(audit), encoding="utf-8")
+
+    calls: list[str] = []
+
+    def fake_preflight(candidate: dict, **_: object) -> dict:
+        calls.append(candidate["task_id"])
+        return {
+            "mode": module.SANY_OPERATOR_EXPORT_MODE,
+            "passed": True,
+            "root": {},
+        }
+
+    monkeypatch.setattr(module, "infer_sany_exported_init_next", fake_preflight)
+
+    with pytest.raises(ValueError, match="require SANY operator-export"):
+        module.select_probes(
+            root=tmp_path,
+            audit_path=audit_path,
+            count=1,
+            all_parser_supported_surfaces=True,
+        )
+
+    default, _ = module.select_probes(
+        root=tmp_path,
+        audit_path=audit_path,
+        count=19,
+        sany_operator_export_preflight=True,
+        operator_export_rank_limit=30,
+    )
+    assert "task-01" not in {task["task_id"] for task in default}
+
+    calls.clear()
+    expanded, excluded = module.select_probes(
+        root=tmp_path,
+        audit_path=audit_path,
+        count=19,
+        sany_operator_export_preflight=True,
+        all_parser_supported_surfaces=True,
+        operator_export_rank_limit=30,
+    )
+    selected_ids = {task["task_id"] for task in expanded}
+    assert "task-01" in selected_ids
+    assert "task-02" not in selected_ids
+    assert "task-03" not in selected_ids
+    assert "task-02" not in calls
+    assert "task-03" not in calls
+    no_config = next(item for item in excluded if item["task_id"] == "task-03")
+    assert no_config["reason"] == "no_imported_config"
+    partial = next(task for task in expanded if task["task_id"] == "task-01")
+    assert partial["init_next_operator_evidence"]["mode"] == (
+        module.SANY_OPERATOR_EXPORT_MODE
+    )
+    assert partial["surface_audit_evidence"] == {
+        "mode": module.ALL_PARSER_SUPPORTED_SURFACES_MODE,
+        "classification": "partial_declared_surface_mentions",
+        "parser": {"supported": True, "issues": []},
+        "semantic_contract_present": False,
+    }
+
+    report = {
+        "execution": {
+            "all_parser_supported_surfaces": True,
+            "sany_operator_export_preflight": True,
+        },
+        "selection": {
+            "audit_path": audit_path.relative_to(tmp_path).as_posix(),
+            "classification": None,
+            "surface_selection_policy": (
+                module.ALL_PARSER_SUPPORTED_SURFACES_MODE
+            ),
+        },
+        "tasks": [partial],
+    }
+    module._validate_surface_selection_evidence(report, root=tmp_path)
+    partial["surface_audit_evidence"]["classification"] = (
+        "no_declared_surface_mentions"
+    )
+    with pytest.raises(ValueError, match="surface audit evidence drift"):
+        module._validate_surface_selection_evidence(report, root=tmp_path)
+
+
+def test_broad_surface_cli_requires_explicit_sany_mode() -> None:
+    process = subprocess.run(
+        [sys.executable, str(SCRIPT), "--all-parser-supported-surfaces"],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    assert process.returncode == 2
+    assert (
+        "--all-parser-supported-surfaces requires "
+        "--sany-operator-export-preflight"
+    ) in process.stderr
 
 
 def test_frozen_retry_preserves_operator_export_attestation(tmp_path: Path) -> None:

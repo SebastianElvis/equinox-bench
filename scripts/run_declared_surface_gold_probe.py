@@ -76,6 +76,9 @@ SANY_OPERATOR_EXPORT_MODE = "source_grounded_sany_operator_export_v1"
 CONFIGURED_SPEC_ALIAS_MODE = "source_grounded_configured_spec_alias_v1"
 SANY_OPERATOR_EXPORT_RANK_LIMIT = 18
 SANY_OPERATOR_EXPORT_MODULE = "SemanticOperatorExportPreflight"
+ALL_PARSER_SUPPORTED_SURFACES_MODE = (
+    "explicit_all_parser_supported_no_contract_surfaces_v1"
+)
 
 
 def sha256(content: bytes) -> str:
@@ -573,6 +576,7 @@ def select_probes(
     count: int = PROBE_COUNT,
     exclude_task_ids: set[str] | None = None,
     sany_operator_export_preflight: bool = False,
+    all_parser_supported_surfaces: bool = False,
     configured_spec_alias_preflight: bool = False,
     operator_export_rank_limit: int = SANY_OPERATOR_EXPORT_RANK_LIMIT,
     jar_path: Path | None = None,
@@ -581,6 +585,10 @@ def select_probes(
 
     if operator_export_rank_limit < 1:
         raise ValueError("operator-export rank limit must be positive")
+    if all_parser_supported_surfaces and not sany_operator_export_preflight:
+        raise ValueError(
+            "all parser-supported surfaces require SANY operator-export preflight"
+        )
     audit = load_yaml(audit_path)
     excluded_ids = exclude_task_ids or set()
     eligible: list[dict[str, Any]] = []
@@ -588,8 +596,17 @@ def select_probes(
     candidates = [
         record
         for record in audit["tasks"]
-        if record["classification"] == CLASSIFICATION
-        and not record["semantic_contract_evidence"]["present"]
+        if not record["semantic_contract_evidence"]["present"]
+        and (
+            (
+                all_parser_supported_surfaces
+                and record.get("parser", {}).get("supported") is True
+            )
+            or (
+                not all_parser_supported_surfaces
+                and record["classification"] == CLASSIFICATION
+            )
+        )
     ]
     candidates.sort(
         key=lambda record: (
@@ -612,11 +629,14 @@ def select_probes(
             reason = "working_tree_semantic_contract_present"
         elif sha256(source) != record["root"]["sha256"]:
             reason = "source_hash_mismatch"
+        elif not configs:
+            reason = "no_imported_config"
         operator_evidence: dict[str, Any] | None = None
         if (
             reason is None
             and has_init_next(source)
             and not configured_spec_alias_preflight
+            and not all_parser_supported_surfaces
         ):
             operator_evidence = {
                 "mode": "textual_root_definitions_v1",
@@ -673,8 +693,6 @@ def select_probes(
                 verified_header_rename(source, record["root"]["module_name"])
             except ValueError:
                 reason = "header_rename_not_verified"
-        if reason is None and not configs:
-            reason = "no_imported_config"
         if reason is not None:
             excluded.append(
                 {
@@ -686,32 +704,38 @@ def select_probes(
             )
             continue
         config = configs[0]
-        eligible.append(
-            {
-                "task_id": task_id,
-                "domain": record["domain"],
-                "manifest_path": record["manifest_path"],
-                "package_path": str(Path(record["manifest_path"]).parent),
-                "source_path": record["root"]["local_path"],
-                "source_bytes": len(source),
-                "source_sha256": record["root"]["sha256"],
-                "module_name": record["root"]["module_name"],
-                "constants": record["declared_surface"]["constants"],
-                "variables": (
-                    operator_evidence.get("state_variables", {}).get(
-                        "names", record["declared_surface"]["variables"]
-                    )
-                    if operator_evidence is not None
-                    and operator_evidence.get("mode") == SANY_OPERATOR_EXPORT_MODE
-                    else record["declared_surface"]["variables"]
-                ),
-                "config_local_path": config["local_path"],
-                "config_upstream_path": config["upstream_path"],
-                "config_sha256": config["sha256"],
-                "init_next_operator_evidence": operator_evidence,
-                "operator_export_candidate_rank": raw_rank,
+        selected = {
+            "task_id": task_id,
+            "domain": record["domain"],
+            "manifest_path": record["manifest_path"],
+            "package_path": str(Path(record["manifest_path"]).parent),
+            "source_path": record["root"]["local_path"],
+            "source_bytes": len(source),
+            "source_sha256": record["root"]["sha256"],
+            "module_name": record["root"]["module_name"],
+            "constants": record["declared_surface"]["constants"],
+            "variables": (
+                operator_evidence.get("state_variables", {}).get(
+                    "names", record["declared_surface"]["variables"]
+                )
+                if operator_evidence is not None
+                and operator_evidence.get("mode") == SANY_OPERATOR_EXPORT_MODE
+                else record["declared_surface"]["variables"]
+            ),
+            "config_local_path": config["local_path"],
+            "config_upstream_path": config["upstream_path"],
+            "config_sha256": config["sha256"],
+            "init_next_operator_evidence": operator_evidence,
+            "operator_export_candidate_rank": raw_rank,
+        }
+        if all_parser_supported_surfaces:
+            selected["surface_audit_evidence"] = {
+                "mode": ALL_PARSER_SUPPORTED_SURFACES_MODE,
+                "classification": record["classification"],
+                "parser": record["parser"],
+                "semantic_contract_present": False,
             }
-        )
+        eligible.append(selected)
     eligible.sort(key=lambda item: (item["source_bytes"], item["task_id"]))
     excluded.sort(key=lambda item: (item["source_bytes"], item["task_id"]))
     return eligible[:count], excluded
@@ -2869,6 +2893,7 @@ def build_report(
     audited_config_binding_retry: bool = False,
     audited_configured_spec_alias_retry: bool = False,
     sany_operator_export_preflight: bool = False,
+    all_parser_supported_surfaces: bool = False,
     operator_export_rank_limit: int = SANY_OPERATOR_EXPORT_RANK_LIMIT,
     probe_count: int = PROBE_COUNT,
 ) -> dict[str, Any]:
@@ -2885,6 +2910,14 @@ def build_report(
         raise ValueError(
             "SANY operator-export and configured-spec alias preflights are "
             "mutually exclusive"
+        )
+    if all_parser_supported_surfaces and not sany_operator_export_preflight:
+        raise ValueError(
+            "all parser-supported surfaces require SANY operator-export preflight"
+        )
+    if all_parser_supported_surfaces and frozen_input is not None:
+        raise ValueError(
+            "all parser-supported surface selection is a live SANY preflight"
         )
     if exclude_report is not None and exclude_reports is not None:
         raise ValueError(
@@ -2921,6 +2954,7 @@ def build_report(
             count=probe_count,
             exclude_task_ids=exclude_ids,
             sany_operator_export_preflight=sany_operator_export_preflight,
+            all_parser_supported_surfaces=all_parser_supported_surfaces,
             configured_spec_alias_preflight=(
                 audited_configured_spec_alias_retry
             ),
@@ -2987,8 +3021,15 @@ def build_report(
     selection: dict[str, Any] = {
         "audit_path": AUDIT.relative_to(ROOT).as_posix(),
         "audit_sha256": sha256(AUDIT.read_bytes()),
-        "classification": CLASSIFICATION,
+        "classification": (
+            None if all_parser_supported_surfaces else CLASSIFICATION
+        ),
         "requires_semantic_contract_absent": True,
+        "surface_selection_policy": (
+            ALL_PARSER_SUPPORTED_SURFACES_MODE
+            if all_parser_supported_surfaces
+            else "high_confidence_declared_surface_only"
+        ),
         "order": ["source_bytes", "task_id"],
         "count": probe_count,
         "requires_verified_init_next": True,
@@ -3079,6 +3120,7 @@ def build_report(
                 else "disabled"
             ),
             "sany_operator_export_preflight": sany_operator_export_preflight,
+            "all_parser_supported_surfaces": all_parser_supported_surfaces,
             "sany_operator_export_policy": (
                 SANY_OPERATOR_EXPORT_MODE
                 if sany_operator_export_preflight
@@ -3184,6 +3226,79 @@ def _validate_init_next_operator_evidence(
         raise ValueError(f"{task['task_id']} SANY toolchain evidence drift")
 
 
+def _validate_surface_selection_evidence(
+    report: dict[str, Any], *, root: Path = ROOT
+) -> None:
+    """Validate the explicit broad-surface selector against the audit and manifests."""
+
+    execution = report["execution"]
+    selection = report["selection"]
+    enabled = execution.get("all_parser_supported_surfaces", False)
+    if enabled not in {True, False}:
+        raise ValueError("all-parser-supported surface flag must be boolean")
+    expected_policy = (
+        ALL_PARSER_SUPPORTED_SURFACES_MODE
+        if enabled
+        else "high_confidence_declared_surface_only"
+    )
+    if selection.get(
+        "surface_selection_policy", "high_confidence_declared_surface_only"
+    ) != expected_policy:
+        raise ValueError("surface selection policy differs")
+    if enabled:
+        if execution.get("sany_operator_export_preflight") is not True:
+            raise ValueError(
+                "all parser-supported surfaces require SANY export preflight"
+            )
+        if selection.get("classification", "missing") is not None:
+            raise ValueError(
+                "broad surface selection must not claim one classification"
+            )
+    elif selection.get("classification") != CLASSIFICATION:
+        raise ValueError("default surface selection classification differs")
+
+    audit_path = root / selection["audit_path"]
+    audit = load_yaml(audit_path)
+    records = {record["task_id"]: record for record in audit["tasks"]}
+    for task in report["tasks"]:
+        evidence = task.get("surface_audit_evidence")
+        if not enabled:
+            if evidence is not None:
+                raise ValueError(
+                    f"{task['task_id']} broad surface evidence requires opt-in"
+                )
+            continue
+        record = records.get(task["task_id"])
+        if record is None:
+            raise ValueError(f"{task['task_id']} is absent from surface audit")
+        expected = {
+            "mode": ALL_PARSER_SUPPORTED_SURFACES_MODE,
+            "classification": record["classification"],
+            "parser": record["parser"],
+            "semantic_contract_present": False,
+        }
+        if evidence != expected:
+            raise ValueError(f"{task['task_id']} surface audit evidence drift")
+        if record["parser"].get("supported") is not True:
+            raise ValueError(f"{task['task_id']} parser is not supported")
+        if record["classification"] == "unsupported_parser_case":
+            raise ValueError(
+                f"{task['task_id']} unsupported parser classification"
+            )
+        manifest = load_yaml(root / task["manifest_path"])
+        configs = imported_configs(manifest)
+        exact_config = {
+            "local_path": task["config_local_path"],
+            "upstream_path": task["config_upstream_path"],
+            "sha256": task["config_sha256"],
+        }
+        if not any(
+            all(config.get(key) == value for key, value in exact_config.items())
+            for config in configs
+        ):
+            raise ValueError(f"{task['task_id']} lacks exact imported config evidence")
+
+
 def validate_report(report: dict[str, Any]) -> None:
     tasks = report["tasks"]
     actual_ids = [task["task_id"] for task in tasks]
@@ -3276,6 +3391,7 @@ def validate_report(report: dict[str, Any]) -> None:
     )
     if export_policy != expected_export_policy:
         raise ValueError("SANY operator-export preflight policy differs")
+    _validate_surface_selection_evidence(report)
     selection_policy = report["selection"].get(
         "init_next_resolution_policy", "textual_root_definitions_only"
     )
@@ -3493,6 +3609,14 @@ def main() -> int:
         ),
     )
     parser.add_argument(
+        "--all-parser-supported-surfaces",
+        action="store_true",
+        help=(
+            "with explicit SANY export preflight, include every parser-supported "
+            "no-contract audit surface instead of high-confidence surfaces only"
+        ),
+    )
+    parser.add_argument(
         "--operator-export-rank-limit",
         type=int,
         default=SANY_OPERATOR_EXPORT_RANK_LIMIT,
@@ -3525,6 +3649,14 @@ def main() -> int:
     if args.sany_operator_export_preflight and args.frozen_input is not None:
         parser.error(
             "--sany-operator-export-preflight cannot be used with --frozen-input"
+        )
+    if (
+        args.all_parser_supported_surfaces
+        and not args.sany_operator_export_preflight
+    ):
+        parser.error(
+            "--all-parser-supported-surfaces requires "
+            "--sany-operator-export-preflight"
         )
     if sum(
         (
@@ -3574,6 +3706,7 @@ def main() -> int:
             args.audited_configured_spec_alias_retry
         ),
         sany_operator_export_preflight=args.sany_operator_export_preflight,
+        all_parser_supported_surfaces=args.all_parser_supported_surfaces,
         operator_export_rank_limit=args.operator_export_rank_limit,
         probe_count=args.probe_count,
     )
