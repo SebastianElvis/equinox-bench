@@ -147,10 +147,13 @@ Thirty executable task packages are committed and pushed:
 
 Each package has at least 20 positive traces, at least 20 negative traces, 12
 retained non-equivalent mutants, and at least four fairness/lasso cases in its
-curation corpus. Release readiness is stricter than package presence: 19
-contracts are statically exact but still need digest-bound executable
-refreezes, and ring-credit termination still needs its newly authored genuine
-PlusCal package translated and verified.
+curation corpus. Release readiness is stricter than package presence: 25 of
+the 30 pilot tasks have executable passing direct/PlusCal evidence, while five
+remain static-ready. Ring-credit termination's genuine PlusCal package is now
+translated and verified; the remaining five are
+`dependency-sensitive-leaderless-commit`, `hazard-protected-ms-queue`,
+`lossy-hinted-handoff-register`, `helped-faa-wait-free-queue`, and
+`byzantine-transaction-fallback`.
 
 The target-aware registry validator now checks this pilot independently of the
 150-task final allocation. The 18/12 domain split is correct. A provenance
@@ -1138,10 +1141,10 @@ Before claiming completion:
    limit and passed only 3/10 and 4/10 semantic gate families on `scored-003`
    and `scored-004`, while its `scored-005` package passed only package/build.
    Complete the remaining predeclared seeds next.
-2. Executably refreeze the 19 statically exact migrated contracts in the order
-   recorded by `docs/STATIC-CONTRACT-MIGRATION.md`. The rolling audit currently
-   has 44 executable passes, 5 static-ready contracts, 0 prompt-only
-   contracts, and 0 blockers across 49 committed tasks; see
+2. Promote the five remaining static-ready contracts in the order recorded by
+   `docs/STATIC-CONTRACT-MIGRATION.md`. The rolling audit currently has 45
+   executable passes, 5 static-ready contracts, 0 prompt-only contracts, and
+   0 blockers across 50 committed tasks; see
    [`docs/OBSERVABLE-API-AUDIT.md`](OBSERVABLE-API-AUDIT.md).
    The first promoted task, `priority-message-resource-pool`, is frozen at
    `e2378d...` with 40/40 traces, 12/12 mutant kills, eight fairness cases,
