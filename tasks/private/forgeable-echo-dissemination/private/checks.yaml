@@ -1,0 +1,26 @@
+schema_version: "1.0"
+task_id: forgeable-echo-dissemination
+oracle_digest: null
+expected_action_coverage: [Broadcast, SendEcho, ReceiveEcho, Deliver]
+minimum_mutants: 12
+positive_trace_count: 20
+negative_trace_count: 20
+fairness_lasso_count: 4
+checks:
+  - {id: execute-small, gate: execution, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, max_states: 500000, check_deadlocks: false, description: Exhaust correct-sender dissemination with one selective Byzantine identity.}
+  - {id: execute-medium, gate: execution, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 300, max_states: 1000000, check_deadlocks: false, description: Exhaust faulty-sender selective initial dissemination.}
+  - {id: execute-edge, gate: execution, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, max_states: 10000, check_deadlocks: false, description: Exhaust the fault-free singleton threshold edge.}
+  - {id: reach-broadcast, gate: non_vacuity, module: Check.tla, config: reach-broadcast.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: The unique initial dissemination is reachable.}
+  - {id: reach-echo, gate: non_vacuity, module: Check.tla, config: reach-echo.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: A correct echo is reachable.}
+  - {id: reach-forgery, gate: positive_inclusion, module: Check.tla, config: reach-faulty.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: A Byzantine source can forge a correct identity before it sends.}
+  - {id: reach-delivery, gate: positive_inclusion, module: Check.tla, config: reach-delivery.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: Threshold delivery is reachable.}
+  - {id: record-forgery, gate: negative_exclusion, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: Every unsent received claim is recorded as forged.}
+  - {id: accept-oracle-basis, gate: under_specification, module: Check.tla, config: reach-delivery.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: A complete correct dissemination remains admitted.}
+  - {id: reject-invalid-projection, gate: over_specification, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: Exhaustive projections obey the source-versus-claim rules and both thresholds.}
+  - {id: hidden-safety, gate: safety, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 300, check_deadlocks: false, description: Selective arbitrary forgery preserves the declared attribution invariants.}
+  - {id: fair-progress, gate: liveness, module: Check.tla, config: liveness-fair.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: Fair correctly claimed echoes establish correct-sender validity.}
+  - {id: unfair-stutter, gate: liveness, module: Check.tla, config: liveness-unfair.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: No fairness permits a started dissemination to stall.}
+  - {id: missing-receive-fairness, gate: liveness, module: Check.tla, config: liveness-no-receive.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: Echo sending alone cannot force receipt.}
+  - {id: missing-deliver-fairness, gate: liveness, module: Check.tla, config: liveness-no-deliver.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: Complete receipt cannot force the final local delivery step without fairness.}
+  - {id: byzantine-sender, gate: robustness, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 300, check_deadlocks: false, description: A faulty sender may choose any correct recipient subset and faulty sources may forge any identity.}
+  - {id: singleton, gate: robustness, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: Zero-fault singleton thresholds collapse correctly.}

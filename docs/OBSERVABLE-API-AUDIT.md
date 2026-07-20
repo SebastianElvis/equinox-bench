@@ -13,15 +13,16 @@ The audit also checks whether required candidate-authored `Safety` and
 `Liveness` operators are actually evaluated. Merely requiring the operator to
 parse is not a property-quality test.
 
-Forty-nine committed tasks were compared against their private
-`Check.tla` modules and configurations. Scored task 5 was added after its
-exact-contract lint and digest-consistent Red Belly evidence freeze.
+Fifty-one committed tasks were compared against their private `Check.tla`
+modules and configurations. The two newest additions are the
+epoch-recovering lossy token-ring variant and the forgeable-identity
+threshold-dissemination variant.
 
 ## Results
 
 | Classification | Tasks | Meaning |
 |---|---:|---|
-| PASS | 44 | Manifest and prompt expose the exact representation used privately, with current executable evidence. |
+| PASS | 46 | Manifest and prompt expose the exact representation used privately, with current executable evidence. |
 | STATIC-READY | 5 | Exact manifest contract passes static lint; digest-bound traces, mutants, goldens, and property controls still require executable refreeze. |
 | PROMPT-ONLY | 0 | No remaining task relies on prose to repair an informal manifest type. |
 | BLOCKER | 0 | No remaining hidden representation choice in the audited set. |
@@ -45,10 +46,12 @@ No hidden action-name or action-arity mismatch was found.
 - `disk-paxos` (repaired and re-frozen after the initial audit)
 - `drift-fenced-quorum-lease` (repaired and re-frozen with fixed-quorum
   liveness and genuine PlusCal parity)
+- `epoch-recovering-lossy-token-ring`
 - `failover-checkpoint-coordination`
 - `fast-paxos` (repaired and re-frozen)
 - `hazard-snapshot-reclamation` (repaired and re-frozen)
 - `flexible-paxos` (repaired and re-frozen)
+- `forgeable-echo-dissemination`
 - `incarnation-fenced-termination` (repaired and re-frozen with genuine PlusCal
   parity)
 - `multipaxos-replicated-log` (repaired and re-frozen)
@@ -92,7 +95,7 @@ No hidden action-name or action-arity mismatch was found.
 
 ### Blockers
 
-No blockers remain in the audited 49-task set.
+No blockers remain in the audited 51-task set.
 
 ### Static-ready contracts awaiting executable refreeze
 
@@ -125,8 +128,8 @@ unfair stuttering schedule and checks the required system fairness directly.
    and failover checkpoint coordination have all been repaired and re-frozen.
 2. Preserve the completed candidate-property diagnostics and counterfactuals
    as task contracts evolve.
-3. Executably refreeze the 19 static-ready contracts in the predeclared serial
-   order. Do not relabel pre-migration evidence.
+3. Executably refreeze the five remaining static-ready contracts in the
+   predeclared serial order. Do not relabel pre-migration evidence.
 4. Apply the implemented `lint-contract` command to every repaired task. It
    rejects undefined type aliases, ambiguous enum atoms, informal prose types,
    and cyclic aliases unless an explicit public type-definition section

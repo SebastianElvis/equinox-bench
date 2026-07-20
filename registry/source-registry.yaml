@@ -612,3 +612,15 @@ sources:
     license_verified: true
     public_tla_exposure: full
     notes: A genuine semantic variant of reliable token-ring mutual exclusion. It adds split lossy transfer, a bounded absence detector, monotonically increasing recovery epochs, and a loss-free final epoch needed for finite-scope liveness. Dijkstra EWD426 and the MIT-licensed TLA+ Examples corpus establish the lineage and recovery motivation; the operational variant is newly authored.
+  - source_id: variant-forgeable-echo-dissemination
+    title: Forgeable-Identity Threshold Dissemination
+    kind: newly_authored_semantic_variant
+    url: https://doi.org/10.1145/4221.214134
+    revision: "TLA+ Examples 47b0e2cc0268836b89f5ce451f38e5df5f1cf773"
+    venue: TLA-AgentBench expert-designed variant
+    year: 2026
+    doi: 10.1145/4221.214134
+    license: CC-BY-4.0 prompt; Apache-2.0 oracle and curation code; MIT source artifact
+    license_verified: true
+    public_tla_exposure: full
+    notes: A genuine semantic variant of authenticated threshold-echo dissemination. It separates actual sources from claimed identities, permits a faulty actual source to forge arbitrary participant claims selectively per receiver, preserves correct-source self-claims and threshold structure, and intentionally removes authenticated relay/agreement guarantees while retaining correct-sender validity under fair genuine traffic. The task models forgeable identity claims, not a complete unauthenticated cryptographic stack. The Bracha-Toueg paper and pinned MIT TLA+ Examples artifact establish the lineage; the operational variant is newly authored.

@@ -166,22 +166,27 @@ artifact, 15 new-oracle, and 4 semantic-variant tasks, rather than the declared
 
 No other current task supports a provenance-only relabel: each remaining
 artifact task is directly grounded in an executable source artifact, and the
-four existing variants make an actual semantic change. The pilot therefore
-remains `in_construction`. To reach 9/15/6 without falsifying provenance,
-replace one distributed artifact slot and one concurrent artifact slot with
-newly constructed variants in the same domains:
+four admitted variants make an actual semantic change. The pilot therefore
+remains `in_construction`. One of the two evidence-honest replacement packages
+is complete but deliberately remains outside the registry until both can be
+admitted atomically:
 
-- replace `threshold-relay-dissemination` in the pilot with an
-  unauthenticated-message variant of that lineage, preserving the participant
-  and threshold structure while changing the authentication assumption; and
+- `forgeable-echo-dissemination` replaces `threshold-relay-dissemination`
+  while preserving the participant and threshold structure and changing the
+  identity-authentication assumption; it has exact final-digest local and
+  pinned-Docker direct/PlusCal evidence, 40/40 traces, and 13/13 mutants.
+
+The remaining package needed to reach 9/15/6 is:
+
 - replace `sequence-ring-multicast` in the pilot with a weak-memory
   release/acquire variant of that lineage using the supplied memory-model
   module.
 
-The two current artifact tasks remain valid curated tasks outside the
-composition-frozen 30-task pilot. The replacements must not enter the registry
-until their prompts, independent oracles, traces, mutants, fairness cases,
-source links, and Docker goldens are complete.
+The two displaced artifact tasks will remain valid curated tasks outside the
+composition-frozen 30-task pilot. Neither replacement enters the registry
+until the release/acquire prompt, independent oracle, traces, mutants,
+fairness cases, source links, and Docker goldens are complete; both rows will
+then change in one validator-passing commit.
 
 Outside the composition-frozen pilot, `epoch-recovering-lossy-token-ring` is
 now the fiftieth committed task package. It is a distributed semantic variant
@@ -192,6 +197,15 @@ traces validate, the evaluator API audit passes, and 14/14 retained mutants
 are killed. Its rationale describes what it models, why it was selected, and
 links both the reliable TLA+ lineage and Dijkstra's recovery source. Pinned
 networkless-Docker refreezes remain required before release acceptance.
+
+`forgeable-echo-dissemination` is the fifty-first committed package and is
+ready for the pilot's distributed semantic-variant slot once the paired
+replacement is complete. A faulty actual source may selectively forge
+multiple claimed identities, while a correct source can claim only itself. At
+final digest `8b0d9d...`, direct TLA+ and genuine PlusCal each pass all ten
+gates locally and in the pinned networkless image with exact 774,437-state
+parity. All 40 traces validate, 13/13 mutants are killed, and the evaluator
+API audit passes all 11 hidden configurations.
 
 Pilot 11, `hazard-protected-ms-queue`, is machine-complete. It composes the
 Michael-Scott lock-free queue with generation-tagged hazard-pointer
@@ -1152,9 +1166,9 @@ Before claiming completion:
    `scored-005` Sol seeds passed only package/build. First replay the seed-2
    Sol package in isolation, then complete the remaining predeclared seeds.
 2. Promote the five remaining static-ready contracts in the order recorded by
-   `docs/STATIC-CONTRACT-MIGRATION.md`. The rolling audit currently has 45
+   `docs/STATIC-CONTRACT-MIGRATION.md`. The rolling audit currently has 46
    executable passes, 5 static-ready contracts, 0 prompt-only contracts, and
-   0 blockers across 50 committed tasks; see
+   0 blockers across 51 committed tasks; see
    [`docs/OBSERVABLE-API-AUDIT.md`](OBSERVABLE-API-AUDIT.md).
    The first promoted task, `priority-message-resource-pool`, is frozen at
    `e2378d...` with 40/40 traces, 12/12 mutant kills, eight fairness cases,
