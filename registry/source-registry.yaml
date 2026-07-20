@@ -624,3 +624,26 @@ sources:
     license_verified: true
     public_tla_exposure: full
     notes: A genuine semantic variant of authenticated threshold-echo dissemination. It separates actual sources from claimed identities, permits a faulty actual source to forge arbitrary participant claims selectively per receiver, preserves correct-source self-claims and threshold structure, and intentionally removes authenticated relay/agreement guarantees while retaining correct-sender validity under fair genuine traffic. The task models forgeable identity claims, not a complete unauthenticated cryptographic stack. The Bracha-Toueg paper and pinned MIT TLA+ Examples artifact establish the lineage; the operational variant is newly authored.
+  - source_id: lmax-disruptor-c11-release-acquire-variant
+    title: Release/Acquire Sequence Ring
+    kind: newly_authored_semantic_variant
+    url: https://github.com/tlaplus/Examples/tree/master/specifications/Disruptor
+    revision: "TLA+ Examples lineage; ISO/IEC 9899:2011 draft N1570"
+    venue: TLA-AgentBench expert-designed variant
+    year: 2026
+    doi: null
+    license: CC-BY-4.0 prompt; Apache-2.0 oracle and curation code; source materials retain their own rights
+    license_verified: true
+    public_tla_exposure: full
+    notes: >-
+      A genuine weak-memory semantic variant of the multi-producer/multi-consumer
+      sequence ring. Claims, ordinary buffered stores, FIFO release flushes,
+      acquire reads, and completion are distinct actions; release publication
+      atomically exposes the modeled cell and marker, while producer buffers
+      may drain out of order across producers. The model is a bounded
+      operational release/acquire abstraction, not full axiomatic C11: it
+      excludes relaxed cell reads, RMW release sequences, compiler reorderings,
+      mixed-size accesses, undefined behavior, and out-of-thin-air executions.
+      The official TLA+ Disruptor model, LMAX technical paper, C11 N1570 draft,
+      and Batty et al. POPL 2011 paper establish the lineage and memory-order
+      boundary.

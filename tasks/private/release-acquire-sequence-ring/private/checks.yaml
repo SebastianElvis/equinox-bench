@@ -1,0 +1,29 @@
+schema_version: "1.0"
+task_id: release-acquire-sequence-ring
+oracle_digest: null
+expected_action_coverage: [BeginWrite, BufferWrite, FlushRelease, FinishWrite, BeginRead, EndRead]
+minimum_mutants: 12
+positive_trace_count: 20
+negative_trace_count: 20
+fairness_lasso_count: 5
+checks:
+  - {id: execute-small, gate: execution, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, max_states: 500000, check_deadlocks: false, description: Exhaust delayed publication with two producers.}
+  - {id: execute-medium, gate: execution, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, max_states: 3000000, check_deadlocks: false, description: Exhaust two producers and two acquire readers through reuse.}
+  - {id: execute-edge, gate: execution, module: Check.tla, config: success-edge.cfg, expected: success, timeout_seconds: 120, max_states: 300000, check_deadlocks: false, description: Exhaust a size-one buffer and reuse.}
+  - {id: reach-claim, gate: non_vacuity, module: Check.tla, config: reach-claimed.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: Claiming does not publish.}
+  - {id: reach-buffer, gate: non_vacuity, module: Check.tla, config: reach-buffered.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: An ordinary store can remain buffered.}
+  - {id: reach-publish, gate: positive_inclusion, module: Check.tla, config: reach-published.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: Release flush publishes cell and marker.}
+  - {id: reach-gap, gate: positive_inclusion, module: Check.tla, config: reach-gap.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: Independent producer buffers can release out of order.}
+  - {id: reach-read, gate: positive_inclusion, module: Check.tla, config: reach-reading.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: Acquire read observes matching release.}
+  - {id: reject-release-before-buffer, gate: negative_exclusion, module: Check.tla, config: success-small.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: Hidden safety and traces reject publication without an ordinary buffered store.}
+  - {id: accept-wrap-basis, gate: under_specification, module: Check.tla, config: reach-wrapped.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: The candidate admits the intended size-one reuse trace basis.}
+  - {id: reject-invalid-projection, gate: over_specification, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, check_deadlocks: false, description: Exhaustive projection preserves release/acquire discipline.}
+  - {id: hidden-safety, gate: safety, module: Check.tla, config: success-medium.cfg, expected: success, timeout_seconds: 600, check_deadlocks: false, description: Independent hidden safety holds.}
+  - {id: candidate-safety, gate: safety, module: Check.tla, config: candidate-safety.cfg, expected: success, timeout_seconds: 120, check_deadlocks: false, description: Candidate Safety is checked separately.}
+  - {id: fair-progress, gate: liveness, module: Check.tla, config: liveness-fair.cfg, expected: success, timeout_seconds: 180, check_deadlocks: false, description: Fair release/acquire continuations complete.}
+  - {id: candidate-liveness, gate: liveness, module: Check.tla, config: candidate-liveness.cfg, expected: success, timeout_seconds: 180, check_deadlocks: false, description: Candidate Liveness is checked separately.}
+  - {id: unfair-stutter, gate: liveness, module: Check.tla, config: liveness-unfair.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: No fairness can strand a buffered store.}
+  - {id: missing-flush-fairness, gate: liveness, module: Check.tla, config: liveness-no-flush.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: A producer can remain buffered forever.}
+  - {id: missing-begin-read-fairness, gate: liveness, module: Check.tla, config: liveness-no-begin.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: Published prefixes need not be acquired.}
+  - {id: missing-end-read-fairness, gate: liveness, module: Check.tla, config: liveness-no-end.cfg, expected: temporal_violation, timeout_seconds: 120, check_deadlocks: false, description: A reader can retain a cell forever.}
+  - {id: size-one-wrap, gate: robustness, module: Check.tla, config: reach-wrapped.cfg, expected: invariant_violation, timeout_seconds: 120, check_deadlocks: false, description: Size-one reuse remains reachable.}

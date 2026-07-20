@@ -118,8 +118,8 @@ Thirty executable task packages are committed and pushed:
 | `hazard-snapshot-reclamation` | concurrent | new oracle | hard |
 | `ring-credit-termination` | distributed | artifact | expert |
 | `term-log-recovery` | distributed | new oracle | expert |
-| `threshold-relay-dissemination` | distributed | artifact | hard |
-| `sequence-ring-multicast` | concurrent | artifact | expert |
+| `forgeable-echo-dissemination` | distributed | semantic variant | hard |
+| `release-acquire-sequence-ring` | concurrent | semantic variant | expert |
 | `two-turnstile-barrier` | concurrent | artifact | expert |
 | `recoverable-atomic-commit` | distributed | semantic variant | expert |
 | `two-phase-commit-with-backup-manager` | distributed | artifact | hard |
@@ -160,33 +160,23 @@ The target-aware registry validator now checks this pilot independently of the
 audit found that `term-log-recovery` had been incorrectly counted as
 artifact-backed in this registry even though its manifest, rationale, fact
 sheet, and source audit all classify its independently authored bounded model
-as `new_oracle`. After correcting that mismatch, the evidence-honest mix is 11
-artifact, 15 new-oracle, and 4 semantic-variant tasks, rather than the declared
-9/15/6 pilot target.
+as `new_oracle`. The evidence-honest correction is now complete: the registry
+contains exactly 9 artifact-backed, 15 new-oracle, and 6 genuine
+semantic-variant tasks, and validates the declared 18/12 domain split and
+9/15/6 provenance target.
 
-No other current task supports a provenance-only relabel: each remaining
-artifact task is directly grounded in an executable source artifact, and the
-four admitted variants make an actual semantic change. The pilot therefore
-remains `in_construction`. One of the two evidence-honest replacement packages
-is complete but deliberately remains outside the registry until both can be
-admitted atomically:
+The two replacements were admitted atomically:
 
 - `forgeable-echo-dissemination` replaces `threshold-relay-dissemination`
   while preserving the participant and threshold structure and changing the
-  identity-authentication assumption; it has exact final-digest local and
-  pinned-Docker direct/PlusCal evidence, 40/40 traces, and 13/13 mutants.
+  identity-authentication assumption; and
+- `release-acquire-sequence-ring` replaces `sequence-ring-multicast` with
+  split ordinary buffering, release publication, and acquire-only reads.
 
-The remaining package needed to reach 9/15/6 is:
-
-- replace `sequence-ring-multicast` in the pilot with a weak-memory
-  release/acquire variant of that lineage using the supplied memory-model
-  module.
-
-The two displaced artifact tasks will remain valid curated tasks outside the
-composition-frozen 30-task pilot. Neither replacement enters the registry
-until the release/acquire prompt, independent oracle, traces, mutants,
-fairness cases, source links, and Docker goldens are complete; both rows will
-then change in one validator-passing commit.
+Both displaced artifact tasks remain valid curated tasks outside the
+composition-frozen 30-task pilot. The pilot remains `in_construction` because
+independent source/model review, adjudication, blind reconstruction, and
+leakage review are still unfinished—not because its composition is invalid.
 
 Outside the composition-frozen pilot, `epoch-recovering-lossy-token-ring` is
 now the fiftieth committed task package. It is a distributed semantic variant
@@ -198,14 +188,13 @@ are killed. Its rationale describes what it models, why it was selected, and
 links both the reliable TLA+ lineage and Dijkstra's recovery source. Pinned
 networkless-Docker refreezes remain required before release acceptance.
 
-`forgeable-echo-dissemination` is the fifty-first committed package and is
-ready for the pilot's distributed semantic-variant slot once the paired
-replacement is complete. A faulty actual source may selectively forge
-multiple claimed identities, while a correct source can claim only itself. At
-final digest `8b0d9d...`, direct TLA+ and genuine PlusCal each pass all ten
-gates locally and in the pinned networkless image with exact 774,437-state
-parity. All 40 traces validate, 13/13 mutants are killed, and the evaluator
-API audit passes all 11 hidden configurations.
+`forgeable-echo-dissemination` is the fifty-first committed package and now
+occupies the pilot's distributed semantic-variant slot. A faulty actual source
+may selectively forge multiple claimed identities, while a correct source can
+claim only itself. At final digest `8b0d9d...`, direct TLA+ and genuine PlusCal
+each pass all ten gates locally and in the pinned networkless image with exact
+774,437-state parity. All 40 traces validate, 13/13 mutants are killed, and
+the evaluator API audit passes all 11 hidden configurations.
 
 `publish-on-ping-reclamation` is the fifty-second committed package. It is a
 new bounded HazardPtrPOP oracle grounded in the PPoPP 2025 paper and archival
@@ -218,6 +207,16 @@ evaluated mutants are killed without timeouts, five fairness cases are
 present, and the evaluator API audit passes 19 configurations. The rationale
 and source audit state the finite SC abstraction and exclude POSIX, full C11,
 allocator reuse, and performance claims.
+
+`release-acquire-sequence-ring` is the fifty-third committed package and
+occupies the pilot's concurrent semantic-variant slot. The task separates
+claim, producer-local ordinary buffering, FIFO release flush, acquire read,
+and completion, while explicitly excluding full axiomatic C11 semantics. At
+final digest `1b9d3b...`, direct TLA+ and genuine PlusCal each pass all ten
+gates locally and in the pinned networkless image with exact 4,346-state
+parity. All 40 traces validate, 12/12 mutants are killed without timeouts,
+five fairness cases distinguish missing progress assumptions, and the
+evaluator API audit passes all 16 configurations.
 
 Pilot 11, `hazard-protected-ms-queue`, is machine-complete. It composes the
 Michael-Scott lock-free queue with generation-tagged hazard-pointer
@@ -1178,9 +1177,9 @@ Before claiming completion:
    `scored-005` Sol seeds passed only package/build. First replay the seed-2
    Sol package in isolation, then complete the remaining predeclared seeds.
 2. Promote the five remaining static-ready contracts in the order recorded by
-   `docs/STATIC-CONTRACT-MIGRATION.md`. The rolling audit currently has 47
+   `docs/STATIC-CONTRACT-MIGRATION.md`. The rolling audit currently has 48
    executable passes, 5 static-ready contracts, 0 prompt-only contracts, and
-   0 blockers across 52 committed tasks; see
+   0 blockers across 53 committed tasks; see
    [`docs/OBSERVABLE-API-AUDIT.md`](OBSERVABLE-API-AUDIT.md).
    The first promoted task, `priority-message-resource-pool`, is frozen at
    `e2378d...` with 40/40 traces, 12/12 mutant kills, eight fairness cases,
