@@ -40,15 +40,15 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     assert data["summary"] == {
         "tasks": 150,
         "by_classification": {
-            "contract_mapping_available": 55,
-            "bounded_config_available": 80,
+            "contract_mapping_available": 56,
+            "bounded_config_available": 79,
             "oracle_only": 15,
         },
         "semantic_blockers": {
             "missing_imported_config": 15,
             "missing_observable_interface": 147,
             "missing_finite_evaluation_dossier": 147,
-            "missing_semantic_contract": 95,
+            "missing_semantic_contract": 94,
         },
         "release_blockers": {
             "license_pending_private_calibration_only": 6,
@@ -96,6 +96,7 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         "kame-separate-counts-orphan-chain",
         "kayadb-wal-crash-recovery",
             "lamport-bakery-model-checker",
+            "lock-history-prophecy-refinement",
             "multiple-consumer-single-producer-queue",
         "parallel-misra-reachability",
             "peterson-lock-refinement",
