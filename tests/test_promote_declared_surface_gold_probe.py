@@ -1,0 +1,335 @@
+from __future__ import annotations
+
+import hashlib
+import importlib.util
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+import yaml
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / "scripts/promote_declared_surface_gold_probe.py"
+
+
+def _module():
+    spec = importlib.util.spec_from_file_location(
+        "promote_declared_surface_gold_probe", SCRIPT
+    )
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def _sha256(content: bytes) -> str:
+    return hashlib.sha256(content).hexdigest()
+
+
+def _pass_record(
+    root: Path,
+    task_id: str,
+    *,
+    module_name: str,
+    constant: bool,
+) -> dict:
+    package = root / "breadth-tasks" / task_id
+    imported = package / "upstream/spec"
+    imported.mkdir(parents=True)
+    constant_line = "CONSTANT Node\n" if constant else ""
+    source = (
+        f"---- MODULE {module_name} ----\n"
+        f"{constant_line}"
+        "VARIABLE state\n"
+        "Init == state = 0\n"
+        "Next == state' = 1 - state\n"
+        "====\n"
+    ).encode()
+    config = b"CONSTANT Node = {n1}\nSPECIFICATION Spec\n" if constant else b""
+    source_path = imported / f"{module_name}.tla"
+    config_path = imported / f"{module_name}.cfg"
+    source_path.write_bytes(source)
+    config_path.write_bytes(config)
+    manifest = {
+        "task_id": task_id,
+        "source": {
+            "root": f"spec/{module_name}.tla",
+            "configs": [f"spec/{module_name}.cfg"],
+        },
+        "local_files": [
+            {
+                "role": "root",
+                "upstream_path": f"spec/{module_name}.tla",
+                "local_path": f"upstream/spec/{module_name}.tla",
+                "sha256": _sha256(source),
+            },
+            {
+                "role": "config",
+                "upstream_path": f"spec/{module_name}.cfg",
+                "local_path": f"upstream/spec/{module_name}.cfg",
+                "sha256": _sha256(config),
+            },
+        ],
+    }
+    (package / "breadth-task.yaml").write_text(
+        yaml.safe_dump(manifest),
+        encoding="utf-8",
+    )
+    module_start = source.index(module_name.encode())
+    candidate = (
+        source[:module_start]
+        + b"Solution"
+        + source[module_start + len(module_name) :]
+    )
+    constants_only = "CONSTANT Node = {n1}" if constant else ""
+    directions = {
+        "oracle_behavior_in_candidate": {
+            "verdict": "pass",
+            "states_generated": 7,
+            "distinct_states": 2,
+            "depth": 2,
+            "duration_seconds": 0.1,
+        },
+        "candidate_behavior_in_oracle": {
+            "verdict": "pass",
+            "states_generated": 7,
+            "distinct_states": 2,
+            "depth": 2,
+            "duration_seconds": 0.2,
+        },
+    }
+    return {
+        "task_id": task_id,
+        "classification": "pass",
+        "package_path": f"breadth-tasks/{task_id}",
+        "manifest_path": f"breadth-tasks/{task_id}/breadth-task.yaml",
+        "source_path": (
+            f"breadth-tasks/{task_id}/upstream/spec/{module_name}.tla"
+        ),
+        "source_sha256": _sha256(source),
+        "module_name": module_name,
+        "header_rename": {
+            "from": module_name,
+            "to": "Solution",
+            "byte_start": module_start,
+            "source_sha256": _sha256(source),
+            "candidate_sha256": _sha256(candidate),
+            "reversible_header_only": True,
+        },
+        "config_local_path": f"upstream/spec/{module_name}.cfg",
+        "config_upstream_path": f"spec/{module_name}.cfg",
+        "config_sha256": _sha256(config),
+        "constants": ["Node"] if constant else [],
+        "variables": ["state"],
+        "scope": {
+            "constants_only": constants_only,
+            "constants_only_sha256": _sha256(constants_only.encode()),
+            "source_config_local_path": f"upstream/spec/{module_name}.cfg",
+            "source_config_upstream_path": f"spec/{module_name}.cfg",
+            "source_config_sha256": _sha256(config),
+        },
+        "directions": directions,
+        "semantic_pass": True,
+        "semantic_equivalence_assessed": True,
+        "official_pass": None,
+    }
+
+
+def _fixture(root: Path) -> tuple[Path, list[dict]]:
+    records = [
+        _pass_record(root, "pass-one", module_name="ProtocolOne", constant=True),
+        {
+            "task_id": "not-a-pass",
+            "classification": "infrastructure_error",
+        },
+        _pass_record(root, "pass-two", module_name="ProtocolTwo", constant=False),
+    ]
+    report = {
+        "schema_version": "1.0",
+        "probe_version": "frozen-fixture-v1",
+        "diagnostic_only": True,
+        "official_pass": None,
+        "tasks": records,
+    }
+    report_path = root / "frozen-report.json"
+    report_path.write_text(
+        json.dumps(report, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    return report_path, records
+
+
+def test_plan_promotes_only_passing_records_deterministically(
+    tmp_path: Path,
+) -> None:
+    module = _module()
+    report_path, _ = _fixture(tmp_path)
+
+    first, first_summary = module.plan_promotions(
+        report_path,
+        root=tmp_path,
+        calibration_stubs=True,
+    )
+    second, second_summary = module.plan_promotions(
+        report_path,
+        root=tmp_path,
+        calibration_stubs=True,
+    )
+
+    assert first == second
+    assert first_summary == second_summary
+    assert first_summary["promoted_task_ids"] == ["pass-one", "pass-two"]
+    assert first_summary["passing_records"] == 2
+    assert first_summary["official_pass"] is None
+    assert len(first) == 6
+    assert not any("not-a-pass" in str(item.path) for item in first)
+
+
+def test_execute_writes_exact_contract_scope_and_evidence_stubs(
+    tmp_path: Path,
+) -> None:
+    module = _module()
+    report_path, _ = _fixture(tmp_path)
+    planned, summary = module.plan_promotions(
+        report_path,
+        root=tmp_path,
+        calibration_stubs=True,
+    )
+
+    module.execute_promotions(planned)
+
+    first = tmp_path / "breadth-tasks/pass-one"
+    contract = yaml.safe_load(
+        (first / "semantic-contract.yaml").read_text(encoding="utf-8")
+    )
+    assert contract["oracle_module"] == "ProtocolOne"
+    assert contract["constants"] == ["Node"]
+    assert contract["variables"] == ["state"]
+    assert (first / "semantic-small.cfg").read_bytes() == (
+        b"CONSTANT Node = {n1}\n"
+    )
+    second = tmp_path / "breadth-tasks/pass-two"
+    assert (second / "semantic-small.cfg").read_bytes() == b""
+    stub = (
+        tmp_path
+        / "docs/calibration/pass-one-bounded-semantic-gold.md"
+    ).read_text(encoding="utf-8")
+    assert summary["report_sha256"] in stub
+    assert "Official pass: `null`" in stub
+    assert "7 | 2 | 2 | 0.1" in stub
+
+
+def test_existing_destination_fails_before_any_other_write(
+    tmp_path: Path,
+) -> None:
+    module = _module()
+    report_path, _ = _fixture(tmp_path)
+    existing = tmp_path / "breadth-tasks/pass-two/semantic-contract.yaml"
+    existing.write_text("user-owned\n", encoding="utf-8")
+
+    with pytest.raises(FileExistsError, match="already exist"):
+        module.plan_promotions(report_path, root=tmp_path)
+
+    assert existing.read_text(encoding="utf-8") == "user-owned\n"
+    assert not (
+        tmp_path / "breadth-tasks/pass-one/semantic-contract.yaml"
+    ).exists()
+
+
+@pytest.mark.parametrize("drift", ["source", "config"])
+def test_source_or_config_hash_drift_fails_closed(
+    tmp_path: Path,
+    drift: str,
+) -> None:
+    module = _module()
+    report_path, records = _fixture(tmp_path)
+    record = records[0]
+    relative = (
+        record["source_path"]
+        if drift == "source"
+        else f"{record['package_path']}/{record['config_local_path']}"
+    )
+    (tmp_path / relative).write_bytes(b"drift\n")
+
+    with pytest.raises(ValueError, match="hash drift"):
+        module.plan_promotions(report_path, root=tmp_path)
+
+
+def test_report_metadata_and_scope_must_match_exact_evidence(
+    tmp_path: Path,
+) -> None:
+    module = _module()
+    report_path, records = _fixture(tmp_path)
+    records[0]["scope"]["constants_only"] = "CONSTANT Node = {other}"
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    report["tasks"] = records
+    report_path.write_text(json.dumps(report), encoding="utf-8")
+
+    with pytest.raises(ValueError, match="constants-only scope"):
+        module.plan_promotions(report_path, root=tmp_path)
+
+
+def test_declared_surface_metadata_must_match_exact_root(tmp_path: Path) -> None:
+    module = _module()
+    report_path, records = _fixture(tmp_path)
+    records[0]["variables"] = ["otherState"]
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    report["tasks"] = records
+    report_path.write_text(json.dumps(report), encoding="utf-8")
+
+    with pytest.raises(ValueError, match="audited.*surface differs"):
+        module.plan_promotions(report_path, root=tmp_path)
+
+
+def test_passing_record_path_traversal_and_official_verdict_fail_closed(
+    tmp_path: Path,
+) -> None:
+    module = _module()
+    report_path, records = _fixture(tmp_path)
+    records[0]["package_path"] = "../outside"
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    report["tasks"] = records
+    report_path.write_text(json.dumps(report), encoding="utf-8")
+    with pytest.raises(ValueError, match="normalized relative path"):
+        module.plan_promotions(report_path, root=tmp_path)
+
+    records[0]["package_path"] = "breadth-tasks/pass-one"
+    records[0]["official_pass"] = True
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    report["tasks"] = records
+    report_path.write_text(json.dumps(report), encoding="utf-8")
+    with pytest.raises(ValueError, match="official_pass must remain null"):
+        module.plan_promotions(report_path, root=tmp_path)
+
+
+def test_dry_run_cli_validates_without_writing(tmp_path: Path) -> None:
+    report_path, _ = _fixture(tmp_path)
+
+    result = subprocess.run(
+        [
+            "uv",
+            "run",
+            "python",
+            str(SCRIPT),
+            str(report_path),
+            "--root",
+            str(tmp_path),
+            "--calibration-stubs",
+            "--dry-run",
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        check=True,
+        text=True,
+    )
+    summary = json.loads(result.stdout)
+
+    assert summary["promoted_task_ids"] == ["pass-one", "pass-two"]
+    assert not (
+        tmp_path / "breadth-tasks/pass-one/semantic-contract.yaml"
+    ).exists()
+    assert not (tmp_path / "docs").exists()

@@ -1,0 +1,116 @@
+# Deterministic declared-surface gold promotion
+
+## Purpose
+
+`scripts/promote_declared_surface_gold_probe.py` converts passing records from
+a frozen declared-surface gold-probe JSON report into permanent task-local
+semantic sidecars. It automates the mechanical promotion step only; it does
+not run TLC, Docker, an agent, or a model, and it never updates readiness,
+scaffolding-audit, scored-slate, or planning registries.
+
+Only records whose `classification` is exactly `pass` are eligible. Every
+eligible record must also preserve:
+
+- `semantic_pass: true`;
+- `semantic_equivalence_assessed: true`;
+- `official_pass: null`; and
+- passing oracle-to-candidate and candidate-to-oracle evidence with positive
+  generated and distinct state counts.
+
+Non-passing records are ignored rather than converted into sidecars.
+
+## Inputs and deterministic outputs
+
+For each passing record, the utility plans:
+
+- `<package>/semantic-contract.yaml`; and
+- `<package>/semantic-small.cfg`.
+
+With `--calibration-stubs`, it also plans
+`docs/calibration/<task-id>-bounded-semantic-gold.md`. The stub records the
+frozen report path and SHA-256, source and configuration hashes, exact state
+counts and durations, `official_pass: null`, and the finite identity-control
+limitations. It is an evidence stub, not a new evaluation.
+
+Contract constants and variables preserve the frozen report order. The finite
+configuration is the report's exact `constants_only` extraction followed by
+one conventional final newline when nonempty; an empty extraction produces a
+zero-byte file. Audited `nullary_operator_overrides`, when present in a future
+report record, are preserved in the contract.
+
+The JSON summary printed by the command includes the frozen report digest,
+probe version, ordered promoted task IDs, every planned path, and the SHA-256
+of every planned file. It always records `official_pass: null`.
+
+## Fail-closed validation
+
+Before writing any file, the utility validates the entire batch:
+
+1. The report is a regular, non-symlink file inside the selected workspace,
+   uses schema version 1.0, is diagnostic-only, and has no official verdict.
+2. Task, package, manifest, root, and configuration paths are normalized and
+   remain inside the workspace and task package.
+3. The exact source and imported configuration bytes match both the frozen
+   report hashes and manifest-local provenance records.
+4. The source is re-parsed with the deterministic scaffolding declaration
+   parser. Its outer module, complete constants, and complete variables must
+   exactly match the frozen record.
+5. Recomputing the candidate by changing only the outer module header must
+   reproduce the recorded byte offset, candidate SHA-256, and reversible
+   rename evidence.
+6. The report's finite scope SHA-256 and source-configuration metadata must
+   agree, and extracting constants again from the imported configuration must
+   reproduce the exact scope text.
+7. The semantic contract must pass its typed identifier, uniqueness,
+   disjointness, and operator-override collision validation.
+8. Every destination parent must remain inside the workspace, all destination
+   paths must be unique, and no destination file or symlink may already
+   exist.
+
+The preflight covers every passing task before `execute_promotions` creates
+anything. Writes use exclusive file creation, so a destination created by
+another process after preflight also causes failure rather than overwrite.
+The utility never edits, merges, or replaces an existing sidecar or
+calibration document.
+
+## Usage
+
+Validate a frozen report and inspect the exact plan without writing:
+
+```sh
+uv run python scripts/promote_declared_surface_gold_probe.py \
+  registry/frozen-probe.json \
+  --dry-run
+```
+
+Promote all passing records:
+
+```sh
+uv run python scripts/promote_declared_surface_gold_probe.py \
+  registry/frozen-probe.json
+```
+
+Promote and create per-task calibration evidence stubs:
+
+```sh
+uv run python scripts/promote_declared_surface_gold_probe.py \
+  registry/frozen-probe.json \
+  --calibration-stubs
+```
+
+An already-promoted batch is expected to fail because its task-local
+destinations exist. This is intentional idempotency-by-refusal: the tool
+cannot silently regenerate files against a changed report or working tree.
+
+## Tests and limitations
+
+`tests/test_promote_declared_surface_gold_probe.py` exercises deterministic
+planning, pass-only selection, exact contract and zero/nonzero scope output,
+optional evidence stubs, dry-run behavior, batch-wide preflight, source and
+configuration drift, scope drift, and declaration-surface drift.
+
+The utility trusts the frozen report's semantic run as evidence only after
+checking its recorded gates. It does not repeat that run, establish unbounded
+equivalence, assess an agent submission, or create an official benchmark
+verdict. Human review remains required before treating a generated
+calibration stub as publication-ready prose.
