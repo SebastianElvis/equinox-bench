@@ -1,0 +1,331 @@
+#!/usr/bin/env python3
+"""Build the exact 150-package breadth/calibration scored slate."""
+
+from __future__ import annotations
+
+import argparse
+import re
+import subprocess
+import sys
+from collections import Counter
+from pathlib import Path
+from typing import Any, Sequence
+
+import yaml
+
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from tla_agent_bench.breadth import BreadthFileRole, BreadthTask  # noqa: E402
+from tla_agent_bench.io import load_model  # noqa: E402
+
+
+OUTPUT = ROOT / "registry" / "scored-slate.yaml"
+GENERATED_AT = "2026-07-21"
+EXPECTED_PACKAGE_COUNT = 153
+EXPECTED_SCORED_COUNT = 150
+EXPECTED_PROVISIONAL_LICENSE_COUNT = 6
+HARD_PILOT_SIZE = 24
+TOP_METRIC_COUNT = 8
+PROVISIONAL_LICENSE = "license_pending_private_calibration_only"
+RESERVE_IDS = (
+    "resource-allocator-refinement",
+    "scheduling-resource-allocator",
+    "simple-resource-allocator",
+)
+VSR_ANCHORS = (
+    "vsr-revisited",
+    "vsr-view-change-assume-new-view-change",
+    "vsr-view-change-incremental-resend",
+)
+CATEGORY_QUOTAS = {
+    "consensus_smr": 20,
+    "byzantine_agreement_broadcast": 12,
+    "election_membership_clocks_snapshots_termination": 20,
+    "transactions_storage_replication_consistency": 22,
+    "reconfiguration_topology_coordination": 16,
+    "mutual_exclusion_locks": 14,
+    "concurrent_data_structures": 14,
+    "scheduling_work_stealing_barriers": 8,
+    "memory_reclamation": 8,
+    "persistent_recoverable_concurrency": 6,
+    "weak_memory": 6,
+    "concurrent_transactions_misc": 4,
+}
+EXPECTED_DOMAINS = {"distributed": 90, "concurrent": 60}
+_WORD = re.compile(r"[A-Za-z0-9_]+")
+_LIST_ITEM = re.compile(r"(?m)^\s*(?:[-*]|\d+\.)\s+")
+_HEADING = re.compile(r"(?m)^#{1,6}\s+")
+
+
+def committed_manifest_paths(root: Path = ROOT) -> list[Path]:
+    """Return only manifests tracked by Git, excluding dirty-tree additions."""
+
+    result = subprocess.run(
+        ["git", "ls-files", "breadth-tasks/*/breadth-task.yaml"],
+        cwd=root,
+        text=True,
+        capture_output=True,
+        check=True,
+    )
+    return [root / line for line in sorted(result.stdout.splitlines()) if line]
+
+
+def _primary_tla_paths(task: BreadthTask, manifest: Path) -> list[Path]:
+    roles = {BreadthFileRole.ROOT, BreadthFileRole.DEPENDENCY}
+    paths = [
+        manifest.parent / item.local_path
+        for item in task.local_files
+        if item.source_id == "primary"
+        and item.role in roles
+        and item.local_path.endswith(".tla")
+    ]
+    if not paths:
+        raise ValueError(f"{task.task_id}: no imported primary TLA+ source files")
+    return sorted(paths)
+
+
+def _metrics(task: BreadthTask, manifest: Path) -> dict[str, Any]:
+    prompt_path = manifest.parent / task.prompt_path
+    prompt = prompt_path.read_text(encoding="utf-8")
+    tla_paths = _primary_tla_paths(task, manifest)
+    root_matches = [
+        manifest.parent / item.local_path
+        for item in task.local_files
+        if item.source_id == "primary"
+        and item.role == BreadthFileRole.ROOT
+        and item.upstream_path == task.source.root
+    ]
+    if len(root_matches) != 1:
+        raise ValueError(f"{task.task_id}: expected exactly one imported root")
+    root_loc = len(root_matches[0].read_text(encoding="utf-8").splitlines())
+    source_loc = sum(
+        len(path.read_text(encoding="utf-8").splitlines()) for path in tla_paths
+    )
+    word_count = len(_WORD.findall(prompt))
+    list_items = len(_LIST_ITEM.findall(prompt))
+    headings = len(_HEADING.findall(prompt))
+    return {
+        "task_id": task.task_id,
+        "source_root": task.source.root,
+        "root_tla_loc": root_loc,
+        "source_tla_loc": source_loc,
+        "prompt_word_count": word_count,
+        "prompt_list_items": list_items,
+        "prompt_headings": headings,
+        "prompt_complexity_score": word_count + (12 * list_items) + (8 * headings),
+    }
+
+
+def _rank_map(
+    metrics: list[dict[str, Any]], field: str
+) -> tuple[dict[str, int], list[str]]:
+    ordered = sorted(metrics, key=lambda item: (-item[field], item["task_id"]))
+    return (
+        {item["task_id"]: index for index, item in enumerate(ordered, start=1)},
+        [item["task_id"] for item in ordered],
+    )
+
+
+def build_hard_pilot(metrics: list[dict[str, Any]]) -> dict[str, Any]:
+    by_id = {item["task_id"]: item for item in metrics}
+    missing_anchors = sorted(set(VSR_ANCHORS).difference(by_id))
+    if missing_anchors:
+        raise ValueError("missing VSR anchors: " + ", ".join(missing_anchors))
+
+    loc_rank, loc_order = _rank_map(metrics, "source_tla_loc")
+    prompt_rank, prompt_order = _rank_map(metrics, "prompt_complexity_score")
+    mandatory = (
+        set(VSR_ANCHORS)
+        | set(loc_order[:TOP_METRIC_COUNT])
+        | set(prompt_order[:TOP_METRIC_COUNT])
+    )
+    combined_order = sorted(
+        metrics,
+        key=lambda item: (
+            loc_rank[item["task_id"]] + prompt_rank[item["task_id"]],
+            loc_rank[item["task_id"]],
+            prompt_rank[item["task_id"]],
+            item["task_id"],
+        ),
+    )
+    selected = set(mandatory)
+    for item in combined_order:
+        if len(selected) >= HARD_PILOT_SIZE:
+            break
+        selected.add(item["task_id"])
+    if len(selected) != HARD_PILOT_SIZE:
+        raise ValueError("hard-pilot selection did not reach its fixed size")
+
+    ordered_selected = [item for item in combined_order if item["task_id"] in selected]
+    records: list[dict[str, Any]] = []
+    for pilot_rank, item in enumerate(ordered_selected, start=1):
+        task_id = item["task_id"]
+        reasons: list[str] = []
+        if task_id in VSR_ANCHORS:
+            reasons.append("vsr_anchor")
+        if task_id in loc_order[:TOP_METRIC_COUNT]:
+            reasons.append("top_8_source_tla_loc")
+        if task_id in prompt_order[:TOP_METRIC_COUNT]:
+            reasons.append("top_8_prompt_complexity")
+        if not reasons:
+            reasons.append("combined_rank_fill")
+        records.append(
+            {
+                "pilot_rank": pilot_rank,
+                **item,
+                "source_tla_loc_rank": loc_rank[task_id],
+                "prompt_complexity_rank": prompt_rank[task_id],
+                "rank_sum": loc_rank[task_id] + prompt_rank[task_id],
+                "selection_reasons": reasons,
+            }
+        )
+    return {
+        "purpose": (
+            "Deterministic early calibration shortlist; it is not a semantic "
+            "readiness set and not a claim that source size predicts task hardness."
+        ),
+        "size": HARD_PILOT_SIZE,
+        "heuristic": {
+            "source_tla_loc": (
+                "Physical lines across imported primary root and dependency "
+                "TLA+ modules."
+            ),
+            "prompt_complexity_score": (
+                "prompt_word_count + 12*prompt_list_items + 8*prompt_headings"
+            ),
+            "selection": (
+                "Include all VSR anchors, the top eight tasks under each metric, "
+                "then fill to 24 by ascending sum of ordinal metric ranks; all "
+                "ties break by task_id."
+            ),
+        },
+        "tasks": records,
+    }
+
+
+def validate_slate(data: dict[str, Any]) -> None:
+    records = data["tasks"]
+    task_ids = [record["task_id"] for record in records]
+    if len(records) != EXPECTED_SCORED_COUNT:
+        raise ValueError(f"expected {EXPECTED_SCORED_COUNT} scored tasks")
+    if task_ids != sorted(task_ids) or len(task_ids) != len(set(task_ids)):
+        raise ValueError("scored task records must be uniquely sorted by task_id")
+    if set(task_ids).intersection(RESERVE_IDS):
+        raise ValueError("a reserve task appears in the scored slate")
+    provisional = sum(record["provisional_license"] for record in records)
+    if provisional != EXPECTED_PROVISIONAL_LICENSE_COUNT:
+        raise ValueError(
+            "provisional-license allocation drifted: "
+            f"expected {EXPECTED_PROVISIONAL_LICENSE_COUNT}, found {provisional}"
+        )
+    domains = Counter(record["domain"] for record in records)
+    categories = Counter(record["category"] for record in records)
+    if dict(domains) != EXPECTED_DOMAINS:
+        raise ValueError(f"domain allocation drifted: {dict(domains)}")
+    if dict(categories) != CATEGORY_QUOTAS:
+        raise ValueError(f"category allocation drifted: {dict(categories)}")
+    pilot_ids = [record["task_id"] for record in data["hard_pilot"]["tasks"]]
+    if len(pilot_ids) != HARD_PILOT_SIZE or len(pilot_ids) != len(set(pilot_ids)):
+        raise ValueError("hard-pilot IDs must be unique and fixed-size")
+    if not set(VSR_ANCHORS).issubset(pilot_ids):
+        raise ValueError("hard pilot must retain all VSR anchors")
+    if not set(pilot_ids).issubset(task_ids):
+        raise ValueError("hard pilot must be a subset of the scored slate")
+
+
+def build_slate(root: Path = ROOT) -> dict[str, Any]:
+    manifests = committed_manifest_paths(root)
+    if len(manifests) != EXPECTED_PACKAGE_COUNT:
+        raise ValueError(
+            f"expected {EXPECTED_PACKAGE_COUNT} committed breadth manifests, "
+            f"found {len(manifests)}"
+        )
+
+    loaded: list[tuple[BreadthTask, Path]] = [
+        (load_model(manifest, BreadthTask), manifest) for manifest in manifests
+    ]
+    all_ids = [task.task_id for task, _ in loaded]
+    if len(all_ids) != len(set(all_ids)):
+        raise ValueError("committed breadth task IDs are not unique")
+    if set(RESERVE_IDS).difference(all_ids):
+        raise ValueError("one or more declared reserve tasks are missing")
+    for task, manifest in loaded:
+        if manifest.parent.name != task.task_id:
+            raise ValueError(
+                f"manifest directory {manifest.parent.name!r} does not match "
+                f"task_id {task.task_id!r}"
+            )
+
+    selected = [
+        (task, manifest) for task, manifest in loaded if task.task_id not in RESERVE_IDS
+    ]
+    records = [
+        {
+            "task_id": task.task_id,
+            "domain": task.domain.value,
+            "category": task.category.value,
+            "manifest_path": manifest.relative_to(root).as_posix(),
+            "provisional_license": (
+                task.source.license.identifier == PROVISIONAL_LICENSE
+            ),
+        }
+        for task, manifest in sorted(selected, key=lambda item: item[0].task_id)
+    ]
+    metrics = [_metrics(task, manifest) for task, manifest in selected]
+    domains = Counter(record["domain"] for record in records)
+    categories = Counter(record["category"] for record in records)
+    provisional = sum(record["provisional_license"] for record in records)
+    data = {
+        "schema_version": "1.0",
+        "slate_version": "breadth-calibration-150-v1",
+        "generated_at": GENERATED_AT,
+        "purpose": (
+            "Exact artifact-backed breadth/calibration selection from committed "
+            "packages; inclusion does not imply hidden semantic-evaluation readiness."
+        ),
+        "reserve_task_ids": list(RESERVE_IDS),
+        "counts": {
+            "committed_packages": len(manifests),
+            "scored_tasks": len(records),
+            "reserve_tasks": len(RESERVE_IDS),
+            "provisional_license_tasks": provisional,
+            "by_domain": dict(sorted(domains.items())),
+            "by_category": {
+                category: categories[category] for category in CATEGORY_QUOTAS
+            },
+        },
+        "tasks": records,
+        "hard_pilot": build_hard_pilot(metrics),
+    }
+    validate_slate(data)
+    return data
+
+
+def render_slate(data: dict[str, Any]) -> str:
+    return yaml.safe_dump(data, sort_keys=False, allow_unicode=True)
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--output", type=Path, default=OUTPUT)
+    args = parser.parse_args(argv)
+    rendered = render_slate(build_slate())
+    if args.check:
+        if (
+            not args.output.is_file()
+            or args.output.read_text(encoding="utf-8") != rendered
+        ):
+            print(f"scored slate drift: regenerate {args.output}", file=sys.stderr)
+            return 1
+        print(f"scored slate is current: {args.output}")
+        return 0
+    args.output.write_text(rendered, encoding="utf-8")
+    print(f"wrote {args.output}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
