@@ -791,6 +791,21 @@ hard_pilot:
       fill to 24 by ascending sum of ordinal metric ranks; all ties break by task_id.
   tasks:
   - pilot_rank: 1
+    task_id: ccf-raft-model-checking
+    source_root: tla/consensus/MCccfraft.tla
+    root_tla_loc: 187
+    source_tla_loc: 2413
+    prompt_word_count: 1779
+    prompt_list_items: 14
+    prompt_headings: 11
+    prompt_complexity_score: 2035
+    source_tla_loc_rank: 5
+    prompt_complexity_rank: 1
+    rank_sum: 6
+    selection_reasons:
+    - top_8_source_tla_loc
+    - top_8_prompt_complexity
+  - pilot_rank: 2
     task_id: kafka-replication-kraft-v3-5
     source_root: kafka_data_replication/kraft/v3.5/kafka_replication_v3_5.tla
     root_tla_loc: 1359
@@ -800,11 +815,11 @@ hard_pilot:
     prompt_headings: 11
     prompt_complexity_score: 839
     source_tla_loc_rank: 4
-    prompt_complexity_rank: 10
-    rank_sum: 14
+    prompt_complexity_rank: 14
+    rank_sum: 18
     selection_reasons:
     - top_8_source_tla_loc
-  - pilot_rank: 2
+  - pilot_rank: 3
     task_id: bookkeeper-ledger-recovery
     source_root: BookKeeperProtocol.tla
     root_tla_loc: 1096
@@ -814,11 +829,26 @@ hard_pilot:
     prompt_headings: 11
     prompt_complexity_score: 881
     source_tla_loc_rank: 16
-    prompt_complexity_rank: 5
-    rank_sum: 21
+    prompt_complexity_rank: 10
+    rank_sum: 26
     selection_reasons:
+    - combined_rank_fill
+  - pilot_rank: 4
+    task_id: vsr-revisited
+    source_root: vsr-revisited/paper/VSR.tla
+    root_tla_loc: 970
+    source_tla_loc: 970
+    prompt_word_count: 1068
+    prompt_list_items: 10
+    prompt_headings: 11
+    prompt_complexity_score: 1276
+    source_tla_loc_rank: 25
+    prompt_complexity_rank: 2
+    rank_sum: 27
+    selection_reasons:
+    - vsr_anchor
     - top_8_prompt_complexity
-  - pilot_rank: 3
+  - pilot_rank: 5
     task_id: zookeeper-zab
     source_root: zookeeper-specifications/protocol-spec/Zab.tla
     root_tla_loc: 1251
@@ -828,11 +858,11 @@ hard_pilot:
     prompt_headings: 11
     prompt_complexity_score: 844
     source_tla_loc_rank: 15
-    prompt_complexity_rank: 9
-    rank_sum: 24
+    prompt_complexity_rank: 13
+    rank_sum: 28
     selection_reasons:
     - combined_rank_fill
-  - pilot_rank: 4
+  - pilot_rank: 6
     task_id: wildfire-cache-coherence
     source_root: Wildfire.tla
     root_tla_loc: 2293
@@ -842,11 +872,26 @@ hard_pilot:
     prompt_headings: 11
     prompt_complexity_score: 758
     source_tla_loc_rank: 3
-    prompt_complexity_rank: 24
-    rank_sum: 27
+    prompt_complexity_rank: 30
+    rank_sum: 33
     selection_reasons:
     - top_8_source_tla_loc
-  - pilot_rank: 5
+  - pilot_rank: 7
+    task_id: vsr-view-change-incremental-resend
+    source_root: vsr-revisited/paper/analysis/01-view-changes/VR_INC_RESEND.tla
+    root_tla_loc: 900
+    source_tla_loc: 900
+    prompt_word_count: 1081
+    prompt_list_items: 5
+    prompt_headings: 11
+    prompt_complexity_score: 1229
+    source_tla_loc_rank: 30
+    prompt_complexity_rank: 3
+    rank_sum: 33
+    selection_reasons:
+    - vsr_anchor
+    - top_8_prompt_complexity
+  - pilot_rank: 8
     task_id: cometbft-proposer-based-timestamp
     source_root: spec/consensus/proposer-based-timestamp/tla/TendermintPBT.tla
     root_tla_loc: 898
@@ -856,25 +901,40 @@ hard_pilot:
     prompt_headings: 11
     prompt_complexity_score: 824
     source_tla_loc_rank: 23
-    prompt_complexity_rank: 12
-    rank_sum: 35
+    prompt_complexity_rank: 16
+    rank_sum: 39
     selection_reasons:
     - combined_rank_fill
-  - pilot_rank: 6
+  - pilot_rank: 9
     task_id: dfinity-ckbtc
     source_root: tla/ckbtc/Ck_BTC.tla
     root_tla_loc: 1420
-    source_tla_loc: 1957
+    source_tla_loc: 2076
     prompt_word_count: 504
     prompt_list_items: 12
     prompt_headings: 11
     prompt_complexity_score: 736
-    source_tla_loc_rank: 7
-    prompt_complexity_rank: 30
-    rank_sum: 37
+    source_tla_loc_rank: 6
+    prompt_complexity_rank: 36
+    rank_sum: 42
     selection_reasons:
     - top_8_source_tla_loc
-  - pilot_rank: 7
+  - pilot_rank: 10
+    task_id: vsr-view-change-assume-new-view-change
+    source_root: vsr-revisited/paper/analysis/01-view-changes/VR_ASSUME_NEWVIEWCHANGE.tla
+    root_tla_loc: 811
+    source_tla_loc: 811
+    prompt_word_count: 943
+    prompt_list_items: 5
+    prompt_headings: 11
+    prompt_complexity_score: 1091
+    source_tla_loc_rank: 36
+    prompt_complexity_rank: 6
+    rank_sum: 42
+    selection_reasons:
+    - vsr_anchor
+    - top_8_prompt_complexity
+  - pilot_rank: 11
     task_id: ubisoft-task-scheduler
     source_root: tla/TaskScheduler.tla
     root_tla_loc: 756
@@ -884,11 +944,25 @@ hard_pilot:
     prompt_headings: 11
     prompt_complexity_score: 951
     source_tla_loc_rank: 38
-    prompt_complexity_rank: 2
-    rank_sum: 40
+    prompt_complexity_rank: 7
+    rank_sum: 45
     selection_reasons:
     - top_8_prompt_complexity
-  - pilot_rank: 8
+  - pilot_rank: 12
+    task_id: azure-bufferpool-wake-before-release-wedge
+    source_root: cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
+    root_tla_loc: 688
+    source_tla_loc: 688
+    prompt_word_count: 957
+    prompt_list_items: 12
+    prompt_headings: 11
+    prompt_complexity_score: 1189
+    source_tla_loc_rank: 42
+    prompt_complexity_rank: 4
+    rank_sum: 46
+    selection_reasons:
+    - top_8_prompt_complexity
+  - pilot_rank: 13
     task_id: dfinity-governance-ledger
     source_root: tla/governance-ledger/Governance_TLC.tla
     root_tla_loc: 17
@@ -898,25 +972,11 @@ hard_pilot:
     prompt_headings: 11
     prompt_complexity_score: 736
     source_tla_loc_rank: 10
-    prompt_complexity_rank: 31
-    rank_sum: 41
+    prompt_complexity_rank: 37
+    rank_sum: 47
     selection_reasons:
     - combined_rank_fill
-  - pilot_rank: 9
-    task_id: azure-bufferpool-wake-before-release-wedge
-    source_root: cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
-    root_tla_loc: 688
-    source_tla_loc: 688
-    prompt_word_count: 923
-    prompt_list_items: 12
-    prompt_headings: 11
-    prompt_complexity_score: 1155
-    source_tla_loc_rank: 42
-    prompt_complexity_rank: 1
-    rank_sum: 43
-    selection_reasons:
-    - top_8_prompt_complexity
-  - pilot_rank: 10
+  - pilot_rank: 14
     task_id: azure-bufferpool-singleflight-recovery
     source_root: cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
     root_tla_loc: 688
@@ -926,11 +986,25 @@ hard_pilot:
     prompt_headings: 11
     prompt_complexity_score: 894
     source_tla_loc_rank: 41
-    prompt_complexity_rank: 3
-    rank_sum: 44
+    prompt_complexity_rank: 8
+    rank_sum: 49
     selection_reasons:
     - top_8_prompt_complexity
-  - pilot_rank: 11
+  - pilot_rank: 15
+    task_id: kame-chunk-allocation
+    source_root: kamepoolalloc/tests/tlaplus/ChunkAlloc_microscopic.tla
+    root_tla_loc: 610
+    source_tla_loc: 610
+    prompt_word_count: 800
+    prompt_list_items: 18
+    prompt_headings: 11
+    prompt_complexity_score: 1104
+    source_tla_loc_rank: 51
+    prompt_complexity_rank: 5
+    rank_sum: 56
+    selection_reasons:
+    - top_8_prompt_complexity
+  - pilot_rank: 16
     task_id: authenticated-byzantine-broadcast
     source_root: specifications/bcastByz/bcastByz.tla
     root_tla_loc: 1146
@@ -940,11 +1014,11 @@ hard_pilot:
     prompt_headings: 11
     prompt_complexity_score: 725
     source_tla_loc_rank: 19
-    prompt_complexity_rank: 32
-    rank_sum: 51
+    prompt_complexity_rank: 38
+    rank_sum: 57
     selection_reasons:
     - combined_rank_fill
-  - pilot_rank: 12
+  - pilot_rank: 17
     task_id: byzantine-paxos-consistency-proof
     source_root: specifications/byzpaxos/BPConProof.tla
     root_tla_loc: 2173
@@ -954,11 +1028,39 @@ hard_pilot:
     prompt_headings: 11
     prompt_complexity_score: 660
     source_tla_loc_rank: 1
-    prompt_complexity_rank: 51
-    rank_sum: 52
+    prompt_complexity_rank: 57
+    rank_sum: 58
     selection_reasons:
     - top_8_source_tla_loc
-  - pilot_rank: 13
+  - pilot_rank: 18
+    task_id: dfinity-sns-swap
+    source_root: tla/sns-swap/Swap.tla
+    root_tla_loc: 905
+    source_tla_loc: 1436
+    prompt_word_count: 449
+    prompt_list_items: 12
+    prompt_headings: 11
+    prompt_complexity_score: 681
+    source_tla_loc_rank: 11
+    prompt_complexity_rank: 48
+    rank_sum: 59
+    selection_reasons:
+    - combined_rank_fill
+  - pilot_rank: 19
+    task_id: dfinity-ledger-archive
+    source_root: tla/ledger-archive/Ledger.tla
+    root_tla_loc: 721
+    source_tla_loc: 1371
+    prompt_word_count: 469
+    prompt_list_items: 11
+    prompt_headings: 11
+    prompt_complexity_score: 689
+    source_tla_loc_rank: 13
+    prompt_complexity_rank: 46
+    rank_sum: 59
+    selection_reasons:
+    - combined_rank_fill
+  - pilot_rank: 20
     task_id: cometbft-light-client-verification
     source_root: spec/light-client/verification/Lightclient_003_draft.tla
     root_tla_loc: 537
@@ -968,11 +1070,11 @@ hard_pilot:
     prompt_headings: 11
     prompt_complexity_score: 751
     source_tla_loc_rank: 27
-    prompt_complexity_rank: 26
-    rank_sum: 53
+    prompt_complexity_rank: 32
+    rank_sum: 59
     selection_reasons:
     - combined_rank_fill
-  - pilot_rank: 14
+  - pilot_rank: 21
     task_id: cometbft-light-client-accountability
     source_root: spec/light-client/accountability/TendermintAcc_004_draft.tla
     root_tla_loc: 601
@@ -982,67 +1084,11 @@ hard_pilot:
     prompt_headings: 11
     prompt_complexity_score: 850
     source_tla_loc_rank: 49
-    prompt_complexity_rank: 7
-    rank_sum: 56
+    prompt_complexity_rank: 11
+    rank_sum: 60
     selection_reasons:
-    - top_8_prompt_complexity
-  - pilot_rank: 15
-    task_id: kame-chunk-allocation
-    source_root: kamepoolalloc/tests/tlaplus/ChunkAlloc_microscopic.tla
-    root_tla_loc: 610
-    source_tla_loc: 610
-    prompt_word_count: 655
-    prompt_list_items: 11
-    prompt_headings: 11
-    prompt_complexity_score: 875
-    source_tla_loc_rank: 51
-    prompt_complexity_rank: 6
-    rank_sum: 57
-    selection_reasons:
-    - top_8_prompt_complexity
-  - pilot_rank: 16
-    task_id: cartesi-optimistic-batch-recovery
-    source_root: docs/recovery/history/optimistic.tla
-    root_tla_loc: 460
-    source_tla_loc: 460
-    prompt_word_count: 646
-    prompt_list_items: 13
-    prompt_headings: 11
-    prompt_complexity_score: 890
-    source_tla_loc_rank: 68
-    prompt_complexity_rank: 4
-    rank_sum: 72
-    selection_reasons:
-    - top_8_prompt_complexity
-  - pilot_rank: 17
-    task_id: cartesi-preemptive-batch-recovery
-    source_root: docs/recovery/preemptive.tla
-    root_tla_loc: 445
-    source_tla_loc: 445
-    prompt_word_count: 601
-    prompt_list_items: 13
-    prompt_headings: 11
-    prompt_complexity_score: 845
-    source_tla_loc_rank: 70
-    prompt_complexity_rank: 8
-    rank_sum: 78
-    selection_reasons:
-    - top_8_prompt_complexity
-  - pilot_rank: 18
-    task_id: ccf-raft-model-checking
-    source_root: tla/consensus/MCccfraft.tla
-    root_tla_loc: 187
-    source_tla_loc: 2413
-    prompt_word_count: 469
-    prompt_list_items: 0
-    prompt_headings: 11
-    prompt_complexity_score: 557
-    source_tla_loc_rank: 5
-    prompt_complexity_rank: 88
-    rank_sum: 93
-    selection_reasons:
-    - top_8_source_tla_loc
-  - pilot_rank: 19
+    - combined_rank_fill
+  - pilot_rank: 22
     task_id: zookeeper-system-3-7
     source_root: zookeeper-specifications/system-spec/zk-3.7/ZkV3_7_0.tla
     root_tla_loc: 2050
@@ -1052,52 +1098,10 @@ hard_pilot:
     prompt_headings: 11
     prompt_complexity_score: 488
     source_tla_loc_rank: 2
-    prompt_complexity_rank: 106
-    rank_sum: 108
+    prompt_complexity_rank: 109
+    rank_sum: 111
     selection_reasons:
     - top_8_source_tla_loc
-  - pilot_rank: 20
-    task_id: vsr-revisited
-    source_root: vsr-revisited/paper/VSR.tla
-    root_tla_loc: 970
-    source_tla_loc: 970
-    prompt_word_count: 449
-    prompt_list_items: 0
-    prompt_headings: 11
-    prompt_complexity_score: 537
-    source_tla_loc_rank: 25
-    prompt_complexity_rank: 95
-    rank_sum: 120
-    selection_reasons:
-    - vsr_anchor
-  - pilot_rank: 21
-    task_id: vsr-view-change-incremental-resend
-    source_root: vsr-revisited/paper/analysis/01-view-changes/VR_INC_RESEND.tla
-    root_tla_loc: 900
-    source_tla_loc: 900
-    prompt_word_count: 417
-    prompt_list_items: 0
-    prompt_headings: 11
-    prompt_complexity_score: 505
-    source_tla_loc_rank: 29
-    prompt_complexity_rank: 105
-    rank_sum: 134
-    selection_reasons:
-    - vsr_anchor
-  - pilot_rank: 22
-    task_id: vsr-view-change-assume-new-view-change
-    source_root: vsr-revisited/paper/analysis/01-view-changes/VR_ASSUME_NEWVIEWCHANGE.tla
-    root_tla_loc: 811
-    source_tla_loc: 811
-    prompt_word_count: 442
-    prompt_list_items: 0
-    prompt_headings: 11
-    prompt_complexity_score: 530
-    source_tla_loc_rank: 36
-    prompt_complexity_rank: 98
-    rank_sum: 134
-    selection_reasons:
-    - vsr_anchor
   - pilot_rank: 23
     task_id: kraft-with-reconfiguration
     source_root: specifications/pull-raft/KRaftWithReconfig.tla
@@ -1107,9 +1111,9 @@ hard_pilot:
     prompt_list_items: 0
     prompt_headings: 11
     prompt_complexity_score: 379
-    source_tla_loc_rank: 6
-    prompt_complexity_rank: 133
-    rank_sum: 139
+    source_tla_loc_rank: 7
+    prompt_complexity_rank: 134
+    rank_sum: 141
     selection_reasons:
     - top_8_source_tla_loc
   - pilot_rank: 24
@@ -1122,7 +1126,7 @@ hard_pilot:
     prompt_headings: 11
     prompt_complexity_score: 355
     source_tla_loc_rank: 8
-    prompt_complexity_rank: 139
-    rank_sum: 147
+    prompt_complexity_rank: 140
+    rank_sum: 148
     selection_reasons:
     - top_8_source_tla_loc
