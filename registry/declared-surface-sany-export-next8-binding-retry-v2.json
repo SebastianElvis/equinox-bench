@@ -1,0 +1,1801 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "audited_config_binding_retry": true,
+    "audited_nullary_self_override_retry": false,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-21",
+  "official_pass": null,
+  "probe_version": "declared-surface-sany-export-next8-binding-retry-v2",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "8889197ee96a71d8eb2715ef6de8a37ffff343b6f4549aae033369a99b4b3cd5",
+    "classification": "high_confidence_declared_surface",
+    "count": 6,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "frozen_input": "registry/declared-surface-sany-export-next8-v2.json",
+    "frozen_input_sha256": "196d7a5baed2414f6b0077f77663b03d6734c0fc34d43d6cf5445206315c2904",
+    "frozen_task_ids": [
+      "cigarette-smokers-synchronization",
+      "distributed-spanning-tree",
+      "parallel-misra-reachability",
+      "disruptor-spmc-apalache",
+      "one-communication-step-consensus",
+      "disruptor-mpmc-apalache"
+    ],
+    "init_next_resolution_policy": "textual_root_definitions_only",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true
+  },
+  "summary": {
+    "by_classification": {
+      "infrastructure_error": 2,
+      "pass": 3,
+      "timeout": 1
+    },
+    "tasks": 6
+  },
+  "tasks": [
+    {
+      "classification": "pass",
+      "config_binding_evidence": {
+        "assignments": [
+          {
+            "assigned_operator": "IngredientsVal",
+            "config_line": 2,
+            "config_text": "Ingredients <- IngredientsVal",
+            "declaration_line": 7,
+            "declaration_text": "CONSTANT",
+            "kind": "root_constant_scope_operator",
+            "name": "Ingredients",
+            "rhs_exact_source_operator": true,
+            "rhs_simple_identifier": true,
+            "root_constant": true,
+            "target_expression": "{\"matches_OF_INGREDIENT\", \"paper_OF_INGREDIENT\", \"tobacco_OF_INGREDIENT\"}"
+          },
+          {
+            "assigned_operator": "OffersVal",
+            "config_line": 3,
+            "config_text": "Offers <- OffersVal",
+            "declaration_line": 7,
+            "declaration_text": "CONSTANT",
+            "kind": "root_constant_scope_operator",
+            "name": "Offers",
+            "rhs_exact_source_operator": true,
+            "rhs_simple_identifier": true,
+            "root_constant": true,
+            "target_expression": "{ IngredientsVal \\ {i} : i \\in IngredientsVal }"
+          }
+        ],
+        "config_local_path": "upstream/specifications/CigaretteSmokers/APCigaretteSmokers.cfg",
+        "config_sha256": "e2c79167e24cbfd383f4f499a7f104c31e5f18ae10b0727b51e5ae11320a9c83",
+        "direct_local_modules": [],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "APCigaretteSmokers",
+            "source_path": "breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/APCigaretteSmokers.tla",
+            "source_sha256": "80d8f65ff08a20a3e6aae6c2bf1c44f9aa5ee3d3fe6f52af0f501ea139dda9c0"
+          }
+        ],
+        "root_operator_environment": {
+          "module": "APCigaretteSmokers",
+          "operators": [
+            {
+              "expression": "{\"matches_OF_INGREDIENT\", \"paper_OF_INGREDIENT\", \"tobacco_OF_INGREDIENT\"}",
+              "name": "IngredientsVal",
+              "parameters": []
+            },
+            {
+              "expression": "{ IngredientsVal \\ {i} : i \\in IngredientsVal }",
+              "name": "OffersVal",
+              "parameters": []
+            }
+          ],
+          "source_path": "breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/APCigaretteSmokers.tla",
+          "source_sha256": "80d8f65ff08a20a3e6aae6c2bf1c44f9aa5ee3d3fe6f52af0f501ea139dda9c0"
+        },
+        "scanned_local_modules": [
+          {
+            "module": "APCigaretteSmokers",
+            "source_path": "breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/APCigaretteSmokers.tla",
+            "source_sha256": "80d8f65ff08a20a3e6aae6c2bf1c44f9aa5ee3d3fe6f52af0f501ea139dda9c0"
+          },
+          {
+            "module": "CigaretteSmokers",
+            "source_path": "breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/CigaretteSmokers.tla",
+            "source_sha256": "c0dc0ebf3fef3e95be8f7173197f6798f4c2ada5e99aa34fcadc9f71bececa51"
+          }
+        ],
+        "source_path": "breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/APCigaretteSmokers.tla",
+        "source_sha256": "80d8f65ff08a20a3e6aae6c2bf1c44f9aa5ee3d3fe6f52af0f501ea139dda9c0"
+      },
+      "config_local_path": "upstream/specifications/CigaretteSmokers/APCigaretteSmokers.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_operators": {
+        "IngredientsVal": "{\"matches_OF_INGREDIENT\", \"paper_OF_INGREDIENT\", \"tobacco_OF_INGREDIENT\"}",
+        "OffersVal": "{ IngredientsVal \\ {i} : i \\in IngredientsVal }"
+      },
+      "config_scope_substitutions": {
+        "Ingredients": "IngredientsVal",
+        "Offers": "OffersVal"
+      },
+      "config_sha256": "e2c79167e24cbfd383f4f499a7f104c31e5f18ae10b0727b51e5ae11320a9c83",
+      "config_upstream_path": "specifications/CigaretteSmokers/APCigaretteSmokers.cfg",
+      "constants": [
+        "Ingredients",
+        "Offers"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 2,
+          "distinct_states": 6,
+          "duration_seconds": 0.638959874999955,
+          "states_generated": 21,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 2,
+          "distinct_states": 6,
+          "duration_seconds": 0.6440141260000019,
+          "states_generated": 21,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "concurrent",
+      "error": null,
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 34,
+        "candidate_sha256": "1c6a2607e7eb248e5cdba8d27b6d974ae41186a656c62ca88eb1445721fc1d48",
+        "from": "APCigaretteSmokers",
+        "reversible_header_only": true,
+        "source_sha256": "80d8f65ff08a20a3e6aae6c2bf1c44f9aa5ee3d3fe6f52af0f501ea139dda9c0",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {},
+      "init_next_operator_evidence": {
+        "manifest": {
+          "path": "breadth-tasks/cigarette-smokers-synchronization/breadth-task.yaml",
+          "sha256": "78983e67184fae7cf6f04a282bd850f4791d064e2ed38a17637ce06497f5e6b4"
+        },
+        "mode": "source_grounded_sany_operator_export_v1",
+        "module_closure": [
+          {
+            "bytes": 853,
+            "local_path": "breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/APCigaretteSmokers.tla",
+            "module": "APCigaretteSmokers",
+            "sha256": "80d8f65ff08a20a3e6aae6c2bf1c44f9aa5ee3d3fe6f52af0f501ea139dda9c0"
+          },
+          {
+            "bytes": 2942,
+            "local_path": "breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/CigaretteSmokers.tla",
+            "module": "CigaretteSmokers",
+            "sha256": "c0dc0ebf3fef3e95be8f7173197f6798f4c2ada5e99aa34fcadc9f71bececa51"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_alias": "ExportedInit",
+            "name": "Init",
+            "preflight_reference": "Init"
+          },
+          "next": {
+            "export_alias": "ExportedNext",
+            "name": "Next",
+            "preflight_reference": "Next"
+          }
+        },
+        "passed": true,
+        "preflight_module": {
+          "module": "SemanticOperatorExportPreflight",
+          "sha256": "fcbc2a6153249587a049abaa61bfcc22ac04f1e654665f2c37c2f31a7ba11816"
+        },
+        "result": {
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "72c26e6dbc77a98965f727cf8c4a1c3f17379e645e213e64e591812b044ae8da",
+          "timed_out": false
+        },
+        "root": {
+          "module": "APCigaretteSmokers",
+          "source_path": "breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/APCigaretteSmokers.tla",
+          "source_sha256": "80d8f65ff08a20a3e6aae6c2bf1c44f9aa5ee3d3fe6f52af0f501ea139dda9c0"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 13,
+              "declaration_module": "APCigaretteSmokers",
+              "declaration_path": "breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/APCigaretteSmokers.tla",
+              "declaration_sha256": "80d8f65ff08a20a3e6aae6c2bf1c44f9aa5ee3d3fe6f52af0f501ea139dda9c0",
+              "declaration_text": "VARIABLE",
+              "export_path": [],
+              "name": "smokers"
+            },
+            {
+              "declaration_line": 13,
+              "declaration_module": "APCigaretteSmokers",
+              "declaration_path": "breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/APCigaretteSmokers.tla",
+              "declaration_sha256": "80d8f65ff08a20a3e6aae6c2bf1c44f9aa5ee3d3fe6f52af0f501ea139dda9c0",
+              "declaration_text": "VARIABLE",
+              "export_path": [],
+              "name": "dealer"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "smokers",
+            "dealer"
+          ]
+        },
+        "toolchain": {
+          "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+          "sany_class": "tla2sany.SANY"
+        }
+      },
+      "manifest_path": "breadth-tasks/cigarette-smokers-synchronization/breadth-task.yaml",
+      "module_name": "APCigaretteSmokers",
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 14,
+      "package_path": "breadth-tasks/cigarette-smokers-synchronization",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANTS\n  Ingredients <- IngredientsVal\n  Offers <- OffersVal",
+        "constants_only_sha256": "f7b8d5ed734bfa4b2f4555d213436e712ea102acb49dd4cc3e1e95464bda47c9",
+        "source_config_local_path": "upstream/specifications/CigaretteSmokers/APCigaretteSmokers.cfg",
+        "source_config_sha256": "e2c79167e24cbfd383f4f499a7f104c31e5f18ae10b0727b51e5ae11320a9c83",
+        "source_config_upstream_path": "specifications/CigaretteSmokers/APCigaretteSmokers.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 853,
+      "source_path": "breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/APCigaretteSmokers.tla",
+      "source_sha256": "80d8f65ff08a20a3e6aae6c2bf1c44f9aa5ee3d3fe6f52af0f501ea139dda9c0",
+      "task_id": "cigarette-smokers-synchronization",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "smokers",
+        "dealer"
+      ]
+    },
+    {
+      "classification": "pass",
+      "config_binding_evidence": {
+        "assignments": [
+          {
+            "assigned_operator": "NoPrntVal",
+            "config_line": 6,
+            "config_text": "NoPrnt <- NoPrntVal",
+            "declaration_line": 7,
+            "declaration_text": "CONSTANTS",
+            "kind": "root_constant_scope_operator",
+            "name": "NoPrnt",
+            "rhs_exact_source_operator": true,
+            "rhs_simple_identifier": true,
+            "root_constant": true,
+            "target_expression": "\"noprnt_OF_PROC\""
+          },
+          {
+            "assigned_operator": "ProcVal",
+            "config_line": 5,
+            "config_text": "Proc <- ProcVal",
+            "declaration_line": 7,
+            "declaration_text": "CONSTANTS",
+            "kind": "root_constant_scope_operator",
+            "name": "Proc",
+            "rhs_exact_source_operator": true,
+            "rhs_simple_identifier": true,
+            "root_constant": true,
+            "target_expression": "{ \"p1_OF_PROC\", \"p2_OF_PROC\", \"p3_OF_PROC\" }"
+          },
+          {
+            "assigned_operator": "nbrsVal",
+            "config_line": 8,
+            "config_text": "nbrs <- nbrsVal",
+            "declaration_line": 7,
+            "declaration_text": "CONSTANTS",
+            "kind": "root_constant_scope_operator",
+            "name": "nbrs",
+            "rhs_exact_source_operator": true,
+            "rhs_simple_identifier": true,
+            "root_constant": true,
+            "target_expression": "{ <<\"p1_OF_PROC\", \"p2_OF_PROC\">>, <<\"p2_OF_PROC\", \"p1_OF_PROC\">>, <<\"p2_OF_PROC\", \"p3_OF_PROC\">>, <<\"p3_OF_PROC\", \"p2_OF_PROC\">> }"
+          },
+          {
+            "assigned_operator": "rootVal",
+            "config_line": 7,
+            "config_text": "root <- rootVal",
+            "declaration_line": 7,
+            "declaration_text": "CONSTANTS",
+            "kind": "root_constant_scope_operator",
+            "name": "root",
+            "rhs_exact_source_operator": true,
+            "rhs_simple_identifier": true,
+            "root_constant": true,
+            "target_expression": "\"p1_OF_PROC\""
+          }
+        ],
+        "config_local_path": "upstream/specifications/spanning/APspanning.cfg",
+        "config_sha256": "e62536c56344905f04964b168b002ec635bf980025a851e3e654c62197505285",
+        "direct_local_modules": [],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "APspanning",
+            "source_path": "breadth-tasks/distributed-spanning-tree/upstream/specifications/spanning/APspanning.tla",
+            "source_sha256": "40fe5524348094ba798effb2c0abd80c91f089f5f6b1aa62cac8a85547888c13"
+          }
+        ],
+        "root_operator_environment": {
+          "module": "APspanning",
+          "operators": [
+            {
+              "expression": "\"noprnt_OF_PROC\"",
+              "name": "NoPrntVal",
+              "parameters": []
+            },
+            {
+              "expression": "{ \"p1_OF_PROC\", \"p2_OF_PROC\", \"p3_OF_PROC\" }",
+              "name": "ProcVal",
+              "parameters": []
+            },
+            {
+              "expression": "{ <<\"p1_OF_PROC\", \"p2_OF_PROC\">>, <<\"p2_OF_PROC\", \"p1_OF_PROC\">>, <<\"p2_OF_PROC\", \"p3_OF_PROC\">>, <<\"p3_OF_PROC\", \"p2_OF_PROC\">> }",
+              "name": "nbrsVal",
+              "parameters": []
+            },
+            {
+              "expression": "\"p1_OF_PROC\"",
+              "name": "rootVal",
+              "parameters": []
+            }
+          ],
+          "source_path": "breadth-tasks/distributed-spanning-tree/upstream/specifications/spanning/APspanning.tla",
+          "source_sha256": "40fe5524348094ba798effb2c0abd80c91f089f5f6b1aa62cac8a85547888c13"
+        },
+        "scanned_local_modules": [
+          {
+            "module": "APspanning",
+            "source_path": "breadth-tasks/distributed-spanning-tree/upstream/specifications/spanning/APspanning.tla",
+            "source_sha256": "40fe5524348094ba798effb2c0abd80c91f089f5f6b1aa62cac8a85547888c13"
+          },
+          {
+            "module": "spanning",
+            "source_path": "breadth-tasks/distributed-spanning-tree/upstream/specifications/spanning/spanning.tla",
+            "source_sha256": "878e917b075f6cd2bfa2a2d0083c1c66e9eb47fe2baaed41dd9a0a28fbcb2c36"
+          }
+        ],
+        "source_path": "breadth-tasks/distributed-spanning-tree/upstream/specifications/spanning/APspanning.tla",
+        "source_sha256": "40fe5524348094ba798effb2c0abd80c91f089f5f6b1aa62cac8a85547888c13"
+      },
+      "config_local_path": "upstream/specifications/spanning/APspanning.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_operators": {
+        "NoPrntVal": "\"noprnt_OF_PROC\"",
+        "ProcVal": "{ \"p1_OF_PROC\", \"p2_OF_PROC\", \"p3_OF_PROC\" }",
+        "nbrsVal": "{ <<\"p1_OF_PROC\", \"p2_OF_PROC\">>, <<\"p2_OF_PROC\", \"p1_OF_PROC\">>, <<\"p2_OF_PROC\", \"p3_OF_PROC\">>, <<\"p3_OF_PROC\", \"p2_OF_PROC\">> }",
+        "rootVal": "\"p1_OF_PROC\""
+      },
+      "config_scope_substitutions": {
+        "NoPrnt": "NoPrntVal",
+        "Proc": "ProcVal",
+        "nbrs": "nbrsVal",
+        "root": "rootVal"
+      },
+      "config_sha256": "e62536c56344905f04964b168b002ec635bf980025a851e3e654c62197505285",
+      "config_upstream_path": "specifications/spanning/APspanning.cfg",
+      "constants": [
+        "NoPrnt",
+        "Proc",
+        "nbrs",
+        "root"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 9,
+          "distinct_states": 26,
+          "duration_seconds": 0.6635705419998885,
+          "states_generated": 396,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 9,
+          "distinct_states": 26,
+          "duration_seconds": 0.6549911669999346,
+          "states_generated": 396,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "distributed",
+      "error": null,
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 38,
+        "candidate_sha256": "2db7da875b513977119de102903f5ce935f1c2ce83fc5d105b07ab095f4065fc",
+        "from": "APspanning",
+        "reversible_header_only": true,
+        "source_sha256": "40fe5524348094ba798effb2c0abd80c91f089f5f6b1aa62cac8a85547888c13",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {},
+      "init_next_operator_evidence": {
+        "manifest": {
+          "path": "breadth-tasks/distributed-spanning-tree/breadth-task.yaml",
+          "sha256": "afb6d7fa6798f29aa08e46100a796f5b439067d0948823a74d064f44ed569686"
+        },
+        "mode": "source_grounded_sany_operator_export_v1",
+        "module_closure": [
+          {
+            "bytes": 949,
+            "local_path": "breadth-tasks/distributed-spanning-tree/upstream/specifications/spanning/APspanning.tla",
+            "module": "APspanning",
+            "sha256": "40fe5524348094ba798effb2c0abd80c91f089f5f6b1aa62cac8a85547888c13"
+          },
+          {
+            "bytes": 2235,
+            "local_path": "breadth-tasks/distributed-spanning-tree/upstream/specifications/spanning/spanning.tla",
+            "module": "spanning",
+            "sha256": "878e917b075f6cd2bfa2a2d0083c1c66e9eb47fe2baaed41dd9a0a28fbcb2c36"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_alias": "ExportedInit",
+            "name": "Init",
+            "preflight_reference": "Init"
+          },
+          "next": {
+            "export_alias": "ExportedNext",
+            "name": "Next",
+            "preflight_reference": "Next"
+          }
+        },
+        "passed": true,
+        "preflight_module": {
+          "module": "SemanticOperatorExportPreflight",
+          "sha256": "44219df0ea5c3f957e1050228b05c478c7ea87254db0b8d2e21d8227c668c9ee"
+        },
+        "result": {
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "11594f586084e590ff03da8411599f0436d9d5aea5ae8212078ea6d0a8871914",
+          "timed_out": false
+        },
+        "root": {
+          "module": "APspanning",
+          "source_path": "breadth-tasks/distributed-spanning-tree/upstream/specifications/spanning/APspanning.tla",
+          "source_sha256": "40fe5524348094ba798effb2c0abd80c91f089f5f6b1aa62cac8a85547888c13"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 17,
+              "declaration_module": "APspanning",
+              "declaration_path": "breadth-tasks/distributed-spanning-tree/upstream/specifications/spanning/APspanning.tla",
+              "declaration_sha256": "40fe5524348094ba798effb2c0abd80c91f089f5f6b1aa62cac8a85547888c13",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "prnt"
+            },
+            {
+              "declaration_line": 17,
+              "declaration_module": "APspanning",
+              "declaration_path": "breadth-tasks/distributed-spanning-tree/upstream/specifications/spanning/APspanning.tla",
+              "declaration_sha256": "40fe5524348094ba798effb2c0abd80c91f089f5f6b1aa62cac8a85547888c13",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "rpt"
+            },
+            {
+              "declaration_line": 17,
+              "declaration_module": "APspanning",
+              "declaration_path": "breadth-tasks/distributed-spanning-tree/upstream/specifications/spanning/APspanning.tla",
+              "declaration_sha256": "40fe5524348094ba798effb2c0abd80c91f089f5f6b1aa62cac8a85547888c13",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "msg"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "prnt",
+            "rpt",
+            "msg"
+          ]
+        },
+        "toolchain": {
+          "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+          "sany_class": "tla2sany.SANY"
+        }
+      },
+      "manifest_path": "breadth-tasks/distributed-spanning-tree/breadth-task.yaml",
+      "module_name": "APspanning",
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 16,
+      "package_path": "breadth-tasks/distributed-spanning-tree",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANTS\n  Proc <- ProcVal\n  NoPrnt <- NoPrntVal\n  root <- rootVal\n  nbrs <- nbrsVal",
+        "constants_only_sha256": "865b6e10755cc9395badd16f9b31fc8d53002f76f118590ca2c589e6d86ebc39",
+        "source_config_local_path": "upstream/specifications/spanning/APspanning.cfg",
+        "source_config_sha256": "e62536c56344905f04964b168b002ec635bf980025a851e3e654c62197505285",
+        "source_config_upstream_path": "specifications/spanning/APspanning.cfg"
+      },
+      "selection_rank": 2,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 949,
+      "source_path": "breadth-tasks/distributed-spanning-tree/upstream/specifications/spanning/APspanning.tla",
+      "source_sha256": "40fe5524348094ba798effb2c0abd80c91f089f5f6b1aa62cac8a85547888c13",
+      "task_id": "distributed-spanning-tree",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "prnt",
+        "rpt",
+        "msg"
+      ]
+    },
+    {
+      "classification": "pass",
+      "config_binding_evidence": {
+        "assignments": [
+          {
+            "assigned_operator": "NodesVal",
+            "config_line": 5,
+            "config_text": "Nodes <- NodesVal",
+            "declaration_line": 7,
+            "declaration_text": "CONSTANT",
+            "kind": "root_constant_scope_operator",
+            "name": "Nodes",
+            "rhs_exact_source_operator": true,
+            "rhs_simple_identifier": true,
+            "root_constant": true,
+            "target_expression": "{ \"n1_OF_NODE\", \"n2_OF_NODE\", \"n3_OF_NODE\" }"
+          },
+          {
+            "assigned_operator": "ProcsVal",
+            "config_line": 8,
+            "config_text": "Procs <- ProcsVal",
+            "declaration_line": 7,
+            "declaration_text": "CONSTANT",
+            "kind": "root_constant_scope_operator",
+            "name": "Procs",
+            "rhs_exact_source_operator": true,
+            "rhs_simple_identifier": true,
+            "root_constant": true,
+            "target_expression": "{ \"p1_OF_PROC\", \"p2_OF_PROC\" }"
+          },
+          {
+            "assigned_operator": "RootVal",
+            "config_line": 7,
+            "config_text": "Root <- RootVal",
+            "declaration_line": 7,
+            "declaration_text": "CONSTANT",
+            "kind": "root_constant_scope_operator",
+            "name": "Root",
+            "rhs_exact_source_operator": true,
+            "rhs_simple_identifier": true,
+            "root_constant": true,
+            "target_expression": "\"n1_OF_NODE\""
+          },
+          {
+            "assigned_operator": "SuccVal",
+            "config_line": 6,
+            "config_text": "Succ <- SuccVal",
+            "declaration_line": 7,
+            "declaration_text": "CONSTANT",
+            "kind": "root_constant_scope_operator",
+            "name": "Succ",
+            "rhs_exact_source_operator": true,
+            "rhs_simple_identifier": true,
+            "root_constant": true,
+            "target_expression": "[ n \\in NodesVal |-> NodesVal \\ {n} ]"
+          }
+        ],
+        "config_local_path": "upstream/specifications/MisraReachability/APParReach.cfg",
+        "config_sha256": "f90ea4628f6abef0821b2d064cf4c2115c706483114c6bd0b7b10004525ced62",
+        "direct_local_modules": [],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "APParReach",
+            "source_path": "breadth-tasks/parallel-misra-reachability/upstream/specifications/MisraReachability/APParReach.tla",
+            "source_sha256": "332a28d6cce37977f41f0738da3037683a45b33225f364f4575c9354730c0caa"
+          }
+        ],
+        "root_operator_environment": {
+          "module": "APParReach",
+          "operators": [
+            {
+              "expression": "{ \"n1_OF_NODE\", \"n2_OF_NODE\", \"n3_OF_NODE\" }",
+              "name": "NodesVal",
+              "parameters": []
+            },
+            {
+              "expression": "{ \"p1_OF_PROC\", \"p2_OF_PROC\" }",
+              "name": "ProcsVal",
+              "parameters": []
+            },
+            {
+              "expression": "\"n1_OF_NODE\"",
+              "name": "RootVal",
+              "parameters": []
+            },
+            {
+              "expression": "[ n \\in NodesVal |-> NodesVal \\ {n} ]",
+              "name": "SuccVal",
+              "parameters": []
+            }
+          ],
+          "source_path": "breadth-tasks/parallel-misra-reachability/upstream/specifications/MisraReachability/APParReach.tla",
+          "source_sha256": "332a28d6cce37977f41f0738da3037683a45b33225f364f4575c9354730c0caa"
+        },
+        "scanned_local_modules": [
+          {
+            "module": "APParReach",
+            "source_path": "breadth-tasks/parallel-misra-reachability/upstream/specifications/MisraReachability/APParReach.tla",
+            "source_sha256": "332a28d6cce37977f41f0738da3037683a45b33225f364f4575c9354730c0caa"
+          },
+          {
+            "module": "ParReach",
+            "source_path": "breadth-tasks/parallel-misra-reachability/upstream/specifications/MisraReachability/ParReach.tla",
+            "source_sha256": "9d830d1f015a7ec320c4a93ea2af4287ee886caa09acbf1ca6434fa2d7ef9d3c"
+          },
+          {
+            "module": "Reachability",
+            "source_path": "breadth-tasks/parallel-misra-reachability/upstream/specifications/MisraReachability/Reachability.tla",
+            "source_sha256": "00d8f9751c26e8eb5fd542fa569b123ff6fb961e71325f4765887dc3b4d1dfae"
+          },
+          {
+            "module": "Reachable",
+            "source_path": "breadth-tasks/parallel-misra-reachability/upstream/specifications/MisraReachability/Reachable.tla",
+            "source_sha256": "4ebb3f079b1bb76361b0473b26b8c833dedf6b0437f422b7b02c4514dcf32a12"
+          }
+        ],
+        "source_path": "breadth-tasks/parallel-misra-reachability/upstream/specifications/MisraReachability/APParReach.tla",
+        "source_sha256": "332a28d6cce37977f41f0738da3037683a45b33225f364f4575c9354730c0caa"
+      },
+      "config_local_path": "upstream/specifications/MisraReachability/APParReach.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_operators": {
+        "NodesVal": "{ \"n1_OF_NODE\", \"n2_OF_NODE\", \"n3_OF_NODE\" }",
+        "ProcsVal": "{ \"p1_OF_PROC\", \"p2_OF_PROC\" }",
+        "RootVal": "\"n1_OF_NODE\"",
+        "SuccVal": "[ n \\in NodesVal |-> NodesVal \\ {n} ]"
+      },
+      "config_scope_substitutions": {
+        "Nodes": "NodesVal",
+        "Procs": "ProcsVal",
+        "Root": "RootVal",
+        "Succ": "SuccVal"
+      },
+      "config_sha256": "f90ea4628f6abef0821b2d064cf4c2115c706483114c6bd0b7b10004525ced62",
+      "config_upstream_path": "specifications/MisraReachability/APParReach.cfg",
+      "constants": [
+        "Nodes",
+        "Procs",
+        "Root",
+        "Succ"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 24,
+          "distinct_states": 2094,
+          "duration_seconds": 0.7159572919999846,
+          "states_generated": 6868,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 24,
+          "distinct_states": 2094,
+          "duration_seconds": 0.7016237919999639,
+          "states_generated": 6868,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "concurrent",
+      "error": null,
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 37,
+        "candidate_sha256": "70d3dd81795a1aa1fd1aef5281022f494c4360e71dbbd79da489a0b1cbed30f1",
+        "from": "APParReach",
+        "reversible_header_only": true,
+        "source_sha256": "332a28d6cce37977f41f0738da3037683a45b33225f364f4575c9354730c0caa",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {},
+      "init_next_operator_evidence": {
+        "manifest": {
+          "path": "breadth-tasks/parallel-misra-reachability/breadth-task.yaml",
+          "sha256": "65e880ed709985311291b2f00f7a0fc94b793bd2b02560ccce80e9d04356666a"
+        },
+        "mode": "source_grounded_sany_operator_export_v1",
+        "module_closure": [
+          {
+            "bytes": 995,
+            "local_path": "breadth-tasks/parallel-misra-reachability/upstream/specifications/MisraReachability/APParReach.tla",
+            "module": "APParReach",
+            "sha256": "332a28d6cce37977f41f0738da3037683a45b33225f364f4575c9354730c0caa"
+          },
+          {
+            "bytes": 13085,
+            "local_path": "breadth-tasks/parallel-misra-reachability/upstream/specifications/MisraReachability/ParReach.tla",
+            "module": "ParReach",
+            "sha256": "9d830d1f015a7ec320c4a93ea2af4287ee886caa09acbf1ca6434fa2d7ef9d3c"
+          },
+          {
+            "bytes": 4307,
+            "local_path": "breadth-tasks/parallel-misra-reachability/upstream/specifications/MisraReachability/Reachability.tla",
+            "module": "Reachability",
+            "sha256": "00d8f9751c26e8eb5fd542fa569b123ff6fb961e71325f4765887dc3b4d1dfae"
+          },
+          {
+            "bytes": 14102,
+            "local_path": "breadth-tasks/parallel-misra-reachability/upstream/specifications/MisraReachability/Reachable.tla",
+            "module": "Reachable",
+            "sha256": "4ebb3f079b1bb76361b0473b26b8c833dedf6b0437f422b7b02c4514dcf32a12"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_alias": "ExportedInit",
+            "name": "Init",
+            "preflight_reference": "Init"
+          },
+          "next": {
+            "export_alias": "ExportedNext",
+            "name": "Next",
+            "preflight_reference": "Next"
+          }
+        },
+        "passed": true,
+        "preflight_module": {
+          "module": "SemanticOperatorExportPreflight",
+          "sha256": "8dfb736a4473b03428f6110450ea81efaf258773ccc730fc128c92a9c95370f2"
+        },
+        "result": {
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "d297898844409fc29ab536c48785789668ac65e516df8b19c4e254672b10b886",
+          "timed_out": false
+        },
+        "root": {
+          "module": "APParReach",
+          "source_path": "breadth-tasks/parallel-misra-reachability/upstream/specifications/MisraReachability/APParReach.tla",
+          "source_sha256": "332a28d6cce37977f41f0738da3037683a45b33225f364f4575c9354730c0caa"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 17,
+              "declaration_module": "APParReach",
+              "declaration_path": "breadth-tasks/parallel-misra-reachability/upstream/specifications/MisraReachability/APParReach.tla",
+              "declaration_sha256": "332a28d6cce37977f41f0738da3037683a45b33225f364f4575c9354730c0caa",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "marked"
+            },
+            {
+              "declaration_line": 17,
+              "declaration_module": "APParReach",
+              "declaration_path": "breadth-tasks/parallel-misra-reachability/upstream/specifications/MisraReachability/APParReach.tla",
+              "declaration_sha256": "332a28d6cce37977f41f0738da3037683a45b33225f364f4575c9354730c0caa",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "vroot"
+            },
+            {
+              "declaration_line": 17,
+              "declaration_module": "APParReach",
+              "declaration_path": "breadth-tasks/parallel-misra-reachability/upstream/specifications/MisraReachability/APParReach.tla",
+              "declaration_sha256": "332a28d6cce37977f41f0738da3037683a45b33225f364f4575c9354730c0caa",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "pc"
+            },
+            {
+              "declaration_line": 17,
+              "declaration_module": "APParReach",
+              "declaration_path": "breadth-tasks/parallel-misra-reachability/upstream/specifications/MisraReachability/APParReach.tla",
+              "declaration_sha256": "332a28d6cce37977f41f0738da3037683a45b33225f364f4575c9354730c0caa",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "u"
+            },
+            {
+              "declaration_line": 17,
+              "declaration_module": "APParReach",
+              "declaration_path": "breadth-tasks/parallel-misra-reachability/upstream/specifications/MisraReachability/APParReach.tla",
+              "declaration_sha256": "332a28d6cce37977f41f0738da3037683a45b33225f364f4575c9354730c0caa",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "toVroot"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "marked",
+            "vroot",
+            "pc",
+            "u",
+            "toVroot"
+          ]
+        },
+        "toolchain": {
+          "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+          "sany_class": "tla2sany.SANY"
+        }
+      },
+      "manifest_path": "breadth-tasks/parallel-misra-reachability/breadth-task.yaml",
+      "module_name": "APParReach",
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 17,
+      "package_path": "breadth-tasks/parallel-misra-reachability",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANTS\n  Nodes <- NodesVal\n  Succ <- SuccVal\n  Root <- RootVal\n  Procs <- ProcsVal",
+        "constants_only_sha256": "945b035391afe189a252f29b064bc6a9681a8a0912bc562d1e4eb58dc5b0f2af",
+        "source_config_local_path": "upstream/specifications/MisraReachability/APParReach.cfg",
+        "source_config_sha256": "f90ea4628f6abef0821b2d064cf4c2115c706483114c6bd0b7b10004525ced62",
+        "source_config_upstream_path": "specifications/MisraReachability/APParReach.cfg"
+      },
+      "selection_rank": 3,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 995,
+      "source_path": "breadth-tasks/parallel-misra-reachability/upstream/specifications/MisraReachability/APParReach.tla",
+      "source_sha256": "332a28d6cce37977f41f0738da3037683a45b33225f364f4575c9354730c0caa",
+      "task_id": "parallel-misra-reachability",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "marked",
+        "vroot",
+        "pc",
+        "u",
+        "toVroot"
+      ]
+    },
+    {
+      "classification": "infrastructure_error",
+      "config_binding_evidence": {
+        "assignments": [
+          {
+            "assigned_operator": "ReadersVal",
+            "config_line": 9,
+            "config_text": "Readers <- ReadersVal",
+            "declaration_line": 7,
+            "declaration_text": "CONSTANTS",
+            "kind": "root_constant_scope_operator",
+            "name": "Readers",
+            "rhs_exact_source_operator": true,
+            "rhs_simple_identifier": true,
+            "root_constant": true,
+            "target_expression": "{ \"r1_OF_THREAD\", \"r2_OF_THREAD\" }"
+          },
+          {
+            "assigned_operator": "WritersVal",
+            "config_line": 8,
+            "config_text": "Writers <- WritersVal",
+            "declaration_line": 7,
+            "declaration_text": "CONSTANTS",
+            "kind": "root_constant_scope_operator",
+            "name": "Writers",
+            "rhs_exact_source_operator": true,
+            "rhs_simple_identifier": true,
+            "root_constant": true,
+            "target_expression": "{ \"w_OF_THREAD\" }"
+          }
+        ],
+        "config_local_path": "upstream/specifications/Disruptor/APDisruptor_SPMC.cfg",
+        "config_sha256": "50dd4ce685423dd63d0bf0a96739356bb2eb833c317c16920d6b86d4e7d1f393",
+        "direct_local_modules": [],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "APDisruptor_SPMC",
+            "source_path": "breadth-tasks/disruptor-spmc-apalache/upstream/specifications/Disruptor/APDisruptor_SPMC.tla",
+            "source_sha256": "08d0de05055752ef3dcd8c484992c330180dfd2738d62922c61c5f78e8315e72"
+          }
+        ],
+        "root_operator_environment": {
+          "module": "APDisruptor_SPMC",
+          "operators": [
+            {
+              "expression": "{ \"r1_OF_THREAD\", \"r2_OF_THREAD\" }",
+              "name": "ReadersVal",
+              "parameters": []
+            },
+            {
+              "expression": "{ \"w_OF_THREAD\" }",
+              "name": "WritersVal",
+              "parameters": []
+            }
+          ],
+          "source_path": "breadth-tasks/disruptor-spmc-apalache/upstream/specifications/Disruptor/APDisruptor_SPMC.tla",
+          "source_sha256": "08d0de05055752ef3dcd8c484992c330180dfd2738d62922c61c5f78e8315e72"
+        },
+        "scanned_local_modules": [
+          {
+            "module": "APDisruptor_SPMC",
+            "source_path": "breadth-tasks/disruptor-spmc-apalache/upstream/specifications/Disruptor/APDisruptor_SPMC.tla",
+            "source_sha256": "08d0de05055752ef3dcd8c484992c330180dfd2738d62922c61c5f78e8315e72"
+          },
+          {
+            "module": "Disruptor_SPMC",
+            "source_path": "breadth-tasks/disruptor-spmc-apalache/upstream/specifications/Disruptor/Disruptor_SPMC.tla",
+            "source_sha256": "a739a1b027d1ffa3281f987f02beee409ee934f5e9b361daf9ebd16704b5f749"
+          },
+          {
+            "module": "RingBuffer",
+            "source_path": "breadth-tasks/disruptor-spmc-apalache/upstream/specifications/Disruptor/RingBuffer.tla",
+            "source_sha256": "f60ddf3c9bcef2c38baaf02bbdb858c2596f6ebd2c4444c6071c0afb1f165dcc"
+          }
+        ],
+        "source_path": "breadth-tasks/disruptor-spmc-apalache/upstream/specifications/Disruptor/APDisruptor_SPMC.tla",
+        "source_sha256": "08d0de05055752ef3dcd8c484992c330180dfd2738d62922c61c5f78e8315e72"
+      },
+      "config_local_path": "upstream/specifications/Disruptor/APDisruptor_SPMC.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_operators": {
+        "ReadersVal": "{ \"r1_OF_THREAD\", \"r2_OF_THREAD\" }",
+        "WritersVal": "{ \"w_OF_THREAD\" }"
+      },
+      "config_scope_substitutions": {
+        "Readers": "ReadersVal",
+        "Writers": "WritersVal"
+      },
+      "config_sha256": "50dd4ce685423dd63d0bf0a96739356bb2eb833c317c16920d6b86d4e7d1f393",
+      "config_upstream_path": "specifications/Disruptor/APDisruptor_SPMC.cfg",
+      "constants": [
+        "MaxPublished",
+        "NULL",
+        "Readers",
+        "Size",
+        "Writers"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "rsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-disruptor-spmc-apalache-pxk1rrgb/Solution.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/tlabench-semantic-disruptor-spmc-apalache-pxk1rrgb/APDisruptor_SPMC.tla\nParsing file /tmp/tlabench-semantic-disruptor-spmc-apalache-pxk1rrgb/Disruptor_SPMC.tla\nParsing file /tmp/tlabench-semantic-disruptor-spmc-apalache-pxk1rrgb/RingBuffer.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module RingBuffer\nSemantic processing of module Disruptor_SPMC\nSemantic processing of module Solution\nSemantic errors:\n\n*** Warnings: 1\n\nline 42, col 1 to line 42, col 23 of module Solution\n\nMultiple declarations or definitions for symbol Range.  \nThis duplicates the one at line 40, col 1 to line 40, col 38 of module Solution.\n\n\n\nSemantic processing of module APDisruptor_SPMC\nSemantic errors:\n\n*** Warnings: 2\n\nline 42, col 1 to line 42, col 23 of module Solution\n\nMultiple declarations or definitions for symbol Range.  \nThis duplicates the one at line 40, col 1 to line 40, col 38 of module Solution.\n\n\nline 42, col 1 to line 42, col 23 of module APDisruptor_SPMC\n\nMultiple declarations or definitions for symbol Range.  \nThis duplicates the one at line 40, col 1 to line 40, col 38 of module APDisruptor_SPMC.\n\n\n\nSemantic processing of module SemanticCandidateToOracle\nSemantic errors:\n\n*** Warnings: 2\n\nline 42, col 1 to line 42, col 23 of module Solution\n\nMultiple declarations or definitions for symbol Range.  \nThis duplicates the one at line 40, col 1 to line 40, col 38 of module Solution.\n\n\nline 42, col 1 to line 42, col 23 of module APDisruptor_SPMC\n\nMultiple declarations or definitions for symbol Range.  \nThis duplicates the one at line 40, col 1 to line 40, col 38 of module APDisruptor_SPMC.\n\n\n\n",
+            "tlc_exit_code": 255,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 94 and seed 6399906866880203822 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 68] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nError: TLC threw an unexpected exception.\nThis was probably caused by an error in the spec or model.\nSee the User Output or TLC Console for clues to what happened.\nThe exception was a tlc2.tool.ConfigFileException\n: TLC found an error in the configuration file at line 8\nIt was expecting = or <-, but did not find it.\nFinished in 00s at (2026-07-20 22:12:57)\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 0.09970104199987873,
+          "states_generated": null,
+          "verdict": "infrastructure_error"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "Naturals.tla\nParsing file /tmp/tlabench-semantic-disruptor-spmc-apalache-pxk1rrgb/APDisruptor_SPMC.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/tlabench-semantic-disruptor-spmc-apalache-pxk1rrgb/Solution.tla\nParsing file /tmp/tlabench-semantic-disruptor-spmc-apalache-pxk1rrgb/Disruptor_SPMC.tla\nParsing file /tmp/tlabench-semantic-disruptor-spmc-apalache-pxk1rrgb/RingBuffer.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module RingBuffer\nSemantic processing of module Disruptor_SPMC\nSemantic processing of module APDisruptor_SPMC\nSemantic errors:\n\n*** Warnings: 1\n\nline 42, col 1 to line 42, col 23 of module APDisruptor_SPMC\n\nMultiple declarations or definitions for symbol Range.  \nThis duplicates the one at line 40, col 1 to line 40, col 38 of module APDisruptor_SPMC.\n\n\n\nSemantic processing of module Solution\nSemantic errors:\n\n*** Warnings: 2\n\nline 42, col 1 to line 42, col 23 of module APDisruptor_SPMC\n\nMultiple declarations or definitions for symbol Range.  \nThis duplicates the one at line 40, col 1 to line 40, col 38 of module APDisruptor_SPMC.\n\n\nline 42, col 1 to line 42, col 23 of module Solution\n\nMultiple declarations or definitions for symbol Range.  \nThis duplicates the one at line 40, col 1 to line 40, col 38 of module Solution.\n\n\n\nSemantic processing of module SemanticOracleToCandidate\nSemantic errors:\n\n*** Warnings: 2\n\nline 42, col 1 to line 42, col 23 of module APDisruptor_SPMC\n\nMultiple declarations or definitions for symbol Range.  \nThis duplicates the one at line 40, col 1 to line 40, col 38 of module APDisruptor_SPMC.\n\n\nline 42, col 1 to line 42, col 23 of module Solution\n\nMultiple declarations or definitions for symbol Range.  \nThis duplicates the one at line 40, col 1 to line 40, col 38 of module Solution.\n\n\n\n",
+            "tlc_exit_code": 255,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 81 and seed 3629944834262756914 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 27] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nError: TLC threw an unexpected exception.\nThis was probably caused by an error in the spec or model.\nSee the User Output or TLC Console for clues to what happened.\nThe exception was a tlc2.tool.ConfigFileException\n: TLC found an error in the configuration file at line 8\nIt was expecting = or <-, but did not find it.\nFinished in 00s at (2026-07-20 22:12:57)\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 0.09294675000001007,
+          "states_generated": null,
+          "verdict": "infrastructure_error"
+        }
+      },
+      "docker_returncode": 2,
+      "domain": "concurrent",
+      "error": "exact identity probe did not pass: infrastructure_error, infrastructure_error",
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 35,
+        "candidate_sha256": "28ff5c1779fe76b48c15d4c81b59aed9bcaafca1c0eeb21a52692b846b8738b7",
+        "from": "APDisruptor_SPMC",
+        "reversible_header_only": true,
+        "source_sha256": "08d0de05055752ef3dcd8c484992c330180dfd2738d62922c61c5f78e8315e72",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {},
+      "init_next_operator_evidence": {
+        "manifest": {
+          "path": "breadth-tasks/disruptor-spmc-apalache/breadth-task.yaml",
+          "sha256": "2dde888a36620c053bd56a78cd7f018b2108c8f4fbbc50341a4ac1ecfa0c63ee"
+        },
+        "mode": "source_grounded_sany_operator_export_v1",
+        "module_closure": [
+          {
+            "bytes": 1467,
+            "local_path": "breadth-tasks/disruptor-spmc-apalache/upstream/specifications/Disruptor/APDisruptor_SPMC.tla",
+            "module": "APDisruptor_SPMC",
+            "sha256": "08d0de05055752ef3dcd8c484992c330180dfd2738d62922c61c5f78e8315e72"
+          },
+          {
+            "bytes": 6607,
+            "local_path": "breadth-tasks/disruptor-spmc-apalache/upstream/specifications/Disruptor/Disruptor_SPMC.tla",
+            "module": "Disruptor_SPMC",
+            "sha256": "a739a1b027d1ffa3281f987f02beee409ee934f5e9b361daf9ebd16704b5f749"
+          },
+          {
+            "bytes": 3762,
+            "local_path": "breadth-tasks/disruptor-spmc-apalache/upstream/specifications/Disruptor/RingBuffer.tla",
+            "module": "RingBuffer",
+            "sha256": "f60ddf3c9bcef2c38baaf02bbdb858c2596f6ebd2c4444c6071c0afb1f165dcc"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_alias": "ExportedInit",
+            "name": "Init",
+            "preflight_reference": "Init"
+          },
+          "next": {
+            "export_alias": "ExportedNext",
+            "name": "Next",
+            "preflight_reference": "Next"
+          }
+        },
+        "passed": true,
+        "preflight_module": {
+          "module": "SemanticOperatorExportPreflight",
+          "sha256": "476a0c2b92dcb63f52de35e524043bc044b87dbb9fcf05875f24f65d8af67c74"
+        },
+        "result": {
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "ab83a02c1bbee74bf3fe31e7de802b3f95938491232956b269840d4e57dbb553",
+          "timed_out": false
+        },
+        "root": {
+          "module": "APDisruptor_SPMC",
+          "source_path": "breadth-tasks/disruptor-spmc-apalache/upstream/specifications/Disruptor/APDisruptor_SPMC.tla",
+          "source_sha256": "08d0de05055752ef3dcd8c484992c330180dfd2738d62922c61c5f78e8315e72"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 19,
+              "declaration_module": "APDisruptor_SPMC",
+              "declaration_path": "breadth-tasks/disruptor-spmc-apalache/upstream/specifications/Disruptor/APDisruptor_SPMC.tla",
+              "declaration_sha256": "08d0de05055752ef3dcd8c484992c330180dfd2738d62922c61c5f78e8315e72",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "ringbuffer"
+            },
+            {
+              "declaration_line": 19,
+              "declaration_module": "APDisruptor_SPMC",
+              "declaration_path": "breadth-tasks/disruptor-spmc-apalache/upstream/specifications/Disruptor/APDisruptor_SPMC.tla",
+              "declaration_sha256": "08d0de05055752ef3dcd8c484992c330180dfd2738d62922c61c5f78e8315e72",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "published"
+            },
+            {
+              "declaration_line": 19,
+              "declaration_module": "APDisruptor_SPMC",
+              "declaration_path": "breadth-tasks/disruptor-spmc-apalache/upstream/specifications/Disruptor/APDisruptor_SPMC.tla",
+              "declaration_sha256": "08d0de05055752ef3dcd8c484992c330180dfd2738d62922c61c5f78e8315e72",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "read"
+            },
+            {
+              "declaration_line": 19,
+              "declaration_module": "APDisruptor_SPMC",
+              "declaration_path": "breadth-tasks/disruptor-spmc-apalache/upstream/specifications/Disruptor/APDisruptor_SPMC.tla",
+              "declaration_sha256": "08d0de05055752ef3dcd8c484992c330180dfd2738d62922c61c5f78e8315e72",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "pc"
+            },
+            {
+              "declaration_line": 19,
+              "declaration_module": "APDisruptor_SPMC",
+              "declaration_path": "breadth-tasks/disruptor-spmc-apalache/upstream/specifications/Disruptor/APDisruptor_SPMC.tla",
+              "declaration_sha256": "08d0de05055752ef3dcd8c484992c330180dfd2738d62922c61c5f78e8315e72",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "consumed"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "ringbuffer",
+            "published",
+            "read",
+            "pc",
+            "consumed"
+          ]
+        },
+        "toolchain": {
+          "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+          "sany_class": "tla2sany.SANY"
+        }
+      },
+      "manifest_path": "breadth-tasks/disruptor-spmc-apalache/breadth-task.yaml",
+      "module_name": "APDisruptor_SPMC",
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 19,
+      "package_path": "breadth-tasks/disruptor-spmc-apalache",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANTS\n  MaxPublished = 4\n  Writers <- WritersVal\n  Readers <- ReadersVal\n  Size = 4\n  NULL = -1",
+        "constants_only_sha256": "10d1f233c38cb0a17d7630d178d1671eb20a726d148d47677302e589c8331134",
+        "source_config_local_path": "upstream/specifications/Disruptor/APDisruptor_SPMC.cfg",
+        "source_config_sha256": "50dd4ce685423dd63d0bf0a96739356bb2eb833c317c16920d6b86d4e7d1f393",
+        "source_config_upstream_path": "specifications/Disruptor/APDisruptor_SPMC.cfg"
+      },
+      "selection_rank": 4,
+      "semantic_equivalence_assessed": false,
+      "semantic_pass": null,
+      "source_bytes": 1467,
+      "source_path": "breadth-tasks/disruptor-spmc-apalache/upstream/specifications/Disruptor/APDisruptor_SPMC.tla",
+      "source_sha256": "08d0de05055752ef3dcd8c484992c330180dfd2738d62922c61c5f78e8315e72",
+      "task_id": "disruptor-spmc-apalache",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "ringbuffer",
+        "published",
+        "read",
+        "pc",
+        "consumed"
+      ]
+    },
+    {
+      "classification": "timeout",
+      "config_binding_evidence": {
+        "assignments": [
+          {
+            "assigned_operator": "BottomVal",
+            "config_line": 6,
+            "config_text": "Bottom <- BottomVal",
+            "declaration_line": 7,
+            "declaration_text": "CONSTANT",
+            "kind": "root_constant_scope_operator",
+            "name": "Bottom",
+            "rhs_exact_source_operator": true,
+            "rhs_simple_identifier": true,
+            "root_constant": true,
+            "target_expression": "\"bottom_OF_VALUE\""
+          },
+          {
+            "assigned_operator": "ValuesVal",
+            "config_line": 5,
+            "config_text": "Values <- ValuesVal",
+            "declaration_line": 7,
+            "declaration_text": "CONSTANT",
+            "kind": "root_constant_scope_operator",
+            "name": "Values",
+            "rhs_exact_source_operator": true,
+            "rhs_simple_identifier": true,
+            "root_constant": true,
+            "target_expression": "{ \"v1_OF_VALUE\", \"v2_OF_VALUE\" }"
+          }
+        ],
+        "config_local_path": "upstream/specifications/c1cs/APc1cs.cfg",
+        "config_sha256": "66da9a9c13e1f1d22c238460fbf381c438961ecc073ee6b225a6b358671da0ff",
+        "direct_local_modules": [],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "APc1cs",
+            "source_path": "breadth-tasks/one-communication-step-consensus/upstream/specifications/c1cs/APc1cs.tla",
+            "source_sha256": "d09488e62cdf94f7313e62e521cea9d7b62150cd4ce457659d3435dbc6e90270"
+          }
+        ],
+        "root_operator_environment": {
+          "module": "APc1cs",
+          "operators": [
+            {
+              "expression": "\"bottom_OF_VALUE\"",
+              "name": "BottomVal",
+              "parameters": []
+            },
+            {
+              "expression": "{ \"v1_OF_VALUE\", \"v2_OF_VALUE\" }",
+              "name": "ValuesVal",
+              "parameters": []
+            }
+          ],
+          "source_path": "breadth-tasks/one-communication-step-consensus/upstream/specifications/c1cs/APc1cs.tla",
+          "source_sha256": "d09488e62cdf94f7313e62e521cea9d7b62150cd4ce457659d3435dbc6e90270"
+        },
+        "scanned_local_modules": [
+          {
+            "module": "APc1cs",
+            "source_path": "breadth-tasks/one-communication-step-consensus/upstream/specifications/c1cs/APc1cs.tla",
+            "source_sha256": "d09488e62cdf94f7313e62e521cea9d7b62150cd4ce457659d3435dbc6e90270"
+          },
+          {
+            "module": "c1cs",
+            "source_path": "breadth-tasks/one-communication-step-consensus/upstream/specifications/c1cs/c1cs.tla",
+            "source_sha256": "ee222e8a5a7defc2d449ec30ee24053036560b6b7f1107ab2ab115427fb53af0"
+          }
+        ],
+        "source_path": "breadth-tasks/one-communication-step-consensus/upstream/specifications/c1cs/APc1cs.tla",
+        "source_sha256": "d09488e62cdf94f7313e62e521cea9d7b62150cd4ce457659d3435dbc6e90270"
+      },
+      "config_local_path": "upstream/specifications/c1cs/APc1cs.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_operators": {
+        "BottomVal": "\"bottom_OF_VALUE\"",
+        "ValuesVal": "{ \"v1_OF_VALUE\", \"v2_OF_VALUE\" }"
+      },
+      "config_scope_substitutions": {
+        "Bottom": "BottomVal",
+        "Values": "ValuesVal"
+      },
+      "config_sha256": "66da9a9c13e1f1d22c238460fbf381c438961ecc073ee6b225a6b358671da0ff",
+      "config_upstream_path": "specifications/c1cs/APc1cs.cfg",
+      "constants": [
+        "Bottom",
+        "F",
+        "N",
+        "T",
+        "Values"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-one-communication-step-consensus-ztt84_11/SemanticCandidateToOracle.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-one-communication-step-consensus-ztt84_11/Solution.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/tlabench-semantic-one-communication-step-consensus-ztt84_11/APc1cs.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/tlabench-semantic-one-communication-step-consensus-ztt84_11/c1cs.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module c1cs\nSemantic processing of module Solution\nSemantic errors:\n\n*** Warnings: 1\n\nline 38, col 1 to line 38, col 13 of module Solution\n\nMultiple declarations or definitions for symbol vars.  \nThis duplicates the one at line 36, col 1 to line 36, col 46 of module Solution.\n\n\n\nSemantic processing of module APc1cs\nSemantic errors:\n\n*** Warnings: 2\n\nline 38, col 1 to line 38, col 13 of module Solution\n\nMultiple declarations or definitions for symbol vars.  \nThis duplicates the one at line 36, col 1 to line 36, col 46 of module Solution.\n\n\nline 38, col 1 to line 38, col 13 of module APc1cs\n\nMultiple declarations or definitions for symbol vars.  \nThis duplicates the one at line 36, col 1 to line 36, col 46 of module APc1cs.\n\n\n\nSemantic processing of module SemanticCandidateToOracle\nSemantic errors:\n\n*** Warnings: 2\n\nline 38, col 1 to line 38, col 13 of module Solution\n\nMultiple declarations or definitions for symbol vars.  \nThis duplicates the one at line 36, col 1 to line 36, col 46 of module Solution.\n\n\nline 38, col 1 to line 38, col 13 of module APc1cs\n\nMultiple declarations or definitions for symbol vars.  \nThis duplicates the one at line 36, col 1 to line 36, col 46 of module APc1cs.\n\n\n\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "nch-semantic-one-communication-step-consensus-ztt84_11/APc1cs.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/tlabench-semantic-one-communication-step-consensus-ztt84_11/c1cs.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module c1cs\nSemantic processing of module Solution\nSemantic errors:\n\n*** Warnings: 1\n\nline 38, col 1 to line 38, col 13 of module Solution\n\nMultiple declarations or definitions for symbol vars.  \nThis duplicates the one at line 36, col 1 to line 36, col 46 of module Solution.\n\n\n\nSemantic processing of module APc1cs\nSemantic errors:\n\n*** Warnings: 2\n\nline 38, col 1 to line 38, col 13 of module Solution\n\nMultiple declarations or definitions for symbol vars.  \nThis duplicates the one at line 36, col 1 to line 36, col 46 of module Solution.\n\n\nline 38, col 1 to line 38, col 13 of module APc1cs\n\nMultiple declarations or definitions for symbol vars.  \nThis duplicates the one at line 36, col 1 to line 36, col 46 of module APc1cs.\n\n\n\nSemantic processing of module SemanticCandidateToOracle\nSemantic errors:\n\n*** Warnings: 2\n\nline 38, col 1 to line 38, col 13 of module Solution\n\nMultiple declarations or definitions for symbol vars.  \nThis duplicates the one at line 36, col 1 to line 36, col 46 of module Solution.\n\n\nline 38, col 1 to line 38, col 13 of module APc1cs\n\nMultiple declarations or definitions for symbol vars.  \nThis duplicates the one at line 36, col 1 to line 36, col 46 of module APc1cs.\n\n\n\nStarting... (2026-07-20 22:13:58)\nComputing initial states...\nComputed 2 initial states...\nComputed 4 initial states...\nComputed 8 initial states...\nFinished computing initial states: 16 distinct states generated at 2026-07-20 22:13:58.\nProgress(7) at 2026-07-20 22:14:01: 217,609 states generated (217,609 s/min), 20,193 distinct states found (20,193 ds/min), 12,742 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 60.04231473599998,
+          "states_generated": null,
+          "verdict": "timeout"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-one-communication-step-consensus-ztt84_11/SemanticOracleToCandidate.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-one-communication-step-consensus-ztt84_11/APc1cs.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/tlabench-semantic-one-communication-step-consensus-ztt84_11/Solution.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/tlabench-semantic-one-communication-step-consensus-ztt84_11/c1cs.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module c1cs\nSemantic processing of module APc1cs\nSemantic errors:\n\n*** Warnings: 1\n\nline 38, col 1 to line 38, col 13 of module APc1cs\n\nMultiple declarations or definitions for symbol vars.  \nThis duplicates the one at line 36, col 1 to line 36, col 46 of module APc1cs.\n\n\n\nSemantic processing of module Solution\nSemantic errors:\n\n*** Warnings: 2\n\nline 38, col 1 to line 38, col 13 of module APc1cs\n\nMultiple declarations or definitions for symbol vars.  \nThis duplicates the one at line 36, col 1 to line 36, col 46 of module APc1cs.\n\n\nline 38, col 1 to line 38, col 13 of module Solution\n\nMultiple declarations or definitions for symbol vars.  \nThis duplicates the one at line 36, col 1 to line 36, col 46 of module Solution.\n\n\n\nSemantic processing of module SemanticOracleToCandidate\nSemantic errors:\n\n*** Warnings: 2\n\nline 38, col 1 to line 38, col 13 of module APc1cs\n\nMultiple declarations or definitions for symbol vars.  \nThis duplicates the one at line 36, col 1 to line 36, col 46 of module APc1cs.\n\n\nline 38, col 1 to line 38, col 13 of module Solution\n\nMultiple declarations or definitions for symbol vars.  \nThis duplicates the one at line 36, col 1 to line 36, col 46 of module Solution.\n\n\n\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "bench-semantic-one-communication-step-consensus-ztt84_11/Solution.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/tlabench-semantic-one-communication-step-consensus-ztt84_11/c1cs.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module c1cs\nSemantic processing of module APc1cs\nSemantic errors:\n\n*** Warnings: 1\n\nline 38, col 1 to line 38, col 13 of module APc1cs\n\nMultiple declarations or definitions for symbol vars.  \nThis duplicates the one at line 36, col 1 to line 36, col 46 of module APc1cs.\n\n\n\nSemantic processing of module Solution\nSemantic errors:\n\n*** Warnings: 2\n\nline 38, col 1 to line 38, col 13 of module APc1cs\n\nMultiple declarations or definitions for symbol vars.  \nThis duplicates the one at line 36, col 1 to line 36, col 46 of module APc1cs.\n\n\nline 38, col 1 to line 38, col 13 of module Solution\n\nMultiple declarations or definitions for symbol vars.  \nThis duplicates the one at line 36, col 1 to line 36, col 46 of module Solution.\n\n\n\nSemantic processing of module SemanticOracleToCandidate\nSemantic errors:\n\n*** Warnings: 2\n\nline 38, col 1 to line 38, col 13 of module APc1cs\n\nMultiple declarations or definitions for symbol vars.  \nThis duplicates the one at line 36, col 1 to line 36, col 46 of module APc1cs.\n\n\nline 38, col 1 to line 38, col 13 of module Solution\n\nMultiple declarations or definitions for symbol vars.  \nThis duplicates the one at line 36, col 1 to line 36, col 46 of module Solution.\n\n\n\nStarting... (2026-07-20 22:12:57)\nComputing initial states...\nComputed 2 initial states...\nComputed 4 initial states...\nComputed 8 initial states...\nFinished computing initial states: 16 distinct states generated at 2026-07-20 22:12:58.\nProgress(7) at 2026-07-20 22:13:01: 216,286 states generated (216,286 s/min), 20,072 distinct states found (20,072 ds/min), 12,656 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 60.026569319000146,
+          "states_generated": null,
+          "verdict": "timeout"
+        }
+      },
+      "docker_returncode": 2,
+      "domain": "distributed",
+      "error": null,
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 39,
+        "candidate_sha256": "ec5338dd1c535354ae0709537f1524811b42b76720df3ae23cc4630dafc6e4a4",
+        "from": "APc1cs",
+        "reversible_header_only": true,
+        "source_sha256": "d09488e62cdf94f7313e62e521cea9d7b62150cd4ce457659d3435dbc6e90270",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {},
+      "init_next_operator_evidence": {
+        "manifest": {
+          "path": "breadth-tasks/one-communication-step-consensus/breadth-task.yaml",
+          "sha256": "6e2c1a628f590b0714836e1b2ac4c356c15436e623edb63d328d50ee2de24fda"
+        },
+        "mode": "source_grounded_sany_operator_export_v1",
+        "module_closure": [
+          {
+            "bytes": 1493,
+            "local_path": "breadth-tasks/one-communication-step-consensus/upstream/specifications/c1cs/APc1cs.tla",
+            "module": "APc1cs",
+            "sha256": "d09488e62cdf94f7313e62e521cea9d7b62150cd4ce457659d3435dbc6e90270"
+          },
+          {
+            "bytes": 9467,
+            "local_path": "breadth-tasks/one-communication-step-consensus/upstream/specifications/c1cs/c1cs.tla",
+            "module": "c1cs",
+            "sha256": "ee222e8a5a7defc2d449ec30ee24053036560b6b7f1107ab2ab115427fb53af0"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_alias": "ExportedInit",
+            "name": "Init",
+            "preflight_reference": "Init"
+          },
+          "next": {
+            "export_alias": "ExportedNext",
+            "name": "Next",
+            "preflight_reference": "Next"
+          }
+        },
+        "passed": true,
+        "preflight_module": {
+          "module": "SemanticOperatorExportPreflight",
+          "sha256": "5ac3dcf19507e564c059ae4780e3460c4d579047a484a70128f4458b8bc617bb"
+        },
+        "result": {
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "f1b2dbea1c7876dfb7728501c63cdd6635031c2439738412f4e824d8b8156b58",
+          "timed_out": false
+        },
+        "root": {
+          "module": "APc1cs",
+          "source_path": "breadth-tasks/one-communication-step-consensus/upstream/specifications/c1cs/APc1cs.tla",
+          "source_sha256": "d09488e62cdf94f7313e62e521cea9d7b62150cd4ce457659d3435dbc6e90270"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 19,
+              "declaration_module": "APc1cs",
+              "declaration_path": "breadth-tasks/one-communication-step-consensus/upstream/specifications/c1cs/APc1cs.tla",
+              "declaration_sha256": "d09488e62cdf94f7313e62e521cea9d7b62150cd4ce457659d3435dbc6e90270",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "pc"
+            },
+            {
+              "declaration_line": 19,
+              "declaration_module": "APc1cs",
+              "declaration_path": "breadth-tasks/one-communication-step-consensus/upstream/specifications/c1cs/APc1cs.tla",
+              "declaration_sha256": "d09488e62cdf94f7313e62e521cea9d7b62150cd4ce457659d3435dbc6e90270",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "v"
+            },
+            {
+              "declaration_line": 19,
+              "declaration_module": "APc1cs",
+              "declaration_path": "breadth-tasks/one-communication-step-consensus/upstream/specifications/c1cs/APc1cs.tla",
+              "declaration_sha256": "d09488e62cdf94f7313e62e521cea9d7b62150cd4ce457659d3435dbc6e90270",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "dValue"
+            },
+            {
+              "declaration_line": 19,
+              "declaration_module": "APc1cs",
+              "declaration_path": "breadth-tasks/one-communication-step-consensus/upstream/specifications/c1cs/APc1cs.tla",
+              "declaration_sha256": "d09488e62cdf94f7313e62e521cea9d7b62150cd4ce457659d3435dbc6e90270",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "bcastMsg"
+            },
+            {
+              "declaration_line": 19,
+              "declaration_module": "APc1cs",
+              "declaration_path": "breadth-tasks/one-communication-step-consensus/upstream/specifications/c1cs/APc1cs.tla",
+              "declaration_sha256": "d09488e62cdf94f7313e62e521cea9d7b62150cd4ce457659d3435dbc6e90270",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "rcvdMsg"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "pc",
+            "v",
+            "dValue",
+            "bcastMsg",
+            "rcvdMsg"
+          ]
+        },
+        "toolchain": {
+          "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+          "sany_class": "tla2sany.SANY"
+        }
+      },
+      "manifest_path": "breadth-tasks/one-communication-step-consensus/breadth-task.yaml",
+      "module_name": "APc1cs",
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 20,
+      "package_path": "breadth-tasks/one-communication-step-consensus",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANTS\n  N = 4\n  T = 1\n  F = 1\n  Values <- ValuesVal\n  Bottom <- BottomVal",
+        "constants_only_sha256": "ee3e9b7dcdb8822c8569a845dfbc1f3a2dd89306b1948181acde9fbfff8f238b",
+        "source_config_local_path": "upstream/specifications/c1cs/APc1cs.cfg",
+        "source_config_sha256": "66da9a9c13e1f1d22c238460fbf381c438961ecc073ee6b225a6b358671da0ff",
+        "source_config_upstream_path": "specifications/c1cs/APc1cs.cfg"
+      },
+      "selection_rank": 5,
+      "semantic_equivalence_assessed": false,
+      "semantic_pass": null,
+      "source_bytes": 1493,
+      "source_path": "breadth-tasks/one-communication-step-consensus/upstream/specifications/c1cs/APc1cs.tla",
+      "source_sha256": "d09488e62cdf94f7313e62e521cea9d7b62150cd4ce457659d3435dbc6e90270",
+      "task_id": "one-communication-step-consensus",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "pc",
+        "v",
+        "dValue",
+        "bcastMsg",
+        "rcvdMsg"
+      ]
+    },
+    {
+      "classification": "infrastructure_error",
+      "config_binding_evidence": {
+        "assignments": [
+          {
+            "assigned_operator": "ReadersVal",
+            "config_line": 9,
+            "config_text": "Readers <- ReadersVal",
+            "declaration_line": 7,
+            "declaration_text": "CONSTANTS",
+            "kind": "root_constant_scope_operator",
+            "name": "Readers",
+            "rhs_exact_source_operator": true,
+            "rhs_simple_identifier": true,
+            "root_constant": true,
+            "target_expression": "{ \"r1_OF_THREAD\", \"r2_OF_THREAD\" }"
+          },
+          {
+            "assigned_operator": "WritersVal",
+            "config_line": 8,
+            "config_text": "Writers <- WritersVal",
+            "declaration_line": 7,
+            "declaration_text": "CONSTANTS",
+            "kind": "root_constant_scope_operator",
+            "name": "Writers",
+            "rhs_exact_source_operator": true,
+            "rhs_simple_identifier": true,
+            "root_constant": true,
+            "target_expression": "{ \"w1_OF_THREAD\", \"w2_OF_THREAD\" }"
+          }
+        ],
+        "config_local_path": "upstream/specifications/Disruptor/APDisruptor_MPMC.cfg",
+        "config_sha256": "50dd4ce685423dd63d0bf0a96739356bb2eb833c317c16920d6b86d4e7d1f393",
+        "direct_local_modules": [],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "APDisruptor_MPMC",
+            "source_path": "breadth-tasks/disruptor-mpmc-apalache/upstream/specifications/Disruptor/APDisruptor_MPMC.tla",
+            "source_sha256": "67c508197e5edeec64621f52b3625e912cce9a1110c6bb312dedc6b8669f56fc"
+          }
+        ],
+        "root_operator_environment": {
+          "module": "APDisruptor_MPMC",
+          "operators": [
+            {
+              "expression": "{ \"r1_OF_THREAD\", \"r2_OF_THREAD\" }",
+              "name": "ReadersVal",
+              "parameters": []
+            },
+            {
+              "expression": "{ \"w1_OF_THREAD\", \"w2_OF_THREAD\" }",
+              "name": "WritersVal",
+              "parameters": []
+            }
+          ],
+          "source_path": "breadth-tasks/disruptor-mpmc-apalache/upstream/specifications/Disruptor/APDisruptor_MPMC.tla",
+          "source_sha256": "67c508197e5edeec64621f52b3625e912cce9a1110c6bb312dedc6b8669f56fc"
+        },
+        "scanned_local_modules": [
+          {
+            "module": "APDisruptor_MPMC",
+            "source_path": "breadth-tasks/disruptor-mpmc-apalache/upstream/specifications/Disruptor/APDisruptor_MPMC.tla",
+            "source_sha256": "67c508197e5edeec64621f52b3625e912cce9a1110c6bb312dedc6b8669f56fc"
+          },
+          {
+            "module": "Disruptor_MPMC",
+            "source_path": "breadth-tasks/disruptor-mpmc-apalache/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
+            "source_sha256": "ebff2fba4a7abb11d299e1375f5e76aa937e30a862e89a1c655909ec236f4941"
+          },
+          {
+            "module": "RingBuffer",
+            "source_path": "breadth-tasks/disruptor-mpmc-apalache/upstream/specifications/Disruptor/RingBuffer.tla",
+            "source_sha256": "f60ddf3c9bcef2c38baaf02bbdb858c2596f6ebd2c4444c6071c0afb1f165dcc"
+          }
+        ],
+        "source_path": "breadth-tasks/disruptor-mpmc-apalache/upstream/specifications/Disruptor/APDisruptor_MPMC.tla",
+        "source_sha256": "67c508197e5edeec64621f52b3625e912cce9a1110c6bb312dedc6b8669f56fc"
+      },
+      "config_local_path": "upstream/specifications/Disruptor/APDisruptor_MPMC.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_operators": {
+        "ReadersVal": "{ \"r1_OF_THREAD\", \"r2_OF_THREAD\" }",
+        "WritersVal": "{ \"w1_OF_THREAD\", \"w2_OF_THREAD\" }"
+      },
+      "config_scope_substitutions": {
+        "Readers": "ReadersVal",
+        "Writers": "WritersVal"
+      },
+      "config_sha256": "50dd4ce685423dd63d0bf0a96739356bb2eb833c317c16920d6b86d4e7d1f393",
+      "config_upstream_path": "specifications/Disruptor/APDisruptor_MPMC.cfg",
+      "constants": [
+        "MaxPublished",
+        "NULL",
+        "Readers",
+        "Size",
+        "Writers"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "rsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-disruptor-mpmc-apalache-de_6kcor/Solution.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/tlabench-semantic-disruptor-mpmc-apalache-de_6kcor/APDisruptor_MPMC.tla\nParsing file /tmp/tlabench-semantic-disruptor-mpmc-apalache-de_6kcor/Disruptor_MPMC.tla\nParsing file /tmp/tlabench-semantic-disruptor-mpmc-apalache-de_6kcor/RingBuffer.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module RingBuffer\nSemantic processing of module Disruptor_MPMC\nSemantic processing of module Solution\nSemantic errors:\n\n*** Warnings: 1\n\nline 46, col 1 to line 46, col 23 of module Solution\n\nMultiple declarations or definitions for symbol Range.  \nThis duplicates the one at line 44, col 1 to line 44, col 38 of module Solution.\n\n\n\nSemantic processing of module APDisruptor_MPMC\nSemantic errors:\n\n*** Warnings: 2\n\nline 46, col 1 to line 46, col 23 of module Solution\n\nMultiple declarations or definitions for symbol Range.  \nThis duplicates the one at line 44, col 1 to line 44, col 38 of module Solution.\n\n\nline 46, col 1 to line 46, col 23 of module APDisruptor_MPMC\n\nMultiple declarations or definitions for symbol Range.  \nThis duplicates the one at line 44, col 1 to line 44, col 38 of module APDisruptor_MPMC.\n\n\n\nSemantic processing of module SemanticCandidateToOracle\nSemantic errors:\n\n*** Warnings: 2\n\nline 46, col 1 to line 46, col 23 of module Solution\n\nMultiple declarations or definitions for symbol Range.  \nThis duplicates the one at line 44, col 1 to line 44, col 38 of module Solution.\n\n\nline 46, col 1 to line 46, col 23 of module APDisruptor_MPMC\n\nMultiple declarations or definitions for symbol Range.  \nThis duplicates the one at line 44, col 1 to line 44, col 38 of module APDisruptor_MPMC.\n\n\n\n",
+            "tlc_exit_code": 255,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 47 and seed -9186699320475031609 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 68] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nError: TLC threw an unexpected exception.\nThis was probably caused by an error in the spec or model.\nSee the User Output or TLC Console for clues to what happened.\nThe exception was a tlc2.tool.ConfigFileException\n: TLC found an error in the configuration file at line 8\nIt was expecting = or <-, but did not find it.\nFinished in 00s at (2026-07-20 22:14:58)\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 0.0943600420000621,
+          "states_generated": null,
+          "verdict": "infrastructure_error"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "Naturals.tla\nParsing file /tmp/tlabench-semantic-disruptor-mpmc-apalache-de_6kcor/APDisruptor_MPMC.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/tlabench-semantic-disruptor-mpmc-apalache-de_6kcor/Solution.tla\nParsing file /tmp/tlabench-semantic-disruptor-mpmc-apalache-de_6kcor/Disruptor_MPMC.tla\nParsing file /tmp/tlabench-semantic-disruptor-mpmc-apalache-de_6kcor/RingBuffer.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module RingBuffer\nSemantic processing of module Disruptor_MPMC\nSemantic processing of module APDisruptor_MPMC\nSemantic errors:\n\n*** Warnings: 1\n\nline 46, col 1 to line 46, col 23 of module APDisruptor_MPMC\n\nMultiple declarations or definitions for symbol Range.  \nThis duplicates the one at line 44, col 1 to line 44, col 38 of module APDisruptor_MPMC.\n\n\n\nSemantic processing of module Solution\nSemantic errors:\n\n*** Warnings: 2\n\nline 46, col 1 to line 46, col 23 of module APDisruptor_MPMC\n\nMultiple declarations or definitions for symbol Range.  \nThis duplicates the one at line 44, col 1 to line 44, col 38 of module APDisruptor_MPMC.\n\n\nline 46, col 1 to line 46, col 23 of module Solution\n\nMultiple declarations or definitions for symbol Range.  \nThis duplicates the one at line 44, col 1 to line 44, col 38 of module Solution.\n\n\n\nSemantic processing of module SemanticOracleToCandidate\nSemantic errors:\n\n*** Warnings: 2\n\nline 46, col 1 to line 46, col 23 of module APDisruptor_MPMC\n\nMultiple declarations or definitions for symbol Range.  \nThis duplicates the one at line 44, col 1 to line 44, col 38 of module APDisruptor_MPMC.\n\n\nline 46, col 1 to line 46, col 23 of module Solution\n\nMultiple declarations or definitions for symbol Range.  \nThis duplicates the one at line 44, col 1 to line 44, col 38 of module Solution.\n\n\n\n",
+            "tlc_exit_code": 255,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 114 and seed 7946904459823331444 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 27] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nError: TLC threw an unexpected exception.\nThis was probably caused by an error in the spec or model.\nSee the User Output or TLC Console for clues to what happened.\nThe exception was a tlc2.tool.ConfigFileException\n: TLC found an error in the configuration file at line 8\nIt was expecting = or <-, but did not find it.\nFinished in 00s at (2026-07-20 22:14:58)\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 0.09547066699997231,
+          "states_generated": null,
+          "verdict": "infrastructure_error"
+        }
+      },
+      "docker_returncode": 2,
+      "domain": "concurrent",
+      "error": "exact identity probe did not pass: infrastructure_error, infrastructure_error",
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 35,
+        "candidate_sha256": "294e12618144ca7a5f4e7028c27015afad83684a8cfff77b0ed00494ba149ef5",
+        "from": "APDisruptor_MPMC",
+        "reversible_header_only": true,
+        "source_sha256": "67c508197e5edeec64621f52b3625e912cce9a1110c6bb312dedc6b8669f56fc",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {},
+      "init_next_operator_evidence": {
+        "manifest": {
+          "path": "breadth-tasks/disruptor-mpmc-apalache/breadth-task.yaml",
+          "sha256": "fc0aa4d8b43269e3c275ce779dfad92e01488116b5ddd80229665eb7ed954905"
+        },
+        "mode": "source_grounded_sany_operator_export_v1",
+        "module_closure": [
+          {
+            "bytes": 1595,
+            "local_path": "breadth-tasks/disruptor-mpmc-apalache/upstream/specifications/Disruptor/APDisruptor_MPMC.tla",
+            "module": "APDisruptor_MPMC",
+            "sha256": "67c508197e5edeec64621f52b3625e912cce9a1110c6bb312dedc6b8669f56fc"
+          },
+          {
+            "bytes": 9143,
+            "local_path": "breadth-tasks/disruptor-mpmc-apalache/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
+            "module": "Disruptor_MPMC",
+            "sha256": "ebff2fba4a7abb11d299e1375f5e76aa937e30a862e89a1c655909ec236f4941"
+          },
+          {
+            "bytes": 3762,
+            "local_path": "breadth-tasks/disruptor-mpmc-apalache/upstream/specifications/Disruptor/RingBuffer.tla",
+            "module": "RingBuffer",
+            "sha256": "f60ddf3c9bcef2c38baaf02bbdb858c2596f6ebd2c4444c6071c0afb1f165dcc"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_alias": "ExportedInit",
+            "name": "Init",
+            "preflight_reference": "Init"
+          },
+          "next": {
+            "export_alias": "ExportedNext",
+            "name": "Next",
+            "preflight_reference": "Next"
+          }
+        },
+        "passed": true,
+        "preflight_module": {
+          "module": "SemanticOperatorExportPreflight",
+          "sha256": "41602d2445af6c29f3c866130a358b94ba080ba9fb15337805417a48f1f76e47"
+        },
+        "result": {
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "a10d1caef41f52daa9b84bf561e780303266cafbb4c50d5ce865c6347db2c211",
+          "timed_out": false
+        },
+        "root": {
+          "module": "APDisruptor_MPMC",
+          "source_path": "breadth-tasks/disruptor-mpmc-apalache/upstream/specifications/Disruptor/APDisruptor_MPMC.tla",
+          "source_sha256": "67c508197e5edeec64621f52b3625e912cce9a1110c6bb312dedc6b8669f56fc"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 19,
+              "declaration_module": "APDisruptor_MPMC",
+              "declaration_path": "breadth-tasks/disruptor-mpmc-apalache/upstream/specifications/Disruptor/APDisruptor_MPMC.tla",
+              "declaration_sha256": "67c508197e5edeec64621f52b3625e912cce9a1110c6bb312dedc6b8669f56fc",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "ringbuffer"
+            },
+            {
+              "declaration_line": 19,
+              "declaration_module": "APDisruptor_MPMC",
+              "declaration_path": "breadth-tasks/disruptor-mpmc-apalache/upstream/specifications/Disruptor/APDisruptor_MPMC.tla",
+              "declaration_sha256": "67c508197e5edeec64621f52b3625e912cce9a1110c6bb312dedc6b8669f56fc",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "next_sequence"
+            },
+            {
+              "declaration_line": 19,
+              "declaration_module": "APDisruptor_MPMC",
+              "declaration_path": "breadth-tasks/disruptor-mpmc-apalache/upstream/specifications/Disruptor/APDisruptor_MPMC.tla",
+              "declaration_sha256": "67c508197e5edeec64621f52b3625e912cce9a1110c6bb312dedc6b8669f56fc",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "claimed_sequence"
+            },
+            {
+              "declaration_line": 19,
+              "declaration_module": "APDisruptor_MPMC",
+              "declaration_path": "breadth-tasks/disruptor-mpmc-apalache/upstream/specifications/Disruptor/APDisruptor_MPMC.tla",
+              "declaration_sha256": "67c508197e5edeec64621f52b3625e912cce9a1110c6bb312dedc6b8669f56fc",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "published"
+            },
+            {
+              "declaration_line": 19,
+              "declaration_module": "APDisruptor_MPMC",
+              "declaration_path": "breadth-tasks/disruptor-mpmc-apalache/upstream/specifications/Disruptor/APDisruptor_MPMC.tla",
+              "declaration_sha256": "67c508197e5edeec64621f52b3625e912cce9a1110c6bb312dedc6b8669f56fc",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "read"
+            },
+            {
+              "declaration_line": 19,
+              "declaration_module": "APDisruptor_MPMC",
+              "declaration_path": "breadth-tasks/disruptor-mpmc-apalache/upstream/specifications/Disruptor/APDisruptor_MPMC.tla",
+              "declaration_sha256": "67c508197e5edeec64621f52b3625e912cce9a1110c6bb312dedc6b8669f56fc",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "pc"
+            },
+            {
+              "declaration_line": 19,
+              "declaration_module": "APDisruptor_MPMC",
+              "declaration_path": "breadth-tasks/disruptor-mpmc-apalache/upstream/specifications/Disruptor/APDisruptor_MPMC.tla",
+              "declaration_sha256": "67c508197e5edeec64621f52b3625e912cce9a1110c6bb312dedc6b8669f56fc",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "consumed"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "ringbuffer",
+            "next_sequence",
+            "claimed_sequence",
+            "published",
+            "read",
+            "pc",
+            "consumed"
+          ]
+        },
+        "toolchain": {
+          "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+          "sany_class": "tla2sany.SANY"
+        }
+      },
+      "manifest_path": "breadth-tasks/disruptor-mpmc-apalache/breadth-task.yaml",
+      "module_name": "APDisruptor_MPMC",
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 21,
+      "package_path": "breadth-tasks/disruptor-mpmc-apalache",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANTS\n  MaxPublished = 4\n  Writers <- WritersVal\n  Readers <- ReadersVal\n  Size = 4\n  NULL = -1",
+        "constants_only_sha256": "10d1f233c38cb0a17d7630d178d1671eb20a726d148d47677302e589c8331134",
+        "source_config_local_path": "upstream/specifications/Disruptor/APDisruptor_MPMC.cfg",
+        "source_config_sha256": "50dd4ce685423dd63d0bf0a96739356bb2eb833c317c16920d6b86d4e7d1f393",
+        "source_config_upstream_path": "specifications/Disruptor/APDisruptor_MPMC.cfg"
+      },
+      "selection_rank": 6,
+      "semantic_equivalence_assessed": false,
+      "semantic_pass": null,
+      "source_bytes": 1595,
+      "source_path": "breadth-tasks/disruptor-mpmc-apalache/upstream/specifications/Disruptor/APDisruptor_MPMC.tla",
+      "source_sha256": "67c508197e5edeec64621f52b3625e912cce9a1110c6bb312dedc6b8669f56fc",
+      "task_id": "disruptor-mpmc-apalache",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "ringbuffer",
+        "next_sequence",
+        "claimed_sequence",
+        "published",
+        "read",
+        "pc",
+        "consumed"
+      ]
+    }
+  ]
+}
