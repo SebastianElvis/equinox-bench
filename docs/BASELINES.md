@@ -110,6 +110,22 @@ See the full [VSR seed-1 calibration record](calibration/vsr-revisited-seed1.md)
 This one-task result demonstrates resource and interface difficulty only; it
 does not estimate the complete-set score or establish semantic hardness.
 
+The next hard breadth pilot used the Azure buffer-pool wake-before-release
+wedge. Fable 5 reached 292,442 runtime-metered tokens in 766.105 seconds and
+produced no `Solution.tla`; it therefore fails the planned resource and
+package gates without a semantic comparison. The matched Sol request was
+rejected before generation by the provider usage cap and is ineligible, so it
+must be rerun and is not counted as a task failure.
+
+| Task | Agent/model | Seed | Runtime / tokens | Diagnostic outcome |
+|---|---|---:|---|---|
+| Azure buffer-pool wedge | Claude Code 2.1.214 / Fable 5 | 1 | 766.105 s / 292,442 runtime-metered | token limit; no submission |
+| Azure buffer-pool wedge | Codex 0.142.5 / GPT-5.6 Sol | 1 | 4.778 s / 0 | ineligible provider-capacity failure |
+
+Across the two current hard breadth tasks, Fable's observed mandatory-package
+success is 0/2. This selected two-task diagnostic is not a benchmark score.
+See the full [Azure seed-1 calibration record](calibration/azure-bufferpool-wedge-seed1.md).
+
 ## Historical post-attestation runner evidence
 
 The following runs were launched only after the runner verified the official
