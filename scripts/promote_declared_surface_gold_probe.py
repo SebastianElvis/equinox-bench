@@ -656,6 +656,7 @@ def plan_promotions(
             if (
                 record.get("nullary_operator_overrides")
                 and retry_enabled is not True
+                and config_retry_enabled is not True
             ):
                 raise ValueError(
                     f"{task_id}: nullary operator overrides require an "

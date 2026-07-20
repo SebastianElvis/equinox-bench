@@ -134,6 +134,26 @@ def test_real_transitive_config_binding_pass_validates_for_promotion() -> None:
     assert "N = 2" in constants_only
 
 
+def test_config_binding_report_may_carry_audited_nullary_overrides() -> None:
+    module = _module()
+    report = json.loads(
+        (
+            ROOT / "registry/declared-surface-configured-spec-first10-v1.json"
+        ).read_text(encoding="utf-8")
+    )
+    record = next(
+        item
+        for item in report["tasks"]
+        if item["task_id"] == "poison-pill-blocking-queue"
+    )
+    assert record["nullary_operator_overrides"] == {"Poison": "Poison"}
+
+    task_id, _, contract, _ = module._validate_record(record, root=ROOT)
+
+    assert task_id == "poison-pill-blocking-queue"
+    assert contract.nullary_operator_overrides == {"Poison": "Poison"}
+
+
 def _pass_record(
     root: Path,
     task_id: str,
