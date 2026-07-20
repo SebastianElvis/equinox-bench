@@ -1,0 +1,17 @@
+schema_version: '1.0'
+oracle_module: TwoPhase
+candidate_module: Solution
+constants:
+- RM
+variables:
+- msgs
+- rmState
+- tmPrepared
+- tmState
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+oracle_init_operator_path:
+- TPInit
+oracle_next_operator_path:
+- TPNext
