@@ -1109,8 +1109,12 @@ Before claiming completion:
    `e2378d...` with 40/40 traces, 12/12 mutant kills, eight fairness cases,
    exact direct/PlusCal state parity, and all ten gates passing in the pinned
    networkless image.
-3. Complete the dependency-sensitive leaderless-commit refreeze, then move to
-   hazard-protected MS queue. Snapshot-conflict is now frozen at `e68199...`
+3. Complete hazard-protected MS queue and lossy hinted-handoff refreezes.
+   Dependency-sensitive leaderless commit now has final direct evidence at
+   `282064...`—42/42 traces, 13/13 mutants, isolated property controls, and
+   identical local/Docker goldens—but remains static-ready because a genuine
+   PlusCal model preserving its exact fast/slow merge and recovery action
+   boundaries is still missing. Snapshot-conflict is frozen at `e68199...`
    after 43/43 traces, 12/12 mutant kills, and a repaired stale PlusCal
    commit-decision race. ABD is frozen at
    `48974c...` with 40/40 traces, 12/12 mutant kills, evaluator-API validation,
