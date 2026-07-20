@@ -1,0 +1,201 @@
+schema_version: 1
+inventory_id: weak-memory-fast-fill-audit-v1
+generated_at: "2026-07-20"
+category: weak_memory
+requested_slots: 6
+selection_policy:
+  required:
+    - "Licensed upstream TLA+/PlusCal transition system."
+    - "Pinned executable module with an upstream TLC configuration."
+    - "A genuine memory-order, fence, visibility, or reordering obligation."
+    - "Enough upstream prose or comments to identify the intended protocol."
+    - "Human-only history for every selected specification file."
+  excluded:
+    - "Generated or LLM-authored/co-authored specifications."
+    - "Benchmark-authored modules or configurations."
+    - "Sequential-consistency-only models that merely use weak-memory vocabulary."
+  maturity_label_for_eligible_recent_artifacts: provisional_recent
+
+summary:
+  candidates_audited: 6
+  selected: 0
+  imported: 0
+  remaining_slots: 6
+  result: rejected_all
+  reason: >-
+    Every proposed root has an explicit Claude co-author trailer in the
+    commit that introduced its specification file. This fails the required
+    human-only file-history rule. The ostoo model also abstracts
+    release/acquire as ordinary sequentially consistent atomic steps and
+    exposes no weak-memory visibility or reorder state, so it is not a strong
+    semantic fit independently of its provenance failure.
+  benchmark_effect: >-
+    No breadth task was imported and no weak-memory slot should be marked
+    filled from these repositories.
+
+sources:
+  - source_id: marcelocantos-csp-memory-order-models
+    repository: https://github.com/marcelocantos/csp
+    revision: e33af402c033ca7298e1a2b4c306a2c165781579
+    revision_url: https://github.com/marcelocantos/csp/tree/e33af402c033ca7298e1a2b4c306a2c165781579/formal
+    license:
+      spdx: Apache-2.0
+      path: LICENSE
+      sha256: b54c45c717c61cf4403db29379f264b8f08e50b6941e4e28a4a18c22d1caaa79
+    maturity:
+      label_if_otherwise_eligible: provisional_recent
+      audited_revision_date: "2026-07-19"
+    provenance_audit:
+      result: rejected
+      reason: >-
+        Each candidate file was introduced by a commit whose message records
+        a Claude model as co-author. Therefore none has human-only file
+        history, even though the Git author field names Marcelo Cantos.
+    candidates:
+      - id: csp-signal-pipe-lifecycle
+        module:
+          path: formal/SignalPipeLifecycle.tla
+          sha256: c54e1da684a896ccb8560f25919ccf444e41ccaf7e8b54a92ad586c49cd5607b
+          url: https://github.com/marcelocantos/csp/blob/e33af402c033ca7298e1a2b4c306a2c165781579/formal/SignalPipeLifecycle.tla
+        config:
+          path: formal/SignalPipeLifecycle.cfg
+          sha256: fa6ee699b21dfd29c75cb7e73c51f3be6871d9c217414cdf46ff670967dfee1d
+        semantic_fit: >-
+          Models release/acquire publication of a pipe slot and the
+          clear-before-close ordering needed to avoid a signal handler using
+          an uninitialized or closed file descriptor.
+        introduction:
+          commit: 5cfb71717341a97e3e2ed213278726f67609c348
+          date: "2026-03-27"
+          author: "Marcelo Cantos"
+          co_author: "Claude Sonnet 4.6 <noreply@anthropic.com>"
+          url: https://github.com/marcelocantos/csp/commit/5cfb71717341a97e3e2ed213278726f67609c348
+        verdict: rejected_ai_coauthored
+
+      - id: csp-signal-pipe-lifecycle-relaxed-bug
+        module:
+          path: formal/SignalPipeLifecycle_Bug.tla
+          sha256: bbd8da410a286dbade53fd32d2e5d903092ddd79a91f080328cbd089db1aaede
+          url: https://github.com/marcelocantos/csp/blob/e33af402c033ca7298e1a2b4c306a2c165781579/formal/SignalPipeLifecycle_Bug.tla
+        config:
+          path: formal/SignalPipeLifecycle_Bug.cfg
+          sha256: fa6ee699b21dfd29c75cb7e73c51f3be6871d9c217414cdf46ff670967dfee1d
+        semantic_fit: >-
+          Makes the count publication relaxed and permits the handler to
+          observe the slot index before preceding writes become visible.
+        introduction:
+          commit: 5cfb71717341a97e3e2ed213278726f67609c348
+          date: "2026-03-27"
+          author: "Marcelo Cantos"
+          co_author: "Claude Sonnet 4.6 <noreply@anthropic.com>"
+          url: https://github.com/marcelocantos/csp/commit/5cfb71717341a97e3e2ed213278726f67609c348
+        verdict: rejected_ai_coauthored
+
+      - id: csp-surplus-processor-reset
+        module:
+          path: formal/SurplusProcessorReset.tla
+          sha256: 69d13f646c79c040ce890d8c272b0801d23b848471527382af59832645aec8d3
+          url: https://github.com/marcelocantos/csp/blob/e33af402c033ca7298e1a2b4c306a2c165781579/formal/SurplusProcessorReset.tla
+        config:
+          path: formal/SurplusProcessorReset.cfg
+          sha256: 77df84f2d7ad44b00bfac3137662b19e2064db5b076df765449a53d5e8a6538e
+        semantic_fit: >-
+          Encodes a release store of alive after reset writes and an acquire
+          read before stealing, together with lock-based exclusion.
+        introduction:
+          commit: 028c835ce057c6d252d6eb7460872ab79bfe6eab
+          date: "2026-03-27"
+          author: "Marcelo Cantos"
+          co_author: "Claude Opus 4.6 (1M context) <noreply@anthropic.com>"
+          url: https://github.com/marcelocantos/csp/commit/028c835ce057c6d252d6eb7460872ab79bfe6eab
+        verdict: rejected_ai_coauthored
+
+      - id: csp-park-gate-fenced
+        module:
+          path: formal/ParkGate.tla
+          sha256: 2a60f89b4da5cddf0cce727092073532f7ed297c81cf413659abcd4e78c9f8db
+          url: https://github.com/marcelocantos/csp/blob/e33af402c033ca7298e1a2b4c306a2c165781579/formal/ParkGate.tla
+        config:
+          path: formal/ParkGate.cfg
+          sha256: 35da22dea145fdd9866e476bcdbc82d6d31915f3458aab9970589ead136f2a20
+        semantic_fit: >-
+          Models the event-count argument induced by sequentially consistent
+          fences around waiter registration and notifier publication.
+        introduction:
+          commit: ce64747de4382bb805680d3f50e33d4310509887
+          date: "2026-07-19"
+          author: "Marcelo Cantos"
+          co_author: "Claude Fable 5 <noreply@anthropic.com>"
+          url: https://github.com/marcelocantos/csp/commit/ce64747de4382bb805680d3f50e33d4310509887
+        verdict: rejected_ai_coauthored
+
+      - id: csp-park-gate-reordered-bug
+        module:
+          path: formal/ParkGate_Bug.tla
+          sha256: 17c2fe3da3a2db83df3f13bcc7d3a41627b95e3e1f2dda7ce79810501b725a76
+          url: https://github.com/marcelocantos/csp/blob/e33af402c033ca7298e1a2b4c306a2c165781579/formal/ParkGate_Bug.tla
+        config:
+          path: formal/ParkGate_Bug.cfg
+          sha256: 35da22dea145fdd9866e476bcdbc82d6d31915f3458aab9970589ead136f2a20
+        semantic_fit: >-
+          Hoists the notifier's waiter-count read before publication to
+          expose the lost-wakeup execution excluded by the fenced model.
+        introduction:
+          commit: ce64747de4382bb805680d3f50e33d4310509887
+          date: "2026-07-19"
+          author: "Marcelo Cantos"
+          co_author: "Claude Fable 5 <noreply@anthropic.com>"
+          url: https://github.com/marcelocantos/csp/commit/ce64747de4382bb805680d3f50e33d4310509887
+        verdict: rejected_ai_coauthored
+
+  - source_id: cmsd2-ostoo-spsc-ring
+    repository: https://github.com/cmsd2/ostoo
+    revision: 6a35bb5fdca4c50dc9478c866c10cf010a4b6fde
+    revision_url: https://github.com/cmsd2/ostoo/tree/6a35bb5fdca4c50dc9478c866c10cf010a4b6fde/specs/spsc_ring
+    license:
+      expression: MIT OR Apache-2.0
+      files:
+        - path: LICENSE.txt
+          sha256: c3b1b78bc8bd3ea13aa4bc9778442d16560270afa235006d816e5e88cef24db4
+        - path: LICENSE-2.txt
+          sha256: c274f80372d90c012937370f0e1f15087d22e308ef98b27cea5dc0d2d088366c
+    docs:
+      path: specs/README.md
+      sha256: a7d0a8febee17217b060021dbd1b27ecf6cb15fd7c93cc0b8f7c7ec0063915b0
+    maturity:
+      label_if_otherwise_eligible: provisional_recent
+      audited_revision_date: "2026-04-01"
+    candidates:
+      - id: ostoo-spsc-ring-release-acquire
+        module:
+          path: specs/spsc_ring/spsc_ring.tla
+          sha256: 0b335e0d3262d73498fa40e0c4e9800a5896230ea1f7204025b696822fea8794
+          url: https://github.com/cmsd2/ostoo/blob/6a35bb5fdca4c50dc9478c866c10cf010a4b6fde/specs/spsc_ring/spsc_ring.tla
+        config:
+          path: specs/spsc_ring/spsc_ring.cfg
+          sha256: 40a8be0baf6e93e9316a64e7bb843815fb6c95df889c6edc3fbd374009211864
+        semantic_fit: >-
+          The comments map slot writes and index updates to Release/Acquire,
+          but the model uses ordinary SC atomic steps and contains no
+          visibility, store-buffer, reads-from, or reorder state. It is a
+          concurrent ring-buffer model, not a robust weak-memory benchmark.
+        introduction:
+          commit: ba5e57727383872954b4fe99db65effddf90585c
+          date: "2026-03-31"
+          author: "Chris Dawes"
+          co_author: "Claude Opus 4.6 <noreply@anthropic.com>"
+          url: https://github.com/cmsd2/ostoo/commit/ba5e57727383872954b4fe99db65effddf90585c
+        file_history:
+          - commit: ba5e57727383872954b4fe99db65effddf90585c
+            note: "Introduction; explicit Claude co-author trailer."
+          - commit: 053c8abb4d1215a3f28712bc45f406b0c34c0992
+            note: "Path move; explicit Claude co-author trailer."
+        verdict: rejected_ai_coauthored_and_weak_semantic_fit
+
+validation:
+  immutable_revision_resolution: pass
+  referenced_file_hashes: pass
+  upstream_config_presence: pass
+  explicit_license_presence: pass
+  human_only_history: fail_all
+  packages_created: 0
