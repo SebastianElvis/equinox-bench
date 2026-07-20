@@ -613,6 +613,16 @@ authoritative for provenance.
   250,000-token gate at 265,920 runtime-metered tokens; breadth
   `official_pass` and `semantic_score` remain null. The ambiguous pre-fix seed
   1 is excluded from task-difficulty evidence.
+- [x] Byzantine-Paxos-consensus Fable 5 seed 1 completed as a second
+  anchor-like resource calibration. Its SANY/TLC-clean candidate passed both
+  hidden bounded refinement directions at 8 generated and 4 distinct states
+  per direction. The 114.704-second, nine-tool run used 254,012
+  runtime-metered tokens and therefore fails the planned budget gate by 4,012
+  tokens; it was killed between invocations, leaving `usage_verified`,
+  `agent_completed`, and `budget_compliant` false. Docker capacity was
+  sufficient. Diagnostic `official_pass` and `semantic_score` remain null.
+  This small abstract consensus task is not a fifth hard pilot or a complete
+  score.
 - [ ] Rerun the ineligible Azure Sol seed after provider capacity returns; it
   produced no model output and cannot enter a denominator.
 - [ ] Full 150-task first-pass evaluation completed for both named systems.

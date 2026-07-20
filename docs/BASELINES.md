@@ -182,6 +182,28 @@ Commit `c520bc2` clarified the abstract barrier observable semantics before
 seed 2. See the full
 [abstract barrier seed-2 calibration record](calibration/abstract-thread-barrier-fable-seed2.md).
 
+The Byzantine Paxos consensus breadth task provides a second anchor-like
+resource datapoint. Claude Code 2.1.214 with Fable 5 seed 1 produced a
+SANY/TLC-clean candidate in 114.704 seconds and nine tool calls. The post-run
+local diagnostic explored 6 generated and 6 distinct states. Both hidden
+small-scope refinement directions passed with 8 generated and 4 distinct
+states each, so bounded `semantic_equivalence_assessed` and `semantic_pass`
+are true.
+
+| Task | Agent/model | Seed | Runtime / tokens | Diagnostic outcome |
+|---|---|---:|---|---|
+| Byzantine Paxos consensus | Claude Code 2.1.214 / Fable 5 | 1 | 114.704 s / 254,012 runtime-metered | bidirectional bounded semantic pass; fail: token limit |
+
+The run exceeded the planned 250,000-token gate by 4,012 tokens under
+per-invocation accounting. It was killed between invocations, so
+`usage_verified`, `agent_completed`, and `budget_compliant` are false. Docker
+capacity was sufficient: 10 CPUs and 17,250,099,200 bytes were available for
+the requested 8 CPUs and 16 GiB. `official_pass` and `semantic_score` remain
+null because this breadth evaluation is diagnostic. The task is a small
+abstract consensus model and is therefore an easy, anchor-like datapoint, not
+a fifth hard pilot or a complete benchmark score. See the
+[Byzantine Paxos consensus seed-1 calibration record](calibration/byzantine-paxos-consensus-fable-seed1.md).
+
 ## Historical post-attestation runner evidence
 
 The following runs were launched only after the runner verified the official
