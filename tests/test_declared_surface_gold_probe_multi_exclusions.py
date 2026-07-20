@@ -75,6 +75,7 @@ def test_multi_report_metadata_preserves_order_and_unions_ids(
         timeout_seconds=1,
         exclude_reports=[first, second],
         probe_version="declared-surface-smallest10-v4",
+        probe_count=1,
     )
     selection = report["selection"]
 
@@ -106,6 +107,7 @@ def test_legacy_single_report_build_shape_remains_unchanged(
         timeout_seconds=1,
         exclude_report=first,
         probe_version="legacy-compatible",
+        probe_count=1,
     )
     selection = report["selection"]
 

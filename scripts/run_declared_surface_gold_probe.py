@@ -795,7 +795,10 @@ def build_report(
     frozen_input: Path | None = None,
     probe_version: str = "declared-surface-smallest10-v1",
     audited_nullary_self_override_retry: bool = False,
+    probe_count: int = PROBE_COUNT,
 ) -> dict[str, Any]:
+    if probe_count < 1 or probe_count > PROBE_COUNT:
+        raise ValueError(f"probe_count must be between 1 and {PROBE_COUNT}")
     if exclude_report is not None and exclude_reports is not None:
         raise ValueError(
             "exclude_report and exclude_reports cannot be used together"
@@ -816,8 +819,20 @@ def build_report(
     if frozen_input is not None:
         probes = frozen_probe_inputs(frozen_input)
         excluded: list[dict[str, Any]] = []
+        if len(probes) != probe_count:
+            raise ValueError(
+                "frozen input task count differs from requested probe_count"
+            )
     else:
-        probes, excluded = select_probes(exclude_task_ids=exclude_ids)
+        probes, excluded = select_probes(
+            count=probe_count,
+            exclude_task_ids=exclude_ids,
+        )
+        if len(probes) != probe_count:
+            raise ValueError(
+                f"only {len(probes)} eligible probes remain; request that "
+                "count explicitly with --probe-count"
+            )
     results = []
     for rank, probe in enumerate(probes, start=1):
         if audited_nullary_self_override_retry:
@@ -844,7 +859,7 @@ def build_report(
         "classification": CLASSIFICATION,
         "requires_semantic_contract_absent": True,
         "order": ["source_bytes", "task_id"],
-        "count": PROBE_COUNT,
+        "count": probe_count,
         "requires_verified_init_next": True,
         "requires_verified_header_only_rename": True,
         "requires_imported_config": True,
@@ -907,8 +922,18 @@ def build_report(
 def validate_report(report: dict[str, Any]) -> None:
     tasks = report["tasks"]
     actual_ids = [task["task_id"] for task in tasks]
-    if len(tasks) != PROBE_COUNT or len(actual_ids) != len(set(actual_ids)):
-        raise ValueError("frozen report must contain ten unique tasks")
+    probe_count = report["selection"].get("count")
+    if (
+        not isinstance(probe_count, int)
+        or isinstance(probe_count, bool)
+        or probe_count < 1
+        or probe_count > PROBE_COUNT
+    ):
+        raise ValueError(f"probe count must be between 1 and {PROBE_COUNT}")
+    if len(tasks) != probe_count or len(actual_ids) != len(set(actual_ids)):
+        raise ValueError(
+            "frozen report task count must match its unique-task selection"
+        )
     ordering = [(task["source_bytes"], task["task_id"]) for task in tasks]
     if ordering != sorted(ordering):
         raise ValueError("frozen report tasks are not in declared selection order")
@@ -965,6 +990,15 @@ def main() -> int:
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--image", default="tla-agent-bench:semantic-current")
     parser.add_argument("--timeout-seconds", type=int, default=TIMEOUT_SECONDS)
+    parser.add_argument(
+        "--probe-count",
+        type=int,
+        default=PROBE_COUNT,
+        help=(
+            "number of tasks in this batch (1-10); use a smaller explicit "
+            "count for the final eligible batch"
+        ),
+    )
     parser.add_argument("--exclude-report", type=Path, action="append")
     parser.add_argument("--frozen-input", type=Path)
     parser.add_argument(
@@ -982,6 +1016,8 @@ def main() -> int:
     args = parser.parse_args()
     if args.timeout_seconds < 1 or args.timeout_seconds > TIMEOUT_SECONDS:
         parser.error("--timeout-seconds must be between 1 and 60")
+    if args.probe_count < 1 or args.probe_count > PROBE_COUNT:
+        parser.error(f"--probe-count must be between 1 and {PROBE_COUNT}")
     for attribute in ("output", "frozen_input"):
         value = getattr(args, attribute)
         if value is not None and not value.is_absolute():
@@ -1016,6 +1052,7 @@ def main() -> int:
         audited_nullary_self_override_retry=(
             args.audited_nullary_self_override_retry
         ),
+        probe_count=args.probe_count,
     )
     validate_report(report)
     args.output.parent.mkdir(parents=True, exist_ok=True)

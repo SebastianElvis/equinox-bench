@@ -142,6 +142,13 @@ This command is illustrative; creating a new probe report still runs the
 network-disabled Docker evaluator and should be done as a separately reviewed
 calibration milestone.
 
+When fewer than ten eligible declared-surface candidates remain, the final
+batch must state its smaller size explicitly with `--probe-count N`, where
+`N` is between one and ten. Reports record that count and validation requires
+an exact unique-task match. The default remains ten, so an unexpectedly
+depleted selector fails before producing a report rather than silently
+changing batch size.
+
 ## Audited nullary self-assignment retry
 
 The default probe remains fail-closed and does not infer operator overrides.

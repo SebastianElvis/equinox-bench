@@ -48,6 +48,26 @@ def test_frozen_report_selection_is_unique_and_ordered() -> None:
     )
 
 
+def test_report_validation_accepts_an_explicit_final_partial_batch() -> None:
+    module = probe_module()
+    report = json.loads(REPORT.read_text(encoding="utf-8"))
+    report["tasks"] = report["tasks"][:7]
+    report["selection"]["count"] = 7
+    report["summary"]["tasks"] = 7
+    report["summary"]["by_classification"] = {"pass": 7}
+
+    module.validate_report(report)
+
+
+def test_report_validation_rejects_task_count_drift() -> None:
+    module = probe_module()
+    report = json.loads(REPORT.read_text(encoding="utf-8"))
+    report["selection"]["count"] = 7
+
+    with pytest.raises(ValueError, match="task count must match"):
+        module.validate_report(report)
+
+
 def test_current_selector_advances_past_promoted_frozen_batch() -> None:
     module = probe_module()
     probes, _ = module.select_probes()
