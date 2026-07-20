@@ -1,0 +1,223 @@
+schema_version: 1
+inventory_id: weak-memory-artifact-hunt-v1
+generated_at: "2026-07-20"
+domain: concurrent
+category: weak_memory
+requested_slots: 6
+
+selection_policy:
+  required:
+    - "An upstream-authored executable TLA+/PlusCal transition system."
+    - "Actual weak-memory semantics such as TSO store buffers, PSO reordering, ARM visibility, or C11/RC11 reads-from and synchronization."
+    - "An upstream TLC configuration or an upstream model wrapper that can be run without inventing benchmark semantics."
+    - "A pinned immutable revision and byte-identical importable source closure."
+    - "A clear license permitting redistribution."
+    - "No generated, LLM-authored, or LLM-co-authored specification files."
+  excluded:
+    - "Sequentially consistent action interleavings annotated with release/acquire vocabulary."
+    - "Lock or cache-coherence models that explicitly abstract away the architecture or language memory model."
+    - "Paper-only descriptions whose executable TLA+ sources were not released."
+    - "Generated synthesis outputs and files with explicit AI co-author provenance."
+
+summary:
+  repositories_or_records_audited: 9
+  selected: 0
+  imported: 0
+  remaining_slots: 6
+  result: no_eligible_upstream_artifact_found
+  benchmark_effect: >-
+    No task package was created. The six weak-memory slots remain explicit
+    source gaps. Filling them from any candidate below would either replace
+    weak-memory semantics with SC interleavings, violate the human-authored
+    artifact rule, reconstruct an oracle from prose, or redistribute a work
+    without a clear license.
+
+audited_candidates:
+  - source_id: zixian-cai-tla-weak-memory-report
+    title: "Verification of Concurrent Data Structures with TLA"
+    author: "Zixian Cai"
+    year: 2018
+    record_url: https://openresearch-repository.anu.edu.au/items/f7296aab-2773-40ad-9fe3-fe6b4d26da25
+    pdf_url: https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/22fffcae-3646-4263-a663-cb9a7c36f26e/content
+    related_author_repository: https://github.com/caizixian
+    semantic_fit: >-
+      The report describes executable operational SC, TSO, and WMM models,
+      validates them with litmus tests, and applies them to Chase-Lev. This is
+      the strongest conceptual match found.
+    provenance_audit:
+      report_claims_original_work: true
+      executable_source_bundle_found: false
+      public_author_repository_audited: true
+      note: >-
+        The author's public repositories include a TLA+ tools fork, but no
+        repository containing the report's TSO/WMM modules, litmus roots, or
+        Chase-Lev model was located.
+    license_audit:
+      report_access: open_access
+      executable_source_license: not_available
+    verdict: rejected_no_executable_source_or_source_license
+    next_action: "Ask the author to release the original source bundle under an explicit license."
+
+  - source_id: poorly-defined-behaviour-release-acquire
+    repository: https://github.com/PoorlyDefinedBehaviour/formal-methods
+    revision: 00b01f8962520e204dc1b2abef6dd12bdcbdb972
+    revision_url: https://github.com/PoorlyDefinedBehaviour/formal-methods/tree/00b01f8962520e204dc1b2abef6dd12bdcbdb972/release_acquire_ordering
+    module:
+      path: release_acquire_ordering/spec.tla
+      url: https://github.com/PoorlyDefinedBehaviour/formal-methods/blob/00b01f8962520e204dc1b2abef6dd12bdcbdb972/release_acquire_ordering/spec.tla
+    config:
+      path: release_acquire_ordering/spec.cfg
+      url: https://github.com/PoorlyDefinedBehaviour/formal-methods/blob/00b01f8962520e204dc1b2abef6dd12bdcbdb972/release_acquire_ordering/spec.cfg
+    introduction:
+      commit: 17cdb8893e697c95825fc4eab27d339ecbfb79b0
+      date: "2024-08-16"
+      author: "PoorlyDefinedBehaviour"
+      url: https://github.com/PoorlyDefinedBehaviour/formal-methods/commit/17cdb8893e697c95825fc4eab27d339ecbfb79b0
+    semantic_fit: >-
+      PlusCal comments label a data write relaxed, a flag write release, and
+      the flag read acquire. The translated model nevertheless uses ordinary
+      globally visible SC actions and has no visibility, reads-from,
+      modification-order, reordering, or store-buffer state.
+    license_audit:
+      repository_license_file: absent
+    verdict: rejected_sc_annotation_only_and_no_license
+
+  - source_id: nim-yrc-proof
+    repository: https://github.com/nim-lang/Nim
+    revision: adda34bcb84fec12e92be74181256a9413e741b0
+    revision_url: https://github.com/nim-lang/Nim/tree/adda34bcb84fec12e92be74181256a9413e741b0/lib/system
+    module:
+      path: lib/system/yrc_proof.tla
+      url: https://github.com/nim-lang/Nim/blob/adda34bcb84fec12e92be74181256a9413e741b0/lib/system/yrc_proof.tla
+    license:
+      path: copying.txt
+      url: https://github.com/nim-lang/Nim/blob/adda34bcb84fec12e92be74181256a9413e741b0/copying.txt
+    file_history:
+      - commit: a690a9ac90d9bc14b790b6349d73eaaf361b0e58
+        date: "2026-02-10"
+        author: "Andreas Rumpf"
+        url: https://github.com/nim-lang/Nim/commit/a690a9ac90d9bc14b790b6349d73eaaf361b0e58
+      - commit: 6badeb1b4de6339107ccd0159e590349ea32a5ae
+        date: "2026-02-23"
+        author: "Andreas Rumpf"
+        url: https://github.com/nim-lang/Nim/commit/6badeb1b4de6339107ccd0159e590349ea32a5ae
+    semantic_fit: >-
+      The module discusses release stores and barriers but explicitly models
+      the graph update as immediately visible to every thread. It does not
+      encode a TSO, ARM, C11, or other weak-memory execution relation.
+    verdict: rejected_sc_immediate_visibility_abstraction
+
+  - source_id: kernel-tla-arm64-locks
+    repository: https://github.com/rs3lab/kernel-tla
+    revision: c8aff149b069ec39e1f676166bcd6285b222c227
+    revision_url: https://github.com/rs3lab/kernel-tla/tree/c8aff149b069ec39e1f676166bcd6285b222c227
+    license:
+      spdx: GPL-2.0
+      path: COPYING
+      url: https://github.com/rs3lab/kernel-tla/blob/c8aff149b069ec39e1f676166bcd6285b222c227/COPYING
+    candidate_roots:
+      - qspinlock.tla
+      - qrwlock.tla
+      - ticketlock.tla
+      - rqspinlock.tla
+    immutable_root_url: https://github.com/rs3lab/kernel-tla/blob/c8aff149b069ec39e1f676166bcd6285b222c227/qspinlock.tla
+    semantic_fit: >-
+      These are mature executable Linux/arm64 lock models. The upstream README
+      says qrwlock and ticketlock avoid architecture-specific instructions,
+      and the qspinlock work is documented as not taking the memory model into
+      account. They are SC lock tasks, not weak-memory tasks.
+    evidence_url: https://www.spinics.net/lists/arm-kernel/msg645212.html
+    verdict: rejected_upstream_explicitly_abstracts_memory_model
+
+  - source_id: smash-memory-lifecycle-models
+    repository: https://github.com/emeryberger/smash
+    revision: 823abbf5e4163eb0fd6d663e31f17ca250e6a989
+    revision_url: https://github.com/emeryberger/smash/tree/823abbf5e4163eb0fd6d663e31f17ca250e6a989/model
+    license:
+      path: LICENSE
+      url: https://github.com/emeryberger/smash/blob/823abbf5e4163eb0fd6d663e31f17ca250e6a989/LICENSE
+    candidate_roots:
+      - model/SmashCore.tla
+      - model/SmashFreePoolRace.tla
+      - model/SmashExternalRace.tla
+      - model/SmashRestoreRace.tla
+    semantic_fit: >-
+      The models split non-atomic race windows and lock operations but do not
+      expose weak-memory visibility or a TSO/C11-style execution relation.
+    provenance_audit:
+      result: rejected
+      reason: >-
+        In addition to the semantic mismatch, model-history commits at the
+        audited revision include explicit Claude Fable 5 co-author trailers.
+        A task-specific file-history audit would be required even for another
+        category.
+    verdict: rejected_not_weak_memory_and_ai_tainted_model_history
+
+  - source_id: northriv-kame-tla-and-genmc
+    repository: https://github.com/northriv/KAME
+    revision: 0cd6abf5a65baa5d99267e6cb7b268e0a120dccc
+    revision_url: https://github.com/northriv/KAME/tree/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc
+    candidate_tla_root:
+      path: kamestm/tests/tlaplus/atomic_shared_ptr.tla
+      url: https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamestm/tests/tlaplus/atomic_shared_ptr.tla
+    semantic_fit: >-
+      The repository's own TLA+ README says TLC checks the logical protocol
+      under SC while separate GenMC C tests check RC11 realizability. The
+      weak-memory artifact is therefore not TLA+/PlusCal.
+    provenance_audit:
+      result: rejected
+      reason: "The relevant TLA+ file histories include Claude and/or Gemini commits."
+    verdict: rejected_sc_tla_plus_separate_non_tla_weak_checker_and_ai_history
+
+  - source_id: luc-ai4fm-tla-prove-generated-tso
+    repository: https://github.com/LUC-AI4FM/TLA-Prove
+    revision: 9724cefff01df57b6472930169b6d61d941af839
+    candidate_modules:
+      - path: outputs/diamond_gen/memory_caches_work/StoreBufferTSO.tla
+        url: https://github.com/LUC-AI4FM/TLA-Prove/blob/9724cefff01df57b6472930169b6d61d941af839/outputs/diamond_gen/memory_caches_work/StoreBufferTSO.tla
+      - path: outputs/diamond_gen/memory_caches_work/MemoryFence.tla
+        url: https://github.com/LUC-AI4FM/TLA-Prove/blob/9724cefff01df57b6472930169b6d61d941af839/outputs/diamond_gen/memory_caches_work/MemoryFence.tla
+    semantic_fit: "The modules encode store-buffer and fence behavior."
+    provenance_audit:
+      result: rejected
+      reason: "They are model-synthesis outputs in an outputs/diamond_gen tree, not independently upstream-authored artifacts."
+    verdict: rejected_generated_specification
+
+  - source_id: specula-generated-weak-memory-case-studies
+    repository: https://github.com/specula-org/specula-case-studies
+    revision: 9d26f19e40961e240a57e7ef674085c90bda3f41
+    candidate_roots:
+      - dpdk-ring/spec/base.tla
+      - dpdk-ring_2/spec/base.tla
+      - crossbeam-epoch/spec/base.tla
+    immutable_root_url: https://github.com/specula-org/specula-case-studies/blob/9d26f19e40961e240a57e7ef674085c90bda3f41/dpdk-ring/spec/base.tla
+    provenance_audit:
+      result: rejected
+      reason: "The repository contains generated Specula case studies."
+    verdict: rejected_generated_specification
+
+  - source_id: herdtools7-litmus-catalogue
+    repository: https://github.com/herd/herdtools7
+    semantic_fit: >-
+      Herdtools7 is a mature executable weak-memory oracle and its litmus
+      catalogue is excellent evidence for future cross-checking.
+    tla_plus_artifact_found: false
+    verdict: rejected_no_upstream_tla_plus_transition_system
+
+search_record:
+  channels:
+    - "GitHub code search for TSO, C11, RC11, store buffer, mfence, acquire/release, weak memory, and memory_order in .tla files."
+    - "Web search for TLA+ TSO/WMM source bundles, the Zixian Cai report artifact, and Linux arm64 TLA+ lock models."
+    - "Author repository inspection for the 2018 ANU report."
+    - "Per-file git history and commit-body inspection for candidates that passed the initial semantic or licensing screen."
+  conclusion: >-
+    Public search currently exposes no candidate satisfying all six strict
+    requirements. The main missing resource is the executable source bundle
+    described by Cai (2018); obtaining it from the author is preferable to
+    weakening the benchmark's provenance or semantic criteria.
+
+validation:
+  packages_created: 0
+  benchmark_modules_authored: 0
+  benchmark_configs_authored: 0
+  existing_task_files_modified: 0
