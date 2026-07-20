@@ -1,0 +1,173 @@
+schema_version: "0.1"
+artifact_kind: observable_interface
+task_id: ccf-raft-model-checking
+evidence_files:
+  - role: manifest
+    path: breadth-tasks/ccf-raft-model-checking/breadth-task.yaml
+    sha256: 7a5c25743fbf534a90ed4f2202924400faa3e5f6bea8f4defeb55e8fc54aee5d
+  - role: prompt
+    path: breadth-tasks/ccf-raft-model-checking/prompt.md
+    sha256: a8ad8c510fc7b1c6538a0114ac18941bb48f22fc601e9f39bb1a69037b6bc79a
+  - role: root
+    path: breadth-tasks/ccf-raft-model-checking/upstream/tla/consensus/MCccfraft.tla
+    sha256: fdd34d2cfaa56d0ab1f615833dc55bb7fb7b3fc6f9682b95d243f3d6cd40d3ed
+  - role: dependency
+    path: breadth-tasks/ccf-raft-model-checking/upstream/tla/consensus/ccfraft.tla
+    sha256: a2d0fea484560cda385e65b7d96f20c4b86839c3206ba5b3af42e094b690ce6a
+  - role: config
+    path: breadth-tasks/ccf-raft-model-checking/upstream/tla/consensus/MCccfraft.cfg
+    sha256: 007a516cba06d233414054be94860cff0014c87001e952f84ab47a3a0f1c1b25
+interface:
+  constants:
+    - OrderedNoDup
+    - Ordered
+    - ReorderedNoDup
+    - Reordered
+    - Guarantee
+    - Follower
+    - PreVoteCandidate
+    - Candidate
+    - Leader
+    - None
+    - Active
+    - RetirementOrdered
+    - RetirementSigned
+    - RetirementCompleted
+    - RetiredCommitted
+    - RequestVoteRequest
+    - RequestVoteResponse
+    - AppendEntriesRequest
+    - AppendEntriesResponse
+    - ProposeVoteRequest
+    - TypeEntry
+    - TypeSignature
+    - TypeReconfiguration
+    - TypeRetired
+    - Servers
+    - PreVoteDisabled
+    - PreVoteCapable
+    - PreVoteEnabled
+    - NodeOne
+    - NodeTwo
+    - NodeThree
+  variables:
+    - preVoteStatus
+    - messages
+    - configurations
+    - hasJoined
+    - retirementCompleted
+    - currentTerm
+    - leadershipState
+    - membershipState
+    - votedFor
+    - isNewFollower
+    - log
+    - commitIndex
+    - votesGranted
+    - sentIndex
+    - matchIndex
+  actions:
+    - BecomePreVoteCandidate(i)
+    - BecomeCandidate(i)
+    - BecomeCandidateFromPreVoteCandidate(i)
+    - Timeout(i)
+    - RequestVote(i, j)
+    - AppendEntries(i, j)
+    - BecomeLeader(i)
+    - ClientRequest(i)
+    - SignCommittableMessages(i)
+    - ChangeConfigurationInt(i, newConfiguration)
+    - ChangeConfiguration(i)
+    - AppendRetiredCommitted(i)
+    - AdvanceCommitIndex(i)
+    - CheckQuorum(i)
+    - SigTermProposeVote(i)
+    - HandleRequestVoteRequest(i, j, m)
+    - HandleRequestVoteResponse(i, j, m)
+    - HandleAppendEntriesRequest(i, j, m)
+    - HandleAppendEntriesResponse(i, j, m)
+    - UpdateTerm(i, j, m)
+    - DropStaleResponse(i, j, m)
+    - DropResponseWhenNotInState(i, j, m)
+    - DropIgnoredMessage(i, j, m)
+    - RcvDropIgnoredMessage(i, j)
+    - RcvUpdateTerm(i, j)
+    - RcvRequestVoteRequest(i, j)
+    - RcvRequestVoteResponse(i, j)
+    - RcvAppendEntriesRequest(i, j)
+    - RcvAppendEntriesResponse(i, j)
+    - RcvProposeVoteRequest(i, j)
+    - Receive(i, j)
+    - NextInt(i)
+  operators:
+    - StartTerm
+    - Nil
+    - Init
+    - Next
+    - Fairness
+    - Spec
+    - TypeInv
+    - LogInv
+    - MoreThanOneLeaderInv
+    - CandidateTermNotInLogInv
+    - ElectionSafetyInv
+    - LogMatchingInv
+    - QuorumLogInv
+    - LeaderCompletenessInv
+    - SignatureInv
+    - MonoTermInv
+    - MonoLogInv
+    - NoLeaderBeforeInitialTerm
+    - LogConfigurationConsistentInv
+    - MembershipStateConsistentInv
+    - CommitCommittableIndices
+    - ReplicationInv
+    - RetiredCommittedInv
+    - RetirementCompletedNotInConfigsInv
+    - RetirementCompletedAreRetirementCompletedInv
+    - MatchIndexBoundedByLogInv
+    - CommittedLogAppendOnlyProp
+    - MonotonicTermProp
+    - MonotonicMatchIndexProp
+    - PermittedLogChangesProp
+    - StateTransitionsProp
+    - MembershipStateTransitionsProp
+    - PendingBecomesFollowerProp
+    - NeverCommitEntryPrevTermsProp
+    - RefinementToAbsProp
+checker_mapping:
+  root_module: MCccfraft
+  protocol_module: ccfraft
+  root_upstream_path: tla/consensus/MCccfraft.tla
+  protocol_upstream_path: tla/consensus/ccfraft.tla
+  config_upstream_paths:
+    - tla/consensus/MCccfraft.cfg
+  config_entrypoint:
+    specification: Spec
+  config_overrides:
+    Servers: ToServers
+    Init: MCInit
+    Timeout: MCTimeout
+    RcvProposeVoteRequest: MCRcvProposeVoteRequest
+    Send: MCSend
+    ClientRequest: MCClientRequest
+    SignCommittableMessages: MCSignCommittableMessages
+    ChangeConfigurationInt: MCChangeConfigurationInt
+    CheckQuorum: MCCheckQuorum
+    Extend: ABSExtend
+    CopyMaxAndExtend: ABSCopyMaxAndExtend
+  config_view: View
+  config_symmetry: Symmetry
+provenance:
+  - label: Pinned CCF finite-checker root
+    url: https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/tla/consensus/MCccfraft.tla
+    commit: ded6766afb0dbe0604f70a1e67c5ac29a158a162
+  - label: Pinned CCF protocol module
+    url: https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/tla/consensus/ccfraft.tla
+    commit: ded6766afb0dbe0604f70a1e67c5ac29a158a162
+  - label: Pinned CCF checker configuration
+    url: https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/tla/consensus/MCccfraft.cfg
+    commit: ded6766afb0dbe0604f70a1e67c5ac29a158a162
+limitations:
+  - Exact wildcard expansions in the prompt are recorded; lower-level branch helpers not named by the prompt are not promoted to required actions.
+  - Nil is a zero-argument protocol definition overridden to a model value by the checker configuration.
