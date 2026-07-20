@@ -7,7 +7,7 @@ mutants:
   changed_assumption: Request ignores nonempty client ownership.
   distinguishing_witness: negative-request-while-owned
   machine_distinguished: true
-  audit_result_digest: sha256:0a662ec2045e00cef0b0f74fa974749c628e3f4787f91062cde9130ed1188b8d
+  audit_result_digest: sha256:167692cd373dd36af0d988cee12a8e325fb6d3c04c963098c8389d3ce28b6966
   failed_gates:
   - execution
   - negative_exclusion
@@ -21,7 +21,7 @@ mutants:
   changed_assumption: Request receipt ignores an older allocator reservation.
   distinguishing_witness: negative-receive-request-before-old-return
   machine_distinguished: true
-  audit_result_digest: sha256:3096fa466478d37bd33e946140e1040638d44de399c8da315acc3a765369a197
+  audit_result_digest: sha256:1bc2c2933b7b682c4d410f4faf94a66dae7e81d0d258dad030cce705a1a91839
   failed_gates:
   - execution
   - negative_exclusion
@@ -34,7 +34,7 @@ mutants:
   changed_assumption: Schedule may append only one member of the unscheduled pool.
   distinguishing_witness: negative-schedule-subset
   machine_distinguished: true
-  audit_result_digest: sha256:6c54029c1086ba069cf0b33537c31b30b332e9a769223a0ed2a1cd22c89f054f
+  audit_result_digest: sha256:a2c30de4f871a5f2e8570a062e07eb0b1f57a7b9ac04b571781c2ddd637a0e65
   failed_gates:
   - execution
   - positive_inclusion
@@ -49,10 +49,9 @@ mutants:
   changed_assumption: Allocation does not require schedule membership.
   distinguishing_witness: negative-allocate-before-schedule
   machine_distinguished: true
-  audit_result_digest: sha256:a4db186a2f430accad05df940a54d2642cf6a8cdd5a7d6cfec399cb1b4ecaf90
+  audit_result_digest: sha256:8e44595fb7198daa538c7d94bca79d04164af24f9e1097aedc41ade76c45a875
   failed_gates:
   - execution
-  - positive_inclusion
   - negative_exclusion
   - over_specification
   - safety
@@ -64,19 +63,20 @@ mutants:
   changed_assumption: Allocation requires availability but not a matching pending request.
   distinguishing_witness: negative-allocate-unrequested
   machine_distinguished: true
-  audit_result_digest: sha256:a465ccd41d89123f55ad64464a92550d7d048dda0a6536850b48b26fd72a4e9f
+  audit_result_digest: sha256:20240707c341da91ea4fc38f0d93640d77338ff52c384696592bc974bc2e11de
   failed_gates:
   - execution
   - negative_exclusion
   - over_specification
   - safety
+  - liveness
 - mutant_id: ignore-priority
   kind: dropped_guard
   description: A later client may take a resource still requested earlier.
   changed_assumption: A later client may take a resource still requested earlier.
   distinguishing_witness: negative-allocate-contested-later
   machine_distinguished: true
-  audit_result_digest: sha256:3a0761df567969b2b3000293a842618d77b5acf30bb07d11642798844721ba7d
+  audit_result_digest: sha256:ea1d5ba40afb38ce8c120a5aaf9e80673e01dd090f6aa69c5f91d9d2705ef371
   failed_gates:
   - execution
   - negative_exclusion
@@ -89,7 +89,7 @@ mutants:
   changed_assumption: Allocation ignores whether a resource is already reserved.
   distinguishing_witness: negative-double-reservation
   machine_distinguished: true
-  audit_result_digest: sha256:6fb0ef2d4abded926a959d0cd6301d14f21fc9dbcd3ae8509655d87df6924145
+  audit_result_digest: sha256:6f9c7851f0cf8a41ea0efdb399556d69489e2516bcee3f7f4445f8b301729698
   failed_gates:
   - execution
   - negative_exclusion
@@ -102,7 +102,7 @@ mutants:
   changed_assumption: A fully allocated client remains in the schedule.
   distinguishing_witness: positive-full-allocation
   machine_distinguished: true
-  audit_result_digest: sha256:f1f8188a95b0812f395f10485e6774d7c7ad27ca5dfea6d8de8ec879af71dc36
+  audit_result_digest: sha256:23919896e6d6415613c6ac2e37d473061d27d1556bff60c20405241a83547b63
   failed_gates:
   - execution
   - non_vacuity
@@ -118,7 +118,7 @@ mutants:
   changed_assumption: Allocation receipt does not remove delivered resources from wanted.
   distinguishing_witness: negative-allocation-receipt-keeps-wanted
   machine_distinguished: true
-  audit_result_digest: sha256:2bd0b706ee9034dbe9689c8df17448942ebf5d0eed029b875bd57c55e238a083
+  audit_result_digest: sha256:a1d168fcb3c7e3eb3c6c8afc6fa178aa415abcae64a97e7d922940722991239d
   failed_gates:
   - execution
   - non_vacuity
@@ -135,7 +135,7 @@ mutants:
   changed_assumption: A client may return any named resource.
   distinguishing_witness: negative-return-unowned
   machine_distinguished: true
-  audit_result_digest: sha256:dd90aa650e6bc72dd90631da650f71890ef872af9c6c182cbf0bde58495cc2af
+  audit_result_digest: sha256:3290804c7db2dc4ee28061a141fef1c7604f3a4a4e0bba0edd6a7dcb0eec1e86
   failed_gates:
   - execution
   - negative_exclusion
@@ -148,7 +148,7 @@ mutants:
   changed_assumption: Return receipt consumes the message without releasing the reservation.
   distinguishing_witness: negative-return-receipt-keeps-grant
   machine_distinguished: true
-  audit_result_digest: sha256:6b624e1e94b48dd4288d6364d56dc86c9c1fbebbf69ce94c3bb914fd860c45ba
+  audit_result_digest: sha256:e1d37aa441eca0f8aed5c23753bff6dd0f886afc63301ea25b4ce12480e4ae75
   failed_gates:
   - execution
   - non_vacuity
@@ -165,7 +165,7 @@ mutants:
   changed_assumption: Spec omits weak fairness for scheduling received requests.
   distinguishing_witness: no-schedule-fairness
   machine_distinguished: true
-  audit_result_digest: sha256:d0bf79f3fb787cb4ff7d3af4c0f01b174596c8f193d52289d12cfd22fe1e34f5
+  audit_result_digest: sha256:dfdf52da76e9b9ad691af269ecad6ed154034d452d8eccab5503ca3b5109b431
   failed_gates:
   - execution
   - negative_exclusion
