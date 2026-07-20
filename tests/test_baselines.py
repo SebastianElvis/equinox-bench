@@ -16,6 +16,14 @@ def test_ineligible_runs_do_not_enter_official_score(tmp_path: Path) -> None:
         "termination_reason": "completed",
         "score": {"passed": True},
         "official_pass": True,
+        "docker_resources": {
+            "requested_cpus": 8,
+            "requested_memory_bytes": 17_179_869_184,
+            "effective_cpus": 10,
+            "effective_memory_bytes": 17_179_869_184,
+            "sufficient": True,
+            "error": None,
+        },
     }
     for seed in (1, 2, 3):
         directory = tmp_path / str(seed)
@@ -63,5 +71,29 @@ def test_insufficient_recorded_docker_capacity_overrides_eligibility(
     (run / "run.json").write_text(json.dumps(payload), encoding="utf-8")
 
     summary = summarize_agent_runs(tmp_path)["models"]["claude:claude-fable-5"]
+    assert summary["eligible_runs"] == 0
+    assert summary["eligible_passes"] == 0
+
+
+def test_missing_docker_attestation_is_ineligible(tmp_path: Path) -> None:
+    payload = {
+        "agent": "codex",
+        "model": "gpt-5.6-sol",
+        "task_id": "legacy",
+        "run_seed": 1,
+        "submission_valid": True,
+        "budget_compliant": True,
+        "agent_completed": True,
+        "usage_verified": True,
+        "termination_reason": "completed",
+        "score": {"passed": True},
+        "eligible_for_official_score": True,
+        "official_pass": True,
+    }
+    run = tmp_path / "run"
+    run.mkdir()
+    (run / "run.json").write_text(json.dumps(payload), encoding="utf-8")
+
+    summary = summarize_agent_runs(tmp_path)["models"]["codex:gpt-5.6-sol"]
     assert summary["eligible_runs"] == 0
     assert summary["eligible_passes"] == 0

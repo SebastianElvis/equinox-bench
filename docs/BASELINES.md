@@ -58,7 +58,17 @@ pilot.
 
 ## Current calibration evidence
 
-The current results are pilot diagnostics, not a release score:
+The current results are pilot diagnostics, not a release score. They predate
+Docker resource attestation and therefore no longer enter the official
+denominator, even where the historical runner labeled them eligible. The
+semantic outputs, token counts, and failure modes remain useful early
+calibration evidence, but every official seed slot must be rerun on a daemon
+with a recorded sufficient attestation. The summarizer now fails closed for
+both missing and explicitly insufficient attestations.
+
+The table's “Official outcome” column records the outcome assigned by the
+historical runner at execution time; it is not a current release-eligible
+classification:
 
 | Task | Agent/model | Seed | Tokens | Semantic gates | Official outcome |
 |---|---|---:|---:|---|---|

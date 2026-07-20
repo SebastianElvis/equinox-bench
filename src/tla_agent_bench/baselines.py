@@ -35,8 +35,8 @@ def load_agent_runs(root: Path) -> list[dict[str, Any]]:
             )
         docker_resources = payload.get("docker_resources")
         if (
-            isinstance(docker_resources, dict)
-            and not docker_resources.get("sufficient", False)
+            not isinstance(docker_resources, dict)
+            or not docker_resources.get("sufficient", False)
         ):
             payload["eligible_for_official_score"] = False
             payload["official_pass"] = False

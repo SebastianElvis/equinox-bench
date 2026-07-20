@@ -868,6 +868,11 @@ compositional tasks in the scaled scored set.
 
 The completed pilot tasks have been exercised through external Claude Code and
 Codex CLI runs, with trajectories and scorer outputs stored under `results/`.
+These trajectories predate effective Docker resource attestation. The local
+daemon was subsequently found to expose only 8,321,515,520 bytes despite the
+16-GiB container request, so all existing trajectories are now
+diagnostic-only and must be rerun before entering the official denominator.
+The runner and summarizer fail closed for missing or insufficient attestation.
 The most recent completed calibration is `scored-005`. Fable 5 exhausted
 289,258 and 296,939 metered tokens in seeds 1 and 2 without a valid package.
 Its first seed-3 attempt was interrupted after 99,660 verified tokens by a

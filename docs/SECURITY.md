@@ -32,6 +32,12 @@ adequately provisioned daemon. This policy is confined to the supervised agent
 runner; standalone curator invocations of `tlabench score` retain their
 existing behavior.
 
+Baseline aggregation also fails closed: a historical `run.json` without a
+resource attestation is diagnostic-only and cannot enter the official
+denominator. This intentionally invalidates the eligibility labels emitted by
+the pre-attestation pilot runner without discarding its trajectories or
+semantic calibration evidence.
+
 The 45-minute limit applies to agent generation, not to the trusted
 post-generation scorer. The scorer runs many TLC stages sequentially, each
 with its task-declared timeout. Its outer Docker deadline is derived from the
