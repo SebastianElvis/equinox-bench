@@ -161,6 +161,7 @@ def _pass_record(
     module_name: str,
     constant: bool,
     nullary_override: bool = False,
+    nullary_override_value: str | None = None,
 ) -> dict:
     package = root / "breadth-tasks" / task_id
     imported = package / "upstream/spec"
@@ -179,7 +180,9 @@ def _pass_record(
     if constant:
         config_lines.append("CONSTANT Node = {n1}")
     if nullary_override:
-        config_lines.append("CONSTANT NoVal = NoVal")
+        config_lines.append(
+            f"CONSTANT NoVal = {nullary_override_value or 'NoVal'}"
+        )
     config_lines.append("SPECIFICATION Spec")
     config = ("\n".join(config_lines) + "\n").encode()
     source_path = imported / f"{module_name}.tla"
@@ -221,7 +224,9 @@ def _pass_record(
     if constant:
         constant_scope.append("CONSTANT Node = {n1}")
     if nullary_override:
-        constant_scope.append("CONSTANT NoVal = NoVal")
+        constant_scope.append(
+            f"CONSTANT NoVal = {nullary_override_value or 'NoVal'}"
+        )
     constants_only = "\n".join(constant_scope)
     directions = {
         "oracle_behavior_in_candidate": {
@@ -276,9 +281,16 @@ def _pass_record(
     }
     if nullary_override:
         probe = probe_module_for_test()
-        overrides, evidence = probe.infer_audited_nullary_self_overrides(
-            record, root=root
-        )
+        if nullary_override_value is None:
+            overrides, evidence = probe.infer_audited_nullary_self_overrides(
+                record, root=root
+            )
+        else:
+            overrides, evidence = (
+                probe.infer_audited_nullary_model_value_overrides(
+                    record, root=root
+                )
+            )
         record["nullary_operator_overrides"] = overrides
         record["nullary_operator_override_evidence"] = evidence
     return record
@@ -591,6 +603,40 @@ def test_promotion_preserves_rederived_nullary_override_mapping(
     contract = yaml.safe_load(contract_file.content)
 
     assert contract["nullary_operator_overrides"] == {"NoVal": "NoVal"}
+
+
+def test_promotion_preserves_rederived_nullary_model_value_override(
+    tmp_path: Path,
+) -> None:
+    module = _module()
+    record = _pass_record(
+        tmp_path,
+        "model-value-override-pass",
+        module_name="OverrideProtocol",
+        constant=False,
+        nullary_override=True,
+        nullary_override_value="missing",
+    )
+    report = {
+        "schema_version": "1.0",
+        "probe_version": "model-value-override-fixture-v1",
+        "diagnostic_only": True,
+        "official_pass": None,
+        "execution": {
+            "audited_nullary_model_value_override_retry": True,
+        },
+        "tasks": [record],
+    }
+    report_path = tmp_path / "model-value-override-report.json"
+    report_path.write_text(json.dumps(report), encoding="utf-8")
+
+    planned, _ = module.plan_promotions(report_path, root=tmp_path)
+    contract_file = next(
+        item for item in planned if item.kind == "semantic_contract"
+    )
+    contract = yaml.safe_load(contract_file.content)
+
+    assert contract["nullary_operator_overrides"] == {"NoVal": "missing"}
 
 
 def test_promotion_rejects_tampered_nullary_override_evidence(

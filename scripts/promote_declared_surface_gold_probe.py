@@ -21,9 +21,12 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 from build_contract_scaffolding_audit import parse_top_level_surface  # noqa: E402
 from run_declared_surface_gold_probe import (  # noqa: E402
+    NULLARY_MODEL_VALUE_OVERRIDE_RETRY_MODE,
+    NULLARY_OVERRIDE_RETRY_MODE,
     SANY_OPERATOR_EXPORT_MODE,
     infer_audited_config_bindings,
     infer_audited_configured_spec_aliases,
+    infer_audited_nullary_model_value_overrides,
     infer_audited_nullary_self_overrides,
     infer_exported_state_variables,
 )
@@ -390,9 +393,21 @@ def _validate_record(
     overrides = record.get("nullary_operator_overrides", {})
     nullary_evidence = record.get("nullary_operator_override_evidence")
     if nullary_evidence is not None:
-        expected_overrides, expected_evidence = (
-            infer_audited_nullary_self_overrides(record, root=root)
+        nullary_evidence = _mapping(
+            nullary_evidence,
+            label=f"{task_id}: nullary_operator_override_evidence",
         )
+        if (
+            nullary_evidence.get("mode")
+            == NULLARY_MODEL_VALUE_OVERRIDE_RETRY_MODE
+        ):
+            expected_overrides, expected_evidence = (
+                infer_audited_nullary_model_value_overrides(record, root=root)
+            )
+        else:
+            expected_overrides, expected_evidence = (
+                infer_audited_nullary_self_overrides(record, root=root)
+            )
         if overrides != expected_overrides:
             raise ValueError(
                 f"{task_id}: nullary operator override mapping differs from "
@@ -639,6 +654,9 @@ def plan_promotions(
     retry_enabled = execution.get(
         "audited_nullary_self_override_retry", False
     )
+    model_value_retry_enabled = execution.get(
+        "audited_nullary_model_value_override_retry", False
+    )
     config_retry_enabled = execution.get(
         "audited_config_binding_retry", False
     )
@@ -656,11 +674,28 @@ def plan_promotions(
             if (
                 record.get("nullary_operator_overrides")
                 and retry_enabled is not True
+                and model_value_retry_enabled is not True
                 and config_retry_enabled is not True
             ):
                 raise ValueError(
                     f"{task_id}: nullary operator overrides require an "
                     "explicit audited retry report"
+                )
+            nullary_evidence = record.get("nullary_operator_override_evidence")
+            if retry_enabled is True and (
+                not isinstance(nullary_evidence, dict)
+                or nullary_evidence.get("mode") != NULLARY_OVERRIDE_RETRY_MODE
+            ):
+                raise ValueError(
+                    f"{task_id}: self-override retry evidence mode differs"
+                )
+            if model_value_retry_enabled is True and (
+                not isinstance(nullary_evidence, dict)
+                or nullary_evidence.get("mode")
+                != NULLARY_MODEL_VALUE_OVERRIDE_RETRY_MODE
+            ):
+                raise ValueError(
+                    f"{task_id}: model-value override retry evidence mode differs"
                 )
             if (
                 record.get("config_binding_evidence")

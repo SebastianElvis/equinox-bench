@@ -68,6 +68,9 @@ WRAPPER_RESERVED_IDENTIFIERS = {
     "semanticViolation",
 }
 NULLARY_OVERRIDE_RETRY_MODE = "audited_root_nullary_self_assignment_v1"
+NULLARY_MODEL_VALUE_OVERRIDE_RETRY_MODE = (
+    "audited_root_nullary_model_value_assignment_v1"
+)
 CONFIG_BINDING_RETRY_MODE = "audited_source_grounded_config_bindings_v1"
 SANY_OPERATOR_EXPORT_MODE = "source_grounded_sany_operator_export_v1"
 CONFIGURED_SPEC_ALIAS_MODE = "source_grounded_configured_spec_alias_v1"
@@ -2277,6 +2280,154 @@ def infer_audited_nullary_self_overrides(
     return overrides, evidence
 
 
+def infer_audited_nullary_model_value_overrides(
+    probe: dict[str, Any],
+    *,
+    root: Path = ROOT,
+) -> tuple[dict[str, str], dict[str, Any]]:
+    """Infer exact root-nullary ``Op = modelValue`` TLC bindings.
+
+    This is deliberately distinct from the older self-assignment retry.  A
+    RHS is accepted only when it is a simple, source-absent identifier with no
+    other config assignment.  The semantic wrapper can then rename the config
+    declaration and substitute that declaration into both module instances.
+    """
+
+    source_path = root / probe["source_path"]
+    package = root / probe["package_path"]
+    config_path = package / probe["config_local_path"]
+    source_bytes = source_path.read_bytes()
+    config_bytes = config_path.read_bytes()
+    if sha256(source_bytes) != probe["source_sha256"]:
+        raise ValueError(f"{probe['task_id']}: source hash drift")
+    if sha256(config_bytes) != probe["config_sha256"]:
+        raise ValueError(f"{probe['task_id']}: config hash drift")
+
+    source_text = source_bytes.decode("utf-8")
+    definitions = _root_operator_definitions(source_text)
+    assignments = _constant_assignment_evidence(config_bytes.decode("utf-8"))
+    by_name: dict[str, list[dict[str, Any]]] = {}
+    for assignment in assignments:
+        by_name.setdefault(assignment["name"], []).append(assignment)
+
+    declared_constants = set(probe["constants"])
+    declared_variables = set(probe["variables"])
+    source_names = set(
+        re.findall(
+            r"\b[A-Za-z][A-Za-z0-9_]*\b",
+            _strip_tla_comments_and_strings(source_text),
+        )
+    ).union({
+        *declared_constants,
+        *declared_variables,
+        *definitions,
+    })
+    unsafe = {
+        *WRAPPER_RESERVED_IDENTIFIERS,
+        probe["module_name"],
+        "Solution",
+        "Init",
+        "Next",
+        *declared_variables,
+    }
+    candidate_names = sorted(set(by_name).intersection(definitions))
+    if not candidate_names:
+        raise ValueError(
+            f"{probe['task_id']}: no root nullary model-value assignment"
+        )
+
+    overrides: dict[str, str] = {}
+    entries: list[dict[str, Any]] = []
+    assigned_values: set[str] = set()
+    for name in candidate_names:
+        occurrences = by_name[name]
+        if len(occurrences) != 1:
+            raise ValueError(
+                f"{probe['task_id']}: ambiguous config assignment for {name}"
+            )
+        assignment = occurrences[0]
+        if name in declared_constants:
+            raise ValueError(
+                f"{probe['task_id']}: {name} is a declared constant, not a "
+                "nullary operator override"
+            )
+        if name in unsafe or name.startswith("SemanticOverride_"):
+            raise ValueError(
+                f"{probe['task_id']}: unsafe nullary operator collision: {name}"
+            )
+        generated_binding = f"SemanticOverride_{name}"
+        if generated_binding in {
+            *source_names,
+            *by_name,
+            *WRAPPER_RESERVED_IDENTIFIERS,
+        }:
+            raise ValueError(
+                f"{probe['task_id']}: generated nullary operator binding "
+                f"collision: {generated_binding}"
+            )
+        operator_definitions = definitions[name]
+        if (
+            len(operator_definitions) != 1
+            or operator_definitions[0]["arity"] != 0
+        ):
+            raise ValueError(
+                f"{probe['task_id']}: {name} is not one unambiguous "
+                "root-level nullary operator"
+            )
+        value = assignment["value"]
+        if (
+            assignment["operator"] != "="
+            or re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", value) is None
+            or value == name
+        ):
+            raise ValueError(
+                f"{probe['task_id']}: {name} is not an exact non-self "
+                "identifier model-value assignment"
+            )
+        if value in source_names or value in unsafe:
+            raise ValueError(
+                f"{probe['task_id']}: model-value RHS collides with local "
+                f"source identifier: {value}"
+            )
+        if value in by_name:
+            raise ValueError(
+                f"{probe['task_id']}: model-value RHS has another config "
+                f"assignment: {value}"
+            )
+        if value in assigned_values:
+            raise ValueError(
+                f"{probe['task_id']}: duplicate nullary model-value RHS: {value}"
+            )
+        assigned_values.add(value)
+        definition = operator_definitions[0]
+        overrides[name] = value
+        entries.append(
+            {
+                "operator": name,
+                "assigned_value": value,
+                "config_line": assignment["line"],
+                "config_text": assignment["text"],
+                "source_line": definition["line"],
+                "source_text": definition["text"],
+                "root_level": True,
+                "nullary": True,
+                "rhs_simple_identifier": True,
+                "rhs_absent_from_local_source_names": True,
+                "rhs_absent_from_other_config_assignments": True,
+                "self_assignment": False,
+            }
+        )
+
+    return overrides, {
+        "mode": NULLARY_MODEL_VALUE_OVERRIDE_RETRY_MODE,
+        "source_path": probe["source_path"],
+        "source_sha256": probe["source_sha256"],
+        "config_local_path": probe["config_local_path"],
+        "config_sha256": probe["config_sha256"],
+        "assignments": entries,
+    }
+
+
 def semantic_contract(probe: dict[str, Any]) -> dict[str, Any]:
     contract = {
         "schema_version": "1.0",
@@ -2714,6 +2865,7 @@ def build_report(
     frozen_task_ids: Sequence[str] | None = None,
     probe_version: str = "declared-surface-smallest10-v1",
     audited_nullary_self_override_retry: bool = False,
+    audited_nullary_model_value_override_retry: bool = False,
     audited_config_binding_retry: bool = False,
     audited_configured_spec_alias_retry: bool = False,
     sany_operator_export_preflight: bool = False,
@@ -2722,7 +2874,12 @@ def build_report(
 ) -> dict[str, Any]:
     if probe_count < 1 or probe_count > PROBE_COUNT:
         raise ValueError(f"probe_count must be between 1 and {PROBE_COUNT}")
-    if audited_nullary_self_override_retry and audited_config_binding_retry:
+    retry_modes = (
+        audited_nullary_self_override_retry,
+        audited_nullary_model_value_override_retry,
+        audited_config_binding_retry,
+    )
+    if sum(retry_modes) > 1:
         raise ValueError("audited retry modes are mutually exclusive")
     if sany_operator_export_preflight and audited_configured_spec_alias_retry:
         raise ValueError(
@@ -2778,6 +2935,15 @@ def build_report(
     for rank, probe in enumerate(probes, start=1):
         if audited_nullary_self_override_retry:
             overrides, evidence = infer_audited_nullary_self_overrides(probe)
+            probe = {
+                **probe,
+                "nullary_operator_overrides": overrides,
+                "nullary_operator_override_evidence": evidence,
+            }
+        elif audited_nullary_model_value_override_retry:
+            overrides, evidence = infer_audited_nullary_model_value_overrides(
+                probe
+            )
             probe = {
                 **probe,
                 "nullary_operator_overrides": overrides,
@@ -2889,7 +3055,14 @@ def build_report(
             "nullary_operator_override_policy": (
                 NULLARY_OVERRIDE_RETRY_MODE
                 if audited_nullary_self_override_retry
-                else "disabled"
+                else (
+                    NULLARY_MODEL_VALUE_OVERRIDE_RETRY_MODE
+                    if audited_nullary_model_value_override_retry
+                    else "disabled"
+                )
+            ),
+            "audited_nullary_model_value_override_retry": (
+                audited_nullary_model_value_override_retry
             ),
             "audited_config_binding_retry": audited_config_binding_retry,
             "config_binding_policy": (
@@ -3042,8 +3215,19 @@ def validate_report(report: dict[str, Any]) -> None:
         "nullary_operator_override_policy",
         "disabled",
     )
+    model_value_retry_enabled = report["execution"].get(
+        "audited_nullary_model_value_override_retry", False
+    )
+    if model_value_retry_enabled not in {True, False}:
+        raise ValueError("audited nullary model-value retry flag must be boolean")
     expected_policy = (
-        NULLARY_OVERRIDE_RETRY_MODE if retry_enabled else "disabled"
+        NULLARY_OVERRIDE_RETRY_MODE
+        if retry_enabled
+        else (
+            NULLARY_MODEL_VALUE_OVERRIDE_RETRY_MODE
+            if model_value_retry_enabled
+            else "disabled"
+        )
     )
     if retry_policy != expected_policy:
         raise ValueError("audited nullary retry policy differs")
@@ -3052,7 +3236,7 @@ def validate_report(report: dict[str, Any]) -> None:
     )
     if config_retry_enabled not in {True, False}:
         raise ValueError("audited config-binding retry flag must be boolean")
-    if retry_enabled and config_retry_enabled:
+    if sum((retry_enabled, model_value_retry_enabled, config_retry_enabled)) > 1:
         raise ValueError("audited retry modes must be mutually exclusive")
     config_retry_policy = report["execution"].get(
         "config_binding_policy", "disabled"
@@ -3145,11 +3329,13 @@ def validate_report(report: dict[str, Any]) -> None:
             )
         overrides = task.get("nullary_operator_overrides", {})
         evidence = task.get("nullary_operator_override_evidence")
-        if evidence is not None and not retry_enabled:
+        if evidence is not None and not (
+            retry_enabled or model_value_retry_enabled
+        ):
             raise ValueError(
                 f"{task['task_id']} override evidence requires explicit retry"
             )
-        if retry_enabled and evidence is None:
+        if (retry_enabled or model_value_retry_enabled) and evidence is None:
             raise ValueError(
                 f"{task['task_id']} explicit retry lacks audit evidence"
             )
@@ -3160,6 +3346,14 @@ def validate_report(report: dict[str, Any]) -> None:
             if overrides != expected_overrides or evidence != expected_evidence:
                 raise ValueError(
                     f"{task['task_id']} nullary override evidence drift"
+                )
+        if model_value_retry_enabled:
+            expected_overrides, expected_evidence = (
+                infer_audited_nullary_model_value_overrides(task)
+            )
+            if overrides != expected_overrides or evidence != expected_evidence:
+                raise ValueError(
+                    f"{task['task_id']} nullary model-value override evidence drift"
                 )
         binding_evidence = task.get("config_binding_evidence")
         if binding_evidence is not None and not config_retry_enabled:
@@ -3267,6 +3461,14 @@ def main() -> int:
         ),
     )
     parser.add_argument(
+        "--audited-nullary-model-value-override-retry",
+        action="store_true",
+        help=(
+            "explicitly infer only source-verified root nullary "
+            "`Op = modelValue` bindings with source-absent identifier RHSs"
+        ),
+    )
+    parser.add_argument(
         "--audited-config-binding-retry",
         action="store_true",
         help=(
@@ -3324,10 +3526,13 @@ def main() -> int:
         parser.error(
             "--sany-operator-export-preflight cannot be used with --frozen-input"
         )
-    if (
-        args.audited_nullary_self_override_retry
-        and args.audited_config_binding_retry
-    ):
+    if sum(
+        (
+            args.audited_nullary_self_override_retry,
+            args.audited_nullary_model_value_override_retry,
+            args.audited_config_binding_retry,
+        )
+    ) > 1:
         parser.error("audited retry modes are mutually exclusive")
     if (
         args.sany_operator_export_preflight
@@ -3360,6 +3565,9 @@ def main() -> int:
         probe_version=args.probe_version,
         audited_nullary_self_override_retry=(
             args.audited_nullary_self_override_retry
+        ),
+        audited_nullary_model_value_override_retry=(
+            args.audited_nullary_model_value_override_retry
         ),
         audited_config_binding_retry=args.audited_config_binding_retry,
         audited_configured_spec_alias_retry=(

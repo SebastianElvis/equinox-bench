@@ -255,6 +255,123 @@ def test_audited_retry_infers_exact_root_nullary_self_assignment(
     assert "nullary_operator_overrides" not in module.semantic_contract(probe)
 
 
+def test_audited_retry_infers_exact_root_nullary_model_value_assignments() -> None:
+    module = probe_module()
+    frozen = json.loads(
+        (ROOT / "registry/declared-surface-gold-probe-smallest10-v3.json")
+        .read_text(encoding="utf-8")
+    )
+    task = next(
+        item for item in frozen["tasks"]
+        if item["task_id"] == "bounded-btree-operations"
+    )
+
+    overrides, evidence = module.infer_audited_nullary_model_value_overrides(task)
+
+    assert overrides == {"MISSING": "missing", "NIL": "nil"}
+    assert evidence["mode"] == module.NULLARY_MODEL_VALUE_OVERRIDE_RETRY_MODE
+    assert evidence["source_sha256"] == task["source_sha256"]
+    assert evidence["config_sha256"] == task["config_sha256"]
+    assert [entry["config_text"] for entry in evidence["assignments"]] == [
+        "MISSING = missing",
+        "NIL = nil",
+    ]
+    assert all(
+        entry["root_level"]
+        and entry["nullary"]
+        and entry["rhs_simple_identifier"]
+        and entry["rhs_absent_from_local_source_names"]
+        and entry["rhs_absent_from_other_config_assignments"]
+        and entry["self_assignment"] is False
+        for entry in evidence["assignments"]
+    )
+
+
+@pytest.mark.parametrize(
+    ("assignment", "message"),
+    [
+        ("NoVal = NoVal", "non-self identifier"),
+        ("NoVal = {missing}", "non-self identifier"),
+        ("NoVal = state", "collides with local source identifier"),
+    ],
+)
+def test_audited_nullary_model_value_retry_fails_closed(
+    tmp_path: Path,
+    assignment: str,
+    message: str,
+) -> None:
+    module = probe_module()
+    probe = _override_fixture(tmp_path, assignment=assignment)
+
+    with pytest.raises(ValueError, match=message):
+        module.infer_audited_nullary_model_value_overrides(
+            probe, root=tmp_path
+        )
+
+
+def test_nullary_model_value_retry_composes_with_configured_spec_alias(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    module = probe_module()
+    probe = _override_fixture(tmp_path, assignment="NoVal = missing")
+    infer_model_value = module.infer_audited_nullary_model_value_overrides
+    monkeypatch.setattr(
+        module,
+        "frozen_probe_inputs",
+        lambda path, task_ids: [dict(probe)],
+    )
+    monkeypatch.setattr(
+        module,
+        "infer_audited_nullary_model_value_overrides",
+        lambda item: infer_model_value(item, root=tmp_path),
+    )
+    alias_evidence = {"mode": module.CONFIGURED_SPEC_ALIAS_MODE}
+    monkeypatch.setattr(
+        module,
+        "infer_audited_configured_spec_aliases",
+        lambda item, root=tmp_path: (
+            {
+                "oracle_init_operator_path": ["Configured", "Init"],
+                "oracle_next_operator_path": ["Configured", "Next"],
+            },
+            alias_evidence,
+        ),
+    )
+    monkeypatch.setattr(
+        module,
+        "run_one",
+        lambda item, **kwargs: {
+            **item,
+            "classification": "pass",
+            "source_bytes": 1,
+        },
+    )
+
+    report = module.build_report(
+        image="test",
+        timeout_seconds=1,
+        frozen_input=REPORT,
+        probe_count=1,
+        audited_nullary_model_value_override_retry=True,
+        audited_configured_spec_alias_retry=True,
+    )
+
+    task = report["tasks"][0]
+    assert task["nullary_operator_overrides"] == {"NoVal": "missing"}
+    assert task["oracle_init_operator_path"] == ["Configured", "Init"]
+    assert task["candidate_init_operator_path"] == ["Configured", "Init"]
+    assert task["configured_spec_alias_evidence"] == alias_evidence
+    assert report["execution"][
+        "audited_nullary_model_value_override_retry"
+    ] is True
+    assert report["execution"]["audited_configured_spec_alias_retry"] is True
+    assert (
+        report["execution"]["nullary_operator_override_policy"]
+        == module.NULLARY_MODEL_VALUE_OVERRIDE_RETRY_MODE
+    )
+
+
 def test_audited_config_binding_retry_classifies_v6_failures() -> None:
     module = probe_module()
     report = json.loads(
