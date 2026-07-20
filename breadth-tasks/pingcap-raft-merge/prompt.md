@@ -1,0 +1,63 @@
+# Natural-language formalization task
+
+## Model
+
+Model stores `Store` hosting two adjacent replicated regions `RegionA` and
+`RegionB`, with distinguished leaders and quorum size. A source region can
+prepare to merge into a target, commit the merge, or roll back.
+
+## State
+
+`messages` is a set of append requests/replies. `raft[i][r]` contains each
+store/region log, replicated/commit/apply indices and leader metadata.
+`region[i][r]` contains region epoch, status, merge metadata, and applied
+key-range state. `client_requests_index` bounds client activity.
+
+## Communication
+
+Leaders send append messages independently for each region. Replies update
+replication knowledge; messages may be delayed and reordered as set elements.
+
+## Transitions
+
+Normal/internal requests append region log records. A merge proposal appends
+the prepare-merge record to the source. Application of that record freezes
+the source at a minimum merge index. Target application occurs in two
+observable steps: validate/record the source epoch and merge metadata, then
+atomically incorporate the source range/state and tombstone the source.
+If the target cannot complete, the source may append and apply rollback,
+restoring normal status. Each region continues ordinary append/commit/apply
+actions around these phases.
+
+## Faults
+
+No Byzantine stores or explicit crashes are modeled. Nondeterministic
+`WillPerformRollback` selects the rollback scenario.
+
+## Fairness
+
+`Spec` is the stuttering closure of `Next` without fairness.
+
+## Properties
+
+Require `TypeInvariant`, `OneLeaderInvariant`,
+`AppendEntriesMessageInvariant`, `LogInvariant`, `ApplyIndexInvariant`,
+`SimpliedRaftInvariant`, `RegionApplyInvariant`, `MergeLogInvariant`, and
+their conjunction `RaftMergeInvariant`.
+
+## Observable Interface
+
+Expose every source constant; variables `client_requests_index`, `messages`,
+`raft`, `region`; and `Init`, `AppendEntries(i,j,r)`,
+`AdvanceCommitIndex(i,r)`, append handlers, `ClientRequest(i,r,log)`,
+`InternalRequest(i,r,log)`, `ProposeMergeRequest(i)`,
+`PerformRollbackRequest(i)`, all `Apply*` actions, `Next`, `Spec`, and every
+Properties operator.
+
+## Deliverables
+
+Write executable `Solution.tla`, preserving the two-step target merge.
+
+## Provenance
+
+Grounded in TiKV's pinned [region-merge model](https://github.com/pingcap/tla-plus/blob/8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d/RaftMerge/RaftMerge.tla).
