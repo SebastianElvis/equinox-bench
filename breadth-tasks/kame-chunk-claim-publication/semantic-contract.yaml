@@ -1,0 +1,13 @@
+schema_version: '1.0'
+oracle_module: ChunkClaim
+candidate_module: Solution
+constants:
+- Speculative
+variables:
+- backoff
+- claim
+- myBase
+- phase
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
