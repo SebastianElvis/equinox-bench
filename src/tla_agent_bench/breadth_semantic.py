@@ -526,7 +526,11 @@ def render_refinement_wrapper(
         rendered_scope_operators.append(f"{signature} == {expression}\n")
     scope_operators = "".join(rendered_scope_operators)
     scope_separator = "\n" if scope_operators else ""
-    scope_extends = "EXTENDS TLC\n" if scope_operators else ""
+    # Source-grounded finite scope expressions commonly use the Naturals
+    # interval operator (for example, ``0 .. MaxNat``).  The wrapper owns
+    # these helper definitions, so it must import their standard operators
+    # independently of either instantiated protocol module.
+    scope_extends = "EXTENDS TLC, Naturals\n" if scope_operators else ""
     observable = ", ".join(contract.variables)
     source_next = f"Source!{contract.next_operator}"
     target_next = f"Target!{contract.next_operator}"

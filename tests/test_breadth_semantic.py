@@ -288,7 +288,10 @@ def test_wrapper_renders_only_explicit_audited_config_operator_scope() -> None:
         variables=["state"],
         config_model_values={"k1": "k1", "k2": "k2"},
         config_scope_constants=["k1", "k2"],
-        config_scope_operators={"Keys": "{k1, k2}"},
+        config_scope_operators={
+            "Keys": "{k1, k2}",
+            "BoundedNat": "0 .. 3",
+        },
     )
     wrapper = render_refinement_wrapper(
         module_name="SemanticOracleToCandidate",
@@ -298,8 +301,9 @@ def test_wrapper_renders_only_explicit_audited_config_operator_scope() -> None:
     )
 
     assert "CONSTANTS KEY, k1, k2" in wrapper
-    assert "EXTENDS TLC" in wrapper
+    assert "EXTENDS TLC, Naturals" in wrapper
     assert "Keys == {k1, k2}" in wrapper
+    assert "BoundedNat == 0 .. 3" in wrapper
     assert "KEY <- KEY" in wrapper
     assert "k1 <- k1" not in wrapper
 
