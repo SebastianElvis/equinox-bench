@@ -92,6 +92,24 @@ of 21 forbidden traces. Both officially failed the token limit. See the
 | sequence-ring multicast | Codex 0.142.5 / GPT-5.6 Sol | 2 | 1,242,210 verified | 10/10 passed | fail: token limit |
 | sequence-ring multicast | Claude Code 2.1.214 / Fable 5 | 2 | 293,594 runtime-metered | 9/10; 18/21 negative traces rejected | fail: token limit and semantic error |
 
+The first paired hard-task breadth pilot used the upstream-derived VSR
+Revisited package. Sol exhausted 45 minutes and delivered a SANY-valid module
+whose final configuration failed TLC after three distinct states. Fable
+exceeded the token limit at 289,603 runtime-metered tokens and delivered a
+SANY-valid module without a configuration. Both candidates violated the exact
+observable API, so bounded semantic equivalence was not assessed. Under the
+planned mandatory gates both packages fail, but the diagnostic prototype
+correctly retains `official_pass: null`.
+
+| Task | Agent/model | Seed | Runtime / tokens | Diagnostic outcome |
+|---|---|---:|---|---|
+| VSR Revisited | Codex 0.142.5 / GPT-5.6 Sol | 1 | 2,700.287 s / usage unavailable after kill | wall limit; API mismatch; TLC failure |
+| VSR Revisited | Claude Code 2.1.214 / Fable 5 | 1 | 1,664.641 s / 289,603 runtime-metered | token limit; API mismatch; missing configuration |
+
+See the full [VSR seed-1 calibration record](calibration/vsr-revisited-seed1.md).
+This one-task result demonstrates resource and interface difficulty only; it
+does not estimate the complete-set score or establish semantic hardness.
+
 ## Historical post-attestation runner evidence
 
 The following runs were launched only after the runner verified the official

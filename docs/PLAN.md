@@ -534,6 +534,10 @@ the entire benchmark is finished.
   weak-memory scopes fill the prior gap, and three over-quota scheduling
   packages remain reserves: `153 - 3 = 150`, yielding the required scored
   allocation of 90 distributed and 60 concurrent tasks.
+- [x] The exact 150-task scored selection and 24-task early-calibration
+  shortlist are reproducibly frozen in
+  [`registry/scored-slate.yaml`](../registry/scored-slate.yaml); its generator
+  fails on any package, reserve, quota, domain, or license-label drift.
 - [ ] Clear redistribution rights or replace the six Wildfire Challenge
   scopes. They are `license_pending_private_calibration_only`, are
   release-ineligible, and their handling label is not a grant of rights.
@@ -561,7 +565,8 @@ the entire benchmark is finished.
 - [ ] Thirty public development tasks completed.
 - [ ] 150 private scored tasks completed.
 - [ ] Final lineage deduplication and upstream-version accounting validated.
-- [ ] Final 60/40 domain allocation validated.
+- [x] Final 60/40 domain allocation validated by the deterministic scored-slate
+  registry and regression tests.
 
 The retirement inventory is maintained in
 [`HAND-AUTHORED-ORACLE-AUDIT.md`](HAND-AUTHORED-ORACLE-AUDIT.md). The artifact
@@ -580,6 +585,9 @@ authoritative for provenance.
   excluded from artifact-only benchmark claims.
 - [x] First artifact-only frontier semantic smoke evaluation completed before
   the breadth pass reaches 150.
+- [x] First paired hard-task breadth pilot completed on VSR Revisited: both
+  named systems failed resource and exact-interface requirements; semantic
+  equivalence remained unassessed and no complete-set claim was made.
 - [ ] Full 150-task first-pass evaluation completed for both named systems.
 - [ ] Full three-seed schedule completed for both named frontier systems.
 - [ ] Strong open-weight, one-shot, and verifier-enabled baselines completed.
