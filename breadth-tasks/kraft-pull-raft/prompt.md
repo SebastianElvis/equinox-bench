@@ -29,6 +29,9 @@ position, and either reject, report divergence, or return a suffix. Followers
 truncate on divergence, append successful results, and advance high
 watermark. Restart preserves replicated state but resets volatile role.
 
+The candidate `Init` must admit the same initial states as the source `Init`;
+the candidate `Next` must implement the source `Next` transition relation.
+
 ## Faults
 
 Messages may be delayed, lost, or duplicated; servers restart without losing
@@ -53,6 +56,8 @@ Expose all source constants; variables `messages`, `acked`, `electionCtr`,
 all reject/diverge/accept fetch actions and response handlers,
 `DuplicateMessage(m)`, `DropMessage(m)`, `Next`, `Spec`, `LivenessSpec`, and
 all Properties operators.
+
+The candidate semantic entry points are `Init`, `Next`; these names are exact.
 
 ## Deliverables
 

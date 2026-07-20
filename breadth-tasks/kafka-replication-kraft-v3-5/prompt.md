@@ -52,6 +52,9 @@ partition epochs to reject messages from obsolete incarnations or leadership.
   and preserves a clean replica state. Reassignment changes adding/removing
   replicas through controller metadata.
 
+The candidate `Init` must admit the same initial states as the source `Init`;
+the candidate `Next` must implement the source `Next` transition relation.
+
 ## Faults
 
 Model transient broker shutdown, arbitrary fencing, delayed/reordered messages,
@@ -93,6 +96,7 @@ completion when failures are transient.
   PerformPartitionReassignment`
 
 Names and parameter order are exact. Auxiliary state is allowed.
+The candidate semantic entry points are `Init`, `Next`.
 
 ## Deliverables
 

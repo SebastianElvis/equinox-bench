@@ -33,6 +33,9 @@ with ordinary append. `ResetWithSameIdentity(i)` is allowed only by the
 source guard `IsSafeToWipe(i)`; toggling the thesis-bug rule exercises the
 documented split-brain history.
 
+The candidate `Init` must admit the same initial states as the source `Init`;
+the candidate `Next` must implement the source `Next` transition relation.
+
 ## Faults
 
 Bounded restarts, message loss/duplication, and blank-state same-identity
@@ -57,6 +60,8 @@ actions, `AppendAddServerCommandToLog(i)`,
 `AppendRemoveServerCommandToLog(i)`, `SendSnapshot(i,j)`, snapshot and
 protocol handlers, duplicate/drop actions, `Next`, `Spec`, `LivenessSpec`,
 and all Properties operators.
+
+The candidate semantic entry points are `Init`, `Next`; these names are exact.
 
 ## Deliverables
 

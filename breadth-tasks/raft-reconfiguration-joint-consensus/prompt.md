@@ -30,6 +30,9 @@ the new set. At most one change is pending. Restart and guarded
 same-identity blank reset actions expose the source's documented stale
 configuration hazard. Snapshot actions repair servers outside append range.
 
+The candidate `Init` must admit the same initial states as the source `Init`;
+the candidate `Next` must implement the source `Next` transition relation.
+
 ## Faults
 
 Restarts, loss/duplication, and guarded blank resets occur; no Byzantine
@@ -54,6 +57,8 @@ election/client/append/commit actions, `IsValidReconfiguration`,
 `AppendOldNewConfigToLog(i)`, `AppendNewConfigToLog(i)`,
 `SendSnapshot(i,j)`, all protocol/snapshot handlers, network duplicate/drop
 actions, `Next`, `Spec`, `LivenessSpec`, and all Properties operators.
+
+The candidate semantic entry points are `Init`, `Next`; these names are exact.
 
 ## Deliverables
 

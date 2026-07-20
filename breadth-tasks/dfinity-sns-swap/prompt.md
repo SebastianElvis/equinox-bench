@@ -39,6 +39,9 @@ matching response. Dedicated environment loops may inject ledger errors.
 - ICP and SNS ledger loops apply valid transfers atomically; error loops
   nondeterministically reject calls.
 
+The candidate `Init` must admit the same initial states as the source `Init`;
+the candidate `Next` must implement the source `Next` transition relation.
+
 ## Faults
 
 Ledger calls can fail or be delayed. Finalize, refresh, and refund calls may
@@ -75,6 +78,7 @@ liveness properties.
   Finalize(self), Refund_Icp(self)`
 
 Names and parameter order are exact.
+The candidate semantic entry points are `Init`, `Next`.
 
 ## Deliverables
 

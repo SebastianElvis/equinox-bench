@@ -33,6 +33,9 @@ uses epoch -1 and removes the member. Crash, session expiry, and reconnect
 actions perturb convergence. `Next` combines client, coordinator, expiry,
 network, and reconciliation actions.
 
+The candidate `Init` must admit the same initial states as the source `Init`;
+the candidate `Next` must implement the source `Next` transition relation.
+
 ## Faults
 
 Clients crash/reconnect and heartbeats may be delayed. The coordinator may
@@ -57,6 +60,8 @@ Expose all constants and variables declared by the source; require
 coordinator bad/leave/regular heartbeat handlers, assignment builders,
 expiry actions, `Init`, `Next`, `Fairness`, `Spec`, `LivenessSpec`, and every
 Properties operator.
+
+The candidate semantic entry points are `Init`, `Next`; these names are exact.
 
 ## Deliverables
 
