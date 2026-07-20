@@ -1,0 +1,43 @@
+schema_version: '1.0'
+task_id: authenticated-byzantine-broadcast
+domain: distributed
+category: byzantine_agreement_broadcast
+source:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/bcastByz/bcastByz.tla
+  configs:
+  - specifications/bcastByz/bcastByz.cfg
+  - specifications/bcastByz/bcastByzNoBcast.cfg
+  documents:
+  - specifications/bcastByz/README.md
+  module_search_paths: []
+  license:
+    identifier: MIT
+    url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
+    upstream_path: LICENSE.md
+local_files:
+- role: license
+  upstream_path: LICENSE.md
+  local_path: upstream/LICENSE.md
+  sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+- role: document
+  upstream_path: specifications/bcastByz/README.md
+  local_path: upstream/specifications/bcastByz/README.md
+  sha256: f0224d86afe4fdd0c03d2bba628ecab056eab958a2a267a8a2438d945426a1ae
+- role: config
+  upstream_path: specifications/bcastByz/bcastByz.cfg
+  local_path: upstream/specifications/bcastByz/bcastByz.cfg
+  sha256: 90ac6bd18e6915719b2cc425544ed3fb8a01ef91887f8901d2709eaaa75e0fea
+- role: root
+  upstream_path: specifications/bcastByz/bcastByz.tla
+  local_path: upstream/specifications/bcastByz/bcastByz.tla
+  sha256: c0238947351cce5debb0543f11cde2b0ed7e84fb7b3339651cd0750e639e6a7d
+- role: config
+  upstream_path: specifications/bcastByz/bcastByzNoBcast.cfg
+  local_path: upstream/specifications/bcastByz/bcastByzNoBcast.cfg
+  sha256: a46b651b082cbe4b6f47d24c7f596944a17124d889bd227ba5aff3c90180e793
+prompt_path: prompt.md
+status: imported
+notes: Breadth-pass candidate imported byte-for-byte from the pinned TLA+ Examples
+  corpus; hidden semantic tests are not yet attached.

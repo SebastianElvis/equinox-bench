@@ -1,0 +1,47 @@
+schema_version: '1.0'
+task_id: ringmaster-checkpoint-coordination
+domain: distributed
+category: election_membership_clocks_snapshots_termination
+source:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/CheckpointCoordination/MCCheckpointCoordination.tla
+  configs:
+  - specifications/CheckpointCoordination/MCCheckpointCoordination.cfg
+  - specifications/CheckpointCoordination/MCCheckpointCoordinationFailure.cfg
+  documents:
+  - specifications/CheckpointCoordination/README.md
+  module_search_paths: []
+  license:
+    identifier: MIT
+    url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
+    upstream_path: LICENSE.md
+local_files:
+- role: license
+  upstream_path: LICENSE.md
+  local_path: upstream/LICENSE.md
+  sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+- role: dependency
+  upstream_path: specifications/CheckpointCoordination/CheckpointCoordination.tla
+  local_path: upstream/specifications/CheckpointCoordination/CheckpointCoordination.tla
+  sha256: c69fbc8bd2b05373edf0bfb76fa00ab1cd980bf5fbd81c4fc1361e3c99199964
+- role: config
+  upstream_path: specifications/CheckpointCoordination/MCCheckpointCoordination.cfg
+  local_path: upstream/specifications/CheckpointCoordination/MCCheckpointCoordination.cfg
+  sha256: 4fa3ed90387d2aa93b98d7423ac365ad22b85da109004bda9819135bcb35d5bf
+- role: root
+  upstream_path: specifications/CheckpointCoordination/MCCheckpointCoordination.tla
+  local_path: upstream/specifications/CheckpointCoordination/MCCheckpointCoordination.tla
+  sha256: b8ec0a17e4a3558e11635b4958872d2d3d02847ffe79a0a592fbc61fb6b10d4c
+- role: config
+  upstream_path: specifications/CheckpointCoordination/MCCheckpointCoordinationFailure.cfg
+  local_path: upstream/specifications/CheckpointCoordination/MCCheckpointCoordinationFailure.cfg
+  sha256: 6027131ece0b948438c64b766eafbd88444c51486a074ad6e64b8eab8d98178e
+- role: document
+  upstream_path: specifications/CheckpointCoordination/README.md
+  local_path: upstream/specifications/CheckpointCoordination/README.md
+  sha256: 5850af5c4e5a7623f28c9c1b05d7f00da9f2d6edfdc76b16ac7bab0a437841f0
+prompt_path: prompt.md
+status: prompt_ready
+notes: Breadth-pass candidate imported byte-for-byte from the pinned TLA+ Examples
+  corpus; hidden semantic tests are not yet attached.

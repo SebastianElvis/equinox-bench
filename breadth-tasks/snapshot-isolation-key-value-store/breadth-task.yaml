@@ -1,0 +1,52 @@
+schema_version: '1.0'
+task_id: snapshot-isolation-key-value-store
+domain: distributed
+category: transactions_storage_replication_consistency
+source:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/KeyValueStore/MCKVS.tla
+  configs:
+  - specifications/KeyValueStore/MCKVSSafetyLarge.cfg
+  - specifications/KeyValueStore/MCKVSSafetyMedium.cfg
+  - specifications/KeyValueStore/MCKVSSafetySmall.cfg
+  documents:
+  - specifications/KeyValueStore/README.md
+  module_search_paths: []
+  license:
+    identifier: MIT
+    url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
+    upstream_path: LICENSE.md
+local_files:
+- role: license
+  upstream_path: LICENSE.md
+  local_path: upstream/LICENSE.md
+  sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+- role: dependency
+  upstream_path: specifications/KeyValueStore/KeyValueStore.tla
+  local_path: upstream/specifications/KeyValueStore/KeyValueStore.tla
+  sha256: 0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07
+- role: root
+  upstream_path: specifications/KeyValueStore/MCKVS.tla
+  local_path: upstream/specifications/KeyValueStore/MCKVS.tla
+  sha256: 4d66a40abeb29558b473770b736dc1bd16c841d9ac847b4644b36cd47d8c8962
+- role: config
+  upstream_path: specifications/KeyValueStore/MCKVSSafetyLarge.cfg
+  local_path: upstream/specifications/KeyValueStore/MCKVSSafetyLarge.cfg
+  sha256: c1f414a1caf84df31089ecb569de0dd6b835fad640f7545b2b7b239b7aad7964
+- role: config
+  upstream_path: specifications/KeyValueStore/MCKVSSafetyMedium.cfg
+  local_path: upstream/specifications/KeyValueStore/MCKVSSafetyMedium.cfg
+  sha256: d3272277738dce3a0f0c16480e96870a1630c9ea1fb7e64fdca0f0763fc7a629
+- role: config
+  upstream_path: specifications/KeyValueStore/MCKVSSafetySmall.cfg
+  local_path: upstream/specifications/KeyValueStore/MCKVSSafetySmall.cfg
+  sha256: 2360ddff6cac82d84a7077e35cd5e77e7acf81a5d37fc37bc10f335082854103
+- role: document
+  upstream_path: specifications/KeyValueStore/README.md
+  local_path: upstream/specifications/KeyValueStore/README.md
+  sha256: 927bf9b9908107217160d0ec7a0d451bb0510692b73eea1e103b58a187fde779
+prompt_path: prompt.md
+status: imported
+notes: Breadth-pass candidate imported byte-for-byte from the pinned TLA+ Examples
+  corpus; hidden semantic tests are not yet attached.
