@@ -24,9 +24,9 @@ The current static migration has:
 - 9/19 tasks with a task-specific `PRE-TLC-AUDIT.md`;
 - 5/19 tasks with a non-null oracle digest in `checks.yaml`;
 - 4/19 tasks with a local benchmark PlusCal submission package; and
-- 1/19 tasks executably refrozen at an exact final digest.
+- 2/19 tasks executably refrozen at exact final digests.
 
-The remaining 18 tasks move from `PROMPT-ONLY` to `STATIC-READY`, not
+The remaining 17 tasks move from `PROMPT-ONLY` to `STATIC-READY`, not
 release-ready `PASS`, until each completes its serial executable refreeze.
 
 ## Status and provisional evidence
@@ -59,7 +59,7 @@ All diagnostic entries describe the current check plan, not a verified result.
 | `sequence-ring-multicast` | PASS; audit note pending; oracle digest unpinned | P: `sha256:c28f18d9a5482f79a1f03145a78502093ed8418a7457d9858937078551395e10` | 4 aliases / 10 variables | P: 20+ / 20-; 12; 4 | P: S, L |
 | `snapshot-conflict-key-value-transactions` | PASS; pre-TLC audit present; oracle digest populated | P: `sha256:fc0d1e4d9ac9d04fccfd1cac23b17a3a34aa6e6c9d323b342eacfd0406aaeb6b` | 5 aliases / 10 variables | P: 21+ / 22-; 12; 5 | P: S, L, WF |
 | `tso-fenced-owner-thief-deque` | PASS; audit note pending; oracle digest unpinned | P: `sha256:198fe358b68f82f60b18e76b726229c8b0095d8298a7e949d72199c6fca30585` | 5 aliases / 16 variables | P: 20+ / 20-; 12; 5 | P: S, L, HP, WF |
-| `two-turnstile-barrier` | PASS; pre-TLC audit present; oracle digest unpinned | P: `sha256:3133adf4bb62f87415d67ce5871eb4caa46ddf84aa1721abfc72c42ee66226f5` | 4 aliases / 7 variables | P: 20+ / 20-; 12; 4 | P: S, L |
+| `two-turnstile-barrier` | EXECUTABLE PASS; direct/PlusCal/Docker parity | V: `sha256:35f7522425111dbcfbd495e7a406d465713bf4200565d99681762eceb44bb8e8` | 4 aliases / 7 variables | V: 20+ / 20-; 12/12 killed; 5 liveness checks | V: isolated S and L controls |
 | `unordered-cut-snapshot` | PASS; audit note pending; oracle digest unpinned | P: `sha256:4c9dece96c9815023f772ea4026fbd5b612c2289b12c6615f205bb762a5ca478` | 3 aliases / 10 variables | P: 20+ / 20-; 12; 4 | P: S, L, HP, WF |
 
 ## Observable contract inventory
@@ -169,7 +169,7 @@ mean translation or semantic parity has been verified at the proposed digest.
 | `sequence-ring-multicast` | P: no benchmark PlusCal package identified | SANY/direct golden and evidence replay; verify sequence/index alias bounds and producer/consumer fairness before PlusCal. |
 | `snapshot-conflict-key-value-transactions` | P: genuine local PlusCal adaptation and pinned upstream source exist; translation and parity are unverified | Translate and inspect the five-label action mapping, then run SANY/direct golden and 43-trace/12-mutant/five-fairness parity. |
 | `tso-fenced-owner-thief-deque` | P: no benchmark PlusCal package identified; supplied TSO module/action granularity may block direct translation | SANY/direct golden and weak-memory evidence replay first; only then prototype PlusCal against the supplied memory model. |
-| `two-turnstile-barrier` | V: genuine PlusCal parity and 12/12 mutant kills at `35f752...`; controlled false-property submissions pending | Score isolated `Safety == FALSE` and `Liveness == FALSE` packages, then promote. |
+| `two-turnstile-barrier` | V: genuine PlusCal parity, 12/12 mutant kills, and isolated false-property controls at `35f752...` | Complete; retain as a low-cost reusable-barrier canary. |
 | `unordered-cut-snapshot` | P: no benchmark PlusCal package identified | SANY/direct golden and trace/mutant/fairness replay; verify marker/channel projection before PlusCal authoring. |
 
 ## Serial refreeze priority

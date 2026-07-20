@@ -1102,7 +1102,7 @@ Before claiming completion:
    scores. Complete the remaining predeclared seeds next.
 2. Executably refreeze the 19 statically exact migrated contracts in the order
    recorded by `docs/STATIC-CONTRACT-MIGRATION.md`. The rolling audit currently
-   has 31 executable passes, 18 static-ready contracts, 0 prompt-only
+   has 32 executable passes, 17 static-ready contracts, 0 prompt-only
    contracts, and 0
    blockers across 49 committed tasks; see
    [`docs/OBSERVABLE-API-AUDIT.md`](OBSERVABLE-API-AUDIT.md).
@@ -1110,10 +1110,12 @@ Before claiming completion:
    `e2378d...` with 40/40 traces, 12/12 mutant kills, eight fairness cases,
    exact direct/PlusCal state parity, and all ten gates passing in the pinned
    networkless image.
-3. Finish the two isolated false-property controls for two-turnstile barrier,
-   then continue ABD and snapshot-conflict refreezes. Ring-credit termination's
-   previously missing genuine PlusCal package now passes all ten gates locally
-   and in the pinned networkless image at task digest `6560b5...`.
+3. Continue ABD and snapshot-conflict refreezes. Two-turnstile barrier is now
+   frozen at `35f752...`: direct and genuine PlusCal pass all ten gates, all 12
+   mutants are killed, and isolated false `Safety` and `Liveness` controls
+   fail only their intended gates. Ring-credit termination's previously
+   missing genuine PlusCal package also passes all ten gates locally and in
+   the pinned networkless image at task digest `6560b5...`.
 4. Migrate frozen task evidence to the rebuilt evaluator image and publish the
    same immutable image through a remote registry before public release.
 5. Continue public and scored construction in parallel, running the complete
