@@ -187,6 +187,13 @@ The flag performs a real network-disabled diagnostic rerun. Documentation and
 unit tests do not invoke it automatically, and it still cannot produce an
 official benchmark verdict.
 
+For a targeted retry, pass the original frozen report with `--frozen-input`
+and repeat `--frozen-task-id TASK` for the exact subset. The runner verifies
+the frozen report hash, requires every requested ID to occur exactly once,
+preserves the original deterministic task order, records the selected IDs,
+and requires `--probe-count` to match. This avoids copying or rewriting large
+frozen task records merely to retry a documented infrastructure subset.
+
 ## Audited imported-config binding retry
 
 Some upstream TLC configurations contain bindings that are neither constants

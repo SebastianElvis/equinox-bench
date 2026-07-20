@@ -1023,6 +1023,19 @@ def _validate_selection_exclusions(
     frozen_input = selection.get("frozen_input")
     if frozen_input is not None and (legacy_path is not None or multi_present):
         raise ValueError("exclude reports and frozen input are mutually exclusive")
+    if frozen_input is not None:
+        frozen_hash = selection.get("frozen_input_sha256")
+        if not isinstance(frozen_input, str) or not isinstance(frozen_hash, str):
+            raise ValueError("frozen input path/hash must both be strings")
+        frozen_path = (root / frozen_input).resolve()
+        if frozen_path.is_symlink() or not frozen_path.is_file():
+            raise ValueError("frozen input must be a regular repository file")
+        try:
+            frozen_path.relative_to(root.resolve())
+        except ValueError as error:
+            raise ValueError("frozen input escapes repository root") from error
+        if sha256(frozen_path.read_bytes()) != frozen_hash:
+            raise ValueError("frozen input path/hash metadata drift")
 
     if multi_present:
         if legacy_path is not None or legacy_hash is not None:
@@ -1073,7 +1086,10 @@ def _validate_selection_exclusions(
         raise ValueError("excluded_task_ids differ from exclusion report union")
 
 
-def frozen_probe_inputs(path: Path) -> list[dict[str, Any]]:
+def frozen_probe_inputs(
+    path: Path,
+    task_ids: Sequence[str] | None = None,
+) -> list[dict[str, Any]]:
     payload = json.loads(path.read_text(encoding="utf-8"))
     keys = {
         "task_id",
@@ -1090,7 +1106,26 @@ def frozen_probe_inputs(path: Path) -> list[dict[str, Any]]:
         "config_upstream_path",
         "config_sha256",
     }
-    return [{key: task[key] for key in keys} for task in payload["tasks"]]
+    tasks = payload["tasks"]
+    available_ids = [task["task_id"] for task in tasks]
+    if len(available_ids) != len(set(available_ids)):
+        raise ValueError("frozen input task IDs must be unique")
+    if task_ids is not None:
+        requested = list(task_ids)
+        if (
+            not requested
+            or any(not isinstance(task_id, str) or not task_id for task_id in requested)
+            or len(requested) != len(set(requested))
+        ):
+            raise ValueError("frozen task IDs must be unique nonempty strings")
+        missing = sorted(set(requested) - set(available_ids))
+        if missing:
+            raise ValueError(
+                "frozen task IDs are absent from input: " + ", ".join(missing)
+            )
+        requested_set = set(requested)
+        tasks = [task for task in tasks if task["task_id"] in requested_set]
+    return [{key: task[key] for key in keys} for task in tasks]
 
 
 def build_report(
@@ -1100,6 +1135,7 @@ def build_report(
     exclude_report: Path | None = None,
     exclude_reports: Sequence[Path] | None = None,
     frozen_input: Path | None = None,
+    frozen_task_ids: Sequence[str] | None = None,
     probe_version: str = "declared-surface-smallest10-v1",
     audited_nullary_self_override_retry: bool = False,
     audited_config_binding_retry: bool = False,
@@ -1122,12 +1158,14 @@ def build_report(
     )
     if requested_exclusions and frozen_input is not None:
         raise ValueError("--exclude-report and --frozen-input are mutually exclusive")
+    if frozen_task_ids is not None and frozen_input is None:
+        raise ValueError("frozen task IDs require --frozen-input")
     exclusion_metadata, exclude_ids = _exclude_report_metadata(
         requested_exclusions,
         root=ROOT,
     )
     if frozen_input is not None:
-        probes = frozen_probe_inputs(frozen_input)
+        probes = frozen_probe_inputs(frozen_input, frozen_task_ids)
         excluded: list[dict[str, Any]] = []
         if len(probes) != probe_count:
             raise ValueError(
@@ -1199,6 +1237,11 @@ def build_report(
         "frozen_input_sha256": (
             sha256(frozen_input.read_bytes())
             if frozen_input is not None
+            else None
+        ),
+        "frozen_task_ids": (
+            [probe["task_id"] for probe in probes]
+            if frozen_input is not None and frozen_task_ids is not None
             else None
         ),
     }
@@ -1294,6 +1337,9 @@ def validate_report(report: dict[str, Any]) -> None:
     if config_retry_policy != expected_config_policy:
         raise ValueError("audited config-binding retry policy differs")
     _validate_selection_exclusions(report["selection"], root=ROOT)
+    frozen_task_ids = report["selection"].get("frozen_task_ids")
+    if frozen_task_ids is not None and actual_ids != frozen_task_ids:
+        raise ValueError("frozen task subset differs from report task order")
     for task in report["tasks"]:
         if task.get("official_pass", "missing") is not None:
             raise ValueError(f"{task['task_id']} official_pass must be null")
@@ -1362,6 +1408,11 @@ def main() -> int:
     parser.add_argument("--exclude-report", type=Path, action="append")
     parser.add_argument("--frozen-input", type=Path)
     parser.add_argument(
+        "--frozen-task-id",
+        action="append",
+        help="select a task from --frozen-input; repeat for an audited retry subset",
+    )
+    parser.add_argument(
         "--probe-version", default="declared-surface-smallest10-v1"
     )
     parser.add_argument(
@@ -1397,6 +1448,8 @@ def main() -> int:
         ]
     if args.exclude_report and args.frozen_input is not None:
         parser.error("--exclude-report and --frozen-input are mutually exclusive")
+    if args.frozen_task_id and args.frozen_input is None:
+        parser.error("--frozen-task-id requires --frozen-input")
     if (
         args.audited_nullary_self_override_retry
         and args.audited_config_binding_retry
@@ -1421,6 +1474,7 @@ def main() -> int:
         exclude_report=legacy_exclude,
         exclude_reports=multi_excludes,
         frozen_input=args.frozen_input,
+        frozen_task_ids=args.frozen_task_id,
         probe_version=args.probe_version,
         audited_nullary_self_override_retry=(
             args.audited_nullary_self_override_retry

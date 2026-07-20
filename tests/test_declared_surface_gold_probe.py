@@ -68,6 +68,32 @@ def test_report_validation_rejects_task_count_drift() -> None:
         module.validate_report(report)
 
 
+def test_frozen_probe_inputs_support_an_exact_ordered_subset() -> None:
+    module = probe_module()
+    selected = module.frozen_probe_inputs(
+        REPORT,
+        [EXPECTED[1], EXPECTED[4], EXPECTED[8]],
+    )
+
+    assert [item["task_id"] for item in selected] == [
+        EXPECTED[1],
+        EXPECTED[4],
+        EXPECTED[8],
+    ]
+    with pytest.raises(ValueError, match="absent from input"):
+        module.frozen_probe_inputs(REPORT, ["not-a-task"])
+
+
+def test_report_validation_rejects_frozen_input_hash_drift() -> None:
+    module = probe_module()
+    report = json.loads(REPORT.read_text(encoding="utf-8"))
+    report["selection"]["frozen_input"] = REPORT.relative_to(ROOT).as_posix()
+    report["selection"]["frozen_input_sha256"] = "0" * 64
+
+    with pytest.raises(ValueError, match="frozen input path/hash metadata drift"):
+        module.validate_report(report)
+
+
 def test_current_selector_advances_past_promoted_frozen_batch() -> None:
     module = probe_module()
     probes, _ = module.select_probes()
