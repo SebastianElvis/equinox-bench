@@ -60,7 +60,7 @@ All diagnostic entries describe the current check plan, not a verified result.
 | `snapshot-conflict-key-value-transactions` | EXECUTABLE PASS; repaired PlusCal/Docker parity | V: `sha256:e681997c42d8430c2c3cebb05b58c9e138d00662d387ab7493bc37e6c2df47a9` | 5 aliases / 10 variables | V: 21+ / 22-; 12/12 killed; 5 fairness checks | V: S, L, WF |
 | `tso-fenced-owner-thief-deque` | PASS; audit note pending; oracle digest unpinned | P: `sha256:198fe358b68f82f60b18e76b726229c8b0095d8298a7e949d72199c6fca30585` | 5 aliases / 16 variables | P: 20+ / 20-; 12; 5 | P: S, L, HP, WF |
 | `two-turnstile-barrier` | EXECUTABLE PASS; direct/PlusCal/Docker parity | V: `sha256:35f7522425111dbcfbd495e7a406d465713bf4200565d99681762eceb44bb8e8` | 4 aliases / 7 variables | V: 20+ / 20-; 12/12 killed; 5 liveness checks | V: isolated S and L controls |
-| `unordered-cut-snapshot` | PASS; audit note pending; oracle digest unpinned | P: `sha256:4c9dece96c9815023f772ea4026fbd5b612c2289b12c6615f205bb762a5ca478` | 3 aliases / 10 variables | P: 20+ / 20-; 12; 4 | P: S, L, HP, WF |
+| `unordered-cut-snapshot` | EXECUTABLE PASS; direct/PlusCal/Docker parity | V: `sha256:7d977b07cccd2286918f9f436b596c85362610ad1e869ebc8730874a28c062d5` | 3 aliases / 10 variables | V: 20+ / 20-; 12/12 killed; 4 fairness cases | V: isolated S and L controls |
 
 ## Observable contract inventory
 
@@ -170,7 +170,7 @@ mean translation or semantic parity has been verified at the proposed digest.
 | `snapshot-conflict-key-value-transactions` | V: repaired genuine PlusCal model; exact five-action API; direct and PlusCal pass all ten pinned-Docker gates at `e68199...` | Complete; retain the discovered stale-commit-decision race as curation evidence. |
 | `tso-fenced-owner-thief-deque` | P: no benchmark PlusCal package identified; supplied TSO module/action granularity may block direct translation | SANY/direct golden and weak-memory evidence replay first; only then prototype PlusCal against the supplied memory model. |
 | `two-turnstile-barrier` | V: genuine PlusCal parity, 12/12 mutant kills, and isolated false-property controls at `35f752...` | Complete; retain as a low-cost reusable-barrier canary. |
-| `unordered-cut-snapshot` | P: no benchmark PlusCal package identified | SANY/direct golden and trace/mutant/fairness replay; verify marker/channel projection before PlusCal authoring. |
+| `unordered-cut-snapshot` | V: genuine translated PlusCal package; exact marker/channel action projection; direct and PlusCal pass all ten local and pinned-Docker gates with 31,700 aggregate states at `7d977b...` | Complete; retain as the unordered-channel snapshot parity canary. |
 
 ## Serial refreeze priority
 
