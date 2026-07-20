@@ -7,7 +7,7 @@ mutants:
   changed_assumption: A producer may overwrite before every consumer advances.
   distinguishing_witness: negative-overwrite-before-consume
   machine_distinguished: true
-  audit_result_digest: sha256:5cc6966515a555979a2d773a1e01499798ec05e1b7431b90e17d07ebb7d6a68c
+  audit_result_digest: sha256:e1b8a48454bfd656c0edefed6dd47b70bfeda36e5204f278c29539ec1aa6ec30
   failed_gates:
   - execution
   - negative_exclusion
@@ -19,9 +19,10 @@ mutants:
   changed_assumption: A completed producer may repeat EndWrite without active ownership.
   distinguishing_witness: negative-end-wrong-writer
   machine_distinguished: true
-  audit_result_digest: sha256:0c0a07e37d72015136723b123d75f8ff329c419eb696954419bc0fd98387184b
+  audit_result_digest: sha256:6a6d7c82459b7afc527719a7dee7811b04ef819a0f73784c9512107aaacaeb33
   failed_gates:
   - execution
+  - positive_inclusion
   - negative_exclusion
   - over_specification
   - safety
@@ -33,10 +34,9 @@ mutants:
   changed_assumption: BeginWrite stores the next value instead of its claimed sequence.
   distinguishing_witness: positive-begin-first-write
   machine_distinguished: true
-  audit_result_digest: sha256:eb8d39b519b413f6dbaf81c816944ac8440e5cad2dd146729e75b4787ab44222
+  audit_result_digest: sha256:05c832e09ca375f43b2a64a1192c674ea4c034969b10d5f4e29d808a9f4b158d
   failed_gates:
   - execution
-  - non_vacuity
   - positive_inclusion
   - negative_exclusion
   - under_specification
@@ -49,7 +49,7 @@ mutants:
   changed_assumption: A claim does not reserve a unique next sequence.
   distinguishing_witness: positive-two-concurrent-claims
   machine_distinguished: true
-  audit_result_digest: sha256:3c7aba64f5c80143765ee204bfe0c8b5f310185e837fe4c68bec2b25faa5684a
+  audit_result_digest: sha256:028b3cc475512247cc855252ec4920c8b99d19f65d24d2860ac0ec3697f57f49
   failed_gates:
   - execution
   - non_vacuity
@@ -66,7 +66,7 @@ mutants:
   changed_assumption: EndWrite does not expose the completed round.
   distinguishing_witness: positive-publish-first
   machine_distinguished: true
-  audit_result_digest: sha256:a8c87735d0aff6d848628cd3a28c6244ce2c5a8261169a3d90abe971f4286433
+  audit_result_digest: sha256:984d962b284552e2f66aafb7e0fa6f9d5257965a65a3dc8fae13a8645539b589
   failed_gates:
   - execution
   - non_vacuity
@@ -83,7 +83,7 @@ mutants:
   changed_assumption: EndWrite omits the monotone publication record.
   distinguishing_witness: negative-publish-missing-history
   machine_distinguished: true
-  audit_result_digest: sha256:664b2106bf4c3a587114435f0ef85c160a9dee04e1e3f2bef10faf3d92951eee
+  audit_result_digest: sha256:23c276275d83a10daf602319d7e7ce49b20c55e1d0b3dc56b3ee430facbcd355
   failed_gates:
   - non_vacuity
   - positive_inclusion
@@ -97,10 +97,9 @@ mutants:
   changed_assumption: BeginRead appends the following sequence rather than the stored slot.
   distinguishing_witness: negative-read-wrong-value
   machine_distinguished: true
-  audit_result_digest: sha256:c64a1a9448dba7ded06a9b0f92bb219e8701320db3b8f8d8ef0e7e7c8b2b726d
+  audit_result_digest: sha256:02af230e6d671a6e73d68d3b2ffa34bca0fd826a1ae0827f2d45b35149c8a927
   failed_gates:
   - execution
-  - non_vacuity
   - positive_inclusion
   - negative_exclusion
   - under_specification
@@ -113,12 +112,10 @@ mutants:
   changed_assumption: A reader may overlap an active slot writer.
   distinguishing_witness: negative-read-active-writer
   machine_distinguished: true
-  audit_result_digest: sha256:4e16c504d9ee167183e506116cb35609f766d8b38725b60f5ef1abc3d6cb6405
+  audit_result_digest: sha256:15cab914c4b71a1c26e38de6d534dc3e417947488c53e04ea4ab96ad66700823
   failed_gates:
   - execution
-  - non_vacuity
   - negative_exclusion
-  - under_specification
   - over_specification
   - safety
   - robustness
@@ -128,10 +125,9 @@ mutants:
   changed_assumption: A consumer may begin while already accessing.
   distinguishing_witness: negative-begin-read-twice
   machine_distinguished: true
-  audit_result_digest: sha256:33aa9d53f15e60ea746e3db08c60b5cbb0b8258a267b095a8495eb1c80d65aad
+  audit_result_digest: sha256:0682bf3eec7e858c4ca66a52cdaa6418e4a5c27573af8f5ecdefcff92f6df557
   failed_gates:
   - execution
-  - non_vacuity
   - negative_exclusion
   - over_specification
   - safety
@@ -143,7 +139,7 @@ mutants:
   changed_assumption: EndRead releases the slot without advancing its cursor.
   distinguishing_witness: negative-end-read-no-cursor
   machine_distinguished: true
-  audit_result_digest: sha256:47a4467a2c746c4b1f648f167acba29d615df21dc27b8dcc19be699e96511465
+  audit_result_digest: sha256:9f04aa103b0fc329f06ce6777370f271978172788bbb635484ff41e160d83048
   failed_gates:
   - execution
   - positive_inclusion
@@ -159,7 +155,7 @@ mutants:
   changed_assumption: BeginRead has no weak fairness.
   distinguishing_witness: no-read-start
   machine_distinguished: true
-  audit_result_digest: sha256:5d7b64c06e84e8d6cf4da26500665a4496ed6f6d3d5ed88061699aa630ddcf5f
+  audit_result_digest: sha256:46d0aa5eabae95b6fe1c5378c2d12591d4de3e16f56bb14b24b9e86813ef6e20
   failed_gates:
   - execution
   - negative_exclusion
@@ -173,7 +169,7 @@ mutants:
   changed_assumption: EndRead has no weak fairness.
   distinguishing_witness: no-read-finish
   machine_distinguished: true
-  audit_result_digest: sha256:22aefe97bde55f9589c4c5c091876d2f819e94d1f0ef83bb443ca1dafd9a39d2
+  audit_result_digest: sha256:8fa735fdf5cf43ebb86c1331f0c0cb5237205c0c6b21fc0701ba82c6a10c83eb
   failed_gates:
   - execution
   - negative_exclusion
