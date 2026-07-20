@@ -50,9 +50,15 @@ def test_current_selector_advances_past_promoted_frozen_batch() -> None:
     module = probe_module()
     probes, _ = module.select_probes()
 
-    assert set(EXPECTED).intersection(probe["task_id"] for probe in probes) == {
-        "chameneos-concurrency-game"
-    }
+    assert set(EXPECTED).isdisjoint(probe["task_id"] for probe in probes)
+    assert all(
+        not (
+            ROOT
+            / probe["package_path"]
+            / "semantic-contract.yaml"
+        ).exists()
+        for probe in probes
+    )
     assert [(probe["source_bytes"], probe["task_id"]) for probe in probes] == (
         sorted((probe["source_bytes"], probe["task_id"]) for probe in probes)
     )

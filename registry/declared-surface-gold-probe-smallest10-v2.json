@@ -1,0 +1,950 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [
+    {
+      "reason": "init_next_not_verified",
+      "source_bytes": 237,
+      "task_id": "lamport-bakery-model-checker"
+    },
+    {
+      "reason": "init_next_not_verified",
+      "source_bytes": 243,
+      "task_id": "lamport-fast-mutual-exclusion"
+    },
+    {
+      "reason": "init_next_not_verified",
+      "source_bytes": 288,
+      "task_id": "chang-roberts-ring-election-checker"
+    },
+    {
+      "reason": "init_next_not_verified",
+      "source_bytes": 304,
+      "task_id": "boulangerie-model-checker"
+    },
+    {
+      "reason": "init_next_not_verified",
+      "source_bytes": 488,
+      "task_id": "synchronous-termination-apalache-instance"
+    },
+    {
+      "reason": "init_next_not_verified",
+      "source_bytes": 493,
+      "task_id": "ewd840-apalache-instance"
+    },
+    {
+      "reason": "init_next_not_verified",
+      "source_bytes": 500,
+      "task_id": "yoyo-election-without-pruning"
+    },
+    {
+      "reason": "init_next_not_verified",
+      "source_bytes": 506,
+      "task_id": "yoyo-election-with-pruning"
+    },
+    {
+      "reason": "init_next_not_verified",
+      "source_bytes": 546,
+      "task_id": "bosco-byzantine-consensus"
+    },
+    {
+      "reason": "init_next_not_verified",
+      "source_bytes": 600,
+      "task_id": "ringmaster-checkpoint-coordination"
+    },
+    {
+      "reason": "init_next_not_verified",
+      "source_bytes": 612,
+      "task_id": "crash-fault-folklore-broadcast"
+    },
+    {
+      "reason": "init_next_not_verified",
+      "source_bytes": 628,
+      "task_id": "ccf-multi-node-consistency"
+    },
+    {
+      "reason": "init_next_not_verified",
+      "source_bytes": 635,
+      "task_id": "lamport-clocked-mutual-exclusion"
+    },
+    {
+      "reason": "init_next_not_verified",
+      "source_bytes": 853,
+      "task_id": "cigarette-smokers-synchronization"
+    },
+    {
+      "reason": "init_next_not_verified",
+      "source_bytes": 911,
+      "task_id": "asyncio-lock-canceled-waiter-bug"
+    },
+    {
+      "reason": "init_next_not_verified",
+      "source_bytes": 949,
+      "task_id": "distributed-spanning-tree"
+    },
+    {
+      "reason": "init_next_not_verified",
+      "source_bytes": 995,
+      "task_id": "parallel-misra-reachability"
+    },
+    {
+      "reason": "init_next_not_verified",
+      "source_bytes": 1421,
+      "task_id": "asyncio-lock-canceled-waiter-fix"
+    },
+    {
+      "reason": "init_next_not_verified",
+      "source_bytes": 1467,
+      "task_id": "disruptor-spmc-apalache"
+    },
+    {
+      "reason": "init_next_not_verified",
+      "source_bytes": 1493,
+      "task_id": "one-communication-step-consensus"
+    },
+    {
+      "reason": "init_next_not_verified",
+      "source_bytes": 1595,
+      "task_id": "disruptor-mpmc-apalache"
+    },
+    {
+      "reason": "no_imported_config",
+      "source_bytes": 1704,
+      "task_id": "cometbft-light-client-supervisor"
+    },
+    {
+      "reason": "init_next_not_verified",
+      "source_bytes": 2722,
+      "task_id": "aiorwlock-current-production"
+    },
+    {
+      "reason": "excluded_by_report",
+      "source_bytes": 3691,
+      "task_id": "chameneos-concurrency-game"
+    },
+    {
+      "reason": "init_next_not_verified",
+      "source_bytes": 5739,
+      "task_id": "voucher-transaction-lifecycle"
+    },
+    {
+      "reason": "init_next_not_verified",
+      "source_bytes": 6272,
+      "task_id": "simplified-fast-paxos"
+    },
+    {
+      "reason": "init_next_not_verified",
+      "source_bytes": 7522,
+      "task_id": "cometbft-light-client-attacks"
+    }
+  ],
+  "execution": {
+    "docker_image": "sha256:fcc212b0d69bb9bf47aa6e11037dff3e47bf8ba546ddd325d0665d8c11a7aaeb",
+    "network": "none",
+    "sequential": true,
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-21",
+  "official_pass": null,
+  "probe_version": "declared-surface-smallest10-v2",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "81a1a5d5321569952e1823f7f379bb773271d5d55d2ae09e2dd8125caa1295f0",
+    "classification": "high_confidence_declared_surface",
+    "count": 10,
+    "exclude_report": "registry/declared-surface-gold-probe-smallest10.json",
+    "exclude_report_sha256": "e8cc1e767f2872f24f30590ca9bf971b1b101a1f4842ed3921a5486f0186f743",
+    "excluded_task_ids": [
+      "asyncio-lock-cancel-holder-bug",
+      "auxiliary-variable-lock",
+      "btree-key-value-store-core",
+      "chameneos-concurrency-game",
+      "ewd426-self-stabilizing-token-ring",
+      "kayadb-wal-crash-recovery",
+      "reusable-thread-barrier-core",
+      "spanning-tree-all-topologies",
+      "split-waitset-blocking-queue",
+      "synchronous-termination-abstraction"
+    ],
+    "frozen_input": null,
+    "frozen_input_sha256": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true
+  },
+  "summary": {
+    "by_classification": {
+      "infrastructure_error": 2,
+      "pass": 4,
+      "timeout": 4
+    },
+    "tasks": 10
+  },
+  "tasks": [
+    {
+      "classification": "timeout",
+      "config_local_path": "upstream/specifications/ewd998/AsyncTerminationDetection.cfg",
+      "config_sha256": "6affac15002d814a67775f16affa001d9e01c2a758a9d35dbfbaccdd1fc9f5c6",
+      "config_upstream_path": "specifications/ewd998/AsyncTerminationDetection.cfg",
+      "constants": [
+        "N"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-asynchronous-termination-abstraction-snl60fh0/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-asynchronous-termination-abstraction-snl60fh0/Solution.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-asynchronous-termination-abstraction-snl60fh0/AsyncTerminationDetection.tla\nSemantic processing of module Naturals\nSemantic processing of module Solution\nSemantic processing of module AsyncTerminationDetection\nSemantic processing of module SemanticCandidateToOracle\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 60 and seed 1591894324042164527 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 86] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-asynchronous-termination-abstraction-snl60fh0/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-asynchronous-termination-abstraction-snl60fh0/Solution.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-asynchronous-termination-abstraction-snl60fh0/AsyncTerminationDetection.tla\nSemantic processing of module Naturals\nSemantic processing of module Solution\nSemantic processing of module AsyncTerminationDetection\nSemantic processing of module SemanticCandidateToOracle\nStarting... (2026-07-20 19:10:44)\nComputing initial states...\nComputed 2 initial states...\nComputed 4 initial states...\nComputed 8 initial states...\nComputed 16 initial states...\nFinished computing initial states: 17 distinct states generated at 2026-07-20 19:10:44.\nProgress(18) at 2026-07-20 19:10:47: 1,062,366 states generated (1,062,366 s/min), 92,865 distinct states found (92,865 ds/min), 17,829 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 60.00446440199994,
+          "states_generated": null,
+          "verdict": "timeout"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-asynchronous-termination-abstraction-snl60fh0/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-asynchronous-termination-abstraction-snl60fh0/AsyncTerminationDetection.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-asynchronous-termination-abstraction-snl60fh0/Solution.tla\nSemantic processing of module Naturals\nSemantic processing of module AsyncTerminationDetection\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 59 and seed -1181732106925168419 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 27] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-asynchronous-termination-abstraction-snl60fh0/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-asynchronous-termination-abstraction-snl60fh0/AsyncTerminationDetection.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-asynchronous-termination-abstraction-snl60fh0/Solution.tla\nSemantic processing of module Naturals\nSemantic processing of module AsyncTerminationDetection\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\nStarting... (2026-07-20 19:09:43)\nComputing initial states...\nComputed 2 initial states...\nComputed 4 initial states...\nComputed 8 initial states...\nComputed 16 initial states...\nFinished computing initial states: 17 distinct states generated at 2026-07-20 19:09:43.\nProgress(19) at 2026-07-20 19:09:46: 1,134,063 states generated (1,134,063 s/min), 99,389 distinct states found (99,389 ds/min), 18,776 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 60.00941206900001,
+          "states_generated": null,
+          "verdict": "timeout"
+        }
+      },
+      "docker_returncode": 2,
+      "domain": "distributed",
+      "error": null,
+      "header_rename": {
+        "byte_start": 30,
+        "candidate_sha256": "b081eb8993d7394d81b756dbdee95d6c85064bfd9397219c60ae9d68b818ddeb",
+        "from": "AsyncTerminationDetection",
+        "reversible_header_only": true,
+        "source_sha256": "c1b15be68a73c6e5f69c5c09f2736870182a9b0765ad9860452240119911b030",
+        "to": "Solution"
+      },
+      "manifest_path": "breadth-tasks/asynchronous-termination-abstraction/breadth-task.yaml",
+      "module_name": "AsyncTerminationDetection",
+      "official_pass": null,
+      "package_path": "breadth-tasks/asynchronous-termination-abstraction",
+      "scope": {
+        "constants_only": "CONSTANT\n  N = 4",
+        "constants_only_sha256": "970ec96977ca16aec34050727302096661cc72d1e11b4888734f18f11c6b7e7c",
+        "source_config_local_path": "upstream/specifications/ewd998/AsyncTerminationDetection.cfg",
+        "source_config_sha256": "6affac15002d814a67775f16affa001d9e01c2a758a9d35dbfbaccdd1fc9f5c6",
+        "source_config_upstream_path": "specifications/ewd998/AsyncTerminationDetection.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": false,
+      "semantic_pass": null,
+      "source_bytes": 4783,
+      "source_path": "breadth-tasks/asynchronous-termination-abstraction/upstream/specifications/ewd998/AsyncTerminationDetection.tla",
+      "source_sha256": "c1b15be68a73c6e5f69c5c09f2736870182a9b0765ad9860452240119911b030",
+      "task_id": "asynchronous-termination-abstraction",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "active",
+        "pending",
+        "terminationDetected"
+      ]
+    },
+    {
+      "classification": "pass",
+      "config_local_path": "upstream/BlockingQueue.cfg",
+      "config_sha256": "970d9c419d17c7752613c151556da4eb410d980af2446b9fda5f5437e7aefa04",
+      "config_upstream_path": "BlockingQueue.cfg",
+      "constants": [
+        "BufCapacity",
+        "Consumers",
+        "Producers"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 16,
+          "distinct_states": 1600,
+          "duration_seconds": 0.7535611670000435,
+          "states_generated": 13913,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 16,
+          "distinct_states": 1600,
+          "duration_seconds": 0.7459898749999638,
+          "states_generated": 13913,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "concurrent",
+      "error": null,
+      "header_rename": {
+        "byte_start": 35,
+        "candidate_sha256": "8018b22e0528c6bc1d7154558a6d69a2c9a27e9a05bd33ac6e3ae6c9f093009f",
+        "from": "BlockingQueue",
+        "reversible_header_only": true,
+        "source_sha256": "f69a5717596f1989cd5a5b933005f3ea6cccadada4e45438a8cf4500ee68935a",
+        "to": "Solution"
+      },
+      "manifest_path": "breadth-tasks/bounded-blocking-queue/breadth-task.yaml",
+      "module_name": "BlockingQueue",
+      "official_pass": null,
+      "package_path": "breadth-tasks/bounded-blocking-queue",
+      "scope": {
+        "constants_only": "CONSTANTS\n    BufCapacity = 3\n    Producers = {p1,p2,p3,p4}\n    Consumers = {c1,c2,c3}",
+        "constants_only_sha256": "9392211721ce278fc8e5c7a3f262e335c86ab32214510678cf97b1caf88b9cf9",
+        "source_config_local_path": "upstream/BlockingQueue.cfg",
+        "source_config_sha256": "970d9c419d17c7752613c151556da4eb410d980af2446b9fda5f5437e7aefa04",
+        "source_config_upstream_path": "BlockingQueue.cfg"
+      },
+      "selection_rank": 2,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 5088,
+      "source_path": "breadth-tasks/bounded-blocking-queue/upstream/BlockingQueue.tla",
+      "source_sha256": "f69a5717596f1989cd5a5b933005f3ea6cccadada4e45438a8cf4500ee68935a",
+      "task_id": "bounded-blocking-queue",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "buffer",
+        "waitSet"
+      ]
+    },
+    {
+      "classification": "timeout",
+      "config_local_path": "upstream/specifications/aba-asyn-byz/aba_asyn_byz.cfg",
+      "config_sha256": "07d4cdd82bab8afc2055adcf3d7202ade9223e573b9fdc41e03e978601df97f2",
+      "config_upstream_path": "specifications/aba-asyn-byz/aba_asyn_byz.cfg",
+      "constants": [
+        "F",
+        "N",
+        "T"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-asynchronous-byzantine-agreement-753o_efy/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-asynchronous-byzantine-agreement-753o_efy/Solution.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-asynchronous-byzantine-agreement-753o_efy/aba_asyn_byz.tla\nSemantic processing of module Naturals\nSemantic processing of module Solution\nSemantic processing of module aba_asyn_byz\nSemantic processing of module SemanticCandidateToOracle\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 63 and seed -7493916626267878048 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 88] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-asynchronous-byzantine-agreement-753o_efy/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-asynchronous-byzantine-agreement-753o_efy/Solution.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-asynchronous-byzantine-agreement-753o_efy/aba_asyn_byz.tla\nSemantic processing of module Naturals\nSemantic processing of module Solution\nSemantic processing of module aba_asyn_byz\nSemantic processing of module SemanticCandidateToOracle\nStarting... (2026-07-20 19:12:46)\nComputing initial states...\nComputed 2 initial states...\nComputed 4 initial states...\nComputed 8 initial states...\nFinished computing initial states: 16 distinct states generated at 2026-07-20 19:12:46.\nProgress(11) at 2026-07-20 19:12:49: 1,172,481 states generated (1,172,481 s/min), 103,753 distinct states found (103,753 ds/min), 27,419 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 60.015041610000026,
+          "states_generated": null,
+          "verdict": "timeout"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-asynchronous-byzantine-agreement-753o_efy/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-asynchronous-byzantine-agreement-753o_efy/aba_asyn_byz.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-asynchronous-byzantine-agreement-753o_efy/Solution.tla\nSemantic processing of module Naturals\nSemantic processing of module aba_asyn_byz\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 61 and seed -8366494065283768385 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 27] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-asynchronous-byzantine-agreement-753o_efy/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-asynchronous-byzantine-agreement-753o_efy/aba_asyn_byz.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-asynchronous-byzantine-agreement-753o_efy/Solution.tla\nSemantic processing of module Naturals\nSemantic processing of module aba_asyn_byz\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\nStarting... (2026-07-20 19:11:46)\nComputing initial states...\nComputed 2 initial states...\nComputed 4 initial states...\nComputed 8 initial states...\nFinished computing initial states: 16 distinct states generated at 2026-07-20 19:11:46.\nProgress(11) at 2026-07-20 19:11:49: 1,179,560 states generated (1,179,560 s/min), 104,251 distinct states found (104,251 ds/min), 27,462 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 60.042793028000006,
+          "states_generated": null,
+          "verdict": "timeout"
+        }
+      },
+      "docker_returncode": 2,
+      "domain": "distributed",
+      "error": null,
+      "header_rename": {
+        "byte_start": 38,
+        "candidate_sha256": "0dba7ee479d50930601d5a7d4a4b86c517a4c4b424af457bd2397f4cec9b60e7",
+        "from": "aba_asyn_byz",
+        "reversible_header_only": true,
+        "source_sha256": "8d58bba250c826ed5655364210152c873b52f9837c5592d1a688020abe4eab6c",
+        "to": "Solution"
+      },
+      "manifest_path": "breadth-tasks/asynchronous-byzantine-agreement/breadth-task.yaml",
+      "module_name": "aba_asyn_byz",
+      "official_pass": null,
+      "package_path": "breadth-tasks/asynchronous-byzantine-agreement",
+      "scope": {
+        "constants_only": "CONSTANTS\n  N = 4\n  T = 1\n  F = 1",
+        "constants_only_sha256": "af8ab333affe88ffda1685f30f4c77f99f48a89888a56022d19f441498c00371",
+        "source_config_local_path": "upstream/specifications/aba-asyn-byz/aba_asyn_byz.cfg",
+        "source_config_sha256": "07d4cdd82bab8afc2055adcf3d7202ade9223e573b9fdc41e03e978601df97f2",
+        "source_config_upstream_path": "specifications/aba-asyn-byz/aba_asyn_byz.cfg"
+      },
+      "selection_rank": 3,
+      "semantic_equivalence_assessed": false,
+      "semantic_pass": null,
+      "source_bytes": 5858,
+      "source_path": "breadth-tasks/asynchronous-byzantine-agreement/upstream/specifications/aba-asyn-byz/aba_asyn_byz.tla",
+      "source_sha256": "8d58bba250c826ed5655364210152c873b52f9837c5592d1a688020abe4eab6c",
+      "task_id": "asynchronous-byzantine-agreement",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "nByz",
+        "nRcvdE",
+        "nRcvdR",
+        "nSntE",
+        "nSntR",
+        "pc"
+      ]
+    },
+    {
+      "classification": "pass",
+      "config_local_path": "upstream/specifications/locks_auxiliary_vars/Peterson.cfg",
+      "config_sha256": "59b3e1aee1c1bb778175d5a3dbe968934228c58e9b757f2ee29d142cad63c055",
+      "config_upstream_path": "specifications/locks_auxiliary_vars/Peterson.cfg",
+      "constants": [],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 11,
+          "distinct_states": 42,
+          "duration_seconds": 0.6727717920000487,
+          "states_generated": 119,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 11,
+          "distinct_states": 42,
+          "duration_seconds": 0.6936953750000612,
+          "states_generated": 119,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "concurrent",
+      "error": null,
+      "header_rename": {
+        "byte_start": 39,
+        "candidate_sha256": "a3b931d32f98e31e7a604bc3577249bb5a768ce4abeb734c9d739152a782b730",
+        "from": "Peterson",
+        "reversible_header_only": true,
+        "source_sha256": "0cad3a0a34bdf495606aa0b3a27d58d2a6568b4d1a4fe4bdc4b45d723a90cba7",
+        "to": "Solution"
+      },
+      "manifest_path": "breadth-tasks/peterson-lock-refinement/breadth-task.yaml",
+      "module_name": "Peterson",
+      "official_pass": null,
+      "package_path": "breadth-tasks/peterson-lock-refinement",
+      "scope": {
+        "constants_only": "",
+        "constants_only_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "source_config_local_path": "upstream/specifications/locks_auxiliary_vars/Peterson.cfg",
+        "source_config_sha256": "59b3e1aee1c1bb778175d5a3dbe968934228c58e9b757f2ee29d142cad63c055",
+        "source_config_upstream_path": "specifications/locks_auxiliary_vars/Peterson.cfg"
+      },
+      "selection_rank": 4,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 6038,
+      "source_path": "breadth-tasks/peterson-lock-refinement/upstream/specifications/locks_auxiliary_vars/Peterson.tla",
+      "source_sha256": "0cad3a0a34bdf495606aa0b3a27d58d2a6568b4d1a4fe4bdc4b45d723a90cba7",
+      "task_id": "peterson-lock-refinement",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "c",
+        "pc",
+        "turn"
+      ]
+    },
+    {
+      "classification": "infrastructure_error",
+      "config_local_path": "upstream/BlockingQueuePoisonPill.cfg",
+      "config_sha256": "28343800e7b15c4adceb38b36381f5cfaf4b994f875fe87fab87f9406b71dbd5",
+      "config_upstream_path": "BlockingQueuePoisonPill.cfg",
+      "constants": [
+        "BufCapacity",
+        "Consumers",
+        "Producers"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-poison-pill-blocking-queue-eo509hzq/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-poison-pill-blocking-queue-eo509hzq/Solution.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/tlabench-semantic-poison-pill-blocking-queue-eo509hzq/BlockingQueuePoisonPill.tla\nParsing file /tmp/tlabench-semantic-poison-pill-blocking-queue-eo509hzq/BlockingQueue.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module BlockingQueue\nSemantic processing of module Solution\nSemantic processing of module BlockingQueuePoisonPill\nSemantic processing of module SemanticCandidateToOracle\n",
+            "tlc_exit_code": 75,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "Line 37, column 5 to line 38, column 93 in SemanticCandidateToOracle\n1. Line 37, column 9 to line 37, column 47 in SemanticCandidateToOracle\n2. Line 37, column 9 to line 37, column 19 in SemanticCandidateToOracle\n3. Line 8, column 1 to line 18, column 26 in SemanticCandidateToOracle\n4. Line 114, column 5 to line 118, column 17 in Solution\n5. Line 114, column 8 to line 114, column 23 in Solution\n6. Line 114, column 18 to line 114, column 23 in Solution\n7. Line 18, column 11 to line 18, column 21 in Solution\n8. Line 18, column 13 to line 18, column 13 in Solution\n9. Line 18, column 16 to line 18, column 16 in Solution\n10. Line 18, column 19 to line 18, column 19 in Solution\n11. Line 115, column 8 to line 118, column 17 in Solution\n12. Line 117, column 11 to line 117, column 31 in Solution\n13. Line 117, column 26 to line 117, column 31 in Solution\n14. Line 59, column 5 to line 70, column 31 in Solution\n15. Line 59, column 8 to line 59, column 25 in Solution\n16. Line 59, column 18 to line 59, column 25 in Solution\n17. Line 59, column 20 to line 59, column 23 in Solution\n18. Line 60, column 8 to line 60, column 23 in Solution\n19. Line 61, column 8 to line 70, column 31 in Solution\n20. Line 61, column 11 to line 67, column 36 in Solution\n21. Line 61, column 14 to line 61, column 26 in Solution\n22. Line 62, column 14 to line 62, column 35 in Solution\n23. Line 63, column 14 to line 63, column 27 in Solution\n24. Line 37, column 11 to line 40, column 35 in Solution\n25. Line 38, column 14 to line 40, column 35 in Solution\n26. Line 40, column 19 to line 40, column 35 in Solution\n27. Line 40, column 29 to line 40, column 35 in Solution\n28. Line 64, column 14 to line 67, column 36 in Solution\n29. Line 64, column 17 to line 64, column 37 in Solution\n30. Line 64, column 32 to line 64, column 37 in Solution\n31. Line 47, column 11 to line 47, column 25 in Solution\n\n\n2452 states generated, 2109 distinct states found, 1765 states left on queue.\nFinished in 00s at (2026-07-20 19:13:50)\n"
+          },
+          "distinct_states": 2109,
+          "duration_seconds": 0.7000237080000034,
+          "states_generated": 2452,
+          "verdict": "infrastructure_error"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-poison-pill-blocking-queue-eo509hzq/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-poison-pill-blocking-queue-eo509hzq/BlockingQueuePoisonPill.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/tlabench-semantic-poison-pill-blocking-queue-eo509hzq/Solution.tla\nParsing file /tmp/tlabench-semantic-poison-pill-blocking-queue-eo509hzq/BlockingQueue.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module BlockingQueue\nSemantic processing of module BlockingQueuePoisonPill\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\n",
+            "tlc_exit_code": 75,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "sonPill\n6. Line 114, column 18 to line 114, column 23 in BlockingQueuePoisonPill\n7. Line 18, column 11 to line 18, column 21 in BlockingQueuePoisonPill\n8. Line 18, column 13 to line 18, column 13 in BlockingQueuePoisonPill\n9. Line 18, column 16 to line 18, column 16 in BlockingQueuePoisonPill\n10. Line 18, column 19 to line 18, column 19 in BlockingQueuePoisonPill\n11. Line 115, column 8 to line 118, column 17 in BlockingQueuePoisonPill\n12. Line 117, column 11 to line 117, column 31 in BlockingQueuePoisonPill\n13. Line 117, column 26 to line 117, column 31 in BlockingQueuePoisonPill\n14. Line 59, column 5 to line 70, column 31 in BlockingQueuePoisonPill\n15. Line 59, column 8 to line 59, column 25 in BlockingQueuePoisonPill\n16. Line 59, column 18 to line 59, column 25 in BlockingQueuePoisonPill\n17. Line 59, column 20 to line 59, column 23 in BlockingQueuePoisonPill\n18. Line 60, column 8 to line 60, column 23 in BlockingQueuePoisonPill\n19. Line 61, column 8 to line 70, column 31 in BlockingQueuePoisonPill\n20. Line 61, column 11 to line 67, column 36 in BlockingQueuePoisonPill\n21. Line 61, column 14 to line 61, column 26 in BlockingQueuePoisonPill\n22. Line 62, column 14 to line 62, column 35 in BlockingQueuePoisonPill\n23. Line 63, column 14 to line 63, column 27 in BlockingQueuePoisonPill\n24. Line 37, column 11 to line 40, column 35 in BlockingQueuePoisonPill\n25. Line 38, column 14 to line 40, column 35 in BlockingQueuePoisonPill\n26. Line 40, column 19 to line 40, column 35 in BlockingQueuePoisonPill\n27. Line 40, column 29 to line 40, column 35 in BlockingQueuePoisonPill\n28. Line 64, column 14 to line 67, column 36 in BlockingQueuePoisonPill\n29. Line 64, column 17 to line 64, column 37 in BlockingQueuePoisonPill\n30. Line 64, column 32 to line 64, column 37 in BlockingQueuePoisonPill\n31. Line 47, column 11 to line 47, column 25 in BlockingQueuePoisonPill\n\n\n2452 states generated, 2109 distinct states found, 1765 states left on queue.\nFinished in 00s at (2026-07-20 19:13:49)\n"
+          },
+          "distinct_states": 2109,
+          "duration_seconds": 0.7277311249999912,
+          "states_generated": 2452,
+          "verdict": "infrastructure_error"
+        }
+      },
+      "docker_returncode": 2,
+      "domain": "concurrent",
+      "error": "exact identity probe did not pass: infrastructure_error, infrastructure_error",
+      "header_rename": {
+        "byte_start": 31,
+        "candidate_sha256": "ebc4bee6b5b8f116d2170571e5fb3917b5267a13dee23bb443e260112945f4b9",
+        "from": "BlockingQueuePoisonPill",
+        "reversible_header_only": true,
+        "source_sha256": "4bb60a1dd82683329cb79ad5eec634c542c7959dc93e9632d8fe8b2e5d80c219",
+        "to": "Solution"
+      },
+      "manifest_path": "breadth-tasks/poison-pill-blocking-queue/breadth-task.yaml",
+      "module_name": "BlockingQueuePoisonPill",
+      "official_pass": null,
+      "package_path": "breadth-tasks/poison-pill-blocking-queue",
+      "scope": {
+        "constants_only": "CONSTANTS\n    BufCapacity = 7\n    Producers = {p1,p2,p3}\n    Consumers = {c1,c2,c3}\n    Poison = Poison",
+        "constants_only_sha256": "8deeceb73597e037e00265c8c791627e23b94fb53414a22b78bb53d233746f8b",
+        "source_config_local_path": "upstream/BlockingQueuePoisonPill.cfg",
+        "source_config_sha256": "28343800e7b15c4adceb38b36381f5cfaf4b994f875fe87fab87f9406b71dbd5",
+        "source_config_upstream_path": "BlockingQueuePoisonPill.cfg"
+      },
+      "selection_rank": 5,
+      "semantic_equivalence_assessed": false,
+      "semantic_pass": null,
+      "source_bytes": 6053,
+      "source_path": "breadth-tasks/poison-pill-blocking-queue/upstream/BlockingQueuePoisonPill.tla",
+      "source_sha256": "4bb60a1dd82683329cb79ad5eec634c542c7959dc93e9632d8fe8b2e5d80c219",
+      "task_id": "poison-pill-blocking-queue",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "B",
+        "C",
+        "P",
+        "buffer",
+        "cons",
+        "prod",
+        "waitSet"
+      ]
+    },
+    {
+      "classification": "timeout",
+      "config_local_path": "upstream/specifications/Disruptor/Disruptor_SPMC.cfg",
+      "config_sha256": "54a8668fa7ca5b6aacfb5f00f0d864d366daa8b0b51366d4ef74609d7a9e754e",
+      "config_upstream_path": "specifications/Disruptor/Disruptor_SPMC.cfg",
+      "constants": [
+        "MaxPublished",
+        "NULL",
+        "Readers",
+        "Size",
+        "Writers"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-disruptor-spmc-dcfteufp/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-disruptor-spmc-dcfteufp/Solution.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-disruptor-spmc-dcfteufp/Disruptor_SPMC.tla\nParsing file /tmp/tlabench-semantic-disruptor-spmc-dcfteufp/RingBuffer.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module RingBuffer\nSemantic processing of module Solution\nSemantic processing of module Disruptor_SPMC\nSemantic processing of module SemanticCandidateToOracle\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 28 and seed -5865820393920970913 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 84] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-disruptor-spmc-dcfteufp/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-disruptor-spmc-dcfteufp/Solution.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-disruptor-spmc-dcfteufp/Disruptor_SPMC.tla\nParsing file /tmp/tlabench-semantic-disruptor-spmc-dcfteufp/RingBuffer.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module RingBuffer\nSemantic processing of module Solution\nSemantic processing of module Disruptor_SPMC\nSemantic processing of module SemanticCandidateToOracle\nStarting... (2026-07-20 19:14:51)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-07-20 19:14:51.\nProgress(692) at 2026-07-20 19:14:54: 389,907 states generated (389,907 s/min), 91,276 distinct states found (91,276 ds/min), 146 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 60.0622050259999,
+          "states_generated": null,
+          "verdict": "timeout"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-disruptor-spmc-dcfteufp/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-disruptor-spmc-dcfteufp/Disruptor_SPMC.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-disruptor-spmc-dcfteufp/Solution.tla\nParsing file /tmp/tlabench-semantic-disruptor-spmc-dcfteufp/RingBuffer.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module RingBuffer\nSemantic processing of module Disruptor_SPMC\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 65 and seed 7914963234900468766 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 27] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-disruptor-spmc-dcfteufp/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-disruptor-spmc-dcfteufp/Disruptor_SPMC.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-disruptor-spmc-dcfteufp/Solution.tla\nParsing file /tmp/tlabench-semantic-disruptor-spmc-dcfteufp/RingBuffer.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module RingBuffer\nSemantic processing of module Disruptor_SPMC\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\nStarting... (2026-07-20 19:13:51)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-07-20 19:13:51.\nProgress(674) at 2026-07-20 19:13:54: 379,557 states generated (379,557 s/min), 88,855 distinct states found (88,855 ds/min), 143 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 60.043480819000024,
+          "states_generated": null,
+          "verdict": "timeout"
+        }
+      },
+      "docker_returncode": 2,
+      "domain": "concurrent",
+      "error": null,
+      "header_rename": {
+        "byte_start": 37,
+        "candidate_sha256": "1f6b57989515db60d96d99678904ef4ce8f4182aba78f6ec03ccfd8ac03dc23b",
+        "from": "Disruptor_SPMC",
+        "reversible_header_only": true,
+        "source_sha256": "a739a1b027d1ffa3281f987f02beee409ee934f5e9b361daf9ebd16704b5f749",
+        "to": "Solution"
+      },
+      "manifest_path": "breadth-tasks/disruptor-spmc/breadth-task.yaml",
+      "module_name": "Disruptor_SPMC",
+      "official_pass": null,
+      "package_path": "breadth-tasks/disruptor-spmc",
+      "scope": {
+        "constants_only": "CONSTANTS\n    MaxPublished = 10\n    Writers = { w }\n    Readers = { r1, r2, r3 }\n    Size = 4\n    NULL = NULL",
+        "constants_only_sha256": "9e660c699784b10c6abc26279ed28cead06fdc793d079e764ce830358af2933c",
+        "source_config_local_path": "upstream/specifications/Disruptor/Disruptor_SPMC.cfg",
+        "source_config_sha256": "54a8668fa7ca5b6aacfb5f00f0d864d366daa8b0b51366d4ef74609d7a9e754e",
+        "source_config_upstream_path": "specifications/Disruptor/Disruptor_SPMC.cfg"
+      },
+      "selection_rank": 6,
+      "semantic_equivalence_assessed": false,
+      "semantic_pass": null,
+      "source_bytes": 6607,
+      "source_path": "breadth-tasks/disruptor-spmc/upstream/specifications/Disruptor/Disruptor_SPMC.tla",
+      "source_sha256": "a739a1b027d1ffa3281f987f02beee409ee934f5e9b361daf9ebd16704b5f749",
+      "task_id": "disruptor-spmc",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "consumed",
+        "pc",
+        "published",
+        "read",
+        "ringbuffer"
+      ]
+    },
+    {
+      "classification": "pass",
+      "config_local_path": "upstream/specifications/DiningPhilosophers/DiningPhilosophers.cfg",
+      "config_sha256": "9a96d81b6117e554a654f0eec209f9e768527bd2b2693350ae38d8140b73a8d5",
+      "config_upstream_path": "specifications/DiningPhilosophers/DiningPhilosophers.cfg",
+      "constants": [
+        "NP"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 29,
+          "distinct_states": 67,
+          "duration_seconds": 0.6590877920000366,
+          "states_generated": 403,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 29,
+          "distinct_states": 67,
+          "duration_seconds": 0.6549937510000063,
+          "states_generated": 403,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "concurrent",
+      "error": null,
+      "header_rename": {
+        "byte_start": 12,
+        "candidate_sha256": "801952d757f512e24ddf7bf6f3f0bbefd80dda0553211c9c60067ed03762994d",
+        "from": "DiningPhilosophers",
+        "reversible_header_only": true,
+        "source_sha256": "2290c338922895e78990171ce5a5bfe80c9470bd5c9bb1ff8f58ed1563f6d4ff",
+        "to": "Solution"
+      },
+      "manifest_path": "breadth-tasks/dining-philosophers/breadth-task.yaml",
+      "module_name": "DiningPhilosophers",
+      "official_pass": null,
+      "package_path": "breadth-tasks/dining-philosophers",
+      "scope": {
+        "constants_only": "CONSTANT\n    NP = 5",
+        "constants_only_sha256": "a6f8cc7635e1e79b1bc2c1835fbc7d2b95887b2ca4d43a4db6273541a6a3860d",
+        "source_config_local_path": "upstream/specifications/DiningPhilosophers/DiningPhilosophers.cfg",
+        "source_config_sha256": "9a96d81b6117e554a654f0eec209f9e768527bd2b2693350ae38d8140b73a8d5",
+        "source_config_upstream_path": "specifications/DiningPhilosophers/DiningPhilosophers.cfg"
+      },
+      "selection_rank": 7,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 7827,
+      "source_path": "breadth-tasks/dining-philosophers/upstream/specifications/DiningPhilosophers/DiningPhilosophers.tla",
+      "source_sha256": "2290c338922895e78990171ce5a5bfe80c9470bd5c9bb1ff8f58ed1563f6d4ff",
+      "task_id": "dining-philosophers",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "forks",
+        "hungry",
+        "pc"
+      ]
+    },
+    {
+      "classification": "pass",
+      "config_local_path": "upstream/specifications/allocator/AllocatorImplementation.cfg",
+      "config_sha256": "89187ace6f8b6f743fc8bd0cdf0a7efbfdabbd992ce989f037e22b4edcc08b70",
+      "config_upstream_path": "specifications/allocator/AllocatorImplementation.cfg",
+      "constants": [
+        "Clients",
+        "Resources"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 16,
+          "distinct_states": 17701,
+          "duration_seconds": 1.556536250000022,
+          "states_generated": 82115,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 16,
+          "distinct_states": 17701,
+          "duration_seconds": 1.5927968339999552,
+          "states_generated": 82115,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "concurrent",
+      "error": null,
+      "header_rename": {
+        "byte_start": 30,
+        "candidate_sha256": "e99ef78df63f1247bb878499fbc8ca390a016294454567cf75f096ddbb1083ba",
+        "from": "AllocatorImplementation",
+        "reversible_header_only": true,
+        "source_sha256": "209c8953785972a12c699370fc39085ad732ec534bd7ed5b573a48a6ea3ba72e",
+        "to": "Solution"
+      },
+      "manifest_path": "breadth-tasks/resource-allocator-implementation/breadth-task.yaml",
+      "module_name": "AllocatorImplementation",
+      "official_pass": null,
+      "package_path": "breadth-tasks/resource-allocator-implementation",
+      "scope": {
+        "constants_only": "CONSTANT\n  Clients = {c1,c2,c3}\n  Resources = {r1,r2}",
+        "constants_only_sha256": "04c9ad78e5f5a065280c9ea2b5c1abbf9a634a91b9be35c9d0b237f59bf2f358",
+        "source_config_local_path": "upstream/specifications/allocator/AllocatorImplementation.cfg",
+        "source_config_sha256": "89187ace6f8b6f743fc8bd0cdf0a7efbfdabbd992ce989f037e22b4edcc08b70",
+        "source_config_upstream_path": "specifications/allocator/AllocatorImplementation.cfg"
+      },
+      "selection_rank": 8,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 8394,
+      "source_path": "breadth-tasks/resource-allocator-implementation/upstream/specifications/allocator/AllocatorImplementation.tla",
+      "source_sha256": "209c8953785972a12c699370fc39085ad732ec534bd7ed5b573a48a6ea3ba72e",
+      "task_id": "resource-allocator-implementation",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "alloc",
+        "holding",
+        "network",
+        "requests",
+        "sched",
+        "unsat"
+      ]
+    },
+    {
+      "classification": "infrastructure_error",
+      "config_local_path": "upstream/specifications/ewd998/EWD998.cfg",
+      "config_sha256": "4e47f078297118a6e31953eddf6a8a6d469d32464ec1d22b902c041c587e5d59",
+      "config_upstream_path": "specifications/ewd998/EWD998.cfg",
+      "constants": [
+        "N"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 255,
+            "sany_stderr_tail": "File does not exist: /tmp/tlabench-semantic-safra-asynchronous-termination-jriof_gr/Functions.tla while looking in these directories: jar:file:/opt/tla/tla2tools.jar!/tla2sany/StandardModules/\n",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-safra-asynchronous-termination-jriof_gr/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-safra-asynchronous-termination-jriof_gr/Solution.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\n\nFatal errors while parsing TLA+ spec in file SemanticCandidateToOracle.tla\n\ntla2sany.semantic.AbortException\n*** Abort messages: 1\n\nUnknown location\n\nCannot find source file for module Functions imported in module Solution.\n\n\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": ""
+          },
+          "distinct_states": null,
+          "duration_seconds": null,
+          "states_generated": null,
+          "verdict": null
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 255,
+            "sany_stderr_tail": "File does not exist: /tmp/tlabench-semantic-safra-asynchronous-termination-jriof_gr/Functions.tla while looking in these directories: jar:file:/opt/tla/tla2tools.jar!/tla2sany/StandardModules/\n",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-safra-asynchronous-termination-jriof_gr/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-safra-asynchronous-termination-jriof_gr/EWD998.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\n\nFatal errors while parsing TLA+ spec in file SemanticOracleToCandidate.tla\n\ntla2sany.semantic.AbortException\n*** Abort messages: 1\n\nUnknown location\n\nCannot find source file for module Functions imported in module EWD998.\n\n\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": ""
+          },
+          "distinct_states": null,
+          "duration_seconds": null,
+          "states_generated": null,
+          "verdict": null
+        }
+      },
+      "docker_returncode": 2,
+      "domain": "distributed",
+      "error": "exact identity probe did not pass: None, None",
+      "header_rename": {
+        "byte_start": 39,
+        "candidate_sha256": "71980727786bdc67b876ccaa3219792ed0f62c37178d9f338948fccc8a5dedb3",
+        "from": "EWD998",
+        "reversible_header_only": true,
+        "source_sha256": "b51ba3587e0d1b88a38cc15cd667b7a50ccb72e7f5f79f7260c97e473f9392e8",
+        "to": "Solution"
+      },
+      "manifest_path": "breadth-tasks/safra-asynchronous-termination/breadth-task.yaml",
+      "module_name": "EWD998",
+      "official_pass": null,
+      "package_path": "breadth-tasks/safra-asynchronous-termination",
+      "scope": {
+        "constants_only": "CONSTANTS\n    N = 4",
+        "constants_only_sha256": "43be4ff282546dccf5f15354c80a6099f0af168e5dd9246b80524fa1caf36ce2",
+        "source_config_local_path": "upstream/specifications/ewd998/EWD998.cfg",
+        "source_config_sha256": "4e47f078297118a6e31953eddf6a8a6d469d32464ec1d22b902c041c587e5d59",
+        "source_config_upstream_path": "specifications/ewd998/EWD998.cfg"
+      },
+      "selection_rank": 9,
+      "semantic_equivalence_assessed": false,
+      "semantic_pass": null,
+      "source_bytes": 8615,
+      "source_path": "breadth-tasks/safra-asynchronous-termination/upstream/specifications/ewd998/EWD998.tla",
+      "source_sha256": "b51ba3587e0d1b88a38cc15cd667b7a50ccb72e7f5f79f7260c97e473f9392e8",
+      "task_id": "safra-asynchronous-termination",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "active",
+        "color",
+        "counter",
+        "pending",
+        "token"
+      ]
+    },
+    {
+      "classification": "timeout",
+      "config_local_path": "upstream/specifications/bosco/bosco.cfg",
+      "config_sha256": "f741200793a0fe4c09aab8275476a1ad6f49ef597db3c9de7c823b257af94e84",
+      "config_upstream_path": "specifications/bosco/bosco.cfg",
+      "constants": [
+        "F",
+        "N",
+        "T"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-bosco-one-step-core-plrzaffk/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-bosco-one-step-core-plrzaffk/Solution.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/tlabench-semantic-bosco-one-step-core-plrzaffk/bosco.tla\nParsing file /tmp/Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Solution\nSemantic processing of module bosco\nSemantic processing of module SemanticCandidateToOracle\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 83 and seed -3166993457871270299 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 88] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-bosco-one-step-core-plrzaffk/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-bosco-one-step-core-plrzaffk/Solution.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/tlabench-semantic-bosco-one-step-core-plrzaffk/bosco.tla\nParsing file /tmp/Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Solution\nSemantic processing of module bosco\nSemantic processing of module SemanticCandidateToOracle\nStarting... (2026-07-20 19:16:58)\nComputing initial states...\nComputed 2 initial states...\nComputed 4 initial states...\nFinished computing initial states: 8 distinct states generated at 2026-07-20 19:16:58.\nProgress(4) at 2026-07-20 19:17:01: 24,345 states generated (24,345 s/min), 10,898 distinct states found (10,898 ds/min), 10,201 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 60.07094594399996,
+          "states_generated": null,
+          "verdict": "timeout"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-bosco-one-step-core-plrzaffk/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-bosco-one-step-core-plrzaffk/bosco.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/tlabench-semantic-bosco-one-step-core-plrzaffk/Solution.tla\nParsing file /tmp/Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module bosco\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 69 and seed 6313309713700229311 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 27] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-bosco-one-step-core-plrzaffk/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-bosco-one-step-core-plrzaffk/bosco.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/tlabench-semantic-bosco-one-step-core-plrzaffk/Solution.tla\nParsing file /tmp/Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module bosco\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\nStarting... (2026-07-20 19:15:58)\nComputing initial states...\nComputed 2 initial states...\nComputed 4 initial states...\nFinished computing initial states: 8 distinct states generated at 2026-07-20 19:15:58.\nProgress(4) at 2026-07-20 19:16:01: 24,122 states generated (24,122 s/min), 10,742 distinct states found (10,742 ds/min), 10,048 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 60.02983515199992,
+          "states_generated": null,
+          "verdict": "timeout"
+        }
+      },
+      "docker_returncode": 2,
+      "domain": "distributed",
+      "error": null,
+      "header_rename": {
+        "byte_start": 39,
+        "candidate_sha256": "dd011cf18b3da7b9dfc5192a7c307fa6dc7bec06ba1c263327da0ce1c56798e8",
+        "from": "bosco",
+        "reversible_header_only": true,
+        "source_sha256": "a2b9f8564b658992f036dadaeb5acdc8ba8b79ba1262400ca3217721796f7fd8",
+        "to": "Solution"
+      },
+      "manifest_path": "breadth-tasks/bosco-one-step-core/breadth-task.yaml",
+      "module_name": "bosco",
+      "official_pass": null,
+      "package_path": "breadth-tasks/bosco-one-step-core",
+      "scope": {
+        "constants_only": "CONSTANTS\n  N = 4\n  T = 1\n  F = 1",
+        "constants_only_sha256": "af8ab333affe88ffda1685f30f4c77f99f48a89888a56022d19f441498c00371",
+        "source_config_local_path": "upstream/specifications/bosco/bosco.cfg",
+        "source_config_sha256": "f741200793a0fe4c09aab8275476a1ad6f49ef597db3c9de7c823b257af94e84",
+        "source_config_upstream_path": "specifications/bosco/bosco.cfg"
+      },
+      "selection_rank": 10,
+      "semantic_equivalence_assessed": false,
+      "semantic_pass": null,
+      "source_bytes": 8832,
+      "source_path": "breadth-tasks/bosco-one-step-core/upstream/specifications/bosco/bosco.tla",
+      "source_sha256": "a2b9f8564b658992f036dadaeb5acdc8ba8b79ba1262400ca3217721796f7fd8",
+      "task_id": "bosco-one-step-core",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "pc",
+        "rcvd",
+        "sent"
+      ]
+    }
+  ]
+}

@@ -102,10 +102,12 @@ def select_probes(
     root: Path = ROOT,
     audit_path: Path = AUDIT,
     count: int = PROBE_COUNT,
+    exclude_task_ids: set[str] | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Return the smallest eligible roots and explicit excluded records."""
 
     audit = load_yaml(audit_path)
+    excluded_ids = exclude_task_ids or set()
     eligible: list[dict[str, Any]] = []
     excluded: list[dict[str, Any]] = []
     for record in audit["tasks"]:
@@ -119,7 +121,9 @@ def select_probes(
         package_path = manifest_path.parent
         source = source_path.read_bytes()
         reason: str | None = None
-        if (package_path / "semantic-contract.yaml").exists():
+        if task_id in excluded_ids:
+            reason = "excluded_by_report"
+        elif (package_path / "semantic-contract.yaml").exists():
             reason = "working_tree_semantic_contract_present"
         elif sha256(source) != record["root"]["sha256"]:
             reason = "source_hash_mismatch"
@@ -199,11 +203,17 @@ def classify_result(
         return "infrastructure_error", "evaluator did not preserve official_pass=null"
     gates = payload.get("gates", {})
     verdicts = [
-        gate.get("tlc", {}).get("verdict")
+        (gate.get("tlc") or {}).get("verdict")
         for gate in gates.values()
         if isinstance(gate, dict)
     ]
-    if "timeout" in verdicts:
+    timed_out = any(
+        (gate.get("sany") or {}).get("timed_out")
+        or (gate.get("tlc") or {}).get("timed_out")
+        for gate in gates.values()
+        if isinstance(gate, dict)
+    )
+    if "timeout" in verdicts or timed_out:
         return "timeout", None
     if returncode == 0 and payload.get("semantic_pass") is True:
         return "pass", None
@@ -298,7 +308,7 @@ def run_one(
     directions: dict[str, Any] = {}
     if payload is not None:
         for name, gate in payload.get("gates", {}).items():
-            tlc = gate.get("tlc", {})
+            tlc = gate.get("tlc") or {}
             direction = {
                 "verdict": tlc.get("verdict"),
                 "states_generated": tlc.get("states_found"),
@@ -307,7 +317,7 @@ def run_one(
                 "depth": _parse_depth(tlc.get("stdout_tail", "")),
             }
             if tlc.get("verdict") != "pass":
-                sany = gate.get("sany", {})
+                sany = gate.get("sany") or {}
                 direction["diagnostic"] = {
                     "sany_exit_code": sany.get("exit_code"),
                     "sany_stderr_tail": sany.get("stderr_tail", "")[-2000:],
@@ -346,8 +356,47 @@ def _parse_depth(output: str) -> int | None:
     return int(match.group(1)) if match else None
 
 
-def build_report(*, image: str, timeout_seconds: int) -> dict[str, Any]:
-    probes, excluded = select_probes()
+def report_task_ids(path: Path) -> list[str]:
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    return [task["task_id"] for task in payload["tasks"]]
+
+
+def frozen_probe_inputs(path: Path) -> list[dict[str, Any]]:
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    keys = {
+        "task_id",
+        "domain",
+        "manifest_path",
+        "package_path",
+        "source_path",
+        "source_bytes",
+        "source_sha256",
+        "module_name",
+        "constants",
+        "variables",
+        "config_local_path",
+        "config_upstream_path",
+        "config_sha256",
+    }
+    return [{key: task[key] for key in keys} for task in payload["tasks"]]
+
+
+def build_report(
+    *,
+    image: str,
+    timeout_seconds: int,
+    exclude_report: Path | None = None,
+    frozen_input: Path | None = None,
+    probe_version: str = "declared-surface-smallest10-v1",
+) -> dict[str, Any]:
+    if exclude_report is not None and frozen_input is not None:
+        raise ValueError("--exclude-report and --frozen-input are mutually exclusive")
+    exclude_ids = set(report_task_ids(exclude_report)) if exclude_report else set()
+    if frozen_input is not None:
+        probes = frozen_probe_inputs(frozen_input)
+        excluded: list[dict[str, Any]] = []
+    else:
+        probes, excluded = select_probes(exclude_task_ids=exclude_ids)
     results = []
     for rank, probe in enumerate(probes, start=1):
         result = run_one(
@@ -363,7 +412,7 @@ def build_report(*, image: str, timeout_seconds: int) -> dict[str, Any]:
         counts[key] = counts.get(key, 0) + 1
     return {
         "schema_version": "1.0",
-        "probe_version": "declared-surface-smallest10-v1",
+        "probe_version": probe_version,
         "generated_at": date.today().isoformat(),
         "diagnostic_only": True,
         "official_pass": None,
@@ -377,6 +426,27 @@ def build_report(*, image: str, timeout_seconds: int) -> dict[str, Any]:
             "requires_verified_init_next": True,
             "requires_verified_header_only_rename": True,
             "requires_imported_config": True,
+            "exclude_report": (
+                exclude_report.relative_to(ROOT).as_posix()
+                if exclude_report is not None
+                else None
+            ),
+            "exclude_report_sha256": (
+                sha256(exclude_report.read_bytes())
+                if exclude_report is not None
+                else None
+            ),
+            "excluded_task_ids": sorted(exclude_ids),
+            "frozen_input": (
+                frozen_input.relative_to(ROOT).as_posix()
+                if frozen_input is not None
+                else None
+            ),
+            "frozen_input_sha256": (
+                sha256(frozen_input.read_bytes())
+                if frozen_input is not None
+                else None
+            ),
         },
         "execution": {
             "sequential": True,
@@ -423,14 +493,29 @@ def main() -> int:
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--image", default="tla-agent-bench:semantic-current")
     parser.add_argument("--timeout-seconds", type=int, default=TIMEOUT_SECONDS)
+    parser.add_argument("--exclude-report", type=Path)
+    parser.add_argument("--frozen-input", type=Path)
+    parser.add_argument(
+        "--probe-version", default="declared-surface-smallest10-v1"
+    )
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     if args.timeout_seconds < 1 or args.timeout_seconds > TIMEOUT_SECONDS:
         parser.error("--timeout-seconds must be between 1 and 60")
+    for attribute in ("output", "exclude_report", "frozen_input"):
+        value = getattr(args, attribute)
+        if value is not None and not value.is_absolute():
+            setattr(args, attribute, (ROOT / value).resolve())
     if args.check:
         validate_report(json.loads(args.output.read_text(encoding="utf-8")))
         return 0
-    report = build_report(image=args.image, timeout_seconds=args.timeout_seconds)
+    report = build_report(
+        image=args.image,
+        timeout_seconds=args.timeout_seconds,
+        exclude_report=args.exclude_report,
+        frozen_input=args.frozen_input,
+        probe_version=args.probe_version,
+    )
     validate_report(report)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(
