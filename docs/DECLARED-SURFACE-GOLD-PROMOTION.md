@@ -114,3 +114,47 @@ checking its recorded gates. It does not repeat that run, establish unbounded
 equivalence, assess an agent submission, or create an official benchmark
 verdict. Human review remains required before treating a generated
 calibration stub as publication-ready prose.
+
+## Sustainable probe batches after v3
+
+`scripts/run_declared_surface_gold_probe.py` accepts repeatable
+`--exclude-report` arguments for v4 and later batches. This avoids manually
+constructing a derived exclusion report and ensures that every previously
+probed task is excluded from the next deterministic smallest-root selection.
+
+For example, a future v4 invocation can exclude the three frozen predecessor
+batches in explicit chronological order:
+
+```sh
+uv run python scripts/run_declared_surface_gold_probe.py \
+  --exclude-report registry/declared-surface-gold-probe-smallest10.json \
+  --exclude-report registry/declared-surface-gold-probe-smallest10-v2.json \
+  --exclude-report registry/declared-surface-gold-probe-smallest10-v3.json \
+  --probe-version declared-surface-smallest10-v4 \
+  --output registry/declared-surface-gold-probe-smallest10-v4.json
+```
+
+This command is illustrative; creating a new probe report still runs the
+network-disabled Docker evaluator and should be done as a separately reviewed
+calibration milestone.
+
+For two or more reports, the generated selection metadata contains an ordered
+`exclude_reports` list of objects with exact repository-relative `path` and
+`sha256` fields. The legacy `exclude_report` and
+`exclude_report_sha256` fields are null, while `excluded_task_ids` contains
+the sorted union used by selection.
+
+The report list preserves command-line order. Task IDs are unioned and sorted
+for deterministic selection; an ID appearing in more than one valid
+predecessor report is excluded once. Duplicate report paths, duplicate task
+IDs within one report, paths outside the repository, symlinks, missing files,
+path/hash drift, malformed task lists, or combining any exclusion report with
+`--frozen-input` fail closed.
+
+A single `--exclude-report` intentionally retains the historical
+`exclude_report` and `exclude_report_sha256` fields and does not add
+`exclude_reports`. The programmatic
+`build_report(exclude_report=...)` interface has the same legacy behavior, so
+the frozen v1, v2, and v3 reports continue to validate. New programmatic
+callers may pass `exclude_reports=[...]`; they must not combine that argument
+with `exclude_report` or `frozen_input`.

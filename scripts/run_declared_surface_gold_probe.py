@@ -17,7 +17,7 @@ import subprocess
 import tempfile
 from datetime import date
 from pathlib import Path
-from typing import Any
+from typing import Any, Sequence
 
 import yaml
 
@@ -361,6 +361,126 @@ def report_task_ids(path: Path) -> list[str]:
     return [task["task_id"] for task in payload["tasks"]]
 
 
+def _exclude_report_metadata(
+    paths: Sequence[Path],
+    *,
+    root: Path = ROOT,
+) -> tuple[list[dict[str, str]], set[str]]:
+    """Return ordered path/hash evidence and the deterministic task-ID union."""
+
+    metadata: list[dict[str, str]] = []
+    excluded_ids: set[str] = set()
+    resolved_paths: set[Path] = set()
+    for raw_path in paths:
+        path = raw_path if raw_path.is_absolute() else root / raw_path
+        if path.is_symlink():
+            raise ValueError(f"exclude report must not be a symlink: {raw_path}")
+        path = path.resolve()
+        try:
+            relative = path.relative_to(root)
+        except ValueError as exc:
+            raise ValueError(
+                f"exclude report must be inside the repository: {raw_path}"
+            ) from exc
+        if path in resolved_paths:
+            raise ValueError(f"duplicate exclude report: {relative.as_posix()}")
+        resolved_paths.add(path)
+        if not path.is_file():
+            raise ValueError(
+                f"exclude report must be a regular file: {relative.as_posix()}"
+            )
+        content = path.read_bytes()
+        payload = json.loads(content)
+        tasks = payload.get("tasks") if isinstance(payload, dict) else None
+        if not isinstance(tasks, list):
+            raise ValueError(
+                f"exclude report tasks must be a list: {relative.as_posix()}"
+            )
+        task_ids = [
+            task.get("task_id") if isinstance(task, dict) else None
+            for task in tasks
+        ]
+        if (
+            any(not isinstance(task_id, str) for task_id in task_ids)
+            or len(task_ids) != len(set(task_ids))
+        ):
+            raise ValueError(
+                f"exclude report task IDs must be unique strings: "
+                f"{relative.as_posix()}"
+            )
+        excluded_ids.update(task_ids)
+        metadata.append(
+            {
+                "path": relative.as_posix(),
+                "sha256": sha256(content),
+            }
+        )
+    return metadata, excluded_ids
+
+
+def _validate_selection_exclusions(
+    selection: dict[str, Any],
+    *,
+    root: Path = ROOT,
+) -> None:
+    """Validate legacy or multi-report exclusion evidence against exact files."""
+
+    legacy_path = selection.get("exclude_report")
+    legacy_hash = selection.get("exclude_report_sha256")
+    multi_present = "exclude_reports" in selection
+    frozen_input = selection.get("frozen_input")
+    if frozen_input is not None and (legacy_path is not None or multi_present):
+        raise ValueError("exclude reports and frozen input are mutually exclusive")
+
+    if multi_present:
+        if legacy_path is not None or legacy_hash is not None:
+            raise ValueError(
+                "multi-report selection must not also declare legacy exclusion"
+            )
+        raw_metadata = selection["exclude_reports"]
+        if not isinstance(raw_metadata, list) or not raw_metadata:
+            raise ValueError("exclude_reports must be a nonempty ordered list")
+        paths: list[Path] = []
+        expected_metadata: list[dict[str, str]] = []
+        for item in raw_metadata:
+            if not isinstance(item, dict) or set(item) != {"path", "sha256"}:
+                raise ValueError(
+                    "each exclude_reports item must contain path and sha256"
+                )
+            if not isinstance(item["path"], str) or not isinstance(
+                item["sha256"], str
+            ):
+                raise ValueError("exclude_reports path/hash must be strings")
+            paths.append(Path(item["path"]))
+            expected_metadata.append(item)
+        actual_metadata, excluded_ids = _exclude_report_metadata(
+            paths,
+            root=root,
+        )
+        if actual_metadata != expected_metadata:
+            raise ValueError("exclude_reports path/hash metadata drift")
+    elif legacy_path is not None or legacy_hash is not None:
+        if not isinstance(legacy_path, str) or not isinstance(legacy_hash, str):
+            raise ValueError(
+                "legacy exclude_report path/hash must both be strings"
+            )
+        actual_metadata, excluded_ids = _exclude_report_metadata(
+            [Path(legacy_path)],
+            root=root,
+        )
+        if actual_metadata[0] != {
+            "path": legacy_path,
+            "sha256": legacy_hash,
+        }:
+            raise ValueError("legacy exclude_report path/hash metadata drift")
+    else:
+        excluded_ids = set()
+
+    recorded_ids = selection.get("excluded_task_ids")
+    if recorded_ids is not None and recorded_ids != sorted(excluded_ids):
+        raise ValueError("excluded_task_ids differ from exclusion report union")
+
+
 def frozen_probe_inputs(path: Path) -> list[dict[str, Any]]:
     payload = json.loads(path.read_text(encoding="utf-8"))
     keys = {
@@ -386,12 +506,27 @@ def build_report(
     image: str,
     timeout_seconds: int,
     exclude_report: Path | None = None,
+    exclude_reports: Sequence[Path] | None = None,
     frozen_input: Path | None = None,
     probe_version: str = "declared-surface-smallest10-v1",
 ) -> dict[str, Any]:
-    if exclude_report is not None and frozen_input is not None:
+    if exclude_report is not None and exclude_reports is not None:
+        raise ValueError(
+            "exclude_report and exclude_reports cannot be used together"
+        )
+    if exclude_reports is not None and not exclude_reports:
+        raise ValueError("exclude_reports must not be empty")
+    requested_exclusions = (
+        list(exclude_reports)
+        if exclude_reports is not None
+        else ([exclude_report] if exclude_report is not None else [])
+    )
+    if requested_exclusions and frozen_input is not None:
         raise ValueError("--exclude-report and --frozen-input are mutually exclusive")
-    exclude_ids = set(report_task_ids(exclude_report)) if exclude_report else set()
+    exclusion_metadata, exclude_ids = _exclude_report_metadata(
+        requested_exclusions,
+        root=ROOT,
+    )
     if frozen_input is not None:
         probes = frozen_probe_inputs(frozen_input)
         excluded: list[dict[str, Any]] = []
@@ -410,44 +545,47 @@ def build_report(
     for result in results:
         key = result["classification"]
         counts[key] = counts.get(key, 0) + 1
+    selection: dict[str, Any] = {
+        "audit_path": AUDIT.relative_to(ROOT).as_posix(),
+        "audit_sha256": sha256(AUDIT.read_bytes()),
+        "classification": CLASSIFICATION,
+        "requires_semantic_contract_absent": True,
+        "order": ["source_bytes", "task_id"],
+        "count": PROBE_COUNT,
+        "requires_verified_init_next": True,
+        "requires_verified_header_only_rename": True,
+        "requires_imported_config": True,
+        "exclude_report": (
+            exclusion_metadata[0]["path"]
+            if exclude_report is not None
+            else None
+        ),
+        "exclude_report_sha256": (
+            exclusion_metadata[0]["sha256"]
+            if exclude_report is not None
+            else None
+        ),
+        "excluded_task_ids": sorted(exclude_ids),
+        "frozen_input": (
+            frozen_input.relative_to(ROOT).as_posix()
+            if frozen_input is not None
+            else None
+        ),
+        "frozen_input_sha256": (
+            sha256(frozen_input.read_bytes())
+            if frozen_input is not None
+            else None
+        ),
+    }
+    if exclude_reports is not None:
+        selection["exclude_reports"] = exclusion_metadata
     return {
         "schema_version": "1.0",
         "probe_version": probe_version,
         "generated_at": date.today().isoformat(),
         "diagnostic_only": True,
         "official_pass": None,
-        "selection": {
-            "audit_path": AUDIT.relative_to(ROOT).as_posix(),
-            "audit_sha256": sha256(AUDIT.read_bytes()),
-            "classification": CLASSIFICATION,
-            "requires_semantic_contract_absent": True,
-            "order": ["source_bytes", "task_id"],
-            "count": PROBE_COUNT,
-            "requires_verified_init_next": True,
-            "requires_verified_header_only_rename": True,
-            "requires_imported_config": True,
-            "exclude_report": (
-                exclude_report.relative_to(ROOT).as_posix()
-                if exclude_report is not None
-                else None
-            ),
-            "exclude_report_sha256": (
-                sha256(exclude_report.read_bytes())
-                if exclude_report is not None
-                else None
-            ),
-            "excluded_task_ids": sorted(exclude_ids),
-            "frozen_input": (
-                frozen_input.relative_to(ROOT).as_posix()
-                if frozen_input is not None
-                else None
-            ),
-            "frozen_input_sha256": (
-                sha256(frozen_input.read_bytes())
-                if frozen_input is not None
-                else None
-            ),
-        },
+        "selection": selection,
         "execution": {
             "sequential": True,
             "network": "none",
@@ -477,6 +615,7 @@ def validate_report(report: dict[str, Any]) -> None:
         raise ValueError("report must preserve official_pass=null")
     if report["execution"]["timeout_seconds_per_direction"] > TIMEOUT_SECONDS:
         raise ValueError("probe timeout exceeds 60 seconds per direction")
+    _validate_selection_exclusions(report["selection"], root=ROOT)
     for task in report["tasks"]:
         if task.get("official_pass", "missing") is not None:
             raise ValueError(f"{task['task_id']} official_pass must be null")
@@ -493,7 +632,7 @@ def main() -> int:
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--image", default="tla-agent-bench:semantic-current")
     parser.add_argument("--timeout-seconds", type=int, default=TIMEOUT_SECONDS)
-    parser.add_argument("--exclude-report", type=Path)
+    parser.add_argument("--exclude-report", type=Path, action="append")
     parser.add_argument("--frozen-input", type=Path)
     parser.add_argument(
         "--probe-version", default="declared-surface-smallest10-v1"
@@ -502,17 +641,35 @@ def main() -> int:
     args = parser.parse_args()
     if args.timeout_seconds < 1 or args.timeout_seconds > TIMEOUT_SECONDS:
         parser.error("--timeout-seconds must be between 1 and 60")
-    for attribute in ("output", "exclude_report", "frozen_input"):
+    for attribute in ("output", "frozen_input"):
         value = getattr(args, attribute)
         if value is not None and not value.is_absolute():
             setattr(args, attribute, (ROOT / value).resolve())
+    if args.exclude_report is not None:
+        args.exclude_report = [
+            value.resolve() if value.is_absolute() else (ROOT / value).resolve()
+            for value in args.exclude_report
+        ]
+    if args.exclude_report and args.frozen_input is not None:
+        parser.error("--exclude-report and --frozen-input are mutually exclusive")
     if args.check:
         validate_report(json.loads(args.output.read_text(encoding="utf-8")))
         return 0
+    legacy_exclude = (
+        args.exclude_report[0]
+        if args.exclude_report is not None and len(args.exclude_report) == 1
+        else None
+    )
+    multi_excludes = (
+        args.exclude_report
+        if args.exclude_report is not None and len(args.exclude_report) > 1
+        else None
+    )
     report = build_report(
         image=args.image,
         timeout_seconds=args.timeout_seconds,
-        exclude_report=args.exclude_report,
+        exclude_report=legacy_exclude,
+        exclude_reports=multi_excludes,
         frozen_input=args.frozen_input,
         probe_version=args.probe_version,
     )
