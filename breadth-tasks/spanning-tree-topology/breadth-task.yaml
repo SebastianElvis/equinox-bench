@@ -1,0 +1,53 @@
+schema_version: '1.0'
+task_id: spanning-tree-topology
+domain: distributed
+category: reconfiguration_topology_coordination
+source:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/SpanningTree/SpanTree.tla
+  configs:
+  - specifications/SpanningTree/SpanTree.cfg
+  documents:
+  - specifications/SpanningTree/README.txt
+  - specifications/SpanningTree/SpanTree.pdf
+  - specifications/SpanningTree/SpanTreeRandom.pdf
+  - specifications/SpanningTree/SpanTreeTest.pdf
+  module_search_paths: []
+  license:
+    identifier: MIT
+    url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
+    upstream_path: LICENSE.md
+local_files:
+- role: license
+  upstream_path: LICENSE.md
+  local_path: upstream/LICENSE.md
+  sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+- role: document
+  upstream_path: specifications/SpanningTree/README.txt
+  local_path: upstream/specifications/SpanningTree/README.txt
+  sha256: fe87cefc848652e3729618cecd9e6a60de4d0d7c8268f7f61aee90e7447968be
+- role: config
+  upstream_path: specifications/SpanningTree/SpanTree.cfg
+  local_path: upstream/specifications/SpanningTree/SpanTree.cfg
+  sha256: a2fbc51a44e8e1429549b8a19028e9ba1a04795c0793d50cb03b2904c1401d4c
+- role: document
+  upstream_path: specifications/SpanningTree/SpanTree.pdf
+  local_path: upstream/specifications/SpanningTree/SpanTree.pdf
+  sha256: 5de3043c8105c51458972b9be039f771b31e5c3c2408a68fdbec06809b861367
+- role: root
+  upstream_path: specifications/SpanningTree/SpanTree.tla
+  local_path: upstream/specifications/SpanningTree/SpanTree.tla
+  sha256: 528cbe07f16d42e73aac18ff0bdf679c6adc5498f8bac92772a87ae5ea7a9456
+- role: document
+  upstream_path: specifications/SpanningTree/SpanTreeRandom.pdf
+  local_path: upstream/specifications/SpanningTree/SpanTreeRandom.pdf
+  sha256: b94d7bdb7fc83893aae1661e21d936be3ee3fc744613b03257b2aaf8adf2c16b
+- role: document
+  upstream_path: specifications/SpanningTree/SpanTreeTest.pdf
+  local_path: upstream/specifications/SpanningTree/SpanTreeTest.pdf
+  sha256: ec925593ab56c188610e31b183ab57b17b5087c7ac37557de7a6c2428e0bd997
+prompt_path: PROMPT.md
+status: imported
+notes: Selected from the fixed breadth ledger and imported from the pinned TLA+ Examples
+  corpus without semantic rewriting.
