@@ -334,6 +334,68 @@ def test_wrapper_renders_audited_parameterized_config_environment() -> None:
     assert "Lookup <- Lookup" in wrapper
 
 
+def test_semantic_config_qualifies_exported_operator_substitutions() -> None:
+    rendered = render_semantic_config(
+        """CONSTANTS
+  Node = {n1, n2, n3}
+  LogIndex <- MCLogIndex
+  Nat <- MCNat
+""",
+        declared_constants=["Node"],
+        instantiated_modules=["Protocol", "Solution"],
+        exported_operator_substitutions={
+            "LogIndex": "MCLogIndex",
+            "Nat": "MCNat",
+        },
+    )
+
+    assert "LogIndex <- [Protocol] MCLogIndex" in rendered
+    assert "LogIndex <- [Solution] MCLogIndex" in rendered
+    assert "Nat <- [Protocol] MCNat" in rendered
+    assert "Nat <- [Solution] MCNat" in rendered
+    assert "\n  LogIndex <- MCLogIndex" not in rendered
+    assert "\n  Nat <- MCNat" not in rendered
+
+
+def test_exported_operator_substitutions_fail_closed() -> None:
+    with pytest.raises(
+        ValueError,
+        match="targets must name audited config scope operators",
+    ):
+        ObservableSemanticContract(
+            oracle_module="Protocol",
+            variables=["state"],
+            exported_operator_substitutions={"Nat": "MCNat"},
+        )
+    with pytest.raises(ValueError, match="unsafe or reserved"):
+        ObservableSemanticContract(
+            oracle_module="Protocol",
+            variables=["state"],
+            config_scope_operators={"MCNat": "0 .. 3"},
+            exported_operator_substitutions={"Init": "MCNat"},
+        )
+
+    contract = ObservableSemanticContract(
+        oracle_module="Protocol",
+        variables=["state"],
+        config_scope_operators={"MCNat": "0 .. 3"},
+        exported_operator_substitutions={"Nat": "MCNat"},
+    )
+    assert contract.exported_operator_substitutions == {"Nat": "MCNat"}
+
+    with pytest.raises(ValueError, match="exactly once with '<-'"):
+        render_semantic_config(
+            "CONSTANT Nat <- WrongNat",
+            instantiated_modules=["Protocol", "Solution"],
+            exported_operator_substitutions={"Nat": "MCNat"},
+        )
+    with pytest.raises(ValueError, match="instantiated_modules are required"):
+        render_semantic_config(
+            "CONSTANT Nat <- MCNat",
+            exported_operator_substitutions={"Nat": "MCNat"},
+        )
+
+
 def test_parameterized_config_environment_fails_closed() -> None:
     with pytest.raises(ValueError, match="must name declared scope operators"):
         ObservableSemanticContract(

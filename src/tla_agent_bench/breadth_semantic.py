@@ -74,6 +74,9 @@ class ObservableSemanticContract(StrictModel):
     config_scope_operator_parameters: dict[
         Identifier, list[Identifier]
     ] = Field(default_factory=dict)
+    exported_operator_substitutions: dict[Identifier, Identifier] = Field(
+        default_factory=dict
+    )
     init_operator: Identifier = "Init"
     next_operator: Identifier = "Next"
     oracle_state_constraint: Identifier | None = None
@@ -119,6 +122,8 @@ class ObservableSemanticContract(StrictModel):
         scope_constant_names = set(self.config_scope_constants)
         scope_operator_names = set(self.config_scope_operators)
         scope_parameter_names = set(self.config_scope_operator_parameters)
+        substitution_names = set(self.exported_operator_substitutions)
+        substitution_targets = set(self.exported_operator_substitutions.values())
         if len(self.config_scope_constants) != len(scope_constant_names):
             raise ValueError("duplicate config scope constant name")
         scope_overlap = sorted(
@@ -170,6 +175,32 @@ class ObservableSemanticContract(StrictModel):
             raise ValueError(
                 "config scope operators collide with contract identifiers: "
                 + ", ".join(operator_overlap)
+            )
+        substitution_overlap = sorted(
+            substitution_names.intersection(
+                {
+                    *self.constants,
+                    *self.variables,
+                    *override_names,
+                    *scope_constant_names,
+                    *scope_operator_names,
+                    *_WRAPPER_RESERVED_IDENTIFIERS,
+                }
+            )
+        )
+        if substitution_overlap:
+            raise ValueError(
+                "exported operator substitutions collide with contract "
+                "identifiers: " + ", ".join(substitution_overlap)
+            )
+        missing_substitution_targets = sorted(
+            substitution_targets.difference(scope_operator_names)
+        )
+        if missing_substitution_targets:
+            raise ValueError(
+                "exported operator substitution targets must name audited "
+                "config scope operators: "
+                + ", ".join(missing_substitution_targets)
             )
         for name, expression in self.config_scope_operators.items():
             if (
@@ -236,6 +267,16 @@ class ObservableSemanticContract(StrictModel):
             raise ValueError(
                 "unsafe or reserved nullary operator override: "
                 + ", ".join(unsafe_overrides)
+            )
+        unsafe_substitutions = sorted(
+            substitution_names.intersection(
+                _WRAPPER_RESERVED_IDENTIFIERS.union(unsafe_names)
+            )
+        )
+        if unsafe_substitutions:
+            raise ValueError(
+                "unsafe or reserved exported operator substitution: "
+                + ", ".join(unsafe_substitutions)
             )
         unsafe_config_values = sorted(
             config_model_value_names.intersection(
@@ -305,10 +346,12 @@ def render_semantic_config(
     declared_constants: Sequence[str] | None = None,
     parameterized_constant_arities: dict[str, int] | None = None,
     instantiated_modules: Sequence[str] | None = None,
+    exported_operator_substitutions: dict[str, str] | None = None,
 ) -> str:
     constants = extract_constant_config(finite_config)
     overrides = nullary_operator_overrides or {}
     model_values = config_model_values or {}
+    substitutions = exported_operator_substitutions or {}
     validate_nullary_operator_overrides(
         constants,
         overrides,
@@ -335,11 +378,69 @@ def render_semantic_config(
             for operator_name in overrides
         ]
         constants = "\n".join([constants, *module_overrides])
+    if substitutions:
+        if instantiated_modules is None:
+            raise ValueError(
+                "instantiated_modules are required for exported operator "
+                "substitutions"
+            )
+        modules = list(instantiated_modules)
+        if len(modules) != len(set(modules)) or not modules:
+            raise ValueError(
+                "instantiated_modules for exported operator substitutions "
+                "must be nonempty and unique"
+            )
+        constants = _rewrite_exported_operator_substitutions(
+            constants,
+            substitutions,
+            modules=modules,
+        )
     sections = [constants] if constants else []
     sections.extend(["SPECIFICATION Spec", "INVARIANT SemanticAgreement"])
     if state_constraint is not None:
         sections.append("CONSTRAINT SemanticStateConstraint")
     return "\n\n".join(sections) + "\n"
+
+
+def _rewrite_exported_operator_substitutions(
+    constants_config: str,
+    substitutions: dict[str, str],
+    *,
+    modules: Sequence[str],
+) -> str:
+    """Qualify audited config overrides for every instantiated module."""
+
+    assignments = _simple_config_assignments(constants_config)
+    rewritten = constants_config
+    extra_overrides: list[str] = []
+    for operator_name, target_name in substitutions.items():
+        occurrences = assignments.get(operator_name, [])
+        if occurrences != [("<-", target_name)]:
+            raise ValueError(
+                "finite config must bind exported operator substitution "
+                f"{operator_name} to {target_name} exactly once with '<-'"
+            )
+        pattern = re.compile(
+            rf"^(?P<prefix>\s*(?:CONSTANTS?\s+)?)"
+            rf"{re.escape(operator_name)}\s*<-\s*"
+            rf"{re.escape(target_name)}\s*$",
+            re.IGNORECASE | re.MULTILINE,
+        )
+        first_module, *remaining_modules = modules
+        rewritten, count = pattern.subn(
+            rf"\g<prefix>{operator_name} <- [{first_module}] {target_name}",
+            rewritten,
+        )
+        if count != 1:
+            raise ValueError(
+                "could not safely rewrite exported operator substitution "
+                f"{operator_name}"
+            )
+        extra_overrides.extend(
+            f"  {operator_name} <- [{module}] {target_name}"
+            for module in remaining_modules
+        )
+    return "\n".join([rewritten, *extra_overrides])
 
 
 def _rewrite_nullary_operator_assignments(
@@ -748,6 +849,9 @@ def evaluate_breadth_semantics(
                     instantiated_modules=(
                         contract.oracle_module,
                         contract.candidate_module,
+                    ),
+                    exported_operator_substitutions=(
+                        contract.exported_operator_substitutions
                     ),
                 ),
                 encoding="utf-8",

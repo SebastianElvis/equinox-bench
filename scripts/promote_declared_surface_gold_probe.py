@@ -280,7 +280,13 @@ def _validate_record(
     audited_config_evidence: dict[str, Any] | None = None
     if config_binding_evidence is not None:
         audited_config_bindings, audited_config_evidence = (
-            infer_audited_config_bindings(record, root=root)
+            infer_audited_config_bindings(
+                record,
+                root=root,
+                include_exported_operator_substitutions=(
+                    "exported_operator_substitutions" in record
+                ),
+            )
         )
         expected_constants = audited_config_bindings.get(
             "constants", expected_constants
@@ -430,6 +436,9 @@ def _validate_record(
         config_scope_operator_parameters=record.get(
             "config_scope_operator_parameters", {}
         ),
+        exported_operator_substitutions=record.get(
+            "exported_operator_substitutions", {}
+        ),
         init_operator="Init",
         next_operator="Next",
         allow_stuttering=True,
@@ -482,6 +491,11 @@ def _render_contract(contract: ObservableSemanticContract) -> bytes:
             for name, parameters in (
                 contract.config_scope_operator_parameters.items()
             )
+        }
+    if contract.exported_operator_substitutions:
+        payload["exported_operator_substitutions"] = {
+            str(name): str(target)
+            for name, target in contract.exported_operator_substitutions.items()
         }
     payload.update(
         {

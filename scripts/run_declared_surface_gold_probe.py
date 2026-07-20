@@ -1092,6 +1092,7 @@ def infer_audited_config_bindings(
     probe: dict[str, Any],
     *,
     root: Path = ROOT,
+    include_exported_operator_substitutions: bool = True,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Classify non-root config bindings from exact local source evidence.
 
@@ -1275,6 +1276,7 @@ def infer_audited_config_bindings(
     root_scope_operators: dict[str, str] = {}
     root_scope_parameters: dict[str, list[str]] = {}
     exported_operator_overrides: dict[str, str] = {}
+    exported_operator_substitutions: dict[str, str] = {}
     for name, declaration in sorted(root_constants.items()):
         arity = declaration["arity"]
         if arity == 0:
@@ -1468,6 +1470,7 @@ def infer_audited_config_bindings(
                     f"{target_name}"
                 )
             root_scope_operators[target_name] = expression
+            exported_operator_substitutions[name] = target_name
             entries.append(
                 {
                     "kind": "exported_operator_substitution",
@@ -1702,6 +1705,10 @@ def infer_audited_config_bindings(
         "nullary_operator_overrides": exported_operator_overrides,
         **config_scope,
     }
+    if include_exported_operator_substitutions:
+        enriched["exported_operator_substitutions"] = (
+            exported_operator_substitutions
+        )
     evidence = {
         "mode": CONFIG_BINDING_RETRY_MODE,
         "source_path": probe["source_path"],
@@ -1915,6 +1922,9 @@ def semantic_contract(probe: dict[str, Any]) -> dict[str, Any]:
         contract["config_scope_operator_parameters"] = (
             scope_operator_parameters
         )
+    substitutions = probe.get("exported_operator_substitutions", {})
+    if substitutions:
+        contract["exported_operator_substitutions"] = substitutions
     return contract
 
 
@@ -2697,7 +2707,10 @@ def validate_report(report: dict[str, Any]) -> None:
             )
         if config_retry_enabled:
             expected_bindings, expected_evidence = infer_audited_config_bindings(
-                task
+                task,
+                include_exported_operator_substitutions=(
+                    "exported_operator_substitutions" in task
+                ),
             )
             for key, value in expected_bindings.items():
                 if task.get(key, {}) != value:

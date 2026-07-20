@@ -73,6 +73,19 @@ def test_render_contract_preserves_parameterized_config_environment() -> None:
     }
 
 
+def test_render_contract_preserves_exported_operator_substitutions() -> None:
+    module = _module()
+    contract = module.ObservableSemanticContract(
+        oracle_module="Protocol",
+        candidate_module="Solution",
+        variables=["state"],
+        config_scope_operators={"MCNat": "0 .. 3"},
+        exported_operator_substitutions={"Nat": "MCNat"},
+    )
+    rendered = yaml.safe_load(module._render_contract(contract))
+    assert rendered["exported_operator_substitutions"] == {"Nat": "MCNat"}
+
+
 def test_real_transitive_config_binding_pass_validates_for_promotion() -> None:
     module = _module()
     report = json.loads(
