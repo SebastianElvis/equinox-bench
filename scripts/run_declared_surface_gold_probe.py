@@ -366,6 +366,59 @@ def infer_exported_state_variables(
     }
 
 
+def _reachable_extends_inventory(
+    probe: dict[str, Any],
+    *,
+    root: Path = ROOT,
+) -> list[dict[str, Any]]:
+    """Return only manifest modules in the root's public EXTENDS closure."""
+
+    if "manifest_path" in probe:
+        inventory = _imported_module_inventory(probe, root=root)
+    else:
+        package = root / probe["package_path"]
+        inventory = []
+        for path in sorted(package.rglob("*.tla")):
+            content = path.read_bytes()
+            headers = list(MODULE_HEADER.finditer(content))
+            if not headers:
+                continue
+            inventory.append(
+                {
+                    "module": headers[0].group(2).decode("ascii"),
+                    "local_path": path.relative_to(root).as_posix(),
+                    "sha256": sha256(content),
+                    "bytes": len(content),
+                }
+            )
+    modules = {item["module"]: item for item in inventory}
+    reachable = [probe["module_name"]]
+    seen = set(reachable)
+    for module in reachable:
+        text = (root / modules[module]["local_path"]).read_text(encoding="utf-8")
+        for edge in _module_export_edges(text):
+            dependency = edge["module"]
+            if (
+                edge["kind"] == "EXTENDS"
+                and dependency in modules
+                and dependency not in seen
+            ):
+                seen.add(dependency)
+                reachable.append(dependency)
+    return [modules[module] for module in reachable]
+
+
+def _outer_module_text(source_text: str) -> str:
+    """Trim archival prose sometimes retained after a module's first end."""
+
+    lines: list[str] = []
+    for line in source_text.splitlines():
+        lines.append(line)
+        if MODULE_END_TEXT.fullmatch(line):
+            break
+    return "\n".join(lines) + "\n"
+
+
 def _render_operator_export_preflight(module_name: str) -> str:
     """Render the fixed SANY-only export query for an immutable root."""
 
@@ -1065,20 +1118,19 @@ def infer_audited_config_bindings(
     all_local_constant_declarations: dict[str, list[dict[str, Any]]] = {}
     all_local_operator_definitions: dict[str, list[dict[str, Any]]] = {}
     all_local_variable_declarations: dict[str, list[dict[str, Any]]] = {}
-    local_tla_paths = sorted(
-        package.rglob("*.tla"),
-        key=lambda path: path.relative_to(package).as_posix(),
-    )
-    if not local_tla_paths:
-        raise ValueError(f"{probe['task_id']}: package has no local TLA modules")
-    for module_path in local_tla_paths:
+    legacy_fixture = "manifest_path" not in probe
+    reachable_inventory = _reachable_extends_inventory(probe, root=root)
+    if not reachable_inventory:
+        raise ValueError(f"{probe['task_id']}: empty reachable module closure")
+    for inventory_item in reachable_inventory:
+        module_path = root / inventory_item["local_path"]
         if module_path.is_symlink() or not module_path.is_file():
             raise ValueError(
                 f"{probe['task_id']}: local TLA module must be a regular file: "
                 f"{module_path.relative_to(package).as_posix()}"
             )
         module_bytes = module_path.read_bytes()
-        module_text = module_bytes.decode("utf-8")
+        module_text = _outer_module_text(module_bytes.decode("utf-8"))
         headers = [
             match
             for line in module_text.splitlines()
@@ -1126,47 +1178,62 @@ def infer_audited_config_bindings(
                     }
                 )
 
-    local_module_constants: dict[str, list[dict[str, Any]]] = {}
-    local_module_variables: dict[str, list[dict[str, Any]]] = {}
-    module_evidence: list[dict[str, Any]] = []
-    for module in _direct_extended_modules(source_text):
-        matches = sorted(package.rglob(f"{module}.tla"))
-        if not matches:
-            continue  # standard-library module, unavailable in the package
-        if len(matches) != 1:
-            raise ValueError(
-                f"{probe['task_id']}: ambiguous directly extended module {module}"
-            )
-        module_path = matches[0]
-        module_bytes = module_path.read_bytes()
-        module_text = module_bytes.decode("utf-8")
-        headers = [
-            match
-            for line in module_text.splitlines()
-            if (match := MODULE_HEADER_TEXT.fullmatch(line)) is not None
-        ]
-        if len(headers) != 1 or headers[0].group(1) != module:
-            raise ValueError(
-                f"{probe['task_id']}: local EXTENDS module header mismatch: {module}"
-            )
-        declarations = _root_constant_declarations(module_text)
-        variable_declarations = _root_variable_declarations(module_text)
-        relative = module_path.relative_to(root).as_posix()
-        module_evidence.append(
+    reachable_module_evidence = list(scanned_local_modules)
+    if "manifest_path" in probe:
+        scanned_local_modules = [
             {
-                "module": module,
-                "source_path": relative,
-                "source_sha256": sha256(module_bytes),
+                "module": item["module"],
+                "source_path": item["local_path"],
+                "source_sha256": item["sha256"],
             }
+            for item in sorted(
+                _imported_module_inventory(probe, root=root),
+                key=lambda item: item["local_path"],
+            )
+        ]
+
+    direct_module_names = {
+        edge["module"]
+        for edge in _module_export_edges(source_text)
+        if edge["kind"] == "EXTENDS"
+    }
+    eligible_inherited_modules = (
+        direct_module_names
+        if legacy_fixture
+        else {
+            item["module"]
+            for item in reachable_module_evidence
+            if item["module"] != probe["module_name"]
+        }
+    )
+
+    local_module_constants = {
+        name: inherited
+        for name, declarations in all_local_constant_declarations.items()
+        if (
+            inherited := [
+                item
+                for item in declarations
+                if item["module"] in eligible_inherited_modules
+            ]
         )
-        for name, declaration in declarations.items():
-            local_module_constants.setdefault(name, []).append(
-                {**declaration, "module": module, "source_path": relative}
-            )
-        for name, declaration in variable_declarations.items():
-            local_module_variables.setdefault(name, []).append(
-                {**declaration, "module": module, "source_path": relative}
-            )
+    }
+    local_module_variables = {
+        name: inherited
+        for name, declarations in all_local_variable_declarations.items()
+        if (
+            inherited := [
+                item
+                for item in declarations
+                if item["module"] in eligible_inherited_modules
+            ]
+        )
+    }
+    module_evidence = [
+        item
+        for item in reachable_module_evidence
+        if item["module"] in eligible_inherited_modules
+    ]
 
     all_local_names = set(all_local_constant_declarations).union(
         all_local_operator_definitions, all_local_variable_declarations
@@ -1180,6 +1247,23 @@ def infer_audited_config_bindings(
         if config_scope_candidate.is_file() and not config_scope_candidate.is_symlink()
         else None
     )
+    if config_scope_relative is not None and config_scope_relative not in {
+        item["source_path"] for item in reachable_module_evidence
+    }:
+        scope_bytes = config_scope_candidate.read_bytes()
+        scope_text = _outer_module_text(scope_bytes.decode("utf-8"))
+        scope_module = config_scope_candidate.stem
+        for name, declaration in _root_constant_declarations(scope_text).items():
+            all_local_constant_declarations.setdefault(name, []).append(
+                {
+                    **declaration,
+                    "module": scope_module,
+                    "source_path": config_scope_relative,
+                }
+            )
+    all_local_names = set(all_local_constant_declarations).union(
+        all_local_operator_definitions, all_local_variable_declarations
+    )
     by_name: dict[str, list[dict[str, Any]]] = {}
     for assignment in assignments:
         by_name.setdefault(assignment["name"], []).append(assignment)
@@ -1190,6 +1274,7 @@ def infer_audited_config_bindings(
     entries: list[dict[str, Any]] = []
     root_scope_operators: dict[str, str] = {}
     root_scope_parameters: dict[str, list[str]] = {}
+    exported_operator_overrides: dict[str, str] = {}
     for name, declaration in sorted(root_constants.items()):
         arity = declaration["arity"]
         if arity == 0:
@@ -1299,6 +1384,108 @@ def infer_audited_config_bindings(
                 f"{probe['task_id']}: ambiguous config assignment for {name}"
             )
         assignment = occurrences[0]
+        if assignment["operator"] == "<-":
+            target_name = assignment["value"]
+            if re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", target_name) is None:
+                raise ValueError(
+                    f"{probe['task_id']}: exported operator substitution RHS "
+                    f"must be a simple identifier: {name}"
+                )
+            target_definitions = all_local_operator_definitions.get(target_name, [])
+            if len(target_definitions) != 1 or target_definitions[0]["arity"] != 0:
+                raise ValueError(
+                    f"{probe['task_id']}: exported operator substitution target "
+                    f"lacks one reachable nullary definition: {target_name}"
+                )
+            target = target_definitions[0]
+            target_match = re.fullmatch(
+                rf"{re.escape(target_name)}\s*==\s*(.+)", target["text"]
+            )
+            if target_match is None:
+                raise ValueError(
+                    f"{probe['task_id']}: exported operator substitution target "
+                    f"must be one single-line definition: {target_name}"
+                )
+            expression = target_match.group(1).strip()
+            identifiers = set(
+                re.findall(r"\b[A-Za-z][A-Za-z0-9_]*\b", expression)
+            )
+            field_labels = set(
+                re.findall(r"\b([A-Za-z][A-Za-z0-9_]*)\s*\|->", expression)
+            )
+            allowed = {
+                *all_local_constant_declarations,
+                *field_labels,
+                "TRUE",
+                "FALSE",
+            }
+            unknown = sorted(identifiers - allowed)
+            if unknown:
+                raise ValueError(
+                    f"{probe['task_id']}: exported operator substitution target "
+                    f"has unaudited dependencies: {target_name} "
+                    f"({', '.join(unknown)})"
+                )
+            lhs_definitions = all_local_operator_definitions.get(name, [])
+            if len(lhs_definitions) > 1 or name in all_local_constant_declarations:
+                raise ValueError(
+                    f"{probe['task_id']}: ambiguous exported operator LHS: {name}"
+                )
+            if not lhs_definitions:
+                external_edges = sorted(
+                    {
+                        edge["module"]
+                        for item in reachable_inventory
+                        for edge in _module_export_edges(
+                            (root / item["local_path"]).read_text(encoding="utf-8")
+                        )
+                        if edge["kind"] == "EXTENDS"
+                        and edge["module"]
+                        not in {module["module"] for module in reachable_inventory}
+                    }
+                )
+                if not external_edges:
+                    raise ValueError(
+                        f"{probe['task_id']}: exported operator LHS lacks "
+                        f"reachable source or external EXTENDS evidence: {name}"
+                    )
+                lhs_resolution: dict[str, Any] = {
+                    "kind": "external_extends_export",
+                    "external_modules": external_edges,
+                }
+            else:
+                lhs = lhs_definitions[0]
+                lhs_resolution = {
+                    "kind": "reachable_operator_definition",
+                    "module": lhs["module"],
+                    "source_path": lhs["source_path"],
+                    "source_line": lhs["line"],
+                    "source_text": lhs["text"],
+                }
+            if target_name in root_scope_operators:
+                raise ValueError(
+                    f"{probe['task_id']}: duplicate exported substitution target: "
+                    f"{target_name}"
+                )
+            root_scope_operators[target_name] = expression
+            entries.append(
+                {
+                    "kind": "exported_operator_substitution",
+                    "name": name,
+                    "assigned_operator": target_name,
+                    "config_line": assignment["line"],
+                    "config_text": assignment["text"],
+                    "lhs_resolution": lhs_resolution,
+                    "target_module": target["module"],
+                    "target_path": target["source_path"],
+                    "target_line": target["line"],
+                    "target_text": target["text"],
+                    "target_expression": expression,
+                    "single_line": True,
+                    "nullary": True,
+                }
+            )
+            continue
         if assignment["operator"] != "=":
             if name in all_local_names:
                 raise ValueError(
@@ -1331,6 +1518,30 @@ def infer_audited_config_bindings(
                     "declaration_path": declaration["source_path"],
                     "declaration_line": declaration["line"],
                     "declaration_text": declaration["text"],
+                }
+            )
+            continue
+        operator_definitions = all_local_operator_definitions.get(name, [])
+        if operator_definitions and assignment["value"] == name:
+            if len(operator_definitions) != 1 or operator_definitions[0]["arity"] != 0:
+                raise ValueError(
+                    f"{probe['task_id']}: ambiguous exported nullary override: {name}"
+                )
+            definition = operator_definitions[0]
+            exported_operator_overrides[name] = name
+            entries.append(
+                {
+                    "kind": "exported_nullary_operator_override",
+                    "name": name,
+                    "assigned_value": name,
+                    "config_line": assignment["line"],
+                    "config_text": assignment["text"],
+                    "declaration_module": definition["module"],
+                    "declaration_path": definition["source_path"],
+                    "declaration_line": definition["line"],
+                    "declaration_text": definition["text"],
+                    "nullary": True,
+                    "self_assignment": True,
                 }
             )
             continue
@@ -1416,9 +1627,10 @@ def infer_audited_config_bindings(
             **root_scope_operators,
             **config_scope.get("config_scope_operators", {}),
         }
-        config_scope["config_scope_operator_parameters"] = (
-            root_scope_parameters
-        )
+        if root_scope_parameters:
+            config_scope["config_scope_operator_parameters"] = (
+                root_scope_parameters
+            )
 
     original_variables = list(probe["variables"])
     root_variables = _root_variable_declarations(source_text)
@@ -1487,6 +1699,7 @@ def infer_audited_config_bindings(
         "config_model_values": model_values,
         "inherited_constant_bindings": inherited,
         "inherited_variable_bindings": inherited_variables,
+        "nullary_operator_overrides": exported_operator_overrides,
         **config_scope,
     }
     evidence = {
@@ -1497,6 +1710,7 @@ def infer_audited_config_bindings(
         "config_sha256": probe["config_sha256"],
         "direct_local_modules": module_evidence,
         "scanned_local_modules": scanned_local_modules,
+        "reachable_extends_modules": reachable_module_evidence,
         "assignments": entries,
     }
     if config_scope_evidence is not None:
@@ -1509,7 +1723,7 @@ def infer_audited_config_bindings(
             "operators": [
                 {
                     "name": name,
-                    "parameters": root_scope_parameters[name],
+                    "parameters": root_scope_parameters.get(name, []),
                     "expression": expression,
                 }
                 for name, expression in root_scope_operators.items()
@@ -2490,7 +2704,23 @@ def validate_report(report: dict[str, Any]) -> None:
                     raise ValueError(
                         f"{task['task_id']} config-binding mapping drift: {key}"
                     )
-            if binding_evidence != expected_evidence:
+            legacy_evidence = (
+                isinstance(binding_evidence, dict)
+                and binding_evidence.get("mode") == CONFIG_BINDING_RETRY_MODE
+                and "reachable_extends_modules" not in binding_evidence
+            )
+            if legacy_evidence:
+                for item in binding_evidence.get("scanned_local_modules", []):
+                    path = ROOT / item["source_path"]
+                    if (
+                        path.is_symlink()
+                        or not path.is_file()
+                        or sha256(path.read_bytes()) != item["source_sha256"]
+                    ):
+                        raise ValueError(
+                            f"{task['task_id']} legacy config-binding source drift"
+                        )
+            elif binding_evidence != expected_evidence:
                 raise ValueError(
                     f"{task['task_id']} config-binding evidence drift"
                 )

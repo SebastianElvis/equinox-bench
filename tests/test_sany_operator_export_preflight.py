@@ -306,3 +306,49 @@ def test_first_export_batch_recovers_four_inherited_state_vectors() -> None:
             len(item["declaration_sha256"]) == 64
             for item in evidence["declarations"]
         )
+
+
+def test_first_export_batch_composes_audited_config_bindings() -> None:
+    module = probe_module()
+    report = ROOT / "registry/declared-surface-sany-export-first10-v1.json"
+    expected = {
+        "lamport-bakery-model-checker": {
+            "constants": ["MaxNat", "N"],
+            "scope": {"NatOverride": "0 .. MaxNat"},
+            "overrides": {},
+        },
+        "lamport-fast-mutual-exclusion": {
+            "constants": ["MaxNat", "N", "maxClock"],
+            "scope": {"NatOverride": "0 .. MaxNat"},
+            "overrides": {},
+        },
+        "boulangerie-model-checker": {
+            "constants": ["MaxNat", "N"],
+            "scope": {"NatOverride": "0 .. MaxNat"},
+            "overrides": {},
+        },
+        "ringmaster-checkpoint-coordination": {
+            "constants": ["MaxLog", "MaxNat", "Majority", "Node"],
+            "scope": {"MCLogIndex": "1..MaxLog", "MCNat": "0..MaxNat"},
+            "overrides": {
+                "NoCheckpointLease": "NoCheckpointLease",
+                "NoNode": "NoNode",
+            },
+        },
+    }
+    for task_id, wanted in expected.items():
+        probe = module.frozen_probe_inputs(report, [task_id])[0]
+        bindings, evidence = module.infer_audited_config_bindings(probe)
+        assert bindings["constants"] == wanted["constants"]
+        assert bindings["config_scope_operators"] == wanted["scope"]
+        assert bindings["nullary_operator_overrides"] == wanted["overrides"]
+        assert evidence["reachable_extends_modules"]
+        assert all(
+            item["source_path"].startswith(f"breadth-tasks/{task_id}/")
+            for item in evidence["reachable_extends_modules"]
+        )
+        contract = module.semantic_contract({**probe, **bindings})
+        assert contract["variables"] == probe["variables"]
+        assert contract["config_scope_operators"] == wanted["scope"]
+        if wanted["overrides"]:
+            assert contract["nullary_operator_overrides"] == wanted["overrides"]

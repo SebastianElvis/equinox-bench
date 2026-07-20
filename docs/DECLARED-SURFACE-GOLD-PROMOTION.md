@@ -284,10 +284,13 @@ This mode recognizes only four source-grounded cases:
   protocol transitions.
 
 The inference records exact configuration lines, root/configuration hashes,
-and a deterministic path/hash inventory of every task-local `.tla` file in the
-package, including directly extended, transitive, helper, and finite-model
-modules. Every file is scanned for outer-module constant, variable, and
-operator declarations before a name can be attested as configuration-only.
+and both a deterministic path/hash inventory and the narrower transitive
+`EXTENDS` closure reachable from the selected root. Only that reachable closure
+is parsed for inherited protocol constants, variables, and operators; unrelated
+proof-library or alternate-model modules cannot create spurious ambiguity or
+parser failures. The exact finite-model companion matching the selected `.cfg`
+is audited separately when present. Every configuration-only model-value name
+must still be absent from the reachable closure and its audited companion.
 Ambiguous module resolution, duplicate assignments or source declarations,
 stateful finite scopes, multiline or dependency-bearing scope expressions,
 compound model-value right-hand sides, and names found in an unaudited local
@@ -312,6 +315,20 @@ recomputes all of them. Missing bindings, compound or qualified expressions,
 unsupported declaration syntax, duplicate declarations, and arity mismatches
 fail before Docker starts. Nullary contracts remain unchanged because the
 arity map is optional and contains only parameterized constants.
+
+The retry also handles source-grounded operator bindings exported through the
+same closure. For `Name <- FiniteName`, `FiniteName` must have one reachable,
+single-line, nullary definition whose expression depends only on audited
+constants, Boolean literals, and record labels. The wrapper reproduces that
+exact helper expression and preserves the upstream TLC substitution. A locally
+declared left-hand operator records its declaration path and line; a standard
+library operator such as `Nat` records the unresolved external `EXTENDS`
+modules that SANY/TLC must resolve later. Self assignments of reachable
+nullary operators, such as `NoNode = NoNode`, are recorded as exported
+operator overrides and use the existing module-qualified wrapper override
+mechanism. Thus inherited constants, state, finite operator substitutions, and
+nullary overrides can be composed in one config-binding retry without copying
+any protocol transition.
 
 The resulting semantic sidecar records configuration-only model values
 explicitly. The evaluator permits only those exact name/value assignments and

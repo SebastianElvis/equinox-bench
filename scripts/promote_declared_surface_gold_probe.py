@@ -360,7 +360,9 @@ def _validate_record(
         raise ValueError(f"{task_id}: constants-only scope differs from config")
 
     overrides = record.get("nullary_operator_overrides", {})
-    if overrides:
+    nullary_evidence = record.get("nullary_operator_override_evidence")
+    config_binding_evidence = record.get("config_binding_evidence")
+    if nullary_evidence is not None:
         expected_overrides, expected_evidence = (
             infer_audited_nullary_self_overrides(record, root=root)
         )
@@ -369,13 +371,17 @@ def _validate_record(
                 f"{task_id}: nullary operator override mapping differs from "
                 "audited source/config evidence"
             )
-        if record.get("nullary_operator_override_evidence") != expected_evidence:
+        if nullary_evidence != expected_evidence:
             raise ValueError(
                 f"{task_id}: nullary operator override evidence differs from "
                 "audited source/config evidence"
             )
+    elif overrides and config_binding_evidence is None:
+        raise ValueError(
+            f"{task_id}: nullary operator overrides lack audited evidence"
+        )
     config_model_values = record.get("config_model_values", {})
-    if record.get("config_binding_evidence") is not None:
+    if config_binding_evidence is not None:
         expected_bindings, expected_evidence = infer_audited_config_bindings(
             record, root=root
         )
@@ -385,7 +391,7 @@ def _validate_record(
                     f"{task_id}: config-binding mapping differs from "
                     f"audited source/config evidence: {key}"
                 )
-        if record.get("config_binding_evidence") != expected_evidence:
+        if config_binding_evidence != expected_evidence:
             raise ValueError(
                 f"{task_id}: config-binding evidence differs from "
                 "audited source/config evidence"
