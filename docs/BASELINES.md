@@ -126,6 +126,21 @@ Across the two current hard breadth tasks, Fable's observed mandatory-package
 success is 0/2. This selected two-task diagnostic is not a benchmark score.
 See the full [Azure seed-1 calibration record](calibration/azure-bufferpool-wedge-seed1.md).
 
+On the third hard breadth pilot, CCF Raft, Fable 5 reached 298,095
+runtime-metered tokens in 1,800.475 seconds and produced only a SANY-valid
+`Solution.tla`. It omitted the executable configuration and did not preserve
+the exact constant/operator API, so bounded wrapper instantiation failed
+before TLC. The mandatory resource/package result is a failure, while
+behavioral equivalence and every official prototype score remain null.
+
+| Task | Agent/model | Seed | Runtime / tokens | Diagnostic outcome |
+|---|---|---:|---|---|
+| CCF Raft | Claude Code 2.1.214 / Fable 5 | 1 | 1,800.475 s / 298,095 runtime-metered | token limit; missing config; API mismatch |
+
+Fable's observed mandatory-package success is now 0/3 across the selected
+hard breadth pilots. This is not a 150-task score. See the full
+[CCF seed-1 calibration record](calibration/ccf-raft-seed1.md).
+
 ## Historical post-attestation runner evidence
 
 The following runs were launched only after the runner verified the official
