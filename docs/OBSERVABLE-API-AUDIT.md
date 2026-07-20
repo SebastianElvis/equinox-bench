@@ -13,16 +13,17 @@ The audit also checks whether required candidate-authored `Safety` and
 `Liveness` operators are actually evaluated. Merely requiring the operator to
 parse is not a property-quality test.
 
-Fifty-three committed tasks were compared against their private `Check.tla`
+Fifty-four committed tasks were compared against their private `Check.tla`
 modules and configurations. The newest additions are the epoch-recovering
 lossy token-ring variant, the forgeable-identity threshold-dissemination
-variant, Publish-on-Ping reclamation, and the release/acquire sequence ring.
+variant, Publish-on-Ping reclamation, the release/acquire sequence ring, and
+the bounded balanced relaxed FIFO queue.
 
 ## Results
 
 | Classification | Tasks | Meaning |
 |---|---:|---|
-| PASS | 48 | Manifest and prompt expose the exact representation used privately, with current executable evidence. |
+| PASS | 49 | Manifest and prompt expose the exact representation used privately, with current executable evidence. |
 | STATIC-READY | 5 | Exact manifest contract passes static lint; digest-bound traces, mutants, goldens, and property controls still require executable refreeze. |
 | PROMPT-ONLY | 0 | No remaining task relies on prose to repair an informal manifest type. |
 | BLOCKER | 0 | No remaining hidden representation choice in the audited set. |
@@ -33,6 +34,8 @@ No hidden action-name or action-arity mismatch was found.
 
 - `abd-read-repair-register` (repaired and re-frozen with genuine PlusCal
   parity)
+- `balanced-relaxed-fifo` (paper/artifact-derived deterministic-scan variant,
+  frozen with genuine PlusCal parity and delivery-redaction evidence)
 - `abortable-queue-lock` (repaired and re-frozen with genuine PlusCal parity
   and isolated candidate-property controls)
 - `asynchronous-byzantine-agreement` (repaired and re-frozen)
@@ -97,7 +100,7 @@ No hidden action-name or action-arity mismatch was found.
 
 ### Blockers
 
-No blockers remain in the audited 53-task set.
+No blockers remain in the audited 54-task set.
 
 ### Static-ready contracts awaiting executable refreeze
 

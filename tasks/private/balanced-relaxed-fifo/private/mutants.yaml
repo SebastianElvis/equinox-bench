@@ -1,0 +1,169 @@
+schema_version: '1.0'
+task_id: balanced-relaxed-fifo
+mutants:
+- mutant_id: enqueue-by-length
+  kind: dropped_guard
+  description: Enqueue compares component length instead of successful enqueue count.
+  changed_assumption: Enqueue load balancing is length-based.
+  distinguishing_witness: negative-enqueue-by-length-after-dequeue
+  machine_distinguished: true
+  failed_gates:
+  - negative_exclusion
+  audit_result_digest: sha256:3e069ba7d5032e8fc8c6680b82806e12d5ddd54288bdfcf33a4223e1e624291f
+- mutant_id: enqueue-any-sampled
+  kind: dropped_guard
+  description: Enqueue may choose either sampled component without comparing counts.
+  changed_assumption: The two-choice minimum is omitted.
+  distinguishing_witness: negative-enqueue-higher-count
+  machine_distinguished: true
+  failed_gates:
+  - negative_exclusion
+  audit_result_digest: sha256:64e5631ab1b533585688a00298ac5dec38109fa953434788e061fdef0df038d5
+- mutant_id: dequeue-by-length
+  kind: dropped_guard
+  description: Dequeue chooses a longest sampled component instead of one with the lowest successful-dequeue count.
+  changed_assumption: The prior length-balanced d-RA dequeue rule replaces operation-count balancing.
+  distinguishing_witness: negative-dequeue-by-length
+  machine_distinguished: true
+  failed_gates:
+  - positive_inclusion
+  - negative_exclusion
+  audit_result_digest: sha256:a7dc030b11ed0dcff6344af2abe93f3d0d410abd4d1f8261e01fcb310b4776c9
+- mutant_id: dequeue-by-enqueue-count
+  kind: dropped_guard
+  description: Dequeue compares enqueue counts rather than dequeue counts.
+  changed_assumption: The two operation-count processes are conflated.
+  distinguishing_witness: negative-dequeue-by-enqueue-count
+  machine_distinguished: true
+  failed_gates:
+  - negative_exclusion
+  audit_result_digest: sha256:117636287b5d376df7549e3f77c0c518ab587388e4cb6af1b7d1d19a655370f5
+- mutant_id: strict-global-fifo
+  kind: dropped_guard
+  description: Dequeue forbids every positive-rank head.
+  changed_assumption: The relaxed queue is incorrectly specified as global FIFO.
+  distinguishing_witness: positive-relaxed-positive-rank
+  machine_distinguished: true
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  - liveness
+  - robustness
+  audit_result_digest: sha256:e3bbd1bf6b0c88a8160e1424b77a04af51a1fd323b43feb245f0cc62e04fd0bd
+- mutant_id: pop-component-tail
+  kind: reordered_memory_operation
+  description: A component removes its newest rather than oldest element.
+  changed_assumption: Strict component FIFO is replaced by LIFO.
+  distinguishing_witness: positive-component-fifo
+  machine_distinguished: true
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - under_specification
+  - over_specification
+  audit_result_digest: sha256:a6944d9aa93804b6f03bf43c43c140488386a82ce842e6ef9aff247bd60ccd2f
+- mutant_id: sampled-empty-return
+  kind: missing_acknowledgement
+  description: A sampled empty component immediately returns empty.
+  changed_assumption: Global empty linearizability is omitted.
+  distinguishing_witness: negative-sampled-empty-immediate-return
+  machine_distinguished: true
+  failed_gates:
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - robustness
+  audit_result_digest: sha256:cb80bc4377c443fec62c7afdb53b095df47324930567b79b5e9e69f6f371fbc3
+- mutant_id: single-collect-return
+  kind: missing_acknowledgement
+  description: One all-empty scan returns without version validation.
+  changed_assumption: The second collect is omitted.
+  distinguishing_witness: negative-empty-after-one-validation
+  machine_distinguished: true
+  failed_gates:
+  - non_vacuity
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - robustness
+  audit_result_digest: sha256:c0bb996645f3abd5574e447aa03caed421b316e8c4168d7a875152fc4f33b2ed
+- mutant_id: ignore-version-change
+  kind: stale_epoch
+  description: Validation advances despite a changed enqueue version.
+  changed_assumption: Intervening enqueues do not restart collection.
+  distinguishing_witness: negative-ignore-version-change
+  machine_distinguished: true
+  failed_gates:
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  audit_result_digest: sha256:268127b4fb559602b1853cbc637565b15d971b5a29343f9bd728e1dbfbdbc81f
+- mutant_id: skip-collect-component
+  kind: dropped_guard
+  description: Collection may visit components out of cursor order.
+  changed_assumption: The full scan may omit a component.
+  distinguishing_witness: negative-collect-wrong-cursor
+  machine_distinguished: true
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  audit_result_digest: sha256:cc8894f92c6078ab7cc29c3815ec25b37e5ff332af9a140cd138c87c0b62a005
+- mutant_id: validate-out-of-order
+  kind: dropped_guard
+  description: Validation may visit components out of cursor order.
+  changed_assumption: The second pass may omit a component.
+  distinguishing_witness: negative-validate-wrong-cursor
+  machine_distinguished: true
+  failed_gates:
+  - negative_exclusion
+  - over_specification
+  audit_result_digest: sha256:f7e93e004de876a9d9aa36758eddad69322c251501c76fd834aa7226d5732672
+- mutant_id: rank-always-zero
+  kind: reordered_memory_operation
+  description: Every removal records rank zero.
+  changed_assumption: Legal relaxation is erased from the observation.
+  distinguishing_witness: negative-rank-inexact-zero
+  machine_distinguished: true
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  audit_result_digest: sha256:cfe2bf8f4764f11aa40a6301bfa966bf4e9003109c708a2df2a9bb5d410d413d
+- mutant_id: rank-off-by-one
+  kind: reordered_memory_operation
+  description: The recorded older-live count is decremented by one.
+  changed_assumption: Rank accounting has a one-off downward adjustment.
+  distinguishing_witness: positive-relaxed-positive-rank
+  machine_distinguished: true
+  failed_gates:
+  - execution
+  - positive_inclusion
+  - negative_exclusion
+  - under_specification
+  - over_specification
+  - safety
+  audit_result_digest: sha256:4049ec4d037459f121dbdfd37f72c8016af6c65e71b86a52564e89885a3d84ab
+- mutant_id: duplicate-item-enqueue
+  kind: dropped_guard
+  description: An already queued or removed item can be enqueued again.
+  changed_assumption: Bounded identities are reusable.
+  distinguishing_witness: negative-repeat-item
+  machine_distinguished: true
+  failed_gates:
+  - execution
+  - negative_exclusion
+  - over_specification
+  - safety
+  audit_result_digest: sha256:540d3425e9901dd950d18d63e67ae0cd78e0c14ef75a029d94ccea21eb223515

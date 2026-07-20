@@ -587,7 +587,7 @@ sources:
     license: GPL-2.0-only
     license_verified: true
     public_tla_exposure: none
-    notes: Archival artifact candidate for a bounded relaxed-FIFO task whose correctness distinguishes legal rank relaxation from ordinary FIFO behavior. The record includes a compact simulation artifact in addition to the implementation and benchmarking suite; the exact relaxation contract and redistribution boundary must be audited before admission. The author-hosted paper is archived at docs/related-work/2025-von-geijer-et-al-balanced-relaxed-fifo-ppopp.pdf with SHA-256 7872cf20f6cb3e155f00f4ca0c808326d88cceaf849fbc1ee4d08454293860fc.
+    notes: Admitted source for the bounded balanced-relaxed-fifo oracle. The task preserves two-choice enqueue/dequeue balancing, per-component FIFO removal, a split collect/validate empty path, enqueue-version restart, and exact historical removal rank. It deliberately fixes both fallback scans at queue zero and models one split dequeue at a time; randomized scan starts, arbitrary overlapping dequeues, probabilistic rank/delay bounds, and lock-freedom are excluded. The GPL simulation artifact was audited as evidence but is not redistributed; the oracle, prompt, and tests are newly authored. The author-hosted paper is archived at docs/related-work/2025-von-geijer-et-al-balanced-relaxed-fifo-ppopp.pdf with SHA-256 7872cf20f6cb3e155f00f4ca0c808326d88cceaf849fbc1ee4d08454293860fc.
   - source_id: ppopp26-waste-efficient-work-stealing
     title: Waste-Efficient Work Stealing
     kind: paper_and_executable_artifact

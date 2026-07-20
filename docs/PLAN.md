@@ -223,6 +223,19 @@ parity. All 40 traces validate, 12/12 mutants are killed without timeouts,
 five fairness cases distinguish missing progress assumptions, and the
 evaluator API audit passes all 16 configurations.
 
+`balanced-relaxed-fifo` is the fifty-fourth committed package. It is a bounded
+PPoPP 2025 paper/artifact-derived deterministic-scan variant of a balanced
+relaxed FIFO: enqueue and the fast dequeue path use two-choice counters, while
+an empty sample enters a split collect/validate scan whose version change
+forces restart. At final digest `22cfce...`, direct TLA+ and genuinely
+translated PlusCal pass all ten gates locally and in the pinned 16-GiB
+networkless image with exact 6,705,054-state parity. All 40 traces validate,
+14/14 full-score mutants are rejected without timeouts, the evaluator API
+audit passes 12 configurations, and a `Safety == TRUE` wrong-rank control is
+still rejected by hidden safety. Its delivery audit exposes only the anonymous
+prompt, reduced interface, and public configurations under an opaque scored
+ID.
+
 Pilot 11, `hazard-protected-ms-queue`, is machine-complete. It composes the
 Michael-Scott lock-free queue with generation-tagged hazard-pointer
 reclamation. Current evidence:
@@ -1197,9 +1210,9 @@ Before claiming completion:
    has an exact isolated semantic replay. With sufficient Docker resources now
    attested, rerun the predeclared seeds for official evidence.
 2. Promote the five remaining static-ready contracts in the order recorded by
-   `docs/STATIC-CONTRACT-MIGRATION.md`. The rolling audit currently has 48
+   `docs/STATIC-CONTRACT-MIGRATION.md`. The rolling audit currently has 49
    executable passes, 5 static-ready contracts, 0 prompt-only contracts, and
-   0 blockers across 53 committed tasks; see
+   0 blockers across 54 committed tasks; see
    [`docs/OBSERVABLE-API-AUDIT.md`](OBSERVABLE-API-AUDIT.md).
    The first promoted task, `priority-message-resource-pool`, is frozen at
    `e2378d...` with 40/40 traces, 12/12 mutant kills, eight fairness cases,
