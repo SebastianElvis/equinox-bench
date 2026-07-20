@@ -4,14 +4,15 @@
 
 Model one allocator chunk at bitmap-word granularity with one owning thread
 and cross-thread free/flush operations. `Threads` is finite, `OwnerThread` is
-its member, `NumWords` and `BitsPerWord` define slot pairs, `MaxOps` bounds
+its member, and each slot is a word/bit pair drawn from the ranges defined by
+`NumWords` and `BitsPerWord`. `MaxOps` bounds
 each thread's allocation budget, and `Null` is an absent local slot.
 
 ## State
 
-`mflags` is the set of claimed word/bit slots. `flagsPacked` records the number
-of nonempty bitmap words, whether the owner bit is set, and whether the chunk
-is alive. `pc` is each thread's microscopic control.
+`mflags` is the set of claimed word/bit slots. `flagsPacked` records the
+number of nonempty bitmap words, whether the owner bit is set, and whether the
+chunk is alive. `pc` is each thread's microscopic control.
 
 `localOldv` and `localBit` hold allocation snapshots and choices.
 `localExitWasReleaser` and `localFlushWasReleaser` capture, at their atomic
@@ -48,11 +49,11 @@ count.
   decrements the count and records whether count reached zero while the owner
   bit was clear. `F_FlushCheckRel(u)` sends that unique releaser to reclaim or
   back to idle.
-- `O_OwnerRelease(t)` may clear the owner bit from an idle, live, zero-count
-  chunk. `O_OwnerExit(t)` performs the same atomic owner-bit clear after the
-  owner's budget is exhausted. Both capture whether the atomic result reached
-  zero. `O_OwnerExitCheck(t)` proceeds to reclaim only for that captured
-  result, otherwise exits.
+- `O_OwnerRelease(t)` may clear the owner bit from an idle, owner-marked,
+  zero-count chunk. `O_OwnerExit(t)` performs the same atomic owner-bit clear
+  after the owner's budget is exhausted. Both capture whether the atomic
+  result reached zero. `O_OwnerExitCheck(t)` proceeds to reclaim only for that
+  captured result, otherwise exits.
 - `X_Reclaim(t)` appends the reclaimer, marks the chunk dead, and exits.
 
 ## Faults

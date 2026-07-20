@@ -1,0 +1,170 @@
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+from tla_agent_bench.breadth import validate_breadth_task
+from tla_agent_bench.breadth_semantic import (
+    ObservableSemanticContract,
+    extract_constant_config,
+)
+from tla_agent_bench.io import load_model
+
+
+ROOT = Path(__file__).resolve().parents[1]
+PACKAGE = ROOT / "breadth-tasks/kame-chunk-allocation"
+ORACLE = (
+    PACKAGE
+    / "upstream/kamepoolalloc/tests/tlaplus/ChunkAlloc_microscopic.tla"
+)
+
+
+def test_chunk_allocation_sidecar_covers_complete_upstream_state() -> None:
+    task, result = validate_breadth_task(PACKAGE / "breadth-task.yaml")
+    contract = load_model(
+        PACKAGE / "semantic-contract.yaml", ObservableSemanticContract
+    )
+
+    assert task.task_id == "kame-chunk-allocation"
+    assert result["prompt_verified"] is True
+    assert contract.oracle_module == "ChunkAlloc_microscopic"
+    assert contract.candidate_module == "Solution"
+    assert contract.constants == [
+        "Threads",
+        "OwnerThread",
+        "NumWords",
+        "BitsPerWord",
+        "MaxOps",
+        "Null",
+    ]
+    assert contract.variables == [
+        "mflags",
+        "flagsPacked",
+        "pc",
+        "localOldv",
+        "localBit",
+        "localExitWasReleaser",
+        "localFlushWasReleaser",
+        "owned",
+        "tlsFree",
+        "crossBatch",
+        "opsLeft",
+        "reclaimed",
+    ]
+    assert contract.oracle_state_constraint is None
+    assert contract.candidate_state_constraint is None
+
+
+def test_chunk_allocation_scope_is_minimal_cross_word_reclamation_scope() -> None:
+    finite_config = (PACKAGE / "semantic-small.cfg").read_text(encoding="utf-8")
+    constants = extract_constant_config(finite_config)
+
+    assert "Threads = {owner, freer}" in constants
+    assert "OwnerThread = owner" in constants
+    assert "NumWords = 2" in constants
+    assert "BitsPerWord = 2" in constants
+    assert "MaxOps = 2" in constants
+    assert "Null = Null" in constants
+    assert "SPECIFICATION" not in constants
+    assert "INVARIANT" not in constants
+
+
+def test_prompt_observable_api_is_declared_by_pinned_source() -> None:
+    prompt = (PACKAGE / "prompt.md").read_text(encoding="utf-8")
+    oracle = ORACLE.read_text(encoding="utf-8")
+
+    observable = prompt.split("## Observable Interface", 1)[1].split(
+        "## Deliverables", 1
+    )[0]
+    names = set(re.findall(r"`([A-Za-z][A-Za-z0-9_]*)", observable))
+    expected = {
+        "Threads",
+        "OwnerThread",
+        "NumWords",
+        "BitsPerWord",
+        "MaxOps",
+        "Null",
+        "mflags",
+        "flagsPacked",
+        "pc",
+        "localOldv",
+        "localBit",
+        "localExitWasReleaser",
+        "localFlushWasReleaser",
+        "owned",
+        "tlsFree",
+        "crossBatch",
+        "opsLeft",
+        "reclaimed",
+        "A_ReadFlags",
+        "A_PickBit",
+        "A_CAS",
+        "A_BumpCount",
+        "A_Done",
+        "F_OwnerPush",
+        "F_OwnerPushDone",
+        "F_CrossEnqueue",
+        "F_CrossEnqueueDone",
+        "F_FlushBit",
+        "F_FlushCheckRel",
+        "O_OwnerRelease",
+        "O_OwnerExit",
+        "O_OwnerExitCheck",
+        "X_Reclaim",
+        "Words",
+        "BitsInWord",
+        "Slots",
+        "WordOf",
+        "SlotsInWord",
+        "NumNonZeroWords",
+        "PCs",
+        "Init",
+        "Next",
+        "Spec",
+        "Inv_NoDoubleClaim",
+        "Inv_AtMostOneReclaim",
+        "Inv_NoUseAfterReclaim",
+        "Quiescent",
+        "Inv_FlagsPackedConsistency",
+        "Inv_BitmapAccountedFor",
+    }
+
+    assert names == expected
+    for name in expected:
+        assert re.search(
+            rf"(?m)^\s*(?:{re.escape(name)}\b|.*\b{re.escape(name)}[,])",
+            oracle,
+        ), name
+
+
+def test_prompt_owner_release_guard_matches_pinned_source() -> None:
+    prompt = (PACKAGE / "prompt.md").read_text(encoding="utf-8")
+    oracle = ORACLE.read_text(encoding="utf-8")
+    owner_release = oracle.split("O_OwnerRelease(t) ==", 1)[1].split(
+        "O_OwnerExit(t) ==", 1
+    )[0]
+
+    assert "slot pairs" not in prompt
+    assert "idle, owner-marked" in prompt
+    assert "/\\ flagsPacked.owned" in owner_release
+    assert "flagsPacked.alive" not in owner_release
+
+
+def test_gold_candidate_is_a_module_header_rename_only() -> None:
+    oracle = ORACLE.read_text(encoding="utf-8")
+    old_header = (
+        "------------------------- MODULE ChunkAlloc_microscopic "
+        "-------------------------"
+    )
+    new_header = (
+        "-------------------------------- MODULE Solution "
+        "--------------------------------"
+    )
+
+    assert oracle.count(old_header) == 1
+    gold = oracle.replace(old_header, new_header, 1)
+    assert gold.count(new_header) == 1
+    assert gold.replace(new_header, old_header, 1) == oracle
+    assert "A_CAS(t) ==" in oracle
+    assert "F_FlushBit(u) ==" in oracle
+    assert "X_Reclaim(t) ==" in oracle
