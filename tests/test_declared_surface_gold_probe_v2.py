@@ -32,12 +32,17 @@ def probe_module():
     return module
 
 
-def test_v2_is_next_smallest_after_every_frozen_v1_task() -> None:
+def test_v2_frozen_batch_and_current_selector_advance_after_promotion() -> None:
     module = probe_module()
     v1_ids = set(module.report_task_ids(V1))
-    probes, _ = module.select_probes(exclude_task_ids=v1_ids)
+    v2_ids = set(module.report_task_ids(V2))
+    assert [
+        probe["task_id"] for probe in module.frozen_probe_inputs(V2)
+    ] == EXPECTED_V2
 
-    assert [probe["task_id"] for probe in probes] == EXPECTED_V2
+    probes, _ = module.select_probes(exclude_task_ids=v1_ids | v2_ids)
+
+    assert set(EXPECTED_V2).isdisjoint(probe["task_id"] for probe in probes)
     assert v1_ids.isdisjoint(probe["task_id"] for probe in probes)
     assert [(probe["source_bytes"], probe["task_id"]) for probe in probes] == (
         sorted((probe["source_bytes"], probe["task_id"]) for probe in probes)
