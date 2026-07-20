@@ -1,0 +1,66 @@
+# Natural-language formalization task
+
+## Model
+
+Model a bounded `Server` universe whose initial cluster has
+`InitClusterSize` members. Membership transitions use an old/new joint
+configuration entry followed by a new-only configuration entry.
+
+## State
+
+Maintain unreliable message bag, acknowledged values and bounded counters;
+per server maintain current configuration, term, role including `NotMember`,
+vote, log, commit index, election votes, next/match indices, and pending
+response. Configurations are derived from log entries and can roll back with
+log truncation.
+
+## Communication
+
+Vote, append, and snapshot messages may be lost or duplicated. Snapshots
+carry enough committed state and configuration to initialize lagging members.
+
+## Transitions
+
+Normal election and replication use the configuration at the relevant log
+position. `AppendOldNewConfigToLog(i)` begins a valid bounded add/remove
+change. While joint, election and commitment require a majority of both old
+and new member sets. Only after the joint entry commits may
+`AppendNewConfigToLog(i)` append the new-only entry, whose commitment uses
+the new set. At most one change is pending. Restart and guarded
+same-identity blank reset actions expose the source's documented stale
+configuration hazard. Snapshot actions repair servers outside append range.
+
+## Faults
+
+Restarts, loss/duplication, and guarded blank resets occur; no Byzantine
+behavior occurs.
+
+## Fairness
+
+`Spec` has no fairness; `LivenessSpec` adds non-stuttering progress.
+
+## Properties
+
+`OldNewCommitted(i,index)` and `NewConfigReachesMajority(i,index)` capture
+the two stages. Also require `ReconfigurationCompletes`,
+`MaxOneReconfigurationAtATime`, `NoLogDivergence`,
+`LeaderHasAllAckedValues`, and `CommittedEntriesReachMajority`.
+
+## Observable Interface
+
+Expose every source constant and variable, including `ReconfigType`,
+`config`, and `reconfigCtr`. Require `Init`, restart/reset actions, standard
+election/client/append/commit actions, `IsValidReconfiguration`,
+`AppendOldNewConfigToLog(i)`, `AppendNewConfigToLog(i)`,
+`SendSnapshot(i,j)`, all protocol/snapshot handlers, network duplicate/drop
+actions, `Next`, `Spec`, `LivenessSpec`, and all Properties operators.
+
+## Deliverables
+
+Write executable `Solution.tla` in direct TLA+ or PlusCal, preserving the
+two-stage joint-quorum transition.
+
+## Provenance
+
+Grounded in the pinned [joint-consensus model](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/standard-raft/RaftWithReconfigJointConsensus.tla)
+and its [source analysis](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/standard-raft/README.md).
