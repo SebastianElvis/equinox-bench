@@ -20,9 +20,10 @@ capabilities. Before generation, the runner captures a `docker_resources`
 attestation containing requested and daemon-effective CPU/memory capacity; a
 successful preflight is recorded in the eventual `run.json`.
 An unreadable or under-provisioned daemon causes preflight to fail before a
-result directory is created or the paid model is launched. The current
-10-CPU/8,321,515,520-byte daemon therefore cannot start an official
-8-CPU/16-GiB trajectory until its memory allocation is increased.
+result directory is created or the paid model is launched. This check exposed
+an earlier 10-CPU/8,321,515,520-byte configuration. Docker Desktop is now
+configured for 16.5 GiB and exposes 17,250,099,200 bytes with 10 CPUs, which
+satisfies the official 8-CPU/16-GiB profile.
 Post-generation scoring forwards that same recorded CPU limit as
 the TLC worker count inside the evaluator container; it does not silently
 revert official agent submissions to the scorer's one-worker library default.
@@ -73,7 +74,7 @@ classification:
 | Task | Agent/model | Seed | Tokens | Semantic gates | Official outcome |
 |---|---|---:|---:|---|---|
 | scored-005 (Red Belly agreement) | Claude Code / Fable 5 | 3 | 99,660 | no candidate; provider rejected for exhausted credits | ineligible: rerun seed 3 |
-| scored-005 (Red Belly agreement) | Codex / GPT-5.6 Sol | 2 | 7,578,458 | 1/10 gates; only package/build passed; isolated replay pending | fail: token limit and semantic error |
+| scored-005 (Red Belly agreement) | Codex / GPT-5.6 Sol | 2 | 7,578,458 | 1/10 gates; isolated diagnostic replay reproduced exactly | historical fail: unattested resources |
 | scored-005 (Red Belly agreement) | Claude Code / Fable 5 | 2 | 296,939 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
 | scored-005 (Red Belly agreement) | Claude Code / Fable 5 | 1 | 289,258 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
 | scored-005 (Red Belly agreement) | Codex / GPT-5.6 Sol | 1 | 6,220,200 | 1/10 gates; only package/build passed | fail: token limit and semantic error |
@@ -148,9 +149,10 @@ positive checks, 22/23 negative checks, and 9/14 liveness checks. It consumed
 7,578,458 verified tokens in 2,476.678 seconds and 30 tool calls, so it is an
 eligible official token-limit and semantic failure. Its submission digest is
 `sha256:b6756eab4a01f501961bbd3c323ea7deebf4ab18ab27e35e20523e56958265fa`.
-Because a curator golden briefly overlapped the scoring window, the semantic
-result remains provisional until an isolated networkless replay reproduces
-the verdicts; the resource-limit failure is unaffected.
+An isolated networkless replay reproduced both digests, all ten gate verdicts,
+every per-gate check count, and the 43,375-state aggregate exactly. Both the
+original and replay predate sufficient resource attestation, so they remain
+diagnostic rather than official evidence.
 
 The first Fable seed-3 attempt is not an official result. Claude Code 2.1.214
 used 99,660 verified tokens and seven tool calls before the provider returned

@@ -23,8 +23,10 @@ Before an official agent trajectory starts, the runner reads the Docker
 daemon's effective `NCPU` and `MemTotal` capacity and records both values,
 alongside the requested CPU and byte limits, in `run.json`. Capacity
 attestation is fail-closed: an unreadable response, fewer requested CPUs, or
-less requested memory makes that run ineligible for an official score. For
-example, a daemon exposing 10 CPUs but 8,321,515,520 bytes cannot attest the
+less requested memory makes that run ineligible for an official score. This
+check exposed a daemon that reported 10 CPUs but only 8,321,515,520 bytes.
+Docker Desktop has since been raised to a 16.5-GiB allocation and reports
+17,250,099,200 effective bytes with 10 CPUs, sufficient for the
 8-CPU/16-GiB profile. The supervised runner raises before creating a result
 directory or launching the paid model CLI, so no trajectory is started under
 an insufficient or unattested profile. The run must instead start on an

@@ -10,13 +10,17 @@ Claude Code 2.1.214 ran `claude-fable-5` through the official offline
 2,700-second generation limit, a 250,000-token official limit, and a
 100-tool-call limit. The post-generation evaluator was pinned to
 `tla-agent-bench@sha256:7333fbce28926b4835304cffeaf0ad1dbe4fbba01cb7419acbae876d398f8f69`.
+Subsequent resource inspection found that Docker Desktop exposed only
+8,321,515,520 bytes during these pre-attestation runs. They are therefore
+diagnostic-only under the current fail-closed policy and must be rerun for an
+official score.
 
 ## Claude Code / Fable 5 result
 
 - 296,939 metered tokens, 9 tool calls, and 826.801 seconds
 - per-invocation token enforcement terminated the process with exit `-9`
 - did not create `submission.json`
-- eligible official failure; no semantic score was possible
+- historical token-limit failure; no semantic score was possible
 - the run manifest marks usage verification false, so the token count is
   runtime-metered evidence rather than independently verified billing usage
 
@@ -34,7 +38,7 @@ contract, sandbox profile, and pinned evaluator image.
 - 7,578,458 verified tokens, 30 tool calls, and 2,476.678 seconds
 - a valid direct-TLA+ submission with digest
   `sha256:b6756eab4a01f501961bbd3c323ea7deebf4ab18ab27e35e20523e56958265fa`
-- eligible official failure under post-hoc token enforcement
+- historical token-limit failure under post-hoc token enforcement
 - only package/build passed; the other nine gate families failed
 - execution passed 1/3 checks, positive inclusion 9/28, negative exclusion
   22/23, and liveness 9/14
@@ -45,11 +49,17 @@ submission even though its package digest differs. This is strong early
 evidence that the task is both resource-hard and semantically discriminating
 for Sol, rather than a one-seed accident.
 
-One curator Docker golden briefly overlapped a portion of the seed-2 scoring
-window before it was stopped. The affected score is therefore provisional
-until an isolated networkless replay reproduces its digests and gate verdicts;
-the official resource failure itself is unaffected because verified token
-usage is over thirty times the limit.
+One curator Docker golden briefly overlapped a portion of the original scoring
+window before it was stopped. A later isolated networkless replay reproduced
+the task digest, submission digest, every gate count, and the 43,375-state
+aggregate exactly: package/build 1/1, execution 1/3, non-vacuity 2/3, positive
+inclusion 9/28, negative exclusion 22/23, under-specification 1/2,
+over-specification 0/2, safety 0/2, liveness 9/14, and robustness 1/3.
+
+The replay itself ran before Docker Desktop was reconfigured and was therefore
+also limited to 8,321,515,520 effective bytes. It is valid semantic
+reproduction, not an official resource-attested trajectory. Its result hash is
+`sha256:ef08cb36f76ef8ead2676cdda9ee503af77deefe607dfce9f7d9b7c2998f66db`.
 
 ## Evidence hashes
 

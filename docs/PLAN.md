@@ -873,6 +873,8 @@ daemon was subsequently found to expose only 8,321,515,520 bytes despite the
 16-GiB container request, so all existing trajectories are now
 diagnostic-only and must be rerun before entering the official denominator.
 The runner and summarizer fail closed for missing or insufficient attestation.
+Docker Desktop is now configured for 16.5 GiB and the runner attests
+17,250,099,200 effective bytes with 10 CPUs, so new official runs can start.
 The most recent completed calibration is `scored-005`. Fable 5 exhausted
 289,258 and 296,939 metered tokens in seeds 1 and 2 without a valid package.
 Its first seed-3 attempt was interrupted after 99,660 verified tokens by a
@@ -880,8 +882,10 @@ provider `out_of_credits` rejection, so the runner correctly marked that
 attempt ineligible and the seed remains pending.
 GPT-5.6 Sol exhausted 6,220,200 and 7,578,458 verified tokens in seeds 1 and 2;
 both valid but independently generated packages passed only package/build and
-failed the other nine semantic gate families. The second semantic score awaits
-an isolated replay because of a brief concurrent curator golden.
+failed the other nine semantic gate families. An isolated networkless replay
+of seed 2 reproduced both digests, every gate count, and 43,375 aggregate
+states exactly; it remains diagnostic because it preceded sufficient resource
+attestation.
 This is early evidence that the paper-derived Byzantine-agreement composition
 is both resource-hard and semantically discriminating. These per-task outcomes
 do not yet prove the release-wide less-than-40% target.
@@ -1189,8 +1193,9 @@ Before claiming completion:
    provider rejected it for exhausted credits and must be rerun. Sol failed
    the token limit and passed only 3/10 and 4/10
    semantic gate families on `scored-003` and `scored-004`; both
-   `scored-005` Sol seeds passed only package/build. First replay the seed-2
-   Sol package in isolation, then complete the remaining predeclared seeds.
+   `scored-005` Sol seeds passed only package/build. The seed-2 Sol package now
+   has an exact isolated semantic replay. With sufficient Docker resources now
+   attested, rerun the predeclared seeds for official evidence.
 2. Promote the five remaining static-ready contracts in the order recorded by
    `docs/STATIC-CONTRACT-MIGRATION.md`. The rolling audit currently has 48
    executable passes, 5 static-ready contracts, 0 prompt-only contracts, and
