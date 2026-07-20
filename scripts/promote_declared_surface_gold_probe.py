@@ -23,6 +23,7 @@ from build_contract_scaffolding_audit import parse_top_level_surface  # noqa: E4
 from run_declared_surface_gold_probe import (  # noqa: E402
     SANY_OPERATOR_EXPORT_MODE,
     infer_audited_config_bindings,
+    infer_audited_configured_spec_aliases,
     infer_audited_nullary_self_overrides,
     infer_exported_state_variables,
 )
@@ -421,6 +422,36 @@ def _validate_record(
                 f"{task_id}: config-binding evidence differs from "
                 "audited source/config evidence"
             )
+    configured_spec_evidence = record.get("configured_spec_alias_evidence")
+    if configured_spec_evidence is not None:
+        aliases, expected_alias_evidence = infer_audited_configured_spec_aliases(
+            record, root=root
+        )
+        for key, value in aliases.items():
+            if record.get(key) != value:
+                raise ValueError(
+                    f"{task_id}: configured-spec mapping differs from "
+                    f"audited source/config evidence: {key}"
+                )
+        if record.get("candidate_init_operator_path") != aliases[
+            "oracle_init_operator_path"
+        ] or record.get("candidate_next_operator_path") != aliases[
+            "oracle_next_operator_path"
+        ]:
+            raise ValueError(
+                f"{task_id}: identity-probe candidate operator paths differ"
+            )
+        if configured_spec_evidence != expected_alias_evidence:
+            raise ValueError(
+                f"{task_id}: configured-spec evidence differs from audited "
+                "source/config evidence"
+            )
+    elif record.get("oracle_init_operator_path") or record.get(
+        "oracle_next_operator_path"
+    ):
+        raise ValueError(
+            f"{task_id}: oracle operator paths lack configured-spec evidence"
+        )
     contract = ObservableSemanticContract(
         oracle_module=module_name,
         candidate_module="Solution",
@@ -447,6 +478,12 @@ def _validate_record(
         ),
         init_operator="Init",
         next_operator="Next",
+        oracle_init_operator_path=record.get(
+            "oracle_init_operator_path", []
+        ),
+        oracle_next_operator_path=record.get(
+            "oracle_next_operator_path", []
+        ),
         allow_stuttering=True,
     )
     _verify_manifest_metadata(
@@ -522,6 +559,14 @@ def _render_contract(contract: ObservableSemanticContract) -> bytes:
             "allow_stuttering": contract.allow_stuttering,
         }
     )
+    if contract.oracle_init_operator_path:
+        payload["oracle_init_operator_path"] = [
+            str(item) for item in contract.oracle_init_operator_path
+        ]
+    if contract.oracle_next_operator_path:
+        payload["oracle_next_operator_path"] = [
+            str(item) for item in contract.oracle_next_operator_path
+        ]
     return yaml.safe_dump(payload, sort_keys=False).encode("utf-8")
 
 

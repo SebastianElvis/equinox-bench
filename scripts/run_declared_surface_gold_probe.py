@@ -70,6 +70,7 @@ WRAPPER_RESERVED_IDENTIFIERS = {
 NULLARY_OVERRIDE_RETRY_MODE = "audited_root_nullary_self_assignment_v1"
 CONFIG_BINDING_RETRY_MODE = "audited_source_grounded_config_bindings_v1"
 SANY_OPERATOR_EXPORT_MODE = "source_grounded_sany_operator_export_v1"
+CONFIGURED_SPEC_ALIAS_MODE = "source_grounded_configured_spec_alias_v1"
 SANY_OPERATOR_EXPORT_RANK_LIMIT = 18
 SANY_OPERATOR_EXPORT_MODULE = "SemanticOperatorExportPreflight"
 
@@ -569,6 +570,7 @@ def select_probes(
     count: int = PROBE_COUNT,
     exclude_task_ids: set[str] | None = None,
     sany_operator_export_preflight: bool = False,
+    configured_spec_alias_preflight: bool = False,
     operator_export_rank_limit: int = SANY_OPERATOR_EXPORT_RANK_LIMIT,
     jar_path: Path | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
@@ -598,6 +600,8 @@ def select_probes(
         manifest_path = root / record["manifest_path"]
         package_path = manifest_path.parent
         source = source_path.read_bytes()
+        manifest = load_yaml(manifest_path)
+        configs = imported_configs(manifest)
         reason: str | None = None
         if task_id in excluded_ids:
             reason = "excluded_by_report"
@@ -606,7 +610,11 @@ def select_probes(
         elif sha256(source) != record["root"]["sha256"]:
             reason = "source_hash_mismatch"
         operator_evidence: dict[str, Any] | None = None
-        if reason is None and has_init_next(source):
+        if (
+            reason is None
+            and has_init_next(source)
+            and not configured_spec_alias_preflight
+        ):
             operator_evidence = {
                 "mode": "textual_root_definitions_v1",
                 "root": {
@@ -616,6 +624,24 @@ def select_probes(
                 },
                 "operators": {"init": "Init", "next": "Next"},
             }
+        elif reason is None and configured_spec_alias_preflight and configs:
+            config = configs[0]
+            preliminary = {
+                "task_id": task_id,
+                "manifest_path": record["manifest_path"],
+                "package_path": str(Path(record["manifest_path"]).parent),
+                "source_path": record["root"]["local_path"],
+                "source_sha256": record["root"]["sha256"],
+                "module_name": record["root"]["module_name"],
+                "constants": record["declared_surface"]["constants"],
+                "variables": record["declared_surface"]["variables"],
+                "config_local_path": config["local_path"],
+                "config_sha256": config["sha256"],
+            }
+            try:
+                infer_audited_configured_spec_aliases(preliminary, root=root)
+            except ValueError:
+                reason = "configured_spec_alias_not_verified"
         elif (
             reason is None
             and sany_operator_export_preflight
@@ -644,8 +670,6 @@ def select_probes(
                 verified_header_rename(source, record["root"]["module_name"])
             except ValueError:
                 reason = "header_rename_not_verified"
-        manifest = load_yaml(manifest_path)
-        configs = imported_configs(manifest)
         if reason is None and not configs:
             reason = "no_imported_config"
         if reason is not None:
@@ -846,6 +870,259 @@ def _root_nullary_operator_expressions(source_text: str) -> dict[str, str]:
             continue
         expressions[name] = expression
     return expressions
+
+
+def _configured_specification_evidence(config_text: str) -> dict[str, Any]:
+    """Return one exact, nonempty TLC ``SPECIFICATION`` directive."""
+
+    matches: list[dict[str, Any]] = []
+    stripped = _strip_tla_comments_and_strings(config_text)
+    original = config_text.splitlines()
+    stripped_lines = stripped.splitlines()
+    for line_number, line in enumerate(stripped_lines, start=1):
+        match = re.fullmatch(
+            r"\s*SPECIFICATION\s+([A-Za-z][A-Za-z0-9_]*)\s*", line
+        )
+        if match is not None:
+            matches.append(
+                {
+                    "name": match.group(1),
+                    "line": line_number,
+                    "text": original[line_number - 1].strip(),
+                    "directive_line": line_number,
+                    "name_line": line_number,
+                }
+            )
+        elif re.fullmatch(r"\s*SPECIFICATION\s*", line):
+            if line_number >= len(stripped_lines):
+                raise ValueError("configured SPECIFICATION has no operator name")
+            continuation = stripped_lines[line_number]
+            name = re.fullmatch(
+                r"\s+([A-Za-z][A-Za-z0-9_]*)\s*", continuation
+            )
+            if name is None:
+                raise ValueError(
+                    "configured SPECIFICATION continuation must name one identifier"
+                )
+            matches.append(
+                {
+                    "name": name.group(1),
+                    "line": line_number,
+                    "text": original[line_number - 1].strip(),
+                    "directive_line": line_number,
+                    "name_line": line_number + 1,
+                    "name_text": original[line_number].strip(),
+                }
+            )
+        elif re.match(r"\s*SPECIFICATION\b", line):
+            raise ValueError("configured SPECIFICATION must name one identifier")
+    if len(matches) != 1:
+        raise ValueError("config must contain exactly one SPECIFICATION directive")
+    return matches[0]
+
+
+def _root_operator_body(
+    source_text: str, name: str
+) -> tuple[str, dict[str, Any]]:
+    """Recover one exact outer-module nullary body through its next definition."""
+
+    definitions = _root_operator_definitions(source_text).get(name, [])
+    if len(definitions) != 1 or definitions[0]["arity"] != 0:
+        raise ValueError(
+            "configured specification is not one root nullary operator: " + name
+        )
+    definition = definitions[0]
+    stripped_lines = _strip_tla_comments_and_strings(source_text).splitlines()
+    original_lines = source_text.splitlines()
+    start = definition["line"] - 1
+    first = re.fullmatch(
+        rf"{re.escape(name)}\s*==\s*(.*)", stripped_lines[start].strip()
+    )
+    if first is None:
+        raise ValueError(f"unsupported configured specification definition: {name}")
+    pieces = [first.group(1)]
+    index = start + 1
+    while index < len(stripped_lines):
+        line = stripped_lines[index]
+        if MODULE_END_TEXT.fullmatch(line):
+            break
+        if line and not line[:1].isspace():
+            if ROOT_NULLARY_OPERATOR.match(
+                line
+            ) or ROOT_PARAMETERIZED_OPERATOR.match(line):
+                break
+        pieces.append(line)
+        index += 1
+    body = "\n".join(pieces)
+    if not body.strip():
+        raise ValueError(f"configured specification has an empty body: {name}")
+    return body, {
+        "name": name,
+        "line": definition["line"],
+        "text": original_lines[start].strip(),
+        "body_end_line": index,
+    }
+
+
+def _decompose_spec_body(body: str) -> tuple[list[str], list[str]]:
+    """Recognize only the canonical ``Init /\\ [][Next]_vars`` prefix."""
+
+    compact = re.sub(r"\s+", " ", body).strip()
+    match = re.match(
+        r"^(?:/\\\s*)?"
+        r"(?P<init>[A-Za-z][A-Za-z0-9_]*(?:![A-Za-z][A-Za-z0-9_]*)?)"
+        r"\s*/\\\s*\[\]\[\s*"
+        r"(?P<next>[A-Za-z][A-Za-z0-9_]*(?:![A-Za-z][A-Za-z0-9_]*)?)"
+        r"\s*\]_",
+        compact,
+    )
+    if match is None:
+        raise ValueError(
+            "configured specification must begin with canonical "
+            "Init /\\ [][Next]_state decomposition"
+        )
+    return match.group("init").split("!"), match.group("next").split("!")
+
+
+def _resolve_operator_path(
+    probe: dict[str, Any],
+    path: list[str],
+    *,
+    root: Path,
+    inventory: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Resolve an unqualified export or one unsubstituted named INSTANCE path."""
+
+    modules = {item["module"]: item for item in inventory}
+    root_item = modules[probe["module_name"]]
+    root_text = _outer_module_text(
+        (root / root_item["local_path"]).read_text(encoding="utf-8")
+    )
+    if len(path) == 1:
+        candidates: list[dict[str, Any]] = []
+        for item in _reachable_extends_inventory(probe, root=root):
+            text = _outer_module_text(
+                (root / item["local_path"]).read_text(encoding="utf-8")
+            )
+            for definition in _root_operator_definitions(text).get(path[0], []):
+                if definition["arity"] == 0:
+                    candidates.append({**definition, **item})
+        if len(candidates) != 1:
+            raise ValueError(
+                f"unqualified configured operator is not uniquely resolved: {path[0]}"
+            )
+        found = candidates[0]
+        return {
+            "path": path,
+            "resolution": "reachable_extends_export",
+            "module": found["module"],
+            "source_path": found["local_path"],
+            "source_sha256": found["sha256"],
+            "source_line": found["line"],
+            "source_text": found["text"],
+            "nullary": True,
+        }
+    if len(path) != 2:
+        raise ValueError("configured operator path depth must be one or two")
+    alias, operator = path
+    stripped = _strip_tla_comments_and_strings(root_text)
+    instances: list[dict[str, Any]] = []
+    for line_number, line in enumerate(stripped.splitlines(), start=1):
+        match = re.fullmatch(
+            rf"{re.escape(alias)}\s*==\s*INSTANCE\s+"
+            r"([A-Za-z][A-Za-z0-9_]*)\s*",
+            line,
+        )
+        if match is not None:
+            instances.append({"module": match.group(1), "line": line_number})
+    if len(instances) != 1:
+        raise ValueError(
+            "qualified configured operator lacks one plain named INSTANCE: "
+            + alias
+        )
+    instance = instances[0]
+    target = modules.get(instance["module"])
+    if target is None:
+        raise ValueError(
+            "qualified INSTANCE module is absent from pinned closure: "
+            + instance["module"]
+        )
+    target_text = _outer_module_text(
+        (root / target["local_path"]).read_text(encoding="utf-8")
+    )
+    definitions = _root_operator_definitions(target_text).get(operator, [])
+    if len(definitions) != 1 or definitions[0]["arity"] != 0:
+        raise ValueError(
+            "qualified configured operator is not one target nullary definition: "
+            + operator
+        )
+    definition = definitions[0]
+    return {
+        "path": path,
+        "resolution": "plain_named_instance",
+        "instance": {
+            "alias": alias,
+            "module": instance["module"],
+            "source_path": root_item["local_path"],
+            "source_sha256": root_item["sha256"],
+            "source_line": instance["line"],
+            "source_text": root_text.splitlines()[instance["line"] - 1].strip(),
+            "no_substitutions": True,
+        },
+        "module": target["module"],
+        "source_path": target["local_path"],
+        "source_sha256": target["sha256"],
+        "source_line": definition["line"],
+        "source_text": definition["text"],
+        "nullary": True,
+    }
+
+
+def infer_audited_configured_spec_aliases(
+    probe: dict[str, Any], *, root: Path = ROOT
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Recover Init/Next paths from one pinned configured specification."""
+
+    source_path = root / probe["source_path"]
+    config_path = root / probe["package_path"] / probe["config_local_path"]
+    source_bytes = source_path.read_bytes()
+    config_bytes = config_path.read_bytes()
+    if sha256(source_bytes) != probe["source_sha256"]:
+        raise ValueError(f"{probe['task_id']}: source hash drift")
+    if sha256(config_bytes) != probe["config_sha256"]:
+        raise ValueError(f"{probe['task_id']}: config hash drift")
+    configured = _configured_specification_evidence(config_bytes.decode("utf-8"))
+    body, definition = _root_operator_body(
+        _outer_module_text(source_bytes.decode("utf-8")), configured["name"]
+    )
+    init_path, next_path = _decompose_spec_body(body)
+    inventory = _imported_module_inventory(probe, root=root)
+    init_resolution = _resolve_operator_path(
+        probe, init_path, root=root, inventory=inventory
+    )
+    next_resolution = _resolve_operator_path(
+        probe, next_path, root=root, inventory=inventory
+    )
+    aliases = {
+        "oracle_init_operator_path": init_path,
+        "oracle_next_operator_path": next_path,
+    }
+    return aliases, {
+        "mode": CONFIGURED_SPEC_ALIAS_MODE,
+        "root": {
+            "module": probe["module_name"],
+            "source_path": probe["source_path"],
+            "source_sha256": probe["source_sha256"],
+        },
+        "config": {
+            "local_path": probe["config_local_path"],
+            "sha256": probe["config_sha256"],
+            "specification": configured,
+        },
+        "specification_definition": definition,
+        "operators": {"init": init_resolution, "next": next_resolution},
+        "module_closure": inventory,
+    }
 
 
 def _constant_declaration_signatures(
@@ -2011,6 +2288,14 @@ def semantic_contract(probe: dict[str, Any]) -> dict[str, Any]:
         "next_operator": "Next",
         "allow_stuttering": True,
     }
+    for key in (
+        "oracle_init_operator_path",
+        "oracle_next_operator_path",
+        "candidate_init_operator_path",
+        "candidate_next_operator_path",
+    ):
+        if probe.get(key):
+            contract[key] = probe[key]
     overrides = probe.get("nullary_operator_overrides", {})
     if overrides:
         contract["nullary_operator_overrides"] = overrides
@@ -2430,6 +2715,7 @@ def build_report(
     probe_version: str = "declared-surface-smallest10-v1",
     audited_nullary_self_override_retry: bool = False,
     audited_config_binding_retry: bool = False,
+    audited_configured_spec_alias_retry: bool = False,
     sany_operator_export_preflight: bool = False,
     operator_export_rank_limit: int = SANY_OPERATOR_EXPORT_RANK_LIMIT,
     probe_count: int = PROBE_COUNT,
@@ -2438,6 +2724,11 @@ def build_report(
         raise ValueError(f"probe_count must be between 1 and {PROBE_COUNT}")
     if audited_nullary_self_override_retry and audited_config_binding_retry:
         raise ValueError("audited retry modes are mutually exclusive")
+    if sany_operator_export_preflight and audited_configured_spec_alias_retry:
+        raise ValueError(
+            "SANY operator-export and configured-spec alias preflights are "
+            "mutually exclusive"
+        )
     if exclude_report is not None and exclude_reports is not None:
         raise ValueError(
             "exclude_report and exclude_reports cannot be used together"
@@ -2473,6 +2764,9 @@ def build_report(
             count=probe_count,
             exclude_task_ids=exclude_ids,
             sany_operator_export_preflight=sany_operator_export_preflight,
+            configured_spec_alias_preflight=(
+                audited_configured_spec_alias_retry
+            ),
             operator_export_rank_limit=operator_export_rank_limit,
         )
         if len(probes) != probe_count:
@@ -2496,6 +2790,23 @@ def build_report(
                 **bindings,
                 "config_binding_evidence": evidence,
             }
+        if audited_configured_spec_alias_retry:
+            aliases, evidence = infer_audited_configured_spec_aliases(probe)
+            probe = {
+                **probe,
+                **aliases,
+                # The diagnostic candidate is the same immutable source with
+                # a header-only rename. Preserve that exact operator API for
+                # identity probing; promotion deliberately keeps candidates
+                # on the benchmark's Init/Next API.
+                "candidate_init_operator_path": aliases[
+                    "oracle_init_operator_path"
+                ],
+                "candidate_next_operator_path": aliases[
+                    "oracle_next_operator_path"
+                ],
+                "configured_spec_alias_evidence": evidence,
+            }
         result = run_one(
             probe,
             image=image,
@@ -2518,7 +2829,11 @@ def build_report(
         "init_next_resolution_policy": (
             SANY_OPERATOR_EXPORT_MODE
             if sany_operator_export_preflight
-            else "textual_root_definitions_only"
+            else (
+                CONFIGURED_SPEC_ALIAS_MODE
+                if audited_configured_spec_alias_retry
+                else "textual_root_definitions_only"
+            )
         ),
         "operator_export_candidate_rank_limit": (
             operator_export_rank_limit
@@ -2580,6 +2895,14 @@ def build_report(
             "config_binding_policy": (
                 CONFIG_BINDING_RETRY_MODE
                 if audited_config_binding_retry
+                else "disabled"
+            ),
+            "audited_configured_spec_alias_retry": (
+                audited_configured_spec_alias_retry
+            ),
+            "configured_spec_alias_policy": (
+                CONFIGURED_SPEC_ALIAS_MODE
+                if audited_configured_spec_alias_retry
                 else "disabled"
             ),
             "sany_operator_export_preflight": sany_operator_export_preflight,
@@ -2739,11 +3062,28 @@ def validate_report(report: dict[str, Any]) -> None:
     )
     if config_retry_policy != expected_config_policy:
         raise ValueError("audited config-binding retry policy differs")
+    alias_retry_enabled = report["execution"].get(
+        "audited_configured_spec_alias_retry", False
+    )
+    if alias_retry_enabled not in {True, False}:
+        raise ValueError("configured-SPECIFICATION alias retry flag must be boolean")
+    expected_alias_policy = (
+        CONFIGURED_SPEC_ALIAS_MODE if alias_retry_enabled else "disabled"
+    )
+    if report["execution"].get(
+        "configured_spec_alias_policy", "disabled"
+    ) != expected_alias_policy:
+        raise ValueError("configured-SPECIFICATION alias retry policy differs")
     export_preflight_enabled = report["execution"].get(
         "sany_operator_export_preflight", False
     )
     if export_preflight_enabled not in {True, False}:
         raise ValueError("SANY operator-export preflight flag must be boolean")
+    if export_preflight_enabled and alias_retry_enabled:
+        raise ValueError(
+            "SANY operator-export and configured-spec alias preflights are "
+            "mutually exclusive"
+        )
     export_policy = report["execution"].get(
         "sany_operator_export_policy", "disabled"
     )
@@ -2758,7 +3098,11 @@ def validate_report(report: dict[str, Any]) -> None:
     expected_selection_policy = (
         SANY_OPERATOR_EXPORT_MODE
         if export_preflight_enabled
-        else "textual_root_definitions_only"
+        else (
+            CONFIGURED_SPEC_ALIAS_MODE
+            if alias_retry_enabled
+            else "textual_root_definitions_only"
+        )
     )
     if selection_policy != expected_selection_policy:
         raise ValueError("Init/Next resolution policy differs")
@@ -2858,6 +3202,36 @@ def validate_report(report: dict[str, Any]) -> None:
                 raise ValueError(
                     f"{task['task_id']} config-binding evidence drift"
                 )
+        alias_evidence = task.get("configured_spec_alias_evidence")
+        if alias_evidence is not None and not alias_retry_enabled:
+            raise ValueError(
+                f"{task['task_id']} configured-spec evidence requires explicit retry"
+            )
+        if alias_retry_enabled and alias_evidence is None:
+            raise ValueError(
+                f"{task['task_id']} explicit configured-spec retry lacks evidence"
+            )
+        if alias_retry_enabled:
+            expected_aliases, expected_alias_evidence = (
+                infer_audited_configured_spec_aliases(task)
+            )
+            for key, value in expected_aliases.items():
+                if task.get(key) != value:
+                    raise ValueError(
+                        f"{task['task_id']} configured-spec mapping drift: {key}"
+                    )
+            if task.get("candidate_init_operator_path") != expected_aliases[
+                "oracle_init_operator_path"
+            ] or task.get("candidate_next_operator_path") != expected_aliases[
+                "oracle_next_operator_path"
+            ]:
+                raise ValueError(
+                    f"{task['task_id']} configured-spec diagnostic candidate drift"
+                )
+            if alias_evidence != expected_alias_evidence:
+                raise ValueError(
+                    f"{task['task_id']} configured-spec alias evidence drift"
+                )
 
 
 def main() -> int:
@@ -2898,6 +3272,14 @@ def main() -> int:
         help=(
             "explicitly infer source-verified directly inherited constants "
             "and source-absent config-only model values"
+        ),
+    )
+    parser.add_argument(
+        "--audited-configured-spec-alias-retry",
+        action="store_true",
+        help=(
+            "recover source-audited Init/Next paths from the exact configured "
+            "SPECIFICATION operator; may compose with config-binding retry"
         ),
     )
     parser.add_argument(
@@ -2947,6 +3329,14 @@ def main() -> int:
         and args.audited_config_binding_retry
     ):
         parser.error("audited retry modes are mutually exclusive")
+    if (
+        args.sany_operator_export_preflight
+        and args.audited_configured_spec_alias_retry
+    ):
+        parser.error(
+            "SANY operator-export and configured-spec alias preflights are "
+            "mutually exclusive"
+        )
     if args.check:
         validate_report(json.loads(args.output.read_text(encoding="utf-8")))
         return 0
@@ -2972,6 +3362,9 @@ def main() -> int:
             args.audited_nullary_self_override_retry
         ),
         audited_config_binding_retry=args.audited_config_binding_retry,
+        audited_configured_spec_alias_retry=(
+            args.audited_configured_spec_alias_retry
+        ),
         sany_operator_export_preflight=args.sany_operator_export_preflight,
         operator_export_rank_limit=args.operator_export_rank_limit,
         probe_count=args.probe_count,

@@ -85,6 +85,10 @@ class ObservableSemanticContract(StrictModel):
     )
     init_operator: Identifier = "Init"
     next_operator: Identifier = "Next"
+    oracle_init_operator_path: list[Identifier] = Field(default_factory=list)
+    oracle_next_operator_path: list[Identifier] = Field(default_factory=list)
+    candidate_init_operator_path: list[Identifier] = Field(default_factory=list)
+    candidate_next_operator_path: list[Identifier] = Field(default_factory=list)
     oracle_state_constraint: Identifier | None = None
     candidate_state_constraint: Identifier | None = None
     shared_scope_module: Identifier | None = None
@@ -320,6 +324,17 @@ class ObservableSemanticContract(StrictModel):
                 else []
             ),
         }
+        for label, path in (
+            ("oracle init", self.oracle_init_operator_path),
+            ("oracle next", self.oracle_next_operator_path),
+            ("candidate init", self.candidate_init_operator_path),
+            ("candidate next", self.candidate_next_operator_path),
+        ):
+            if path and (len(path) > 2 or len(path) != len(set(path))):
+                raise ValueError(
+                    f"{label} operator path must contain one or two unique "
+                    "identifiers"
+                )
         unsafe_overrides = sorted(
             override_names.intersection(
                 _WRAPPER_RESERVED_IDENTIFIERS.union(unsafe_names)
@@ -750,8 +765,28 @@ def render_refinement_wrapper(
     # independently of either instantiated protocol module.
     scope_extends = "EXTENDS TLC, Naturals\n" if scope_operators else ""
     observable = ", ".join(contract.variables)
-    source_next = f"Source!{contract.next_operator}"
-    target_next = f"Target!{contract.next_operator}"
+    def operator_reference(alias: str, module: str, *, init: bool) -> str:
+        if module == contract.oracle_module:
+            configured = (
+                contract.oracle_init_operator_path
+                if init
+                else contract.oracle_next_operator_path
+            )
+        else:
+            configured = (
+                contract.candidate_init_operator_path
+                if init
+                else contract.candidate_next_operator_path
+            )
+        path = configured or [
+            contract.init_operator if init else contract.next_operator
+        ]
+        return "!".join([alias, *map(str, path)])
+
+    source_init = operator_reference("Source", source_module, init=True)
+    target_init = operator_reference("Target", target_module, init=True)
+    source_next = operator_reference("Source", source_module, init=False)
+    target_next = operator_reference("Target", target_module, init=False)
     if contract.allow_stuttering:
         source_next = f"({source_next} \\/ UNCHANGED observableVars)"
         target_next = f"({target_next} \\/ UNCHANGED observableVars)"
@@ -785,8 +820,8 @@ def render_refinement_wrapper(
         f"{_instance('Source', source_module, contract)}\n\n"
         f"{_instance('Target', target_module, contract)}\n\n"
         f"Init ==\n"
-        f"    /\\ Source!{contract.init_operator}\n"
-        f"    /\\ semanticViolation = ~Target!{contract.init_operator}\n\n"
+        f"    /\\ {source_init}\n"
+        f"    /\\ semanticViolation = ~{target_init}\n\n"
         f"Next ==\n"
         f"    /\\ {source_next}\n"
         f"    /\\ semanticViolation' = "
