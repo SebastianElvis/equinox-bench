@@ -1,0 +1,60 @@
+schema_version: '1.0'
+task_id: dfinity-sns-governance-ledger
+domain: distributed
+category: transactions_storage_replication_consistency
+source:
+  repository: https://github.com/dfinity/formal-models
+  commit: 09151cf5ea555afe62c5055b4188cfc54c7f98bf
+  root: tla/sns-governance-ledger/Governance_TLC.tla
+  configs:
+  - tla/sns-governance-ledger/Governance.cfg
+  - tla/sns-governance-ledger/Governance_TLC.cfg
+  documents:
+  - README.md
+  - tla/README.md
+  module_search_paths: []
+  external_sources: []
+  license:
+    identifier: Apache-2.0
+    url: https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/LICENSE
+    upstream_path: LICENSE
+local_files:
+- source_id: primary
+  role: license
+  upstream_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: a631589fe4da41cd2a15d2fdc19ab82f815625aa5e37fca75d4c1d65cb407405
+- source_id: primary
+  role: document
+  upstream_path: README.md
+  local_path: upstream/README.md
+  sha256: 6f16f71b19ec37b9ff5f5049dcd295b9d99c71d691f5d8773b5cf186c3d235aa
+- source_id: primary
+  role: document
+  upstream_path: tla/README.md
+  local_path: upstream/tla/README.md
+  sha256: 01036ec6b8380f4876a95c206ebe240d2eed96dc1bc7e4f3ad15b4663399b19b
+- source_id: primary
+  role: config
+  upstream_path: tla/sns-governance-ledger/Governance.cfg
+  local_path: upstream/tla/sns-governance-ledger/Governance.cfg
+  sha256: 27a283f21b8eb068857a71564e661704690c0c5fd147ef19ce375667a73ea11d
+- source_id: primary
+  role: dependency
+  upstream_path: tla/sns-governance-ledger/Governance.tla
+  local_path: upstream/tla/sns-governance-ledger/Governance.tla
+  sha256: c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d
+- source_id: primary
+  role: config
+  upstream_path: tla/sns-governance-ledger/Governance_TLC.cfg
+  local_path: upstream/tla/sns-governance-ledger/Governance_TLC.cfg
+  sha256: 8c662e94d9ca300d2f9d34f5e793cb19fc20a904d70198968f4979b6e0e0f2dc
+- source_id: primary
+  role: root
+  upstream_path: tla/sns-governance-ledger/Governance_TLC.tla
+  local_path: upstream/tla/sns-governance-ledger/Governance_TLC.tla
+  sha256: 97d04824acdb80110175a403bafa17ab5524727d8c725abb30c2608641d20ba0
+prompt_path: prompt.md
+status: imported
+notes: SANY succeeded, but the primary upstream configuration exceeded the
+  60-second smoke limit; prompt awaits prose audit.

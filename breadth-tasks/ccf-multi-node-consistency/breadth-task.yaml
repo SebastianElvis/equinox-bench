@@ -1,0 +1,105 @@
+schema_version: '1.0'
+task_id: ccf-multi-node-consistency
+domain: distributed
+category: transactions_storage_replication_consistency
+source:
+  repository: https://github.com/microsoft/CCF
+  commit: ded6766afb0dbe0604f70a1e67c5ac29a158a162
+  root: tla/consistency/MCMultiNode.tla
+  configs:
+  - tla/consistency/MCMultiNode.cfg
+  documents:
+  - README.md
+  module_search_paths: []
+  external_sources:
+  - source_id: community-modules
+    repository: https://github.com/tlaplus/CommunityModules
+    commit: c2f2c77b1a399e56875d52afd92f4ffd1acb43f2
+    modules:
+    - modules/FiniteSetsExt.tla
+    - modules/Folds.tla
+    - modules/Functions.tla
+    - modules/SequencesExt.tla
+    license:
+      identifier: MIT
+      url: https://github.com/tlaplus/CommunityModules/blob/c2f2c77b1a399e56875d52afd92f4ffd1acb43f2/LICENSE
+      upstream_path: LICENSE
+  license:
+    identifier: Apache-2.0
+    url: https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/LICENSE
+    upstream_path: LICENSE
+local_files:
+- source_id: community-modules
+  role: external_license
+  upstream_path: LICENSE
+  local_path: upstream/external/community-modules/LICENSE
+  sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
+- source_id: community-modules
+  role: external_dependency
+  upstream_path: modules/FiniteSetsExt.tla
+  local_path: upstream/external/community-modules/modules/FiniteSetsExt.tla
+  sha256: dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9
+- source_id: community-modules
+  role: external_dependency
+  upstream_path: modules/Folds.tla
+  local_path: upstream/external/community-modules/modules/Folds.tla
+  sha256: aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da
+- source_id: community-modules
+  role: external_dependency
+  upstream_path: modules/Functions.tla
+  local_path: upstream/external/community-modules/modules/Functions.tla
+  sha256: b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063
+- source_id: community-modules
+  role: external_dependency
+  upstream_path: modules/SequencesExt.tla
+  local_path: upstream/external/community-modules/modules/SequencesExt.tla
+  sha256: 19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48
+- source_id: primary
+  role: license
+  upstream_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+- source_id: primary
+  role: document
+  upstream_path: README.md
+  local_path: upstream/README.md
+  sha256: 66a4844007b124951e30468e5ac90aa4e5651509c3caad3ed7e316199ddbb95e
+- source_id: primary
+  role: dependency
+  upstream_path: tla/consistency/ExternalHistory.tla
+  local_path: upstream/tla/consistency/ExternalHistory.tla
+  sha256: 8ff72d4bc2b1d43e346a8fe0df0ff8430b72da8010228199a46b8b0c938e8334
+- source_id: primary
+  role: dependency
+  upstream_path: tla/consistency/ExternalHistoryInvars.tla
+  local_path: upstream/tla/consistency/ExternalHistoryInvars.tla
+  sha256: ee74dcf71098a5b9b5cc22c9cdcf1e23d59dfb62d9b8e4bef175cfc89a8382e1
+- source_id: primary
+  role: config
+  upstream_path: tla/consistency/MCMultiNode.cfg
+  local_path: upstream/tla/consistency/MCMultiNode.cfg
+  sha256: 9b18a94a8647d8bd2353ae20c92796279435df6f82dc3ad0b0e774b95617e2c0
+- source_id: primary
+  role: root
+  upstream_path: tla/consistency/MCMultiNode.tla
+  local_path: upstream/tla/consistency/MCMultiNode.tla
+  sha256: f1cdaab64e7283f907c01e566e76ebb724116f1e9361a1a827b2bbf9cf4d5f80
+- source_id: primary
+  role: dependency
+  upstream_path: tla/consistency/MCSingleNode.tla
+  local_path: upstream/tla/consistency/MCSingleNode.tla
+  sha256: 98ed10e9bfd079d09e5a5445edd5797f804c2441295ca35536500b05591e1942
+- source_id: primary
+  role: dependency
+  upstream_path: tla/consistency/MultiNode.tla
+  local_path: upstream/tla/consistency/MultiNode.tla
+  sha256: dfae3b4e0cc47c743365e1fe00495437c1324bb657266572ccab799e8bf589cf
+- source_id: primary
+  role: dependency
+  upstream_path: tla/consistency/SingleNode.tla
+  local_path: upstream/tla/consistency/SingleNode.tla
+  sha256: 76d89beda180945967369a2e42d6e6aed5303dd6315afd881b8b1f2d598767c8
+prompt_path: prompt.md
+status: smoke_validated
+notes: Primary upstream configuration completed under the pinned TLC toolchain;
+  prompt awaits prose audit.

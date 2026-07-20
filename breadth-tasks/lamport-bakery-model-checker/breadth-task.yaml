@@ -1,0 +1,68 @@
+schema_version: '1.0'
+task_id: lamport-bakery-model-checker
+domain: concurrent
+category: mutual_exclusion_locks
+source:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/Bakery-Boulangerie/MCBakery.tla
+  configs:
+  - specifications/Bakery-Boulangerie/MCBakery.cfg
+  documents:
+  - specifications/Bakery-Boulangerie/README.md
+  module_search_paths: []
+  external_sources:
+  - source_id: tlapm-library
+    repository: https://github.com/tlaplus/tlapm
+    commit: fd3988fc4e930565e0fa118158055448673dbcd2
+    modules:
+    - library/TLAPS.tla
+    license:
+      identifier: BSD-2-Clause
+      url: https://github.com/tlaplus/tlapm/blob/fd3988fc4e930565e0fa118158055448673dbcd2/LICENSE
+      upstream_path: LICENSE
+  license:
+    identifier: MIT
+    url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
+    upstream_path: LICENSE.md
+local_files:
+- source_id: primary
+  role: license
+  upstream_path: LICENSE.md
+  local_path: upstream/LICENSE.md
+  sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+- source_id: primary
+  role: dependency
+  upstream_path: specifications/Bakery-Boulangerie/Bakery.tla
+  local_path: upstream/specifications/Bakery-Boulangerie/Bakery.tla
+  sha256: 3b2a3f370e5f0fde8660b3ef09932d579c9bd2ccd249a5ce2304007bf24da8d5
+- source_id: primary
+  role: config
+  upstream_path: specifications/Bakery-Boulangerie/MCBakery.cfg
+  local_path: upstream/specifications/Bakery-Boulangerie/MCBakery.cfg
+  sha256: 27204f5e0a0a6dc62748f1148d7aa65ed0a8d7e1cb0bf9daf59beee57246c8f5
+- source_id: primary
+  role: root
+  upstream_path: specifications/Bakery-Boulangerie/MCBakery.tla
+  local_path: upstream/specifications/Bakery-Boulangerie/MCBakery.tla
+  sha256: e30e4fc5558357406b890b3249eda6ec0ec7d5e191b1469adc3774990c1fbe25
+- source_id: primary
+  role: document
+  upstream_path: specifications/Bakery-Boulangerie/README.md
+  local_path: upstream/specifications/Bakery-Boulangerie/README.md
+  sha256: 0385ee1bb8d712b63a75ae1b0786fec5248a5ce3c7e10f725628b8cd01117e29
+- source_id: tlapm-library
+  role: external_license
+  upstream_path: LICENSE
+  local_path: upstream/external/tlapm-library/LICENSE
+  sha256: a6e4dd639b035596eed1764b6f6f33a610f1d449f5cb632138b9fde65d5e8826
+- source_id: tlapm-library
+  role: external_dependency
+  upstream_path: library/TLAPS.tla
+  local_path: upstream/external/tlapm-library/library/TLAPS.tla
+  sha256: 5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563
+prompt_path: prompt.md
+status: imported
+notes: Byte-preserving import from TLA+ Examples plus separately pinned authoritative
+  module providers where required. Prompt remains unprepared pending independent prose-sufficiency
+  audit.
