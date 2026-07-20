@@ -7,7 +7,7 @@ mutants:
   changed_assumption: WaitTick no longer requires the waiter to be ineligible.
   distinguishing_witness: negative-head-tick
   machine_distinguished: true
-  audit_result_digest: sha256:9792535f3fff0bdefd7eb9092e47d57678b4719a382f7c2230cf4645faaf290f
+  audit_result_digest: sha256:8ac66a2de565371b1e5fd1c2898e3d63b3638f82b8c3a44b5793169b018cb401
   failed_gates:
   - negative_exclusion
   - over_specification
@@ -17,10 +17,9 @@ mutants:
   changed_assumption: GrantHead ignores FIFO-head eligibility.
   distinguishing_witness: negative-second-head-grant
   machine_distinguished: true
-  audit_result_digest: sha256:032d7327acb7bee430beb2076d1f459c5bca57945fcaa019efe0e13f4e85f223
+  audit_result_digest: sha256:0726348f0868d9dc04347e4577f337ff101622defb7643f1d3d27620ee4c55ed
   failed_gates:
   - execution
-  - non_vacuity
   - negative_exclusion
   - over_specification
   - safety
@@ -32,7 +31,7 @@ mutants:
   changed_assumption: EnterCritical permits an ungranted queued thread.
   distinguishing_witness: negative-enter-without-grant
   machine_distinguished: true
-  audit_result_digest: sha256:ed27205cdc69319b86d1644cf716023992af50bdfa8a2f3fd6cf0a906e60565b
+  audit_result_digest: sha256:9b3ae8335a569866ed854f994a32b759e0caa40eeacd95b4a5a2d4b6c4b1dd77
   failed_gates:
   - negative_exclusion
   - over_specification
@@ -42,10 +41,9 @@ mutants:
   changed_assumption: RequestTimeout ignores the positive remaining budget.
   distinguishing_witness: negative-timeout-positive-budget
   machine_distinguished: true
-  audit_result_digest: sha256:df25316d49df1702acaa738e00081e9519b3be07baf8068a11c2ab85a924ab63
+  audit_result_digest: sha256:fa81a82e2a63af05b67137041bb70760c2d5bef0697af946e42ff880bbdd9096
   failed_gates:
   - execution
-  - non_vacuity
   - negative_exclusion
   - over_specification
   - safety
@@ -57,10 +55,9 @@ mutants:
   changed_assumption: RequestTimeout permits a free-lock FIFO head to leave before expiry.
   distinguishing_witness: negative-eligible-timeout
   machine_distinguished: true
-  audit_result_digest: sha256:0b3578b11b59c4666e93bd99c8ea258ab0ce23e1a0b65b389e12931f7e5109dc
+  audit_result_digest: sha256:d743332242c06311116871be168370cf3a885eeb5af8e26ea26080bde87e057e
   failed_gates:
   - execution
-  - non_vacuity
   - negative_exclusion
   - over_specification
   - safety
@@ -72,7 +69,7 @@ mutants:
   changed_assumption: Enqueue fails to publish the predecessor's successor link.
   distinguishing_witness: positive-append-waiter
   machine_distinguished: true
-  audit_result_digest: sha256:fbe11d125ca5c2aa1194d201910510913b5fe0284d486c29ae871ea80e83abdd
+  audit_result_digest: sha256:5503783960175c42b37ac26db1d7292ec13a15e367e3e543e8190370abc07286
   failed_gates:
   - execution
   - non_vacuity
@@ -89,10 +86,9 @@ mutants:
   changed_assumption: Predecessor repair leaves its successor pointing at the departing node.
   distinguishing_witness: positive-interior-repair-prev-first
   machine_distinguished: true
-  audit_result_digest: sha256:965bc0666f607e6d4fed21fd8c88222f811060cbad35fbf30377e7a70e6ea015
+  audit_result_digest: sha256:a028ae1c17f7c9a366f77ae26a8fafdd3bccd18ea582f03453364ab80d6c3749
   failed_gates:
   - execution
-  - non_vacuity
   - positive_inclusion
   - negative_exclusion
   - under_specification
@@ -106,10 +102,9 @@ mutants:
   changed_assumption: Successor repair leaves its predecessor pointing at the departing node.
   distinguishing_witness: positive-interior-repair-next-first
   machine_distinguished: true
-  audit_result_digest: sha256:40d2e12e66b424f3e2a34a0f2991e5159fefc6868411bab9f48c66488aa671a1
+  audit_result_digest: sha256:faf4d9971c7bfa86774032280afab44aa0142b0d76bde785b67c7f75a016122e
   failed_gates:
   - execution
-  - non_vacuity
   - positive_inclusion
   - negative_exclusion
   - under_specification
@@ -123,10 +118,9 @@ mutants:
   changed_assumption: DetachTimedOut ignores incomplete successor repair.
   distinguishing_witness: negative-interior-detach-one-side
   machine_distinguished: true
-  audit_result_digest: sha256:816fcc898c2d28084411d5455497c9d3bcb7249cbe8ddf424ac0e9468a723a88
+  audit_result_digest: sha256:13bf3f4c5fa36b62490228f8a5d3c16c220910ea732d8b6fc15b9781fd59eb79
   failed_gates:
   - execution
-  - non_vacuity
   - negative_exclusion
   - over_specification
   - safety
@@ -138,10 +132,9 @@ mutants:
   changed_assumption: Tail cancellation leaves the shared tail at the detached node.
   distinguishing_witness: positive-detach-tail
   machine_distinguished: true
-  audit_result_digest: sha256:9950cc125e36879e9f36cb2083b6f2ac5694b60e4fee1c0fee59f93910119d71
+  audit_result_digest: sha256:0e17be4f13f1fe4f653786f88596250411d68b3d3e9323ce99939f7db79e37a6
   failed_gates:
   - execution
-  - non_vacuity
   - positive_inclusion
   - negative_exclusion
   - under_specification
@@ -155,10 +148,9 @@ mutants:
   changed_assumption: PassOrFree removes the owner but fails to publish the successor grant.
   distinguishing_witness: positive-handoff
   machine_distinguished: true
-  audit_result_digest: sha256:fc6f91d87f071eff8fc2b0eb203c6784194527f9d61ae3c874633c6582dfb3a7
+  audit_result_digest: sha256:b34fe50b94a81fcb11095705ff0b474e79630a65ba8215f0dd33c582be96a63b
   failed_gates:
   - execution
-  - non_vacuity
   - positive_inclusion
   - negative_exclusion
   - under_specification
@@ -172,7 +164,7 @@ mutants:
   changed_assumption: The split predecessor-repair action has no fairness obligation.
   distinguishing_witness: positive-interior-repair-prev-first
   machine_distinguished: true
-  audit_result_digest: sha256:142c0f6fc528ffbb71140481a26619cc30ce9e6c36ab43ef90df1993e430883e
+  audit_result_digest: sha256:72fc113e60ae31e85e37d2d4a51578b5c890add108cb1583084f736549cfb8fe
   failed_gates:
   - execution
   - negative_exclusion

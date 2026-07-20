@@ -43,7 +43,7 @@ All diagnostic entries describe the current check plan, not a verified result.
 | Task | Static migration status | Proposed task digest | Aliases / variables | Provisional evidence | Candidate diagnostics |
 |---|---|---|---|---|---|
 | `abd-read-repair-register` | EXECUTABLE PASS; direct/PlusCal/Docker parity | V: `sha256:48974cc1fb1bd777087d396432a478b97b85b95f7b9804b4140cd900faaa11f2` | 6 aliases / 17 variables | V: 20+ / 20- traces; 12/12 killed; 4 fairness cases | V: S, L, HP, WF |
-| `abortable-queue-lock` | PASS; audit note pending; oracle digest unpinned | P: `sha256:dee3822da32317b305cece5f5e17d04fafe721fa1b8c1c697b4c8763bdc90473` | 7 aliases / 17 variables | P: 20+ / 20-; 12; 4 | P: S, L |
+| `abortable-queue-lock` | EXECUTABLE PASS; direct/PlusCal/Docker parity | V: `sha256:b6ff4d6ec20cc9068bcaa6af651df70907ca5d3306d490350c190c0afcc92478` | 7 aliases / 17 variables | V: 20+ / 20-; 12/12 killed; 4 fairness cases | V: isolated S and L controls |
 | `byzantine-transaction-fallback` | PASS; audit note pending; oracle digest unpinned | P: `sha256:8d2e78eee16a50632d38cef9504c5b712caabbc790c4b65898c1798f766c3f8b` | 4 aliases / 19 variables | P: 27+ / 24-; 15; 5 | P: S, L, HP, WF |
 | `chase-lev-work-stealing-deque` | PASS; audit note pending; oracle digest unpinned | P: `sha256:3909cbaec1b430f956c5650d347973b86d8acbe0e3c52b25fadaf9bada0f6c2d` | 3 aliases / 17 variables | P: 20+ / 20-; 12; 4 | P: S, L, HP |
 | `dependency-sensitive-leaderless-commit` | DIRECT EVIDENCE PASS; genuine PlusCal blocker remains | V: `sha256:2820645100593a4c8d11103650ace92d1fe14d3039db4329c351dd3eacda9438` | 3 aliases / 13 variables | V: 20+ / 22-; 13/13 killed; 6 fairness cases | V: S, L, HP, WF |
@@ -153,7 +153,7 @@ mean translation or semantic parity has been verified at the proposed digest.
 | Task | Provisional PlusCal availability or blocker | Next executable step |
 |---|---|---|
 | `abd-read-repair-register` | V: translated local PlusCal package; exact action/fairness API; direct and PlusCal pass all ten pinned-Docker gates at `48974c...` | Complete; retain as the register/read-repair parity canary. |
-| `abortable-queue-lock` | P: no benchmark PlusCal package identified | SANY and one-worker direct golden; refreeze traces/mutants/fairness; then author a PlusCal model with the exact declared action API or record an action-boundary blocker. |
+| `abortable-queue-lock` | V: genuine translated PlusCal package; exact queue/timeout-repair action projection; direct and PlusCal pass all ten local and pinned-Docker gates with 30,300 aggregate states at `b6ff4d...` | Complete; retain the repaired hidden-Safety independence defect as evaluator regression evidence. |
 | `byzantine-transaction-fallback` | P: no benchmark PlusCal package identified | One-worker direct golden first because it has the largest witness/mutant inventory; then replay 51 traces, 15 mutants, five fairness cases, and candidate false-property controls. |
 | `chase-lev-work-stealing-deque` | P: no benchmark PlusCal package identified | SANY and direct golden, replay evidence and candidate properties, then test whether CAS-level action boundaries survive PlusCal translation. |
 | `dependency-sensitive-leaderless-commit` | V: direct local/Docker refreeze passes at `282064...`; no genuine PlusCal source; exact fast/slow merge and recovery boundaries remain unresolved | Prototype those exact atomic boundaries without wrapper-only relabelling; retain as static-ready until genuine parity passes. |
