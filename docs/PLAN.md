@@ -2,7 +2,7 @@
 
 **Document status:** living design specification
 
-**Last updated:** 2026-07-20
+**Last updated:** 2026-07-21
 
 **Repository:** private, incremental development on `main`
 
@@ -603,6 +603,13 @@ authoritative for provenance.
   planned token/package gates, for selected-sample package success 0/4;
   none reached behavioral comparison, so this is not a semantic or 150-task
   score.
+- [x] Corrected-prompt abstract-thread-barrier Fable 5 seed 2 completed as a
+  separate anchor/resource calibration. Its candidate passed SANY, TLC, and
+  both bounded semantic-refinement directions, establishing that this anchor
+  is solvable at the tested scope. The run still fails the planned mandatory
+  250,000-token gate at 265,920 runtime-metered tokens; breadth
+  `official_pass` and `semantic_score` remain null. The ambiguous pre-fix seed
+  1 is excluded from task-difficulty evidence.
 - [ ] Rerun the ineligible Azure Sol seed after provider capacity returns; it
   produced no model output and cannot enter a denominator.
 - [ ] Full 150-task first-pass evaluation completed for both named systems.

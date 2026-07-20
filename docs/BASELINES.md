@@ -154,6 +154,34 @@ Fable's observed mandatory-package success is 0/4 across the selected hard
 breadth pilots. This is not a 150-task score. See the full
 [KAME seed-1 calibration record](calibration/kame-chunk-allocation-seed1.md).
 
+Separately, the corrected-prompt abstract thread barrier anchor distinguishes
+semantic solvability from resource compliance. Claude Code 2.1.214 with Fable
+5 seed 2 produced a SANY/TLC-clean candidate in 124.446 seconds and nine tool
+calls. The local `N = 3` configuration explored 14 generated and 8 distinct
+states. Under the current hidden `N = 6` configuration, both bounded
+refinement directions passed with 258 generated and 64 distinct states each,
+so `semantic_equivalence_assessed` is true. The run nevertheless used 265,920
+runtime-metered tokens under per-invocation accounting and was killed between
+invocations for exceeding the 250,000-token limit. `usage_verified`,
+`agent_completed`, and `budget_compliant` are false.
+
+| Task | Agent/model | Seed | Runtime / tokens | Diagnostic outcome |
+|---|---|---:|---|---|
+| abstract thread barrier | Claude Code 2.1.214 / Fable 5 | 2 | 124.446 s / 265,920 runtime-metered | bidirectional bounded semantic pass; fail: token limit |
+
+The Docker attestation was sufficient: 10 CPUs and 17,250,099,200 bytes were
+available for the requested 8 CPUs and 16 GiB. Under the planned mandatory
+budget gate, seed 2 fails despite bounded semantic correctness;
+`official_pass` and `semantic_score` remain null because the current breadth
+evaluator is diagnostic only. This is an anchor/resource datapoint, not a
+fifth hard pilot. It shows the task is solvable under the corrected prompt but
+does not estimate a complete-set score.
+
+Seed 1 used the ambiguous pre-fix prompt and is not task-difficulty evidence.
+Commit `c520bc2` clarified the abstract barrier observable semantics before
+seed 2. See the full
+[abstract barrier seed-2 calibration record](calibration/abstract-thread-barrier-fable-seed2.md).
+
 ## Historical post-attestation runner evidence
 
 The following runs were launched only after the runner verified the official
