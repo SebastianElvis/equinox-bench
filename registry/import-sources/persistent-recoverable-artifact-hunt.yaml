@@ -1,0 +1,135 @@
+schema_version: 1
+inventory_id: persistent-recoverable-concurrency-artifact-hunt-v1
+generated_at: "2026-07-20"
+scope: >-
+  Strict search for upstream-authored, executable TLA+/PlusCal artifacts with
+  persistent or recoverable shared-memory concurrency semantics.
+policy:
+  oracle_rule: >-
+    Import only byte-identical upstream specifications and configurations.
+    Do not author, translate, or repair transition systems or TLC models.
+  authorship_rule: >-
+    Reject a specification when a commit that introduces or modifies the file
+    explicitly credits an LLM.
+  license_rule: >-
+    Require a repository license that permits redistribution.
+  taxonomy_rule: >-
+    Do not relabel distributed recovery, generic storage recovery, or
+    checkpoint ordering as shared-memory recoverable concurrency merely to
+    satisfy a category quota.
+
+summary:
+  candidates_audited: 11
+  accepted_imports: 1
+  accepted_independent_lineages: 1
+  rejected: 10
+  remaining_category_slots_after_import: 3
+  conclusion: >-
+    Azure's allocator-lifecycle model is a valid concurrent-reclamation and
+    crash-rebuild artifact. The other audited sources either explicitly credit
+    LLM authorship, lack a redistribution license, lack executable TLA+, or
+    belong honestly to distributed/storage-recovery categories. The remaining
+    quota is deliberately left open.
+
+accepted:
+  - source_id: azure-unbounded-engine-reclamation
+    task_id: azure-engine-reclamation-recovery
+    repository: https://github.com/Azure/unbounded
+    commit: 158bc99c9084edfb9135fc25375a623c2e46e00b
+    commit_date: "2026-07-17"
+    root: cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.tla
+    configs:
+      - cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.cfg
+    documents:
+      - README.md
+      - cmd/unbounded-storage/README.md
+    license: {spdx: MIT, path: LICENSE}
+    provenance: >-
+      The root and configuration were introduced in commit
+      cf80d1c480d2d3657cadbd4eafc7c6d1a33046eb by Jordan Olshevski.
+      Neither file history contains an LLM co-author or generation marker.
+    semantics: >-
+      Concurrent reader pinning, deferred page reclamation, failed allocation,
+      eviction, crash loss of ephemeral allocator state, and allocator-bitmap
+      reconstruction from the recovered persistent B-tree root.
+    immutable_links:
+      root: https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.tla
+      config: https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.cfg
+      license: https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/LICENSE
+
+rejected:
+  - source_id: ppopp22-detectable-recovery-linked-list
+    repository: https://doi.org/10.5281/zenodo.6399049
+    reason: >-
+      The licensed PPoPP 2022 artifact contains implementation code but no
+      upstream TLA+/PlusCal specification.
+
+  - source_id: prdc23-recoverable-mutual-exclusion
+    reference: https://doi.org/10.1109/PRDC59308.2023.00014
+    reason: >-
+      The paper studies recoverable mutual exclusion, but no redistributable,
+      executable TLA+/PlusCal artifact could be located.
+
+  - source_id: hpca24-minos-persistency
+    reference: https://iacoma.cs.uiuc.edu/iacoma-papers/hpca24_1.pdf
+    reason: >-
+      The paper reports TLA+ modeling of consistency and persistency, but the
+      paper and public project material do not expose the TLA+ source bundle.
+
+  - source_id: c4milo-durex-lock
+    repository: https://github.com/c4milo/durex
+    commit: 4670fc02225abe4d316e855fe123bbc9d2bf83bb
+    root: tla/DurexLock.tla
+    reason: >-
+      The model has relevant durable-lock recovery semantics, but its file
+      history explicitly credits Claude Opus 4.6.
+
+  - source_id: cjen1-dandelion-durable-transactions
+    repository: https://github.com/Cjen1/dandelion-tla
+    commit: 042caec8655d0c6741e5a0a9144a4ff8afd09f48
+    reason: >-
+      The repository contains executable durable-transaction models but no
+      license permitting redistribution; its semantics are also distributed
+      transactions rather than shared-memory recoverability.
+
+  - source_id: sotomayorlucas-sotfs-crash
+    repository: https://github.com/sotomayorlucas/sotfs
+    commit: e8e6a15fc17fceea1c54cd6849c028b55f468d55
+    root: formal/sotfs_crash.tla
+    reason: >-
+      The licensed crash/refinement specifications have file histories that
+      explicitly credit Claude Opus 4.7.
+
+  - source_id: kimberlitedb-recovery
+    repository: https://github.com/kimberlitedb/kimberlite
+    commit: 96c76fad327fe89aabec923f5484f6d330ce7550
+    root: specs/tla/Recovery.tla
+    reason: >-
+      The repository explicitly credits Claude Opus 4.7 in the relevant
+      development history; the model is distributed VSR recovery rather than
+      shared-memory recoverability.
+
+  - source_id: smallaios-f2fs-checkpoint
+    repository: https://github.com/SmallAIOS/SmallAIOS
+    commit: 719c5a7c042fdcad108f03e9b308b8ab2e0b17bf
+    root: formal/tla/F2fsCheckpoint.tla
+    reason: >-
+      Every introducing and modifying commit in the audited file history
+      explicitly credits Claude Opus 4.7.
+
+  - source_id: soulware-gc-checkpoint-ordering
+    repository: https://github.com/soulware/elide
+    commit: ee1d3c5648be595bf58e8c76692b22b548777ed0
+    root: specs/GCCheckpointOrdering.tla
+    reason: >-
+      The introducing commit explicitly credits Claude Sonnet 4.6 and later
+      modifying commits credit Claude Opus 4.7.
+
+  - source_id: strata-metadata-recovery
+    repository: https://github.com/codelipenghui/strata
+    commit: 686b1a0ad699df0c210b86f093ee5bde2ba62b73
+    root: tla/MetadataRecovery.tla
+    reason: >-
+      The model concerns a distributed metadata plane rather than recoverable
+      shared-memory concurrency. The repository also contains explicit Claude
+      Code generation markers elsewhere, so it is not used as a quota filler.
