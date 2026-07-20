@@ -686,3 +686,12 @@ the mandatory resource and package gates; semantic equivalence is unassessed.
 The requested sidecar failed closed on the missing candidate. Frozen details
 and artifact hashes are in
 [`calibration/lamport-bakery-fable-seed1.md`](calibration/lamport-bakery-fable-seed1.md).
+
+Fable 5 seed 1 reconstructed the newly promoted distributed spanning-tree
+task in both bounded directions: each explored 396 generated and 26 distinct
+states at depth 9. The run used 251,972 runtime-metered tokens in 261.399
+seconds and six tool calls, so it fails the mandatory 250,000-token gate by
+1,972 tokens. It is a resource failure but a resource-independent semantic
+pass, and the task is classified as an anchor rather than hard semantic
+evidence. See
+[`calibration/distributed-spanning-tree-fable-seed1.md`](calibration/distributed-spanning-tree-fable-seed1.md).
