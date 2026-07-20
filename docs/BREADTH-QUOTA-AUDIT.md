@@ -7,51 +7,51 @@ It is not an admission or semantic-evaluation-readiness claim.
 
 ## Result
 
-- 134 byte-preserving artifact packages are committed: 83 distributed and 51
+- 146 byte-preserving artifact packages are committed: 90 distributed and 56
   concurrent.
 - All manifests use one of the 12 canonical categories, and every category
   agrees with its domain.
-- 22 packages are `prompt_ready`, 106 are `imported`, and 6 are
+- 22 packages are `prompt_ready`, 114 are `imported`, and 10 are
   `smoke_validated`. These status labels do not imply hidden semantic gates.
-- Five categories have reached their exact quotas: Byzantine agreement and
-  broadcast; transactions, storage, replication, and consistency; mutual
-  exclusion and locks; memory reclamation; and concurrent miscellaneous.
+- Nine categories have reached their exact quotas. Every distributed category
+  is full, as are mutual exclusion and locks, concurrent data structures,
+  memory reclamation, and concurrent miscellaneous.
 - Scheduling has 11 packages for 8 slots. Three must remain reserves.
-- The quota-conforming slate needs 19 category-specific additions and removal
-  of the three scheduling reserves: `134 - 3 + 19 = 150`.
+- The quota-conforming slate needs seven category-specific additions and
+  removal of the three scheduling reserves: `146 - 3 + 7 = 150`.
 - Those operations also produce the exact domain allocation:
-  `83 + 7 = 90` distributed and `51 - 3 + 12 = 60` concurrent.
+  the distributed side is already 90, while `56 - 3 + 7 = 60` concurrent.
 
 ## Canonical counts
 
 | Category | Quota | Committed | Addition needed | Reserve |
 |---|---:|---:|---:|---:|
-| `consensus_smr` | 20 | 16 | 4 | 0 |
+| `consensus_smr` | 20 | 20 | 0 | 0 |
 | `byzantine_agreement_broadcast` | 12 | 12 | 0 | 0 |
-| `election_membership_clocks_snapshots_termination` | 20 | 19 | 1 | 0 |
+| `election_membership_clocks_snapshots_termination` | 20 | 20 | 0 | 0 |
 | `transactions_storage_replication_consistency` | 22 | 22 | 0 | 0 |
-| `reconfiguration_topology_coordination` | 16 | 14 | 2 | 0 |
+| `reconfiguration_topology_coordination` | 16 | 16 | 0 | 0 |
 | `mutual_exclusion_locks` | 14 | 14 | 0 | 0 |
-| `concurrent_data_structures` | 14 | 12 | 2 | 0 |
+| `concurrent_data_structures` | 14 | 14 | 0 | 0 |
 | `scheduling_work_stealing_barriers` | 8 | 11 | 0 | 3 |
 | `memory_reclamation` | 8 | 8 | 0 | 0 |
-| `persistent_recoverable_concurrency` | 6 | 2 | 4 | 0 |
+| `persistent_recoverable_concurrency` | 6 | 5 | 1 | 0 |
 | `weak_memory` | 6 | 0 | 6 | 0 |
 | `concurrent_transactions_misc` | 4 | 4 | 0 | 0 |
-| **Total** | **150** | **134** | **19** | **3** |
+| **Total** | **150** | **146** | **7** | **3** |
 
-The seven remaining distributed additions are four consensus, one
-election/membership/clocks/snapshots/termination, and two
-reconfiguration/topology/coordination tasks. The twelve net concurrent
-additions are two concurrent data structures, four persistent/recoverable
-concurrency tasks, and six weak-memory tasks.
+The seven remaining additions are concurrent: one
+persistent/recoverable-concurrency task and six weak-memory tasks.
 
-The weak-memory slots are a strict source gap. The audit in
+The weak-memory slots are a strict source gap. The audits in
 [`registry/import-sources/weak-memory-artifact-hunt.yaml`](../registry/import-sources/weak-memory-artifact-hunt.yaml)
+and
+[`registry/import-sources/weak-memory-deep-archive-audit.yaml`](../registry/import-sources/weak-memory-deep-archive-audit.yaml)
 found no publicly redistributable, human-authored, executable upstream TLA+
 artifact with genuine weak-memory semantics. Sequentially consistent,
-generated, AI-attributed, unlicensed, or paper-only candidates are not counted
-as substitutes.
+generated, AI-attributed, unlicensed, configuration-free, or paper-only
+candidates are not counted as substitutes. A parallel deep audit leaves one
+strict persistent/recoverable slot open.
 
 ## Selection reconciliation
 

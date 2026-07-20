@@ -527,13 +527,12 @@ the entire benchmark is finished.
   implemented and regression-tested.
 - [x] Fast import ledger contains 150 slots at 90 distributed / 60 concurrent
   with the exact category quotas in Section 3.1.
-- [x] 134 breadth packages imported from pinned upstream artifacts;
+- [x] 146 breadth packages imported from pinned upstream artifacts;
   every imported package has a short what/why rationale and immutable links.
-- [ ] The quota-conforming slate needs 19 category-specific additions and
+- [ ] The quota-conforming slate needs seven category-specific additions and
   removal of three over-quota scheduling reserves:
-  `134 - 3 + 19 = 150`. Remaining gaps are four consensus, one
-  election/membership/clocks/snapshots/termination, two reconfiguration, two
-  concurrent data-structure, four persistent/recoverable-concurrency, and six
+  `146 - 3 + 7 = 150`. All distributed and other concurrent categories are
+  full; the remaining gaps are one persistent/recoverable-concurrency and six
   weak-memory tasks.
 - [x] Pinned multi-repository dependencies added for 16 official Examples
   roots and 9 industrial roots; 21 quota-aligned packages were admitted.
@@ -547,6 +546,9 @@ the entire benchmark is finished.
   frontier calibration, prioritizing solved and high-risk strata.
 - [x] Strict weak-memory audit rejected SC-only, generated, AI-attributed,
   unlicensed, and paper-only substitutes; all six source gaps remain explicit.
+- [x] Deep archival weak-memory and persistent/recovery audits recorded the
+  best source-release and license-clearance leads without inventing or
+  misclassifying tasks.
 - [ ] Thirty public development tasks completed.
 - [ ] 150 private scored tasks completed.
 - [ ] Final lineage deduplication and upstream-version accounting validated.
@@ -631,8 +633,8 @@ submissions receive deterministic expected verdicts.
 - [x] Fifty hand-authored or independently transcribed families retired.
 - [x] Six remaining packages pass the initial file-level provenance audit.
 - [x] Artifact importer and provenance checker implemented.
-- [x] 134 byte-preserving breadth packages imported and validated.
-- [x] Canonical quota audit completed: 19 category-specific additions remain
+- [x] 146 byte-preserving breadth packages imported and validated.
+- [x] Canonical quota audit completed: seven category-specific additions remain
   and three scheduling packages are reserves.
 
 **Exit criterion:** the repository cannot admit a scored task without a pinned
@@ -746,7 +748,7 @@ Work resumes in this order after this plan revision:
    relaxing source, authorship, or license requirements;
 3. promote only source-sufficient packages to `prompt_ready`, prioritizing a
    domain-balanced early-evaluation slice;
-4. fill the 19 canonical category deficits, then retire the three over-quota
+4. fill the seven canonical category deficits, then retire the three over-quota
    scheduling reserves to obtain exactly 150 tasks;
 5. smoke every package with SANY and at least one bounded TLC configuration;
 6. continue paired semantic pilots during ingestion, then run both named
