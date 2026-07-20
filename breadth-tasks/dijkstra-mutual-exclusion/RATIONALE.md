@@ -21,4 +21,6 @@ dependency closure, every declared checker configuration and document, and the
 upstream license byte-for-byte. `breadth-task.yaml` records a SHA-256 digest
 for every copied file.
 
-Package status: `imported`: the upstream artifact is preserved and validated, but the declared prose does not yet provide a sufficiently complete operational description for an NL-to-TLA+ prompt.
+Package status: `prompt_ready`: the prompt states the exact entry protocol,
+shared-memory semantics, alternative noncritical-section fairness, safety,
+deadlock freedom, and non-guaranteed starvation freedom.

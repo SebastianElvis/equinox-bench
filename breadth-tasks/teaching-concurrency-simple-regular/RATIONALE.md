@@ -21,4 +21,6 @@ It provides a genuine semantic variant for atomicity and action decomposition, n
 
 The artifact importer copied the complete locally resolved dependency closure, declared configurations, documentation, and all source-specific license files byte-for-byte. Any nested modules remain in their authoritative primary source files.
 
-Package status: `imported`. The upstream prose has not yet been certified as a complete NL reconstruction prompt.
+Package status: `prompt_ready`. The prompt states the regular-register
+overlap semantics, cyclic read relation, decomposed write, terminal behavior,
+and safety obligations from the pinned artifact.

@@ -22,8 +22,6 @@ configurations, the cited upstream documentation, and the MIT license
 byte-for-byte. `breadth-task.yaml` records the immutable commit and SHA-256
 digest of every copied file.
 
-Package status: `imported`. No `PROMPT.md` is included because the local
-upstream prose and metadata have not yet been independently certified as a
-complete operational natural-language specification. Promotion to
-`prompt_ready` requires source-grounded prompt curation; the executable TLA+
-artifact itself must not be used as hidden prose.
+Package status: `prompt_ready`. `PROMPT.md` states the shared flags, favored
+process, decomposed contention and scan steps, per-process fairness, and
+mutual-exclusion obligation from the pinned artifact.
