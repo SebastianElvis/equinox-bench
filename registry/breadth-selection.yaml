@@ -32,14 +32,14 @@ selection_policy:
     or algorithmic variant—not a benchmark-authored mutation or prose paraphrase.
 summary:
   total_slots: 150
-  selected_roots: 131
-  blocked_gaps: 19
+  selected_roots: 139
+  blocked_gaps: 11
   by_domain:
     distributed: 90
     concurrent: 60
   selected_by_domain:
     distributed: 90
-    concurrent: 41
+    concurrent: 49
   by_category:
     consensus_smr: 20
     byzantine_agreement_broadcast: 12
@@ -62,15 +62,19 @@ summary:
     mutual_exclusion_locks: 14
     concurrent_data_structures: 14
     scheduling_work_stealing_barriers: 8
+    memory_reclamation: 8
     persistent_recoverable_concurrency: 1
     concurrent_transactions_misc: 4
   by_identity_kind:
     lineage: 120
     upstream_version: 30
   selected_by_upstream_status:
-    cfg_ready: 121
+    cfg_ready: 129
     config_required: 5
     wrapper_ready: 5
+  selected_reclamation_by_maturity:
+    mature_ready: 1
+    provisional_recent: 7
 slots:
 - slot: D-CS-001
   domain: distributed
@@ -2430,75 +2434,219 @@ slots:
 - slot: C-MR-001
   domain: concurrent
   category: memory_reclamation
-  status: blocked_gap
+  status: selected
   identity_kind: lineage
-  gap_reason: No concrete executable upstream TLA+/PlusCal root for this category is present in the audited
-    inventories.
-  required_follow_up: Mine and inventory an independently maintained, licensed upstream artifact; do not
-    relabel another category.
+  inventory: weak-memory-reclamation.yaml
+  inventory_id: weak-memory-reclamation-audit-v1
+  source_id: phantom-coroutines-rcu
+  repository: https://github.com/JoshuaRowePhantom/Phantom.Coroutines
+  revision: d2cb5da4abd55d360c619928fd5704bf74ca3325
+  inventory_root_id: phantom-read-copy-update-memory-safety
+  executable_path: Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla
+  protocol_paths:
+  - Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla
+  config_paths:
+  - Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.cfg
+  - Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.cfg
+  documentation_paths:
+  - Documentation/read_copy_update.md
+  - Phantom.Coroutines/include/Phantom.Coroutines/read_copy_update.h
+  upstream_status: cfg_ready
+  artifact_maturity: mature_ready
+  authorship_status: upstream_maintainer_authored
+  maturity_evidence:
+    repository_created: '2022-12-28'
+    spec_first_commit: '2023-01-28'
+    spec_last_semantic_commit: e70ab1606b436b520bd2e0a7c5fea2b8dbb9ffcc
+    spec_commits: 3
+    authors:
+    - Joshua Rowe
+  family: phantom-coroutines-rcu
+  local_verification:
+    sany: passes with three duplicate-symbol warnings from PlusCal translation
+    tlc_small: passes; 78 generated / 48 distinct states
+    tlc_medium: passes; 1,057,642 generated / 311,988 distinct states in 4 seconds
 - slot: C-MR-002
   domain: concurrent
   category: memory_reclamation
-  status: blocked_gap
+  status: selected
   identity_kind: lineage
-  gap_reason: No concrete executable upstream TLA+/PlusCal root for this category is present in the audited
-    inventories.
-  required_follow_up: Mine and inventory an independently maintained, licensed upstream artifact; do not
-    relabel another category.
+  inventory: weak-memory-reclamation.yaml
+  inventory_id: weak-memory-reclamation-audit-v1
+  source_id: kame-pool-reclamation
+  repository: https://github.com/northriv/KAME
+  revision: 0cd6abf5a65baa5d99267e6cb7b268e0a120dccc
+  inventory_root_id: kame-chunk-allocation
+  executable_path: kamepoolalloc/tests/tlaplus/ChunkAlloc_microscopic.tla
+  protocol_paths: []
+  config_paths:
+  - kamepoolalloc/tests/tlaplus/ChunkAlloc_microscopic_2thr_mc.cfg
+  documentation_paths:
+  - kamepoolalloc/tests/tlaplus/README.md
+  - kamepoolalloc/ORPHAN_REUSE_HANDOFF.md
+  - kamepoolalloc/tests/cds
+  upstream_status: cfg_ready
+  artifact_maturity: provisional_recent
+  authorship_status: human_only_history_audited
+  maturity_evidence: &id004
+    implementation_copyright_start: 2002
+    tla_history_start: '2026-05-29'
+    human_authorship_check: The seven listed module histories contain northriv commits only. OrphanReuse_36b
+      and atomic_shared_ptr are deliberately excluded because their histories explicitly contain Claude
+      and/or Gemini work.
+  family: kame-pool-reclamation
+  local_verification: SANY passes; upstream config reaches an expected deadlock witness.
 - slot: C-MR-003
   domain: concurrent
   category: memory_reclamation
-  status: blocked_gap
+  status: selected
   identity_kind: lineage
-  gap_reason: No concrete executable upstream TLA+/PlusCal root for this category is present in the audited
-    inventories.
-  required_follow_up: Mine and inventory an independently maintained, licensed upstream artifact; do not
-    relabel another category.
+  inventory: weak-memory-reclamation.yaml
+  inventory_id: weak-memory-reclamation-audit-v1
+  source_id: kame-pool-reclamation
+  repository: https://github.com/northriv/KAME
+  revision: 0cd6abf5a65baa5d99267e6cb7b268e0a120dccc
+  inventory_root_id: kame-chunk-claim-publication
+  executable_path: kamepoolalloc/tests/tlaplus/ChunkClaim.tla
+  protocol_paths: []
+  config_paths:
+  - kamepoolalloc/tests/tlaplus/ChunkClaim_postfix_mc.cfg
+  documentation_paths:
+  - kamepoolalloc/tests/tlaplus/README.md
+  - kamepoolalloc/ORPHAN_REUSE_HANDOFF.md
+  - kamepoolalloc/tests/cds
+  upstream_status: cfg_ready
+  artifact_maturity: provisional_recent
+  authorship_status: human_only_history_audited
+  maturity_evidence: *id004
+  family: kame-pool-reclamation
+  local_verification: SANY and TLC pass; 26 generated / 17 distinct states.
 - slot: C-MR-004
   domain: concurrent
   category: memory_reclamation
-  status: blocked_gap
+  status: selected
   identity_kind: lineage
-  gap_reason: No concrete executable upstream TLA+/PlusCal root for this category is present in the audited
-    inventories.
-  required_follow_up: Mine and inventory an independently maintained, licensed upstream artifact; do not
-    relabel another category.
+  inventory: weak-memory-reclamation.yaml
+  inventory_id: weak-memory-reclamation-audit-v1
+  source_id: kame-pool-reclamation
+  repository: https://github.com/northriv/KAME
+  revision: 0cd6abf5a65baa5d99267e6cb7b268e0a120dccc
+  inventory_root_id: kame-chunk-recycle-microscopic
+  executable_path: kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla
+  protocol_paths: []
+  config_paths:
+  - kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic_2thr_mc.cfg
+  documentation_paths:
+  - kamepoolalloc/tests/tlaplus/README.md
+  - kamepoolalloc/ORPHAN_REUSE_HANDOFF.md
+  - kamepoolalloc/tests/cds
+  upstream_status: cfg_ready
+  artifact_maturity: provisional_recent
+  authorship_status: human_only_history_audited
+  maturity_evidence: *id004
+  family: kame-pool-reclamation
+  local_verification: SANY passes; config reproduces Inv_NoStaleRead violation.
 - slot: C-MR-005
   domain: concurrent
   category: memory_reclamation
-  status: blocked_gap
+  status: selected
   identity_kind: lineage
-  gap_reason: No concrete executable upstream TLA+/PlusCal root for this category is present in the audited
-    inventories.
-  required_follow_up: Mine and inventory an independently maintained, licensed upstream artifact; do not
-    relabel another category.
+  inventory: weak-memory-reclamation.yaml
+  inventory_id: weak-memory-reclamation-audit-v1
+  source_id: kame-pool-reclamation
+  repository: https://github.com/northriv/KAME
+  revision: 0cd6abf5a65baa5d99267e6cb7b268e0a120dccc
+  inventory_root_id: kame-thread-epoch-seqlock-reclamation
+  executable_path: kamepoolalloc/tests/tlaplus/ChunkRecycle_threadepoch.tla
+  protocol_paths: []
+  config_paths:
+  - kamepoolalloc/tests/tlaplus/ChunkRecycle_threadepoch_safe_mc.cfg
+  documentation_paths:
+  - kamepoolalloc/tests/tlaplus/README.md
+  - kamepoolalloc/ORPHAN_REUSE_HANDOFF.md
+  - kamepoolalloc/tests/cds
+  upstream_status: cfg_ready
+  artifact_maturity: provisional_recent
+  authorship_status: human_only_history_audited
+  maturity_evidence: *id004
+  family: kame-pool-reclamation
+  local_verification: SANY passes; exhaustive run reaches the config's terminal deadlock after 1,445,052
+    distinct states.
 - slot: C-MR-006
   domain: concurrent
   category: memory_reclamation
-  status: blocked_gap
+  status: selected
   identity_kind: lineage
-  gap_reason: No concrete executable upstream TLA+/PlusCal root for this category is present in the audited
-    inventories.
-  required_follow_up: Mine and inventory an independently maintained, licensed upstream artifact; do not
-    relabel another category.
+  inventory: weak-memory-reclamation.yaml
+  inventory_id: weak-memory-reclamation-audit-v1
+  source_id: kame-pool-reclamation
+  repository: https://github.com/northriv/KAME
+  revision: 0cd6abf5a65baa5d99267e6cb7b268e0a120dccc
+  inventory_root_id: kame-orphan-chain-adoption
+  executable_path: kamepoolalloc/tests/tlaplus/OrphanChain_adopt.tla
+  protocol_paths: []
+  config_paths:
+  - kamepoolalloc/tests/tlaplus/OrphanChain_adopt_ownerref_mc.cfg
+  documentation_paths:
+  - kamepoolalloc/tests/tlaplus/README.md
+  - kamepoolalloc/ORPHAN_REUSE_HANDOFF.md
+  - kamepoolalloc/tests/cds
+  upstream_status: cfg_ready
+  artifact_maturity: provisional_recent
+  authorship_status: human_only_history_audited
+  maturity_evidence: *id004
+  family: kame-pool-reclamation
+  local_verification: SANY and TLC pass; 6,642 generated / 1,715 distinct states.
 - slot: C-MR-007
   domain: concurrent
   category: memory_reclamation
-  status: blocked_gap
+  status: selected
   identity_kind: lineage
-  gap_reason: No concrete executable upstream TLA+/PlusCal root for this category is present in the audited
-    inventories.
-  required_follow_up: Mine and inventory an independently maintained, licensed upstream artifact; do not
-    relabel another category.
+  inventory: weak-memory-reclamation.yaml
+  inventory_id: weak-memory-reclamation-audit-v1
+  source_id: kame-pool-reclamation
+  repository: https://github.com/northriv/KAME
+  revision: 0cd6abf5a65baa5d99267e6cb7b268e0a120dccc
+  inventory_root_id: kame-atomic-shared-orphan-chain
+  executable_path: kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared.tla
+  protocol_paths: []
+  config_paths:
+  - kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared_selfref_mc.cfg
+  documentation_paths:
+  - kamepoolalloc/tests/tlaplus/README.md
+  - kamepoolalloc/ORPHAN_REUSE_HANDOFF.md
+  - kamepoolalloc/tests/cds
+  upstream_status: cfg_ready
+  artifact_maturity: provisional_recent
+  authorship_status: human_only_history_audited
+  maturity_evidence: *id004
+  family: kame-pool-reclamation
+  local_verification: SANY and TLC pass; 966 generated / 269 distinct states.
 - slot: C-MR-008
   domain: concurrent
   category: memory_reclamation
-  status: blocked_gap
+  status: selected
   identity_kind: lineage
-  gap_reason: No concrete executable upstream TLA+/PlusCal root for this category is present in the audited
-    inventories.
-  required_follow_up: Mine and inventory an independently maintained, licensed upstream artifact; do not
-    relabel another category.
+  inventory: weak-memory-reclamation.yaml
+  inventory_id: weak-memory-reclamation-audit-v1
+  source_id: kame-pool-reclamation
+  repository: https://github.com/northriv/KAME
+  revision: 0cd6abf5a65baa5d99267e6cb7b268e0a120dccc
+  inventory_root_id: kame-separate-counts-orphan-chain
+  executable_path: kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla
+  protocol_paths: []
+  config_paths:
+  - kamepoolalloc/tests/tlaplus/OrphanChain_pathB_mc.cfg
+  documentation_paths:
+  - kamepoolalloc/tests/tlaplus/README.md
+  - kamepoolalloc/ORPHAN_REUSE_HANDOFF.md
+  - kamepoolalloc/tests/cds
+  upstream_status: cfg_ready
+  artifact_maturity: provisional_recent
+  authorship_status: human_only_history_audited
+  maturity_evidence: *id004
+  family: kame-pool-reclamation
+  local_verification: SANY and TLC pass; 7,300 generated / 1,944 distinct states.
 - slot: C-PR-001
   domain: concurrent
   category: persistent_recoverable_concurrency
@@ -2629,7 +2777,7 @@ slots:
   inventory_root_id: crdt-bug-fix
   config_paths:
   - crdt-bug/crdt/crdt.cfg
-  documentation_paths: &id004
+  documentation_paths: &id005
   - crdt-bug/README.md
   - crdt-bug/crdt/crdt.pdf
   - crdt-bug/crdt_fixed/crdt_fixed.pdf
@@ -2650,7 +2798,7 @@ slots:
   inventory_root_id: crdt-bug-fix
   config_paths:
   - crdt-bug/crdt_fixed/crdt_fixed.cfg
-  documentation_paths: *id004
+  documentation_paths: *id005
   upstream_status: cfg_ready
   family: crdt-bug-fix
   executable_path: crdt-bug/crdt_fixed/crdt_fixed.tla

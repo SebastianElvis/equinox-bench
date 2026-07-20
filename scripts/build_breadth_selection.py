@@ -107,9 +107,58 @@ def concurrency_index() -> dict[str, dict[str, Any]]:
     return result
 
 
+def reclamation_index() -> dict[str, dict[str, Any]]:
+    data = load_yaml("weak-memory-reclamation.yaml")
+    result: dict[str, dict[str, Any]] = {}
+    for source in data["sources"]:
+        for root in source.get("roots", []):
+            protocol = root.get("protocol_module")
+            model = root.get("model_module")
+            executable_path = (
+                model["path"] if model else protocol["path"] if protocol else root["module"]
+            )
+            configs = root.get("configs")
+            if configs is not None:
+                config_paths = [entry["path"] for entry in configs]
+            else:
+                config_paths = [root["config"]]
+            docs = source.get("docs", [])
+            if isinstance(docs, dict):
+                docs = [docs]
+            documentation_paths = [
+                entry["path"] if isinstance(entry, dict) else entry for entry in docs
+            ]
+            result[f"{source['source_id']}/{root['id']}"] = {
+                "inventory": "weak-memory-reclamation.yaml",
+                "inventory_id": data["inventory_id"],
+                "source_id": source["source_id"],
+                "repository": source["repository"],
+                "revision": source["revision"],
+                "inventory_root_id": root["id"],
+                "executable_path": executable_path,
+                "protocol_paths": (
+                    [protocol["path"]] if protocol and protocol["path"] != executable_path else []
+                ),
+                "config_paths": config_paths,
+                "documentation_paths": documentation_paths,
+                "upstream_status": "cfg_ready",
+                "artifact_maturity": source["status"],
+                "authorship_status": (
+                    "human_only_history_audited"
+                    if source["source_id"] == "kame-pool-reclamation"
+                    else "upstream_maintainer_authored"
+                ),
+                "maturity_evidence": source.get("maturity", {}),
+                "family": source["source_id"],
+                "local_verification": root.get("local_verification"),
+            }
+    return result
+
+
 EX = examples_index()
 IND = industrial_index()
 CON = concurrency_index()
+REC = reclamation_index()
 
 
 # Exact executable roots selected from the audited inventories. Order determines
@@ -322,7 +371,22 @@ SELECTIONS: dict[str, list[tuple[str, str] | tuple[str, str, str, list[str]]]] =
             ["tla/TaskScheduler.cfg"],
         ),
     ],
-    "memory_reclamation": [],
+    "memory_reclamation": [
+        (
+            "rec",
+            "phantom-coroutines-rcu/phantom-read-copy-update-memory-safety",
+        ),
+        ("rec", "kame-pool-reclamation/kame-chunk-allocation"),
+        ("rec", "kame-pool-reclamation/kame-chunk-claim-publication"),
+        ("rec", "kame-pool-reclamation/kame-chunk-recycle-microscopic"),
+        (
+            "rec",
+            "kame-pool-reclamation/kame-thread-epoch-seqlock-reclamation",
+        ),
+        ("rec", "kame-pool-reclamation/kame-orphan-chain-adoption"),
+        ("rec", "kame-pool-reclamation/kame-atomic-shared-orphan-chain"),
+        ("rec", "kame-pool-reclamation/kame-separate-counts-orphan-chain"),
+    ],
     "persistent_recoverable_concurrency": [
         (
             "con",
@@ -451,6 +515,8 @@ def resolve(item: tuple[Any, ...]) -> dict[str, Any]:
             raise ValueError(f"configuration mismatch for {key}: {config_paths}")
         base["config_paths"] = config_paths
         return base
+    if kind == "rec":
+        return dict(REC[key])
     raise ValueError(kind)
 
 
@@ -577,6 +643,14 @@ def summarize(data: dict[str, Any]) -> dict[str, Any]:
                 if slot["status"] == "selected"
             )
         ),
+        "selected_reclamation_by_maturity": dict(
+            Counter(
+                slot["artifact_maturity"]
+                for slot in slots
+                if slot["status"] == "selected"
+                and slot["category"] == "memory_reclamation"
+            )
+        ),
     }
 
 
@@ -601,6 +675,19 @@ def validate(data: dict[str, Any]) -> None:
         assert by_id[base]["identity_kind"] == "lineage"
         assert by_id[variant]["domain"] == by_id[base]["domain"]
     assert {slot["status"] for slot in slots} <= {"selected", "blocked_gap"}
+    reclamation = [
+        slot
+        for slot in slots
+        if slot["status"] == "selected" and slot["category"] == "memory_reclamation"
+    ]
+    assert Counter(slot["artifact_maturity"] for slot in reclamation) == {
+        "mature_ready": 1,
+        "provisional_recent": 7,
+    }
+    assert sum(
+        slot["authorship_status"] == "human_only_history_audited"
+        for slot in reclamation
+    ) == 7
     for slot in slots:
         if slot["status"] == "selected":
             for required in (
