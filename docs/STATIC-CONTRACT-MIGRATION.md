@@ -26,7 +26,7 @@ The current static migration has:
 - 4/19 tasks with a local benchmark PlusCal submission package; and
 - 4/19 tasks executably refrozen at exact final digests.
 
-The remaining 15 tasks move from `PROMPT-ONLY` to `STATIC-READY`, not
+The remaining tasks move from `PROMPT-ONLY` to `STATIC-READY`, not
 release-ready `PASS`, until each completes its serial executable refreeze.
 
 ## Status and provisional evidence
@@ -55,7 +55,7 @@ All diagnostic entries describe the current check plan, not a verified result.
 | `neutralized-epoch-reclamation` | PASS; pre-TLC audit present; oracle digest unpinned | P: `sha256:241db8f3b41977050e69cafee5ce5096fc8818afe581f90f8a68acc201d7c915` | 5 aliases / 13 variables | P: 20+ / 20-; 12; 4 | P: S, L, HP, WF |
 | `phased-bidirectional-election` | PASS; audit note pending; oracle digest unpinned | P: `sha256:b3415ef8dc98b16ccb596bcda063641da0c49da4a3d73123549a37bb62b90382` | 5 aliases / 4 variables | P: 20+ / 20-; 12; 4 | P: S, L |
 | `priority-message-resource-pool` | EXECUTABLE PASS; direct/PlusCal/Docker parity | V: `sha256:e2378dd8393934710326cd8f03ec1ef27ed11df67981904727c120869c2ddeb1` | 1 alias / 6 variables | V: 20+ / 20-; 12/12 killed; 8/8 fairness | V: S, L, HP, WF |
-| `recoverable-atomic-commit` | PASS; pre-TLC audit present; oracle digest unpinned | P: `sha256:5c40c59f726432bdeca49c573ac4c2e215bc5d25a514c62124bb38f6f76e8fe2` | 10 aliases / 12 variables | P: 20+ / 20-; 12; 4 | P: S, L |
+| `recoverable-atomic-commit` | EXECUTABLE PASS; direct/PlusCal/Docker parity | V: `sha256:e54fa93a50715f6d14245af18cb3800ac1c888cc5039df85e0d545f1b5385cd9` | 10 aliases / 12 variables | V: 20+ / 20-; 12/12 killed; 4 fairness cases | V: isolated S and L controls |
 | `sequence-ring-multicast` | PASS; audit note pending; oracle digest unpinned | P: `sha256:c28f18d9a5482f79a1f03145a78502093ed8418a7457d9858937078551395e10` | 4 aliases / 10 variables | P: 20+ / 20-; 12; 4 | P: S, L |
 | `snapshot-conflict-key-value-transactions` | EXECUTABLE PASS; repaired PlusCal/Docker parity | V: `sha256:e681997c42d8430c2c3cebb05b58c9e138d00662d387ab7493bc37e6c2df47a9` | 5 aliases / 10 variables | V: 21+ / 22-; 12/12 killed; 5 fairness checks | V: S, L, WF |
 | `tso-fenced-owner-thief-deque` | PASS; audit note pending; oracle digest unpinned | P: `sha256:198fe358b68f82f60b18e76b726229c8b0095d8298a7e949d72199c6fca30585` | 5 aliases / 16 variables | P: 20+ / 20-; 12; 5 | P: S, L, HP, WF |
@@ -165,7 +165,7 @@ mean translation or semantic parity has been verified at the proposed digest.
 | `neutralized-epoch-reclamation` | P: direct TLA+ golden only; audit explicitly records missing genuine PlusCal parity | Pin golden digest, run SANY/direct one-worker, replay 40 traces/12 mutants/four fairness cases and false controls, then author PlusCal. |
 | `phased-bidirectional-election` | P: no benchmark PlusCal package identified | SANY/direct golden and evidence replay; verify tuple/record message projection before constructing PlusCal. |
 | `priority-message-resource-pool` | V: genuine local PlusCal package; exact seven-action API; direct and PlusCal pass all ten pinned-Docker gates at `e2378d...` | Complete; retain as the first refreeze and calibration canary. |
-| `recoverable-atomic-commit` | P: direct TLA+ golden only; audit explicitly records missing genuine PlusCal parity | Pin golden digest, run SANY/direct one-worker and crash/recovery evidence, run false controls, then author recovery-preserving PlusCal. |
+| `recoverable-atomic-commit` | V: genuine translated PlusCal package; direct and PlusCal pass all ten local and pinned-Docker gates with 61,483 aggregate states at `e54fa9...` | Complete; retain as the crash/recovery and ten-action parity canary. |
 | `sequence-ring-multicast` | P: no benchmark PlusCal package identified | SANY/direct golden and evidence replay; verify sequence/index alias bounds and producer/consumer fairness before PlusCal. |
 | `snapshot-conflict-key-value-transactions` | V: repaired genuine PlusCal model; exact five-action API; direct and PlusCal pass all ten pinned-Docker gates at `e68199...` | Complete; retain the discovered stale-commit-decision race as curation evidence. |
 | `tso-fenced-owner-thief-deque` | P: no benchmark PlusCal package identified; supplied TSO module/action granularity may block direct translation | SANY/direct golden and weak-memory evidence replay first; only then prototype PlusCal against the supplied memory model. |

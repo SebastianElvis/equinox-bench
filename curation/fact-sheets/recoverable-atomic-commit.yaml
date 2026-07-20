@@ -24,10 +24,11 @@ category: transactions-storage-replication-consistency
 difficulty: expert
 has_liveness: true
 multiphase: true
-curator_status: exact_contract_pending_machine_revalidation
+curator_status: machine_audited_pending_independent_review
 contract_migration:
   prompt_version: "1.1"
-  current_unverified_task_digest: sha256:5c40c59f726432bdeca49c573ac4c2e215bc5d25a514c62124bb38f6f76e8fe2
+  current_task_digest: sha256:e54fa93a50715f6d14245af18cb3800ac1c888cc5039df85e0d545f1b5385cd9
+  evaluated_mutant_digest: sha256:5c40c59f726432bdeca49c573ac4c2e215bc5d25a514c62124bb38f6f76e8fe2
   type_aliases: 10
   observable_variables: 12
   required_actions: 10
@@ -37,7 +38,24 @@ contract_migration:
     - private/candidate-liveness.cfg
   structural_validation: passed
   contract_lint: passed
-  machine_revalidation: pending
+  machine_revalidation: passed
+machine_evidence:
+  traces: {positive: 20, negative: 20, validated: 40}
+  mutants: {retained: 12, killed: 12, kill_rate: 1.0}
+  fairness_cases: 4
+  evaluator_api_configs: 14
+  direct_local_gates: 10
+  direct_docker_gates: 10
+  pluscal_local_gates: 10
+  pluscal_docker_gates: 10
+  local_docker_state_count_equal: true
+  direct_pluscal_state_count_equal: true
+  aggregate_distinct_states: 61483
+  direct_submission_digest: sha256:5b579cae3280e49593d92be2d1eed02c0b9ed7cbeee7441f65cffe0e75eddb25
+  pluscal_submission_digest: sha256:039479685b026e49efb6023cd6e6a6287c3cf4dbf535f4f0422afae453b3d816
+  property_controls:
+    safety_false_failed_gates: [safety]
+    liveness_false_failed_gates: [liveness]
 historical_machine_evidence:
   warning: This evidence and the published seed-1 baseline predate prompt version 1.1 and are not authoritative for the current task digest.
   normalized_task_digest: sha256:b84b4201e7e071d46544d98e01292366fce7888b1fb8f2ccdd66ba8a6dfe218c
@@ -46,9 +64,6 @@ historical_machine_evidence:
   mutants: {retained: 12, killed: 12, kill_rate: 1.0}
   fairness_cases: 4
 remaining_reviews:
-  - exact-contract machine revalidation
-  - candidate Safety and Liveness counterfactual isolation
-  - genuine PlusCal equivalence
   - fresh frontier calibration
   - independent source/model review
   - adjudicator signoff
