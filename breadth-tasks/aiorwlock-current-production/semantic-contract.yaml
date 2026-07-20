@@ -1,0 +1,16 @@
+schema_version: '1.0'
+oracle_module: aiorwlock
+candidate_module: Solution
+constants:
+- Task
+variables:
+- Lock
+- RState
+- WState
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+oracle_init_operator_path:
+- LockInit
+oracle_next_operator_path:
+- Next

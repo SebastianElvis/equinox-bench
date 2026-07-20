@@ -1,0 +1,24 @@
+schema_version: '1.0'
+oracle_module: MCMultiNode
+candidate_module: Solution
+constants:
+- ViewLimit
+- CommittedStatus
+- FirstBranch
+- HistoryLimit
+- InvalidStatus
+- RoTxRequest
+- RoTxResponse
+- RwTxRequest
+- RwTxResponse
+- TxStatusReceived
+variables:
+- history
+- ledgerBranches
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+oracle_init_operator_path:
+- Init
+oracle_next_operator_path:
+- MCNextMultiNodeAction
