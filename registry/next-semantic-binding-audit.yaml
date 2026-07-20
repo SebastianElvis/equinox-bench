@@ -1,0 +1,1610 @@
+schema_version: '1.0'
+audit_version: next-semantic-binding-v1
+generated_at: '2026-07-21'
+source_audit: registry/contract-scaffolding-audit.yaml
+policy:
+  upstream_only: true
+  handwritten_transition_systems: false
+  tracked_probe_reports_only: true
+  ordering:
+  - source_bytes
+  - task_id
+  non_claim: Static binding triage only; exact evidence still requires semantic identity execution and
+    normal promotion checks.
+summary:
+  tasks_without_contract: 94
+  by_domain:
+    concurrent: 23
+    distributed: 71
+  by_group:
+    align_prompt_then_exact_direct_root: 12
+    blocked_missing_upstream_config: 15
+    config_binding_adapter_gap: 12
+    operator_resolution_adapter_gap: 32
+    retry_exact_configured_alias: 2
+    retry_exact_direct_root: 21
+recommended_batches:
+- priority: 1
+  name: prompt_alignment_then_exact_direct_probe
+  task_ids:
+  - poison-apple-blocking-queue
+  - dfinity-file-based-lease
+  - pingcap-raft-merge
+  - raft-and-fsync
+  - pull-raft-variant-2
+  - standard-raft
+  - kraft-pull-raft
+  - raft-reconfiguration-add-remove
+  - kafka-consumer-group-kip-848
+  - dfinity-sns-swap
+  - raft-reconfiguration-joint-consensus
+  - kafka-replication-kraft-v3-5
+  reason: Untouched roots already have exact upstream Init/Next and exact upstream config bindings; align
+    the NL observable API before probing.
+  count: 12
+  by_domain:
+    concurrent: 1
+    distributed: 11
+  by_category:
+    concurrent_data_structures: 1
+    consensus_smr: 4
+    election_membership_clocks_snapshots_termination: 1
+    reconfiguration_topology_coordination: 4
+    transactions_storage_replication_consistency: 2
+- priority: 2
+  name: operator_resolution_preflight
+  task_ids:
+  - phantom-read-copy-update-memory-safety
+  - snapshot-isolation-key-value-store
+  - spanning-algorithm-checker
+  - disk-paxos-hdisk-synod
+  - readers-writers-lock
+  - pingcap-resolved-ts
+  - dfinity-governance-ledger
+  - dfinity-sns-governance-ledger
+  - ccf-abstract-consensus
+  - dijkstra-mutex-four-processors
+  - single-lane-bridge-coordination
+  - dijkstra-mutual-exclusion
+  - chang-roberts-apalache-instance
+  - nonblocking-atomic-commit
+  - nonblocking-atomic-commit-state-model
+  - dijkstra-scholten-termination-checker
+  - ewd687a-diffusing-termination
+  - echo-wave-checker
+  - sailfish-dag-consensus-checker
+  - ewd840-json-trace-export
+  - practical-smr-multipaxos
+  - paxos-model-checker
+  - write-through-cache-refinement
+  reason: Run the existing source-grounded SANY export preflight in source-size order; retain only uniquely
+    exported Init/Next and inferred state.
+  count: 23
+  by_domain:
+    concurrent: 6
+    distributed: 17
+  by_category:
+    concurrent_data_structures: 1
+    concurrent_transactions_misc: 1
+    consensus_smr: 5
+    election_membership_clocks_snapshots_termination: 5
+    memory_reclamation: 1
+    mutual_exclusion_locks: 2
+    reconfiguration_topology_coordination: 1
+    scheduling_work_stealing_barriers: 1
+    transactions_storage_replication_consistency: 6
+- priority: 3
+  name: config_binding_adapter_audit
+  task_ids:
+  - etcd-raft-model-checking
+  - two-phase-commit-btm
+  - pingcap-percolator
+  - cosmos-anomalies
+  - pingcap-collapse-rollbacks
+  - dfinity-subnet-splitting-v2
+  - authenticated-byzantine-broadcast
+  - dfinity-subnet-splitting-v1
+  - kafka-kraft-kip-853
+  - kafka-kraft-kip-996
+  - kraft-with-reconfiguration
+  - byzantine-paxos-consistency-proof
+  reason: Resolve only recurrent parser/binding defects from immutable source and config evidence; do
+    not synthesize replacements.
+  count: 12
+  by_domain:
+    distributed: 12
+  by_category:
+    byzantine_agreement_broadcast: 2
+    consensus_smr: 2
+    reconfiguration_topology_coordination: 4
+    transactions_storage_replication_consistency: 4
+- priority: 4
+  name: exact_large_state_retries
+  task_ids:
+  - asynchronous-termination-abstraction
+  - asynchronous-byzantine-agreement
+  - disruptor-spmc
+  - safra-asynchronous-termination
+  - bosco-one-step-core
+  - disruptor-mpmc
+  - herlihy-wing-prophecy-queue
+  - ccf-consistency-generic
+  - lock-based-linked-list-queue
+  - cartesi-preemptive-batch-recovery
+  - unreliable-failure-detector
+  - cartesi-optimistic-batch-recovery
+  - dfinity-people-parties
+  - flexible-raft
+  - pull-raft
+  - ubisoft-task-scheduler
+  - dfinity-ii-migration
+  - pingcap-distributed-transaction
+  - dfinity-ledger-archive
+  - bookkeeper-ledger-recovery
+  - dfinity-ckbtc
+  - simplified-fast-paxos
+  - paxos-commit-protocol
+  reason: Operator and config mappings are exact, but tracked probes already mostly timeout; retry only
+    when a smaller upstream config is imported.
+  count: 23
+  by_domain:
+    concurrent: 5
+    distributed: 18
+  by_category:
+    byzantine_agreement_broadcast: 2
+    concurrent_data_structures: 4
+    consensus_smr: 3
+    election_membership_clocks_snapshots_termination: 3
+    reconfiguration_topology_coordination: 2
+    scheduling_work_stealing_barriers: 1
+    transactions_storage_replication_consistency: 8
+tasks:
+- task_id: phantom-read-copy-update-memory-safety
+  domain: concurrent
+  category: memory_reclamation
+  surface_classification: empty_top_level_surface
+  source_bytes: 90
+  imported_config_count: 2
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: operator_resolution_adapter_gap
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: 'configured specification is not one root nullary operator: Spec'
+    config_bindings: 'duplicate root variable declaration: Sections'
+- task_id: snapshot-isolation-key-value-store
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  surface_classification: empty_top_level_surface
+  source_bytes: 92
+  imported_config_count: 3
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: operator_resolution_adapter_gap
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: 'configured specification is not one root nullary operator: Spec'
+    config_bindings: null
+- task_id: spanning-algorithm-checker
+  domain: distributed
+  category: reconfiguration_topology_coordination
+  surface_classification: empty_top_level_surface
+  source_bytes: 109
+  imported_config_count: 1
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: operator_resolution_adapter_gap
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: 'configured specification is not one root nullary operator: Spec'
+    config_bindings: 'ambiguous exported operator LHS: nbrs'
+- task_id: lamport-fast-mutual-exclusion
+  domain: concurrent
+  category: mutual_exclusion_locks
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 243
+  imported_config_count: 1
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: operator_resolution_adapter_gap
+  prior_tracked_probes:
+  - report: registry/declared-surface-sany-export-binding-retry-v2.json
+    outcome: timeout
+  - report: registry/declared-surface-sany-export-first10-v1.json
+    outcome: infrastructure_error
+  adapter_diagnostics:
+    configured_spec_alias: 'configured specification is not one root nullary operator: Spec'
+    config_bindings: null
+- task_id: disk-paxos-hdisk-synod
+  domain: distributed
+  category: consensus_smr
+  surface_classification: no_declared_surface_mentions
+  source_bytes: 270
+  imported_config_count: 1
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: operator_resolution_adapter_gap
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: config must contain exactly one SPECIFICATION directive
+    config_bindings: 'local TLA module must have exactly one outer header: upstream/specifications/diskpaxos/Synod.tla'
+- task_id: readers-writers-lock
+  domain: concurrent
+  category: concurrent_transactions_misc
+  surface_classification: empty_top_level_surface
+  source_bytes: 287
+  imported_config_count: 1
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: operator_resolution_adapter_gap
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: 'configured specification is not one root nullary operator: Spec'
+    config_bindings: 'ambiguous exported operator LHS: NumActors'
+- task_id: boulangerie-model-checker
+  domain: concurrent
+  category: mutual_exclusion_locks
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 304
+  imported_config_count: 1
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: operator_resolution_adapter_gap
+  prior_tracked_probes:
+  - report: registry/declared-surface-sany-export-binding-retry-v2.json
+    outcome: timeout
+  - report: registry/declared-surface-sany-export-first10-v1.json
+    outcome: infrastructure_error
+  adapter_diagnostics:
+    configured_spec_alias: 'configured specification is not one root nullary operator: Spec'
+    config_bindings: null
+- task_id: pingcap-resolved-ts
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  surface_classification: no_declared_surface_mentions
+  source_bytes: 447
+  imported_config_count: 1
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: operator_resolution_adapter_gap
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: configured SPECIFICATION continuation must name one identifier
+    config_bindings: empty constant declaration
+- task_id: dfinity-governance-ledger
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  surface_classification: empty_top_level_surface
+  source_bytes: 467
+  imported_config_count: 1
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: operator_resolution_adapter_gap
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: 'configured specification is not one root nullary operator: Spec'
+    config_bindings: 'config-only model-value name exists in another local module: User_Account_Ids (breadth-tasks/dfinity-governance-ledger/upstream/tla/governance-ledger/Governance.tla)'
+- task_id: dfinity-sns-governance-ledger
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  surface_classification: empty_top_level_surface
+  source_bytes: 468
+  imported_config_count: 2
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: operator_resolution_adapter_gap
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: 'configured specification is not one root nullary operator: Spec'
+    config_bindings: null
+- task_id: ccf-abstract-consensus
+  domain: distributed
+  category: consensus_smr
+  surface_classification: no_declared_surface_mentions
+  source_bytes: 539
+  imported_config_count: 1
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: operator_resolution_adapter_gap
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: 'configured specification is not one root nullary operator: AbsSpec'
+    config_bindings: 'exported operator substitution target lacks one reachable nullary definition: MCSeq'
+- task_id: bosco-byzantine-consensus
+  domain: distributed
+  category: byzantine_agreement_broadcast
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 546
+  imported_config_count: 1
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: operator_resolution_adapter_gap
+  prior_tracked_probes:
+  - report: registry/declared-surface-sany-export-first10-v1.json
+    outcome: timeout
+  adapter_diagnostics:
+    configured_spec_alias: 'configured specification is not one root nullary operator: Spec'
+    config_bindings: null
+- task_id: dijkstra-mutex-four-processors
+  domain: concurrent
+  category: mutual_exclusion_locks
+  surface_classification: no_declared_surface_mentions
+  source_bytes: 558
+  imported_config_count: 1
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: operator_resolution_adapter_gap
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: configured SPECIFICATION continuation must name one identifier
+    config_bindings: empty constant declaration
+- task_id: ringmaster-checkpoint-coordination
+  domain: distributed
+  category: election_membership_clocks_snapshots_termination
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 600
+  imported_config_count: 2
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: operator_resolution_adapter_gap
+  prior_tracked_probes:
+  - report: registry/declared-surface-ringmaster-operator-binding-retry-v1.json
+    outcome: infrastructure_error
+  - report: registry/declared-surface-sany-export-binding-retry-v2.json
+    outcome: infrastructure_error
+  - report: registry/declared-surface-sany-export-first10-v1.json
+    outcome: infrastructure_error
+  adapter_diagnostics:
+    configured_spec_alias: 'configured specification is not one root nullary operator: Spec'
+    config_bindings: null
+- task_id: crash-fault-folklore-broadcast
+  domain: distributed
+  category: byzantine_agreement_broadcast
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 612
+  imported_config_count: 1
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: operator_resolution_adapter_gap
+  prior_tracked_probes:
+  - report: registry/declared-surface-sany-export-next8-v2.json
+    outcome: timeout
+  adapter_diagnostics:
+    configured_spec_alias: 'configured specification is not one root nullary operator: Spec'
+    config_bindings: null
+- task_id: lamport-clocked-mutual-exclusion
+  domain: concurrent
+  category: mutual_exclusion_locks
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 635
+  imported_config_count: 1
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: operator_resolution_adapter_gap
+  prior_tracked_probes:
+  - report: registry/declared-surface-sany-export-next8-v2.json
+    outcome: timeout
+  adapter_diagnostics:
+    configured_spec_alias: 'configured specification is not one root nullary operator: Spec'
+    config_bindings: null
+- task_id: single-lane-bridge-coordination
+  domain: concurrent
+  category: scheduling_work_stealing_barriers
+  surface_classification: empty_top_level_surface
+  source_bytes: 638
+  imported_config_count: 1
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: operator_resolution_adapter_gap
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: configured SPECIFICATION continuation must name one identifier
+    config_bindings: 'exported operator substitution target must be one single-line definition: const_1615720459299213000'
+- task_id: dijkstra-mutual-exclusion
+  domain: concurrent
+  category: mutual_exclusion_locks
+  surface_classification: no_declared_surface_mentions
+  source_bytes: 653
+  imported_config_count: 1
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: operator_resolution_adapter_gap
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: configured SPECIFICATION continuation must name one identifier
+    config_bindings: empty constant declaration
+- task_id: chang-roberts-apalache-instance
+  domain: distributed
+  category: election_membership_clocks_snapshots_termination
+  surface_classification: partial_declared_surface_mentions
+  source_bytes: 727
+  imported_config_count: 1
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: operator_resolution_adapter_gap
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: config must contain exactly one SPECIFICATION directive
+    config_bindings: null
+- task_id: nonblocking-atomic-commit
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  surface_classification: empty_top_level_surface
+  source_bytes: 727
+  imported_config_count: 1
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: operator_resolution_adapter_gap
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: 'configured specification is not one root nullary operator: SpecNB'
+    config_bindings: null
+- task_id: nonblocking-atomic-commit-state-model
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  surface_classification: empty_top_level_surface
+  source_bytes: 727
+  imported_config_count: 1
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: operator_resolution_adapter_gap
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: 'configured specification is not one root nullary operator: Spec'
+    config_bindings: null
+- task_id: dijkstra-scholten-termination-checker
+  domain: distributed
+  category: election_membership_clocks_snapshots_termination
+  surface_classification: no_declared_surface_mentions
+  source_bytes: 786
+  imported_config_count: 1
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: operator_resolution_adapter_gap
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: 'configured specification is not one root nullary operator: Spec'
+    config_bindings: empty constant declaration
+- task_id: ewd687a-diffusing-termination
+  domain: distributed
+  category: election_membership_clocks_snapshots_termination
+  surface_classification: no_declared_surface_mentions
+  source_bytes: 786
+  imported_config_count: 1
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: operator_resolution_adapter_gap
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: 'configured specification is not one root nullary operator: Spec'
+    config_bindings: empty constant declaration
+- task_id: echo-wave-checker
+  domain: distributed
+  category: election_membership_clocks_snapshots_termination
+  surface_classification: empty_top_level_surface
+  source_bytes: 1034
+  imported_config_count: 1
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: operator_resolution_adapter_gap
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: configured specification must begin with canonical Init /\ [][Next]_state decomposition
+    config_bindings: 'exported operator substitution target has unaudited dependencies: N1 (a, b, c)'
+- task_id: sailfish-dag-consensus-checker
+  domain: distributed
+  category: consensus_smr
+  surface_classification: partial_declared_surface_mentions
+  source_bytes: 1150
+  imported_config_count: 1
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: operator_resolution_adapter_gap
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: configured specification must begin with canonical Init /\ [][Next]_state decomposition
+    config_bindings: null
+- task_id: ewd840-json-trace-export
+  domain: distributed
+  category: election_membership_clocks_snapshots_termination
+  surface_classification: empty_top_level_surface
+  source_bytes: 1323
+  imported_config_count: 1
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: operator_resolution_adapter_gap
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: 'configured specification is not one root nullary operator: Spec'
+    config_bindings: null
+- task_id: disruptor-spmc-apalache
+  domain: concurrent
+  category: concurrent_data_structures
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 1467
+  imported_config_count: 1
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: operator_resolution_adapter_gap
+  prior_tracked_probes:
+  - report: registry/declared-surface-sany-export-next8-binding-retry-v2.json
+    outcome: infrastructure_error
+  - report: registry/declared-surface-sany-export-next8-v2.json
+    outcome: infrastructure_error
+  adapter_diagnostics:
+    configured_spec_alias: config must contain exactly one SPECIFICATION directive
+    config_bindings: null
+- task_id: one-communication-step-consensus
+  domain: distributed
+  category: consensus_smr
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 1493
+  imported_config_count: 1
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: operator_resolution_adapter_gap
+  prior_tracked_probes:
+  - report: registry/declared-surface-sany-export-next8-binding-retry-v2.json
+    outcome: timeout
+  - report: registry/declared-surface-sany-export-next8-v2.json
+    outcome: infrastructure_error
+  adapter_diagnostics:
+    configured_spec_alias: 'configured specification is not one root nullary operator: Spec'
+    config_bindings: null
+- task_id: disruptor-mpmc-apalache
+  domain: concurrent
+  category: concurrent_data_structures
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 1595
+  imported_config_count: 1
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: operator_resolution_adapter_gap
+  prior_tracked_probes:
+  - report: registry/declared-surface-sany-export-next8-binding-retry-v2.json
+    outcome: infrastructure_error
+  - report: registry/declared-surface-sany-export-next8-v2.json
+    outcome: infrastructure_error
+  adapter_diagnostics:
+    configured_spec_alias: config must contain exactly one SPECIFICATION directive
+    config_bindings: null
+- task_id: cometbft-light-client-supervisor
+  domain: distributed
+  category: election_membership_clocks_snapshots_termination
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 1704
+  imported_config_count: 0
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: blocked_missing_upstream_config
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: practical-smr-multipaxos
+  domain: distributed
+  category: consensus_smr
+  surface_classification: empty_top_level_surface
+  source_bytes: 2322
+  imported_config_count: 2
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: operator_resolution_adapter_gap
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: 'configured specification is not one root nullary operator: Spec'
+    config_bindings: 'ambiguous exported operator LHS: MaxBallot'
+- task_id: paxos-model-checker
+  domain: distributed
+  category: consensus_smr
+  surface_classification: no_declared_surface_mentions
+  source_bytes: 3864
+  imported_config_count: 1
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: operator_resolution_adapter_gap
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: 'configured specification is not one root nullary operator: Spec'
+    config_bindings: 'ambiguous exported operator LHS: Acceptor'
+- task_id: asynchronous-termination-abstraction
+  domain: distributed
+  category: election_membership_clocks_snapshots_termination
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 4783
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: retry_exact_direct_root
+  prior_tracked_probes:
+  - report: registry/declared-surface-configured-spec-first10-v1.json
+    outcome: timeout
+  - report: registry/declared-surface-gold-probe-smallest10-v2.json
+    outcome: timeout
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: write-through-cache-refinement
+  domain: concurrent
+  category: concurrent_data_structures
+  surface_classification: empty_top_level_surface
+  source_bytes: 4787
+  imported_config_count: 1
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: operator_resolution_adapter_gap
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: 'configured specification is not one root nullary operator: Spec'
+    config_bindings: 'exported operator substitution target has unaudited dependencies: MCInitMemInt (CHOOSE,
+      NoVal, in, p)'
+- task_id: etcd-raft-model-checking
+  domain: distributed
+  category: consensus_smr
+  surface_classification: no_declared_surface_mentions
+  source_bytes: 5438
+  imported_config_count: 3
+  textual_root_init_next: false
+  configured_spec_alias_exact: true
+  config_bindings_exact: false
+  group: config_binding_adapter_gap
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: 'exported operator substitution target lacks one reachable nullary definition: MCAddLearner'
+- task_id: asynchronous-byzantine-agreement
+  domain: distributed
+  category: byzantine_agreement_broadcast
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 5858
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: retry_exact_direct_root
+  prior_tracked_probes:
+  - report: registry/declared-surface-configured-spec-first10-v1.json
+    outcome: timeout
+  - report: registry/declared-surface-gold-probe-smallest10-v2.json
+    outcome: timeout
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: poison-apple-blocking-queue
+  domain: concurrent
+  category: concurrent_data_structures
+  surface_classification: partial_declared_surface_mentions
+  source_bytes: 6143
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: align_prompt_then_exact_direct_root
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: simplified-fast-paxos
+  domain: distributed
+  category: consensus_smr
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 6272
+  imported_config_count: 1
+  textual_root_init_next: false
+  configured_spec_alias_exact: true
+  config_bindings_exact: true
+  group: retry_exact_configured_alias
+  prior_tracked_probes:
+  - report: registry/declared-surface-configured-spec-first10-v1.json
+    outcome: timeout
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: disruptor-spmc
+  domain: concurrent
+  category: concurrent_data_structures
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 6607
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: retry_exact_direct_root
+  prior_tracked_probes:
+  - report: registry/declared-surface-configured-spec-first10-v1.json
+    outcome: timeout
+  - report: registry/declared-surface-gold-probe-smallest10-v2.json
+    outcome: timeout
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: two-phase-commit-btm
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  surface_classification: unsupported_parser_case
+  source_bytes: 7152
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: config_binding_adapter_gap
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: source module nesting is unbalanced
+    config_bindings: source module nesting is unbalanced
+- task_id: cometbft-light-client-attacks
+  domain: distributed
+  category: byzantine_agreement_broadcast
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 7522
+  imported_config_count: 0
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: blocked_missing_upstream_config
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: safra-asynchronous-termination
+  domain: distributed
+  category: election_membership_clocks_snapshots_termination
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 8615
+  imported_config_count: 2
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: retry_exact_direct_root
+  prior_tracked_probes:
+  - report: registry/declared-surface-configured-spec-second5-v1.json
+    outcome: infrastructure_error
+  - report: registry/declared-surface-gold-probe-smallest10-v2.json
+    outcome: infrastructure_error
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: bosco-one-step-core
+  domain: distributed
+  category: byzantine_agreement_broadcast
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 8832
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: retry_exact_direct_root
+  prior_tracked_probes:
+  - report: registry/declared-surface-configured-spec-second5-v1.json
+    outcome: timeout
+  - report: registry/declared-surface-gold-probe-smallest10-v2.json
+    outcome: timeout
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: disruptor-mpmc
+  domain: concurrent
+  category: concurrent_data_structures
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 9143
+  imported_config_count: 2
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: retry_exact_direct_root
+  prior_tracked_probes:
+  - report: registry/declared-surface-configured-spec-second5-v1.json
+    outcome: timeout
+  - report: registry/declared-surface-gold-probe-smallest10-v3.json
+    outcome: timeout
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: dfinity-file-based-lease
+  domain: distributed
+  category: reconfiguration_topology_coordination
+  surface_classification: partial_declared_surface_mentions
+  source_bytes: 10252
+  imported_config_count: 2
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: align_prompt_then_exact_direct_root
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: config must contain exactly one SPECIFICATION directive
+    config_bindings: null
+- task_id: herlihy-wing-prophecy-queue
+  domain: concurrent
+  category: concurrent_data_structures
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 10374
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: retry_exact_direct_root
+  prior_tracked_probes:
+  - report: registry/declared-surface-configured-spec-second5-v1.json
+    outcome: timeout
+  - report: registry/declared-surface-gold-probe-smallest10-v3.json
+    outcome: infrastructure_error
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: ccf-consistency-generic
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 13871
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: retry_exact_direct_root
+  prior_tracked_probes:
+  - report: registry/declared-surface-configured-spec-third4-v1.json
+    outcome: timeout
+  - report: registry/declared-surface-gold-probe-smallest10-v4.json
+    outcome: timeout
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: lock-based-linked-list-queue
+  domain: concurrent
+  category: concurrent_data_structures
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 13880
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: retry_exact_direct_root
+  prior_tracked_probes:
+  - report: registry/declared-surface-configured-spec-third4-v1.json
+    outcome: timeout
+  - report: registry/declared-surface-gold-probe-smallest10-v4.json
+    outcome: infrastructure_error
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: pingcap-percolator
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 15022
+  imported_config_count: 2
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: config_binding_adapter_gap
+  prior_tracked_probes:
+  - report: registry/declared-surface-configured-spec-percolator-alias-v1.json
+    outcome: infrastructure_error
+  - report: registry/declared-surface-gold-probe-smallest10-v4.json
+    outcome: infrastructure_error
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: 'config operator scope module is missing for: Client, ClientPrimaryKey, Key'
+- task_id: cosmos-anomalies
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 15762
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: config_binding_adapter_gap
+  prior_tracked_probes:
+  - report: registry/declared-surface-configured-spec-cosmos-alias-v1.json
+    outcome: infrastructure_error
+  - report: registry/declared-surface-gold-probe-smallest10-v4.json
+    outcome: infrastructure_error
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: 'config-only model value is not a simple identifier: Checkpoints'
+- task_id: cometbft-light-client-detection
+  domain: distributed
+  category: byzantine_agreement_broadcast
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 16001
+  imported_config_count: 0
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: blocked_missing_upstream_config
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: paxos-commit-protocol
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 16133
+  imported_config_count: 1
+  textual_root_init_next: false
+  configured_spec_alias_exact: true
+  config_bindings_exact: true
+  group: retry_exact_configured_alias
+  prior_tracked_probes:
+  - report: registry/declared-surface-configured-spec-fourth4-v1.json
+    outcome: timeout
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: cartesi-preemptive-batch-recovery
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 17112
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: retry_exact_direct_root
+  prior_tracked_probes:
+  - report: registry/declared-surface-configured-spec-fourth4-v1.json
+    outcome: timeout
+  - report: registry/declared-surface-gold-probe-smallest10-v4.json
+    outcome: timeout
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: unreliable-failure-detector
+  domain: distributed
+  category: election_membership_clocks_snapshots_termination
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 17863
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: retry_exact_direct_root
+  prior_tracked_probes:
+  - report: registry/declared-surface-configured-spec-fourth4-v1.json
+    outcome: timeout
+  - report: registry/declared-surface-gold-probe-smallest10-v4.json
+    outcome: timeout
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: cartesi-optimistic-batch-recovery
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 18320
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: retry_exact_direct_root
+  prior_tracked_probes:
+  - report: registry/declared-surface-configured-spec-fifth1-v1.json
+    outcome: timeout
+  - report: registry/declared-surface-gold-probe-smallest10-v5.json
+    outcome: timeout
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: pingcap-collapse-rollbacks
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 18605
+  imported_config_count: 2
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: config_binding_adapter_gap
+  prior_tracked_probes:
+  - report: registry/declared-surface-configured-spec-collapse-alias-v1.json
+    outcome: infrastructure_error
+  - report: registry/declared-surface-gold-probe-smallest10-v5.json
+    outcome: infrastructure_error
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: 'config operator scope module is missing for: Client, ClientPrimaryKey, Key'
+- task_id: dfinity-subnet-splitting-v2
+  domain: distributed
+  category: reconfiguration_topology_coordination
+  surface_classification: partial_declared_surface_mentions
+  source_bytes: 19218
+  imported_config_count: 4
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: config_binding_adapter_gap
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: configured specification must begin with canonical Init /\ [][Next]_state decomposition
+    config_bindings: 'unsupported parameterized root operator definition: Gen(__size) == {}'
+- task_id: pingcap-raft-merge
+  domain: distributed
+  category: reconfiguration_topology_coordination
+  surface_classification: partial_declared_surface_mentions
+  source_bytes: 19636
+  imported_config_count: 4
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: align_prompt_then_exact_direct_root
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: cometbft-light-client-verification
+  domain: distributed
+  category: byzantine_agreement_broadcast
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 21059
+  imported_config_count: 0
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: blocked_missing_upstream_config
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: cometbft-light-client-accountability
+  domain: distributed
+  category: byzantine_agreement_broadcast
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 22095
+  imported_config_count: 0
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: blocked_missing_upstream_config
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: dfinity-people-parties
+  domain: distributed
+  category: reconfiguration_topology_coordination
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 23040
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: retry_exact_direct_root
+  prior_tracked_probes:
+  - report: registry/declared-surface-gold-probe-smallest10-v5.json
+    outcome: timeout
+  adapter_diagnostics:
+    configured_spec_alias: configured specification must begin with canonical Init /\ [][Next]_state decomposition
+    config_bindings: null
+- task_id: flexible-raft
+  domain: distributed
+  category: consensus_smr
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 23393
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: retry_exact_direct_root
+  prior_tracked_probes:
+  - report: registry/declared-surface-gold-probe-smallest10-v5.json
+    outcome: infrastructure_error
+  adapter_diagnostics:
+    configured_spec_alias: config must contain exactly one SPECIFICATION directive
+    config_bindings: null
+- task_id: raft-and-fsync
+  domain: distributed
+  category: consensus_smr
+  surface_classification: partial_declared_surface_mentions
+  source_bytes: 25501
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: align_prompt_then_exact_direct_root
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: config must contain exactly one SPECIFICATION directive
+    config_bindings: null
+- task_id: pull-raft
+  domain: distributed
+  category: consensus_smr
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 25616
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: retry_exact_direct_root
+  prior_tracked_probes:
+  - report: registry/declared-surface-gold-probe-smallest10-v5.json
+    outcome: infrastructure_error
+  adapter_diagnostics:
+    configured_spec_alias: config must contain exactly one SPECIFICATION directive
+    config_bindings: null
+- task_id: pull-raft-variant-2
+  domain: distributed
+  category: consensus_smr
+  surface_classification: partial_declared_surface_mentions
+  source_bytes: 26733
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: align_prompt_then_exact_direct_root
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: config must contain exactly one SPECIFICATION directive
+    config_bindings: null
+- task_id: standard-raft
+  domain: distributed
+  category: consensus_smr
+  surface_classification: partial_declared_surface_mentions
+  source_bytes: 26919
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: align_prompt_then_exact_direct_root
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: config must contain exactly one SPECIFICATION directive
+    config_bindings: null
+- task_id: cometbft-proposer-based-timestamp
+  domain: distributed
+  category: byzantine_agreement_broadcast
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 30106
+  imported_config_count: 0
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: blocked_missing_upstream_config
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: ubisoft-task-scheduler
+  domain: concurrent
+  category: scheduling_work_stealing_barriers
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 30843
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: retry_exact_direct_root
+  prior_tracked_probes:
+  - report: registry/declared-surface-configured-spec-sixth1-v1.json
+    outcome: timeout
+  - report: registry/declared-surface-gold-probe-smallest10-v5.json
+    outcome: infrastructure_error
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: dfinity-ii-migration
+  domain: distributed
+  category: reconfiguration_topology_coordination
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 33571
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: retry_exact_direct_root
+  prior_tracked_probes:
+  - report: registry/declared-surface-gold-probe-smallest7-v6.json
+    outcome: timeout
+  adapter_diagnostics:
+    configured_spec_alias: config must contain exactly one SPECIFICATION directive
+    config_bindings: null
+- task_id: zookeeper-fast-leader-election
+  domain: distributed
+  category: election_membership_clocks_snapshots_termination
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 34932
+  imported_config_count: 0
+  textual_root_init_next: false
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: blocked_missing_upstream_config
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: alpha-memory-barrier
+  domain: concurrent
+  category: weak_memory
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 35857
+  imported_config_count: 0
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: blocked_missing_upstream_config
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: alpha-memory-full
+  domain: concurrent
+  category: weak_memory
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 35857
+  imported_config_count: 0
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: blocked_missing_upstream_config
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: alpha-memory-llsc
+  domain: concurrent
+  category: weak_memory
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 35857
+  imported_config_count: 0
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: blocked_missing_upstream_config
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: alpha-memory-llsc-barrier
+  domain: concurrent
+  category: weak_memory
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 35857
+  imported_config_count: 0
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: blocked_missing_upstream_config
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: alpha-memory-load-store
+  domain: concurrent
+  category: weak_memory
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 35857
+  imported_config_count: 0
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: blocked_missing_upstream_config
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: kraft-pull-raft
+  domain: distributed
+  category: consensus_smr
+  surface_classification: partial_declared_surface_mentions
+  source_bytes: 41021
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: align_prompt_then_exact_direct_root
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: config must contain exactly one SPECIFICATION directive
+    config_bindings: null
+- task_id: pingcap-distributed-transaction
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 43222
+  imported_config_count: 5
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: retry_exact_direct_root
+  prior_tracked_probes:
+  - report: registry/declared-surface-config-binding-retry-v1.json
+    outcome: timeout
+  - report: registry/declared-surface-gold-probe-smallest7-v6.json
+    outcome: infrastructure_error
+  adapter_diagnostics:
+    configured_spec_alias: config must contain exactly one SPECIFICATION directive
+    config_bindings: null
+- task_id: dfinity-ledger-archive
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 46167
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: retry_exact_direct_root
+  prior_tracked_probes:
+  - report: registry/declared-surface-configured-spec-seventh1-v1.json
+    outcome: infrastructure_error
+  - report: registry/declared-surface-gold-probe-smallest7-v6.json
+    outcome: infrastructure_error
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: raft-reconfiguration-add-remove
+  domain: distributed
+  category: reconfiguration_topology_coordination
+  surface_classification: partial_declared_surface_mentions
+  source_bytes: 46969
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: align_prompt_then_exact_direct_root
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: config must contain exactly one SPECIFICATION directive
+    config_bindings: null
+- task_id: authenticated-byzantine-broadcast
+  domain: distributed
+  category: byzantine_agreement_broadcast
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 48311
+  imported_config_count: 2
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: config_binding_adapter_gap
+  prior_tracked_probes:
+  - report: registry/declared-surface-gold-probe-smallest7-v6.json
+    outcome: infrastructure_error
+  adapter_diagnostics:
+    configured_spec_alias: 'unsupported parameterized root operator definition: OpToRel(_\prec_, S) ==
+      {ss \in S \X S : ss[1] \prec ss[2]}'
+    config_bindings: 'unsupported parameterized root operator definition: OpToRel(_\prec_, S) == {ss \in
+      S \X S : ss[1] \prec ss[2]}'
+- task_id: kafka-consumer-group-kip-848
+  domain: distributed
+  category: election_membership_clocks_snapshots_termination
+  surface_classification: no_declared_surface_mentions
+  source_bytes: 48561
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: align_prompt_then_exact_direct_root
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: dfinity-sns-swap
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  surface_classification: partial_declared_surface_mentions
+  source_bytes: 49232
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: align_prompt_then_exact_direct_root
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: raft-reconfiguration-joint-consensus
+  domain: distributed
+  category: reconfiguration_topology_coordination
+  surface_classification: partial_declared_surface_mentions
+  source_bytes: 50333
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: align_prompt_then_exact_direct_root
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: config must contain exactly one SPECIFICATION directive
+    config_bindings: null
+- task_id: dfinity-subnet-splitting-v1
+  domain: distributed
+  category: reconfiguration_topology_coordination
+  surface_classification: partial_declared_surface_mentions
+  source_bytes: 50371
+  imported_config_count: 3
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: config_binding_adapter_gap
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: configured specification must begin with canonical Init /\ [][Next]_state decomposition
+    config_bindings: 'unsupported parameterized root operator definition: Gen(__size) == {}'
+- task_id: kafka-kraft-kip-853
+  domain: distributed
+  category: consensus_smr
+  surface_classification: empty_top_level_surface
+  source_bytes: 53643
+  imported_config_count: 2
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: config_binding_adapter_gap
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: 'config-only model value is not a simple identifier: Hosts'
+- task_id: bookkeeper-ledger-recovery
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 54021
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: retry_exact_direct_root
+  prior_tracked_probes:
+  - report: registry/declared-surface-config-binding-retry-v1.json
+    outcome: timeout
+  - report: registry/declared-surface-configured-spec-eighth1-v1.json
+    outcome: timeout
+  - report: registry/declared-surface-gold-probe-smallest7-v6.json
+    outcome: infrastructure_error
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: kafka-kraft-kip-996
+  domain: distributed
+  category: reconfiguration_topology_coordination
+  surface_classification: unsupported_parser_case
+  source_bytes: 58286
+  imported_config_count: 2
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: config_binding_adapter_gap
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: source module nesting is unbalanced
+    config_bindings: source module nesting is unbalanced
+- task_id: zookeeper-zab
+  domain: distributed
+  category: consensus_smr
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 68541
+  imported_config_count: 0
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: blocked_missing_upstream_config
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: kafka-replication-kraft-v3-5
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  surface_classification: empty_top_level_surface
+  source_bytes: 71955
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: align_prompt_then_exact_direct_root
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: config must contain exactly one SPECIFICATION directive
+    config_bindings: null
+- task_id: dfinity-ckbtc
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 84468
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: retry_exact_direct_root
+  prior_tracked_probes:
+  - report: registry/declared-surface-config-binding-retry-v1.json
+    outcome: infrastructure_error
+  - report: registry/declared-surface-gold-probe-smallest7-v6.json
+    outcome: infrastructure_error
+  adapter_diagnostics:
+    configured_spec_alias: config must contain exactly one SPECIFICATION directive
+    config_bindings: null
+- task_id: kraft-with-reconfiguration
+  domain: distributed
+  category: reconfiguration_topology_coordination
+  surface_classification: no_declared_surface_mentions
+  source_bytes: 87030
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: config_binding_adapter_gap
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: config must contain exactly one SPECIFICATION directive
+    config_bindings: source has an unterminated comment or string
+- task_id: byzantine-paxos-consistency-proof
+  domain: distributed
+  category: byzantine_agreement_broadcast
+  surface_classification: unsupported_parser_case
+  source_bytes: 103996
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: config_binding_adapter_gap
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: 'unsupported parameterized root operator definition: OpToRel(_\prec_, S) ==
+      {ss \in S \X S : ss[1] \prec ss[2]}'
+    config_bindings: 'unsupported parameterized root operator definition: OpToRel(_\prec_, S) == {ss \in
+      S \X S : ss[1] \prec ss[2]}'
+- task_id: zookeeper-system-3-7
+  domain: distributed
+  category: reconfiguration_topology_coordination
+  surface_classification: partial_declared_surface_mentions
+  source_bytes: 113205
+  imported_config_count: 0
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: blocked_missing_upstream_config
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: wildfire-cache-coherence
+  domain: concurrent
+  category: weak_memory
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 138207
+  imported_config_count: 0
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: blocked_missing_upstream_config
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
