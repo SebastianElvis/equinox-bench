@@ -7,7 +7,7 @@ mutants:
   changed_assumption: Fast commit ignores dependency agreement.
   distinguishing_witness: negative-fast-mismatched-deps
   machine_distinguished: true
-  audit_result_digest: sha256:dde1f562afcc8e4a9fe650222547a2557714a98a746fd045639ed7eb724ebbc7
+  audit_result_digest: sha256:d4965cf5483db108d37b0a1d2ed910f6999258e60aa935b7facc5530c86b49b8
   failed_gates:
   - negative_exclusion
 - mutant_id: fast-ignore-sequences
@@ -16,7 +16,7 @@ mutants:
   changed_assumption: Fast commit ignores sequence agreement.
   distinguishing_witness: negative-fast-mismatched-sequence
   machine_distinguished: true
-  audit_result_digest: sha256:3bd20ba504ce9d550efb4522fa939dff9b58440668f3ab2670b27866c805646a
+  audit_result_digest: sha256:eadba18b94716954857a1afe7c64375b5b86dddd0289bb5e0f918701cbab323f
   failed_gates:
   - negative_exclusion
   - over_specification
@@ -26,7 +26,7 @@ mutants:
   changed_assumption: A slow quorum may contain one replica.
   distinguishing_witness: negative-slow-without-reply
   machine_distinguished: true
-  audit_result_digest: sha256:f3dc55f23f28a35b9a06c87e190daba4b3171b52dd10313de9ff505a67d03e4a
+  audit_result_digest: sha256:8624288506e1fabbf8b74a21f7d31009d3741eceff93995f9cefa7c9c0fcac13
   failed_gates:
   - execution
   - negative_exclusion
@@ -41,7 +41,7 @@ mutants:
   changed_assumption: Slow entry keeps only the owner's dependencies.
   distinguishing_witness: positive-conflict-slow-first
   machine_distinguished: true
-  audit_result_digest: sha256:7088b96ecae42972e25fc45fc36bf6c474d3de0649224174ad6ec03418b9bddf
+  audit_result_digest: sha256:22ad36ca2263385a166cf450f02aa2da269b1f7ab48399fc5b17910773cddeba
   failed_gates:
   - execution
   - positive_inclusion
@@ -56,7 +56,7 @@ mutants:
   changed_assumption: Unavailable replicas may accept.
   distinguishing_witness: negative-accept-down
   machine_distinguished: true
-  audit_result_digest: sha256:6e5dfa1685b619a06ff3433c20ba6ec28f17ca7c90972e6f85f0dee45ee36d1b
+  audit_result_digest: sha256:3efb31be41ca1fcb29dd9d7ae6e79eb7985fd95af7347350eb9a0e2a7c5f3157
   failed_gates:
   - execution
   - negative_exclusion
@@ -68,7 +68,7 @@ mutants:
   changed_assumption: One phase-two vote can commit.
   distinguishing_witness: negative-slow-commit-one-vote
   machine_distinguished: true
-  audit_result_digest: sha256:d92384501e293a6ee456ff18ddaaee73b3063dd6135fda4e7d36a0b1c1a9c3de
+  audit_result_digest: sha256:0912b10593195e20b72209d8b6f446781f76ca7c67eda425d79d560deb8749ab
   failed_gates:
   - negative_exclusion
   - over_specification
@@ -79,7 +79,7 @@ mutants:
   changed_assumption: Learning is allowed before commitment.
   distinguishing_witness: negative-learn-before-commit
   machine_distinguished: true
-  audit_result_digest: sha256:d1edbf03c4fbc114e6e9614f70a6bfa85e5659dd0584ee867744255b9c6eba2a
+  audit_result_digest: sha256:163abc8bd51ed9adae787360aafe52735ddb3fa10e10793a126acc3656cb8cf7
   failed_gates:
   - execution
   - negative_exclusion
@@ -92,7 +92,7 @@ mutants:
   changed_assumption: Recovery does not increment its ballot.
   distinguishing_witness: positive-recovery-start
   machine_distinguished: true
-  audit_result_digest: sha256:d645e77cd18dcbd75e0e880558f623ee0576caf9a08b03b665f2d59433cf6962
+  audit_result_digest: sha256:9b05fc97ec8846908ac1f4cdea9859120cf79c88e22a2bd0c0990d345e4ec859
   failed_gates:
   - execution
   - positive_inclusion
@@ -108,7 +108,7 @@ mutants:
   changed_assumption: Recovery may start from idle.
   distinguishing_witness: negative-recover-idle
   machine_distinguished: true
-  audit_result_digest: sha256:ed35d3e961d7139aec4d3f566fe3e3334a47eb821cf471e692af5f5bd443dde2
+  audit_result_digest: sha256:b6c0d4ee3dd4312a0792253d1443358799c00ab08c7df0338634b791a871f368
   failed_gates:
   - execution
   - negative_exclusion
@@ -122,7 +122,7 @@ mutants:
   changed_assumption: Unavailable replicas may send prepare replies.
   distinguishing_witness: negative-prepare-down
   machine_distinguished: true
-  audit_result_digest: sha256:683f0a72564d7013bb6f5623a9b1e204ea5bb29c5f0b43dc44ccfad25a9342ca
+  audit_result_digest: sha256:feb8b0f0628ed80c9a4dbda415579f6119c216ba729c3f725141e33221ef5a7f
   failed_gates:
   - execution
   - negative_exclusion
@@ -134,7 +134,7 @@ mutants:
   changed_assumption: Recovery finishes after any reply.
   distinguishing_witness: negative-finish-without-majority
   machine_distinguished: true
-  audit_result_digest: sha256:02258b44353a93adaf6fd1a97754c2dbaa174ac9edd0a390dc33496acf3b354b
+  audit_result_digest: sha256:be5746188b7a4e8b9255b7b53a82fdfd0d5bb9641cddeafb93fb118e9b1ce12b
   failed_gates:
   - negative_exclusion
   - over_specification
@@ -144,7 +144,7 @@ mutants:
   changed_assumption: Resolution has no fairness.
   distinguishing_witness: no-resolve
   machine_distinguished: true
-  audit_result_digest: sha256:dfd41cf7436bd4c70b0fa6f388b7c58ca92d0f62f17930dd5595adbe7f69a22c
+  audit_result_digest: sha256:961fc6e69f62aaff7089757109064b8303eb1b7850ac46b7d9fd309b2e312b04
   failed_gates:
   - liveness
 - mutant_id: omit-learn-fairness
@@ -153,6 +153,7 @@ mutants:
   changed_assumption: Decision learning has no fairness.
   distinguishing_witness: no-learn
   machine_distinguished: true
-  audit_result_digest: sha256:8bfb915f1de7ed187b1e500f94a8090597d0fb37b858527e7588b03be3728890
+  audit_result_digest: sha256:1e76bdad53733baf6a5189ddb3a9e9a45a78fb30150ce1a71bc936196a6c239c
   failed_gates:
+  - negative_exclusion
   - liveness

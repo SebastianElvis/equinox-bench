@@ -1,7 +1,7 @@
 # Dependency-sensitive leaderless commit exact-contract refreeze
 
-Status: static preparation complete; executable evidence pending serialized
-TLC release.
+Status: direct TLA+ contract refrozen and networkless Docker verified; genuine
+PlusCal parity remains a release blocker.
 
 ## Contract repair
 
@@ -46,17 +46,36 @@ license, TLA+ Examples index, later recovery critique, and the explanation of
 why dependency/sequence reconciliation and bounded recovery make the task an
 expert discriminator.
 
-## Post-release plan
+## Executable refreeze
 
-1. Run evaluator API/SANY validation and freeze the resulting task digest.
-2. Score the direct oracle with one TLC worker.
-3. Replay all 42 traces and refreeze all 13 retained-mutant witnesses.
-4. Run controlled `Safety == FALSE` and `Liveness == FALSE` submissions and
-   require isolated safety-only and liveness-only failures.
-5. Re-audit all six fairness cases and record the projected-unfair
-   auxiliary-state limitation if it remains.
-6. Build and translate a genuine PlusCal golden or retain PlusCal parity as an
-   explicit release blocker.
+- Corrected pre-normalization task digest:
+  `sha256:3a9944801b32a885d71df93f684746ffb08a5d8896a33c27fe4e455dd722d4fc`.
+- Final normalized task digest:
+  `sha256:2820645100593a4c8d11103650ace92d1fe14d3039db4329c351dd3eacda9438`.
+- The direct oracle passes all ten mandatory gates both locally and in the
+  digest-pinned, networkless evaluator image.
+- All 42 traces pass: 20 positive and 22 negative.
+- All 13 retained mutants are distinguished at the single corrected
+  pre-normalization digest; the consolidated kill rate is 1.0.
+- The seven liveness checks pass, covering the six declared fairness cases
+  plus the exact candidate-fairness check.
+- Controlled `Safety == FALSE` and `Liveness == FALSE` evaluations fail only
+  their corresponding mandatory gates. The controls were temporary,
+  byte-restored edits of a copied oracle; the retained mutant is unchanged.
 
-No Java, translator, SANY, TLC, API audit, Docker, or executable result is
-claimed by this preparation note.
+The three public configurations now express `TypeOK` and `Safety` as separate
+singular `INVARIANT` directives. This is TLC-equivalent to the previous
+`INVARIANTS TypeOK Safety` line, but it lets the evaluator's refinement wrapper
+strip both public invariants. Without that correction, a controlled false
+candidate `Safety` also contaminated the over-specification diagnostic.
+
+## Remaining blocker
+
+No genuine PlusCal package or executable `--algorithm`/`--fair algorithm`
+source exists for this task. The ten required observable actions include
+attribute-merging fast/slow resolution and higher-ballot recovery actions whose
+atomic boundaries must remain exact. A PlusCal model cannot be claimed by
+wrapping the direct TLA+ actions or by splitting those transitions into
+additional visible steps. Release therefore remains blocked on authoring,
+translating, and replaying a genuine exact-action PlusCal realization through
+the same 42 traces, 13 mutants, and pinned Docker evaluator.
