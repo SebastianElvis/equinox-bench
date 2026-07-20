@@ -50,13 +50,26 @@ medium, and 21 edge distinct states and 1,078 aggregate distinct states.
 The old seed-1 frontier baseline predates prompt version 1.1 and remains
 historical. It must not be reported as calibration for this frozen task.
 
-## Remaining release blocker
+## Controlled candidate-property evidence
 
-Controlled candidate-property submissions remain to be added and scored.
-`Safety == FALSE` must fail only the candidate safety gate, and
-`Liveness == FALSE` must fail only the candidate liveness gate. Until those
-counterfactuals pass, this task remains static-ready plus executable evidence;
-it is not counted as fully refrozen in the global readiness totals.
+Persistent direct-TLA+ controls now preserve the oracle module byte for byte
+except for the intended property definition. Both packages validate against
+the public submission contract and were scored at the frozen task digest in
+the pinned networkless image with eight TLC workers.
+
+- `safety-false` defines `Safety == FALSE`. All nine other gate families pass;
+  only `safety` fails. Its evaluator submission digest is
+  `sha256:bf73e38800855e2deed54b3a78926ab61f9b4f1e03ca4255c1b6f540a23eefb0`,
+  and `safety-false-score.json` has SHA-256
+  `44bb230a1e3326cf5b5adcdcf0daf01892f0915ed3052122d2bba62a9f24fd9b`.
+- `liveness-false` defines `Liveness == FALSE`. All nine other gate families
+  pass; only `liveness` fails. Its evaluator submission digest is
+  `sha256:54f982d18430625a0dac92777880b1b7440268ec3721735dedb941c280e0bd11`,
+  and `liveness-false-score.json` has SHA-256
+  `7b7e85cefa1426216595f733d5485c3b7c70e503b677974a064d2ac4c9255ca0`.
+
+Each control explores 1,035 aggregate distinct states. These isolated
+counterfactual verdicts close the final task-local refreeze blocker.
 
 ## Provenance
 
