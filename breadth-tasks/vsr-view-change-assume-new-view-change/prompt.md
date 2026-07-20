@@ -11,9 +11,10 @@ bounds explicit liveness pauses.
 
 Maintain `replicas`, bag `messages`, and per-replica status, log, view,
 operation number, commit number, peer operation numbers, last normal view,
-received start/do-view-change evidence, and flags for sent view-change
-messages. `no_progress` and its counter control which replicas can step;
-auxiliary variables track timer changes and acknowledged commands.
+and flags for sent do-view-change and start-view messages. Received
+view-change evidence remains in the message bag rather than in separate
+receive-set variables. `no_progress` and its counter control which replicas
+can step; auxiliary variables track timer changes and acknowledged commands.
 
 ## Communication
 
@@ -63,9 +64,9 @@ Expose constants `ReplicaCount`, `Values`, `StartViewOnTimerLimit`,
 `PrepareOkMsg`, `StartViewChangeMsg`, `DoViewChangeMsg`, `StartViewMsg`,
 `Nil`; variables `replicas`, `messages`, `rep_status`, `rep_log`,
 `rep_view_number`, `rep_op_number`, `rep_commit_number`,
-`rep_peer_op_number`, `rep_last_normal_view`, `rep_svc_recv`, `rep_dvc_recv`,
-`rep_sent_dvc`, `rep_sent_sv`, `no_progress`, `no_progress_ctr`, `aux_svc`,
-`aux_client_acked`; and the source actions `Init`, `ReceiveClientRequest`,
+`rep_peer_op_number`, `rep_last_normal_view`, `rep_sent_dvc`, `rep_sent_sv`,
+`no_progress`, `no_progress_ctr`, `aux_svc`, `aux_client_acked`; and the
+source actions `Init`, `ReceiveClientRequest`,
 `ReceivePrepareMsg`, `ReceivePrepareOkMsg`, `ExecuteOp`, `TimerSendSVC`,
 `ReceiveHigherSVC`, `ReceiveMatchingSVC`, `SendDVC`, `ReceiveHigherDVC`,
 `ReceiveMatchingDVC`, `ValidDvc(r,m)`, `HighestLog(r)`, `SendSV`,

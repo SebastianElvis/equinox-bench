@@ -1,0 +1,161 @@
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+from tla_agent_bench.breadth import validate_breadth_task
+from tla_agent_bench.breadth_semantic import (
+    ObservableSemanticContract,
+    extract_constant_config,
+)
+from tla_agent_bench.io import load_model
+
+
+ROOT = Path(__file__).resolve().parents[1]
+TASKS = {
+    "vsr-view-change-incremental-resend": {
+        "module": "VR_INC_RESEND",
+        "root": (
+            "upstream/vsr-revisited/paper/analysis/01-view-changes/"
+            "VR_INC_RESEND.tla"
+        ),
+        "view_variables": [
+            "rep_sent_svc",
+            "rep_sent_dvc",
+            "rep_sent_sv",
+            "rep_recv_dvc",
+        ],
+    },
+    "vsr-view-change-assume-new-view-change": {
+        "module": "VR_ASSUME_NEWVIEWCHANGE",
+        "root": (
+            "upstream/vsr-revisited/paper/analysis/01-view-changes/"
+            "VR_ASSUME_NEWVIEWCHANGE.tla"
+        ),
+        "view_variables": ["rep_sent_dvc", "rep_sent_sv"],
+    },
+}
+
+CONSTANTS = [
+    "ReplicaCount",
+    "Values",
+    "StartViewOnTimerLimit",
+    "NoProgressChangeLimit",
+    "Normal",
+    "ViewChange",
+    "PrepareMsg",
+    "PrepareOkMsg",
+    "StartViewChangeMsg",
+    "DoViewChangeMsg",
+    "StartViewMsg",
+    "Nil",
+]
+
+COMMON_VARIABLES = [
+    "replicas",
+    "messages",
+    "rep_status",
+    "rep_log",
+    "rep_view_number",
+    "rep_op_number",
+    "rep_commit_number",
+    "rep_peer_op_number",
+    "rep_last_normal_view",
+]
+
+TAIL_VARIABLES = [
+    "no_progress",
+    "no_progress_ctr",
+    "aux_svc",
+    "aux_client_acked",
+]
+
+
+@pytest.mark.parametrize("task_id", TASKS)
+def test_vsr_variant_contract_matches_exact_upstream_declarations(
+    task_id: str,
+) -> None:
+    metadata = TASKS[task_id]
+    package = ROOT / "breadth-tasks" / task_id
+    task, result = validate_breadth_task(package / "breadth-task.yaml")
+    contract = load_model(
+        package / "semantic-contract.yaml", ObservableSemanticContract
+    )
+
+    assert task.task_id == task_id
+    assert result["prompt_verified"] is True
+    assert contract.oracle_module == metadata["module"]
+    assert contract.candidate_module == "Solution"
+    assert contract.constants == CONSTANTS
+    assert contract.variables == [
+        *COMMON_VARIABLES,
+        *metadata["view_variables"],
+        *TAIL_VARIABLES,
+    ]
+    assert contract.oracle_state_constraint is None
+    assert contract.candidate_state_constraint is None
+
+
+@pytest.mark.parametrize("task_id", TASKS)
+def test_vsr_variant_scope_is_three_replicas_and_one_timer_change(
+    task_id: str,
+) -> None:
+    package = ROOT / "breadth-tasks" / task_id
+    finite_config = (package / "semantic-small.cfg").read_text(encoding="utf-8")
+    constants = extract_constant_config(finite_config)
+
+    assert "ReplicaCount = 3" in constants
+    assert "Values = {v1}" in constants
+    assert "StartViewOnTimerLimit = 1" in constants
+    assert "NoProgressChangeLimit = 0" in constants
+    assert "SPECIFICATION" not in constants
+    assert "INVARIANT" not in constants
+
+
+@pytest.mark.parametrize("task_id", TASKS)
+def test_vsr_variant_gold_is_a_module_header_rename_only(task_id: str) -> None:
+    metadata = TASKS[task_id]
+    package = ROOT / "breadth-tasks" / task_id
+    oracle = (package / metadata["root"]).read_text(encoding="utf-8")
+    old_header = f"MODULE {metadata['module']}"
+    new_header = "MODULE Solution"
+
+    assert oracle.count(old_header) == 1
+    gold = oracle.replace(old_header, new_header, 1)
+    assert gold.count(new_header) == 1
+    assert gold.replace(new_header, old_header, 1) == oracle
+    assert "\nReceiveHigherDVC ==" in oracle
+
+
+def test_variant_sources_retain_their_distinguishing_view_change_rules() -> None:
+    inc_package = ROOT / "breadth-tasks/vsr-view-change-incremental-resend"
+    assume_package = (
+        ROOT / "breadth-tasks/vsr-view-change-assume-new-view-change"
+    )
+    incremental = (inc_package / TASKS[inc_package.name]["root"]).read_text(
+        encoding="utf-8"
+    )
+    assume = (assume_package / TASKS[assume_package.name]["root"]).read_text(
+        encoding="utf-8"
+    )
+
+    assert "\nResendSVC ==" in incremental
+    assert "\nResendSVC ==" not in assume
+    assert "![r] = View(r) + 1" in incremental
+    assert "![r] = m.view_number" in assume
+
+
+def test_variant_prompts_expose_the_exact_source_api() -> None:
+    inc_prompt = (
+        ROOT / "breadth-tasks/vsr-view-change-incremental-resend/prompt.md"
+    ).read_text(encoding="utf-8")
+    assume_prompt = (
+        ROOT
+        / "breadth-tasks/vsr-view-change-assume-new-view-change/prompt.md"
+    ).read_text(encoding="utf-8")
+
+    assert "`ReceiveMatchingSVC`, `ResendSVC`, `SendDVC`" in inc_prompt
+    assert "`rep_svc_recv`" not in assume_prompt
+    assert "`rep_dvc_recv`" not in assume_prompt
+    assert "`rep_sent_dvc`, `rep_sent_sv`" in assume_prompt
