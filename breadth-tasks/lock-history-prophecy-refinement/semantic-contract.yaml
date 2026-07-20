@@ -1,0 +1,16 @@
+schema_version: '1.0'
+oracle_module: LockHS
+candidate_module: Solution
+constants: []
+variables:
+- h_turn
+- s
+- lock
+- pc
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+oracle_init_operator_path:
+- InitHS
+oracle_next_operator_path:
+- NextHS
