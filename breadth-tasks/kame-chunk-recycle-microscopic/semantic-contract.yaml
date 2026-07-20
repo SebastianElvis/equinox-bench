@@ -1,0 +1,28 @@
+schema_version: '1.0'
+oracle_module: ChunkRecycle_microscopic
+candidate_module: Solution
+constants:
+- FreeBeforeLookup
+- MaxGen
+- 'Null'
+- NumUnits
+- SinglePayout
+- Threads
+variables:
+- allocGenOf
+- backOff
+- chunkSpan
+- claim
+- dBase
+- dBaseOff
+- dExpectGen
+- dPalloc
+- dUnit
+- gen
+- palloc
+- pc
+- ready
+- staleRead
+init_operator: Init
+next_operator: Next
+allow_stuttering: true

@@ -1,0 +1,22 @@
+schema_version: '1.0'
+oracle_module: FabricCompletion
+candidate_module: Solution
+constants:
+- Ids
+- MaxInflight
+- MaxOps
+variables:
+- bufPinned
+- conn
+- cqe
+- gen
+- inflight
+- issued
+- kind
+- lateCqes
+- replySet
+- ringInflight
+- status
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
