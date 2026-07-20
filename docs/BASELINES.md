@@ -141,6 +141,19 @@ Fable's observed mandatory-package success is now 0/3 across the selected
 hard breadth pilots. This is not a 150-task score. See the full
 [CCF seed-1 calibration record](calibration/ccf-raft-seed1.md).
 
+On KAME chunk allocation, Fable 5 reached 282,376 runtime-metered tokens in
+530.167 seconds and produced no submission file. It fails the planned token
+and package gates; syntax and behavior are unassessed and all prototype score
+fields remain null.
+
+| Task | Agent/model | Seed | Runtime / tokens | Diagnostic outcome |
+|---|---|---:|---|---|
+| KAME chunk allocation | Claude Code 2.1.214 / Fable 5 | 1 | 530.167 s / 282,376 runtime-metered | token limit; no submission |
+
+Fable's observed mandatory-package success is 0/4 across the selected hard
+breadth pilots. This is not a 150-task score. See the full
+[KAME seed-1 calibration record](calibration/kame-chunk-allocation-seed1.md).
+
 ## Historical post-attestation runner evidence
 
 The following runs were launched only after the runner verified the official
