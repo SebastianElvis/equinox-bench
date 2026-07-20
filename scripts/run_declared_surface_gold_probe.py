@@ -17,7 +17,7 @@ import subprocess
 import tempfile
 from datetime import date
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any, Callable, Sequence
 
 import yaml
 
@@ -50,7 +50,7 @@ ROOT_NULLARY_OPERATOR = re.compile(
     r"^([A-Za-z][A-Za-z0-9_]*)[ \t]*=="
 )
 ROOT_PARAMETERIZED_OPERATOR = re.compile(
-    r"^([A-Za-z][A-Za-z0-9_]*)[ \t]*\("
+    r"^([A-Za-z][A-Za-z0-9_]*)[ \t]*\(([^)\r\n]*)\)[ \t]*=="
 )
 MODULE_HEADER_TEXT = re.compile(
     r"^[ \t]*-{4,}[ \t]+MODULE[ \t]+"
@@ -69,6 +69,9 @@ WRAPPER_RESERVED_IDENTIFIERS = {
 }
 NULLARY_OVERRIDE_RETRY_MODE = "audited_root_nullary_self_assignment_v1"
 CONFIG_BINDING_RETRY_MODE = "audited_source_grounded_config_bindings_v1"
+SANY_OPERATOR_EXPORT_MODE = "source_grounded_sany_operator_export_v1"
+SANY_OPERATOR_EXPORT_RANK_LIMIT = 18
+SANY_OPERATOR_EXPORT_MODULE = "SemanticOperatorExportPreflight"
 
 
 def sha256(content: bytes) -> str:
@@ -128,24 +131,257 @@ def has_init_next(source: bytes) -> bool:
     return found == {"Init", "Next"}
 
 
+def _imported_module_inventory(
+    probe: dict[str, Any],
+    *,
+    root: Path = ROOT,
+) -> list[dict[str, Any]]:
+    """Return the manifest-attested TLA+ closure used by SANY.
+
+    The evaluator flattens imported modules by filename.  The preflight does
+    the same, rejecting collisions and any manifest/hash drift before SANY is
+    allowed to resolve exported names.
+    """
+
+    manifest_path = root / probe["manifest_path"]
+    manifest_bytes = manifest_path.read_bytes()
+    manifest = load_yaml(manifest_path)
+    package = manifest_path.parent
+    inventory: list[dict[str, Any]] = []
+    filenames: set[str] = set()
+    module_names: set[str] = set()
+    module_roles = {"root", "dependency", "external_dependency"}
+    for item in manifest.get("local_files", []):
+        if item.get("role") not in module_roles or not str(
+            item.get("local_path", "")
+        ).endswith(".tla"):
+            continue
+        local_path = item.get("local_path")
+        expected_hash = item.get("sha256")
+        if not isinstance(local_path, str) or not isinstance(expected_hash, str):
+            raise ValueError(
+                f"{probe['task_id']}: imported spec lacks path/hash evidence"
+            )
+        path = package / local_path
+        if path.is_symlink() or not path.is_file():
+            raise ValueError(
+                f"{probe['task_id']}: imported spec must be a regular file: "
+                f"{local_path}"
+            )
+        content = path.read_bytes()
+        if sha256(content) != expected_hash:
+            raise ValueError(
+                f"{probe['task_id']}: imported spec hash drift: {local_path}"
+            )
+        headers = list(MODULE_HEADER.finditer(content))
+        if not headers:
+            raise ValueError(
+                f"{probe['task_id']}: imported spec must have an outer "
+                f"module header: {local_path}"
+            )
+        module_name = headers[0].group(2).decode("ascii")
+        filename = path.name
+        if filename != f"{module_name}.tla":
+            raise ValueError(
+                f"{probe['task_id']}: module/file mismatch in {local_path}"
+            )
+        if filename in filenames or module_name in module_names:
+            raise ValueError(
+                f"{probe['task_id']}: ambiguous flattened module: {module_name}"
+            )
+        filenames.add(filename)
+        module_names.add(module_name)
+        inventory.append(
+            {
+                "module": module_name,
+                "local_path": (package / local_path).relative_to(root).as_posix(),
+                "sha256": expected_hash,
+                "bytes": len(content),
+            }
+        )
+    inventory.sort(key=lambda item: (item["module"], item["local_path"]))
+    if probe["module_name"] not in module_names:
+        raise ValueError(
+            f"{probe['task_id']}: root module is absent from imported closure"
+        )
+    probe_manifest_hash = probe.get("manifest_sha256")
+    actual_manifest_hash = sha256(manifest_bytes)
+    if (
+        probe_manifest_hash is not None
+        and probe_manifest_hash != actual_manifest_hash
+    ):
+        raise ValueError(f"{probe['task_id']}: manifest hash drift")
+    return inventory
+
+
+def _render_operator_export_preflight(module_name: str) -> str:
+    """Render the fixed SANY-only export query for an immutable root."""
+
+    return (
+        f"---- MODULE {SANY_OPERATOR_EXPORT_MODULE} ----\n"
+        f"EXTENDS {module_name}\n\n"
+        "ExportedInit == Init\n"
+        "ExportedNext == Next\n"
+        "====\n"
+    )
+
+
+def infer_sany_exported_init_next(
+    probe: dict[str, Any],
+    *,
+    root: Path = ROOT,
+    jar_path: Path | None = None,
+    timeout_seconds: int = TIMEOUT_SECONDS,
+    run_command: Callable[..., subprocess.CompletedProcess[str]] = subprocess.run,
+) -> dict[str, Any]:
+    """Ask pinned SANY whether a root exports nullary ``Init`` and ``Next``.
+
+    This handles operators inherited through transitive ``EXTENDS`` or an
+    unnamed top-level ``INSTANCE`` without textually guessing their origin.
+    A named instance does not export unqualified names and therefore fails.
+    """
+
+    if timeout_seconds < 1 or timeout_seconds > TIMEOUT_SECONDS:
+        raise ValueError("SANY operator-export timeout must be between 1 and 60")
+    source_path = root / probe["source_path"]
+    source_bytes = source_path.read_bytes()
+    if sha256(source_bytes) != probe["source_sha256"]:
+        raise ValueError(f"{probe['task_id']}: source hash drift")
+    inventory = _imported_module_inventory(probe, root=root)
+    jar = (jar_path or (root / "tools" / "tla2tools.jar")).resolve()
+    if jar.is_symlink() or not jar.is_file():
+        raise ValueError("pinned TLA+ Tools JAR is unavailable")
+    jar_bytes = jar.read_bytes()
+    wrapper = _render_operator_export_preflight(probe["module_name"])
+    wrapper_bytes = wrapper.encode("utf-8")
+
+    with tempfile.TemporaryDirectory(prefix="operator-export-preflight-") as raw:
+        work = Path(raw)
+        for item in inventory:
+            source = root / item["local_path"]
+            shutil.copyfile(source, work / f"{item['module']}.tla")
+        wrapper_name = f"{SANY_OPERATOR_EXPORT_MODULE}.tla"
+        (work / wrapper_name).write_bytes(wrapper_bytes)
+        command = [
+            "java",
+            "-cp",
+            str(jar),
+            "tla2sany.SANY",
+            wrapper_name,
+        ]
+        try:
+            process = run_command(
+                command,
+                cwd=work,
+                text=True,
+                capture_output=True,
+                timeout=timeout_seconds,
+                check=False,
+            )
+            stdout = process.stdout or ""
+            stderr = process.stderr or ""
+            combined = stdout + "\n" + stderr
+            timed_out = False
+            passed = process.returncode == 0 and not any(
+                marker in combined
+                for marker in (
+                    "Fatal errors while parsing",
+                    "*** Errors:",
+                    "AbortException",
+                )
+            )
+            exit_code = process.returncode
+        except subprocess.TimeoutExpired as error:
+            stdout = error.stdout or ""
+            stderr = error.stderr or ""
+            if isinstance(stdout, bytes):
+                stdout = stdout.decode("utf-8", errors="replace")
+            if isinstance(stderr, bytes):
+                stderr = stderr.decode("utf-8", errors="replace")
+            timed_out = True
+            passed = False
+            exit_code = None
+
+    manifest_path = root / probe["manifest_path"]
+    evidence = {
+        "mode": SANY_OPERATOR_EXPORT_MODE,
+        "passed": passed,
+        "root": {
+            "module": probe["module_name"],
+            "source_path": probe["source_path"],
+            "source_sha256": probe["source_sha256"],
+        },
+        "manifest": {
+            "path": probe["manifest_path"],
+            "sha256": sha256(manifest_path.read_bytes()),
+        },
+        "module_closure": inventory,
+        "operators": {
+            "init": {
+                "name": "Init",
+                "preflight_reference": "Init",
+                "export_alias": "ExportedInit",
+            },
+            "next": {
+                "name": "Next",
+                "preflight_reference": "Next",
+                "export_alias": "ExportedNext",
+            },
+        },
+        "preflight_module": {
+            "module": SANY_OPERATOR_EXPORT_MODULE,
+            "sha256": sha256(wrapper_bytes),
+        },
+        "toolchain": {
+            "jar_sha256": sha256(jar_bytes),
+            "sany_class": "tla2sany.SANY",
+        },
+        "result": {
+            "exit_code": exit_code,
+            "timed_out": timed_out,
+            "stdout_sha256": sha256(stdout.encode("utf-8")),
+            "stderr_sha256": sha256(stderr.encode("utf-8")),
+        },
+    }
+    if not passed:
+        raise ValueError(
+            f"{probe['task_id']}: SANY did not verify exported Init/Next "
+            f"(exit={exit_code}, timed_out={timed_out})"
+        )
+    return evidence
+
+
 def select_probes(
     *,
     root: Path = ROOT,
     audit_path: Path = AUDIT,
     count: int = PROBE_COUNT,
     exclude_task_ids: set[str] | None = None,
+    sany_operator_export_preflight: bool = False,
+    operator_export_rank_limit: int = SANY_OPERATOR_EXPORT_RANK_LIMIT,
+    jar_path: Path | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Return the smallest eligible roots and explicit excluded records."""
 
+    if operator_export_rank_limit < 1:
+        raise ValueError("operator-export rank limit must be positive")
     audit = load_yaml(audit_path)
     excluded_ids = exclude_task_ids or set()
     eligible: list[dict[str, Any]] = []
     excluded: list[dict[str, Any]] = []
-    for record in audit["tasks"]:
-        if record["classification"] != CLASSIFICATION:
-            continue
-        if record["semantic_contract_evidence"]["present"]:
-            continue
+    candidates = [
+        record
+        for record in audit["tasks"]
+        if record["classification"] == CLASSIFICATION
+        and not record["semantic_contract_evidence"]["present"]
+    ]
+    candidates.sort(
+        key=lambda record: (
+            (root / record["root"]["local_path"]).stat().st_size,
+            record["task_id"],
+        )
+    )
+    for raw_rank, record in enumerate(candidates, start=1):
         task_id = record["task_id"]
         source_path = root / record["root"]["local_path"]
         manifest_path = root / record["manifest_path"]
@@ -158,9 +394,41 @@ def select_probes(
             reason = "working_tree_semantic_contract_present"
         elif sha256(source) != record["root"]["sha256"]:
             reason = "source_hash_mismatch"
-        elif not has_init_next(source):
+        operator_evidence: dict[str, Any] | None = None
+        if reason is None and has_init_next(source):
+            operator_evidence = {
+                "mode": "textual_root_definitions_v1",
+                "root": {
+                    "module": record["root"]["module_name"],
+                    "source_path": record["root"]["local_path"],
+                    "source_sha256": record["root"]["sha256"],
+                },
+                "operators": {"init": "Init", "next": "Next"},
+            }
+        elif (
+            reason is None
+            and sany_operator_export_preflight
+            and raw_rank <= operator_export_rank_limit
+        ):
+            preliminary = {
+                "task_id": task_id,
+                "manifest_path": record["manifest_path"],
+                "package_path": str(Path(record["manifest_path"]).parent),
+                "source_path": record["root"]["local_path"],
+                "source_sha256": record["root"]["sha256"],
+                "module_name": record["root"]["module_name"],
+            }
+            try:
+                operator_evidence = infer_sany_exported_init_next(
+                    preliminary,
+                    root=root,
+                    jar_path=jar_path,
+                )
+            except ValueError:
+                reason = "sany_init_next_export_not_verified"
+        elif reason is None:
             reason = "init_next_not_verified"
-        else:
+        if reason is None:
             try:
                 verified_header_rename(source, record["root"]["module_name"])
             except ValueError:
@@ -175,6 +443,7 @@ def select_probes(
                     "task_id": task_id,
                     "source_bytes": len(source),
                     "reason": reason,
+                    "operator_export_candidate_rank": raw_rank,
                 }
             )
             continue
@@ -194,6 +463,8 @@ def select_probes(
                 "config_local_path": config["local_path"],
                 "config_upstream_path": config["upstream_path"],
                 "config_sha256": config["sha256"],
+                "init_next_operator_evidence": operator_evidence,
+                "operator_export_candidate_rank": raw_rank,
             }
         )
     eligible.sort(key=lambda item: (item["source_bytes"], item["task_id"]))
@@ -301,16 +572,70 @@ def _root_operator_definitions(source_text: str) -> dict[str, list[dict[str, Any
             continue
         parameterized = ROOT_PARAMETERIZED_OPERATOR.match(line)
         if parameterized is not None:
+            parameters = [
+                item.strip() for item in parameterized.group(2).split(",")
+            ]
+            if not parameters or any(
+                re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", item) is None
+                for item in parameters
+            ):
+                raise ValueError(
+                    "unsupported parameterized root operator definition: "
+                    + original_lines[line_number - 1].strip()
+                )
             definitions.setdefault(parameterized.group(1), []).append(
                 {
                     "line": line_number,
                     "text": original_lines[line_number - 1].strip(),
-                    "arity": "parameterized",
+                    "arity": len(parameters),
                 }
             )
     if depth != 0:
         raise ValueError("source module nesting is unbalanced")
     return definitions
+
+
+def _constant_declaration_signatures(
+    declaration_text: str,
+) -> list[tuple[str, int]]:
+    """Parse a TLA+ constant declaration without guessing operator arities."""
+
+    signatures: list[tuple[str, int]] = []
+    position = 0
+    declaration = re.compile(
+        r"([A-Za-z][A-Za-z0-9_]*)"
+        r"(?:\(\s*(_(?:\s*,\s*_)*)\s*\))?"
+    )
+    whitespace = re.compile(r"\s*")
+    while position < len(declaration_text):
+        position = whitespace.match(declaration_text, position).end()
+        if position == len(declaration_text):
+            break
+        match = declaration.match(declaration_text, position)
+        if match is None:
+            excerpt = declaration_text[position : position + 40].strip()
+            raise ValueError(
+                "unsupported constant declaration syntax near: " + excerpt
+            )
+        placeholders = match.group(2)
+        arity = 0 if placeholders is None else placeholders.count("_")
+        signatures.append((match.group(1), arity))
+        position = whitespace.match(declaration_text, match.end()).end()
+        if position == len(declaration_text):
+            break
+        if declaration_text[position] != ",":
+            excerpt = declaration_text[position : position + 40].strip()
+            raise ValueError(
+                "unsupported constant declaration syntax near: " + excerpt
+            )
+        position += 1
+        if whitespace.match(declaration_text, position).end() == len(
+            declaration_text
+        ):
+            raise ValueError("constant declaration has a trailing comma")
+    if not signatures:
+        raise ValueError("empty constant declaration")
+    return signatures
 
 
 def _root_constant_declarations(source_text: str) -> dict[str, dict[str, Any]]:
@@ -345,10 +670,56 @@ def _root_constant_declarations(source_text: str) -> dict[str, dict[str, Any]]:
             pieces.append(lines[index])
             index += 1
         declaration_text = "\n".join(pieces)
+        signatures = _constant_declaration_signatures(declaration_text)
+        for name, arity in signatures:
+            if name in declarations:
+                raise ValueError(f"duplicate root constant declaration: {name}")
+            declarations[name] = {
+                "line": start,
+                "text": original[start - 1].strip(),
+                "arity": arity,
+            }
+    if depth != 0:
+        raise ValueError("source module nesting is unbalanced")
+    return declarations
+
+
+def _root_variable_declarations(source_text: str) -> dict[str, dict[str, Any]]:
+    """Return conservative outer-module variable declaration evidence."""
+
+    stripped = _strip_tla_comments_and_strings(source_text)
+    original = source_text.splitlines()
+    lines = stripped.splitlines()
+    declarations: dict[str, dict[str, Any]] = {}
+    depth = 0
+    index = 0
+    while index < len(lines):
+        line = lines[index]
+        if MODULE_HEADER_TEXT.fullmatch(line):
+            depth += 1
+            index += 1
+            continue
+        if MODULE_END_TEXT.fullmatch(line):
+            depth -= 1
+            index += 1
+            continue
+        match = re.match(r"^VARIABLES?\b(.*)$", line) if depth == 1 else None
+        if match is None:
+            index += 1
+            continue
+        pieces = [match.group(1)]
+        start = index + 1
+        index += 1
+        while index < len(lines) and (
+            not lines[index].strip() or lines[index][:1].isspace()
+        ):
+            pieces.append(lines[index])
+            index += 1
+        declaration_text = "\n".join(pieces)
         names = re.findall(r"\b([A-Za-z][A-Za-z0-9_]*)\b", declaration_text)
         for name in names:
             if name in declarations:
-                raise ValueError(f"duplicate root constant declaration: {name}")
+                raise ValueError(f"duplicate root variable declaration: {name}")
             declarations[name] = {
                 "line": start,
                 "text": original[start - 1].strip(),
@@ -377,6 +748,126 @@ def _direct_extended_modules(source_text: str) -> list[str]:
     if depth != 0:
         raise ValueError("source module nesting is unbalanced")
     return modules
+
+
+def _audited_config_operator_scope(
+    *,
+    probe: dict[str, Any],
+    package: Path,
+    root: Path,
+    assignments: list[dict[str, Any]],
+    model_values: dict[str, str],
+    root_definitions: dict[str, list[dict[str, Any]]],
+) -> tuple[dict[str, Any], dict[str, Any] | None]:
+    """Recover a finite operator scope from the pinned cfg companion module.
+
+    TLC model configs conventionally pair ``Model.cfg`` with ``Model.tla``.
+    This path is accepted only when that exact local module directly extends
+    the oracle, declares precisely the config-only model values, has no state,
+    and defines every ``RootConstant <- Operator`` RHS as one single-line,
+    nullary expression over those model values.
+    """
+
+    operator_assignments = [
+        item
+        for item in assignments
+        if (
+            item["operator"] == "<-"
+            and item["name"] in probe["constants"]
+            and item["value"] not in root_definitions
+        )
+    ]
+    if not operator_assignments:
+        return {}, None
+    scope_path = package / Path(probe["config_local_path"]).with_suffix(".tla")
+    if scope_path.is_symlink() or not scope_path.is_file():
+        names = ", ".join(sorted(item["value"] for item in operator_assignments))
+        raise ValueError(
+            f"{probe['task_id']}: config operator scope module is missing for: "
+            f"{names}"
+        )
+    scope_bytes = scope_path.read_bytes()
+    scope_text = scope_bytes.decode("utf-8")
+    headers = [
+        match.group(1)
+        for line in scope_text.splitlines()
+        if (match := MODULE_HEADER_TEXT.fullmatch(line)) is not None
+    ]
+    expected_module = scope_path.stem
+    if headers != [expected_module]:
+        raise ValueError(f"{probe['task_id']}: config scope module header mismatch")
+    scope_extends = set(_direct_extended_modules(scope_text))
+    if scope_extends != {probe["module_name"], "TLC"}:
+        raise ValueError(
+            f"{probe['task_id']}: config scope module must extend exactly the "
+            "oracle and TLC"
+        )
+    if _root_variable_declarations(scope_text):
+        raise ValueError(f"{probe['task_id']}: config scope module declares state")
+    scope_constants = _root_constant_declarations(scope_text)
+    if set(scope_constants) != set(model_values):
+        raise ValueError(
+            f"{probe['task_id']}: config scope constants differ from audited "
+            "config-only model values"
+        )
+    definitions = _root_operator_definitions(scope_text)
+    rhs_names = [item["value"] for item in operator_assignments]
+    if len(rhs_names) != len(set(rhs_names)):
+        raise ValueError(f"{probe['task_id']}: duplicate config scope operator")
+    operators: dict[str, str] = {}
+    operator_evidence: list[dict[str, Any]] = []
+    for assignment in sorted(operator_assignments, key=lambda item: item["name"]):
+        name = assignment["value"]
+        found = definitions.get(name, [])
+        if len(found) != 1 or found[0]["arity"] != 0:
+            raise ValueError(
+                f"{probe['task_id']}: config RHS is not one root nullary "
+                f"operator in the scope module: {name}"
+            )
+        definition = found[0]
+        text = definition["text"]
+        match = re.fullmatch(
+            rf"{re.escape(name)}\s*==\s*(.+)", text
+        )
+        if match is None:
+            raise ValueError(
+                f"{probe['task_id']}: config scope operator must be single-line: "
+                f"{name}"
+            )
+        expression = match.group(1).strip()
+        referenced_names = set(re.findall(r"\b[A-Za-z][A-Za-z0-9_]*\b", expression))
+        unknown = sorted(referenced_names - set(scope_constants) - {"TRUE", "FALSE"})
+        if unknown:
+            raise ValueError(
+                f"{probe['task_id']}: config scope operator has unaudited "
+                f"identifier dependencies: {name} ({', '.join(unknown)})"
+            )
+        operators[name] = expression
+        operator_evidence.append(
+            {
+                "constant": assignment["name"],
+                "operator": name,
+                "config_line": assignment["line"],
+                "config_text": assignment["text"],
+                "source_line": definition["line"],
+                "source_text": text,
+                "single_line": True,
+                "nullary": True,
+            }
+        )
+    relative = scope_path.relative_to(root)
+    return {
+        "config_scope_constants": sorted(scope_constants),
+        "config_scope_operators": operators,
+    }, {
+        "module": expected_module,
+        "source_path": relative.as_posix(),
+        "source_sha256": sha256(scope_bytes),
+        "directly_extends_oracle": True,
+        "extends": sorted(scope_extends),
+        "stateless": True,
+        "operators": operator_evidence,
+    }
 
 
 def infer_audited_config_bindings(
@@ -408,6 +899,7 @@ def infer_audited_config_bindings(
     scanned_local_modules: list[dict[str, Any]] = []
     all_local_constant_declarations: dict[str, list[dict[str, Any]]] = {}
     all_local_operator_definitions: dict[str, list[dict[str, Any]]] = {}
+    all_local_variable_declarations: dict[str, list[dict[str, Any]]] = {}
     local_tla_paths = sorted(
         package.rglob("*.tla"),
         key=lambda path: path.relative_to(package).as_posix(),
@@ -449,6 +941,14 @@ def infer_audited_config_bindings(
                     "source_path": relative,
                 }
             )
+        for name, declaration in _root_variable_declarations(module_text).items():
+            all_local_variable_declarations.setdefault(name, []).append(
+                {
+                    **declaration,
+                    "module": module_name,
+                    "source_path": relative,
+                }
+            )
         for name, operator_definitions in _root_operator_definitions(
             module_text
         ).items():
@@ -462,6 +962,7 @@ def infer_audited_config_bindings(
                 )
 
     local_module_constants: dict[str, list[dict[str, Any]]] = {}
+    local_module_variables: dict[str, list[dict[str, Any]]] = {}
     module_evidence: list[dict[str, Any]] = []
     for module in _direct_extended_modules(source_text):
         matches = sorted(package.rglob(f"{module}.tla"))
@@ -484,6 +985,7 @@ def infer_audited_config_bindings(
                 f"{probe['task_id']}: local EXTENDS module header mismatch: {module}"
             )
         declarations = _root_constant_declarations(module_text)
+        variable_declarations = _root_variable_declarations(module_text)
         relative = module_path.relative_to(root).as_posix()
         module_evidence.append(
             {
@@ -496,18 +998,75 @@ def infer_audited_config_bindings(
             local_module_constants.setdefault(name, []).append(
                 {**declaration, "module": module, "source_path": relative}
             )
+        for name, declaration in variable_declarations.items():
+            local_module_variables.setdefault(name, []).append(
+                {**declaration, "module": module, "source_path": relative}
+            )
 
     all_local_names = set(all_local_constant_declarations).union(
-        all_local_operator_definitions
+        all_local_operator_definitions, all_local_variable_declarations
     )
     assignments = _constant_assignment_evidence(config_bytes.decode("utf-8"))
+    config_scope_candidate = package / Path(probe["config_local_path"]).with_suffix(
+        ".tla"
+    )
+    config_scope_relative = (
+        config_scope_candidate.relative_to(root).as_posix()
+        if config_scope_candidate.is_file() and not config_scope_candidate.is_symlink()
+        else None
+    )
     by_name: dict[str, list[dict[str, Any]]] = {}
     for assignment in assignments:
         by_name.setdefault(assignment["name"], []).append(assignment)
 
     inherited: dict[str, str] = {}
+    inherited_variables: dict[str, str] = {}
     model_values: dict[str, str] = {}
     entries: list[dict[str, Any]] = []
+    for name, declaration in sorted(root_constants.items()):
+        arity = declaration["arity"]
+        if arity == 0:
+            continue
+        occurrences = by_name.get(name, [])
+        if len(occurrences) != 1:
+            raise ValueError(
+                f"{probe['task_id']}: parameterized constant {name} must "
+                "have exactly one finite config binding"
+            )
+        assignment = occurrences[0]
+        if assignment["operator"] != "<-" or re.fullmatch(
+            r"[A-Za-z][A-Za-z0-9_]*", assignment["value"]
+        ) is None:
+            raise ValueError(
+                f"{probe['task_id']}: parameterized constant {name} must "
+                "use '<-' with a simple operator identifier"
+            )
+        target_definitions = definitions.get(assignment["value"], [])
+        if len(target_definitions) != 1:
+            raise ValueError(
+                f"{probe['task_id']}: parameterized constant {name} binding "
+                "target lacks one auditable root definition"
+            )
+        target = target_definitions[0]
+        if target["arity"] != arity:
+            raise ValueError(
+                f"{probe['task_id']}: parameterized constant {name} arity "
+                "differs from its finite binding target"
+            )
+        entries.append(
+            {
+                "kind": "root_parameterized_constant",
+                "name": name,
+                "arity": arity,
+                "declaration_line": declaration["line"],
+                "declaration_text": declaration["text"],
+                "assigned_operator": assignment["value"],
+                "config_line": assignment["line"],
+                "config_text": assignment["text"],
+                "target_line": target["line"],
+                "target_text": target["text"],
+            }
+        )
     for name in sorted(by_name):
         if name in root_constants:
             continue
@@ -564,13 +1123,22 @@ def infer_audited_config_bindings(
                     for item in [
                         *all_local_constant_declarations.get(name, []),
                         *all_local_operator_definitions.get(name, []),
+                        *all_local_variable_declarations.get(name, []),
                     ]
                 }
             )
-            raise ValueError(
-                f"{probe['task_id']}: config-only model-value name exists "
-                f"in another local module: {name} ({', '.join(locations)})"
-            )
+            scope_declarations = all_local_constant_declarations.get(name, [])
+            if not (
+                config_scope_relative is not None
+                and locations == [config_scope_relative]
+                and len(scope_declarations) == 1
+                and not all_local_operator_definitions.get(name)
+                and not all_local_variable_declarations.get(name)
+            ):
+                raise ValueError(
+                    f"{probe['task_id']}: config-only model-value name exists "
+                    f"in another local module: {name} ({', '.join(locations)})"
+                )
         value = assignment["value"]
         if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", value):
             raise ValueError(
@@ -578,16 +1146,73 @@ def infer_audited_config_bindings(
                 f"simple identifier: {name}"
             )
         model_values[name] = value
-        entries.append(
-            {
-                "kind": "config_only_model_value",
+        entry = {
+                "kind": (
+                    "config_scope_model_value"
+                    if name in all_local_names
+                    else "config_only_model_value"
+                ),
                 "name": name,
                 "assigned_value": value,
                 "config_line": assignment["line"],
                 "config_text": assignment["text"],
-                "absent_from_local_source_names": True,
+                "absent_from_local_source_names": name not in all_local_names,
+            }
+        if name in all_local_names:
+            declaration = all_local_constant_declarations[name][0]
+            entry.update(
+                {
+                    "declaration_module": declaration["module"],
+                    "declaration_path": declaration["source_path"],
+                    "declaration_line": declaration["line"],
+                    "declaration_text": declaration["text"],
+                }
+            )
+        entries.append(entry)
+
+    config_scope, config_scope_evidence = _audited_config_operator_scope(
+        probe=probe,
+        package=package,
+        root=root,
+        assignments=assignments,
+        model_values=model_values,
+        root_definitions=definitions,
+    )
+
+    original_variables = list(probe["variables"])
+    root_variables = _root_variable_declarations(source_text)
+    for name in sorted(local_module_variables):
+        inherited_declarations = local_module_variables[name]
+        all_variable_occurrences = all_local_variable_declarations.get(name, [])
+        if (
+            len(inherited_declarations) != 1
+            or len(all_variable_occurrences) != 1
+            or name in all_local_constant_declarations
+            or name in all_local_operator_definitions
+            or name in root_variables
+        ):
+            raise ValueError(
+                f"{probe['task_id']}: ambiguous inherited variable: {name}"
+            )
+        inherited_variables[name] = name
+        declaration = inherited_declarations[0]
+        entries.append(
+            {
+                "kind": "directly_extended_variable",
+                "name": name,
+                "assigned_value": name,
+                "declaration_module": declaration["module"],
+                "declaration_path": declaration["source_path"],
+                "declaration_line": declaration["line"],
+                "declaration_text": declaration["text"],
             }
         )
+
+    original_variable_set = set(original_variables)
+    if original_variable_set != set(root_variables) and original_variable_set != set(
+        root_variables
+    ).union(inherited_variables):
+        raise ValueError(f"{probe['task_id']}: declared variable evidence drift")
 
     original_constants = list(probe["constants"])
     original_set = set(original_constants)
@@ -600,8 +1225,28 @@ def infer_audited_config_bindings(
             *original_constants,
             *sorted(set(inherited) - set(original_constants)),
         ],
+        "variables": [
+            *original_variables,
+            *sorted(set(inherited_variables) - set(original_variables)),
+        ],
+        "parameterized_constant_arities": {
+            name: declaration["arity"]
+            for name, declaration in sorted(
+                {
+                    **root_constants,
+                    **{
+                        name: declarations[0]
+                        for name, declarations in local_module_constants.items()
+                        if name in inherited
+                    },
+                }.items()
+            )
+            if declaration["arity"] > 0
+        },
         "config_model_values": model_values,
         "inherited_constant_bindings": inherited,
+        "inherited_variable_bindings": inherited_variables,
+        **config_scope,
     }
     evidence = {
         "mode": CONFIG_BINDING_RETRY_MODE,
@@ -613,6 +1258,8 @@ def infer_audited_config_bindings(
         "scanned_local_modules": scanned_local_modules,
         "assignments": entries,
     }
+    if config_scope_evidence is not None:
+        evidence["config_operator_scope"] = config_scope_evidence
     return enriched, evidence
 
 
@@ -780,9 +1427,18 @@ def semantic_contract(probe: dict[str, Any]) -> dict[str, Any]:
     overrides = probe.get("nullary_operator_overrides", {})
     if overrides:
         contract["nullary_operator_overrides"] = overrides
+    parameterized = probe.get("parameterized_constant_arities", {})
+    if parameterized:
+        contract["parameterized_constant_arities"] = parameterized
     model_values = probe.get("config_model_values", {})
     if model_values:
         contract["config_model_values"] = model_values
+    scope_constants = probe.get("config_scope_constants", [])
+    if scope_constants:
+        contract["config_scope_constants"] = scope_constants
+    scope_operators = probe.get("config_scope_operators", {})
+    if scope_operators:
+        contract["config_scope_operators"] = scope_operators
     return contract
 
 
@@ -1125,7 +1781,21 @@ def frozen_probe_inputs(
             )
         requested_set = set(requested)
         tasks = [task for task in tasks if task["task_id"] in requested_set]
-    return [{key: task[key] for key in keys} for task in tasks]
+    optional_keys = {
+        "init_next_operator_evidence",
+        "operator_export_candidate_rank",
+    }
+    return [
+        {
+            **{key: task[key] for key in keys},
+            **{
+                key: task[key]
+                for key in optional_keys
+                if key in task
+            },
+        }
+        for task in tasks
+    ]
 
 
 def build_report(
@@ -1139,6 +1809,8 @@ def build_report(
     probe_version: str = "declared-surface-smallest10-v1",
     audited_nullary_self_override_retry: bool = False,
     audited_config_binding_retry: bool = False,
+    sany_operator_export_preflight: bool = False,
+    operator_export_rank_limit: int = SANY_OPERATOR_EXPORT_RANK_LIMIT,
     probe_count: int = PROBE_COUNT,
 ) -> dict[str, Any]:
     if probe_count < 1 or probe_count > PROBE_COUNT:
@@ -1160,6 +1832,10 @@ def build_report(
         raise ValueError("--exclude-report and --frozen-input are mutually exclusive")
     if frozen_task_ids is not None and frozen_input is None:
         raise ValueError("frozen task IDs require --frozen-input")
+    if sany_operator_export_preflight and frozen_input is not None:
+        raise ValueError(
+            "SANY operator-export preflight is a live selector, not a frozen retry"
+        )
     exclusion_metadata, exclude_ids = _exclude_report_metadata(
         requested_exclusions,
         root=ROOT,
@@ -1175,6 +1851,8 @@ def build_report(
         probes, excluded = select_probes(
             count=probe_count,
             exclude_task_ids=exclude_ids,
+            sany_operator_export_preflight=sany_operator_export_preflight,
+            operator_export_rank_limit=operator_export_rank_limit,
         )
         if len(probes) != probe_count:
             raise ValueError(
@@ -1216,6 +1894,16 @@ def build_report(
         "order": ["source_bytes", "task_id"],
         "count": probe_count,
         "requires_verified_init_next": True,
+        "init_next_resolution_policy": (
+            SANY_OPERATOR_EXPORT_MODE
+            if sany_operator_export_preflight
+            else "textual_root_definitions_only"
+        ),
+        "operator_export_candidate_rank_limit": (
+            operator_export_rank_limit
+            if sany_operator_export_preflight
+            else None
+        ),
         "requires_verified_header_only_rename": True,
         "requires_imported_config": True,
         "exclude_report": (
@@ -1273,6 +1961,12 @@ def build_report(
                 if audited_config_binding_retry
                 else "disabled"
             ),
+            "sany_operator_export_preflight": sany_operator_export_preflight,
+            "sany_operator_export_policy": (
+                SANY_OPERATOR_EXPORT_MODE
+                if sany_operator_export_preflight
+                else "disabled"
+            ),
         },
         "summary": {"tasks": len(results), "by_classification": counts},
         "eligible_exclusions_before_cutoff": [
@@ -1283,6 +1977,83 @@ def build_report(
         ],
         "tasks": results,
     }
+
+
+def _validate_init_next_operator_evidence(
+    task: dict[str, Any],
+    evidence: dict[str, Any],
+    *,
+    preflight_enabled: bool,
+    root: Path = ROOT,
+) -> None:
+    mode = evidence.get("mode")
+    source = (root / task["source_path"]).read_bytes()
+    expected_root = {
+        "module": task["module_name"],
+        "source_path": task["source_path"],
+        "source_sha256": task["source_sha256"],
+    }
+    if evidence.get("root") != expected_root or sha256(source) != task[
+        "source_sha256"
+    ]:
+        raise ValueError(f"{task['task_id']} init/next root evidence drift")
+    if mode == "textual_root_definitions_v1":
+        if evidence.get("operators") != {"init": "Init", "next": "Next"}:
+            raise ValueError(f"{task['task_id']} textual operator evidence drift")
+        if not has_init_next(source):
+            raise ValueError(f"{task['task_id']} textual Init/Next disappeared")
+        return
+    if mode != SANY_OPERATOR_EXPORT_MODE:
+        raise ValueError(f"{task['task_id']} unknown Init/Next evidence mode")
+    if not preflight_enabled:
+        raise ValueError(
+            f"{task['task_id']} SANY export evidence requires explicit preflight"
+        )
+    expected_inventory = _imported_module_inventory(task, root=root)
+    if evidence.get("module_closure") != expected_inventory:
+        raise ValueError(f"{task['task_id']} operator-export closure drift")
+    manifest_path = root / task["manifest_path"]
+    if evidence.get("manifest") != {
+        "path": task["manifest_path"],
+        "sha256": sha256(manifest_path.read_bytes()),
+    }:
+        raise ValueError(f"{task['task_id']} operator-export manifest drift")
+    wrapper = _render_operator_export_preflight(task["module_name"]).encode(
+        "utf-8"
+    )
+    if evidence.get("preflight_module") != {
+        "module": SANY_OPERATOR_EXPORT_MODULE,
+        "sha256": sha256(wrapper),
+    }:
+        raise ValueError(f"{task['task_id']} operator-export query drift")
+    if evidence.get("operators") != {
+        "init": {
+            "name": "Init",
+            "preflight_reference": "Init",
+            "export_alias": "ExportedInit",
+        },
+        "next": {
+            "name": "Next",
+            "preflight_reference": "Next",
+            "export_alias": "ExportedNext",
+        },
+    }:
+        raise ValueError(f"{task['task_id']} operator-export references drift")
+    result = evidence.get("result", {})
+    if evidence.get("passed") is not True or result.get("exit_code") != 0:
+        raise ValueError(f"{task['task_id']} operator-export preflight did not pass")
+    if result.get("timed_out") is not False:
+        raise ValueError(f"{task['task_id']} operator-export preflight timed out")
+    for name in ("stdout_sha256", "stderr_sha256"):
+        if not re.fullmatch(r"[0-9a-f]{64}", str(result.get(name, ""))):
+            raise ValueError(f"{task['task_id']} invalid {name} evidence")
+    jar = root / "tools" / "tla2tools.jar"
+    toolchain = evidence.get("toolchain", {})
+    if toolchain != {
+        "jar_sha256": sha256(jar.read_bytes()),
+        "sany_class": "tla2sany.SANY",
+    }:
+        raise ValueError(f"{task['task_id']} SANY toolchain evidence drift")
 
 
 def validate_report(report: dict[str, Any]) -> None:
@@ -1336,6 +2107,39 @@ def validate_report(report: dict[str, Any]) -> None:
     )
     if config_retry_policy != expected_config_policy:
         raise ValueError("audited config-binding retry policy differs")
+    export_preflight_enabled = report["execution"].get(
+        "sany_operator_export_preflight", False
+    )
+    if export_preflight_enabled not in {True, False}:
+        raise ValueError("SANY operator-export preflight flag must be boolean")
+    export_policy = report["execution"].get(
+        "sany_operator_export_policy", "disabled"
+    )
+    expected_export_policy = (
+        SANY_OPERATOR_EXPORT_MODE if export_preflight_enabled else "disabled"
+    )
+    if export_policy != expected_export_policy:
+        raise ValueError("SANY operator-export preflight policy differs")
+    selection_policy = report["selection"].get(
+        "init_next_resolution_policy", "textual_root_definitions_only"
+    )
+    expected_selection_policy = (
+        SANY_OPERATOR_EXPORT_MODE
+        if export_preflight_enabled
+        else "textual_root_definitions_only"
+    )
+    if selection_policy != expected_selection_policy:
+        raise ValueError("Init/Next resolution policy differs")
+    rank_limit = report["selection"].get("operator_export_candidate_rank_limit")
+    if export_preflight_enabled:
+        if (
+            not isinstance(rank_limit, int)
+            or isinstance(rank_limit, bool)
+            or rank_limit < 1
+        ):
+            raise ValueError("operator-export candidate rank limit must be positive")
+    elif rank_limit is not None:
+        raise ValueError("disabled operator-export preflight must not set rank limit")
     _validate_selection_exclusions(report["selection"], root=ROOT)
     frozen_task_ids = report["selection"].get("frozen_task_ids")
     if frozen_task_ids is not None and actual_ids != frozen_task_ids:
@@ -1349,6 +2153,20 @@ def validate_report(report: dict[str, Any]) -> None:
             raise ValueError(f"{task['task_id']} source drift")
         if not task["header_rename"]["reversible_header_only"]:
             raise ValueError(f"{task['task_id']} rename was not verified")
+        operator_evidence = task.get("init_next_operator_evidence")
+        if operator_evidence is not None:
+            _validate_init_next_operator_evidence(
+                task,
+                operator_evidence,
+                preflight_enabled=(
+                    export_preflight_enabled
+                    or report["selection"].get("frozen_input") is not None
+                ),
+            )
+        elif export_preflight_enabled:
+            raise ValueError(
+                f"{task['task_id']} explicit preflight lacks Init/Next evidence"
+            )
         overrides = task.get("nullary_operator_overrides", {})
         evidence = task.get("nullary_operator_override_evidence")
         if evidence is not None and not retry_enabled:
@@ -1431,12 +2249,31 @@ def main() -> int:
             "and source-absent config-only model values"
         ),
     )
+    parser.add_argument(
+        "--sany-operator-export-preflight",
+        action="store_true",
+        help=(
+            "explicitly let pinned SANY verify inherited exported Init/Next "
+            "for the smallest candidates; default selection remains textual"
+        ),
+    )
+    parser.add_argument(
+        "--operator-export-rank-limit",
+        type=int,
+        default=SANY_OPERATOR_EXPORT_RANK_LIMIT,
+        help=(
+            "maximum raw source-size rank eligible for the explicit SANY "
+            "operator-export preflight (default: 18)"
+        ),
+    )
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     if args.timeout_seconds < 1 or args.timeout_seconds > TIMEOUT_SECONDS:
         parser.error("--timeout-seconds must be between 1 and 60")
     if args.probe_count < 1 or args.probe_count > PROBE_COUNT:
         parser.error(f"--probe-count must be between 1 and {PROBE_COUNT}")
+    if args.operator_export_rank_limit < 1:
+        parser.error("--operator-export-rank-limit must be positive")
     for attribute in ("output", "frozen_input"):
         value = getattr(args, attribute)
         if value is not None and not value.is_absolute():
@@ -1450,6 +2287,10 @@ def main() -> int:
         parser.error("--exclude-report and --frozen-input are mutually exclusive")
     if args.frozen_task_id and args.frozen_input is None:
         parser.error("--frozen-task-id requires --frozen-input")
+    if args.sany_operator_export_preflight and args.frozen_input is not None:
+        parser.error(
+            "--sany-operator-export-preflight cannot be used with --frozen-input"
+        )
     if (
         args.audited_nullary_self_override_retry
         and args.audited_config_binding_retry
@@ -1480,6 +2321,8 @@ def main() -> int:
             args.audited_nullary_self_override_retry
         ),
         audited_config_binding_retry=args.audited_config_binding_retry,
+        sany_operator_export_preflight=args.sany_operator_export_preflight,
+        operator_export_rank_limit=args.operator_export_rank_limit,
         probe_count=args.probe_count,
     )
     validate_report(report)

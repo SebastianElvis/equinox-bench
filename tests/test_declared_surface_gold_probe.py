@@ -265,7 +265,7 @@ def test_audited_config_binding_retry_classifies_v6_failures() -> None:
     )
     tasks = {task["task_id"]: task for task in report["tasks"]}
 
-    pingcap, _ = module.infer_audited_config_bindings(
+    pingcap, pingcap_evidence = module.infer_audited_config_bindings(
         tasks["pingcap-distributed-transaction"]
     )
     assert pingcap["config_model_values"] == {
@@ -276,6 +276,60 @@ def test_audited_config_binding_retry_classifies_v6_failures() -> None:
         "k2": "k2",
     }
     assert pingcap["inherited_constant_bindings"] == {}
+    assert pingcap["inherited_variable_bindings"] == {}
+    assert pingcap["config_scope_constants"] == ["c1", "c2", "c3", "k1", "k2"]
+    assert pingcap["config_scope_operators"] == {
+        "ClientPrimary": "c1 :> k1 @@ c2 :> k1 @@ c3 :> k2",
+        "ClientReadKeys": "c1 :> {} @@ c2 :> {} @@ c3 :> {k1, k2}",
+        "ClientWriteKeys": "c1 :> {k1, k2} @@ c2 :> {k1} @@ c3 :> {k1, k2}",
+        "Keys": "{k1, k2}",
+        "OptimistiicClient": "{c3}",
+        "PessimisticClient": "{c1, c2}",
+    }
+    assert pingcap_evidence["config_operator_scope"] == {
+        "module": "Test1",
+        "source_path": (
+            "breadth-tasks/pingcap-distributed-transaction/"
+            "upstream/DistributedTransaction/Test1.tla"
+        ),
+        "source_sha256": (
+            "b20e6b4f545ad276c10bd932f561bdaafb8254411dca04147fa90b51d7cd3f49"
+        ),
+            "directly_extends_oracle": True,
+            "extends": ["DistributedTransaction", "TLC"],
+            "stateless": True,
+        "operators": [
+            {
+                "constant": item["constant"],
+                "operator": item["operator"],
+                "config_line": item["config_line"],
+                "config_text": item["config_text"],
+                "source_line": item["source_line"],
+                "source_text": item["source_text"],
+                "single_line": True,
+                "nullary": True,
+            }
+            for item in pingcap_evidence["config_operator_scope"]["operators"]
+        ],
+    }
+    assert [
+        (item["constant"], item["operator"], item["source_line"])
+        for item in pingcap_evidence["config_operator_scope"]["operators"]
+    ] == [
+        ("CLIENT_PRIMARY", "ClientPrimary", 12),
+        ("CLIENT_READ_KEY", "ClientReadKeys", 10),
+        ("CLIENT_WRITE_KEY", "ClientWriteKeys", 11),
+        ("KEY", "Keys", 7),
+        ("OPTIMISTIC_CLIENT", "OptimistiicClient", 8),
+        ("PESSIMISTIC_CLIENT", "PessimisticClient", 9),
+    ]
+    pingcap_contract = module.semantic_contract(
+        {**tasks["pingcap-distributed-transaction"], **pingcap}
+    )
+    assert pingcap_contract["config_scope_constants"] == [
+        "c1", "c2", "c3", "k1", "k2"
+    ]
+    assert pingcap_contract["config_scope_operators"]["Keys"] == "{k1, k2}"
 
     bookkeeper, evidence = module.infer_audited_config_bindings(
         tasks["bookkeeper-ledger-recovery"]
@@ -290,6 +344,25 @@ def test_audited_config_binding_retry_classifies_v6_failures() -> None:
     }
     assert set(bookkeeper["inherited_constant_bindings"]) == message_constants
     assert message_constants.issubset(bookkeeper["constants"])
+    assert bookkeeper["inherited_variable_bindings"] == {"messages": "messages"}
+    assert bookkeeper["variables"][-1] == "messages"
+    message_variable = next(
+        item
+        for item in evidence["assignments"]
+        if item["kind"] == "directly_extended_variable"
+    )
+    assert message_variable == {
+        "kind": "directly_extended_variable",
+        "name": "messages",
+        "assigned_value": "messages",
+        "declaration_module": "MessagePassing",
+        "declaration_path": (
+            "breadth-tasks/bookkeeper-ledger-recovery/"
+            "upstream/MessagePassing.tla"
+        ),
+        "declaration_line": 11,
+        "declaration_text": "VARIABLES messages",
+    }
     message_module = next(
         item
         for item in evidence["direct_local_modules"]
@@ -324,6 +397,29 @@ def test_audited_config_binding_retry_classifies_v6_failures() -> None:
         "USER_CK_BTC_TRANSFER_PROCESS_ID": "PID_CK_BTC_XFER",
     }
     assert ckbtc["inherited_constant_bindings"] == {}
+    assert ckbtc["inherited_variable_bindings"] == {}
+    assert ckbtc["parameterized_constant_arities"] == {
+        "BTC_TO_WITHDRAWAL": 1
+    }
+
+
+def test_constant_declaration_signatures_preserve_exact_arities() -> None:
+    module = probe_module()
+    assert module._constant_declaration_signatures(
+        " Node, Lookup(_),\n Combine(_, _, _)"
+    ) == [("Node", 0), ("Lookup", 1), ("Combine", 3)]
+
+
+@pytest.mark.parametrize(
+    "declaration",
+    ["Lookup(x)", "Lookup(_, value)", "Lookup(_); Node", "Lookup(_) Node"],
+)
+def test_constant_declaration_signatures_reject_unsupported_syntax(
+    declaration: str,
+) -> None:
+    module = probe_module()
+    with pytest.raises(ValueError, match="unsupported constant declaration"):
+        module._constant_declaration_signatures(declaration)
 
 
 def test_audited_config_binding_retry_rejects_unknown_compound_value(

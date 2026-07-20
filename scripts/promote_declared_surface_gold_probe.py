@@ -380,9 +380,14 @@ def _validate_record(
         oracle_module=module_name,
         candidate_module="Solution",
         constants=record.get("constants"),
+        parameterized_constant_arities=record.get(
+            "parameterized_constant_arities", {}
+        ),
         variables=record.get("variables"),
         nullary_operator_overrides=overrides,
         config_model_values=config_model_values,
+        config_scope_constants=record.get("config_scope_constants", []),
+        config_scope_operators=record.get("config_scope_operators", {}),
         init_operator="Init",
         next_operator="Next",
         allow_stuttering=True,
@@ -405,6 +410,11 @@ def _render_contract(contract: ObservableSemanticContract) -> bytes:
         "constants": [str(item) for item in contract.constants],
         "variables": [str(item) for item in contract.variables],
     }
+    if contract.parameterized_constant_arities:
+        payload["parameterized_constant_arities"] = {
+            str(name): arity
+            for name, arity in contract.parameterized_constant_arities.items()
+        }
     if contract.nullary_operator_overrides:
         payload["nullary_operator_overrides"] = {
             str(name): str(value)
@@ -414,6 +424,15 @@ def _render_contract(contract: ObservableSemanticContract) -> bytes:
         payload["config_model_values"] = {
             str(name): str(value)
             for name, value in contract.config_model_values.items()
+        }
+    if contract.config_scope_constants:
+        payload["config_scope_constants"] = [
+            str(name) for name in contract.config_scope_constants
+        ]
+    if contract.config_scope_operators:
+        payload["config_scope_operators"] = {
+            str(name): expression
+            for name, expression in contract.config_scope_operators.items()
         }
     payload.update(
         {

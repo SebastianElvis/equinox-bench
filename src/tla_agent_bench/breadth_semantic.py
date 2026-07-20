@@ -5,7 +5,7 @@ import tempfile
 from pathlib import Path, PurePosixPath
 from typing import Any, Literal, Sequence
 
-from pydantic import Field, model_validator
+from pydantic import Field, StrictInt, model_validator
 
 from .breadth import BreadthStatus, StrictModel, validate_breadth_task
 from .breadth_eval import (
@@ -59,6 +59,9 @@ class ObservableSemanticContract(StrictModel):
     oracle_module: Identifier
     candidate_module: Identifier = "Solution"
     constants: list[Identifier] = Field(default_factory=list)
+    parameterized_constant_arities: dict[Identifier, StrictInt] = Field(
+        default_factory=dict
+    )
     variables: list[Identifier] = Field(min_length=1)
     nullary_operator_overrides: dict[Identifier, Identifier] = Field(
         default_factory=dict
@@ -66,6 +69,8 @@ class ObservableSemanticContract(StrictModel):
     config_model_values: dict[Identifier, Identifier] = Field(
         default_factory=dict
     )
+    config_scope_constants: list[Identifier] = Field(default_factory=list)
+    config_scope_operators: dict[Identifier, str] = Field(default_factory=dict)
     init_operator: Identifier = "Init"
     next_operator: Identifier = "Next"
     oracle_state_constraint: Identifier | None = None
@@ -87,8 +92,75 @@ class ObservableSemanticContract(StrictModel):
             raise ValueError(
                 "constants and variables must be disjoint: " + ", ".join(overlap)
             )
+        parameterized_names = set(self.parameterized_constant_arities)
+        undeclared_parameterized = sorted(
+            parameterized_names.difference(self.constants)
+        )
+        if undeclared_parameterized:
+            raise ValueError(
+                "parameterized constant signatures must name declared constants: "
+                + ", ".join(undeclared_parameterized)
+            )
+        invalid_arities = sorted(
+            name
+            for name, arity in self.parameterized_constant_arities.items()
+            if isinstance(arity, bool) or not isinstance(arity, int) or arity < 1
+        )
+        if invalid_arities:
+            raise ValueError(
+                "parameterized constant arities must be positive integers: "
+                + ", ".join(invalid_arities)
+            )
         override_names = set(self.nullary_operator_overrides)
         config_model_value_names = set(self.config_model_values)
+        scope_constant_names = set(self.config_scope_constants)
+        scope_operator_names = set(self.config_scope_operators)
+        if len(self.config_scope_constants) != len(scope_constant_names):
+            raise ValueError("duplicate config scope constant name")
+        scope_overlap = sorted(
+            scope_constant_names.intersection(
+                [*self.constants, *self.variables, *override_names]
+            )
+        )
+        if scope_overlap:
+            raise ValueError(
+                "config scope constants must be disjoint from constants, "
+                "variables, and nullary overrides: " + ", ".join(scope_overlap)
+            )
+        if (scope_constant_names or scope_operator_names) and (
+            scope_constant_names != config_model_value_names
+        ):
+            raise ValueError(
+                "config scope constants must exactly match audited config "
+                "model-value declarations"
+            )
+        operator_overlap = sorted(
+            scope_operator_names.intersection(
+                {
+                    *self.constants,
+                    *self.variables,
+                    *override_names,
+                    *scope_constant_names,
+                    *_WRAPPER_RESERVED_IDENTIFIERS,
+                }
+            )
+        )
+        if operator_overlap:
+            raise ValueError(
+                "config scope operators collide with contract identifiers: "
+                + ", ".join(operator_overlap)
+            )
+        for name, expression in self.config_scope_operators.items():
+            if (
+                not expression.strip()
+                or expression != expression.strip()
+                or "\n" in expression
+                or "\r" in expression
+                or any(token in expression for token in ("----", "====", "(*", "\\*"))
+            ):
+                raise ValueError(
+                    f"unsafe config scope operator expression for {name}"
+                )
         declaration_overlap = sorted(
             override_names.intersection([*self.constants, *self.variables])
         )
@@ -164,6 +236,7 @@ class ObservableSemanticContract(StrictModel):
                     *self.variables,
                     *override_names,
                     *config_model_value_names,
+                    *scope_operator_names,
                     *_WRAPPER_RESERVED_IDENTIFIERS,
                 }
             )
@@ -209,6 +282,7 @@ def render_semantic_config(
     nullary_operator_overrides: dict[str, str] | None = None,
     config_model_values: dict[str, str] | None = None,
     declared_constants: Sequence[str] | None = None,
+    parameterized_constant_arities: dict[str, int] | None = None,
     instantiated_modules: Sequence[str] | None = None,
 ) -> str:
     constants = extract_constant_config(finite_config)
@@ -219,6 +293,7 @@ def render_semantic_config(
         overrides,
         config_model_values=model_values,
         declared_constants=declared_constants,
+        parameterized_constant_arities=parameterized_constant_arities,
     )
     if overrides:
         constants = _rewrite_nullary_operator_assignments(constants, overrides)
@@ -298,11 +373,13 @@ def validate_nullary_operator_overrides(
     *,
     config_model_values: dict[str, str] | None = None,
     declared_constants: Sequence[str] | None = None,
+    parameterized_constant_arities: dict[str, int] | None = None,
 ) -> None:
     """Validate audited operator overrides and config-only model values."""
 
     assignments = _simple_config_assignments(constants_config)
     model_values = config_model_values or {}
+    parameterized_constants = parameterized_constant_arities or {}
     if declared_constants is not None:
         allowed_equals = set(declared_constants).union(overrides, model_values)
         undeclared = sorted(
@@ -315,6 +392,24 @@ def validate_nullary_operator_overrides(
             raise ValueError(
                 "undeclared root-level finite operator override: "
                 + ", ".join(undeclared)
+            )
+    for constant_name in parameterized_constants:
+        constant_assignments = assignments.get(constant_name, [])
+        if len(constant_assignments) != 1:
+            raise ValueError(
+                "finite config must bind parameterized constant "
+                f"{constant_name} exactly once"
+            )
+        assignment_operator, assigned_operator = constant_assignments[0]
+        if assignment_operator != "<-":
+            raise ValueError(
+                f"parameterized constant {constant_name} must use an "
+                "operator '<-' binding"
+            )
+        if re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", assigned_operator) is None:
+            raise ValueError(
+                f"parameterized constant {constant_name} must bind to a "
+                "simple operator identifier"
             )
     for declaration_name, expected_value in model_values.items():
         declaration_assignments = assignments.get(declaration_name, [])
@@ -383,17 +478,32 @@ def render_refinement_wrapper(
 
     wrapper_constants = [
         *contract.constants,
+        *contract.config_scope_constants,
         *(
             _operator_override_binding(name)
             for name in contract.nullary_operator_overrides
         ),
     ]
+    rendered_wrapper_constants = []
+    for name in wrapper_constants:
+        arity = contract.parameterized_constant_arities.get(name)
+        rendered_wrapper_constants.append(
+            f"{name}({', '.join('_' for _ in range(arity))})"
+            if arity is not None
+            else name
+        )
     constants = (
-        f"CONSTANTS {', '.join(wrapper_constants)}\n"
+        f"CONSTANTS {', '.join(rendered_wrapper_constants)}\n"
         if wrapper_constants
         else ""
     )
     variables = ", ".join([*contract.variables, "semanticViolation"])
+    scope_operators = "".join(
+        f"{name} == {expression}\n"
+        for name, expression in contract.config_scope_operators.items()
+    )
+    scope_separator = "\n" if scope_operators else ""
+    scope_extends = "EXTENDS TLC\n" if scope_operators else ""
     observable = ", ".join(contract.variables)
     source_next = f"Source!{contract.next_operator}"
     target_next = f"Target!{contract.next_operator}"
@@ -420,8 +530,11 @@ def render_refinement_wrapper(
         constraint = f"\nSemanticStateConstraint == Source!{source_state_constraint}\n"
     return (
         f"---- MODULE {module_name} ----\n"
+        f"{scope_extends}"
         f"{constants}"
         f"VARIABLES {variables}\n\n"
+        f"{scope_operators}"
+        f"{scope_separator}"
         f"observableVars == <<{observable}>>\n"
         f"allVars == <<{observable}, semanticViolation>>\n\n"
         f"{_instance('Source', source_module, contract)}\n\n"
@@ -602,6 +715,9 @@ def evaluate_breadth_semantics(
                     ),
                     config_model_values=contract.config_model_values,
                     declared_constants=contract.constants,
+                    parameterized_constant_arities=(
+                        contract.parameterized_constant_arities
+                    ),
                     instantiated_modules=(
                         contract.oracle_module,
                         contract.candidate_module,

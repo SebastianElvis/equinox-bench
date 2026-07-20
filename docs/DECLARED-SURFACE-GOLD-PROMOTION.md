@@ -187,6 +187,49 @@ The flag performs a real network-disabled diagnostic rerun. Documentation and
 unit tests do not invoke it automatically, and it still cannot produce an
 official benchmark verdict.
 
+## Source-grounded SANY operator-export preflight
+
+The default selector remains fail-closed: a root is eligible only when the
+immutable root file textually defines both `Init` and `Next`. Small upstream
+model-checking roots often inherit those operators through one or more
+`EXTENDS` declarations or an unnamed top-level `INSTANCE`, so an explicit
+selector mode can ask the pinned SANY semantic analyzer to resolve the public
+operator surface instead of inferring it from text:
+
+```sh
+uv run python scripts/run_declared_surface_gold_probe.py \
+  --sany-operator-export-preflight \
+  --operator-export-rank-limit 18 \
+  --probe-count 10 \
+  --probe-version declared-surface-export-preflight-v1 \
+  --output registry/declared-surface-export-preflight-v1.json
+```
+
+Before SANY runs, the preflight reconstructs the exact manifest-declared
+`root`, `dependency`, and `external_dependency` TLA+ closure, verifies every
+file hash, rejects flattened module-name collisions, and writes a fixed query
+module. That query `EXTENDS` the root and defines `ExportedInit` and
+`ExportedNext` by referencing the unqualified exported operators `Init` and
+`Next`. This accepts transitive `EXTENDS` and unnamed top-level `INSTANCE`
+exports. A named instance such as `Nested == INSTANCE Base` does not export
+unqualified names and therefore fails.
+
+The first application is deliberately bounded to the 18 smallest
+high-confidence, contract-free roots by the preexisting deterministic
+`(source_bytes, task_id)` order. The report records each raw candidate rank,
+the exact `Init`/`Next` references, root and manifest hashes, a sorted
+path/hash/size inventory of the imported module closure, fixed query-module
+hash, pinned TLA+ Tools JAR hash, SANY class, exit/timeout status, and hashes
+of SANY stdout and stderr. Report validation recomputes every source-side and
+toolchain hash without rerunning SANY.
+
+This is a selector preflight, not a semantic probe or an official score. It
+cannot be combined with `--frozen-input`, does not create a TLA+ transition
+system, and does not weaken later header-rename, imported-configuration,
+bidirectional TLC, or promotion checks. Without the explicit flag, no SANY
+operator lookup occurs and inherited-only roots retain the reason
+`init_next_not_verified`.
+
 For a targeted retry, pass the original frozen report with `--frozen-input`
 and repeat `--frozen-task-id TASK` for the exact subset. The runner verifies
 the frozen report hash, requires every requested ID to occur exactly once,
@@ -201,25 +244,45 @@ declared in the root module nor root nullary-operator overrides. The diagnostic
 probe keeps rejecting these by default. A frozen batch may opt into the
 separate `--audited-config-binding-retry` mode.
 
-This mode recognizes only two source-grounded cases:
+This mode recognizes only four source-grounded cases:
 
 - a constant declared exactly once by a directly `EXTENDS`-imported local
   module, which is added to the semantic contract's shared constant surface;
-  or
+- a variable declared exactly once by a directly `EXTENDS`-imported local
+  module, which is added to the complete shared state vector;
 - a configuration-only model-value declaration `Name = Value`, where both
   sides are simple identifiers and `Name` is absent from root declarations,
-  root operators, and directly imported local constant declarations.
+  root operators, and task-local declarations; or
+- a finite operator scope in the pinned `Model.tla` companion of `Model.cfg`.
+  The companion must directly extend the oracle, declare no variables, declare
+  exactly the configuration model values, and define every otherwise missing
+  `RootConstant <- Operator` target as one single-line nullary expression over
+  only those model values. The evaluator declares those values and reproduces
+  those exact audited expressions in its wrapper; it does not copy actions or
+  protocol transitions.
 
 The inference records exact configuration lines, root/configuration hashes,
 and a deterministic path/hash inventory of every task-local `.tla` file in the
-package, including directly extended, transitive, and helper modules. Every
-file is scanned for outer-module constant and operator declarations before a
-name can be attested as configuration-only. Ambiguous module resolution,
-duplicate assignments or source declarations, compound right-hand sides,
-names found anywhere in that local source closure, and root operators all
-reject the entire retry before Docker starts. Root operators remain the
-responsibility of the distinct nullary self-assignment retry; the two modes
-are mutually exclusive.
+package, including directly extended, transitive, helper, and finite-model
+modules. Every file is scanned for outer-module constant, variable, and
+operator declarations before a name can be attested as configuration-only.
+Ambiguous module resolution, duplicate assignments or source declarations,
+stateful finite scopes, multiline or dependency-bearing scope expressions,
+compound model-value right-hand sides, and names found in an unaudited local
+module all reject the retry before Docker starts. Root operator self-bindings
+remain the responsibility of the distinct nullary self-assignment retry; the
+two explicit modes remain mutually exclusive.
+
+The same source audit preserves operator-valued constant signatures. A root
+declaration such as `CONSTANT Lookup(_)` is recorded in the contract as the
+exact positive arity for `Lookup`; the wrapper then declares `Lookup(_)`, not
+a nullary `Lookup`. The finite configuration must bind that constant exactly
+once with TLC's `<-` operator-binding syntax. For this conservative retry, the
+right-hand side must be one simple root operator whose audited definition has
+the same arity. Missing bindings, compound or qualified expressions,
+unsupported declaration syntax, duplicate declarations, and arity mismatches
+fail before Docker starts. Nullary contracts remain unchanged because the
+arity map is optional and contains only parameterized constants.
 
 The resulting semantic sidecar records configuration-only model values
 explicitly. The evaluator permits only those exact name/value assignments and

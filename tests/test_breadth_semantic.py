@@ -73,6 +73,76 @@ def test_wrapper_checks_initial_and_step_inclusion_without_text_similarity() -> 
     assert "messages <- messages" in wrapper
 
 
+def test_wrapper_preserves_parameterized_constant_signatures() -> None:
+    contract = ObservableSemanticContract(
+        oracle_module="Protocol",
+        constants=["Node", "Lookup", "Combine"],
+        parameterized_constant_arities={"Lookup": 1, "Combine": 2},
+        variables=["state"],
+    )
+
+    wrapper = render_refinement_wrapper(
+        module_name="SemanticOracleToCandidate",
+        source_module="Protocol",
+        target_module="Solution",
+        contract=contract,
+    )
+    config = render_semantic_config(
+        """\
+CONSTANTS
+  Node = n1
+  Lookup <- FiniteLookup
+  Combine <- FiniteCombine
+""",
+        declared_constants=contract.constants,
+        parameterized_constant_arities=contract.parameterized_constant_arities,
+    )
+
+    assert "CONSTANTS Node, Lookup(_), Combine(_, _)" in wrapper
+    assert "Lookup <- Lookup" in wrapper
+    assert "Combine <- Combine" in wrapper
+    assert "Lookup <- FiniteLookup" in config
+
+
+@pytest.mark.parametrize(
+    ("config", "message"),
+    [
+        ("CONSTANT Lookup = FiniteLookup", "must use an operator '<-' binding"),
+        ("CONSTANT Lookup <- [x \\in S |-> x]", "simple operator identifier"),
+        ("", "must bind parameterized constant Lookup"),
+    ],
+)
+def test_parameterized_constant_bindings_fail_closed(
+    config: str,
+    message: str,
+) -> None:
+    with pytest.raises(ValueError, match=message):
+        render_semantic_config(
+            config,
+            declared_constants=["Lookup"],
+            parameterized_constant_arities={"Lookup": 1},
+        )
+
+
+def test_parameterized_constant_signatures_must_match_declared_constants() -> None:
+    with pytest.raises(ValueError, match="must name declared constants"):
+        ObservableSemanticContract(
+            oracle_module="Protocol",
+            constants=["Node"],
+            parameterized_constant_arities={"Lookup": 1},
+            variables=["state"],
+        )
+
+    for invalid_arity in (0, -1, True, "1"):
+        with pytest.raises(ValueError):
+            ObservableSemanticContract(
+                oracle_module="Protocol",
+                constants=["Lookup"],
+                parameterized_constant_arities={"Lookup": invalid_arity},
+                variables=["state"],
+            )
+
+
 def test_wrapper_can_use_a_shared_evaluator_scope_module() -> None:
     contract = ObservableSemanticContract(
         oracle_module="Protocol",
@@ -208,6 +278,45 @@ def test_audited_config_only_model_values_are_explicit_and_exact() -> None:
             "CONSTANTS\n  Node = n1\n  n1 = n2",
             config_model_values={"n1": "n1"},
             declared_constants=["Node"],
+        )
+
+
+def test_wrapper_renders_only_explicit_audited_config_operator_scope() -> None:
+    contract = ObservableSemanticContract(
+        oracle_module="Protocol",
+        constants=["KEY"],
+        variables=["state"],
+        config_model_values={"k1": "k1", "k2": "k2"},
+        config_scope_constants=["k1", "k2"],
+        config_scope_operators={"Keys": "{k1, k2}"},
+    )
+    wrapper = render_refinement_wrapper(
+        module_name="SemanticOracleToCandidate",
+        source_module="Protocol",
+        target_module="Solution",
+        contract=contract,
+    )
+
+    assert "CONSTANTS KEY, k1, k2" in wrapper
+    assert "EXTENDS TLC" in wrapper
+    assert "Keys == {k1, k2}" in wrapper
+    assert "KEY <- KEY" in wrapper
+    assert "k1 <- k1" not in wrapper
+
+
+@pytest.mark.parametrize(
+    "expression",
+    ["", "{k1}\nNext == TRUE", "{k1} \\* injected", "===="],
+)
+def test_contract_rejects_unsafe_config_scope_expression(expression: str) -> None:
+    with pytest.raises(ValueError, match="unsafe config scope operator"):
+        ObservableSemanticContract(
+            oracle_module="Protocol",
+            constants=["KEY"],
+            variables=["state"],
+            config_model_values={"k1": "k1"},
+            config_scope_constants=["k1"],
+            config_scope_operators={"Keys": expression},
         )
 
 

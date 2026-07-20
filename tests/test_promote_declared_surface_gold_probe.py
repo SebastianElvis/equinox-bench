@@ -43,6 +43,19 @@ def test_render_contract_preserves_audited_config_model_values() -> None:
     assert rendered["config_model_values"] == {"n1": "n1"}
 
 
+def test_render_contract_preserves_parameterized_constant_signatures() -> None:
+    module = _module()
+    contract = module.ObservableSemanticContract(
+        oracle_module="Protocol",
+        candidate_module="Solution",
+        constants=["Node", "Lookup"],
+        parameterized_constant_arities={"Lookup": 1},
+        variables=["state"],
+    )
+    rendered = yaml.safe_load(module._render_contract(contract))
+    assert rendered["parameterized_constant_arities"] == {"Lookup": 1}
+
+
 def _pass_record(
     root: Path,
     task_id: str,

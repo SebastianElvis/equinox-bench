@@ -1,0 +1,238 @@
+from __future__ import annotations
+
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+import yaml
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / "scripts/run_declared_surface_gold_probe.py"
+
+
+def probe_module():
+    spec = importlib.util.spec_from_file_location("sany_export_preflight", SCRIPT)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _preflight_fixture(tmp_path: Path, root_body: str) -> dict:
+    module = probe_module()
+    package = tmp_path / "breadth-tasks/example"
+    upstream = package / "upstream"
+    upstream.mkdir(parents=True)
+    base = b"---- MODULE Base ----\nInit == TRUE\nNext == TRUE\n====\n"
+    root = (
+        "---- MODULE Root ----\n" + root_body.rstrip() + "\n====\n"
+    ).encode()
+    (upstream / "Base.tla").write_bytes(base)
+    (upstream / "Root.tla").write_bytes(root)
+    manifest = {
+        "local_files": [
+            {
+                "role": "dependency",
+                "local_path": "upstream/Base.tla",
+                "sha256": module.sha256(base),
+            },
+            {
+                "role": "root",
+                "local_path": "upstream/Root.tla",
+                "sha256": module.sha256(root),
+            },
+        ]
+    }
+    manifest_path = package / "breadth-task.yaml"
+    manifest_path.write_text(yaml.safe_dump(manifest), encoding="utf-8")
+    return {
+        "task_id": "example",
+        "manifest_path": "breadth-tasks/example/breadth-task.yaml",
+        "package_path": "breadth-tasks/example",
+        "source_path": "breadth-tasks/example/upstream/Root.tla",
+        "source_sha256": module.sha256(root),
+        "module_name": "Root",
+    }
+
+
+@pytest.mark.parametrize("root_body", ["EXTENDS Base", "INSTANCE Base"])
+def test_pinned_sany_verifies_transitively_exported_init_next(
+    tmp_path: Path,
+    root_body: str,
+) -> None:
+    module = probe_module()
+    probe = _preflight_fixture(tmp_path, root_body)
+
+    evidence = module.infer_sany_exported_init_next(
+        probe,
+        root=tmp_path,
+        jar_path=ROOT / "tools/tla2tools.jar",
+    )
+
+    assert evidence["mode"] == module.SANY_OPERATOR_EXPORT_MODE
+    assert evidence["passed"] is True
+    assert evidence["root"] == {
+        "module": "Root",
+        "source_path": "breadth-tasks/example/upstream/Root.tla",
+        "source_sha256": probe["source_sha256"],
+    }
+    assert evidence["operators"] == {
+        "init": {
+            "name": "Init",
+            "preflight_reference": "Init",
+            "export_alias": "ExportedInit",
+        },
+        "next": {
+            "name": "Next",
+            "preflight_reference": "Next",
+            "export_alias": "ExportedNext",
+        },
+    }
+    assert [item["module"] for item in evidence["module_closure"]] == [
+        "Base",
+        "Root",
+    ]
+    assert evidence["result"]["exit_code"] == 0
+    assert evidence["result"]["timed_out"] is False
+
+
+def test_named_instance_does_not_claim_unqualified_exports(tmp_path: Path) -> None:
+    module = probe_module()
+    probe = _preflight_fixture(tmp_path, "Nested == INSTANCE Base")
+
+    with pytest.raises(ValueError, match="did not verify exported Init/Next"):
+        module.infer_sany_exported_init_next(
+            probe,
+            root=tmp_path,
+            jar_path=ROOT / "tools/tla2tools.jar",
+        )
+
+
+def _selection_fixture(tmp_path: Path) -> Path:
+    module = probe_module()
+    tasks = []
+    for rank in range(1, 20):
+        task_id = f"task-{rank:02d}"
+        package = tmp_path / "breadth-tasks" / task_id
+        upstream = package / "upstream"
+        upstream.mkdir(parents=True)
+        module_name = f"Root{rank}"
+        padding = " " * rank
+        source = (
+            f"---- MODULE {module_name} ----\nEXTENDS Naturals\n"
+            f"Value == {rank}{padding}\n====\n"
+        ).encode()
+        config = b"CONSTANT N = 1\n"
+        source_path = upstream / f"{module_name}.tla"
+        config_path = upstream / f"{module_name}.cfg"
+        source_path.write_bytes(source)
+        config_path.write_bytes(config)
+        manifest = {
+            "local_files": [
+                {
+                    "role": "root",
+                    "local_path": f"upstream/{module_name}.tla",
+                    "upstream_path": f"{module_name}.tla",
+                    "sha256": module.sha256(source),
+                },
+                {
+                    "role": "config",
+                    "local_path": f"upstream/{module_name}.cfg",
+                    "upstream_path": f"{module_name}.cfg",
+                    "sha256": module.sha256(config),
+                },
+            ]
+        }
+        manifest_path = package / "breadth-task.yaml"
+        manifest_path.write_text(yaml.safe_dump(manifest), encoding="utf-8")
+        tasks.append(
+            {
+                "task_id": task_id,
+                "domain": "distributed",
+                "manifest_path": manifest_path.relative_to(tmp_path).as_posix(),
+                "classification": module.CLASSIFICATION,
+                "semantic_contract_evidence": {"present": False},
+                "root": {
+                    "local_path": source_path.relative_to(tmp_path).as_posix(),
+                    "sha256": module.sha256(source),
+                    "module_name": module_name,
+                },
+                "declared_surface": {"constants": [], "variables": ["state"]},
+            }
+        )
+    audit_path = tmp_path / "registry/audit.yaml"
+    audit_path.parent.mkdir()
+    audit_path.write_text(yaml.safe_dump({"tasks": tasks}), encoding="utf-8")
+    return audit_path
+
+
+def test_selector_keeps_default_fail_closed_and_bounds_preflight_to_rank_18(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    module = probe_module()
+    audit = _selection_fixture(tmp_path)
+    calls: list[int] = []
+
+    def fake_preflight(probe: dict, **_: object) -> dict:
+        rank = int(probe["task_id"].split("-")[-1])
+        calls.append(rank)
+        return {
+            "mode": module.SANY_OPERATOR_EXPORT_MODE,
+            "passed": True,
+            "root": {},
+        }
+
+    monkeypatch.setattr(module, "infer_sany_exported_init_next", fake_preflight)
+
+    probes, excluded = module.select_probes(
+        root=tmp_path,
+        audit_path=audit,
+        count=10,
+    )
+    assert probes == []
+    assert len(excluded) == 19
+    assert calls == []
+
+    probes, excluded = module.select_probes(
+        root=tmp_path,
+        audit_path=audit,
+        count=10,
+        sany_operator_export_preflight=True,
+        operator_export_rank_limit=18,
+    )
+    assert [probe["operator_export_candidate_rank"] for probe in probes] == list(
+        range(1, 11)
+    )
+    assert calls == list(range(1, 19))
+    rank_19 = next(
+        item for item in excluded if item["operator_export_candidate_rank"] == 19
+    )
+    assert rank_19["reason"] == "init_next_not_verified"
+
+
+def test_frozen_retry_preserves_operator_export_attestation(tmp_path: Path) -> None:
+    module = probe_module()
+    task = {
+        "task_id": "example",
+        "domain": "distributed",
+        "manifest_path": "breadth-tasks/example/breadth-task.yaml",
+        "package_path": "breadth-tasks/example",
+        "source_path": "breadth-tasks/example/upstream/Root.tla",
+        "source_bytes": 10,
+        "source_sha256": "0" * 64,
+        "module_name": "Root",
+        "constants": [],
+        "variables": ["state"],
+        "config_local_path": "upstream/Root.cfg",
+        "config_upstream_path": "Root.cfg",
+        "config_sha256": "1" * 64,
+        "init_next_operator_evidence": {"mode": module.SANY_OPERATOR_EXPORT_MODE},
+        "operator_export_candidate_rank": 7,
+    }
+    report = tmp_path / "frozen.json"
+    report.write_text(json.dumps({"tasks": [task]}), encoding="utf-8")
+
+    assert module.frozen_probe_inputs(report) == [task]
