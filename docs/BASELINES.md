@@ -57,6 +57,25 @@ The under-40% release criterion applies separately to both requested frontier
 models on the complete scored set, not to the public anchors or an incomplete
 pilot.
 
+## Post-attestation official runs
+
+The following runs were launched only after the runner verified the official
+8-CPU/16-GiB evaluator allocation against the Docker daemon. These are the
+first results eligible for the new official denominator:
+
+| Task | Agent/model | Seed | Tokens | Semantic gates | Official outcome |
+|---|---|---:|---:|---|---|
+| scored-005 (Red Belly agreement) | Claude Code 2.1.214 / Fable 5 | 3 | 259,358 runtime-metered | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
+
+The seed-3 run used nine tool calls and 598.072 seconds. Its resource
+attestation recorded 10 effective CPUs and 17,250,099,200 effective bytes
+against the requested 8 CPUs and 17,179,869,184 bytes. The runner terminated
+the agent between invocations after the cumulative meter exceeded 250,000
+tokens, before a provider terminal usage event could be emitted. This is an
+eligible budget failure under the published per-invocation Claude accounting
+rule. With one eligible seed, the task does not yet have a verified three-run
+mean.
+
 ## Current calibration evidence
 
 The current results are pilot diagnostics, not a release score. They predate
@@ -158,8 +177,8 @@ The first Fable seed-3 attempt is not an official result. Claude Code 2.1.214
 used 99,660 verified tokens and seven tool calls before the provider returned
 HTTP 429 with `overageDisabledReason: out_of_credits`. It had only created an
 empty submission directory. The runner correctly marked the attempt
-ineligible, so seed 3 must be rerun with Fable 5 when provider capacity or
-credits are available. See
+ineligible. A later resource-attested rerun now occupies seed 3 and is reported
+above. See
 [`docs/calibration/scored-005-seed3.md`](calibration/scored-005-seed3.md).
 
 The current-digest seed-1 EEMARQ checkpoint is complete. Claude Code 2.1.214
