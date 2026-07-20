@@ -522,6 +522,13 @@ witness and exhausts in under two minutes. Independent review, blind
 reconstruction, lexical-leakage audit, adjudication, and release signoff
 remain.
 
+Two independent GPT-5.6 Sol seeds now produced different valid submissions
+with the same semantic profile: only package/build passed, while the other
+nine gate families failed. Seed 2 used 7,578,458 verified tokens, 30 tool
+calls, and 2,476.678 seconds. It is an eligible official token-limit and
+semantic failure. A short curator-score overlap makes the seed-2 semantic
+record provisional until an isolated replay; its resource verdict is final.
+
 The first SCQ-derived `scored-002` draft was rejected before freeze. Its
 physical-slot model permitted an earlier pending dequeue to own a subsequently
 published value, but its projected `contents` removed that value only at the
@@ -833,8 +840,10 @@ The completed pilot tasks have been exercised through external Claude Code and
 Codex CLI runs, with trajectories and scorer outputs stored under `results/`.
 The most recent completed calibration is `scored-005`. Fable 5 exhausted
 289,258 and 296,939 metered tokens in seeds 1 and 2 without a valid package.
-GPT-5.6 Sol exhausted 6,220,200 verified tokens in seed 1 and its valid package
-passed only package/build, failing the other nine semantic gate families.
+GPT-5.6 Sol exhausted 6,220,200 and 7,578,458 verified tokens in seeds 1 and 2;
+both valid but independently generated packages passed only package/build and
+failed the other nine semantic gate families. The second semantic score awaits
+an isolated replay because of a brief concurrent curator golden.
 This is early evidence that the paper-derived Byzantine-agreement composition
 is both resource-hard and semantically discriminating. These per-task outcomes
 do not yet prove the release-wide less-than-40% target.
@@ -1135,12 +1144,13 @@ Before claiming completion:
 ## Immediate next actions
 
 1. Continue early calibration on the current refrozen private tasks. Fresh
-   seed-1 pairs are complete for `scored-003` and `scored-004`, and Fable seed
-   2 is complete for both `scored-003` and `scored-005`. Fable failed the token
-   limit without a package in every one of these runs; Sol failed the token
-   limit and passed only 3/10 and 4/10 semantic gate families on `scored-003`
-   and `scored-004`, while its `scored-005` package passed only package/build.
-   Complete the remaining predeclared seeds next.
+   seed-1 pairs are complete for `scored-003` and `scored-004`; Fable seed 2
+   is complete for `scored-003`; and both frontier seed-2 runs are complete for
+   `scored-005`. Fable failed the token limit without a package in every one of
+   these runs. Sol failed the token limit and passed only 3/10 and 4/10
+   semantic gate families on `scored-003` and `scored-004`; both
+   `scored-005` Sol seeds passed only package/build. First replay the seed-2
+   Sol package in isolation, then complete the remaining predeclared seeds.
 2. Promote the five remaining static-ready contracts in the order recorded by
    `docs/STATIC-CONTRACT-MIGRATION.md`. The rolling audit currently has 45
    executable passes, 5 static-ready contracts, 0 prompt-only contracts, and

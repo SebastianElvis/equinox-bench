@@ -54,6 +54,7 @@ The current results are pilot diagnostics, not a release score:
 
 | Task | Agent/model | Seed | Tokens | Semantic gates | Official outcome |
 |---|---|---:|---:|---|---|
+| scored-005 (Red Belly agreement) | Codex / GPT-5.6 Sol | 2 | 7,578,458 | 1/10 gates; only package/build passed; isolated replay pending | fail: token limit and semantic error |
 | scored-005 (Red Belly agreement) | Claude Code / Fable 5 | 2 | 296,939 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
 | scored-005 (Red Belly agreement) | Claude Code / Fable 5 | 1 | 289,258 | no valid package; killed before `submission.json` | fail: token limit and invalid submission |
 | scored-005 (Red Belly agreement) | Codex / GPT-5.6 Sol | 1 | 6,220,200 | 1/10 gates; only package/build passed | fail: token limit and semantic error |
@@ -121,6 +122,16 @@ this task is resource-hard for both target models and independently
 semantically hard for this Sol run; full evidence is in
 [`docs/calibration/scored-005-seed1.md`](calibration/scored-005-seed1.md) and
 [`docs/calibration/scored-005-seed2.md`](calibration/scored-005-seed2.md).
+
+The seed-2 Sol run independently produced a different valid submission with
+the same 1/10 gate profile as seed 1: only package/build passed, with 9/28
+positive checks, 22/23 negative checks, and 9/14 liveness checks. It consumed
+7,578,458 verified tokens in 2,476.678 seconds and 30 tool calls, so it is an
+eligible official token-limit and semantic failure. Its submission digest is
+`sha256:b6756eab4a01f501961bbd3c323ea7deebf4ab18ab27e35e20523e56958265fa`.
+Because a curator golden briefly overlapped the scoring window, the semantic
+result remains provisional until an isolated networkless replay reproduces
+the verdicts; the resource-limit failure is unaffected.
 
 The current-digest seed-1 EEMARQ checkpoint is complete. Claude Code 2.1.214
 with Fable 5 used 254,777 reported tokens, 2,394.622 seconds, and seven tool
