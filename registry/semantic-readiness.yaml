@@ -3,7 +3,7 @@ inventory_version: semantic-evidence-150-v1
 generated_at: '2026-07-21'
 source_slate:
   path: registry/scored-slate.yaml
-  sha256: 00a5087dddc36e6125675fa81fcdc75155add2351107b542f7775335b927485c
+  sha256: d3cb464dc47d157fc9ebaeb11561b5b9bcc1659c3c02f445b8bc16c3332c7f44
   slate_version: breadth-calibration-150-v1
 policy:
   basis: 'Committed HEAD package evidence only: imported oracle root, imported declared
@@ -16,14 +16,14 @@ policy:
 summary:
   tasks: 150
   by_classification:
-    contract_mapping_available: 6
-    bounded_config_available: 129
+    contract_mapping_available: 7
+    bounded_config_available: 128
     oracle_only: 15
   semantic_blockers:
     missing_imported_config: 15
     missing_observable_interface: 147
     missing_finite_evaluation_dossier: 147
-    missing_semantic_contract: 144
+    missing_semantic_contract: 143
   release_blockers:
     license_pending_private_calibration_only: 6
 tasks:
@@ -2719,7 +2719,7 @@ tasks:
   domain: concurrent
   category: memory_reclamation
   manifest_path: breadth-tasks/kame-chunk-allocation/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -2739,15 +2739,14 @@ tasks:
       present: false
       path: null
     semantic_contract:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/kame-chunk-allocation/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
 - task_id: kame-chunk-claim-publication
   domain: concurrent
   category: memory_reclamation
