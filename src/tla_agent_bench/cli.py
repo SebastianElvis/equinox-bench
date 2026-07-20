@@ -92,6 +92,13 @@ def _parser() -> argparse.ArgumentParser:
     import_breadth = sub.add_parser("import-breadth-task")
     import_breadth.add_argument("manifest", type=Path)
     import_breadth.add_argument("--checkout", type=Path, required=True)
+    import_breadth.add_argument(
+        "--external-checkout",
+        action="append",
+        default=[],
+        metavar="SOURCE_ID=PATH",
+        help="checkout for a declared pinned external source; repeat as needed",
+    )
     import_breadth.add_argument("--output", type=Path, required=True)
 
     smoke_breadth = sub.add_parser("smoke-breadth-task")
@@ -243,10 +250,23 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(result, indent=2, sort_keys=True))
             return 0
         if args.command == "import-breadth-task":
+            external_checkouts: dict[str, Path] = {}
+            for declaration in args.external_checkout:
+                source_id, separator, raw_path = declaration.partition("=")
+                if not separator or not source_id or not raw_path:
+                    raise ValueError(
+                        "--external-checkout must have form SOURCE_ID=PATH"
+                    )
+                if source_id in external_checkouts:
+                    raise ValueError(
+                        f"duplicate --external-checkout source ID: {source_id}"
+                    )
+                external_checkouts[source_id] = Path(raw_path)
             _, result = import_breadth_task(
                 args.manifest,
                 checkout=args.checkout,
                 output=args.output,
+                external_checkouts=external_checkouts,
             )
             print(json.dumps(result, indent=2, sort_keys=True))
             return 0

@@ -21,13 +21,12 @@ dependency closure, every declared TLC configuration, the prose document, and
 the MIT license byte-for-byte. `breadth-task.yaml` records a SHA-256 digest for
 every copied file.
 
-The semantic paragraph in `prompt.md` is derived only from the linked upstream
-prose. No TLA+ comments or executable expressions were used to author that
-paragraph. The Observable Interface was mechanically extracted after import:
+The structured prompt is a faithful prose paraphrase of the model,
+authentication abstraction, thresholds, transition branches, fairness, and
+properties documented in the immutable upstream `bcastByz.tla` comments and
+the linked README. It contains no copied TLA+ expressions; only the separately
+declared observable API preserves exact names.
 
-- constants: `N, T, F`
-- variables: `Corr, Faulty, pc, rcvd, sent`
-- detected Init/Next/Spec-family definitions: `Init, InitNoBcast, Next, Spec, SpecNoBcast`
-- checker entry points: `SPECIFICATION Spec, SPECIFICATION SpecNoBcast`
-
-Package status: `imported`: the byte-preserving artifact is validated, but the local upstream prose is too terse for a complete operational NL task. `prompt.md` is only a source-grounded draft and must be enriched from the linked paper or project documentation before promotion.
+Package status: `prompt_ready`. The source commentary explains all four local
+reaction branches and the Byzantine-message boundary in enough detail for
+independent reconstruction.

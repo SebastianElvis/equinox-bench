@@ -122,7 +122,11 @@ def _copy_flat(
 def _imported_module_files(
     task: BreadthTask, package_root: Path
 ) -> list[tuple[Path, str]]:
-    module_roles = {BreadthFileRole.ROOT, BreadthFileRole.DEPENDENCY}
+    module_roles = {
+        BreadthFileRole.ROOT,
+        BreadthFileRole.DEPENDENCY,
+        BreadthFileRole.EXTERNAL_DEPENDENCY,
+    }
     return [
         (
             _resolve_inside(package_root, item.local_path, label="local module"),
@@ -139,6 +143,7 @@ def _local_file_for_upstream(
     matches = [
         item.local_path
         for item in task.local_files
+        if item.source_id == "primary"
         if item.upstream_path == upstream_path
     ]
     if len(matches) != 1:

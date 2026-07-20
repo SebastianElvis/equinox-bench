@@ -22,8 +22,12 @@ configurations, the cited upstream documentation, and the MIT license
 byte-for-byte. `breadth-task.yaml` records the immutable commit and SHA-256
 digest of every copied file.
 
-Package status: `imported`. No `PROMPT.md` is included because the local
-upstream prose and metadata have not yet been independently certified as a
-complete operational natural-language specification. Promotion to
-`prompt_ready` requires source-grounded prompt curation; the executable TLA+
-artifact itself must not be used as hidden prose.
+The structured prompt is a faithful prose paraphrase of the algorithm,
+transition, fairness, and property comments in the immutable upstream
+`ChangRoberts.tla` dependency and the linked README. It contains no copied
+TLA+ expressions; only the separately declared observable API preserves exact
+names.
+
+Package status: `prompt_ready`. The source comments describe initialization,
+every message-handling branch, weak fairness, correctness, and liveness
+completely enough for independent reconstruction.

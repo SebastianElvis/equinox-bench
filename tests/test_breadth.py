@@ -11,6 +11,7 @@ from pydantic import ValidationError
 from tla_agent_bench.breadth import (
     BreadthStatus,
     BreadthTask,
+    STANDARD_MODULES,
     dependency_closure,
     import_breadth_task,
     validate_breadth_task,
@@ -27,7 +28,7 @@ def _payload(commit: str, *, status: str = "inventoried") -> dict[str, object]:
         "schema_version": "1.0",
         "task_id": "sample-protocol",
         "domain": "distributed",
-        "category": "consensus",
+        "category": "consensus_smr",
         "source": {
             "repository": "https://github.com/example/protocol",
             "commit": commit,
@@ -84,6 +85,49 @@ def _checkout(tmp_path: Path) -> tuple[Path, str]:
     return checkout, _git("rev-parse", "HEAD", cwd=checkout)
 
 
+def _external_checkout(tmp_path: Path) -> tuple[Path, str]:
+    checkout = tmp_path / "external-checkout"
+    (checkout / "modules").mkdir(parents=True)
+    (checkout / "modules" / "CommunityHelper.tla").write_text(
+        "---- MODULE CommunityHelper ----\n"
+        "EXTENDS FiniteSets\n"
+        "HelperValue == 1\n"
+        "====\n",
+        encoding="utf-8",
+    )
+    (checkout / "LICENSE").write_text("MIT License\n", encoding="utf-8")
+    _git("init", "-q", cwd=checkout)
+    _git("config", "user.email", "tests@example.com", cwd=checkout)
+    _git("config", "user.name", "Tests", cwd=checkout)
+    _git("add", ".", cwd=checkout)
+    _git("commit", "-q", "--no-gpg-sign", "-m", "fixture", cwd=checkout)
+    return checkout, _git("rev-parse", "HEAD", cwd=checkout)
+
+
+def _with_external(
+    payload: dict[str, object], commit: str
+) -> dict[str, object]:
+    source = payload["source"]
+    assert isinstance(source, dict)
+    source["external_sources"] = [
+        {
+            "source_id": "community-modules",
+            "repository": "https://github.com/tlaplus/CommunityModules",
+            "commit": commit,
+            "modules": ["modules/CommunityHelper.tla"],
+            "license": {
+                "identifier": "MIT",
+                "url": (
+                    "https://github.com/tlaplus/CommunityModules/blob/"
+                    f"{commit}/LICENSE"
+                ),
+                "upstream_path": "LICENSE",
+            },
+        }
+    ]
+    return payload
+
+
 def test_inventory_accepts_source_without_local_copy(tmp_path: Path) -> None:
     payload = _payload("0" * 40)
     manifest = tmp_path / "breadth-task.yaml"
@@ -94,6 +138,25 @@ def test_inventory_accepts_source_without_local_copy(tmp_path: Path) -> None:
     assert task.status.value == "inventoried"
     assert result["files_verified"] == 0
     assert result["prompt_verified"] is False
+
+
+def test_inventory_rejects_noncanonical_category_alias() -> None:
+    payload = _payload("0" * 40)
+    payload["category"] = "consensus_state_machine_replication"
+
+    with pytest.raises(ValidationError, match="Input should be 'consensus_smr'"):
+        BreadthTask.model_validate(payload)
+
+
+def test_inventory_rejects_category_domain_mismatch() -> None:
+    payload = _payload("0" * 40)
+    payload["category"] = "memory_reclamation"
+
+    with pytest.raises(
+        ValidationError,
+        match="category 'memory_reclamation' requires domain 'concurrent'",
+    ):
+        BreadthTask.model_validate(payload)
 
 
 def test_import_requires_all_declared_files() -> None:
@@ -129,6 +192,38 @@ def test_dependency_scanner_ignores_comments_and_strings(tmp_path: Path) -> None
     assert [path.name for path in closure] == ["Helper.tla", "Protocol.tla"]
 
 
+def test_dependency_scanner_ignores_raw_prose_before_module(tmp_path: Path) -> None:
+    checkout, _ = _checkout(tmp_path)
+    root = checkout / "spec" / "Protocol.tla"
+    root.write_text(
+        "An article says EXTENDS Ghost and INSTANCE Phantom.\n"
+        "---- MODULE Protocol ----\n"
+        "EXTENDS Naturals, Helper\n"
+        "====\n",
+        encoding="utf-8",
+    )
+
+    closure = dependency_closure(checkout, "spec/Protocol.tla")
+
+    assert [path.name for path in closure] == ["Helper.tla", "Protocol.tla"]
+
+
+def test_standard_modules_match_pinned_174_jar_inventory() -> None:
+    assert STANDARD_MODULES == {
+        "Bags",
+        "FiniteSets",
+        "Integers",
+        "Naturals",
+        "Randomization",
+        "RealTime",
+        "Reals",
+        "Sequences",
+        "TLC",
+        "Toolbox",
+    }
+    assert {"Functions", "Json", "TLCExt"}.isdisjoint(STANDARD_MODULES)
+
+
 def test_importer_copies_dependency_closure_verbatim(tmp_path: Path) -> None:
     checkout, commit = _checkout(tmp_path)
     inventory = tmp_path / "inventory.yaml"
@@ -144,6 +239,80 @@ def test_importer_copies_dependency_closure_verbatim(tmp_path: Path) -> None:
             checkout / item.upstream_path
         ).read_bytes()
         assert item.sha256 == _sha((checkout / item.upstream_path).read_bytes())
+
+
+def test_importer_copies_pinned_external_modules_and_license(tmp_path: Path) -> None:
+    checkout, commit = _checkout(tmp_path)
+    external, external_commit = _external_checkout(tmp_path)
+    (checkout / "spec" / "Protocol.tla").write_text(
+        "---- MODULE Protocol ----\n"
+        "EXTENDS Naturals, Helper, CommunityHelper\n"
+        "====\n",
+        encoding="utf-8",
+    )
+    _git("add", ".", cwd=checkout)
+    _git("commit", "-q", "--no-gpg-sign", "-m", "use external", cwd=checkout)
+    commit = _git("rev-parse", "HEAD", cwd=checkout)
+    payload = _with_external(_payload(commit), external_commit)
+    inventory = tmp_path / "inventory.yaml"
+    inventory.write_text(yaml.safe_dump(payload), encoding="utf-8")
+    output = tmp_path / "package"
+
+    task, result = import_breadth_task(
+        inventory,
+        checkout=checkout,
+        external_checkouts={"community-modules": external},
+        output=output,
+    )
+
+    external_files = {
+        (item.source_id, item.upstream_path): item for item in task.local_files
+    }
+    module = external_files[
+        ("community-modules", "modules/CommunityHelper.tla")
+    ]
+    license_file = external_files[("community-modules", "LICENSE")]
+    assert module.role.value == "external_dependency"
+    assert license_file.role.value == "external_license"
+    assert (output / module.local_path).read_bytes() == (
+        external / "modules/CommunityHelper.tla"
+    ).read_bytes()
+    assert result["files_verified"] == 7
+
+
+def test_importer_requires_declared_external_checkout(tmp_path: Path) -> None:
+    checkout, commit = _checkout(tmp_path)
+    _, external_commit = _external_checkout(tmp_path)
+    inventory = tmp_path / "inventory.yaml"
+    inventory.write_text(
+        yaml.safe_dump(_with_external(_payload(commit), external_commit)),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(ValueError, match="missing external checkout"):
+        import_breadth_task(
+            inventory,
+            checkout=checkout,
+            output=tmp_path / "package",
+        )
+
+
+def test_importer_rejects_external_checkout_at_wrong_commit(tmp_path: Path) -> None:
+    checkout, commit = _checkout(tmp_path)
+    external, external_commit = _external_checkout(tmp_path)
+    inventory = tmp_path / "inventory.yaml"
+    inventory.write_text(
+        yaml.safe_dump(_with_external(_payload(commit), "f" * len(external_commit))),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(ValueError, match="external checkout.*commit mismatch"):
+        import_breadth_task(
+            inventory,
+            checkout=checkout,
+            external_checkouts={"community-modules": external},
+            output=tmp_path / "package",
+        )
 
 
 def test_importer_rejects_checkout_at_wrong_commit(tmp_path: Path) -> None:

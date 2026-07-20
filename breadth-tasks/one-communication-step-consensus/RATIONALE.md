@@ -21,13 +21,12 @@ dependency closure, every declared TLC configuration, the prose document, and
 the MIT license byte-for-byte. `breadth-task.yaml` records a SHA-256 digest for
 every copied file.
 
-The semantic paragraph in `prompt.md` is derived only from the linked upstream
-prose. No TLA+ comments or executable expressions were used to author that
-paragraph. The Observable Interface was mechanically extracted after import:
+The structured prompt is a faithful prose paraphrase of the state machine,
+threshold branches, message actions, fairness, and properties documented in
+the immutable upstream `c1cs.tla` comments and linked README. It contains no
+copied TLA+ expressions; only the separately declared observable API preserves
+exact names. The prompt explicitly preserves the pinned artifact's unusual
+crash guard rather than silently correcting it.
 
-- constants: `N, F, T, Values, Bottom, VARIABLES, pc, v, dValue, bcastMsg, rcvdMsg`
-- variables: `pc, v, dValue, bcastMsg, rcvdMsg`
-- detected Init/Next/Spec-family definitions: `Init, Next, Spec`
-- checker entry points: `SPECIFICATION Spec`
-
-Package status: `imported`: the byte-preserving artifact is validated, but the local upstream prose is too terse for a complete operational NL task. `prompt.md` is only a source-grounded draft and must be enriched from the linked paper or project documentation before promotion.
+Package status: `prompt_ready`. The detailed source comments and guarded
+branches give a complete operational account of the modeled fast path.

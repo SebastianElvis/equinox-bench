@@ -18,22 +18,23 @@ from .models import Domain
 _COMMIT_PATTERN = r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
 _SHA256_PATTERN = r"^[0-9a-f]{64}$"
 _TASK_ID_PATTERN = r"^[a-z0-9][a-z0-9-]*$"
+_SOURCE_ID_PATTERN = r"^[a-z][a-z0-9-]*$"
 
-# Modules distributed with the TLA+ tools are not copied from an upstream checkout.
+# Modules actually present in the pinned TLA+ Tools 1.7.4 JAR.  In particular,
+# Functions, Json, and TLCExt are not bundled in that artifact and must resolve
+# from a pinned source just like every other non-standard module.
 STANDARD_MODULES = frozenset(
     {
         "Bags",
         "FiniteSets",
-        "Functions",
         "Integers",
-        "Json",
         "Naturals",
         "Randomization",
         "RealTime",
         "Reals",
         "Sequences",
         "TLC",
-        "TLCExt",
+        "Toolbox",
     }
 )
 
@@ -58,12 +59,65 @@ class BreadthStatus(StrEnum):
     REJECTED = "rejected"
 
 
+class BreadthCategory(StrEnum):
+    """Closed taxonomy matching the benchmark's predeclared 150-task quotas."""
+
+    CONSENSUS_SMR = "consensus_smr"
+    BYZANTINE_AGREEMENT_BROADCAST = "byzantine_agreement_broadcast"
+    ELECTION_MEMBERSHIP_CLOCKS_SNAPSHOTS_TERMINATION = (
+        "election_membership_clocks_snapshots_termination"
+    )
+    TRANSACTIONS_STORAGE_REPLICATION_CONSISTENCY = (
+        "transactions_storage_replication_consistency"
+    )
+    RECONFIGURATION_TOPOLOGY_COORDINATION = (
+        "reconfiguration_topology_coordination"
+    )
+    MUTUAL_EXCLUSION_LOCKS = "mutual_exclusion_locks"
+    CONCURRENT_DATA_STRUCTURES = "concurrent_data_structures"
+    SCHEDULING_WORK_STEALING_BARRIERS = (
+        "scheduling_work_stealing_barriers"
+    )
+    MEMORY_RECLAMATION = "memory_reclamation"
+    PERSISTENT_RECOVERABLE_CONCURRENCY = "persistent_recoverable_concurrency"
+    WEAK_MEMORY = "weak_memory"
+    CONCURRENT_TRANSACTIONS_MISC = "concurrent_transactions_misc"
+
+
+_CATEGORY_DOMAIN = {
+    **{
+        category: Domain.DISTRIBUTED
+        for category in (
+            BreadthCategory.CONSENSUS_SMR,
+            BreadthCategory.BYZANTINE_AGREEMENT_BROADCAST,
+            BreadthCategory.ELECTION_MEMBERSHIP_CLOCKS_SNAPSHOTS_TERMINATION,
+            BreadthCategory.TRANSACTIONS_STORAGE_REPLICATION_CONSISTENCY,
+            BreadthCategory.RECONFIGURATION_TOPOLOGY_COORDINATION,
+        )
+    },
+    **{
+        category: Domain.CONCURRENT
+        for category in (
+            BreadthCategory.MUTUAL_EXCLUSION_LOCKS,
+            BreadthCategory.CONCURRENT_DATA_STRUCTURES,
+            BreadthCategory.SCHEDULING_WORK_STEALING_BARRIERS,
+            BreadthCategory.MEMORY_RECLAMATION,
+            BreadthCategory.PERSISTENT_RECOVERABLE_CONCURRENCY,
+            BreadthCategory.WEAK_MEMORY,
+            BreadthCategory.CONCURRENT_TRANSACTIONS_MISC,
+        )
+    },
+}
+
+
 class BreadthFileRole(StrEnum):
     ROOT = "root"
     DEPENDENCY = "dependency"
     CONFIG = "config"
     DOCUMENT = "document"
     LICENSE = "license"
+    EXTERNAL_DEPENDENCY = "external_dependency"
+    EXTERNAL_LICENSE = "external_license"
 
 
 class BreadthLicense(StrictModel):
@@ -74,6 +128,32 @@ class BreadthLicense(StrictModel):
     _validate_path = field_validator("upstream_path")(_safe_relative_path)
 
 
+class BreadthExternalSource(StrictModel):
+    """An immutable, separately licensed TLA+ module dependency."""
+
+    source_id: str = Field(pattern=_SOURCE_ID_PATTERN)
+    repository: AnyHttpUrl
+    commit: str = Field(pattern=_COMMIT_PATTERN)
+    modules: list[str] = Field(min_length=1)
+    license: BreadthLicense
+
+    _validate_modules = field_validator("modules")(
+        lambda values: [_safe_relative_path(value) for value in values]
+    )
+
+    @model_validator(mode="after")
+    def validate_external_paths(self) -> "BreadthExternalSource":
+        if self.source_id == "primary":
+            raise ValueError("external source_id may not be 'primary'")
+        if any(not path.endswith(".tla") for path in self.modules):
+            raise ValueError("external modules entries must name .tla files")
+        if len(self.modules) != len(set(self.modules)):
+            raise ValueError("external modules entries must be unique")
+        if self.license.upstream_path in self.modules:
+            raise ValueError("external license path must differ from module paths")
+        return self
+
+
 class BreadthSource(StrictModel):
     repository: AnyHttpUrl
     commit: str = Field(pattern=_COMMIT_PATTERN)
@@ -81,6 +161,7 @@ class BreadthSource(StrictModel):
     configs: list[str] = Field(default_factory=list)
     documents: list[str] = Field(min_length=1)
     module_search_paths: list[str] = Field(default_factory=list)
+    external_sources: list[BreadthExternalSource] = Field(default_factory=list)
     license: BreadthLicense
 
     _validate_root = field_validator("root")(_safe_relative_path)
@@ -108,10 +189,14 @@ class BreadthSource(StrictModel):
         ]
         if len(paths) != len(set(paths)):
             raise ValueError("source paths must be unique")
+        source_ids = [source.source_id for source in self.external_sources]
+        if len(source_ids) != len(set(source_ids)):
+            raise ValueError("external source_id values must be unique")
         return self
 
 
 class BreadthLocalFile(StrictModel):
+    source_id: str = Field(default="primary", pattern=_SOURCE_ID_PATTERN)
     role: BreadthFileRole
     upstream_path: str
     local_path: str
@@ -124,6 +209,13 @@ class BreadthLocalFile(StrictModel):
     def imported_files_live_under_upstream(self) -> "BreadthLocalFile":
         if not PurePosixPath(self.local_path).is_relative_to("upstream"):
             raise ValueError("local_path must be under upstream/")
+        if self.source_id != "primary":
+            external_root = PurePosixPath("upstream", "external", self.source_id)
+            if not PurePosixPath(self.local_path).is_relative_to(external_root):
+                raise ValueError(
+                    "external local_path must be under "
+                    f"{external_root.as_posix()}/"
+                )
         return self
 
 
@@ -133,7 +225,7 @@ class BreadthTask(StrictModel):
     schema_version: str = Field(default="1.0", pattern=r"^1\.0$")
     task_id: str = Field(pattern=_TASK_ID_PATTERN)
     domain: Domain
-    category: str = Field(min_length=1)
+    category: BreadthCategory
     source: BreadthSource
     local_files: list[BreadthLocalFile] = Field(default_factory=list)
     prompt_path: str
@@ -144,29 +236,86 @@ class BreadthTask(StrictModel):
 
     @model_validator(mode="after")
     def validate_inventory(self) -> "BreadthTask":
-        upstream_paths = [item.upstream_path for item in self.local_files]
+        expected_domain = _CATEGORY_DOMAIN[self.category]
+        if self.domain != expected_domain:
+            raise ValueError(
+                f"category {self.category.value!r} requires domain "
+                f"{expected_domain.value!r}"
+            )
+        upstream_paths = [
+            (item.source_id, item.upstream_path) for item in self.local_files
+        ]
         local_paths = [item.local_path for item in self.local_files]
         if len(upstream_paths) != len(set(upstream_paths)):
             raise ValueError("local_files upstream_path values must be unique")
         if len(local_paths) != len(set(local_paths)):
             raise ValueError("local_files local_path values must be unique")
+        declared_source_ids = {
+            "primary",
+            *(source.source_id for source in self.source.external_sources),
+        }
+        undeclared_source_ids = sorted(
+            {item.source_id for item in self.local_files}.difference(
+                declared_source_ids
+            )
+        )
+        if undeclared_source_ids:
+            raise ValueError(
+                "local_files use undeclared source_id values: "
+                + ", ".join(undeclared_source_ids)
+            )
 
         if self.status not in {BreadthStatus.INVENTORIED, BreadthStatus.REJECTED}:
             expected = {
-                self.source.root,
-                *self.source.configs,
-                *self.source.documents,
-                self.source.license.upstream_path,
+                ("primary", self.source.root),
+                *(("primary", path) for path in self.source.configs),
+                *(("primary", path) for path in self.source.documents),
+                ("primary", self.source.license.upstream_path),
             }
+            for external in self.source.external_sources:
+                expected.update(
+                    (external.source_id, path) for path in external.modules
+                )
+                expected.add(
+                    (external.source_id, external.license.upstream_path)
+                )
+                for module in external.modules:
+                    matches = [
+                        item
+                        for item in self.local_files
+                        if item.source_id == external.source_id
+                        and item.upstream_path == module
+                        and item.role == BreadthFileRole.EXTERNAL_DEPENDENCY
+                    ]
+                    if len(matches) != 1:
+                        raise ValueError(
+                            "external module must have exactly one local file "
+                            f"with role=external_dependency: "
+                            f"{external.source_id}:{module}"
+                        )
+                licenses = [
+                    item
+                    for item in self.local_files
+                    if item.source_id == external.source_id
+                    and item.upstream_path == external.license.upstream_path
+                    and item.role == BreadthFileRole.EXTERNAL_LICENSE
+                ]
+                if len(licenses) != 1:
+                    raise ValueError(
+                        "external license must have exactly one local file "
+                        f"with role=external_license: {external.source_id}:"
+                        f"{external.license.upstream_path}"
+                    )
             missing = sorted(expected.difference(upstream_paths))
             if missing:
                 raise ValueError(
                     "imported task is missing declared upstream files: "
-                    + ", ".join(missing)
+                    + ", ".join(f"{source_id}:{path}" for source_id, path in missing)
                 )
             roots = [
                 item
                 for item in self.local_files
+                if item.source_id == "primary"
                 if item.upstream_path == self.source.root
                 and item.role == BreadthFileRole.ROOT
             ]
@@ -229,6 +378,10 @@ def validate_breadth_task(
 _EXTENDS_RE = re.compile(r"(?m)^\s*EXTENDS\s+([^\n]+)")
 _INSTANCE_RE = re.compile(r"\bINSTANCE\s+([A-Za-z][A-Za-z0-9_]*)")
 _MODULE_NAME_RE = re.compile(r"[A-Za-z][A-Za-z0-9_]*")
+_MODULE_HEADER_RE = re.compile(
+    r"(?m)^\s*-{4,}\s*MODULE\s+([A-Za-z][A-Za-z0-9_]*)\s*-{4,}\s*$"
+)
+_MODULE_END_RE = re.compile(r"(?m)^\s*={4,}\s*$")
 
 
 def _strip_tla_comments_and_strings(text: str) -> str:
@@ -286,9 +439,16 @@ def _strip_tla_comments_and_strings(text: str) -> str:
 
 
 def _module_references(text: str) -> set[str]:
-    text = _strip_tla_comments_and_strings(text)
-    names = set(_INSTANCE_RE.findall(text))
-    for match in _EXTENDS_RE.finditer(text):
+    stripped = _strip_tla_comments_and_strings(text)
+    header = _MODULE_HEADER_RE.search(stripped)
+    if header is None:
+        raise ValueError("TLA+ module header not found")
+    end = _MODULE_END_RE.search(stripped, header.end())
+    if end is None:
+        raise ValueError("TLA+ module terminator not found")
+    body = stripped[header.end() : end.start()]
+    names = set(_INSTANCE_RE.findall(body))
+    for match in _EXTENDS_RE.finditer(body):
         names.update(_MODULE_NAME_RE.findall(match.group(1)))
     return names.difference(STANDARD_MODULES)
 
@@ -298,9 +458,14 @@ def _find_module(
     importer: Path,
     name: str,
     module_search_paths: tuple[Path, ...],
+    external_modules: dict[str, Path],
+    allowed_external_paths: frozenset[Path],
 ) -> Path:
     sibling = importer.parent / f"{name}.tla"
-    if sibling.is_file():
+    if sibling.is_file() and (
+        sibling.resolve().is_relative_to(checkout)
+        or sibling.resolve() in allowed_external_paths
+    ):
         return sibling
     search_matches = [
         directory / f"{name}.tla"
@@ -314,6 +479,9 @@ def _find_module(
             path.relative_to(checkout).as_posix() for path in search_matches
         )
         raise ValueError(f"ambiguous imported module {name!r}: {rendered}")
+    external = external_modules.get(name)
+    if external is not None:
+        return external
     matches = sorted(checkout.rglob(f"{name}.tla"))
     if not matches:
         raise ValueError(f"cannot resolve imported module {name!r} from {importer}")
@@ -328,6 +496,7 @@ def dependency_closure(
     root_relative: str,
     *,
     module_search_paths: list[str] | None = None,
+    external_modules: dict[str, Path] | None = None,
 ) -> list[Path]:
     """Return the upstream TLA+ dependency closure without rewriting any file."""
 
@@ -342,6 +511,10 @@ def dependency_closure(
     if not root.is_file():
         raise ValueError(f"source root does not exist: {root_relative}")
     pending = [root]
+    external = {
+        name: path.resolve() for name, path in (external_modules or {}).items()
+    }
+    allowed_external_paths = frozenset(external.values())
     visited: set[Path] = set()
     while pending:
         module = pending.pop()
@@ -351,12 +524,18 @@ def dependency_closure(
         text = module.read_text(encoding="utf-8")
         for name in sorted(_module_references(text)):
             dependency = _find_module(
-                checkout, module, name, search_directories
+                checkout,
+                module,
+                name,
+                search_directories,
+                external,
+                allowed_external_paths,
             ).resolve()
-            try:
-                dependency.relative_to(checkout)
-            except ValueError as exc:
-                raise ValueError(f"dependency escapes checkout: {dependency}") from exc
+            if (
+                not dependency.is_relative_to(checkout)
+                and dependency not in allowed_external_paths
+            ):
+                raise ValueError(f"dependency escapes pinned sources: {dependency}")
             if dependency not in visited:
                 pending.append(dependency)
     return sorted(visited)
@@ -367,6 +546,7 @@ def import_breadth_task(
     *,
     checkout: Path,
     output: Path,
+    external_checkouts: dict[str, Path] | None = None,
 ) -> tuple[BreadthTask, dict[str, Any]]:
     """Copy a declared upstream artifact and dependency closure byte-for-byte."""
 
@@ -393,10 +573,72 @@ def import_breadth_task(
             f"checkout commit mismatch: expected {task.source.commit}, got {actual_commit}"
         )
 
+    supplied_external = external_checkouts or {}
+    declared_ids = {source.source_id for source in task.source.external_sources}
+    unknown_ids = sorted(set(supplied_external).difference(declared_ids))
+    if unknown_ids:
+        raise ValueError(
+            "external checkout supplied for undeclared source: "
+            + ", ".join(unknown_ids)
+        )
+    missing_ids = sorted(declared_ids.difference(supplied_external))
+    if missing_ids:
+        raise ValueError(
+            "missing external checkout: " + ", ".join(missing_ids)
+        )
+
+    external_roots: dict[str, Path] = {}
+    external_modules: dict[str, Path] = {}
+    external_paths: dict[Path, tuple[str, str]] = {}
+    for source in task.source.external_sources:
+        external_root = supplied_external[source.source_id].resolve()
+        if not (external_root / ".git").exists():
+            raise ValueError(
+                f"external checkout {source.source_id!r} must be a Git working tree"
+            )
+        external_commit = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=external_root,
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout.strip()
+        if external_commit != source.commit:
+            raise ValueError(
+                f"external checkout {source.source_id!r} commit mismatch: "
+                f"expected {source.commit}, got {external_commit}"
+            )
+        external_roots[source.source_id] = external_root
+        for relative in source.modules:
+            path = _resolve_inside(
+                external_root, relative, label=f"external {source.source_id}"
+            )
+            if not path.is_file():
+                raise ValueError(
+                    f"external module does not exist: {source.source_id}:{relative}"
+                )
+            stripped = _strip_tla_comments_and_strings(
+                path.read_text(encoding="utf-8")
+            )
+            header = _MODULE_HEADER_RE.search(stripped)
+            if header is None:
+                raise ValueError(
+                    f"external TLA+ module header not found: "
+                    f"{source.source_id}:{relative}"
+                )
+            module_name = header.group(1)
+            if module_name in external_modules:
+                raise ValueError(
+                    f"duplicate external module name {module_name!r}"
+                )
+            external_modules[module_name] = path
+            external_paths[path] = (source.source_id, relative)
+
     closure = dependency_closure(
         checkout,
         task.source.root,
         module_search_paths=task.source.module_search_paths,
+        external_modules=external_modules,
     )
     declared: list[tuple[BreadthFileRole, str]] = [
         (BreadthFileRole.CONFIG, path) for path in task.source.configs
@@ -406,30 +648,62 @@ def import_breadth_task(
     )
     declared.append((BreadthFileRole.LICENSE, task.source.license.upstream_path))
 
-    files: dict[str, BreadthFileRole] = {
-        path.relative_to(checkout).as_posix(): (
+    files: dict[tuple[str, str], BreadthFileRole] = {
+        ("primary", path.relative_to(checkout).as_posix()): (
             BreadthFileRole.ROOT
             if path.relative_to(checkout).as_posix() == task.source.root
             else BreadthFileRole.DEPENDENCY
         )
         for path in closure
+        if path.is_relative_to(checkout)
     }
+    for path in closure:
+        if not path.is_relative_to(checkout):
+            source_id, relative = external_paths[path]
+            files[(source_id, relative)] = BreadthFileRole.EXTERNAL_DEPENDENCY
     for role, relative in declared:
         source = _resolve_inside(checkout, relative, label="declared source")
         if not source.is_file():
             raise ValueError(f"declared source file does not exist: {relative}")
-        files.setdefault(relative, role)
+        files.setdefault(("primary", relative), role)
+    for external in task.source.external_sources:
+        for relative in external.modules:
+            files.setdefault(
+                (external.source_id, relative),
+                BreadthFileRole.EXTERNAL_DEPENDENCY,
+            )
+        license_path = _resolve_inside(
+            external_roots[external.source_id],
+            external.license.upstream_path,
+            label=f"external {external.source_id} license",
+        )
+        if not license_path.is_file():
+            raise ValueError(
+                f"external license does not exist: "
+                f"{external.source_id}:{external.license.upstream_path}"
+            )
+        files[
+            (external.source_id, external.license.upstream_path)
+        ] = BreadthFileRole.EXTERNAL_LICENSE
 
     output.mkdir(parents=True)
     local_files: list[BreadthLocalFile] = []
-    for relative, role in sorted(files.items()):
-        source = _resolve_inside(checkout, relative, label="source")
-        local_relative = f"upstream/{relative}"
+    for (source_id, relative), role in sorted(files.items()):
+        source_root = (
+            checkout if source_id == "primary" else external_roots[source_id]
+        )
+        source = _resolve_inside(source_root, relative, label="source")
+        local_relative = (
+            f"upstream/{relative}"
+            if source_id == "primary"
+            else f"upstream/external/{source_id}/{relative}"
+        )
         destination = output / local_relative
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, destination)
         local_files.append(
             BreadthLocalFile(
+                source_id=source_id,
                 role=role,
                 upstream_path=relative,
                 local_path=local_relative,

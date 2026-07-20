@@ -2,11 +2,13 @@
 
 ## What it is
 
-Specify Fast Paxos under a model that permits process crashes and lost or duplicated messages. The protocol must preserve nontriviality and consistency while representing the fast-path consensus behavior.
+Specify Fast Paxos with a unique coordinator and stable acceptor storage,
+including fast-ballot decisions and classic-round collision resolution.
 
 ## Why it is chosen
 
-It adds a distinct Paxos-family quorum protocol with explicit crash and unreliable-delivery assumptions and upstream TLC properties.
+It adds a distinct Paxos-family quorum protocol whose fast/classic quorum
+interaction and collision rule are substantially harder than ordinary Paxos.
 
 ## References
 
@@ -21,13 +23,12 @@ dependency closure, every declared TLC configuration, the prose document, and
 the MIT license byte-for-byte. `breadth-task.yaml` records a SHA-256 digest for
 every copied file.
 
-The semantic paragraph in `prompt.md` is derived only from the linked upstream
-prose. No TLA+ comments or executable expressions were used to author that
-paragraph. The Observable Interface was mechanically extracted after import:
+The structured prompt is a faithful prose paraphrase of the assumptions,
+fast-round actions, collision-resolution rule, inherited classic phase-2
+behavior, fairness, and properties documented in the immutable upstream
+`FastPaxos.tla` and `Paxos.tla` comments. It contains no copied TLA+
+expressions; only the separately declared observable API preserves exact
+names.
 
-- constants: `FastQuorums, FastBallots, any, none, Replicas, Values, Ballots, Quorums`
-- variables: `cValue, messages, decision, maxBallot, maxVBallot, maxValue`
-- detected Init/Next/Spec-family definitions: `FastInit, FastNext, FastSpec, PaxosInit, PaxosNext, PaxosSpec`
-- checker entry points: `SPECIFICATION FastSpec`
-
-Package status: `imported`: the byte-preserving artifact is validated, but the local upstream prose is too terse for a complete operational NL task. `prompt.md` is only a source-grounded draft and must be enriched from the linked paper or project documentation before promotion.
+Package status: `prompt_ready`. The two source modules document every modeled
+phase and quorum guard in operational prose.

@@ -101,7 +101,7 @@ def _package(
         "schema_version": "1.0",
         "task_id": "sample",
         "domain": "distributed",
-        "category": "consensus",
+        "category": "consensus_smr",
         "source": {
             "repository": "https://github.com/example/protocol",
             "commit": "0" * 40,
