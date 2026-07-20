@@ -10,20 +10,6 @@ MaybeValue == Value \cup {Bottom}
 ReplicaTimestampMap == [Replica -> Timestamp]
 ReplicaValueMap == [Replica -> MaybeValue]
 
-IsQuorum(Q) ==
-    /\ Q \subseteq Replica
-    /\ 2 * Cardinality(Q) > Cardinality(Replica)
-
-ResponseTimestamps(c) == {responseSeq[c][r] : r \in responses[c]}
-
-MaxOf(S) == CHOOSE x \in S : \A y \in S : x >= y
-
-MaxResponse(c) == MaxOf(ResponseTimestamps(c))
-
-MaxValues(c) ==
-    {responseValue[c][r] :
-       r \in {s \in responses[c] : responseSeq[c][s] = MaxResponse(c)}}
-
 (* --algorithm ABDReadRepair {
 variables
   phase = [c \in Client |-> "idle"],
@@ -43,6 +29,22 @@ variables
   startSeq = [c \in Client |-> 0],
   lastCompletedSeq = 0,
   lastCompletedValue = Bottom;
+
+define {
+  IsQuorum(Q) ==
+      /\ Q \subseteq Replica
+      /\ 2 * Cardinality(Q) > Cardinality(Replica)
+
+  ResponseTimestamps(c) == {responseSeq[c][r] : r \in responses[c]}
+
+  MaxOf(S) == CHOOSE x \in S : \A y \in S : x >= y
+
+  MaxResponse(c) == MaxOf(ResponseTimestamps(c))
+
+  MaxValues(c) ==
+      {responseValue[c][r] :
+         r \in {s \in responses[c] : responseSeq[c][s] = MaxResponse(c)}}
+}
 
 process (WriteStarter \in
   {<<"begin-write", v>> : v \in Value}) {
@@ -172,9 +174,187 @@ RecoverLoop:
   };
 }
 } *)
+\* BEGIN TRANSLATION (chksum(pcal) = "9d1b4d74" /\ chksum(tla) = "fb7b0202")
+VARIABLES phase, operation, pendingValue, responses, responseSeq, 
+          responseValue, propSeq, propValue, writeAcks, replicaSeq, 
+          replicaValue, up, result, done, startSeq, lastCompletedSeq, 
+          lastCompletedValue
+
+(* define statement *)
+IsQuorum(Q) ==
+    /\ Q \subseteq Replica
+    /\ 2 * Cardinality(Q) > Cardinality(Replica)
+
+ResponseTimestamps(c) == {responseSeq[c][r] : r \in responses[c]}
+
+MaxOf(S) == CHOOSE x \in S : \A y \in S : x >= y
+
+MaxResponse(c) == MaxOf(ResponseTimestamps(c))
+
+MaxValues(c) ==
+    {responseValue[c][r] :
+       r \in {s \in responses[c] : responseSeq[c][s] = MaxResponse(c)}}
+
+
+vars == << phase, operation, pendingValue, responses, responseSeq, 
+           responseValue, propSeq, propValue, writeAcks, replicaSeq, 
+           replicaValue, up, result, done, startSeq, lastCompletedSeq, 
+           lastCompletedValue >>
+
+ProcSet == ({<<"begin-write", v>> : v \in Value}) \cup ({<<"begin-read", c>> : c \in Client}) \cup ({<<"query-ack", c, r>> : c \in Client, r \in Replica}) \cup ({<<"select", c>> : c \in Client}) \cup ({<<"propagate-ack", c, r>> : c \in Client, r \in Replica}) \cup ({<<"finish", c>> : c \in Client}) \cup ({<<"crash", r>> : r \in Replica}) \cup ({<<"recover", r>> : r \in Replica})
+
+Init == (* Global variables *)
+        /\ phase = [c \in Client |-> "idle"]
+        /\ operation = [c \in Client |-> "none"]
+        /\ pendingValue = [c \in Client |-> Bottom]
+        /\ responses = [c \in Client |-> {}]
+        /\ responseSeq = [c \in Client |-> [r \in Replica |-> 0]]
+        /\ responseValue = [c \in Client |-> [r \in Replica |-> Bottom]]
+        /\ propSeq = [c \in Client |-> 0]
+        /\ propValue = [c \in Client |-> Bottom]
+        /\ writeAcks = [c \in Client |-> {}]
+        /\ replicaSeq = [r \in Replica |-> 0]
+        /\ replicaValue = [r \in Replica |-> Bottom]
+        /\ up = Replica
+        /\ result = [c \in Client |-> Bottom]
+        /\ done = [c \in Client |-> FALSE]
+        /\ startSeq = [c \in Client |-> 0]
+        /\ lastCompletedSeq = 0
+        /\ lastCompletedValue = Bottom
+
+WriteStarter(self) == /\ phase[Writer] = "idle"
+                         /\ ~done[Writer]
+                         /\ operation[Writer] = "none"
+                      /\ phase' = [phase EXCEPT ![Writer] = "query"]
+                      /\ operation' = [operation EXCEPT ![Writer] = "write"]
+                      /\ pendingValue' = [pendingValue EXCEPT ![Writer] = self[2]]
+                      /\ responses' = [responses EXCEPT ![Writer] = {}]
+                      /\ writeAcks' = [writeAcks EXCEPT ![Writer] = {}]
+                      /\ result' = [result EXCEPT ![Writer] = Bottom]
+                      /\ startSeq' = [startSeq EXCEPT ![Writer] = lastCompletedSeq]
+                      /\ UNCHANGED << responseSeq, responseValue, propSeq, 
+                                      propValue, replicaSeq, replicaValue, up, 
+                                      done, lastCompletedSeq, 
+                                      lastCompletedValue >>
+
+ReadStarter(self) == /\ phase[self[2]] = "idle"
+                        /\ ~done[self[2]]
+                        /\ operation[self[2]] = "none"
+                     /\ phase' = [phase EXCEPT ![self[2]] = "query"]
+                     /\ operation' = [operation EXCEPT ![self[2]] = "read"]
+                     /\ pendingValue' = [pendingValue EXCEPT ![self[2]] = Bottom]
+                     /\ responses' = [responses EXCEPT ![self[2]] = {}]
+                     /\ writeAcks' = [writeAcks EXCEPT ![self[2]] = {}]
+                     /\ result' = [result EXCEPT ![self[2]] = Bottom]
+                     /\ startSeq' = [startSeq EXCEPT ![self[2]] = lastCompletedSeq]
+                     /\ UNCHANGED << responseSeq, responseValue, propSeq, 
+                                     propValue, replicaSeq, replicaValue, up, 
+                                     done, lastCompletedSeq, 
+                                     lastCompletedValue >>
+
+QueryResponder(self) == /\ phase[self[2]] = "query"
+                           /\ self[3] \in up
+                           /\ self[3] \notin responses[self[2]]
+                        /\ responses' = [responses EXCEPT ![self[2]] = responses[self[2]] \cup {self[3]}]
+                        /\ responseSeq' = [responseSeq EXCEPT ![self[2]][self[3]] = replicaSeq[self[3]]]
+                        /\ responseValue' = [responseValue EXCEPT ![self[2]][self[3]] = replicaValue[self[3]]]
+                        /\ UNCHANGED << phase, operation, pendingValue, 
+                                        propSeq, propValue, writeAcks, 
+                                        replicaSeq, replicaValue, up, result, 
+                                        done, startSeq, lastCompletedSeq, 
+                                        lastCompletedValue >>
+
+Selector(self) == /\ phase[self[2]] = "query"
+                     /\ IsQuorum(responses[self[2]])
+                  /\ LET m == MaxResponse(self[2]) IN
+                       IF operation[self[2]] = "write"
+                          THEN /\ m < MaxSeq
+                               /\ propSeq' = [propSeq EXCEPT ![self[2]] = m + 1]
+                               /\ propValue' = [propValue EXCEPT ![self[2]] = pendingValue[self[2]]]
+                          ELSE /\ operation[self[2]] = "read"
+                               /\ propSeq' = [propSeq EXCEPT ![self[2]] = m]
+                               /\ IF m = 0
+                                     THEN /\ propValue' = [propValue EXCEPT ![self[2]] = Bottom]
+                                     ELSE /\ \E v \in {x \in MaxValues(self[2]) : x # Bottom}:
+                                               propValue' = [propValue EXCEPT ![self[2]] = v]
+                  /\ phase' = [phase EXCEPT ![self[2]] = "propagate"]
+                  /\ writeAcks' = [writeAcks EXCEPT ![self[2]] = {}]
+                  /\ UNCHANGED << operation, pendingValue, responses, 
+                                  responseSeq, responseValue, replicaSeq, 
+                                  replicaValue, up, result, done, startSeq, 
+                                  lastCompletedSeq, lastCompletedValue >>
+
+PropagationResponder(self) == /\ phase[self[2]] = "propagate"
+                                 /\ self[3] \in up
+                                 /\ self[3] \notin writeAcks[self[2]]
+                                 /\ (propSeq[self[2]] # replicaSeq[self[3]]
+                                     \/ propValue[self[2]] = replicaValue[self[3]])
+                              /\ IF propSeq[self[2]] > replicaSeq[self[3]]
+                                    THEN /\ replicaSeq' = [replicaSeq EXCEPT ![self[3]] = propSeq[self[2]]]
+                                         /\ replicaValue' = [replicaValue EXCEPT ![self[3]] = propValue[self[2]]]
+                                    ELSE /\ TRUE
+                                         /\ UNCHANGED << replicaSeq, 
+                                                         replicaValue >>
+                              /\ writeAcks' = [writeAcks EXCEPT ![self[2]] = writeAcks[self[2]] \cup {self[3]}]
+                              /\ UNCHANGED << phase, operation, pendingValue, 
+                                              responses, responseSeq, 
+                                              responseValue, propSeq, 
+                                              propValue, up, result, done, 
+                                              startSeq, lastCompletedSeq, 
+                                              lastCompletedValue >>
+
+Finisher(self) == /\ phase[self[2]] = "propagate"
+                     /\ IsQuorum(writeAcks[self[2]])
+                  /\ phase' = [phase EXCEPT ![self[2]] = "idle"]
+                  /\ done' = [done EXCEPT ![self[2]] = TRUE]
+                  /\ IF operation[self[2]] = "read"
+                        THEN /\ result' = [result EXCEPT ![self[2]] = propValue[self[2]]]
+                             /\ UNCHANGED << lastCompletedSeq, 
+                                             lastCompletedValue >>
+                        ELSE /\ operation[self[2]] = "write"
+                             /\ lastCompletedSeq' = propSeq[self[2]]
+                             /\ lastCompletedValue' = propValue[self[2]]
+                             /\ UNCHANGED result
+                  /\ UNCHANGED << operation, pendingValue, responses, 
+                                  responseSeq, responseValue, propSeq, 
+                                  propValue, writeAcks, replicaSeq, 
+                                  replicaValue, up, startSeq >>
+
+Crasher(self) == /\ self[2] \in up
+                 /\ up' = up \ {self[2]}
+                 /\ UNCHANGED << phase, operation, pendingValue, responses, 
+                                 responseSeq, responseValue, propSeq, 
+                                 propValue, writeAcks, replicaSeq, 
+                                 replicaValue, result, done, startSeq, 
+                                 lastCompletedSeq, lastCompletedValue >>
+
+Recoverer(self) == /\ self[2] \notin up
+                   /\ up' = (up \cup {self[2]})
+                   /\ UNCHANGED << phase, operation, pendingValue, responses, 
+                                   responseSeq, responseValue, propSeq, 
+                                   propValue, writeAcks, replicaSeq, 
+                                   replicaValue, result, done, startSeq, 
+                                   lastCompletedSeq, lastCompletedValue >>
+
+Next == (\E self \in {<<"begin-write", v>> : v \in Value}: WriteStarter(self))
+           \/ (\E self \in {<<"begin-read", c>> : c \in Client}: ReadStarter(self))
+           \/ (\E self \in {<<"query-ack", c, r>> : c \in Client, r \in Replica}: QueryResponder(self))
+           \/ (\E self \in {<<"select", c>> : c \in Client}: Selector(self))
+           \/ (\E self \in {<<"propagate-ack", c, r>> : c \in Client, r \in Replica}: PropagationResponder(self))
+           \/ (\E self \in {<<"finish", c>> : c \in Client}: Finisher(self))
+           \/ (\E self \in {<<"crash", r>> : r \in Replica}: Crasher(self))
+           \/ (\E self \in {<<"recover", r>> : r \in Replica}: Recoverer(self))
+
+Spec == /\ Init /\ [][Next]_vars
+        /\ \A self \in {<<"query-ack", c, r>> : c \in Client, r \in Replica} : WF_vars(QueryResponder(self))
+        /\ \A self \in {<<"select", c>> : c \in Client} : WF_vars(Selector(self))
+        /\ \A self \in {<<"propagate-ack", c, r>> : c \in Client, r \in Replica} : WF_vars(PropagationResponder(self))
+        /\ \A self \in {<<"finish", c>> : c \in Client} : WF_vars(Finisher(self))
+
+\* END TRANSLATION 
 
 \* The PlusCal translator inserts Init, Next, Spec, vars, and the process
-\* actions here. These wrappers preserve the benchmark's exact public API.
+\* actions above. These wrappers preserve the benchmark's exact public API.
 Vars == vars
 
 BeginWrite(v) ==

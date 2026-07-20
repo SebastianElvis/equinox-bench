@@ -7,7 +7,7 @@ mutants:
   changed_assumption: A crashed replica may answer a query.
   distinguishing_witness: negative-query-crashed
   machine_distinguished: true
-  audit_result_digest: sha256:d0164e3120ab72a775e7bfa0304cb5f48143a68672b4e0c97a64a18be3d235df
+  audit_result_digest: sha256:7433e9075131a7612a0b0403e428f225c8cc7b16b677b6000abcb8b78009b7e0
   failed_gates:
   - negative_exclusion
   - over_specification
@@ -17,7 +17,7 @@ mutants:
   changed_assumption: Selection accepts any nonempty response set.
   distinguishing_witness: negative-select-with-one
   machine_distinguished: true
-  audit_result_digest: sha256:eca132e5d3eebfadda1e67079fd25e7103243d4eccd09aa4e028f160f8daccbe
+  audit_result_digest: sha256:f3c9774f78002c1ccab4458bcd0e5fa728dd5ba678635821320d2e3655d9702a
   failed_gates:
   - execution
   - negative_exclusion
@@ -30,7 +30,7 @@ mutants:
   changed_assumption: A write reuses the maximum observed timestamp.
   distinguishing_witness: negative-write-no-increment
   machine_distinguished: true
-  audit_result_digest: sha256:fb31d41007fb32a61fa0275bcf2771ac98dbf2d3481ca4789e3617b8d6902917
+  audit_result_digest: sha256:4f2b46c3598efa556db684702ab780fdfc57517197a942ed6c55ef7d0644c502
   failed_gates:
   - positive_inclusion
   - negative_exclusion
@@ -44,7 +44,7 @@ mutants:
   changed_assumption: A read invents the successor timestamp.
   distinguishing_witness: negative-read-increments
   machine_distinguished: true
-  audit_result_digest: sha256:deb0991f8129d9e53978edd92b835117ad9d029953f9a88cea00e02fe763d435
+  audit_result_digest: sha256:18bd1a68547b3aa8f151345cfb0e728b067e2fcd15459a7382f92ff13197a1d2
   failed_gates:
   - execution
   - positive_inclusion
@@ -60,7 +60,7 @@ mutants:
   changed_assumption: Every query freezes timestamp zero.
   distinguishing_witness: negative-query-not-frozen
   machine_distinguished: true
-  audit_result_digest: sha256:5db2ed1965545276ebbffbac0adcebf4580ee1cdbe68c9442733469a757adf15
+  audit_result_digest: sha256:d303556358f443309a4dac67808b473b36fa8d756304c5d127dfe620397e12b2
   failed_gates:
   - execution
   - positive_inclusion
@@ -75,7 +75,7 @@ mutants:
   changed_assumption: An older repair rolls a replica backward.
   distinguishing_witness: negative-stale-overwrites-newer
   machine_distinguished: true
-  audit_result_digest: sha256:0926d316c9259e9321618bc3c24905c470463c60aed7309643353257a64f7fd4
+  audit_result_digest: sha256:1bae1a94d4e10c27d0116cf1d63cfd024bfdaba7b23f2c2ec3cf5ebbc4eda57c
   failed_gates:
   - execution
   - positive_inclusion
@@ -90,7 +90,7 @@ mutants:
   changed_assumption: A newer replica refuses to acknowledge an old repair.
   distinguishing_witness: positive-stale-ack-retains-newer
   machine_distinguished: true
-  audit_result_digest: sha256:ccc0261f9429d5e59a180be6a7864c1ce780a199fca432dc6239757dafb14ccf
+  audit_result_digest: sha256:4a621c6f28a4f79817df6edb0d34b888ad8024c566a75aa24c8b2005551e3f68
   failed_gates:
   - positive_inclusion
   - under_specification
@@ -101,9 +101,8 @@ mutants:
   changed_assumption: A crashed replica may acknowledge propagation.
   distinguishing_witness: negative-propagate-crashed
   machine_distinguished: true
-  audit_result_digest: sha256:04bd73e3118b19653474c66093984cb6fe80cd13c9009763b3c52d51be7c5816
+  audit_result_digest: sha256:e8b6bb00ee452c393e1c0d8c6183da8bf7143d411b23b2c7202f06cffc12f676
   failed_gates:
-  - positive_inclusion
   - negative_exclusion
   - over_specification
 - mutant_id: duplicate-propagation
@@ -112,7 +111,7 @@ mutants:
   changed_assumption: A duplicate propagation is processed again.
   distinguishing_witness: negative-propagate-duplicate
   machine_distinguished: true
-  audit_result_digest: sha256:cd8e023cbbe6a861d1a3c2c051aef7285c4ef6c2b000f5f94f86829a2ace899e
+  audit_result_digest: sha256:7e5829783bd76e35f4a181c95c87eb16a82fa3d58bc8c5706fcbd3f0fe56e079
   failed_gates:
   - negative_exclusion
 - mutant_id: finish-one-ack
@@ -121,7 +120,7 @@ mutants:
   changed_assumption: One propagation acknowledgement completes an operation.
   distinguishing_witness: negative-finish-one-ack
   machine_distinguished: true
-  audit_result_digest: sha256:9358e5f3a2ab640bb6a2279bb7079580fe8d05a90f7aaf8c2dd46aaa7d7ff5d4
+  audit_result_digest: sha256:dd4d64f74f04c62c80211815482ef344249bbf079a7cdbcd05067f4f742e3ca5
   failed_gates:
   - execution
   - negative_exclusion
@@ -134,7 +133,7 @@ mutants:
   changed_assumption: Read completion does not return the propagated value.
   distinguishing_witness: positive-read-returns-value
   machine_distinguished: true
-  audit_result_digest: sha256:8112670fdc3c3cdf113f92c0a18fe618c2d7cb7af087f87847857b16c9657b88
+  audit_result_digest: sha256:7e0f48f893b232a2e443e1f0cf4fb28ff4614b0cfd8cac88d6220941fedb76ec
   failed_gates:
   - execution
   - positive_inclusion
@@ -149,7 +148,7 @@ mutants:
   changed_assumption: Write completion leaves the completed-write summary unchanged.
   distinguishing_witness: positive-write-finish
   machine_distinguished: true
-  audit_result_digest: sha256:4630d2f70f8b1b83b6101e78706535d686a26a90c8a60ff8fb705699feea3a0e
+  audit_result_digest: sha256:620a54415cd458ad70971ea90d61231b9af1d315e048541b6a1f6bf6dc550f32
   failed_gates:
   - execution
   - positive_inclusion
