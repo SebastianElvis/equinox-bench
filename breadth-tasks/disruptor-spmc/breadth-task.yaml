@@ -1,0 +1,46 @@
+schema_version: '1.0'
+task_id: disruptor-spmc
+domain: concurrent
+category: concurrent_data_structures
+source:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/Disruptor/Disruptor_SPMC.tla
+  configs:
+  - specifications/Disruptor/Disruptor_SPMC.cfg
+  documents:
+  - specifications/Disruptor/README.md
+  - specifications/Disruptor/manifest.json
+  module_search_paths: []
+  license:
+    identifier: MIT
+    url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
+    upstream_path: LICENSE.md
+local_files:
+- role: license
+  upstream_path: LICENSE.md
+  local_path: upstream/LICENSE.md
+  sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+- role: config
+  upstream_path: specifications/Disruptor/Disruptor_SPMC.cfg
+  local_path: upstream/specifications/Disruptor/Disruptor_SPMC.cfg
+  sha256: 54a8668fa7ca5b6aacfb5f00f0d864d366daa8b0b51366d4ef74609d7a9e754e
+- role: root
+  upstream_path: specifications/Disruptor/Disruptor_SPMC.tla
+  local_path: upstream/specifications/Disruptor/Disruptor_SPMC.tla
+  sha256: a739a1b027d1ffa3281f987f02beee409ee934f5e9b361daf9ebd16704b5f749
+- role: document
+  upstream_path: specifications/Disruptor/README.md
+  local_path: upstream/specifications/Disruptor/README.md
+  sha256: 969c56c77b4457177cee59440a97a786ad6e382281b8b092c054263782bcc47d
+- role: dependency
+  upstream_path: specifications/Disruptor/RingBuffer.tla
+  local_path: upstream/specifications/Disruptor/RingBuffer.tla
+  sha256: f60ddf3c9bcef2c38baaf02bbdb858c2596f6ebd2c4444c6071c0afb1f165dcc
+- role: document
+  upstream_path: specifications/Disruptor/manifest.json
+  local_path: upstream/specifications/Disruptor/manifest.json
+  sha256: d495096cf0a23aabeabd1a60a3fe1ff7e8bea895cd6aee4d11778850b2f539d1
+prompt_path: prompt.md
+status: imported
+notes: Concurrency breadth-pass candidate selected from the pinned artifact inventory.

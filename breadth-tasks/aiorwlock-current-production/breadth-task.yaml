@@ -1,0 +1,37 @@
+schema_version: '1.0'
+task_id: aiorwlock-current-production
+domain: concurrent
+category: mutual_exclusion_and_locks
+source:
+  repository: https://github.com/aio-libs/aiorwlock
+  commit: 62c1978c406fba5517b26f1b12d346b7579104c4
+  root: spec/aiorwlock.tla
+  configs:
+  - spec/aiorwlock.cfg
+  documents:
+  - README.rst
+  module_search_paths: []
+  license:
+    identifier: Apache-2.0
+    url: https://github.com/aio-libs/aiorwlock/blob/62c1978c406fba5517b26f1b12d346b7579104c4/LICENSE
+    upstream_path: LICENSE
+local_files:
+- role: license
+  upstream_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: fa99ee9d7727194a9f8994c67d1948dc42e8e00ab809fd4a47acfae119d11403
+- role: document
+  upstream_path: README.rst
+  local_path: upstream/README.rst
+  sha256: 096fc26b2d066e4b2e56b047c3c58c7231a0a0b8133baa53ae713c4bad047763
+- role: config
+  upstream_path: spec/aiorwlock.cfg
+  local_path: upstream/spec/aiorwlock.cfg
+  sha256: 648a758f3e5959e10b1694c5cec73d9de9d973baadbf97ef68d89d626e585633
+- role: root
+  upstream_path: spec/aiorwlock.tla
+  local_path: upstream/spec/aiorwlock.tla
+  sha256: 2f0e22ca1fae9428bee8395fae743844ee759938bc26332de64b2d776d942b83
+prompt_path: prompt.md
+status: imported
+notes: Concurrency breadth-pass candidate selected from the pinned artifact inventory.
