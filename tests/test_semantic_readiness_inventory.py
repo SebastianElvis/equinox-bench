@@ -40,15 +40,15 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     assert data["summary"] == {
         "tasks": 150,
         "by_classification": {
-            "contract_mapping_available": 8,
-            "bounded_config_available": 127,
+            "contract_mapping_available": 17,
+            "bounded_config_available": 118,
             "oracle_only": 15,
         },
         "semantic_blockers": {
             "missing_imported_config": 15,
             "missing_observable_interface": 147,
             "missing_finite_evaluation_dossier": 147,
-            "missing_semantic_contract": 142,
+            "missing_semantic_contract": 133,
         },
         "release_blockers": {
             "license_pending_private_calibration_only": 6,
@@ -62,10 +62,19 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         if record["classification"] == "contract_mapping_available"
     } == {
         "abstract-thread-barrier",
+        "asyncio-lock-cancel-holder-bug",
+        "auxiliary-variable-lock",
         "azure-bufferpool-wake-before-release-wedge",
         "azure-cow-btree-crash-consistency",
+        "btree-key-value-store-core",
         "ccf-raft-model-checking",
+        "ewd426-self-stabilizing-token-ring",
         "kame-chunk-allocation",
+        "kayadb-wal-crash-recovery",
+        "reusable-thread-barrier-core",
+        "spanning-tree-all-topologies",
+        "split-waitset-blocking-queue",
+        "synchronous-termination-abstraction",
         "vsr-revisited",
         "vsr-view-change-assume-new-view-change",
         "vsr-view-change-incremental-resend",

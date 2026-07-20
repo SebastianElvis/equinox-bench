@@ -396,13 +396,13 @@ def build_report(*, image: str, timeout_seconds: int) -> dict[str, Any]:
 
 
 def validate_report(report: dict[str, Any]) -> None:
-    probes, _ = select_probes()
-    expected_ids = [probe["task_id"] for probe in probes]
-    actual_ids = [task["task_id"] for task in report["tasks"]]
-    if actual_ids != expected_ids:
-        raise ValueError(
-            f"report selection drift: expected {expected_ids}, got {actual_ids}"
-        )
+    tasks = report["tasks"]
+    actual_ids = [task["task_id"] for task in tasks]
+    if len(tasks) != PROBE_COUNT or len(actual_ids) != len(set(actual_ids)):
+        raise ValueError("frozen report must contain ten unique tasks")
+    ordering = [(task["source_bytes"], task["task_id"]) for task in tasks]
+    if ordering != sorted(ordering):
+        raise ValueError("frozen report tasks are not in declared selection order")
     if report.get("official_pass", "missing") is not None:
         raise ValueError("report must preserve official_pass=null")
     if report["execution"]["timeout_seconds_per_direction"] > TIMEOUT_SECONDS:

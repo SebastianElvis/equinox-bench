@@ -34,34 +34,35 @@ def probe_module():
     return module
 
 
-def test_selection_is_the_first_ten_eligible_smallest_sources() -> None:
+def test_frozen_report_selection_is_unique_and_ordered() -> None:
     module = probe_module()
-    probes, excluded = module.select_probes()
+    report = json.loads(REPORT.read_text(encoding="utf-8"))
+    module.validate_report(report)
+    tasks = report["tasks"]
 
-    assert [probe["task_id"] for probe in probes] == EXPECTED
+    assert [task["task_id"] for task in tasks] == EXPECTED
+    assert [(task["source_bytes"], task["task_id"]) for task in tasks] == (
+        sorted((task["source_bytes"], task["task_id"]) for task in tasks)
+    )
+
+
+def test_current_selector_advances_past_promoted_frozen_batch() -> None:
+    module = probe_module()
+    probes, _ = module.select_probes()
+
+    assert set(EXPECTED).intersection(probe["task_id"] for probe in probes) == {
+        "chameneos-concurrency-game"
+    }
     assert [(probe["source_bytes"], probe["task_id"]) for probe in probes] == (
         sorted((probe["source_bytes"], probe["task_id"]) for probe in probes)
-    )
-    cutoff = probes[-1]["source_bytes"]
-    assert all(
-        exclusion["reason"]
-        in {
-            "init_next_not_verified",
-            "header_rename_not_verified",
-            "no_imported_config",
-            "source_hash_mismatch",
-            "working_tree_semantic_contract_present",
-        }
-        for exclusion in excluded
-        if exclusion["source_bytes"] <= cutoff
     )
 
 
 def test_candidate_generation_is_a_reversible_header_only_rename() -> None:
     module = probe_module()
-    probes, _ = module.select_probes()
+    report = json.loads(REPORT.read_text(encoding="utf-8"))
 
-    for probe in probes:
+    for probe in report["tasks"]:
         source = (ROOT / probe["source_path"]).read_bytes()
         candidate, evidence = module.verified_header_rename(
             source, probe["module_name"]
@@ -76,13 +77,13 @@ def test_candidate_generation_is_a_reversible_header_only_rename() -> None:
 
 def test_finite_configs_retain_only_imported_constant_blocks() -> None:
     module = probe_module()
-    probes, _ = module.select_probes()
+    report = json.loads(REPORT.read_text(encoding="utf-8"))
     directive = re.compile(
         r"(?m)^(SPECIFICATION|INIT|NEXT|INVARIANTS?|PROPERTIES?|"
         r"CONSTRAINTS?|CHECK_DEADLOCK|SYMMETRY|ALIAS|VIEW)\b"
     )
 
-    for probe in probes:
+    for probe in report["tasks"]:
         config = (
             ROOT / probe["package_path"] / probe["config_local_path"]
         ).read_text(encoding="utf-8")

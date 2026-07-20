@@ -26,13 +26,13 @@ It never treats the presence of an invariant, a large module, or a
 
 | Evidence classification | Tasks | Meaning | Immediate blocker |
 |---|---:|---|---|
-| `contract_mapping_available` | 8 | Root, imported config, and semantic contract are present; supporting interface/dossier evidence may still be absent. | Audit and execute the contract; its presence is not proof that comparison is sound. |
-| `bounded_config_available` | 127 | Root and at least one imported config are present. | Curate the observable interface, finite dossier, and semantic contract. |
+| `contract_mapping_available` | 17 | Root, imported config, and semantic contract are present; supporting interface/dossier evidence may still be absent. | Audit and execute the contract; its presence is not proof that comparison is sound. |
+| `bounded_config_available` | 118 | Root and at least one imported config are present. | Curate the observable interface, finite dossier, and semantic contract. |
 | `oracle_only` | 15 | Only the imported root among the five evidence signals is present. | Obtain a source-grounded finite environment/configuration before the remaining contract work. |
 
 Every scored task has an imported oracle root. Across the slate, 15 tasks lack
 an imported configuration, 147 lack an observable interface, 147 lack a
-finite evaluation dossier, and 142 lack a semantic contract. Six tasks also
+finite evaluation dossier, and 133 lack a semantic contract. Six tasks also
 carry the separate release blocker
 `license_pending_private_calibration_only`.
 
@@ -40,17 +40,11 @@ carry the separate release blocker
 
 The evidence supports this order:
 
-1. `abstract-thread-barrier`, `vsr-revisited`,
-   `azure-bufferpool-wake-before-release-wedge`,
-   `azure-cow-btree-crash-consistency`, `ccf-raft-model-checking`,
-   `kame-chunk-allocation`,
-   `vsr-view-change-assume-new-view-change`, and
-   `vsr-view-change-incremental-resend` have contract mappings. Run
-   deterministic semantic smoke comparisons, then audit whether each
-   projection and candidate mapping is sufficient. The buffer-pool and two
-   VSR-variant tasks' missing observable-interface and finite-dossier records
-   remain explicit documentation blockers.
-2. The 127 `bounded_config_available` tasks can be prioritized for
+1. Seventeen tasks now have contract mappings. The registry names every task
+   and its remaining evidence blockers. Run deterministic semantic smoke
+   comparisons, then audit whether each projection and candidate mapping is
+   sufficient; contract presence alone is not semantic admission.
+2. The 118 `bounded_config_available` tasks can be prioritized for
    interface/dossier curation by domain needs or actual agent diagnostics.
    This inventory intentionally does not rank them by source size.
 3. Resolve the finite-environment blocker for the 15 `oracle_only` tasks:

@@ -29,9 +29,9 @@ committed source-slate digest.
 | Total scored tasks | 150 |
 | Parser-supported roots and prompts | 147 |
 | Parser-unsupported cases | 3 |
-| Tasks with a committed semantic contract | 8 |
-| Tasks still lacking a semantic contract | 142 |
-| High-confidence surface candidates lacking a contract | 98 |
+| Tasks with a committed semantic contract | 17 |
+| Tasks still lacking a semantic contract | 133 |
+| High-confidence surface candidates lacking a contract | 89 |
 
 The full syntactic classification is:
 
@@ -43,16 +43,16 @@ The full syntactic classification is:
 | `empty_top_level_surface` | 15 | The outer root declares no constants or variables |
 | `unsupported_parser_case` | 3 | The deliberately narrow parser cannot safely classify the root |
 
-Of the eight tasks with committed contracts, five are in the high-confidence
+Of the 17 tasks with committed contracts, 14 are in the high-confidence
 surface class, two are partial, and one has no exact declaration mentions.
-Consequently, 98 of the 142 tasks without contracts are the first candidates
+Consequently, 89 of the 133 tasks without contracts are the first candidates
 for manual contract-scaffolding review.
 
 ## Triage Policy
 
 Curators should use the registry in this order:
 
-1. Review the 98 high-confidence tasks without contracts. Copying names into a
+1. Review the 89 high-confidence tasks without contracts. Copying names into a
    proposed contract is still subject to source-level semantic review.
 2. Review the 17 partial and 12 no-mention tasks for deliberate prompt
    aggregation, aliases, or observable-interface omissions.
