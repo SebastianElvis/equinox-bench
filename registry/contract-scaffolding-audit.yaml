@@ -17,9 +17,9 @@ summary:
   tasks: 150
   parser_supported: 147
   parser_unsupported: 3
-  semantic_contract_present: 45
-  remaining_without_contract: 105
-  high_confidence_without_contract: 61
+  semantic_contract_present: 55
+  remaining_without_contract: 95
+  high_confidence_without_contract: 51
   by_classification:
     high_confidence_declared_surface: 105
     partial_declared_surface_mentions: 16
@@ -128,17 +128,19 @@ tasks:
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
+    - Candidate
     - Constant
     - Expose
     - Finished
+    - Init
     - Lock
     - LockInit
     - LockInv
     - Next
-    - Operators
     - RAquire
     - RRelease
     - RState
+    - Required
     - Rlocked
     - Spec
     - Task
@@ -150,7 +152,13 @@ tasks:
     - WRelease
     - WState
     - Wlocked
+    - compatible
+    - entry
     - exactly
+    - operators
+    - points
+    - semantic
+    - source
     - t
     mentioned_constants:
     - Task
@@ -165,8 +173,8 @@ tasks:
       declared: 4
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/aiorwlock-current-production/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: alpha-memory-barrier
@@ -896,21 +904,27 @@ tasks:
     prompt_path: breadth-tasks/asyncio-lock-canceled-waiter-bug/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
+    - Candidate
     - Constants
     - Expose
     - Init
     - Next
-    - Operators
+    - Required
     - Spec
     - Tasks
     - Variables
     - acquired
     - canceled
     - done
+    - entry
     - exactly
     - lockState
     - locked
+    - operator
+    - points
     - running
+    - semantic
+    - specification
     - taskStates
     - unlocked
     - waiters
@@ -937,8 +951,8 @@ tasks:
       declared: 12
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/asyncio-lock-canceled-waiter-bug/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: asyncio-lock-canceled-waiter-fix
@@ -972,21 +986,27 @@ tasks:
     prompt_path: breadth-tasks/asyncio-lock-canceled-waiter-fix/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
+    - Candidate
     - Constants
     - Expose
     - Init
     - Next
-    - Operators
+    - Required
     - Spec
     - Tasks
     - Variables
     - acquired
     - canceled
     - done
+    - entry
     - exactly
     - lockState
     - locked
+    - operator
+    - points
     - running
+    - semantic
+    - specification
     - taskStates
     - unlocked
     - waiters
@@ -1013,8 +1033,8 @@ tasks:
       declared: 12
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/asyncio-lock-canceled-waiter-fix/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: authenticated-byzantine-broadcast
@@ -2307,8 +2327,8 @@ tasks:
       declared: 26
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/bounded-btree-operations/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: btree-key-value-store-core
@@ -2892,6 +2912,7 @@ tasks:
     manifest_path_case_mismatch: false
     identifiers:
     - AppendOtherTxnAction
+    - Candidate
     - CommittedStatus
     - Constants
     - FirstBranch
@@ -2905,6 +2926,7 @@ tasks:
     - MCStatusInvalidResponseAction
     - MCTruncateLedgerAction
     - Names
+    - Next
     - Required
     - RoTxRequest
     - RoTxResponse
@@ -2922,10 +2944,15 @@ tasks:
     - ViewLimit
     - actions
     - are
+    - compatible
+    - entry
     - exact
     - history
     - ledgerBranches
     - operators
+    - points
+    - semantic
+    - source
     mentioned_constants:
     - ViewLimit
     mentioned_variables: []
@@ -2936,8 +2963,8 @@ tasks:
       declared: 1
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/ccf-multi-node-consistency/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: ccf-raft-model-checking
@@ -6962,8 +6989,8 @@ tasks:
       declared: 13
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/hazmat-secret-store-recovery/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: herlihy-wing-prophecy-queue
@@ -9208,8 +9235,8 @@ tasks:
       declared: 13
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/multiple-consumer-single-producer-queue/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: nonblocking-atomic-commit
@@ -10418,12 +10445,13 @@ tasks:
     - B
     - BufCapacity
     - C
+    - Candidate
     - ConstInit
     - Constants
     - Consumers
     - Init
-    - Initialization
     - Next
+    - Other
     - P
     - Preserve
     - Producers
@@ -10440,15 +10468,16 @@ tasks:
     - entry
     - exactly
     - helper
+    - initialization
     - legacy
     - observable
     - operators
     - points
     - prod
+    - semantic
     - specification
     - state
     - this
-    - transition
     - waitSet
     mentioned_constants:
     - BufCapacity
@@ -10469,8 +10498,8 @@ tasks:
       declared: 10
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/poison-pill-blocking-queue/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: practical-smr-multipaxos
@@ -12644,8 +12673,11 @@ tasks:
     prompt_path: breadth-tasks/two-phase-commit-protocol/PROMPT.md
     manifest_path_case_mismatch: false
     identifiers:
+    - Candidate
     - Constant
     - Expose
+    - Init
+    - Next
     - RM
     - Required
     - TPInit
@@ -12653,12 +12685,17 @@ tasks:
     - TPSpec
     - TPTypeOK
     - Variables
+    - compatible
+    - entry
     - exactly
     - following
     - msgs
     - names
     - operators
+    - points
     - rmState
+    - semantic
+    - source
     - the
     - tmPrepared
     - tmState
@@ -12676,8 +12713,8 @@ tasks:
       declared: 5
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/two-phase-commit-protocol/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: ubisoft-task-scheduler
@@ -12977,9 +13014,12 @@ tasks:
     identifiers:
     - Auxiliary
     - Cancel
+    - Candidate
     - Constant
+    - Init
     - Issue
     - Names
+    - Next
     - Redeem
     - Required
     - Transfer
@@ -12994,11 +13034,16 @@ tasks:
     - allowed
     - and
     - are
+    - compatible
+    - entry
     - exact
     - helper
     - operators
     - order
     - parameter
+    - points
+    - semantic
+    - source
     - v
     - vState
     - vlcState
@@ -13014,8 +13059,8 @@ tasks:
       declared: 3
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/voucher-transaction-lifecycle/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: vsr-revisited
