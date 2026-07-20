@@ -527,12 +527,16 @@ the entire benchmark is finished.
   implemented and regression-tested.
 - [x] Fast import ledger contains 150 slots at 90 distributed / 60 concurrent
   with the exact category quotas in Section 3.1.
-- [x] 147 breadth packages imported from pinned upstream artifacts;
-  every imported package has a short what/why rationale and immutable links.
-- [ ] The quota-conforming slate needs six category-specific additions and
-  removal of three over-quota scheduling reserves:
-  `147 - 3 + 6 = 150`. All distributed and non-weak-memory concurrent
-  categories are full; the remaining gaps are six weak-memory tasks.
+- [x] 153 breadth packages selected from pinned upstream artifacts:
+  90 distributed and 63 concurrent. Every package has a short what/why
+  rationale and immutable source identity.
+- [x] The physical quota slate is full. Six provisional Alpha/Wildfire
+  weak-memory scopes fill the prior gap, and three over-quota scheduling
+  packages remain reserves: `153 - 3 = 150`, yielding the required scored
+  allocation of 90 distributed and 60 concurrent tasks.
+- [ ] Clear redistribution rights or replace the six Wildfire Challenge
+  scopes. They are `license_pending_private_calibration_only`, are
+  release-ineligible, and their handling label is not a grant of rights.
 - [x] Pinned multi-repository dependencies added for 16 official Examples
   roots and 9 industrial roots; 21 quota-aligned packages were admitted.
 - [ ] Do not redistribute seven MongoDB wrappers without the license
@@ -544,11 +548,13 @@ the entire benchmark is finished.
 - [ ] Full hidden semantic gates are completed after the first 150-task
   frontier calibration, prioritizing solved and high-risk strata.
 - [x] Strict weak-memory audit rejected SC-only, generated, AI-attributed,
-  unlicensed, and paper-only substitutes; all six source gaps remain explicit.
+  and paper-only substitutes. The six count gaps are provisionally filled
+  from exact TLA+ bytes in the 2000 Wildfire Challenge archive, while its
+  missing redistribution license remains an explicit release blocker.
 - [x] Deep archival weak-memory and persistent/recovery audits recorded the
   best source-release and license-clearance leads without inventing or
   misclassifying tasks.
-- [x] All 146 imported packages have structured source-grounded NL prompts
+- [x] All 153 selected packages have structured source-grounded NL prompts
   with exact observable interfaces and pinned provenance.
 - [x] Prompt-readiness validation enforces the ten-section NL contract and
   rejects fenced code/TLA fragments; every committed package passes.
@@ -636,9 +642,10 @@ submissions receive deterministic expected verdicts.
 - [x] Fifty hand-authored or independently transcribed families retired.
 - [x] Six remaining packages pass the initial file-level provenance audit.
 - [x] Artifact importer and provenance checker implemented.
-- [x] 147 byte-preserving breadth packages imported and validated.
-- [x] Canonical quota audit completed: six category-specific additions remain
-  and three scheduling packages are reserves.
+- [x] 153 byte-preserving breadth packages selected and prompt-validated.
+- [x] Canonical quota audit completed: all category counts are physically
+  full, six weak-memory packages are provisional/private-only, and three
+  scheduling packages are reserves.
 
 **Exit criterion:** the repository cannot admit a scored task without a pinned
 upstream executable artifact and reproducible derivation record.
@@ -654,8 +661,9 @@ sharing private scored lineages.
 
 ### M3 — 150-task breadth pass
 
-- [ ] Fill 150 slots from upstream artifacts while preserving exact category
-  and 90/60 domain quotas.
+- [x] Fill the physical 150-task scored slate from upstream artifacts while
+  preserving exact category and 90/60 domain quotas: select 153 packages and
+  hold three excess scheduling packages as reserves.
 - [x] Preserve a machine-checked 150-slot allocation with exact category and
   90/60 domain quotas even while source gaps remain explicit.
 - [ ] Require the fast admission bar: source/license record, pinned commit,
@@ -745,19 +753,18 @@ required before release.
 
 Work resumes in this order after this plan revision:
 
-1. add pinned multi-repository dependency support for CommunityModules and
-   retry the blocked artifact imports;
-2. import category-specific persistent/recoverable candidates without
-   relaxing source, authorship, or license requirements;
-3. promote only source-sufficient packages to `prompt_ready`, prioritizing a
-   domain-balanced early-evaluation slice;
-4. fill the seven canonical category deficits, then retire the three over-quota
-   scheduling reserves to obtain exactly 150 tasks;
-5. smoke every package with SANY and at least one bounded TLC configuration;
-6. continue paired semantic pilots during ingestion, then run both named
+1. obtain redistribution permission for the six Wildfire Challenge scopes or
+   replace them with explicitly licensed weak-memory artifacts;
+2. freeze the three scheduling reserves outside the 150-task scored slate;
+3. add source-grounded finite environments for provisional weak-memory
+   calibration only when they can be derived without curator-authored
+   protocol semantics;
+4. smoke every scored package with SANY and at least one bounded TLC
+   configuration;
+5. continue paired semantic pilots during ingestion, then run both named
    frontier systems across the 150-task set;
-7. replace or strengthen solved/easy strata until both scores are below 40%;
-8. complete deep hidden-gate, mutant, liveness, and expert audits.
+6. replace or strengthen solved/easy strata until both scores are below 40%;
+7. complete deep hidden-gate, mutant, liveness, and expert audits.
 
 No overall less-than-40% claim is made until the complete scored set and
 three-seed schedule exist.

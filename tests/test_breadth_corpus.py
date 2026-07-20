@@ -24,20 +24,35 @@ QUOTAS = {
     "concurrent_transactions_misc": 4,
 }
 
+PROVISIONAL_PRIVATE_TASKS = {
+    "alpha-memory-load-store",
+    "alpha-memory-barrier",
+    "alpha-memory-llsc",
+    "alpha-memory-llsc-barrier",
+    "alpha-memory-full",
+    "wildfire-cache-coherence",
+}
 
-def _tracked_manifests() -> list[Path]:
+
+def _selected_manifests() -> list[Path]:
     paths = subprocess.check_output(
         ["git", "ls-files", "breadth-tasks/*/breadth-task.yaml"],
         cwd=ROOT,
         text=True,
     ).splitlines()
-    return [ROOT / path for path in paths]
+    selected = {ROOT / path for path in paths}
+    selected.update(
+        ROOT / "breadth-tasks" / task_id / "breadth-task.yaml"
+        for task_id in PROVISIONAL_PRIVATE_TASKS
+    )
+    return sorted(selected)
 
 
-def test_committed_breadth_corpus_is_prompt_ready_and_quota_accounted() -> None:
-    manifests = _tracked_manifests()
+def test_selected_breadth_corpus_is_prompt_ready_and_quota_accounted() -> None:
+    manifests = _selected_manifests()
     categories: Counter[str] = Counter()
     domains: Counter[str] = Counter()
+    provisional: set[str] = set()
 
     for manifest in manifests:
         task, result = validate_breadth_task(manifest)
@@ -45,12 +60,15 @@ def test_committed_breadth_corpus_is_prompt_ready_and_quota_accounted() -> None:
         assert task.status.value == "prompt_ready"
         categories[task.category.value] += 1
         domains[task.domain.value] += 1
+        if task.source.license.identifier == "license_pending_private_calibration_only":
+            provisional.add(task.task_id)
 
-    assert len(manifests) == 147
-    assert domains == {"distributed": 90, "concurrent": 57}
+    assert len(manifests) == 153
+    assert domains == {"distributed": 90, "concurrent": 63}
     assert categories["scheduling_work_stealing_barriers"] == 11
     assert categories["persistent_recoverable_concurrency"] == 6
-    assert categories["weak_memory"] == 0
+    assert categories["weak_memory"] == 6
+    assert provisional == PROVISIONAL_PRIVATE_TASKS
 
     additions = sum(
         max(0, quota - categories[category])
@@ -60,6 +78,6 @@ def test_committed_breadth_corpus_is_prompt_ready_and_quota_accounted() -> None:
         max(0, categories[category] - quota)
         for category, quota in QUOTAS.items()
     )
-    assert additions == 6
+    assert additions == 0
     assert reserves == 3
-    assert len(manifests) - reserves + additions == 150
+    assert len(manifests) - reserves == 150
