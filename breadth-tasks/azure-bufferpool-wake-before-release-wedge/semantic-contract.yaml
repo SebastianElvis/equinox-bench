@@ -1,0 +1,30 @@
+schema_version: "1.0"
+oracle_module: BufferpoolSingleflight
+candidate_module: Solution
+constants:
+  - Tasks
+  - Keys
+  - P
+  - StripePages
+  - MaxCancels
+  - ReleaseBeforeWake
+  - PreserveOnCancel
+  - NONE
+variables:
+  - st
+  - tkey
+  - ss
+  - ldr
+  - slotPage
+  - orphanPage
+  - parked
+  - freeCount
+  - waitQ
+  - holds
+  - teePending
+  - cancels
+init_operator: Init
+next_operator: Next
+oracle_state_constraint: StateConstraint
+candidate_state_constraint: StateConstraint
+allow_stuttering: true
