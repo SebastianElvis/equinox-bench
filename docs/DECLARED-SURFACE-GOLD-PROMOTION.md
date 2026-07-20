@@ -223,6 +223,28 @@ hash, pinned TLA+ Tools JAR hash, SANY class, exit/timeout status, and hashes
 of SANY stdout and stderr. Report validation recomputes every source-side and
 toolchain hash without rerunning SANY.
 
+The same preflight now reconstructs the root's complete exported state vector
+instead of assuming that an empty outer `VARIABLES` declaration means a
+stateless protocol. It follows the manifest-attested transitive `EXTENDS`
+closure in deterministic source order and records, for every variable, its
+name, declaration module, repository path, file SHA-256, source line and text,
+and the exact sequence of `EXTENDS` edges from the selected root. Duplicate
+exported declarations, substituted unnamed instances, malformed imports, or
+hash drift fail closed. An unnamed `INSTANCE` may export `Init` and `Next`, but
+its module variables are parameters to instantiated definitions and therefore
+are not added as declarations in the root state vector.
+
+Fresh preflight reports carry this evidence beside the SANY operator
+attestation and use the recovered names in the temporary semantic contract,
+so the bidirectional wrapper compares the inherited state rather than failing
+contract validation on an empty vector. A frozen preflight report created
+before this evidence existed remains independently valid; when selected for a
+targeted retry, the runner rederives and attaches the state declaration
+evidence from the same immutable manifest closure before Docker starts.
+Promotion recomputes the evidence again and permits the contract variables to
+differ from the root file's textual declaration only by that exact attested
+exported vector.
+
 This is a selector preflight, not a semantic probe or an official score. It
 cannot be combined with `--frozen-input`, does not create a TLA+ transition
 system, and does not weaken later header-rename, imported-configuration,
@@ -279,7 +301,14 @@ exact positive arity for `Lookup`; the wrapper then declares `Lookup(_)`, not
 a nullary `Lookup`. The finite configuration must bind that constant exactly
 once with TLC's `<-` operator-binding syntax. For this conservative retry, the
 right-hand side must be one simple root operator whose audited definition has
-the same arity. Missing bindings, compound or qualified expressions,
+the same arity. Because the generated wrapper does not inherit unqualified
+root helpers, the audit also copies that one single-line helper expression and
+its exact formal-parameter list into the wrapper environment. The expression
+may reference only its formals, declared root constants, Boolean literals,
+and record-field labels. Both oracle and candidate instances receive the same
+wrapper constant, and TLC binds that constant to this shared helper. The
+report records the pinned root path/hash, signature, and expression; promotion
+recomputes all of them. Missing bindings, compound or qualified expressions,
 unsupported declaration syntax, duplicate declarations, and arity mismatches
 fail before Docker starts. Nullary contracts remain unchanged because the
 arity map is optional and contains only parameterized constants.

@@ -71,6 +71,9 @@ class ObservableSemanticContract(StrictModel):
     )
     config_scope_constants: list[Identifier] = Field(default_factory=list)
     config_scope_operators: dict[Identifier, str] = Field(default_factory=dict)
+    config_scope_operator_parameters: dict[
+        Identifier, list[Identifier]
+    ] = Field(default_factory=dict)
     init_operator: Identifier = "Init"
     next_operator: Identifier = "Next"
     oracle_state_constraint: Identifier | None = None
@@ -115,6 +118,7 @@ class ObservableSemanticContract(StrictModel):
         config_model_value_names = set(self.config_model_values)
         scope_constant_names = set(self.config_scope_constants)
         scope_operator_names = set(self.config_scope_operators)
+        scope_parameter_names = set(self.config_scope_operator_parameters)
         if len(self.config_scope_constants) != len(scope_constant_names):
             raise ValueError("duplicate config scope constant name")
         scope_overlap = sorted(
@@ -127,7 +131,24 @@ class ObservableSemanticContract(StrictModel):
                 "config scope constants must be disjoint from constants, "
                 "variables, and nullary overrides: " + ", ".join(scope_overlap)
             )
-        if (scope_constant_names or scope_operator_names) and (
+        unknown_parameterized_scope = sorted(
+            scope_parameter_names.difference(scope_operator_names)
+        )
+        if unknown_parameterized_scope:
+            raise ValueError(
+                "config scope operator parameters must name declared scope "
+                "operators: " + ", ".join(unknown_parameterized_scope)
+            )
+        for name, parameters in self.config_scope_operator_parameters.items():
+            if not parameters or len(parameters) != len(set(parameters)):
+                raise ValueError(
+                    f"config scope operator {name} must have nonempty unique "
+                    "parameters"
+                )
+        nullary_scope_names = scope_operator_names.difference(
+            scope_parameter_names
+        )
+        if (scope_constant_names or nullary_scope_names) and (
             scope_constant_names != config_model_value_names
         ):
             raise ValueError(
@@ -498,10 +519,12 @@ def render_refinement_wrapper(
         else ""
     )
     variables = ", ".join([*contract.variables, "semanticViolation"])
-    scope_operators = "".join(
-        f"{name} == {expression}\n"
-        for name, expression in contract.config_scope_operators.items()
-    )
+    rendered_scope_operators = []
+    for name, expression in contract.config_scope_operators.items():
+        parameters = contract.config_scope_operator_parameters.get(name, [])
+        signature = f"{name}({', '.join(parameters)})" if parameters else name
+        rendered_scope_operators.append(f"{signature} == {expression}\n")
+    scope_operators = "".join(rendered_scope_operators)
     scope_separator = "\n" if scope_operators else ""
     scope_extends = "EXTENDS TLC\n" if scope_operators else ""
     observable = ", ".join(contract.variables)

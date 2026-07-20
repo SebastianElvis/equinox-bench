@@ -25,7 +25,15 @@ def _preflight_fixture(tmp_path: Path, root_body: str) -> dict:
     package = tmp_path / "breadth-tasks/example"
     upstream = package / "upstream"
     upstream.mkdir(parents=True)
-    base = b"---- MODULE Base ----\nInit == TRUE\nNext == TRUE\n====\n"
+    base = (
+        b"---- MODULE Base ----\n"
+        + (
+            b"VARIABLE state\nInit == state = 0\nNext == state' = state\n"
+            if root_body.startswith("EXTENDS")
+            else b"Init == TRUE\nNext == TRUE\n"
+        )
+        + b"====\n"
+    )
     root = (
         "---- MODULE Root ----\n" + root_body.rstrip() + "\n====\n"
     ).encode()
@@ -90,6 +98,27 @@ def test_pinned_sany_verifies_transitively_exported_init_next(
             "export_alias": "ExportedNext",
         },
     }
+    if root_body.startswith("EXTENDS"):
+        assert evidence["state_variables"]["names"] == ["state"]
+        declaration = evidence["state_variables"]["declarations"][0]
+        assert declaration["declaration_module"] == "Base"
+        assert declaration["declaration_path"] == (
+            "breadth-tasks/example/upstream/Base.tla"
+        )
+        assert declaration["declaration_sha256"] == module.sha256(
+            (tmp_path / declaration["declaration_path"]).read_bytes()
+        )
+        assert declaration["declaration_line"] == 2
+        assert declaration["declaration_text"] == "VARIABLE state"
+        assert declaration["export_path"] == [
+            {"from": "Root", "kind": "EXTENDS", "to": "Base"}
+        ]
+    else:
+        assert evidence["state_variables"] == {
+            "mode": "source_dependency_closure_exported_state_v1",
+            "names": [],
+            "declarations": [],
+        }
     assert [item["module"] for item in evidence["module_closure"]] == [
         "Base",
         "Root",
@@ -236,3 +265,44 @@ def test_frozen_retry_preserves_operator_export_attestation(tmp_path: Path) -> N
     report.write_text(json.dumps({"tasks": [task]}), encoding="utf-8")
 
     assert module.frozen_probe_inputs(report) == [task]
+
+
+def test_first_export_batch_recovers_four_inherited_state_vectors() -> None:
+    module = probe_module()
+    report = json.loads(
+        (ROOT / "registry/declared-surface-sany-export-first10-v1.json")
+        .read_text(encoding="utf-8")
+    )
+    expected = {
+        "lamport-bakery-model-checker": [
+            "num", "flag", "pc", "unchecked", "max", "nxt"
+        ],
+        "lamport-fast-mutual-exclusion": [
+            "clock", "req", "ack", "network", "crit"
+        ],
+        "boulangerie-model-checker": [
+            "num", "flag", "pc", "unchecked", "max", "nxt", "previous"
+        ],
+        "ringmaster-checkpoint-coordination": [
+            "IsNodeUp",
+            "NetworkPath",
+            "Leader",
+            "ReplicatedLog",
+            "ExecutionCounter",
+            "LastVotePayload",
+            "CurrentLease",
+            "CanTakeCheckpoint",
+            "IsTakingCheckpoint",
+            "TimeoutCounter",
+            "LatestCheckpoint",
+        ],
+    }
+    records = {task["task_id"]: task for task in report["tasks"]}
+    for task_id, names in expected.items():
+        evidence = module.infer_exported_state_variables(records[task_id])
+        assert evidence["names"] == names
+        assert all(item["export_path"] for item in evidence["declarations"])
+        assert all(
+            len(item["declaration_sha256"]) == 64
+            for item in evidence["declarations"]
+        )

@@ -391,7 +391,9 @@ def test_audited_config_binding_retry_classifies_v6_failures() -> None:
         "upstream/MessagePassing.tla"
     ) in scanned_paths
 
-    ckbtc, _ = module.infer_audited_config_bindings(tasks["dfinity-ckbtc"])
+    ckbtc, ckbtc_evidence = module.infer_audited_config_bindings(
+        tasks["dfinity-ckbtc"]
+    )
     assert ckbtc["config_model_values"] == {
         "INGEST_BTC_STATE_PROCESS_ID": "PID_INGEST",
         "USER_CK_BTC_TRANSFER_PROCESS_ID": "PID_CK_BTC_XFER",
@@ -400,6 +402,35 @@ def test_audited_config_binding_retry_classifies_v6_failures() -> None:
     assert ckbtc["inherited_variable_bindings"] == {}
     assert ckbtc["parameterized_constant_arities"] == {
         "BTC_TO_WITHDRAWAL": 1
+    }
+    assert ckbtc["config_scope_operators"] == {
+        "BTC_To_W": (
+            "[owner |-> MINTER_PRINCIPAL, subaccount |-> btc_addr]"
+        )
+    }
+    assert ckbtc["config_scope_operator_parameters"] == {
+        "BTC_To_W": ["btc_addr"]
+    }
+    assert ckbtc_evidence["root_operator_environment"] == {
+        "module": "Ck_BTC",
+        "source_path": tasks["dfinity-ckbtc"]["source_path"],
+        "source_sha256": tasks["dfinity-ckbtc"]["source_sha256"],
+        "operators": [
+            {
+                "name": "BTC_To_W",
+                "parameters": ["btc_addr"],
+                "expression": (
+                    "[owner |-> MINTER_PRINCIPAL, "
+                    "subaccount |-> btc_addr]"
+                ),
+            }
+        ],
+    }
+    ckbtc_contract = module.semantic_contract(
+        {**tasks["dfinity-ckbtc"], **ckbtc}
+    )
+    assert ckbtc_contract["config_scope_operator_parameters"] == {
+        "BTC_To_W": ["btc_addr"]
     }
 
 

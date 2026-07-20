@@ -21,8 +21,10 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 from build_contract_scaffolding_audit import parse_top_level_surface  # noqa: E402
 from run_declared_surface_gold_probe import (  # noqa: E402
+    SANY_OPERATOR_EXPORT_MODE,
     infer_audited_config_bindings,
     infer_audited_nullary_self_overrides,
+    infer_exported_state_variables,
 )
 from tla_agent_bench.breadth_semantic import (  # noqa: E402
     ObservableSemanticContract,
@@ -271,10 +273,22 @@ def _validate_record(
             f"{task_id}: audited declaration parser is unsupported: "
             + ", ".join(surface["issues"])
         )
+    expected_variables = surface["variables"]
+    operator_evidence = record.get("init_next_operator_evidence")
+    if (
+        isinstance(operator_evidence, dict)
+        and operator_evidence.get("mode") == SANY_OPERATOR_EXPORT_MODE
+    ):
+        exported = infer_exported_state_variables(record, root=root)
+        if operator_evidence.get("state_variables") != exported:
+            raise ValueError(
+                f"{task_id}: exported-state declaration evidence differs"
+            )
+        expected_variables = exported["names"]
     if (
         surface["module_name"] != module_name
         or surface["constants"] != record.get("constants")
-        or surface["variables"] != record.get("variables")
+        or expected_variables != record.get("variables")
     ):
         raise ValueError(
             f"{task_id}: audited module/constant/variable surface differs"
@@ -388,6 +402,9 @@ def _validate_record(
         config_model_values=config_model_values,
         config_scope_constants=record.get("config_scope_constants", []),
         config_scope_operators=record.get("config_scope_operators", {}),
+        config_scope_operator_parameters=record.get(
+            "config_scope_operator_parameters", {}
+        ),
         init_operator="Init",
         next_operator="Next",
         allow_stuttering=True,
@@ -433,6 +450,13 @@ def _render_contract(contract: ObservableSemanticContract) -> bytes:
         payload["config_scope_operators"] = {
             str(name): expression
             for name, expression in contract.config_scope_operators.items()
+        }
+    if contract.config_scope_operator_parameters:
+        payload["config_scope_operator_parameters"] = {
+            str(name): [str(parameter) for parameter in parameters]
+            for name, parameters in (
+                contract.config_scope_operator_parameters.items()
+            )
         }
     payload.update(
         {

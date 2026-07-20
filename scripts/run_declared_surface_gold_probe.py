@@ -214,6 +214,158 @@ def _imported_module_inventory(
     return inventory
 
 
+def _module_export_edges(source_text: str) -> list[dict[str, str]]:
+    """Return conservative public-import edges from one outer module.
+
+    ``EXTENDS`` declarations may continue on indented lines.  An unnamed
+    top-level ``INSTANCE`` is also a public import, but substitutions are
+    deliberately unsupported because they can rename or eliminate state.
+    Named instances are not public imports and are ignored.
+    """
+
+    stripped = _strip_tla_comments_and_strings(source_text)
+    lines = stripped.splitlines()
+    edges: list[dict[str, str]] = []
+    depth = 0
+    index = 0
+    while index < len(lines):
+        line = lines[index]
+        if MODULE_HEADER_TEXT.fullmatch(line):
+            depth += 1
+            index += 1
+            continue
+        if MODULE_END_TEXT.fullmatch(line):
+            depth -= 1
+            if depth == 0:
+                break
+            index += 1
+            continue
+        if depth != 1:
+            index += 1
+            continue
+        extends = re.match(r"^EXTENDS(?:\s+(.*))?$", line)
+        if extends is not None:
+            pieces = [extends.group(1) or ""]
+            index += 1
+            while index < len(lines) and (
+                not lines[index].strip() or lines[index][:1].isspace()
+            ):
+                pieces.append(lines[index].strip())
+                index += 1
+            names = [
+                name.strip()
+                for name in " ".join(pieces).split(",")
+                if name.strip()
+            ]
+            if any(
+                re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", name) is None
+                for name in names
+            ):
+                raise ValueError("unsupported EXTENDS declaration")
+            edges.extend({"kind": "EXTENDS", "module": name} for name in names)
+            continue
+        instance = re.match(
+            r"^INSTANCE\s+([A-Za-z][A-Za-z0-9_]*)(?:\s+(.*))?$", line
+        )
+        if instance is not None:
+            suffix = (instance.group(2) or "").strip()
+            if suffix:
+                raise ValueError(
+                    "unnamed INSTANCE substitutions are unsupported for "
+                    "exported-state auditing"
+                )
+            edges.append({"kind": "INSTANCE", "module": instance.group(1)})
+        index += 1
+    if depth != 0:
+        raise ValueError("source module nesting is unbalanced")
+    return edges
+
+
+def infer_exported_state_variables(
+    probe: dict[str, Any],
+    *,
+    root: Path = ROOT,
+    inventory: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Audit the complete state vector publicly exported by a root module.
+
+    Every retained variable has an immutable declaration path/hash/line and
+    a deterministic public-import path from the selected root.  Ambiguous
+    duplicate declarations fail closed rather than choosing one by name.
+    """
+
+    closure = inventory or _imported_module_inventory(probe, root=root)
+    modules: dict[str, dict[str, Any]] = {}
+    for item in closure:
+        content = (root / item["local_path"]).read_bytes()
+        if sha256(content) != item["sha256"]:
+            raise ValueError(f"{probe['task_id']}: module closure hash drift")
+        modules[item["module"]] = {
+            **item,
+            "text": content.decode("utf-8"),
+        }
+    root_module = probe["module_name"]
+    if root_module not in modules:
+        raise ValueError(f"{probe['task_id']}: root absent from module closure")
+
+    paths: dict[str, list[dict[str, str]]] = {root_module: []}
+    queue = [root_module]
+    while queue:
+        module = queue.pop(0)
+        for edge in _module_export_edges(modules[module]["text"]):
+            # INSTANCE imports operator definitions, but its module variables
+            # are parameters to those definitions rather than declarations in
+            # the instantiating module's state vector.
+            if edge["kind"] != "EXTENDS":
+                continue
+            dependency = edge["module"]
+            if dependency not in modules:  # standard library or built-in module
+                continue
+            candidate_path = [
+                *paths[module],
+                {"from": module, "kind": edge["kind"], "to": dependency},
+            ]
+            if dependency not in paths:
+                paths[dependency] = candidate_path
+                queue.append(dependency)
+
+    declarations: dict[str, list[dict[str, Any]]] = {}
+    ordered_evidence: list[dict[str, Any]] = []
+    for module in paths:
+        item = modules[module]
+        outer_text_lines: list[str] = []
+        for line in item["text"].splitlines():
+            outer_text_lines.append(line)
+            if MODULE_END_TEXT.fullmatch(line):
+                break
+        outer_text = "\n".join(outer_text_lines) + "\n"
+        for name, declaration in _root_variable_declarations(outer_text).items():
+            declaration_evidence = {
+                "name": name,
+                "declaration_module": module,
+                "declaration_path": item["local_path"],
+                "declaration_sha256": item["sha256"],
+                "declaration_line": declaration["line"],
+                "declaration_text": declaration["text"],
+                "export_path": paths[module],
+            }
+            declarations.setdefault(name, []).append(declaration_evidence)
+            ordered_evidence.append(declaration_evidence)
+    ambiguous = sorted(
+        name for name, found in declarations.items() if len(found) != 1
+    )
+    if ambiguous:
+        raise ValueError(
+            f"{probe['task_id']}: ambiguous exported variable declarations: "
+            + ", ".join(ambiguous)
+        )
+    return {
+        "mode": "source_dependency_closure_exported_state_v1",
+        "names": [item["name"] for item in ordered_evidence],
+        "declarations": ordered_evidence,
+    }
+
+
 def _render_operator_export_preflight(module_name: str) -> str:
     """Render the fixed SANY-only export query for an immutable root."""
 
@@ -248,6 +400,11 @@ def infer_sany_exported_init_next(
     if sha256(source_bytes) != probe["source_sha256"]:
         raise ValueError(f"{probe['task_id']}: source hash drift")
     inventory = _imported_module_inventory(probe, root=root)
+    state_variables = infer_exported_state_variables(
+        probe,
+        root=root,
+        inventory=inventory,
+    )
     jar = (jar_path or (root / "tools" / "tla2tools.jar")).resolve()
     if jar.is_symlink() or not jar.is_file():
         raise ValueError("pinned TLA+ Tools JAR is unavailable")
@@ -328,6 +485,7 @@ def infer_sany_exported_init_next(
                 "export_alias": "ExportedNext",
             },
         },
+        "state_variables": state_variables,
         "preflight_module": {
             "module": SANY_OPERATOR_EXPORT_MODULE,
             "sha256": sha256(wrapper_bytes),
@@ -459,7 +617,14 @@ def select_probes(
                 "source_sha256": record["root"]["sha256"],
                 "module_name": record["root"]["module_name"],
                 "constants": record["declared_surface"]["constants"],
-                "variables": record["declared_surface"]["variables"],
+                "variables": (
+                    operator_evidence.get("state_variables", {}).get(
+                        "names", record["declared_surface"]["variables"]
+                    )
+                    if operator_evidence is not None
+                    and operator_evidence.get("mode") == SANY_OPERATOR_EXPORT_MODE
+                    else record["declared_surface"]["variables"]
+                ),
                 "config_local_path": config["local_path"],
                 "config_upstream_path": config["upstream_path"],
                 "config_sha256": config["sha256"],
@@ -1023,6 +1188,8 @@ def infer_audited_config_bindings(
     inherited_variables: dict[str, str] = {}
     model_values: dict[str, str] = {}
     entries: list[dict[str, Any]] = []
+    root_scope_operators: dict[str, str] = {}
+    root_scope_parameters: dict[str, list[str]] = {}
     for name, declaration in sorted(root_constants.items()):
         arity = declaration["arity"]
         if arity == 0:
@@ -1053,6 +1220,59 @@ def infer_audited_config_bindings(
                 f"{probe['task_id']}: parameterized constant {name} arity "
                 "differs from its finite binding target"
             )
+        target_match = re.fullmatch(
+            rf"{re.escape(assignment['value'])}\s*\(([^)]*)\)\s*==\s*(.+)",
+            target["text"],
+        )
+        if target_match is None:
+            raise ValueError(
+                f"{probe['task_id']}: parameterized constant {name} target "
+                "must be one single-line definition"
+            )
+        parameters = [
+            parameter.strip() for parameter in target_match.group(1).split(",")
+        ]
+        if (
+            len(parameters) != arity
+            or len(parameters) != len(set(parameters))
+            or any(
+                re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", parameter) is None
+                for parameter in parameters
+            )
+        ):
+            raise ValueError(
+                f"{probe['task_id']}: parameterized constant {name} target "
+                "has unsupported formal parameters"
+            )
+        expression = target_match.group(2).strip()
+        field_labels = set(
+            re.findall(r"\b([A-Za-z][A-Za-z0-9_]*)\s*\|->", expression)
+        )
+        referenced_names = set(
+            re.findall(r"\b[A-Za-z][A-Za-z0-9_]*\b", expression)
+        )
+        allowed_names = {
+            *root_constants,
+            *parameters,
+            *field_labels,
+            "TRUE",
+            "FALSE",
+        }
+        unknown_names = sorted(referenced_names.difference(allowed_names))
+        if unknown_names:
+            raise ValueError(
+                f"{probe['task_id']}: parameterized constant {name} target "
+                "has unaudited identifier dependencies: "
+                + ", ".join(unknown_names)
+            )
+        target_name = assignment["value"]
+        if target_name in root_scope_operators:
+            raise ValueError(
+                f"{probe['task_id']}: duplicate parameterized config scope "
+                f"operator: {target_name}"
+            )
+        root_scope_operators[target_name] = expression
+        root_scope_parameters[target_name] = parameters
         entries.append(
             {
                 "kind": "root_parameterized_constant",
@@ -1065,6 +1285,9 @@ def infer_audited_config_bindings(
                 "config_text": assignment["text"],
                 "target_line": target["line"],
                 "target_text": target["text"],
+                "target_parameters": parameters,
+                "target_expression": expression,
+                "single_line": True,
             }
         )
     for name in sorted(by_name):
@@ -1178,6 +1401,24 @@ def infer_audited_config_bindings(
         model_values=model_values,
         root_definitions=definitions,
     )
+    overlapping_scope_operators = sorted(
+        set(root_scope_operators).intersection(
+            config_scope.get("config_scope_operators", {})
+        )
+    )
+    if overlapping_scope_operators:
+        raise ValueError(
+            f"{probe['task_id']}: duplicate audited config scope operator: "
+            + ", ".join(overlapping_scope_operators)
+        )
+    if root_scope_operators:
+        config_scope["config_scope_operators"] = {
+            **root_scope_operators,
+            **config_scope.get("config_scope_operators", {}),
+        }
+        config_scope["config_scope_operator_parameters"] = (
+            root_scope_parameters
+        )
 
     original_variables = list(probe["variables"])
     root_variables = _root_variable_declarations(source_text)
@@ -1260,6 +1501,20 @@ def infer_audited_config_bindings(
     }
     if config_scope_evidence is not None:
         evidence["config_operator_scope"] = config_scope_evidence
+    if root_scope_operators:
+        evidence["root_operator_environment"] = {
+            "module": probe["module_name"],
+            "source_path": probe["source_path"],
+            "source_sha256": probe["source_sha256"],
+            "operators": [
+                {
+                    "name": name,
+                    "parameters": root_scope_parameters[name],
+                    "expression": expression,
+                }
+                for name, expression in root_scope_operators.items()
+            ],
+        }
     return enriched, evidence
 
 
@@ -1439,6 +1694,13 @@ def semantic_contract(probe: dict[str, Any]) -> dict[str, Any]:
     scope_operators = probe.get("config_scope_operators", {})
     if scope_operators:
         contract["config_scope_operators"] = scope_operators
+    scope_operator_parameters = probe.get(
+        "config_scope_operator_parameters", {}
+    )
+    if scope_operator_parameters:
+        contract["config_scope_operator_parameters"] = (
+            scope_operator_parameters
+        )
     return contract
 
 
@@ -1785,7 +2047,7 @@ def frozen_probe_inputs(
         "init_next_operator_evidence",
         "operator_export_candidate_rank",
     }
-    return [
+    frozen = [
         {
             **{key: task[key] for key in keys},
             **{
@@ -1796,6 +2058,20 @@ def frozen_probe_inputs(
         }
         for task in tasks
     ]
+    for probe in frozen:
+        evidence = probe.get("init_next_operator_evidence")
+        if (
+            isinstance(evidence, dict)
+            and evidence.get("mode") == SANY_OPERATOR_EXPORT_MODE
+            and "module_closure" in evidence
+        ):
+            state_variables = infer_exported_state_variables(probe)
+            probe["variables"] = state_variables["names"]
+            probe["init_next_operator_evidence"] = {
+                **evidence,
+                "state_variables": state_variables,
+            }
+    return frozen
 
 
 def build_report(
@@ -2012,6 +2288,17 @@ def _validate_init_next_operator_evidence(
     expected_inventory = _imported_module_inventory(task, root=root)
     if evidence.get("module_closure") != expected_inventory:
         raise ValueError(f"{task['task_id']} operator-export closure drift")
+    expected_state_variables = infer_exported_state_variables(
+        task,
+        root=root,
+        inventory=expected_inventory,
+    )
+    recorded_state_variables = evidence.get("state_variables")
+    if recorded_state_variables is not None:
+        if recorded_state_variables != expected_state_variables:
+            raise ValueError(f"{task['task_id']} exported-state evidence drift")
+        if task.get("variables") != expected_state_variables["names"]:
+            raise ValueError(f"{task['task_id']} exported state vector differs")
     manifest_path = root / task["manifest_path"]
     if evidence.get("manifest") != {
         "path": task["manifest_path"],

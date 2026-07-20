@@ -304,6 +304,52 @@ def test_wrapper_renders_only_explicit_audited_config_operator_scope() -> None:
     assert "k1 <- k1" not in wrapper
 
 
+def test_wrapper_renders_audited_parameterized_config_environment() -> None:
+    contract = ObservableSemanticContract(
+        oracle_module="Protocol",
+        constants=["Principal", "Lookup"],
+        parameterized_constant_arities={"Lookup": 1},
+        variables=["state"],
+        config_scope_operators={
+            "FiniteLookup": "[owner |-> Principal, key |-> item]"
+        },
+        config_scope_operator_parameters={"FiniteLookup": ["item"]},
+    )
+    wrapper = render_refinement_wrapper(
+        module_name="SemanticOracleToCandidate",
+        source_module="Protocol",
+        target_module="Solution",
+        contract=contract,
+    )
+
+    assert "Lookup(_)" in wrapper
+    assert (
+        "FiniteLookup(item) == [owner |-> Principal, key |-> item]"
+        in wrapper
+    )
+    assert "Lookup <- Lookup" in wrapper
+
+
+def test_parameterized_config_environment_fails_closed() -> None:
+    with pytest.raises(ValueError, match="must name declared scope operators"):
+        ObservableSemanticContract(
+            oracle_module="Protocol",
+            constants=["Lookup"],
+            parameterized_constant_arities={"Lookup": 1},
+            variables=["state"],
+            config_scope_operator_parameters={"Missing": ["item"]},
+        )
+    with pytest.raises(ValueError, match="nonempty unique parameters"):
+        ObservableSemanticContract(
+            oracle_module="Protocol",
+            constants=["Lookup"],
+            parameterized_constant_arities={"Lookup": 1},
+            variables=["state"],
+            config_scope_operators={"FiniteLookup": "item"},
+            config_scope_operator_parameters={"FiniteLookup": []},
+        )
+
+
 @pytest.mark.parametrize(
     "expression",
     ["", "{k1}\nNext == TRUE", "{k1} \\* injected", "===="],

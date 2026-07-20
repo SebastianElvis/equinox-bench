@@ -56,6 +56,23 @@ def test_render_contract_preserves_parameterized_constant_signatures() -> None:
     assert rendered["parameterized_constant_arities"] == {"Lookup": 1}
 
 
+def test_render_contract_preserves_parameterized_config_environment() -> None:
+    module = _module()
+    contract = module.ObservableSemanticContract(
+        oracle_module="Protocol",
+        candidate_module="Solution",
+        constants=["Lookup"],
+        parameterized_constant_arities={"Lookup": 1},
+        variables=["state"],
+        config_scope_operators={"FiniteLookup": "item"},
+        config_scope_operator_parameters={"FiniteLookup": ["item"]},
+    )
+    rendered = yaml.safe_load(module._render_contract(contract))
+    assert rendered["config_scope_operator_parameters"] == {
+        "FiniteLookup": ["item"]
+    }
+
+
 def _pass_record(
     root: Path,
     task_id: str,
@@ -341,6 +358,77 @@ def test_declared_surface_metadata_must_match_exact_root(tmp_path: Path) -> None
 
     with pytest.raises(ValueError, match="audited.*surface differs"):
         module.plan_promotions(report_path, root=tmp_path)
+
+
+def test_promotion_accepts_rederived_extends_exported_state(tmp_path: Path) -> None:
+    module = _module()
+    record = _pass_record(
+        tmp_path,
+        "exported-state-pass",
+        module_name="Model",
+        constant=False,
+    )
+    package = tmp_path / record["package_path"]
+    root_path = tmp_path / record["source_path"]
+    base_path = root_path.with_name("Base.tla")
+    base = (
+        b"---- MODULE Base ----\n"
+        b"VARIABLE state\n"
+        b"Init == state = 0\n"
+        b"Next == state' = state\n"
+        b"====\n"
+    )
+    source = b"---- MODULE Model ----\nEXTENDS Base\n====\n"
+    base_path.write_bytes(base)
+    root_path.write_bytes(source)
+    manifest_path = package / "breadth-task.yaml"
+    manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
+    manifest["local_files"][0]["sha256"] = _sha256(source)
+    manifest["local_files"].insert(
+        0,
+        {
+            "role": "dependency",
+            "upstream_path": "spec/Base.tla",
+            "local_path": "upstream/spec/Base.tla",
+            "sha256": _sha256(base),
+        },
+    )
+    manifest_path.write_text(yaml.safe_dump(manifest), encoding="utf-8")
+    module_start = source.index(b"Model")
+    candidate = source[:module_start] + b"Solution" + source[module_start + 5 :]
+    record["source_sha256"] = _sha256(source)
+    record["header_rename"] = {
+        "from": "Model",
+        "to": "Solution",
+        "byte_start": module_start,
+        "source_sha256": _sha256(source),
+        "candidate_sha256": _sha256(candidate),
+        "reversible_header_only": True,
+    }
+    exported = module.infer_exported_state_variables(record, root=tmp_path)
+    record["init_next_operator_evidence"] = {
+        "mode": module.SANY_OPERATOR_EXPORT_MODE,
+        "state_variables": exported,
+    }
+    report_path = tmp_path / "exported-state-report.json"
+    report_path.write_text(
+        json.dumps(
+            {
+                "schema_version": "1.0",
+                "probe_version": "exported-state-fixture-v1",
+                "diagnostic_only": True,
+                "official_pass": None,
+                "tasks": [record],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    planned, _ = module.plan_promotions(report_path, root=tmp_path)
+    contract_file = next(
+        item for item in planned if item.kind == "semantic_contract"
+    )
+    assert yaml.safe_load(contract_file.content)["variables"] == ["state"]
 
 
 def test_passing_record_path_traversal_and_official_verdict_fail_closed(
