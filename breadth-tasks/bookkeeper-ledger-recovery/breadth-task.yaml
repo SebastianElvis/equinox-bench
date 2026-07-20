@@ -1,0 +1,84 @@
+schema_version: '1.0'
+task_id: bookkeeper-ledger-recovery
+domain: distributed
+category: transactions_storage_replication_consistency
+source:
+  repository: https://github.com/Vanlightly/bookkeeper-tlaplus
+  commit: fe199dc717b5723f5308aca74eda6ab3b03917e5
+  root: BookKeeperProtocol.tla
+  configs:
+  - BookKeeperProtocol.cfg
+  documents:
+  - README.md
+  module_search_paths: []
+  external_sources:
+  - source_id: community-modules
+    repository: https://github.com/tlaplus/CommunityModules
+    commit: c2f2c77b1a399e56875d52afd92f4ffd1acb43f2
+    modules:
+    - modules/FiniteSetsExt.tla
+    - modules/Folds.tla
+    - modules/Functions.tla
+    - modules/SequencesExt.tla
+    license:
+      identifier: MIT
+      url: https://github.com/tlaplus/CommunityModules/blob/c2f2c77b1a399e56875d52afd92f4ffd1acb43f2/LICENSE
+      upstream_path: LICENSE
+  license:
+    identifier: MIT
+    url: https://github.com/Vanlightly/bookkeeper-tlaplus/blob/fe199dc717b5723f5308aca74eda6ab3b03917e5/LICENSE
+    upstream_path: LICENSE
+local_files:
+- source_id: community-modules
+  role: external_license
+  upstream_path: LICENSE
+  local_path: upstream/external/community-modules/LICENSE
+  sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
+- source_id: community-modules
+  role: external_dependency
+  upstream_path: modules/FiniteSetsExt.tla
+  local_path: upstream/external/community-modules/modules/FiniteSetsExt.tla
+  sha256: dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9
+- source_id: community-modules
+  role: external_dependency
+  upstream_path: modules/Folds.tla
+  local_path: upstream/external/community-modules/modules/Folds.tla
+  sha256: aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da
+- source_id: community-modules
+  role: external_dependency
+  upstream_path: modules/Functions.tla
+  local_path: upstream/external/community-modules/modules/Functions.tla
+  sha256: b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063
+- source_id: community-modules
+  role: external_dependency
+  upstream_path: modules/SequencesExt.tla
+  local_path: upstream/external/community-modules/modules/SequencesExt.tla
+  sha256: 19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48
+- source_id: primary
+  role: config
+  upstream_path: BookKeeperProtocol.cfg
+  local_path: upstream/BookKeeperProtocol.cfg
+  sha256: 79e2bcff3b6adbf503fba80ef5fa1da3d746ede4addbb94fbf65fd86eecdc5bf
+- source_id: primary
+  role: root
+  upstream_path: BookKeeperProtocol.tla
+  local_path: upstream/BookKeeperProtocol.tla
+  sha256: c0576516d5e92977d103cfaec9d21b4c72ee578c34408930c2b576c7abdbe8db
+- source_id: primary
+  role: license
+  upstream_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: fcd39437b68b60a05b23abdecafb78bdb58f99fac5c29eae0128b0bba016a1d3
+- source_id: primary
+  role: dependency
+  upstream_path: MessagePassing.tla
+  local_path: upstream/MessagePassing.tla
+  sha256: 640d7f5eba85b3f4afd952024f307679f87776fed31ea51b0eaa6e76f728e3cb
+- source_id: primary
+  role: document
+  upstream_path: README.md
+  local_path: upstream/README.md
+  sha256: e5cc257293ba07627dafd1adf45b3fdecb26e8f90150854afe4270929889e7f4
+prompt_path: prompt.md
+status: imported
+notes: Distributed replicated-log recovery; persistent-concurrency taxonomy substitute.

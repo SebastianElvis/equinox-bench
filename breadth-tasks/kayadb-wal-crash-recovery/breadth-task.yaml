@@ -1,0 +1,48 @@
+schema_version: '1.0'
+task_id: kayadb-wal-crash-recovery
+domain: concurrent
+category: persistent_recoverable_concurrency
+source:
+  repository: https://github.com/Tuntii/KayaDB
+  commit: 4fcf14761e803a53223f40a36ac131dce831cb9c
+  root: spec/specs/wal/WalCrash.tla
+  configs:
+  - spec/specs/wal/WalCrash.cfg
+  documents:
+  - README.md
+  - spec/specs/README.md
+  module_search_paths: []
+  external_sources: []
+  license:
+    identifier: Apache-2.0 OR MIT
+    url: https://github.com/Tuntii/KayaDB/tree/4fcf14761e803a53223f40a36ac131dce831cb9c
+    upstream_path: LICENSE-APACHE
+local_files:
+- source_id: primary
+  role: license
+  upstream_path: LICENSE-APACHE
+  local_path: upstream/LICENSE-APACHE
+  sha256: 10521d389680830a90bfe3ba3a05f09668c4c30eccd0244e5c5621119251a5ab
+- source_id: primary
+  role: document
+  upstream_path: README.md
+  local_path: upstream/README.md
+  sha256: db020236358ac8c633bebb119a1ba503e502dd9df35f5c268b2364047f1b3bee
+- source_id: primary
+  role: document
+  upstream_path: spec/specs/README.md
+  local_path: upstream/spec/specs/README.md
+  sha256: b23d582037252757cae2cde7da78086b7a0aaa3aff7323238fd183ed81b62208
+- source_id: primary
+  role: config
+  upstream_path: spec/specs/wal/WalCrash.cfg
+  local_path: upstream/spec/specs/wal/WalCrash.cfg
+  sha256: 6c82db2fbb695b7f3ad81887def59d49272e9186e6652247b808955b9ffe675f
+- source_id: primary
+  role: root
+  upstream_path: spec/specs/wal/WalCrash.tla
+  local_path: upstream/spec/specs/wal/WalCrash.tla
+  sha256: b3756e867b132aaaa6665a4a98580bda885b7912b62574c66416a15b4e30c2e0
+prompt_path: prompt.md
+status: smoke_validated
+notes: Single-node WAL durable-prefix recovery; taxonomy substitute.

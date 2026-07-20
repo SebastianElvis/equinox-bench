@@ -1,0 +1,48 @@
+schema_version: '1.0'
+task_id: azure-cow-btree-crash-consistency
+domain: concurrent
+category: persistent_recoverable_concurrency
+source:
+  repository: https://github.com/Azure/unbounded
+  commit: 158bc99c9084edfb9135fc25375a623c2e46e00b
+  root: cmd/unbounded-storage/models/copy-on-write/CowBtreeCrash.tla
+  configs:
+  - cmd/unbounded-storage/models/copy-on-write/CowBtreeCrash.cfg
+  documents:
+  - README.md
+  - cmd/unbounded-storage/README.md
+  module_search_paths: []
+  external_sources: []
+  license:
+    identifier: MIT
+    url: https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/LICENSE
+    upstream_path: LICENSE
+local_files:
+- source_id: primary
+  role: license
+  upstream_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: 7df20dcdf9197e9945c14858d41c60f11b52b93e5b69e2b63416b874d598d322
+- source_id: primary
+  role: document
+  upstream_path: README.md
+  local_path: upstream/README.md
+  sha256: a32d99f7501c3d828b3818ae2d2031110a78c892d99dfc7e4174ae3c594054cd
+- source_id: primary
+  role: document
+  upstream_path: cmd/unbounded-storage/README.md
+  local_path: upstream/cmd/unbounded-storage/README.md
+  sha256: a2ed6d7d79372b8a905ba96b143ade80ee6d6729a8788c93accbb013ca49f76a
+- source_id: primary
+  role: config
+  upstream_path: cmd/unbounded-storage/models/copy-on-write/CowBtreeCrash.cfg
+  local_path: upstream/cmd/unbounded-storage/models/copy-on-write/CowBtreeCrash.cfg
+  sha256: 09c86916f802bdefc10736a415f7953e252b259f6a9ff040dfc1e514dea294cf
+- source_id: primary
+  role: root
+  upstream_path: cmd/unbounded-storage/models/copy-on-write/CowBtreeCrash.tla
+  local_path: upstream/cmd/unbounded-storage/models/copy-on-write/CowBtreeCrash.tla
+  sha256: 180ad3c920b21cccbc102ece26ae303dbb2593988d70abfe2d796c67db71d7ac
+prompt_path: prompt.md
+status: smoke_validated
+notes: Crash-consistent CoW B+tree metadata.

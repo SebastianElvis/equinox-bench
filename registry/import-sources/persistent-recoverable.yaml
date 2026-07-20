@@ -1,0 +1,184 @@
+schema_version: 1
+inventory_id: persistent-recoverable-artifact-imports-v1
+generated_at: "2026-07-20"
+scope: persistent and recoverable concurrency
+policy:
+  oracle_rule: >-
+    Admit only byte-identical, executable upstream TLA+/PlusCal transition
+    systems. Do not author or repair protocol transitions or TLC
+    configurations.
+  authorship_rule: >-
+    Reject a specification when its file-introducing or modifying commit
+    explicitly attributes authorship to an LLM. Human-attributed commits in
+    repositories that use agents elsewhere remain provisional and require
+    disclosure.
+  taxonomy_rule: >-
+    Prefer recoverable shared-memory and persistent-memory algorithms. Storage
+    WAL, replicated-log, and application crash-recovery models are provisional
+    quota substitutes and must retain an explicit taxonomy caveat.
+
+summary:
+  accepted_imports: 6
+  accepted_independent_lineages: 5
+  paired_upstream_semantic_variants: 1
+  prompt_ready: 0
+  rejected: 4
+  note: >-
+    The imports retain their honest benchmark taxonomy: BookKeeper and the two
+    Cartesi variants count as distributed storage/transaction tasks; Hazmat
+    counts as concurrent miscellaneous; only KayaDB and Azure count toward
+    persistent/recoverable concurrency. Four canonical persistent/recoverable
+    slots therefore remain open rather than being filled by mislabeled
+    substitutes.
+
+accepted:
+  - source_id: vanlightly-bookkeeper-recovery
+    task_id: bookkeeper-ledger-recovery
+    repository: https://github.com/Vanlightly/bookkeeper-tlaplus
+    commit: fe199dc717b5723f5308aca74eda6ab3b03917e5
+    commit_date: "2024-03-16"
+    root: BookKeeperProtocol.tla
+    configs: [BookKeeperProtocol.cfg]
+    documents: [README.md]
+    license: {spdx: MIT, path: LICENSE}
+    provenance: >-
+      Human-attributed file history beginning in 2021; no LLM attribution was
+      found in repository history. The model has a committed TLC configuration
+      and detailed protocol/recovery prose.
+    maturity: mature-specialist-protocol-model
+    taxonomy_caveat: >-
+      Distributed replicated-log recovery, not a shared-memory persistent
+      object. Retained as a storage-recovery breadth substitute.
+
+  - source_id: kayadb-wal-crash
+    task_id: kayadb-wal-crash-recovery
+    repository: https://github.com/Tuntii/KayaDB
+    commit: 4fcf14761e803a53223f40a36ac131dce831cb9c
+    commit_date: "2026-07-20"
+    root: spec/specs/wal/WalCrash.tla
+    configs: [spec/specs/wal/WalCrash.cfg]
+    documents: [README.md, spec/specs/README.md]
+    license: {spdx: Apache-2.0 OR MIT, paths: [LICENSE-APACHE, LICENSE-MIT]}
+    provenance: >-
+      The file is attributed to the human repository author. A later,
+      unrelated planning commit is co-authored by Claude Fable 5, so this
+      source is provisional rather than certified human-only.
+    maturity: provisional-production-storage-model
+    smoke: "TLC 1.7.4: 30 distinct states, no error"
+    taxonomy_caveat: >-
+      Single-node WAL durable-prefix recovery rather than a shared-memory
+      recoverable data structure.
+
+  - source_id: hazmat-secret-store-recovery
+    task_id: hazmat-secret-store-recovery
+    repository: https://github.com/dredozubov/hazmat
+    commit: 34e57a3e5ab3edad462a70b191c5032832c2d206
+    commit_date: "2026-07-05"
+    root: tla/MC_SecretStoreRecovery.tla
+    configs: [tla/MC_SecretStoreRecovery.cfg]
+    documents: [README.md, tla/README.md]
+    license: {spdx: MIT, path: LICENSE}
+    provenance: >-
+      Three human-attributed commits evolve this model; no LLM co-author marker
+      was found in its file history. The surrounding project manages agent
+      tooling, so admission remains provisional.
+    maturity: production-tooling-model
+    smoke: "TLC 1.7.4: 17,002 distinct states, no error"
+    taxonomy_caveat: >-
+      Application credential crash recovery, not a persistent-memory
+      concurrency algorithm.
+
+  - source_id: azure-unbounded-cow-btree-crash
+    task_id: azure-cow-btree-crash-consistency
+    repository: https://github.com/Azure/unbounded
+    commit: 158bc99c9084edfb9135fc25375a623c2e46e00b
+    commit_date: "2026-07-17"
+    root: cmd/unbounded-storage/models/copy-on-write/CowBtreeCrash.tla
+    configs:
+      - cmd/unbounded-storage/models/copy-on-write/CowBtreeCrash.cfg
+    documents: [README.md, cmd/unbounded-storage/README.md]
+    license: {spdx: MIT, path: LICENSE}
+    provenance: >-
+      Human-attributed Microsoft/Azure repository history; no LLM attribution
+      was found in the model's file history.
+    maturity: production-storage-engine-model
+    smoke: "TLC 1.7.4: 28,122 distinct states, no error"
+    taxonomy_caveat: >-
+      Crash-consistent concurrent storage metadata rather than a standard
+      recoverable lock-free object.
+
+  - source_id: cartesi-sequencer-preemptive-recovery
+    task_id: cartesi-preemptive-batch-recovery
+    repository: https://github.com/cartesi/sequencer
+    commit: 6dc4f59615830943f9f56e01005ca8f062e81171
+    commit_date: "2026-07-16"
+    root: docs/recovery/preemptive.tla
+    configs: [docs/recovery/preemptive.cfg]
+    documents: [README.md, docs/recovery/README.md]
+    license: {spdx: Apache-2.0, path: LICENSE}
+    provenance: >-
+      Human-attributed file history and extensive implementation-linked design
+      prose; no LLM attribution was found in repository history.
+    maturity: production-protocol-model
+    smoke: >-
+      SANY succeeds. TLC must use the upstream-documented deadlock-disabled
+      invocation because finite bounds intentionally terminate behaviors.
+    taxonomy_caveat: >-
+      Distributed sequencer batch recovery, not shared-memory recoverability.
+
+  - source_id: cartesi-sequencer-optimistic-recovery
+    task_id: cartesi-optimistic-batch-recovery
+    repository: https://github.com/cartesi/sequencer
+    commit: 6dc4f59615830943f9f56e01005ca8f062e81171
+    commit_date: "2026-07-16"
+    root: docs/recovery/history/optimistic.tla
+    configs: [docs/recovery/history/optimistic.cfg]
+    documents:
+      - README.md
+      - docs/recovery/README.md
+      - docs/recovery/history/README.md
+    license: {spdx: Apache-2.0, path: LICENSE}
+    provenance: >-
+      Human-attributed file history and an upstream counterexample-driven
+      comparison with the preemptive design; no LLM attribution was found.
+    maturity: production-design-history-model
+    smoke: >-
+      SANY succeeds and TLC starts exhaustive exploration with the
+      upstream-documented deadlock-disabled invocation.
+    semantic_variant_of: cartesi-sequencer-preemptive-recovery
+    semantic_difference: >-
+      Keeps serving during L1 uncertainty and models concurrent inclusion and
+      recovery, whereas the selected production design stops, flushes nonce
+      slots, then recovers sequentially.
+    taxonomy_caveat: >-
+      Distributed sequencer batch recovery, not shared-memory recoverability.
+
+rejected:
+  - source_id: ppopp22-detectable-recovery-linked-list
+    repository: https://doi.org/10.5281/zenodo.6399049
+    reason: >-
+      The licensed research artifact contains implementation code but no
+      upstream TLA+/PlusCal specification. Artifact-only policy forbids
+      benchmark-authored recovery semantics.
+  - source_id: nerdsane-redis-rust-persistence
+    repository: https://github.com/nerdsane/redis-rust
+    commit: c94fcb1fdc850727a06199a144a1eaa8951d1931
+    roots: [specs/tla/WalDurability.tla, specs/tla/StreamingPersistence.tla]
+    reason: >-
+      Both file histories explicitly credit Claude Opus as co-author. Rejected
+      by the no generated/LLM-authored-source rule.
+  - source_id: barabadb-wal-recovery
+    repository: https://github.com/katehonz/barabaDB
+    commit: 8db5cfe7e1d7ca26b6e3840dfa182be345aee1a6
+    root: formal-verification/recovery.tla
+    reason: >-
+      Licensed and human-attributed, but the committed recovery.cfg fails SANY:
+      its Symmetry operator refers to undeclared k1, k2, v1, and v2 operators.
+      Repairing the upstream checker is outside artifact-only policy.
+  - source_id: miretskiy-blobcache-wal
+    repository: https://github.com/miretskiy/blobcache
+    commit: 99d2d0a16ed23f0d100e69f8a8d605ae01fae2f4
+    root: model/wal/WAL.tla
+    reason: >-
+      The model's introducing and modifying commits explicitly credit Claude
+      Opus, and no repository license file was found.
