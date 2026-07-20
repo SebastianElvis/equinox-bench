@@ -1,0 +1,605 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [
+    {
+      "operator_export_candidate_rank": 1,
+      "reason": "excluded_by_report",
+      "source_bytes": 243,
+      "task_id": "lamport-fast-mutual-exclusion"
+    },
+    {
+      "operator_export_candidate_rank": 2,
+      "reason": "excluded_by_report",
+      "source_bytes": 304,
+      "task_id": "boulangerie-model-checker"
+    },
+    {
+      "operator_export_candidate_rank": 3,
+      "reason": "excluded_by_report",
+      "source_bytes": 546,
+      "task_id": "bosco-byzantine-consensus"
+    },
+    {
+      "operator_export_candidate_rank": 4,
+      "reason": "excluded_by_report",
+      "source_bytes": 600,
+      "task_id": "ringmaster-checkpoint-coordination"
+    },
+    {
+      "operator_export_candidate_rank": 5,
+      "reason": "excluded_by_report",
+      "source_bytes": 612,
+      "task_id": "crash-fault-folklore-broadcast"
+    },
+    {
+      "operator_export_candidate_rank": 6,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 628,
+      "task_id": "ccf-multi-node-consistency"
+    },
+    {
+      "operator_export_candidate_rank": 7,
+      "reason": "excluded_by_report",
+      "source_bytes": 635,
+      "task_id": "lamport-clocked-mutual-exclusion"
+    },
+    {
+      "operator_export_candidate_rank": 8,
+      "reason": "excluded_by_report",
+      "source_bytes": 853,
+      "task_id": "cigarette-smokers-synchronization"
+    },
+    {
+      "operator_export_candidate_rank": 9,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 911,
+      "task_id": "asyncio-lock-canceled-waiter-bug"
+    },
+    {
+      "operator_export_candidate_rank": 10,
+      "reason": "excluded_by_report",
+      "source_bytes": 949,
+      "task_id": "distributed-spanning-tree"
+    },
+    {
+      "operator_export_candidate_rank": 11,
+      "reason": "excluded_by_report",
+      "source_bytes": 995,
+      "task_id": "parallel-misra-reachability"
+    },
+    {
+      "operator_export_candidate_rank": 12,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 1421,
+      "task_id": "asyncio-lock-canceled-waiter-fix"
+    },
+    {
+      "operator_export_candidate_rank": 13,
+      "reason": "excluded_by_report",
+      "source_bytes": 1467,
+      "task_id": "disruptor-spmc-apalache"
+    },
+    {
+      "operator_export_candidate_rank": 14,
+      "reason": "excluded_by_report",
+      "source_bytes": 1493,
+      "task_id": "one-communication-step-consensus"
+    },
+    {
+      "operator_export_candidate_rank": 15,
+      "reason": "excluded_by_report",
+      "source_bytes": 1595,
+      "task_id": "disruptor-mpmc-apalache"
+    },
+    {
+      "operator_export_candidate_rank": 16,
+      "reason": "no_imported_config",
+      "source_bytes": 1704,
+      "task_id": "cometbft-light-client-supervisor"
+    },
+    {
+      "operator_export_candidate_rank": 17,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 2722,
+      "task_id": "aiorwlock-current-production"
+    },
+    {
+      "operator_export_candidate_rank": 18,
+      "reason": "excluded_by_report",
+      "source_bytes": 4783,
+      "task_id": "asynchronous-termination-abstraction"
+    },
+    {
+      "operator_export_candidate_rank": 19,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 5739,
+      "task_id": "voucher-transaction-lifecycle"
+    },
+    {
+      "operator_export_candidate_rank": 20,
+      "reason": "excluded_by_report",
+      "source_bytes": 5858,
+      "task_id": "asynchronous-byzantine-agreement"
+    },
+    {
+      "operator_export_candidate_rank": 21,
+      "reason": "excluded_by_report",
+      "source_bytes": 6053,
+      "task_id": "poison-pill-blocking-queue"
+    },
+    {
+      "operator_export_candidate_rank": 22,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 6272,
+      "task_id": "simplified-fast-paxos"
+    },
+    {
+      "operator_export_candidate_rank": 23,
+      "reason": "excluded_by_report",
+      "source_bytes": 6607,
+      "task_id": "disruptor-spmc"
+    },
+    {
+      "operator_export_candidate_rank": 24,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 7522,
+      "task_id": "cometbft-light-client-attacks"
+    },
+    {
+      "operator_export_candidate_rank": 25,
+      "reason": "excluded_by_report",
+      "source_bytes": 8615,
+      "task_id": "safra-asynchronous-termination"
+    },
+    {
+      "operator_export_candidate_rank": 26,
+      "reason": "excluded_by_report",
+      "source_bytes": 8832,
+      "task_id": "bosco-one-step-core"
+    },
+    {
+      "operator_export_candidate_rank": 27,
+      "reason": "excluded_by_report",
+      "source_bytes": 9143,
+      "task_id": "disruptor-mpmc"
+    },
+    {
+      "operator_export_candidate_rank": 28,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 10127,
+      "task_id": "two-phase-commit-protocol"
+    },
+    {
+      "operator_export_candidate_rank": 29,
+      "reason": "excluded_by_report",
+      "source_bytes": 10374,
+      "task_id": "herlihy-wing-prophecy-queue"
+    },
+    {
+      "operator_export_candidate_rank": 30,
+      "reason": "excluded_by_report",
+      "source_bytes": 11350,
+      "task_id": "bounded-btree-operations"
+    },
+    {
+      "operator_export_candidate_rank": 31,
+      "reason": "excluded_by_report",
+      "source_bytes": 12888,
+      "task_id": "multiple-consumer-single-producer-queue"
+    },
+    {
+      "operator_export_candidate_rank": 32,
+      "reason": "excluded_by_report",
+      "source_bytes": 13143,
+      "task_id": "hazmat-secret-store-recovery"
+    },
+    {
+      "operator_export_candidate_rank": 33,
+      "reason": "excluded_by_report",
+      "source_bytes": 13871,
+      "task_id": "ccf-consistency-generic"
+    },
+    {
+      "operator_export_candidate_rank": 34,
+      "reason": "excluded_by_report",
+      "source_bytes": 13880,
+      "task_id": "lock-based-linked-list-queue"
+    },
+    {
+      "operator_export_candidate_rank": 35,
+      "reason": "excluded_by_report",
+      "source_bytes": 15022,
+      "task_id": "pingcap-percolator"
+    },
+    {
+      "operator_export_candidate_rank": 36,
+      "reason": "excluded_by_report",
+      "source_bytes": 15762,
+      "task_id": "cosmos-anomalies"
+    },
+    {
+      "operator_export_candidate_rank": 37,
+      "reason": "no_imported_config",
+      "source_bytes": 16001,
+      "task_id": "cometbft-light-client-detection"
+    },
+    {
+      "operator_export_candidate_rank": 38,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 16133,
+      "task_id": "paxos-commit-protocol"
+    }
+  ],
+  "execution": {
+    "audited_config_binding_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "config_binding_policy": "disabled",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "source_grounded_sany_operator_export_v1",
+    "sany_operator_export_preflight": true,
+    "sequential": true,
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-21",
+  "official_pass": null,
+  "probe_version": "declared-surface-sany-export-final1-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "8889197ee96a71d8eb2715ef6de8a37ffff343b6f4549aae033369a99b4b3cd5",
+    "classification": "high_confidence_declared_surface",
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "exclude_reports": [
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10.json",
+        "sha256": "e8cc1e767f2872f24f30590ca9bf971b1b101a1f4842ed3921a5486f0186f743"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10-v2.json",
+        "sha256": "c45d586820d3017fd5b7c8b9936894ad2a2c1d7915f49d500a22de33dcea1965"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10-v3.json",
+        "sha256": "0ba30c70ec739ccd01764c5c78fcf5041608f2107a252e08c6eeeff84c58a942"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10-v4.json",
+        "sha256": "c4378bce6fdbb36ce1b4930fb0696187e88444d729f1a54cda0f4ff6a7676a1f"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10-v5.json",
+        "sha256": "fa77413e977bd74b24b06c514ee0abda97039c3a015945f47223b6a187991e0a"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest7-v6.json",
+        "sha256": "91dce10b5b07816aca9a3dce267bf78045580e7af7e711c300be2876d3bfbeed"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-first10-v1.json",
+        "sha256": "a4bd3c63eb470156c93e530bb30c601134c8b5725b34f8e925a5aef876cfa366"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-next8-v2.json",
+        "sha256": "196d7a5baed2414f6b0077f77663b03d6734c0fc34d43d6cf5445206315c2904"
+      }
+    ],
+    "excluded_task_ids": [
+      "asynchronous-byzantine-agreement",
+      "asynchronous-termination-abstraction",
+      "asyncio-lock-cancel-holder-bug",
+      "authenticated-byzantine-broadcast",
+      "auxiliary-variable-lock",
+      "azure-bufferpool-singleflight-recovery",
+      "azure-engine-reclamation-recovery",
+      "azure-fabric-completion-recovery",
+      "bookkeeper-ledger-recovery",
+      "bosco-byzantine-consensus",
+      "bosco-one-step-core",
+      "boulangerie-model-checker",
+      "bounded-blocking-queue",
+      "bounded-btree-operations",
+      "btree-key-value-store-core",
+      "byzantine-paxos-consensus",
+      "cartesi-optimistic-batch-recovery",
+      "cartesi-preemptive-batch-recovery",
+      "ccf-consistency-generic",
+      "chameneos-concurrency-game",
+      "chang-roberts-ring-election-checker",
+      "cigarette-smokers-synchronization",
+      "cosmos-anomalies",
+      "crash-fault-folklore-broadcast",
+      "dfinity-ckbtc",
+      "dfinity-ii-migration",
+      "dfinity-ledger-archive",
+      "dfinity-people-parties",
+      "dining-philosophers",
+      "disruptor-mpmc",
+      "disruptor-mpmc-apalache",
+      "disruptor-spmc",
+      "disruptor-spmc-apalache",
+      "distributed-spanning-tree",
+      "ewd426-self-stabilizing-token-ring",
+      "ewd840-apalache-instance",
+      "ewd840-ring-termination",
+      "flexible-raft",
+      "hazmat-secret-store-recovery",
+      "herlihy-wing-prophecy-queue",
+      "kame-atomic-shared-orphan-chain",
+      "kame-chunk-claim-publication",
+      "kame-chunk-recycle-microscopic",
+      "kame-orphan-chain-adoption",
+      "kame-separate-counts-orphan-chain",
+      "kame-thread-epoch-seqlock-reclamation",
+      "kayadb-wal-crash-recovery",
+      "lamport-bakery-model-checker",
+      "lamport-clocked-mutual-exclusion",
+      "lamport-fast-mutual-exclusion",
+      "lock-based-linked-list-queue",
+      "multiple-consumer-single-producer-queue",
+      "one-communication-step-consensus",
+      "parallel-misra-reachability",
+      "peterson-lock-refinement",
+      "pingcap-collapse-rollbacks",
+      "pingcap-distributed-transaction",
+      "pingcap-percolator",
+      "poison-pill-blocking-queue",
+      "pull-raft",
+      "resource-allocator-implementation",
+      "reusable-thread-barrier-core",
+      "ringmaster-checkpoint-coordination",
+      "safra-asynchronous-termination",
+      "spanning-tree-all-topologies",
+      "spanning-tree-topology",
+      "split-waitset-blocking-queue",
+      "synchronous-termination-abstraction",
+      "synchronous-termination-apalache-instance",
+      "teaching-concurrency-simple-regular",
+      "ubisoft-task-scheduler",
+      "unreliable-failure-detector",
+      "yoyo-election-all-graphs",
+      "yoyo-election-with-pruning",
+      "yoyo-election-without-pruning"
+    ],
+    "frozen_input": null,
+    "frozen_input_sha256": null,
+    "frozen_task_ids": null,
+    "init_next_resolution_policy": "source_grounded_sany_operator_export_v1",
+    "operator_export_candidate_rank_limit": 64,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true
+  },
+  "summary": {
+    "by_classification": {
+      "infrastructure_error": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "classification": "infrastructure_error",
+      "config_local_path": "upstream/specifications/locks_auxiliary_vars/LockHS.cfg",
+      "config_sha256": "cc57190fa6da336bc232d649869eb95825361634241b7013411da85660d8fc44",
+      "config_upstream_path": "specifications/locks_auxiliary_vars/LockHS.cfg",
+      "constants": [],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-lock-history-prophecy-refinement-cvy6x4bh/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-lock-history-prophecy-refinement-cvy6x4bh/Solution.tla\nParsing file /tmp/tlabench-semantic-lock-history-prophecy-refinement-cvy6x4bh/Lock.tla\nParsing file /tmp/tlabench-semantic-lock-history-prophecy-refinement-cvy6x4bh/NaturalsInduction.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/tlabench-semantic-lock-history-prophecy-refinement-cvy6x4bh/TLAPS.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-lock-history-prophecy-refinement-cvy6x4bh/LockHS.tla\nParsing file /tmp/tlabench-semantic-lock-history-prophecy-refinement-cvy6x4bh/Stuttering.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-lock-history-prophecy-refinement-cvy6x4bh/Peterson.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/FiniteSets.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module TLAPS\nSemantic processing of module Lock\nSemantic processing of module NaturalsInduction\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Stuttering\nSemantic processing of module Peterson\nSemantic processing of module Solution\nSemantic processing of module LockHS\nSemantic processing of module SemanticCandidateToOracle\n",
+            "tlc_exit_code": 255,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "owarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 101 and seed -4686881516398573718 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 92] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-lock-history-prophecy-refinement-cvy6x4bh/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-lock-history-prophecy-refinement-cvy6x4bh/Solution.tla\nParsing file /tmp/tlabench-semantic-lock-history-prophecy-refinement-cvy6x4bh/Lock.tla\nParsing file /tmp/tlabench-semantic-lock-history-prophecy-refinement-cvy6x4bh/NaturalsInduction.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/tlabench-semantic-lock-history-prophecy-refinement-cvy6x4bh/TLAPS.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-lock-history-prophecy-refinement-cvy6x4bh/LockHS.tla\nParsing file /tmp/tlabench-semantic-lock-history-prophecy-refinement-cvy6x4bh/Stuttering.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-lock-history-prophecy-refinement-cvy6x4bh/Peterson.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/FiniteSets.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module TLAPS\nSemantic processing of module Lock\nSemantic processing of module NaturalsInduction\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Stuttering\nSemantic processing of module Peterson\nSemantic processing of module Solution\nSemantic processing of module LockHS\nSemantic processing of module SemanticCandidateToOracle\nStarting... (2026-07-20 22:08:45)\nComputing initial states...\nError: current state is not a legal state\nWhile working on the initial state:\n/\\ s = null\n/\\ pc = <<\"l0\", \"l0\">>\n/\\ lock = 1\n/\\ h_turn = null\n/\\ semanticViolation = FALSE\n\nFinished in 00s at (2026-07-20 22:08:46)\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 0.691847874999894,
+          "states_generated": null,
+          "verdict": "infrastructure_error"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-lock-history-prophecy-refinement-cvy6x4bh/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-lock-history-prophecy-refinement-cvy6x4bh/LockHS.tla\nParsing file /tmp/tlabench-semantic-lock-history-prophecy-refinement-cvy6x4bh/Lock.tla\nParsing file /tmp/tlabench-semantic-lock-history-prophecy-refinement-cvy6x4bh/NaturalsInduction.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/tlabench-semantic-lock-history-prophecy-refinement-cvy6x4bh/TLAPS.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-lock-history-prophecy-refinement-cvy6x4bh/Solution.tla\nParsing file /tmp/tlabench-semantic-lock-history-prophecy-refinement-cvy6x4bh/Stuttering.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-lock-history-prophecy-refinement-cvy6x4bh/Peterson.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/FiniteSets.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module TLAPS\nSemantic processing of module Lock\nSemantic processing of module NaturalsInduction\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Stuttering\nSemantic processing of module Peterson\nSemantic processing of module LockHS\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\n",
+            "tlc_exit_code": 255,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "-nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 10 and seed 6097086744086523922 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 32] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-lock-history-prophecy-refinement-cvy6x4bh/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-lock-history-prophecy-refinement-cvy6x4bh/LockHS.tla\nParsing file /tmp/tlabench-semantic-lock-history-prophecy-refinement-cvy6x4bh/Lock.tla\nParsing file /tmp/tlabench-semantic-lock-history-prophecy-refinement-cvy6x4bh/NaturalsInduction.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/tlabench-semantic-lock-history-prophecy-refinement-cvy6x4bh/TLAPS.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-lock-history-prophecy-refinement-cvy6x4bh/Solution.tla\nParsing file /tmp/tlabench-semantic-lock-history-prophecy-refinement-cvy6x4bh/Stuttering.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-lock-history-prophecy-refinement-cvy6x4bh/Peterson.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/FiniteSets.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module TLAPS\nSemantic processing of module Lock\nSemantic processing of module NaturalsInduction\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Stuttering\nSemantic processing of module Peterson\nSemantic processing of module LockHS\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\nStarting... (2026-07-20 22:08:45)\nComputing initial states...\nError: current state is not a legal state\nWhile working on the initial state:\n/\\ s = null\n/\\ pc = <<\"l0\", \"l0\">>\n/\\ lock = 1\n/\\ h_turn = null\n/\\ semanticViolation = FALSE\n\nFinished in 00s at (2026-07-20 22:08:45)\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 0.725276249999979,
+          "states_generated": null,
+          "verdict": "infrastructure_error"
+        }
+      },
+      "docker_returncode": 2,
+      "domain": "concurrent",
+      "error": "exact identity probe did not pass: infrastructure_error, infrastructure_error",
+      "header_rename": {
+        "byte_start": 40,
+        "candidate_sha256": "26c968817213ce69fbf7046e10c386b39f208f1e63c66f567677bf17d7a74528",
+        "from": "LockHS",
+        "reversible_header_only": true,
+        "source_sha256": "a34543670fc7fb46332624aa46ab6f350b67de5f0ffb59ec0b1c50cfe3500d10",
+        "to": "Solution"
+      },
+      "init_next_operator_evidence": {
+        "manifest": {
+          "path": "breadth-tasks/lock-history-prophecy-refinement/breadth-task.yaml",
+          "sha256": "e093a241f5b367fe9bfaf1e0bafe4f48d8b8e7a48a7ec37b84d54b21c0a1527b"
+        },
+        "mode": "source_grounded_sany_operator_export_v1",
+        "module_closure": [
+          {
+            "bytes": 3158,
+            "local_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Lock.tla",
+            "module": "Lock",
+            "sha256": "f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f"
+          },
+          {
+            "bytes": 16689,
+            "local_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/LockHS.tla",
+            "module": "LockHS",
+            "sha256": "a34543670fc7fb46332624aa46ab6f350b67de5f0ffb59ec0b1c50cfe3500d10"
+          },
+          {
+            "bytes": 8950,
+            "local_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/external/tlapm-library/library/NaturalsInduction.tla",
+            "module": "NaturalsInduction",
+            "sha256": "08f52420cdaaf11292ed366782b5ce5b596bb7cbe789526a1cfd8806dbf98624"
+          },
+          {
+            "bytes": 6038,
+            "local_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Peterson.tla",
+            "module": "Peterson",
+            "sha256": "0cad3a0a34bdf495606aa0b3a27d58d2a6568b4d1a4fe4bdc4b45d723a90cba7"
+          },
+          {
+            "bytes": 12287,
+            "local_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Stuttering.tla",
+            "module": "Stuttering",
+            "sha256": "4556219687510d41abfeb20587260278346b17ffa9cfff24142d6c089d8ba834"
+          },
+          {
+            "bytes": 24588,
+            "local_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/external/tlapm-library/library/TLAPS.tla",
+            "module": "TLAPS",
+            "sha256": "5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_alias": "ExportedInit",
+            "name": "Init",
+            "preflight_reference": "Init"
+          },
+          "next": {
+            "export_alias": "ExportedNext",
+            "name": "Next",
+            "preflight_reference": "Next"
+          }
+        },
+        "passed": true,
+        "preflight_module": {
+          "module": "SemanticOperatorExportPreflight",
+          "sha256": "8be5e131482b6260a3ef7046ef1feb9d2b9b828d17c17536b842a97f7164ccb0"
+        },
+        "result": {
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "169d991210bc09f3a0793e14e3593a565c78edf7a00cafe5f706a05453759bd3",
+          "timed_out": false
+        },
+        "root": {
+          "module": "LockHS",
+          "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/LockHS.tla",
+          "source_sha256": "a34543670fc7fb46332624aa46ab6f350b67de5f0ffb59ec0b1c50cfe3500d10"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 22,
+              "declaration_module": "LockHS",
+              "declaration_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/LockHS.tla",
+              "declaration_sha256": "a34543670fc7fb46332624aa46ab6f350b67de5f0ffb59ec0b1c50cfe3500d10",
+              "declaration_text": "VARIABLE h_turn",
+              "export_path": [],
+              "name": "h_turn"
+            },
+            {
+              "declaration_line": 26,
+              "declaration_module": "LockHS",
+              "declaration_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/LockHS.tla",
+              "declaration_sha256": "a34543670fc7fb46332624aa46ab6f350b67de5f0ffb59ec0b1c50cfe3500d10",
+              "declaration_text": "VARIABLE s",
+              "export_path": [],
+              "name": "s"
+            },
+            {
+              "declaration_line": 34,
+              "declaration_module": "Lock",
+              "declaration_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Lock.tla",
+              "declaration_sha256": "f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f",
+              "declaration_text": "VARIABLES pc, lock",
+              "export_path": [
+                {
+                  "from": "LockHS",
+                  "kind": "EXTENDS",
+                  "to": "Lock"
+                }
+              ],
+              "name": "pc"
+            },
+            {
+              "declaration_line": 34,
+              "declaration_module": "Lock",
+              "declaration_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Lock.tla",
+              "declaration_sha256": "f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f",
+              "declaration_text": "VARIABLES pc, lock",
+              "export_path": [
+                {
+                  "from": "LockHS",
+                  "kind": "EXTENDS",
+                  "to": "Lock"
+                }
+              ],
+              "name": "lock"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "h_turn",
+            "s",
+            "pc",
+            "lock"
+          ]
+        },
+        "toolchain": {
+          "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+          "sany_class": "tla2sany.SANY"
+        }
+      },
+      "manifest_path": "breadth-tasks/lock-history-prophecy-refinement/breadth-task.yaml",
+      "module_name": "LockHS",
+      "official_pass": null,
+      "operator_export_candidate_rank": 39,
+      "package_path": "breadth-tasks/lock-history-prophecy-refinement",
+      "scope": {
+        "constants_only": "",
+        "constants_only_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "source_config_local_path": "upstream/specifications/locks_auxiliary_vars/LockHS.cfg",
+        "source_config_sha256": "cc57190fa6da336bc232d649869eb95825361634241b7013411da85660d8fc44",
+        "source_config_upstream_path": "specifications/locks_auxiliary_vars/LockHS.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": false,
+      "semantic_pass": null,
+      "source_bytes": 16689,
+      "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/LockHS.tla",
+      "source_sha256": "a34543670fc7fb46332624aa46ab6f350b67de5f0ffb59ec0b1c50cfe3500d10",
+      "task_id": "lock-history-prophecy-refinement",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "h_turn",
+        "s",
+        "pc",
+        "lock"
+      ]
+    }
+  ]
+}
