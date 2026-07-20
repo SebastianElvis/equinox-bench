@@ -36,9 +36,15 @@ def probe_module():
     return module
 
 
-def test_v4_is_current_next_smallest_after_cumulative_v1_v2_v3_exclusions() -> None:
+def test_v4_frozen_batch_and_current_selector_advance_after_promotion() -> None:
     module = probe_module()
     metadata, excluded_ids = module._exclude_report_metadata(REPORTS)
+    v4_ids = set(module.report_task_ids(V4))
+    assert [
+        probe["task_id"] for probe in module.frozen_probe_inputs(V4)
+    ] == EXPECTED_V4
+
+    excluded_ids.update(v4_ids)
     probes, _ = module.select_probes(exclude_task_ids=excluded_ids)
 
     assert [item["path"] for item in metadata] == [
@@ -46,8 +52,8 @@ def test_v4_is_current_next_smallest_after_cumulative_v1_v2_v3_exclusions() -> N
         "registry/declared-surface-gold-probe-smallest10-v2.json",
         "registry/declared-surface-gold-probe-smallest10-v3.json",
     ]
-    assert len(excluded_ids) == 30
-    assert [probe["task_id"] for probe in probes] == EXPECTED_V4
+    assert len(excluded_ids) == 40
+    assert set(EXPECTED_V4).isdisjoint(probe["task_id"] for probe in probes)
     assert excluded_ids.isdisjoint(probe["task_id"] for probe in probes)
     assert [(probe["source_bytes"], probe["task_id"]) for probe in probes] == (
         sorted((probe["source_bytes"], probe["task_id"]) for probe in probes)
