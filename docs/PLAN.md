@@ -549,6 +549,9 @@ the entire benchmark is finished.
 - [x] Deep archival weak-memory and persistent/recovery audits recorded the
   best source-release and license-clearance leads without inventing or
   misclassifying tasks.
+- [x] 82 of 146 imported packages have structured source-grounded NL prompts
+  with exact observable interfaces and pinned provenance; prompt promotion
+  continues in independently validated five-task batches.
 - [ ] Thirty public development tasks completed.
 - [ ] 150 private scored tasks completed.
 - [ ] Final lineage deduplication and upstream-version accounting validated.
