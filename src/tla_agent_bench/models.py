@@ -2,9 +2,16 @@ from __future__ import annotations
 
 from enum import StrEnum
 from pathlib import PurePosixPath
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import (
+    AnyHttpUrl,
+    BaseModel,
+    ConfigDict,
+    Field,
+    field_validator,
+    model_validator,
+)
 
 
 Identifier = Annotated[str, Field(pattern=r"^[A-Za-z][A-Za-z0-9_]*$")]
@@ -56,6 +63,16 @@ class ExpectedOutcome(StrEnum):
     TEMPORAL_VIOLATION = "temporal_violation"
     DEADLOCK = "deadlock"
     FAILURE = "failure"
+
+
+class ArtifactDerivationKind(StrEnum):
+    VERBATIM = "verbatim"
+    MECHANICAL_TRANSFORM = "mechanical_transform"
+
+
+class Readiness(StrEnum):
+    BLOCKED = "blocked"
+    READY = "ready"
 
 
 def _safe_relative_path(value: str) -> str:
@@ -113,13 +130,89 @@ class Provenance(StrictModel):
     source_id: str = Field(min_length=1)
     lineage: str = Field(min_length=1)
     license: str = Field(min_length=1)
-    oracle_kind: str = Field(pattern=r"^(artifact|new_oracle|semantic_variant)$")
-    semantic_variant_of: str | None = None
+    oracle_kind: Literal["artifact"]
+
+
+class ArtifactFile(StrictModel):
+    path: str
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+
+    _validate_path = field_validator("path")(_safe_relative_path)
+
+
+class MechanicalTransform(StrictModel):
+    name: str = Field(pattern=r"^[a-z0-9][a-z0-9_-]*$")
+    description: str = Field(min_length=1)
+    tool_version: str = Field(min_length=1)
+    deterministic: bool
+
+    @field_validator("description", "tool_version")
+    @classmethod
+    def non_blank(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("value may not be blank")
+        return value
+
+
+class ArtifactReadiness(StrictModel):
+    breadth: Readiness
+    release: Readiness
+    notes: str = ""
 
     @model_validator(mode="after")
-    def variant_has_parent(self) -> "Provenance":
-        if self.oracle_kind == "semantic_variant" and not self.semantic_variant_of:
-            raise ValueError("semantic variants require semantic_variant_of")
+    def release_requires_breadth(self) -> "ArtifactReadiness":
+        if self.release == Readiness.READY and self.breadth != Readiness.READY:
+            raise ValueError("release readiness requires breadth readiness")
+        return self
+
+
+class ArtifactProvenance(StrictModel):
+    """Immutable upstream identity and local byte-level provenance for one task."""
+
+    schema_version: str = Field(default="1.0", pattern=r"^1\.0$")
+    task_id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]*$")
+    repository: AnyHttpUrl
+    commit: str = Field(pattern=r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$")
+    license: str = Field(min_length=1)
+    license_verified: bool
+    root_module: ArtifactFile
+    dependencies: list[ArtifactFile] = Field(default_factory=list)
+    derivation: ArtifactDerivationKind
+    transform: MechanicalTransform | None = None
+    readiness: ArtifactReadiness
+
+    @field_validator("repository")
+    @classmethod
+    def repository_is_http(cls, value: AnyHttpUrl) -> AnyHttpUrl:
+        if value.scheme not in {"http", "https"}:
+            raise ValueError("repository must use HTTP or HTTPS")
+        return value
+
+    @field_validator("license")
+    @classmethod
+    def license_is_not_blank(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("license may not be blank")
+        return value
+
+    @model_validator(mode="after")
+    def validate_derivation_and_files(self) -> "ArtifactProvenance":
+        if not self.root_module.path.endswith(".tla"):
+            raise ValueError("root_module.path must name a .tla file")
+        paths = [self.root_module.path, *(item.path for item in self.dependencies)]
+        if len(paths) != len(set(paths)):
+            raise ValueError("root module and dependency paths must be unique")
+        if self.derivation == ArtifactDerivationKind.VERBATIM and self.transform is not None:
+            raise ValueError("verbatim artifacts may not declare a transform")
+        if (
+            self.derivation == ArtifactDerivationKind.MECHANICAL_TRANSFORM
+            and self.transform is None
+        ):
+            raise ValueError("mechanical_transform artifacts require a transform declaration")
+        if self.transform is not None and not self.transform.deterministic:
+            raise ValueError("mechanical transforms must be deterministic")
+        if self.readiness.release == Readiness.READY and not self.license_verified:
+            raise ValueError("release-ready artifacts require a verified license")
         return self
 
 

@@ -5,9 +5,11 @@ self-contained natural-language description of a concurrent or distributed
 protocol into a behaviorally faithful TLA+ or PlusCal specification.
 
 The evaluator deliberately does **not** use source similarity or an LLM judge.
-Private, curator-authored TLA+ checks establish reachability, exclude
-distinguishing bad behaviors, verify hidden safety and liveness properties, and
-exercise parameter robustness. Private tasks may additionally run bounded
+Private checks establish reachability, exclude distinguishing bad behaviors,
+verify hidden safety and liveness properties, and exercise parameter
+robustness. Every scored oracle must now preserve an executable upstream
+TLA+/PlusCal transition system; curator-authored protocol transitions are
+prohibited. Private tasks may additionally run bounded
 temporal refinement against a frozen oracle when TLC can express the required
 state mapping. Oracle-only auxiliary state is never forced onto candidates;
 those tasks use projected traces and hidden exhaustive checks instead. A task
@@ -15,13 +17,25 @@ passes only when all ten mandatory gates pass.
 
 ## Current implementation status
 
-This repository contains the evaluator foundation, typed public/private schemas,
-package security checks, a pinned TLA+ toolchain container, hierarchical
-statistics, curator templates, allocation registries, executable fixtures, and
-thirty machine-validated private-pilot drafts. The 150-task registry is an
-allocation plan rather than a fabricated dataset: a task remains `planned` or
-`draft` until every machine audit and independent expert review in the curator
-guide is complete. The current private pilot covers crash-recovery quorum
+This repository contains the evaluator foundation, typed public/private
+schemas, package security checks, a pinned TLA+ toolchain container,
+hierarchical statistics, curator templates, and allocation registries. After
+a file-level provenance audit, 50 hand-written or independently transcribed
+families were retired. Six mechanically upstream-derived packages remain:
+three development and three private tasks. The next milestone is a
+breadth-first import of 150 upstream artifacts at the fixed 90/60 domain and
+category quotas, followed immediately by frontier evaluation.
+
+The authoritative strategy is in
+[`docs/ARTIFACT-FIRST-DATASET.md`](docs/ARTIFACT-FIRST-DATASET.md), and the
+retirement evidence is in
+[`docs/HAND-AUTHORED-ORACLE-AUDIT.md`](docs/HAND-AUTHORED-ORACLE-AUDIT.md).
+
+### Retired historical pilot record
+
+The prose below records the former hand-authored pilot and is retained only as
+development history; the described task packages are not benchmark members.
+The former private pilot covered crash-recovery quorum
 reconfiguration, protected-pointer reclamation, asynchronous ring termination
 detection, term-based replicated-log recovery, authenticated Byzantine
 threshold relay, a multi-producer multicast sequence ring, a reusable
@@ -269,14 +283,14 @@ with 48 validated traces and 14/14 machine-distinguished mutants.
 ```sh
 uv sync --extra dev
 ./scripts/fetch-tools
-uv run tlabench validate-task tasks/dev/token-ring-mutex --private
-uv run tlabench lint-contract tasks/dev/bosco
+uv run tlabench validate-task tasks/dev/chang-roberts-election --private
+uv run tlabench lint-contract tasks/dev/chang-roberts-election
 uv run tlabench validate-submission \
-  tasks/dev/token-ring-mutex \
-  examples/submissions/token-ring-mutex/golden
+  tasks/dev/chang-roberts-election \
+  examples/submissions/chang-roberts-election/direct
 uv run tlabench score \
-  tasks/dev/token-ring-mutex \
-  examples/submissions/token-ring-mutex/golden
+  tasks/dev/chang-roberts-election \
+  examples/submissions/chang-roberts-election/direct
 uv run pytest
 ```
 

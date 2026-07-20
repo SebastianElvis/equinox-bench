@@ -1,8 +1,0 @@
-schema_version: "1.0"
-task_id: publish-on-ping-reclamation
-cases:
-  - {case_id: fair-all, check_id: fair-progress, fairness_variant: "publication, reclamation, and scan finish are weakly fair", expected_liveness: true, description: "Required weak fairness completes every scan."}
-  - {case_id: unfair-all, check_id: unfair-stutter, fairness_variant: "no fairness", expected_liveness: false, description: "A scan may stutter forever without fairness."}
-  - {case_id: no-publish, check_id: missing-publish-fairness, fairness_variant: "all declared fairness except publication handlers", expected_liveness: false, description: "An awaited publication may never arrive."}
-  - {case_id: no-reclaim, check_id: missing-reclaim-fairness, fairness_variant: "all declared fairness except reclamation", expected_liveness: false, description: "An unprotected node may remain retired."}
-  - {case_id: no-finish, check_id: missing-finish-fairness, fairness_variant: "all declared fairness except scan finish", expected_liveness: false, description: "A protected-only completed scan may never finish."}

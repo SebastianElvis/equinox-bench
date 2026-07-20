@@ -1,7 +1,0 @@
-schema_version: "1.0"
-task_id: byzantine-broadcast
-cases:
-  - {case_id: fair-validity, description: Correct-sender broadcast completes under all required weak fairness., fairness_variant: full send receive and deliver fairness, expected_liveness: true, check_id: fair-progress}
-  - {case_id: unfair-stutter, description: After broadcast the behavior can stutter before any echo., fairness_variant: none, expected_liveness: false, check_id: unfair-stutter}
-  - {case_id: no-receive-progress, description: Correct nodes send but correct-to-correct receipt is never scheduled., fairness_variant: send and deliver only, expected_liveness: false, check_id: missing-receive-fairness}
-  - {case_id: no-deliver-progress, description: All thresholds become satisfied but local delivery is never scheduled., fairness_variant: send and receive only, expected_liveness: false, check_id: missing-deliver-fairness}

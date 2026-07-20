@@ -63,9 +63,14 @@ def validate_allocation_registry(path: Path) -> dict[str, object]:
 
     if "target_task_count" in payload or "requirements" in payload:
         target = payload.get("target_task_count")
+        is_in_construction = payload.get("status") == "in_construction"
         if not isinstance(target, int) or isinstance(target, bool) or target < 0:
             errors.append("target_task_count must be a nonnegative integer")
-        elif len(tasks) != target:
+        elif is_in_construction and len(tasks) > target:
+            errors.append(
+                f"pilot target: at most {target} tasks, found {len(tasks)}"
+            )
+        elif not is_in_construction and len(tasks) != target:
             errors.append(
                 f"pilot target: expected {target} tasks, found {len(tasks)}"
             )
@@ -74,10 +79,24 @@ def validate_allocation_registry(path: Path) -> dict[str, object]:
         if not isinstance(requirements, dict):
             errors.append("requirements must be a mapping")
             requirements = {}
+        current_task_count = payload.get("current_task_count", len(tasks))
+        if (
+            not isinstance(current_task_count, int)
+            or isinstance(current_task_count, bool)
+            or current_task_count < 0
+        ):
+            errors.append("current_task_count must be a nonnegative integer")
+        elif len(tasks) != current_task_count:
+            errors.append(
+                "current pilot count: "
+                f"expected {current_task_count} tasks, found {len(tasks)}"
+            )
         requirement_actuals = {
             "distributed_tasks": counts("domain")["distributed"],
             "concurrent_tasks": counts("domain")["concurrent"],
-            "artifact_backed": counts("provenance_kind")["artifact"],
+            "artifact_backed": sum(
+                task.get("provenance_kind") == "artifact" for task in tasks
+            ),
             "new_oracle": counts("provenance_kind")["new_oracle"],
             "semantic_variant": counts("provenance_kind")["semantic_variant"],
         }
@@ -95,7 +114,11 @@ def validate_allocation_registry(path: Path) -> dict[str, object]:
                 )
                 continue
             actual = requirement_actuals[name]
-            if actual != expected:
+            if is_in_construction and actual > expected:
+                errors.append(
+                    f"requirement {name}: target {expected}, found {actual}"
+                )
+            elif not is_in_construction and actual != expected:
                 errors.append(
                     f"requirement {name}: expected {expected}, found {actual}"
                 )
@@ -108,6 +131,7 @@ def validate_allocation_registry(path: Path) -> dict[str, object]:
             "valid": not errors,
             "errors": errors,
             "task_count": len(tasks),
+            "current_task_count": current_task_count,
             "target_task_count": target,
             "lineage_count": len(lineages),
             "requirements": requirements,
@@ -130,7 +154,7 @@ def validate_allocation_registry(path: Path) -> dict[str, object]:
         errors.append(f"expected 150 tasks, found {len(tasks)}")
     expected_simple = {
         "domain": {"distributed": 90, "concurrent": 60},
-        "provenance_kind": {"artifact": 45, "new_oracle": 75, "semantic_variant": 30},
+        "provenance_kind": {"artifact": 150},
         "difficulty": {"anchor": 15, "medium": 45, "hard": 60, "expert": 30},
         "category": EXPECTED_CATEGORIES,
     }
@@ -153,18 +177,31 @@ def validate_allocation_registry(path: Path) -> dict[str, object]:
     if len(lineages) != 120:
         errors.append(f"expected 120 distinct lineages, found {len(lineages)}")
     by_id = {task.get("task_id"): task for task in tasks}
+    variant_count = 0
     for task in tasks:
-        if task.get("provenance_kind") == "semantic_variant":
-            parent = task.get("semantic_variant_of")
+        if "upstream_version_variant_of" in task:
+            variant_count += 1
+            parent = task.get("upstream_version_variant_of")
+            if task.get("provenance_kind") != "artifact":
+                errors.append(
+                    f"{task.get('task_id')} upstream version variant is not artifact-backed"
+                )
             if parent not in by_id:
                 errors.append(f"{task.get('task_id')} has missing variant parent {parent}")
             elif by_id[parent].get("lineage_id") != task.get("lineage_id"):
                 errors.append(f"{task.get('task_id')} and its parent have different lineages")
+    expected_variant_count = payload.get("upstream_version_variant_count", 0)
+    if variant_count != expected_variant_count:
+        errors.append(
+            "upstream version variant allocation differs: "
+            f"expected {expected_variant_count}, found {variant_count}"
+        )
     return {
         "valid": not errors,
         "errors": errors,
         "task_count": len(tasks),
         "lineage_count": len(lineages),
+        "upstream_version_variant_count": variant_count,
         "counts": {
             field: dict(counts(field))
             for field in ("domain", "provenance_kind", "difficulty", "category")

@@ -1,8 +1,0 @@
-schema_version: "1.0"
-task_id: tso-fenced-owner-thief-deque
-cases:
-  - {case_id: fair-all-continuations, check_id: fair-progress, fairness_variant: weakly fair program continuations and strongly fair per-core flush, expected_liveness: true, description: Program and per-buffer fairness complete every begun operation.}
-  - {case_id: unfair-begun-stutter, check_id: unfair-stutter, fairness_variant: none, expected_liveness: false, description: A begun push may stutter forever.}
-  - {case_id: missing-buffer-drain, check_id: missing-flush-fairness, fairness_variant: fair program continuations without flush fairness, expected_liveness: false, description: A slot store may remain buffered forever and block the push fence.}
-  - {case_id: missing-owner-claim, check_id: missing-owner-claim, fairness_variant: all required fairness except owner ClaimPop, expected_liveness: false, description: Owner may remain at the final-item claim.}
-  - {case_id: missing-thief-claim, check_id: missing-thief-claim, fairness_variant: all required fairness except thief ClaimSteal, expected_liveness: false, description: Thief may remain after reading a published slot.}

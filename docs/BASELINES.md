@@ -1,5 +1,10 @@
 # Frontier baseline protocol
 
+> **Artifact-only reset:** all task-specific results below are historical
+> runner/evaluator evidence from packages retired on 2026-07-20. They do not
+> estimate performance on the artifact-only benchmark. Official calibration
+> restarts on the 150-task upstream-derived breadth pass.
+
 Use the supervised CLI runner for every official trajectory:
 
 ```sh

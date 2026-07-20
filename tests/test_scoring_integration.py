@@ -1,4 +1,5 @@
 import os
+import re
 import shutil
 from pathlib import Path
 
@@ -27,12 +28,27 @@ from tla_agent_bench.validation import (
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def _without_candidate_tag(source: str) -> str:
+    """Remove the fixed, non-observable compatibility variable from 2PC."""
+    source = source.replace(
+        "VARIABLES rmState, tmState, tmPrepared, msgs, candidateTag",
+        "VARIABLES rmState, tmState, tmPrepared, msgs",
+    )
+    source = source.replace(
+        "vars == <<rmState, tmState, tmPrepared, msgs, candidateTag>>",
+        "vars == <<rmState, tmState, tmPrepared, msgs>>",
+    )
+    source = source.replace("  /\\ candidateTag = 0\n", "")
+    source = source.replace(", candidateTag>>", ">>")
+    return source
+
+
 def test_candidate_interface_sany_rejects_comment_only_required_name(
     tmp_path: Path,
 ) -> None:
-    task = validate_task_package(ROOT / "tasks/dev/worker-cycle")
+    task = validate_task_package(ROOT / "tasks/dev/chang-roberts-election")
     source = (
-        ROOT / "examples/submissions/worker-cycle/direct/Solution.tla"
+        ROOT / "examples/submissions/chang-roberts-election/direct/Solution.tla"
     ).read_text(encoding="utf-8")
     (tmp_path / "Solution.tla").write_text(
         source.replace("Safety == TypeOK", r"\* Safety == TypeOK"),
@@ -50,12 +66,11 @@ def test_candidate_interface_sany_rejects_comment_only_required_name(
 def test_candidate_interface_sany_rejects_wrong_action_arity(
     tmp_path: Path,
 ) -> None:
-    task = validate_task_package(ROOT / "tasks/dev/worker-cycle")
+    task = validate_task_package(ROOT / "tasks/dev/chang-roberts-election")
     source = (
-        ROOT / "examples/submissions/worker-cycle/direct/Solution.tla"
+        ROOT / "examples/submissions/chang-roberts-election/direct/Solution.tla"
     ).read_text(encoding="utf-8")
-    source = source.replace("Start(p) ==", "Start(p, q) ==")
-    source = source.replace("Start(p)", "Start(p, p)")
+    source = source.replace("Start(n) ==", "Start(n, q) ==")
     (tmp_path / "Solution.tla").write_text(source, encoding="utf-8")
     (tmp_path / "CandidateInterface.tla").write_text(
         _candidate_interface_module(task),
@@ -229,8 +244,8 @@ def test_task_public_copy_allows_only_identical_submission_copy(
 
 def test_golden_submission_passes_every_gate() -> None:
     result = score_task(
-        ROOT / "tasks/dev/token-ring-mutex",
-        ROOT / "examples/submissions/token-ring-mutex/golden",
+        ROOT / "tasks/dev/transaction-commit",
+        ROOT / "examples/submissions/transaction-commit/direct",
         _toolchain(),
     )
     assert result.passed
@@ -241,19 +256,26 @@ def test_golden_submission_passes_every_gate() -> None:
 def test_equivalent_private_oracle_passes_refinement_both_ways(
     tmp_path: Path,
 ) -> None:
-    task = tmp_path / "token-ring-mutex"
-    shutil.copytree(ROOT / "tasks/dev/token-ring-mutex", task)
+    task = tmp_path / "transaction-commit"
+    shutil.copytree(ROOT / "tasks/dev/transaction-commit", task)
+    submission = tmp_path / "submission"
+    shutil.copytree(
+        ROOT / "examples/submissions/transaction-commit/direct",
+        submission,
+    )
+    solution = submission / "Solution.tla"
+    solution.write_text(
+        _without_candidate_tag(solution.read_text(encoding="utf-8")),
+        encoding="utf-8",
+    )
     private_oracle = task / "private/oracle"
-    private_oracle.mkdir(exist_ok=True)
+    shutil.rmtree(private_oracle)
+    private_oracle.mkdir()
     shutil.copy2(
-        ROOT / "examples/submissions/token-ring-mutex/golden/Solution.tla",
+        solution,
         private_oracle / "Solution.tla",
     )
-    result = score_task(
-        task,
-        ROOT / "examples/submissions/token-ring-mutex/golden",
-        _toolchain(),
-    )
+    result = score_task(task, submission, _toolchain())
     gates = {gate.gate: gate for gate in result.gates}
     assert result.passed
     assert gates["under_specification"].checks_run == 2
@@ -263,17 +285,17 @@ def test_equivalent_private_oracle_passes_refinement_both_ways(
 def test_equivalent_submission_may_rename_oracle_auxiliary_state(
     tmp_path: Path,
 ) -> None:
-    task = ROOT / "tasks/private/two-phase-commit-with-backup-manager"
+    task = ROOT / "tasks/dev/transaction-commit"
     source_submission = (
         ROOT
-        / "examples/submissions/two-phase-commit-with-backup-manager/oracle"
+        / "examples/submissions/transaction-commit/direct"
     )
     submission = tmp_path / "renamed-auxiliary"
     shutil.copytree(source_submission, submission)
     solution = submission / "Solution.tla"
     solution.write_text(
         solution.read_text(encoding="utf-8").replace(
-            "primaryFailed", "historyFlag"
+            "candidateTag", "historyFlag"
         ),
         encoding="utf-8",
     )
@@ -291,19 +313,22 @@ def test_equivalent_submission_may_rename_oracle_auxiliary_state(
 
 
 def test_private_oracle_refinement_rejects_extra_behavior(tmp_path: Path) -> None:
-    task = tmp_path / "token-ring-mutex"
-    shutil.copytree(ROOT / "tasks/dev/token-ring-mutex", task)
+    task = tmp_path / "transaction-commit"
+    shutil.copytree(ROOT / "tasks/dev/transaction-commit", task)
     private_oracle = task / "private/oracle"
-    private_oracle.mkdir(exist_ok=True)
-    golden = ROOT / "examples/submissions/token-ring-mutex/golden"
-    shutil.copy2(golden / "Solution.tla", private_oracle / "Solution.tla")
+    shutil.rmtree(private_oracle)
+    private_oracle.mkdir()
+    golden = ROOT / "examples/submissions/transaction-commit/direct"
 
     submission = tmp_path / "permissive"
     shutil.copytree(golden, submission)
-    source = (submission / "Solution.tla").read_text(encoding="utf-8")
+    source = _without_candidate_tag(
+        (submission / "Solution.tla").read_text(encoding="utf-8")
+    )
+    (private_oracle / "Solution.tla").write_text(source, encoding="utf-8")
     source = source.replace(
-        'Pass(p) ==\n    /\\ phase[p] = "idle"\n    /\\ token = p',
-        "Pass(p) ==\n    /\\ token = p",
+        '  /\\ Prep(r) \\in msgs\n  /\\ tmPrepared\' = tmPrepared \\cup {r}',
+        "  /\\ tmPrepared' = tmPrepared \\cup {r}",
     )
     (submission / "Solution.tla").write_text(source, encoding="utf-8")
 
@@ -316,10 +341,24 @@ def test_private_oracle_refinement_rejects_extra_behavior(tmp_path: Path) -> Non
     assert gate.diagnostics["builtin-0"]["exit_code"] != 0
 
 
-def test_stutter_only_submission_is_rejected() -> None:
+def test_stutter_only_submission_is_rejected(tmp_path: Path) -> None:
+    submission = tmp_path / "stutter-only"
+    shutil.copytree(
+        ROOT / "examples/submissions/transaction-commit/direct",
+        submission,
+    )
+    solution = submission / "Solution.tla"
+    source = solution.read_text(encoding="utf-8")
+    source = re.sub(
+        r"Init ==.*?\n\nTMRcvPrepared",
+        "Init == FALSE\n\nTMRcvPrepared",
+        source,
+        flags=re.DOTALL,
+    )
+    solution.write_text(source, encoding="utf-8")
     result = score_task(
-        ROOT / "tasks/dev/token-ring-mutex",
-        ROOT / "examples/submissions/token-ring-mutex/stutter-only",
+        ROOT / "tasks/dev/transaction-commit",
+        submission,
         _toolchain(),
     )
     assert not result.passed
@@ -332,8 +371,8 @@ def test_stutter_only_submission_is_rejected() -> None:
 def test_direct_tla_and_pluscal_pass_identically() -> None:
     results = [
         score_task(
-            ROOT / "tasks/dev/worker-cycle",
-            ROOT / f"examples/submissions/worker-cycle/{mode}",
+            ROOT / "tasks/dev/transaction-commit",
+            ROOT / f"examples/submissions/transaction-commit/{mode}",
             _toolchain(),
         )
         for mode in ("direct", "pluscal")

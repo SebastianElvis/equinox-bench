@@ -1,8 +1,0 @@
-schema_version: "1.0"
-task_id: hazard-protected-ms-queue
-cases:
-  - {case_id: candidate-declared-liveness, check_id: candidate-liveness, fairness_variant: candidate Spec and candidate Liveness, expected_liveness: true, description: Candidate-authored Liveness holds under candidate Spec.}
-  - {case_id: fair-progress, check_id: fair-progress, fairness_variant: worker and scan weak fairness, expected_liveness: true, description: Every begun bounded operation returns to idle.}
-  - {case_id: unfair-stutter, check_id: unfair-stutter, fairness_variant: none, expected_liveness: false, description: A begun queue operation can stutter forever.}
-  - {case_id: no-scan, check_id: missing-scan-fairness, fairness_variant: worker fairness only, expected_liveness: false, description: A begun scan can pause before completing its snapshot.}
-  - {case_id: no-worker, check_id: missing-worker-fairness, fairness_variant: scan fairness only, expected_liveness: false, description: A begun queue operation can pause before completion.}

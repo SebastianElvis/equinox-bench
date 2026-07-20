@@ -21,8 +21,8 @@ acceptance, candidate-authored properties, or an LLM judge.
 The planned release contains:
 
 - 30 fully public development tasks;
-- 150 private scored tasks, comprising 120 distinct algorithm lineages and 30
-  genuine semantic variants;
+- 150 private scored tasks derived exclusively from executable upstream
+  TLA+/PlusCal artifacts;
 - a 60% distributed / 40% shared-memory-concurrency scored-set split;
 - at least 60 liveness/fairness tasks, 45 assumption-sensitive tasks, and 60
   multi-phase or composed-protocol tasks;
@@ -238,23 +238,25 @@ or probability.
 The scored set must contain 90 distributed and 60 concurrent tasks. Difficulty
 bands are 15 anchor, 45 medium, 60 hard, and 30 expert tasks.
 
-### 3.2 Provenance allocation
+### 3.2 Provenance policy
 
-| Provenance class | Count | Construction rule |
-|---|---:|---|
-| Audited artifact-backed | 45 | Start from a redistributable executable artifact and independently audit behavior |
-| Paper-derived new oracle | 75 | Reconstruct a bounded oracle from an operational paper and artifact evidence |
-| Expert semantic variant | 30 | Change actual protocol semantics, not wording |
+All 150 scored oracles must be upstream-authored executable TLA+/PlusCal
+artifacts. Benchmark curators may package, mechanically alpha-rename, generate
+finite configurations, and add source-derived properties, but may not write,
+complete, repair, or semantically modify protocol transitions.
 
-Priority venues are PODC, DISC, OPODIS, SOSP, OSDI, NSDI, VLDB, PPoPP,
-PLDI, CAV, and TACAS. Sources include proceedings, ACM supplements, author
-repositories, and archival Zenodo records. The official TLA+ Examples corpus
-is the initial source for well-known public development tasks.
+Multiple tasks from one repository are permitted only when they correspond to
+different operational algorithms or semantic versions already present
+upstream. A historical bug/fix pair, protocol version, refinement level, or
+upstream fault/configuration mode may define separate tasks when its transition
+semantics materially differ. Curator-invented variants are prohibited.
 
-Approved semantic variants include reliable to lossy delivery, FIFO to
-unordered channels, crash-stop to recovery, static to dynamic membership,
-quorum-threshold changes, atomic to split actions, weak to strong fairness,
-authenticated to unauthenticated messages, and SC to TSO execution.
+Priority sources include PODC, DISC, OPODIS, SOSP, OSDI, NSDI, VLDB, PPoPP,
+PLDI, CAV, and TACAS artifacts, industrial repositories, and licensed project
+histories. The official TLA+ Examples corpus supplies public and anchor
+breadth; obscure industrial artifacts supply much of the private set. The
+measured source pool is maintained in
+[`ARTIFACT-FIRST-DATASET.md`](ARTIFACT-FIRST-DATASET.md).
 
 ### 3.3 Candidate selection
 
@@ -284,12 +286,15 @@ describing:
 - redistribution and contamination considerations;
 - at least one direct source link under `References`.
 
-### 3.4 Authoring and review protocol
+### 3.4 Ingestion and review protocol
 
-1. Expert A writes a fact sheet and executable oracle from the source.
-2. Expert B independently checks transitions, assumptions, and properties.
-3. Expert C adjudicates material disagreements.
-4. The oracle is frozen before a different curator writes the prompt.
+1. Pin the upstream commit, root module, dependency closure, configuration,
+   documentation, and redistribution terms.
+2. Reproduce upstream parser/model-checker evidence without modifying the
+   transition relation.
+3. Record hashes for every upstream file and allowed mechanical transform.
+4. Freeze the packaged oracle before a different curator writes the prompt
+   from upstream prose.
 5. The prompt uses the fixed sections `Model`, `State`, `Communication`,
    `Transitions`, `Faults`, `Fairness`, `Properties`,
    `Observable Interface`, and `Deliverables`.
@@ -297,7 +302,8 @@ describing:
    from private prompts.
 7. A lexical audit compares delivered prompt text with paper text and public
    formal-specification corpora.
-8. At least 20% of tasks receive blind expert reconstruction; at least 90% of
+8. Expert B checks source fidelity and Expert C adjudicates disagreements.
+9. At least 20% of tasks receive blind expert reconstruction; at least 90% of
    the audited sample must pass all gates.
 
 Mathematical notation is permitted in prompts. TLA+ fragments and
@@ -380,7 +386,7 @@ tool calls, wall time, and TLC states explored. No BLEU, edit distance,
 reference-spec exact match, or LLM-judge score contributes to correctness.
 
 Required breakdowns are distributed/concurrent, safety/liveness,
-artifact/new-oracle/variant, difficulty, PlusCal/direct TLA+, and
+upstream project and artifact maturity, difficulty, PlusCal/direct TLA+, and
 weak-memory/non-weak-memory.
 
 ## 5. Agent execution protocol
@@ -503,50 +509,49 @@ the entire benchmark is finished.
 
 ### 7.3 Dataset
 
-- [x] Thirty-task private pilot selected at 18 distributed / 12 concurrent.
-- [x] Pilot provenance corrected to 9 artifact / 15 new oracle / 6 variants.
-- [x] Thirty private-pilot packages committed.
-- [x] Rolling observable-API audit covers 54 committed tasks.
-- [x] Observable-API audit currently reports 49 executable passes,
-  5 static-ready tasks, and 0 blockers.
-- [x] `balanced-relaxed-fifo` admitted with 40/40 traces, 14/14 mutants,
-  direct/PlusCal parity, and pinned-Docker evidence.
-- [ ] Five static-ready committed tasks promoted to full direct/PlusCal
-  executable status.
-- [ ] `waste-efficient-worker-coordination` machine admission completed.
-  Current interrupted checkpoint: pinned translation and SANY fixed;
-  evaluator API passes; the direct curation golden passes all ten gates with
-  770 aggregate states; omitted-fairness controls and final evidence remain.
-- [ ] `vertical-atomic-broadcast` machine admission completed. Static source,
-  interface, license, and lexical-leakage audits pass; translation, trace,
-  mutant, liveness, and Docker evidence remain.
+- [x] Artifact-first policy adopted: benchmark authors do not write protocol
+  transition systems.
+- [x] Thirty-two explicitly hand-authored task families identified and
+  retired.
+- [x] File-level audit found and retired 18 additional hand-written
+  transcriptions mislabeled as artifact-backed.
+- [x] Six mechanical upstream derivations retained: three development and
+  three private.
+- [ ] 147 additional private artifact tasks remain before the 150-task
+  breadth-pass target is populated.
+- [ ] Fast import ledger contains 150 slots at 90 distributed / 60 concurrent
+  with the exact category quotas in Section 3.1.
+- [ ] All 150 slots have a pinned source URL, commit, executable root,
+  redistribution record, and short what/why rationale.
+- [ ] All 150 breadth-pass packages parse and execute at least one bounded
+  configuration.
+- [ ] Full hidden semantic gates are completed after the first 150-task
+  frontier calibration, prioritizing solved and high-risk strata.
 - [x] PPoPP 2022 detectable-recovery linked-list source candidate identified
   at 14/15 for the persistent/recoverable-concurrency gap.
 - [ ] Thirty public development tasks completed.
 - [ ] 150 private scored tasks completed.
-- [ ] Final 120-lineage/30-variant allocation validated.
-- [ ] Final 60/40 domain and provenance allocations validated.
+- [ ] Final lineage deduplication and upstream-version accounting validated.
+- [ ] Final 60/40 domain allocation validated.
 
-The committed task inventory and executable/static-ready split are maintained
-in [`OBSERVABLE-API-AUDIT.md`](OBSERVABLE-API-AUDIT.md). Pilot membership is
-authoritative in `registry/private-pilot.yaml`; the source registry is
+The retirement inventory is maintained in
+[`HAND-AUTHORED-ORACLE-AUDIT.md`](HAND-AUTHORED-ORACLE-AUDIT.md). The artifact
+import ledger is authoritative for breadth-pass status; the source registry is
 authoritative for provenance.
 
 ### 7.4 Frontier calibration
 
 - [x] Offline frontier-run protocol implemented.
-- [x] Resource-attested Fable 5 seeds 1, 2, and 3 completed on `scored-005`.
-- [x] First verified three-run task result: Fable 5 scores 0% on
-  `scored-005`; all three eligible runs exhausted the token limit without a
-  valid package.
+- [x] Historical resource-attested Fable 5 seeds completed on the now-retired
+  hand-authored `scored-005`; this validates the runner but is not benchmark
+  calibration evidence.
 - [x] A post-attestation provider transport failure was excluded and rerun in
   the same seed slot.
-- [x] Historical Sol `scored-005` seeds independently produced different
-  packages with the same 1/10 gate profile; isolated replay reproduced the
-  seed-2 result exactly.
-- [ ] Resource-attested Sol three-seed result completed on `scored-005`.
-- [ ] Resource-attested rolling calibration extended to a domain-balanced
-  sample.
+- [x] Historical Sol `scored-005` runs reproduced evaluator behavior; they are
+  excluded from artifact-only benchmark claims.
+- [ ] First artifact-only frontier smoke evaluation completed before the
+  breadth pass reaches 150.
+- [ ] Full 150-task first-pass evaluation completed for both named systems.
 - [ ] Full three-seed schedule completed for both named frontier systems.
 - [ ] Strong open-weight, one-shot, and verifier-enabled baselines completed.
 - [ ] Release-wide less-than-40% condition established for both named systems.
@@ -560,6 +565,8 @@ runs enter the official denominator.
 
 A task may be marked complete only when every applicable item is checked:
 
+- [ ] Oracle root and dependencies match a pinned upstream artifact byte for
+  byte, except for declared mechanically reproducible transformations.
 - [ ] `RATIONALE.md` states what the task is, why it was chosen, semantic
   discriminators, provenance, abstraction boundary, and a direct reference.
 - [ ] Registry records venue, year, DOI/URL, artifact, license, lineage,
@@ -600,16 +607,15 @@ A task may be marked complete only when every applicable item is checked:
 **Exit criterion:** golden, malformed, vacuous, unsafe, unfair, and malicious
 submissions receive deterministic expected verdicts.
 
-### M1 — Thirty-task private pilot
+### M1 — Artifact-only reset and fast ingestion
 
-- [x] Thirty pilot packages selected and committed.
-- [ ] All thirty have full direct/PlusCal and machine evidence.
-- [ ] Expert review and blind-reconstruction sample complete.
-- [ ] Both frontier systems evaluated on all three seeds.
+- [x] Hand-authored task inventory completed.
+- [x] Fifty hand-authored or independently transcribed families retired.
+- [x] Six remaining packages pass the initial file-level provenance audit.
+- [ ] Artifact importer and provenance checker implemented.
 
-**Exit criterion:** all oracles pass, all retained mutants fail, blind
-reconstruction reaches 90%, both named systems remain below 40%, and anchors
-reach 10% for each named system.
+**Exit criterion:** the repository cannot admit a scored task without a pinned
+upstream executable artifact and reproducible derivation record.
 
 ### M2 — Public development set
 
@@ -620,15 +626,17 @@ reach 10% for each named system.
 **Exit criterion:** the public set exercises every evaluator feature without
 sharing private scored lineages.
 
-### M3 — Scaled private set
+### M3 — 150-task breadth pass
 
-- [ ] Construct tasks in ten-task batches.
-- [ ] After each batch, validate allocation, sources, licenses, oracles,
-  mutants, and a rolling frontier sample.
-- [ ] Reach 150 tasks, 120 lineages, and 30 genuine variants.
+- [ ] Fill 150 slots from upstream artifacts while preserving exact category
+  and 90/60 domain quotas.
+- [ ] Require the fast admission bar: source/license record, pinned commit,
+  executable oracle, structured prompt, rationale, and one bounded run.
+- [ ] Run early smoke calibration on stable batches and the full frontier
+  evaluation immediately after all 150 are runnable.
 
-**Exit criterion:** all category, provenance, liveness, assumption, multi-phase,
-and difficulty targets hold.
+**Exit criterion:** 150 artifact-derived tasks execute and the first complete
+frontier score identifies which strata are too easy.
 
 ### M4 — Final calibration and hardening
 
@@ -656,22 +664,14 @@ do not disclose hidden task identities or tests.
 
 ## 10. Difficulty-control policy
 
-Early evaluation is mandatory. Stable tasks are sampled continuously rather
-than waiting for the final dataset. If a named frontier system approaches or
-exceeds 40%, difficulty may be increased only through predeclared semantic
-knobs:
-
-- composition of interacting subprotocols;
-- fault, timing, authentication, or delivery distinctions;
-- recovery and state reuse;
-- explicit atomicity boundaries;
-- source-justified fairness/liveness obligations;
-- finite scopes that activate rare transitions;
-- additional source-derived mutants and witnesses.
-
-A valid task is not discarded merely because a model solves it. Ambiguous
-prose, evaluator defects, unavailable resources, and pathological state
-explosion are not legitimate sources of hardness.
+Early evaluation is mandatory. The initial construction pass optimizes for
+coverage and executable provenance, not exhaustive curation. Once 150 tasks
+run, both named frontier systems are evaluated. If either score is at least
+40%, the easiest solved strata are replaced or strengthened using harder
+upstream algorithms, upstream protocol versions, source-justified
+fairness/liveness obligations, configurations that activate rare transitions,
+and additional source-derived tests. Curators may not make a task harder by
+inventing new transition semantics.
 
 ## 11. Threats to validity
 
@@ -696,8 +696,8 @@ descriptions, not unrestricted requirements engineering.
 ### Contamination
 
 Well-known protocols and public TLA+ artifacts may be memorized. Private tasks
-remove names and identifiers, enforce lineage separation, use new oracles and
-semantic variants, and undergo lexical overlap scans.
+remove names and identifiers, enforce lineage separation, emphasize obscure
+industrial sources and upstream histories, and undergo lexical overlap scans.
 
 ### Resource validity
 
@@ -715,19 +715,16 @@ required before release.
 
 Work resumes in this order after this plan revision:
 
-1. commit and push this systematic plan milestone;
-2. resume exclusive machine validation of
-   `waste-efficient-worker-coordination`, including the newly discovered
-   candidate-`Spec` and omitted-fairness controls;
-3. commit and push the admitted worker-coordination task if every gate,
-   trace, mutant, fairness case, and Docker parity check passes;
-4. machine-validate and admit `vertical-atomic-broadcast`;
-5. run the resource-attested three-seed GPT-5.6 Sol checkpoint on
-   `scored-005`;
-6. promote the five remaining static-ready committed tasks;
-7. develop the PPoPP 2022 detectable-recovery linked-list candidate and the
-   next domain-balanced task batch;
-8. continue rolling frontier calibration after each stable batch.
+1. commit the removal of all identified hand-authored task packages;
+2. add source-hash and mechanical-transform attestations to the six verified
+   survivors;
+3. implement the fast artifact importer, provenance record, and hash checker;
+4. fill a 150-slot ledger at the exact domain/category quotas;
+5. ingest upstream specs breadth-first until every slot has a runnable bounded
+   package;
+6. run both named frontier systems across the 150-task set;
+7. replace or strengthen solved/easy strata until both scores are below 40%;
+8. complete deep hidden-gate, mutant, liveness, and expert audits.
 
 No overall less-than-40% claim is made until the complete scored set and
 three-seed schedule exist.

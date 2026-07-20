@@ -12,6 +12,8 @@ def test_private_allocation_satisfies_predeclared_targets() -> None:
     assert result["valid"], result["errors"]
     assert result["task_count"] == 150
     assert result["lineage_count"] == 120
+    assert result["upstream_version_variant_count"] == 30
+    assert result["counts"]["provenance_kind"] == {"artifact": 150}
 
 
 def test_development_allocation_has_thirty_distinct_artifacts() -> None:
@@ -27,23 +29,18 @@ def test_pilot_uses_its_own_target_and_requirement_counts() -> None:
     result = validate_allocation_registry(ROOT / "registry/private-pilot.yaml")
     json.dumps(result, sort_keys=True)
     assert result["valid"], result["errors"]
-    assert result["task_count"] == 30
+    assert result["task_count"] == 3
+    assert result["current_task_count"] == 3
     assert result["target_task_count"] == 30
     assert result["counts"]["domain"] == {
-        "concurrent": 12,
-        "distributed": 18,
+        "concurrent": 2,
+        "distributed": 1,
     }
-    assert result["counts"]["provenance_kind"] == {
-        "artifact": 9,
-        "new_oracle": 15,
-        "semantic_variant": 6,
-    }
+    assert result["counts"]["provenance_kind"] == {"artifact": 3}
     assert result["requirement_counts"] == {
-        "distributed_tasks": 18,
-        "concurrent_tasks": 12,
-        "artifact_backed": 9,
-        "new_oracle": 15,
-        "semantic_variant": 6,
+        "distributed_tasks": 1,
+        "concurrent_tasks": 2,
+        "artifact_backed": 3,
     }
     assert "unspecified" not in result["counts"]["domain"]
     assert result["errors"] == []
@@ -71,7 +68,7 @@ def test_pilot_provenance_matches_task_manifests() -> None:
         ), task["task_id"]
 
 
-def test_pilot_count_error_uses_declared_target(
+def test_pilot_count_error_uses_declared_current_count(
     tmp_path: Path,
 ) -> None:
     payload = yaml.safe_load(
@@ -87,5 +84,5 @@ def test_pilot_count_error_uses_declared_target(
     result = validate_allocation_registry(registry)
 
     assert not result["valid"]
-    assert "pilot target: expected 30 tasks, found 29" in result["errors"]
+    assert "current pilot count: expected 3 tasks, found 2" in result["errors"]
     assert all("expected 150" not in error for error in result["errors"])

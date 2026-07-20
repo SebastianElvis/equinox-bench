@@ -1,8 +1,0 @@
-schema_version: "1.0"
-task_id: overlap-versioned-log-reconfiguration
-cases:
-  - {case_id: fair-service, description: "All required weak fairness makes enabled service actions progress.", fairness_variant: "all required weak fairness", expected_liveness: true, check_id: fair-progress}
-  - {case_id: candidate-spec, description: "Candidate-authored Spec entails bounded progress.", fairness_variant: "candidate-declared fairness", expected_liveness: true, check_id: candidate-spec-progress}
-  - {case_id: unfair-stutter, description: "A ready action can stutter forever without fairness.", fairness_variant: "none", expected_liveness: false, check_id: unfair-stutter}
-  - {case_id: missing-commit, description: "A ready certificate can stall without commit fairness.", fairness_variant: "service except commit", expected_liveness: false, check_id: missing-commit-fairness}
-  - {case_id: missing-replication, description: "A lagging follower can stall without replication fairness.", fairness_variant: "service except replication", expected_liveness: false, check_id: missing-replication-fairness}

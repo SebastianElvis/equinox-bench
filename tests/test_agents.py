@@ -225,7 +225,7 @@ def test_run_agent_preflight_precedes_result_directory_and_paid_cli(
 
     with pytest.raises(DockerResourcePreflightError):
         run_agent(
-            ROOT / "tasks/private/quorum-reconfiguration",
+            ROOT / "tasks/private/ring-credit-termination",
             result_root,
             agent=AgentKind.CODEX,
             tool_jar=ROOT / "tools/tla2tools.jar",
@@ -328,15 +328,15 @@ def test_claude_live_usage_sums_model_invocations() -> None:
 
 
 def test_private_agent_workspace_excludes_provenance_and_title(tmp_path: Path) -> None:
-    task = ROOT / "tasks/private/quorum-reconfiguration"
+    task = ROOT / "tasks/private/ring-credit-termination"
     _copy_public_task(task, tmp_path, ROOT / "tools/tla2tools.jar")
     interface_text = (tmp_path / "task/interface.yaml").read_text()
     interface = yaml.safe_load(interface_text)
     assert "provenance" not in interface
     assert "task_id" not in interface
     assert "difficulty" not in interface
-    assert "epoch-fenced-quorum-reconfiguration" not in interface_text
-    assert not _prompt_text(task).lstrip().startswith("# Epoch-fenced")
+    assert "safra-ring-termination-detection" not in interface_text
+    assert not _prompt_text(task).lstrip().startswith("# Safra")
 
 
 def test_official_agent_sandbox_denies_repository_reads() -> None:

@@ -1,7 +1,0 @@
-schema_version: "1.0"
-task_id: unordered-cut-snapshot
-cases:
-  - {case_id: full-delivery-fairness, description: "Fair application delivery, cut delivery, and finish complete a started snapshot.", fairness_variant: all three aggregate systems weakly fair, expected_liveness: true, check_id: fair-progress}
-  - {case_id: fully-unfair-stutter, description: With no fairness a state immediately after initiation may stutter forever., fairness_variant: none, expected_liveness: false, check_id: unfair-stutter}
-  - {case_id: marker-delivery-starvation, description: Application and finish fairness cannot deliver a pending cut advertisement., fairness_variant: no cut-delivery fairness, expected_liveness: false, check_id: missing-marker-fairness}
-  - {case_id: completion-starvation, description: Both networks may drain while an enabled recorded process never finishes., fairness_variant: no finish fairness, expected_liveness: false, check_id: missing-finish-fairness}

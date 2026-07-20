@@ -9,6 +9,7 @@ from pydantic import ValidationError
 
 from .io import dump_json
 from .agents import AgentKind, AgentLimits, run_agent
+from .artifact_provenance import validate_artifact_provenance
 from .baselines import summarize_agent_runs
 from .curation import (
     audit_evaluator_api,
@@ -64,6 +65,14 @@ def _parser() -> argparse.ArgumentParser:
 
     validate_sources = sub.add_parser("validate-sources")
     validate_sources.add_argument("registry", type=Path)
+
+    validate_provenance = sub.add_parser("validate-provenance")
+    validate_provenance.add_argument("manifest", type=Path)
+    validate_provenance.add_argument(
+        "--root",
+        type=Path,
+        help="task root containing declared files (defaults to manifest directory)",
+    )
 
     summarize = sub.add_parser("summarize")
     summarize.add_argument("results", type=Path)
@@ -165,6 +174,13 @@ def main(argv: list[str] | None = None) -> int:
 
             registry = load_model(args.registry, SourceRegistry)
             print(json.dumps({"valid": True, "sources": len(registry.sources)}, indent=2))
+            return 0
+        if args.command == "validate-provenance":
+            _, result = validate_artifact_provenance(
+                args.manifest,
+                task_root=args.root,
+            )
+            print(json.dumps(result, indent=2, sort_keys=True))
             return 0
         if args.command == "summarize":
             text = summarize_jsonl(args.results, args.bootstrap_replicates)

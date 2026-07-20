@@ -1,7 +1,0 @@
-schema_version: "1.0"
-task_id: chase-lev-work-stealing-deque
-cases:
-  - {case_id: fair-completion, check_id: fair-progress, fairness_variant: all continuation groups weakly fair, expected_liveness: true, description: "Every begun push, pop, or steal completes."}
-  - {case_id: unfair-stutter, check_id: unfair-stutter, fairness_variant: none, expected_liveness: false, description: A participant may stutter after beginning.}
-  - {case_id: no-owner-claim, check_id: missing-owner-claim, fairness_variant: all continuations except ClaimPop, expected_liveness: false, description: Owner may remain in a last-item claim.}
-  - {case_id: no-thief-claim, check_id: missing-thief-claim, fairness_variant: all continuations except ClaimSteal, expected_liveness: false, description: Thief may remain after reading a live slot.}

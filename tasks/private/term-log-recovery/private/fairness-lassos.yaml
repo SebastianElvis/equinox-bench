@@ -1,7 +1,0 @@
-schema_version: "1.0"
-task_id: term-log-recovery
-cases:
-  - {case_id: fixed-majority-progress, description: Full weak fairness replicates and commits through a fixed up majority., fairness_variant: full replication and commit fairness, expected_liveness: true, check_id: fair-progress}
-  - {case_id: completely-unfair-stutter, description: No fairness permits a pending leader to stutter forever., fairness_variant: none, expected_liveness: false, check_id: unfair-stutter}
-  - {case_id: no-replication-progress, description: AdvanceCommit fairness cannot enable itself without replication., fairness_variant: AdvanceCommit only, expected_liveness: false, check_id: missing-replication-fairness}
-  - {case_id: no-commit-progress, description: Replication fairness permits an enabled commit action to remain untaken., fairness_variant: Replicate only, expected_liveness: false, check_id: missing-advance-fairness}

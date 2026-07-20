@@ -563,7 +563,7 @@ sources:
     license: CC-BY-4.0
     license_verified: true
     public_tla_exposure: none
-    notes: Candidate for a new distributed oracle covering reconfigurable atomic broadcast, an auxiliary reconfiguration service, continued broadcast during configuration agreement, and the stronger delivery boundary needed by passive replication. The paper gives explicit safety and liveness specifications and links an extended version; operational-completeness and finite-scope reviews remain required before task admission. The CC-BY-4.0 proceedings paper is archived at docs/related-work/2024-bravo-et-al-vertical-atomic-broadcast-disc.pdf with SHA-256 52574f53d52e9dc2af16753902071243be6da34a80deb77d67a3dedf24af420e.
+    notes: Research-only source. The benchmark-authored bounded oracle was retired under the artifact-only policy because the source does not provide executable TLA+/PlusCal. The CC-BY-4.0 proceedings paper remains archived at docs/related-work/2024-bravo-et-al-vertical-atomic-broadcast-disc.pdf with SHA-256 52574f53d52e9dc2af16753902071243be6da34a80deb77d67a3dedf24af420e.
   - source_id: ppopp25-publish-on-ping
     title: "Publish on Ping: A Better Way to Publish Reservations in Memory Reclamation for Concurrent Data Structures"
     kind: paper_and_executable_artifact
@@ -599,7 +599,19 @@ sources:
     license: MIT
     license_verified: true
     public_tla_exposure: none
-    notes: Archival artifact candidate for the worker wake/sleep coordination protocol used by several OpenCilk runtime variants. The task opportunity is the concurrency-control state machine, not performance reproduction; an operational paper audit and a small finite scheduler abstraction are required before admission.
+    notes: Research-only source. The benchmark-authored bounded oracle was retired under the artifact-only policy because the archival implementation artifact contains no upstream TLA+/PlusCal specification. The MIT-hosted paper remains archived at docs/related-work/2026-singer-et-al-waste-efficient-work-stealing-ppopp.pdf with SHA-256 5eeb2d4c4d35610d587bcf012954bb1684c263352090188b7a2ca9fc9adae43d.
+  - source_id: ppopp22-detectable-recovery-linked-list
+    title: Detectable Recovery of Lock-Free Data Structures
+    kind: paper_and_executable_artifact_candidate
+    url: https://doi.org/10.1145/3503221.3508444
+    revision: "Zenodo v.1.0.1; GitHub 85c07aeb724a64a500a44679fe6fa08d455f3d06; archive md5 27fc4b4af77d0ed09b0e6ca173873446"
+    venue: PPoPP
+    year: 2022
+    doi: 10.1145/3503221.3508444
+    license: LGPL-2.1 artifact; publisher/author paper rights; newly authored benchmark material only
+    license_verified: true
+    public_tla_exposure: none
+    notes: Research-only source under the artifact-only policy. The pinned Zenodo archive includes the LGPL-2.1 text and identifies that license in its README, but no upstream TLA+/PlusCal specification was found, so this paper cannot supply a benchmark oracle.
   - source_id: expert-variant-token-ring-loss-recovery
     title: Epoch-Recovering Lossy Token Ring
     kind: newly_authored_semantic_variant

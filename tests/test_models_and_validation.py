@@ -3,6 +3,8 @@ import re
 import shutil
 
 import pytest
+import yaml
+from pydantic import ValidationError
 
 from tla_agent_bench.models import SubmissionManifest, TaskSpec
 from tla_agent_bench.validation import (
@@ -15,13 +17,23 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_task_manifest_loads() -> None:
-    import yaml
-
-    payload = yaml.safe_load((ROOT / "tasks/dev/token-ring-mutex/task.yaml").read_text())
+    payload = yaml.safe_load(
+        (ROOT / "tasks/dev/chang-roberts-election/task.yaml").read_text()
+    )
     task = TaskSpec.model_validate(payload)
-    assert task.task_id == "token-ring-mutex"
+    assert task.task_id == "chang-roberts-election"
     assert task.has_liveness
     assert len(task.configurations) == 3
+
+
+def test_task_manifest_rejects_curator_authored_oracle() -> None:
+    payload = yaml.safe_load(
+        (ROOT / "tasks/dev/chang-roberts-election/task.yaml").read_text()
+    )
+    payload["provenance"]["oracle_kind"] = "new_oracle"
+
+    with pytest.raises(ValidationError):
+        TaskSpec.model_validate(payload)
 
 
 def test_submission_manifest_rejects_traversal() -> None:
@@ -35,17 +47,17 @@ def test_submission_manifest_rejects_traversal() -> None:
 
 
 def test_submission_rejects_undeclared_file(tmp_path: Path) -> None:
-    source = ROOT / "examples/submissions/token-ring-mutex/golden"
+    source = ROOT / "examples/submissions/chang-roberts-election/direct"
     for path in source.iterdir():
         (tmp_path / path.name).write_bytes(path.read_bytes())
     (tmp_path / "probe.tla").write_text("---- MODULE probe ----\n====\n")
-    task = validate_task_package(ROOT / "tasks/dev/token-ring-mutex")
+    task = validate_task_package(ROOT / "tasks/dev/chang-roberts-election")
     with pytest.raises(ValidationFailure, match="undeclared"):
         validate_submission(task, tmp_path)
 
 
 def test_pluscal_mode_requires_an_algorithm_block(tmp_path: Path) -> None:
-    source = ROOT / "examples/submissions/token-ring-mutex/golden"
+    source = ROOT / "examples/submissions/chang-roberts-election/direct"
     for path in source.iterdir():
         (tmp_path / path.name).write_bytes(path.read_bytes())
     manifest = tmp_path / "submission.json"
@@ -53,13 +65,13 @@ def test_pluscal_mode_requires_an_algorithm_block(tmp_path: Path) -> None:
         manifest.read_text(encoding="utf-8").replace('"tla"', '"pluscal"'),
         encoding="utf-8",
     )
-    task = validate_task_package(ROOT / "tasks/dev/token-ring-mutex")
+    task = validate_task_package(ROOT / "tasks/dev/chang-roberts-election")
     with pytest.raises(ValidationFailure, match="requires a PlusCal"):
         validate_submission(task, tmp_path)
 
 
 def test_pluscal_marker_in_tla_string_is_not_an_algorithm(tmp_path: Path) -> None:
-    source = ROOT / "examples/submissions/token-ring-mutex/golden"
+    source = ROOT / "examples/submissions/chang-roberts-election/direct"
     for path in source.iterdir():
         (tmp_path / path.name).write_bytes(path.read_bytes())
     solution = tmp_path / "Solution.tla"
@@ -75,13 +87,13 @@ def test_pluscal_marker_in_tla_string_is_not_an_algorithm(tmp_path: Path) -> Non
         manifest.read_text(encoding="utf-8").replace('"tla"', '"pluscal"'),
         encoding="utf-8",
     )
-    task = validate_task_package(ROOT / "tasks/dev/token-ring-mutex")
+    task = validate_task_package(ROOT / "tasks/dev/chang-roberts-election")
     with pytest.raises(ValidationFailure, match="requires a PlusCal"):
         validate_submission(task, tmp_path)
 
 
 def test_fair_pluscal_algorithm_is_accepted(tmp_path: Path) -> None:
-    source = ROOT / "examples/submissions/worker-cycle/pluscal"
+    source = ROOT / "examples/submissions/chang-roberts-election/pluscal"
     for path in source.iterdir():
         (tmp_path / path.name).write_bytes(path.read_bytes())
     solution = tmp_path / "Solution.tla"
@@ -92,7 +104,7 @@ def test_fair_pluscal_algorithm_is_accepted(tmp_path: Path) -> None:
         ),
         encoding="utf-8",
     )
-    task = validate_task_package(ROOT / "tasks/dev/worker-cycle")
+    task = validate_task_package(ROOT / "tasks/dev/chang-roberts-election")
     assert validate_submission(task, tmp_path).mode.value == "pluscal"
 
 
@@ -108,7 +120,7 @@ def test_every_dataset_task_has_a_valid_rationale() -> None:
 
 
 def test_task_rationale_requires_a_reference_link(tmp_path: Path) -> None:
-    source = ROOT / "tasks/dev/token-ring-mutex"
+    source = ROOT / "tasks/dev/chang-roberts-election"
     task_root = tmp_path / "token-ring-mutex"
     shutil.copytree(source, task_root)
     rationale = task_root / "RATIONALE.md"
