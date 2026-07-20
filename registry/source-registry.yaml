@@ -552,3 +552,51 @@ sources:
     license_verified: true
     public_tla_exposure: full
     notes: The benchmark preserves the initial fast ballot, direct conflicting votes, separate classic and fast quorum families, Lamport's O4 potentially-chosen recovery test, forced/free collision recovery, ballot fencing, and ballot-local learning. The author-hosted paper is archived privately at docs/related-work/2006-lamport-fast-paxos-distributed-computing.pdf with SHA-256 d7d0d6f8c8d7a328e055350b569e853dcb1ee057f4ce271895bd6fac92ffea46 and requires redistribution review. The pinned artifact TLA+ and MIT license are archived separately.
+  - source_id: disc24-vertical-atomic-broadcast
+    title: Vertical Atomic Broadcast and Passive Replication
+    kind: paper
+    url: https://doi.org/10.4230/LIPIcs.DISC.2024.10
+    revision: null
+    venue: DISC
+    year: 2024
+    doi: 10.4230/LIPIcs.DISC.2024.10
+    license: CC-BY-4.0
+    license_verified: true
+    public_tla_exposure: none
+    notes: Candidate for a new distributed oracle covering reconfigurable atomic broadcast, an auxiliary reconfiguration service, continued broadcast during configuration agreement, and the stronger delivery boundary needed by passive replication. The paper gives explicit safety and liveness specifications and links an extended version; operational-completeness and finite-scope reviews remain required before task admission.
+  - source_id: ppopp25-publish-on-ping
+    title: "Publish on Ping: A Better Way to Publish Reservations in Memory Reclamation for Concurrent Data Structures"
+    kind: paper_and_executable_artifact
+    url: https://doi.org/10.5281/zenodo.14219155
+    revision: "Zenodo v1; pop_setbench.zip md5 2067241e96ef6209528dcf04066e2ccc"
+    venue: PPoPP
+    year: 2025
+    doi: 10.5281/zenodo.14219155
+    license: CC-BY-4.0 Zenodo record
+    license_verified: true
+    public_tla_exposure: none
+    notes: Archival artifact candidate for distinct HazardPtrPOP, HazardEraPOP, and EpochPOP tasks. The artifact identifies ping-triggered reservation publication as its central mechanism and supplies C++ implementations; file-level source licensing and finite operational abstractions must be audited before redistribution or task admission.
+  - source_id: ppopp25-balanced-relaxed-fifo
+    title: "Balanced Allocations over Efficient Queues: A Fast Relaxed FIFO Queue"
+    kind: paper_and_executable_artifact
+    url: https://doi.org/10.5281/zenodo.14591707
+    revision: "Zenodo 1.0; relaxed-queue-simulations.zip md5 145d9269799094103e188670243e4826"
+    venue: PPoPP
+    year: 2025
+    doi: 10.5281/zenodo.14591707
+    license: GPL-2.0-only
+    license_verified: true
+    public_tla_exposure: none
+    notes: Archival artifact candidate for a bounded relaxed-FIFO task whose correctness distinguishes legal rank relaxation from ordinary FIFO behavior. The record includes a compact simulation artifact in addition to the implementation and benchmarking suite; the exact relaxation contract and redistribution boundary must be audited before admission.
+  - source_id: ppopp26-waste-efficient-work-stealing
+    title: Waste-Efficient Work Stealing
+    kind: paper_and_executable_artifact
+    url: https://doi.org/10.5281/zenodo.17706312
+    revision: "Zenodo v1; wombat-ppopp26-ae.tar.gz md5 58cd067225e137de5eac1f0adf8d6e4a"
+    venue: PPoPP
+    year: 2026
+    doi: 10.5281/zenodo.17706312
+    license: MIT
+    license_verified: true
+    public_tla_exposure: none
+    notes: Archival artifact candidate for the worker wake/sleep coordination protocol used by several OpenCilk runtime variants. The task opportunity is the concurrency-control state machine, not performance reproduction; an operational paper audit and a small finite scheduler abstraction are required before admission.
