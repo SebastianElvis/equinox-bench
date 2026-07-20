@@ -19,6 +19,13 @@ from .breadth_eval import (
     smoke_breadth_task,
 )
 from .breadth_agents import run_breadth_agent
+from .breadth_batch import (
+    DEFAULT_SLATE,
+    REPOSITORY,
+    execute_breadth_batch,
+    parse_seeds,
+    plan_breadth_batch,
+)
 from .breadth_semantic import evaluate_breadth_semantics
 from .curation import (
     audit_evaluator_api,
@@ -201,6 +208,78 @@ def _parser() -> argparse.ArgumentParser:
         type=int,
         default=DEFAULT_TIMEOUT_SECONDS,
     )
+
+    run_breadth_batch = sub.add_parser("run-breadth-batch")
+    run_breadth_batch.add_argument(
+        "--slate",
+        type=Path,
+        default=REPOSITORY / DEFAULT_SLATE,
+        help="committed exact scored slate",
+    )
+    run_breadth_batch.add_argument(
+        "--agent",
+        required=True,
+        choices=[item.value for item in AgentKind],
+    )
+    run_breadth_batch.add_argument("--model")
+    run_breadth_batch.add_argument(
+        "--seeds",
+        default="1",
+        help="comma-separated positive run seeds",
+    )
+    run_breadth_batch.add_argument("--limit", type=int)
+    run_breadth_batch.add_argument(
+        "--task-id",
+        action="append",
+        default=[],
+        help="select one committed contract-mapped scored task; repeat as needed",
+    )
+    run_breadth_batch.add_argument(
+        "--results",
+        type=Path,
+        default=Path("results/breadth-agents"),
+    )
+    run_breadth_batch.add_argument("--dry-run", action="store_true")
+    run_breadth_batch.add_argument(
+        "--semantic",
+        action="store_true",
+        help="run the task semantic sidecar after candidate generation",
+    )
+    run_breadth_batch.add_argument(
+        "--wall-time-seconds",
+        type=int,
+        default=2700,
+    )
+    run_breadth_batch.add_argument(
+        "--token-limit",
+        type=int,
+        default=250_000,
+    )
+    run_breadth_batch.add_argument(
+        "--tool-call-limit",
+        type=int,
+        default=100,
+    )
+    run_breadth_batch.add_argument("--jar", type=Path)
+    run_breadth_batch.add_argument(
+        "--evaluator-image",
+        default="tla-agent-bench:local",
+    )
+    run_breadth_batch.add_argument(
+        "--diagnostic-timeout-seconds",
+        type=int,
+        default=DEFAULT_TIMEOUT_SECONDS,
+    )
+    run_breadth_batch.add_argument(
+        "--semantic-image",
+        default="tla-agent-bench:semantic-current",
+    )
+    run_breadth_batch.add_argument(
+        "--semantic-timeout-seconds",
+        type=int,
+        default=DEFAULT_TIMEOUT_SECONDS,
+    )
+    run_breadth_batch.add_argument("--output", type=Path)
 
     summarize = sub.add_parser("summarize")
     summarize.add_argument("results", type=Path)
@@ -400,6 +479,42 @@ def main(argv: list[str] | None = None) -> int:
                 and result.diagnostic.get("diagnostic_passed")
             )
             return 0 if passed else 2
+        if args.command == "run-breadth-batch":
+            limits = AgentLimits(
+                wall_time_seconds=args.wall_time_seconds,
+                token_limit=args.token_limit,
+                tool_call_limit=args.tool_call_limit,
+            )
+            plan = plan_breadth_batch(
+                slate_path=args.slate,
+                result_root=args.results,
+                agent=AgentKind(args.agent),
+                model=args.model,
+                seeds=parse_seeds(args.seeds),
+                limit=args.limit,
+                task_ids=args.task_id,
+                semantic=args.semantic,
+            )
+            payload = (
+                plan
+                if args.dry_run
+                else execute_breadth_batch(
+                    plan,
+                    result_root=args.results,
+                    limits=limits,
+                    tool_jar=args.jar,
+                    evaluator_image=args.evaluator_image,
+                    diagnostic_timeout_seconds=args.diagnostic_timeout_seconds,
+                    semantic_image=args.semantic_image,
+                    semantic_timeout_seconds=args.semantic_timeout_seconds,
+                )
+            )
+            text = dump_json(payload, args.output)
+            if args.output is None:
+                print(text, end="")
+            if args.dry_run:
+                return 0
+            return 0 if payload.orchestration_error_count == 0 else 2
         if args.command == "summarize":
             text = summarize_jsonl(args.results, args.bootstrap_replicates)
             if args.output:
