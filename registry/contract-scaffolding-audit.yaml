@@ -17,9 +17,9 @@ summary:
   tasks: 150
   parser_supported: 147
   parser_unsupported: 3
-  semantic_contract_present: 17
-  remaining_without_contract: 133
-  high_confidence_without_contract: 89
+  semantic_contract_present: 22
+  remaining_without_contract: 128
+  high_confidence_without_contract: 84
   by_classification:
     high_confidence_declared_surface: 103
     partial_declared_surface_mentions: 17
@@ -59,24 +59,31 @@ tasks:
     - Next
     - Preserve
     - Property
+    - Required
     - SPECIFICATION
     - Spec
     - TypeOK
     - Upstream
     - Variables
+    - actions
     - allowed
     - and
     - are
+    - b0
+    - b1
     - checker
     - entry
     - exactly
     - helper
     - legacy
+    - nullary
     - observable
     - operators
     - pc
     - points
     - present
+    - self
+    - signatures
     - specification
     - state
     - this
@@ -2139,8 +2146,8 @@ tasks:
       declared: 5
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/bounded-blocking-queue/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: bounded-btree-operations
@@ -3067,8 +3074,8 @@ tasks:
       declared: 5
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/chameneos-concurrency-game/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: chang-roberts-apalache-instance
@@ -5601,8 +5608,8 @@ tasks:
       declared: 4
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/dining-philosophers/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: disk-paxos-hdisk-synod
@@ -9647,8 +9654,8 @@ tasks:
       declared: 3
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/peterson-lock-refinement/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: phantom-read-copy-update-memory-safety
@@ -11329,8 +11336,8 @@ tasks:
       declared: 8
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/resource-allocator-implementation/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: reusable-thread-barrier-core
