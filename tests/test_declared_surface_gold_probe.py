@@ -434,6 +434,77 @@ def test_audited_config_binding_retry_classifies_v6_failures() -> None:
     }
 
 
+def test_audited_retry_recovers_exact_apalache_rhs_operator_scopes() -> None:
+    module = probe_module()
+    report = json.loads(
+        (
+            ROOT
+            / "registry/declared-surface-sany-export-next8-v2.json"
+        ).read_text(encoding="utf-8")
+    )
+    expected = {
+        "cigarette-smokers-synchronization": {
+            "Ingredients": "IngredientsVal",
+            "Offers": "OffersVal",
+        },
+        "distributed-spanning-tree": {
+            "NoPrnt": "NoPrntVal",
+            "Proc": "ProcVal",
+            "nbrs": "nbrsVal",
+            "root": "rootVal",
+        },
+        "parallel-misra-reachability": {
+            "Nodes": "NodesVal",
+            "Procs": "ProcsVal",
+            "Root": "RootVal",
+            "Succ": "SuccVal",
+        },
+        "disruptor-spmc-apalache": {
+            "Readers": "ReadersVal",
+            "Writers": "WritersVal",
+        },
+        "one-communication-step-consensus": {
+            "Bottom": "BottomVal",
+            "Values": "ValuesVal",
+        },
+        "disruptor-mpmc-apalache": {
+            "Readers": "ReadersVal",
+            "Writers": "WritersVal",
+        },
+    }
+
+    recovered = {}
+    for task in report["tasks"]:
+        bindings, evidence = module.infer_audited_config_bindings(task)
+        substitutions = bindings["config_scope_substitutions"]
+        if substitutions:
+            recovered[task["task_id"]] = substitutions
+            entries = [
+                item
+                for item in evidence["assignments"]
+                if item["kind"] == "root_constant_scope_operator"
+            ]
+            assert {item["name"] for item in entries} == set(substitutions)
+            assert all(item["rhs_simple_identifier"] is True for item in entries)
+            assert all(
+                item["rhs_exact_source_operator"] is True for item in entries
+            )
+    assert recovered == expected
+
+    spanning = next(
+        task
+        for task in report["tasks"]
+        if task["task_id"] == "distributed-spanning-tree"
+    )
+    bindings, _ = module.infer_audited_config_bindings(spanning)
+    assert bindings["config_scope_operators"]["nbrsVal"] == (
+        '{ <<"p1_OF_PROC", "p2_OF_PROC">>, '
+        '<<"p2_OF_PROC", "p1_OF_PROC">>, '
+        '<<"p2_OF_PROC", "p3_OF_PROC">>, '
+        '<<"p3_OF_PROC", "p2_OF_PROC">> }'
+    )
+
+
 def test_constant_declaration_signatures_preserve_exact_arities() -> None:
     module = probe_module()
     assert module._constant_declaration_signatures(

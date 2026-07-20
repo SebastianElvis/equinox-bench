@@ -86,6 +86,27 @@ def test_render_contract_preserves_exported_operator_substitutions() -> None:
     assert rendered["exported_operator_substitutions"] == {"Nat": "MCNat"}
 
 
+def test_render_contract_preserves_config_rhs_scope_and_model_values() -> None:
+    module = _module()
+    contract = module.ObservableSemanticContract(
+        oracle_module="Protocol",
+        candidate_module="Solution",
+        constants=["Offers", "Root"],
+        variables=["state"],
+        config_scope_operators={"OffersVal": "{{a}, {b}}"},
+        config_scope_substitutions={"Offers": "OffersVal"},
+        config_model_value_substitutions={"Root": "RootVal"},
+    )
+    rendered = yaml.safe_load(module._render_contract(contract))
+
+    assert rendered["config_scope_substitutions"] == {
+        "Offers": "OffersVal"
+    }
+    assert rendered["config_model_value_substitutions"] == {
+        "Root": "RootVal"
+    }
+
+
 def test_real_transitive_config_binding_pass_validates_for_promotion() -> None:
     module = _module()
     report = json.loads(

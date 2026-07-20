@@ -813,6 +813,41 @@ def _root_operator_definitions(source_text: str) -> dict[str, list[dict[str, Any
     return definitions
 
 
+def _root_nullary_operator_expressions(source_text: str) -> dict[str, str]:
+    """Recover exact outer-module nullary bodies with indented continuations."""
+
+    definitions = _root_operator_definitions(source_text)
+    original = source_text.splitlines()
+    expressions: dict[str, str] = {}
+    for name, found in definitions.items():
+        if len(found) != 1 or found[0]["arity"] != 0:
+            continue
+        start = found[0]["line"] - 1
+        match = re.fullmatch(
+            rf"{re.escape(name)}\s*==\s*(.*)", original[start].strip()
+        )
+        if match is None:
+            raise ValueError(f"unsupported root nullary operator body: {name}")
+        pieces = [match.group(1).strip()]
+        index = start + 1
+        while index < len(original):
+            line = original[index]
+            if not line.strip():
+                break
+            if not line[:1].isspace():
+                break
+            pieces.append(line.strip())
+            index += 1
+        expression = " ".join(piece for piece in pieces if piece)
+        if (
+            not expression
+            or any(token in expression for token in ("----", "====", "(*", "\\*"))
+        ):
+            continue
+        expressions[name] = expression
+    return expressions
+
+
 def _constant_declaration_signatures(
     declaration_text: str,
 ) -> list[tuple[str, int]]:
@@ -1114,6 +1149,7 @@ def infer_audited_config_bindings(
     source_text = source_bytes.decode("utf-8")
     root_constants = _root_constant_declarations(source_text)
     definitions = _root_operator_definitions(source_text)
+    root_expressions = _root_nullary_operator_expressions(source_text)
 
     scanned_local_modules: list[dict[str, Any]] = []
     all_local_constant_declarations: dict[str, list[dict[str, Any]]] = {}
@@ -1275,11 +1311,68 @@ def infer_audited_config_bindings(
     entries: list[dict[str, Any]] = []
     root_scope_operators: dict[str, str] = {}
     root_scope_parameters: dict[str, list[str]] = {}
+    config_scope_substitutions: dict[str, str] = {}
     exported_operator_overrides: dict[str, str] = {}
     exported_operator_substitutions: dict[str, str] = {}
+    config_model_value_substitutions: dict[str, str] = {}
     for name, declaration in sorted(root_constants.items()):
         arity = declaration["arity"]
         if arity == 0:
+            occurrences = by_name.get(name, [])
+            if len(occurrences) == 1 and occurrences[0]["operator"] == "<-":
+                assignment = occurrences[0]
+                target_name = assignment["value"]
+                if re.fullmatch(
+                    r"[A-Za-z][A-Za-z0-9_]*", target_name
+                ) is None:
+                    raise ValueError(
+                        f"{probe['task_id']}: config model-value substitution "
+                        f"RHS must be a simple identifier: {name}"
+                    )
+                if target_name in root_expressions:
+                    config_scope_substitutions[name] = target_name
+                    entries.append(
+                        {
+                            "kind": "root_constant_scope_operator",
+                            "name": name,
+                            "assigned_operator": target_name,
+                            "config_line": assignment["line"],
+                            "config_text": assignment["text"],
+                            "declaration_line": declaration["line"],
+                            "declaration_text": declaration["text"],
+                            "target_expression": root_expressions[target_name],
+                            "root_constant": True,
+                            "rhs_simple_identifier": True,
+                            "rhs_exact_source_operator": True,
+                        }
+                    )
+                elif target_name not in all_local_names:
+                    if target_name in by_name:
+                        raise ValueError(
+                            f"{probe['task_id']}: source-absent substitution "
+                            f"target has another config assignment: {target_name}"
+                        )
+                    if target_name in config_model_value_substitutions.values():
+                        raise ValueError(
+                            f"{probe['task_id']}: duplicate source-absent "
+                            f"substitution target: {target_name}"
+                        )
+                    config_model_value_substitutions[name] = target_name
+                    entries.append(
+                        {
+                            "kind": "root_constant_source_absent_model_value",
+                            "name": name,
+                            "assigned_value": target_name,
+                            "config_line": assignment["line"],
+                            "config_text": assignment["text"],
+                            "declaration_line": declaration["line"],
+                            "declaration_text": declaration["text"],
+                            "root_constant": True,
+                            "rhs_simple_identifier": True,
+                            "rhs_absent_from_local_source_names": True,
+                            "rhs_absent_from_other_config_assignments": True,
+                        }
+                    )
             continue
         occurrences = by_name.get(name, [])
         if len(occurrences) != 1:
@@ -1377,6 +1470,20 @@ def infer_audited_config_bindings(
                 "single_line": True,
             }
         )
+    pending_scope_operators = list(config_scope_substitutions.values())
+    while pending_scope_operators:
+        operator_name = pending_scope_operators.pop(0)
+        if operator_name in root_scope_operators:
+            continue
+        expression = root_expressions[operator_name]
+        root_scope_operators[operator_name] = expression
+        stripped_expression = _strip_tla_comments_and_strings(expression)
+        dependencies = sorted(
+            set(re.findall(r"\b[A-Za-z][A-Za-z0-9_]*\b", stripped_expression))
+            .intersection(root_expressions)
+            .difference(root_scope_operators)
+        )
+        pending_scope_operators.extend(dependencies)
     for name in sorted(by_name):
         if name in root_constants:
             continue
@@ -1700,6 +1807,10 @@ def infer_audited_config_bindings(
             if declaration["arity"] > 0
         },
         "config_model_values": model_values,
+        "config_model_value_substitutions": (
+            config_model_value_substitutions
+        ),
+        "config_scope_substitutions": config_scope_substitutions,
         "inherited_constant_bindings": inherited,
         "inherited_variable_bindings": inherited_variables,
         "nullary_operator_overrides": exported_operator_overrides,
@@ -1909,6 +2020,13 @@ def semantic_contract(probe: dict[str, Any]) -> dict[str, Any]:
     model_values = probe.get("config_model_values", {})
     if model_values:
         contract["config_model_values"] = model_values
+    model_value_substitutions = probe.get(
+        "config_model_value_substitutions", {}
+    )
+    if model_value_substitutions:
+        contract["config_model_value_substitutions"] = (
+            model_value_substitutions
+        )
     scope_constants = probe.get("config_scope_constants", [])
     if scope_constants:
         contract["config_scope_constants"] = scope_constants
@@ -1922,6 +2040,9 @@ def semantic_contract(probe: dict[str, Any]) -> dict[str, Any]:
         contract["config_scope_operator_parameters"] = (
             scope_operator_parameters
         )
+    scope_substitutions = probe.get("config_scope_substitutions", {})
+    if scope_substitutions:
+        contract["config_scope_substitutions"] = scope_substitutions
     substitutions = probe.get("exported_operator_substitutions", {})
     if substitutions:
         contract["exported_operator_substitutions"] = substitutions

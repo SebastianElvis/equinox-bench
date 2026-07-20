@@ -357,6 +357,66 @@ def test_semantic_config_qualifies_exported_operator_substitutions() -> None:
     assert "\n  Nat <- MCNat" not in rendered
 
 
+def test_source_absent_config_rhs_is_declared_as_an_exact_model_value() -> None:
+    contract = ObservableSemanticContract(
+        oracle_module="Protocol",
+        constants=["Root"],
+        variables=["state"],
+        config_model_value_substitutions={"Root": "RootVal"},
+    )
+    wrapper = render_refinement_wrapper(
+        module_name="Check",
+        source_module="Protocol",
+        target_module="Solution",
+        contract=contract,
+    )
+    rendered = render_semantic_config(
+        "CONSTANT Root <- RootVal",
+        declared_constants=["Root"],
+        config_model_value_substitutions={"Root": "RootVal"},
+    )
+
+    assert "CONSTANTS Root, RootVal" in wrapper
+    assert "Root <- RootVal" in rendered
+    assert "RootVal = RootVal" in rendered
+    with pytest.raises(ValueError, match="exactly once with '<-'"):
+        render_semantic_config(
+            "CONSTANT Root <- Wrong",
+            config_model_value_substitutions={"Root": "RootVal"},
+        )
+
+
+def test_source_defined_config_rhs_uses_audited_wrapper_scope_operator() -> None:
+    contract = ObservableSemanticContract(
+        oracle_module="Protocol",
+        constants=["Offers"],
+        variables=["state"],
+        config_scope_operators={"OffersVal": "{{a}, {b}}"},
+        config_scope_substitutions={"Offers": "OffersVal"},
+    )
+    wrapper = render_refinement_wrapper(
+        module_name="Check",
+        source_module="Protocol",
+        target_module="Solution",
+        contract=contract,
+    )
+    rendered = render_semantic_config(
+        "CONSTANT Offers <- OffersVal",
+        declared_constants=["Offers"],
+        config_scope_substitutions={"Offers": "OffersVal"},
+    )
+
+    assert "OffersVal == {{a}, {b}}" in wrapper
+    assert "Offers <- OffersVal" in rendered
+    with pytest.raises(ValueError, match="must name audited scope operators"):
+        ObservableSemanticContract(
+            oracle_module="Protocol",
+            constants=["Offers"],
+            variables=["state"],
+            config_scope_substitutions={"Offers": "Missing"},
+        )
+
+
 def test_exported_operator_substitutions_fail_closed() -> None:
     with pytest.raises(
         ValueError,

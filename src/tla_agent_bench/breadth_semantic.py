@@ -74,7 +74,13 @@ class ObservableSemanticContract(StrictModel):
     config_scope_operator_parameters: dict[
         Identifier, list[Identifier]
     ] = Field(default_factory=dict)
+    config_scope_substitutions: dict[Identifier, Identifier] = Field(
+        default_factory=dict
+    )
     exported_operator_substitutions: dict[Identifier, Identifier] = Field(
+        default_factory=dict
+    )
+    config_model_value_substitutions: dict[Identifier, Identifier] = Field(
         default_factory=dict
     )
     init_operator: Identifier = "Init"
@@ -122,8 +128,14 @@ class ObservableSemanticContract(StrictModel):
         scope_constant_names = set(self.config_scope_constants)
         scope_operator_names = set(self.config_scope_operators)
         scope_parameter_names = set(self.config_scope_operator_parameters)
+        scope_substitution_names = set(self.config_scope_substitutions)
+        scope_substitution_targets = set(self.config_scope_substitutions.values())
         substitution_names = set(self.exported_operator_substitutions)
         substitution_targets = set(self.exported_operator_substitutions.values())
+        model_substitution_names = set(self.config_model_value_substitutions)
+        model_substitution_targets = set(
+            self.config_model_value_substitutions.values()
+        )
         if len(self.config_scope_constants) != len(scope_constant_names):
             raise ValueError("duplicate config scope constant name")
         scope_overlap = sorted(
@@ -143,6 +155,22 @@ class ObservableSemanticContract(StrictModel):
             raise ValueError(
                 "config scope operator parameters must name declared scope "
                 "operators: " + ", ".join(unknown_parameterized_scope)
+            )
+        undeclared_scope_substitutions = sorted(
+            scope_substitution_names.difference(self.constants)
+        )
+        if undeclared_scope_substitutions:
+            raise ValueError(
+                "config scope substitutions must bind declared constants: "
+                + ", ".join(undeclared_scope_substitutions)
+            )
+        missing_scope_substitution_targets = sorted(
+            scope_substitution_targets.difference(scope_operator_names)
+        )
+        if missing_scope_substitution_targets:
+            raise ValueError(
+                "config scope substitution targets must name audited scope "
+                "operators: " + ", ".join(missing_scope_substitution_targets)
             )
         for name, parameters in self.config_scope_operator_parameters.items():
             if not parameters or len(parameters) != len(set(parameters)):
@@ -201,6 +229,40 @@ class ObservableSemanticContract(StrictModel):
                 "exported operator substitution targets must name audited "
                 "config scope operators: "
                 + ", ".join(missing_substitution_targets)
+            )
+        undeclared_model_substitutions = sorted(
+            model_substitution_names.difference(self.constants)
+        )
+        if undeclared_model_substitutions:
+            raise ValueError(
+                "config model-value substitutions must bind declared constants: "
+                + ", ".join(undeclared_model_substitutions)
+            )
+        model_substitution_collisions = sorted(
+            model_substitution_targets.intersection(
+                {
+                    *self.constants,
+                    *self.variables,
+                    *override_names,
+                    *config_model_value_names,
+                    *scope_constant_names,
+                    *scope_operator_names,
+                    *substitution_names,
+                    *substitution_targets,
+                    *_WRAPPER_RESERVED_IDENTIFIERS,
+                }
+            )
+        )
+        if model_substitution_collisions:
+            raise ValueError(
+                "config model-value substitution targets collide with contract "
+                "identifiers: " + ", ".join(model_substitution_collisions)
+            )
+        if len(model_substitution_targets) != len(
+            self.config_model_value_substitutions
+        ):
+            raise ValueError(
+                "config model-value substitution targets must be unique"
             )
         for name, expression in self.config_scope_operators.items():
             if (
@@ -299,6 +361,7 @@ class ObservableSemanticContract(StrictModel):
                     *override_names,
                     *config_model_value_names,
                     *scope_operator_names,
+                    *model_substitution_targets,
                     *_WRAPPER_RESERVED_IDENTIFIERS,
                 }
             )
@@ -347,11 +410,15 @@ def render_semantic_config(
     parameterized_constant_arities: dict[str, int] | None = None,
     instantiated_modules: Sequence[str] | None = None,
     exported_operator_substitutions: dict[str, str] | None = None,
+    config_model_value_substitutions: dict[str, str] | None = None,
+    config_scope_substitutions: dict[str, str] | None = None,
 ) -> str:
     constants = extract_constant_config(finite_config)
     overrides = nullary_operator_overrides or {}
     model_values = config_model_values or {}
     substitutions = exported_operator_substitutions or {}
+    model_substitutions = config_model_value_substitutions or {}
+    scope_substitutions = config_scope_substitutions or {}
     validate_nullary_operator_overrides(
         constants,
         overrides,
@@ -395,6 +462,13 @@ def render_semantic_config(
             substitutions,
             modules=modules,
         )
+    if model_substitutions:
+        constants = _declare_config_substitution_model_values(
+            constants,
+            model_substitutions,
+        )
+    if scope_substitutions:
+        _validate_config_scope_substitutions(constants, scope_substitutions)
     sections = [constants] if constants else []
     sections.extend(["SPECIFICATION Spec", "INVARIANT SemanticAgreement"])
     if state_constraint is not None:
@@ -441,6 +515,48 @@ def _rewrite_exported_operator_substitutions(
             for module in remaining_modules
         )
     return "\n".join([rewritten, *extra_overrides])
+
+
+def _declare_config_substitution_model_values(
+    constants_config: str,
+    substitutions: dict[str, str],
+) -> str:
+    """Declare identifier-only RHS model values used by root constants."""
+
+    assignments = _simple_config_assignments(constants_config)
+    targets = list(substitutions.values())
+    if len(targets) != len(set(targets)):
+        raise ValueError(
+            "config model-value substitution targets must be unique"
+        )
+    for constant_name, target in substitutions.items():
+        if assignments.get(constant_name, []) != [("<-", target)]:
+            raise ValueError(
+                "finite config must bind config model-value substitution "
+                f"{constant_name} to {target} exactly once with '<-'"
+            )
+        if target in assignments:
+            raise ValueError(
+                "config model-value substitution target already has a finite "
+                f"assignment: {target}"
+            )
+    declarations = [f"  {target} = {target}" for target in targets]
+    return "\n".join([constants_config, *declarations])
+
+
+def _validate_config_scope_substitutions(
+    constants_config: str,
+    substitutions: dict[str, str],
+) -> None:
+    """Require exact identifier-only cfg bindings for copied scope operators."""
+
+    assignments = _simple_config_assignments(constants_config)
+    for constant_name, target in substitutions.items():
+        if assignments.get(constant_name, []) != [("<-", target)]:
+            raise ValueError(
+                "finite config must bind config scope substitution "
+                f"{constant_name} to {target} exactly once with '<-'"
+            )
 
 
 def _rewrite_nullary_operator_assignments(
@@ -601,6 +717,7 @@ def render_refinement_wrapper(
     wrapper_constants = [
         *contract.constants,
         *contract.config_scope_constants,
+        *contract.config_model_value_substitutions.values(),
         *(
             _operator_override_binding(name)
             for name in contract.nullary_operator_overrides
@@ -852,6 +969,12 @@ def evaluate_breadth_semantics(
                     ),
                     exported_operator_substitutions=(
                         contract.exported_operator_substitutions
+                    ),
+                    config_model_value_substitutions=(
+                        contract.config_model_value_substitutions
+                    ),
+                    config_scope_substitutions=(
+                        contract.config_scope_substitutions
                     ),
                 ),
                 encoding="utf-8",

@@ -431,10 +431,16 @@ def _validate_record(
         variables=record.get("variables"),
         nullary_operator_overrides=overrides,
         config_model_values=config_model_values,
+        config_model_value_substitutions=record.get(
+            "config_model_value_substitutions", {}
+        ),
         config_scope_constants=record.get("config_scope_constants", []),
         config_scope_operators=record.get("config_scope_operators", {}),
         config_scope_operator_parameters=record.get(
             "config_scope_operator_parameters", {}
+        ),
+        config_scope_substitutions=record.get(
+            "config_scope_substitutions", {}
         ),
         exported_operator_substitutions=record.get(
             "exported_operator_substitutions", {}
@@ -476,6 +482,13 @@ def _render_contract(contract: ObservableSemanticContract) -> bytes:
             str(name): str(value)
             for name, value in contract.config_model_values.items()
         }
+    if contract.config_model_value_substitutions:
+        payload["config_model_value_substitutions"] = {
+            str(name): str(value)
+            for name, value in (
+                contract.config_model_value_substitutions.items()
+            )
+        }
     if contract.config_scope_constants:
         payload["config_scope_constants"] = [
             str(name) for name in contract.config_scope_constants
@@ -491,6 +504,11 @@ def _render_contract(contract: ObservableSemanticContract) -> bytes:
             for name, parameters in (
                 contract.config_scope_operator_parameters.items()
             )
+        }
+    if contract.config_scope_substitutions:
+        payload["config_scope_substitutions"] = {
+            str(name): str(target)
+            for name, target in contract.config_scope_substitutions.items()
         }
     if contract.exported_operator_substitutions:
         payload["exported_operator_substitutions"] = {
