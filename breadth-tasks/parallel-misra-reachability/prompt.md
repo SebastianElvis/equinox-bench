@@ -1,26 +1,61 @@
 # Natural-language formalization task
 
-## Protocol
+## Model
 
-Specify the multiprocess implementation of Misra's graph-reachability algorithm. Concurrent workers compute the nodes reachable from a starting node, and the implementation must refine the sequential safety behavior.
+Model directed graph `Nodes` with successor function `Succ`, root `Root`, and
+concurrent workers `Procs`. Workers collectively compute exactly the nodes
+reachable from the root.
 
-## Deliverable
+## State
 
-Write an executable TLA+ or PlusCal specification of this behavior. Preserve
-the observable names below exactly; auxiliary state and helper operators are
-allowed.
+`marked` is the shared set already classified reachable. `vroot` is a shared
+frontier. Per worker, `pc` is its control location, `u` is a selected frontier
+node, and `toVroot` is a privately accumulated successor set awaiting merge.
+
+## Communication
+
+Workers coordinate through atomic shared-set updates; there are no messages.
+Selecting work, traversing successors, and merging private discoveries are
+separate steps.
+
+## Transitions
+
+At `a(self)`, a worker selects/removes a frontier node or finishes if none
+exists. At `b(self)`, it adds the selected node to `marked` and computes
+unmarked successors into private `toVroot`. At `c(self)`, it atomically merges
+that set into `vroot` and begins another iteration. `Next` schedules one
+worker. `Terminating` stutters after every worker is done.
+
+## Faults
+
+No worker failures or weak-memory effects are modeled.
+
+## Fairness
+
+`Spec` permits stuttering and imposes no fairness; `Termination` is a
+diagnostic temporal formula.
+
+## Properties
+
+`Inv` preserves reachability and partitioning of shared/private work.
+`Refines` maps the union of shared and private frontier state to the
+sequential reachability specification. At termination, `marked` must equal
+`Reachable`.
 
 ## Observable Interface
 
-This block is mechanically extracted from the pinned upstream artifact and is
-the only part of this prompt derived from TLA+ source rather than prose.
+Expose constants `Nodes`, `Succ`, `Root`, `Procs`; variables `marked`,
+`vroot`, `pc`, `u`, `toVroot`; `Reachable`, `Init`, `a(self)`, `b(self)`,
+`c(self)`, `p(self)`, `Terminating`, `Next`, `Spec`, `Termination`, `Inv`,
+`vrootBar`, `pcBar`, `Refines`. Retain the concrete Apalache instance values
+and annotations.
 
-- Constants: `Nodes, Succ, Root, Procs, VARIABLES, marked, vroot, pc, u, toVroot`
-- Variables: `marked, vroot, pc, u, toVroot`
-- Initialization/transition/specification operators present upstream:
-  `Init, Next, Spec`
-- Upstream checker entry points: `INIT Init, NEXT Next`
+## Deliverables
 
-The submission must expose the listed constants and variables and must expose
-the initialization, next-state, and behavior operators used by the upstream
-checker entry points. Operator spelling is exact.
+Write executable `Solution.tla` in direct TLA+ or PlusCal.
+
+## Provenance
+
+Grounded in the pinned [parallel algorithm](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/MisraReachability/ParReach.tla),
+[sequential abstraction](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/MisraReachability/Reachable.tla),
+and [Apalache instance](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/MisraReachability/APParReach.tla).

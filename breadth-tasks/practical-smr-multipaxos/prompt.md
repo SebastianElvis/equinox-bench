@@ -1,26 +1,66 @@
 # Natural-language formalization task
 
-## Protocol
+## Model
 
-Specify practical MultiPaxos as state-machine replication. Servers replicate a log of command instances, process client reads and writes, reach an explicit termination condition, and preserve a client-visible linearizability property. Quorum handling and reply/commit processing must remain separate protocol steps.
+Model finite `Replicas` implementing state-machine replication for distinct
+write commands `Writes` and read commands `Reads`, using ballots bounded by
+`MaxBallot`, majority quorums, and numbered command slots.
 
-## Deliverable
+## State
 
-Write an executable TLA+ or PlusCal specification of this behavior. Preserve
-the observable names below exactly; auxiliary state and helper operators are
-allowed.
+`msgs` is a set of prepare, prepare-reply, accept, accept-reply, and commit
+notice records. `node` stores each replica's leader/ballot state and per-slot
+instance status, command, and accepted vote. `pending` is the finite client
+command order, `observed` is a sequence of request/acknowledgment events, and
+`pc` is each replica's control location.
+
+## Communication
+
+Protocol messages are persistent set records. Client issue and reply are
+separate observable events. Prepare and accept acknowledgments from distinct
+replicas form majorities.
+
+## Transitions
+
+A replica starts a ballot, sends prepare, and gathers complete prior-vote
+summaries. For each slot it adopts the highest-ballot reported command or a
+previously unseen pending command. It sends accepts, gathers a majority,
+marks consecutive slots committed, and broadcasts a commit notice. Replicas
+learn committed prefixes, execute writes/reads in slot order, and append
+client acknowledgments to `observed`. Commands are issued separately from
+execution, and replicas finish only when all commands are acknowledged.
+
+## Faults
+
+There are no Byzantine replicas or message corruption. Asynchrony is modeled
+by arbitrary action scheduling.
+
+## Fairness
+
+`Spec` permits stuttering and applies no additional fairness.
+
+## Properties
+
+`TypeOK` types messages, node state, pending commands, observations, and
+control state. `Termination` requires all replicas to finish.
+`Linearizability` requires an order of issued commands that respects
+real-time request/ack order and returns reads from the latest preceding write.
 
 ## Observable Interface
 
-This block is mechanically extracted from the pinned upstream artifact and is
-the only part of this prompt derived from TLA+ source rather than prose.
+Expose constants `Replicas`, `Writes`, `Reads`, `MaxBallot`; variables `msgs`,
+`node`, `pending`, `observed`, `pc`; `InitPending`, `Init`, `rloop(self)`,
+`Replica(self)`, `Terminating`, `Next`, `Spec`, `Termination`, `TypeOK`,
+`ReqPosOfCmd`, `AckPosOfCmd`, `ResultOfCmd`, `IsLinearOrder`,
+`ObeysRealTime`, and `Linearizability`.
 
-- Constants: `Replicas, Writes, Reads, MaxBallot`
-- Variables: `msgs, node, pending, observed, pc`
-- Initialization/transition/specification operators present upstream:
-  `Init, InitPending, Next, Spec`
-- Upstream checker entry points: `SPECIFICATION Spec`
+## Deliverables
 
-The submission must expose the listed constants and variables and must expose
-the initialization, next-state, and behavior operators used by the upstream
-checker entry points. Operator spelling is exact.
+Write executable `Solution.tla` in direct TLA+ or PlusCal, retaining separate
+quorum, commit, execution, and reply steps.
+
+## Provenance
+
+Grounded in the pinned [MultiPaxos SMR model](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/MultiPaxos-SMR/MultiPaxos.tla),
+[checker](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/MultiPaxos-SMR/MultiPaxos_MC.tla),
+and [README](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/MultiPaxos-SMR/README.md).
