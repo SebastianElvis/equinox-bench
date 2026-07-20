@@ -1,0 +1,14 @@
+schema_version: "1.0"
+oracle_module: BlockingQueueSplit
+candidate_module: Solution
+constants:
+  - BufCapacity
+  - Consumers
+  - Producers
+variables:
+  - buffer
+  - waitSetC
+  - waitSetP
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
