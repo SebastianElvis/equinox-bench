@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "task_id": "incarnation-fenced-termination",
+  "translator": "PlusCal 1.11 from pinned TLA+ Tools 1.7.4 image",
+  "translated_solution_sha256": "ce7384fd2056b1db2ca05f4dae0cb501408b241909a5e248bac0690c609190c5",
+  "atomic_action_mapping": {
+    "SendWork(p,q)": "Sender(<<\"send\",p,q>>)",
+    "DeliverWork(p,q,k,si,di)": "WorkDeliverer(<<\"deliver-work\",p,q,k,si,di>>)",
+    "Complete(p)": "Completer(<<\"complete\",p>>)",
+    "Retry(p,q,k)": "Retrier(<<\"retry\",p,q,k>>)",
+    "DeliverAck(p,q,k,si,di)": "AckDeliverer(<<\"deliver-ack\",p,q,k,si,di>>)",
+    "Crash(p)": "Crasher(<<\"crash\",p>>)",
+    "Recover(p)": "Recoverer(<<\"recover\",p>>)",
+    "Reconcile(p,q,k)": "Reconciler(<<\"reconcile\",p,q,k>>)",
+    "Declare": "Declarer(\"declare\")"
+  },
+  "fairness_mapping": {
+    "SendWork": "none",
+    "DeliverWork": "weak",
+    "Complete": "weak",
+    "Retry": "weak",
+    "DeliverAck": "weak",
+    "Crash": "none",
+    "Recover": "weak",
+    "Reconcile": "weak",
+    "Declare": "weak"
+  },
+  "parity_evidence": {
+    "task_digest": "sha256:6ff33fb0ebe725b043b5a8246096d86daed214285cb7ee9886d7157baa3bec72",
+    "aggregate_distinct_states_each": 70419,
+    "direct_traces": "40/40",
+    "pluscal_traces": "40/40",
+    "local_gate_families_each": "10/10",
+    "docker_gate_families_each": "10/10"
+  }
+}

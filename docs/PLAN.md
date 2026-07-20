@@ -1103,7 +1103,7 @@ Before claiming completion:
    Complete the remaining predeclared seeds next.
 2. Executably refreeze the 19 statically exact migrated contracts in the order
    recorded by `docs/STATIC-CONTRACT-MIGRATION.md`. The rolling audit currently
-   has 38 executable passes, 11 static-ready contracts, 0 prompt-only
+   has 39 executable passes, 10 static-ready contracts, 0 prompt-only
    contracts, and 0 blockers across 49 committed tasks; see
    [`docs/OBSERVABLE-API-AUDIT.md`](OBSERVABLE-API-AUDIT.md).
    The first promoted task, `priority-message-resource-pool`, is frozen at

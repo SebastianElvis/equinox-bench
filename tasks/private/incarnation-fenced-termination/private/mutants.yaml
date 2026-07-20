@@ -7,7 +7,7 @@ mutants:
   changed_assumption: A stale acknowledgement clears any debt with the same logical key.
   distinguishing_witness: negative-stale-ack-discharges
   machine_distinguished: true
-  audit_result_digest: sha256:57ce7755b5372df4b0f6432d27fe8163ef75edccd480ac52c5c8565c2962526c
+  audit_result_digest: sha256:5bbce1f1c31f317cbd88dcb0d355e007649824113ccd834209024d89cd0f43be
   failed_gates:
   - positive_inclusion
   - negative_exclusion
@@ -18,10 +18,9 @@ mutants:
   changed_assumption: Crash erases persistent child debt.
   distinguishing_witness: positive-debt-survives-recovery
   machine_distinguished: true
-  audit_result_digest: sha256:5a24800949b31be9e36eb85881528c478ee408967a0f7bf4faba5fc805665695
+  audit_result_digest: sha256:567f5a97a1859bab5ec9672dc6149dcf074789821dcd5bd9827a88c67d03911e
   failed_gates:
   - execution
-  - non_vacuity
   - positive_inclusion
   - over_specification
   - safety
@@ -33,7 +32,7 @@ mutants:
   changed_assumption: Crash erases the activation parent.
   distinguishing_witness: positive-parent-survives-recovery
   machine_distinguished: true
-  audit_result_digest: sha256:8c0acf0a94ebaf469521716682eac13dca923cf48b729f4b6d31f15192811fd5
+  audit_result_digest: sha256:a2d10c666a06a0786df18ab26d85141cf0d36cbb2fc73eff2faa47585f953e3f
   failed_gates:
   - negative_exclusion
   - liveness
@@ -43,11 +42,9 @@ mutants:
   changed_assumption: Recovery erases logical deduplication state.
   distinguishing_witness: positive-duplicate-discarded
   machine_distinguished: true
-  audit_result_digest: sha256:45c0fe519466e0414efe88280bd4d19ade2035db450872658fc017f65326bea8
+  audit_result_digest: sha256:5f49f5dac4841facb2cf195f8254d5301f00d0cacd54bef185b951bf3603eb62
   failed_gates:
   - execution
-  - non_vacuity
-  - negative_exclusion
   - over_specification
   - safety
   - liveness
@@ -58,10 +55,9 @@ mutants:
   changed_assumption: Recovery reuses work identifiers from one.
   distinguishing_witness: positive-debt-survives-recovery
   machine_distinguished: true
-  audit_result_digest: sha256:4bbe5700e0916e905c35b5221bf38001d253355e127aff9a71046239331c4517
+  audit_result_digest: sha256:d6d8af963f1665abe26b435d9b50303f1be39f6dada45e3504bf3633f84cb5ab
   failed_gates:
   - execution
-  - non_vacuity
   - over_specification
   - safety
   - robustness
@@ -71,7 +67,7 @@ mutants:
   changed_assumption: Any seen duplicate is acknowledged before child completion.
   distinguishing_witness: negative-duplicate-early-ack
   machine_distinguished: true
-  audit_result_digest: sha256:220c13bb214ad05bdde26800b09c10628aa30b5c308d981fbef4d37772f94f3e
+  audit_result_digest: sha256:3d71b08fec784537c12b8024bf42e5d282256f6a6a4b0ab578e2a5eb972e49d0
   failed_gates:
   - execution
   - positive_inclusion
@@ -87,7 +83,7 @@ mutants:
   changed_assumption: Work delivery ignores both incarnation fences.
   distinguishing_witness: positive-stale-work-dropped
   machine_distinguished: true
-  audit_result_digest: sha256:4daf511998a96c72d6a565e99e70a291afa72f26cc42ca7bb7046345724b9892
+  audit_result_digest: sha256:6e697b2f4e67d38000570de12a88d3cf1c7357dbb722790d788c8ee49468d33b
   failed_gates:
   - positive_inclusion
 - mutant_id: reconcile-sender-only
@@ -96,7 +92,7 @@ mutants:
   changed_assumption: Reconciliation keeps an obsolete destination incarnation.
   distinguishing_witness: positive-destination-reconcile
   machine_distinguished: true
-  audit_result_digest: sha256:0ebe7bf47c8e5e433e24e6a9bee2df67f6972b308c237d96ca7bf99469dcfaf3
+  audit_result_digest: sha256:ac0422cff6b27166b615124c393de299860afd32a6c74ef779174153a0d7df8c
   failed_gates:
   - liveness
 - mutant_id: reconcile-drops-stale-traffic
@@ -105,7 +101,7 @@ mutants:
   changed_assumption: Reconciliation deletes old work attempts as if the network lost them.
   distinguishing_witness: positive-stale-work-dropped
   machine_distinguished: true
-  audit_result_digest: sha256:28df3bdf498d85dca30fd8a8f32dca48d52dbecfb2bdcb63c7f285cf4c167900
+  audit_result_digest: sha256:b2dc0b5c0d27150234e3b4d535bbbb5f35f28cd148e1954586d721dedfc0c96b
   failed_gates:
   - positive_inclusion
 - mutant_id: complete-with-child-debt
@@ -114,7 +110,7 @@ mutants:
   changed_assumption: A worker can complete before its children acknowledge.
   distinguishing_witness: negative-complete-with-debt
   machine_distinguished: true
-  audit_result_digest: sha256:bbfdf182d02ce64c010d0a39ee746deb903abe924d9fcdc0d89056530af3ff4f
+  audit_result_digest: sha256:0e42103ff867df0f854e04420dc90c5da48434b0ef28c826b5b6e0c96fe8e085
   failed_gates:
   - execution
   - negative_exclusion
@@ -128,10 +124,9 @@ mutants:
   changed_assumption: The root may declare while still active.
   distinguishing_witness: negative-declare-active-root
   machine_distinguished: true
-  audit_result_digest: sha256:d757a70f8bcfdab9a66a7b5b74dabb3b51e291381cdbc1f73826a968c61659f0
+  audit_result_digest: sha256:8cf65441d74c64a103344a9af217daaf745e4723e5fa8e0c10163183c853e02c
   failed_gates:
   - execution
-  - non_vacuity
   - negative_exclusion
   - over_specification
   - safety
@@ -142,7 +137,6 @@ mutants:
   changed_assumption: The specification omits weak fairness for reconciliation.
   distinguishing_witness: negative-retry-obsolete-debt
   machine_distinguished: true
-  audit_result_digest: sha256:08db1421e75d68d883af60f940407edf6b1174ec59f1dba3872767eef88d81e2
+  audit_result_digest: sha256:9fd17c1078bd79d31d23a5cc8cb3fd69592cf13607526ca219107c1eb23f7456
   failed_gates:
-  - negative_exclusion
   - liveness
