@@ -32,6 +32,7 @@ def test_extract_constant_config_drops_oracle_verdict_directives() -> None:
 CONSTANTS
   Node = {n1, n2}
   Nil = Nil
+Init <- ModelInit
 
 SPECIFICATION OracleSpec
 INVARIANT OracleSafety
@@ -42,6 +43,7 @@ CONSTRAINT Bounded
     rendered = render_semantic_config(original, state_constraint="Bounded")
 
     assert "Node = {n1, n2}" in extracted
+    assert "Init <- ModelInit" in extracted
     assert "SPECIFICATION OracleSpec" not in extracted
     assert "OracleSafety" not in rendered
     assert "SPECIFICATION Spec" in rendered
@@ -68,6 +70,29 @@ def test_wrapper_checks_initial_and_step_inclusion_without_text_similarity() -> 
     assert "SemanticStateConstraint == Source!Bounded" in wrapper
     assert "Node <- Node" in wrapper
     assert "messages <- messages" in wrapper
+
+
+def test_wrapper_can_use_a_shared_evaluator_scope_module() -> None:
+    contract = ObservableSemanticContract(
+        oracle_module="Protocol",
+        constants=["Node"],
+        variables=["state"],
+        shared_scope_module="FiniteScope",
+        shared_scope_state_constraint="StateConstraint",
+    )
+
+    wrapper = render_refinement_wrapper(
+        module_name="SemanticOracleToCandidate",
+        source_module="Protocol",
+        target_module="Solution",
+        contract=contract,
+    )
+
+    assert "INSTANCE FiniteScope" in wrapper
+    assert "Node <- Node" in wrapper
+    assert "state <- state" in wrapper
+    assert "SemanticStateConstraint == StateConstraint" in wrapper
+    assert "Source!StateConstraint" not in wrapper
 
 
 def test_tlc_result_classification_is_honest() -> None:
@@ -108,6 +133,15 @@ def test_contract_rejects_duplicate_or_overlapping_state_names() -> None:
         assert "disjoint" in str(exc)
     else:
         raise AssertionError("overlapping constant and variable must be rejected")
+
+
+def test_contract_requires_both_shared_scope_fields() -> None:
+    with pytest.raises(ValueError, match="must be declared together"):
+        ObservableSemanticContract(
+            oracle_module="Protocol",
+            variables=["state"],
+            shared_scope_module="FiniteScope",
+        )
 
 
 class _FakeToolchain:

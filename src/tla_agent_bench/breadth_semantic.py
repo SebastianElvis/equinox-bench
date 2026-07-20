@@ -28,6 +28,7 @@ _CFG_DIRECTIVE = re.compile(
     r"CONSTRAINTS?|ACTION_CONSTRAINTS?|VIEW|SYMMETRY|ALIAS|CHECK_DEADLOCK)\b",
     re.IGNORECASE,
 )
+_CFG_ASSIGNMENT = re.compile(r"^[A-Za-z][A-Za-z0-9_]*\s*(?:=|<-)")
 _SEMANTIC_VIOLATION = re.compile(
     r"Invariant\s+SemanticAgreement\s+is\s+violated", re.IGNORECASE
 )
@@ -45,6 +46,8 @@ class ObservableSemanticContract(StrictModel):
     next_operator: Identifier = "Next"
     oracle_state_constraint: Identifier | None = None
     candidate_state_constraint: Identifier | None = None
+    shared_scope_module: Identifier | None = None
+    shared_scope_state_constraint: Identifier | None = None
     allow_stuttering: bool = True
 
     @model_validator(mode="after")
@@ -60,6 +63,13 @@ class ObservableSemanticContract(StrictModel):
             raise ValueError(
                 "constants and variables must be disjoint: " + ", ".join(overlap)
             )
+        if (self.shared_scope_module is None) != (
+            self.shared_scope_state_constraint is None
+        ):
+            raise ValueError(
+                "shared_scope_module and shared_scope_state_constraint "
+                "must be declared together"
+            )
         return self
 
 
@@ -70,8 +80,12 @@ def extract_constant_config(finite_config: str) -> str:
     collecting = False
     for line in finite_config.splitlines():
         stripped = line.strip()
+        # A CONSTANTS block may contain assignments named Init, Next, or
+        # another config directive. Distinguish `Init <- ModelInit` from an
+        # `INIT Init` section by the assignment token, not by indentation.
         match = _CFG_DIRECTIVE.match(stripped)
-        if match:
+        assignment = collecting and _CFG_ASSIGNMENT.match(stripped)
+        if match and not assignment:
             collecting = match.group(1).upper() in {"CONSTANT", "CONSTANTS"}
         if collecting:
             retained.append(line)
@@ -122,7 +136,19 @@ def render_refinement_wrapper(
         source_next = f"({source_next} \\/ UNCHANGED observableVars)"
         target_next = f"({target_next} \\/ UNCHANGED observableVars)"
     constraint = ""
-    if source_state_constraint is not None:
+    if contract.shared_scope_module is not None:
+        constraint = (
+            f"\nINSTANCE {contract.shared_scope_module}\n"
+            f"    WITH "
+            + ",\n        ".join(
+                f"{name} <- {name}"
+                for name in [*contract.constants, *contract.variables]
+            )
+            + "\n\n"
+            f"SemanticStateConstraint == "
+            f"{contract.shared_scope_state_constraint}\n"
+        )
+    elif source_state_constraint is not None:
         constraint = f"\nSemanticStateConstraint == Source!{source_state_constraint}\n"
     return (
         f"---- MODULE {module_name} ----\n"
@@ -209,6 +235,13 @@ def evaluate_breadth_semantics(
     contract_file = _safe_package_file(contract_path, root, label="contract")
     config_file = _safe_package_file(finite_config_path, root, label="finite config")
     contract = load_model(contract_file, ObservableSemanticContract)
+    scope_file: Path | None = None
+    if contract.shared_scope_module is not None:
+        scope_file = _safe_package_file(
+            contract_file.parent / f"{contract.shared_scope_module}.tla",
+            root,
+            label="shared scope module",
+        )
 
     candidate_root = candidate_root.resolve()
     candidate_files = _candidate_files(candidate_root)
@@ -264,6 +297,13 @@ def evaluate_breadth_semantics(
                 + ", ".join(collisions)
             )
         _copy_flat(candidate_modules, work)
+        if scope_file is not None:
+            if scope_file.name in copied or scope_file.name in candidate_names:
+                raise ValueError(
+                    "shared scope module collides with an imported or candidate "
+                    f"module: {scope_file.name}"
+                )
+            _copy_flat([(scope_file, scope_file.name)], work)
         oracle_filename = f"{contract.oracle_module}.tla"
         if oracle_filename not in copied:
             raise ValueError(
@@ -284,7 +324,12 @@ def evaluate_breadth_semantics(
             )
             cfg_name = f"{wrapper_name}.cfg"
             (work / cfg_name).write_text(
-                render_semantic_config(finite_config, state_constraint=constraint),
+                render_semantic_config(
+                    finite_config,
+                    state_constraint=(
+                        contract.shared_scope_state_constraint or constraint
+                    ),
+                ),
                 encoding="utf-8",
             )
             sany = toolchain.sany(

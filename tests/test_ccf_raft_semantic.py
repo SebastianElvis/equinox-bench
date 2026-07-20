@@ -1,0 +1,71 @@
+from __future__ import annotations
+
+from pathlib import Path
+
+from tla_agent_bench.breadth import validate_breadth_task
+from tla_agent_bench.breadth_semantic import (
+    ObservableSemanticContract,
+    extract_constant_config,
+)
+from tla_agent_bench.io import load_model
+
+
+ROOT = Path(__file__).resolve().parents[1]
+PACKAGE = ROOT / "breadth-tasks/ccf-raft-model-checking"
+ORACLE = PACKAGE / "upstream/tla/consensus/MCccfraft.tla"
+
+
+def test_ccf_semantic_contract_covers_the_complete_checker_state() -> None:
+    task, result = validate_breadth_task(PACKAGE / "breadth-task.yaml")
+    contract = load_model(
+        PACKAGE / "semantic-contract.yaml", ObservableSemanticContract
+    )
+
+    assert task.task_id == "ccf-raft-model-checking"
+    assert result["prompt_verified"] is True
+    assert contract.oracle_module == "MCccfraft"
+    assert contract.init_operator == "Init"
+    assert contract.next_operator == "Next"
+    assert contract.shared_scope_module == "CCFRaftSemanticScope"
+    assert contract.shared_scope_state_constraint == "StateConstraint"
+    assert contract.variables == [
+        "preVoteStatus",
+        "messages",
+        "configurations",
+        "hasJoined",
+        "retirementCompleted",
+        "currentTerm",
+        "leadershipState",
+        "membershipState",
+        "votedFor",
+        "isNewFollower",
+        "log",
+        "commitIndex",
+        "votesGranted",
+        "sentIndex",
+        "matchIndex",
+    ]
+
+
+def test_ccf_semantic_scope_is_one_node_and_preserves_upstream_modules() -> None:
+    finite_config = (PACKAGE / "semantic-small.cfg").read_text(encoding="utf-8")
+    constants = extract_constant_config(finite_config)
+    scope = (PACKAGE / "CCFRaftSemanticScope.tla").read_text(encoding="utf-8")
+
+    assert "Servers = {n1}" in constants
+    assert "currentTerm[i] <= 2" in scope
+    assert "Len(log[i]) <= 3" in scope
+    assert "Len(messages[i]) <= 1" in scope
+    assert "SPECIFICATION" not in constants
+    assert "INVARIANT" not in constants
+
+
+def test_ccf_gold_candidate_is_a_module_header_rename_only() -> None:
+    oracle = ORACLE.read_text(encoding="utf-8")
+    old_header = "---------- MODULE MCccfraft ----------"
+    new_header = "---------- MODULE Solution ----------"
+
+    assert oracle.count(old_header) == 1
+    gold = oracle.replace(old_header, new_header, 1)
+    assert gold.count(new_header) == 1
+    assert gold.replace(new_header, old_header, 1) == oracle
