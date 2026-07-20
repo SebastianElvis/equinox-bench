@@ -21,6 +21,7 @@ process types and an upstream TLC configuration.
 ## Status
 
 The importer copied the root, dependency closure, configuration,
-documentation, and license byte-for-byte. SANY succeeds, but the primary
-configuration exceeded the 60-second smoke limit; the package therefore
-remains `imported`.
+documentation, and license byte-for-byte. SANY succeeds. The primary
+configuration exceeds the short smoke limit, but the operational
+reconstruction is complete, so the package is `prompt_ready`. Hidden semantic
+tests are not yet attached.

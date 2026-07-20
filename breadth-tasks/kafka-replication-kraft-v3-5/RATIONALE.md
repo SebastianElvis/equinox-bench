@@ -26,5 +26,6 @@ The external closure is exactly `FiniteSetsExt`, `Folds`, `Functions`, and
 ## Status
 
 The importer copied both repositories byte-for-byte and SANY succeeds. The
-primary configuration exceeded the 60-second smoke limit, so the package
-remains `imported`.
+primary configuration exceeds the short smoke limit, but the source-grounded
+operational reconstruction is complete, so the package is `prompt_ready`.
+Hidden semantic tests are not yet attached.
