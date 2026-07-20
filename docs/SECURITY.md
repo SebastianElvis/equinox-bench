@@ -19,6 +19,19 @@ filesystem. Production deployment must additionally enforce a 45-minute wall
 clock limit, 250,000 model-token budget, and 100 agent tool calls outside the
 container.
 
+Before an official agent trajectory starts, the runner reads the Docker
+daemon's effective `NCPU` and `MemTotal` capacity and records both values,
+alongside the requested CPU and byte limits, in `run.json`. Capacity
+attestation is fail-closed: an unreadable response, fewer requested CPUs, or
+less requested memory makes that run ineligible for an official score. For
+example, a daemon exposing 10 CPUs but 8,321,515,520 bytes cannot attest the
+8-CPU/16-GiB profile. The supervised runner raises before creating a result
+directory or launching the paid model CLI, so no trajectory is started under
+an insufficient or unattested profile. The run must instead start on an
+adequately provisioned daemon. This policy is confined to the supervised agent
+runner; standalone curator invocations of `tlabench score` retain their
+existing behavior.
+
 The 45-minute limit applies to agent generation, not to the trusted
 post-generation scorer. The scorer runs many TLC stages sequentially, each
 with its task-declared timeout. Its outer Docker deadline is derived from the

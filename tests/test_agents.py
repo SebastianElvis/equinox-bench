@@ -3,19 +3,26 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
 import yaml
 
 from tla_agent_bench.agents import (
     AgentKind,
+    AgentLimits,
     AgentRunResult,
+    DockerResourcePreflightError,
     TokenEnforcement,
     _UsageTracker,
     _command,
     _copy_public_task,
+    _docker_resource_attestation,
+    _official_eligibility,
     _preflight_agent_sandbox,
     _prompt_text,
+    _require_official_docker_resources,
     _sandbox_command,
     _token_enforcement,
+    run_agent,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -91,6 +98,165 @@ def test_legacy_run_result_has_unrecorded_token_enforcement() -> None:
     }
     result = AgentRunResult.model_validate(payload)
     assert result.token_enforcement == TokenEnforcement.UNRECORDED
+    assert result.docker_resources is None
+
+
+def test_docker_resource_attestation_records_effective_capacity(
+    monkeypatch,
+) -> None:
+    def fake_run(*args, **kwargs) -> subprocess.CompletedProcess[str]:
+        del args, kwargs
+        return subprocess.CompletedProcess(
+            ["docker", "info"],
+            0,
+            stdout=json.dumps(
+                {"NCPU": 10, "MemTotal": 8_321_515_520}
+            ),
+            stderr="",
+        )
+
+    monkeypatch.setattr("tla_agent_bench.agents.subprocess.run", fake_run)
+    attestation = _docker_resource_attestation(
+        AgentLimits(cpus=8, memory_gb=16)
+    )
+
+    assert attestation.requested_cpus == 8
+    assert attestation.requested_memory_bytes == 17_179_869_184
+    assert attestation.effective_cpus == 10
+    assert attestation.effective_memory_bytes == 8_321_515_520
+    assert not attestation.sufficient
+    assert attestation.error is None
+
+
+def test_docker_resource_attestation_fails_closed(
+    monkeypatch,
+) -> None:
+    def fake_run(*args, **kwargs) -> subprocess.CompletedProcess[str]:
+        del args, kwargs
+        return subprocess.CompletedProcess(
+            ["docker", "info"],
+            1,
+            stdout="",
+            stderr="daemon unavailable",
+        )
+
+    monkeypatch.setattr("tla_agent_bench.agents.subprocess.run", fake_run)
+    attestation = _docker_resource_attestation(AgentLimits())
+
+    assert not attestation.sufficient
+    assert attestation.effective_cpus is None
+    assert attestation.effective_memory_bytes is None
+    assert attestation.error == "docker info failed: daemon unavailable"
+
+
+def test_underprovisioned_docker_is_ineligible_even_for_budget_failure(
+    monkeypatch,
+) -> None:
+    def fake_run(*args, **kwargs) -> subprocess.CompletedProcess[str]:
+        del args, kwargs
+        return subprocess.CompletedProcess(
+            ["docker", "info"],
+            0,
+            stdout=json.dumps(
+                {"NCPU": 10, "MemTotal": 8_321_515_520}
+            ),
+            stderr="",
+        )
+
+    monkeypatch.setattr("tla_agent_bench.agents.subprocess.run", fake_run)
+    attestation = _docker_resource_attestation(AgentLimits())
+
+    assert not _official_eligibility(
+        attestation,
+        limit_termination=True,
+        normal_eligible=False,
+    )
+
+
+def test_underprovisioned_docker_fails_official_preflight(
+    monkeypatch,
+) -> None:
+    def fake_run(*args, **kwargs) -> subprocess.CompletedProcess[str]:
+        del args, kwargs
+        return subprocess.CompletedProcess(
+            ["docker", "info"],
+            0,
+            stdout=json.dumps(
+                {"NCPU": 10, "MemTotal": 8_321_515_520}
+            ),
+            stderr="",
+        )
+
+    monkeypatch.setattr("tla_agent_bench.agents.subprocess.run", fake_run)
+
+    with pytest.raises(
+        DockerResourcePreflightError,
+        match="official agent Docker resource preflight failed",
+    ) as raised:
+        _require_official_docker_resources(AgentLimits())
+
+    assert raised.value.attestation.effective_cpus == 10
+    assert raised.value.attestation.effective_memory_bytes == 8_321_515_520
+    assert not raised.value.attestation.sufficient
+
+
+def test_run_agent_preflight_precedes_result_directory_and_paid_cli(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    def fake_run(*args, **kwargs) -> subprocess.CompletedProcess[str]:
+        del args, kwargs
+        return subprocess.CompletedProcess(
+            ["docker", "info"],
+            0,
+            stdout=json.dumps(
+                {"NCPU": 10, "MemTotal": 8_321_515_520}
+            ),
+            stderr="",
+        )
+
+    def forbidden_popen(*args, **kwargs):
+        del args, kwargs
+        raise AssertionError("paid model CLI must not be launched")
+
+    monkeypatch.setattr("tla_agent_bench.agents.subprocess.run", fake_run)
+    monkeypatch.setattr("tla_agent_bench.agents.subprocess.Popen", forbidden_popen)
+    result_root = tmp_path / "results"
+
+    with pytest.raises(DockerResourcePreflightError):
+        run_agent(
+            ROOT / "tasks/private/quorum-reconfiguration",
+            result_root,
+            agent=AgentKind.CODEX,
+            tool_jar=ROOT / "tools/tla2tools.jar",
+        )
+
+    assert not result_root.exists()
+
+
+def test_adequate_docker_preserves_normal_official_eligibility(
+    monkeypatch,
+) -> None:
+    def fake_run(*args, **kwargs) -> subprocess.CompletedProcess[str]:
+        del args, kwargs
+        return subprocess.CompletedProcess(
+            ["docker", "info"],
+            0,
+            stdout=json.dumps(
+                {"NCPU": 8, "MemTotal": 17_179_869_184}
+            ),
+            stderr="",
+        )
+
+    monkeypatch.setattr("tla_agent_bench.agents.subprocess.run", fake_run)
+    attestation = _require_official_docker_resources(AgentLimits())
+
+    assert attestation.sufficient
+    assert _official_eligibility(
+        attestation,
+        limit_termination=False,
+        normal_eligible=True,
+    )
 
 
 def test_codex_uses_external_sandbox_mode(tmp_path: Path) -> None:

@@ -31,3 +31,37 @@ def test_ineligible_runs_do_not_enter_official_score(tmp_path: Path) -> None:
     assert summary["eligible_runs"] == 2
     assert summary["verified_three_run_tasks"] == 0
     assert summary["official_mean_pass_at_1"] is None
+
+
+def test_insufficient_recorded_docker_capacity_overrides_eligibility(
+    tmp_path: Path,
+) -> None:
+    payload = {
+        "agent": "claude",
+        "model": "claude-fable-5",
+        "task_id": "x",
+        "run_seed": 1,
+        "submission_valid": True,
+        "budget_compliant": True,
+        "agent_completed": True,
+        "usage_verified": True,
+        "termination_reason": "completed",
+        "score": {"passed": True},
+        "eligible_for_official_score": True,
+        "official_pass": True,
+        "docker_resources": {
+            "requested_cpus": 8,
+            "requested_memory_bytes": 17_179_869_184,
+            "effective_cpus": 10,
+            "effective_memory_bytes": 8_321_515_520,
+            "sufficient": False,
+            "error": None,
+        },
+    }
+    run = tmp_path / "run"
+    run.mkdir()
+    (run / "run.json").write_text(json.dumps(payload), encoding="utf-8")
+
+    summary = summarize_agent_runs(tmp_path)["models"]["claude:claude-fable-5"]
+    assert summary["eligible_runs"] == 0
+    assert summary["eligible_passes"] == 0

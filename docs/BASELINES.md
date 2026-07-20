@@ -16,7 +16,14 @@ model process under the recorded `seatbelt-repository-deny-v1` profile, which
 denies every repository read and write. The workspace is copied into the result
 record only after the model exits. SANY, TLC, and PlusCal calls are brokered
 into a separate container with `--network none`, 8 CPUs, 16 GB RAM, and no
-capabilities. Post-generation scoring forwards that same recorded CPU limit as
+capabilities. Before generation, the runner captures a `docker_resources`
+attestation containing requested and daemon-effective CPU/memory capacity; a
+successful preflight is recorded in the eventual `run.json`.
+An unreadable or under-provisioned daemon causes preflight to fail before a
+result directory is created or the paid model is launched. The current
+10-CPU/8,321,515,520-byte daemon therefore cannot start an official
+8-CPU/16-GiB trajectory until its memory allocation is increased.
+Post-generation scoring forwards that same recorded CPU limit as
 the TLC worker count inside the evaluator container; it does not silently
 revert official agent submissions to the scorer's one-worker library default.
 The wall-clock and tool-event limits are supervised live. The
@@ -31,6 +38,7 @@ An official run must have all of the following:
 
 - exact requested model and CLI version recorded;
 - exact filesystem sandbox profile recorded;
+- sufficient Docker CPU and memory attestation recorded;
 - successful CLI terminal event and exit code zero;
 - final usage record present;
 - all three budgets satisfied;
