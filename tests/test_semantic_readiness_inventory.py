@@ -1,0 +1,78 @@
+from __future__ import annotations
+
+import importlib.util
+import subprocess
+from pathlib import Path
+
+import yaml
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / "scripts" / "build_semantic_readiness_inventory.py"
+INVENTORY = ROOT / "registry" / "semantic-readiness.yaml"
+
+
+def _builder_module():
+    spec = importlib.util.spec_from_file_location(
+        "build_semantic_readiness_inventory", SCRIPT
+    )
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_semantic_readiness_inventory_is_exact_deterministic_output() -> None:
+    module = _builder_module()
+    rendered = module.render_inventory(module.build_inventory())
+    assert INVENTORY.read_text(encoding="utf-8") == rendered
+    subprocess.run(
+        ["uv", "run", "python", str(SCRIPT), "--check"],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+
+
+def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
+    data = yaml.safe_load(INVENTORY.read_text(encoding="utf-8"))
+    assert data["summary"] == {
+        "tasks": 150,
+        "by_classification": {
+            "contract_mapping_available": 6,
+            "bounded_config_available": 129,
+            "oracle_only": 15,
+        },
+        "semantic_blockers": {
+            "missing_imported_config": 15,
+            "missing_observable_interface": 147,
+            "missing_finite_evaluation_dossier": 147,
+            "missing_semantic_contract": 144,
+        },
+        "release_blockers": {
+            "license_pending_private_calibration_only": 6,
+        },
+    }
+    records = {record["task_id"]: record for record in data["tasks"]}
+    assert len(records) == 150
+    assert {
+        task_id
+        for task_id, record in records.items()
+        if record["classification"] == "contract_mapping_available"
+    } == {
+        "azure-bufferpool-wake-before-release-wedge",
+        "azure-cow-btree-crash-consistency",
+        "ccf-raft-model-checking",
+        "vsr-revisited",
+        "vsr-view-change-assume-new-view-change",
+        "vsr-view-change-incremental-resend",
+    }
+    assert all(
+        record["evidence"]["imported_oracle_root"]["present"]
+        for record in records.values()
+    )
+    assert all(
+        "source_tla_loc" not in record and "difficulty" not in record
+        for record in records.values()
+    )
