@@ -852,6 +852,13 @@ the entire benchmark is finished.
   meaningful configured property. Cache-coherence and sequentially consistent
   cache models were rejected rather than counted as weak memory. All six slots
   remain open.
+- [x] Complete the second transaction/storage and memory-reclamation GitHub
+  search. The human-authored Succinct Atomic Swap model and the minimalstdlib
+  lock-free skip-list reclamation model pass every strict source gate with
+  unchanged configs. They are ready to replace two of the 13 registry slots;
+  the registry count remains 13 until their packages and scored-slate
+  replacements are committed. SQLite WAL transactions and a real-time double
+  buffer also passed as quota-compatible reserves.
 - [x] Link simple diagnostic reports into the lifecycle registry. The TCP row
   now records package, SANY, original TLC, non-vacuity, and observed coverage
   separately. Required API now passes; required-action reachability remains an
