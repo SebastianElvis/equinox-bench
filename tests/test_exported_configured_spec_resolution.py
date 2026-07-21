@@ -91,6 +91,38 @@ def test_resolves_the_exact_recurrent_exported_spec_family() -> None:
             assert operator["export_path"]
 
 
+def test_exported_spec_retry_recovers_the_transitive_state_vector() -> None:
+    module = _module()
+    expected = {
+        "snapshot-isolation-key-value-store": [
+            "store",
+            "tx",
+            "snapshotStore",
+            "written",
+            "missed",
+        ],
+        "lamport-fast-mutual-exclusion": [
+            "clock",
+            "req",
+            "ack",
+            "network",
+            "crit",
+        ],
+    }
+    for task_id, names in expected.items():
+        evidence = module.infer_exported_state_variables(_probe(task_id))
+        assert evidence["names"] == names
+        assert evidence["mode"] == "source_dependency_closure_exported_state_v1"
+
+
+def test_ambiguous_transitive_state_still_fails_closed() -> None:
+    module = _module()
+    with pytest.raises(ValueError, match="duplicate root variable declaration"):
+        module.infer_exported_state_variables(
+            _probe("phantom-read-copy-update-memory-safety")
+        )
+
+
 def _write_module(path: Path, name: str, body: str) -> str:
     text = f"---- MODULE {name} ----\n{body}\n====\n"
     path.write_text(text, encoding="utf-8")

@@ -3402,6 +3402,19 @@ def build_report(
             }
         if audited_configured_spec_alias_retry:
             aliases, evidence = infer_audited_configured_spec_aliases(probe)
+            if (
+                evidence["specification_definition"].get("mode")
+                == EXPORTED_CONFIGURED_SPEC_MODE
+            ):
+                state_variables = infer_exported_state_variables(probe)
+                probe = {
+                    **probe,
+                    "variables": state_variables["names"],
+                }
+                evidence = {
+                    **evidence,
+                    "state_variables": state_variables,
+                }
             probe = {
                 **probe,
                 **aliases,
