@@ -774,6 +774,12 @@ authoritative for provenance.
   612.098 seconds and four tool calls, then terminated without `Solution.tla`.
   It fails the mandatory resource and package gates; semantic equivalence is
   unassessed and this is selected-task evidence only.
+- [x] Readers–writers-lock Fable 5 seed 1 passed SANY, TLC, and both bounded
+  refinement directions at 81,201 generated and 21,527 distinct states to
+  depth 13. It used 272,554 runtime-metered tokens over 159.140 seconds and
+  eight tool calls, so it fails the mandatory token budget. This is anchor
+  semantic success and selected-task resource evidence, not a complete-set
+  score.
 - [x] CCF-multi-node-consistency Fable 5 seed 1 is retained only as a
   pre-API-alignment resource diagnostic. It used 288,598 tokens over
   1,394.584 seconds and four tool calls, exceeded the mandatory budget, and

@@ -702,3 +702,12 @@ promoted AP batch. Fable 5 seed 1 used 281,715 runtime-metered tokens over
 It fails the mandatory resource and package gates; semantic equivalence is
 unassessed. Details are frozen in
 [`calibration/parallel-misra-reachability-fable-seed1.md`](calibration/parallel-misra-reachability-fable-seed1.md).
+
+The upstream readers–writers lock is another anchor/resource result. Fable 5
+seed 1 produced a SANY/TLC-clean candidate and passed both bounded refinement
+directions at 81,201 generated and 21,527 distinct states to depth 13. The run
+used 272,554 runtime-metered tokens in 159.140 seconds and eight tool calls,
+so it fails the mandatory token budget. The bounded semantic pass shows that
+this task is not hard enough by itself; it remains useful as a positive
+anchor. See
+[`calibration/readers-writers-lock-fable-seed1.md`](calibration/readers-writers-lock-fable-seed1.md).
