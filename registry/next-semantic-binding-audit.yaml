@@ -17,11 +17,11 @@ summary:
     concurrent: 21
     distributed: 54
   by_group:
-    align_prompt_then_exact_direct_root: 11
-    config_binding_adapter_gap: 12
+    align_prompt_then_exact_direct_root: 8
+    config_binding_adapter_gap: 10
     operator_resolution_adapter_gap: 5
-    retry_exact_configured_alias: 16
-    retry_exact_direct_root: 31
+    retry_exact_configured_alias: 18
+    retry_exact_direct_root: 34
 recommended_batches:
 - priority: 1
   name: prompt_alignment_then_exact_direct_probe
@@ -52,37 +52,39 @@ recommended_batches:
   - write-through-cache-refinement
   - armonik-task-processing-1
   - two-phase-commit-btm
-  - dfinity-subnet-splitting-v2
   - authenticated-byzantine-broadcast
-  - dfinity-subnet-splitting-v1
   - kafka-kraft-kip-853
   - kafka-kraft-kip-996
-  - kraft-with-reconfiguration
+  - zcash-pre-ai-block-synchronization
   - byzantine-paxos-consistency-proof
   reason: Resolve only recurrent parser/binding defects from immutable source and config evidence; do
     not synthesize replacements.
-  count: 12
+  count: 10
   by_domain:
     concurrent: 1
-    distributed: 11
+    distributed: 9
   by_category:
     byzantine_agreement_broadcast: 2
     concurrent_data_structures: 1
     consensus_smr: 2
-    reconfiguration_topology_coordination: 5
-    transactions_storage_replication_consistency: 2
+    reconfiguration_topology_coordination: 2
+    transactions_storage_replication_consistency: 3
 - priority: 4
   name: exact_large_state_retries
   task_ids:
   - mpmc-condition-variable-queue
+  - pduarte-refined-gossip
   - safeatomic-atomic-visibility
+  - pduarte-vector-clocks
   - wasp-consensus-journal-recovery
   - simple-resource-allocator
   - asynchronous-termination-abstraction
   - one-shot-chain-replication
   - asynchronous-byzantine-agreement
+  - scalecube-static-lease-election
   - disruptor-spmc
   - scheduling-resource-allocator
+  - scalecube-self-electing-quorum
   - safra-asynchronous-termination
   - bosco-one-step-core
   - disruptor-mpmc
@@ -104,7 +106,6 @@ recommended_batches:
   - dfinity-ii-migration
   - bookkeeper-ledger-recovery
   - bengal-stm-scheduler
-  - dfinity-ckbtc
   - snapshot-isolation-key-value-store
   - lamport-fast-mutual-exclusion
   - disk-paxos-hdisk-synod
@@ -116,28 +117,30 @@ recommended_batches:
   - dijkstra-mutex-four-processors
   - ringmaster-checkpoint-coordination
   - lamport-clocked-mutual-exclusion
+  - venice-leapfrog-divergence-detection
   - nonblocking-atomic-commit
   - ewd687a-diffusing-termination
+  - mongodb-range-deletion-secondary-safety
   - one-communication-step-consensus
   - simplified-fast-paxos
   - unodb-olc-upsert-erase
   reason: Operator and config mappings are exact, but tracked probes already mostly timeout; retry only
     when a smaller upstream config is imported.
-  count: 47
+  count: 52
   by_domain:
     concurrent: 17
-    distributed: 30
+    distributed: 35
   by_category:
     byzantine_agreement_broadcast: 4
     concurrent_data_structures: 6
     concurrent_transactions_misc: 1
     consensus_smr: 5
-    election_membership_clocks_snapshots_termination: 8
+    election_membership_clocks_snapshots_termination: 10
     mutual_exclusion_locks: 4
     persistent_recoverable_concurrency: 1
-    reconfiguration_topology_coordination: 2
+    reconfiguration_topology_coordination: 4
     scheduling_work_stealing_barriers: 5
-    transactions_storage_replication_consistency: 11
+    transactions_storage_replication_consistency: 12
 tasks:
 - task_id: snapshot-isolation-key-value-store
   domain: distributed
@@ -381,6 +384,20 @@ tasks:
   adapter_diagnostics:
     configured_spec_alias: null
     config_bindings: null
+- task_id: venice-leapfrog-divergence-detection
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  surface_classification: empty_top_level_surface
+  source_bytes: 686
+  imported_config_count: 1
+  textual_root_init_next: false
+  configured_spec_alias_exact: true
+  config_bindings_exact: true
+  group: retry_exact_configured_alias
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
 - task_id: nonblocking-atomic-commit
   domain: distributed
   category: transactions_storage_replication_consistency
@@ -412,6 +429,20 @@ tasks:
     outcome: timeout
   - report: registry/declared-surface-broad-empty-constant3-unbound-v1.json
     outcome: infrastructure_error
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: mongodb-range-deletion-secondary-safety
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  surface_classification: empty_top_level_surface
+  source_bytes: 828
+  imported_config_count: 1
+  textual_root_init_next: false
+  configured_spec_alias_exact: true
+  config_bindings_exact: true
+  group: retry_exact_configured_alias
+  prior_tracked_probes: []
   adapter_diagnostics:
     configured_spec_alias: null
     config_bindings: null
@@ -480,6 +511,20 @@ tasks:
   adapter_diagnostics:
     configured_spec_alias: configured specification must begin with canonical Init /\ [][Next]_state decomposition
     config_bindings: 'exported operator substitution target must be one auditable finite definition: const_1645172937699126000'
+- task_id: pduarte-refined-gossip
+  domain: distributed
+  category: reconfiguration_topology_coordination
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 1218
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: retry_exact_direct_root
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
 - task_id: safeatomic-atomic-visibility
   domain: concurrent
   category: persistent_recoverable_concurrency
@@ -509,6 +554,20 @@ tasks:
     outcome: timeout
   - report: registry/declared-surface-sany-export-next8-v2.json
     outcome: infrastructure_error
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: pduarte-vector-clocks
+  domain: distributed
+  category: election_membership_clocks_snapshots_termination
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 2107
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: retry_exact_direct_root
+  prior_tracked_probes: []
   adapter_diagnostics:
     configured_spec_alias: null
     config_bindings: null
@@ -675,6 +734,20 @@ tasks:
   adapter_diagnostics:
     configured_spec_alias: null
     config_bindings: null
+- task_id: scalecube-static-lease-election
+  domain: distributed
+  category: election_membership_clocks_snapshots_termination
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 6326
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: retry_exact_direct_root
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
 - task_id: armonik-task-processing-1
   domain: distributed
   category: reconfiguration_topology_coordination
@@ -747,6 +820,20 @@ tasks:
   configured_spec_alias_exact: false
   config_bindings_exact: true
   group: align_prompt_then_exact_direct_root
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: scalecube-self-electing-quorum
+  domain: distributed
+  category: reconfiguration_topology_coordination
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 7918
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: retry_exact_direct_root
   prior_tracked_probes: []
   adapter_diagnostics:
     configured_spec_alias: null
@@ -995,20 +1082,6 @@ tasks:
   adapter_diagnostics:
     configured_spec_alias: null
     config_bindings: null
-- task_id: dfinity-subnet-splitting-v2
-  domain: distributed
-  category: reconfiguration_topology_coordination
-  surface_classification: partial_declared_surface_mentions
-  source_bytes: 19218
-  imported_config_count: 4
-  textual_root_init_next: true
-  configured_spec_alias_exact: false
-  config_bindings_exact: false
-  group: config_binding_adapter_gap
-  prior_tracked_probes: []
-  adapter_diagnostics:
-    configured_spec_alias: root module is absent from imported closure
-    config_bindings: root module is absent from imported closure
 - task_id: pingcap-raft-merge
   domain: distributed
   category: reconfiguration_topology_coordination
@@ -1189,40 +1262,6 @@ tasks:
   adapter_diagnostics:
     configured_spec_alias: null
     config_bindings: null
-- task_id: kraft-pull-raft
-  domain: distributed
-  category: consensus_smr
-  surface_classification: partial_declared_surface_mentions
-  source_bytes: 41021
-  imported_config_count: 1
-  textual_root_init_next: true
-  configured_spec_alias_exact: false
-  config_bindings_exact: true
-  group: align_prompt_then_exact_direct_root
-  prior_tracked_probes:
-  - report: registry/declared-surface-broad-twentythird1-v1.json
-    outcome: timeout
-  - report: registry/declared-surface-kraft-pull-raft-timeout120-v1.json
-    outcome: timeout
-  adapter_diagnostics:
-    configured_spec_alias: null
-    config_bindings: null
-- task_id: raft-reconfiguration-add-remove
-  domain: distributed
-  category: reconfiguration_topology_coordination
-  surface_classification: partial_declared_surface_mentions
-  source_bytes: 46969
-  imported_config_count: 1
-  textual_root_init_next: true
-  configured_spec_alias_exact: false
-  config_bindings_exact: true
-  group: align_prompt_then_exact_direct_root
-  prior_tracked_probes:
-  - report: registry/declared-surface-broad-twentyfourth1-v1.json
-    outcome: infrastructure_error
-  adapter_diagnostics:
-    configured_spec_alias: null
-    config_bindings: null
 - task_id: authenticated-byzantine-broadcast
   domain: distributed
   category: byzantine_agreement_broadcast
@@ -1257,20 +1296,6 @@ tasks:
   adapter_diagnostics:
     configured_spec_alias: null
     config_bindings: null
-- task_id: dfinity-subnet-splitting-v1
-  domain: distributed
-  category: reconfiguration_topology_coordination
-  surface_classification: partial_declared_surface_mentions
-  source_bytes: 50371
-  imported_config_count: 3
-  textual_root_init_next: true
-  configured_spec_alias_exact: false
-  config_bindings_exact: false
-  group: config_binding_adapter_gap
-  prior_tracked_probes: []
-  adapter_diagnostics:
-    configured_spec_alias: root module is absent from imported closure
-    config_bindings: root module is absent from imported closure
 - task_id: kafka-kraft-kip-853
   domain: distributed
   category: consensus_smr
@@ -1333,49 +1358,11 @@ tasks:
   adapter_diagnostics:
     configured_spec_alias: null
     config_bindings: null
-- task_id: kafka-replication-kraft-v3-5
+- task_id: zcash-pre-ai-block-synchronization
   domain: distributed
   category: transactions_storage_replication_consistency
-  surface_classification: empty_top_level_surface
-  source_bytes: 71955
-  imported_config_count: 1
-  textual_root_init_next: true
-  configured_spec_alias_exact: false
-  config_bindings_exact: true
-  group: align_prompt_then_exact_direct_root
-  prior_tracked_probes:
-  - report: registry/declared-surface-broad-twentyseventh1-v1.json
-    outcome: timeout
-  - report: registry/declared-surface-kafka-kraft-replication-timeout120-serialized-v1.json
-    outcome: timeout
-  - report: registry/declared-surface-kafka-kraft-replication-timeout120-v1.json
-    outcome: timeout
-  adapter_diagnostics:
-    configured_spec_alias: null
-    config_bindings: null
-- task_id: dfinity-ckbtc
-  domain: distributed
-  category: transactions_storage_replication_consistency
-  surface_classification: high_confidence_declared_surface
-  source_bytes: 84468
-  imported_config_count: 1
-  textual_root_init_next: true
-  configured_spec_alias_exact: false
-  config_bindings_exact: true
-  group: retry_exact_direct_root
-  prior_tracked_probes:
-  - report: registry/declared-surface-config-binding-retry-v1.json
-    outcome: infrastructure_error
-  - report: registry/declared-surface-gold-probe-smallest7-v6.json
-    outcome: infrastructure_error
-  adapter_diagnostics:
-    configured_spec_alias: null
-    config_bindings: null
-- task_id: kraft-with-reconfiguration
-  domain: distributed
-  category: reconfiguration_topology_coordination
-  surface_classification: no_declared_surface_mentions
-  source_bytes: 87030
+  surface_classification: partial_declared_surface_mentions
+  source_bytes: 77437
   imported_config_count: 1
   textual_root_init_next: true
   configured_spec_alias_exact: false
@@ -1383,8 +1370,8 @@ tasks:
   group: config_binding_adapter_gap
   prior_tracked_probes: []
   adapter_diagnostics:
-    configured_spec_alias: source has an unterminated comment or string
-    config_bindings: source has an unterminated comment or string
+    configured_spec_alias: null
+    config_bindings: config scope module must extend exactly the oracle and TLC
 - task_id: byzantine-paxos-consistency-proof
   domain: distributed
   category: byzantine_agreement_broadcast

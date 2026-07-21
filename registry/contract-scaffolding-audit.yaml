@@ -3,7 +3,7 @@ audit_version: contract-scaffolding-surface-150-v1
 generated_at: '2026-07-21'
 source_slate:
   path: registry/scored-slate.yaml
-  sha256: 39f46d858d444e1ba1827bf7baea32c97bc8e89d4aa9249b289316acd02b6d82
+  sha256: ce5fbea461cf5fd1e1b5fd09ffb5e05b0da17196e5d0cd9193bad1653f4942cf
   slate_version: breadth-calibration-150-v1
 policy:
   basis: Committed HEAD bytes of each imported root and structured prompt Observable
@@ -19,12 +19,12 @@ summary:
   parser_unsupported: 3
   semantic_contract_present: 75
   remaining_without_contract: 75
-  high_confidence_without_contract: 42
+  high_confidence_without_contract: 45
   by_classification:
-    high_confidence_declared_surface: 109
-    partial_declared_surface_mentions: 12
-    no_declared_surface_mentions: 10
-    empty_top_level_surface: 16
+    high_confidence_declared_surface: 112
+    partial_declared_surface_mentions: 9
+    no_declared_surface_mentions: 9
+    empty_top_level_surface: 17
     unsupported_parser_case: 3
 tasks:
 - task_id: aiorwlock-current-production
@@ -3379,194 +3379,6 @@ tasks:
     path: breadth-tasks/cosmos-anomalies/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
-- task_id: dfinity-ckbtc
-  domain: distributed
-  category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/dfinity-ckbtc/breadth-task.yaml
-  root:
-    upstream_path: tla/ckbtc/Ck_BTC.tla
-    local_path: breadth-tasks/dfinity-ckbtc/upstream/tla/ckbtc/Ck_BTC.tla
-    sha256: e006f4208406d4b61fec5fe6396ca6e15b76184a9e4c659dc3fd4e7e75736791
-    module_name: Ck_BTC
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - BTC_CANISTER_PROCESS_ID
-    - BTC_PROCESS_ID
-    - BTC_SUPPLY
-    - BTC_TO_WITHDRAWAL
-    - HEARTBEAT_PROCESS_ID
-    - LEDGER_PROCESS_ID
-    - MAX_USER_BTC_TRANSFERS
-    - MINTER_INITIAL_SUPPLY
-    - MINTER_PRINCIPAL
-    - MINTER_SUBACCOUNT
-    - PRINCIPALS
-    - RESUBMIT_RETRIEVE_BTC_PROCESS_IDS
-    - RETRIEVE_BTC_PROCESS_IDS
-    - SUBACCOUNTS
-    - UPDATE_BALANCE_PROCESS_IDS
-    - USER_BTC_ADDRESS
-    variables:
-    - amount
-    - available_utxos
-    - balance
-    - btc
-    - btc_canister
-    - btc_canister_to_btc
-    - btc_canister_to_minter
-    - caller_account
-    - finalized_utxos
-    - ledger_to_minter
-    - locks
-    - minter_to_btc_canister
-    - minter_to_ledger
-    - new_transaction
-    - new_utxos
-    - next_request_id
-    - nr_user_transfers
-    - outputs
-    - pc
-    - pending
-    - resubmit_count
-    - spent
-    - submitted
-    - submitted_ids
-    - submitted_transactions
-    - utxos_states_addresses
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/dfinity-ckbtc/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - BTC
-    - BTC_CANISTER_PROCESS_ID
-    - BTC_Canister
-    - BTC_PROCESS_ID
-    - BTC_SUPPLY
-    - BTC_TO_WITHDRAWAL
-    - Constants
-    - Fairness_Condition
-    - HEARTBEAT_PROCESS_ID
-    - Heartbeat
-    - Init
-    - Inv_Available_Exist_On_The_BTC_Network
-    - Inv_BTC_Supply_Constant
-    - Inv_Distinct_Utxo_Ids
-    - Inv_No_Locks_When_Done
-    - Inv_No_Unbacked_Ck_BTC
-    - LEDGER_PROCESS_ID
-    - Ledger
-    - Liveness_Spec
-    - MAX_USER_BTC_TRANSFERS
-    - MINTER_INITIAL_SUPPLY
-    - MINTER_PRINCIPAL
-    - MINTER_SUBACCOUNT
-    - Names
-    - Next
-    - No_BTC_Left_Behind
-    - PRINCIPALS
-    - RESUBMIT_RETRIEVE_BTC_PROCESS_IDS
-    - RETRIEVE_BTC_PROCESS_IDS
-    - Required
-    - Retrieve_BTC
-    - SUBACCOUNTS
-    - Spec
-    - UPDATE_BALANCE_PROCESS_IDS
-    - USER_BTC_ADDRESS
-    - Update_Balance
-    - Variables
-    - _
-    - actions
-    - amount
-    - and
-    - are
-    - available_utxos
-    - balance
-    - btc
-    - btc_canister
-    - btc_canister_to_btc
-    - btc_canister_to_minter
-    - caller_account
-    - exact
-    - finalized_utxos
-    - ledger_to_minter
-    - locks
-    - minter_to_btc_canister
-    - minter_to_ledger
-    - new_transaction
-    - new_utxos
-    - next_request_id
-    - nr_user_transfers
-    - operators
-    - order
-    - outputs
-    - parameter
-    - pc
-    - pending
-    - resubmit_count
-    - self
-    - spent
-    - submitted
-    - submitted_ids
-    - submitted_transactions
-    - utxos_states_addresses
-    mentioned_constants:
-    - BTC_CANISTER_PROCESS_ID
-    - BTC_PROCESS_ID
-    - BTC_SUPPLY
-    - BTC_TO_WITHDRAWAL
-    - HEARTBEAT_PROCESS_ID
-    - LEDGER_PROCESS_ID
-    - MAX_USER_BTC_TRANSFERS
-    - MINTER_INITIAL_SUPPLY
-    - MINTER_PRINCIPAL
-    - MINTER_SUBACCOUNT
-    - PRINCIPALS
-    - RESUBMIT_RETRIEVE_BTC_PROCESS_IDS
-    - RETRIEVE_BTC_PROCESS_IDS
-    - SUBACCOUNTS
-    - UPDATE_BALANCE_PROCESS_IDS
-    - USER_BTC_ADDRESS
-    mentioned_variables:
-    - amount
-    - available_utxos
-    - balance
-    - btc
-    - btc_canister
-    - btc_canister_to_btc
-    - btc_canister_to_minter
-    - caller_account
-    - finalized_utxos
-    - ledger_to_minter
-    - locks
-    - minter_to_btc_canister
-    - minter_to_ledger
-    - new_transaction
-    - new_utxos
-    - next_request_id
-    - nr_user_transfers
-    - outputs
-    - pc
-    - pending
-    - resubmit_count
-    - spent
-    - submitted
-    - submitted_ids
-    - submitted_transactions
-    - utxos_states_addresses
-    missing_constants: []
-    missing_variables: []
-    coverage:
-      mentioned: 42
-      declared: 42
-  classification: high_confidence_declared_surface
-  semantic_contract_evidence:
-    present: false
-    path: null
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
 - task_id: dfinity-file-based-lease
   domain: distributed
   category: reconfiguration_topology_coordination
@@ -4184,176 +3996,6 @@ tasks:
   semantic_contract_evidence:
     present: true
     path: breadth-tasks/dfinity-sns-swap/semantic-contract.yaml
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
-- task_id: dfinity-subnet-splitting-v1
-  domain: distributed
-  category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/dfinity-subnet-splitting-v1/breadth-task.yaml
-  root:
-    upstream_path: tla/subnet-splitting/Subnet_Splitting.tla
-    local_path: breadth-tasks/dfinity-subnet-splitting-v1/upstream/tla/subnet-splitting/Subnet_Splitting.tla
-    sha256: 281d2e4512608f7860bd0d6e1713f50f37d1971b816c0f3d2986038dbb241975
-    module_name: Subnet_Splitting
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - CANISTERS_TO_MIGRATE
-    - CANISTER_ID_LIST
-    - INITIAL_EXISTING
-    - INIT_ROUTING_TABLE
-    - SUBNET_ID_LIST
-    variables:
-    - headers
-    - migration_count
-    - migration_procedure
-    - next_req_id
-    - registry
-    - rescheduling_count
-    - stream
-    - subnet
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/dfinity-subnet-splitting-v1/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - Expose
-    - Idle
-    - Init
-    - Next
-    - Properties
-    - Spec
-    - actions
-    - all
-    - and
-    - constant
-    - every
-    - finish
-    - headers
-    - index
-    - induction
-    - migration_count
-    - migration_procedure
-    - move
-    - next_req_id
-    - operators
-    - record
-    - registry
-    - remove
-    - request
-    - rescheduling_count
-    - response
-    - source
-    - split
-    - stream
-    - subnet
-    - unhalt
-    - variables
-    mentioned_constants: []
-    mentioned_variables:
-    - headers
-    - migration_count
-    - migration_procedure
-    - next_req_id
-    - registry
-    - rescheduling_count
-    - stream
-    - subnet
-    missing_constants:
-    - CANISTERS_TO_MIGRATE
-    - CANISTER_ID_LIST
-    - INITIAL_EXISTING
-    - INIT_ROUTING_TABLE
-    - SUBNET_ID_LIST
-    missing_variables: []
-    coverage:
-      mentioned: 8
-      declared: 13
-  classification: partial_declared_surface_mentions
-  semantic_contract_evidence:
-    present: false
-    path: null
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
-- task_id: dfinity-subnet-splitting-v2
-  domain: distributed
-  category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/dfinity-subnet-splitting-v2/breadth-task.yaml
-  root:
-    upstream_path: tla/subnet-splitting-v2/Subnet_Splitting_v2.tla
-    local_path: breadth-tasks/dfinity-subnet-splitting-v2/upstream/tla/subnet-splitting-v2/Subnet_Splitting_v2.tla
-    sha256: 5913de4450a86f17581435c6810a7046962a9a37aabb996c6f3d2504ed13c828
-    module_name: Subnet_Splitting_v2
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - CANISTERS_TO_SPLIT_OFF
-    - INITIALLY_EXISTING_SUBNETS
-    - INITIAL_EXISTING
-    - INIT_ROUTING_TABLE
-    variables:
-    - headers
-    - next_req_id
-    - rescheduling_count
-    - split_count
-    - splitting_procedure
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/dfinity-subnet-splitting-v2/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - Enact_Split_Subnet
-    - Expose
-    - Finish_Split
-    - Idle
-    - Init
-    - Next
-    - Properties
-    - Spec
-    - Splitting_Procedure
-    - Start_Flush_Parent_To_And_From_All
-    - Start_Flush_To_Child
-    - all
-    - and
-    - constant
-    - constructors
-    - every
-    - headers
-    - next_req_id
-    - operators
-    - predicates
-    - registry
-    - rescheduling_count
-    - source
-    - split
-    - split_count
-    - splitting_procedure
-    - state
-    - stream
-    - subnet
-    - variables
-    mentioned_constants: []
-    mentioned_variables:
-    - headers
-    - next_req_id
-    - rescheduling_count
-    - split_count
-    - splitting_procedure
-    missing_constants:
-    - CANISTERS_TO_SPLIT_OFF
-    - INITIALLY_EXISTING_SUBNETS
-    - INITIAL_EXISTING
-    - INIT_ROUTING_TABLE
-    missing_variables: []
-    coverage:
-      mentioned: 5
-      declared: 9
-  classification: partial_declared_surface_mentions
-  semantic_contract_evidence:
-    present: false
-    path: null
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: dijkstra-mutex-four-processors
@@ -5995,113 +5637,6 @@ tasks:
     path: null
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
-- task_id: kafka-replication-kraft-v3-5
-  domain: distributed
-  category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/kafka-replication-kraft-v3-5/breadth-task.yaml
-  root:
-    upstream_path: kafka_data_replication/kraft/v3.5/kafka_replication_v3_5.tla
-    local_path: breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/kafka_replication_v3_5.tla
-    sha256: 38fb0a0b9927c0c7af9fb337312cc6c558711822e3e12f356a473bcea9f17296
-    module_name: kafka_replication_v3_5
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants: []
-    variables: []
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/kafka-replication-kraft-v3-5/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - Auxiliary
-    - AvoidLastReplicaStanding
-    - BrokerCount
-    - BrokerStart
-    - CleanShutdown
-    - CleanShutdownLimit
-    - Constants
-    - FenceBroker
-    - FenceBrokerLimit
-    - Init
-    - InitIsrSize
-    - InitReplicationFactor
-    - LeaderShrinkIsrLimit
-    - Liveness
-    - LivenessSpec
-    - MinISR
-    - Names
-    - Next
-    - PerformPartitionReassignment
-    - ReassignmentLimit
-    - ReceiveAlterPartitionRequest
-    - ReceiveAlterPartitionResponse
-    - ReceiveBrokerRegRequest
-    - ReceiveBrokerRegResponse
-    - ReceiveFetchRequest
-    - ReceiveFetchResponse
-    - ReceiveMetadataUpdate
-    - Required
-    - SendAlterPartitionRequest
-    - SendFetchRequest
-    - Spec
-    - The
-    - UncleanShutdown
-    - UncleanShutdownLimit
-    - UnfenceBroker
-    - Values
-    - Variables
-    - WriteRecordToLeader
-    - actions
-    - allowed
-    - and
-    - are
-    - aux_broker_epoch
-    - aux_ctrs
-    - aux_flo
-    - b
-    - broker_fetchers
-    - broker_metadata_log
-    - broker_state
-    - candidate
-    - con_broker_reg
-    - con_metadata_log
-    - con_partition_metadata
-    - con_unfenced
-    - entry
-    - exact
-    - inv_consumed
-    - inv_neg_acked
-    - inv_pos_acked
-    - inv_sent
-    - inv_true_hwm
-    - is
-    - messages
-    - operators
-    - order
-    - parameter
-    - partition_data
-    - partition_leso
-    - partition_metadata
-    - partition_pending_ap
-    - partition_replica_state
-    - partition_status
-    - points
-    - semantic
-    - state
-    mentioned_constants: []
-    mentioned_variables: []
-    missing_constants: []
-    missing_variables: []
-    coverage:
-      mentioned: 0
-      declared: 0
-  classification: empty_top_level_surface
-  semantic_contract_evidence:
-    present: false
-    path: null
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
 - task_id: kame-atomic-shared-orphan-chain
   domain: concurrent
   category: memory_reclamation
@@ -6714,349 +6249,6 @@ tasks:
   semantic_contract_evidence:
     present: true
     path: breadth-tasks/kayadb-wal-crash-recovery/semantic-contract.yaml
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
-- task_id: kraft-pull-raft
-  domain: distributed
-  category: consensus_smr
-  manifest_path: breadth-tasks/kraft-pull-raft/breadth-task.yaml
-  root:
-    upstream_path: specifications/pull-raft/KRaft.tla
-    local_path: breadth-tasks/kraft-pull-raft/upstream/specifications/pull-raft/KRaft.tla
-    sha256: 8d55eedc2a68a9268bde6c00a4ab114f1cfd4b4619491d799836cfab655defae
-    module_name: KRaft
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - AnyEpoch
-    - BeginQuorumRequest
-    - BeginQuorumResponse
-    - Candidate
-    - Diverging
-    - EndQuorumRequest
-    - EqualEpoch
-    - FencedLeaderEpoch
-    - FetchRequest
-    - FetchResponse
-    - Follower
-    - IllegalState
-    - Leader
-    - MaxElections
-    - MaxRestarts
-    - Nil
-    - NotLeader
-    - NotOk
-    - Ok
-    - RequestVoteRequest
-    - RequestVoteResponse
-    - Server
-    - Unattached
-    - UnknownLeader
-    - Value
-    - Voted
-    variables:
-    - acked
-    - currentEpoch
-    - electionCtr
-    - endOffset
-    - highWatermark
-    - leader
-    - log
-    - messages
-    - pendingFetch
-    - restartCtr
-    - state
-    - votedFor
-    - votesGranted
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/kraft-pull-raft/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - BecomeLeader
-    - ClientRequest
-    - DropMessage
-    - DuplicateMessage
-    - Expose
-    - HandleBeginQuorumRequest
-    - Init
-    - LivenessSpec
-    - Next
-    - Properties
-    - RequestVote
-    - Restart
-    - SendFetchRequest
-    - Spec
-    - The
-    - accept
-    - acked
-    - actions
-    - all
-    - and
-    - are
-    - candidate
-    - constants
-    - currentEpoch
-    - diverge
-    - electionCtr
-    - endOffset
-    - entry
-    - exact
-    - fetch
-    - handlers
-    - highWatermark
-    - i
-    - j
-    - leader
-    - log
-    - m
-    - messages
-    - names
-    - operators
-    - pendingFetch
-    - points
-    - reject
-    - response
-    - restartCtr
-    - semantic
-    - source
-    - state
-    - these
-    - v
-    - variables
-    - vote
-    - votedFor
-    - votesGranted
-    mentioned_constants: []
-    mentioned_variables:
-    - acked
-    - currentEpoch
-    - electionCtr
-    - endOffset
-    - highWatermark
-    - leader
-    - log
-    - messages
-    - pendingFetch
-    - restartCtr
-    - state
-    - votedFor
-    - votesGranted
-    missing_constants:
-    - AnyEpoch
-    - BeginQuorumRequest
-    - BeginQuorumResponse
-    - Candidate
-    - Diverging
-    - EndQuorumRequest
-    - EqualEpoch
-    - FencedLeaderEpoch
-    - FetchRequest
-    - FetchResponse
-    - Follower
-    - IllegalState
-    - Leader
-    - MaxElections
-    - MaxRestarts
-    - Nil
-    - NotLeader
-    - NotOk
-    - Ok
-    - RequestVoteRequest
-    - RequestVoteResponse
-    - Server
-    - Unattached
-    - UnknownLeader
-    - Value
-    - Voted
-    missing_variables: []
-    coverage:
-      mentioned: 13
-      declared: 39
-  classification: partial_declared_surface_mentions
-  semantic_contract_evidence:
-    present: false
-    path: null
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
-- task_id: kraft-with-reconfiguration
-  domain: distributed
-  category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/kraft-with-reconfiguration/breadth-task.yaml
-  root:
-    upstream_path: specifications/pull-raft/KRaftWithReconfig.tla
-    local_path: breadth-tasks/kraft-with-reconfiguration/upstream/specifications/pull-raft/KRaftWithReconfig.tla
-    sha256: 8d1b63483418bf59899d21ebdc214cb94dc5004763629f4d3c914bfae1742bc8
-    module_name: KRaftWithReconfig
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - AddServerCommand
-    - AlreadyMember
-    - AppendCommand
-    - Candidate
-    - DeadNoState
-    - Diverging
-    - FencedLeaderEpoch
-    - Follower
-    - Hosts
-    - IllegalState
-    - InitClusterCommand
-    - InitClusterSize
-    - Leader
-    - LeaderNotReady
-    - MaxAddReconfigs
-    - MaxClusterSize
-    - MaxElections
-    - MaxRemoveReconfigs
-    - MaxRestarts
-    - MaxSpawnedServers
-    - MaxValuesPerEpoch
-    - MinClusterSize
-    - Nil
-    - NotLeader
-    - NotOk
-    - Observer
-    - Ok
-    - ReconfigInProgress
-    - RemoveServerCommand
-    - Resigned
-    - Unattached
-    - UnknownLeader
-    - UnknownMember
-    - Value
-    - Voted
-    - Voter
-    variables:
-    - _acked
-    - _addReconfigCtr
-    - _diskIdGen
-    - _electionCtr
-    - _removeReconfigCtr
-    - _restartCtr
-    - _valueCtr
-    - config
-    - currentEpoch
-    - endOffset
-    - highWatermark
-    - leader
-    - log
-    - pendingFetch
-    - role
-    - servers
-    - state
-    - votedFor
-    - votesGranted
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/kraft-with-reconfiguration/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - AcceptJoinRequest
-    - BecomeLeader
-    - Expose
-    - HandleRejectJoinResponse
-    - HandleRemoveRequest
-    - LivenessSpec
-    - Next
-    - Properties
-    - RejectJoinRequest
-    - RequestVote
-    - Require
-    - RestartWithState
-    - RestartWithoutState
-    - SendJoinRequest
-    - Spec
-    - StartNewServer
-    - actions
-    - all
-    - and
-    - begin
-    - constant
-    - election
-    - every
-    - fetch
-    - high
-    - join
-    - named
-    - operators
-    - quorum
-    - remove
-    - restart
-    - server
-    - source
-    - specifically
-    - start
-    - variable
-    - watermark
-    mentioned_constants: []
-    mentioned_variables: []
-    missing_constants:
-    - AddServerCommand
-    - AlreadyMember
-    - AppendCommand
-    - Candidate
-    - DeadNoState
-    - Diverging
-    - FencedLeaderEpoch
-    - Follower
-    - Hosts
-    - IllegalState
-    - InitClusterCommand
-    - InitClusterSize
-    - Leader
-    - LeaderNotReady
-    - MaxAddReconfigs
-    - MaxClusterSize
-    - MaxElections
-    - MaxRemoveReconfigs
-    - MaxRestarts
-    - MaxSpawnedServers
-    - MaxValuesPerEpoch
-    - MinClusterSize
-    - Nil
-    - NotLeader
-    - NotOk
-    - Observer
-    - Ok
-    - ReconfigInProgress
-    - RemoveServerCommand
-    - Resigned
-    - Unattached
-    - UnknownLeader
-    - UnknownMember
-    - Value
-    - Voted
-    - Voter
-    missing_variables:
-    - _acked
-    - _addReconfigCtr
-    - _diskIdGen
-    - _electionCtr
-    - _removeReconfigCtr
-    - _restartCtr
-    - _valueCtr
-    - config
-    - currentEpoch
-    - endOffset
-    - highWatermark
-    - leader
-    - log
-    - pendingFetch
-    - role
-    - servers
-    - state
-    - votedFor
-    - votesGranted
-    coverage:
-      mentioned: 0
-      declared: 55
-  classification: no_declared_surface_mentions
-  semantic_contract_evidence:
-    present: false
-    path: null
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: lamport-bakery-model-checker
@@ -7757,6 +6949,81 @@ tasks:
       mentioned: 0
       declared: 21
   classification: no_declared_surface_mentions
+  semantic_contract_evidence:
+    present: false
+    path: null
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
+- task_id: mongodb-range-deletion-secondary-safety
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  manifest_path: breadth-tasks/mongodb-range-deletion-secondary-safety/breadth-task.yaml
+  root:
+    upstream_path: src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.tla
+    local_path: breadth-tasks/mongodb-range-deletion-secondary-safety/upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.tla
+    sha256: 9a7aab6ab61a4d2ed334e962c40799dbaa016386ec1915935f95fe9fc63e88f4
+    module_name: MCRangeDeletionsSecondaryNodes
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants: []
+    variables: []
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/mongodb-range-deletion-secondary-safety/prompt.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Actions
+    - BATCH_COMMITTED
+    - BaitQueryOk
+    - DOCS
+    - DOC_REMOVED_BY_RANGE_DELETER
+    - Expose
+    - Fairness
+    - Init
+    - Next
+    - OP_COMMITTED
+    - OP_UPDATED
+    - OpApplierType
+    - Operators
+    - Q_ADVANCE_SNAPSHOT
+    - Q_KILLED
+    - Q_PROCEED
+    - QueryShouldReadAllDocs
+    - RangeDeletionIsExecuted
+    - RangePreserverIsInvalidated
+    - RangePreserverShouldBeInvalidatedBeforeRangeDeletionGetsVisible
+    - Spec
+    - TERMINATING
+    - Termination
+    - There
+    - TypeOK
+    - Variables
+    - are
+    - batchState
+    - constants
+    - declared
+    - exactly
+    - in
+    - lastAppliedSnapshot
+    - model
+    - 'no'
+    - opApplierState
+    - opType
+    - querySnapshot
+    - queryState
+    - rangePreserverIsValid
+    - source
+    - this
+    - vars
+    mentioned_constants: []
+    mentioned_variables: []
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 0
+      declared: 0
+  classification: empty_top_level_surface
   semantic_contract_evidence:
     present: false
     path: null
@@ -8676,6 +7943,143 @@ tasks:
   semantic_contract_evidence:
     present: true
     path: breadth-tasks/paxos-model-checker/semantic-contract.yaml
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
+- task_id: pduarte-refined-gossip
+  domain: distributed
+  category: reconfiguration_topology_coordination
+  manifest_path: breadth-tasks/pduarte-refined-gossip/breadth-task.yaml
+  root:
+    upstream_path: models/03-distributed-systems/gossip-protocol/model-2-refined-gossip/RefinedGossip.tla
+    local_path: breadth-tasks/pduarte-refined-gossip/upstream/models/03-distributed-systems/gossip-protocol/model-2-refined-gossip/RefinedGossip.tla
+    sha256: 7e7e5d0e0c8d8e34a6bc09a7a5087ce6030a1c7c4a10e4b2ded4ecd59ff64630
+    module_name: RefinedGossip
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants:
+    - Data
+    - Proc
+    variables:
+    - knowledge
+    - network
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/pduarte-refined-gossip/prompt.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Actions
+    - Constants
+    - Convergence
+    - Data
+    - Expose
+    - Init
+    - Next
+    - Operators
+    - Proc
+    - Receive
+    - Send
+    - Spec
+    - TypeInvariant
+    - Variables
+    - exactly
+    - knowledge
+    - network
+    - p
+    - t
+    - vars
+    mentioned_constants:
+    - Data
+    - Proc
+    mentioned_variables:
+    - knowledge
+    - network
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 4
+      declared: 4
+  classification: high_confidence_declared_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
+- task_id: pduarte-vector-clocks
+  domain: distributed
+  category: election_membership_clocks_snapshots_termination
+  manifest_path: breadth-tasks/pduarte-vector-clocks/breadth-task.yaml
+  root:
+    upstream_path: models/03-distributed-systems/vector-clocks/VectorClocks.tla
+    local_path: breadth-tasks/pduarte-vector-clocks/upstream/models/03-distributed-systems/vector-clocks/VectorClocks.tla
+    sha256: dc528837d59f300d4ac019e09aaa1a1b99bb6a330ca062f60944dd0281697572
+    module_name: VectorClocks
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants:
+    - MaxClock
+    - MaxNet
+    - Node
+    variables:
+    - network
+    - vc
+    - vc_prev
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/pduarte-vector-clocks/prompt.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Actions
+    - ConcurrencyState
+    - Concurrent
+    - Constants
+    - Expose
+    - HappensBefore
+    - Init
+    - Leq
+    - MaxClock
+    - MaxNet
+    - Messages
+    - Monotonic
+    - Next
+    - Node
+    - Operators
+    - Put
+    - Receive
+    - ReceivePreservesKnowledge
+    - Send
+    - Spec
+    - TypeInvariant
+    - Variables
+    - exactly
+    - f
+    - m
+    - n
+    - network
+    - t
+    - v1
+    - v2
+    - vars
+    - vc
+    - vc_prev
+    mentioned_constants:
+    - MaxClock
+    - MaxNet
+    - Node
+    mentioned_variables:
+    - network
+    - vc
+    - vc_prev
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 6
+      declared: 6
+  classification: high_confidence_declared_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: peter-zeller-reliable-broadcast
@@ -10021,181 +9425,6 @@ tasks:
     path: null
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
-- task_id: raft-reconfiguration-add-remove
-  domain: distributed
-  category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/raft-reconfiguration-add-remove/breadth-task.yaml
-  root:
-    upstream_path: specifications/standard-raft/RaftWithReconfigAddRemove.tla
-    local_path: breadth-tasks/raft-reconfiguration-add-remove/upstream/specifications/standard-raft/RaftWithReconfigAddRemove.tla
-    sha256: 849814f6efab00e5a52486489496ee6ff93edfe8418a740556ac05715cdbc526
-    module_name: RaftWithReconfigAddRemove
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - AddServerCommand
-    - AppendCommand
-    - AppendEntriesRequest
-    - AppendEntriesResponse
-    - Candidate
-    - EntryMismatch
-    - EqualTerm
-    - Follower
-    - IncludeThesisBug
-    - InitClusterCommand
-    - InitClusterSize
-    - Leader
-    - LessOrEqualTerm
-    - MaxAddReconfigs
-    - MaxClusterSize
-    - MaxElections
-    - MaxRemoveReconfigs
-    - MaxRestarts
-    - MaxValuesPerTerm
-    - MinClusterSize
-    - NeedSnapshot
-    - Nil
-    - NotMember
-    - Ok
-    - RemoveServerCommand
-    - RequestVoteRequest
-    - RequestVoteResponse
-    - Server
-    - SnapshotRequest
-    - SnapshotResponse
-    - StaleTerm
-    - Value
-    variables:
-    - acked
-    - addReconfigCtr
-    - commitIndex
-    - config
-    - currentTerm
-    - electionCtr
-    - log
-    - matchIndex
-    - messages
-    - nextIndex
-    - pendingResponse
-    - removeReconfigCtr
-    - restartCtr
-    - state
-    - valueCtr
-    - votedFor
-    - votesGranted
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/raft-reconfiguration-add-remove/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - AppendAddServerCommandToLog
-    - AppendRemoveServerCommandToLog
-    - Expose
-    - Init
-    - IsSafeToWipe
-    - LivenessSpec
-    - Next
-    - Properties
-    - Require
-    - ResetWithSameIdentity
-    - Restart
-    - SendSnapshot
-    - Spec
-    - The
-    - actions
-    - addReconfigCtr
-    - all
-    - and
-    - append
-    - are
-    - candidate
-    - client
-    - commit
-    - config
-    - constant
-    - drop
-    - duplicate
-    - election
-    - entry
-    - every
-    - exact
-    - handlers
-    - i
-    - including
-    - j
-    - names
-    - operators
-    - points
-    - protocol
-    - removeReconfigCtr
-    - semantic
-    - snapshot
-    - source
-    - these
-    - variable
-    mentioned_constants: []
-    mentioned_variables:
-    - addReconfigCtr
-    - config
-    - removeReconfigCtr
-    missing_constants:
-    - AddServerCommand
-    - AppendCommand
-    - AppendEntriesRequest
-    - AppendEntriesResponse
-    - Candidate
-    - EntryMismatch
-    - EqualTerm
-    - Follower
-    - IncludeThesisBug
-    - InitClusterCommand
-    - InitClusterSize
-    - Leader
-    - LessOrEqualTerm
-    - MaxAddReconfigs
-    - MaxClusterSize
-    - MaxElections
-    - MaxRemoveReconfigs
-    - MaxRestarts
-    - MaxValuesPerTerm
-    - MinClusterSize
-    - NeedSnapshot
-    - Nil
-    - NotMember
-    - Ok
-    - RemoveServerCommand
-    - RequestVoteRequest
-    - RequestVoteResponse
-    - Server
-    - SnapshotRequest
-    - SnapshotResponse
-    - StaleTerm
-    - Value
-    missing_variables:
-    - acked
-    - commitIndex
-    - currentTerm
-    - electionCtr
-    - log
-    - matchIndex
-    - messages
-    - nextIndex
-    - pendingResponse
-    - restartCtr
-    - state
-    - valueCtr
-    - votedFor
-    - votesGranted
-    coverage:
-      mentioned: 3
-      declared: 49
-  classification: partial_declared_surface_mentions
-  semantic_contract_evidence:
-    present: false
-    path: null
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
 - task_id: raft-reconfiguration-joint-consensus
   domain: distributed
   category: reconfiguration_topology_coordination
@@ -11153,6 +10382,181 @@ tasks:
       mentioned: 0
       declared: 0
   classification: empty_top_level_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
+- task_id: scalecube-self-electing-quorum
+  domain: distributed
+  category: reconfiguration_topology_coordination
+  manifest_path: breadth-tasks/scalecube-self-electing-quorum/breadth-task.yaml
+  root:
+    upstream_path: prism-docs/spec/SelfElectingQuorum.tla
+    local_path: breadth-tasks/scalecube-self-electing-quorum/upstream/prism-docs/spec/SelfElectingQuorum.tla
+    sha256: e2c4bcee90e69a0fe739cea5e93f26b9152f9b8ba8708650f4651eac040f4149
+    module_name: SelfElectingQuorum
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants:
+    - LeaderDriven
+    - MaxEpoch
+    - MinQuorum
+    - NONE
+    - Nodes
+    - Owners
+    - ReconfigDelta
+    variables:
+    - acc
+    - config
+    - maxCommitted
+    - prevConfig
+    - valid
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/scalecube-self-electing-quorum/prompt.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Accept
+    - Acquire
+    - Actions
+    - AtMostOneLeader
+    - Backers
+    - CertifiedUnder
+    - Configs
+    - Constants
+    - Expire
+    - Expose
+    - Init
+    - Leader
+    - LeaderDriven
+    - LeaderEpoch
+    - MajorityOf
+    - MaxEpoch
+    - MinQuorum
+    - NONE
+    - Next
+    - NoTokenRegression
+    - Nodes
+    - Operators
+    - Owners
+    - ReconfigDelta
+    - Reconfigure
+    - Spec
+    - TypeOK
+    - Variables
+    - acc
+    - c
+    - config
+    - e
+    - exactly
+    - maxCommitted
+    - n
+    - o
+    - prevConfig
+    - valid
+    - vars
+    mentioned_constants:
+    - LeaderDriven
+    - MaxEpoch
+    - MinQuorum
+    - NONE
+    - Nodes
+    - Owners
+    - ReconfigDelta
+    mentioned_variables:
+    - acc
+    - config
+    - maxCommitted
+    - prevConfig
+    - valid
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 12
+      declared: 12
+  classification: high_confidence_declared_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
+- task_id: scalecube-static-lease-election
+  domain: distributed
+  category: election_membership_clocks_snapshots_termination
+  manifest_path: breadth-tasks/scalecube-static-lease-election/breadth-task.yaml
+  root:
+    upstream_path: prism-docs/spec/LeaseElection.tla
+    local_path: breadth-tasks/scalecube-static-lease-election/upstream/prism-docs/spec/LeaseElection.tla
+    sha256: adb66b9290cae9bac97d9303e0d9b115f557f69b42cb93494efa983bbd000a85
+    module_name: LeaseElection
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants:
+    - MaxEpoch
+    - NONE
+    - Nodes
+    - Owners
+    variables:
+    - acc
+    - promised
+    - valid
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/scalecube-static-lease-election/prompt.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Accept
+    - Acquire
+    - Actions
+    - AgreementPerEpoch
+    - AtMostOneLeader
+    - Backers
+    - BackersAt
+    - Constants
+    - Expire
+    - Expose
+    - Init
+    - Leader
+    - Majority
+    - MaxEpoch
+    - NONE
+    - Next
+    - Nodes
+    - Operators
+    - Owners
+    - Prepare
+    - PromiseOk
+    - RuleOk
+    - Spec
+    - TypeOK
+    - Variables
+    - acc
+    - b
+    - e
+    - exactly
+    - n
+    - o
+    - promised
+    - valid
+    - vars
+    mentioned_constants:
+    - MaxEpoch
+    - NONE
+    - Nodes
+    - Owners
+    mentioned_variables:
+    - acc
+    - promised
+    - valid
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 7
+      declared: 7
+  classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: false
     path: null
@@ -13313,6 +12717,99 @@ tasks:
     path: null
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
+- task_id: venice-leapfrog-divergence-detection
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  manifest_path: breadth-tasks/venice-leapfrog-divergence-detection/breadth-task.yaml
+  root:
+    upstream_path: specs/TLA+/LeapFrog/MCleapfrog.tla
+    local_path: breadth-tasks/venice-leapfrog-divergence-detection/upstream/specs/TLA+/LeapFrog/MCleapfrog.tla
+    sha256: a72d028c64d962957a9618a0bd9a6809657df5ede360490c63b5c2cba597f9e6
+    module_name: MCleapfrog
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants: []
+    variables: []
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/venice-leapfrog-divergence-detection/prompt.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Actions
+    - AsymmetricWrite
+    - BuildWALRecord
+    - COLOS
+    - Constants
+    - Core
+    - DeliverControlWrite
+    - DeliverWrite
+    - EventuallyConsistentWrite
+    - Expose
+    - Init
+    - KEYS
+    - KEY_SPACE
+    - LeapFrogCompare
+    - Live
+    - MAX_WRITES
+    - MaxDiameter
+    - MergeKVRecords
+    - MergeRowReplicaCounters
+    - Next
+    - NoSuccessiveControlMessages
+    - Safe
+    - SelectCompeteingColo
+    - Spec
+    - SymmetricWrite
+    - SymmetricWriteWithFullVector
+    - TerminateComparison
+    - UpdateLeapFrogStates
+    - VALUES
+    - Variables
+    - WALs
+    - WRITES
+    - Wrapper
+    - Write
+    - and
+    - colo
+    - coloCounters
+    - comparingReplicas
+    - comparison
+    - conflictingColo
+    - controlKey
+    - controlValue
+    - dataDiverges
+    - divergenceDetected
+    - exactly
+    - helpers
+    - keyValueStores
+    - leapFrogHighWaterMarks
+    - leapFrogIndexes
+    - leapFrogLatestUpdates
+    - leapfrogVars
+    - newKey
+    - newValue
+    - newreplicaCounters
+    - 'null'
+    - operators
+    - r1
+    - r2
+    - sourceColo
+    - temporaryValue
+    - vars
+    mentioned_constants: []
+    mentioned_variables: []
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 0
+      declared: 0
+  classification: empty_top_level_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
 - task_id: voucher-transaction-lifecycle
   domain: concurrent
   category: concurrent_transactions_misc
@@ -14490,5 +13987,174 @@ tasks:
   semantic_contract_evidence:
     present: true
     path: breadth-tasks/yoyo-election-without-pruning/semantic-contract.yaml
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
+- task_id: zcash-pre-ai-block-synchronization
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  manifest_path: breadth-tasks/zcash-pre-ai-block-synchronization/breadth-task.yaml
+  root:
+    upstream_path: p2p.tla
+    local_path: breadth-tasks/zcash-pre-ai-block-synchronization/upstream/p2p.tla
+    sha256: 2144c09df4ca55018550267ff830b72b1068674e91b24466707cf9ae1f87d0a7
+    module_name: p2p
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants:
+    - MaxConnectionsPerPeer
+    - MaxGetBlocksInvResponse
+    - RunningBlockchain
+    - defaultInitValue
+    variables:
+    - best_tip
+    - block_header_hashes
+    - blocks_data
+    - channels
+    - command
+    - end_height
+    - found_blocks
+    - hash_count
+    - hashes
+    - local_peer_id
+    - local_peer_id_
+    - local_peer_id_a
+    - local_peer_id_g
+    - local_peer_id_i
+    - local_peer_id_r
+    - local_peer_id_v
+    - local_peer_id_ve
+    - local_peer_index
+    - pc
+    - remote_peer_blocks
+    - remote_peer_id
+    - remote_peer_id_
+    - remote_peer_id_a
+    - remote_peer_id_g
+    - remote_peer_id_i
+    - remote_peer_id_r
+    - remote_peer_id_v
+    - remote_peer_id_ve
+    - stack
+    - start_height
+    - the_network
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/zcash-pre-ai-block-synchronization/PROMPT.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Actions
+    - BlockOrdering
+    - ChainTipRespectsPeerSet
+    - ConnectionLimit
+    - ConsistentBlocksAcrossPeers
+    - Constants
+    - Do
+    - ExistsSyncPath
+    - Expose
+    - InductiveInvariant
+    - Init
+    - LISTENER
+    - Liveness
+    - MaxConnectionsPerPeer
+    - MaxGetBlocksInvResponse
+    - Next
+    - Operators
+    - PeerProcessDiffId
+    - ProcSet
+    - RunningBlockchain
+    - SYNCHRONIZER
+    - Spec
+    - SyncProgress
+    - Terminating
+    - Termination
+    - The
+    - ValidBlockPropagation
+    - Variables
+    - actions
+    - addr
+    - and
+    - announce
+    - auxiliary
+    - channels
+    - defaultInitValue
+    - exactly
+    - four
+    - getblocks
+    - getdata
+    - inv
+    - listed
+    - lists
+    - local
+    - may
+    - names
+    - not
+    - observable
+    - omit
+    - or
+    - parameter
+    - pc
+    - procedure
+    - properties
+    - remain
+    - rename
+    - request_blocks
+    - self
+    - source
+    - stack
+    - state
+    - the
+    - the_network
+    - these
+    - translated
+    - variables
+    - verack
+    - version
+    mentioned_constants:
+    - MaxConnectionsPerPeer
+    - MaxGetBlocksInvResponse
+    - RunningBlockchain
+    - defaultInitValue
+    mentioned_variables:
+    - channels
+    - pc
+    - stack
+    - the_network
+    missing_constants: []
+    missing_variables:
+    - best_tip
+    - block_header_hashes
+    - blocks_data
+    - command
+    - end_height
+    - found_blocks
+    - hash_count
+    - hashes
+    - local_peer_id
+    - local_peer_id_
+    - local_peer_id_a
+    - local_peer_id_g
+    - local_peer_id_i
+    - local_peer_id_r
+    - local_peer_id_v
+    - local_peer_id_ve
+    - local_peer_index
+    - remote_peer_blocks
+    - remote_peer_id
+    - remote_peer_id_
+    - remote_peer_id_a
+    - remote_peer_id_g
+    - remote_peer_id_i
+    - remote_peer_id_r
+    - remote_peer_id_v
+    - remote_peer_id_ve
+    - start_height
+    coverage:
+      mentioned: 8
+      declared: 35
+  classification: partial_declared_surface_mentions
+  semantic_contract_evidence:
+    present: false
+    path: null
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.

@@ -1234,6 +1234,12 @@ the entire benchmark is finished.
   and records 42 retired packages. The domain allocation remains 88
   distributed and 62 concurrent tasks. Semantic lifecycle counts are refreshed
   only after this slate revision is committed.
+- [x] Refresh the scored property and contract queues after the seven source
+  replacements. All 150 selected tasks still have a meaningful configured
+  upstream property. Seventy-five have contracts and 75 still need exact
+  bindings. The remaining contract queue is 8 prompt alignments, 10 config
+  bindings, 5 operator resolutions, 18 configured aliases, and 34 direct-root
+  bindings.
 - [x] The fast-fill phase is complete: all 150 selected tasks are source-ready
   and all source-ineligible placeholders are replaced. Run the first complete
   pass@1 immediately after all exact semantic bindings are validated, and

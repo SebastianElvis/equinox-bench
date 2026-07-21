@@ -1,6 +1,6 @@
 schema_version: '1.0'
 audit_version: upstream-property-audit-v1
-generated_at: '2026-07-21'
+generated_at: '2026-07-22'
 source_slate:
   path: registry/scored-slate.yaml
   slate_version: breadth-calibration-150-v1
@@ -28,9 +28,9 @@ summary:
     concurrent_transactions_misc:
       meaningful_property_configured: 5
     consensus_smr:
-      meaningful_property_configured: 20
+      meaningful_property_configured: 19
     election_membership_clocks_snapshots_termination:
-      meaningful_property_configured: 18
+      meaningful_property_configured: 20
     memory_reclamation:
       meaningful_property_configured: 6
     mutual_exclusion_locks:
@@ -38,11 +38,11 @@ summary:
     persistent_recoverable_concurrency:
       meaningful_property_configured: 8
     reconfiguration_topology_coordination:
-      meaningful_property_configured: 17
+      meaningful_property_configured: 15
     scheduling_work_stealing_barriers:
       meaningful_property_configured: 12
     transactions_storage_replication_consistency:
-      meaningful_property_configured: 23
+      meaningful_property_configured: 24
   tasks_requiring_manual_or_replacement_review: 0
   review_task_ids: []
 tasks:
@@ -1055,37 +1055,6 @@ tasks:
       name: Live
     parse_errors: []
   reason: At least one configured invariant or temporal property is not type-only.
-- task_id: dfinity-ckbtc
-  domain: distributed
-  category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/dfinity-ckbtc/breadth-task.yaml
-  classification: meaningful_property_configured
-  meaningful_property_names:
-  - Inv_Available_Exist_On_The_BTC_Network
-  - Inv_BTC_Supply_Constant
-  - Inv_Distinct_Utxo_Ids
-  - Inv_No_Locks_When_Done
-  - Inv_No_Unbacked_Ck_BTC
-  type_only_property_names: []
-  missing_config_paths: []
-  parse_errors: []
-  configs:
-  - upstream_path: tla/ckbtc/Ck_BTC.cfg
-    local_path: breadth-tasks/dfinity-ckbtc/upstream/tla/ckbtc/Ck_BTC.cfg
-    sha256: 0e788cc3ce713952b50ac5482a5d5743a70907eebec67bc8b46b2ced3bea5b4e
-    configured:
-    - kind: invariant
-      name: Inv_Available_Exist_On_The_BTC_Network
-    - kind: invariant
-      name: Inv_No_Unbacked_Ck_BTC
-    - kind: invariant
-      name: Inv_No_Locks_When_Done
-    - kind: invariant
-      name: Inv_BTC_Supply_Constant
-    - kind: invariant
-      name: Inv_Distinct_Utxo_Ids
-    parse_errors: []
-  reason: At least one configured invariant or temporal property is not type-only.
 - task_id: dfinity-file-based-lease
   domain: distributed
   category: reconfiguration_topology_coordination
@@ -1248,129 +1217,6 @@ tasks:
       name: ICP_Liveness_Refund
     - kind: property
       name: ICP_Liveness_Commit
-    parse_errors: []
-  reason: At least one configured invariant or temporal property is not type-only.
-- task_id: dfinity-subnet-splitting-v1
-  domain: distributed
-  category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/dfinity-subnet-splitting-v1/breadth-task.yaml
-  classification: meaningful_property_configured
-  meaningful_property_names:
-  - Guaranteed_Response
-  - Inv_At_Most_One_Response
-  - Inv_In_Order
-  - Inv_Queues_Correct
-  - Inv_Registry_Length_Capped
-  - Inv_Requests_Capped
-  type_only_property_names: []
-  missing_config_paths: []
-  parse_errors: []
-  configs:
-  - upstream_path: tla/subnet-splitting/Subnet_Splitting.cfg
-    local_path: breadth-tasks/dfinity-subnet-splitting-v1/upstream/tla/subnet-splitting/Subnet_Splitting.cfg
-    sha256: 32421e45bd9a399e97ab152dbb531fd70c81db8d077edec7bbf2c22f060969ba
-    configured:
-    - kind: invariant
-      name: Inv_Registry_Length_Capped
-    - kind: invariant
-      name: Inv_Requests_Capped
-    - kind: invariant
-      name: Inv_Queues_Correct
-    - kind: invariant
-      name: Inv_In_Order
-    - kind: invariant
-      name: Inv_At_Most_One_Response
-    parse_errors: []
-  - upstream_path: tla/subnet-splitting/Splitting_Safety.cfg
-    local_path: breadth-tasks/dfinity-subnet-splitting-v1/upstream/tla/subnet-splitting/Splitting_Safety.cfg
-    sha256: 39e221cb57260913964bc04b94ec5db3d33104c0a65084e10ba1a2d42e7c291d
-    configured:
-    - kind: invariant
-      name: Inv_Registry_Length_Capped
-    - kind: invariant
-      name: Inv_Requests_Capped
-    - kind: invariant
-      name: Inv_Queues_Correct
-    - kind: invariant
-      name: Inv_In_Order
-    - kind: invariant
-      name: Inv_At_Most_One_Response
-    parse_errors: []
-  - upstream_path: tla/subnet-splitting/Splitting_Liveness.cfg
-    local_path: breadth-tasks/dfinity-subnet-splitting-v1/upstream/tla/subnet-splitting/Splitting_Liveness.cfg
-    sha256: 08e11c0da0d6c98cc0905bf59bf1169175812a0a4cbc318e17102becb36dc27d
-    configured:
-    - kind: property
-      name: Guaranteed_Response
-    parse_errors: []
-  reason: At least one configured invariant or temporal property is not type-only.
-- task_id: dfinity-subnet-splitting-v2
-  domain: distributed
-  category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/dfinity-subnet-splitting-v2/breadth-task.yaml
-  classification: meaningful_property_configured
-  meaningful_property_names:
-  - Guaranteed_Response
-  - Inv_At_Most_One_Response
-  - Inv_In_Order
-  - Inv_Queues_Correct
-  - Inv_Registry_Length_Capped
-  - Inv_Requests_Capped
-  type_only_property_names: []
-  missing_config_paths: []
-  parse_errors: []
-  configs:
-  - upstream_path: tla/subnet-splitting-v2/Subnet_Splitting.cfg
-    local_path: breadth-tasks/dfinity-subnet-splitting-v2/upstream/tla/subnet-splitting-v2/Subnet_Splitting.cfg
-    sha256: 32421e45bd9a399e97ab152dbb531fd70c81db8d077edec7bbf2c22f060969ba
-    configured:
-    - kind: invariant
-      name: Inv_Registry_Length_Capped
-    - kind: invariant
-      name: Inv_Requests_Capped
-    - kind: invariant
-      name: Inv_Queues_Correct
-    - kind: invariant
-      name: Inv_In_Order
-    - kind: invariant
-      name: Inv_At_Most_One_Response
-    parse_errors: []
-  - upstream_path: tla/subnet-splitting-v2/Subnet_Splitting_v2.cfg
-    local_path: breadth-tasks/dfinity-subnet-splitting-v2/upstream/tla/subnet-splitting-v2/Subnet_Splitting_v2.cfg
-    sha256: 39e221cb57260913964bc04b94ec5db3d33104c0a65084e10ba1a2d42e7c291d
-    configured:
-    - kind: invariant
-      name: Inv_Registry_Length_Capped
-    - kind: invariant
-      name: Inv_Requests_Capped
-    - kind: invariant
-      name: Inv_Queues_Correct
-    - kind: invariant
-      name: Inv_In_Order
-    - kind: invariant
-      name: Inv_At_Most_One_Response
-    parse_errors: []
-  - upstream_path: tla/subnet-splitting-v2/Splitting_Safety.cfg
-    local_path: breadth-tasks/dfinity-subnet-splitting-v2/upstream/tla/subnet-splitting-v2/Splitting_Safety.cfg
-    sha256: 95f848af6e64bdd3d205b54ff30f160f9c8e20daa83f7a477136077b614a8d75
-    configured:
-    - kind: invariant
-      name: Inv_Registry_Length_Capped
-    - kind: invariant
-      name: Inv_Requests_Capped
-    - kind: invariant
-      name: Inv_Queues_Correct
-    - kind: invariant
-      name: Inv_In_Order
-    - kind: invariant
-      name: Inv_At_Most_One_Response
-    parse_errors: []
-  - upstream_path: tla/subnet-splitting-v2/Splitting_Liveness.cfg
-    local_path: breadth-tasks/dfinity-subnet-splitting-v2/upstream/tla/subnet-splitting-v2/Splitting_Liveness.cfg
-    sha256: 08e11c0da0d6c98cc0905bf59bf1169175812a0a4cbc318e17102becb36dc27d
-    configured:
-    - kind: property
-      name: Guaranteed_Response
     parse_errors: []
   reason: At least one configured invariant or temporal property is not type-only.
 - task_id: dijkstra-mutex-four-processors
@@ -1908,43 +1754,6 @@ tasks:
       name: NotStuckInProspective
     parse_errors: []
   reason: At least one configured invariant or temporal property is not type-only.
-- task_id: kafka-replication-kraft-v3-5
-  domain: distributed
-  category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/kafka-replication-kraft-v3-5/breadth-task.yaml
-  classification: meaningful_property_configured
-  meaningful_property_names:
-  - ConsistentReadProperty
-  - LeaderCandidateCompletenessProperty
-  - LeaderCompletenessProperty
-  - LogMatchingProperty
-  - MetadataLogMatchingProperty
-  - NoCommittedRecordLostGlobally
-  - ReplicationQuorumSupersetProperty
-  type_only_property_names: []
-  missing_config_paths: []
-  parse_errors: []
-  configs:
-  - upstream_path: kafka_data_replication/kraft/v3.5/kafka_replication_v3_5.cfg
-    local_path: breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/kafka_replication_v3_5.cfg
-    sha256: c8d13b7f9ba339cd7e5a028ad90c11a9ec02b4ae66ad50be6899bc7c43c5a206
-    configured:
-    - kind: invariant
-      name: LeaderCompletenessProperty
-    - kind: invariant
-      name: LeaderCandidateCompletenessProperty
-    - kind: invariant
-      name: ReplicationQuorumSupersetProperty
-    - kind: invariant
-      name: LogMatchingProperty
-    - kind: invariant
-      name: MetadataLogMatchingProperty
-    - kind: invariant
-      name: ConsistentReadProperty
-    - kind: invariant
-      name: NoCommittedRecordLostGlobally
-    parse_errors: []
-  reason: At least one configured invariant or temporal property is not type-only.
 - task_id: kame-atomic-shared-orphan-chain
   domain: concurrent
   category: memory_reclamation
@@ -2135,65 +1944,6 @@ tasks:
       name: RecoveredContainsNoFutureRecord
     - kind: invariant
       name: StableWithinLog
-    parse_errors: []
-  reason: At least one configured invariant or temporal property is not type-only.
-- task_id: kraft-pull-raft
-  domain: distributed
-  category: consensus_smr
-  manifest_path: breadth-tasks/kraft-pull-raft/breadth-task.yaml
-  classification: meaningful_property_configured
-  meaningful_property_names:
-  - LeaderHasAllAckedValues
-  - NeverTwoLeadersInSameEpoch
-  - NoIllegalState
-  - NoLogDivergence
-  type_only_property_names: []
-  missing_config_paths: []
-  parse_errors: []
-  configs:
-  - upstream_path: specifications/pull-raft/KRaft.cfg
-    local_path: breadth-tasks/kraft-pull-raft/upstream/specifications/pull-raft/KRaft.cfg
-    sha256: 77de133166e45949df1edcb76d667bd0cfe445f8469ce630778565937ff3b1f4
-    configured:
-    - kind: invariant
-      name: LeaderHasAllAckedValues
-    - kind: invariant
-      name: NoLogDivergence
-    - kind: invariant
-      name: NeverTwoLeadersInSameEpoch
-    - kind: invariant
-      name: NoIllegalState
-    parse_errors: []
-  reason: At least one configured invariant or temporal property is not type-only.
-- task_id: kraft-with-reconfiguration
-  domain: distributed
-  category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/kraft-with-reconfiguration/breadth-task.yaml
-  classification: meaningful_property_configured
-  meaningful_property_names:
-  - LeaderHasAllAckedValues
-  - NeverTwoLeadersInSameEpoch
-  - NoIllegalState
-  - NoLogDivergence
-  - StatesMatchRoles
-  type_only_property_names: []
-  missing_config_paths: []
-  parse_errors: []
-  configs:
-  - upstream_path: specifications/pull-raft/KRaftWithReconfig.cfg
-    local_path: breadth-tasks/kraft-with-reconfiguration/upstream/specifications/pull-raft/KRaftWithReconfig.cfg
-    sha256: 9d62ac14c9827450828432d79cce7ab18ac8fc139f22cf1592ae2a951e778e06
-    configured:
-    - kind: invariant
-      name: LeaderHasAllAckedValues
-    - kind: invariant
-      name: NoLogDivergence
-    - kind: invariant
-      name: NeverTwoLeadersInSameEpoch
-    - kind: invariant
-      name: NoIllegalState
-    - kind: invariant
-      name: StatesMatchRoles
     parse_errors: []
   reason: At least one configured invariant or temporal property is not type-only.
 - task_id: lamport-bakery-model-checker
@@ -2433,6 +2183,40 @@ tasks:
       name: InterruptReentrancySafe
     - kind: property
       name: RemoveNoMarkLivelock
+    parse_errors: []
+  reason: At least one configured invariant or temporal property is not type-only.
+- task_id: mongodb-range-deletion-secondary-safety
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  manifest_path: breadth-tasks/mongodb-range-deletion-secondary-safety/breadth-task.yaml
+  classification: meaningful_property_configured
+  meaningful_property_names:
+  - QueryShouldReadAllDocs
+  - RangeDeletionIsExecuted
+  - RangePreserverIsInvalidated
+  - RangePreserverShouldBeInvalidatedBeforeRangeDeletionGetsVisible
+  - Termination
+  type_only_property_names:
+  - TypeOK
+  missing_config_paths: []
+  parse_errors: []
+  configs:
+  - upstream_path: src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.cfg
+    local_path: breadth-tasks/mongodb-range-deletion-secondary-safety/upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.cfg
+    sha256: dc6effb651894d4c6dd126ec88bacea9955df3e4a031a57bbd37b0b07dc8b08c
+    configured:
+    - kind: invariant
+      name: TypeOK
+    - kind: property
+      name: QueryShouldReadAllDocs
+    - kind: property
+      name: RangePreserverShouldBeInvalidatedBeforeRangeDeletionGetsVisible
+    - kind: property
+      name: RangeDeletionIsExecuted
+    - kind: property
+      name: RangePreserverIsInvalidated
+    - kind: property
+      name: Termination
     parse_errors: []
   reason: At least one configured invariant or temporal property is not type-only.
 - task_id: mpmc-condition-variable-queue
@@ -2677,6 +2461,50 @@ tasks:
       name: Inv4
     - kind: property
       name: VotingSpecBar
+    parse_errors: []
+  reason: At least one configured invariant or temporal property is not type-only.
+- task_id: pduarte-refined-gossip
+  domain: distributed
+  category: reconfiguration_topology_coordination
+  manifest_path: breadth-tasks/pduarte-refined-gossip/breadth-task.yaml
+  classification: meaningful_property_configured
+  meaningful_property_names:
+  - Convergence
+  type_only_property_names:
+  - TypeInvariant
+  missing_config_paths: []
+  parse_errors: []
+  configs:
+  - upstream_path: models/03-distributed-systems/gossip-protocol/model-2-refined-gossip/RefinedGossip.cfg
+    local_path: breadth-tasks/pduarte-refined-gossip/upstream/models/03-distributed-systems/gossip-protocol/model-2-refined-gossip/RefinedGossip.cfg
+    sha256: 49c9db507ff3d2c7466f353c30370a5187373b303d6153285a3c9795e6711339
+    configured:
+    - kind: invariant
+      name: TypeInvariant
+    - kind: property
+      name: Convergence
+    parse_errors: []
+  reason: At least one configured invariant or temporal property is not type-only.
+- task_id: pduarte-vector-clocks
+  domain: distributed
+  category: election_membership_clocks_snapshots_termination
+  manifest_path: breadth-tasks/pduarte-vector-clocks/breadth-task.yaml
+  classification: meaningful_property_configured
+  meaningful_property_names:
+  - Monotonic
+  type_only_property_names:
+  - TypeInvariant
+  missing_config_paths: []
+  parse_errors: []
+  configs:
+  - upstream_path: models/03-distributed-systems/vector-clocks/VectorClocks.cfg
+    local_path: breadth-tasks/pduarte-vector-clocks/upstream/models/03-distributed-systems/vector-clocks/VectorClocks.cfg
+    sha256: 986ddab0fa5abaacb03ff8020b0993aeec418cdb5f2d6cf7e31758731ad81e1c
+    configured:
+    - kind: invariant
+      name: TypeInvariant
+    - kind: invariant
+      name: Monotonic
     parse_errors: []
   reason: At least one configured invariant or temporal property is not type-only.
 - task_id: peter-zeller-reliable-broadcast
@@ -3229,31 +3057,6 @@ tasks:
       name: NoLogDivergence
     parse_errors: []
   reason: At least one configured invariant or temporal property is not type-only.
-- task_id: raft-reconfiguration-add-remove
-  domain: distributed
-  category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/raft-reconfiguration-add-remove/breadth-task.yaml
-  classification: meaningful_property_configured
-  meaningful_property_names:
-  - LeaderHasAllAckedValues
-  - MaxOneReconfigurationAtATime
-  - NoLogDivergence
-  type_only_property_names: []
-  missing_config_paths: []
-  parse_errors: []
-  configs:
-  - upstream_path: specifications/standard-raft/RaftWithReconfigAddRemove.cfg
-    local_path: breadth-tasks/raft-reconfiguration-add-remove/upstream/specifications/standard-raft/RaftWithReconfigAddRemove.cfg
-    sha256: 20ed474e0d0db5d44b21962ad3cf06b0b7428dad6b7a6a5f7080ca39c20efafc
-    configured:
-    - kind: invariant
-      name: LeaderHasAllAckedValues
-    - kind: invariant
-      name: NoLogDivergence
-    - kind: invariant
-      name: MaxOneReconfigurationAtATime
-    parse_errors: []
-  reason: At least one configured invariant or temporal property is not type-only.
 - task_id: raft-reconfiguration-joint-consensus
   domain: distributed
   category: reconfiguration_topology_coordination
@@ -3568,6 +3371,56 @@ tasks:
       name: CounterExample
     - kind: property
       name: ContractEventuallyFinished
+    parse_errors: []
+  reason: At least one configured invariant or temporal property is not type-only.
+- task_id: scalecube-self-electing-quorum
+  domain: distributed
+  category: reconfiguration_topology_coordination
+  manifest_path: breadth-tasks/scalecube-self-electing-quorum/breadth-task.yaml
+  classification: meaningful_property_configured
+  meaningful_property_names:
+  - AtMostOneLeader
+  - NoTokenRegression
+  type_only_property_names:
+  - TypeOK
+  missing_config_paths: []
+  parse_errors: []
+  configs:
+  - upstream_path: prism-docs/spec/SelfElectingQuorum.cfg
+    local_path: breadth-tasks/scalecube-self-electing-quorum/upstream/prism-docs/spec/SelfElectingQuorum.cfg
+    sha256: 79caf228080fd7b5d86049d2ca3c2af0ea94ba0d460ce196be83cf82c69c140f
+    configured:
+    - kind: invariant
+      name: TypeOK
+    - kind: invariant
+      name: AtMostOneLeader
+    - kind: invariant
+      name: NoTokenRegression
+    parse_errors: []
+  reason: At least one configured invariant or temporal property is not type-only.
+- task_id: scalecube-static-lease-election
+  domain: distributed
+  category: election_membership_clocks_snapshots_termination
+  manifest_path: breadth-tasks/scalecube-static-lease-election/breadth-task.yaml
+  classification: meaningful_property_configured
+  meaningful_property_names:
+  - AgreementPerEpoch
+  - AtMostOneLeader
+  type_only_property_names:
+  - TypeOK
+  missing_config_paths: []
+  parse_errors: []
+  configs:
+  - upstream_path: prism-docs/spec/LeaseElection.cfg
+    local_path: breadth-tasks/scalecube-static-lease-election/upstream/prism-docs/spec/LeaseElection.cfg
+    sha256: 7c04ec804dd922956e9bd551a8f4e605d3496faa20daea70cb26b1a0a437c9ec
+    configured:
+    - kind: invariant
+      name: TypeOK
+    - kind: invariant
+      name: AtMostOneLeader
+    - kind: invariant
+      name: AgreementPerEpoch
     parse_errors: []
   reason: At least one configured invariant or temporal property is not type-only.
 - task_id: scalene-lock-queue-topology
@@ -4252,6 +4105,31 @@ tasks:
       name: EventuallyStrongAccuracy
     parse_errors: []
   reason: At least one configured invariant or temporal property is not type-only.
+- task_id: venice-leapfrog-divergence-detection
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  manifest_path: breadth-tasks/venice-leapfrog-divergence-detection/breadth-task.yaml
+  classification: meaningful_property_configured
+  meaningful_property_names:
+  - Live
+  - MaxDiameter
+  - Safe
+  type_only_property_names: []
+  missing_config_paths: []
+  parse_errors: []
+  configs:
+  - upstream_path: specs/TLA+/LeapFrog/MCleapfrog.cfg
+    local_path: breadth-tasks/venice-leapfrog-divergence-detection/upstream/specs/TLA+/LeapFrog/MCleapfrog.cfg
+    sha256: 888fa2cb2d254d2b71eb10e29f8478f59facb102e47f6d1b634c8922b573c3cc
+    configured:
+    - kind: invariant
+      name: MaxDiameter
+    - kind: property
+      name: Safe
+    - kind: property
+      name: Live
+    parse_errors: []
+  reason: At least one configured invariant or temporal property is not type-only.
 - task_id: voucher-transaction-lifecycle
   domain: concurrent
   category: concurrent_transactions_misc
@@ -4546,5 +4424,27 @@ tasks:
       name: NoNewSource
     - kind: property
       name: Liveness
+    parse_errors: []
+  reason: At least one configured invariant or temporal property is not type-only.
+- task_id: zcash-pre-ai-block-synchronization
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  manifest_path: breadth-tasks/zcash-pre-ai-block-synchronization/breadth-task.yaml
+  classification: meaningful_property_configured
+  meaningful_property_names:
+  - ExistsSyncPath
+  - InductiveInvariant
+  type_only_property_names: []
+  missing_config_paths: []
+  parse_errors: []
+  configs:
+  - upstream_path: p2p.cfg
+    local_path: breadth-tasks/zcash-pre-ai-block-synchronization/upstream/p2p.cfg
+    sha256: 0990db47e4a2746a000aba66cc6152daedaf03b10d3257ba8e7893d11cd1c5f5
+    configured:
+    - kind: property
+      name: ExistsSyncPath
+    - kind: property
+      name: InductiveInvariant
     parse_errors: []
   reason: At least one configured invariant or temporal property is not type-only.
