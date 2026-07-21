@@ -1,0 +1,127 @@
+{
+  "artifact_validation": {
+    "files_verified": 10,
+    "has_upstream_config": true,
+    "prompt_verified": true,
+    "status": "prompt_ready",
+    "task_id": "dfinity-file-based-lease",
+    "valid": true
+  },
+  "diagnostic_only": true,
+  "diagnostic_passed": true,
+  "execution_attempted": true,
+  "gates": {
+    "action_coverage_observed": true,
+    "basic_non_vacuity": true,
+    "original_tlc": true,
+    "package": true,
+    "required_action_reachability": null,
+    "required_api": true,
+    "sany": true
+  },
+  "kind": "upstream_artifact_smoke_diagnostic",
+  "limitations": [
+    "This checks artifact integrity, parsing, and declared TLC configurations only.",
+    "It does not test natural-language reconstruction or behavioral equivalence.",
+    "It must not be counted as a benchmark task pass."
+  ],
+  "limits": {
+    "configs": [
+      "tla/file_based_lease/Lease.cfg",
+      "tla/file_based_lease/Lease_Fairness.cfg"
+    ],
+    "max_heap_mb": 16384,
+    "sany_timeout_seconds": 60,
+    "tlc_timeout_seconds_per_config": 600,
+    "workers": 8
+  },
+  "official_pass": null,
+  "required_api": {
+    "available": true,
+    "limitations": "This checks required names and arities only. It does not prove reachability, types, or behavior.",
+    "missing": {
+      "actions": [],
+      "constants": [],
+      "operators": [],
+      "variables": []
+    },
+    "passed": true,
+    "reason": null,
+    "required_counts": {
+      "actions": 10,
+      "constants": 2,
+      "operators": 16,
+      "variables": 6
+    },
+    "scope": "provided TLA+ module set",
+    "unsupported_modules": []
+  },
+  "sany": {
+    "action_counts": {},
+    "distinct_states": null,
+    "duration_seconds": 0.15093783289194107,
+    "exit_code": 0,
+    "passed": true,
+    "states_found": null,
+    "stderr_tail": "",
+    "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-file-based-lease-b24983ad/Lease.tla\n!! WARNING: The PlusCal algorithm in module Lease has changed since its last translation.\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-file-based-lease-b24983ad/SequencesExt.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-file-based-lease-b24983ad/FiniteSetsExt.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-file-based-lease-b24983ad/Functions.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-file-based-lease-b24983ad/Folds.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Folds\nSemantic processing of module Functions\nSemantic processing of module FiniteSetsExt\nSemantic processing of module SequencesExt\nSemantic processing of module Integers\nSemantic processing of module Lease\n",
+    "timed_out": false
+  },
+  "schema_version": "1.0",
+  "semantic_score": null,
+  "task_id": "dfinity-file-based-lease",
+  "task_status": "prompt_ready",
+  "tlc": [
+    {
+      "action_counts": {
+        "Check_Stale": 467416,
+        "Init": 1,
+        "Lease_Begin": 873046,
+        "Loop_Expiry": 809733,
+        "Release": 74047,
+        "Rename_Loop": 128941,
+        "Wait_For_Lock_0": 782904,
+        "Wait_For_Lock_1": 444860,
+        "Wait_For_Stale": 762201,
+        "Wait_For_Stale_1": 292971
+      },
+      "config": "tla/file_based_lease/Lease.cfg",
+      "distinct_states": 1626818,
+      "duration_seconds": 169.46365812513977,
+      "exit_code": 0,
+      "passed": true,
+      "states_found": 14460493,
+      "stderr_tail": "",
+      "stdout_tail": " to line 185, col 32 of module Lease: 9760908\n  line 186, col 25 to line 186, col 67 of module Lease: 128941\n  line 187, col 25 to line 187, col 103 of module Lease: 128941\n  |line 187, col 42 to line 187, col 103 of module Lease: 128941\n  ||line 187, col 43 to line 187, col 55 of module Lease: 128941\n  ||line 187, col 64 to line 187, col 102 of module Lease: 128941\n  ||line 187, col 74 to line 187, col 102 of module Lease: 128941\n  |||line 15, col 5 to line 15, col 43 of module Lease: 128941\n  ||||line 15, col 8 to line 15, col 43 of module Lease: 128941\n  |||||line 15, col 21 to line 15, col 43 of module Lease: 232398\n  ||||||line 15, col 21 to line 15, col 30 of module Lease: 232398\n  ||||||line 15, col 35 to line 15, col 43 of module Lease: 54191\n  |||||line 15, col 17 to line 15, col 18 of module Lease: 128941\n  |||line 187, col 85 to line 187, col 89 of module Lease: 128941\n  |||line 187, col 92 to line 187, col 101 of module Lease: 232398\n  line 188, col 25 to line 188, col 70 of module Lease: 128941\n  line 189, col 25 to line 189, col 61 of module Lease: 128941\n<Release line 191, col 1 to line 191, col 13 of module Lease>: 22208:74047\n  line 191, col 21 to line 191, col 40 of module Lease: 9834955\n  |line 191, col 21 to line 191, col 28 of module Lease: 9760908\n  line 192, col 21 to line 192, col 49 of module Lease: 74047\n  line 193, col 21 to line 193, col 54 of module Lease: 74047\n  |line 193, col 30 to line 193, col 54 of module Lease: 74047:87456\n  ||line 193, col 45 to line 193, col 52 of module Lease: 137922\n  ||line 193, col 38 to line 193, col 42 of module Lease: 74047\n  line 194, col 21 to line 194, col 61 of module Lease: 74047\n  line 195, col 21 to line 195, col 60 of module Lease: 74047\n<Loop_Expiry line 202, col 1 to line 202, col 11 of module Lease>: 278138:809733\n  line 202, col 19 to line 202, col 53 of module Lease: 2326122\n  |line 202, col 19 to line 202, col 37 of module Lease: 1626818\n  line 204, col 21 to line 204, col 81 of module Lease: 809733\n  line 203, col 28 to line 203, col 74 of module Lease: 1626818:2436551\n  |line 203, col 44 to line 203, col 73 of module Lease: 2903100\n  ||line 203, col 44 to line 203, col 58 of module Lease: 2903100\n  ||line 203, col 63 to line 203, col 73 of module Lease: 2015400\n  |line 203, col 37 to line 203, col 41 of module Lease: 1626818\n  line 205, col 19 to line 205, col 70 of module Lease: 809733\n  line 206, col 19 to line 206, col 68 of module Lease: 809733\n<Next_With_Killing_And_Idling line 222, col 1 to line 222, col 28 of module Lease (225 9 227 62)>: 779030:9760908\n  line 225, col 12 to line 225, col 44 of module Lease: 9760908\n  line 226, col 12 to line 226, col 34 of module Lease: 9760908\n  line 227, col 12 to line 227, col 62 of module Lease: 9760908\n<Next_With_Killing_And_Idling line 222, col 1 to line 222, col 28 of module Lease (230 9 231 72)>: 0:63465\n  line 230, col 12 to line 230, col 27 of module Lease: 1690283\n  |line 230, col 12 to line 230, col 15 of module Lease: 1626818\n  |line 230, col 19 to line 230, col 27 of module Lease: 1626818\n  line 231, col 12 to line 231, col 72 of module Lease: 63465\n<No_Two_Files_With_Same_Id line 247, col 1 to line 247, col 25 of module Lease>\n  line 248, col 5 to line 248, col 49 of module Lease: 1626818\n  |line 248, col 26 to line 248, col 49 of module Lease: 6337284\n  ||line 248, col 26 to line 248, col 38 of module Lease: 6337284\n  ||line 248, col 43 to line 248, col 49 of module Lease: 2903100\n  |line 248, col 19 to line 248, col 23 of module Lease: 1626818\n<Only_One_Alive_Critical line 245, col 1 to line 245, col 23 of module Lease>\n  line 245, col 28 to line 245, col 61 of module Lease: 1626818\nEnd of statistics.\n14460493 states generated, 1626818 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 94.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 9 and the 95th percentile is 3).\nFinished in 02min 49s at (2026-07-21 23:39:26)\n",
+      "timed_out": false
+    },
+    {
+      "action_counts": {
+        "Check_Stale": 3793510,
+        "Init": 1,
+        "Lease_Begin": 7527510,
+        "Loop_Expiry": 7244245,
+        "Release": 766360,
+        "Rename_Loop": 1025825,
+        "Wait_For_Lock_0": 6704745,
+        "Wait_For_Lock_1": 3514020,
+        "Wait_For_Stale": 6024990,
+        "Wait_For_Stale_1": 2613120
+      },
+      "config": "tla/file_based_lease/Lease_Fairness.cfg",
+      "distinct_states": 16122229,
+      "duration_seconds": 412.27681333292276,
+      "exit_code": 0,
+      "passed": true,
+      "states_found": 120778608,
+      "stderr_tail": "",
+      "stdout_tail": " |line 187, col 42 to line 187, col 103 of module Lease: 1025825\n  ||line 187, col 43 to line 187, col 55 of module Lease: 1025825\n  ||line 187, col 64 to line 187, col 102 of module Lease: 1025825\n  ||line 187, col 74 to line 187, col 102 of module Lease: 1025825\n  |||line 15, col 5 to line 15, col 43 of module Lease: 1025825\n  ||||line 15, col 8 to line 15, col 43 of module Lease: 1025825\n  |||||line 15, col 21 to line 15, col 43 of module Lease: 1675605\n  ||||||line 15, col 21 to line 15, col 30 of module Lease: 1675605\n  ||||||line 15, col 35 to line 15, col 43 of module Lease: 335160\n  |||||line 15, col 17 to line 15, col 18 of module Lease: 1025825\n  |||line 187, col 85 to line 187, col 89 of module Lease: 1025825\n  |||line 187, col 92 to line 187, col 101 of module Lease: 1675605\n  line 188, col 25 to line 188, col 70 of module Lease: 1025825\n  line 189, col 25 to line 189, col 61 of module Lease: 1025825\n<Release line 191, col 1 to line 191, col 13 of module Lease>: 268929:766360\n  line 191, col 21 to line 191, col 40 of module Lease: 81377505\n  |line 191, col 21 to line 191, col 28 of module Lease: 80611145\n  line 192, col 21 to line 192, col 49 of module Lease: 766360\n  line 193, col 21 to line 193, col 54 of module Lease: 766360\n  |line 193, col 30 to line 193, col 54 of module Lease: 766360:860433\n  ||line 193, col 45 to line 193, col 52 of module Lease: 1274860\n  ||line 193, col 38 to line 193, col 42 of module Lease: 766360\n  line 194, col 21 to line 194, col 61 of module Lease: 766360\n  line 195, col 21 to line 195, col 60 of module Lease: 766360\n<Loop_Expiry line 202, col 1 to line 202, col 11 of module Lease>: 3391768:7244245\n  line 202, col 19 to line 202, col 53 of module Lease: 22556174\n  |line 202, col 19 to line 202, col 37 of module Lease: 16122229\n  line 204, col 21 to line 204, col 81 of module Lease: 7244245\n  line 203, col 28 to line 203, col 74 of module Lease: 16122229:23366474\n  |line 203, col 44 to line 203, col 73 of module Lease: 25933145\n  ||line 203, col 44 to line 203, col 58 of module Lease: 25933145\n  ||line 203, col 63 to line 203, col 73 of module Lease: 17967060\n  |line 203, col 37 to line 203, col 41 of module Lease: 16122229\n  line 205, col 19 to line 205, col 70 of module Lease: 7244245\n  line 206, col 19 to line 206, col 68 of module Lease: 7244245\n<Next_With_Killing_And_Idling line 222, col 1 to line 222, col 28 of module Lease (225 9 227 62)>: 7604691:80611145\n  line 225, col 12 to line 225, col 44 of module Lease: 80611145\n  line 226, col 12 to line 226, col 34 of module Lease: 80611145\n  line 227, col 12 to line 227, col 62 of module Lease: 80611145\n<Next_With_Killing_And_Idling line 222, col 1 to line 222, col 28 of module Lease (230 9 231 72)>: 0:953137\n  line 230, col 12 to line 230, col 27 of module Lease: 17075366\n  |line 230, col 12 to line 230, col 15 of module Lease: 16122229\n  |line 230, col 19 to line 230, col 27 of module Lease: 16122229\n  line 231, col 12 to line 231, col 72 of module Lease: 953137\n<No_Two_Files_With_Same_Id line 247, col 1 to line 247, col 25 of module Lease>\n  line 248, col 5 to line 248, col 49 of module Lease: 16122229\n  |line 248, col 26 to line 248, col 49 of module Lease: 51214865\n  ||line 248, col 26 to line 248, col 38 of module Lease: 51214865\n  ||line 248, col 43 to line 248, col 49 of module Lease: 25933145\n  |line 248, col 19 to line 248, col 23 of module Lease: 16122229\n<Only_One_Alive_Critical line 245, col 1 to line 245, col 23 of module Lease>\n  line 245, col 28 to line 245, col 61 of module Lease: 16122229\nEnd of statistics (please note that for performance reasons large models\nare best checked with coverage and cost statistics disabled).\n120778608 states generated, 16122229 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 73.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 10 and the 95th percentile is 3).\nFinished in 06min 51s at (2026-07-21 23:46:18)\n",
+      "timed_out": false
+    }
+  ],
+  "toolchain": {
+    "pinned": true,
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "version": "1.7.4"
+  }
+}

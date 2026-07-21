@@ -1,0 +1,91 @@
+{
+  "artifact_validation": {
+    "files_verified": 10,
+    "has_upstream_config": true,
+    "prompt_verified": true,
+    "status": "prompt_ready",
+    "task_id": "dfinity-ckbtc",
+    "valid": true
+  },
+  "diagnostic_only": true,
+  "diagnostic_passed": false,
+  "execution_attempted": true,
+  "gates": {
+    "action_coverage_observed": true,
+    "basic_non_vacuity": true,
+    "original_tlc": false,
+    "package": true,
+    "required_action_reachability": null,
+    "required_api": null,
+    "sany": true
+  },
+  "kind": "upstream_artifact_smoke_diagnostic",
+  "limitations": [
+    "This checks artifact integrity, parsing, and declared TLC configurations only.",
+    "It does not test natural-language reconstruction or behavioral equivalence.",
+    "It must not be counted as a benchmark task pass."
+  ],
+  "limits": {
+    "configs": [
+      "tla/ckbtc/Ck_BTC.cfg"
+    ],
+    "max_heap_mb": 16384,
+    "sany_timeout_seconds": 60,
+    "tlc_timeout_seconds_per_config": 600,
+    "workers": 8
+  },
+  "official_pass": null,
+  "required_api": {
+    "available": false,
+    "passed": null,
+    "reason": "observable_interface_missing"
+  },
+  "sany": {
+    "action_counts": {},
+    "distinct_states": null,
+    "duration_seconds": 0.21564629208296537,
+    "exit_code": 0,
+    "passed": true,
+    "states_found": null,
+    "stderr_tail": "",
+    "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-ckbtc-gesmwras/Ck_BTC.tla\n!! WARNING: The PlusCal algorithm in module Ck_BTC has changed since its last translation.\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-ckbtc-gesmwras/FiniteSetsExt.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-ckbtc-gesmwras/SequencesExt.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-ckbtc-gesmwras/Functions.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-ckbtc-gesmwras/TLA_Hash.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-ckbtc-gesmwras/Folds.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module Folds\nSemantic processing of module Functions\nSemantic processing of module FiniteSetsExt\nSemantic processing of module SequencesExt\nSemantic processing of module TLA_Hash\nSemantic processing of module Ck_BTC\n",
+    "timed_out": false
+  },
+  "schema_version": "1.0",
+  "semantic_score": null,
+  "task_id": "dfinity-ckbtc",
+  "task_status": "prompt_ready",
+  "tlc": [
+    {
+      "action_counts": {
+        "BTC_Canister_Loop": 0,
+        "BTC_Loop": 0,
+        "Conclude_Submission": 0,
+        "Finalize_Requests": 0,
+        "Heartbeat_Start": 0,
+        "Init": 1,
+        "Ledger_Loop": 0,
+        "Receive_Change_Utxos": 0,
+        "Retrieve_BTC_Start": 0,
+        "Retrieve_BTC_Wait_Burn": 0,
+        "Update_Balance_Mark_Minted": 0,
+        "Update_Balance_Receive_Utxos": 0,
+        "Update_Balance_Start": 0
+      },
+      "config": "tla/ckbtc/Ck_BTC.cfg",
+      "distinct_states": 1,
+      "duration_seconds": 0.6896722922101617,
+      "exit_code": 75,
+      "passed": false,
+      "states_found": 1,
+      "stderr_tail": "",
+      "stdout_tail": "e 1102, col 29 to line 1111, col 61 of module Ck_BTC: 0\n<Conclude_Submission line 1113, col 1 to line 1113, col 25 of module Ck_BTC>: 0:0\n  line 1117, col 42 to line 1117, col 102 of module Ck_BTC: 0\n  line 1119, col 53 to line 1119, col 304 of module Ck_BTC: 0\n  line 1120, col 53 to line 1120, col 99 of module Ck_BTC: 0\n  line 1121, col 53 to line 1127, col 83 of module Ck_BTC: 0\n  line 1128, col 53 to line 1128, col 107 of module Ck_BTC: 0\n  line 1129, col 53 to line 1129, col 89 of module Ck_BTC: 0\n  line 1130, col 53 to line 1130, col 162 of module Ck_BTC: 0\n  line 1131, col 53 to line 1131, col 106 of module Ck_BTC: 0\n  line 1132, col 53 to line 1132, col 88 of module Ck_BTC: 0\n  line 1133, col 53 to line 1133, col 94 of module Ck_BTC: 0\n  line 1134, col 53 to line 1134, col 110 of module Ck_BTC: 0\n  line 1135, col 53 to line 1135, col 97 of module Ck_BTC: 0\n  line 1136, col 53 to line 1136, col 84 of module Ck_BTC: 0\n  line 1137, col 33 to line 1145, col 81 of module Ck_BTC: 0\n<Finalize_Requests line 1147, col 1 to line 1147, col 23 of module Ck_BTC>: 0:0\n  line 1148, col 31 to line 1149, col 100 of module Ck_BTC: 0\n  line 1150, col 31 to line 1150, col 80 of module Ck_BTC: 0\n  line 1151, col 31 to line 1163, col 61 of module Ck_BTC: 0\n<Receive_Change_Utxos line 1165, col 1 to line 1165, col 26 of module Ck_BTC>: 0:0\n  line 1168, col 41 to line 1168, col 101 of module Ck_BTC: 0\n  line 1180, col 75 to line 1180, col 141 of module Ck_BTC: 0\n  line 1181, col 75 to line 1181, col 171 of module Ck_BTC: 0\n  line 1182, col 75 to line 1182, col 131 of module Ck_BTC: 0\n  line 1183, col 75 to line 1183, col 136 of module Ck_BTC: 0\n  line 1184, col 52 to line 1184, col 96 of module Ck_BTC: 0\n  line 1185, col 52 to line 1188, col 82 of module Ck_BTC: 0\n  line 1189, col 52 to line 1189, col 161 of module Ck_BTC: 0\n  line 1190, col 52 to line 1190, col 105 of module Ck_BTC: 0\n  line 1191, col 52 to line 1191, col 87 of module Ck_BTC: 0\n  line 1192, col 52 to line 1192, col 93 of module Ck_BTC: 0\n  line 1193, col 52 to line 1193, col 109 of module Ck_BTC: 0\n  line 1194, col 52 to line 1194, col 96 of module Ck_BTC: 0\n  line 1195, col 52 to line 1198, col 89 of module Ck_BTC: 0\n  line 1199, col 34 to line 1208, col 55 of module Ck_BTC: 0\n<Inv_Available_Exist_On_The_BTC_Network line 1288, col 1 to line 1288, col 38 of module Ck_BTC>\n  line 1289, col 5 to line 1289, col 33 of module Ck_BTC: 1\n<Inv_No_Unbacked_Ck_BTC line 1283, col 1 to line 1283, col 22 of module Ck_BTC>\n  line 1284, col 5 to line 1284, col 111 of module Ck_BTC: 1\n  |line 1284, col 5 to line 1284, col 47 of module Ck_BTC: 1\n  |line 1284, col 52 to line 1284, col 111 of module Ck_BTC: 1\n  ||line 1264, col 30 to line 1264, col 70 of module Ck_BTC: 1\n  |||line 166, col 17 to line 166, col 44 of module Ck_BTC: 1\n  |||line 1264, col 40 to line 1264, col 69 of module Ck_BTC: 1\n  ||||line 167, col 29 to line 167, col 64 of module Ck_BTC: 1:4\n  |||||line 167, col 47 to line 167, col 62 of module Ck_BTC: 2\n  |||||line 167, col 40 to line 167, col 44 of module Ck_BTC: 1\n  ||||line 1264, col 55 to line 1264, col 57 of module Ck_BTC: 1\n  ||line 1284, col 67 to line 1284, col 110 of module Ck_BTC: 1\n<Inv_No_Locks_When_Done line 1292, col 1 to line 1292, col 22 of module Ck_BTC>\n  line 1293, col 5 to line 1295, col 14 of module Ck_BTC: 1\n<Inv_BTC_Supply_Constant line 1298, col 1 to line 1298, col 23 of module Ck_BTC>\n  line 1299, col 5 to line 1299, col 31 of module Ck_BTC: 1\n<Inv_Distinct_Utxo_Ids line 1302, col 1 to line 1302, col 21 of module Ck_BTC>\n  line 1302, col 26 to line 1302, col 86 of module Ck_BTC: 1\n  |line 1302, col 51 to line 1302, col 86 of module Ck_BTC: 4\n  ||line 1302, col 51 to line 1302, col 69 of module Ck_BTC: 4\n  ||line 1302, col 74 to line 1302, col 86 of module Ck_BTC: 2\n  |line 1302, col 46 to line 1302, col 48 of module Ck_BTC: 1\nEnd of statistics.\n1 states generated, 1 distinct states found, 0 states left on queue.\nFinished in 00s at (2026-07-21 23:36:36)\n",
+      "timed_out": false
+    }
+  ],
+  "toolchain": {
+    "pinned": true,
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "version": "1.7.4"
+  }
+}

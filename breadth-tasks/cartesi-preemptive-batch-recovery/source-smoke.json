@@ -1,0 +1,86 @@
+{
+  "artifact_validation": {
+    "files_verified": 5,
+    "has_upstream_config": true,
+    "prompt_verified": true,
+    "status": "prompt_ready",
+    "task_id": "cartesi-preemptive-batch-recovery",
+    "valid": true
+  },
+  "diagnostic_only": true,
+  "diagnostic_passed": false,
+  "execution_attempted": true,
+  "gates": {
+    "action_coverage_observed": true,
+    "basic_non_vacuity": true,
+    "original_tlc": false,
+    "package": true,
+    "required_action_reachability": null,
+    "required_api": null,
+    "sany": true
+  },
+  "kind": "upstream_artifact_smoke_diagnostic",
+  "limitations": [
+    "This checks artifact integrity, parsing, and declared TLC configurations only.",
+    "It does not test natural-language reconstruction or behavioral equivalence.",
+    "It must not be counted as a benchmark task pass."
+  ],
+  "limits": {
+    "configs": [
+      "docs/recovery/preemptive.cfg"
+    ],
+    "max_heap_mb": 16384,
+    "sany_timeout_seconds": 60,
+    "tlc_timeout_seconds_per_config": 600,
+    "workers": 8
+  },
+  "official_pass": null,
+  "required_api": {
+    "available": false,
+    "passed": null,
+    "reason": "observable_interface_missing"
+  },
+  "sany": {
+    "action_counts": {},
+    "distinct_states": null,
+    "duration_seconds": 0.1359484582208097,
+    "exit_code": 0,
+    "passed": true,
+    "states_found": null,
+    "stderr_tail": "",
+    "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-cartesi-preemptive-batch-recovery-emz0xcu8/preemptive.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module preemptive\n",
+    "timed_out": false
+  },
+  "schema_version": "1.0",
+  "semantic_score": null,
+  "task_id": "cartesi-preemptive-batch-recovery",
+  "task_status": "prompt_ready",
+  "tlc": [
+    {
+      "action_counts": {
+        "AdvanceSafeBlock": 32456,
+        "AdvanceTip": 12091,
+        "Init": 2,
+        "L1IncludeDead": 614,
+        "L1SkipDead": 317,
+        "Resolve": 3391,
+        "SchedulerSkip": 3832,
+        "SchedulerStep": 6522
+      },
+      "config": "docs/recovery/preemptive.cfg",
+      "distinct_states": 49216,
+      "duration_seconds": 1.311381499748677,
+      "exit_code": 11,
+      "passed": false,
+      "states_found": 97219,
+      "stderr_tail": "",
+      "stdout_tail": " 95, col 10 of module preemptive: 3391\n  |||||||||line 92, col 8 to line 92, col 45 of module preemptive: 3391\n  ||||||||||line 92, col 29 to line 92, col 45 of module preemptive: 6931\n  ||||||||||line 92, col 17 to line 92, col 25 of module preemptive: 3391\n  |||||||||line 93, col 10 to line 94, col 68 of module preemptive: 3391\n  ||||||||||line 94, col 13 to line 94, col 68 of module preemptive: 6931\n  |||||||||||line 94, col 13 to line 94, col 29 of module preemptive: 6931\n  |||||||||||line 94, col 34 to line 94, col 68 of module preemptive: 3391\n  ||||||||||||line 94, col 52 to line 94, col 68 of module preemptive: 3540\n  ||||||||||||line 94, col 43 to line 94, col 48 of module preemptive: 3391\n  ||||||||||line 93, col 23 to line 93, col 31 of module preemptive: 3391\n  ||||||||line 401, col 32 to line 401, col 36 of module preemptive: 3391\n  ||||||line 410, col 38 to line 410, col 47 of module preemptive: 3391\n  line 428, col 14 to line 429, col 73 of module preemptive: 3391\n<Inv line 152, col 1 to line 152, col 3 of module preemptive>\n  line 153, col 5 to line 160, col 25 of module preemptive: 49216\n  |line 153, col 8 to line 153, col 13 of module preemptive: 49216\n  |line 154, col 8 to line 154, col 28 of module preemptive: 49216\n  ||line 128, col 5 to line 129, col 60 of module preemptive: 49216\n  |||line 129, col 9 to line 129, col 60 of module preemptive: 246975\n  ||||line 129, col 9 to line 129, col 28 of module preemptive: 246975\n  ||||line 129, col 33 to line 129, col 60 of module preemptive: 197759\n  |||line 128, col 14 to line 128, col 26 of module preemptive: 49216\n  |line 155, col 8 to line 155, col 24 of module preemptive: 49216\n  ||line 133, col 5 to line 133, col 68 of module preemptive: 49216\n  |||line 133, col 30 to line 133, col 68 of module preemptive: 246975\n  ||||line 133, col 30 to line 133, col 43 of module preemptive: 246975\n  ||||line 133, col 48 to line 133, col 68 of module preemptive: 3769\n  |||line 133, col 14 to line 133, col 26 of module preemptive: 49216\n  |line 156, col 8 to line 156, col 19 of module preemptive: 49216\n  ||line 137, col 17 to line 137, col 52 of module preemptive: 49216\n  |||line 137, col 17 to line 137, col 33 of module preemptive: 49216\n  |||line 137, col 37 to line 137, col 52 of module preemptive: 49216\n  ||||line 89, col 17 to line 89, col 66 of module preemptive: 49216\n  |||||line 89, col 29 to line 89, col 65 of module preemptive: 49216\n  ||||||line 89, col 48 to line 89, col 64 of module preemptive: 246975\n  ||||||line 89, col 36 to line 89, col 44 of module preemptive: 49216\n  ||||line 137, col 47 to line 137, col 51 of module preemptive: 49216\n  |line 157, col 8 to line 157, col 21 of module preemptive: 49216\n  ||line 141, col 5 to line 141, col 65 of module preemptive: 49216\n  |||line 141, col 32 to line 141, col 65 of module preemptive: 291086\n  ||||line 141, col 32 to line 141, col 54 of module preemptive: 291086\n  ||||line 141, col 59 to line 141, col 65 of module preemptive: 112534\n  |||line 141, col 19 to line 141, col 28 of module preemptive: 49216\n  |line 158, col 8 to line 158, col 21 of module preemptive: 49216\n  ||line 144, col 5 to line 144, col 48 of module preemptive: 49216\n  |||line 144, col 27 to line 144, col 48 of module preemptive: 112534\n  |||line 144, col 14 to line 144, col 23 of module preemptive: 49216\n  |line 159, col 8 to line 159, col 24 of module preemptive: 49216\n  |line 160, col 8 to line 160, col 25 of module preemptive: 49216\n  ||line 150, col 5 to line 150, col 50 of module preemptive: 49216\n  |||line 150, col 28 to line 150, col 50 of module preemptive: 1302\n  |||line 150, col 14 to line 150, col 24 of module preemptive: 49216\nEnd of statistics.\n97219 states generated, 49216 distinct states found, 32344 states left on queue.\nThe depth of the complete state graph search is 10.\nThe average outdegree of the complete state graph is 3 (minimum is 0, the maximum 14 and the 95th percentile is 8).\nFinished in 00s at (2026-07-21 23:35:24)\n",
+      "timed_out": false
+    }
+  ],
+  "toolchain": {
+    "pinned": true,
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "version": "1.7.4"
+  }
+}
