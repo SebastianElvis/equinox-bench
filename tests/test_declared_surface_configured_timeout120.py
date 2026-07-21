@@ -24,6 +24,12 @@ CASES = {
         "min_distinct": 2_000_000,
         "min_queued": 180_000,
     },
+    "simplified-fast-paxos": {
+        "report": "declared-surface-configured-fast-paxos-timeout120-v1.json",
+        "frozen_input": "declared-surface-configured-spec-first10-v1.json",
+        "min_distinct": 760_000,
+        "min_queued": 330_000,
+    },
 }
 
 
