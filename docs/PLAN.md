@@ -845,6 +845,13 @@ the entire benchmark is finished.
   current registry has exactly 150 rows: 7 exact mechanical bindings and
   exact-config identity passes, 13 replacement searches, 150 calibrations not
   started, and zero tasks eligible for official scoring.
+- [x] Complete a second broad GitHub search for the six weak-memory
+  replacement slots. Seven new repositories were deeply audited and eight
+  strong older leads were rechecked. No candidate combines true weak-memory
+  semantics, a redistributable license, an upstream finite TLC config, and a
+  meaningful configured property. Cache-coherence and sequentially consistent
+  cache models were rejected rather than counted as weak memory. All six slots
+  remain open.
 - [x] Link simple diagnostic reports into the lifecycle registry. The TCP row
   now records package, SANY, original TLC, non-vacuity, and observed coverage
   separately. Required API now passes; required-action reachability remains an
