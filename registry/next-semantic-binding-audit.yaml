@@ -12,16 +12,16 @@ policy:
   non_claim: Static binding triage only; exact evidence still requires semantic identity execution and
     normal promotion checks.
 summary:
-  tasks_without_contract: 84
+  tasks_without_contract: 83
   by_domain:
-    concurrent: 20
+    concurrent: 19
     distributed: 64
   by_group:
     align_prompt_then_exact_direct_root: 10
     blocked_missing_upstream_config: 15
     config_binding_adapter_gap: 15
     operator_resolution_adapter_gap: 5
-    retry_exact_configured_alias: 19
+    retry_exact_configured_alias: 18
     retry_exact_direct_root: 20
 recommended_batches:
 - priority: 1
@@ -103,7 +103,6 @@ recommended_batches:
   - ringmaster-checkpoint-coordination
   - crash-fault-folklore-broadcast
   - lamport-clocked-mutual-exclusion
-  - single-lane-bridge-coordination
   - nonblocking-atomic-commit
   - nonblocking-atomic-commit-state-model
   - dijkstra-scholten-termination-checker
@@ -114,9 +113,9 @@ recommended_batches:
   - paxos-commit-protocol
   reason: Operator and config mappings are exact, but tracked probes already mostly timeout; retry only
     when a smaller upstream config is imported.
-  count: 39
+  count: 38
   by_domain:
-    concurrent: 10
+    concurrent: 9
     distributed: 29
   by_category:
     byzantine_agreement_broadcast: 4
@@ -125,7 +124,7 @@ recommended_batches:
     election_membership_clocks_snapshots_termination: 7
     mutual_exclusion_locks: 4
     reconfiguration_topology_coordination: 2
-    scheduling_work_stealing_barriers: 2
+    scheduling_work_stealing_barriers: 1
     transactions_storage_replication_consistency: 12
 tasks:
 - task_id: snapshot-isolation-key-value-store
@@ -355,22 +354,6 @@ tasks:
   prior_tracked_probes:
   - report: registry/declared-surface-sany-export-next8-v2.json
     outcome: timeout
-  adapter_diagnostics:
-    configured_spec_alias: null
-    config_bindings: null
-- task_id: single-lane-bridge-coordination
-  domain: concurrent
-  category: scheduling_work_stealing_barriers
-  surface_classification: empty_top_level_surface
-  source_bytes: 638
-  imported_config_count: 1
-  textual_root_init_next: false
-  configured_spec_alias_exact: true
-  config_bindings_exact: true
-  group: retry_exact_configured_alias
-  prior_tracked_probes:
-  - report: registry/declared-surface-broad-bridge-unbound-v1.json
-    outcome: infrastructure_error
   adapter_diagnostics:
     configured_spec_alias: null
     config_bindings: null

@@ -40,16 +40,16 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     assert data["summary"] == {
         "tasks": 150,
         "by_classification": {
-            "contract_mapping_available": 66,
-            "bounded_config_available": 69,
+            "contract_mapping_available": 67,
+            "bounded_config_available": 68,
             "oracle_only": 10,
             "evidence_incomplete": 5,
         },
         "semantic_blockers": {
             "missing_imported_config": 15,
-            "missing_observable_interface": 102,
-            "missing_finite_evaluation_dossier": 86,
-            "missing_semantic_contract": 84,
+            "missing_observable_interface": 101,
+            "missing_finite_evaluation_dossier": 85,
+            "missing_semantic_contract": 83,
         },
         "release_blockers": {
             "license_pending_private_calibration_only": 6,
@@ -112,6 +112,7 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         "practical-smr-multipaxos",
         "resource-allocator-implementation",
         "reusable-thread-barrier-core",
+        "single-lane-bridge-coordination",
         "spanning-tree-all-topologies",
         "spanning-algorithm-checker",
         "split-waitset-blocking-queue",
