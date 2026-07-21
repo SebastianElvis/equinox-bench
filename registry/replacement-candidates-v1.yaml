@@ -1,6 +1,6 @@
 schema_version: '1.0'
 generated_at: '2026-07-22'
-purpose: Candidate allocation for the 19 source/tool replacement slots in
+purpose: Candidate allocation for the 21 source/tool replacement slots in
   registry/source-diagnostic-dispositions.yaml.
 policy:
   local_first: true
@@ -13,11 +13,11 @@ policy:
     - no selected-lineage duplicate
   note: A candidate is not scored or added to the slate by this registry.
 summary:
-  search_required_slots: 19
+  search_required_slots: 21
   public_distinct_runtime_audited_candidates: 2
   private_noncommercial_reserves: 1
   maximum_slots_covered_without_reusing_a_candidate: 3
-  explicit_gaps: 16
+  explicit_gaps: 18
   local_imported_candidates_with_clean_generous_diagnostic: 0
   fresh_github_provisional_hits: 1
   github_search_needed_after_existing_audits: true
@@ -171,6 +171,22 @@ slots:
     recommended_candidate: turso-sqlite-wal-transactions
     quota_adjustment: concurrent transaction model replaces distributed storage
     status: candidate_found
+  - replace_task_id: dfinity-subnet-splitting-v1
+    domain: distributed
+    category: reconfiguration_topology_coordination
+    recommended_candidate: null
+    near_candidates: [armonik-object-processing-family]
+    status: gap
+    gap_reason: The ready local topology family is incompatible with the pinned
+      toolchain.
+  - replace_task_id: dfinity-subnet-splitting-v2
+    domain: distributed
+    category: reconfiguration_topology_coordination
+    recommended_candidate: null
+    near_candidates: [armonik-object-processing-family]
+    status: gap
+    gap_reason: The ready local topology family is incompatible with the pinned
+      toolchain.
   - replace_task_id: dijkstra-scholten-termination-checker
     domain: distributed
     category: election_membership_clocks_snapshots_termination
@@ -298,7 +314,7 @@ slots:
     gap_reason: No distinct ready local consensus lineage remains.
 
 next_search:
-  required_slots: 16
+  required_slots: 18
   priority_queries:
     - mature TLA+ Raft Paxos VSR consensus repository with cfg invariant license
     - TLA+ leader election termination detection repository cfg invariant license

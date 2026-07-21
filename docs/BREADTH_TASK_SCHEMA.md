@@ -26,6 +26,12 @@ source:
   documents:
     - specifications/README.md      # at least one source for the NL prompt
   module_search_paths: []           # ordered upstream -I directories, if needed
+  tlc:                              # omit to keep TLC's default deadlock check
+    check_deadlocks: false
+    evidence:                       # exact line in a pinned upstream document
+      path: specifications/README.md
+      line_start: 7
+      line_end: 7
   external_sources:                 # optional separately pinned module libraries
     - source_id: community-modules
       repository: https://github.com/tlaplus/CommunityModules
@@ -53,6 +59,14 @@ The source commit is an immutable full Git object ID. `root`, `configs`,
 no upstream CFG records `configs: []` explicitly; it may enter the candidate
 inventory but cannot become an executable eval task until its checker setup is
 resolved without changing the transition relation.
+
+TLC checks deadlocks by default. A task may disable this check only when its
+pinned upstream documentation says to do so. The manifest records the exact
+document and line range under `source.tlc.evidence`. The evidence path must be
+listed in `source.documents`, and the imported file and line range must exist.
+The runner then passes TLC's `-deadlock` flag. This changes only the checker
+setting. It does not edit the TLA+ module or configuration file. If `source.tlc`
+is absent, the default deadlock check stays enabled.
 
 After import, every copied file has a byte-level record:
 

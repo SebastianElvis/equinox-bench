@@ -13,6 +13,7 @@ from .breadth import (
     BreadthStatus,
     BreadthTask,
     _resolve_inside,
+    config_entry_module,
     validate_breadth_task,
 )
 from .models import ProcessResult
@@ -284,44 +285,89 @@ def smoke_breadth_task(
     module_files = _imported_module_files(task, root)
     required_api = _required_api_diagnostic(task, root, module_files)
     root_name = PurePosixPath(task.source.root).name
+    module_relatives = frozenset(relative for _, relative in module_files)
+    config_entries = {
+        config: config_entry_module(task.source.root, config, module_relatives)
+        for config in selected_configs
+    }
     with tempfile.TemporaryDirectory(prefix=f"tlabench-breadth-{task.task_id}-") as raw:
         work = Path(raw)
         copied_modules = _copy_flat(module_files, work)
         if root_name not in copied_modules:
             raise ValueError(f"imported root module is missing: {task.source.root}")
 
-        sany = toolchain.sany(
-            root_name,
-            work,
-            timeout=min(60, timeout_seconds),
+        entry_names = [root_name]
+        entry_names.extend(
+            PurePosixPath(entry).name
+            for entry in config_entries.values()
+            if PurePosixPath(entry).name != root_name
         )
-        sany_ok = sany_succeeded(sany)
-        runs: list[dict[str, Any]] = []
-        if sany_ok:
-            for config in selected_configs:
-                source = _local_file_for_upstream(task, root, config)
-                config_name = PurePosixPath(config).name
-                shutil.copyfile(source, work / config_name)
-                result = toolchain.tlc(
-                    root_name,
+        entry_names = list(dict.fromkeys(entry_names))
+        sany_results = [
+            (
+                entry_name,
+                toolchain.sany(
+                    entry_name,
                     work,
-                    config_name,
-                    timeout_seconds,
-                    workers=workers,
-                    coverage=True,
-                )
+                    timeout=min(60, timeout_seconds),
+                ),
+            )
+            for entry_name in entry_names
+        ]
+        sany = sany_results[0][1]
+        sany_ok = all(sany_succeeded(result) for _, result in sany_results)
+        sany_by_entry = {
+            entry_name: sany_succeeded(result)
+            for entry_name, result in sany_results
+        }
+        runs: list[dict[str, Any]] = []
+        for config in selected_configs:
+            entry_name = PurePosixPath(config_entries[config]).name
+            if not sany_by_entry[entry_name]:
                 runs.append(
                     {
                         "config": config,
-                        **_process_summary(
-                            result,
-                            passed=_tlc_succeeded(result),
-                        ),
+                        "entry_module": config_entries[config],
+                        "attempted": False,
+                        "passed": False,
+                        "reason": "entry_module_sany_failed",
+                        "exit_code": None,
+                        "timed_out": False,
+                        "duration_seconds": 0.0,
+                        "states_found": None,
+                        "distinct_states": None,
+                        "action_counts": {},
+                        "stdout_tail": "",
+                        "stderr_tail": "",
                     }
                 )
-                (work / config_name).unlink()
+                continue
+            source = _local_file_for_upstream(task, root, config)
+            config_name = PurePosixPath(config).name
+            shutil.copyfile(source, work / config_name)
+            result = toolchain.tlc(
+                entry_name,
+                work,
+                config_name,
+                timeout_seconds,
+                workers=workers,
+                coverage=True,
+                check_deadlocks=task.source.check_deadlocks,
+            )
+            runs.append(
+                {
+                    "config": config,
+                    "entry_module": config_entries[config],
+                    "attempted": True,
+                    **_process_summary(
+                        result,
+                        passed=_tlc_succeeded(result),
+                    ),
+                }
+            )
+            (work / config_name).unlink()
 
-    execution_attempted = sany_ok and bool(selected_configs)
+    execution_attempted = any(run["attempted"] for run in runs)
     diagnostic_passed = (
         sany_ok
         and all(run["passed"] for run in runs)
@@ -342,9 +388,17 @@ def smoke_breadth_task(
             "tlc_timeout_seconds_per_config": timeout_seconds,
             "workers": workers,
             "max_heap_mb": getattr(toolchain, "max_heap_mb", None),
+            "check_deadlocks": task.source.check_deadlocks,
             "configs": selected_configs,
         },
-        "sany": _process_summary(sany, passed=sany_ok),
+        "sany": _process_summary(sany, passed=sany_succeeded(sany)),
+        "sany_entries": [
+            {
+                "entry_module": entry_name,
+                **_process_summary(result, passed=sany_succeeded(result)),
+            }
+            for entry_name, result in sany_results
+        ],
         "tlc": runs,
         "execution_attempted": execution_attempted,
         "diagnostic_passed": diagnostic_passed,
@@ -462,6 +516,7 @@ def diagnose_breadth_candidate(
                 timeout_seconds,
                 workers=1,
                 coverage=True,
+                check_deadlocks=task.source.check_deadlocks,
             )
             tlc_summary = {
                 "config": selected_config.relative_to(candidate_root).as_posix(),
@@ -487,6 +542,7 @@ def diagnose_breadth_candidate(
             "sany_timeout_seconds": min(60, timeout_seconds),
             "tlc_timeout_seconds": timeout_seconds,
             "workers": 1,
+            "check_deadlocks": task.source.check_deadlocks,
             "max_candidate_files": MAX_CANDIDATE_FILES,
             "max_candidate_bytes": MAX_CANDIDATE_BYTES,
         },

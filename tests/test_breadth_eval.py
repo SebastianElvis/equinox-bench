@@ -16,18 +16,26 @@ from tla_agent_bench.toolchain import ACTION_COVERAGE_RE
 
 
 class FakeToolchain:
-    def __init__(self, jar: Path, *, fail_tlc: bool = False) -> None:
+    def __init__(
+        self,
+        jar: Path,
+        *,
+        fail_tlc: bool = False,
+        fail_sany_modules: set[str] | None = None,
+    ) -> None:
         self.jar = jar
         self.fail_tlc = fail_tlc
+        self.fail_sany_modules = fail_sany_modules or set()
         self.calls: list[tuple[str, str, int, int | None]] = []
         self.coverage_calls: list[bool] = []
+        self.deadlock_check_calls: list[bool] = []
 
     def sany(self, module: str, cwd: Path, timeout: int = 60) -> ProcessResult:
         assert (cwd / module).is_file()
         self.calls.append(("sany", module, timeout, None))
         return ProcessResult(
             command=["fake-sany", module],
-            exit_code=0,
+            exit_code=1 if module in self.fail_sany_modules else 0,
             duration_seconds=0.1,
             stdout="parse ok",
         )
@@ -40,12 +48,14 @@ class FakeToolchain:
         timeout: int,
         workers: int = 1,
         coverage: bool = False,
+        check_deadlocks: bool = True,
         **_: object,
     ) -> ProcessResult:
         assert (cwd / module).is_file()
         assert config is not None and (cwd / config).is_file()
         self.calls.append(("tlc", config, timeout, workers))
         self.coverage_calls.append(coverage)
+        self.deadlock_check_calls.append(check_deadlocks)
         return ProcessResult(
             command=["fake-tlc", module],
             exit_code=1 if self.fail_tlc else 0,
@@ -80,7 +90,11 @@ def _make_pinned_jar(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 
 
 def _package(
-    tmp_path: Path, *, configs: bool = True, status: str = "imported"
+    tmp_path: Path,
+    *,
+    configs: bool = True,
+    status: str = "imported",
+    check_deadlocks: bool = True,
 ) -> Path:
     package = tmp_path / "task"
     upstream = package / "upstream/spec"
@@ -137,6 +151,15 @@ def _package(
         "status": status,
         "notes": "",
     }
+    if not check_deadlocks:
+        manifest["source"]["tlc"] = {
+            "check_deadlocks": False,
+            "evidence": {
+                "path": "spec/README.md",
+                "line_start": 1,
+                "line_end": 1,
+            },
+        }
     if status in {"prompt_ready", "eval_ready"}:
         sections = [
             "Model",
@@ -180,9 +203,12 @@ def test_smoke_runs_sany_and_all_declared_configs(
     assert [call[0] for call in toolchain.calls] == ["sany", "tlc"]
     assert toolchain.calls[1][2:] == (17, 8)
     assert toolchain.coverage_calls == [True]
+    assert toolchain.deadlock_check_calls == [True]
     assert result["tlc"][0]["config"] == "spec/Protocol.cfg"
+    assert result["tlc"][0]["entry_module"] == "spec/Protocol.tla"
     assert result["limits"]["workers"] == 8
     assert result["limits"]["max_heap_mb"] is None
+    assert result["limits"]["check_deadlocks"] is True
     assert result["gates"] == {
         "package": True,
         "sany": True,
@@ -192,6 +218,109 @@ def test_smoke_runs_sany_and_all_declared_configs(
         "required_api": None,
         "required_action_reachability": None,
     }
+
+
+def test_smoke_runs_same_stem_config_wrapper(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    manifest = _package(tmp_path, status="prompt_ready")
+    package = manifest.parent
+    payload = yaml.safe_load(manifest.read_text(encoding="utf-8"))
+    wrapper = b"---- MODULE Test1 ----\nEXTENDS Protocol\n====\n"
+    config = b"SPECIFICATION Spec\n"
+    (package / "upstream/spec/Test1.tla").write_bytes(wrapper)
+    (package / "upstream/spec/Test1.cfg").write_bytes(config)
+    payload["source"]["configs"] = ["spec/Test1.cfg"]
+    payload["local_files"] = [
+        item
+        for item in payload["local_files"]
+        if item["upstream_path"] != "spec/Protocol.cfg"
+    ]
+    payload["local_files"].extend(
+        [
+            {
+                "role": "dependency",
+                "upstream_path": "spec/Test1.tla",
+                "local_path": "upstream/spec/Test1.tla",
+                "sha256": hashlib.sha256(wrapper).hexdigest(),
+            },
+            {
+                "role": "config",
+                "upstream_path": "spec/Test1.cfg",
+                "local_path": "upstream/spec/Test1.cfg",
+                "sha256": hashlib.sha256(config).hexdigest(),
+            },
+        ]
+    )
+    manifest.write_text(yaml.safe_dump(payload), encoding="utf-8")
+    toolchain = FakeToolchain(_make_pinned_jar(tmp_path, monkeypatch))
+
+    result = smoke_breadth_task(manifest, toolchain)
+
+    assert [call[:2] for call in toolchain.calls] == [
+        ("sany", "Protocol.tla"),
+        ("sany", "Test1.tla"),
+        ("tlc", "Test1.cfg"),
+    ]
+    assert result["tlc"][0]["entry_module"] == "spec/Test1.tla"
+    assert [entry["entry_module"] for entry in result["sany_entries"]] == [
+        "Protocol.tla",
+        "Test1.tla",
+    ]
+
+
+def test_failed_config_wrapper_does_not_block_other_config_execution(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    manifest = _package(tmp_path, status="prompt_ready")
+    package = manifest.parent
+    payload = yaml.safe_load(manifest.read_text(encoding="utf-8"))
+    bad_wrapper = b"---- MODULE Bad ----\nEXTENDS Protocol\n====\n"
+    bad_config = b"SPECIFICATION Spec\n"
+    (package / "upstream/spec/Bad.tla").write_bytes(bad_wrapper)
+    (package / "upstream/spec/Bad.cfg").write_bytes(bad_config)
+    payload["source"]["configs"].append("spec/Bad.cfg")
+    payload["local_files"].extend(
+        [
+            {
+                "role": "dependency",
+                "upstream_path": "spec/Bad.tla",
+                "local_path": "upstream/spec/Bad.tla",
+                "sha256": hashlib.sha256(bad_wrapper).hexdigest(),
+            },
+            {
+                "role": "config",
+                "upstream_path": "spec/Bad.cfg",
+                "local_path": "upstream/spec/Bad.cfg",
+                "sha256": hashlib.sha256(bad_config).hexdigest(),
+            },
+        ]
+    )
+    manifest.write_text(yaml.safe_dump(payload), encoding="utf-8")
+    toolchain = FakeToolchain(
+        _make_pinned_jar(tmp_path, monkeypatch), fail_sany_modules={"Bad.tla"}
+    )
+
+    result = smoke_breadth_task(manifest, toolchain)
+
+    assert result["diagnostic_passed"] is False
+    assert result["tlc"][0]["attempted"] is True
+    assert result["tlc"][1]["attempted"] is False
+    assert result["tlc"][1]["reason"] == "entry_module_sany_failed"
+
+
+def test_smoke_disables_deadlock_check_only_when_source_declares_it(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    manifest = _package(
+        tmp_path, status="prompt_ready", check_deadlocks=False
+    )
+    toolchain = FakeToolchain(_make_pinned_jar(tmp_path, monkeypatch))
+
+    result = smoke_breadth_task(manifest, toolchain)
+
+    assert toolchain.deadlock_check_calls == [False]
+    assert result["limits"]["check_deadlocks"] is False
 
 
 def test_smoke_accepts_high_resource_retry_limits(
@@ -253,8 +382,32 @@ def test_candidate_diagnostic_never_claims_semantics(
     assert result["semantic_score"] is None
     assert result["tlc"]["config"] == "Solution.cfg"
     assert toolchain.coverage_calls == [True]
+    assert toolchain.deadlock_check_calls == [True]
+    assert result["limits"]["check_deadlocks"] is True
     assert result["gates"]["basic_non_vacuity"] is True
     assert result["gates"]["required_api"] is None
+
+
+def test_candidate_uses_source_declared_deadlock_setting(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    manifest = _package(
+        tmp_path, status="prompt_ready", check_deadlocks=False
+    )
+    candidate = tmp_path / "candidate"
+    candidate.mkdir()
+    (candidate / "Solution.tla").write_text(
+        "---- MODULE Solution ----\n====\n", encoding="utf-8"
+    )
+    (candidate / "Solution.cfg").write_text(
+        "SPECIFICATION Spec\n", encoding="utf-8"
+    )
+    toolchain = FakeToolchain(_make_pinned_jar(tmp_path, monkeypatch))
+
+    result = diagnose_breadth_candidate(manifest, candidate, toolchain)
+
+    assert toolchain.deadlock_check_calls == [False]
+    assert result["limits"]["check_deadlocks"] is False
 
 
 def test_candidate_required_api_checks_names_and_arities(

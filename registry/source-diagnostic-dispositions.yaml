@@ -19,9 +19,9 @@ disposition_classes:
 summary:
   non_clean_tasks: 58
   expected_counterexample: 5
-  general_adapter_pending: 18
+  general_adapter_pending: 16
   high_resource_retry_pending: 16
-  replace_source_defect: 14
+  replace_source_defect: 16
   tool_incompatible: 5
   keep_after_expected_verdict: 5
 tasks:
@@ -138,16 +138,16 @@ tasks:
     manifest: breadth-tasks/flexible-raft/breadth-task.yaml
     report: breadth-tasks/flexible-raft/source-smoke.json
   - task_id: dfinity-subnet-splitting-v1
-    disposition: general_adapter_pending
-    reason_code: exact_dependency_missing_functions
-    action: import and mount the exact upstream Functions module, then rerun
+    disposition: replace_source_defect
+    reason_code: upstream_configs_missing_init_routing_table
+    action: replace; all exact upstream configs omit INIT_ROUTING_TABLE
     source_url: https://github.com/dfinity/formal-models
     manifest: breadth-tasks/dfinity-subnet-splitting-v1/breadth-task.yaml
     report: breadth-tasks/dfinity-subnet-splitting-v1/source-smoke.json
   - task_id: dfinity-subnet-splitting-v2
-    disposition: general_adapter_pending
-    reason_code: exact_dependency_missing_functions
-    action: import and mount the exact upstream Functions module, then rerun
+    disposition: replace_source_defect
+    reason_code: upstream_configs_missing_subnet_id_list
+    action: replace; all exact upstream configs omit SUBNET_ID_LIST
     source_url: https://github.com/dfinity/formal-models
     manifest: breadth-tasks/dfinity-subnet-splitting-v2/breadth-task.yaml
     report: breadth-tasks/dfinity-subnet-splitting-v2/source-smoke.json

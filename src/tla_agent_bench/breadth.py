@@ -166,6 +166,41 @@ class BreadthExternalSource(StrictModel):
         return self
 
 
+class BreadthSourceLineEvidence(StrictModel):
+    """A line range in an immutable upstream document."""
+
+    path: str
+    line_start: int = Field(ge=1)
+    line_end: int = Field(ge=1)
+
+    _validate_path = field_validator("path")(_safe_relative_path)
+
+    @model_validator(mode="after")
+    def validate_line_range(self) -> "BreadthSourceLineEvidence":
+        if self.line_end < self.line_start:
+            raise ValueError("line_end must be greater than or equal to line_start")
+        return self
+
+
+class BreadthTlcOptions(StrictModel):
+    """Source-declared TLC options with auditable upstream evidence."""
+
+    check_deadlocks: bool = True
+    evidence: BreadthSourceLineEvidence | None = None
+
+    @model_validator(mode="after")
+    def require_evidence_for_disabled_check(self) -> "BreadthTlcOptions":
+        if not self.check_deadlocks and self.evidence is None:
+            raise ValueError(
+                "disabling deadlock checking requires exact upstream evidence"
+            )
+        if self.check_deadlocks and self.evidence is not None:
+            raise ValueError(
+                "deadlock evidence is only allowed when check_deadlocks is false"
+            )
+        return self
+
+
 class BreadthSource(StrictModel):
     repository: AnyHttpUrl
     commit: str = Field(pattern=_COMMIT_PATTERN)
@@ -174,6 +209,7 @@ class BreadthSource(StrictModel):
     documents: list[str] = Field(min_length=1)
     module_search_paths: list[str] = Field(default_factory=list)
     external_sources: list[BreadthExternalSource] = Field(default_factory=list)
+    tlc: BreadthTlcOptions | None = None
     license: BreadthLicense
 
     _validate_root = field_validator("root")(_safe_relative_path)
@@ -204,7 +240,19 @@ class BreadthSource(StrictModel):
         source_ids = [source.source_id for source in self.external_sources]
         if len(source_ids) != len(set(source_ids)):
             raise ValueError("external source_id values must be unique")
+        if (
+            self.tlc is not None
+            and self.tlc.evidence is not None
+            and self.tlc.evidence.path not in self.documents
+        ):
+            raise ValueError(
+                "TLC evidence path must be listed in source.documents"
+            )
         return self
+
+    @property
+    def check_deadlocks(self) -> bool:
+        return self.tlc is None or self.tlc.check_deadlocks
 
 
 class BreadthLocalFile(StrictModel):
@@ -400,6 +448,33 @@ def validate_breadth_task(
             raise ValueError(
                 f"SHA-256 mismatch for {item.local_path}: "
                 f"expected {item.sha256}, got {actual}"
+            )
+
+    tlc_options = task.source.tlc
+    if (
+        task.status not in {BreadthStatus.INVENTORIED, BreadthStatus.REJECTED}
+        and tlc_options is not None
+        and tlc_options.evidence is not None
+    ):
+        evidence = tlc_options.evidence
+        matches = [
+            item
+            for item in task.local_files
+            if item.source_id == "primary"
+            and item.role == BreadthFileRole.DOCUMENT
+            and item.upstream_path == evidence.path
+        ]
+        if len(matches) != 1:
+            raise ValueError(
+                "TLC evidence must have exactly one imported document"
+            )
+        evidence_path = _resolve_inside(
+            root, matches[0].local_path, label="TLC evidence"
+        )
+        line_count = len(evidence_path.read_text(encoding="utf-8").splitlines())
+        if evidence.line_end > line_count:
+            raise ValueError(
+                "TLC evidence line range exceeds the imported document"
             )
 
     if task.status in {BreadthStatus.PROMPT_READY, BreadthStatus.EVAL_READY}:
@@ -603,6 +678,29 @@ def dependency_closure(
     return sorted(visited)
 
 
+def config_entry_module(
+    root_relative: str,
+    config_relative: str,
+    module_relatives: set[str] | frozenset[str],
+) -> str:
+    """Resolve a config to an exact source module without guessing semantics.
+
+    TLA+ repositories commonly keep ``Test1.cfg`` beside a ``Test1.tla``
+    model-checking wrapper. When that exact sibling is present in the pinned
+    source set, the config belongs to the wrapper. Otherwise the config is
+    applied to the task's declared root module. No source content is created.
+    """
+
+    root = PurePosixPath(root_relative)
+    config = PurePosixPath(config_relative)
+    if root.is_absolute() or config.is_absolute():
+        raise ValueError("root and config paths must be relative")
+    if ".." in root.parts or ".." in config.parts:
+        raise ValueError("root and config paths may not contain '..'")
+    sibling = config.with_suffix(".tla").as_posix()
+    return sibling if sibling in module_relatives else root.as_posix()
+
+
 def import_breadth_task(
     manifest_path: Path,
     *,
@@ -696,12 +794,27 @@ def import_breadth_task(
             external_modules[module_name] = path
             external_paths[path] = (source.source_id, relative)
 
-    closure = dependency_closure(
-        checkout,
-        task.source.root,
-        module_search_paths=task.source.module_search_paths,
-        external_modules=external_modules,
+    source_modules = {
+        path.relative_to(checkout).as_posix()
+        for path in checkout.rglob("*.tla")
+        if path.is_file()
+    }
+    entry_roots = {task.source.root}
+    entry_roots.update(
+        config_entry_module(task.source.root, config, source_modules)
+        for config in task.source.configs
     )
+    closure_set: set[Path] = set()
+    for entry_root in sorted(entry_roots):
+        closure_set.update(
+            dependency_closure(
+                checkout,
+                entry_root,
+                module_search_paths=task.source.module_search_paths,
+                external_modules=external_modules,
+            )
+        )
+    closure = sorted(closure_set)
     declared: list[tuple[BreadthFileRole, str]] = [
         (BreadthFileRole.CONFIG, path) for path in task.source.configs
     ]

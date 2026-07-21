@@ -2,11 +2,11 @@
 
 ## Result
 
-The local search does not contain 19 ready replacements. It contains no
+The local search does not contain 21 ready replacements. It contains no
 unselected package with a clean `generous-v1` report. Existing source audits
 add two public, distinct, runtime-verified lineages and one private
-non-commercial reserve. They can cover at most 3 of 19 slots without reuse.
-Sixteen slots still need GitHub search.
+non-commercial reserve. They can cover at most 3 of 21 slots without reuse.
+Eighteen slots still need GitHub search.
 
 This is a candidate registry, not a slate change. It adds no protocol behavior,
 configuration, invariant, or finite scope.
@@ -37,6 +37,8 @@ stored in `registry/github-audit-storage-reclamation-final-v1.yaml` and
 |---|---|---|---|
 | `ccf-raft-model-checking` | consensus/SMR | `viri-hotstuff2-byzantine` | Private-only candidate; category changes to Byzantine agreement. |
 | `dfinity-ckbtc` | storage/consistency | `turso-sqlite-wal-transactions` | Public candidate; domain changes to concurrent. |
+| `dfinity-subnet-splitting-v1` | reconfiguration/topology | — | Exact dependency now imports, but every upstream config omits `INIT_ROUTING_TABLE`. |
+| `dfinity-subnet-splitting-v2` | reconfiguration/topology | — | Exact dependency now imports, but every upstream config omits `SUBNET_ID_LIST`. |
 | `dijkstra-scholten-termination-checker` | election/termination | — | ZooKeeper FLE has no exact upstream finite config. |
 | `disruptor-mpmc-apalache` | concurrent data structures | `cactus-double-buffer` | Public candidate. |
 | `disruptor-spmc-apalache` | concurrent data structures | — | Barrier alternative duplicates a selected lineage; B-tree and prophecy queue lack meaningful configured properties. |
@@ -84,8 +86,8 @@ unverified hits are never counted as ready.
 
 ## Next search
 
-Search GitHub for sixteen distinct source-ready lineages, with priority on six
-consensus/SMR slots, four reconfiguration/topology slots, three election or
+Search GitHub for eighteen distinct source-ready lineages, with priority on six
+consensus/SMR slots, six reconfiguration/topology slots, three election or
 termination slots, one concurrent-data-structure slot, and two
 memory-reclamation slots. Category ratios may move, but every imported source
 must still satisfy the same license, exact-config, meaningful-property,

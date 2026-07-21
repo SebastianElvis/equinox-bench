@@ -40,8 +40,8 @@ source.
 
 All 150 selected tasks now have a pinned executable root, an upstream finite
 configuration, and a meaningful upstream property. The property audit reports
-150 of 150 statically ready. The full runtime audit now identifies 19 sources
-that need replacement, 18 reusable evaluator adapters, 16 high-resource
+150 of 150 statically ready. The full runtime audit now identifies 21 sources
+that need replacement, 16 reusable evaluator adapters, 16 high-resource
 retries, and 5 documented negative-oracle verdicts. This completes the first
 source collection pass, but not source acceptance or semantic calibration: 74
 tasks have contract mappings, 76 still need contracts, 31 have validated exact
@@ -891,8 +891,8 @@ the entire benchmark is finished.
   without identity evidence.
 - [x] Audit every one of the 58 non-clean generous source diagnostics. The
   machine-readable disposition registry records 5 expected counterexamples,
-  18 adapter cases, 16 pending 30-minute retries, 14 source/config defects, and
-  5 pinned-tool incompatibilities. Nineteen current scored sources therefore
+  16 adapter cases, 16 pending 30-minute retries, 16 source/config defects, and
+  5 pinned-tool incompatibilities. Twenty-one current scored sources therefore
   require replacement. Exact identity does not override this audit: the
   spanning-algorithm source still requires replacement because its configured
   `TypeOK` fails.
@@ -916,6 +916,13 @@ the entire benchmark is finished.
   Official and future construction runs therefore use 60 minutes, 500,000
   tokens, and 200 tool calls. The CPU and memory limits remain 8 CPUs and
   16 GiB because the attested Docker runtime exposes 10 CPUs and about 16 GiB.
+- [x] Add two source-faithful evaluator adapters. One applies `-deadlock` only
+  when an exact imported upstream document requests it; nine tasks now carry
+  this evidence. The other maps a config to an exact same-stem upstream wrapper
+  and imports the wrapper's dependency closure. It recovers seven PingCAP and
+  two Dfinity package structures without inventing values. The rerun proves the
+  Dfinity v1 configs omit `INIT_ROUTING_TABLE` and the v2 configs omit
+  `SUBNET_ID_LIST`, so those two tasks move from adapter work to replacement.
 - [x] Extend the source-smoke CLI to accept the high-resource retry profile:
   up to 1,800 seconds and 16 TLC workers, with the existing `--max-heap-gb`
   option used for 32 GiB. The current local Docker daemon exposes only 10 CPUs
@@ -934,7 +941,7 @@ the entire benchmark is finished.
 - [x] Make the lifecycle registry directly queryable with
   `scripts/task_state.py` and define every state in `docs/TASK-STATE.md`. The
   current registry has exactly 150 rows: 31 exact mechanical bindings and
-  exact-config identity passes, 19 replacement searches, 150 calibrations
+  exact-config identity passes, 21 replacement searches, 150 calibrations
   not started, and zero tasks eligible for official scoring. Evidence maturity
   is 74 contract mappings and 76 bounded configs without contracts.
 - [x] Complete a second broad GitHub search for the six weak-memory
@@ -1368,7 +1375,7 @@ required before release.
 
 Work resumes in this order after this plan revision:
 
-1. replace the 19 audited source/config or tool-incompatible tasks with
+1. replace the 21 audited source/config or tool-incompatible tasks with
    quota-compatible ready upstream sources;
 2. implement the reusable source adapters and complete the 16 high-resource
    retries without changing upstream semantics;

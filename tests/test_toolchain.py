@@ -2,6 +2,7 @@ from pathlib import Path
 
 import pytest
 
+from tla_agent_bench.models import ProcessResult
 from tla_agent_bench.toolchain import (
     DISTINCT_RE,
     GENERATED_RE,
@@ -39,3 +40,30 @@ def test_toolchain_rejects_tiny_java_heap(tmp_path: Path) -> None:
 
     with pytest.raises(ValueError, match="at least 256"):
         TlaToolchain(jar, max_heap_mb=128)
+
+
+def test_tlc_adds_deadlock_flag_only_when_check_is_disabled(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    jar = tmp_path / "tla2tools.jar"
+    jar.write_bytes(b"test")
+    toolchain = TlaToolchain(jar)
+    calls: list[list[str]] = []
+
+    def fake_run(args: list[str], cwd: Path, timeout: int) -> ProcessResult:
+        calls.append(args)
+        return ProcessResult(command=args, exit_code=0, duration_seconds=0.0)
+
+    monkeypatch.setattr(toolchain, "_run", fake_run)
+
+    toolchain.tlc("Protocol.tla", tmp_path, "Protocol.cfg", 10)
+    toolchain.tlc(
+        "Protocol.tla",
+        tmp_path,
+        "Protocol.cfg",
+        10,
+        check_deadlocks=False,
+    )
+
+    assert "-deadlock" not in calls[0]
+    assert "-deadlock" in calls[1]

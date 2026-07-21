@@ -14,9 +14,9 @@ scope, invent a configuration, repair a transition, or guess a constant.
 | Disposition | Tasks | Meaning |
 |---|---:|---|
 | Expected counterexample; keep | 5 | The source documents the negative verdict. |
-| General adapter pending | 18 | A reusable evaluator or exact-dependency fix is needed. |
+| General adapter pending | 16 | A reusable evaluator or exact-dependency fix is needed. |
 | High-resource retry pending | 16 | Retry the exact timed-out configuration for 30 minutes. |
-| Replace: source/config defect | 14 | The exact source is not ready for scored use. |
+| Replace: source/config defect | 16 | The exact source is not ready for scored use. |
 | Replace: tool incompatible | 5 | The source does not work with the pinned TLC policy. |
 
 Detailed machine-readable evidence paths and provisional flags are in
@@ -39,8 +39,6 @@ Detailed machine-readable evidence paths and provisional flags are in
 | `bookkeeper-ledger-recovery` | [upstream](https://github.com/Vanlightly/bookkeeper-tlaplus) | `deadlock_option_provenance_review` | Prove the exact `-deadlock` command, adapt, and rerun; otherwise replace. |
 | `cartesi-optimistic-batch-recovery` | [upstream](https://github.com/cartesi/sequencer) | `upstream_deadlock_check_disabled` | Apply the source-declared `-deadlock` option and rerun. |
 | `cartesi-preemptive-batch-recovery` | [upstream](https://github.com/cartesi/sequencer) | `upstream_deadlock_check_disabled` | Apply the source-declared `-deadlock` option and rerun. |
-| `dfinity-subnet-splitting-v1` | [upstream](https://github.com/dfinity/formal-models) | `exact_dependency_missing_functions` | Import exact `Functions.tla` and rerun. |
-| `dfinity-subnet-splitting-v2` | [upstream](https://github.com/dfinity/formal-models) | `exact_dependency_missing_functions` | Import exact `Functions.tla` and rerun. |
 | `kafka-kraft-kip-853` | [upstream](https://github.com/Vanlightly/kafka-tlaplus) | `exact_dependency_missing_types_module` | Import the exact types module and rerun. |
 | `kafka-kraft-kip-996` | [upstream](https://github.com/Vanlightly/kafka-tlaplus) | `exact_dependency_missing_types_module` | Import the exact types module and rerun. |
 | `ewd687a-diffusing-termination` | [upstream](https://github.com/tlaplus/Examples) | `diagnostic_report_capture_insufficient` | Capture the first error and classify again. |
@@ -81,6 +79,8 @@ Detailed machine-readable evidence paths and provisional flags are in
 | Task | Source | Reason | Action |
 |---|---|---|---|
 | `dfinity-ckbtc` | [upstream](https://github.com/dfinity/formal-models) | `exact_source_spec_evaluation_error` | Replace without repairing transitions. |
+| `dfinity-subnet-splitting-v1` | [upstream](https://github.com/dfinity/formal-models) | `upstream_configs_missing_init_routing_table` | Replace; the exact dependency is now present, but all exact configs omit `INIT_ROUTING_TABLE`. |
+| `dfinity-subnet-splitting-v2` | [upstream](https://github.com/dfinity/formal-models) | `upstream_configs_missing_subnet_id_list` | Replace; the exact dependency is now present, but all exact configs omit `SUBNET_ID_LIST`. |
 | `dijkstra-scholten-termination-checker` | [upstream](https://github.com/tlaplus/Examples) | `wrong_graphs_provider_and_sany_false_success` | Replace duplicate; separately fix provider order and SANY detection. |
 | `etcd-raft-model-checking` | [upstream](https://github.com/etcd-io/raft) | `exact_source_spec_evaluation_and_config_root_errors` | Replace; separately fix config-to-root selection. |
 | `kafka-consumer-group-kip-848` | [upstream](https://github.com/Vanlightly/kafka-tlaplus) | `undocumented_invariant_counterexample` | Replace unless expected-negative evidence is found. |

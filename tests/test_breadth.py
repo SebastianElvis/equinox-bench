@@ -12,6 +12,7 @@ from tla_agent_bench.breadth import (
     BreadthStatus,
     BreadthTask,
     STANDARD_MODULES,
+    config_entry_module,
     dependency_closure,
     import_breadth_task,
     validate_breadth_task,
@@ -176,6 +177,51 @@ def test_inventory_accepts_source_without_local_copy(tmp_path: Path) -> None:
     assert result["prompt_verified"] is False
 
 
+def test_inventory_accepts_source_declared_deadlock_setting() -> None:
+    payload = _payload("0" * 40)
+    source = payload["source"]
+    assert isinstance(source, dict)
+    source["tlc"] = {
+        "check_deadlocks": False,
+        "evidence": {
+            "path": "spec/README.md",
+            "line_start": 1,
+            "line_end": 1,
+        },
+    }
+
+    task = BreadthTask.model_validate(payload)
+
+    assert task.source.check_deadlocks is False
+
+
+def test_disabling_deadlock_check_requires_upstream_evidence() -> None:
+    payload = _payload("0" * 40)
+    source = payload["source"]
+    assert isinstance(source, dict)
+    source["tlc"] = {"check_deadlocks": False}
+
+    with pytest.raises(ValidationError, match="requires exact upstream evidence"):
+        BreadthTask.model_validate(payload)
+
+
+def test_deadlock_evidence_must_be_a_declared_document() -> None:
+    payload = _payload("0" * 40)
+    source = payload["source"]
+    assert isinstance(source, dict)
+    source["tlc"] = {
+        "check_deadlocks": False,
+        "evidence": {
+            "path": "other/README.md",
+            "line_start": 1,
+            "line_end": 1,
+        },
+    }
+
+    with pytest.raises(ValidationError, match="listed in source.documents"):
+        BreadthTask.model_validate(payload)
+
+
 def test_inventory_rejects_noncanonical_category_alias() -> None:
     payload = _payload("0" * 40)
     payload["category"] = "consensus_state_machine_replication"
@@ -212,6 +258,17 @@ def test_dependency_closure_skips_standard_modules(tmp_path: Path) -> None:
         "Nested.tla",
         "Protocol.tla",
     ]
+
+
+def test_config_entry_module_prefers_exact_same_stem_wrapper() -> None:
+    modules = {"spec/Protocol.tla", "spec/Test1.tla"}
+
+    assert config_entry_module("spec/Protocol.tla", "spec/Test1.cfg", modules) == (
+        "spec/Test1.tla"
+    )
+    assert config_entry_module(
+        "spec/Protocol.tla", "spec/model_liveness.cfg", modules
+    ) == "spec/Protocol.tla"
 
 
 def test_dependency_scanner_ignores_comments_and_strings(tmp_path: Path) -> None:
@@ -295,6 +352,36 @@ def test_importer_copies_dependency_closure_verbatim(tmp_path: Path) -> None:
             checkout / item.upstream_path
         ).read_bytes()
         assert item.sha256 == _sha((checkout / item.upstream_path).read_bytes())
+
+
+def test_importer_includes_config_wrapper_dependency_closure(tmp_path: Path) -> None:
+    checkout, _ = _checkout(tmp_path)
+    (checkout / "spec" / "TestHelper.tla").write_text(
+        "---- MODULE TestHelper ----\n====\n", encoding="utf-8"
+    )
+    (checkout / "spec" / "Test1.tla").write_text(
+        "---- MODULE Test1 ----\nEXTENDS Protocol, TestHelper\n====\n",
+        encoding="utf-8",
+    )
+    (checkout / "spec" / "Test1.cfg").write_text(
+        "SPECIFICATION Spec\n", encoding="utf-8"
+    )
+    _git("add", ".", cwd=checkout)
+    _git("commit", "-q", "--no-gpg-sign", "-m", "add wrapper", cwd=checkout)
+    commit = _git("rev-parse", "HEAD", cwd=checkout)
+    payload = _payload(commit)
+    source = payload["source"]
+    assert isinstance(source, dict)
+    source["configs"] = ["spec/Test1.cfg"]
+    inventory = tmp_path / "inventory.yaml"
+    inventory.write_text(yaml.safe_dump(payload), encoding="utf-8")
+
+    task, _ = import_breadth_task(
+        inventory, checkout=checkout, output=tmp_path / "package"
+    )
+
+    imported = {item.upstream_path for item in task.local_files}
+    assert {"spec/Test1.tla", "spec/TestHelper.tla"}.issubset(imported)
 
 
 def test_importer_copies_pinned_external_modules_and_license(tmp_path: Path) -> None:
