@@ -7,17 +7,18 @@ leaf pages. `Key`, `Data`, and `LBA` are finite sets. `MetaSlots` is a
 two-element subset of `LBA`; all other addresses are leaf slots. `MaxTxn`
 bounds transaction identifiers, and `NONE` is an absent sentinel.
 
-Meta pages have exact kind string `"meta"` and contain a transaction number, a
-root address, and a checksum-valid flag. Leaf pages have exact kind string
-`"leaf"` and contain a transaction number, a total key-to-value-or-absent map,
-and a checksum-valid flag.
+Meta pages have exact schema `[kind |-> "meta", txn |-> t, root |-> r,
+ok |-> b]`. Leaf pages have exact schema `[kind |-> "leaf", txn |-> t,
+entries |-> e, ok |-> b]`, where `entries` is the total
+key-to-value-or-absent map. The Boolean `ok` field is the checksum-valid flag.
 
 ## State
 
 `truth` maps each key to every value successfully committed for it. `durable`
-maps each address to its platter page or `NONE`. `inflight` is the set of
-issued, not-yet-durable address/page writes. `next_txn` is the next transaction
-number. `loaded_root` is the recovered leaf address or `NONE`.
+maps each address to its platter page or `NONE`. `inflight` is a set of exact
+records `[lba |-> l, page |-> p]` for issued, not-yet-durable writes.
+`next_txn` is the next transaction number. `loaded_root` is the recovered leaf
+address or `NONE`.
 
 Initially history is empty, every address is unwritten, there are no in-flight
 writes, the next transaction is 1, and no root is loaded.
