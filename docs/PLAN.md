@@ -1010,6 +1010,14 @@ the entire benchmark is finished.
   license, source-presence, evaluated-model authorship, or duplicate-lineage
   gates. Keep qspinlock and the human-authored Block-STM levels as re-audit
   leads only if authoritative prose for their exact modeled variants is found.
+- [x] Recover qspinlock's documentation gate from official Linux design
+  comments and the exact 2018 forward-progress patches. The unchanged
+  GPL-licensed root/config pair passes TLC with deadlock checking enabled:
+  17,448,913 generated states, 6,026,907 distinct states, depth 258, and no
+  error. Import the source-ready `linux-qspinlock` candidate with byte-identical
+  upstream files, a structured source-grounded prompt, observable API,
+  semantic binding, rationale, and diagnostic evidence. Block-STM remains
+  rejected because its paper conflicts with behavior in the pinned model.
 - [x] Complete an additional distributed-source audit over six repositories.
   The BSD-licensed Spire repository contributes two clean unchanged safety
   surfaces in one related consensus lineage: SpireSafe finishes in 62 seconds

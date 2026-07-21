@@ -1,0 +1,51 @@
+schema_version: '0.2'
+artifact_kind: observable_interface
+generation: recovered_authoritative_prose_surface_v1
+task_id: linux-qspinlock
+interface:
+  constants:
+  - CPUS
+  - MAX_NODES
+  - PENDING_LOOPS
+  - defaultInitValue
+  variables:
+  - qspinlock
+  - mcs_lock
+  - priority
+  - ret_trylock
+  - pc
+  actions:
+  - spin_lock(self)
+  - spin_unlock(self)
+  - spin_trylock(self)
+  - spin_lock_slowpath(self)
+  - thread(self)
+  operators:
+  - Init
+  - Next
+  - Spec
+  - TypeInv
+  - ExclInv
+  - LockAny
+  - LockAll
+  - ProcessEnabled(self)
+  - LockVal(l, p, i, c)
+  - ZERO_VAL
+  - LOCKED_VAL
+  - PENDING_VAL
+  - NODE_ZERO
+  - THREADS
+  - Lock(self)
+  - McsNode(p, i)
+  - ProcSet
+  - Perms
+provenance:
+- label: Pinned upstream transition root
+  url: https://github.com/rs3lab/kernel-tla/blob/c8aff149b069ec39e1f676166bcd6285b222c227/qspinlock.tla
+  commit: c8aff149b069ec39e1f676166bcd6285b222c227
+- label: Official Linux operational comments
+  url: https://github.com/torvalds/linux/blob/81d3dc9a349b1e61d77106bbb05a6e6dd29b9d5e/kernel/locking/qspinlock.c
+  commit: 81d3dc9a349b1e61d77106bbb05a6e6dd29b9d5e
+limitations:
+- Name and arity checks do not prove action reachability or behavioral equivalence.
+- Procedure stack and local variables are auxiliary and are not part of the projected state contract.

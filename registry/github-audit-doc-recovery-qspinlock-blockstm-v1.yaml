@@ -1,0 +1,242 @@
+schema_version: "1.0"
+audit_version: github-doc-recovery-qspinlock-blockstm-v1
+generated_at: "2026-07-22"
+
+policy:
+  purpose: >
+    Recover authoritative operational prose for two candidates that previously
+    failed the protocol-documentation gate. The prose must cover the exact
+    pinned model without requiring benchmark authors to add or repair behavior.
+  admission_rules: docs/SOURCE-ADMISSION.md
+  scope: documentation_gate_only
+  no_benchmark_authored_semantics: true
+  note: >
+    Passing this audit does not imply runtime verification or semantic
+    calibration. Those remain separate required gates.
+
+results:
+  - id: rs3lab-linux-qspinlock
+    model_repository: https://github.com/rs3lab/kernel-tla
+    model_commit: c8aff149b069ec39e1f676166bcd6285b222c227
+    model_root:
+      path: qspinlock.tla
+      sha256: da1f15eb8250fd9048831b269c945d16636d7f482a68f75f35484a21c8cf6d9f
+      immutable_url: https://github.com/rs3lab/kernel-tla/blob/c8aff149b069ec39e1f676166bcd6285b222c227/qspinlock.tla
+    model_config:
+      path: qspinlock.cfg
+      sha256: 00c69d45f0e992b170128f2c852a450aed12380593599b4c61ea31b457e8840a
+      immutable_url: https://github.com/rs3lab/kernel-tla/blob/c8aff149b069ec39e1f676166bcd6285b222c227/qspinlock.cfg
+    documentation_bundle:
+      - kind: authoritative_linux_source_design_comments
+        repository: https://github.com/torvalds/linux
+        commit: 81d3dc9a349b1e61d77106bbb05a6e6dd29b9d5e
+        license: GPL-2.0-or-later
+        files:
+          - path: kernel/locking/qspinlock.c
+            sha256: 7e0e4e59fe4a46a49481a47686dbad95552023703145a8ff9dabd8fd3a7ee7ec
+            immutable_url: https://github.com/torvalds/linux/blob/81d3dc9a349b1e61d77106bbb05a6e6dd29b9d5e/kernel/locking/qspinlock.c
+          - path: include/asm-generic/qspinlock.h
+            sha256: f2c2bf2e47fe045f50044c4f55b417e5bf6aa4b8f9681444e54c940c286d093a
+            immutable_url: https://github.com/torvalds/linux/blob/81d3dc9a349b1e61d77106bbb05a6e6dd29b9d5e/include/asm-generic/qspinlock.h
+          - path: include/asm-generic/qspinlock_types.h
+            sha256: d69845188568f40c0d1287ceb1506279e8bf22015d4babd265de36629ac7da60
+            immutable_url: https://github.com/torvalds/linux/blob/81d3dc9a349b1e61d77106bbb05a6e6dd29b9d5e/include/asm-generic/qspinlock_types.h
+      - kind: authoritative_linux_change_note
+        commit: 6512276d97b160d90b53285bd06f7f201459a7e3
+        immutable_url: https://github.com/torvalds/linux/commit/6512276d97b160d90b53285bd06f7f201459a7e3
+        coverage: bounded_pending_to_locked_wait_and_forward_progress_reason
+      - kind: authoritative_linux_change_note
+        commit: 59fb586b4a07b4e1a0ee577140ab4842ba451acd
+        immutable_url: https://github.com/torvalds/linux/commit/59fb586b4a07b4e1a0ee577140ab4842ba451acd
+        coverage: pending_bit_fetch_or_path_and_removal_of_unbounded_cmpxchg_loop
+      - kind: authoritative_linux_change_note
+        commit: c61da58d8a9ba9238250a548f00826eaf44af0f7
+        immutable_url: https://github.com/torvalds/linux/commit/c61da58d8a9ba9238250a548f00826eaf44af0f7
+        coverage: queue_head_claim_without_cmpxchg_loop
+      - kind: model_author_change_notes
+        commits:
+          - commit: eeee4923e8225d1a646dc2a867be3703ea9379aa
+            immutable_url: https://github.com/rs3lab/kernel-tla/commit/eeee4923e8225d1a646dc2a867be3703ea9379aa
+            coverage: model_is_linux_qspinlock_with_forward_progress_changes
+          - commit: 92f30bcc46f364c51f69e9eaf8dd4857a1198eab
+            immutable_url: https://github.com/rs3lab/kernel-tla/commit/92f30bcc46f364c51f69e9eaf8dd4857a1198eab
+            coverage: bounded_pending_handover_parameter
+    behavior_coverage:
+      - behavior: 32_bit_lockword_with_locked_pending_and_encoded_tail_fields
+        status: covered
+        source: linux_qspinlock_types_and_qspinlock_c_comments
+      - behavior: fast_path_trylock_and_byte_unlock
+        status: covered
+        source: linux_asm_generic_qspinlock_header
+      - behavior: bounded_pending_to_locked_optimistic_path
+        status: covered
+        source: linux_commits_6512276_and_59fb586
+      - behavior: fallback_to_per_cpu_per_nesting_level_mcs_nodes
+        status: covered
+        source: linux_qspinlock_c_design_comments
+      - behavior: tail_exchange_predecessor_link_and_local_node_spin
+        status: covered
+        source: linux_qspinlock_c_slowpath_comments
+      - behavior: queue_head_wait_lock_claim_tail_clear_and_successor_wake
+        status: covered
+        source: linux_qspinlock_c_slowpath_comments
+      - behavior: bounded_nested_context_priority_levels
+        status: covered
+        source: linux_qspinlock_c_design_comments_and_model_author_notes
+      - behavior: repeated_lock_critical_section_unlock_workload
+        status: covered_as_model_harness
+        source: pinned_model_process_comment
+    declared_model_boundaries:
+      - native_non_paravirtual_path_only
+      - atomic_operations_are_modeled_without_architecture_specific_memory_order
+      - cmpxchg_retry_loops_are_replaced_by_the_forward_progress_variant
+      - finite_CPUS_MAX_NODES_and_PENDING_LOOPS_come_from_the_upstream_config
+    comparison: >
+      The model follows the native Linux slow path after the April 2018
+      forward-progress changes. It preserves the fast, pending, and MCS queue
+      paths. It abstracts byte layout and memory barriers into atomic state
+      updates and omits paravirtual operations. These are explicit scope
+      boundaries, not missing protocol transitions.
+    runtime:
+      status: pass
+      environment:
+        image: tla-agent-bench@sha256:d1725714d63d742b3ee753b09c3259f0a28024a6d22c8fbd9803c198aba2582a
+        network: none
+        cpus: 8
+        memory_limit_gb: 16
+        java: Eclipse_Adoptium_21.0.11
+        tla_tools: "1.7.4; TLC2 2.19 rev 5a47802"
+        tla2tools_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+      command: >-
+        java -Xmx14g -XX:+UseParallelGC -cp /opt/tla/tla2tools.jar
+        tlc2.TLC -workers 8 -metadir /tmp/states -config
+        /task/qspinlock.cfg /task/qspinlock.tla
+      source_unchanged: true
+      config_unchanged: true
+      deadlock_checking: enabled
+      fingerprint_index: 12
+      seed: 3069951936902859964
+      exit_code: 0
+      elapsed_seconds: 84
+      generated_states: 17448913
+      distinct_states: 6026907
+      states_left_on_queue: 0
+      depth: 258
+      result: no_error
+    source_smoke:
+      path: breadth-tasks/linux-qspinlock/source-smoke.json
+      diagnostic_only: true
+      passed: true
+      coverage_enabled: true
+      elapsed_seconds: 224.10279062530026
+      required_api_names: pass
+      action_coverage: pass
+    imported_package: breadth-tasks/linux-qspinlock
+    decision: source_ready
+    recommendation: proceed_to_semantic_calibration
+    confidence: high
+
+  - id: yihuang-blockstm-tx
+    model_repository: https://github.com/yihuang/blockstm-spec
+    model_commit: 7c52557d8480a3587c3cee6dbdacf92fd0be5c56
+    model_root:
+      path: Tx.tla
+      sha256: dd98b4d26f2ff75991e5397c112959a3b58ceca910965c587e64994897067353
+      immutable_url: https://github.com/yihuang/blockstm-spec/blob/7c52557d8480a3587c3cee6dbdacf92fd0be5c56/Tx.tla
+    candidate_documentation:
+      - kind: primary_research_paper
+        title: "Block-STM: Scaling Blockchain Execution by Turning Ordering Curse to a Performance Blessing"
+        version: arXiv_2203.06871v2
+        immutable_url: https://arxiv.org/pdf/2203.06871v2
+        pdf_sha256: 5d3ffc033615f22073e912f0fdc166e5bf0a6310b8d2fdc769c799a035177e8e
+        coverage: >
+          Preset transaction order, multi-version reads, read/write sets,
+          validation, incarnation numbers, abort and re-execution, scheduler
+          counters, and sequential-equivalent final state.
+      - kind: model_author_change_note
+        commit: 2461115edb196343ab4788c5de37271d3692b6f1
+        immutable_url: https://github.com/yihuang/blockstm-spec/commit/2461115edb196343ab4788c5de37271d3692b6f1
+        coverage: states_that_the_model_does_not_yet_use_estimate_markers
+      - kind: model_author_change_note
+        commit: 01a7c835b6edd2acbe8431e74f79d2e3fbf56099
+        immutable_url: https://github.com/yihuang/blockstm-spec/commit/01a7c835b6edd2acbe8431e74f79d2e3fbf56099
+        coverage: arbitrary_multi_key_read_and_write_patterns
+    behavior_coverage:
+      - behavior: fixed_serial_order_and_highest_lower_transaction_read
+        status: covered
+      - behavior: execution_read_set_validation_abort_and_incarnation_increment
+        status: covered_at_algorithm_level
+      - behavior: synthetic_transaction_generator_and_sum_plus_one_write_function
+        status: not_covered
+      - behavior: clearing_the_aborted_transactions_overlay
+        status: not_covered
+      - behavior: rolling_TryCommit_action_and_commit_idx
+        status: contradicted_by_primary_paper
+        detail: >
+          The paper says Block-STM commits the block lazily and checks global
+          completion. The TLA+ root advances an explicit commit index whenever
+          the next transaction is clean and executed.
+      - behavior: omission_of_estimate_markers_and_dependency_waiting
+        status: omission_named_but_replacement_behavior_not_documented
+    comparison: >
+      The paper documents the production Block-STM algorithm, but Tx.tla is a
+      smaller semantic variant. It removes estimates and dependency waiting,
+      clears an aborted overlay, adds an explicit rolling commit action, and
+      uses a synthetic transaction function absent from the paper. Author
+      commit notes name some changes but do not give a complete operational
+      design. A curator would still need to infer behavior from TLA+ code.
+    decision: rejected
+    rejection_codes: [missing_protocol_docs, prompt_not_self_contained]
+    confidence: high
+
+  - id: yihuang-blockstm-executor
+    model_repository: https://github.com/yihuang/blockstm-spec
+    model_commit: 7c52557d8480a3587c3cee6dbdacf92fd0be5c56
+    model_root:
+      path: Executor.tla
+      sha256: d7aada192f1c9637a7024b3baebeef0ce5e6d2b50139eb9031aeec0700531382
+      immutable_url: https://github.com/yihuang/blockstm-spec/blob/7c52557d8480a3587c3cee6dbdacf92fd0be5c56/Executor.tla
+    candidate_documentation:
+      - kind: primary_research_paper
+        title: "Block-STM: Scaling Blockchain Execution by Turning Ordering Curse to a Performance Blessing"
+        version: arXiv_2203.06871v2
+        immutable_url: https://arxiv.org/pdf/2203.06871v2
+        pdf_sha256: 5d3ffc033615f22073e912f0fdc166e5bf0a6310b8d2fdc769c799a035177e8e
+    behavior_coverage:
+      - behavior: per_executor_execution_and_validation_tasks
+        status: covered
+      - behavior: execution_and_validation_counters_with_lower_index_priority
+        status: covered
+      - behavior: active_task_count_and_completion_check
+        status: covered_at_algorithm_level
+      - behavior: no_two_executors_execute_the_same_transaction
+        status: covered
+      - behavior: validation_index_reset_after_abort_or_new_write_location
+        status: covered
+      - behavior: validation_wave_and_tx_validated_wave_ghost_state
+        status: not_covered
+      - behavior: executor_specific_rolling_TryCommit_and_termination_guard
+        status: contradicted_or_not_covered
+      - behavior: inherited_Tx_abort_memory_and_synthetic_transaction_semantics
+        status: not_covered
+    comparison: >
+      The paper is close to the execution/validation counter scheduler, but the
+      pinned Executor root inherits every undocumented Tx semantic difference.
+      It also adds validation-wave state and requires its model-specific rolling
+      commit index before executor termination. The paper cannot determine
+      these actions, so it cannot support an exact standalone prompt.
+    decision: rejected
+    rejection_codes: [missing_protocol_docs, prompt_not_self_contained]
+    confidence: high
+
+summary:
+  candidates_checked: 3
+  documentation_gate_pass: [rs3lab-linux-qspinlock]
+  source_ready: [rs3lab-linux-qspinlock]
+  rejected: [yihuang-blockstm-tx, yihuang-blockstm-executor]
+  conclusion: >
+    Official Linux source comments and the exact forward-progress patch notes
+    recover qspinlock's documentation gate, and its unchanged finite config
+    finishes cleanly under the pinned checker. The Block-STM paper is
+    authoritative for the production algorithm but not for the pinned
+    simplified TLA+ variant.
