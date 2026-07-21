@@ -1,0 +1,501 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": false,
+    "audited_config_binding_retry": false,
+    "audited_configured_spec_alias_retry": false,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "audited_timeout_retry": false,
+    "config_binding_policy": "disabled",
+    "configured_spec_alias_policy": "disabled",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_retry_policy": "disabled",
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-21",
+  "official_pass": null,
+  "probe_version": "declared-surface-replacements-next5-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "9ac07be0293aa7aa7ea00d82a6b8ea38c4eb90137c4f80279bfbdc57901ad1a0",
+    "classification": null,
+    "count": 5,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "explicit_task_ids": [
+      "evolv-bft-byzantine-core",
+      "fortress-rollback-input-queue",
+      "one-shot-primary-backup-replication",
+      "wasp-asynchronous-verifiable-secret-sharing",
+      "wasp-bracha-reliable-broadcast"
+    ],
+    "frozen_input": null,
+    "frozen_input_sha256": null,
+    "frozen_task_ids": null,
+    "init_next_resolution_policy": "textual_root_definitions_only",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "explicit_named_parser_supported_no_contract_surfaces_v1"
+  },
+  "summary": {
+    "by_classification": {
+      "infrastructure_error": 1,
+      "pass": 4
+    },
+    "tasks": 5
+  },
+  "tasks": [
+    {
+      "classification": "pass",
+      "config_local_path": "upstream/spec.cfg",
+      "config_sha256": "f25dabf142b9c5b8a4acde12edfbeb7596ca21ad16d1ee22a6275d98bc8074dd",
+      "config_upstream_path": "spec.cfg",
+      "constants": [],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 26,
+          "distinct_states": 28455,
+          "duration_seconds": 1.8250266679999996,
+          "states_generated": 96532,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 26,
+          "distinct_states": 28455,
+          "duration_seconds": 2.01390021,
+          "states_generated": 96532,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "distributed",
+      "error": null,
+      "header_rename": {
+        "byte_start": 12,
+        "candidate_sha256": "6df134e8aff74c5c2629e8de641b480abc8e1f17b6289856ac4b10daf9892a2e",
+        "from": "spec",
+        "reversible_header_only": true,
+        "source_sha256": "fd6ea2633d27bc1201a5420ec9f049c7fc8034019f47a99bb09671bf664c95d3",
+        "to": "Solution"
+      },
+      "init_next_operator_evidence": {
+        "mode": "textual_root_definitions_v1",
+        "operators": {
+          "init": "Init",
+          "next": "Next"
+        },
+        "root": {
+          "module": "spec",
+          "source_path": "breadth-tasks/one-shot-primary-backup-replication/upstream/spec.tla",
+          "source_sha256": "fd6ea2633d27bc1201a5420ec9f049c7fc8034019f47a99bb09671bf664c95d3"
+        }
+      },
+      "manifest_path": "breadth-tasks/one-shot-primary-backup-replication/breadth-task.yaml",
+      "module_name": "spec",
+      "official_pass": null,
+      "operator_export_candidate_rank": 1,
+      "package_path": "breadth-tasks/one-shot-primary-backup-replication",
+      "scope": {
+        "constants_only": "",
+        "constants_only_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "source_config_local_path": "upstream/spec.cfg",
+        "source_config_sha256": "f25dabf142b9c5b8a4acde12edfbeb7596ca21ad16d1ee22a6275d98bc8074dd",
+        "source_config_upstream_path": "spec.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 7060,
+      "source_path": "breadth-tasks/one-shot-primary-backup-replication/upstream/spec.tla",
+      "source_sha256": "fd6ea2633d27bc1201a5420ec9f049c7fc8034019f47a99bb09671bf664c95d3",
+      "surface_audit_evidence": {
+        "classification": "high_confidence_declared_surface",
+        "mode": "explicit_named_parser_supported_no_contract_surfaces_v1",
+        "parser": {
+          "issues": [],
+          "supported": true
+        },
+        "semantic_contract_present": false
+      },
+      "task_id": "one-shot-primary-backup-replication",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "action",
+        "clientPrimary",
+        "crashed",
+        "fifo",
+        "nextGUID",
+        "responses",
+        "servers",
+        "value"
+      ]
+    },
+    {
+      "classification": "infrastructure_error",
+      "config_local_path": "upstream/packages/gpa/rbc/bracha/BrachaRBC_N4F1.cfg",
+      "config_sha256": "0f44a2a559735a4366a7dabf9ac4d0035a207962fac516d89c2badad9648dfe8",
+      "config_upstream_path": "packages/gpa/rbc/bracha/BrachaRBC_N4F1.cfg",
+      "constants": [
+        "CN",
+        "FN",
+        "Value"
+      ],
+      "directions": {},
+      "docker_returncode": 1,
+      "domain": "distributed",
+      "error": "{\n  \"valid\": false,\n  \"error\": \"undeclared root-level finite operator override: NotValue\"\n}\n",
+      "header_rename": {
+        "byte_start": 39,
+        "candidate_sha256": "a5ee6269a0ba09cb39ffd3dd7ddb647fa17d920945a95ebb68f6f0eb2cae7b80",
+        "from": "BrachaRBC",
+        "reversible_header_only": true,
+        "source_sha256": "a337b8471c6a2a133dfd503802746482e98e76acda6ce2b7d67606d855ed3eb4",
+        "to": "Solution"
+      },
+      "init_next_operator_evidence": {
+        "mode": "textual_root_definitions_v1",
+        "operators": {
+          "init": "Init",
+          "next": "Next"
+        },
+        "root": {
+          "module": "BrachaRBC",
+          "source_path": "breadth-tasks/wasp-bracha-reliable-broadcast/upstream/packages/gpa/rbc/bracha/BrachaRBC.tla",
+          "source_sha256": "a337b8471c6a2a133dfd503802746482e98e76acda6ce2b7d67606d855ed3eb4"
+        }
+      },
+      "manifest_path": "breadth-tasks/wasp-bracha-reliable-broadcast/breadth-task.yaml",
+      "module_name": "BrachaRBC",
+      "official_pass": null,
+      "operator_export_candidate_rank": 2,
+      "package_path": "breadth-tasks/wasp-bracha-reliable-broadcast",
+      "scope": {
+        "constants_only": "CONSTANTS\n    CN = {n_1, n_2, n_3}\n    FN = {n_4}\n    Value = {v_1, v_2}\n    NotValue = NotValue",
+        "constants_only_sha256": "c39fc540ba004c9372d714a797cdf120670af607093bef29955f291254ef5ffe",
+        "source_config_local_path": "upstream/packages/gpa/rbc/bracha/BrachaRBC_N4F1.cfg",
+        "source_config_sha256": "0f44a2a559735a4366a7dabf9ac4d0035a207962fac516d89c2badad9648dfe8",
+        "source_config_upstream_path": "packages/gpa/rbc/bracha/BrachaRBC_N4F1.cfg"
+      },
+      "selection_rank": 2,
+      "semantic_equivalence_assessed": null,
+      "semantic_pass": null,
+      "source_bytes": 8795,
+      "source_path": "breadth-tasks/wasp-bracha-reliable-broadcast/upstream/packages/gpa/rbc/bracha/BrachaRBC.tla",
+      "source_sha256": "a337b8471c6a2a133dfd503802746482e98e76acda6ce2b7d67606d855ed3eb4",
+      "surface_audit_evidence": {
+        "classification": "high_confidence_declared_surface",
+        "mode": "explicit_named_parser_supported_no_contract_surfaces_v1",
+        "parser": {
+          "issues": [],
+          "supported": true
+        },
+        "semantic_contract_present": false
+      },
+      "task_id": "wasp-bracha-reliable-broadcast",
+      "toolchain": null,
+      "variables": [
+        "bcNode",
+        "bcValue",
+        "msgs",
+        "output",
+        "predicate"
+      ]
+    },
+    {
+      "classification": "pass",
+      "config_local_path": "upstream/packages/gpa/acss/WaspACSS_N4F1_DealerFair.cfg",
+      "config_sha256": "afe847b41c559b8a14a7f6d33eff077b796c89e9e1b199d46c2f0501511584de",
+      "config_upstream_path": "packages/gpa/acss/WaspACSS_N4F1_DealerFair.cfg",
+      "constants": [
+        "Dealer",
+        "Faulty",
+        "Nodes"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 12,
+          "distinct_states": 298,
+          "duration_seconds": 1.4790624169999997,
+          "states_generated": 7887,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 12,
+          "distinct_states": 298,
+          "duration_seconds": 1.4479760419999996,
+          "states_generated": 7887,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "distributed",
+      "error": null,
+      "header_rename": {
+        "byte_start": 36,
+        "candidate_sha256": "fcb44fa657e21c67f5f133e7618e13c865fa56c4fc0f457dbcc0933e18f69110",
+        "from": "WaspACSS",
+        "reversible_header_only": true,
+        "source_sha256": "75d80353aeac885112e6999b2041b630ddd3e6e1b717a6d24e0405d295378644",
+        "to": "Solution"
+      },
+      "init_next_operator_evidence": {
+        "mode": "textual_root_definitions_v1",
+        "operators": {
+          "init": "Init",
+          "next": "Next"
+        },
+        "root": {
+          "module": "WaspACSS",
+          "source_path": "breadth-tasks/wasp-asynchronous-verifiable-secret-sharing/upstream/packages/gpa/acss/WaspACSS.tla",
+          "source_sha256": "75d80353aeac885112e6999b2041b630ddd3e6e1b717a6d24e0405d295378644"
+        }
+      },
+      "manifest_path": "breadth-tasks/wasp-asynchronous-verifiable-secret-sharing/breadth-task.yaml",
+      "module_name": "WaspACSS",
+      "official_pass": null,
+      "operator_export_candidate_rank": 3,
+      "package_path": "breadth-tasks/wasp-asynchronous-verifiable-secret-sharing",
+      "scope": {
+        "constants_only": "CONSTANTS\n    Nodes = {n1, n2, n3, n4}\n    Faulty = {n4}\n    Dealer = n1",
+        "constants_only_sha256": "72c91d2506c8ad460210ec520d1bca2ccefd5f7c3fd9a900dddf17ef37b3b640",
+        "source_config_local_path": "upstream/packages/gpa/acss/WaspACSS_N4F1_DealerFair.cfg",
+        "source_config_sha256": "afe847b41c559b8a14a7f6d33eff077b796c89e9e1b199d46c2f0501511584de",
+        "source_config_upstream_path": "packages/gpa/acss/WaspACSS_N4F1_DealerFair.cfg"
+      },
+      "selection_rank": 3,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 9668,
+      "source_path": "breadth-tasks/wasp-asynchronous-verifiable-secret-sharing/upstream/packages/gpa/acss/WaspACSS.tla",
+      "source_sha256": "75d80353aeac885112e6999b2041b630ddd3e6e1b717a6d24e0405d295378644",
+      "surface_audit_evidence": {
+        "classification": "high_confidence_declared_surface",
+        "mode": "explicit_named_parser_supported_no_contract_surfaces_v1",
+        "parser": {
+          "issues": [],
+          "supported": true
+        },
+        "semantic_contract_present": false
+      },
+      "task_id": "wasp-asynchronous-verifiable-secret-sharing",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "msgs"
+      ]
+    },
+    {
+      "classification": "pass",
+      "config_local_path": "upstream/tla/EvolvbftByzantine_mini.cfg",
+      "config_sha256": "7f10c8e971f5de2d0286f11646d5f3e976f483a0eef8b7e4d5609c84fc30489d",
+      "config_upstream_path": "tla/EvolvbftByzantine_mini.cfg",
+      "constants": [
+        "F",
+        "MAX_BLOCKS",
+        "N",
+        "VIEWS"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 20,
+          "distinct_states": 224502,
+          "duration_seconds": 53.94799777499999,
+          "states_generated": 1965203,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 20,
+          "distinct_states": 224502,
+          "duration_seconds": 54.104121066000005,
+          "states_generated": 1965203,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "distributed",
+      "error": null,
+      "header_rename": {
+        "byte_start": 30,
+        "candidate_sha256": "87bb4720260a31c97009afa7553058710d044e01d6b697edf7c065a577638c39",
+        "from": "EvolvbftByzantine",
+        "reversible_header_only": true,
+        "source_sha256": "7b015f7ffb4f29fd4e26bced1586426e34640c703ba6c0b47c3e442d80feb135",
+        "to": "Solution"
+      },
+      "init_next_operator_evidence": {
+        "mode": "textual_root_definitions_v1",
+        "operators": {
+          "init": "Init",
+          "next": "Next"
+        },
+        "root": {
+          "module": "EvolvbftByzantine",
+          "source_path": "breadth-tasks/evolv-bft-byzantine-core/upstream/tla/EvolvbftByzantine.tla",
+          "source_sha256": "7b015f7ffb4f29fd4e26bced1586426e34640c703ba6c0b47c3e442d80feb135"
+        }
+      },
+      "manifest_path": "breadth-tasks/evolv-bft-byzantine-core/breadth-task.yaml",
+      "module_name": "EvolvbftByzantine",
+      "official_pass": null,
+      "operator_export_candidate_rank": 4,
+      "package_path": "breadth-tasks/evolv-bft-byzantine-core",
+      "scope": {
+        "constants_only": "CONSTANTS\n  N = 4\n  F = 1\n  VIEWS = 2\n  MAX_BLOCKS = 2",
+        "constants_only_sha256": "564bd89eb5499016bfd383663713e0f91fa672425757565dd31839ecced28f0a",
+        "source_config_local_path": "upstream/tla/EvolvbftByzantine_mini.cfg",
+        "source_config_sha256": "7f10c8e971f5de2d0286f11646d5f3e976f483a0eef8b7e4d5609c84fc30489d",
+        "source_config_upstream_path": "tla/EvolvbftByzantine_mini.cfg"
+      },
+      "selection_rank": 4,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 11014,
+      "source_path": "breadth-tasks/evolv-bft-byzantine-core/upstream/tla/EvolvbftByzantine.tla",
+      "source_sha256": "7b015f7ffb4f29fd4e26bced1586426e34640c703ba6c0b47c3e442d80feb135",
+      "surface_audit_evidence": {
+        "classification": "high_confidence_declared_surface",
+        "mode": "explicit_named_parser_supported_no_contract_surfaces_v1",
+        "parser": {
+          "issues": [],
+          "supported": true
+        },
+        "semantic_contract_present": false
+      },
+      "task_id": "evolv-bft-byzantine-core",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "blocks",
+        "commitQC",
+        "decided",
+        "lockedQC",
+        "tcs",
+        "timeouts",
+        "view",
+        "votes"
+      ]
+    },
+    {
+      "classification": "pass",
+      "config_local_path": "upstream/specs/tla/InputQueue.cfg",
+      "config_sha256": "dc5e74b521ad02ca2b7680922d07cb12f54ea82d7eb9c73248b4a6f6c3a8cd79",
+      "config_upstream_path": "specs/tla/InputQueue.cfg",
+      "constants": [
+        "MAX_FRAME",
+        "NULL_FRAME",
+        "QUEUE_LENGTH"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 11,
+          "distinct_states": 56540,
+          "duration_seconds": 11.412047881000007,
+          "states_generated": 1124482,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 11,
+          "distinct_states": 56540,
+          "duration_seconds": 11.414940505000004,
+          "states_generated": 1124482,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "concurrent",
+      "error": null,
+      "header_rename": {
+        "byte_start": 38,
+        "candidate_sha256": "18e935b57d9de72400b44e8d73a4c9a51af47f4e4297bcf27ef028871f7e45f0",
+        "from": "InputQueue",
+        "reversible_header_only": true,
+        "source_sha256": "c31cd28c08707e2d657361baa48ee6163d8ec9fcb66ec21a4ee4600cc6485507",
+        "to": "Solution"
+      },
+      "init_next_operator_evidence": {
+        "mode": "textual_root_definitions_v1",
+        "operators": {
+          "init": "Init",
+          "next": "Next"
+        },
+        "root": {
+          "module": "InputQueue",
+          "source_path": "breadth-tasks/fortress-rollback-input-queue/upstream/specs/tla/InputQueue.tla",
+          "source_sha256": "c31cd28c08707e2d657361baa48ee6163d8ec9fcb66ec21a4ee4600cc6485507"
+        }
+      },
+      "manifest_path": "breadth-tasks/fortress-rollback-input-queue/breadth-task.yaml",
+      "module_name": "InputQueue",
+      "official_pass": null,
+      "operator_export_candidate_rank": 5,
+      "package_path": "breadth-tasks/fortress-rollback-input-queue",
+      "scope": {
+        "constants_only": "CONSTANT QUEUE_LENGTH = 3\nCONSTANT MAX_FRAME = 4\nCONSTANT NULL_FRAME = 999",
+        "constants_only_sha256": "f57684ebaa35120a36f1eac156bdd808923b11b2dee6013dad3c71d19b071d4e",
+        "source_config_local_path": "upstream/specs/tla/InputQueue.cfg",
+        "source_config_sha256": "dc5e74b521ad02ca2b7680922d07cb12f54ea82d7eb9c73248b4a6f6c3a8cd79",
+        "source_config_upstream_path": "specs/tla/InputQueue.cfg"
+      },
+      "selection_rank": 5,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 29019,
+      "source_path": "breadth-tasks/fortress-rollback-input-queue/upstream/specs/tla/InputQueue.tla",
+      "source_sha256": "c31cd28c08707e2d657361baa48ee6163d8ec9fcb66ec21a4ee4600cc6485507",
+      "surface_audit_evidence": {
+        "classification": "high_confidence_declared_surface",
+        "mode": "explicit_named_parser_supported_no_contract_surfaces_v1",
+        "parser": {
+          "issues": [],
+          "supported": true
+        },
+        "semantic_contract_present": false
+      },
+      "task_id": "fortress-rollback-input-queue",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "firstIncorrectFrame",
+        "frameDelay",
+        "freezeFrame",
+        "frozen",
+        "head",
+        "inputs",
+        "lastAddedFrame",
+        "lastConfirmedInput",
+        "lastRequestedFrame",
+        "length",
+        "tail"
+      ]
+    }
+  ]
+}

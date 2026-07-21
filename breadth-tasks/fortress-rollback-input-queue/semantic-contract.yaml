@@ -1,0 +1,22 @@
+schema_version: '1.0'
+oracle_module: InputQueue
+candidate_module: Solution
+constants:
+- MAX_FRAME
+- NULL_FRAME
+- QUEUE_LENGTH
+variables:
+- firstIncorrectFrame
+- frameDelay
+- freezeFrame
+- frozen
+- head
+- inputs
+- lastAddedFrame
+- lastConfirmedInput
+- lastRequestedFrame
+- length
+- tail
+init_operator: Init
+next_operator: Next
+allow_stuttering: true

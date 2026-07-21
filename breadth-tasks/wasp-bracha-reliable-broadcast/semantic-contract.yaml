@@ -1,0 +1,18 @@
+schema_version: '1.0'
+oracle_module: BrachaRBC
+candidate_module: Solution
+constants:
+- CN
+- FN
+- Value
+variables:
+- bcNode
+- bcValue
+- msgs
+- output
+- predicate
+nullary_operator_overrides:
+  NotValue: NotValue
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
