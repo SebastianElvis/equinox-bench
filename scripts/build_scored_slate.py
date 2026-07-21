@@ -23,17 +23,17 @@ from tla_agent_bench.io import load_model  # noqa: E402
 
 OUTPUT = ROOT / "registry" / "scored-slate.yaml"
 GENERATED_AT = "2026-07-21"
-EXPECTED_PACKAGE_COUNT = 170
+EXPECTED_PACKAGE_COUNT = 180
 EXPECTED_SCORED_COUNT = 150
-EXPECTED_PROVISIONAL_LICENSE_COUNT = 6
+EXPECTED_PROVISIONAL_LICENSE_COUNT = 0
 HARD_PILOT_SIZE = 24
 TOP_METRIC_COUNT = 8
 PROVISIONAL_LICENSE = "license_pending_private_calibration_only"
 RESERVE_IDS = (
-    "bully-leader-election",
-    "resource-allocator-refinement",
-    "scheduling-resource-allocator",
-    "simple-resource-allocator",
+    "armonik-object-processing-1",
+    "armonik-object-processing-2",
+    "armonik-object-processing-3",
+    "armonik-session-processing-1",
 )
 REPLACEMENTS = {
     "abstract-thread-barrier": "julia-scheduler-wakeup",
@@ -58,6 +58,16 @@ REPLACEMENTS = {
         "minimalstdlib-lockfree-skiplist-reclamation"
     ),
     "zookeeper-fast-leader-election": "alexander-dual-writes-vector-clock",
+    "alpha-memory-load-store": "safeatomic-atomic-visibility",
+    "alpha-memory-barrier": "safeatomic-checksum-sidecar",
+    "alpha-memory-llsc": "armonik-task-processing-1",
+    "alpha-memory-llsc-barrier": "simple-resource-allocator",
+    "alpha-memory-full": "scheduling-resource-allocator",
+    "wildfire-cache-coherence": "resource-allocator-refinement",
+    "cometbft-light-client-verification": "peter-zeller-reliable-broadcast",
+    "cometbft-proposer-based-timestamp": "one-shot-chain-replication",
+    "crash-fault-folklore-broadcast": "wasp-consensus-journal-recovery",
+    "cometbft-light-client-supervisor": "bully-leader-election",
 }
 RETIRED_REPLACED_IDS = tuple(sorted(REPLACEMENTS))
 VSR_ANCHORS = (

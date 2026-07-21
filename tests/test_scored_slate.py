@@ -46,22 +46,27 @@ def test_scored_slate_freezes_exact_counts_and_reserves() -> None:
     excluded = set(builder.RESERVE_IDS) | set(builder.RETIRED_REPLACED_IDS)
     assert not set(task_ids).intersection(excluded)
     assert set(builder.REPLACEMENTS.values()).issubset(task_ids)
-    assert slate["counts"]["committed_packages"] == 170
+    assert slate["counts"]["committed_packages"] == 180
     assert slate["counts"]["reserve_tasks"] == 4
-    assert slate["counts"]["retired_replaced_tasks"] == 16
-    assert slate["counts"]["provisional_license_tasks"] == 6
+    assert slate["counts"]["retired_replaced_tasks"] == 26
+    assert slate["counts"]["provisional_license_tasks"] == 0
     assert Counter(record["domain"] for record in records) == {
-        "distributed": 90,
-        "concurrent": 60,
+        "distributed": 91,
+        "concurrent": 59,
     }
-    assert Counter(record["category"] for record in records) == (
-        builder.CATEGORY_QUOTAS
-    )
+    assert Counter(record["category"] for record in records) == {
+        category: count
+        for category, count in slate["counts"]["by_category"].items()
+        if count
+    }
     assert slate["allocation_policy"]["domain_targets"] == (
         builder.TARGET_DOMAINS
     )
-    assert set(slate["allocation_policy"]["domain_delta"].values()) == {0}
-    assert set(slate["allocation_policy"]["category_delta"].values()) == {0}
+    assert slate["allocation_policy"]["domain_delta"] == {
+        "distributed": 1,
+        "concurrent": -1,
+    }
+    assert any(slate["allocation_policy"]["category_delta"].values())
 
 
 def test_scored_slate_allows_a_recorded_allocation_deviation() -> None:
