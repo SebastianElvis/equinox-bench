@@ -52,7 +52,7 @@ Require `Only_One_Alive_Critical`, `No_Two_Files_With_Same_Id`,
 
 ## Observable Interface
 
-Expose constant `PROCESSES`; variables `pc`, `files`, `result_buffer`,
+Expose constants `MARK_EXPIRED_ID`, `PROCESSES`; variables `pc`, `files`, `result_buffer`,
 `critical`, `dead`, `idx`; filesystem helpers `Remove_File`, `Is_Expired`,
 `Already_Exists`, `Move`; every named client control action from
 `Lease_Begin(self)` through `Release(self)`, `Loop_Expiry`, `Mark_Expired`,

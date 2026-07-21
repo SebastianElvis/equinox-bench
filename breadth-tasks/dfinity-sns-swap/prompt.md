@@ -66,7 +66,8 @@ liveness properties.
   ABORTED, COMMITTED, SWAP_PRINCIPAL, GOVERNANCE_PRINCIPAL,
   PIDS_REFRESH_BUYER_TOKEN, PIDS_FINALIZE, PIDS_REFUND_ICP,
   PID_ICP_USER_TRANSFER, PID_ICP_LEDGER_ERROR, PID_ICP_LEDGER,
-  PID_SNS_LEDGER, PID_SNS_LEDGER_ERROR, PID_COMMIT, PID_ABORT`
+  PID_SNS_LEDGER, PID_SNS_LEDGER_ERROR, PID_COMMIT, PID_ABORT,
+  defaultInitValue`
 - Variables: `lifecycle, buyers, neuron_recipes, icp_balances, sns_balances,
   swap_to_icp_ledger, icp_ledger_to_swap, swap_to_sns_ledger,
   sns_ledger_to_swap, pc, account, remaining_buyers, next_buyer,
