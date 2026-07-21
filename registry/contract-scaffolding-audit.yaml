@@ -3,7 +3,7 @@ audit_version: contract-scaffolding-surface-150-v1
 generated_at: '2026-07-21'
 source_slate:
   path: registry/scored-slate.yaml
-  sha256: c713b8e888e5f83a6731e2a5b04c06b3f6eaaa0057e483ddb964182451199367
+  sha256: fd7b4e1f1466e449d6fecd4b21761fb1d28dce1420f5ad56ef8aefb45d075371
   slate_version: breadth-calibration-150-v1
 policy:
   basis: Committed HEAD bytes of each imported root and structured prompt Observable
@@ -19,91 +19,14 @@ summary:
   parser_unsupported: 3
   semantic_contract_present: 67
   remaining_without_contract: 83
-  high_confidence_without_contract: 49
+  high_confidence_without_contract: 50
   by_classification:
-    high_confidence_declared_surface: 109
-    partial_declared_surface_mentions: 12
+    high_confidence_declared_surface: 110
+    partial_declared_surface_mentions: 11
     no_declared_surface_mentions: 11
     empty_top_level_surface: 15
     unsupported_parser_case: 3
 tasks:
-- task_id: abstract-thread-barrier
-  domain: concurrent
-  category: scheduling_work_stealing_barriers
-  manifest_path: breadth-tasks/abstract-thread-barrier/breadth-task.yaml
-  root:
-    upstream_path: specifications/barriers/APBarrier.tla
-    local_path: breadth-tasks/abstract-thread-barrier/upstream/specifications/barriers/APBarrier.tla
-    sha256: 09e60969912d06bdbb88e391d821acb8e29718f78e6a15352a758ea826f4090a
-    module_name: APBarrier
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - N
-    variables:
-    - pc
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/abstract-thread-barrier/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - API
-    - Auxiliary
-    - BarrierProperty
-    - Constants
-    - INVARIANT
-    - Init
-    - Initialization
-    - N
-    - Next
-    - Preserve
-    - Property
-    - Required
-    - SPECIFICATION
-    - Spec
-    - TypeOK
-    - Upstream
-    - Variables
-    - actions
-    - allowed
-    - and
-    - are
-    - b0
-    - b1
-    - checker
-    - entry
-    - exactly
-    - helper
-    - legacy
-    - nullary
-    - observable
-    - operators
-    - pc
-    - points
-    - present
-    - self
-    - signatures
-    - specification
-    - state
-    - this
-    - transition
-    - upstream
-    mentioned_constants:
-    - N
-    mentioned_variables:
-    - pc
-    missing_constants: []
-    missing_variables: []
-    coverage:
-      mentioned: 2
-      declared: 2
-  classification: high_confidence_declared_surface
-  semantic_contract_evidence:
-    present: true
-    path: breadth-tasks/abstract-thread-barrier/semantic-contract.yaml
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
 - task_id: aiorwlock-current-production
   domain: concurrent
   category: mutual_exclusion_locks
@@ -3098,6 +3021,93 @@ tasks:
     path: breadth-tasks/ccf-raft-model-checking/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
+- task_id: cf1s-one-step-crash-consensus
+  domain: distributed
+  category: consensus_smr
+  manifest_path: breadth-tasks/cf1s-one-step-crash-consensus/breadth-task.yaml
+  root:
+    upstream_path: specifications/cf1s-folklore/cf1s_folklore.tla
+    local_path: breadth-tasks/cf1s-one-step-crash-consensus/upstream/specifications/cf1s-folklore/cf1s_folklore.tla
+    sha256: 50dec6842e4af32c020bf0d72dd2c7b11cc89b574218aa206c23c04ad3d1e7e2
+    module_name: cf1s_folklore
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants:
+    - F
+    - N
+    - T
+    variables:
+    - nFaulty
+    - nRcvd0
+    - nRcvd1
+    - nSnt0
+    - nSnt0F
+    - nSnt1
+    - nSnt1F
+    - pc
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/cf1s-one-step-crash-consensus/PROMPT.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Decide
+    - Expose
+    - F
+    - Faulty
+    - Init
+    - Init0
+    - Init1
+    - N
+    - NTF
+    - Next
+    - OneStep0_Ltl
+    - OneStep1_Ltl
+    - Proc
+    - Propose
+    - Receive
+    - Spec
+    - Status
+    - T
+    - TypeOK
+    - and
+    - constants
+    - i
+    - nFaulty
+    - nRcvd0
+    - nRcvd1
+    - nSnt0
+    - nSnt0F
+    - nSnt1
+    - nSnt1F
+    - operators
+    - pc
+    - variables
+    - vars
+    mentioned_constants:
+    - F
+    - N
+    - T
+    mentioned_variables:
+    - nFaulty
+    - nRcvd0
+    - nRcvd1
+    - nSnt0
+    - nSnt0F
+    - nSnt1
+    - nSnt1F
+    - pc
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 11
+      declared: 11
+  classification: high_confidence_declared_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
 - task_id: chameneos-concurrency-game
   domain: concurrent
   category: scheduling_work_stealing_barriers
@@ -4173,8 +4183,8 @@ tasks:
       declared: 26
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/cosmos-anomalies/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: crash-fault-folklore-broadcast
@@ -7104,6 +7114,126 @@ tasks:
     path: null
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
+- task_id: julia-scheduler-wakeup
+  domain: concurrent
+  category: scheduling_work_stealing_barriers
+  manifest_path: breadth-tasks/julia-scheduler-wakeup/breadth-task.yaml
+  root:
+    upstream_path: doc/src/devdocs/scheduler-wakeup/MCFixed.tla
+    local_path: breadth-tasks/julia-scheduler-wakeup/upstream/doc/src/devdocs/scheduler-wakeup/MCFixed.tla
+    sha256: 2fbc197b19ed43df87e61eea91738273c52f05b3f62d14adb680c8f654b50648
+    module_name: MCFixed
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants: []
+    variables:
+    - inject
+    - nrun
+    - pc
+    - queue
+    - st
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/julia-scheduler-wakeup/PROMPT.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Blocked
+    - CanWakeIn
+    - Concrete
+    - Consume
+    - Do
+    - Done
+    - Expose
+    - Init
+    - Inject0
+    - Inject0Total
+    - Main
+    - N
+    - Next
+    - NoLostWakeup
+    - ParkCommit
+    - ParkRaced
+    - Pool
+    - Pools
+    - Produce
+    - QueueEmpty
+    - S
+    - Set
+    - SleepBegin
+    - SleepRecheckAbort
+    - SleepRecheckEmpty
+    - Spec
+    - Specification
+    - State
+    - SumOver
+    - The
+    - Threads
+    - ThreadsOf
+    - TypeOK
+    - Variables
+    - Wake
+    - WakeOne
+    - Wakeup
+    - You
+    - acc
+    - action
+    - actions
+    - add
+    - and
+    - any
+    - are
+    - auxiliary
+    - candidate
+    - count
+    - entry
+    - exactly
+    - helper
+    - inject
+    - instance
+    - listed
+    - may
+    - names
+    - not
+    - nrun
+    - omit
+    - operator
+    - operators
+    - or
+    - p
+    - pc
+    - points
+    - predicates
+    - properties
+    - queue
+    - rename
+    - semantic
+    - source
+    - st
+    - t
+    - these
+    - tuple
+    - variable
+    - variables
+    - vars
+    mentioned_constants: []
+    mentioned_variables:
+    - inject
+    - nrun
+    - pc
+    - queue
+    - st
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 5
+      declared: 5
+  classification: high_confidence_declared_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
 - task_id: kafka-consumer-group-kip-848
   domain: distributed
   category: election_membership_clocks_snapshots_termination
@@ -9261,6 +9391,93 @@ tasks:
     path: breadth-tasks/multiple-consumer-single-producer-queue/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
+- task_id: nbacg-failure-sensitive-atomic-commit
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  manifest_path: breadth-tasks/nbacg-failure-sensitive-atomic-commit/breadth-task.yaml
+  root:
+    upstream_path: specifications/nbacg_guer01/nbacg_guer01.tla
+    local_path: breadth-tasks/nbacg-failure-sensitive-atomic-commit/upstream/specifications/nbacg_guer01/nbacg_guer01.tla
+    sha256: 01beedb7aa321e51e626d11fd71298113c56995173569a9814be599f5943703d
+    module_name: nbacg_guer01
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants:
+    - N
+    variables:
+    - nRcvdNo
+    - nRcvdYes
+    - nSntNo
+    - nSntNoF
+    - nSntYes
+    - nSntYesF
+    - pc
+    - someFail
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/nbacg-failure-sensitive-atomic-commit/PROMPT.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - AbortNoYes
+    - AbortSent
+    - AbortValidityLtl
+    - AgrrLtl
+    - Commit
+    - CommitValidityLtl
+    - Crash
+    - Expose
+    - Init
+    - InitNo
+    - InitYes
+    - N
+    - Next
+    - Proc
+    - Receive
+    - SendNo
+    - SendYes
+    - Spec
+    - SpecNo
+    - SpecYes
+    - Status
+    - TerminationLtl
+    - TypeOK
+    - and
+    - constant
+    - i
+    - nRcvdNo
+    - nRcvdYes
+    - nSntNo
+    - nSntNoF
+    - nSntYes
+    - nSntYesF
+    - operators
+    - pc
+    - someFail
+    - variables
+    - vars
+    mentioned_constants:
+    - N
+    mentioned_variables:
+    - nRcvdNo
+    - nRcvdYes
+    - nSntNo
+    - nSntNoF
+    - nSntYes
+    - nSntYesF
+    - pc
+    - someFail
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 9
+      declared: 9
+  classification: high_confidence_declared_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
 - task_id: nonblocking-atomic-commit
   domain: distributed
   category: transactions_storage_replication_consistency
@@ -9306,83 +9523,6 @@ tasks:
     - participants
     - progNNB
     - the
-    - undecided
-    - waiting
-    - 'yes'
-    mentioned_constants: []
-    mentioned_variables: []
-    missing_constants: []
-    missing_variables: []
-    coverage:
-      mentioned: 0
-      declared: 0
-  classification: empty_top_level_surface
-  semantic_contract_evidence:
-    present: false
-    path: null
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
-- task_id: nonblocking-atomic-commit-state-model
-  domain: distributed
-  category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/nonblocking-atomic-commit-state-model/breadth-task.yaml
-  root:
-    upstream_path: specifications/acp/ACP_SB_TLC.tla
-    local_path: breadth-tasks/nonblocking-atomic-commit-state-model/upstream/specifications/acp/ACP_SB_TLC.tla
-    sha256: fc5e9d4cc4312e03eaf73288683c24a8e755f467f2da63ce56a7c48cd97c8cb1
-    module_name: ACP_SB_TLC
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants: []
-    variables: []
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/nonblocking-atomic-commit-state-model/prompt.md
-    manifest_path_case_mismatch: true
-    identifiers:
-    - AC1
-    - AC2
-    - AC3_1
-    - AC3_2
-    - AC4
-    - AC5
-    - Constants
-    - FaultyStable
-    - Init
-    - Names
-    - Required
-    - Spec
-    - TypeInv
-    - Variables
-    - VoteStable
-    - abort
-    - abortOnTimeoutRequest
-    - abortOnVote
-    - actions
-    - and
-    - are
-    - commit
-    - coordBroadcast
-    - coordDie
-    - coordinator
-    - decide
-    - detectFault
-    - exact
-    - getVote
-    - i
-    - makeDecision
-    - 'no'
-    - notsent
-    - operators
-    - order
-    - parDie
-    - parameter
-    - participant
-    - participants
-    - progN
-    - request
-    - sendVote
     - undecided
     - waiting
     - 'yes'
@@ -11815,6 +11955,112 @@ tasks:
     path: null
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
+- task_id: sdp-zero-trust-access-protocol
+  domain: distributed
+  category: reconfiguration_topology_coordination
+  manifest_path: breadth-tasks/sdp-zero-trust-access-protocol/breadth-task.yaml
+  root:
+    upstream_path: specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.tla
+    local_path: breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.tla
+    sha256: 298d32e25f4a63bd1d631ae531dfd58638a44df69c3cfcb0b9601973022efe79
+    module_name: MC
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants: []
+    variables: []
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/sdp-zero-trust-access-protocol/prompt.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Account
+    - AclRuleSet
+    - AgedRuleSet
+    - Also
+    - AttackerBrutalAttck
+    - AttackerProbeSvr
+    - AttackerRcvSynAck
+    - AttackerReplayAuth
+    - AttackerSniffAuthChannel
+    - AttackerSniffDataChannel
+    - AttackerSpoofAuth
+    - AuthChannel
+    - AuthKnowledge
+    - CapAuthMsg
+    - CapDataMsg
+    - DataAccessSafeLaw
+    - DataKnowledge
+    - DropPackets
+    - Expose
+    - FairSpec
+    - FwCorrectProperty
+    - FwCtlChannel
+    - FwDataChannel
+    - FwProcAclCfg
+    - FwProcEndPointAccessEx
+    - FwRuleConsistentProperty
+    - FwState
+    - Init
+    - Key
+    - Next
+    - ReplayCount
+    - ReplaySession
+    - SDPSucSession
+    - SDPSvrInfo
+    - SDPSvrProcSpaAuthEx
+    - SDPSvrState
+    - SPASafeLaw
+    - SPA_AntiDosProperty
+    - SPA_AvailableProperty
+    - ServerRcvTCPSyn
+    - ServerRcvTcpAck
+    - Spec
+    - SpoofCount
+    - SpoofSession
+    - SvrHidenProperty
+    - UserAccessAvailProperty
+    - UsrConnectServerEnhance
+    - UsrRcvSynAck
+    - UsrReConnectServer
+    - aChannel
+    - aCounter
+    - aIP
+    - aSession
+    - aState
+    - aTCPLinkSet
+    - actions
+    - and
+    - expose
+    - sChannel
+    - sState
+    - sSvrInfo
+    - sTCPLinkSet
+    - sniffCount
+    - the
+    - uAuthSession
+    - uChannel
+    - uID
+    - uIP
+    - uSDPSvrInfo
+    - uState
+    - uSvrInfo
+    - uTCPLinkSet
+    - uTstamp
+    - variables
+    mentioned_constants: []
+    mentioned_variables: []
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 0
+      declared: 0
+  classification: empty_top_level_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
 - task_id: simplified-fast-paxos
   domain: distributed
   category: consensus_smr
@@ -14229,343 +14475,6 @@ tasks:
     coverage:
       mentioned: 18
       declared: 18
-  classification: high_confidence_declared_surface
-  semantic_contract_evidence:
-    present: false
-    path: null
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
-- task_id: zookeeper-system-3-7
-  domain: distributed
-  category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/zookeeper-system-3-7/breadth-task.yaml
-  root:
-    upstream_path: zookeeper-specifications/system-spec/zk-3.7/ZkV3_7_0.tla
-    local_path: breadth-tasks/zookeeper-system-3-7/upstream/zookeeper-specifications/system-spec/zk-3.7/ZkV3_7_0.tla
-    sha256: 805e3800a5bfbfa821186aea11fc206d0695253f539ef6e6169702967f259b70
-    module_name: ZkV3_7_0
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - ACK
-    - ACKEPOCH
-    - ACKLD
-    - BROADCAST
-    - COMMIT
-    - DIFF
-    - DISCOVERY
-    - ELECTION
-    - FOLLOWERINFO
-    - LEADERINFO
-    - NEWLEADER
-    - OFFLINE
-    - ONLINE
-    - PROPOSAL
-    - Parameters
-    - SNAP
-    - SYNCHRONIZATION
-    - TRUNC
-    - UPTODATE
-    variables:
-    - acceptedEpoch
-    - ackldRecv
-    - connectInfo
-    - connecting
-    - electing
-    - epochLeader
-    - forwarding
-    - initialHistory
-    - lastCommitted
-    - lastSnapshot
-    - learners
-    - msgs
-    - packetsSync
-    - partition
-    - proposalMsgsLog
-    - recorder
-    - status
-    - tempMaxEpoch
-    - violatedInvariants
-    - zabState
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/zookeeper-system-3-7/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - Expose
-    - FLE
-    - FilterNonexistentMessage
-    - Init
-    - Next
-    - Properties
-    - Require
-    - Spec
-    - ack
-    - actions
-    - all
-    - and
-    - broadcast
-    - cluster
-    - commit
-    - constant
-    - crash
-    - date
-    - epoch
-    - every
-    - follower
-    - handle
-    - info
-    - leader
-    - mode
-    - new
-    - operator
-    - partition
-    - proposal
-    - receive
-    - snapshot
-    - source
-    - start
-    - state
-    - sync
-    - timeout
-    - to
-    - up
-    - variable
-    - vector
-    - wait
-    mentioned_constants: []
-    mentioned_variables:
-    - partition
-    missing_constants:
-    - ACK
-    - ACKEPOCH
-    - ACKLD
-    - BROADCAST
-    - COMMIT
-    - DIFF
-    - DISCOVERY
-    - ELECTION
-    - FOLLOWERINFO
-    - LEADERINFO
-    - NEWLEADER
-    - OFFLINE
-    - ONLINE
-    - PROPOSAL
-    - Parameters
-    - SNAP
-    - SYNCHRONIZATION
-    - TRUNC
-    - UPTODATE
-    missing_variables:
-    - acceptedEpoch
-    - ackldRecv
-    - connectInfo
-    - connecting
-    - electing
-    - epochLeader
-    - forwarding
-    - initialHistory
-    - lastCommitted
-    - lastSnapshot
-    - learners
-    - msgs
-    - packetsSync
-    - proposalMsgsLog
-    - recorder
-    - status
-    - tempMaxEpoch
-    - violatedInvariants
-    - zabState
-    coverage:
-      mentioned: 1
-      declared: 39
-  classification: partial_declared_surface_mentions
-  semantic_contract_evidence:
-    present: false
-    path: null
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
-- task_id: zookeeper-zab
-  domain: distributed
-  category: consensus_smr
-  manifest_path: breadth-tasks/zookeeper-zab/breadth-task.yaml
-  root:
-    upstream_path: zookeeper-specifications/protocol-spec/Zab.tla
-    local_path: breadth-tasks/zookeeper-zab/upstream/zookeeper-specifications/protocol-spec/Zab.tla
-    sha256: 3d4b39c99dc24fbc61bf397d3bac6ea5e035fb2ceb4dd9f98f79268453c48efe
-    module_name: Zab
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - ACK
-    - ACKEPOCH
-    - ACKLD
-    - BROADCAST
-    - CEPOCH
-    - COMMIT
-    - COMMITLD
-    - DISCOVERY
-    - ELECTION
-    - FOLLOWING
-    - LEADING
-    - LOOKING
-    - NEWEPOCH
-    - NEWLEADER
-    - PROPOSE
-    - Parameters
-    - SYNCHRONIZATION
-    - Server
-    variables:
-    - acceptedEpoch
-    - ackeRecv
-    - ackldRecv
-    - cepochRecv
-    - connectInfo
-    - currentEpoch
-    - epochLeader
-    - history
-    - lastCommitted
-    - leaderOracle
-    - learners
-    - msgs
-    - proposalMsgsLog
-    - recorder
-    - sendCounter
-    - state
-    - violatedInvariants
-    - zabState
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/zookeeper-zab/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - ACK
-    - ACKEPOCH
-    - ACKLD
-    - Agreement
-    - Auxiliary
-    - BROADCAST
-    - CEPOCH
-    - COMMIT
-    - COMMITLD
-    - ConnectAndFollowerSendCEPOCH
-    - Constants
-    - DISCOVERY
-    - ELECTION
-    - FOLLOWING
-    - FilterNonexistentMessage
-    - FollowLeader
-    - FollowerProcessCOMMIT
-    - FollowerProcessCOMMITLD
-    - FollowerProcessNEWEPOCH
-    - FollowerProcessNEWLEADER
-    - FollowerProcessPROPOSE
-    - GlobalPrimaryOrder
-    - Init
-    - Integrity
-    - LEADING
-    - LOOKING
-    - LeaderBroadcastPROPOSE
-    - LeaderProcessACK
-    - LeaderProcessACKEPOCH
-    - LeaderProcessACKLD
-    - LeaderProcessCEPOCH
-    - LeaderProcessRequest
-    - Leadership1
-    - Leadership2
-    - LocalPrimaryOrder
-    - NEWEPOCH
-    - NEWLEADER
-    - Names
-    - Next
-    - PROPOSE
-    - Parameters
-    - PrefixConsistency
-    - PrimaryIntegrity
-    - Required
-    - Restart
-    - SYNCHRONIZATION
-    - Server
-    - ShouldNotBeTriggered
-    - Spec
-    - Timeout
-    - TotalOrder
-    - UpdateLeader
-    - Variables
-    - acceptedEpoch
-    - ackeRecv
-    - ackldRecv
-    - actions
-    - allowed
-    - and
-    - are
-    - cepochRecv
-    - connectInfo
-    - currentEpoch
-    - epochLeader
-    - exact
-    - helper
-    - history
-    - i
-    - j
-    - lastCommitted
-    - leaderOracle
-    - learners
-    - msgs
-    - operators
-    - order
-    - parameter
-    - proposalMsgsLog
-    - recorder
-    - sendCounter
-    - state
-    - violatedInvariants
-    - zabState
-    mentioned_constants:
-    - ACK
-    - ACKEPOCH
-    - ACKLD
-    - BROADCAST
-    - CEPOCH
-    - COMMIT
-    - COMMITLD
-    - DISCOVERY
-    - ELECTION
-    - FOLLOWING
-    - LEADING
-    - LOOKING
-    - NEWEPOCH
-    - NEWLEADER
-    - PROPOSE
-    - Parameters
-    - SYNCHRONIZATION
-    - Server
-    mentioned_variables:
-    - acceptedEpoch
-    - ackeRecv
-    - ackldRecv
-    - cepochRecv
-    - connectInfo
-    - currentEpoch
-    - epochLeader
-    - history
-    - lastCommitted
-    - leaderOracle
-    - learners
-    - msgs
-    - proposalMsgsLog
-    - recorder
-    - sendCounter
-    - state
-    - violatedInvariants
-    - zabState
-    missing_constants: []
-    missing_variables: []
-    coverage:
-      mentioned: 36
-      declared: 36
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: false
