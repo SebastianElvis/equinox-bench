@@ -1,0 +1,27 @@
+schema_version: '1.0'
+oracle_module: MC
+candidate_module: Solution
+constants: []
+variables:
+- Location
+- WaitingBeforeBridge
+config_scope_extends:
+- FiniteSets
+- Sequences
+config_scope_operators:
+  const_1615720459299211000: '{"r1","r2"}'
+  const_1615720459299212000: '{"l1","l2"}'
+  const_1615720459299213000: '{4,5}'
+  const_1615720459299214000: '{1,2,3,4,5,6,7,8}'
+exported_constant_substitutions:
+  Bridge: const_1615720459299213000
+  CarsLeft: const_1615720459299212000
+  CarsRight: const_1615720459299211000
+  Positions: const_1615720459299214000
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+oracle_init_operator_path:
+- Init
+oracle_next_operator_path:
+- Next
