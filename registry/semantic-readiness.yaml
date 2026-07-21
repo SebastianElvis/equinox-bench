@@ -29,7 +29,7 @@ summary:
     evidence_incomplete: 2
   semantic_blockers:
     missing_imported_config: 10
-    missing_observable_interface: 104
+    missing_observable_interface: 103
     missing_finite_evaluation_dossier: 89
     missing_semantic_contract: 76
   release_blockers:
@@ -11515,8 +11515,8 @@ tasks:
         local_path: breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.cfg
         sha256: bcff6863df5e5bb08459ce22596c03ab988dd28fea3cfd5b0be2266ea0ca6876
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/tcp-connection-establishment/observable-interface.yaml
     finite_evaluation_dossier:
       present: false
       path: null
@@ -11524,7 +11524,6 @@ tasks:
       present: true
       path: breadth-tasks/tcp-connection-establishment/semantic-contract.yaml
   semantic_blockers:
-  - missing_observable_interface
   - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
