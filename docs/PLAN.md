@@ -812,6 +812,13 @@ the entire benchmark is finished.
   exact-config policy. Its unchanged upstream `Spec`, `Task = {t1, t2}` scope,
   `LockInit`, and `Next` exhaust in both directions with 52 generated states,
   17 distinct states, and depth 5.
+- [x] Upgrade `auxiliary-variable-lock` to exact-config identity. Its unchanged
+  upstream `Spec` exhausts in both directions with 33 generated states, 12
+  distinct states, and depth 5.
+- [ ] Extend the general configured-spec adapter for a source `LiveSpec` that
+  composes canonical safety `Spec` with temporal obligations. The Byzantine
+  Paxos exact-config retry stopped at this infrastructure gap; no semantic
+  failure is recorded and the upstream specification remains unchanged.
 - [x] Replace the coarse semantic-readiness classification with independent
   per-task lifecycle axes and hash-linked evidence. Do not infer calibration
   from artifact presence. The first v2 snapshot records 74 contracts, 65
