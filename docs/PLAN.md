@@ -44,8 +44,8 @@ configuration, and a meaningful upstream property. The property audit reports
 150 of 150 statically ready. The full runtime audit now identifies 5 sources
 that need replacement, 16 reusable evaluator adapters, 16 high-resource
 retries, and 6 documented negative-oracle verdicts. This completes the first
-source collection pass, but not source acceptance or semantic calibration: 81
-tasks have contract mappings, 69 still need contracts, 58 have validated exact
+source collection pass, but not source acceptance or semantic calibration: 87
+tasks have contract mappings, 63 still need contracts, 64 have validated exact
 mechanical bindings and bidirectional identity results, and zero are eligible
 for official scoring. Curators must not manufacture
 finite scopes, transition relations, or invariants to speed up that work. The
@@ -1297,6 +1297,21 @@ the entire benchmark is finished.
   directions with 12,487 distinct states and depth 55. Prompt changes only
   replace vague API text with exact names and arities from the pinned source;
   no protocol behavior, property, or finite scope was added.
+- [x] Refresh lifecycle records after these two concurrent bindings. The
+  authoritative registry now records 83 contracts, 67 tasks without contracts,
+  60 exact mechanical bindings, 60 exact bidirectional identity passes, five
+  replacement searches, and zero tasks eligible for official scoring.
+- [x] Bind three more direct-root tasks under their exact upstream finite
+  configs. The MPMC condition-variable queue passes both directions with 10
+  distinct states, SafeAtomic visibility with 15, and Wasp consensus-journal
+  recovery with 66,240. All six directional checks pass. Only evaluator
+  metadata and source-grounded calibration notes are added.
+- [x] Add reusable fail-closed config adapters for balanced multiline finite
+  literals, parameterized exported substitutions, bounded expression names,
+  and copied exact operator dependencies. Write-through cache refinement then
+  passes both directions with 5,196 distinct states. Dfinity governance and
+  CCF abstract consensus cross setup but time out at 60 seconds in both
+  directions, so they remain neutral infrastructure work.
 - [x] The fast-fill phase is complete: all 150 selected tasks are source-ready
   and all source-ineligible placeholders are replaced. Run the first complete
   pass@1 immediately after all exact semantic bindings are validated, and
@@ -1318,6 +1333,13 @@ registry is authoritative for provenance.
 - [x] Continuous early calibration is part of ingestion: newly promoted tasks
   are sampled with Fable 5 and Sol before the complete slate is ready, while
   selected-task diagnostics remain separate from benchmark-wide pass@1.
+- [x] Complete the current 2,000,000-token Fable 5 seed-1 diagnostic on three
+  exact-bound hard tasks. Client-centric 2PL and TCP exceed the token limit;
+  MVCC completes within budget. Client-centric 2PL is not SANY-clean, while
+  the executable MVCC and TCP candidates mismatch the oracle in both bounded
+  directions. No task passes bounded equivalence, and no official score is
+  reported. Full evidence is in
+  `docs/calibration/early-hard3-fable-seed1-2m.md`.
 - [x] A post-attestation provider transport failure was excluded and rerun in
   the same seed slot.
 - [x] First artifact-only frontier semantic smoke evaluation completed before
@@ -1551,10 +1573,10 @@ sharing private scored lineages.
 - [x] Complete the first artifact-only Sol/Fable semantic pilot on the retained
   fully scored upstream-derived tasks.
 - [x] Add deterministic, network-disabled automatic gold probing and promote
-  58 passing declared-surface, transitive-export, configured-specification,
-  and audited-config tasks; 81 task-local bounded contracts are now committed
+  64 passing declared-surface, transitive-export, configured-specification,
+  and audited-config tasks; 87 task-local bounded contracts are now committed
   in total.
-- [ ] Bind the 69 tasks without semantic contracts using exact upstream
+- [ ] Bind the 63 tasks without semantic contracts using exact upstream
   configurations and generalized fail-closed adapters.
 - [x] Replace all known source-ineligible slots with licensed open-source tasks
   that already provide executable finite configurations and meaningful
@@ -1651,7 +1673,7 @@ Work resumes in this order after this plan revision:
    quota-compatible ready upstream sources;
 2. implement the reusable source adapters and complete the 16 high-resource
    retries without changing upstream semantics;
-3. bind the 69 packages without contracts using automatic audited extraction
+3. bind the 63 packages without contracts using automatic audited extraction
    and bidirectional source-oracle probes;
 4. review the 10 legacy identity passes under exact-config rules and preserve
    infrastructure failures as diagnostics rather than semantic failures;

@@ -1103,6 +1103,35 @@ def _root_nullary_operator_expressions(source_text: str) -> dict[str, str]:
     return expressions
 
 
+def _root_nullary_operator_expression_ignoring_line_comments(
+    source_text: str, name: str
+) -> str:
+    """Recover one exact nullary body while dropping TLA+ line comments."""
+
+    definitions = _root_operator_definitions(source_text).get(name, [])
+    if len(definitions) != 1 or definitions[0]["arity"] != 0:
+        raise ValueError(f"nullary operator lacks one exact definition: {name}")
+    original = source_text.splitlines()
+    start = definitions[0]["line"] - 1
+    match = re.fullmatch(
+        rf"{re.escape(name)}\s*==\s*(.*)", original[start].strip()
+    )
+    if match is None:
+        raise ValueError(f"unsupported nullary operator body: {name}")
+    pieces = [match.group(1).partition("\\*")[0].strip()]
+    index = start + 1
+    while index < len(original):
+        line = original[index]
+        if not line.strip() or not line[:1].isspace():
+            break
+        pieces.append(line.partition("\\*")[0].strip())
+        index += 1
+    expression = " ".join(piece for piece in pieces if piece)
+    if not expression or any(token in expression for token in ("----", "====", "(*")):
+        raise ValueError(f"unsupported nullary operator expression: {name}")
+    return expression
+
+
 def _root_parameterized_operator_expression(
     source_text: str,
     name: str,
@@ -1184,6 +1213,53 @@ def _toolbox_finite_expression(expression: str) -> bool:
             if not stack or stack.pop() != "<<":
                 return False
     return not stack
+
+
+def _bound_expression_identifiers(expression: str) -> set[str]:
+    """Return names bound by a simple quantified or CHOOSE expression."""
+
+    quantified = {
+        match.group(1)
+        for match in re.finditer(
+            r"(?:\\E|\\A|CHOOSE)\s+([A-Za-z][A-Za-z0-9_]*)\s+\\in\b",
+            expression,
+        )
+    }
+    function_or_set = {
+        match.group(1)
+        for match in re.finditer(
+            r"(?:\[|\{)\s*([A-Za-z][A-Za-z0-9_]*)\s+\\in\b",
+            expression,
+        )
+    }
+    set_comprehension = {
+        match.group(1)
+        for match in re.finditer(
+            r"(?:^|:|,)\s*([A-Za-z][A-Za-z0-9_]*)\s+\\in\b",
+            expression,
+        )
+    }
+    return quantified.union(function_or_set, set_comprehension)
+
+
+TLA_EXPRESSION_KEYWORDS = {
+    "BOOLEAN",
+    "CASE",
+    "CHOOSE",
+    "DOMAIN",
+    "ELSE",
+    "EXCEPT",
+    "FALSE",
+    "IF",
+    "LET",
+    "OTHER",
+    "SUBSET",
+    "THEN",
+    "TRUE",
+    "UNCHANGED",
+    "UNION",
+    "in",
+}
 
 
 def _configured_specification_evidence(config_text: str) -> dict[str, Any]:
@@ -2366,6 +2442,7 @@ def infer_audited_config_bindings(
     root_scope_parameters: dict[str, list[str]] = {}
     config_scope_substitutions: dict[str, str] = {}
     config_scope_exported_operators: dict[str, str] = {}
+    additional_scope_extends: set[str] = set()
     exported_operator_overrides: dict[str, str] = {}
     module_scoped_operator_overrides: dict[str, dict[str, str]] = {}
     exported_operator_substitutions: dict[str, str] = {}
@@ -2672,30 +2749,44 @@ def infer_audited_config_bindings(
                     f"must be a simple identifier: {name}"
                 )
             target_definitions = all_local_operator_definitions.get(target_name, [])
-            if len(target_definitions) != 1 or target_definitions[0]["arity"] != 0:
+            if len(target_definitions) != 1:
                 raise ValueError(
                     f"{probe['task_id']}: exported operator substitution target "
-                    f"lacks one reachable nullary definition: {target_name}"
+                    f"lacks one reachable definition: {target_name}"
                 )
             target = target_definitions[0]
-            target_match = re.fullmatch(
-                rf"{re.escape(target_name)}\s*==\s*(.+)", target["text"]
+            target_arity = target["arity"]
+            target_source = _outer_module_text(
+                (root / target["source_path"]).read_text(encoding="utf-8")
             )
-            single_line = target_match is not None
-            if target_match is not None:
-                expression = target_match.group(1).strip()
-            elif (
-                target["module"] == probe["module_name"]
-                and target["source_path"] == probe["source_path"]
-                and target_name in root_expressions
-                and _toolbox_finite_expression(root_expressions[target_name])
-            ):
-                expression = root_expressions[target_name]
-            else:
-                raise ValueError(
-                    f"{probe['task_id']}: exported operator substitution target "
-                    f"must be one auditable finite definition: {target_name}"
+            if target_arity:
+                parameters, expression = _root_parameterized_operator_expression(
+                    target_source, target_name, target_arity
                 )
+                single_line = "\n" not in target["text"]
+            else:
+                parameters = []
+                target_match = re.fullmatch(
+                    rf"{re.escape(target_name)}\s*==\s*(.+)", target["text"]
+                )
+                single_line = target_match is not None
+                if target_match is not None:
+                    expression = target_match.group(1).strip()
+                elif (
+                    target["module"] == probe["module_name"]
+                    and target["source_path"] == probe["source_path"]
+                ):
+                    expression = (
+                        root_expressions.get(target_name)
+                        or _root_nullary_operator_expression_ignoring_line_comments(
+                            target_source, target_name
+                        )
+                    )
+                else:
+                    raise ValueError(
+                        f"{probe['task_id']}: exported operator substitution "
+                        f"target must be one auditable definition: {target_name}"
+                    )
             inline_comment_ignored = "\\*" in expression
             if inline_comment_ignored:
                 expression = expression.partition("\\*")[0].strip()
@@ -2717,17 +2808,33 @@ def infer_audited_config_bindings(
             )
             allowed = {
                 *all_local_constant_declarations,
+                *all_local_variable_declarations,
                 *root_expressions,
+                *parameters,
+                *_bound_expression_identifiers(stripped_expression),
                 *field_labels,
-                "TRUE",
-                "FALSE",
+                *TLA_EXPRESSION_KEYWORDS,
             }
             unknown = sorted(identifiers - allowed)
-            if unknown:
+            unresolved: list[str] = []
+            for dependency_name in unknown:
+                dependency_definitions = all_local_operator_definitions.get(
+                    dependency_name, []
+                )
+                if len(dependency_definitions) != 1:
+                    unresolved.append(dependency_name)
+                    continue
+                dependency = dependency_definitions[0]
+                if dependency["module"] == probe["module_name"]:
+                    unresolved.append(dependency_name)
+                    continue
+                # The dependency is reachable. Its module is selected after
+                # exact config substitutions and nullary overrides are applied.
+            if unresolved:
                 raise ValueError(
                     f"{probe['task_id']}: exported operator substitution target "
                     f"has unaudited dependencies: {target_name} "
-                    f"({', '.join(unknown)})"
+                    f"({', '.join(unresolved)})"
                 )
             lhs_definitions = all_local_operator_definitions.get(name, [])
             lhs_constants = all_local_constant_declarations.get(name, [])
@@ -2740,6 +2847,14 @@ def infer_audited_config_bindings(
             ):
                 raise ValueError(
                     f"{probe['task_id']}: ambiguous exported operator LHS: {name}"
+                )
+            lhs_arities = {
+                item["arity"] for item in [*lhs_definitions, *lhs_constants]
+            }
+            if lhs_arities and lhs_arities != {target_arity}:
+                raise ValueError(
+                    f"{probe['task_id']}: exported operator substitution "
+                    f"arity differs: {name} <- {target_name}"
                 )
             if lhs_constants:
                 lhs = lhs_constants[0]
@@ -2789,6 +2904,8 @@ def infer_audited_config_bindings(
                     f"{target_name}"
                 )
             root_scope_operators[target_name] = expression
+            if parameters:
+                root_scope_parameters[target_name] = parameters
             if not lhs_constants:
                 exported_operator_substitutions[name] = target_name
             entry = {
@@ -2808,8 +2925,12 @@ def infer_audited_config_bindings(
                     "target_text": target["text"],
                     "target_expression": expression,
                     "single_line": single_line,
-                    "nullary": True,
                 }
+            if target_arity:
+                entry["arity"] = target_arity
+                entry["parameters"] = parameters
+            else:
+                entry["nullary"] = True
             if inline_comment_ignored:
                 entry["inline_comment_ignored"] = True
             entries.append(entry)
@@ -3051,6 +3172,62 @@ def infer_audited_config_bindings(
         for dependency in dependencies:
             root_scope_operators[dependency] = root_expressions[dependency]
         pending_scope_operators.extend(dependencies)
+    copied_constant_substitutions = {
+        **config_scope_substitutions,
+        **exported_constant_substitutions,
+    }
+    for operator_name, expression in list(root_scope_operators.items()):
+        shadowed = set(root_scope_parameters.get(operator_name, []))
+        for constant_name, target_name in copied_constant_substitutions.items():
+            if constant_name in shadowed:
+                continue
+            expression = re.sub(
+                rf"\b{re.escape(constant_name)}\b", target_name, expression
+            )
+        for override_name in exported_operator_overrides:
+            if override_name in shadowed:
+                continue
+            expression = re.sub(
+                rf"\b{re.escape(override_name)}\b",
+                f"SemanticOverride_{override_name}",
+                expression,
+            )
+        root_scope_operators[operator_name] = expression
+    additional_scope_extends.clear()
+    for operator_name, expression in root_scope_operators.items():
+        parameters = set(root_scope_parameters.get(operator_name, []))
+        identifiers = set(
+            re.findall(
+                r"\b[A-Za-z][A-Za-z0-9_]*\b",
+                _strip_tla_comments_and_strings(expression),
+            )
+        )
+        local_names = {
+            *all_local_constant_declarations,
+            *all_local_variable_declarations,
+            *root_scope_operators,
+            *parameters,
+            *_bound_expression_identifiers(expression),
+            *TLA_EXPRESSION_KEYWORDS,
+            *(f"SemanticOverride_{name}" for name in exported_operator_overrides),
+            *re.findall(
+                r"\b([A-Za-z][A-Za-z0-9_]*)\s*\|->", expression
+            ),
+        }
+        for dependency_name in sorted(identifiers - local_names):
+            definitions = all_local_operator_definitions.get(dependency_name, [])
+            if len(definitions) != 1:
+                raise ValueError(
+                    f"{probe['task_id']}: copied config operator has "
+                    f"unaudited dependency: {operator_name} ({dependency_name})"
+                )
+            dependency = definitions[0]
+            if dependency["module"] == probe["module_name"]:
+                raise ValueError(
+                    f"{probe['task_id']}: copied config operator depends on "
+                    f"uncopied root operator: {operator_name} ({dependency_name})"
+                )
+            additional_scope_extends.add(dependency["module"])
     ordered_scope_operators: dict[str, str] = {}
     visiting: set[str] = set()
 
@@ -3172,10 +3349,10 @@ def infer_audited_config_bindings(
                             "kind": "EXTENDS",
                         }
                     )
-        if external_scope_edges:
+        if additional_scope_extends:
             config_scope["config_scope_extends"] = sorted(
                 set(config_scope.get("config_scope_extends", [])).union(
-                    item["module"] for item in external_scope_edges
+                    additional_scope_extends
                 )
             )
 
@@ -3314,7 +3491,11 @@ def _constant_assignment_evidence(config_text: str) -> list[dict[str, Any]]:
 
     assignments: list[dict[str, Any]] = []
     collecting = False
-    for line_number, raw_line in enumerate(config_text.splitlines(), start=1):
+    lines = config_text.splitlines()
+    line_index = 0
+    while line_index < len(lines):
+        raw_line = lines[line_index]
+        line_number = line_index + 1
         line = raw_line.strip()
         directive = CONFIG_DIRECTIVE.match(line)
         assignment_after_directive = (
@@ -3325,11 +3506,13 @@ def _constant_assignment_evidence(config_text: str) -> list[dict[str, Any]]:
         if directive is not None and assignment_after_directive is None:
             collecting = directive.group(1).upper() in {"CONSTANT", "CONSTANTS"}
         if not collecting:
+            line_index += 1
             continue
         constant_prefix = re.match(r"^CONSTANTS?\b(.*)$", line, re.IGNORECASE)
         if constant_prefix is not None:
             line = constant_prefix.group(1).strip()
             if not line:
+                line_index += 1
                 continue
         qualified_match = re.fullmatch(
             r"([A-Za-z][A-Za-z0-9_]*)\s*<-\s*"
@@ -3348,19 +3531,43 @@ def _constant_assignment_evidence(config_text: str) -> list[dict[str, Any]]:
                     "text": raw_line.strip(),
                 }
             )
+            line_index += 1
             continue
         match = SIMPLE_CONFIG_ASSIGNMENT.fullmatch(line)
         if match is None:
+            line_index += 1
             continue
+        value = match.group(3)
+        if value in {"{", "<<"}:
+            pieces = [value]
+            balance = 1
+            closing = "}" if value == "{" else ">>"
+            opening = value
+            continuation_index = line_index + 1
+            while continuation_index < len(lines) and balance > 0:
+                continuation = lines[continuation_index]
+                uncommented = continuation.partition("\\*")[0].strip()
+                if uncommented:
+                    pieces.append(uncommented)
+                    balance += uncommented.count(opening)
+                    balance -= uncommented.count(closing)
+                continuation_index += 1
+            candidate_value = " ".join(pieces)
+            if balance != 0 or not _toolbox_finite_expression(candidate_value):
+                candidate_value = value
+            else:
+                value = candidate_value
+                line_index = continuation_index - 1
         assignments.append(
             {
                 "name": match.group(1),
                 "operator": match.group(2),
-                "value": match.group(3),
+                "value": value,
                 "line": line_number,
                 "text": raw_line.strip(),
             }
         )
+        line_index += 1
     return assignments
 
 

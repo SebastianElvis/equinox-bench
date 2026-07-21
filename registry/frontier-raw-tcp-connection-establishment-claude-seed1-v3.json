@@ -1,0 +1,147 @@
+{
+  "agent": "claude",
+  "agent_completed": false,
+  "budget_compliant": false,
+  "cli_version": "2.1.216 (Claude Code)",
+  "diagnostic": {
+    "diagnostic_only": true,
+    "diagnostic_passed": true,
+    "execution_attempted": true,
+    "gates": {
+      "action_coverage_observed": true,
+      "basic_non_vacuity": true,
+      "execution": true,
+      "package": true,
+      "required_action_reachability": null,
+      "required_api": true,
+      "sany": true
+    },
+    "kind": "candidate_build_execution_diagnostic",
+    "limitations": [
+      "The candidate is not compared with the upstream artifact or a hidden oracle.",
+      "A parsing or TLC-clean candidate may still be vacuous, under-specified, or wrong.",
+      "This result must not be converted into an official pass or semantic score."
+    ],
+    "limits": {
+      "check_deadlocks": true,
+      "max_candidate_bytes": 10485760,
+      "max_candidate_files": 100,
+      "sany_timeout_seconds": 60,
+      "tlc_timeout_seconds": 120,
+      "workers": 1
+    },
+    "official_pass": null,
+    "required_api": {
+      "available": true,
+      "limitations": "This checks required names and arities only. It does not prove reachability, types, or behavior.",
+      "missing": {
+        "actions": [],
+        "constants": [],
+        "operators": [],
+        "variables": []
+      },
+      "passed": true,
+      "reason": null,
+      "required_counts": {
+        "actions": 19,
+        "constants": 3,
+        "operators": 15,
+        "variables": 3
+      },
+      "scope": "provided TLA+ module set",
+      "unsupported_modules": []
+    },
+    "sany": {
+      "action_counts": {},
+      "distinct_states": null,
+      "duration_seconds": 0.2265977500937879,
+      "exit_code": 0,
+      "passed": true,
+      "states_found": null,
+      "stderr_tail": "",
+      "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-candidate-tcp-connection-establishment-o6vwfl4s/Solution.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Solution\n",
+      "timed_out": false
+    },
+    "schema_version": "1.0",
+    "semantic_equivalence_assessed": false,
+    "semantic_score": null,
+    "task_id": "tcp-connection-establishment",
+    "tlc": {
+      "action_counts": {
+        "ACTIVE_OPEN": 848,
+        "CLOSE_CLOSE_WAIT": 18,
+        "CLOSE_ESTABLISHED": 24,
+        "CLOSE_LISTEN": 374,
+        "CLOSE_SYN_RECEIVED": 20,
+        "CLOSE_SYN_SENT": 22,
+        "Closing": 14,
+        "Established": 12,
+        "FinWait1": 30,
+        "FinWait2": 6,
+        "LastAck": 8,
+        "Listen": 10,
+        "MCInit": 2,
+        "Note2": 6,
+        "PASSIVE_OPEN": 848,
+        "SEND": 374,
+        "SynReceived": 16,
+        "SynSent": 12,
+        "TimeWait": 594
+      },
+      "config": "Solution.cfg",
+      "distinct_states": 1020,
+      "duration_seconds": 1.2299052919261158,
+      "exit_code": 0,
+      "passed": true,
+      "states_found": 5522,
+      "stderr_tail": "",
+      "stdout_tail": "ne 49, col 25 to line 49, col 28 of module Solution: 26\n  line 50, col 8 to line 50, col 33 of module Solution: 28\n  |line 50, col 8 to line 50, col 27 of module Solution: 20\n  |line 50, col 31 to line 50, col 33 of module Solution: 20\n  line 54, col 8 to line 54, col 53 of module Solution: 8\n  line 163, col 13 to line 163, col 17 of module Solution: 26\n  line 164, col 8 to line 164, col 58 of module Solution: 8\n  line 165, col 8 to line 165, col 20 of module Solution: 8\n<TimeWait line 169, col 1 to line 169, col 23 of module Solution>: 286:594\n  line 170, col 8 to line 170, col 37 of module Solution: 2638\n  |line 170, col 8 to line 170, col 23 of module Solution: 2044\n  line 171, col 8 to line 171, col 43 of module Solution: 594\n  line 172, col 8 to line 172, col 58 of module Solution: 594\n  line 173, col 8 to line 173, col 24 of module Solution: 594\n<Note2 line 177, col 1 to line 177, col 20 of module Solution>: 2:6\n  line 178, col 8 to line 178, col 38 of module Solution: 2050\n  |line 178, col 8 to line 178, col 23 of module Solution: 2044\n  line 179, col 8 to line 179, col 31 of module Solution: 6\n  |line 179, col 8 to line 179, col 26 of module Solution: 80\n  line 180, col 8 to line 180, col 32 of module Solution: 58\n  |line 180, col 8 to line 180, col 24 of module Solution: 52\n  line 181, col 8 to line 181, col 37 of module Solution: 20\n  |line 181, col 8 to line 181, col 24 of module Solution: 14\n  line 182, col 8 to line 183, col 68 of module Solution: 6\n  line 184, col 8 to line 184, col 61 of module Solution: 6\n  line 185, col 8 to line 185, col 20 of module Solution: 6\n<Note3 line 190, col 1 to line 190, col 20 of module Solution (191 8 194 23)>: 332:1308\n  line 191, col 11 to line 191, col 27 of module Solution: 3352\n  |line 191, col 11 to line 191, col 20 of module Solution: 2044\n  |line 191, col 24 to line 191, col 27 of module Solution: 2044\n  line 192, col 11 to line 192, col 29 of module Solution: 1308\n  line 193, col 11 to line 193, col 64 of module Solution: 1308\n  line 194, col 11 to line 194, col 23 of module Solution: 1308\n<Note3 line 190, col 1 to line 190, col 20 of module Solution (195 8 198 23)>: 349:988\n  line 196, col 15 to line 196, col 58 of module Solution: 988\n  |line 196, col 28 to line 196, col 58 of module Solution: 4088\n  line 195, col 20 to line 195, col 39 of module Solution: 2044:6132\n  line 49, col 8 to line 49, col 28 of module Solution: 5076\n  |line 49, col 8 to line 49, col 21 of module Solution: 4088\n  |line 49, col 25 to line 49, col 28 of module Solution: 4088\n  line 50, col 8 to line 50, col 33 of module Solution: 3916\n  |line 50, col 8 to line 50, col 27 of module Solution: 2928\n  |line 50, col 31 to line 50, col 33 of module Solution: 2928\n  line 54, col 8 to line 54, col 53 of module Solution: 988\n  line 197, col 16 to line 197, col 20 of module Solution: 4088\n  line 198, col 11 to line 198, col 23 of module Solution: 988\n<TypeOK line 30, col 1 to line 30, col 6 of module Solution>\n  line 31, col 5 to line 33, col 43 of module Solution: 3702\n<Inv line 250, col 1 to line 250, col 3 of module Solution>\n  line 251, col 5 to line 253, col 82 of module Solution: 3702\n  |line 251, col 22 to line 253, col 82 of module Solution: 7404\n  ||line 252, col 9 to line 253, col 82 of module Solution: 7404\n  |||line 252, col 10 to line 252, col 47 of module Solution: 7404\n  ||||line 252, col 10 to line 252, col 26 of module Solution: 7404\n  ||||line 252, col 31 to line 252, col 47 of module Solution: 1690\n  |||line 253, col 17 to line 253, col 81 of module Solution: 96\n  ||line 251, col 31 to line 251, col 41 of module Solution: 7404\n  |line 251, col 14 to line 251, col 18 of module Solution: 3702\nEnd of statistics.\n5522 states generated, 1020 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 13.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 5 and the 95th percentile is 3).\nFinished in 00s at (2026-07-22 06:03:11)\n",
+      "timed_out": false
+    },
+    "toolchain": {
+      "pinned": true,
+      "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+      "version": "1.7.4"
+    }
+  },
+  "diagnostic_error": null,
+  "diagnostic_only": true,
+  "docker_resources": {
+    "effective_cpus": 10,
+    "effective_memory_bytes": 17250099200,
+    "error": null,
+    "requested_cpus": 8,
+    "requested_memory_bytes": 17179869184,
+    "sufficient": true
+  },
+  "duration_seconds": 1143.356,
+  "eligible_for_official_score": false,
+  "exit_code": -9,
+  "finished_at": "2026-07-21T22:03:09.937124+00:00",
+  "kind": "breadth_agent_build_execution_diagnostic",
+  "limits": {
+    "cpus": 8,
+    "memory_gb": 16,
+    "token_limit": 2000000,
+    "tool_call_limit": 300,
+    "wall_time_seconds": 5400
+  },
+  "model": "claude-fable-5",
+  "official_pass": null,
+  "run_id": "tcp-connection-establishment-claude-seed1-breadth",
+  "run_seed": 1,
+  "sandbox_profile": "seatbelt-repository-deny-v1",
+  "schema_version": "1.0",
+  "semantic_equivalence_assessed": false,
+  "semantic_score": null,
+  "started_at": "2026-07-21T21:44:06.578348+00:00",
+  "stderr_log": "stderr.log",
+  "task_id": "tcp-connection-establishment",
+  "termination_reason": "token_limit",
+  "token_enforcement": "per_invocation",
+  "tokens_used": 2044376,
+  "tool_calls": 14,
+  "trajectory": "trajectory.jsonl",
+  "usage_verified": false,
+  "workspace": "workspace"
+}

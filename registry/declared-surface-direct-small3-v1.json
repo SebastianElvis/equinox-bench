@@ -1,0 +1,633 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": false,
+    "audited_config_binding_retry": true,
+    "audited_configured_spec_alias_retry": true,
+    "audited_exact_config_semantics": true,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "audited_timeout_retry": false,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "configured_spec_alias_policy": "source_grounded_configured_spec_alias_v1",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_retry_policy": "disabled",
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-22",
+  "official_pass": null,
+  "probe_version": "direct-small3-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "7a440e53b4f3bce53fffcb0a660aff0ac1bd6735e175f4ad758057b4eecd5f73",
+    "classification": null,
+    "count": 3,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "explicit_task_ids": [
+      "mpmc-condition-variable-queue",
+      "safeatomic-atomic-visibility",
+      "wasp-consensus-journal-recovery"
+    ],
+    "frozen_input": null,
+    "frozen_input_sha256": null,
+    "frozen_task_ids": null,
+    "init_next_resolution_policy": "source_grounded_configured_spec_alias_v1",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "explicit_named_parser_supported_no_contract_surfaces_v1"
+  },
+  "summary": {
+    "by_classification": {
+      "pass": 3
+    },
+    "tasks": 3
+  },
+  "tasks": [
+    {
+      "candidate_action_constraints": [],
+      "candidate_init_operator_path": [
+        "Init"
+      ],
+      "candidate_next_operator_path": [
+        "Next"
+      ],
+      "candidate_state_constraints": [],
+      "classification": "pass",
+      "config_binding_evidence": {
+        "assignments": [],
+        "config_local_path": "upstream/tlaplus/09-mpmc-queue-v2-solution/queue.cfg",
+        "config_sha256": "753138839788ba02a824e199189b20269bc57c507946fe392e88d61d52f67d06",
+        "direct_local_modules": [],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "queue",
+            "source_path": "breadth-tasks/mpmc-condition-variable-queue/upstream/tlaplus/09-mpmc-queue-v2-solution/queue.tla",
+            "source_sha256": "d71debcba2ad4557e154b5d7b9fa5a364cec6506a944b70b2e17564278eec334"
+          }
+        ],
+        "scanned_local_modules": [
+          {
+            "module": "queue",
+            "source_path": "breadth-tasks/mpmc-condition-variable-queue/upstream/tlaplus/09-mpmc-queue-v2-solution/queue.tla",
+            "source_sha256": "d71debcba2ad4557e154b5d7b9fa5a364cec6506a944b70b2e17564278eec334"
+          }
+        ],
+        "source_path": "breadth-tasks/mpmc-condition-variable-queue/upstream/tlaplus/09-mpmc-queue-v2-solution/queue.tla",
+        "source_sha256": "d71debcba2ad4557e154b5d7b9fa5a364cec6506a944b70b2e17564278eec334"
+      },
+      "config_local_path": "upstream/tlaplus/09-mpmc-queue-v2-solution/queue.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_substitutions": {},
+      "config_sha256": "753138839788ba02a824e199189b20269bc57c507946fe392e88d61d52f67d06",
+      "config_upstream_path": "tlaplus/09-mpmc-queue-v2-solution/queue.cfg",
+      "configured_behavior_substitutions": {},
+      "configured_spec_alias_evidence": {
+        "config": {
+          "behavior_mode": "init_next",
+          "init": {
+            "directive_line": 1,
+            "name": "Init",
+            "name_line": 1,
+            "text": "INIT Init"
+          },
+          "local_path": "upstream/tlaplus/09-mpmc-queue-v2-solution/queue.cfg",
+          "next": {
+            "directive_line": 2,
+            "name": "Next",
+            "name_line": 2,
+            "text": "NEXT Next"
+          },
+          "sha256": "753138839788ba02a824e199189b20269bc57c507946fe392e88d61d52f67d06"
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 1096,
+            "local_path": "breadth-tasks/mpmc-condition-variable-queue/upstream/tlaplus/09-mpmc-queue-v2-solution/queue.tla",
+            "module": "queue",
+            "sha256": "d71debcba2ad4557e154b5d7b9fa5a364cec6506a944b70b2e17564278eec334"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_path": [],
+            "module": "queue",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 42,
+            "source_path": "breadth-tasks/mpmc-condition-variable-queue/upstream/tlaplus/09-mpmc-queue-v2-solution/queue.tla",
+            "source_sha256": "d71debcba2ad4557e154b5d7b9fa5a364cec6506a944b70b2e17564278eec334",
+            "source_text": "Init =="
+          },
+          "next": {
+            "export_path": [],
+            "module": "queue",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 46,
+            "source_path": "breadth-tasks/mpmc-condition-variable-queue/upstream/tlaplus/09-mpmc-queue-v2-solution/queue.tla",
+            "source_sha256": "d71debcba2ad4557e154b5d7b9fa5a364cec6506a944b70b2e17564278eec334",
+            "source_text": "Next =="
+          }
+        },
+        "root": {
+          "module": "queue",
+          "source_path": "breadth-tasks/mpmc-condition-variable-queue/upstream/tlaplus/09-mpmc-queue-v2-solution/queue.tla",
+          "source_sha256": "d71debcba2ad4557e154b5d7b9fa5a364cec6506a944b70b2e17564278eec334"
+        },
+        "specification_definition": {
+          "init": {
+            "directive_line": 1,
+            "name": "Init",
+            "name_line": 1,
+            "text": "INIT Init"
+          },
+          "mode": "configured_init_next_directives",
+          "next": {
+            "directive_line": 2,
+            "name": "Next",
+            "name_line": 2,
+            "text": "NEXT Next"
+          }
+        }
+      },
+      "constants": [
+        "BUFFER_SIZE",
+        "CONSUMERS",
+        "PRODUCERS"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 6,
+          "distinct_states": 10,
+          "duration_seconds": 0.8751819589999741,
+          "states_generated": 41,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 6,
+          "distinct_states": 10,
+          "duration_seconds": 0.8268486670000357,
+          "states_generated": 41,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "concurrent",
+      "error": null,
+      "exported_constant_substitutions": {},
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 12,
+        "candidate_sha256": "8003fc096689c5439311eb5d6b61669818853a965f48f867f00b459f30734012",
+        "from": "queue",
+        "reversible_header_only": true,
+        "source_sha256": "d71debcba2ad4557e154b5d7b9fa5a364cec6506a944b70b2e17564278eec334",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {},
+      "init_next_operator_evidence": null,
+      "manifest_path": "breadth-tasks/mpmc-condition-variable-queue/breadth-task.yaml",
+      "module_name": "queue",
+      "module_scoped_operator_overrides": {},
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 1,
+      "oracle_init_operator_path": [
+        "Init"
+      ],
+      "oracle_next_operator_path": [
+        "Next"
+      ],
+      "package_path": "breadth-tasks/mpmc-condition-variable-queue",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANTS\n    BUFFER_SIZE = 1\n    PRODUCERS = {p1, p2} \\* Named literals like enum\n    CONSUMERS = {c1}",
+        "constants_only_sha256": "682e9609e9ce8f28ef7d62d0ae8923fd2cc673aa9a4e6a36ea4c6242e257ee23",
+        "source_config_local_path": "upstream/tlaplus/09-mpmc-queue-v2-solution/queue.cfg",
+        "source_config_sha256": "753138839788ba02a824e199189b20269bc57c507946fe392e88d61d52f67d06",
+        "source_config_upstream_path": "tlaplus/09-mpmc-queue-v2-solution/queue.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 1096,
+      "source_path": "breadth-tasks/mpmc-condition-variable-queue/upstream/tlaplus/09-mpmc-queue-v2-solution/queue.tla",
+      "source_sha256": "d71debcba2ad4557e154b5d7b9fa5a364cec6506a944b70b2e17564278eec334",
+      "surface_audit_evidence": {
+        "classification": "high_confidence_declared_surface",
+        "mode": "explicit_named_parser_supported_no_contract_surfaces_v1",
+        "parser": {
+          "issues": [],
+          "supported": true
+        },
+        "semantic_contract_present": false
+      },
+      "task_id": "mpmc-condition-variable-queue",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "buffer",
+        "wait_set"
+      ]
+    },
+    {
+      "candidate_action_constraints": [],
+      "candidate_init_operator_path": [
+        "Init"
+      ],
+      "candidate_next_operator_path": [
+        "Next"
+      ],
+      "candidate_state_constraints": [],
+      "classification": "pass",
+      "config_binding_evidence": {
+        "assignments": [],
+        "config_local_path": "upstream/formal/SafeAtomicSmoke.cfg",
+        "config_sha256": "01c69bb5d525af23b0435a23a00591edf9cdd99aee9e3bc267094581b94405e5",
+        "direct_local_modules": [],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "SafeAtomicSmoke",
+            "source_path": "breadth-tasks/safeatomic-atomic-visibility/upstream/formal/SafeAtomicSmoke.tla",
+            "source_sha256": "f094889f3acb76d5e5793d6b3c426de569fbf5eb703a95170bfb4ab9746b3170"
+          }
+        ],
+        "scanned_local_modules": [
+          {
+            "module": "SafeAtomicSmoke",
+            "source_path": "breadth-tasks/safeatomic-atomic-visibility/upstream/formal/SafeAtomicSmoke.tla",
+            "source_sha256": "f094889f3acb76d5e5793d6b3c426de569fbf5eb703a95170bfb4ab9746b3170"
+          }
+        ],
+        "source_path": "breadth-tasks/safeatomic-atomic-visibility/upstream/formal/SafeAtomicSmoke.tla",
+        "source_sha256": "f094889f3acb76d5e5793d6b3c426de569fbf5eb703a95170bfb4ab9746b3170"
+      },
+      "config_local_path": "upstream/formal/SafeAtomicSmoke.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_substitutions": {},
+      "config_sha256": "01c69bb5d525af23b0435a23a00591edf9cdd99aee9e3bc267094581b94405e5",
+      "config_upstream_path": "formal/SafeAtomicSmoke.cfg",
+      "configured_behavior_substitutions": {},
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/formal/SafeAtomicSmoke.cfg",
+          "sha256": "01c69bb5d525af23b0435a23a00591edf9cdd99aee9e3bc267094581b94405e5",
+          "specification": {
+            "directive_line": 7,
+            "line": 7,
+            "name": "Spec",
+            "name_line": 7,
+            "text": "SPECIFICATION Spec"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 1257,
+            "local_path": "breadth-tasks/safeatomic-atomic-visibility/upstream/formal/SafeAtomicSmoke.tla",
+            "module": "SafeAtomicSmoke",
+            "sha256": "f094889f3acb76d5e5793d6b3c426de569fbf5eb703a95170bfb4ab9746b3170"
+          }
+        ],
+        "operators": {
+          "init": {
+            "module": "SafeAtomicSmoke",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 11,
+            "source_path": "breadth-tasks/safeatomic-atomic-visibility/upstream/formal/SafeAtomicSmoke.tla",
+            "source_sha256": "f094889f3acb76d5e5793d6b3c426de569fbf5eb703a95170bfb4ab9746b3170",
+            "source_text": "Init =="
+          },
+          "next": {
+            "module": "SafeAtomicSmoke",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 42,
+            "source_path": "breadth-tasks/safeatomic-atomic-visibility/upstream/formal/SafeAtomicSmoke.tla",
+            "source_sha256": "f094889f3acb76d5e5793d6b3c426de569fbf5eb703a95170bfb4ab9746b3170",
+            "source_text": "Next =="
+          }
+        },
+        "root": {
+          "module": "SafeAtomicSmoke",
+          "source_path": "breadth-tasks/safeatomic-atomic-visibility/upstream/formal/SafeAtomicSmoke.tla",
+          "source_sha256": "f094889f3acb76d5e5793d6b3c426de569fbf5eb703a95170bfb4ab9746b3170"
+        },
+        "specification_definition": {
+          "body_end_line": 51,
+          "line": 49,
+          "name": "Spec",
+          "text": "Spec =="
+        }
+      },
+      "constants": [
+        "New",
+        "NoneVal",
+        "Old",
+        "Partial"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 5,
+          "distinct_states": 15,
+          "duration_seconds": 0.8909126250000554,
+          "states_generated": 66,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 5,
+          "distinct_states": 15,
+          "duration_seconds": 0.8945107509999843,
+          "states_generated": 66,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "concurrent",
+      "error": null,
+      "exported_constant_substitutions": {},
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 35,
+        "candidate_sha256": "9694dfff88114a4a0dbc0f597b4741257e2031f678a01a1a0f8e6ce2768be07a",
+        "from": "SafeAtomicSmoke",
+        "reversible_header_only": true,
+        "source_sha256": "f094889f3acb76d5e5793d6b3c426de569fbf5eb703a95170bfb4ab9746b3170",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {},
+      "init_next_operator_evidence": null,
+      "manifest_path": "breadth-tasks/safeatomic-atomic-visibility/breadth-task.yaml",
+      "module_name": "SafeAtomicSmoke",
+      "module_scoped_operator_overrides": {},
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 2,
+      "oracle_init_operator_path": [
+        "Init"
+      ],
+      "oracle_next_operator_path": [
+        "Next"
+      ],
+      "package_path": "breadth-tasks/safeatomic-atomic-visibility",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANTS\n  Old = Old\n  New = New\n  Partial = Partial\n  NoneVal = NoneVal",
+        "constants_only_sha256": "dd070bfb5c9e56530355dbb44cd6faf34376fafcf430007cbd0758ad0c4285e1",
+        "source_config_local_path": "upstream/formal/SafeAtomicSmoke.cfg",
+        "source_config_sha256": "01c69bb5d525af23b0435a23a00591edf9cdd99aee9e3bc267094581b94405e5",
+        "source_config_upstream_path": "formal/SafeAtomicSmoke.cfg"
+      },
+      "selection_rank": 2,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 1257,
+      "source_path": "breadth-tasks/safeatomic-atomic-visibility/upstream/formal/SafeAtomicSmoke.tla",
+      "source_sha256": "f094889f3acb76d5e5793d6b3c426de569fbf5eb703a95170bfb4ab9746b3170",
+      "surface_audit_evidence": {
+        "classification": "high_confidence_declared_surface",
+        "mode": "explicit_named_parser_supported_no_contract_surfaces_v1",
+        "parser": {
+          "issues": [],
+          "supported": true
+        },
+        "semantic_contract_present": false
+      },
+      "task_id": "safeatomic-atomic-visibility",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "readResult",
+        "success",
+        "target",
+        "tmp"
+      ]
+    },
+    {
+      "candidate_action_constraints": [],
+      "candidate_init_operator_path": [
+        "Init"
+      ],
+      "candidate_next_operator_path": [
+        "Next"
+      ],
+      "candidate_state_constraints": [],
+      "classification": "pass",
+      "config_binding_evidence": {
+        "assignments": [],
+        "config_local_path": "upstream/packages/chain/WaspChainConsensusJournal_N4F1.cfg",
+        "config_sha256": "6571d8922668938e86c05f040e734e545bfacd266dc98996daf4175e7e9c3ad0",
+        "direct_local_modules": [],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "WaspChainConsensusJournal",
+            "source_path": "breadth-tasks/wasp-consensus-journal-recovery/upstream/packages/chain/WaspChainConsensusJournal.tla",
+            "source_sha256": "48dad0148c9e388682ccf3f8abbcf00f2b85fa3456b98e6a29afbcb6bb12fc2e"
+          }
+        ],
+        "scanned_local_modules": [
+          {
+            "module": "WaspChainConsensusJournal",
+            "source_path": "breadth-tasks/wasp-consensus-journal-recovery/upstream/packages/chain/WaspChainConsensusJournal.tla",
+            "source_sha256": "48dad0148c9e388682ccf3f8abbcf00f2b85fa3456b98e6a29afbcb6bb12fc2e"
+          }
+        ],
+        "source_path": "breadth-tasks/wasp-consensus-journal-recovery/upstream/packages/chain/WaspChainConsensusJournal.tla",
+        "source_sha256": "48dad0148c9e388682ccf3f8abbcf00f2b85fa3456b98e6a29afbcb6bb12fc2e"
+      },
+      "config_local_path": "upstream/packages/chain/WaspChainConsensusJournal_N4F1.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_substitutions": {},
+      "config_sha256": "6571d8922668938e86c05f040e734e545bfacd266dc98996daf4175e7e9c3ad0",
+      "config_upstream_path": "packages/chain/WaspChainConsensusJournal_N4F1.cfg",
+      "configured_behavior_substitutions": {},
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/packages/chain/WaspChainConsensusJournal_N4F1.cfg",
+          "sha256": "6571d8922668938e86c05f040e734e545bfacd266dc98996daf4175e7e9c3ad0",
+          "specification": {
+            "directive_line": 1,
+            "line": 1,
+            "name": "Spec",
+            "name_line": 1,
+            "text": "SPECIFICATION Spec"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 3367,
+            "local_path": "breadth-tasks/wasp-consensus-journal-recovery/upstream/packages/chain/WaspChainConsensusJournal.tla",
+            "module": "WaspChainConsensusJournal",
+            "sha256": "48dad0148c9e388682ccf3f8abbcf00f2b85fa3456b98e6a29afbcb6bb12fc2e"
+          }
+        ],
+        "operators": {
+          "init": {
+            "module": "WaspChainConsensusJournal",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 86,
+            "source_path": "breadth-tasks/wasp-consensus-journal-recovery/upstream/packages/chain/WaspChainConsensusJournal.tla",
+            "source_sha256": "48dad0148c9e388682ccf3f8abbcf00f2b85fa3456b98e6a29afbcb6bb12fc2e",
+            "source_text": "Init =="
+          },
+          "next": {
+            "module": "WaspChainConsensusJournal",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 90,
+            "source_path": "breadth-tasks/wasp-consensus-journal-recovery/upstream/packages/chain/WaspChainConsensusJournal.tla",
+            "source_sha256": "48dad0148c9e388682ccf3f8abbcf00f2b85fa3456b98e6a29afbcb6bb12fc2e",
+            "source_text": "Next == PublishLogIndex \\/ CatchUpLogIndex \\/ AdvanceLogIndex \\/ FailureChanged"
+          }
+        },
+        "root": {
+          "module": "WaspChainConsensusJournal",
+          "source_path": "breadth-tasks/wasp-consensus-journal-recovery/upstream/packages/chain/WaspChainConsensusJournal.tla",
+          "source_sha256": "48dad0148c9e388682ccf3f8abbcf00f2b85fa3456b98e6a29afbcb6bb12fc2e"
+        },
+        "specification_definition": {
+          "body_end_line": 94,
+          "line": 92,
+          "name": "Spec",
+          "text": "Spec == Init /\\ [][Next]_vars /\\ Fairness"
+        }
+      },
+      "constants": [
+        "AN",
+        "F",
+        "LogIndex"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 18,
+          "distinct_states": 66240,
+          "duration_seconds": 41.90597010199997,
+          "states_generated": 738113,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 18,
+          "distinct_states": 66240,
+          "duration_seconds": 38.46018610100009,
+          "states_generated": 738113,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "distributed",
+      "error": null,
+      "exported_constant_substitutions": {},
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 29,
+        "candidate_sha256": "31c1eda9617f521289fd01bea47fc5b8ff24afb662fe208132851d9809a19b6d",
+        "from": "WaspChainConsensusJournal",
+        "reversible_header_only": true,
+        "source_sha256": "48dad0148c9e388682ccf3f8abbcf00f2b85fa3456b98e6a29afbcb6bb12fc2e",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {},
+      "init_next_operator_evidence": null,
+      "manifest_path": "breadth-tasks/wasp-consensus-journal-recovery/breadth-task.yaml",
+      "module_name": "WaspChainConsensusJournal",
+      "module_scoped_operator_overrides": {},
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 3,
+      "oracle_init_operator_path": [
+        "Init"
+      ],
+      "oracle_next_operator_path": [
+        "Next"
+      ],
+      "package_path": "breadth-tasks/wasp-consensus-journal-recovery",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANTS\n    LogIndex = {0, 1, 2}\n    AN = {n_1, n_2, n_3, n_4}\n    F = 1",
+        "constants_only_sha256": "5c74bb3bb2c1a510eac5791cf55ceeb4ca8e80225289a8fa7795313895e81359",
+        "source_config_local_path": "upstream/packages/chain/WaspChainConsensusJournal_N4F1.cfg",
+        "source_config_sha256": "6571d8922668938e86c05f040e734e545bfacd266dc98996daf4175e7e9c3ad0",
+        "source_config_upstream_path": "packages/chain/WaspChainConsensusJournal_N4F1.cfg"
+      },
+      "selection_rank": 3,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 3367,
+      "source_path": "breadth-tasks/wasp-consensus-journal-recovery/upstream/packages/chain/WaspChainConsensusJournal.tla",
+      "source_sha256": "48dad0148c9e388682ccf3f8abbcf00f2b85fa3456b98e6a29afbcb6bb12fc2e",
+      "surface_audit_evidence": {
+        "classification": "high_confidence_declared_surface",
+        "mode": "explicit_named_parser_supported_no_contract_surfaces_v1",
+        "parser": {
+          "issues": [],
+          "supported": true
+        },
+        "semantic_contract_present": false
+      },
+      "task_id": "wasp-consensus-journal-recovery",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "CN",
+        "msgs",
+        "nodes"
+      ]
+    }
+  ]
+}

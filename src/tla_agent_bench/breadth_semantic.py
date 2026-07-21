@@ -798,11 +798,18 @@ def _remove_exported_constant_substitutions(
                 f"{constant_name} to {target_name} exactly once with '<-'"
             )
         pattern = re.compile(
-            rf"^\s*(?:CONSTANTS?\s+)?{re.escape(constant_name)}\s*<-\s*"
-            rf"{re.escape(target_name)}\s*$",
+            rf"^(?P<indent>\s*)(?:(?P<directive>CONSTANTS?)\s+)?"
+            rf"{re.escape(constant_name)}\s*<-\s*{re.escape(target_name)}\s*$",
             re.IGNORECASE | re.MULTILINE,
         )
-        rewritten, count = pattern.subn("", rewritten)
+        rewritten, count = pattern.subn(
+            lambda match: (
+                f"{match.group('indent')}{match.group('directive')}"
+                if match.group("directive")
+                else ""
+            ),
+            rewritten,
+        )
         if count != 1:
             raise ValueError(
                 "could not safely remove exported constant substitution "
@@ -881,15 +888,19 @@ def _rewrite_nullary_operator_assignments(
 def _simple_config_assignments(
     constants_config: str,
 ) -> dict[str, list[tuple[str, str]]]:
-    """Parse one-line, unqualified assignments from a TLC constants block."""
+    """Parse unqualified assignments from a TLC constants block."""
 
     assignments: dict[str, list[tuple[str, str]]] = {}
-    for raw_line in constants_config.splitlines():
+    lines = constants_config.splitlines()
+    line_index = 0
+    while line_index < len(lines):
+        raw_line = lines[line_index]
         line = raw_line.strip()
         directive = re.match(r"^CONSTANTS?\b(.*)$", line, re.IGNORECASE)
         if directive is not None:
             line = directive.group(1).strip()
             if not line:
+                line_index += 1
                 continue
         if re.fullmatch(
             r"[A-Za-z][A-Za-z0-9_]*\s*<-\s*"
@@ -897,12 +908,32 @@ def _simple_config_assignments(
             r"[A-Za-z][A-Za-z0-9_]*",
             line,
         ):
+            line_index += 1
             continue
         match = _SIMPLE_CFG_ASSIGNMENT.fullmatch(line)
         if match is None:
+            line_index += 1
             continue
         name, operator, value = match.groups()
+        if value in {"{", "<<"}:
+            pieces = [value]
+            balance = 1
+            closing = "}" if value == "{" else ">>"
+            opening = value
+            continuation_index = line_index + 1
+            while continuation_index < len(lines) and balance > 0:
+                continuation = lines[continuation_index]
+                uncommented = continuation.partition("\\*")[0].strip()
+                if uncommented:
+                    pieces.append(uncommented)
+                    balance += uncommented.count(opening)
+                    balance -= uncommented.count(closing)
+                continuation_index += 1
+            if balance == 0:
+                value = " ".join(pieces)
+                line_index = continuation_index - 1
         assignments.setdefault(name, []).append((operator, value))
+        line_index += 1
     return assignments
 
 

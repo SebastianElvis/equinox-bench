@@ -1,0 +1,54 @@
+{
+  "agent": "claude",
+  "bounded_semantic_diagnostic": {
+    "directions": {
+      "candidate_behavior_in_oracle": "semantic_mismatch",
+      "oracle_behavior_in_candidate": "semantic_mismatch"
+    },
+    "official_pass": null,
+    "semantic_pass": false,
+    "sha256": "ad6d20d2d67c501d996778f27484bc290a577796521939a4801b5cc8e3c93d35"
+  },
+  "budget_compliant": true,
+  "candidate_present": true,
+  "diagnostic_only": true,
+  "duration_seconds": 1527.637,
+  "kind": "frontier_agent_diagnostic",
+  "limits": {
+    "cpus": 8,
+    "memory_gb": 16,
+    "token_limit": 2000000,
+    "tool_call_limit": 300,
+    "wall_time_seconds": 5400
+  },
+  "model": "claude-fable-5",
+  "official_pass": null,
+  "raw_artifacts": {
+    "candidate_sha256": "250915254fd0469c82ae9680eab7d441a68894381887e0e55b83860dae8cc26f",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trajectory_sha256": "dfdf353856ab85c853eb432e1c61af37817bfe31da77d86dd41504fdb141f7c0"
+  },
+  "raw_run": {
+    "path": "registry/frontier-raw-mvcc-transaction-termination-claude-seed1-v3.json",
+    "sha256": "9d35ba67ec8e972e4b09db99ac17728b7cfb7cabcbf797242453bb47e8fc0632"
+  },
+  "resources": {
+    "effective_cpus": 10,
+    "effective_memory_bytes": 17250099200,
+    "error": null,
+    "requested_cpus": 8,
+    "requested_memory_bytes": 17179869184,
+    "sufficient": true
+  },
+  "run_id": "mvcc-transaction-termination-claude-seed1-breadth",
+  "schema_version": "1.0",
+  "seed": 1,
+  "semantic_equivalence_assessed": true,
+  "semantic_score": null,
+  "status": "completed",
+  "task_id": "mvcc-transaction-termination",
+  "termination_reason": "completed",
+  "tokens_used": 904200,
+  "tool_calls": 18,
+  "usage_verified": true
+}
