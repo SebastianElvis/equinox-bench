@@ -9,8 +9,8 @@ policy:
   source_check: unique name and arity match in pinned upstream module closure
   ambiguity: fail closed without semantic inference or classification guessing
 summary:
-  semantic_contract_tasks: 66
-  automatic_exact: 45
+  semantic_contract_tasks: 67
+  automatic_exact: 46
   preexisting_interface_preserved: 3
   unresolved: 18
   unresolved_by_reason:
@@ -1362,6 +1362,51 @@ tasks:
   - Spec
   - TypeOK
   output_sha256: e65ce990a12fb5ba05e0e45526eb7b5ceaa1c6831184225eb995993817bedcdc
+- task_id: single-lane-bridge-coordination
+  contract_path: breadth-tasks/single-lane-bridge-coordination/semantic-contract.yaml
+  output_path: breadth-tasks/single-lane-bridge-coordination/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/single-lane-bridge-coordination/prompt.md
+  prompt_section_sha256: 651c2856347a7f9c84104b057e8307188b74a4312c5ef88c2868b6254cbd018b
+  contract_sha256: d73ca62717538e985a2a7377399f66aca5594d6ee1e216e9db31bfc40b46efb3
+  module_closure:
+  - module: MC
+    path: breadth-tasks/single-lane-bridge-coordination/upstream/specifications/SingleLaneBridge/MC.tla
+    upstream_path: specifications/SingleLaneBridge/MC.tla
+    sha256: ffde8f33fd0c4fdf75e6e719637837397f3607550981e40516b5a56e2b70c75e
+    immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/SingleLaneBridge/MC.tla
+  - module: SingleLaneBridge
+    path: breadth-tasks/single-lane-bridge-coordination/upstream/specifications/SingleLaneBridge/SingleLaneBridge.tla
+    upstream_path: specifications/SingleLaneBridge/SingleLaneBridge.tla
+    sha256: 57315058ea10d408fd00bf6142bcd735d5848a0f835fbb6c3721a64b9e7465a5
+    immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/SingleLaneBridge/SingleLaneBridge.tla
+  actions:
+  - ChangeLocation(car)
+  - EnterBridge
+  - MoveInsideBridge(car)
+  - MoveOutsideBridge(car)
+  operators:
+  - Cars
+  - CarsBeforeBridge
+  - CarsEnterBridge
+  - CarsInBridge
+  - CarsInBridgeExitBridge
+  - EndBridge
+  - EndPos
+  - Fairness
+  - HaveSameDirection(car)
+  - Init
+  - Invariants
+  - LMove(pos)
+  - Next
+  - NextLocation(car)
+  - RMove(pos)
+  - SeqFromSet(S)
+  - Spec
+  - StartBridge
+  - StartPos
+  - TypeOK
+  output_sha256: 6b9d9e24a089427f9f39b9f94c52ed30afe98b177c5b7620721d99ff4341cf37
 - task_id: spanning-algorithm-checker
   contract_path: breadth-tasks/spanning-algorithm-checker/semantic-contract.yaml
   output_path: breadth-tasks/spanning-algorithm-checker/observable-interface.yaml

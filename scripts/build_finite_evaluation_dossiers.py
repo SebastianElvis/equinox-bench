@@ -80,6 +80,7 @@ def expected_contract(record: dict[str, Any]) -> dict[str, Any]:
         "config_model_values",
         "config_model_value_substitutions",
         "config_scope_constants",
+        "config_scope_extends",
         "config_scope_operators",
         "config_scope_operator_parameters",
         "config_scope_substitutions",

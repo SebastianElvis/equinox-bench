@@ -45,16 +45,16 @@ def test_no_obsolete_generated_dossier_survives_the_exact_set() -> None:
 def test_audit_is_complete_and_fail_closed() -> None:
     audit = yaml.safe_load(AUDIT.read_text(encoding="utf-8"))
     assert audit["summary"] == {
-        "semantic_contract_tasks": 66,
-        "generated_dossiers": 56,
+        "semantic_contract_tasks": 67,
+        "generated_dossiers": 57,
         "by_status": {
-            "generated_exact_dossier": 56,
+            "generated_exact_dossier": 57,
             "missing_passing_gold_evidence": 9,
             "rejected_non_exact_evidence": 1,
         },
     }
     records = {item["task_id"]: item for item in audit["tasks"]}
-    assert len(records) == 66
+    assert len(records) == 67
     assert records["practical-smr-multipaxos"] == {
         "task_id": "practical-smr-multipaxos",
         "status": "rejected_non_exact_evidence",
@@ -69,6 +69,20 @@ def test_audit_is_complete_and_fail_closed() -> None:
     assert records["abstract-thread-barrier"]["status"] == (
         "missing_passing_gold_evidence"
     )
+
+
+def test_expected_contract_preserves_required_standard_module_closure() -> None:
+    module = load_module()
+    record = {
+        "module_name": "MC",
+        "constants": [],
+        "variables": ["state"],
+        "config_scope_extends": ["FiniteSets", "Sequences"],
+    }
+    assert module.expected_contract(record)["config_scope_extends"] == [
+        "FiniteSets",
+        "Sequences",
+    ]
 
 
 def test_every_generated_dossier_pins_exhaustive_bidirectional_evidence() -> None:

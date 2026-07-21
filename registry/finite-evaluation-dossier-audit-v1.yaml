@@ -9,10 +9,10 @@ policy:
   require_unique_bidirectional_exhaustive_pass: true
   invented_scope_or_runtime: false
 summary:
-  semantic_contract_tasks: 66
-  generated_dossiers: 56
+  semantic_contract_tasks: 67
+  generated_dossiers: 57
   by_status:
-    generated_exact_dossier: 56
+    generated_exact_dossier: 57
     missing_passing_gold_evidence: 9
     rejected_non_exact_evidence: 1
 tasks:
@@ -260,6 +260,11 @@ tasks:
   detail: exact committed contract, scope, artifact hashes, and bidirectional pass
   gold_reports:
   - registry/declared-surface-gold-probe-smallest10.json
+- task_id: single-lane-bridge-coordination
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-single-lane-bridge-string-set-v1.json
 - task_id: spanning-algorithm-checker
   status: generated_exact_dossier
   detail: exact committed contract, scope, artifact hashes, and bidirectional pass
