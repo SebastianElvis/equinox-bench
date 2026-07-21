@@ -17,12 +17,12 @@ disposition_classes:
   - replace_source_defect
   - tool_incompatible
 summary:
-  non_clean_tasks: 58
+  non_clean_tasks: 55
   expected_counterexample: 5
   general_adapter_pending: 16
   high_resource_retry_pending: 16
-  replace_source_defect: 16
-  tool_incompatible: 5
+  replace_source_defect: 15
+  tool_incompatible: 3
   keep_after_expected_verdict: 5
 tasks:
   - task_id: alexander-dual-writes-vector-clock
@@ -93,13 +93,6 @@ tasks:
     source_url: https://github.com/dfinity/formal-models
     manifest: breadth-tasks/dfinity-ii-migration/breadth-task.yaml
     report: breadth-tasks/dfinity-ii-migration/source-smoke.json
-  - task_id: ccf-raft-model-checking
-    disposition: tool_incompatible
-    reason_code: pinned_toolchain_config_unsupported
-    action: replace under the fixed TLA+ Tools 1.7.4 policy
-    source_url: https://github.com/microsoft/CCF
-    manifest: breadth-tasks/ccf-raft-model-checking/breadth-task.yaml
-    report: breadth-tasks/ccf-raft-model-checking/source-smoke.json
   - task_id: dfinity-ckbtc
     disposition: replace_source_defect
     reason_code: exact_source_spec_evaluation_error
@@ -173,13 +166,6 @@ tasks:
     source_url: https://github.com/tlaplus/Examples
     manifest: breadth-tasks/dijkstra-scholten-termination-checker/breadth-task.yaml
     report: breadth-tasks/dijkstra-scholten-termination-checker/source-smoke.json
-  - task_id: disruptor-mpmc-apalache
-    disposition: tool_incompatible
-    reason_code: apalache_config_not_tlc_compatible
-    action: replace under the TLC 1.7.4 scoring policy
-    source_url: https://github.com/tlaplus/Examples
-    manifest: breadth-tasks/disruptor-mpmc-apalache/breadth-task.yaml
-    report: breadth-tasks/disruptor-mpmc-apalache/source-smoke.json
   - task_id: disruptor-spmc-apalache
     disposition: tool_incompatible
     reason_code: apalache_config_not_tlc_compatible
@@ -187,14 +173,6 @@ tasks:
     source_url: https://github.com/tlaplus/Examples
     manifest: breadth-tasks/disruptor-spmc-apalache/breadth-task.yaml
     report: breadth-tasks/disruptor-spmc-apalache/source-smoke.json
-  - task_id: etcd-raft-model-checking
-    disposition: replace_source_defect
-    reason_code: exact_source_spec_evaluation_and_config_root_errors
-    action: replace; separately fix config-to-root selection and do not guess
-      ReconfigurationLimit
-    source_url: https://github.com/etcd-io/raft
-    manifest: breadth-tasks/etcd-raft-model-checking/breadth-task.yaml
-    report: breadth-tasks/etcd-raft-model-checking/source-smoke.json
   - task_id: ewd426-self-stabilizing-token-ring
     disposition: tool_incompatible
     reason_code: alias_directive_unsupported_by_pinned_tlc
