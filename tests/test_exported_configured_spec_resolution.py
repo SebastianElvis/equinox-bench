@@ -115,12 +115,38 @@ def test_exported_spec_retry_recovers_the_transitive_state_vector() -> None:
         assert evidence["mode"] == "source_dependency_closure_exported_state_v1"
 
 
-def test_ambiguous_transitive_state_still_fails_closed() -> None:
+def test_pluscal_same_module_redeclarations_are_one_state_symbol() -> None:
     module = _module()
-    with pytest.raises(ValueError, match="duplicate root variable declaration"):
-        module.infer_exported_state_variables(
-            _probe("phantom-read-copy-update-memory-safety")
-        )
+    evidence = module.infer_exported_state_variables(
+        _probe("phantom-read-copy-update-memory-safety")
+    )
+    assert evidence["names"] == [
+        "Sections",
+        "Threads",
+        "Operations",
+        "pc",
+        "ThreadOperationId",
+    ]
+    duplicates = {
+        item["name"]: item.get("duplicate_declaration_lines")
+        for item in evidence["declarations"]
+    }
+    assert duplicates["Sections"] == [245]
+    assert duplicates["Threads"] == [245]
+    assert duplicates["Operations"] == [245]
+
+
+def test_duplicate_variables_exported_from_multiple_modules_fail_closed(
+    tmp_path: Path,
+) -> None:
+    module = _module()
+    probe, root = _synthetic_probe(
+        tmp_path,
+        "EXTENDS A, B",
+        {"A": "VARIABLE x", "B": "VARIABLE x"},
+    )
+    with pytest.raises(ValueError, match="ambiguous exported variable declarations: x"):
+        module.infer_exported_state_variables(probe, root=root)
 
 
 def _write_module(path: Path, name: str, body: str) -> str:

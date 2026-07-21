@@ -308,8 +308,10 @@ def infer_exported_state_variables(
     """Audit the complete state vector publicly exported by a root module.
 
     Every retained variable has an immutable declaration path/hash/line and
-    a deterministic public-import path from the selected root.  Ambiguous
-    duplicate declarations fail closed rather than choosing one by name.
+    a deterministic public-import path from the selected root. Same-module
+    duplicate declarations emitted by PlusCal are one state symbol and retain
+    duplicate-line evidence. Names exported from multiple modules remain
+    ambiguous and fail closed.
     """
 
     closure = inventory or _imported_module_inventory(probe, root=root)
@@ -351,12 +353,7 @@ def infer_exported_state_variables(
     ordered_evidence: list[dict[str, Any]] = []
     for module in paths:
         item = modules[module]
-        outer_text_lines: list[str] = []
-        for line in item["text"].splitlines():
-            outer_text_lines.append(line)
-            if MODULE_END_TEXT.fullmatch(line):
-                break
-        outer_text = "\n".join(outer_text_lines) + "\n"
+        outer_text = _outer_module_text(item["text"])
         for name, declaration in _root_variable_declarations(outer_text).items():
             declaration_evidence = {
                 "name": name,
@@ -367,6 +364,10 @@ def infer_exported_state_variables(
                 "declaration_text": declaration["text"],
                 "export_path": paths[module],
             }
+            if "duplicate_lines" in declaration:
+                declaration_evidence["duplicate_declaration_lines"] = declaration[
+                    "duplicate_lines"
+                ]
             declarations.setdefault(name, []).append(declaration_evidence)
             ordered_evidence.append(declaration_evidence)
     ambiguous = sorted(
@@ -427,24 +428,98 @@ def _reachable_extends_inventory(
 
 
 def _outer_module_text(source_text: str) -> str:
-    """Trim archival prose sometimes retained after a module's first end."""
+    """Trim archival prose after the balanced outer module end."""
 
     lines: list[str] = []
+    depth = 0
+    saw_header = False
     for line in source_text.splitlines():
         lines.append(line)
-        if MODULE_END_TEXT.fullmatch(line):
-            break
+        if MODULE_HEADER_TEXT.fullmatch(line):
+            depth += 1
+            saw_header = True
+        elif MODULE_END_TEXT.fullmatch(line):
+            if depth < 1:
+                raise ValueError("source module nesting is unbalanced")
+            depth -= 1
+            if depth == 0:
+                break
+    if not saw_header or depth != 0:
+        raise ValueError("source module nesting is unbalanced")
     return "\n".join(lines) + "\n"
 
 
-def _render_operator_export_preflight(module_name: str) -> str:
+def _configured_init_next_exports(
+    probe: dict[str, Any], *, root: Path = ROOT
+) -> tuple[str, str, dict[str, Any]] | None:
+    """Read exact nullary INIT/NEXT names from an imported TLC configuration."""
+
+    config_relative = probe.get("config_local_path")
+    config_hash = probe.get("config_sha256")
+    if config_relative is None and config_hash is None:
+        return None
+    if not isinstance(config_relative, str) or not isinstance(config_hash, str):
+        raise ValueError("configured operator export requires config path and hash")
+    config_path = root / probe["package_path"] / config_relative
+    content = config_path.read_bytes()
+    if sha256(content) != config_hash:
+        raise ValueError(f"{probe['task_id']}: config hash drift")
+    matches: dict[str, list[dict[str, Any]]] = {"INIT": [], "NEXT": []}
+    pattern = re.compile(
+        r"^(INIT|NEXT)\s+([A-Za-z][A-Za-z0-9_]*)\s*$",
+        re.IGNORECASE,
+    )
+    for line_number, raw_line in enumerate(
+        content.decode("utf-8").splitlines(), start=1
+    ):
+        text = raw_line.split("\\*", 1)[0].strip()
+        if not text or not re.match(r"^(INIT|NEXT)\b", text, re.IGNORECASE):
+            continue
+        match = pattern.fullmatch(text)
+        if match is None:
+            raise ValueError(
+                f"{probe['task_id']}: ambiguous configured INIT/NEXT directive"
+            )
+        directive = match.group(1).upper()
+        matches[directive].append(
+            {
+                "directive": directive,
+                "operator": match.group(2),
+                "line": line_number,
+                "text": text,
+            }
+        )
+    if not matches["INIT"] and not matches["NEXT"]:
+        return None
+    if len(matches["INIT"]) != 1 or len(matches["NEXT"]) != 1:
+        raise ValueError(
+            f"{probe['task_id']}: config must contain exactly one INIT and NEXT"
+        )
+    init = matches["INIT"][0]["operator"]
+    next_ = matches["NEXT"][0]["operator"]
+    return init, next_, {
+        "mode": "exact_imported_config_init_next_v1",
+        "local_path": config_relative,
+        "sha256": config_hash,
+        "directives": {
+            "init": matches["INIT"][0],
+            "next": matches["NEXT"][0],
+        },
+    }
+
+
+def _render_operator_export_preflight(
+    module_name: str,
+    init_operator: str = "Init",
+    next_operator: str = "Next",
+) -> str:
     """Render the fixed SANY-only export query for an immutable root."""
 
     return (
         f"---- MODULE {SANY_OPERATOR_EXPORT_MODULE} ----\n"
         f"EXTENDS {module_name}\n\n"
-        "ExportedInit == Init\n"
-        "ExportedNext == Next\n"
+        f"ExportedInit == {init_operator}\n"
+        f"ExportedNext == {next_operator}\n"
         "====\n"
     )
 
@@ -480,7 +555,14 @@ def infer_sany_exported_init_next(
     if jar.is_symlink() or not jar.is_file():
         raise ValueError("pinned TLA+ Tools JAR is unavailable")
     jar_bytes = jar.read_bytes()
-    wrapper = _render_operator_export_preflight(probe["module_name"])
+    configured = _configured_init_next_exports(probe, root=root)
+    if configured is None:
+        init_operator, next_operator, config_evidence = "Init", "Next", None
+    else:
+        init_operator, next_operator, config_evidence = configured
+    wrapper = _render_operator_export_preflight(
+        probe["module_name"], init_operator, next_operator
+    )
     wrapper_bytes = wrapper.encode("utf-8")
 
     with tempfile.TemporaryDirectory(prefix="operator-export-preflight-") as raw:
@@ -546,13 +628,13 @@ def infer_sany_exported_init_next(
         "module_closure": inventory,
         "operators": {
             "init": {
-                "name": "Init",
-                "preflight_reference": "Init",
+                "name": init_operator,
+                "preflight_reference": init_operator,
                 "export_alias": "ExportedInit",
             },
             "next": {
-                "name": "Next",
-                "preflight_reference": "Next",
+                "name": next_operator,
+                "preflight_reference": next_operator,
                 "export_alias": "ExportedNext",
             },
         },
@@ -561,6 +643,7 @@ def infer_sany_exported_init_next(
             "module": SANY_OPERATOR_EXPORT_MODULE,
             "sha256": sha256(wrapper_bytes),
         },
+        "configuration": config_evidence,
         "toolchain": {
             "jar_sha256": sha256(jar_bytes),
             "sany_class": "tla2sany.SANY",
@@ -683,6 +766,7 @@ def select_probes(
             and sany_operator_export_preflight
             and raw_rank <= operator_export_rank_limit
         ):
+            config = configs[0]
             preliminary = {
                 "task_id": task_id,
                 "manifest_path": record["manifest_path"],
@@ -690,6 +774,8 @@ def select_probes(
                 "source_path": record["root"]["local_path"],
                 "source_sha256": record["root"]["sha256"],
                 "module_name": record["root"]["module_name"],
+                "config_local_path": config["local_path"],
+                "config_sha256": config["sha256"],
             }
             try:
                 operator_evidence = infer_sany_exported_init_next(
@@ -741,6 +827,21 @@ def select_probes(
             "init_next_operator_evidence": operator_evidence,
             "operator_export_candidate_rank": raw_rank,
         }
+        if (
+            operator_evidence is not None
+            and operator_evidence.get("mode") == SANY_OPERATOR_EXPORT_MODE
+        ):
+            init_name = operator_evidence["operators"]["init"]["name"]
+            next_name = operator_evidence["operators"]["next"]["name"]
+            if (init_name, next_name) != ("Init", "Next"):
+                selected.update(
+                    {
+                        "oracle_init_operator_path": [init_name],
+                        "oracle_next_operator_path": [next_name],
+                        "candidate_init_operator_path": [init_name],
+                        "candidate_next_operator_path": [next_name],
+                    }
+                )
         if all_parser_supported_surfaces:
             selected["surface_audit_evidence"] = {
                 "mode": ALL_PARSER_SUPPORTED_SURFACES_MODE,
@@ -1514,7 +1615,8 @@ def _root_variable_declarations(source_text: str) -> dict[str, dict[str, Any]]:
         names = re.findall(r"\b([A-Za-z][A-Za-z0-9_]*)\b", declaration_text)
         for name in names:
             if name in declarations:
-                raise ValueError(f"duplicate root variable declaration: {name}")
+                declarations[name].setdefault("duplicate_lines", []).append(start)
+                continue
             declarations[name] = {
                 "line": start,
                 "text": original[start - 1].strip(),
@@ -1715,10 +1817,13 @@ def infer_audited_config_bindings(
             for line in module_text.splitlines()
             if (match := MODULE_HEADER_TEXT.fullmatch(line)) is not None
         ]
-        if len(headers) != 1:
+        if (
+            not headers
+            or headers[0].group(1) != inventory_item["module"]
+        ):
             raise ValueError(
-                f"{probe['task_id']}: local TLA module must have exactly one "
-                f"outer header: {module_path.relative_to(package).as_posix()}"
+                f"{probe['task_id']}: local TLA module outer header differs: "
+                f"{module_path.relative_to(package).as_posix()}"
             )
         module_name = headers[0].group(1)
         relative = module_path.relative_to(root).as_posix()
@@ -3285,6 +3390,10 @@ def frozen_probe_inputs(
     optional_keys = {
         "init_next_operator_evidence",
         "operator_export_candidate_rank",
+        "oracle_init_operator_path",
+        "oracle_next_operator_path",
+        "candidate_init_operator_path",
+        "candidate_next_operator_path",
     }
     frozen = [
         {
@@ -3734,9 +3843,23 @@ def _validate_init_next_operator_evidence(
         "sha256": sha256(manifest_path.read_bytes()),
     }:
         raise ValueError(f"{task['task_id']} operator-export manifest drift")
-    wrapper = _render_operator_export_preflight(task["module_name"]).encode(
-        "utf-8"
-    )
+    config_evidence = evidence.get("configuration")
+    if config_evidence is None:
+        init_operator, next_operator = "Init", "Next"
+    else:
+        configured = _configured_init_next_exports(task, root=root)
+        if configured is None:
+            raise ValueError(
+                f"{task['task_id']} configured operator evidence disappeared"
+            )
+        init_operator, next_operator, expected_config_evidence = configured
+        if config_evidence != expected_config_evidence:
+            raise ValueError(
+                f"{task['task_id']} configured operator evidence drift"
+            )
+    wrapper = _render_operator_export_preflight(
+        task["module_name"], init_operator, next_operator
+    ).encode("utf-8")
     if evidence.get("preflight_module") != {
         "module": SANY_OPERATOR_EXPORT_MODULE,
         "sha256": sha256(wrapper),
@@ -3744,13 +3867,13 @@ def _validate_init_next_operator_evidence(
         raise ValueError(f"{task['task_id']} operator-export query drift")
     if evidence.get("operators") != {
         "init": {
-            "name": "Init",
-            "preflight_reference": "Init",
+            "name": init_operator,
+            "preflight_reference": init_operator,
             "export_alias": "ExportedInit",
         },
         "next": {
-            "name": "Next",
-            "preflight_reference": "Next",
+            "name": next_operator,
+            "preflight_reference": next_operator,
             "export_alias": "ExportedNext",
         },
     }:
@@ -4035,6 +4158,25 @@ def validate_report(report: dict[str, Any]) -> None:
                     or report["selection"].get("frozen_input") is not None
                 ),
             )
+            if operator_evidence.get("mode") == SANY_OPERATOR_EXPORT_MODE:
+                init_name = operator_evidence["operators"]["init"]["name"]
+                next_name = operator_evidence["operators"]["next"]["name"]
+                dynamic_paths = (init_name, next_name) != ("Init", "Next")
+                expected_paths = {
+                    "oracle_init_operator_path": [init_name],
+                    "oracle_next_operator_path": [next_name],
+                    "candidate_init_operator_path": [init_name],
+                    "candidate_next_operator_path": [next_name],
+                }
+                for key, value in expected_paths.items():
+                    if dynamic_paths and task.get(key) != value:
+                        raise ValueError(
+                            f"{task['task_id']} configured export path drift: {key}"
+                        )
+                    if not dynamic_paths and task.get(key) is not None:
+                        raise ValueError(
+                            f"{task['task_id']} standard export must not set {key}"
+                        )
         elif export_preflight_enabled:
             raise ValueError(
                 f"{task['task_id']} explicit preflight lacks Init/Next evidence"

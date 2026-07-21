@@ -19,9 +19,9 @@ summary:
   by_group:
     align_prompt_then_exact_direct_root: 10
     blocked_missing_upstream_config: 15
-    config_binding_adapter_gap: 17
+    config_binding_adapter_gap: 16
     operator_resolution_adapter_gap: 5
-    retry_exact_configured_alias: 18
+    retry_exact_configured_alias: 19
     retry_exact_direct_root: 20
 recommended_batches:
 - priority: 1
@@ -46,7 +46,6 @@ recommended_batches:
 - priority: 3
   name: config_binding_adapter_audit
   task_ids:
-  - phantom-read-copy-update-memory-safety
   - dfinity-governance-ledger
   - ccf-abstract-consensus
   - single-lane-bridge-coordination
@@ -65,15 +64,14 @@ recommended_batches:
   - byzantine-paxos-consistency-proof
   reason: Resolve only recurrent parser/binding defects from immutable source and config evidence; do
     not synthesize replacements.
-  count: 17
+  count: 16
   by_domain:
-    concurrent: 3
+    concurrent: 2
     distributed: 14
   by_category:
     byzantine_agreement_broadcast: 2
     concurrent_data_structures: 1
     consensus_smr: 3
-    memory_reclamation: 1
     reconfiguration_topology_coordination: 4
     scheduling_work_stealing_barriers: 1
     transactions_storage_replication_consistency: 5
@@ -100,6 +98,7 @@ recommended_batches:
   - dfinity-ledger-archive
   - bookkeeper-ledger-recovery
   - dfinity-ckbtc
+  - phantom-read-copy-update-memory-safety
   - snapshot-isolation-key-value-store
   - lamport-fast-mutual-exclusion
   - boulangerie-model-checker
@@ -120,15 +119,16 @@ recommended_batches:
   - paxos-commit-protocol
   reason: Operator and config mappings are exact, but tracked probes already mostly timeout; retry only
     when a smaller upstream config is imported.
-  count: 38
+  count: 39
   by_domain:
-    concurrent: 9
+    concurrent: 10
     distributed: 29
   by_category:
     byzantine_agreement_broadcast: 4
     concurrent_data_structures: 4
     consensus_smr: 4
     election_membership_clocks_snapshots_termination: 7
+    memory_reclamation: 1
     mutual_exclusion_locks: 4
     reconfiguration_topology_coordination: 2
     scheduling_work_stealing_barriers: 1
@@ -142,12 +142,12 @@ tasks:
   imported_config_count: 2
   textual_root_init_next: false
   configured_spec_alias_exact: true
-  config_bindings_exact: false
-  group: config_binding_adapter_gap
+  config_bindings_exact: true
+  group: retry_exact_configured_alias
   prior_tracked_probes: []
   adapter_diagnostics:
     configured_spec_alias: null
-    config_bindings: 'duplicate root variable declaration: Sections'
+    config_bindings: null
 - task_id: snapshot-isolation-key-value-store
   domain: distributed
   category: transactions_storage_replication_consistency
@@ -199,7 +199,7 @@ tasks:
   prior_tracked_probes: []
   adapter_diagnostics:
     configured_spec_alias: config must contain exactly one SPECIFICATION directive
-    config_bindings: 'local TLA module must have exactly one outer header: upstream/specifications/diskpaxos/Synod.tla'
+    config_bindings: 'exported operator substitution target lacks one reachable nullary definition: BallotImpl'
 - task_id: boulangerie-model-checker
   domain: concurrent
   category: mutual_exclusion_locks
