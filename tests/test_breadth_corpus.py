@@ -49,6 +49,7 @@ RETIRED_REPLACED_TASKS = {
     "cometbft-light-client-detection",
     "ccf-consistency-generic",
     "btree-key-value-store-core",
+    "distributed-spanning-tree",
 }
 
 
@@ -86,8 +87,8 @@ def test_selected_breadth_corpus_is_prompt_ready_and_quota_accounted() -> None:
         if task.source.license.identifier == "license_pending_private_calibration_only":
             provisional.add(task.task_id)
 
-    assert len(manifests) == 162
-    assert domains == {"distributed": 97, "concurrent": 65}
+    assert len(manifests) == 163
+    assert domains == {"distributed": 98, "concurrent": 65}
     assert categories["scheduling_work_stealing_barriers"] == 12
     assert categories["persistent_recoverable_concurrency"] == 6
     assert categories["weak_memory"] == 6
