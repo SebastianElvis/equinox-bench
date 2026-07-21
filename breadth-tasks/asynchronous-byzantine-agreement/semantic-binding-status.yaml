@@ -1,0 +1,23 @@
+schema_version: '1.0'
+task_id: asynchronous-byzantine-agreement
+status: exact_config_timeout
+promoted: false
+semantic_contract_present: false
+identity:
+  oracle_behavior_in_candidate: timeout
+  candidate_behavior_in_oracle: timeout
+  semantic_equivalence_assessed: false
+  official_pass: null
+  evidence: exact-source-probe.json
+blocker:
+  stage: bounded_identity
+  kind: resource_limit
+  detail: >-
+    The unchanged upstream N = 4, T = 1, F = 1 configuration is SANY-clean.
+    Both behavioral directions exceeded 120 seconds while the state graph was
+    still growing. No smaller scope was invented and no semantic contract was
+    promoted.
+required_next_step: >-
+  Retry the same exact upstream configuration under a larger audited evaluator
+  limit, or replace the task with a ready source if it cannot finish within the
+  benchmark evaluator limit.

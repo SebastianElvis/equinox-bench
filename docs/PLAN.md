@@ -1424,6 +1424,15 @@ the entire benchmark is finished.
   valid `RandomSubset` Java-override choices, so pointwise initial-state
   equality is unsound. Both failures are stored as task-local probes and
   statuses; neither is counted as a semantic mismatch or exact binding.
+- [x] Probe the exact upstream configurations for asynchronous Byzantine
+  agreement and Bosco without weakening their scopes. Both use the upstream
+  `N = 4`, `T = 1`, `F = 1` configuration and pass SANY in both directions.
+  Both directions remain incomplete after 120 seconds: ABA reaches about 27
+  million generated states and 2.05 million distinct states, while Bosco
+  reaches about 489 thousand generated states and 101 thousand distinct
+  states. The task-local evidence is stored as diagnostic probes with explicit
+  `exact_config_timeout` status. Neither task has been promoted or counted as
+  an exact binding.
 - [ ] Thirty public development tasks completed.
 - [ ] All 150 private scored tasks are calibration-ready and release-complete.
 - [ ] Final lineage deduplication and upstream-version accounting validated.
