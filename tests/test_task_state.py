@@ -45,6 +45,8 @@ def test_replacement_filter_reports_audited_source_replacements() -> None:
     assert {record["task_id"] for record in records} == {
         "ccf-raft-model-checking",
         "dfinity-ckbtc",
+        "dfinity-subnet-splitting-v1",
+        "dfinity-subnet-splitting-v2",
         "dijkstra-scholten-termination-checker",
         "disruptor-mpmc-apalache",
         "disruptor-spmc-apalache",
@@ -65,7 +67,7 @@ def test_replacement_filter_reports_audited_source_replacements() -> None:
     }
     table = module.render_table(records)
     assert "task_id" in table
-    assert table.count("\n") == 21
+    assert table.count("\n") == 23
 
 
 def test_unknown_task_fails_closed() -> None:

@@ -11,7 +11,7 @@ property_audit:
   audit_version: upstream-property-audit-v1
 source_diagnostic_dispositions:
   path: registry/source-diagnostic-dispositions.yaml
-  sha256: 8d586652f7ef489eb5fc861afa17f64205d48843cc94bf13677ffa08fa884c94
+  sha256: 78f88c2d5e2283cf5acb32dca957893a58ac4534c00bdb7fff72ad8706e7726e
   diagnostic_only: true
 policy:
   basis: 'Committed HEAD package evidence only: imported oracle root, imported declared
@@ -49,16 +49,16 @@ summary:
         basic_non_vacuity_failed: 31
         required_action_reachability_not_run: 150
         required_api_unavailable: 104
-        sany_failed: 6
-        tlc_nonzero: 37
-        tlc_not_attempted: 6
+        sany_failed: 4
+        tlc_nonzero: 39
+        tlc_not_attempted: 4
         tlc_timeout: 16
       gates:
         package:
           pass: 150
         sany:
-          fail: 6
-          pass: 144
+          fail: 4
+          pass: 146
         original_tlc:
           fail: 58
           pass: 92
@@ -76,26 +76,26 @@ summary:
     source_diagnostic_disposition:
       clean: 92
       expected_counterexample: 5
-      general_adapter_pending: 18
+      general_adapter_pending: 16
       high_resource_retry_pending: 16
-      replace_source_defect: 14
+      replace_source_defect: 16
       tool_incompatible: 5
     frontier_diagnostics:
       agent_error: 1
       not_recorded: 149
     mechanical_binding:
       absent: 76
-      exact: 31
-      present_unvalidated: 43
+      exact: 38
+      present_unvalidated: 36
     exact_source_identity:
-      exact_config_pass: 31
-      legacy_pass_needs_exact_config_review: 35
+      exact_config_pass: 38
+      legacy_pass_needs_exact_config_review: 28
       not_run: 84
     calibration:
       not_started: 150
     replacement:
-      not_needed: 131
-      search_required: 19
+      not_needed: 129
+      search_required: 21
     official_eligible: 0
 tasks:
 - task_id: aiorwlock-current-production
@@ -1251,29 +1251,29 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id023
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-gold-probe-smallest7-v6.json
-        sha256: 91dce10b5b07816aca9a3dce267bf78045580e7af7e711c300be2876d3bfbeed
+        path: registry/declared-surface-azure-bufferpool-singleflight-recovery-exact-config-v1.json
+        sha256: 0cbe94cf64c24eadb0856ff04c47848edbf0cf222a2fcd4e80aee9015a6b54a1
       directions:
         candidate_behavior_in_oracle:
           depth: 16
           distinct_states: 11518
-          duration_seconds: 1.130400667999993
+          duration_seconds: 1.2702502500000037
           states_generated: 41048
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 16
           distinct_states: 11518
-          duration_seconds: 1.0949659589999783
+          duration_seconds: 1.1718001670000149
           states_generated: 41048
           verdict: pass
     calibration:
@@ -1287,8 +1287,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: azure-bufferpool-wake-before-release-wedge
   domain: concurrent
@@ -1557,29 +1555,29 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id029
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-gold-probe-smallest10-v5.json
-        sha256: fa77413e977bd74b24b06c514ee0abda97039c3a015945f47223b6a187991e0a
+        path: registry/declared-surface-azure-engine-reclamation-recovery-exact-config-v1.json
+        sha256: d1448c3bcf74199a861ceefab871a1ca368f7e4b08242850424d99f6d7bf1ec5
       directions:
         candidate_behavior_in_oracle:
           depth: 14
           distinct_states: 11425
-          duration_seconds: 1.006077875999992
+          duration_seconds: 1.119570250000038
           states_generated: 68978
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 14
           distinct_states: 11425
-          duration_seconds: 1.045409750999994
+          duration_seconds: 0.9995035419999567
           states_generated: 68978
           verdict: pass
     calibration:
@@ -1593,8 +1591,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: azure-fabric-completion-recovery
   domain: concurrent
@@ -4761,7 +4757,7 @@ tasks:
       meaningful_property: true
       runtime_report: &id088
         path: breadth-tasks/dfinity-subnet-splitting-v1/source-smoke.json
-        sha256: 08aad636b9684a38ea12d7b4d4583704a0495bba7e462ab3a6c012aea4893961
+        sha256: ca6b6453a80f0a90694412b6d464721dbf3f2e291724895f99101abbbf79d94a
     simple_diagnostics:
       state: fail
       diagnostic_only: true
@@ -4781,11 +4777,10 @@ tasks:
       - basic_non_vacuity_failed
       - required_action_reachability_not_run
       - required_api_unavailable
-      - sany_failed
-      - tlc_not_attempted
+      - tlc_nonzero
       gates:
         package: pass
-        sany: fail
+        sany: pass
         original_tlc: fail
         required_api: not_run
         action_coverage_observed: fail
@@ -4793,10 +4788,10 @@ tasks:
         basic_non_vacuity: fail
       report: *id088
     source_diagnostic_disposition:
-      state: general_adapter_pending
+      state: replace_source_defect
       diagnostic_only: true
-      reason_code: exact_dependency_missing_functions
-      action: import and mount the exact upstream Functions module, then rerun
+      reason_code: upstream_configs_missing_init_routing_table
+      action: replace; all exact upstream configs omit INIT_ROUTING_TABLE
       audit:
         path: registry/source-diagnostic-dispositions.yaml
         task_id: dfinity-subnet-splitting-v1
@@ -4821,15 +4816,16 @@ tasks:
       blockers:
       - missing_calibration_decision
     replacement:
-      state: not_needed
-      reason_codes: []
+      state: search_required
+      reason_codes:
+      - upstream_configs_missing_init_routing_table
     official_score:
       eligible: false
       blockers:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
-      - source_adapter_pending
+      - replacement_required
 - task_id: dfinity-subnet-splitting-v2
   domain: distributed
   category: reconfiguration_topology_coordination
@@ -4878,7 +4874,7 @@ tasks:
       meaningful_property: true
       runtime_report: &id090
         path: breadth-tasks/dfinity-subnet-splitting-v2/source-smoke.json
-        sha256: 69695e6590000df79a8f3e7799d5d125f84cd6cc734b012f4bea676115a0a139
+        sha256: e61d8df3e47ca69a5f0eb65dea6debf5181694f71196fbd64833a29cbb4eda54
     simple_diagnostics:
       state: fail
       diagnostic_only: true
@@ -4898,11 +4894,10 @@ tasks:
       - basic_non_vacuity_failed
       - required_action_reachability_not_run
       - required_api_unavailable
-      - sany_failed
-      - tlc_not_attempted
+      - tlc_nonzero
       gates:
         package: pass
-        sany: fail
+        sany: pass
         original_tlc: fail
         required_api: not_run
         action_coverage_observed: fail
@@ -4910,10 +4905,10 @@ tasks:
         basic_non_vacuity: fail
       report: *id090
     source_diagnostic_disposition:
-      state: general_adapter_pending
+      state: replace_source_defect
       diagnostic_only: true
-      reason_code: exact_dependency_missing_functions
-      action: import and mount the exact upstream Functions module, then rerun
+      reason_code: upstream_configs_missing_subnet_id_list
+      action: replace; all exact upstream configs omit SUBNET_ID_LIST
       audit:
         path: registry/source-diagnostic-dispositions.yaml
         task_id: dfinity-subnet-splitting-v2
@@ -4938,15 +4933,16 @@ tasks:
       blockers:
       - missing_calibration_decision
     replacement:
-      state: not_needed
-      reason_codes: []
+      state: search_required
+      reason_codes:
+      - upstream_configs_missing_subnet_id_list
     official_score:
       eligible: false
       blockers:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
-      - source_adapter_pending
+      - replacement_required
 - task_id: dijkstra-mutex-four-processors
   domain: concurrent
   category: mutual_exclusion_locks
@@ -8174,29 +8170,29 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id151
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-gold-probe-smallest10-v4.json
-        sha256: c4378bce6fdbb36ce1b4930fb0696187e88444d729f1a54cda0f4ff6a7676a1f
+        path: registry/declared-surface-kame-orphan-chain-adoption-exact-config-v1.json
+        sha256: 6e8fd935f694294db2206b285e77739ac1e2318bcf7e815620eada00876cdbc2
       directions:
         candidate_behavior_in_oracle:
           depth: 20
           distinct_states: 1715
-          duration_seconds: 0.8110202510000022
+          duration_seconds: 0.855046707999918
           states_generated: 8357
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 20
           distinct_states: 1715
-          duration_seconds: 0.786425874999992
+          duration_seconds: 0.8110654170000089
           states_generated: 8357
           verdict: pass
     calibration:
@@ -8210,8 +8206,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: kame-separate-counts-orphan-chain
   domain: concurrent
@@ -8285,29 +8279,29 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id153
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-gold-probe-smallest10-v3.json
-        sha256: 0ba30c70ec739ccd01764c5c78fcf5041608f2107a252e08c6eeeff84c58a942
+        path: registry/declared-surface-kame-separate-counts-orphan-chain-exact-config-v1.json
+        sha256: b49578acdcfe9435e24ee1029677501dd21dc31f996b5b3cad2bb47d2000c27e
       directions:
         candidate_behavior_in_oracle:
           depth: 14
           distinct_states: 1944
-          duration_seconds: 0.7903060419998837
+          duration_seconds: 0.8238945419999482
           states_generated: 9244
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 14
           distinct_states: 1944
-          duration_seconds: 0.8126880000002075
+          duration_seconds: 0.7808598750000328
           states_generated: 9244
           verdict: pass
     calibration:
@@ -8321,8 +8315,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: kame-thread-epoch-seqlock-reclamation
   domain: concurrent
@@ -14021,29 +14013,29 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id259
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-gold-probe-smallest10.json
-        sha256: e8cc1e767f2872f24f30590ca9bf971b1b101a1f4842ed3921a5486f0186f743
+        path: registry/declared-surface-spanning-tree-all-topologies-exact-config-v1.json
+        sha256: d33032869f3c800e3d47af3cffc457a1c1861ff6becf907f76534ff8eaed916a
       directions:
         candidate_behavior_in_oracle:
           depth: 4
           distinct_states: 3984
-          duration_seconds: 0.853645207999989
+          duration_seconds: 0.8711169169999948
           states_generated: 25768
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 4
           distinct_states: 3984
-          duration_seconds: 0.8481290839999929
+          duration_seconds: 0.7939014590000397
           states_generated: 25768
           verdict: pass
     calibration:
@@ -14057,8 +14049,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: spanning-tree-topology
   domain: distributed
@@ -14243,29 +14233,29 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id263
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-gold-probe-smallest10.json
-        sha256: e8cc1e767f2872f24f30590ca9bf971b1b101a1f4842ed3921a5486f0186f743
+        path: registry/declared-surface-split-waitset-blocking-queue-exact-config-v1.json
+        sha256: e7ab4ed5696b1dba4fa40f12ad136ad0df4cb9cf4b1ef37746073c300c985171
       directions:
         candidate_behavior_in_oracle:
           depth: 16
           distinct_states: 1600
-          duration_seconds: 0.7589539579999496
+          duration_seconds: 0.6925669169999082
           states_generated: 13913
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 16
           distinct_states: 1600
-          duration_seconds: 0.7520652919999975
+          duration_seconds: 0.7164159999999811
           states_generated: 13913
           verdict: pass
     calibration:
@@ -14279,8 +14269,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: standard-raft
   domain: distributed
@@ -15766,29 +15754,29 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id291
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-wasp-bracha-self-override-v1.json
-        sha256: 4cbcd451953091ad963e5b2d468abfc216aff84a5f030b053f27cf3e1458bd52
+        path: registry/declared-surface-wasp-bracha-reliable-broadcast-exact-config-v1.json
+        sha256: c0fd137a72ca1735cf33e68b41f83ad53ba7f99208b73ea862900fb5595eeab3
       directions:
         candidate_behavior_in_oracle:
           depth: 11
           distinct_states: 2444
-          duration_seconds: 2.137861500999975
+          duration_seconds: 2.0557472929999676
           states_generated: 32236
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 11
           distinct_states: 2444
-          duration_seconds: 2.1639357090000146
+          duration_seconds: 2.1371210840000003
           states_generated: 32236
           verdict: pass
     calibration:
@@ -15802,8 +15790,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: wasp-consensus-journal-recovery
   domain: distributed

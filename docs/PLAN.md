@@ -44,7 +44,7 @@ configuration, and a meaningful upstream property. The property audit reports
 that need replacement, 16 reusable evaluator adapters, 16 high-resource
 retries, and 5 documented negative-oracle verdicts. This completes the first
 source collection pass, but not source acceptance or semantic calibration: 74
-tasks have contract mappings, 76 still need contracts, 31 have validated exact
+tasks have contract mappings, 76 still need contracts, 38 have validated exact
 mechanical bindings and bidirectional identity results, and zero are eligible
 for official scoring. Curators must not manufacture
 finite scopes, transition relations, or invariants to speed up that work. The
@@ -910,6 +910,12 @@ the entire benchmark is finished.
   TODOs because their configs do not use the currently supported canonical
   `SPECIFICATION` form. The registry now records 31 exact passes and 35 legacy
   passes needing review.
+- [x] Promote seven more clean legacy bindings: split wait-set blocking queue,
+  two KAME orphan-chain models, Wasp Bracha broadcast, all-topology spanning
+  tree, Azure engine reclamation, and Azure buffer-pool recovery. Parallel
+  Misra reachability remains an evaluator-infrastructure TODO because its exact
+  config does not use `SPECIFICATION`. The registry now records 38 exact passes
+  and 28 legacy passes needing review.
 - [x] Raise the agent budget after the first Fable 5 exact-binding diagnostic.
   Two of its first three candidates passed bounded semantic identity but used
   258,448 and 272,954 accounted tokens, above the old 250,000-token limit.
@@ -940,7 +946,7 @@ the entire benchmark is finished.
   16 replacement searches, and zero officially eligible tasks.
 - [x] Make the lifecycle registry directly queryable with
   `scripts/task_state.py` and define every state in `docs/TASK-STATE.md`. The
-  current registry has exactly 150 rows: 31 exact mechanical bindings and
+  current registry has exactly 150 rows: 38 exact mechanical bindings and
   exact-config identity passes, 21 replacement searches, 150 calibrations
   not started, and zero tasks eligible for official scoring. Evidence maturity
   is 74 contract mappings and 76 bounded configs without contracts.
@@ -1381,7 +1387,7 @@ Work resumes in this order after this plan revision:
    retries without changing upstream semantics;
 3. bind the 76 bounded-config-only packages using automatic audited extraction
    and bidirectional source-oracle probes;
-4. review the 35 legacy identity passes under exact-config rules and preserve
+4. review the 28 legacy identity passes under exact-config rules and preserve
    infrastructure failures as diagnostics rather than semantic failures;
 5. continue Fable 5 calibration on promoted tasks and resume Sol calibration
    after the documented provider-capacity reset; exclude capacity failures;

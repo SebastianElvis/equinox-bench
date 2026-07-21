@@ -117,25 +117,25 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     )
     assert lifecycle_summary["mechanical_binding"] == {
         "absent": 76,
-        "exact": 31,
-        "present_unvalidated": 43,
+        "exact": 38,
+        "present_unvalidated": 36,
     }
     assert lifecycle_summary["exact_source_identity"] == {
-        "exact_config_pass": 31,
-        "legacy_pass_needs_exact_config_review": 35,
+        "exact_config_pass": 38,
+        "legacy_pass_needs_exact_config_review": 28,
         "not_run": 84,
     }
     assert lifecycle_summary["source_diagnostic_disposition"] == {
         "clean": 92,
         "expected_counterexample": 5,
-        "general_adapter_pending": 18,
+        "general_adapter_pending": 16,
         "high_resource_retry_pending": 16,
-        "replace_source_defect": 14,
+        "replace_source_defect": 16,
         "tool_incompatible": 5,
     }
     assert lifecycle_summary["replacement"] == {
-        "not_needed": 131,
-        "search_required": 19,
+        "not_needed": 129,
+        "search_required": 21,
     }
     assert lifecycle_summary["official_eligible"] == 0
     records = {record["task_id"]: record for record in data["tasks"]}
