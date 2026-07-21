@@ -30,7 +30,7 @@ The planned release contains:
 - three independent pass@1 runs per task as the official measurement;
 - pass@3 and gate-level diagnostics as secondary measurements.
 
-The breadth registry now contains 196 upstream-derived packages. The scored
+The breadth registry now contains 197 upstream-derived packages. The scored
 slate selects exactly 150: 88 distributed and 62 concurrent tasks. Four
 packages are reserves and 42 replaced packages remain only as audit history.
 The selection differs from the initial 90/60 target by two tasks in each
@@ -1351,6 +1351,12 @@ the entire benchmark is finished.
   diagnostic-only. CCF exhausts 63,449 distinct states in its positive config
   and reproduces the exact 34-state witness in its upstream negative-control
   config. Both packages include what/why docs and immutable source links.
+- [x] Import the exact TLA+ Examples Nano blockchain small model. All five
+  source files match pinned commit `47b0e2cc` byte for byte. The unchanged
+  upstream config passes SANY, TLC, required-API, basic non-vacuity, and
+  `Next` reachability diagnostics with 3,003 distinct states at depth 7. The
+  package includes source links and what/why docs. Semantic binding and the
+  scored-slate replacement remain TODOs.
 - [ ] Thirty public development tasks completed.
 - [ ] All 150 private scored tasks are calibration-ready and release-complete.
 - [ ] Final lineage deduplication and upstream-version accounting validated.
@@ -1558,7 +1564,7 @@ submissions receive deterministic expected verdicts.
 - [x] Fifty hand-authored or independently transcribed families retired.
 - [x] Six remaining packages pass the initial file-level provenance audit.
 - [x] Artifact importer and provenance checker implemented.
-- [x] 163 byte-preserving breadth packages retained and prompt-validated;
+- [x] 197 byte-preserving breadth packages retained and prompt-validated;
   exactly 150 are selected after reserves and audit-only replacements.
 - [x] Canonical quota audit completed: all category counts are physically
   full, six weak-memory packages are provisional/private-only, and three
