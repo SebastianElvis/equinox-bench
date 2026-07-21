@@ -622,6 +622,71 @@ def test_audited_retry_recovers_exact_apalache_rhs_operator_scopes() -> None:
     )
 
 
+def test_audited_retry_accepts_unique_exported_constant_substitutions() -> None:
+    module = probe_module()
+    cases = {
+        "registry/declared-surface-broad-spanning-unbound-v1.json": (
+            "spanning-algorithm-checker",
+            {"nbrs": "Neighbors"},
+        ),
+        "registry/declared-surface-broad-readers-unbound-v1.json": (
+            "readers-writers-lock",
+            {"NumActors": "n"},
+        ),
+        "registry/declared-surface-broad-multipaxos-unbound-v1.json": (
+            "practical-smr-multipaxos",
+            {"MaxBallot": "ConstMaxBallot"},
+        ),
+    }
+    for report_path, (task_id, expected) in cases.items():
+        report = json.loads((ROOT / report_path).read_text(encoding="utf-8"))
+        task = next(item for item in report["tasks"] if item["task_id"] == task_id)
+        bindings, evidence = module.infer_audited_config_bindings(task)
+        assert bindings["exported_operator_substitutions"] == expected
+        entries = [
+            item
+            for item in evidence["assignments"]
+            if item["kind"] == "exported_operator_substitution"
+        ]
+        assert len(entries) == 1
+        assert entries[0]["lhs_resolution"]["kind"] == (
+            "reachable_constant_declaration"
+        )
+        assert entries[0]["lhs_resolution"]["public_extends_closure"] is True
+
+
+def test_audited_retry_separates_root_and_named_instance_assignments() -> None:
+    module = probe_module()
+    report = json.loads(
+        (ROOT / "registry/declared-surface-broad-paxos-unbound-v1.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    task = next(
+        item for item in report["tasks"] if item["task_id"] == "paxos-model-checker"
+    )
+    bindings, evidence = module.infer_audited_config_bindings(task)
+    assert bindings["exported_operator_substitutions"] == {
+        "Acceptor": "MCAcceptor",
+        "Ballot": "MCBallot",
+        "Quorum": "MCQuorum",
+        "Value": "MCValue",
+    }
+    assert bindings["config_scope_operators"] == {
+        "MCAcceptor": "{a1} \\* {a1, a2, a3}",
+        "MCBallot": "0..MCMaxBallot",
+        "MCMaxBallot": "1",
+        "MCQuorum": "{{a1}} \\* {{a1, a2}, {a1, a3}, {a2, a3}}",
+        "MCValue": "{v1} \\* {v1, v2}",
+    }
+    qualified = evidence["qualified_config_assignments"]
+    assert len(qualified) == 1
+    assert qualified[0]["text"] == "Ballot <-[Voting] MCBallot"
+    assert qualified[0]["named_instance"]["source_text"] == (
+        "V == INSTANCE Voting"
+    )
+
+
 def test_constant_declaration_signatures_preserve_exact_arities() -> None:
     module = probe_module()
     assert module._constant_declaration_signatures(

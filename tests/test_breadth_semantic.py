@@ -357,6 +357,21 @@ def test_semantic_config_qualifies_exported_operator_substitutions() -> None:
     assert "\n  Nat <- MCNat" not in rendered
 
 
+def test_semantic_config_preserves_separate_named_instance_assignment() -> None:
+    rendered = render_semantic_config(
+        """CONSTANTS
+  Ballot <- MCBallot
+  Ballot <-[Voting] MCBallot
+""",
+        instantiated_modules=["Protocol", "Solution"],
+        exported_operator_substitutions={"Ballot": "MCBallot"},
+    )
+
+    assert "Ballot <- [Protocol] MCBallot" in rendered
+    assert "Ballot <- [Solution] MCBallot" in rendered
+    assert "Ballot <-[Voting] MCBallot" in rendered
+
+
 def test_source_absent_config_rhs_is_declared_as_an_exact_model_value() -> None:
     contract = ObservableSemanticContract(
         oracle_module="Protocol",

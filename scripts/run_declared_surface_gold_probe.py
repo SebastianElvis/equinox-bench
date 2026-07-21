@@ -1592,7 +1592,52 @@ def infer_audited_config_bindings(
     all_local_names = set(all_local_constant_declarations).union(
         all_local_operator_definitions, all_local_variable_declarations
     )
-    assignments = _constant_assignment_evidence(config_bytes.decode("utf-8"))
+    parsed_assignments = _constant_assignment_evidence(
+        config_bytes.decode("utf-8")
+    )
+    qualified_assignments = [
+        item for item in parsed_assignments if item.get("module_qualifier")
+    ]
+    assignments = [
+        item for item in parsed_assignments if not item.get("module_qualifier")
+    ]
+    qualified_assignment_evidence: list[dict[str, Any]] = []
+    for assignment in qualified_assignments:
+        qualifier = assignment["module_qualifier"]
+        instance_evidence: list[dict[str, Any]] = []
+        for item in reachable_module_evidence:
+            module_text = _outer_module_text(
+                (root / item["source_path"]).read_text(encoding="utf-8")
+            )
+            for line_number, raw_line in enumerate(
+                _strip_tla_comments_and_strings(module_text).splitlines(),
+                start=1,
+            ):
+                match = re.fullmatch(
+                    r"([A-Za-z][A-Za-z0-9_]*)\s*==\s*INSTANCE\s+"
+                    r"([A-Za-z][A-Za-z0-9_]*)\s*",
+                    raw_line,
+                )
+                if match is not None and match.group(2) == qualifier:
+                    instance_evidence.append(
+                        {
+                            "owner_module": item["module"],
+                            "source_path": item["source_path"],
+                            "source_sha256": item["source_sha256"],
+                            "source_line": line_number,
+                            "source_text": raw_line.strip(),
+                            "instance_name": match.group(1),
+                            "instantiated_module": match.group(2),
+                        }
+                    )
+        if len(instance_evidence) != 1:
+            raise ValueError(
+                f"{probe['task_id']}: qualified config assignment module "
+                f"must have exactly one reachable named instance: {qualifier}"
+            )
+        qualified_assignment_evidence.append(
+            {**assignment, "named_instance": instance_evidence[0]}
+        )
     config_scope_candidate = package / Path(probe["config_local_path"]).with_suffix(
         ".tla"
     )
@@ -1841,6 +1886,7 @@ def infer_audited_config_bindings(
             )
             allowed = {
                 *all_local_constant_declarations,
+                *root_expressions,
                 *field_labels,
                 "TRUE",
                 "FALSE",
@@ -1853,11 +1899,28 @@ def infer_audited_config_bindings(
                     f"({', '.join(unknown)})"
                 )
             lhs_definitions = all_local_operator_definitions.get(name, [])
-            if len(lhs_definitions) > 1 or name in all_local_constant_declarations:
+            lhs_constants = all_local_constant_declarations.get(name, [])
+            lhs_variables = all_local_variable_declarations.get(name, [])
+            if (
+                len(lhs_definitions) > 1
+                or len(lhs_constants) > 1
+                or lhs_variables
+                or (lhs_definitions and lhs_constants)
+            ):
                 raise ValueError(
                     f"{probe['task_id']}: ambiguous exported operator LHS: {name}"
                 )
-            if not lhs_definitions:
+            if lhs_constants:
+                lhs = lhs_constants[0]
+                lhs_resolution = {
+                    "kind": "reachable_constant_declaration",
+                    "module": lhs["module"],
+                    "source_path": lhs["source_path"],
+                    "source_line": lhs["line"],
+                    "source_text": lhs["text"],
+                    "public_extends_closure": True,
+                }
+            elif not lhs_definitions:
                 external_edges = sorted(
                     {
                         edge["module"]
@@ -2031,6 +2094,24 @@ def infer_audited_config_bindings(
             )
         entries.append(entry)
 
+    pending_scope_operators = list(root_scope_operators)
+    while pending_scope_operators:
+        operator_name = pending_scope_operators.pop(0)
+        expression = root_scope_operators[operator_name]
+        dependencies = sorted(
+            set(
+                re.findall(
+                    r"\b[A-Za-z][A-Za-z0-9_]*\b",
+                    _strip_tla_comments_and_strings(expression),
+                )
+            )
+            .intersection(root_expressions)
+            .difference(root_scope_operators)
+        )
+        for dependency in dependencies:
+            root_scope_operators[dependency] = root_expressions[dependency]
+        pending_scope_operators.extend(dependencies)
+
     config_scope, config_scope_evidence = _audited_config_operator_scope(
         probe=probe,
         package=package,
@@ -2148,6 +2229,10 @@ def infer_audited_config_bindings(
         "reachable_extends_modules": reachable_module_evidence,
         "assignments": entries,
     }
+    if qualified_assignment_evidence:
+        evidence["qualified_config_assignments"] = (
+            qualified_assignment_evidence
+        )
     if config_scope_evidence is not None:
         evidence["config_operator_scope"] = config_scope_evidence
     if root_scope_operators:
@@ -2189,6 +2274,24 @@ def _constant_assignment_evidence(config_text: str) -> list[dict[str, Any]]:
             line = constant_prefix.group(1).strip()
             if not line:
                 continue
+        qualified_match = re.fullmatch(
+            r"([A-Za-z][A-Za-z0-9_]*)\s*<-\s*"
+            r"\[([A-Za-z][A-Za-z0-9_]*)\]\s*"
+            r"([A-Za-z][A-Za-z0-9_]*)",
+            line,
+        )
+        if qualified_match is not None:
+            assignments.append(
+                {
+                    "name": qualified_match.group(1),
+                    "operator": "<-",
+                    "value": qualified_match.group(3),
+                    "module_qualifier": qualified_match.group(2),
+                    "line": line_number,
+                    "text": raw_line.strip(),
+                }
+            )
+            continue
         match = SIMPLE_CONFIG_ASSIGNMENT.fullmatch(line)
         if match is None:
             continue

@@ -612,6 +612,13 @@ def _simple_config_assignments(
             line = directive.group(1).strip()
             if not line:
                 continue
+        if re.fullmatch(
+            r"[A-Za-z][A-Za-z0-9_]*\s*<-\s*"
+            r"\[[A-Za-z][A-Za-z0-9_]*\]\s*"
+            r"[A-Za-z][A-Za-z0-9_]*",
+            line,
+        ):
+            continue
         match = _SIMPLE_CFG_ASSIGNMENT.fullmatch(line)
         if match is None:
             continue
