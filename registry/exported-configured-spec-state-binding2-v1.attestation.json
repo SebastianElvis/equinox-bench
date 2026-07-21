@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "report": "registry/exported-configured-spec-state-binding2-v1.json",
+  "report_sha256": "1bd9a627c3c1a8ced7ecbf2c53225aeaeb267c46ec431a313c0f825132e91471",
+  "authoritative": false,
+  "classification_use": "diagnostic_only_do_not_promote_or_classify",
+  "reason": "concurrent_eight_cpu_semantic_probe_contention",
+  "observation": {
+    "tasks": 2,
+    "timeout_seconds_per_direction": 60,
+    "directions_timed_out": 4,
+    "sany_clean_directions": 4,
+    "concurrent_semantic_probe_observed": true
+  },
+  "task_ids": [
+    "snapshot-isolation-key-value-store",
+    "lamport-fast-mutual-exclusion"
+  ]
+}
