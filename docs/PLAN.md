@@ -1340,6 +1340,11 @@ the entire benchmark is finished.
   unchanged diagnostic passes with 1,750,336 distinct states, all five
   configured invariants, and all seven required actions reached. Semantic
   binding and scored-slate replacement remain TODOs.
+- [x] Import the exact cactus-rt real-time double-buffer surface. The package
+  keeps the pinned MPL-2.0 license, implementation documentation, TLA+ root,
+  and config. Its generous unchanged diagnostic passes with 4,904 distinct
+  states and all twelve required leaf actions reached. Semantic binding and
+  scored-slate replacement remain TODOs.
 - [ ] Thirty public development tasks completed.
 - [ ] All 150 private scored tasks are calibration-ready and release-complete.
 - [ ] Final lineage deduplication and upstream-version accounting validated.
