@@ -724,8 +724,9 @@ the entire benchmark is finished.
 - [x] Fail-closed 8-CPU/16-GiB resource attestation.
 - [x] Historical unattested baselines excluded by the summarizer.
 - [x] Evaluator image rebuilt from current HEAD and pinned locally as
-  `sha256:e75f372fb3d5c3ed190e84c380d956e02ba16eba977102f161bb7ab2c8e07a6d`
-  on 2026-07-22. Both `tla-agent-bench:local` and
+  `sha256:29a044c7a5f1cfae6b25e7d010333e0da2ea525eec4d391c53a5afe6531367af`
+  on 2026-07-22 from committed snapshot `9c00729`. Both
+  `tla-agent-bench:local` and
   `tla-agent-bench:semantic-current` resolve to this image.
 - [x] Artifact smoke evaluator verifies imported hashes, attests TLA+ Tools
   1.7.4, and runs SANY plus declared TLC configurations without conflating
