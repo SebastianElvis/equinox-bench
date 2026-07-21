@@ -759,7 +759,7 @@ the entire benchmark is finished.
 - [x] All 150 slots have a pinned source URL, commit, executable root,
   redistribution record, and short what/why rationale.
 - [ ] Run the generous simple evaluator on all 150 source-ready tasks. The
-  first 23 selected tasks have committed 8-worker, 16-GiB-heap, 10-minute
+  first 39 selected tasks have committed 8-worker, 16-GiB-heap, 10-minute
   reports; the serialized sweep continues for the remaining tasks.
 - [ ] Full hidden semantic gates are completed after the first 150-task
   frontier calibration, prioritizing measured solved and high-risk strata.
