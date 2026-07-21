@@ -1570,6 +1570,11 @@ sharing private scored lineages.
   unresolved contract tasks.
 - [ ] **TODO — semantic calibration:** finish validated mechanical bindings
   for every scored task; simple-evaluator success does not complete this item.
+- [x] Define a fail-closed calibration-decision registry. Exact identity is
+  necessary but not sufficient: acceptance also requires action reachability,
+  positive/negative trace discrimination, hidden safety, applicable
+  liveness/fairness, robustness, and two independent reviewers. The registry
+  starts empty, so all 150 decisions remain `not_started`.
 - [x] Complete the first artifact-only Sol/Fable semantic pilot on the retained
   fully scored upstream-derived tasks.
 - [x] Add deterministic, network-disabled automatic gold probing and promote
