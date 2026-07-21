@@ -1,0 +1,33 @@
+# ArmoniK object processing level 2
+
+## What it is
+
+This task refines ArmoniK's base object lifecycle. It replaces the single
+abstract finalized outcome with distinct completed and aborted outcomes, then
+maps both outcomes back to the level-1 behavior.
+
+## Why it is chosen
+
+This task tests whether an agent can express a behavioral refinement, not only
+a standalone state machine. The exact upstream configuration checks type
+safety, permanent completion or abort, and refinement of level 1. It is level
+2 of the same object-processing lineage as levels 1 and 3 and is recorded as a
+semantic variant rather than a distinct lineage.
+
+No transition, property, refinement mapping, or finite bound was added for
+this benchmark package. The selected commit predates later model-co-authored
+changes.
+
+## References
+
+- [Pinned repository](https://github.com/aneoconsulting/ArmoniK.Spec/tree/167ed97711558100a6ba23ef94a7d213f2c2ad14)
+- [Executable specification](https://github.com/aneoconsulting/ArmoniK.Spec/blob/167ed97711558100a6ba23ef94a7d213f2c2ad14/specs/ObjectProcessing2.tla)
+- [Exact finite configuration](https://github.com/aneoconsulting/ArmoniK.Spec/blob/167ed97711558100a6ba23ef94a7d213f2c2ad14/specs/ObjectProcessing2.cfg)
+- [Level-1 theorem interface used by the refinement](https://github.com/aneoconsulting/ArmoniK.Spec/blob/167ed97711558100a6ba23ef94a7d213f2c2ad14/specs/ObjectProcessing1Theorems.tla)
+- [Apache-2.0 license](https://github.com/aneoconsulting/ArmoniK.Spec/blob/167ed97711558100a6ba23ef94a7d213f2c2ad14/LICENSE)
+
+## Imported files
+
+The package contains the byte-exact root, configuration, refinement
+dependencies, external library dependencies, metadata, and licenses. All
+hashes are recorded in `breadth-task.yaml`.
