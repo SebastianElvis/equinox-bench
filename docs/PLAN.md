@@ -992,6 +992,13 @@ the entire benchmark is finished.
   license, source-presence, evaluated-model authorship, or duplicate-lineage
   gates. Keep qspinlock and the human-authored Block-STM levels as re-audit
   leads only if authoritative prose for their exact modeled variants is found.
+- [x] Complete an additional distributed-source audit over six repositories.
+  The BSD-licensed Spire repository contributes two clean unchanged safety
+  surfaces in one related consensus lineage: SpireSafe finishes in 62 seconds
+  and SPSafe in 1 second. LogPaxos is a clean duplicate reserve. The remaining
+  sources fail unchanged deadlock, license, dependency-closure, provenance, or
+  evaluated-model authorship gates. Import the two Spire surfaces as
+  quota-flexible replacements while counting them as one lineage family.
 - [x] Complete the second transaction/storage and memory-reclamation GitHub
   search. The human-authored Succinct Atomic Swap model and the minimalstdlib
   lock-free skip-list reclamation model pass every strict source gate with
