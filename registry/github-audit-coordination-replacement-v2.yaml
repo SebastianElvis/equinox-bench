@@ -1,0 +1,176 @@
+schema_version: "1.0"
+audit_version: github-coordination-replacement-v2
+generated_at: "2026-07-21"
+
+policy:
+  purpose: >
+    Search for one source-ready coordination task. After no coordination
+    candidate passed every gate, apply the approved quota-flexible policy and
+    report one independently authored distributed fallback.
+  admission_rules: docs/SOURCE-ADMISSION.md
+  runtime_limit_seconds: 120
+  workers: 2
+  memory_limit_gb: 16
+  network_during_tlc: disabled
+  exact_path_authorship_checked_before_runtime: true
+  hidden_history_checked_before_runtime: true
+  reject_random_or_varying_graph_runs: true
+  no_benchmark_authored_semantics: true
+  tool:
+    name: TLA+ Tools
+    version: "2.19 (08 August 2024, revision 5a47802)"
+    jar_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+
+accepted:
+  - id: peter-zeller-reliable-broadcast
+    recommendation: quota_flexible_distributed_fallback
+    requested_slot_fit: false
+    domain: distributed
+    category: byzantine_agreement_and_broadcast
+    subcategory: reliable_broadcast
+    repository: https://github.com/peterzeller/TLA-broadcast-algorithms
+    commit: cfeeba46f415de9dda387d7e168318b2c16e7688
+    lineage: cachin-guerraoui-rodrigues-reliable-broadcast
+    description: >
+      A PlusCal/TLA+ model of reliable broadcast over best-effort broadcast.
+      Processes may be faulty, messages move through explicit network and
+      broadcast bags, and weak fairness supports temporal validity and
+      agreement checks.
+    reference:
+      title: Introduction to Reliable and Secure Distributed Programming
+      authors: Christian Cachin, Rachid Guerraoui, and Luis Rodrigues
+      source_link: https://link.springer.com/book/10.1007/978-3-642-15260-3
+      repository_claim: >
+        The root README says the models implement broadcast algorithms from
+        this reference and are intended for teaching and verification.
+    license:
+      identifier: Apache-2.0
+      path: LICENSE
+      sha256: 3355517eedc24a67851a4bb7a71355fbac3906a9ff9283d7c4c75e71b19956bc
+      immutable_url: https://github.com/peterzeller/TLA-broadcast-algorithms/blob/cfeeba46f415de9dda387d7e168318b2c16e7688/LICENSE
+    root:
+      path: tla/reliable_broadcast.tla
+      sha256: d0a1df418f86ee70e3d92823cc11622c70b938678bcdba4b59cd909d57e04e51
+      immutable_url: https://github.com/peterzeller/TLA-broadcast-algorithms/blob/cfeeba46f415de9dda387d7e168318b2c16e7688/tla/reliable_broadcast.tla
+    dependency_graph:
+      - {module: Naturals, source: pinned_standard_library}
+      - {module: FiniteSets, source: pinned_standard_library}
+      - {module: TLC, source: pinned_standard_library}
+      - {module: Bags, source: pinned_standard_library}
+    config:
+      path: tla/temporary.cfg
+      sha256: 30818580e98f21b84fde64fc19dec1b023bf930cc4ec6fa53fd52c7532def50e
+      immutable_url: https://github.com/peterzeller/TLA-broadcast-algorithms/blob/cfeeba46f415de9dda387d7e168318b2c16e7688/tla/temporary.cfg
+      finite_scope:
+        Process: [p1, p2]
+        Message: [m1, m2]
+    properties:
+      safety: [TypeInv]
+      liveness: [Agreement, Validity]
+    docs:
+      root:
+        path: readme.md
+        sha256: 75333f570d18c67b7d7252c349c4b7f4c3496bfa17987e8b4ac822b2b157e718
+        immutable_url: https://github.com/peterzeller/TLA-broadcast-algorithms/blob/cfeeba46f415de9dda387d7e168318b2c16e7688/readme.md
+      tla:
+        path: tla/readme.md
+        sha256: 83f4aab1aaa5d0d30e46e72a1a152ff61cffdbbc295ee8e3d46894bc4116ad84
+        immutable_url: https://github.com/peterzeller/TLA-broadcast-algorithms/blob/cfeeba46f415de9dda387d7e168318b2c16e7688/tla/readme.md
+    authorship_evidence: >
+      Peter Zeller committed the complete relevant path on 2020-06-22 from a
+      university email address. The exact-path and all-branch history has one
+      human-authored commit and no Claude, Codex, Copilot, Gemini, bot, or AI
+      marker. The history predates current coding agents.
+    runtime:
+      command: >
+        java -Xmx12g -cp tla2tools.jar tlc2.TLC -workers 2 -deadlock
+        -config temporary.cfg reliable_broadcast.tla
+      note: >
+        The upstream TLA README explicitly says to disable deadlock checking
+        because the model checks finite executions. Files and config were not
+        changed.
+      exit_code: 0
+      elapsed_seconds: 12
+      generated_states: 367204
+      distinct_states: 84532
+      depth: 27
+      temporal_branches: 2
+      result: no_error
+    independence: >
+      This is a separately authored teaching repository based on the Cachin,
+      Guerraoui, and Rodrigues reliable-broadcast presentation. It is not a
+      variant copied from the official TLA+ Examples repository.
+    confidence: high
+
+rejected:
+  - id: bootjp-elastickv-hlc
+    repository: https://github.com/bootjp/elastickv
+    rejection_codes: [ai_authorship_risk]
+    evidence: >
+      Exact tla/hlc history from 2026 contains explicit Claude, Codex, and
+      Gemini review or fix markers. Rejected before runtime.
+
+  - id: federico-ponzi-chandy-lamport-snapshot
+    repository: https://github.com/FedericoPonzi/tla-plus-specs
+    rejection_codes: [missing_license]
+    evidence: >
+      The snapshot has a finite config, safety and temporal properties, prose,
+      and human 2024 history, but the repository has no license file. Rejected
+      before runtime.
+
+  - id: nano-o-distributed-termination-detection
+    repository: https://github.com/nano-o/Distributed-termination-detection
+    rejection_codes: [missing_meaningful_configured_correctness_property]
+    evidence: >
+      This is a strong MIT-licensed Mattern/Kumar channel-counting model with
+      detailed prose and human history. Its committed TLC configs only check a
+      deliberately failing reachability canary, not a correctness property.
+      The benchmark may not write a replacement config.
+
+  - id: rabbitmq-osiris-message-passing
+    repository: https://github.com/rabbitmq/osiris
+    rejection_codes: [runtime_over_120_seconds]
+    evidence: >
+      The human-authored production model has a clear license, documentation,
+      finite checker module, and meaningful invariants. Its unchanged checker
+      still had 856344 states queued after about 123 seconds and was stopped.
+
+  - id: obsidiandynamics-spire
+    repository: https://github.com/obsidiandynamics/spire-tla
+    rejection_codes: [runtime_over_120_seconds]
+    evidence: >
+      The fixed exhaustive SpireSafe config, not its optional randomized
+      config, was used. It still had 18877 states queued after about 123
+      seconds and was stopped.
+
+  - id: thanh-hai-tran-forte2021-fd
+    repository: https://github.com/thanh-hai-tran/FORTE2021-FD
+    rejection_codes: [missing_license]
+    evidence: >
+      The academic failure-detector artifact has TLA+ configs, a report, and
+      human history, but no license file. Rejected before runtime.
+
+  - id: muratdem-hlc
+    repository: https://github.com/muratdem/HLC
+    rejection_codes: [missing_license, missing_finite_config, missing_docs]
+
+  - id: nano-o-vector-clocks
+    repository: https://github.com/nano-o/vector-clocks
+    rejection_codes: [missing_license, missing_docs]
+    evidence: >
+      The model has a finite config with safety and liveness, but no license or
+      README. Rejected before runtime.
+
+  - id: hachikuji-kip320
+    repository: https://github.com/hachikuji/kafka-specification
+    rejection_codes: [missing_license, missing_finite_config, missing_docs]
+
+  - id: thanh-hai-tran-netys20
+    repository: https://github.com/thanh-hai-tran/netys20
+    rejection_codes: [missing_license, missing_finite_config, missing_docs]
+
+conclusion:
+  strict_coordination_replacement_found: false
+  quota_flexible_distributed_fallbacks_found: 1
+  fallback_id: peter-zeller-reliable-broadcast
+  action: compare_with_other_ready_candidates_before_import
