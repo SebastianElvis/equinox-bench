@@ -1,0 +1,83 @@
+{
+  "artifact_validation": {
+    "files_verified": 4,
+    "has_upstream_config": true,
+    "prompt_verified": true,
+    "status": "prompt_ready",
+    "task_id": "safeatomic-atomic-visibility",
+    "valid": true
+  },
+  "diagnostic_only": true,
+  "diagnostic_passed": true,
+  "execution_attempted": true,
+  "gates": {
+    "action_coverage_observed": true,
+    "basic_non_vacuity": true,
+    "original_tlc": true,
+    "package": true,
+    "required_action_reachability": null,
+    "required_api": null,
+    "sany": true
+  },
+  "kind": "upstream_artifact_smoke_diagnostic",
+  "limitations": [
+    "This checks artifact integrity, parsing, and declared TLC configurations only.",
+    "It does not test natural-language reconstruction or behavioral equivalence.",
+    "It must not be counted as a benchmark task pass."
+  ],
+  "limits": {
+    "configs": [
+      "formal/SafeAtomicSmoke.cfg"
+    ],
+    "sany_timeout_seconds": 60,
+    "tlc_timeout_seconds_per_config": 120,
+    "workers": 1
+  },
+  "official_pass": null,
+  "required_api": {
+    "available": false,
+    "passed": null,
+    "reason": "observable_interface_missing"
+  },
+  "sany": {
+    "action_counts": {},
+    "distinct_states": null,
+    "duration_seconds": 0.18794308323413134,
+    "exit_code": 0,
+    "passed": true,
+    "states_found": null,
+    "stderr_tail": "",
+    "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-safeatomic-atomic-visibility-e_ut_bj5/SafeAtomicSmoke.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module SafeAtomicSmoke\n",
+    "timed_out": false
+  },
+  "schema_version": "1.0",
+  "semantic_score": null,
+  "task_id": "safeatomic-atomic-visibility",
+  "task_status": "prompt_ready",
+  "tlc": [
+    {
+      "action_counts": {
+        "Crash": 15,
+        "Init": 1,
+        "Read": 15,
+        "ReplaceTarget": 5,
+        "WriteTmpComplete": 10,
+        "WriteTmpPartial": 5
+      },
+      "config": "formal/SafeAtomicSmoke.cfg",
+      "distinct_states": 15,
+      "duration_seconds": 0.5948134167119861,
+      "exit_code": 0,
+      "passed": true,
+      "states_found": 51,
+      "stderr_tail": "",
+      "stdout_tail": "ing.)\nRunning breadth-first search Model-Checking with fp 52 and seed -6346579059712476633 with 1 worker on 10 cores with 6144MB heap and 64MB offheap memory [pid: 9335] (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-safeatomic-atomic-visibility-e_ut_bj5/SafeAtomicSmoke.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module SafeAtomicSmoke\nStarting... (2026-07-21 22:45:47)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-07-21 22:45:47.\nModel checking completed. No error has been found.\n  Estimates of the probability that TLC did not check all reachable states\n  because two distinct states had the same fingerprint:\n  calculated (optimistic):  val = 2.9E-17\nThe coverage statistics at 2026-07-21 22:45:47\n<Init line 11, col 1 to line 11, col 4 of module SafeAtomicSmoke>: 1:1\n  line 12, col 3 to line 15, col 25 of module SafeAtomicSmoke: 1\n<WriteTmpPartial line 17, col 1 to line 17, col 15 of module SafeAtomicSmoke>: 3:5\n  line 18, col 6 to line 18, col 18 of module SafeAtomicSmoke: 20\n  |line 18, col 6 to line 18, col 8 of module SafeAtomicSmoke: 15\n  |line 18, col 12 to line 18, col 18 of module SafeAtomicSmoke: 15\n  line 19, col 6 to line 19, col 19 of module SafeAtomicSmoke: 5\n  line 20, col 6 to line 20, col 46 of module SafeAtomicSmoke: 5\n<WriteTmpComplete line 22, col 1 to line 22, col 16 of module SafeAtomicSmoke>: 3:10\n  line 23, col 6 to line 23, col 31 of module SafeAtomicSmoke: 25\n  |line 23, col 6 to line 23, col 8 of module SafeAtomicSmoke: 15\n  |line 23, col 14 to line 23, col 31 of module SafeAtomicSmoke: 15\n  line 24, col 6 to line 24, col 15 of module SafeAtomicSmoke: 10\n  line 25, col 6 to line 25, col 46 of module SafeAtomicSmoke: 10\n<ReplaceTarget line 27, col 1 to line 27, col 13 of module SafeAtomicSmoke>: 2:5\n  line 28, col 6 to line 28, col 14 of module SafeAtomicSmoke: 20\n  |line 28, col 6 to line 28, col 8 of module SafeAtomicSmoke: 15\n  |line 28, col 12 to line 28, col 14 of module SafeAtomicSmoke: 15\n  line 29, col 6 to line 29, col 18 of module SafeAtomicSmoke: 5\n  line 30, col 6 to line 30, col 19 of module SafeAtomicSmoke: 5\n  line 31, col 6 to line 31, col 20 of module SafeAtomicSmoke: 5\n  line 32, col 6 to line 32, col 25 of module SafeAtomicSmoke: 5\n<Read line 34, col 1 to line 34, col 4 of module SafeAtomicSmoke>: 6:15\n  line 35, col 6 to line 35, col 25 of module SafeAtomicSmoke: 15\n  line 36, col 6 to line 36, col 39 of module SafeAtomicSmoke: 15\n<Crash line 38, col 1 to line 38, col 5 of module SafeAtomicSmoke>: 0:15\n  line 39, col 6 to line 39, col 19 of module SafeAtomicSmoke: 15\n  line 40, col 6 to line 40, col 46 of module SafeAtomicSmoke: 15\n<TypeInvariant line 52, col 1 to line 52, col 13 of module SafeAtomicSmoke>\n  line 53, col 3 to line 56, col 26 of module SafeAtomicSmoke: 15\n<NoPartialTarget line 58, col 1 to line 58, col 15 of module SafeAtomicSmoke>\n  line 59, col 3 to line 59, col 18 of module SafeAtomicSmoke: 15\n<ReadReturnsCommittedVersion line 61, col 1 to line 61, col 27 of module SafeAtomicSmoke>\n  line 62, col 3 to line 62, col 36 of module SafeAtomicSmoke: 15\nEnd of statistics.\n51 states generated, 15 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 5.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 3 and the 95th percentile is 3).\nFinished in 00s at (2026-07-21 22:45:47)\n",
+      "timed_out": false
+    }
+  ],
+  "toolchain": {
+    "pinned": true,
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "version": "1.7.4"
+  }
+}
