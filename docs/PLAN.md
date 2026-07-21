@@ -868,6 +868,13 @@ the entire benchmark is finished.
   directions then remained SANY-clean timeouts at 60 and the maximum audited
   120 seconds, reaching about 4.7 million distinct states with growing queues.
   No semantic verdict or contract is claimed.
+- [x] Import four additional upstream-only replacement candidates with exact
+  configs, licenses, references, rationale docs, and source-smoke evidence:
+  an MPMC condition-variable queue (10 distinct states), client-centric
+  2PL/2PC (49,884), MVCC termination (56,585), and Bully election (about
+  129,800). The first three are quota-matched ready replacements. Keep Bully
+  as a reserve because its upstream `RandomSubset` makes the explored graph
+  vary between runs; do not repair or rewrite that transition semantics.
 - [x] The fast-fill/early-evaluation policy is frozen: preserve the exact
   150-task quota slate, bind the 62 source-eligible configurations, replace the
   16 remaining source-ineligible slots, run the first complete pass@1 immediately,

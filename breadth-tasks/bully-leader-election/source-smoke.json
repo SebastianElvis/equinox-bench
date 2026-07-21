@@ -1,0 +1,86 @@
+{
+  "artifact_validation": {
+    "files_verified": 4,
+    "has_upstream_config": true,
+    "prompt_verified": true,
+    "status": "prompt_ready",
+    "task_id": "bully-leader-election",
+    "valid": true
+  },
+  "diagnostic_only": true,
+  "diagnostic_passed": true,
+  "execution_attempted": true,
+  "gates": {
+    "action_coverage_observed": true,
+    "basic_non_vacuity": true,
+    "original_tlc": true,
+    "package": true,
+    "required_action_reachability": null,
+    "required_api": null,
+    "sany": true
+  },
+  "kind": "upstream_artifact_smoke_diagnostic",
+  "limitations": [
+    "This checks artifact integrity, parsing, and declared TLC configurations only.",
+    "It does not test natural-language reconstruction or behavioral equivalence.",
+    "It must not be counted as a benchmark task pass."
+  ],
+  "limits": {
+    "configs": [
+      "bully.cfg"
+    ],
+    "sany_timeout_seconds": 60,
+    "tlc_timeout_seconds_per_config": 120,
+    "workers": 1
+  },
+  "official_pass": null,
+  "required_api": {
+    "available": false,
+    "passed": null,
+    "reason": "observable_interface_missing"
+  },
+  "sany": {
+    "action_counts": {},
+    "distinct_states": null,
+    "duration_seconds": 0.25260066613554955,
+    "exit_code": 0,
+    "passed": true,
+    "states_found": null,
+    "stderr_tail": "",
+    "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-bully-leader-election-l_8kgcke/bully.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Randomization.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module Randomization\nSemantic processing of module bully\n",
+    "timed_out": false
+  },
+  "schema_version": "1.0",
+  "semantic_score": null,
+  "task_id": "bully-leader-election",
+  "task_status": "prompt_ready",
+  "tlc": [
+    {
+      "action_counts": {
+        "AcceptNewLeader": 28098,
+        "BecomeLeaderOrStartElection": 85014,
+        "CheckElectionTimeout": 63102,
+        "CheckOkTimeout": 97089,
+        "Failed": 89587,
+        "Init": 16,
+        "Initialize": 53665,
+        "NormalExecution": 111699,
+        "Terminating": 0
+      },
+      "config": "bully.cfg",
+      "distinct_states": 129801,
+      "duration_seconds": 21.65634150011465,
+      "exit_code": 0,
+      "passed": true,
+      "states_found": 528270,
+      "stderr_tail": "",
+      "stdout_tail": "lly: 61923\n  line 239, col 45 to line 239, col 76 of module bully: 61923\n  line 240, col 34 to line 241, col 66 of module bully: 63102\n<CheckOkTimeout line 243, col 1 to line 243, col 20 of module bully>: 4538:97089\n  line 243, col 28 to line 243, col 54 of module bully: 746094\n  |line 243, col 28 to line 243, col 35 of module bully: 649005\n  line 244, col 31 to line 244, col 74 of module bully: 97089\n  |line 169, col 23 to line 169, col 38 of module bully: 97089\n  |line 170, col 5 to line 172, col 75 of module bully: 97089\n  ||line 171, col 5 to line 172, col 75 of module bully: 140124\n  |||line 171, col 8 to line 171, col 42 of module bully: 140124\n  |||line 172, col 8 to line 172, col 75 of module bully: 138387\n  ||||line 172, col 11 to line 172, col 36 of module bully: 138387\n  ||||line 172, col 43 to line 172, col 65 of module bully: 77499\n  ||||line 172, col 72 to line 172, col 75 of module bully: 60888\n  ||line 170, col 23 to line 170, col 63 of module bully: 97089\n  |line 244, col 70 to line 244, col 73 of module bully: 97089\n  line 245, col 36 to line 245, col 83 of module bully: 60888\n  line 246, col 36 to line 246, col 83 of module bully: 36201\n  line 247, col 28 to line 248, col 78 of module bully: 97089\n<AcceptNewLeader line 250, col 1 to line 250, col 21 of module bully>: 2821:28098\n  line 250, col 29 to line 250, col 56 of module bully: 677103\n  |line 250, col 29 to line 250, col 36 of module bully: 649005\n  line 252, col 31 to line 254, col 77 of module bully: 28098\n  line 251, col 47 to line 251, col 62 of module bully: 36201\n  |line 164, col 5 to line 164, col 73 of module bully: 36201:64299\n  ||line 164, col 36 to line 164, col 72 of module bully: 144804\n  ||line 164, col 17 to line 164, col 32 of module bully: 36201\n  |line 251, col 58 to line 251, col 61 of module bully: 36201\n  line 255, col 29 to line 256, col 61 of module bully: 28098\n<NormalExecution line 258, col 1 to line 258, col 21 of module bully>: 20364:111699\n  line 258, col 29 to line 258, col 56 of module bully: 736797\n  |line 258, col 29 to line 258, col 36 of module bully: 649005\n  line 260, col 34 to line 260, col 68 of module bully: 111699\n  line 261, col 42 to line 262, col 91 of module bully: 74820\n  line 263, col 42 to line 263, col 98 of module bully: 74820\n  line 264, col 42 to line 264, col 57 of module bully: 74820\n  line 265, col 45 to line 265, col 77 of module bully: 36879\n  line 266, col 50 to line 268, col 97 of module bully: 26280\n  line 269, col 53 to line 269, col 102 of module bully: 10599\n  line 270, col 53 to line 270, col 88 of module bully: 10599\n  line 271, col 53 to line 271, col 68 of module bully: 10599\n  line 259, col 43 to line 259, col 62 of module bully: 134760\n  |line 180, col 5 to line 180, col 68 of module bully: 134760:246459\n  ||line 180, col 36 to line 180, col 67 of module bully: 539040\n  ||line 180, col 17 to line 180, col 32 of module bully: 134760\n  |line 259, col 58 to line 259, col 61 of module bully: 134760\n  line 272, col 29 to line 273, col 61 of module bully: 111699\n<Failed line 275, col 1 to line 275, col 12 of module bully>: 46957:89587\n  line 275, col 20 to line 275, col 38 of module bully: 738592\n  |line 275, col 20 to line 275, col 27 of module bully: 649005\n  line 276, col 20 to line 276, col 23 of module bully: 89587\n  line 277, col 20 to line 277, col 53 of module bully: 89587\n  line 278, col 20 to line 279, col 51 of module bully: 89587\n<Terminating line 287, col 1 to line 287, col 11 of module bully>: 0:0\n  line 287, col 40 to line 287, col 56 of module bully: 154713\n  line 287, col 31 to line 287, col 37 of module bully: 129801\n  line 288, col 19 to line 288, col 32 of module bully: 0\nEnd of statistics.\n528270 states generated, 129801 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 39.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 6 and the 95th percentile is 3).\nFinished in 21s at (2026-07-21 21:25:34)\n",
+      "timed_out": false
+    }
+  ],
+  "toolchain": {
+    "pinned": true,
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "version": "1.7.4"
+  }
+}
