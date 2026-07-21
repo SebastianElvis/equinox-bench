@@ -29,24 +29,23 @@ The planned release contains:
 - three independent pass@1 runs per task as the official measurement;
 - pass@3 and gate-level diagnostics as secondary measurements.
 
-The breadth registry now contains 163 upstream-derived packages. The scored
+The breadth registry now contains 170 upstream-derived packages. The scored
 slate selects exactly 150, with 90 distributed and 60 concurrent slots and
-every category quota in Section 3.1 preserved. Three packages are reserves and
-ten replaced packages remain only as audit history. The slate is not yet a
+every category quota in Section 3.1 preserved. Four packages are reserves and
+16 replaced packages remain only as audit history. The slate is not yet a
 150-task executable semantic benchmark. As of
 2026-07-21, 73 tasks have bounded semantic contracts and 67 more have authentic
 upstream bounded configurations. The full upstream-property audit found that
 two of the contract-mapped tasks and four of the bounded-config-only tasks lack
 a meaningful configured correctness property. Together with the 15 tasks that
 lack a usable imported config, the original slate had 26 replacement slots.
-Thirteen ready upstream replacements now pass import, prompt, SANY, TLC, and
+Sixteen ready upstream replacements now pass import, prompt, SANY, TLC, and
 property checks. Nine already passed bidirectional bounded comparison. This
-leaves 72 source-eligible contract mappings, 65 source-eligible bounded configs
-that require mechanical evaluator bindings,
-and 13 open replacement searches. Curators must not
+leaves 10 open replacement searches. The generated semantic inventories must
+be refreshed after each scored-slate change. Curators must not
 manufacture finite scopes, transition relations, or invariants to retain
 failed lineages. The immediate objective is to bind those 65 configurations,
-replace the remaining 13 slots with quota-matched ready-to-run open-source
+replace the remaining 10 slots with quota-matched ready-to-run open-source
 artifacts, and measure frontier agents continuously.
 
 The release calibration target is deliberately demanding:
@@ -706,11 +705,11 @@ the entire benchmark is finished.
   implemented and regression-tested.
 - [x] Fast import ledger contains 150 slots at 90 distributed / 60 concurrent
   with the exact category quotas in Section 3.1.
-- [x] 167 breadth packages are retained from pinned upstream artifacts. Every
+- [x] 170 breadth packages are retained from pinned upstream artifacts. Every
   package has a short what/why rationale and immutable source identity.
-- [x] The physical quota slate is full. Four packages remain reserves and 13
+- [x] The physical quota slate is full. Four packages remain reserves and 16
   replaced packages remain as audit history:
-  `167 - 4 - 13 = 150`, yielding the required scored allocation of 90
+  `170 - 4 - 16 = 150`, yielding the required scored allocation of 90
   distributed and 60 concurrent tasks.
 - [x] The exact 150-task scored selection and 24-task early-calibration
   shortlist are reproducibly frozen in
@@ -748,11 +747,11 @@ the entire benchmark is finished.
 - [x] The known replacement lower bound is 26. This includes the 15 earlier
   semantic gaps plus 11 tasks exposed by the property audit.
 - [x] The quota-preserving replacement plan is frozen for all 26 original
-  slots. Thirteen ready replacements are imported, TLC-validated, and selected;
-  13 category-specific source searches remain open.
+  slots. Sixteen ready replacements are imported, TLC-validated, and selected;
+  10 category-specific source searches remain open.
 - [x] Import and validate Julia scheduler wakeup, cf1s consensus, nbacg atomic
   commit, and SDP coordination, then update the scored slate.
-- [x] All 167 retained packages have structured source-grounded NL prompts
+- [x] All 170 retained packages have structured source-grounded NL prompts
   with exact observable interfaces and pinned provenance.
 - [x] Prompt-readiness validation enforces the ten-section NL contract and
   rejects fenced code/TLA fragments; every committed package passes.
@@ -762,8 +761,8 @@ the entire benchmark is finished.
   configuration but no contract binding; and 10 lack a usable imported config.
   The property audit rejects two contract mappings and four bounded-config-only
   tasks. Eight replacement tasks have passed bidirectional bounded comparison. The
-  corrected working set is 72 source-eligible contracts, 65 configurations to
-  bind, and 13 remaining replacements after thirteen validated substitutions.
+  These counts describe the prior 13-replacement snapshot and are superseded
+  by the current generated lifecycle registry below.
 - [x] The first automatic declared-surface gold batch validated nine permanent
   promotion candidates bidirectionally and classified one operator-override
   case as evaluator infrastructure rather than semantic failure.
@@ -875,7 +874,7 @@ the entire benchmark is finished.
   Gemot, Navio, and Melissi because their exact TLA+ histories name Claude as a
   co-author; Elara hides its original history. Only the 2021 Alexander
   vector-clock source is admitted. Together with the two transaction and
-  reclamation sources above, three of the 13 open registry slots now have
+  reclamation sources above, three of the then-13 open registry slots had
   strict replacements ready for import. Ten remain: six weak-memory, three
   Byzantine, and one coordination task.
 - [x] Import the exact 2021 Alexander dual-write vector-clock package with its
@@ -928,7 +927,7 @@ the entire benchmark is finished.
   vary between runs; do not repair or rewrite that transition semantics.
 - [x] The fast-fill/early-evaluation policy is frozen: preserve the exact
   150-task quota slate, bind the 65 source-eligible configurations, replace the
-  13 remaining source-ineligible slots, run the first complete pass@1 immediately,
+  10 remaining source-ineligible slots, run the first complete pass@1 immediately,
   and strengthen or replace same-category tasks only in response to measured
   eligible results.
 - [ ] Thirty public development tasks completed.
@@ -1279,10 +1278,8 @@ Work resumes in this order after this plan revision:
 
 1. preserve the exact category quotas and 90/60 domain split while treating
    every source-ineligible entry as an explicit replacement slot rather than
-   an immutable selection; 13 remain after thirteen validated replacements.
-   A second parallel GitHub search is in progress for six weak-memory, three
-   Byzantine, two election/clock/termination, one transaction/storage, and one
-   memory-reclamation source;
+   an immutable selection; 10 remain after sixteen validated replacements:
+   six weak-memory, three Byzantine, and one coordination source;
 2. bind the 65 source-eligible bounded-config-only packages using automatic
    audited extraction and bidirectional source-oracle probes;
 3. replace the remaining known slots from ready-to-run open-source TLA+/PlusCal projects;

@@ -23,7 +23,7 @@ from tla_agent_bench.io import load_model  # noqa: E402
 
 OUTPUT = ROOT / "registry" / "scored-slate.yaml"
 GENERATED_AT = "2026-07-21"
-EXPECTED_PACKAGE_COUNT = 167
+EXPECTED_PACKAGE_COUNT = 170
 EXPECTED_SCORED_COUNT = 150
 EXPECTED_PROVISIONAL_LICENSE_COUNT = 6
 HARD_PILOT_SIZE = 24
@@ -53,6 +53,11 @@ REPLACEMENTS = {
     "herlihy-wing-prophecy-queue": "mpmc-condition-variable-queue",
     "dfinity-ledger-archive": "mvcc-transaction-termination",
     "two-phase-commit-protocol": "client-centric-two-phase-locking",
+    "paxos-commit-protocol": "saswap-succinct-atomic-swap",
+    "phantom-read-copy-update-memory-safety": (
+        "minimalstdlib-lockfree-skiplist-reclamation"
+    ),
+    "zookeeper-fast-leader-election": "alexander-dual-writes-vector-clock",
 }
 RETIRED_REPLACED_IDS = tuple(sorted(REPLACEMENTS))
 VSR_ANCHORS = (
