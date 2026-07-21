@@ -40,16 +40,16 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     assert data["summary"] == {
         "tasks": 150,
         "by_classification": {
-            "contract_mapping_available": 67,
-            "bounded_config_available": 68,
+            "contract_mapping_available": 68,
+            "bounded_config_available": 67,
             "oracle_only": 10,
             "evidence_incomplete": 5,
         },
         "semantic_blockers": {
             "missing_imported_config": 15,
             "missing_observable_interface": 101,
-            "missing_finite_evaluation_dossier": 85,
-            "missing_semantic_contract": 83,
+            "missing_finite_evaluation_dossier": 84,
+            "missing_semantic_contract": 82,
         },
         "release_blockers": {
             "license_pending_private_calibration_only": 6,
@@ -83,6 +83,7 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         "chang-roberts-ring-election-checker",
         "chameneos-concurrency-game",
         "cigarette-smokers-synchronization",
+        "cosmos-anomalies",
         "dining-philosophers",
         "dfinity-file-based-lease",
         "dfinity-sns-swap",

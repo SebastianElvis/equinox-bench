@@ -176,10 +176,11 @@ summary:
   ready_lineages_already_in_scored_slate: 0
   net_new_ready_lineages: 4
   net_new_lineage_ids: [cf1s-one-step-crash-consensus, nbacg-failure-sensitive-atomic-commit, sdp-zero-trust-access-protocol, tcp-connection-establishment]
-  quota_matched_candidate_lineages: [cf1s-one-step-crash-consensus, sdp-zero-trust-access-protocol, tcp-connection-establishment]
-  maximum_current_replacement_slots_fillable: 2
+  quota_matched_candidate_lineages: [cf1s-one-step-crash-consensus, nbacg-failure-sensitive-atomic-commit, sdp-zero-trust-access-protocol, tcp-connection-establishment]
+  maximum_current_replacement_slots_fillable: 3
   conclusion: >-
-    Four source-ready lineages are net-new. Under the current quota gaps, one
-    consensus slot can use cf1s and one coordination/topology slot may use SDP
-    or TCP after category review. This audit does not fill Byzantine,
-    election, weak-memory, or memory-reclamation gaps.
+    Four source-ready lineages are net-new. Under the corrected quota gaps, one
+    consensus slot can use cf1s, one transaction/storage slot can use nbacg,
+    and one coordination/topology slot may use SDP or TCP after category
+    review. This audit does not fill Byzantine, election, weak-memory, or
+    memory-reclamation gaps.

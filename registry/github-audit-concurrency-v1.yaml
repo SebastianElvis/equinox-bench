@@ -352,7 +352,7 @@ summary:
   ready_lineages_already_in_scored_slate: 8
   net_new_ready_lineages: 1
   net_new_lineage_ids: [julia-scheduler-wakeup]
-  quota_matched_replacement_lineages: 0
+  quota_matched_replacement_lineages: 1
   new_scored_slate_blockers: 1
   new_scored_slate_blocker_ids: [phantom-read-copy-update-memory-safety]
   accepted_by_category:
@@ -364,9 +364,8 @@ summary:
   medium_confidence_lineages: 1
   main_result: >-
     This repository set confirms nine conservative ready lineages. Eight are
-    already in the scored slate. Julia scheduler wakeup is net-new, but its
-    scheduling category does not match any current replacement slot. The audit
+    already in the scored slate. Julia scheduler wakeup is net-new and can fill
+    the scheduling slot exposed by the full upstream-property audit. The audit
     also finds that the selected Phantom RCU package fails the meaningful
-    property rule, increasing the known replacement need by one. A broad
-    GitHub search still needs exact clone-based audits for the repositories
-    marked unverified.
+    property rule. A broad GitHub search still needs exact clone-based audits
+    for the repositories marked unverified.
