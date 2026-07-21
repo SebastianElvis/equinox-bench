@@ -1,0 +1,37 @@
+schema_version: '0.2'
+artifact_kind: observable_interface
+generation: exact_pinned_source_declarations_v1
+task_id: scalene-signal-snapshot-safety
+interface:
+  constants: [Keys, UseSnapshot]
+  variables: [live, outPC, snap, visited]
+  actions: [HandlerFire(k), OutputStart, IterStepSnapshot, IterStepLive]
+  operators: [vars, Init, Next, Spec, NoIterationFault, SnapshotComplete,
+    SnapshotSound, TypeOK]
+declaration_evidence:
+- kind: constants
+  names: [Keys, UseSnapshot]
+  module: SignalSafety
+  line: 31
+  immutable_url: https://github.com/plasma-umass/scalene/blob/c2e9e17b2ae499cdcdf549a0f12862d8307634f5/formal/tla/SignalSafety.tla#L31-L33
+- kind: variables
+  names: [live, outPC, snap, visited]
+  module: SignalSafety
+  line: 38
+  immutable_url: https://github.com/plasma-umass/scalene/blob/c2e9e17b2ae499cdcdf549a0f12862d8307634f5/formal/tla/SignalSafety.tla#L38-L42
+symbol_evidence:
+- {kind: action, signature: 'HandlerFire(k)', line: 57}
+- {kind: action, signature: OutputStart, line: 69}
+- {kind: action, signature: IterStepSnapshot, line: 83}
+- {kind: action, signature: IterStepLive, line: 94}
+- {kind: operator, signature: Init, line: 46}
+- {kind: operator, signature: Next, line: 108}
+- {kind: operator, signature: Spec, line: 115}
+provenance:
+- label: Pinned upstream source
+  commit: c2e9e17b2ae499cdcdf549a0f12862d8307634f5
+  url: https://github.com/plasma-umass/scalene/blob/c2e9e17b2ae499cdcdf549a0f12862d8307634f5/formal/tla/SignalSafety.tla
+limitations:
+- This interface records exact names and arities. It is not proof of semantic equivalence.
+- The expected bug-config counterexample is diagnostic negative-control evidence.
+- Bidirectional identity calibration remains required before official scoring.

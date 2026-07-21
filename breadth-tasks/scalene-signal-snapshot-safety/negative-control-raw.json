@@ -1,0 +1,115 @@
+{
+  "artifact_validation": {
+    "files_verified": 6,
+    "has_upstream_config": true,
+    "prompt_verified": true,
+    "status": "prompt_ready",
+    "task_id": "scalene-signal-snapshot-safety",
+    "valid": true
+  },
+  "diagnostic_only": true,
+  "diagnostic_passed": false,
+  "execution_attempted": true,
+  "gates": {
+    "action_coverage_observed": true,
+    "basic_non_vacuity": true,
+    "original_tlc": false,
+    "package": true,
+    "required_action_reachability": null,
+    "required_api": true,
+    "sany": true
+  },
+  "kind": "upstream_artifact_smoke_diagnostic",
+  "limitations": [
+    "This checks artifact integrity, parsing, and declared TLC configurations only.",
+    "It does not test natural-language reconstruction or behavioral equivalence.",
+    "It must not be counted as a benchmark task pass."
+  ],
+  "limits": {
+    "check_deadlocks": true,
+    "configs": [
+      "formal/tla/SignalSafety_Bug.cfg"
+    ],
+    "max_heap_mb": 16384,
+    "sany_timeout_seconds": 60,
+    "tlc_timeout_seconds_per_config": 120,
+    "workers": 8
+  },
+  "official_pass": null,
+  "required_api": {
+    "available": true,
+    "limitations": "This checks required names and arities only. It does not prove reachability, types, or behavior.",
+    "missing": {
+      "actions": [],
+      "constants": [],
+      "operators": [],
+      "variables": []
+    },
+    "passed": true,
+    "reason": null,
+    "required_counts": {
+      "actions": 4,
+      "constants": 2,
+      "operators": 8,
+      "variables": 4
+    },
+    "scope": "provided TLA+ module set",
+    "unsupported_modules": []
+  },
+  "sany": {
+    "action_counts": {},
+    "distinct_states": null,
+    "duration_seconds": 0.1050503752194345,
+    "exit_code": 0,
+    "passed": true,
+    "states_found": null,
+    "stderr_tail": "",
+    "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-scalene-signal-snapshot-safety-9s6dxwsb/SignalSafety.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module SignalSafety\n",
+    "timed_out": false
+  },
+  "sany_entries": [
+    {
+      "action_counts": {},
+      "distinct_states": null,
+      "duration_seconds": 0.1050503752194345,
+      "entry_module": "SignalSafety.tla",
+      "exit_code": 0,
+      "passed": true,
+      "states_found": null,
+      "stderr_tail": "",
+      "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-scalene-signal-snapshot-safety-9s6dxwsb/SignalSafety.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module SignalSafety\n",
+      "timed_out": false
+    }
+  ],
+  "schema_version": "1.0",
+  "semantic_score": null,
+  "task_id": "scalene-signal-snapshot-safety",
+  "task_status": "prompt_ready",
+  "tlc": [
+    {
+      "action_counts": {
+        "HandlerFire": 44,
+        "Init": 2,
+        "IterStepLive": 20,
+        "IterStepSnapshot": 0,
+        "OutputStart": 9
+      },
+      "attempted": true,
+      "config": "formal/tla/SignalSafety_Bug.cfg",
+      "distinct_states": 58,
+      "duration_seconds": 0.578228541649878,
+      "entry_module": "formal/tla/SignalSafety.tla",
+      "exit_code": 12,
+      "passed": false,
+      "states_found": 68,
+      "stderr_tail": "",
+      "stdout_tail": "\n/\\ snap = {}\n/\\ outPC = \"idle\"\n\nState 3: <OutputStart line 70, col 5 to line 74, col 21 of module SignalSafety>\n/\\ live = {k1}\n/\\ visited = {}\n/\\ snap = {k1}\n/\\ outPC = \"iterating\"\n\nState 4: <HandlerFire line 58, col 5 to line 61, col 43 of module SignalSafety>\n/\\ live = {k1, k2}\n/\\ visited = {}\n/\\ snap = {k1}\n/\\ outPC = \"iterating\"\n\nState 5: <IterStepLive line 95, col 5 to line 106, col 21 of module SignalSafety>\n/\\ live = {k1, k2}\n/\\ visited = {}\n/\\ snap = {k1}\n/\\ outPC = \"fault\"\n\nThe coverage statistics at 2026-07-22 04:36:37\n<Init line 46, col 1 to line 46, col 4 of module SignalSafety>: 2:2\n  line 47, col 5 to line 50, col 19 of module SignalSafety: 2\n<HandlerFire line 57, col 1 to line 57, col 14 of module SignalSafety>: 30:44\n  line 58, col 8 to line 58, col 17 of module SignalSafety: 128\n  |line 58, col 8 to line 58, col 8 of module SignalSafety: 84\n  |line 58, col 14 to line 58, col 17 of module SignalSafety: 84\n  line 59, col 8 to line 59, col 20 of module SignalSafety: 128\n  |line 59, col 8 to line 59, col 8 of module SignalSafety: 84\n  |line 59, col 17 to line 59, col 20 of module SignalSafety: 84\n  line 60, col 8 to line 60, col 28 of module SignalSafety: 44\n  line 61, col 8 to line 61, col 43 of module SignalSafety: 44\n<OutputStart line 69, col 1 to line 69, col 11 of module SignalSafety>: 8:9\n  line 70, col 8 to line 70, col 21 of module SignalSafety: 36\n  |line 70, col 8 to line 70, col 12 of module SignalSafety: 27\n  line 71, col 8 to line 71, col 27 of module SignalSafety: 9\n  line 72, col 8 to line 72, col 19 of module SignalSafety: 9\n  line 73, col 8 to line 73, col 20 of module SignalSafety: 9\n  line 74, col 8 to line 74, col 21 of module SignalSafety: 9\n<IterStepSnapshot line 83, col 1 to line 83, col 16 of module SignalSafety>: 0:0\n  line 87, col 18 to line 87, col 32 of module SignalSafety: 0\n  line 88, col 18 to line 88, col 46 of module SignalSafety: 0\n  line 90, col 20 to line 90, col 46 of module SignalSafety: 0\n  line 91, col 18 to line 91, col 44 of module SignalSafety: 0\n  line 92, col 8 to line 92, col 21 of module SignalSafety: 0\n<IterStepLive line 94, col 1 to line 94, col 12 of module SignalSafety>: 19:20\n  line 95, col 8 to line 95, col 19 of module SignalSafety: 35\n  |line 95, col 9 to line 95, col 19 of module SignalSafety: 26\n  line 96, col 8 to line 96, col 26 of module SignalSafety: 35\n  |line 96, col 8 to line 96, col 12 of module SignalSafety: 26\n  line 97, col 11 to line 97, col 21 of module SignalSafety: 17\n  line 98, col 18 to line 98, col 33 of module SignalSafety: 1\n  line 99, col 18 to line 99, col 46 of module SignalSafety: 1\n  line 100, col 18 to line 100, col 31 of module SignalSafety: 8\n  line 101, col 25 to line 101, col 39 of module SignalSafety: 2\n  line 102, col 25 to line 102, col 53 of module SignalSafety: 2\n  line 104, col 27 to line 104, col 53 of module SignalSafety: 9\n  line 103, col 35 to line 103, col 48 of module SignalSafety: 6\n  line 105, col 25 to line 105, col 51 of module SignalSafety: 9\n  line 106, col 8 to line 106, col 21 of module SignalSafety: 12\n<Next line 108, col 1 to line 108, col 4 of module SignalSafety (113 9 113 52)>: 0:1\n  line 113, col 9 to line 113, col 34 of module SignalSafety: 18\n  |line 113, col 9 to line 113, col 13 of module SignalSafety: 17\n  |line 113, col 19 to line 113, col 34 of module SignalSafety: 17\n  line 113, col 39 to line 113, col 52 of module SignalSafety: 1\n<TypeOK line 136, col 1 to line 136, col 6 of module SignalSafety>\n  line 137, col 5 to line 140, col 52 of module SignalSafety: 58\n<NoIterationFault line 123, col 1 to line 123, col 16 of module SignalSafety>\n  line 123, col 21 to line 123, col 35 of module SignalSafety: 58\nEnd of statistics.\n68 states generated, 58 distinct states found, 25 states left on queue.\nThe depth of the complete state graph search is 6.\nThe average outdegree of the complete state graph is 3 (minimum is 1, the maximum 4 and the 95th percentile is 4).\nFinished in 00s at (2026-07-22 04:36:37)\n",
+      "timed_out": false
+    }
+  ],
+  "toolchain": {
+    "pinned": true,
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "version": "1.7.4"
+  }
+}

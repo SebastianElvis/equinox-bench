@@ -1061,6 +1061,14 @@ the entire benchmark is finished.
   distinct states; TaskScheduler exhausts 334,877. Their configured safety
   checks are authoritative, while symmetry makes the upstream liveness checks
   diagnostic until semantic calibration supplies an exact valid treatment.
+- [x] Import the two Scalene tasks from the fresh audit. Both packages retain
+  the exact Apache-2.0 roots, configs, formal documentation, and source-grounded
+  task descriptions. The lock topology exhausts 72 distinct states with all
+  seven actions observed. The fixed signal-snapshot config exhausts 99 states;
+  its unchanged bug config reproduces the upstream five-state
+  `NoIterationFault` witness and is recorded as an expected negative control.
+  Their mechanical contracts remain unvalidated until exact bidirectional
+  identity checks pass.
 - [x] Complete the second transaction/storage and memory-reclamation GitHub
   search. The human-authored Succinct Atomic Swap model and the minimalstdlib
   lock-free skip-list reclamation model pass every strict source gate with

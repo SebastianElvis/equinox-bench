@@ -1,0 +1,46 @@
+schema_version: '0.2'
+artifact_kind: observable_interface
+generation: exact_pinned_source_declarations_v1
+task_id: scalene-lock-queue-topology
+interface:
+  constants: [N, MaxHandler]
+  variables: [owner, wstate, ostate, onext, handlerRuns]
+  actions:
+  - WorkerAcquire(w)
+  - WorkerRelease(w)
+  - OutputStart
+  - OutputAcquire
+  - OutputEnterCritical
+  - OutputRelease
+  - HandlerFire
+  operators: [Locks, vars, Init, Next, Fairness, Spec, TypeOK,
+    MutualExclusion, HandlerNeverBlocks, OutputMakesProgress]
+declaration_evidence:
+- kind: constants
+  names: [N, MaxHandler]
+  module: Deadlock
+  line: 35
+  immutable_url: https://github.com/plasma-umass/scalene/blob/c2e9e17b2ae499cdcdf549a0f12862d8307634f5/formal/tla/Deadlock.tla#L35-L37
+- kind: variables
+  names: [owner, wstate, ostate, onext, handlerRuns]
+  module: Deadlock
+  line: 44
+  immutable_url: https://github.com/plasma-umass/scalene/blob/c2e9e17b2ae499cdcdf549a0f12862d8307634f5/formal/tla/Deadlock.tla#L44-L51
+symbol_evidence:
+- {kind: action, signature: 'WorkerAcquire(w)', line: 66}
+- {kind: action, signature: 'WorkerRelease(w)', line: 73}
+- {kind: action, signature: OutputStart, line: 85}
+- {kind: action, signature: OutputAcquire, line: 91}
+- {kind: action, signature: OutputEnterCritical, line: 99}
+- {kind: action, signature: OutputRelease, line: 105}
+- {kind: action, signature: HandlerFire, line: 117}
+- {kind: operator, signature: Init, line: 55}
+- {kind: operator, signature: Next, line: 122}
+- {kind: operator, signature: Spec, line: 141}
+provenance:
+- label: Pinned upstream source
+  commit: c2e9e17b2ae499cdcdf549a0f12862d8307634f5
+  url: https://github.com/plasma-umass/scalene/blob/c2e9e17b2ae499cdcdf549a0f12862d8307634f5/formal/tla/Deadlock.tla
+limitations:
+- This interface records exact names and arities. It is not proof of semantic equivalence.
+- Bidirectional identity calibration remains required before official scoring.
