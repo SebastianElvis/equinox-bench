@@ -97,7 +97,7 @@ def test_generated_audit_matches_scored_slate_and_independent_reviews() -> None:
         (ROOT / "registry" / "upstream-property-audit-v1.yaml").read_text()
     )
     assert combined == module.build(generated_at="2026-07-21")
-    assert combined["summary"]["tasks_requiring_manual_or_replacement_review"] == 16
+    assert combined["summary"]["tasks_requiring_manual_or_replacement_review"] == 13
 
     combined_classes = {
         item["task_id"]: item["classification"] for item in combined["tasks"]
@@ -146,5 +146,8 @@ def test_generated_audit_matches_scored_slate_and_independent_reviews() -> None:
             "one-shot-primary-backup-replication",
             "fortress-rollback-input-queue",
             "tcp-connection-establishment",
+            "mpmc-condition-variable-queue",
+            "client-centric-two-phase-locking",
+            "mvcc-transaction-termination",
         }
     )

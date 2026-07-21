@@ -3,7 +3,7 @@ audit_version: contract-scaffolding-surface-150-v1
 generated_at: '2026-07-21'
 source_slate:
   path: registry/scored-slate.yaml
-  sha256: 0cbcf8d1819b4c9a61e91c5c4ac24f1d3f8a95c6a5cdb6ffb49b5ffde6fbdf78
+  sha256: 70545ba2c6355e626762154ac4605cd63b4a2fc0ac0c54f77b13f2eb522ae142
   slate_version: breadth-calibration-150-v1
 policy:
   basis: Committed HEAD bytes of each imported root and structured prompt Observable
@@ -19,12 +19,12 @@ summary:
   parser_unsupported: 3
   semantic_contract_present: 73
   remaining_without_contract: 77
-  high_confidence_without_contract: 44
+  high_confidence_without_contract: 43
   by_classification:
-    high_confidence_declared_surface: 110
+    high_confidence_declared_surface: 109
     partial_declared_surface_mentions: 11
     no_declared_surface_mentions: 11
-    empty_top_level_surface: 15
+    empty_top_level_surface: 16
     unsupported_parser_case: 3
 tasks:
 - task_id: aiorwlock-current-production
@@ -3236,6 +3236,128 @@ tasks:
     path: breadth-tasks/cigarette-smokers-synchronization/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
+- task_id: client-centric-two-phase-locking
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  manifest_path: breadth-tasks/client-centric-two-phase-locking/breadth-task.yaml
+  root:
+    upstream_path: ClientCentric2PL_MC.tla
+    local_path: breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL_MC.tla
+    sha256: deaaca08127e56716df819acb92f415c205339d268e385957c24a4bb04de794d
+    module_name: ClientCentric2PL_MC
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants:
+    - r1
+    - r2
+    - r3
+    - t1
+    - t2
+    - t3
+    - t4
+    variables: []
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/client-centric-two-phase-locking/prompt.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - ABORT
+    - Actions
+    - AllTransactionsFinish
+    - Atomicity
+    - CCTypeOK
+    - COMMIT
+    - Constants
+    - Do
+    - Expose
+    - INIT
+    - Init
+    - InitialState
+    - Next
+    - Operators
+    - ProcSet
+    - READY
+    - ReadCommitted
+    - ReadUncommitted
+    - STEP
+    - SerializabilityDebug
+    - Serializable
+    - SnapshotIsolation
+    - Spec
+    - TR_INIT
+    - Terminating
+    - Termination
+    - TypeOK
+    - Variables
+    - WAIT
+    - You
+    - aborted
+    - add
+    - and
+    - auxiliary
+    - ccTransactions
+    - committed
+    - exact
+    - finite
+    - helper
+    - k
+    - maxTxs
+    - may
+    - mc_resources
+    - mc_symm
+    - mc_transactions
+    - msgs
+    - names
+    - not
+    - omit
+    - operations
+    - operators
+    - or
+    - pc
+    - r
+    - r1
+    - r2
+    - r3
+    - rename
+    - resources
+    - self
+    - source
+    - state
+    - t1
+    - t2
+    - t3
+    - t4
+    - these
+    - tm
+    - tr
+    - transactions
+    - v
+    - variables
+    - vars
+    - voted
+    - w
+    - wrapper
+    mentioned_constants:
+    - r1
+    - r2
+    - r3
+    - t1
+    - t2
+    - t3
+    - t4
+    mentioned_variables: []
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 7
+      declared: 7
+  classification: high_confidence_declared_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
 - task_id: cometbft-light-client-supervisor
   domain: distributed
   category: election_membership_clocks_snapshots_termination
@@ -4241,166 +4363,6 @@ tasks:
     coverage:
       mentioned: 7
       declared: 7
-  classification: high_confidence_declared_surface
-  semantic_contract_evidence:
-    present: false
-    path: null
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
-- task_id: dfinity-ledger-archive
-  domain: distributed
-  category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/dfinity-ledger-archive/breadth-task.yaml
-  root:
-    upstream_path: tla/ledger-archive/Ledger.tla
-    local_path: breadth-tasks/dfinity-ledger-archive/upstream/tla/ledger-archive/Ledger.tla
-    sha256: f00aae3af79884d7956d7ec9a89d28f592fcab55e24ef9e14cbc32e26a39acb9
-    module_name: Ledger
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - ARCHIVE_CAPACITY
-    - ARCHIVE_CHUNK_SIZE
-    - ARCHIVE_THRESHOLD
-    - Accounts
-    - Archive_Node_Ids
-    - DEFAULT_MEMO
-    - EMPTY_ARCHIVE_GUARD
-    - INITIAL_BALANCE
-    - MAX_NUMBER_OF_ACCOUNTS
-    - MAX_SEND_AMOUNT
-    - MIN_BURN_AMOUNT
-    - Memos
-    - Minting_Account
-    - NUM_BLOCKS_TO_ARCHIVE
-    - PERMITTED_DRIFT
-    - Send_Process_Ids
-    - TIME_INCREMENTS
-    - TRANSACTION_FEE
-    - TRANSACTION_WINDOW
-    variables:
-    - archive_guard
-    - archive_to_ledger
-    - balances
-    - blockchain
-    - blocks
-    - blocks_to_archive
-    - chunk_len
-    - first_blocks
-    - last_hash
-    - last_node
-    - ledger_to_archive
-    - now
-    - num_sent_blocks
-    - pc
-    - transactions_by_height
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/dfinity-ledger-archive/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - ARCHIVE_CAPACITY
-    - ARCHIVE_CHUNK_SIZE
-    - ARCHIVE_THRESHOLD
-    - Accounts
-    - Archive_Node
-    - Archive_Node_Ids
-    - Archive_Nodes_Not_Overflowing
-    - Blockchain_Is_A_Chain
-    - Constant_Balance_Sum
-    - Constants
-    - Create_Archive_Node
-    - DEFAULT_MEMO
-    - EMPTY_ARCHIVE_GUARD
-    - Full_Invariant
-    - INITIAL_BALANCE
-    - Init
-    - MAX_NUMBER_OF_ACCOUNTS
-    - MAX_SEND_AMOUNT
-    - MIN_BURN_AMOUNT
-    - Memos
-    - Minting_Account
-    - NUM_BLOCKS_TO_ARCHIVE
-    - Names
-    - Next
-    - No_Duplicate_Transactions
-    - Nonminting_Number_Stays_Limited
-    - PERMITTED_DRIFT
-    - Purge_Blocks
-    - Required
-    - Send
-    - Send_Process_Ids
-    - Spec
-    - TIME_INCREMENTS
-    - TRANSACTION_FEE
-    - TRANSACTION_WINDOW
-    - Termination
-    - Variables
-    - actions
-    - and
-    - archive_guard
-    - archive_to_ledger
-    - are
-    - balances
-    - blockchain
-    - blocks
-    - blocks_to_archive
-    - chunk_len
-    - exact
-    - first_blocks
-    - last_hash
-    - last_node
-    - ledger_to_archive
-    - now
-    - num_sent_blocks
-    - operators
-    - order
-    - parameter
-    - pc
-    - self
-    - transactions_by_height
-    mentioned_constants:
-    - ARCHIVE_CAPACITY
-    - ARCHIVE_CHUNK_SIZE
-    - ARCHIVE_THRESHOLD
-    - Accounts
-    - Archive_Node_Ids
-    - DEFAULT_MEMO
-    - EMPTY_ARCHIVE_GUARD
-    - INITIAL_BALANCE
-    - MAX_NUMBER_OF_ACCOUNTS
-    - MAX_SEND_AMOUNT
-    - MIN_BURN_AMOUNT
-    - Memos
-    - Minting_Account
-    - NUM_BLOCKS_TO_ARCHIVE
-    - PERMITTED_DRIFT
-    - Send_Process_Ids
-    - TIME_INCREMENTS
-    - TRANSACTION_FEE
-    - TRANSACTION_WINDOW
-    mentioned_variables:
-    - archive_guard
-    - archive_to_ledger
-    - balances
-    - blockchain
-    - blocks
-    - blocks_to_archive
-    - chunk_len
-    - first_blocks
-    - last_hash
-    - last_node
-    - ledger_to_archive
-    - now
-    - num_sent_blocks
-    - pc
-    - transactions_by_height
-    missing_constants: []
-    missing_variables: []
-    coverage:
-      mentioned: 34
-      declared: 34
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: false
@@ -6704,118 +6666,6 @@ tasks:
     path: breadth-tasks/hazmat-secret-store-recovery/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
-- task_id: herlihy-wing-prophecy-queue
-  domain: concurrent
-  category: concurrent_data_structures
-  manifest_path: breadth-tasks/herlihy-wing-prophecy-queue/breadth-task.yaml
-  root:
-    upstream_path: HWQueueProphecy.tla
-    local_path: breadth-tasks/herlihy-wing-prophecy-queue/upstream/HWQueueProphecy.tla
-    sha256: 411787074ac2e35ee7c21fd04d80cbc730d9eff686190d98f1d2a4b85a2e9d90
-    module_name: HWQueueProphecy
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - Consumers
-    - Nmax
-    - Producers
-    - Values
-    - defaultInitValue
-    variables:
-    - arg
-    - done
-    - i
-    - j
-    - op
-    - p
-    - pc
-    - q
-    - range
-    - rval
-    - stack
-    - x
-    - y
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/herlihy-wing-prophecy-queue/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - Actions
-    - Constants
-    - Consumers
-    - D1
-    - D9
-    - Deq
-    - E1
-    - E2
-    - E3
-    - Enq
-    - Expose
-    - Init
-    - Next
-    - Nmax
-    - Operators
-    - ProcSet
-    - Producers
-    - Spec
-    - Terminating
-    - Termination
-    - Values
-    - Variables
-    - arg
-    - defaultInitValue
-    - deq
-    - deqdone
-    - done
-    - enq
-    - enqdone
-    - exactly
-    - i
-    - j
-    - 'null'
-    - op
-    - p
-    - pc
-    - q
-    - range
-    - rval
-    - self
-    - stack
-    - through
-    - x
-    - y
-    mentioned_constants:
-    - Consumers
-    - Nmax
-    - Producers
-    - Values
-    - defaultInitValue
-    mentioned_variables:
-    - arg
-    - done
-    - i
-    - j
-    - op
-    - p
-    - pc
-    - q
-    - range
-    - rval
-    - stack
-    - x
-    - y
-    missing_constants: []
-    missing_variables: []
-    coverage:
-      mentioned: 18
-      declared: 18
-  classification: high_confidence_declared_surface
-  semantic_contract_evidence:
-    present: false
-    path: null
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
 - task_id: julia-scheduler-wakeup
   domain: concurrent
   category: scheduling_work_stealing_barriers
@@ -8981,6 +8831,86 @@ tasks:
     path: breadth-tasks/lock-history-prophecy-refinement/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
+- task_id: mpmc-condition-variable-queue
+  domain: concurrent
+  category: concurrent_data_structures
+  manifest_path: breadth-tasks/mpmc-condition-variable-queue/breadth-task.yaml
+  root:
+    upstream_path: tlaplus/09-mpmc-queue-v2-solution/queue.tla
+    local_path: breadth-tasks/mpmc-condition-variable-queue/upstream/tlaplus/09-mpmc-queue-v2-solution/queue.tla
+    sha256: d71debcba2ad4557e154b5d7b9fa5a364cec6506a944b70b2e17564278eec334
+    module_name: queue
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants:
+    - BUFFER_SIZE
+    - CONSUMERS
+    - PRODUCERS
+    variables:
+    - buffer
+    - wait_set
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/mpmc-condition-variable-queue/prompt.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Actions
+    - BUFFER_SIZE
+    - CONSUMERS
+    - Constants
+    - Consume
+    - Count
+    - Do
+    - Expose
+    - Init
+    - Next
+    - NoBufferOverflow
+    - Notify
+    - Operators
+    - PRODUCERS
+    - Produce
+    - SomeOneIsActive
+    - Variables
+    - Wait
+    - You
+    - add
+    - and
+    - auxiliary
+    - buffer
+    - exactly
+    - g
+    - helper
+    - may
+    - names
+    - not
+    - omit
+    - operators
+    - or
+    - rename
+    - source
+    - t
+    - these
+    - variables
+    - wait_set
+    mentioned_constants:
+    - BUFFER_SIZE
+    - CONSUMERS
+    - PRODUCERS
+    mentioned_variables:
+    - buffer
+    - wait_set
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 5
+      declared: 5
+  classification: high_confidence_declared_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
 - task_id: multiple-consumer-single-producer-queue
   domain: concurrent
   category: concurrent_data_structures
@@ -9091,6 +9021,118 @@ tasks:
   semantic_contract_evidence:
     present: true
     path: breadth-tasks/multiple-consumer-single-producer-queue/semantic-contract.yaml
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
+- task_id: mvcc-transaction-termination
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  manifest_path: breadth-tasks/mvcc-transaction-termination/breadth-task.yaml
+  root:
+    upstream_path: MCMVCC.tla
+    local_path: breadth-tasks/mvcc-transaction-termination/upstream/MCMVCC.tla
+    sha256: d37a84e128b7e6757d4ca7923cfcbdaa6f10d730a489f9178917c1c1cb7f04e3
+    module_name: MCMVCC
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants: []
+    variables: []
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/mvcc-transaction-termination/prompt.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Abort
+    - AbortWr
+    - Aborted
+    - Actions
+    - ActiveWrite
+    - BeginRd
+    - BeginWr
+    - Busy
+    - CTs
+    - Commit
+    - Committed
+    - CommittedWrite
+    - Concurrent
+    - ConcurrentWrite
+    - Constants
+    - Deps
+    - DetectDeadlock
+    - Do
+    - Done
+    - EndRd
+    - EndWr
+    - Err
+    - Expose
+    - Get
+    - GetVer
+    - IdsIncreaseMonotonically
+    - Init
+    - L
+    - Max
+    - Next
+    - NoConcurrentWrites
+    - None
+    - Obj
+    - Ok
+    - Open
+    - Operators
+    - SnapInit
+    - Spec
+    - StartTransaction
+    - T0
+    - Terminates
+    - Termination
+    - Tr
+    - TypeOk
+    - Unstarted
+    - V0
+    - Val
+    - Variables
+    - WriteConflict
+    - Wrote
+    - You
+    - add
+    - and
+    - arg
+    - auxiliary
+    - db
+    - deadlocked
+    - exact
+    - helper
+    - may
+    - mxid
+    - names
+    - not
+    - obj
+    - omit
+    - op
+    - operators
+    - or
+    - rename
+    - rval
+    - source
+    - t
+    - these
+    - tid
+    - tr
+    - tstate
+    - v
+    - val
+    - variables
+    - vis
+    mentioned_constants: []
+    mentioned_variables: []
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 0
+      declared: 0
+  classification: empty_top_level_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: nbacg-failure-sensitive-atomic-commit
@@ -12674,13 +12716,13 @@ tasks:
     - A
     - ACTIVE_OPEN
     - B
-    - Behavior
     - CLOSE_CLOSE_WAIT
     - CLOSE_ESTABLISHED
     - CLOSE_LISTEN
     - CLOSE_SYN_RECEIVED
     - CLOSE_SYN_SENT
     - Closing
+    - Constants
     - Established
     - Expose
     - FinWait1
@@ -12699,7 +12741,7 @@ tasks:
     - PASSIVE_OPEN
     - Peers
     - Prop
-    - Protocol
+    - Required
     - Reset
     - SEND
     - SingleActiveOpen
@@ -12712,27 +12754,24 @@ tasks:
     - TimeWait
     - TypeOK
     - User
-    - Wrapper
+    - Variables
     - actions
     - added
     - and
     - are
     - be
     - connstate
-    - constant
-    - constants
     - exact
     - exactly
     - following
-    - helpers
+    - local
     - may
     - names
     - network
     - operators
     - peers
-    - properties
-    - reset
-    - state
+    - remote
+    - signatures
     - tcb
     - the
     mentioned_constants:
@@ -12746,8 +12785,8 @@ tasks:
       declared: 2
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/tcp-connection-establishment/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: teaching-concurrency-simple-regular
@@ -12885,74 +12924,6 @@ tasks:
   semantic_contract_evidence:
     present: false
     path: null
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
-- task_id: two-phase-commit-protocol
-  domain: distributed
-  category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/two-phase-commit-protocol/breadth-task.yaml
-  root:
-    upstream_path: specifications/transaction_commit/TwoPhase.tla
-    local_path: breadth-tasks/two-phase-commit-protocol/upstream/specifications/transaction_commit/TwoPhase.tla
-    sha256: e6e72ed0097cca55e80b97af33c3bc54792a504bcbdf639d6d9c666f49c17817
-    module_name: TwoPhase
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - RM
-    variables:
-    - msgs
-    - rmState
-    - tmPrepared
-    - tmState
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/two-phase-commit-protocol/PROMPT.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - Candidate
-    - Constant
-    - Expose
-    - Init
-    - Next
-    - RM
-    - Required
-    - TPInit
-    - TPNext
-    - TPSpec
-    - TPTypeOK
-    - Variables
-    - compatible
-    - entry
-    - exactly
-    - following
-    - msgs
-    - names
-    - operators
-    - points
-    - rmState
-    - semantic
-    - source
-    - the
-    - tmPrepared
-    - tmState
-    mentioned_constants:
-    - RM
-    mentioned_variables:
-    - msgs
-    - rmState
-    - tmPrepared
-    - tmState
-    missing_constants: []
-    missing_variables: []
-    coverage:
-      mentioned: 5
-      declared: 5
-  classification: high_confidence_declared_surface
-  semantic_contract_evidence:
-    present: true
-    path: breadth-tasks/two-phase-commit-protocol/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: ubisoft-task-scheduler
