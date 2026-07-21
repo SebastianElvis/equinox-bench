@@ -12,6 +12,7 @@ SCRIPT = ROOT / "scripts/build_observable_interface_audit.py"
 AUDIT = ROOT / "registry/observable-interface-generation-audit-v1.yaml"
 SOURCE_GROUNDED_BATCH = {
     "bounded-blocking-queue",
+    "chang-roberts-apalache-instance",
     "chang-roberts-ring-election-checker",
     "distributed-spanning-tree",
     "ewd426-self-stabilizing-token-ring",
@@ -19,6 +20,8 @@ SOURCE_GROUNDED_BATCH = {
     "spanning-algorithm-checker",
     "spanning-tree-topology",
     "synchronous-termination-apalache-instance",
+    "vsr-view-change-assume-new-view-change",
+    "vsr-view-change-incremental-resend",
     "yoyo-election-with-pruning",
     "yoyo-election-without-pruning",
 }
@@ -51,9 +54,9 @@ def test_observable_interface_audit_is_deterministic_and_complete() -> None:
             "unresolved",
         )
     ) == 63
-    assert summary["automatic_exact"] == 39
+    assert summary["automatic_exact"] == 42
     assert summary["preexisting_interface_preserved"] == 3
-    assert summary["unresolved"] == 21
+    assert summary["unresolved"] == 18
     assert [item["task_id"] for item in audit["tasks"]] == sorted(
         item["task_id"] for item in audit["tasks"]
     )

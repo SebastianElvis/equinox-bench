@@ -29,7 +29,7 @@ def test_all_automatic_interfaces_match_the_frozen_audit() -> None:
     exact = [
         item for item in audit["tasks"] if item["classification"] == "automatic_exact"
     ]
-    assert len(exact) == 39
+    assert len(exact) == 42
     for record in exact:
         path = ROOT / record["output_path"]
         assert hashlib.sha256(path.read_bytes()).hexdigest() == record["output_sha256"]
@@ -57,5 +57,5 @@ def test_unresolved_tasks_have_no_generator_owned_output() -> None:
     unresolved = [
         item for item in audit["tasks"] if item["classification"] == "unresolved"
     ]
-    assert len(unresolved) == 21
+    assert len(unresolved) == 18
     assert all(not (ROOT / item["output_path"]).exists() for item in unresolved)

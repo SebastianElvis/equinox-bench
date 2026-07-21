@@ -10,16 +10,16 @@ policy:
   ambiguity: fail closed without semantic inference or classification guessing
 summary:
   semantic_contract_tasks: 63
-  automatic_exact: 39
+  automatic_exact: 42
   preexisting_interface_preserved: 3
-  unresolved: 21
+  unresolved: 18
   unresolved_by_reason:
     action_operator_overlap: 1
     ambiguous_action_definition: 3
     ambiguous_interface_label: 1
     ambiguous_operator_definition: 3
     missing_operator_definition: 6
-    no_explicit_action_or_operator_labels: 6
+    no_explicit_action_or_operator_labels: 3
     prompt_omits_contract_entrypoint: 1
 tasks:
 - task_id: abstract-thread-barrier
@@ -410,8 +410,32 @@ tasks:
 - task_id: chang-roberts-apalache-instance
   contract_path: breadth-tasks/chang-roberts-apalache-instance/semantic-contract.yaml
   output_path: breadth-tasks/chang-roberts-apalache-instance/observable-interface.yaml
-  classification: unresolved
-  reason: no_explicit_action_or_operator_labels
+  classification: automatic_exact
+  prompt_path: breadth-tasks/chang-roberts-apalache-instance/prompt.md
+  prompt_section_sha256: 388c3c63c8424acc7074eaee0fb50a673eef981dffab5736e0a5fe78c6bde0b9
+  contract_sha256: 1a1fbaa86f74bce5ad06a5c4c033705ff7c5dbcfc3c0675910880ab61fc32b3c
+  module_closure:
+  - module: APChangRoberts
+    path: breadth-tasks/chang-roberts-apalache-instance/upstream/specifications/chang_roberts/APChangRoberts.tla
+    upstream_path: specifications/chang_roberts/APChangRoberts.tla
+    sha256: cc5e6adf949b003f353eeb4b8e5ea6499b99bc477fd7dc799c045b9e83221366
+    immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/chang_roberts/APChangRoberts.tla
+  - module: ChangRoberts
+    path: breadth-tasks/chang-roberts-apalache-instance/upstream/specifications/chang_roberts/ChangRoberts.tla
+    upstream_path: specifications/chang_roberts/ChangRoberts.tla
+    sha256: 867fa5151013b9999f4f0337e813a48255840ff438a5d0498524ea313ed83937
+    immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/chang_roberts/ChangRoberts.tla
+  actions: []
+  operators:
+  - Correctness
+  - IdVal
+  - Init
+  - Liveness
+  - NVal
+  - Next
+  - Spec
+  - TypeOK
+  output_sha256: b6cd9ec7afde1ad56d203a1484420b62fcb3fa9e9dd7fc3bf9aef88287b46678
 - task_id: chang-roberts-ring-election-checker
   contract_path: breadth-tasks/chang-roberts-ring-election-checker/semantic-contract.yaml
   output_path: breadth-tasks/chang-roberts-ring-election-checker/observable-interface.yaml
@@ -1359,13 +1383,93 @@ tasks:
 - task_id: vsr-view-change-assume-new-view-change
   contract_path: breadth-tasks/vsr-view-change-assume-new-view-change/semantic-contract.yaml
   output_path: breadth-tasks/vsr-view-change-assume-new-view-change/observable-interface.yaml
-  classification: unresolved
-  reason: no_explicit_action_or_operator_labels
+  classification: automatic_exact
+  prompt_path: breadth-tasks/vsr-view-change-assume-new-view-change/prompt.md
+  prompt_section_sha256: e0edf175538ceb95a9249bb8700bec77985d0c38bc3a876b959d0eaa2c930ee5
+  contract_sha256: 39b66b93e98cc91f7d4dd4cad37ea3ca3848194af3c28736f65c6e4630a2c709
+  module_closure:
+  - module: VR_ASSUME_NEWVIEWCHANGE
+    path: breadth-tasks/vsr-view-change-assume-new-view-change/upstream/vsr-revisited/paper/analysis/01-view-changes/VR_ASSUME_NEWVIEWCHANGE.tla
+    upstream_path: vsr-revisited/paper/analysis/01-view-changes/VR_ASSUME_NEWVIEWCHANGE.tla
+    sha256: 8aa50be92fb2eec69bce94be3fce38f66b9dd2838bf915fc5015d76e512cfb01
+    immutable_url: https://github.com/Vanlightly/vsr-tlaplus/blob/7566e8af7bb4f5e323bb5601340c7d8192a1fab8/vsr-revisited/paper/analysis/01-view-changes/VR_ASSUME_NEWVIEWCHANGE.tla
+  actions:
+  - ExecuteOp
+  - NoProgressChange
+  - ReceiveClientRequest
+  - ReceiveHigherDVC
+  - ReceiveHigherSVC
+  - ReceiveMatchingDVC
+  - ReceiveMatchingSVC
+  - ReceivePrepareMsg
+  - ReceivePrepareOkMsg
+  - ReceiveSV
+  - SendDVC
+  - SendSV
+  - TimerSendSVC
+  operators:
+  - AcknowledgedWriteNotLost
+  - AcknowledgedWritesExistOnMajority
+  - AllReplicasMoveToSameView
+  - BlockedOnLastViewChange
+  - ConvergenceToView
+  - HighestLog(r)
+  - Init
+  - Liveness
+  - LivenessSpec
+  - Next
+  - NoLogDivergence
+  - OpEventuallyAllOrNothing
+  - Spec
+  - TestInv
+  - ValidDvc(r, m)
+  output_sha256: 8e288739a9cc2c18a8f90f74911b9939b0c13a3fc4f624dca841e4728b60d797
 - task_id: vsr-view-change-incremental-resend
   contract_path: breadth-tasks/vsr-view-change-incremental-resend/semantic-contract.yaml
   output_path: breadth-tasks/vsr-view-change-incremental-resend/observable-interface.yaml
-  classification: unresolved
-  reason: no_explicit_action_or_operator_labels
+  classification: automatic_exact
+  prompt_path: breadth-tasks/vsr-view-change-incremental-resend/prompt.md
+  prompt_section_sha256: 78d189196b88767ae4c4b6b961c7b883c800ca17e1d8f8502ae3bfe4ceac53e2
+  contract_sha256: 52af9928e616df047bbc2f847393e9e4dcae245378961cb3caf80d918ac12e4e
+  module_closure:
+  - module: VR_INC_RESEND
+    path: breadth-tasks/vsr-view-change-incremental-resend/upstream/vsr-revisited/paper/analysis/01-view-changes/VR_INC_RESEND.tla
+    upstream_path: vsr-revisited/paper/analysis/01-view-changes/VR_INC_RESEND.tla
+    sha256: 86e148c56c1e647394a05558c61b11eb49cc5ecb5c00cd244b1adf1603c918de
+    immutable_url: https://github.com/Vanlightly/vsr-tlaplus/blob/7566e8af7bb4f5e323bb5601340c7d8192a1fab8/vsr-revisited/paper/analysis/01-view-changes/VR_INC_RESEND.tla
+  actions:
+  - ExecuteOp
+  - NoProgressChange
+  - ReceiveClientRequest
+  - ReceiveHigherDVC
+  - ReceiveHigherSVC
+  - ReceiveMatchingDVC
+  - ReceiveMatchingSVC
+  - ReceivePrepareMsg
+  - ReceivePrepareOkMsg
+  - ReceiveSV
+  - ResendSVC
+  - SendDVC
+  - SendSV
+  - TimerSendSVC
+  operators:
+  - AcknowledgedWriteNotLost
+  - AcknowledgedWritesExistOnMajority
+  - AllReplicasMoveToSameView
+  - BlockedOnLastViewChange
+  - ConvergenceToView
+  - HighestLog(r)
+  - Init
+  - Liveness
+  - LivenessSpec
+  - Next
+  - NoLogDivergence
+  - NoReplicaMoreThanOneViewAheadOfMajority
+  - OpEventuallyAllOrNothing
+  - Spec
+  - TestInv
+  - ValidDvc(r, m)
+  output_sha256: 726d3764fe3a37edb756b2ea72919a65a6536e2c230107789d8a1043012d1c92
 - task_id: yoyo-election-all-graphs
   contract_path: breadth-tasks/yoyo-election-all-graphs/semantic-contract.yaml
   output_path: breadth-tasks/yoyo-election-all-graphs/observable-interface.yaml
