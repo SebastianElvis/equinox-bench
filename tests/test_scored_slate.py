@@ -57,6 +57,23 @@ def test_scored_slate_freezes_exact_counts_and_reserves() -> None:
     assert Counter(record["category"] for record in records) == (
         builder.CATEGORY_QUOTAS
     )
+    assert slate["allocation_policy"]["domain_targets"] == (
+        builder.TARGET_DOMAINS
+    )
+    assert set(slate["allocation_policy"]["domain_delta"].values()) == {0}
+    assert set(slate["allocation_policy"]["category_delta"].values()) == {0}
+
+
+def test_scored_slate_allows_a_recorded_allocation_deviation() -> None:
+    builder = _builder()
+    slate = yaml.safe_load(SLATE.read_text(encoding="utf-8"))
+    distributed = next(
+        record for record in slate["tasks"] if record["domain"] == "distributed"
+    )
+    distributed["domain"] = "concurrent"
+    distributed["category"] = "concurrent_data_structures"
+
+    builder.validate_slate(slate)
 
 
 def test_hard_pilot_is_reproducible_but_not_labeled_semantically_ready() -> None:

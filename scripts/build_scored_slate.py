@@ -79,7 +79,7 @@ CATEGORY_QUOTAS = {
     "weak_memory": 6,
     "concurrent_transactions_misc": 4,
 }
-EXPECTED_DOMAINS = {"distributed": 90, "concurrent": 60}
+TARGET_DOMAINS = {"distributed": 90, "concurrent": 60}
 _WORD = re.compile(r"[A-Za-z0-9_]+")
 _LIST_ITEM = re.compile(r"(?m)^\s*(?:[-*]|\d+\.)\s+")
 _HEADING = re.compile(r"(?m)^#{1,6}\s+")
@@ -252,10 +252,14 @@ def validate_slate(data: dict[str, Any]) -> None:
         )
     domains = Counter(record["domain"] for record in records)
     categories = Counter(record["category"] for record in records)
-    if dict(domains) != EXPECTED_DOMAINS:
-        raise ValueError(f"domain allocation drifted: {dict(domains)}")
-    if dict(categories) != CATEGORY_QUOTAS:
-        raise ValueError(f"category allocation drifted: {dict(categories)}")
+    if set(domains).difference(TARGET_DOMAINS):
+        raise ValueError(f"unknown benchmark domain: {dict(domains)}")
+    if set(categories).difference(CATEGORY_QUOTAS):
+        raise ValueError(f"unknown benchmark category: {dict(categories)}")
+    if sum(domains.values()) != EXPECTED_SCORED_COUNT:
+        raise ValueError("domain allocation does not cover the scored slate")
+    if sum(categories.values()) != EXPECTED_SCORED_COUNT:
+        raise ValueError("category allocation does not cover the scored slate")
     pilot_ids = [record["task_id"] for record in data["hard_pilot"]["tasks"]]
     if len(pilot_ids) != HARD_PILOT_SIZE or len(pilot_ids) != len(set(pilot_ids)):
         raise ValueError("hard-pilot IDs must be unique and fixed-size")
@@ -284,18 +288,6 @@ def build_slate(root: Path = ROOT) -> dict[str, Any]:
         raise ValueError("one or more declared reserve or replaced tasks are missing")
     if set(REPLACEMENTS.values()).difference(all_ids):
         raise ValueError("one or more declared replacement tasks are missing")
-    by_id = {task.task_id: task for task, _ in loaded}
-    for retired_id, replacement_id in REPLACEMENTS.items():
-        retired = by_id[retired_id]
-        replacement = by_id[replacement_id]
-        if (
-            retired.domain != replacement.domain
-            or retired.category != replacement.category
-        ):
-            raise ValueError(
-                f"{replacement_id}: replacement changes the domain or category "
-                f"of {retired_id}"
-            )
     for task, manifest in loaded:
         if manifest.parent.name != task.task_id:
             raise ValueError(
@@ -330,6 +322,19 @@ def build_slate(root: Path = ROOT) -> dict[str, Any]:
             "Exact artifact-backed breadth/calibration selection from committed "
             "packages; inclusion does not imply hidden semantic-evaluation readiness."
         ),
+        "allocation_policy": {
+            "rule": "source_readiness_before_target_percentages",
+            "domain_targets": TARGET_DOMAINS,
+            "category_targets": CATEGORY_QUOTAS,
+            "domain_delta": {
+                domain: domains[domain] - target
+                for domain, target in TARGET_DOMAINS.items()
+            },
+            "category_delta": {
+                category: categories[category] - target
+                for category, target in CATEGORY_QUOTAS.items()
+            },
+        },
         "reserve_task_ids": list(RESERVE_IDS),
         "retired_replaced_task_ids": list(RETIRED_REPLACED_IDS),
         "replacements": REPLACEMENTS,

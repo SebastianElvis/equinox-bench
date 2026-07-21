@@ -3,6 +3,40 @@ slate_version: breadth-calibration-150-v1
 generated_at: '2026-07-21'
 purpose: Exact artifact-backed breadth/calibration selection from committed packages;
   inclusion does not imply hidden semantic-evaluation readiness.
+allocation_policy:
+  rule: source_readiness_before_target_percentages
+  domain_targets:
+    distributed: 90
+    concurrent: 60
+  category_targets:
+    consensus_smr: 20
+    byzantine_agreement_broadcast: 12
+    election_membership_clocks_snapshots_termination: 20
+    transactions_storage_replication_consistency: 22
+    reconfiguration_topology_coordination: 16
+    mutual_exclusion_locks: 14
+    concurrent_data_structures: 14
+    scheduling_work_stealing_barriers: 8
+    memory_reclamation: 8
+    persistent_recoverable_concurrency: 6
+    weak_memory: 6
+    concurrent_transactions_misc: 4
+  domain_delta:
+    distributed: 0
+    concurrent: 0
+  category_delta:
+    consensus_smr: 0
+    byzantine_agreement_broadcast: 0
+    election_membership_clocks_snapshots_termination: 0
+    transactions_storage_replication_consistency: 0
+    reconfiguration_topology_coordination: 0
+    mutual_exclusion_locks: 0
+    concurrent_data_structures: 0
+    scheduling_work_stealing_barriers: 0
+    memory_reclamation: 0
+    persistent_recoverable_concurrency: 0
+    weak_memory: 0
+    concurrent_transactions_misc: 0
 reserve_task_ids:
 - bully-leader-election
 - resource-allocator-refinement
