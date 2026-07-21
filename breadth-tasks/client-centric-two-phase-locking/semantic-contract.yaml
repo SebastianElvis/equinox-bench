@@ -1,0 +1,36 @@
+schema_version: '1.0'
+oracle_module: ClientCentric2PL_MC
+candidate_module: Solution
+constants:
+- r1
+- r2
+- r3
+- t1
+- t2
+- t3
+- t4
+variables:
+- msgs
+- operations
+- pc
+- maxTxs
+- voted
+- committed
+- aborted
+- state
+config_scope_extends:
+- FiniteSets
+- Sequences
+config_scope_operators:
+  mc_resources: '{r1,r2}'
+  mc_transactions: '{t1,t2}'
+exported_constant_substitutions:
+  resources: mc_resources
+  transactions: mc_transactions
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+oracle_init_operator_path:
+- Init
+oracle_next_operator_path:
+- Next

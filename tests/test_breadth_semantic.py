@@ -38,6 +38,7 @@ Init <- ModelInit
 
 SPECIFICATION OracleSpec
 INVARIANT OracleSafety
+PROPERTY OracleLiveness
 CONSTRAINT Bounded
 """
 
@@ -48,6 +49,7 @@ CONSTRAINT Bounded
     assert "Init <- ModelInit" in extracted
     assert "SPECIFICATION OracleSpec" not in extracted
     assert "OracleSafety" not in rendered
+    assert "OracleLiveness" not in rendered
     assert "SPECIFICATION Spec" in rendered
     assert "INVARIANT SemanticAgreement" in rendered
     assert "CONSTRAINT SemanticStateConstraint" in rendered

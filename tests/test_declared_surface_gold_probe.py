@@ -171,7 +171,7 @@ def test_finite_configs_retain_only_imported_constant_blocks() -> None:
     module = probe_module()
     report = json.loads(REPORT.read_text(encoding="utf-8"))
     directive = re.compile(
-        r"(?m)^(SPECIFICATION|INIT|NEXT|INVARIANTS?|PROPERTIES?|"
+        r"(?m)^(SPECIFICATION|INIT|NEXT|INVARIANTS?|PROPERT(?:Y|IES)|"
         r"CONSTRAINTS?|CHECK_DEADLOCK|SYMMETRY|ALIAS|VIEW)\b"
     )
 
@@ -373,7 +373,7 @@ def test_nullary_model_value_retry_composes_with_configured_spec_alias(
     monkeypatch.setattr(
         module,
         "infer_audited_configured_spec_aliases",
-        lambda item, root=tmp_path: (
+        lambda item, root=tmp_path, include_configured_semantics=False: (
             {
                 "oracle_init_operator_path": ["Configured", "Init"],
                 "oracle_next_operator_path": ["Configured", "Next"],

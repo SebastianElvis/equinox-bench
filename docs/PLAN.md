@@ -823,6 +823,14 @@ the entire benchmark is finished.
   preserving its upstream `nbrs <- Neighbors` exported-constant substitution.
   Both directions exhaust at 209 generated states, 16 distinct states, and
   depth 7.
+- [x] Bind the two newly imported transaction sources without changing their
+  behavior. `client-centric-two-phase-locking` passes both exact-source
+  directions with 974,137 generated states, 194,243 distinct states, and depth
+  37. `mvcc-transaction-termination` passes with 649,006 generated states,
+  56,585 distinct states, and depth 14. A general config parser bug was fixed:
+  singular TLC `PROPERTY` is now removed from refinement configs in the same
+  way as plural `PROPERTIES`. The source properties remain unchanged in the
+  imported upstream configs.
 - [ ] Extend the general configured-spec adapter for a source `LiveSpec` that
   composes canonical safety `Spec` with temporal obligations. The Byzantine
   Paxos exact-config retry stopped at this infrastructure gap; no semantic
@@ -1228,7 +1236,10 @@ Work resumes in this order after this plan revision:
 
 1. preserve the exact category quotas and 90/60 domain split while treating
    every source-ineligible entry as an explicit replacement slot rather than
-   an immutable selection; 13 remain after thirteen validated replacements;
+   an immutable selection; 13 remain after thirteen validated replacements.
+   A second parallel GitHub search is in progress for six weak-memory, three
+   Byzantine, two election/clock/termination, one transaction/storage, and one
+   memory-reclamation source;
 2. bind the 65 source-eligible bounded-config-only packages using automatic
    audited extraction and bidirectional source-oracle probes;
 3. replace the remaining known slots from ready-to-run open-source TLA+/PlusCal projects;
