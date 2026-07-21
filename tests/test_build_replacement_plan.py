@@ -26,12 +26,12 @@ def test_replacement_plan_matches_audits_and_preserves_quotas() -> None:
     expected = module.build(generated_at="2026-07-21")
     assert yaml.safe_load(OUTPUT.read_text()) == expected
     assert expected["summary"] == {
-        "replacement_slots": 22,
-        "completed_prior_replacements": 4,
+        "replacement_slots": 19,
+        "completed_prior_replacements": 7,
         "assigned_for_import": 0,
-        "open_source_search_required": 22,
+        "open_source_search_required": 19,
         "open_by_category": {
-            "byzantine_agreement_broadcast": 6,
+            "byzantine_agreement_broadcast": 3,
             "concurrent_data_structures": 2,
             "election_membership_clocks_snapshots_termination": 2,
             "memory_reclamation": 1,

@@ -30,12 +30,13 @@ only after its bounded semantic binding also passes.
 | State | Tasks |
 |---|---:|
 | Original source-ineligible slots | 26 |
-| Completed and prompt-ready replacements | 4 |
-| Current source-ineligible slots | 22 |
+| Completed and prompt-ready replacements | 7 |
+| Current source-ineligible slots | 19 |
 | Ready candidates still awaiting import | 0 |
-| Open source searches | 22 |
+| Open source searches | 19 |
 
-The four completed replacements are recorded by the scored slate:
+The seven completed replacements are recorded by the scored slate. The first
+four are:
 
 | Current slot | Replacement | Category |
 |---|---|---|
@@ -43,6 +44,9 @@ The four completed replacements are recorded by the scored slate:
 | `nonblocking-atomic-commit-state-model` | nbacg failure-sensitive atomic commit | Transactions and storage |
 | `zookeeper-system-3-7` | SDP zero-trust access protocol | Reconfiguration and coordination |
 | `zookeeper-zab` | cf1s one-step crash consensus | Consensus and SMR |
+
+The next three replace CometBFT light-client gaps with Wasp Bracha reliable
+broadcast, Wasp asynchronous verifiable secret sharing, and Evolv-BFT.
 
 TCP connection establishment remains a reserve for the coordination slot. The
 SDP candidate is preferred because it has more interacting roles, explicit
@@ -52,7 +56,7 @@ attacker behavior, NAT and firewall state, and both safety and liveness checks.
 
 | Category | Open slots |
 |---|---:|
-| Byzantine agreement and broadcast | 6 |
+| Byzantine agreement and broadcast | 3 |
 | Weak memory | 6 |
 | Transactions, storage, replication, and consistency | 4 |
 | Concurrent data structures | 2 |

@@ -18,7 +18,7 @@ PROPERTY_AUDIT = "registry/upstream-property-audit-v1.yaml"
 CONCURRENCY_AUDIT = "registry/github-audit-concurrency-v1.yaml"
 RESEARCH_AUDIT = "registry/github-audit-research-protocols-v1.yaml"
 DEFAULT_OUTPUT = ROOT / "registry" / "replacement-plan-v1.yaml"
-EXPECTED_REPLACEMENTS = 22
+EXPECTED_REPLACEMENTS = 19
 
 ASSIGNMENTS: dict[str, dict[str, str]] = {}
 
@@ -139,7 +139,7 @@ def build(*, generated_at: str) -> dict[str, Any]:
         },
         "summary": {
             "replacement_slots": len(records),
-            "completed_prior_replacements": 4,
+            "completed_prior_replacements": 7,
             "assigned_for_import": len(assigned_records),
             "open_source_search_required": len(open_records),
             "open_by_category": dict(sorted(open_by_category.items())),

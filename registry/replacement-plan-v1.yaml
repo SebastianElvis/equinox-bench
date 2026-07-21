@@ -12,12 +12,12 @@ policy:
   unmatched_slots_remain_open: true
   no_benchmark_authored_protocol_repair: true
 summary:
-  replacement_slots: 22
-  completed_prior_replacements: 4
+  replacement_slots: 19
+  completed_prior_replacements: 7
   assigned_for_import: 0
-  open_source_search_required: 22
+  open_source_search_required: 19
   open_by_category:
-    byzantine_agreement_broadcast: 6
+    byzantine_agreement_broadcast: 3
     concurrent_data_structures: 2
     election_membership_clocks_snapshots_termination: 2
     memory_reclamation: 1
@@ -72,27 +72,6 @@ slots:
   category: transactions_storage_replication_consistency
   blocker: no_property_directive
   blocker_manifest: breadth-tasks/ccf-consistency-generic/breadth-task.yaml
-  status: open_source_search_required
-  replacement: null
-- slot_task_id: cometbft-light-client-accountability
-  domain: distributed
-  category: byzantine_agreement_broadcast
-  blocker: missing_imported_config
-  blocker_manifest: breadth-tasks/cometbft-light-client-accountability/breadth-task.yaml
-  status: open_source_search_required
-  replacement: null
-- slot_task_id: cometbft-light-client-attacks
-  domain: distributed
-  category: byzantine_agreement_broadcast
-  blocker: missing_imported_config
-  blocker_manifest: breadth-tasks/cometbft-light-client-attacks/breadth-task.yaml
-  status: open_source_search_required
-  replacement: null
-- slot_task_id: cometbft-light-client-detection
-  domain: distributed
-  category: byzantine_agreement_broadcast
-  blocker: missing_imported_config
-  blocker_manifest: breadth-tasks/cometbft-light-client-detection/breadth-task.yaml
   status: open_source_search_required
   replacement: null
 - slot_task_id: cometbft-light-client-supervisor
