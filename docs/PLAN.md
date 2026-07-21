@@ -952,6 +952,12 @@ the entire benchmark is finished.
   official score. A reusable freezer now commits the raw run record and hashes
   excluded trajectories and semantic sidecars. The three incomplete tasks are
   being rerun under the then-current 60-minute and 500,000-token profile.
+- [x] Complete and freeze the 500,000-token rerun for the three incomplete
+  Fable 5 tasks. Client-centric 2PL, MVCC termination, and TCP each stopped at
+  the token limit after 519,397--545,870 accounted tokens and five tool calls,
+  without producing `Solution.tla`. No semantic comparison or score exists.
+  This confirms the need for the current 2,000,000-token diagnostic rerun; it
+  is resource evidence, not task-hardness evidence.
 - [x] Add two source-faithful evaluator adapters. One applies `-deadlock` only
   when an exact imported upstream document requests it; nine tasks now carry
   this evidence. The other maps a config to an exact same-stem upstream wrapper

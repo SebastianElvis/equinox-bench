@@ -1,0 +1,50 @@
+{
+  "agent": "claude",
+  "budget_compliant": false,
+  "candidate_present": false,
+  "diagnostic_only": true,
+  "duration_seconds": 649.177,
+  "failure": {
+    "code": "candidate_missing_after_agent_termination",
+    "message": "The agent stopped without producing Solution.tla.",
+    "stage": "agent_generation"
+  },
+  "kind": "frontier_agent_diagnostic",
+  "limits": {
+    "cpus": 8,
+    "memory_gb": 16,
+    "token_limit": 500000,
+    "tool_call_limit": 200,
+    "wall_time_seconds": 3600
+  },
+  "model": "claude-fable-5",
+  "official_pass": null,
+  "raw_artifacts": {
+    "candidate_sha256": null,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trajectory_sha256": "7e849c099c086fcafb806691919206db6ab4c6f02194358d93f33e9eb346017e"
+  },
+  "raw_run": {
+    "path": "registry/frontier-raw-tcp-connection-establishment-claude-seed1-v2.json",
+    "sha256": "127c12461ad32dbba763ca11a30bb0a89755c75863e394d72f15688e312c7674"
+  },
+  "resources": {
+    "effective_cpus": 10,
+    "effective_memory_bytes": 17250099200,
+    "error": null,
+    "requested_cpus": 8,
+    "requested_memory_bytes": 17179869184,
+    "sufficient": true
+  },
+  "run_id": "tcp-connection-establishment-claude-seed1-breadth",
+  "schema_version": "1.0",
+  "seed": 1,
+  "semantic_equivalence_assessed": false,
+  "semantic_score": null,
+  "status": "agent_error",
+  "task_id": "tcp-connection-establishment",
+  "termination_reason": "token_limit",
+  "tokens_used": 541064,
+  "tool_calls": 5,
+  "usage_verified": false
+}
