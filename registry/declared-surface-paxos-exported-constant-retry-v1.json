@@ -23,7 +23,7 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "4cae17c77067f00c7f3369b43ecef58eb7d02735cdf8e6a996b4ab4ba35d5938",
+    "audit_sha256": "a9dcbff1937f136cdd1a3aa0ab5df11942a8180b8daf13f0d79c09f74cb2282d",
     "classification": "high_confidence_declared_surface",
     "count": 1,
     "exclude_report": null,
@@ -48,19 +48,20 @@
   },
   "summary": {
     "by_classification": {
-      "infrastructure_error": 1
+      "pass": 1
     },
     "tasks": 1
   },
   "tasks": [
     {
-      "classification": "infrastructure_error",
+      "classification": "pass",
       "config_binding_evidence": {
         "assignments": [
           {
             "assigned_operator": "MCAcceptor",
             "config_line": 4,
             "config_text": "Acceptor <- MCAcceptor",
+            "inline_comment_ignored": true,
             "kind": "exported_constant_substitution",
             "lhs_resolution": {
               "kind": "reachable_constant_declaration",
@@ -73,7 +74,7 @@
             "name": "Acceptor",
             "nullary": true,
             "single_line": true,
-            "target_expression": "{a1} \\* {a1, a2, a3}",
+            "target_expression": "{a1}",
             "target_line": 7,
             "target_module": "MCPaxos",
             "target_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/MCPaxos.tla",
@@ -117,6 +118,7 @@
             "assigned_operator": "MCQuorum",
             "config_line": 6,
             "config_text": "Quorum   <- MCQuorum",
+            "inline_comment_ignored": true,
             "kind": "exported_constant_substitution",
             "lhs_resolution": {
               "kind": "reachable_constant_declaration",
@@ -129,7 +131,7 @@
             "name": "Quorum",
             "nullary": true,
             "single_line": true,
-            "target_expression": "{{a1}} \\* {{a1, a2}, {a1, a3}, {a2, a3}}",
+            "target_expression": "{{a1}}",
             "target_line": 9,
             "target_module": "MCPaxos",
             "target_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/MCPaxos.tla",
@@ -139,6 +141,7 @@
             "assigned_operator": "MCValue",
             "config_line": 5,
             "config_text": "Value    <- MCValue",
+            "inline_comment_ignored": true,
             "kind": "exported_constant_substitution",
             "lhs_resolution": {
               "kind": "reachable_constant_declaration",
@@ -151,7 +154,7 @@
             "name": "Value",
             "nullary": true,
             "single_line": true,
-            "target_expression": "{v1} \\* {v1, v2}",
+            "target_expression": "{v1}",
             "target_line": 8,
             "target_module": "MCPaxos",
             "target_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/MCPaxos.tla",
@@ -239,8 +242,13 @@
           "module": "MCPaxos",
           "operators": [
             {
-              "expression": "{a1} \\* {a1, a2, a3}",
+              "expression": "{a1}",
               "name": "MCAcceptor",
+              "parameters": []
+            },
+            {
+              "expression": "1",
+              "name": "MCMaxBallot",
               "parameters": []
             },
             {
@@ -249,18 +257,13 @@
               "parameters": []
             },
             {
-              "expression": "{{a1}} \\* {{a1, a2}, {a1, a3}, {a2, a3}}",
+              "expression": "{{a1}}",
               "name": "MCQuorum",
               "parameters": []
             },
             {
-              "expression": "{v1} \\* {v1, v2}",
+              "expression": "{v1}",
               "name": "MCValue",
-              "parameters": []
-            },
-            {
-              "expression": "1",
-              "name": "MCMaxBallot",
               "parameters": []
             }
           ],
@@ -326,11 +329,11 @@
       "config_model_value_substitutions": {},
       "config_model_values": {},
       "config_scope_operators": {
-        "MCAcceptor": "{a1} \\* {a1, a2, a3}",
+        "MCAcceptor": "{a1}",
         "MCBallot": "0..MCMaxBallot",
         "MCMaxBallot": "1",
-        "MCQuorum": "{{a1}} \\* {{a1, a2}, {a1, a3}, {a2, a3}}",
-        "MCValue": "{v1} \\* {v1, v2}"
+        "MCQuorum": "{{a1}}",
+        "MCValue": "{v1}"
       },
       "config_scope_substitutions": {},
       "config_sha256": "a6ffd0be786ea1110c0454bb1c79ffd72425882b81b59a406ee510ec6f29d7d0",
@@ -342,10 +345,25 @@
         "v1",
         "v2"
       ],
-      "directions": {},
-      "docker_returncode": 1,
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 9,
+          "distinct_states": 25,
+          "duration_seconds": 0.7552075000000968,
+          "states_generated": 107,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 9,
+          "distinct_states": 25,
+          "duration_seconds": 0.729942666999932,
+          "states_generated": 107,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
       "domain": "distributed",
-      "error": "{\n  \"valid\": false,\n  \"error\": \"1 validation error for ObservableSemanticContract\\n  Value error, unsafe config scope operator expression for MCAcceptor [type=value_error, input_value={'schema_version': '1.0',...m', 'Value': 'MCValue'}}, input_type=dict]\\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error\"\n}\n",
+      "error": null,
       "exported_constant_substitutions": {
         "Acceptor": "MCAcceptor",
         "Quorum": "MCQuorum",
@@ -558,13 +576,17 @@
         "source_config_upstream_path": "specifications/Paxos/MCPaxos.cfg"
       },
       "selection_rank": 1,
-      "semantic_equivalence_assessed": null,
-      "semantic_pass": null,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
       "source_bytes": 3864,
       "source_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/MCPaxos.tla",
       "source_sha256": "4bfd984ceba025ea50abeda3a54ea74acb7dbba3380c44afba87a9130cade3ee",
       "task_id": "paxos-model-checker",
-      "toolchain": null,
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
       "variables": [
         "maxBal",
         "maxVBal",

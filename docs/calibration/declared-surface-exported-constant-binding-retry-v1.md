@@ -26,14 +26,14 @@ TLA+ Tools 1.7.4, 8 CPUs, 16 GB, and a 60-second per-direction bound.
 | `spanning-algorithm-checker` | pass | 209 generated, 16 distinct, depth 7 | 209 generated, 16 distinct, depth 7 |
 | `readers-writers-lock` | pass | 81,201 generated, 21,527 distinct, depth 13 | 81,201 generated, 21,527 distinct, depth 13 |
 | `practical-smr-multipaxos` | timeout | SANY clean; TLC timeout at 60 s | SANY clean; TLC timeout at 60 s |
-| `paxos-model-checker` | infrastructure error | not run | not run |
+| `paxos-model-checker` | pass | 107 generated, 25 distinct, depth 9 | 107 generated, 25 distinct, depth 9 |
 
 The Multi-Paxos result is not promoted: both directions computed initial states
 and began breadth-first exploration, but neither exhausted within the declared
-bound. The Paxos result remains fail-closed because finite helper lines such as
-`MCAcceptor == {a1} \* ...` retain archived alternatives after an inline TLA+
-comment; no semantic verdict is claimed.
+bound. For Paxos, the adapter conservatively ignores only the suffix following
+an inline TLA+ `\*` marker on a single finite-helper definition, records that
+normalization in immutable evidence, and orders helper dependencies before
+their consumers (`MCMaxBallot` before `MCBallot`).
 
-The two passing reports are eligible for semantic-gold promotion. The timeout
-and infrastructure records remain diagnostics only.
-
+The three passing reports are eligible for semantic-gold promotion. The
+Multi-Paxos timeout remains diagnostic only.

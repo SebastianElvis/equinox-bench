@@ -1931,6 +1931,15 @@ def infer_audited_config_bindings(
                     f"{probe['task_id']}: exported operator substitution target "
                     f"must be one auditable finite definition: {target_name}"
                 )
+            inline_comment_ignored = "\\*" in expression
+            if inline_comment_ignored:
+                expression = expression.partition("\\*")[0].strip()
+                if not expression:
+                    raise ValueError(
+                        f"{probe['task_id']}: exported operator substitution "
+                        f"target has no expression before inline comment: "
+                        f"{target_name}"
+                    )
             identifiers = set(
                 re.findall(r"\b[A-Za-z][A-Za-z0-9_]*\b", expression)
             )
@@ -2013,8 +2022,7 @@ def infer_audited_config_bindings(
             root_scope_operators[target_name] = expression
             if not lhs_constants:
                 exported_operator_substitutions[name] = target_name
-            entries.append(
-                {
+            entry = {
                     "kind": (
                         "exported_constant_substitution"
                         if lhs_constants
@@ -2033,7 +2041,9 @@ def infer_audited_config_bindings(
                     "single_line": single_line,
                     "nullary": True,
                 }
-            )
+            if inline_comment_ignored:
+                entry["inline_comment_ignored"] = True
+            entries.append(entry)
             continue
         if assignment["operator"] != "=":
             if name in all_local_names:
@@ -2170,6 +2180,36 @@ def infer_audited_config_bindings(
         for dependency in dependencies:
             root_scope_operators[dependency] = root_expressions[dependency]
         pending_scope_operators.extend(dependencies)
+    ordered_scope_operators: dict[str, str] = {}
+    visiting: set[str] = set()
+
+    def add_scope_operator(name: str) -> None:
+        if name in ordered_scope_operators:
+            return
+        if name in visiting:
+            raise ValueError(
+                f"{probe['task_id']}: cyclic root config operator dependency: "
+                f"{name}"
+            )
+        visiting.add(name)
+        dependencies = sorted(
+            set(
+                re.findall(
+                    r"\b[A-Za-z][A-Za-z0-9_]*\b",
+                    _strip_tla_comments_and_strings(
+                        root_scope_operators[name]
+                    ),
+                )
+            ).intersection(root_scope_operators)
+        )
+        for dependency in dependencies:
+            add_scope_operator(dependency)
+        visiting.remove(name)
+        ordered_scope_operators[name] = root_scope_operators[name]
+
+    for operator_name in root_scope_operators:
+        add_scope_operator(operator_name)
+    root_scope_operators = ordered_scope_operators
 
     config_scope, config_scope_evidence = _audited_config_operator_scope(
         probe=probe,

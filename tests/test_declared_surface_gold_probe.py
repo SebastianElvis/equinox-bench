@@ -675,12 +675,25 @@ def test_audited_retry_separates_root_and_named_instance_assignments() -> None:
         "Ballot": "MCBallot"
     }
     assert bindings["config_scope_operators"] == {
-        "MCAcceptor": "{a1} \\* {a1, a2, a3}",
+        "MCAcceptor": "{a1}",
         "MCBallot": "0..MCMaxBallot",
         "MCMaxBallot": "1",
-        "MCQuorum": "{{a1}} \\* {{a1, a2}, {a1, a3}, {a2, a3}}",
-        "MCValue": "{v1} \\* {v1, v2}",
+        "MCQuorum": "{{a1}}",
+        "MCValue": "{v1}",
     }
+    assert list(bindings["config_scope_operators"]) == [
+        "MCAcceptor",
+        "MCMaxBallot",
+        "MCBallot",
+        "MCQuorum",
+        "MCValue",
+    ]
+    comment_entries = {
+        item["assigned_operator"]: item
+        for item in evidence["assignments"]
+        if item.get("inline_comment_ignored")
+    }
+    assert set(comment_entries) == {"MCAcceptor", "MCQuorum", "MCValue"}
     qualified = evidence["qualified_config_assignments"]
     assert len(qualified) == 1
     assert qualified[0]["text"] == "Ballot <-[Voting] MCBallot"

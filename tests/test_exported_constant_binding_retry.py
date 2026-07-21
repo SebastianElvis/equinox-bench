@@ -54,9 +54,13 @@ def test_exported_constant_retry_reports_are_exact_and_valid() -> None:
     assert spanning["classification"] == "pass"
     assert readers["classification"] == "pass"
     assert multipaxos["classification"] == "timeout"
-    assert paxos["classification"] == "infrastructure_error"
+    assert paxos["classification"] == "pass"
 
-    for task, expected in ((spanning, (209, 16, 7)), (readers, (81201, 21527, 13))):
+    for task, expected in (
+        (spanning, (209, 16, 7)),
+        (readers, (81201, 21527, 13)),
+        (paxos, (107, 25, 9)),
+    ):
         assert all(
             (
                 direction["verdict"],
@@ -73,4 +77,3 @@ def test_exported_constant_retry_reports_are_exact_and_valid() -> None:
         and direction["diagnostic"]["sany_exit_code"] == 0
         for direction in multipaxos["directions"].values()
     )
-    assert "unsafe config scope operator expression for MCAcceptor" in paxos["error"]
