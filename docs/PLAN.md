@@ -1316,6 +1316,12 @@ the entire benchmark is finished.
   and all source-ineligible placeholders are replaced. Run the first complete
   pass@1 immediately after all exact semantic bindings are validated, and
   strengthen or replace tasks only in response to measured eligible results.
+- [x] Complete another GitHub-wide search for the five remaining source
+  defects. VoteProof, CCF single-node consistency, Turso SQLite transactions,
+  and cactus-rt double buffer are release-ready exact sources. MongoDB replica
+  reconfiguration passes unchanged but remains a private lead because its
+  wrapper/config redistribution terms need review. Import the four ready
+  sources now and continue searching for one licensed fifth replacement.
 - [ ] Thirty public development tasks completed.
 - [ ] All 150 private scored tasks are calibration-ready and release-complete.
 - [ ] Final lineage deduplication and upstream-version accounting validated.
