@@ -1,0 +1,84 @@
+{
+  "artifact_validation": {
+    "files_verified": 6,
+    "has_upstream_config": true,
+    "prompt_verified": true,
+    "status": "prompt_ready",
+    "task_id": "echo-wave-checker",
+    "valid": true
+  },
+  "diagnostic_only": true,
+  "diagnostic_passed": true,
+  "execution_attempted": true,
+  "gates": {
+    "action_coverage_observed": true,
+    "basic_non_vacuity": true,
+    "original_tlc": true,
+    "package": true,
+    "required_action_reachability": null,
+    "required_api": null,
+    "sany": true
+  },
+  "kind": "upstream_artifact_smoke_diagnostic",
+  "limitations": [
+    "This checks artifact integrity, parsing, and declared TLC configurations only.",
+    "It does not test natural-language reconstruction or behavioral equivalence.",
+    "It must not be counted as a benchmark task pass."
+  ],
+  "limits": {
+    "configs": [
+      "specifications/echo/MCEcho.cfg"
+    ],
+    "max_heap_mb": 16384,
+    "sany_timeout_seconds": 60,
+    "tlc_timeout_seconds_per_config": 600,
+    "workers": 8
+  },
+  "official_pass": null,
+  "required_api": {
+    "available": false,
+    "passed": null,
+    "reason": "observable_interface_missing"
+  },
+  "sany": {
+    "action_counts": {},
+    "distinct_states": null,
+    "duration_seconds": 0.14065204188227654,
+    "exit_code": 0,
+    "passed": true,
+    "states_found": null,
+    "stderr_tail": "",
+    "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-echo-wave-checker-sx78wds5/MCEcho.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-echo-wave-checker-sx78wds5/Echo.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-echo-wave-checker-sx78wds5/Relation.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Relation\nSemantic processing of module TLC\nSemantic processing of module Echo\nSemantic processing of module MCEcho\n",
+    "timed_out": false
+  },
+  "schema_version": "1.0",
+  "semantic_score": null,
+  "task_id": "echo-wave-checker",
+  "task_status": "prompt_ready",
+  "tlc": [
+    {
+      "action_counts": {
+        "Action": 0,
+        "Init": 1,
+        "Terminating": 3,
+        "n0": 14,
+        "n1": 77,
+        "n2": 21
+      },
+      "config": "specifications/echo/MCEcho.cfg",
+      "distinct_states": 75,
+      "duration_seconds": 0.6821152907796204,
+      "exit_code": 0,
+      "passed": true,
+      "states_found": 116,
+      "stderr_tail": "",
+      "stdout_tail": "1, col 45 to line 121, col 56 of module Echo: 48\n  line 122, col 45 to line 122, col 60 of module Echo: 48\n  line 123, col 37 to line 123, col 50 of module Echo: 56\n  line 124, col 42 to line 124, col 114 of module Echo: 18\n  line 125, col 45 to line 125, col 48 of module Echo: 38\n  line 126, col 45 to line 126, col 62 of module Echo: 38\n  line 113, col 38 to line 113, col 48 of module Echo: 106\n  line 127, col 27 to line 127, col 58 of module Echo: 56\n  line 128, col 27 to line 128, col 58 of module Echo: 21\n  line 129, col 27 to line 129, col 71 of module Echo: 21\n  line 130, col 16 to line 130, col 27 of module Echo: 77\n<n2 line 132, col 1 to line 132, col 8 of module Echo>: 19:21\n  line 132, col 16 to line 132, col 30 of module Echo: 246\n  |line 132, col 16 to line 132, col 23 of module Echo: 225\n  line 133, col 19 to line 133, col 34 of module Echo: 21\n  line 134, col 24 to line 136, col 71 of module Echo: 18\n  line 137, col 24 to line 138, col 40 of module Echo: 3\n  line 139, col 16 to line 139, col 49 of module Echo: 21\n  line 140, col 16 to line 140, col 59 of module Echo: 21\n<Terminating line 145, col 1 to line 145, col 11 of module Echo>: 0:3\n  line 145, col 40 to line 145, col 56 of module Echo: 90\n  |line 145, col 40 to line 145, col 47 of module Echo: 81\n  line 145, col 31 to line 145, col 37 of module Echo: 75\n  line 146, col 19 to line 146, col 32 of module Echo: 3\n<TypeOK line 160, col 1 to line 160, col 6 of module Echo>\n  line 161, col 3 to line 167, col 63 of module Echo: 75\n  |line 161, col 6 to line 161, col 46 of module Echo: 75\n  |line 162, col 6 to line 162, col 39 of module Echo: 75\n  |line 163, col 6 to line 163, col 27 of module Echo: 75\n  |line 164, col 6 to line 164, col 35 of module Echo: 75\n  |line 165, col 6 to line 165, col 78 of module Echo: 75\n  ||line 165, col 22 to line 165, col 78 of module Echo: 225\n  |||line 165, col 22 to line 165, col 43 of module Echo: 225\n  ||||line 165, col 22 to line 165, col 28 of module Echo: 225\n  ||||line 165, col 32 to line 165, col 43 of module Echo: 225\n  |||||line 24, col 17 to line 24, col 39 of module Echo: 225\n  ||||||line 24, col 32 to line 24, col 37 of module Echo: 675\n  ||||||line 24, col 25 to line 24, col 28 of module Echo: 225\n  |||||line 165, col 42 to line 165, col 42 of module Echo: 225\n  |||line 165, col 48 to line 165, col 78 of module Echo: 225\n  ||line 165, col 15 to line 165, col 18 of module Echo: 75\n  |line 166, col 6 to line 166, col 63 of module Echo: 75\n  |line 167, col 6 to line 167, col 63 of module Echo: 75\n  ||line 167, col 22 to line 167, col 63 of module Echo: 225\n  |||line 167, col 44 to line 167, col 63 of module Echo: 64\n  |||line 167, col 33 to line 167, col 40 of module Echo: 225\n  ||line 167, col 15 to line 167, col 18 of module Echo: 75\n<AncestorProperties line 190, col 1 to line 190, col 18 of module Echo>\n  line 191, col 3 to line 194, col 36 of module Echo: 75\n  |line 191, col 4 to line 191, col 33 of module Echo: 75\n  ||line 191, col 20 to line 191, col 33 of module Echo: 81\n  ||line 191, col 13 to line 191, col 16 of module Echo: 75\n  |line 192, col 17 to line 192, col 26 of module Echo: 3\n  |line 193, col 10 to line 194, col 36 of module Echo: 3\n  ||line 193, col 13 to line 193, col 59 of module Echo: 3\n  |||line 193, col 43 to line 193, col 59 of module Echo: 6\n  |||line 193, col 22 to line 193, col 39 of module Echo: 3\n  ||line 194, col 13 to line 194, col 36 of module Echo: 3\n  |||line 17, col 24 to line 17, col 44 of module Relation: 3\n  ||||line 17, col 37 to line 17, col 44 of module Relation: 9\n  ||||line 17, col 33 to line 17, col 33 of module Relation: 3\n  |||line 194, col 32 to line 194, col 35 of module Echo: 3\nEnd of statistics.\n116 states generated, 75 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 16.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 3 and the 95th percentile is 2).\nFinished in 00s at (2026-07-22 00:38:42)\n",
+      "timed_out": false
+    }
+  ],
+  "toolchain": {
+    "pinned": true,
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "version": "1.7.4"
+  }
+}
