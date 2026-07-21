@@ -1,0 +1,193 @@
+schema_version: "1.0"
+audit_version: github-replacement-audit-byzantine-election-v2
+generated_at: "2026-07-21"
+
+policy:
+  admission_rules: docs/SOURCE-ADMISSION.md
+  authorship_gate_first: true
+  rejected_ai_coauthors: [Codex, Claude, Fable, Gemini]
+  reject_hidden_or_rewritten_history: true
+  runtime_limit_seconds: 120
+  default_workers: 2
+  no_benchmark_authored_repairs: true
+  quota_note: >-
+    The 90 distributed and 60 concurrent split is a target, not a blocker.
+    After the Byzantine-only search failed to find a clean third lineage, this
+    audit admits the strongest new source-ready distributed task found.
+  toolchain:
+    tla_tools: "1.7.4; TLC2 2.19 rev 5a47802"
+    tla2tools_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+    java: "Eclipse Temurin 21 in an isolated container"
+
+admitted_candidates:
+  - id: wasp-consensus-journal-recovery
+    admission_status: admitted
+    domain: distributed
+    category: election_membership_clocks_snapshots_termination
+    subcategory: lagging-replica-recovery-and-termination
+    lineage: wasp-consensus-log-index-recovery
+    repository: https://github.com/iotaledger/wasp-legacy
+    commit: 856bf7f214ebd3d95c737cfdf45db9d16afd02f3
+    authorship:
+      result: pass
+      path_introduction_commit: 01f7c058de6d0321e499dec2ad9c5503b2194cf7
+      author: "Karolis Petrauskas <karolis.petrauskas@erisata.lt>"
+      date: "2022-08-17"
+      url: https://github.com/iotaledger/wasp-legacy/commit/01f7c058de6d0321e499dec2ad9c5503b2194cf7
+      evidence: >-
+        The source and config were added together in one normal repository
+        commit. Their full path histories contain no AI co-author marker and
+        no hidden-history or fresh-mirror statement.
+    license:
+      expression: Apache-2.0
+      path: LICENSE
+      sha256: 6505dd0c52c1e1d7c9232d335d52941339003eed4102023fc280ca29f1e4f4ec
+      url: https://github.com/iotaledger/wasp-legacy/blob/856bf7f214ebd3d95c737cfdf45db9d16afd02f3/LICENSE
+    root:
+      path: packages/chain/WaspChainConsensusJournal.tla
+      sha256: 48dad0148c9e388682ccf3f8abbcf00f2b85fa3456b98e6a29afbcb6bb12fc2e
+      url: https://github.com/iotaledger/wasp-legacy/blob/856bf7f214ebd3d95c737cfdf45db9d16afd02f3/packages/chain/WaspChainConsensusJournal.tla
+    config:
+      path: packages/chain/WaspChainConsensusJournal_N4F1.cfg
+      sha256: 6571d8922668938e86c05f040e734e545bfacd266dc98996daf4175e7e9c3ad0
+      url: https://github.com/iotaledger/wasp-legacy/blob/856bf7f214ebd3d95c737cfdf45db9d16afd02f3/packages/chain/WaspChainConsensusJournal_N4F1.cfg
+      scope: "four nodes, one fault, and log indexes zero through two"
+    dependency_graph: "Only standard TLA+ modules Naturals and FiniteSets."
+    documentation:
+      - https://github.com/iotaledger/wasp-legacy/blob/856bf7f214ebd3d95c737cfdf45db9d16afd02f3/packages/chain/WaspChainConsensusJournal.tla
+      - https://github.com/iotaledger/wasp-legacy/tree/856bf7f214ebd3d95c737cfdf45db9d16afd02f3/packages/chain
+    configured_properties:
+      invariants: [TypeOK]
+      temporal: [SomeNodesReachMaxLogIndex]
+    runtime:
+      result: pass
+      command: >-
+        tlc2.TLC -workers 2 -config
+        WaspChainConsensusJournal_N4F1.cfg
+        WaspChainConsensusJournal.tla
+      exit_code: 0
+      elapsed_seconds: 18
+      generated_states: 671873
+      distinct_states: 66240
+      depth: 18
+    what_it_models: >-
+      Replicas publish their consensus-log index. A lagging correct replica can
+      catch up after seeing F+1 matching higher-index reports. An N-F set at
+      one index can advance the journal while the set of correct replicas may
+      change, subject to an N-F lower bound.
+    why_selected: >-
+      This is an implementation-repository model with a real temporal progress
+      check, dynamic failure membership, quorum recovery, exact bounded scope,
+      auditable human history, and a fast unchanged exhaustive run.
+    category_caution: >-
+      The model uses Byzantine quorum sizes and arbitrary failure membership,
+      but faulty nodes do not send equivocal protocol messages. Classify it as
+      recovery and termination, not Byzantine agreement or broadcast.
+
+rejected_candidates:
+  - id: cjen1-consensus-tlaplus-pnoc
+    repository: https://github.com/Cjen1/consensus-tlaplus
+    commit: 48d85802c39cb46c92d033d093d4095ea746fdd9
+    source: https://github.com/Cjen1/consensus-tlaplus/blob/48d85802c39cb46c92d033d093d4095ea746fdd9/conspire/PNoC.tla
+    authorship_result: pass
+    rejection_codes: [out_of_scope, missing_protocol_docs]
+    reason: >-
+      PNoC has quorum voting but no Byzantine process behavior, equivocation,
+      or Byzantine agreement or broadcast protocol. The repository README only
+      describes its Paxos work and does not explain PNoC operationally.
+
+  - id: reusable-dag-consensus-verification
+    repository: https://github.com/pranavg5526/Reusable-Formal-Verification-of-DAG-based-Consensus
+    commit: 9e4c9629eb283c7c34b6ffcf7956bc72a3e26e5d
+    source: https://github.com/pranavg5526/Reusable-Formal-Verification-of-DAG-based-Consensus/tree/9e4c9629eb283c7c34b6ffcf7956bc72a3e26e5d
+    authorship_result: pass
+    authorship_evidence: https://github.com/pranavg5526/Reusable-Formal-Verification-of-DAG-based-Consensus/commit/12d5c03b7da67baa8be395d176cc259f79b5935e
+    rejection_codes: [missing_dependency, missing_finite_config, missing_meaningful_property]
+    reason: >-
+      The BSD-3-Clause academic repository has a long human-authored history,
+      but no committed cfg exists anywhere in its history. Complete roots
+      import TLAPS without supplying or pinning TLAPS.tla, so exact SANY fails.
+
+  - id: evolv-bft-byzantine-core
+    repository: https://github.com/LeaveSHY/Evolv-BFT-Artifact
+    commit: 6847f6fc062c0c9f05bb2d173d8c0b23c92941a0
+    source: https://github.com/LeaveSHY/Evolv-BFT-Artifact/blob/6847f6fc062c0c9f05bb2d173d8c0b23c92941a0/tla/EvolvbftByzantine.tla
+    authorship_evidence: https://github.com/LeaveSHY/Evolv-BFT-Artifact/commit/12e82a41c41c836d9ebc3c564ecffe793df4ec8e
+    rejection_codes: [unauditable_authorship_history]
+    reason: >-
+      The exact TLA+ path was changed in a commit that says the Git history was
+      rewritten and author identity removed for double-blind review. The
+      original authorship cannot be audited.
+
+  - id: benor-common-coin-reset
+    repository: https://github.com/marjasi/tla_guidelines
+    commit: 14b0c7fa865aef78233b76262e14379f12791712
+    source: https://github.com/marjasi/tla_guidelines/blob/14b0c7fa865aef78233b76262e14379f12791712/Specifications/BenOrAbstByzCCLRst.tla
+    config: https://github.com/marjasi/tla_guidelines/blob/14b0c7fa865aef78233b76262e14379f12791712/Specifications/BenOrByzCC.cfg
+    authorship_result: pass
+    rejection_codes: [runtime_failure]
+    reason: >-
+      The exact committed config requests RefinementProperty, but that operator
+      is commented out in the exact root. TLC 2.19 rejects the unchanged pair.
+      The repository's old successful output does not match the committed
+      source/config pair, and commenting out the property would be a repair.
+
+  - id: tezedge-tenderbake
+    repository: https://github.com/tezedge/tezedge-specification
+    commit: bd4538407bd54b137a436e71cbb491b3b7f2e03e
+    source: https://github.com/tezedge/tezedge-specification/blob/bd4538407bd54b137a436e71cbb491b3b7f2e03e/consensus/Tenderbake/MC_safety.tla
+    config: https://github.com/tezedge/tezedge-specification/blob/bd4538407bd54b137a436e71cbb491b3b7f2e03e/consensus/Tenderbake/MC_safety.cfg
+    authorship_result: pass
+    rejection_codes: [unbounded_or_over_budget]
+    reason: >-
+      This strong MIT-licensed 2021 industrial artifact has exact docs,
+      Byzantine behavior, a Java hash override, and eight safety invariants.
+      The unchanged two-worker run did not finish in 120 seconds. At 63 seconds
+      it had 7,816,795 generated and 1,203,411 distinct states, with 978,505
+      states still queued.
+
+  - id: specula-aptosbft
+    repository: https://github.com/specula-org/specula-case-studies
+    commit: 9d26f19e40961e240a57e7ef674085c90bda3f41
+    source: https://github.com/specula-org/specula-case-studies/tree/9d26f19e40961e240a57e7ef674085c90bda3f41/aptosbft
+    rejection_codes: [missing_license]
+    reason: "The case-study repository has no clear redistribution license."
+
+  - id: quantum-coin-consensus
+    repository: https://github.com/quantumcoinproject/quantum-coin-go
+    commit: a5fb8e312c3d75f33a91eb3cc03df1677344285d
+    source: https://github.com/quantumcoinproject/quantum-coin-go/tree/a5fb8e312c3d75f33a91eb3cc03df1677344285d/consensus/proofofstake/tla
+    rejection_codes: [missing_license]
+    reason: >-
+      The TLA+ directory has source, configs, and reports, but the repository
+      root has no license covering this path.
+
+  - id: verified-byzantine-consensus
+    repository: https://github.com/karolinagrzeszkiewicz/verified-byzantine-consensus
+    commit: 521540146bddd337f9bf5ca24319a988281fa651
+    source: https://github.com/karolinagrzeszkiewicz/verified-byzantine-consensus/blob/521540146bddd337f9bf5ca24319a988281fa651/pBFTNormalCase.tla
+    authorship_result: pass
+    rejection_codes: [missing_license]
+    reason: "The detailed 2022 thesis history is human-authored, but no license is present."
+
+  - id: tla-rs-pbft
+    repository: https://github.com/stonysystems/tla-rs
+    commit: 64dcb3ce5ccbc9f9f12e3b14883efcb2f4c2fffb
+    source: https://github.com/stonysystems/tla-rs/blob/64dcb3ce5ccbc9f9f12e3b14883efcb2f4c2fffb/transpiler/DPOR_based_model_tla_rs_checker/tests/tla/18_pbft_small/PBFT.tla
+    authorship_evidence: https://github.com/stonysystems/tla-rs/commit/911e0ab218e399abcae3d53cccac06577ba6b6db
+    rejection_codes: [ai_authorship_risk]
+    reason: >-
+      The exact PBFT path history contains commits co-authored by Claude Opus
+      4.6, including the commit that scales the PBFT model.
+
+summary:
+  admitted_candidates: 1
+  rejected_candidates: 9
+  admitted_by_category:
+    election_membership_clocks_snapshots_termination: 1
+    byzantine_agreement_broadcast: 0
+  conclusion: >-
+    The search did not find a new Byzantine agreement or broadcast lineage
+    that passed every strict gate. It found one strong new distributed recovery
+    and termination task. Wasp consensus-journal recovery is admitted under the
+    flexible quota policy. The Byzantine replacement search remains open.
