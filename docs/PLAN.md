@@ -1044,6 +1044,14 @@ the entire benchmark is finished.
   scored slate remains exactly 150 tasks, with 91 distributed and 59
   concurrent tasks. Readiness takes priority over the old category targets:
   mutual exclusion now has 15 tasks and concurrent data structures has 13.
+- [x] Complete a fresh GitHub-wide concurrent-source search. Ten code queries
+  produced 385 raw repository results; after excluding prior and scored
+  repositories, eight strong repositories received deep review. Six unchanged
+  finite tasks pass every source gate: Serverbox MCSP queue and task scheduler,
+  Scalene lock topology and signal-safe snapshot, UNOdb OLC upsert/erase, and
+  Bengal STM scheduling. This pass found no ready reclamation, recoverable
+  concurrency, or weak-memory task. Exact paths, hashes, properties, runtime
+  results, and rejection reasons are frozen in the v2 audit registry.
 - [x] Complete the second transaction/storage and memory-reclamation GitHub
   search. The human-authored Succinct Atomic Swap model and the minimalstdlib
   lock-free skip-list reclamation model pass every strict source gate with
