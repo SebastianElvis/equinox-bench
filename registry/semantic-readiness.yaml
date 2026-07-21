@@ -32,53 +32,53 @@ summary:
   release_blockers: {}
   lifecycle:
     source_readiness:
-      bounded_config_imported: 86
-      runtime_verified: 64
+      bounded_config_imported: 82
+      runtime_verified: 68
     simple_diagnostics:
       states:
-        fail: 37
-        not_run: 49
-        partial: 64
+        fail: 41
+        not_run: 41
+        partial: 68
       profiles:
-        generous_v1: 91
-        mismatch: 10
-        missing: 49
+        generous_v1: 101
+        mismatch: 8
+        missing: 41
       reason_codes:
-        action_coverage_missing: 19
-        basic_non_vacuity_failed: 20
-        profile_mismatch: 10
-        report_missing: 49
-        required_action_reachability_not_run: 101
-        required_api_unavailable: 72
+        action_coverage_missing: 23
+        basic_non_vacuity_failed: 24
+        profile_mismatch: 8
+        report_missing: 41
+        required_action_reachability_not_run: 109
+        required_api_unavailable: 79
         sany_failed: 6
-        tlc_nonzero: 23
+        tlc_nonzero: 26
         tlc_not_attempted: 6
-        tlc_timeout: 9
+        tlc_timeout: 10
       gates:
         package:
-          not_run: 49
-          pass: 101
+          not_run: 41
+          pass: 109
         sany:
           fail: 6
-          not_run: 49
-          pass: 95
+          not_run: 41
+          pass: 103
         original_tlc:
-          fail: 37
-          not_run: 49
-          pass: 64
+          fail: 41
+          not_run: 41
+          pass: 68
         required_api:
-          not_run: 121
-          pass: 29
+          not_run: 120
+          pass: 30
         action_coverage_observed:
-          fail: 19
-          not_run: 49
-          pass: 82
+          fail: 23
+          not_run: 41
+          pass: 86
         required_action_reachability:
           not_run: 150
         basic_non_vacuity:
-          fail: 20
-          not_run: 49
-          pass: 81
+          fail: 24
+          not_run: 41
+          pass: 85
     frontier_diagnostics:
       agent_error: 1
       not_recorded: 149
@@ -9328,7 +9328,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id184
+    semantic_contract: &id185
       present: false
       path: null
   semantic_blockers:
@@ -9342,32 +9342,44 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: null
+      runtime_report: &id184
+        path: breadth-tasks/one-communication-step-consensus/source-smoke.json
+        sha256: 9673bdfc41cf589337e914f6d0ad2097df04186be60950f6f482e86e4218d497
     simple_diagnostics:
-      state: not_run
+      state: fail
       diagnostic_only: true
       profile:
-        state: missing
-        compliant: false
+        state: generous_v1
+        compliant: true
         expected: *id003
-        observed: null
+        observed:
+          kind: upstream_artifact_smoke_diagnostic
+          toolchain_version: 1.7.4
+          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+          tlc_timeout_seconds_per_config: 600
+          workers: 8
+          max_heap_mb: 16384
       reason_codes:
-      - report_missing
+      - action_coverage_missing
+      - basic_non_vacuity_failed
+      - required_action_reachability_not_run
+      - required_api_unavailable
+      - tlc_timeout
       gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
+        package: pass
+        sany: pass
+        original_tlc: fail
         required_api: not_run
-        action_coverage_observed: not_run
+        action_coverage_observed: fail
         required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
+        basic_non_vacuity: fail
+      report: *id184
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id184
+      contract: *id185
       components:
         observable_state: missing
         init_next: missing
@@ -9414,7 +9426,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id186
+    semantic_contract: &id187
       present: false
       path: null
   semantic_blockers:
@@ -9428,25 +9440,24 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id185
+      runtime_report: &id186
         path: breadth-tasks/one-shot-chain-replication/source-smoke.json
-        sha256: 3a165f81857836aebf11b424cad01b6622803e34dde5832d137438917a54ee5a
+        sha256: 3f407d19bc7bdb8c1df08ab34622aa48e21319776443998ba584b2a7d96e1b23
     simple_diagnostics:
       state: partial
       diagnostic_only: true
       profile:
-        state: mismatch
-        compliant: false
+        state: generous_v1
+        compliant: true
         expected: *id003
         observed:
           kind: upstream_artifact_smoke_diagnostic
           toolchain_version: 1.7.4
           toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-          tlc_timeout_seconds_per_config: 120
-          workers: 1
-          max_heap_mb: null
+          tlc_timeout_seconds_per_config: 600
+          workers: 8
+          max_heap_mb: 16384
       reason_codes:
-      - profile_mismatch
       - required_action_reachability_not_run
       - required_api_unavailable
       gates:
@@ -9457,13 +9468,13 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id185
+      report: *id186
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id186
+      contract: *id187
       components:
         observable_state: missing
         init_next: missing
@@ -9510,7 +9521,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id187
+    semantic_contract: &id189
       present: true
       path: breadth-tasks/one-shot-primary-backup-replication/semantic-contract.yaml
   semantic_blockers:
@@ -9521,34 +9532,43 @@ tasks:
     contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
-      state: bounded_config_imported
+      state: runtime_verified
       meaningful_property: true
-      runtime_report: null
+      runtime_report: &id188
+        path: breadth-tasks/one-shot-primary-backup-replication/source-smoke.json
+        sha256: c740674a0c753cee978bc148deb55dd26dbd8327e47f6f8c6d459b1da500c1e3
     simple_diagnostics:
-      state: not_run
+      state: partial
       diagnostic_only: true
       profile:
-        state: missing
-        compliant: false
+        state: generous_v1
+        compliant: true
         expected: *id003
-        observed: null
+        observed:
+          kind: upstream_artifact_smoke_diagnostic
+          toolchain_version: 1.7.4
+          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+          tlc_timeout_seconds_per_config: 600
+          workers: 8
+          max_heap_mb: 16384
       reason_codes:
-      - report_missing
+      - required_action_reachability_not_run
+      - required_api_unavailable
       gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
+        package: pass
+        sany: pass
+        original_tlc: pass
         required_api: not_run
-        action_coverage_observed: not_run
+        action_coverage_observed: pass
         required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
+        basic_non_vacuity: pass
+      report: *id188
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id187
+      contract: *id189
       components:
         observable_state: present
         init_next: present
@@ -9609,7 +9629,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/parallel-misra-reachability/finite-evaluation-dossier.yaml
-    semantic_contract: &id188
+    semantic_contract: &id191
       present: true
       path: breadth-tasks/parallel-misra-reachability/semantic-contract.yaml
   semantic_blockers:
@@ -9619,34 +9639,43 @@ tasks:
     contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
-      state: bounded_config_imported
+      state: runtime_verified
       meaningful_property: true
-      runtime_report: null
+      runtime_report: &id190
+        path: breadth-tasks/parallel-misra-reachability/source-smoke.json
+        sha256: 68d01a46d7822dc0d3a6f5b5e95344a16a1ff18c6be89896b8a7bb7cf2c86c6b
     simple_diagnostics:
-      state: not_run
+      state: partial
       diagnostic_only: true
       profile:
-        state: missing
-        compliant: false
+        state: generous_v1
+        compliant: true
         expected: *id003
-        observed: null
+        observed:
+          kind: upstream_artifact_smoke_diagnostic
+          toolchain_version: 1.7.4
+          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+          tlc_timeout_seconds_per_config: 600
+          workers: 8
+          max_heap_mb: 16384
       reason_codes:
-      - report_missing
+      - required_action_reachability_not_run
+      - required_api_unavailable
       gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
+        package: pass
+        sany: pass
+        original_tlc: pass
         required_api: not_run
-        action_coverage_observed: not_run
+        action_coverage_observed: pass
         required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
+        basic_non_vacuity: pass
+      report: *id190
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id188
+      contract: *id191
       components:
         observable_state: present
         init_next: present
@@ -9707,7 +9736,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/paxos-model-checker/finite-evaluation-dossier.yaml
-    semantic_contract: &id189
+    semantic_contract: &id193
       present: true
       path: breadth-tasks/paxos-model-checker/semantic-contract.yaml
   semantic_blockers:
@@ -9717,34 +9746,43 @@ tasks:
     contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
-      state: bounded_config_imported
+      state: runtime_verified
       meaningful_property: true
-      runtime_report: null
+      runtime_report: &id192
+        path: breadth-tasks/paxos-model-checker/source-smoke.json
+        sha256: e11400908763939565a516164e37ead2d772d82506fc6ce73e6180fa64eb57b1
     simple_diagnostics:
-      state: not_run
+      state: partial
       diagnostic_only: true
       profile:
-        state: missing
-        compliant: false
+        state: generous_v1
+        compliant: true
         expected: *id003
-        observed: null
+        observed:
+          kind: upstream_artifact_smoke_diagnostic
+          toolchain_version: 1.7.4
+          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+          tlc_timeout_seconds_per_config: 600
+          workers: 8
+          max_heap_mb: 16384
       reason_codes:
-      - report_missing
+      - required_action_reachability_not_run
+      - required_api_unavailable
       gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
+        package: pass
+        sany: pass
+        original_tlc: pass
         required_api: not_run
-        action_coverage_observed: not_run
+        action_coverage_observed: pass
         required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
+        basic_non_vacuity: pass
+      report: *id192
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id189
+      contract: *id193
       components:
         observable_state: present
         init_next: present
@@ -9805,7 +9843,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id191
+    semantic_contract: &id195
       present: false
       path: null
   semantic_blockers:
@@ -9819,25 +9857,24 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id190
+      runtime_report: &id194
         path: breadth-tasks/peter-zeller-reliable-broadcast/source-smoke.json
-        sha256: 35f600827850d5681266f12c96f87440c2a1efd0f9df6178c523f1b8395a3be9
+        sha256: cbd1ab298dbab7f261291a49aa337cc82eec017b2635f9d592b2f899185b145c
     simple_diagnostics:
       state: fail
       diagnostic_only: true
       profile:
-        state: mismatch
-        compliant: false
+        state: generous_v1
+        compliant: true
         expected: *id003
         observed:
           kind: upstream_artifact_smoke_diagnostic
           toolchain_version: 1.7.4
           toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-          tlc_timeout_seconds_per_config: 120
-          workers: 1
-          max_heap_mb: null
+          tlc_timeout_seconds_per_config: 600
+          workers: 8
+          max_heap_mb: 16384
       reason_codes:
-      - profile_mismatch
       - required_action_reachability_not_run
       - required_api_unavailable
       - tlc_nonzero
@@ -9849,13 +9886,13 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id190
+      report: *id194
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id191
+      contract: *id195
       components:
         observable_state: missing
         init_next: missing
@@ -9902,7 +9939,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/peterson-lock-refinement/finite-evaluation-dossier.yaml
-    semantic_contract: &id192
+    semantic_contract: &id197
       present: true
       path: breadth-tasks/peterson-lock-refinement/semantic-contract.yaml
   semantic_blockers:
@@ -9912,34 +9949,43 @@ tasks:
     contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
-      state: bounded_config_imported
+      state: runtime_verified
       meaningful_property: true
-      runtime_report: null
+      runtime_report: &id196
+        path: breadth-tasks/peterson-lock-refinement/source-smoke.json
+        sha256: dc91ef070914cd20df0e40aa2e7d910d8c3a1dba24e6a89c497797d3f5e0a6bb
     simple_diagnostics:
-      state: not_run
+      state: partial
       diagnostic_only: true
       profile:
-        state: missing
-        compliant: false
+        state: generous_v1
+        compliant: true
         expected: *id003
-        observed: null
+        observed:
+          kind: upstream_artifact_smoke_diagnostic
+          toolchain_version: 1.7.4
+          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+          tlc_timeout_seconds_per_config: 600
+          workers: 8
+          max_heap_mb: 16384
       reason_codes:
-      - report_missing
+      - required_action_reachability_not_run
+      - required_api_unavailable
       gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
+        package: pass
+        sany: pass
+        original_tlc: pass
         required_api: not_run
-        action_coverage_observed: not_run
+        action_coverage_observed: pass
         required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
+        basic_non_vacuity: pass
+      report: *id196
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id192
+      contract: *id197
       components:
         observable_state: present
         init_next: present
@@ -10003,7 +10049,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id193
+    semantic_contract: &id199
       present: false
       path: null
   semantic_blockers:
@@ -10017,32 +10063,44 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: null
+      runtime_report: &id198
+        path: breadth-tasks/pingcap-collapse-rollbacks/source-smoke.json
+        sha256: fa2673ebd078c9634acd1d17c0a95ad2105112cbfaa7d2a4118c84ce683b3dc7
     simple_diagnostics:
-      state: not_run
+      state: fail
       diagnostic_only: true
       profile:
-        state: missing
-        compliant: false
+        state: generous_v1
+        compliant: true
         expected: *id003
-        observed: null
+        observed:
+          kind: upstream_artifact_smoke_diagnostic
+          toolchain_version: 1.7.4
+          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+          tlc_timeout_seconds_per_config: 600
+          workers: 8
+          max_heap_mb: 16384
       reason_codes:
-      - report_missing
+      - action_coverage_missing
+      - basic_non_vacuity_failed
+      - required_action_reachability_not_run
+      - required_api_unavailable
+      - tlc_nonzero
       gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
+        package: pass
+        sany: pass
+        original_tlc: fail
         required_api: not_run
-        action_coverage_observed: not_run
+        action_coverage_observed: fail
         required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
+        basic_non_vacuity: fail
+      report: *id198
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id193
+      contract: *id199
       components:
         observable_state: missing
         init_next: missing
@@ -10101,7 +10159,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/pingcap-distributed-transaction/finite-evaluation-dossier.yaml
-    semantic_contract: &id194
+    semantic_contract: &id201
       present: true
       path: breadth-tasks/pingcap-distributed-transaction/semantic-contract.yaml
   semantic_blockers: []
@@ -10112,32 +10170,43 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: null
+      runtime_report: &id200
+        path: breadth-tasks/pingcap-distributed-transaction/source-smoke.json
+        sha256: d826777fe48183556d1b7a6005a86287d1c9dfe0e2360c8759a82799ae843cf7
     simple_diagnostics:
-      state: not_run
+      state: fail
       diagnostic_only: true
       profile:
-        state: missing
-        compliant: false
+        state: generous_v1
+        compliant: true
         expected: *id003
-        observed: null
+        observed:
+          kind: upstream_artifact_smoke_diagnostic
+          toolchain_version: 1.7.4
+          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+          tlc_timeout_seconds_per_config: 600
+          workers: 8
+          max_heap_mb: 16384
       reason_codes:
-      - report_missing
+      - action_coverage_missing
+      - basic_non_vacuity_failed
+      - required_action_reachability_not_run
+      - tlc_nonzero
       gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
-        required_api: not_run
-        action_coverage_observed: not_run
+        package: pass
+        sany: pass
+        original_tlc: fail
+        required_api: pass
+        action_coverage_observed: fail
         required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
+        basic_non_vacuity: fail
+      report: *id200
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id194
+      contract: *id201
       components:
         observable_state: present
         init_next: present
@@ -10201,7 +10270,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id195
+    semantic_contract: &id203
       present: false
       path: null
   semantic_blockers:
@@ -10215,32 +10284,44 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: null
+      runtime_report: &id202
+        path: breadth-tasks/pingcap-percolator/source-smoke.json
+        sha256: 1de95293c4a4827426f9ca2429fa6f7b57c3ef8d352f6327243d7c827699a5e6
     simple_diagnostics:
-      state: not_run
+      state: fail
       diagnostic_only: true
       profile:
-        state: missing
-        compliant: false
+        state: generous_v1
+        compliant: true
         expected: *id003
-        observed: null
+        observed:
+          kind: upstream_artifact_smoke_diagnostic
+          toolchain_version: 1.7.4
+          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+          tlc_timeout_seconds_per_config: 600
+          workers: 8
+          max_heap_mb: 16384
       reason_codes:
-      - report_missing
+      - action_coverage_missing
+      - basic_non_vacuity_failed
+      - required_action_reachability_not_run
+      - required_api_unavailable
+      - tlc_nonzero
       gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
+        package: pass
+        sany: pass
+        original_tlc: fail
         required_api: not_run
-        action_coverage_observed: not_run
+        action_coverage_observed: fail
         required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
+        basic_non_vacuity: fail
+      report: *id202
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id195
+      contract: *id203
       components:
         observable_state: missing
         init_next: missing
@@ -10290,721 +10371,6 @@ tasks:
       - upstream_path: RaftMerge/Test4.cfg
         local_path: breadth-tasks/pingcap-raft-merge/upstream/RaftMerge/Test4.cfg
         sha256: 722ea0b0af04d28364ce95d3b6eb8ad67ce2de1825510ff778c21c1904b18b9d
-    observable_interface:
-      present: false
-      path: null
-    finite_evaluation_dossier:
-      present: false
-      path: null
-    semantic_contract: &id196
-      present: false
-      path: null
-  semantic_blockers:
-  - missing_observable_interface
-  - missing_finite_evaluation_dossier
-  - missing_semantic_contract
-  release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
-  lifecycle:
-    source_readiness:
-      state: bounded_config_imported
-      meaningful_property: true
-      runtime_report: null
-    simple_diagnostics:
-      state: not_run
-      diagnostic_only: true
-      profile:
-        state: missing
-        compliant: false
-        expected: *id003
-        observed: null
-      reason_codes:
-      - report_missing
-      gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
-        required_api: not_run
-        action_coverage_observed: not_run
-        required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
-    frontier_diagnostics:
-      state: not_recorded
-      runs: []
-    mechanical_binding:
-      state: absent
-      contract: *id196
-      components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
-    exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
-    calibration:
-      state: not_started
-      decision: null
-      blockers:
-      - missing_calibration_decision
-    replacement:
-      state: not_needed
-      reason_codes: []
-    official_score:
-      eligible: false
-      blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
-      - calibration_not_accepted
-- task_id: pingcap-resolved-ts
-  domain: distributed
-  category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/pingcap-resolved-ts/breadth-task.yaml
-  classification: bounded_config_available
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: ResolvedTS/MC.tla
-      local_path: breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/MC.tla
-      sha256: dba4e20d92e6d6d50de2d5cf8a85bb2d08770cd3b0119a06c271b9629360547c
-    imported_configs:
-      count: 1
-      files:
-      - upstream_path: ResolvedTS/MC.cfg
-        local_path: breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/MC.cfg
-        sha256: 3ef88ab834321c4ba7bdce610b0e2a62f30229e3f83a792cb25f29b845afb700
-    observable_interface:
-      present: false
-      path: null
-    finite_evaluation_dossier:
-      present: false
-      path: null
-    semantic_contract: &id197
-      present: false
-      path: null
-  semantic_blockers:
-  - missing_observable_interface
-  - missing_finite_evaluation_dossier
-  - missing_semantic_contract
-  release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
-  lifecycle:
-    source_readiness:
-      state: bounded_config_imported
-      meaningful_property: true
-      runtime_report: null
-    simple_diagnostics:
-      state: not_run
-      diagnostic_only: true
-      profile:
-        state: missing
-        compliant: false
-        expected: *id003
-        observed: null
-      reason_codes:
-      - report_missing
-      gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
-        required_api: not_run
-        action_coverage_observed: not_run
-        required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
-    frontier_diagnostics:
-      state: not_recorded
-      runs: []
-    mechanical_binding:
-      state: absent
-      contract: *id197
-      components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
-    exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
-    calibration:
-      state: not_started
-      decision: null
-      blockers:
-      - missing_calibration_decision
-    replacement:
-      state: not_needed
-      reason_codes: []
-    official_score:
-      eligible: false
-      blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
-      - calibration_not_accepted
-- task_id: poison-apple-blocking-queue
-  domain: concurrent
-  category: concurrent_data_structures
-  manifest_path: breadth-tasks/poison-apple-blocking-queue/breadth-task.yaml
-  classification: bounded_config_available
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: BlockingQueuePoisonApple.tla
-      local_path: breadth-tasks/poison-apple-blocking-queue/upstream/BlockingQueuePoisonApple.tla
-      sha256: 1695bd49adcc3414ed7f1c5feb23eed29c36d8cca1ee106fb75d7d59c7ccea09
-    imported_configs:
-      count: 1
-      files:
-      - upstream_path: BlockingQueuePoisonApple.cfg
-        local_path: breadth-tasks/poison-apple-blocking-queue/upstream/BlockingQueuePoisonApple.cfg
-        sha256: af6cf7f7a62e43194fa83ec60056a72a44ee112d121abdbdeb34aa0e0450d22f
-    observable_interface:
-      present: false
-      path: null
-    finite_evaluation_dossier:
-      present: false
-      path: null
-    semantic_contract: &id198
-      present: false
-      path: null
-  semantic_blockers:
-  - missing_observable_interface
-  - missing_finite_evaluation_dossier
-  - missing_semantic_contract
-  release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
-  lifecycle:
-    source_readiness:
-      state: bounded_config_imported
-      meaningful_property: true
-      runtime_report: null
-    simple_diagnostics:
-      state: not_run
-      diagnostic_only: true
-      profile:
-        state: missing
-        compliant: false
-        expected: *id003
-        observed: null
-      reason_codes:
-      - report_missing
-      gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
-        required_api: not_run
-        action_coverage_observed: not_run
-        required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
-    frontier_diagnostics:
-      state: not_recorded
-      runs: []
-    mechanical_binding:
-      state: absent
-      contract: *id198
-      components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
-    exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
-    calibration:
-      state: not_started
-      decision: null
-      blockers:
-      - missing_calibration_decision
-    replacement:
-      state: not_needed
-      reason_codes: []
-    official_score:
-      eligible: false
-      blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
-      - calibration_not_accepted
-- task_id: poison-pill-blocking-queue
-  domain: concurrent
-  category: concurrent_data_structures
-  manifest_path: breadth-tasks/poison-pill-blocking-queue/breadth-task.yaml
-  classification: contract_mapping_available
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: BlockingQueuePoisonPill.tla
-      local_path: breadth-tasks/poison-pill-blocking-queue/upstream/BlockingQueuePoisonPill.tla
-      sha256: 4bb60a1dd82683329cb79ad5eec634c542c7959dc93e9632d8fe8b2e5d80c219
-    imported_configs:
-      count: 1
-      files:
-      - upstream_path: BlockingQueuePoisonPill.cfg
-        local_path: breadth-tasks/poison-pill-blocking-queue/upstream/BlockingQueuePoisonPill.cfg
-        sha256: 28343800e7b15c4adceb38b36381f5cfaf4b994f875fe87fab87f9406b71dbd5
-    observable_interface:
-      present: false
-      path: null
-    finite_evaluation_dossier:
-      present: true
-      path: breadth-tasks/poison-pill-blocking-queue/finite-evaluation-dossier.yaml
-    semantic_contract: &id199
-      present: true
-      path: breadth-tasks/poison-pill-blocking-queue/semantic-contract.yaml
-  semantic_blockers:
-  - missing_observable_interface
-  release_blockers: []
-  next_action: Run a deterministic semantic smoke evaluation and audit whether the
-    contract is sufficient for candidate/oracle comparison.
-  lifecycle:
-    source_readiness:
-      state: bounded_config_imported
-      meaningful_property: true
-      runtime_report: null
-    simple_diagnostics:
-      state: not_run
-      diagnostic_only: true
-      profile:
-        state: missing
-        compliant: false
-        expected: *id003
-        observed: null
-      reason_codes:
-      - report_missing
-      gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
-        required_api: not_run
-        action_coverage_observed: not_run
-        required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
-    frontier_diagnostics:
-      state: not_recorded
-      runs: []
-    mechanical_binding:
-      state: present_unvalidated
-      contract: *id199
-      components:
-        observable_state: present
-        init_next: present
-        constants_and_finite_config: present
-        configured_constraints: needs_review
-    exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
-      report:
-        path: registry/declared-surface-configured-spec-first10-v1.json
-        sha256: 2b9f1ed4874820093e28bb99c9dadd01c52e589edbd8960c2e5b86bf438af2bf
-      directions:
-        candidate_behavior_in_oracle:
-          depth: 15
-          distinct_states: 977598
-          duration_seconds: 12.393646047000061
-          states_generated: 5005559
-          verdict: pass
-        oracle_behavior_in_candidate:
-          depth: 15
-          distinct_states: 977598
-          duration_seconds: 12.39548125600004
-          states_generated: 5005559
-          verdict: pass
-    calibration:
-      state: not_started
-      decision: null
-      blockers:
-      - missing_calibration_decision
-    replacement:
-      state: not_needed
-      reason_codes: []
-    official_score:
-      eligible: false
-      blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
-      - calibration_not_accepted
-- task_id: practical-smr-multipaxos
-  domain: distributed
-  category: consensus_smr
-  manifest_path: breadth-tasks/practical-smr-multipaxos/breadth-task.yaml
-  classification: contract_mapping_available
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: specifications/MultiPaxos-SMR/MultiPaxos_MC.tla
-      local_path: breadth-tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos_MC.tla
-      sha256: de29fa4029bb0f678ce5b325faa273397a18b91f867d72cf20f3b6dd9925beee
-    imported_configs:
-      count: 2
-      files:
-      - upstream_path: specifications/MultiPaxos-SMR/MultiPaxos_MC.cfg
-        local_path: breadth-tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos_MC.cfg
-        sha256: 2cf1e16aed3eb93b8f3e7d285a52974001ee86f510c842bb4030d50de2a8fb4a
-      - upstream_path: specifications/MultiPaxos-SMR/MultiPaxos_MC_small.cfg
-        local_path: breadth-tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos_MC_small.cfg
-        sha256: 0cc59be82d3e1e06f850ca272582b6982a06f75fe6f8d14ad36d1c207d50e24b
-    observable_interface:
-      present: true
-      path: breadth-tasks/practical-smr-multipaxos/observable-interface.yaml
-    finite_evaluation_dossier:
-      present: false
-      path: null
-    semantic_contract: &id200
-      present: true
-      path: breadth-tasks/practical-smr-multipaxos/semantic-contract.yaml
-  semantic_blockers:
-  - missing_finite_evaluation_dossier
-  release_blockers: []
-  next_action: Run a deterministic semantic smoke evaluation and audit whether the
-    contract is sufficient for candidate/oracle comparison.
-  lifecycle:
-    source_readiness:
-      state: bounded_config_imported
-      meaningful_property: true
-      runtime_report: null
-    simple_diagnostics:
-      state: not_run
-      diagnostic_only: true
-      profile:
-        state: missing
-        compliant: false
-        expected: *id003
-        observed: null
-      reason_codes:
-      - report_missing
-      gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
-        required_api: not_run
-        action_coverage_observed: not_run
-        required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
-    frontier_diagnostics:
-      state: not_recorded
-      runs: []
-    mechanical_binding:
-      state: present_unvalidated
-      contract: *id200
-      components:
-        observable_state: present
-        init_next: present
-        constants_and_finite_config: present
-        configured_constraints: needs_review
-    exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
-      report:
-        path: registry/declared-surface-upstream-small-multipaxos-timeout120-v1.json
-        sha256: a5af62d17babaa1e856a738bec6be28b43f532dd11eed74822d6adc6a4a091a3
-      directions:
-        candidate_behavior_in_oracle:
-          depth: 28
-          distinct_states: 2062561
-          duration_seconds: 96.39297771099996
-          states_generated: 6478046
-          verdict: pass
-        oracle_behavior_in_candidate:
-          depth: 28
-          distinct_states: 2062561
-          duration_seconds: 95.81661566800005
-          states_generated: 6478046
-          verdict: pass
-    calibration:
-      state: not_started
-      decision: null
-      blockers:
-      - missing_calibration_decision
-    replacement:
-      state: not_needed
-      reason_codes: []
-    official_score:
-      eligible: false
-      blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
-      - calibration_not_accepted
-- task_id: pull-raft
-  domain: distributed
-  category: consensus_smr
-  manifest_path: breadth-tasks/pull-raft/breadth-task.yaml
-  classification: bounded_config_available
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: specifications/pull-raft/PullRaft.tla
-      local_path: breadth-tasks/pull-raft/upstream/specifications/pull-raft/PullRaft.tla
-      sha256: f8d9c09f1bedc563e38eff5aa238496ab96cbd56ecc7dced58c387ab7d21aad9
-    imported_configs:
-      count: 1
-      files:
-      - upstream_path: specifications/pull-raft/PullRaft.cfg
-        local_path: breadth-tasks/pull-raft/upstream/specifications/pull-raft/PullRaft.cfg
-        sha256: fe0ce0ab7404bd6ff5ec49af96511c37a9832a6ad11b64a46ce1e3bcb1cc2b7c
-    observable_interface:
-      present: false
-      path: null
-    finite_evaluation_dossier:
-      present: false
-      path: null
-    semantic_contract: &id201
-      present: false
-      path: null
-  semantic_blockers:
-  - missing_observable_interface
-  - missing_finite_evaluation_dossier
-  - missing_semantic_contract
-  release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
-  lifecycle:
-    source_readiness:
-      state: bounded_config_imported
-      meaningful_property: true
-      runtime_report: null
-    simple_diagnostics:
-      state: not_run
-      diagnostic_only: true
-      profile:
-        state: missing
-        compliant: false
-        expected: *id003
-        observed: null
-      reason_codes:
-      - report_missing
-      gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
-        required_api: not_run
-        action_coverage_observed: not_run
-        required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
-    frontier_diagnostics:
-      state: not_recorded
-      runs: []
-    mechanical_binding:
-      state: absent
-      contract: *id201
-      components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
-    exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
-    calibration:
-      state: not_started
-      decision: null
-      blockers:
-      - missing_calibration_decision
-    replacement:
-      state: not_needed
-      reason_codes: []
-    official_score:
-      eligible: false
-      blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
-      - calibration_not_accepted
-- task_id: pull-raft-variant-2
-  domain: distributed
-  category: consensus_smr
-  manifest_path: breadth-tasks/pull-raft-variant-2/breadth-task.yaml
-  classification: bounded_config_available
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: specifications/pull-raft/PullRaftVariant2.tla
-      local_path: breadth-tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla
-      sha256: 9e0e5bfb3fe884645122997ce5fabc722649b8e0085e58707af22aa37b08c884
-    imported_configs:
-      count: 1
-      files:
-      - upstream_path: specifications/pull-raft/PullRaftVariant2.cfg
-        local_path: breadth-tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.cfg
-        sha256: fe0ce0ab7404bd6ff5ec49af96511c37a9832a6ad11b64a46ce1e3bcb1cc2b7c
-    observable_interface:
-      present: false
-      path: null
-    finite_evaluation_dossier:
-      present: false
-      path: null
-    semantic_contract: &id202
-      present: false
-      path: null
-  semantic_blockers:
-  - missing_observable_interface
-  - missing_finite_evaluation_dossier
-  - missing_semantic_contract
-  release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
-  lifecycle:
-    source_readiness:
-      state: bounded_config_imported
-      meaningful_property: true
-      runtime_report: null
-    simple_diagnostics:
-      state: not_run
-      diagnostic_only: true
-      profile:
-        state: missing
-        compliant: false
-        expected: *id003
-        observed: null
-      reason_codes:
-      - report_missing
-      gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
-        required_api: not_run
-        action_coverage_observed: not_run
-        required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
-    frontier_diagnostics:
-      state: not_recorded
-      runs: []
-    mechanical_binding:
-      state: absent
-      contract: *id202
-      components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
-    exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
-    calibration:
-      state: not_started
-      decision: null
-      blockers:
-      - missing_calibration_decision
-    replacement:
-      state: not_needed
-      reason_codes: []
-    official_score:
-      eligible: false
-      blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
-      - calibration_not_accepted
-- task_id: raft-and-fsync
-  domain: distributed
-  category: consensus_smr
-  manifest_path: breadth-tasks/raft-and-fsync/breadth-task.yaml
-  classification: bounded_config_available
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: specifications/raft-and-fsync/RaftFsync.tla
-      local_path: breadth-tasks/raft-and-fsync/upstream/specifications/raft-and-fsync/RaftFsync.tla
-      sha256: 46b9181bac69d0ef83dc1df07449b9473e085033bc4ba6393fc08eb6521773de
-    imported_configs:
-      count: 1
-      files:
-      - upstream_path: specifications/raft-and-fsync/RaftFsync.cfg
-        local_path: breadth-tasks/raft-and-fsync/upstream/specifications/raft-and-fsync/RaftFsync.cfg
-        sha256: 9bacf923ac153549973445dc4df8cbc3604bc37d14d11021db5cd9b2c3b8d6c4
-    observable_interface:
-      present: false
-      path: null
-    finite_evaluation_dossier:
-      present: false
-      path: null
-    semantic_contract: &id203
-      present: false
-      path: null
-  semantic_blockers:
-  - missing_observable_interface
-  - missing_finite_evaluation_dossier
-  - missing_semantic_contract
-  release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
-  lifecycle:
-    source_readiness:
-      state: bounded_config_imported
-      meaningful_property: true
-      runtime_report: null
-    simple_diagnostics:
-      state: not_run
-      diagnostic_only: true
-      profile:
-        state: missing
-        compliant: false
-        expected: *id003
-        observed: null
-      reason_codes:
-      - report_missing
-      gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
-        required_api: not_run
-        action_coverage_observed: not_run
-        required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
-    frontier_diagnostics:
-      state: not_recorded
-      runs: []
-    mechanical_binding:
-      state: absent
-      contract: *id203
-      components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
-    exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
-    calibration:
-      state: not_started
-      decision: null
-      blockers:
-      - missing_calibration_decision
-    replacement:
-      state: not_needed
-      reason_codes: []
-    official_score:
-      eligible: false
-      blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
-      - calibration_not_accepted
-- task_id: raft-reconfiguration-add-remove
-  domain: distributed
-  category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/raft-reconfiguration-add-remove/breadth-task.yaml
-  classification: bounded_config_available
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: specifications/standard-raft/RaftWithReconfigAddRemove.tla
-      local_path: breadth-tasks/raft-reconfiguration-add-remove/upstream/specifications/standard-raft/RaftWithReconfigAddRemove.tla
-      sha256: 849814f6efab00e5a52486489496ee6ff93edfe8418a740556ac05715cdbc526
-    imported_configs:
-      count: 1
-      files:
-      - upstream_path: specifications/standard-raft/RaftWithReconfigAddRemove.cfg
-        local_path: breadth-tasks/raft-reconfiguration-add-remove/upstream/specifications/standard-raft/RaftWithReconfigAddRemove.cfg
-        sha256: 20ed474e0d0db5d44b21962ad3cf06b0b7428dad6b7a6a5f7080ca39c20efafc
     observable_interface:
       present: false
       path: null
@@ -11074,23 +10440,23 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
-- task_id: raft-reconfiguration-joint-consensus
+- task_id: pingcap-resolved-ts
   domain: distributed
-  category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/raft-reconfiguration-joint-consensus/breadth-task.yaml
+  category: transactions_storage_replication_consistency
+  manifest_path: breadth-tasks/pingcap-resolved-ts/breadth-task.yaml
   classification: bounded_config_available
   evidence:
     imported_oracle_root:
       present: true
-      upstream_path: specifications/standard-raft/RaftWithReconfigJointConsensus.tla
-      local_path: breadth-tasks/raft-reconfiguration-joint-consensus/upstream/specifications/standard-raft/RaftWithReconfigJointConsensus.tla
-      sha256: b5ffa63408944165b65f2b2a84e0f155ffd56e7dd321d5c5c24a1d90a0270add
+      upstream_path: ResolvedTS/MC.tla
+      local_path: breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/MC.tla
+      sha256: dba4e20d92e6d6d50de2d5cf8a85bb2d08770cd3b0119a06c271b9629360547c
     imported_configs:
       count: 1
       files:
-      - upstream_path: specifications/standard-raft/RaftWithReconfigJointConsensus.cfg
-        local_path: breadth-tasks/raft-reconfiguration-joint-consensus/upstream/specifications/standard-raft/RaftWithReconfigJointConsensus.cfg
-        sha256: 69b318f12ff1406e18d9057870f1bee4046a7da05a2e4ab10dc5ad7d9acdb872
+      - upstream_path: ResolvedTS/MC.cfg
+        local_path: breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/MC.cfg
+        sha256: 3ef88ab834321c4ba7bdce610b0e2a62f30229e3f83a792cb25f29b845afb700
     observable_interface:
       present: false
       path: null
@@ -11160,36 +10526,39 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
-- task_id: readers-writers-lock
+- task_id: poison-apple-blocking-queue
   domain: concurrent
-  category: concurrent_transactions_misc
-  manifest_path: breadth-tasks/readers-writers-lock/breadth-task.yaml
-  classification: contract_mapping_available
+  category: concurrent_data_structures
+  manifest_path: breadth-tasks/poison-apple-blocking-queue/breadth-task.yaml
+  classification: bounded_config_available
   evidence:
     imported_oracle_root:
       present: true
-      upstream_path: specifications/ReadersWriters/MC.tla
-      local_path: breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla
-      sha256: ebaa5772aab4758cfc62d249dcae493c60008ced982f428764212feb14a33366
+      upstream_path: BlockingQueuePoisonApple.tla
+      local_path: breadth-tasks/poison-apple-blocking-queue/upstream/BlockingQueuePoisonApple.tla
+      sha256: 1695bd49adcc3414ed7f1c5feb23eed29c36d8cca1ee106fb75d7d59c7ccea09
     imported_configs:
       count: 1
       files:
-      - upstream_path: specifications/ReadersWriters/MC.cfg
-        local_path: breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.cfg
-        sha256: 71c402125bae63c3ac0cf685d990282ab50f8b360f1cfdc8749ad9c1a33f636f
+      - upstream_path: BlockingQueuePoisonApple.cfg
+        local_path: breadth-tasks/poison-apple-blocking-queue/upstream/BlockingQueuePoisonApple.cfg
+        sha256: af6cf7f7a62e43194fa83ec60056a72a44ee112d121abdbdeb34aa0e0450d22f
     observable_interface:
-      present: true
-      path: breadth-tasks/readers-writers-lock/observable-interface.yaml
+      present: false
+      path: null
     finite_evaluation_dossier:
-      present: true
-      path: breadth-tasks/readers-writers-lock/finite-evaluation-dossier.yaml
+      present: false
+      path: null
     semantic_contract: &id206
-      present: true
-      path: breadth-tasks/readers-writers-lock/semantic-contract.yaml
-  semantic_blockers: []
+      present: false
+      path: null
+  semantic_blockers:
+  - missing_observable_interface
+  - missing_finite_evaluation_dossier
+  - missing_semantic_contract
   release_blockers: []
-  next_action: Run a deterministic semantic smoke evaluation and audit whether the
-    contract is sufficient for candidate/oracle comparison.
+  next_action: Curate an observable interface and finite evaluation dossier before
+    attempting candidate/oracle semantic comparison.
   lifecycle:
     source_readiness:
       state: bounded_config_imported
@@ -11218,31 +10587,17 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: absent
       contract: *id206
       components:
-        observable_state: present
-        init_next: present
-        constants_and_finite_config: present
+        observable_state: missing
+        init_next: missing
+        constants_and_finite_config: missing
         configured_constraints: needs_review
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
-      report:
-        path: registry/declared-surface-readers-exported-constant-retry-v1.json
-        sha256: a95b3b0315cf6aeb7ea02a23cf3d87b349803d6a19a2772870d34430cf079612
-      directions:
-        candidate_behavior_in_oracle:
-          depth: 13
-          distinct_states: 21527
-          duration_seconds: 1.190952875999983
-          states_generated: 81201
-          verdict: pass
-        oracle_behavior_in_candidate:
-          depth: 13
-          distinct_states: 21527
-          duration_seconds: 1.3591728339999918
-          states_generated: 81201
-          verdict: pass
+      state: not_run
+      report: null
+      directions: {}
     calibration:
       state: not_started
       decision: null
@@ -11257,32 +10612,32 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
-- task_id: resource-allocator-implementation
+- task_id: poison-pill-blocking-queue
   domain: concurrent
-  category: scheduling_work_stealing_barriers
-  manifest_path: breadth-tasks/resource-allocator-implementation/breadth-task.yaml
+  category: concurrent_data_structures
+  manifest_path: breadth-tasks/poison-pill-blocking-queue/breadth-task.yaml
   classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
-      upstream_path: specifications/allocator/AllocatorImplementation.tla
-      local_path: breadth-tasks/resource-allocator-implementation/upstream/specifications/allocator/AllocatorImplementation.tla
-      sha256: 209c8953785972a12c699370fc39085ad732ec534bd7ed5b573a48a6ea3ba72e
+      upstream_path: BlockingQueuePoisonPill.tla
+      local_path: breadth-tasks/poison-pill-blocking-queue/upstream/BlockingQueuePoisonPill.tla
+      sha256: 4bb60a1dd82683329cb79ad5eec634c542c7959dc93e9632d8fe8b2e5d80c219
     imported_configs:
       count: 1
       files:
-      - upstream_path: specifications/allocator/AllocatorImplementation.cfg
-        local_path: breadth-tasks/resource-allocator-implementation/upstream/specifications/allocator/AllocatorImplementation.cfg
-        sha256: 89187ace6f8b6f743fc8bd0cdf0a7efbfdabbd992ce989f037e22b4edcc08b70
+      - upstream_path: BlockingQueuePoisonPill.cfg
+        local_path: breadth-tasks/poison-pill-blocking-queue/upstream/BlockingQueuePoisonPill.cfg
+        sha256: 28343800e7b15c4adceb38b36381f5cfaf4b994f875fe87fab87f9406b71dbd5
     observable_interface:
       present: false
       path: null
     finite_evaluation_dossier:
       present: true
-      path: breadth-tasks/resource-allocator-implementation/finite-evaluation-dossier.yaml
+      path: breadth-tasks/poison-pill-blocking-queue/finite-evaluation-dossier.yaml
     semantic_contract: &id207
       present: true
-      path: breadth-tasks/resource-allocator-implementation/semantic-contract.yaml
+      path: breadth-tasks/poison-pill-blocking-queue/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   release_blockers: []
@@ -11326,20 +10681,20 @@ tasks:
     exact_source_identity:
       state: legacy_pass_needs_exact_config_review
       report:
-        path: registry/declared-surface-gold-probe-smallest10-v2.json
-        sha256: c45d586820d3017fd5b7c8b9936894ad2a2c1d7915f49d500a22de33dcea1965
+        path: registry/declared-surface-configured-spec-first10-v1.json
+        sha256: 2b9f1ed4874820093e28bb99c9dadd01c52e589edbd8960c2e5b86bf438af2bf
       directions:
         candidate_behavior_in_oracle:
-          depth: 16
-          distinct_states: 17701
-          duration_seconds: 1.556536250000022
-          states_generated: 82115
+          depth: 15
+          distinct_states: 977598
+          duration_seconds: 12.393646047000061
+          states_generated: 5005559
           verdict: pass
         oracle_behavior_in_candidate:
-          depth: 16
-          distinct_states: 17701
-          duration_seconds: 1.5927968339999552
-          states_generated: 82115
+          depth: 15
+          distinct_states: 977598
+          duration_seconds: 12.39548125600004
+          states_generated: 5005559
           verdict: pass
     calibration:
       state: not_started
@@ -11355,129 +10710,37 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
-- task_id: resource-allocator-refinement
-  domain: concurrent
-  category: scheduling_work_stealing_barriers
-  manifest_path: breadth-tasks/resource-allocator-refinement/breadth-task.yaml
-  classification: bounded_config_available
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: specifications/allocator/AllocatorRefinement.tla
-      local_path: breadth-tasks/resource-allocator-refinement/upstream/specifications/allocator/AllocatorRefinement.tla
-      sha256: 7c3900880a1a6235440d37818e43e9a2d818af4645b2bca1964a144adc95fb74
-    imported_configs:
-      count: 1
-      files:
-      - upstream_path: specifications/allocator/AllocatorRefinement.cfg
-        local_path: breadth-tasks/resource-allocator-refinement/upstream/specifications/allocator/AllocatorRefinement.cfg
-        sha256: 685ae012385ee06d906b81eb716b0342de9a985c610edef48ee3e4cba487242f
-    observable_interface:
-      present: false
-      path: null
-    finite_evaluation_dossier:
-      present: false
-      path: null
-    semantic_contract: &id209
-      present: false
-      path: null
-  semantic_blockers:
-  - missing_observable_interface
-  - missing_finite_evaluation_dossier
-  - missing_semantic_contract
-  release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
-  lifecycle:
-    source_readiness:
-      state: runtime_verified
-      meaningful_property: true
-      runtime_report: &id208
-        path: breadth-tasks/resource-allocator-refinement/source-smoke.json
-        sha256: 955cde6b9c185ca12a158ef84724852a7f89afab000b947b5b0cd571b5cb858c
-    simple_diagnostics:
-      state: partial
-      diagnostic_only: true
-      profile:
-        state: mismatch
-        compliant: false
-        expected: *id003
-        observed:
-          kind: upstream_artifact_smoke_diagnostic
-          toolchain_version: 1.7.4
-          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-          tlc_timeout_seconds_per_config: 120
-          workers: 1
-          max_heap_mb: null
-      reason_codes:
-      - profile_mismatch
-      - required_action_reachability_not_run
-      - required_api_unavailable
-      gates:
-        package: pass
-        sany: pass
-        original_tlc: pass
-        required_api: not_run
-        action_coverage_observed: pass
-        required_action_reachability: not_run
-        basic_non_vacuity: pass
-      report: *id208
-    frontier_diagnostics:
-      state: not_recorded
-      runs: []
-    mechanical_binding:
-      state: absent
-      contract: *id209
-      components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
-    exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
-    calibration:
-      state: not_started
-      decision: null
-      blockers:
-      - missing_calibration_decision
-    replacement:
-      state: not_needed
-      reason_codes: []
-    official_score:
-      eligible: false
-      blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
-      - calibration_not_accepted
-- task_id: reusable-thread-barrier-core
-  domain: concurrent
-  category: scheduling_work_stealing_barriers
-  manifest_path: breadth-tasks/reusable-thread-barrier-core/breadth-task.yaml
+- task_id: practical-smr-multipaxos
+  domain: distributed
+  category: consensus_smr
+  manifest_path: breadth-tasks/practical-smr-multipaxos/breadth-task.yaml
   classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
-      upstream_path: specifications/barriers/Barrier.tla
-      local_path: breadth-tasks/reusable-thread-barrier-core/upstream/specifications/barriers/Barrier.tla
-      sha256: e4a28b2900e3769602e700c3d474e5ac2147a1187ce80ef2f365a029abc5c220
+      upstream_path: specifications/MultiPaxos-SMR/MultiPaxos_MC.tla
+      local_path: breadth-tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos_MC.tla
+      sha256: de29fa4029bb0f678ce5b325faa273397a18b91f867d72cf20f3b6dd9925beee
     imported_configs:
-      count: 1
+      count: 2
       files:
-      - upstream_path: specifications/barriers/Barrier.cfg
-        local_path: breadth-tasks/reusable-thread-barrier-core/upstream/specifications/barriers/Barrier.cfg
-        sha256: 493424bad25906d0c8202fc727fec04cec8edba8e09ab89ebab06a577e54d6e1
+      - upstream_path: specifications/MultiPaxos-SMR/MultiPaxos_MC.cfg
+        local_path: breadth-tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos_MC.cfg
+        sha256: 2cf1e16aed3eb93b8f3e7d285a52974001ee86f510c842bb4030d50de2a8fb4a
+      - upstream_path: specifications/MultiPaxos-SMR/MultiPaxos_MC_small.cfg
+        local_path: breadth-tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos_MC_small.cfg
+        sha256: 0cc59be82d3e1e06f850ca272582b6982a06f75fe6f8d14ad36d1c207d50e24b
     observable_interface:
       present: true
-      path: breadth-tasks/reusable-thread-barrier-core/observable-interface.yaml
+      path: breadth-tasks/practical-smr-multipaxos/observable-interface.yaml
     finite_evaluation_dossier:
+      present: false
+      path: null
+    semantic_contract: &id208
       present: true
-      path: breadth-tasks/reusable-thread-barrier-core/finite-evaluation-dossier.yaml
-    semantic_contract: &id210
-      present: true
-      path: breadth-tasks/reusable-thread-barrier-core/semantic-contract.yaml
-  semantic_blockers: []
+      path: breadth-tasks/practical-smr-multipaxos/semantic-contract.yaml
+  semantic_blockers:
+  - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
     contract is sufficient for candidate/oracle comparison.
@@ -11510,7 +10773,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id210
+      contract: *id208
       components:
         observable_state: present
         init_next: present
@@ -11519,20 +10782,20 @@ tasks:
     exact_source_identity:
       state: legacy_pass_needs_exact_config_review
       report:
-        path: registry/declared-surface-gold-probe-smallest10.json
-        sha256: e8cc1e767f2872f24f30590ca9bf971b1b101a1f4842ed3921a5486f0186f743
+        path: registry/declared-surface-upstream-small-multipaxos-timeout120-v1.json
+        sha256: a5af62d17babaa1e856a738bec6be28b43f532dd11eed74822d6adc6a4a091a3
       directions:
         candidate_behavior_in_oracle:
-          depth: 7
-          distinct_states: 64
-          duration_seconds: 0.676028083999995
-          states_generated: 258
+          depth: 28
+          distinct_states: 2062561
+          duration_seconds: 96.39297771099996
+          states_generated: 6478046
           verdict: pass
         oracle_behavior_in_candidate:
-          depth: 7
-          distinct_states: 64
-          duration_seconds: 0.6351515000000063
-          states_generated: 258
+          depth: 28
+          distinct_states: 2062561
+          duration_seconds: 95.81661566800005
+          states_generated: 6478046
           verdict: pass
     calibration:
       state: not_started
@@ -11548,26 +10811,195 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
-- task_id: ringmaster-checkpoint-coordination
+- task_id: pull-raft
   domain: distributed
-  category: election_membership_clocks_snapshots_termination
-  manifest_path: breadth-tasks/ringmaster-checkpoint-coordination/breadth-task.yaml
+  category: consensus_smr
+  manifest_path: breadth-tasks/pull-raft/breadth-task.yaml
   classification: bounded_config_available
   evidence:
     imported_oracle_root:
       present: true
-      upstream_path: specifications/CheckpointCoordination/MCCheckpointCoordination.tla
-      local_path: breadth-tasks/ringmaster-checkpoint-coordination/upstream/specifications/CheckpointCoordination/MCCheckpointCoordination.tla
-      sha256: b8ec0a17e4a3558e11635b4958872d2d3d02847ffe79a0a592fbc61fb6b10d4c
+      upstream_path: specifications/pull-raft/PullRaft.tla
+      local_path: breadth-tasks/pull-raft/upstream/specifications/pull-raft/PullRaft.tla
+      sha256: f8d9c09f1bedc563e38eff5aa238496ab96cbd56ecc7dced58c387ab7d21aad9
     imported_configs:
-      count: 2
+      count: 1
       files:
-      - upstream_path: specifications/CheckpointCoordination/MCCheckpointCoordination.cfg
-        local_path: breadth-tasks/ringmaster-checkpoint-coordination/upstream/specifications/CheckpointCoordination/MCCheckpointCoordination.cfg
-        sha256: 4fa3ed90387d2aa93b98d7423ac365ad22b85da109004bda9819135bcb35d5bf
-      - upstream_path: specifications/CheckpointCoordination/MCCheckpointCoordinationFailure.cfg
-        local_path: breadth-tasks/ringmaster-checkpoint-coordination/upstream/specifications/CheckpointCoordination/MCCheckpointCoordinationFailure.cfg
-        sha256: 6027131ece0b948438c64b766eafbd88444c51486a074ad6e64b8eab8d98178e
+      - upstream_path: specifications/pull-raft/PullRaft.cfg
+        local_path: breadth-tasks/pull-raft/upstream/specifications/pull-raft/PullRaft.cfg
+        sha256: fe0ce0ab7404bd6ff5ec49af96511c37a9832a6ad11b64a46ce1e3bcb1cc2b7c
+    observable_interface:
+      present: false
+      path: null
+    finite_evaluation_dossier:
+      present: false
+      path: null
+    semantic_contract: &id209
+      present: false
+      path: null
+  semantic_blockers:
+  - missing_observable_interface
+  - missing_finite_evaluation_dossier
+  - missing_semantic_contract
+  release_blockers: []
+  next_action: Curate an observable interface and finite evaluation dossier before
+    attempting candidate/oracle semantic comparison.
+  lifecycle:
+    source_readiness:
+      state: bounded_config_imported
+      meaningful_property: true
+      runtime_report: null
+    simple_diagnostics:
+      state: not_run
+      diagnostic_only: true
+      profile:
+        state: missing
+        compliant: false
+        expected: *id003
+        observed: null
+      reason_codes:
+      - report_missing
+      gates:
+        package: not_run
+        sany: not_run
+        original_tlc: not_run
+        required_api: not_run
+        action_coverage_observed: not_run
+        required_action_reachability: not_run
+        basic_non_vacuity: not_run
+      report: null
+    frontier_diagnostics:
+      state: not_recorded
+      runs: []
+    mechanical_binding:
+      state: absent
+      contract: *id209
+      components:
+        observable_state: missing
+        init_next: missing
+        constants_and_finite_config: missing
+        configured_constraints: needs_review
+    exact_source_identity:
+      state: not_run
+      report: null
+      directions: {}
+    calibration:
+      state: not_started
+      decision: null
+      blockers:
+      - missing_calibration_decision
+    replacement:
+      state: not_needed
+      reason_codes: []
+    official_score:
+      eligible: false
+      blockers:
+      - mechanical_binding_not_exact
+      - exact_source_identity_not_passed
+      - calibration_not_accepted
+- task_id: pull-raft-variant-2
+  domain: distributed
+  category: consensus_smr
+  manifest_path: breadth-tasks/pull-raft-variant-2/breadth-task.yaml
+  classification: bounded_config_available
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: specifications/pull-raft/PullRaftVariant2.tla
+      local_path: breadth-tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla
+      sha256: 9e0e5bfb3fe884645122997ce5fabc722649b8e0085e58707af22aa37b08c884
+    imported_configs:
+      count: 1
+      files:
+      - upstream_path: specifications/pull-raft/PullRaftVariant2.cfg
+        local_path: breadth-tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.cfg
+        sha256: fe0ce0ab7404bd6ff5ec49af96511c37a9832a6ad11b64a46ce1e3bcb1cc2b7c
+    observable_interface:
+      present: false
+      path: null
+    finite_evaluation_dossier:
+      present: false
+      path: null
+    semantic_contract: &id210
+      present: false
+      path: null
+  semantic_blockers:
+  - missing_observable_interface
+  - missing_finite_evaluation_dossier
+  - missing_semantic_contract
+  release_blockers: []
+  next_action: Curate an observable interface and finite evaluation dossier before
+    attempting candidate/oracle semantic comparison.
+  lifecycle:
+    source_readiness:
+      state: bounded_config_imported
+      meaningful_property: true
+      runtime_report: null
+    simple_diagnostics:
+      state: not_run
+      diagnostic_only: true
+      profile:
+        state: missing
+        compliant: false
+        expected: *id003
+        observed: null
+      reason_codes:
+      - report_missing
+      gates:
+        package: not_run
+        sany: not_run
+        original_tlc: not_run
+        required_api: not_run
+        action_coverage_observed: not_run
+        required_action_reachability: not_run
+        basic_non_vacuity: not_run
+      report: null
+    frontier_diagnostics:
+      state: not_recorded
+      runs: []
+    mechanical_binding:
+      state: absent
+      contract: *id210
+      components:
+        observable_state: missing
+        init_next: missing
+        constants_and_finite_config: missing
+        configured_constraints: needs_review
+    exact_source_identity:
+      state: not_run
+      report: null
+      directions: {}
+    calibration:
+      state: not_started
+      decision: null
+      blockers:
+      - missing_calibration_decision
+    replacement:
+      state: not_needed
+      reason_codes: []
+    official_score:
+      eligible: false
+      blockers:
+      - mechanical_binding_not_exact
+      - exact_source_identity_not_passed
+      - calibration_not_accepted
+- task_id: raft-and-fsync
+  domain: distributed
+  category: consensus_smr
+  manifest_path: breadth-tasks/raft-and-fsync/breadth-task.yaml
+  classification: bounded_config_available
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: specifications/raft-and-fsync/RaftFsync.tla
+      local_path: breadth-tasks/raft-and-fsync/upstream/specifications/raft-and-fsync/RaftFsync.tla
+      sha256: 46b9181bac69d0ef83dc1df07449b9473e085033bc4ba6393fc08eb6521773de
+    imported_configs:
+      count: 1
+      files:
+      - upstream_path: specifications/raft-and-fsync/RaftFsync.cfg
+        local_path: breadth-tasks/raft-and-fsync/upstream/specifications/raft-and-fsync/RaftFsync.cfg
+        sha256: 9bacf923ac153549973445dc4df8cbc3604bc37d14d11021db5cd9b2c3b8d6c4
     observable_interface:
       present: false
       path: null
@@ -11637,23 +11069,109 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
-- task_id: safeatomic-atomic-visibility
-  domain: concurrent
-  category: persistent_recoverable_concurrency
-  manifest_path: breadth-tasks/safeatomic-atomic-visibility/breadth-task.yaml
+- task_id: raft-reconfiguration-add-remove
+  domain: distributed
+  category: reconfiguration_topology_coordination
+  manifest_path: breadth-tasks/raft-reconfiguration-add-remove/breadth-task.yaml
   classification: bounded_config_available
   evidence:
     imported_oracle_root:
       present: true
-      upstream_path: formal/SafeAtomicSmoke.tla
-      local_path: breadth-tasks/safeatomic-atomic-visibility/upstream/formal/SafeAtomicSmoke.tla
-      sha256: f094889f3acb76d5e5793d6b3c426de569fbf5eb703a95170bfb4ab9746b3170
+      upstream_path: specifications/standard-raft/RaftWithReconfigAddRemove.tla
+      local_path: breadth-tasks/raft-reconfiguration-add-remove/upstream/specifications/standard-raft/RaftWithReconfigAddRemove.tla
+      sha256: 849814f6efab00e5a52486489496ee6ff93edfe8418a740556ac05715cdbc526
     imported_configs:
       count: 1
       files:
-      - upstream_path: formal/SafeAtomicSmoke.cfg
-        local_path: breadth-tasks/safeatomic-atomic-visibility/upstream/formal/SafeAtomicSmoke.cfg
-        sha256: 01c69bb5d525af23b0435a23a00591edf9cdd99aee9e3bc267094581b94405e5
+      - upstream_path: specifications/standard-raft/RaftWithReconfigAddRemove.cfg
+        local_path: breadth-tasks/raft-reconfiguration-add-remove/upstream/specifications/standard-raft/RaftWithReconfigAddRemove.cfg
+        sha256: 20ed474e0d0db5d44b21962ad3cf06b0b7428dad6b7a6a5f7080ca39c20efafc
+    observable_interface:
+      present: false
+      path: null
+    finite_evaluation_dossier:
+      present: false
+      path: null
+    semantic_contract: &id212
+      present: false
+      path: null
+  semantic_blockers:
+  - missing_observable_interface
+  - missing_finite_evaluation_dossier
+  - missing_semantic_contract
+  release_blockers: []
+  next_action: Curate an observable interface and finite evaluation dossier before
+    attempting candidate/oracle semantic comparison.
+  lifecycle:
+    source_readiness:
+      state: bounded_config_imported
+      meaningful_property: true
+      runtime_report: null
+    simple_diagnostics:
+      state: not_run
+      diagnostic_only: true
+      profile:
+        state: missing
+        compliant: false
+        expected: *id003
+        observed: null
+      reason_codes:
+      - report_missing
+      gates:
+        package: not_run
+        sany: not_run
+        original_tlc: not_run
+        required_api: not_run
+        action_coverage_observed: not_run
+        required_action_reachability: not_run
+        basic_non_vacuity: not_run
+      report: null
+    frontier_diagnostics:
+      state: not_recorded
+      runs: []
+    mechanical_binding:
+      state: absent
+      contract: *id212
+      components:
+        observable_state: missing
+        init_next: missing
+        constants_and_finite_config: missing
+        configured_constraints: needs_review
+    exact_source_identity:
+      state: not_run
+      report: null
+      directions: {}
+    calibration:
+      state: not_started
+      decision: null
+      blockers:
+      - missing_calibration_decision
+    replacement:
+      state: not_needed
+      reason_codes: []
+    official_score:
+      eligible: false
+      blockers:
+      - mechanical_binding_not_exact
+      - exact_source_identity_not_passed
+      - calibration_not_accepted
+- task_id: raft-reconfiguration-joint-consensus
+  domain: distributed
+  category: reconfiguration_topology_coordination
+  manifest_path: breadth-tasks/raft-reconfiguration-joint-consensus/breadth-task.yaml
+  classification: bounded_config_available
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: specifications/standard-raft/RaftWithReconfigJointConsensus.tla
+      local_path: breadth-tasks/raft-reconfiguration-joint-consensus/upstream/specifications/standard-raft/RaftWithReconfigJointConsensus.tla
+      sha256: b5ffa63408944165b65f2b2a84e0f155ffd56e7dd321d5c5c24a1d90a0270add
+    imported_configs:
+      count: 1
+      files:
+      - upstream_path: specifications/standard-raft/RaftWithReconfigJointConsensus.cfg
+        local_path: breadth-tasks/raft-reconfiguration-joint-consensus/upstream/specifications/standard-raft/RaftWithReconfigJointConsensus.cfg
+        sha256: 69b318f12ff1406e18d9057870f1bee4046a7da05a2e4ab10dc5ad7d9acdb872
     observable_interface:
       present: false
       path: null
@@ -11672,38 +11190,28 @@ tasks:
     attempting candidate/oracle semantic comparison.
   lifecycle:
     source_readiness:
-      state: runtime_verified
+      state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id212
-        path: breadth-tasks/safeatomic-atomic-visibility/source-smoke.json
-        sha256: 061bcfb082e654ffba28ed077c90a12c853bc92607d377ed6cd9f5ea1db39cf7
+      runtime_report: null
     simple_diagnostics:
-      state: partial
+      state: not_run
       diagnostic_only: true
       profile:
-        state: mismatch
+        state: missing
         compliant: false
         expected: *id003
-        observed:
-          kind: upstream_artifact_smoke_diagnostic
-          toolchain_version: 1.7.4
-          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-          tlc_timeout_seconds_per_config: 120
-          workers: 1
-          max_heap_mb: null
+        observed: null
       reason_codes:
-      - profile_mismatch
-      - required_action_reachability_not_run
-      - required_api_unavailable
+      - report_missing
       gates:
-        package: pass
-        sany: pass
-        original_tlc: pass
+        package: not_run
+        sany: not_run
+        original_tlc: not_run
         required_api: not_run
-        action_coverage_observed: pass
+        action_coverage_observed: not_run
         required_action_reachability: not_run
-        basic_non_vacuity: pass
-      report: *id212
+        basic_non_vacuity: not_run
+      report: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -11733,30 +11241,225 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
-- task_id: safeatomic-checksum-sidecar
+- task_id: readers-writers-lock
   domain: concurrent
-  category: persistent_recoverable_concurrency
-  manifest_path: breadth-tasks/safeatomic-checksum-sidecar/breadth-task.yaml
+  category: concurrent_transactions_misc
+  manifest_path: breadth-tasks/readers-writers-lock/breadth-task.yaml
+  classification: contract_mapping_available
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: specifications/ReadersWriters/MC.tla
+      local_path: breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla
+      sha256: ebaa5772aab4758cfc62d249dcae493c60008ced982f428764212feb14a33366
+    imported_configs:
+      count: 1
+      files:
+      - upstream_path: specifications/ReadersWriters/MC.cfg
+        local_path: breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.cfg
+        sha256: 71c402125bae63c3ac0cf685d990282ab50f8b360f1cfdc8749ad9c1a33f636f
+    observable_interface:
+      present: true
+      path: breadth-tasks/readers-writers-lock/observable-interface.yaml
+    finite_evaluation_dossier:
+      present: true
+      path: breadth-tasks/readers-writers-lock/finite-evaluation-dossier.yaml
+    semantic_contract: &id214
+      present: true
+      path: breadth-tasks/readers-writers-lock/semantic-contract.yaml
+  semantic_blockers: []
+  release_blockers: []
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
+  lifecycle:
+    source_readiness:
+      state: bounded_config_imported
+      meaningful_property: true
+      runtime_report: null
+    simple_diagnostics:
+      state: not_run
+      diagnostic_only: true
+      profile:
+        state: missing
+        compliant: false
+        expected: *id003
+        observed: null
+      reason_codes:
+      - report_missing
+      gates:
+        package: not_run
+        sany: not_run
+        original_tlc: not_run
+        required_api: not_run
+        action_coverage_observed: not_run
+        required_action_reachability: not_run
+        basic_non_vacuity: not_run
+      report: null
+    frontier_diagnostics:
+      state: not_recorded
+      runs: []
+    mechanical_binding:
+      state: present_unvalidated
+      contract: *id214
+      components:
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
+        configured_constraints: needs_review
+    exact_source_identity:
+      state: legacy_pass_needs_exact_config_review
+      report:
+        path: registry/declared-surface-readers-exported-constant-retry-v1.json
+        sha256: a95b3b0315cf6aeb7ea02a23cf3d87b349803d6a19a2772870d34430cf079612
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 13
+          distinct_states: 21527
+          duration_seconds: 1.190952875999983
+          states_generated: 81201
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 13
+          distinct_states: 21527
+          duration_seconds: 1.3591728339999918
+          states_generated: 81201
+          verdict: pass
+    calibration:
+      state: not_started
+      decision: null
+      blockers:
+      - missing_calibration_decision
+    replacement:
+      state: not_needed
+      reason_codes: []
+    official_score:
+      eligible: false
+      blockers:
+      - mechanical_binding_not_exact
+      - exact_source_identity_not_passed
+      - calibration_not_accepted
+- task_id: resource-allocator-implementation
+  domain: concurrent
+  category: scheduling_work_stealing_barriers
+  manifest_path: breadth-tasks/resource-allocator-implementation/breadth-task.yaml
+  classification: contract_mapping_available
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: specifications/allocator/AllocatorImplementation.tla
+      local_path: breadth-tasks/resource-allocator-implementation/upstream/specifications/allocator/AllocatorImplementation.tla
+      sha256: 209c8953785972a12c699370fc39085ad732ec534bd7ed5b573a48a6ea3ba72e
+    imported_configs:
+      count: 1
+      files:
+      - upstream_path: specifications/allocator/AllocatorImplementation.cfg
+        local_path: breadth-tasks/resource-allocator-implementation/upstream/specifications/allocator/AllocatorImplementation.cfg
+        sha256: 89187ace6f8b6f743fc8bd0cdf0a7efbfdabbd992ce989f037e22b4edcc08b70
+    observable_interface:
+      present: false
+      path: null
+    finite_evaluation_dossier:
+      present: true
+      path: breadth-tasks/resource-allocator-implementation/finite-evaluation-dossier.yaml
+    semantic_contract: &id215
+      present: true
+      path: breadth-tasks/resource-allocator-implementation/semantic-contract.yaml
+  semantic_blockers:
+  - missing_observable_interface
+  release_blockers: []
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
+  lifecycle:
+    source_readiness:
+      state: bounded_config_imported
+      meaningful_property: true
+      runtime_report: null
+    simple_diagnostics:
+      state: not_run
+      diagnostic_only: true
+      profile:
+        state: missing
+        compliant: false
+        expected: *id003
+        observed: null
+      reason_codes:
+      - report_missing
+      gates:
+        package: not_run
+        sany: not_run
+        original_tlc: not_run
+        required_api: not_run
+        action_coverage_observed: not_run
+        required_action_reachability: not_run
+        basic_non_vacuity: not_run
+      report: null
+    frontier_diagnostics:
+      state: not_recorded
+      runs: []
+    mechanical_binding:
+      state: present_unvalidated
+      contract: *id215
+      components:
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
+        configured_constraints: needs_review
+    exact_source_identity:
+      state: legacy_pass_needs_exact_config_review
+      report:
+        path: registry/declared-surface-gold-probe-smallest10-v2.json
+        sha256: c45d586820d3017fd5b7c8b9936894ad2a2c1d7915f49d500a22de33dcea1965
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 16
+          distinct_states: 17701
+          duration_seconds: 1.556536250000022
+          states_generated: 82115
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 16
+          distinct_states: 17701
+          duration_seconds: 1.5927968339999552
+          states_generated: 82115
+          verdict: pass
+    calibration:
+      state: not_started
+      decision: null
+      blockers:
+      - missing_calibration_decision
+    replacement:
+      state: not_needed
+      reason_codes: []
+    official_score:
+      eligible: false
+      blockers:
+      - mechanical_binding_not_exact
+      - exact_source_identity_not_passed
+      - calibration_not_accepted
+- task_id: resource-allocator-refinement
+  domain: concurrent
+  category: scheduling_work_stealing_barriers
+  manifest_path: breadth-tasks/resource-allocator-refinement/breadth-task.yaml
   classification: bounded_config_available
   evidence:
     imported_oracle_root:
       present: true
-      upstream_path: formal/SafeAtomicChecksum.tla
-      local_path: breadth-tasks/safeatomic-checksum-sidecar/upstream/formal/SafeAtomicChecksum.tla
-      sha256: 448f34c029763e8f4236a0ae2d808462754c0ce7543865f1a3d2b137ac029183
+      upstream_path: specifications/allocator/AllocatorRefinement.tla
+      local_path: breadth-tasks/resource-allocator-refinement/upstream/specifications/allocator/AllocatorRefinement.tla
+      sha256: 7c3900880a1a6235440d37818e43e9a2d818af4645b2bca1964a144adc95fb74
     imported_configs:
       count: 1
       files:
-      - upstream_path: formal/SafeAtomicChecksum.cfg
-        local_path: breadth-tasks/safeatomic-checksum-sidecar/upstream/formal/SafeAtomicChecksum.cfg
-        sha256: b89d30dcd3dc900ee094e79f6575bb761d05a153f6a1b98efbca794c8056d0f3
+      - upstream_path: specifications/allocator/AllocatorRefinement.cfg
+        local_path: breadth-tasks/resource-allocator-refinement/upstream/specifications/allocator/AllocatorRefinement.cfg
+        sha256: 685ae012385ee06d906b81eb716b0342de9a985c610edef48ee3e4cba487242f
     observable_interface:
       present: false
       path: null
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id215
+    semantic_contract: &id217
       present: false
       path: null
   semantic_blockers:
@@ -11770,9 +11473,9 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id214
-        path: breadth-tasks/safeatomic-checksum-sidecar/source-smoke.json
-        sha256: b0c7c81d46ce0c6640e53b22bd2c8f1a28f4e3186fe6138f6744108cb76b8db4
+      runtime_report: &id216
+        path: breadth-tasks/resource-allocator-refinement/source-smoke.json
+        sha256: 955cde6b9c185ca12a158ef84724852a7f89afab000b947b5b0cd571b5cb858c
     simple_diagnostics:
       state: partial
       diagnostic_only: true
@@ -11799,182 +11502,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id214
-    frontier_diagnostics:
-      state: not_recorded
-      runs: []
-    mechanical_binding:
-      state: absent
-      contract: *id215
-      components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
-    exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
-    calibration:
-      state: not_started
-      decision: null
-      blockers:
-      - missing_calibration_decision
-    replacement:
-      state: not_needed
-      reason_codes: []
-    official_score:
-      eligible: false
-      blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
-      - calibration_not_accepted
-- task_id: safra-asynchronous-termination
-  domain: distributed
-  category: election_membership_clocks_snapshots_termination
-  manifest_path: breadth-tasks/safra-asynchronous-termination/breadth-task.yaml
-  classification: bounded_config_available
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: specifications/ewd998/EWD998.tla
-      local_path: breadth-tasks/safra-asynchronous-termination/upstream/specifications/ewd998/EWD998.tla
-      sha256: b51ba3587e0d1b88a38cc15cd667b7a50ccb72e7f5f79f7260c97e473f9392e8
-    imported_configs:
-      count: 2
-      files:
-      - upstream_path: specifications/ewd998/EWD998.cfg
-        local_path: breadth-tasks/safra-asynchronous-termination/upstream/specifications/ewd998/EWD998.cfg
-        sha256: 4e47f078297118a6e31953eddf6a8a6d469d32464ec1d22b902c041c587e5d59
-      - upstream_path: specifications/ewd998/EWD998Small.cfg
-        local_path: breadth-tasks/safra-asynchronous-termination/upstream/specifications/ewd998/EWD998Small.cfg
-        sha256: f0869ebeddcdec5b0208014218a946532c01fdb34130579acff081ed6e883f2a
-    observable_interface:
-      present: false
-      path: null
-    finite_evaluation_dossier:
-      present: false
-      path: null
-    semantic_contract: &id216
-      present: false
-      path: null
-  semantic_blockers:
-  - missing_observable_interface
-  - missing_finite_evaluation_dossier
-  - missing_semantic_contract
-  release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
-  lifecycle:
-    source_readiness:
-      state: bounded_config_imported
-      meaningful_property: true
-      runtime_report: null
-    simple_diagnostics:
-      state: not_run
-      diagnostic_only: true
-      profile:
-        state: missing
-        compliant: false
-        expected: *id003
-        observed: null
-      reason_codes:
-      - report_missing
-      gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
-        required_api: not_run
-        action_coverage_observed: not_run
-        required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
-    frontier_diagnostics:
-      state: not_recorded
-      runs: []
-    mechanical_binding:
-      state: absent
-      contract: *id216
-      components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
-    exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
-    calibration:
-      state: not_started
-      decision: null
-      blockers:
-      - missing_calibration_decision
-    replacement:
-      state: not_needed
-      reason_codes: []
-    official_score:
-      eligible: false
-      blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
-      - calibration_not_accepted
-- task_id: sailfish-dag-consensus-checker
-  domain: distributed
-  category: consensus_smr
-  manifest_path: breadth-tasks/sailfish-dag-consensus-checker/breadth-task.yaml
-  classification: bounded_config_available
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: specifications/dag-consensus/TLCSailfish2.tla
-      local_path: breadth-tasks/sailfish-dag-consensus-checker/upstream/specifications/dag-consensus/TLCSailfish2.tla
-      sha256: 1ecaedb6ea3cf1c42e3039651fe367b0861a418d255560bd1cffd248c77531f3
-    imported_configs:
-      count: 1
-      files:
-      - upstream_path: specifications/dag-consensus/TLCSailfish2.cfg
-        local_path: breadth-tasks/sailfish-dag-consensus-checker/upstream/specifications/dag-consensus/TLCSailfish2.cfg
-        sha256: c2e2517d52b97e7dba6bf2296c70bfc4116c1cbfc88f68f48969f8c109236d0f
-    observable_interface:
-      present: false
-      path: null
-    finite_evaluation_dossier:
-      present: false
-      path: null
-    semantic_contract: &id217
-      present: false
-      path: null
-  semantic_blockers:
-  - missing_observable_interface
-  - missing_finite_evaluation_dossier
-  - missing_semantic_contract
-  release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
-  lifecycle:
-    source_readiness:
-      state: bounded_config_imported
-      meaningful_property: true
-      runtime_report: null
-    simple_diagnostics:
-      state: not_run
-      diagnostic_only: true
-      profile:
-        state: missing
-        compliant: false
-        expected: *id003
-        observed: null
-      reason_codes:
-      - report_missing
-      gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
-        required_api: not_run
-        action_coverage_observed: not_run
-        required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
+      report: *id216
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -12004,23 +11532,123 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
-- task_id: saswap-succinct-atomic-swap
+- task_id: reusable-thread-barrier-core
+  domain: concurrent
+  category: scheduling_work_stealing_barriers
+  manifest_path: breadth-tasks/reusable-thread-barrier-core/breadth-task.yaml
+  classification: contract_mapping_available
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: specifications/barriers/Barrier.tla
+      local_path: breadth-tasks/reusable-thread-barrier-core/upstream/specifications/barriers/Barrier.tla
+      sha256: e4a28b2900e3769602e700c3d474e5ac2147a1187ce80ef2f365a029abc5c220
+    imported_configs:
+      count: 1
+      files:
+      - upstream_path: specifications/barriers/Barrier.cfg
+        local_path: breadth-tasks/reusable-thread-barrier-core/upstream/specifications/barriers/Barrier.cfg
+        sha256: 493424bad25906d0c8202fc727fec04cec8edba8e09ab89ebab06a577e54d6e1
+    observable_interface:
+      present: true
+      path: breadth-tasks/reusable-thread-barrier-core/observable-interface.yaml
+    finite_evaluation_dossier:
+      present: true
+      path: breadth-tasks/reusable-thread-barrier-core/finite-evaluation-dossier.yaml
+    semantic_contract: &id218
+      present: true
+      path: breadth-tasks/reusable-thread-barrier-core/semantic-contract.yaml
+  semantic_blockers: []
+  release_blockers: []
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
+  lifecycle:
+    source_readiness:
+      state: bounded_config_imported
+      meaningful_property: true
+      runtime_report: null
+    simple_diagnostics:
+      state: not_run
+      diagnostic_only: true
+      profile:
+        state: missing
+        compliant: false
+        expected: *id003
+        observed: null
+      reason_codes:
+      - report_missing
+      gates:
+        package: not_run
+        sany: not_run
+        original_tlc: not_run
+        required_api: not_run
+        action_coverage_observed: not_run
+        required_action_reachability: not_run
+        basic_non_vacuity: not_run
+      report: null
+    frontier_diagnostics:
+      state: not_recorded
+      runs: []
+    mechanical_binding:
+      state: present_unvalidated
+      contract: *id218
+      components:
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
+        configured_constraints: needs_review
+    exact_source_identity:
+      state: legacy_pass_needs_exact_config_review
+      report:
+        path: registry/declared-surface-gold-probe-smallest10.json
+        sha256: e8cc1e767f2872f24f30590ca9bf971b1b101a1f4842ed3921a5486f0186f743
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 7
+          distinct_states: 64
+          duration_seconds: 0.676028083999995
+          states_generated: 258
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 7
+          distinct_states: 64
+          duration_seconds: 0.6351515000000063
+          states_generated: 258
+          verdict: pass
+    calibration:
+      state: not_started
+      decision: null
+      blockers:
+      - missing_calibration_decision
+    replacement:
+      state: not_needed
+      reason_codes: []
+    official_score:
+      eligible: false
+      blockers:
+      - mechanical_binding_not_exact
+      - exact_source_identity_not_passed
+      - calibration_not_accepted
+- task_id: ringmaster-checkpoint-coordination
   domain: distributed
-  category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/saswap-succinct-atomic-swap/breadth-task.yaml
+  category: election_membership_clocks_snapshots_termination
+  manifest_path: breadth-tasks/ringmaster-checkpoint-coordination/breadth-task.yaml
   classification: bounded_config_available
   evidence:
     imported_oracle_root:
       present: true
-      upstream_path: MC.tla
-      local_path: breadth-tasks/saswap-succinct-atomic-swap/upstream/MC.tla
-      sha256: 9cce1fa91fc6d093e51380233be4e578ad67afd65736ec37b95743986d2a2328
+      upstream_path: specifications/CheckpointCoordination/MCCheckpointCoordination.tla
+      local_path: breadth-tasks/ringmaster-checkpoint-coordination/upstream/specifications/CheckpointCoordination/MCCheckpointCoordination.tla
+      sha256: b8ec0a17e4a3558e11635b4958872d2d3d02847ffe79a0a592fbc61fb6b10d4c
     imported_configs:
-      count: 1
+      count: 2
       files:
-      - upstream_path: SASwap.cfg
-        local_path: breadth-tasks/saswap-succinct-atomic-swap/upstream/SASwap.cfg
-        sha256: 2aedf09c8f2d0188adaa7f86780c160ba49c3503c34c2e97462da88767d43590
+      - upstream_path: specifications/CheckpointCoordination/MCCheckpointCoordination.cfg
+        local_path: breadth-tasks/ringmaster-checkpoint-coordination/upstream/specifications/CheckpointCoordination/MCCheckpointCoordination.cfg
+        sha256: 4fa3ed90387d2aa93b98d7423ac365ad22b85da109004bda9819135bcb35d5bf
+      - upstream_path: specifications/CheckpointCoordination/MCCheckpointCoordinationFailure.cfg
+        local_path: breadth-tasks/ringmaster-checkpoint-coordination/upstream/specifications/CheckpointCoordination/MCCheckpointCoordinationFailure.cfg
+        sha256: 6027131ece0b948438c64b766eafbd88444c51486a074ad6e64b8eab8d98178e
     observable_interface:
       present: false
       path: null
@@ -12041,37 +11669,26 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id218
-        path: breadth-tasks/saswap-succinct-atomic-swap/source-smoke.json
-        sha256: 69b1bfd75f28ed7f3aa3aff40cd7de5e36c6ea7ce61eb419adbe24db19180f66
+      runtime_report: null
     simple_diagnostics:
-      state: fail
+      state: not_run
       diagnostic_only: true
       profile:
-        state: mismatch
+        state: missing
         compliant: false
         expected: *id003
-        observed:
-          kind: upstream_artifact_smoke_diagnostic
-          toolchain_version: 1.7.4
-          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-          tlc_timeout_seconds_per_config: 120
-          workers: 1
-          max_heap_mb: null
+        observed: null
       reason_codes:
-      - profile_mismatch
-      - required_action_reachability_not_run
-      - required_api_unavailable
-      - tlc_nonzero
+      - report_missing
       gates:
-        package: pass
-        sany: pass
-        original_tlc: fail
+        package: not_run
+        sany: not_run
+        original_tlc: not_run
         required_api: not_run
-        action_coverage_observed: pass
+        action_coverage_observed: not_run
         required_action_reachability: not_run
-        basic_non_vacuity: pass
-      report: *id218
+        basic_non_vacuity: not_run
+      report: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -12101,23 +11718,23 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
-- task_id: scheduling-resource-allocator
+- task_id: safeatomic-atomic-visibility
   domain: concurrent
-  category: scheduling_work_stealing_barriers
-  manifest_path: breadth-tasks/scheduling-resource-allocator/breadth-task.yaml
+  category: persistent_recoverable_concurrency
+  manifest_path: breadth-tasks/safeatomic-atomic-visibility/breadth-task.yaml
   classification: bounded_config_available
   evidence:
     imported_oracle_root:
       present: true
-      upstream_path: specifications/allocator/SchedulingAllocator.tla
-      local_path: breadth-tasks/scheduling-resource-allocator/upstream/specifications/allocator/SchedulingAllocator.tla
-      sha256: 2079cbb8770147eff672f1f3fddd759064e63c0e2c31bfa6a08de57d2d3bac79
+      upstream_path: formal/SafeAtomicSmoke.tla
+      local_path: breadth-tasks/safeatomic-atomic-visibility/upstream/formal/SafeAtomicSmoke.tla
+      sha256: f094889f3acb76d5e5793d6b3c426de569fbf5eb703a95170bfb4ab9746b3170
     imported_configs:
       count: 1
       files:
-      - upstream_path: specifications/allocator/SchedulingAllocator.cfg
-        local_path: breadth-tasks/scheduling-resource-allocator/upstream/specifications/allocator/SchedulingAllocator.cfg
-        sha256: 48f07c633652ba7fe8509fc8950f04789efb5491e56119923623de91375a11b6
+      - upstream_path: formal/SafeAtomicSmoke.cfg
+        local_path: breadth-tasks/safeatomic-atomic-visibility/upstream/formal/SafeAtomicSmoke.cfg
+        sha256: 01c69bb5d525af23b0435a23a00591edf9cdd99aee9e3bc267094581b94405e5
     observable_interface:
       present: false
       path: null
@@ -12139,8 +11756,8 @@ tasks:
       state: runtime_verified
       meaningful_property: true
       runtime_report: &id220
-        path: breadth-tasks/scheduling-resource-allocator/source-smoke.json
-        sha256: 8a9f0a8d9ef752296669bc8dbeb32d65ff10790a6dd175f36509fe37060dc8c8
+        path: breadth-tasks/safeatomic-atomic-visibility/source-smoke.json
+        sha256: 061bcfb082e654ffba28ed077c90a12c853bc92607d377ed6cd9f5ea1db39cf7
     simple_diagnostics:
       state: partial
       diagnostic_only: true
@@ -12197,30 +11814,129 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
-- task_id: sdp-zero-trust-access-protocol
-  domain: distributed
-  category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/sdp-zero-trust-access-protocol/breadth-task.yaml
+- task_id: safeatomic-checksum-sidecar
+  domain: concurrent
+  category: persistent_recoverable_concurrency
+  manifest_path: breadth-tasks/safeatomic-checksum-sidecar/breadth-task.yaml
   classification: bounded_config_available
   evidence:
     imported_oracle_root:
       present: true
-      upstream_path: specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.tla
-      local_path: breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.tla
-      sha256: 298d32e25f4a63bd1d631ae531dfd58638a44df69c3cfcb0b9601973022efe79
+      upstream_path: formal/SafeAtomicChecksum.tla
+      local_path: breadth-tasks/safeatomic-checksum-sidecar/upstream/formal/SafeAtomicChecksum.tla
+      sha256: 448f34c029763e8f4236a0ae2d808462754c0ce7543865f1a3d2b137ac029183
     imported_configs:
       count: 1
       files:
-      - upstream_path: specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.cfg
-        local_path: breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.cfg
-        sha256: 6ed0c71c0bd9442d2e91c78f65a112a08d90aa8d729ef89f2619a07ee2f2218c
+      - upstream_path: formal/SafeAtomicChecksum.cfg
+        local_path: breadth-tasks/safeatomic-checksum-sidecar/upstream/formal/SafeAtomicChecksum.cfg
+        sha256: b89d30dcd3dc900ee094e79f6575bb761d05a153f6a1b98efbca794c8056d0f3
     observable_interface:
       present: false
       path: null
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id222
+    semantic_contract: &id223
+      present: false
+      path: null
+  semantic_blockers:
+  - missing_observable_interface
+  - missing_finite_evaluation_dossier
+  - missing_semantic_contract
+  release_blockers: []
+  next_action: Curate an observable interface and finite evaluation dossier before
+    attempting candidate/oracle semantic comparison.
+  lifecycle:
+    source_readiness:
+      state: runtime_verified
+      meaningful_property: true
+      runtime_report: &id222
+        path: breadth-tasks/safeatomic-checksum-sidecar/source-smoke.json
+        sha256: b0c7c81d46ce0c6640e53b22bd2c8f1a28f4e3186fe6138f6744108cb76b8db4
+    simple_diagnostics:
+      state: partial
+      diagnostic_only: true
+      profile:
+        state: mismatch
+        compliant: false
+        expected: *id003
+        observed:
+          kind: upstream_artifact_smoke_diagnostic
+          toolchain_version: 1.7.4
+          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+          tlc_timeout_seconds_per_config: 120
+          workers: 1
+          max_heap_mb: null
+      reason_codes:
+      - profile_mismatch
+      - required_action_reachability_not_run
+      - required_api_unavailable
+      gates:
+        package: pass
+        sany: pass
+        original_tlc: pass
+        required_api: not_run
+        action_coverage_observed: pass
+        required_action_reachability: not_run
+        basic_non_vacuity: pass
+      report: *id222
+    frontier_diagnostics:
+      state: not_recorded
+      runs: []
+    mechanical_binding:
+      state: absent
+      contract: *id223
+      components:
+        observable_state: missing
+        init_next: missing
+        constants_and_finite_config: missing
+        configured_constraints: needs_review
+    exact_source_identity:
+      state: not_run
+      report: null
+      directions: {}
+    calibration:
+      state: not_started
+      decision: null
+      blockers:
+      - missing_calibration_decision
+    replacement:
+      state: not_needed
+      reason_codes: []
+    official_score:
+      eligible: false
+      blockers:
+      - mechanical_binding_not_exact
+      - exact_source_identity_not_passed
+      - calibration_not_accepted
+- task_id: safra-asynchronous-termination
+  domain: distributed
+  category: election_membership_clocks_snapshots_termination
+  manifest_path: breadth-tasks/safra-asynchronous-termination/breadth-task.yaml
+  classification: bounded_config_available
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: specifications/ewd998/EWD998.tla
+      local_path: breadth-tasks/safra-asynchronous-termination/upstream/specifications/ewd998/EWD998.tla
+      sha256: b51ba3587e0d1b88a38cc15cd667b7a50ccb72e7f5f79f7260c97e473f9392e8
+    imported_configs:
+      count: 2
+      files:
+      - upstream_path: specifications/ewd998/EWD998.cfg
+        local_path: breadth-tasks/safra-asynchronous-termination/upstream/specifications/ewd998/EWD998.cfg
+        sha256: 4e47f078297118a6e31953eddf6a8a6d469d32464ec1d22b902c041c587e5d59
+      - upstream_path: specifications/ewd998/EWD998Small.cfg
+        local_path: breadth-tasks/safra-asynchronous-termination/upstream/specifications/ewd998/EWD998Small.cfg
+        sha256: f0869ebeddcdec5b0208014218a946532c01fdb34130579acff081ed6e883f2a
+    observable_interface:
+      present: false
+      path: null
+    finite_evaluation_dossier:
+      present: false
+      path: null
+    semantic_contract: &id224
       present: false
       path: null
   semantic_blockers:
@@ -12259,102 +11975,6 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id222
-      components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
-    exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
-    calibration:
-      state: not_started
-      decision: null
-      blockers:
-      - missing_calibration_decision
-    replacement:
-      state: not_needed
-      reason_codes: []
-    official_score:
-      eligible: false
-      blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
-      - calibration_not_accepted
-- task_id: simple-resource-allocator
-  domain: concurrent
-  category: scheduling_work_stealing_barriers
-  manifest_path: breadth-tasks/simple-resource-allocator/breadth-task.yaml
-  classification: bounded_config_available
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: specifications/allocator/SimpleAllocator.tla
-      local_path: breadth-tasks/simple-resource-allocator/upstream/specifications/allocator/SimpleAllocator.tla
-      sha256: 39180889fb44ea7cbba47e97c2fa727a54c43f8f7ff983caf61d67eb0a2db0e3
-    imported_configs:
-      count: 1
-      files:
-      - upstream_path: specifications/allocator/SimpleAllocator.cfg
-        local_path: breadth-tasks/simple-resource-allocator/upstream/specifications/allocator/SimpleAllocator.cfg
-        sha256: 584308b2df46126ebb5423d58186ec149ae5048c348b6cb48f052fb3ec5305ca
-    observable_interface:
-      present: false
-      path: null
-    finite_evaluation_dossier:
-      present: false
-      path: null
-    semantic_contract: &id224
-      present: false
-      path: null
-  semantic_blockers:
-  - missing_observable_interface
-  - missing_finite_evaluation_dossier
-  - missing_semantic_contract
-  release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
-  lifecycle:
-    source_readiness:
-      state: runtime_verified
-      meaningful_property: true
-      runtime_report: &id223
-        path: breadth-tasks/simple-resource-allocator/source-smoke.json
-        sha256: 929a84e2f60a29265a1cc0ae5d089a4f9e347858cd5d064aec160c86884e6929
-    simple_diagnostics:
-      state: partial
-      diagnostic_only: true
-      profile:
-        state: mismatch
-        compliant: false
-        expected: *id003
-        observed:
-          kind: upstream_artifact_smoke_diagnostic
-          toolchain_version: 1.7.4
-          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-          tlc_timeout_seconds_per_config: 120
-          workers: 1
-          max_heap_mb: null
-      reason_codes:
-      - profile_mismatch
-      - required_action_reachability_not_run
-      - required_api_unavailable
-      gates:
-        package: pass
-        sany: pass
-        original_tlc: pass
-        required_api: not_run
-        action_coverage_observed: pass
-        required_action_reachability: not_run
-        basic_non_vacuity: pass
-      report: *id223
-    frontier_diagnostics:
-      state: not_recorded
-      runs: []
-    mechanical_binding:
-      state: absent
       contract: *id224
       components:
         observable_state: missing
@@ -12379,23 +11999,23 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
-- task_id: simplified-fast-paxos
+- task_id: sailfish-dag-consensus-checker
   domain: distributed
   category: consensus_smr
-  manifest_path: breadth-tasks/simplified-fast-paxos/breadth-task.yaml
+  manifest_path: breadth-tasks/sailfish-dag-consensus-checker/breadth-task.yaml
   classification: bounded_config_available
   evidence:
     imported_oracle_root:
       present: true
-      upstream_path: specifications/SimplifiedFastPaxos/FastPaxos.tla
-      local_path: breadth-tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/FastPaxos.tla
-      sha256: a02b8b22a53640ad5184b0c6cc7484f2aeb5ce5f91c1b05c4753bf4909446687
+      upstream_path: specifications/dag-consensus/TLCSailfish2.tla
+      local_path: breadth-tasks/sailfish-dag-consensus-checker/upstream/specifications/dag-consensus/TLCSailfish2.tla
+      sha256: 1ecaedb6ea3cf1c42e3039651fe367b0861a418d255560bd1cffd248c77531f3
     imported_configs:
       count: 1
       files:
-      - upstream_path: specifications/SimplifiedFastPaxos/FastPaxos.cfg
-        local_path: breadth-tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/FastPaxos.cfg
-        sha256: 23b65559fc120ae9bda1ee97148677505d293ec77016083852b9006e0f0c6c16
+      - upstream_path: specifications/dag-consensus/TLCSailfish2.cfg
+        local_path: breadth-tasks/sailfish-dag-consensus-checker/upstream/specifications/dag-consensus/TLCSailfish2.cfg
+        sha256: c2e2517d52b97e7dba6bf2296c70bfc4116c1cbfc88f68f48969f8c109236d0f
     observable_interface:
       present: false
       path: null
@@ -12465,6 +12085,467 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+- task_id: saswap-succinct-atomic-swap
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  manifest_path: breadth-tasks/saswap-succinct-atomic-swap/breadth-task.yaml
+  classification: bounded_config_available
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: MC.tla
+      local_path: breadth-tasks/saswap-succinct-atomic-swap/upstream/MC.tla
+      sha256: 9cce1fa91fc6d093e51380233be4e578ad67afd65736ec37b95743986d2a2328
+    imported_configs:
+      count: 1
+      files:
+      - upstream_path: SASwap.cfg
+        local_path: breadth-tasks/saswap-succinct-atomic-swap/upstream/SASwap.cfg
+        sha256: 2aedf09c8f2d0188adaa7f86780c160ba49c3503c34c2e97462da88767d43590
+    observable_interface:
+      present: false
+      path: null
+    finite_evaluation_dossier:
+      present: false
+      path: null
+    semantic_contract: &id227
+      present: false
+      path: null
+  semantic_blockers:
+  - missing_observable_interface
+  - missing_finite_evaluation_dossier
+  - missing_semantic_contract
+  release_blockers: []
+  next_action: Curate an observable interface and finite evaluation dossier before
+    attempting candidate/oracle semantic comparison.
+  lifecycle:
+    source_readiness:
+      state: bounded_config_imported
+      meaningful_property: true
+      runtime_report: &id226
+        path: breadth-tasks/saswap-succinct-atomic-swap/source-smoke.json
+        sha256: 69b1bfd75f28ed7f3aa3aff40cd7de5e36c6ea7ce61eb419adbe24db19180f66
+    simple_diagnostics:
+      state: fail
+      diagnostic_only: true
+      profile:
+        state: mismatch
+        compliant: false
+        expected: *id003
+        observed:
+          kind: upstream_artifact_smoke_diagnostic
+          toolchain_version: 1.7.4
+          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+          tlc_timeout_seconds_per_config: 120
+          workers: 1
+          max_heap_mb: null
+      reason_codes:
+      - profile_mismatch
+      - required_action_reachability_not_run
+      - required_api_unavailable
+      - tlc_nonzero
+      gates:
+        package: pass
+        sany: pass
+        original_tlc: fail
+        required_api: not_run
+        action_coverage_observed: pass
+        required_action_reachability: not_run
+        basic_non_vacuity: pass
+      report: *id226
+    frontier_diagnostics:
+      state: not_recorded
+      runs: []
+    mechanical_binding:
+      state: absent
+      contract: *id227
+      components:
+        observable_state: missing
+        init_next: missing
+        constants_and_finite_config: missing
+        configured_constraints: needs_review
+    exact_source_identity:
+      state: not_run
+      report: null
+      directions: {}
+    calibration:
+      state: not_started
+      decision: null
+      blockers:
+      - missing_calibration_decision
+    replacement:
+      state: not_needed
+      reason_codes: []
+    official_score:
+      eligible: false
+      blockers:
+      - mechanical_binding_not_exact
+      - exact_source_identity_not_passed
+      - calibration_not_accepted
+- task_id: scheduling-resource-allocator
+  domain: concurrent
+  category: scheduling_work_stealing_barriers
+  manifest_path: breadth-tasks/scheduling-resource-allocator/breadth-task.yaml
+  classification: bounded_config_available
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: specifications/allocator/SchedulingAllocator.tla
+      local_path: breadth-tasks/scheduling-resource-allocator/upstream/specifications/allocator/SchedulingAllocator.tla
+      sha256: 2079cbb8770147eff672f1f3fddd759064e63c0e2c31bfa6a08de57d2d3bac79
+    imported_configs:
+      count: 1
+      files:
+      - upstream_path: specifications/allocator/SchedulingAllocator.cfg
+        local_path: breadth-tasks/scheduling-resource-allocator/upstream/specifications/allocator/SchedulingAllocator.cfg
+        sha256: 48f07c633652ba7fe8509fc8950f04789efb5491e56119923623de91375a11b6
+    observable_interface:
+      present: false
+      path: null
+    finite_evaluation_dossier:
+      present: false
+      path: null
+    semantic_contract: &id229
+      present: false
+      path: null
+  semantic_blockers:
+  - missing_observable_interface
+  - missing_finite_evaluation_dossier
+  - missing_semantic_contract
+  release_blockers: []
+  next_action: Curate an observable interface and finite evaluation dossier before
+    attempting candidate/oracle semantic comparison.
+  lifecycle:
+    source_readiness:
+      state: runtime_verified
+      meaningful_property: true
+      runtime_report: &id228
+        path: breadth-tasks/scheduling-resource-allocator/source-smoke.json
+        sha256: 8a9f0a8d9ef752296669bc8dbeb32d65ff10790a6dd175f36509fe37060dc8c8
+    simple_diagnostics:
+      state: partial
+      diagnostic_only: true
+      profile:
+        state: mismatch
+        compliant: false
+        expected: *id003
+        observed:
+          kind: upstream_artifact_smoke_diagnostic
+          toolchain_version: 1.7.4
+          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+          tlc_timeout_seconds_per_config: 120
+          workers: 1
+          max_heap_mb: null
+      reason_codes:
+      - profile_mismatch
+      - required_action_reachability_not_run
+      - required_api_unavailable
+      gates:
+        package: pass
+        sany: pass
+        original_tlc: pass
+        required_api: not_run
+        action_coverage_observed: pass
+        required_action_reachability: not_run
+        basic_non_vacuity: pass
+      report: *id228
+    frontier_diagnostics:
+      state: not_recorded
+      runs: []
+    mechanical_binding:
+      state: absent
+      contract: *id229
+      components:
+        observable_state: missing
+        init_next: missing
+        constants_and_finite_config: missing
+        configured_constraints: needs_review
+    exact_source_identity:
+      state: not_run
+      report: null
+      directions: {}
+    calibration:
+      state: not_started
+      decision: null
+      blockers:
+      - missing_calibration_decision
+    replacement:
+      state: not_needed
+      reason_codes: []
+    official_score:
+      eligible: false
+      blockers:
+      - mechanical_binding_not_exact
+      - exact_source_identity_not_passed
+      - calibration_not_accepted
+- task_id: sdp-zero-trust-access-protocol
+  domain: distributed
+  category: reconfiguration_topology_coordination
+  manifest_path: breadth-tasks/sdp-zero-trust-access-protocol/breadth-task.yaml
+  classification: bounded_config_available
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.tla
+      local_path: breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.tla
+      sha256: 298d32e25f4a63bd1d631ae531dfd58638a44df69c3cfcb0b9601973022efe79
+    imported_configs:
+      count: 1
+      files:
+      - upstream_path: specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.cfg
+        local_path: breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.cfg
+        sha256: 6ed0c71c0bd9442d2e91c78f65a112a08d90aa8d729ef89f2619a07ee2f2218c
+    observable_interface:
+      present: false
+      path: null
+    finite_evaluation_dossier:
+      present: false
+      path: null
+    semantic_contract: &id230
+      present: false
+      path: null
+  semantic_blockers:
+  - missing_observable_interface
+  - missing_finite_evaluation_dossier
+  - missing_semantic_contract
+  release_blockers: []
+  next_action: Curate an observable interface and finite evaluation dossier before
+    attempting candidate/oracle semantic comparison.
+  lifecycle:
+    source_readiness:
+      state: bounded_config_imported
+      meaningful_property: true
+      runtime_report: null
+    simple_diagnostics:
+      state: not_run
+      diagnostic_only: true
+      profile:
+        state: missing
+        compliant: false
+        expected: *id003
+        observed: null
+      reason_codes:
+      - report_missing
+      gates:
+        package: not_run
+        sany: not_run
+        original_tlc: not_run
+        required_api: not_run
+        action_coverage_observed: not_run
+        required_action_reachability: not_run
+        basic_non_vacuity: not_run
+      report: null
+    frontier_diagnostics:
+      state: not_recorded
+      runs: []
+    mechanical_binding:
+      state: absent
+      contract: *id230
+      components:
+        observable_state: missing
+        init_next: missing
+        constants_and_finite_config: missing
+        configured_constraints: needs_review
+    exact_source_identity:
+      state: not_run
+      report: null
+      directions: {}
+    calibration:
+      state: not_started
+      decision: null
+      blockers:
+      - missing_calibration_decision
+    replacement:
+      state: not_needed
+      reason_codes: []
+    official_score:
+      eligible: false
+      blockers:
+      - mechanical_binding_not_exact
+      - exact_source_identity_not_passed
+      - calibration_not_accepted
+- task_id: simple-resource-allocator
+  domain: concurrent
+  category: scheduling_work_stealing_barriers
+  manifest_path: breadth-tasks/simple-resource-allocator/breadth-task.yaml
+  classification: bounded_config_available
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: specifications/allocator/SimpleAllocator.tla
+      local_path: breadth-tasks/simple-resource-allocator/upstream/specifications/allocator/SimpleAllocator.tla
+      sha256: 39180889fb44ea7cbba47e97c2fa727a54c43f8f7ff983caf61d67eb0a2db0e3
+    imported_configs:
+      count: 1
+      files:
+      - upstream_path: specifications/allocator/SimpleAllocator.cfg
+        local_path: breadth-tasks/simple-resource-allocator/upstream/specifications/allocator/SimpleAllocator.cfg
+        sha256: 584308b2df46126ebb5423d58186ec149ae5048c348b6cb48f052fb3ec5305ca
+    observable_interface:
+      present: false
+      path: null
+    finite_evaluation_dossier:
+      present: false
+      path: null
+    semantic_contract: &id232
+      present: false
+      path: null
+  semantic_blockers:
+  - missing_observable_interface
+  - missing_finite_evaluation_dossier
+  - missing_semantic_contract
+  release_blockers: []
+  next_action: Curate an observable interface and finite evaluation dossier before
+    attempting candidate/oracle semantic comparison.
+  lifecycle:
+    source_readiness:
+      state: runtime_verified
+      meaningful_property: true
+      runtime_report: &id231
+        path: breadth-tasks/simple-resource-allocator/source-smoke.json
+        sha256: 929a84e2f60a29265a1cc0ae5d089a4f9e347858cd5d064aec160c86884e6929
+    simple_diagnostics:
+      state: partial
+      diagnostic_only: true
+      profile:
+        state: mismatch
+        compliant: false
+        expected: *id003
+        observed:
+          kind: upstream_artifact_smoke_diagnostic
+          toolchain_version: 1.7.4
+          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+          tlc_timeout_seconds_per_config: 120
+          workers: 1
+          max_heap_mb: null
+      reason_codes:
+      - profile_mismatch
+      - required_action_reachability_not_run
+      - required_api_unavailable
+      gates:
+        package: pass
+        sany: pass
+        original_tlc: pass
+        required_api: not_run
+        action_coverage_observed: pass
+        required_action_reachability: not_run
+        basic_non_vacuity: pass
+      report: *id231
+    frontier_diagnostics:
+      state: not_recorded
+      runs: []
+    mechanical_binding:
+      state: absent
+      contract: *id232
+      components:
+        observable_state: missing
+        init_next: missing
+        constants_and_finite_config: missing
+        configured_constraints: needs_review
+    exact_source_identity:
+      state: not_run
+      report: null
+      directions: {}
+    calibration:
+      state: not_started
+      decision: null
+      blockers:
+      - missing_calibration_decision
+    replacement:
+      state: not_needed
+      reason_codes: []
+    official_score:
+      eligible: false
+      blockers:
+      - mechanical_binding_not_exact
+      - exact_source_identity_not_passed
+      - calibration_not_accepted
+- task_id: simplified-fast-paxos
+  domain: distributed
+  category: consensus_smr
+  manifest_path: breadth-tasks/simplified-fast-paxos/breadth-task.yaml
+  classification: bounded_config_available
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: specifications/SimplifiedFastPaxos/FastPaxos.tla
+      local_path: breadth-tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/FastPaxos.tla
+      sha256: a02b8b22a53640ad5184b0c6cc7484f2aeb5ce5f91c1b05c4753bf4909446687
+    imported_configs:
+      count: 1
+      files:
+      - upstream_path: specifications/SimplifiedFastPaxos/FastPaxos.cfg
+        local_path: breadth-tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/FastPaxos.cfg
+        sha256: 23b65559fc120ae9bda1ee97148677505d293ec77016083852b9006e0f0c6c16
+    observable_interface:
+      present: false
+      path: null
+    finite_evaluation_dossier:
+      present: false
+      path: null
+    semantic_contract: &id233
+      present: false
+      path: null
+  semantic_blockers:
+  - missing_observable_interface
+  - missing_finite_evaluation_dossier
+  - missing_semantic_contract
+  release_blockers: []
+  next_action: Curate an observable interface and finite evaluation dossier before
+    attempting candidate/oracle semantic comparison.
+  lifecycle:
+    source_readiness:
+      state: bounded_config_imported
+      meaningful_property: true
+      runtime_report: null
+    simple_diagnostics:
+      state: not_run
+      diagnostic_only: true
+      profile:
+        state: missing
+        compliant: false
+        expected: *id003
+        observed: null
+      reason_codes:
+      - report_missing
+      gates:
+        package: not_run
+        sany: not_run
+        original_tlc: not_run
+        required_api: not_run
+        action_coverage_observed: not_run
+        required_action_reachability: not_run
+        basic_non_vacuity: not_run
+      report: null
+    frontier_diagnostics:
+      state: not_recorded
+      runs: []
+    mechanical_binding:
+      state: absent
+      contract: *id233
+      components:
+        observable_state: missing
+        init_next: missing
+        constants_and_finite_config: missing
+        configured_constraints: needs_review
+    exact_source_identity:
+      state: not_run
+      report: null
+      directions: {}
+    calibration:
+      state: not_started
+      decision: null
+      blockers:
+      - missing_calibration_decision
+    replacement:
+      state: not_needed
+      reason_codes: []
+    official_score:
+      eligible: false
+      blockers:
+      - mechanical_binding_not_exact
+      - exact_source_identity_not_passed
+      - calibration_not_accepted
 - task_id: single-lane-bridge-coordination
   domain: concurrent
   category: scheduling_work_stealing_barriers
@@ -12488,7 +12569,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/single-lane-bridge-coordination/finite-evaluation-dossier.yaml
-    semantic_contract: &id226
+    semantic_contract: &id234
       present: true
       path: breadth-tasks/single-lane-bridge-coordination/semantic-contract.yaml
   semantic_blockers: []
@@ -12524,7 +12605,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id226
+      contract: *id234
       components:
         observable_state: present
         init_next: present
@@ -12591,7 +12672,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id227
+    semantic_contract: &id235
       present: false
       path: null
   semantic_blockers:
@@ -12630,7 +12711,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id227
+      contract: *id235
       components:
         observable_state: missing
         init_next: missing
@@ -12677,7 +12758,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/spanning-algorithm-checker/finite-evaluation-dossier.yaml
-    semantic_contract: &id228
+    semantic_contract: &id236
       present: true
       path: breadth-tasks/spanning-algorithm-checker/semantic-contract.yaml
   semantic_blockers: []
@@ -12713,7 +12794,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id228
+      contract: *id236
       components:
         observable_state: present
         init_next: present
@@ -12772,7 +12853,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/spanning-tree-all-topologies/finite-evaluation-dossier.yaml
-    semantic_contract: &id229
+    semantic_contract: &id237
       present: true
       path: breadth-tasks/spanning-tree-all-topologies/semantic-contract.yaml
   semantic_blockers: []
@@ -12808,7 +12889,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id229
+      contract: *id237
       components:
         observable_state: present
         init_next: present
@@ -12869,7 +12950,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/spanning-tree-topology/finite-evaluation-dossier.yaml
-    semantic_contract: &id230
+    semantic_contract: &id238
       present: true
       path: breadth-tasks/spanning-tree-topology/semantic-contract.yaml
   semantic_blockers: []
@@ -12905,7 +12986,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id230
+      contract: *id238
       components:
         observable_state: present
         init_next: present
@@ -12966,7 +13047,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/split-waitset-blocking-queue/finite-evaluation-dossier.yaml
-    semantic_contract: &id231
+    semantic_contract: &id239
       present: true
       path: breadth-tasks/split-waitset-blocking-queue/semantic-contract.yaml
   semantic_blockers:
@@ -13003,7 +13084,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id231
+      contract: *id239
       components:
         observable_state: present
         init_next: present
@@ -13058,684 +13139,6 @@ tasks:
       - upstream_path: specifications/standard-raft/Raft.cfg
         local_path: breadth-tasks/standard-raft/upstream/specifications/standard-raft/Raft.cfg
         sha256: 06c4cfc20adaf5625e833a19887add4819cb3ffc74ebdfbae00b531013fb2470
-    observable_interface:
-      present: false
-      path: null
-    finite_evaluation_dossier:
-      present: false
-      path: null
-    semantic_contract: &id232
-      present: false
-      path: null
-  semantic_blockers:
-  - missing_observable_interface
-  - missing_finite_evaluation_dossier
-  - missing_semantic_contract
-  release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
-  lifecycle:
-    source_readiness:
-      state: bounded_config_imported
-      meaningful_property: true
-      runtime_report: null
-    simple_diagnostics:
-      state: not_run
-      diagnostic_only: true
-      profile:
-        state: missing
-        compliant: false
-        expected: *id003
-        observed: null
-      reason_codes:
-      - report_missing
-      gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
-        required_api: not_run
-        action_coverage_observed: not_run
-        required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
-    frontier_diagnostics:
-      state: not_recorded
-      runs: []
-    mechanical_binding:
-      state: absent
-      contract: *id232
-      components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
-    exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
-    calibration:
-      state: not_started
-      decision: null
-      blockers:
-      - missing_calibration_decision
-    replacement:
-      state: not_needed
-      reason_codes: []
-    official_score:
-      eligible: false
-      blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
-      - calibration_not_accepted
-- task_id: synchronous-termination-abstraction
-  domain: distributed
-  category: election_membership_clocks_snapshots_termination
-  manifest_path: breadth-tasks/synchronous-termination-abstraction/breadth-task.yaml
-  classification: contract_mapping_available
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: specifications/ewd840/SyncTerminationDetection.tla
-      local_path: breadth-tasks/synchronous-termination-abstraction/upstream/specifications/ewd840/SyncTerminationDetection.tla
-      sha256: 3626ab87e7431a7c07cf0f92b442fdf38363e6d7a9928f2391476c54a1e4fb2e
-    imported_configs:
-      count: 1
-      files:
-      - upstream_path: specifications/ewd840/SyncTerminationDetection.cfg
-        local_path: breadth-tasks/synchronous-termination-abstraction/upstream/specifications/ewd840/SyncTerminationDetection.cfg
-        sha256: 0104252f7449f44816f49557acd98183f054642c95987f56a07ab64a95623ce7
-    observable_interface:
-      present: true
-      path: breadth-tasks/synchronous-termination-abstraction/observable-interface.yaml
-    finite_evaluation_dossier:
-      present: true
-      path: breadth-tasks/synchronous-termination-abstraction/finite-evaluation-dossier.yaml
-    semantic_contract: &id233
-      present: true
-      path: breadth-tasks/synchronous-termination-abstraction/semantic-contract.yaml
-  semantic_blockers: []
-  release_blockers: []
-  next_action: Run a deterministic semantic smoke evaluation and audit whether the
-    contract is sufficient for candidate/oracle comparison.
-  lifecycle:
-    source_readiness:
-      state: bounded_config_imported
-      meaningful_property: true
-      runtime_report: null
-    simple_diagnostics:
-      state: not_run
-      diagnostic_only: true
-      profile:
-        state: missing
-        compliant: false
-        expected: *id003
-        observed: null
-      reason_codes:
-      - report_missing
-      gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
-        required_api: not_run
-        action_coverage_observed: not_run
-        required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
-    frontier_diagnostics:
-      state: not_recorded
-      runs: []
-    mechanical_binding:
-      state: present_unvalidated
-      contract: *id233
-      components:
-        observable_state: present
-        init_next: present
-        constants_and_finite_config: present
-        configured_constraints: needs_review
-    exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
-      report:
-        path: registry/declared-surface-gold-probe-smallest10.json
-        sha256: e8cc1e767f2872f24f30590ca9bf971b1b101a1f4842ed3921a5486f0186f743
-      directions:
-        candidate_behavior_in_oracle:
-          depth: 1
-          distinct_states: 129
-          duration_seconds: 0.6710109169999896
-          states_generated: 3851
-          verdict: pass
-        oracle_behavior_in_candidate:
-          depth: 1
-          distinct_states: 129
-          duration_seconds: 0.6990567920000217
-          states_generated: 3851
-          verdict: pass
-    calibration:
-      state: not_started
-      decision: null
-      blockers:
-      - missing_calibration_decision
-    replacement:
-      state: not_needed
-      reason_codes: []
-    official_score:
-      eligible: false
-      blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
-      - calibration_not_accepted
-- task_id: synchronous-termination-apalache-instance
-  domain: distributed
-  category: election_membership_clocks_snapshots_termination
-  manifest_path: breadth-tasks/synchronous-termination-apalache-instance/breadth-task.yaml
-  classification: contract_mapping_available
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: specifications/ewd840/APSyncTerminationDetection.tla
-      local_path: breadth-tasks/synchronous-termination-apalache-instance/upstream/specifications/ewd840/APSyncTerminationDetection.tla
-      sha256: 08cee0501a38644345ca7d61ec7e7b7b20c445d3c6251a94834c2818890f24ae
-    imported_configs:
-      count: 1
-      files:
-      - upstream_path: specifications/ewd840/APSyncTerminationDetection.cfg
-        local_path: breadth-tasks/synchronous-termination-apalache-instance/upstream/specifications/ewd840/APSyncTerminationDetection.cfg
-        sha256: 879310a1345b8a14ecf78d7c5ddd2523b5b183a23bac3555be374514f175b5dd
-    observable_interface:
-      present: true
-      path: breadth-tasks/synchronous-termination-apalache-instance/observable-interface.yaml
-    finite_evaluation_dossier:
-      present: true
-      path: breadth-tasks/synchronous-termination-apalache-instance/finite-evaluation-dossier.yaml
-    semantic_contract: &id234
-      present: true
-      path: breadth-tasks/synchronous-termination-apalache-instance/semantic-contract.yaml
-  semantic_blockers: []
-  release_blockers: []
-  next_action: Run a deterministic semantic smoke evaluation and audit whether the
-    contract is sufficient for candidate/oracle comparison.
-  lifecycle:
-    source_readiness:
-      state: bounded_config_imported
-      meaningful_property: true
-      runtime_report: null
-    simple_diagnostics:
-      state: not_run
-      diagnostic_only: true
-      profile:
-        state: missing
-        compliant: false
-        expected: *id003
-        observed: null
-      reason_codes:
-      - report_missing
-      gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
-        required_api: not_run
-        action_coverage_observed: not_run
-        required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
-    frontier_diagnostics:
-      state: not_recorded
-      runs: []
-    mechanical_binding:
-      state: present_unvalidated
-      contract: *id234
-      components:
-        observable_state: present
-        init_next: present
-        constants_and_finite_config: present
-        configured_constraints: needs_review
-    exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
-      report:
-        path: registry/declared-surface-sany-export-first10-v1.json
-        sha256: a4bd3c63eb470156c93e530bb30c601134c8b5725b34f8e925a5aef876cfa366
-      directions:
-        candidate_behavior_in_oracle:
-          depth: 1
-          distinct_states: 129
-          duration_seconds: 0.671831042000008
-          states_generated: 3851
-          verdict: pass
-        oracle_behavior_in_candidate:
-          depth: 1
-          distinct_states: 129
-          duration_seconds: 0.6679940419999753
-          states_generated: 3851
-          verdict: pass
-    calibration:
-      state: not_started
-      decision: null
-      blockers:
-      - missing_calibration_decision
-    replacement:
-      state: not_needed
-      reason_codes: []
-    official_score:
-      eligible: false
-      blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
-      - calibration_not_accepted
-- task_id: tcp-connection-establishment
-  domain: distributed
-  category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/tcp-connection-establishment/breadth-task.yaml
-  classification: contract_mapping_available
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: specifications/tcp/MCtcp.tla
-      local_path: breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla
-      sha256: 7b8b8167e2bd0ab8991168afd4a1c057906939ffb6166cd93ea283fe002c606e
-    imported_configs:
-      count: 1
-      files:
-      - upstream_path: specifications/tcp/MCtcp.cfg
-        local_path: breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.cfg
-        sha256: bcff6863df5e5bb08459ce22596c03ab988dd28fea3cfd5b0be2266ea0ca6876
-    observable_interface:
-      present: true
-      path: breadth-tasks/tcp-connection-establishment/observable-interface.yaml
-    finite_evaluation_dossier:
-      present: false
-      path: null
-    semantic_contract: &id236
-      present: true
-      path: breadth-tasks/tcp-connection-establishment/semantic-contract.yaml
-  semantic_blockers:
-  - missing_finite_evaluation_dossier
-  release_blockers: []
-  next_action: Run a deterministic semantic smoke evaluation and audit whether the
-    contract is sufficient for candidate/oracle comparison.
-  lifecycle:
-    source_readiness:
-      state: runtime_verified
-      meaningful_property: true
-      runtime_report: &id235
-        path: registry/simple-evaluator-tcp-connection-establishment-source-v3.json
-        sha256: 85b1b4199f62119126f43a6ebfaaa198068341aa2ac9ad9b0c8ebaa080945df3
-    simple_diagnostics:
-      state: partial
-      diagnostic_only: true
-      profile:
-        state: mismatch
-        compliant: false
-        expected: *id003
-        observed:
-          kind: upstream_artifact_smoke_diagnostic
-          toolchain_version: 1.7.4
-          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-          tlc_timeout_seconds_per_config: 120
-          workers: 1
-          max_heap_mb: null
-      reason_codes:
-      - profile_mismatch
-      - required_action_reachability_not_run
-      gates:
-        package: pass
-        sany: pass
-        original_tlc: pass
-        required_api: pass
-        action_coverage_observed: pass
-        required_action_reachability: not_run
-        basic_non_vacuity: pass
-      report: *id235
-    frontier_diagnostics:
-      state: agent_error
-      runs:
-      - agent: claude
-        model: claude-fable-5
-        seed: 1
-        status: infrastructure_error
-        termination_reason: agent_api_error
-        duration_seconds: 613.658
-        tokens_used: 34736
-        tool_calls: 2
-        candidate_present: false
-        report:
-          path: registry/frontier-diagnostic-tcp-connection-establishment-fable-seed1-v1.json
-          sha256: 6dc6b393ce66097f15fed0f1c27d7f5cf63fa0c45f964f9e6ed1afad7a9fc46a
-      - agent: claude
-        model: claude-fable-5
-        seed: 2
-        status: agent_error
-        termination_reason: token_limit
-        duration_seconds: 675.87
-        tokens_used: 267996
-        tool_calls: 4
-        candidate_present: false
-        report:
-          path: registry/frontier-diagnostic-tcp-connection-establishment-fable-seed2-v1.json
-          sha256: cb432f4ea1641e7af62cc28426a66ded046c3472a6eed3295b7f9d95735cc1f0
-    mechanical_binding:
-      state: exact
-      contract: *id236
-      components:
-        observable_state: present
-        init_next: present
-        constants_and_finite_config: present
-        configured_constraints: exact
-    exact_source_identity:
-      state: exact_config_pass
-      report:
-        path: registry/declared-surface-tcp-replacement-v5.json
-        sha256: 7323627195d735c36abc9900688df6722f4677bcd80669af6bae2911b25ef0ec
-      directions:
-        candidate_behavior_in_oracle:
-          depth: 14
-          distinct_states: 1182
-          duration_seconds: 0.786914501
-          states_generated: 4388
-          verdict: pass
-        oracle_behavior_in_candidate:
-          depth: 14
-          distinct_states: 1182
-          duration_seconds: 0.838140208
-          states_generated: 4388
-          verdict: pass
-    calibration:
-      state: not_started
-      decision: null
-      blockers:
-      - missing_calibration_decision
-    replacement:
-      state: not_needed
-      reason_codes: []
-    official_score:
-      eligible: false
-      blockers:
-      - calibration_not_accepted
-- task_id: teaching-concurrency-simple-regular
-  domain: concurrent
-  category: concurrent_transactions_misc
-  manifest_path: breadth-tasks/teaching-concurrency-simple-regular/breadth-task.yaml
-  classification: contract_mapping_available
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: specifications/TeachingConcurrency/SimpleRegular.tla
-      local_path: breadth-tasks/teaching-concurrency-simple-regular/upstream/specifications/TeachingConcurrency/SimpleRegular.tla
-      sha256: bf3872f04d71f7b80fcb55cecd07bf1b38fac3861fbb3452eb179c593c1bcdb5
-    imported_configs:
-      count: 1
-      files:
-      - upstream_path: specifications/TeachingConcurrency/SimpleRegular.cfg
-        local_path: breadth-tasks/teaching-concurrency-simple-regular/upstream/specifications/TeachingConcurrency/SimpleRegular.cfg
-        sha256: 8520b95eddae24778e6f099010d8da0b25ab6667c32a0284b2e16e9528924960
-    observable_interface:
-      present: true
-      path: breadth-tasks/teaching-concurrency-simple-regular/observable-interface.yaml
-    finite_evaluation_dossier:
-      present: true
-      path: breadth-tasks/teaching-concurrency-simple-regular/finite-evaluation-dossier.yaml
-    semantic_contract: &id237
-      present: true
-      path: breadth-tasks/teaching-concurrency-simple-regular/semantic-contract.yaml
-  semantic_blockers: []
-  release_blockers: []
-  next_action: Run a deterministic semantic smoke evaluation and audit whether the
-    contract is sufficient for candidate/oracle comparison.
-  lifecycle:
-    source_readiness:
-      state: bounded_config_imported
-      meaningful_property: true
-      runtime_report: null
-    simple_diagnostics:
-      state: not_run
-      diagnostic_only: true
-      profile:
-        state: missing
-        compliant: false
-        expected: *id003
-        observed: null
-      reason_codes:
-      - report_missing
-      gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
-        required_api: not_run
-        action_coverage_observed: not_run
-        required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
-    frontier_diagnostics:
-      state: not_recorded
-      runs: []
-    mechanical_binding:
-      state: present_unvalidated
-      contract: *id237
-      components:
-        observable_state: present
-        init_next: present
-        constants_and_finite_config: present
-        configured_constraints: needs_review
-    exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
-      report:
-        path: registry/declared-surface-gold-probe-smallest10-v3.json
-        sha256: 0ba30c70ec739ccd01764c5c78fcf5041608f2107a252e08c6eeeff84c58a942
-      directions:
-        candidate_behavior_in_oracle:
-          depth: 25
-          distinct_states: 277726
-          duration_seconds: 5.909082503000036
-          states_generated: 1732502
-          verdict: pass
-        oracle_behavior_in_candidate:
-          depth: 25
-          distinct_states: 277726
-          duration_seconds: 5.929040085999986
-          states_generated: 1732502
-          verdict: pass
-    calibration:
-      state: not_started
-      decision: null
-      blockers:
-      - missing_calibration_decision
-    replacement:
-      state: not_needed
-      reason_codes: []
-    official_score:
-      eligible: false
-      blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
-      - calibration_not_accepted
-- task_id: two-phase-commit-btm
-  domain: distributed
-  category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/two-phase-commit-btm/breadth-task.yaml
-  classification: bounded_config_available
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: specifications/transaction_commit/2PCwithBTM.tla
-      local_path: breadth-tasks/two-phase-commit-btm/upstream/specifications/transaction_commit/2PCwithBTM.tla
-      sha256: ea518313d91f44080ddd8a062439e24be52c6851173952558436124f35227198
-    imported_configs:
-      count: 1
-      files:
-      - upstream_path: specifications/transaction_commit/2PCwithBTM.cfg
-        local_path: breadth-tasks/two-phase-commit-btm/upstream/specifications/transaction_commit/2PCwithBTM.cfg
-        sha256: 3da95f63bdd374311f671f5cda8c0504517fa910811f7491ac9c96482c3a55d7
-    observable_interface:
-      present: false
-      path: null
-    finite_evaluation_dossier:
-      present: false
-      path: null
-    semantic_contract: &id238
-      present: false
-      path: null
-  semantic_blockers:
-  - missing_observable_interface
-  - missing_finite_evaluation_dossier
-  - missing_semantic_contract
-  release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
-  lifecycle:
-    source_readiness:
-      state: bounded_config_imported
-      meaningful_property: true
-      runtime_report: null
-    simple_diagnostics:
-      state: not_run
-      diagnostic_only: true
-      profile:
-        state: missing
-        compliant: false
-        expected: *id003
-        observed: null
-      reason_codes:
-      - report_missing
-      gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
-        required_api: not_run
-        action_coverage_observed: not_run
-        required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
-    frontier_diagnostics:
-      state: not_recorded
-      runs: []
-    mechanical_binding:
-      state: absent
-      contract: *id238
-      components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
-    exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
-    calibration:
-      state: not_started
-      decision: null
-      blockers:
-      - missing_calibration_decision
-    replacement:
-      state: not_needed
-      reason_codes: []
-    official_score:
-      eligible: false
-      blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
-      - calibration_not_accepted
-- task_id: ubisoft-task-scheduler
-  domain: concurrent
-  category: scheduling_work_stealing_barriers
-  manifest_path: breadth-tasks/ubisoft-task-scheduler/breadth-task.yaml
-  classification: bounded_config_available
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: tla/TaskScheduler.tla
-      local_path: breadth-tasks/ubisoft-task-scheduler/upstream/tla/TaskScheduler.tla
-      sha256: be8a61139cb2ad3f99b1dbc379fa0deedc42c9da1e300dbb20e117bc2946cc63
-    imported_configs:
-      count: 1
-      files:
-      - upstream_path: tla/TaskScheduler.cfg
-        local_path: breadth-tasks/ubisoft-task-scheduler/upstream/tla/TaskScheduler.cfg
-        sha256: 6e62487b978b2f09608eebfad1903e967fa65f0d45ba0325d71c7406645391e3
-    observable_interface:
-      present: false
-      path: null
-    finite_evaluation_dossier:
-      present: false
-      path: null
-    semantic_contract: &id239
-      present: false
-      path: null
-  semantic_blockers:
-  - missing_observable_interface
-  - missing_finite_evaluation_dossier
-  - missing_semantic_contract
-  release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
-  lifecycle:
-    source_readiness:
-      state: bounded_config_imported
-      meaningful_property: true
-      runtime_report: null
-    simple_diagnostics:
-      state: not_run
-      diagnostic_only: true
-      profile:
-        state: missing
-        compliant: false
-        expected: *id003
-        observed: null
-      reason_codes:
-      - report_missing
-      gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
-        required_api: not_run
-        action_coverage_observed: not_run
-        required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
-    frontier_diagnostics:
-      state: not_recorded
-      runs: []
-    mechanical_binding:
-      state: absent
-      contract: *id239
-      components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
-    exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
-    calibration:
-      state: not_started
-      decision: null
-      blockers:
-      - missing_calibration_decision
-    replacement:
-      state: not_needed
-      reason_codes: []
-    official_score:
-      eligible: false
-      blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
-      - calibration_not_accepted
-- task_id: unreliable-failure-detector
-  domain: distributed
-  category: election_membership_clocks_snapshots_termination
-  manifest_path: breadth-tasks/unreliable-failure-detector/breadth-task.yaml
-  classification: bounded_config_available
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: specifications/detector_chan96/EnvironmentController.tla
-      local_path: breadth-tasks/unreliable-failure-detector/upstream/specifications/detector_chan96/EnvironmentController.tla
-      sha256: 27d4468fd8dae883b066b2e9aba0b3bae1402260e373362ed7b79935c0480372
-    imported_configs:
-      count: 1
-      files:
-      - upstream_path: specifications/detector_chan96/EnvironmentController.cfg
-        local_path: breadth-tasks/unreliable-failure-detector/upstream/specifications/detector_chan96/EnvironmentController.cfg
-        sha256: 1cb9f21665fbe58dcc90cf0d05d99f69e8c87a01258d58c5cb952168ff2a3388
     observable_interface:
       present: false
       path: null
@@ -13805,6 +13208,684 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+- task_id: synchronous-termination-abstraction
+  domain: distributed
+  category: election_membership_clocks_snapshots_termination
+  manifest_path: breadth-tasks/synchronous-termination-abstraction/breadth-task.yaml
+  classification: contract_mapping_available
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: specifications/ewd840/SyncTerminationDetection.tla
+      local_path: breadth-tasks/synchronous-termination-abstraction/upstream/specifications/ewd840/SyncTerminationDetection.tla
+      sha256: 3626ab87e7431a7c07cf0f92b442fdf38363e6d7a9928f2391476c54a1e4fb2e
+    imported_configs:
+      count: 1
+      files:
+      - upstream_path: specifications/ewd840/SyncTerminationDetection.cfg
+        local_path: breadth-tasks/synchronous-termination-abstraction/upstream/specifications/ewd840/SyncTerminationDetection.cfg
+        sha256: 0104252f7449f44816f49557acd98183f054642c95987f56a07ab64a95623ce7
+    observable_interface:
+      present: true
+      path: breadth-tasks/synchronous-termination-abstraction/observable-interface.yaml
+    finite_evaluation_dossier:
+      present: true
+      path: breadth-tasks/synchronous-termination-abstraction/finite-evaluation-dossier.yaml
+    semantic_contract: &id241
+      present: true
+      path: breadth-tasks/synchronous-termination-abstraction/semantic-contract.yaml
+  semantic_blockers: []
+  release_blockers: []
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
+  lifecycle:
+    source_readiness:
+      state: bounded_config_imported
+      meaningful_property: true
+      runtime_report: null
+    simple_diagnostics:
+      state: not_run
+      diagnostic_only: true
+      profile:
+        state: missing
+        compliant: false
+        expected: *id003
+        observed: null
+      reason_codes:
+      - report_missing
+      gates:
+        package: not_run
+        sany: not_run
+        original_tlc: not_run
+        required_api: not_run
+        action_coverage_observed: not_run
+        required_action_reachability: not_run
+        basic_non_vacuity: not_run
+      report: null
+    frontier_diagnostics:
+      state: not_recorded
+      runs: []
+    mechanical_binding:
+      state: present_unvalidated
+      contract: *id241
+      components:
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
+        configured_constraints: needs_review
+    exact_source_identity:
+      state: legacy_pass_needs_exact_config_review
+      report:
+        path: registry/declared-surface-gold-probe-smallest10.json
+        sha256: e8cc1e767f2872f24f30590ca9bf971b1b101a1f4842ed3921a5486f0186f743
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 1
+          distinct_states: 129
+          duration_seconds: 0.6710109169999896
+          states_generated: 3851
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 1
+          distinct_states: 129
+          duration_seconds: 0.6990567920000217
+          states_generated: 3851
+          verdict: pass
+    calibration:
+      state: not_started
+      decision: null
+      blockers:
+      - missing_calibration_decision
+    replacement:
+      state: not_needed
+      reason_codes: []
+    official_score:
+      eligible: false
+      blockers:
+      - mechanical_binding_not_exact
+      - exact_source_identity_not_passed
+      - calibration_not_accepted
+- task_id: synchronous-termination-apalache-instance
+  domain: distributed
+  category: election_membership_clocks_snapshots_termination
+  manifest_path: breadth-tasks/synchronous-termination-apalache-instance/breadth-task.yaml
+  classification: contract_mapping_available
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: specifications/ewd840/APSyncTerminationDetection.tla
+      local_path: breadth-tasks/synchronous-termination-apalache-instance/upstream/specifications/ewd840/APSyncTerminationDetection.tla
+      sha256: 08cee0501a38644345ca7d61ec7e7b7b20c445d3c6251a94834c2818890f24ae
+    imported_configs:
+      count: 1
+      files:
+      - upstream_path: specifications/ewd840/APSyncTerminationDetection.cfg
+        local_path: breadth-tasks/synchronous-termination-apalache-instance/upstream/specifications/ewd840/APSyncTerminationDetection.cfg
+        sha256: 879310a1345b8a14ecf78d7c5ddd2523b5b183a23bac3555be374514f175b5dd
+    observable_interface:
+      present: true
+      path: breadth-tasks/synchronous-termination-apalache-instance/observable-interface.yaml
+    finite_evaluation_dossier:
+      present: true
+      path: breadth-tasks/synchronous-termination-apalache-instance/finite-evaluation-dossier.yaml
+    semantic_contract: &id242
+      present: true
+      path: breadth-tasks/synchronous-termination-apalache-instance/semantic-contract.yaml
+  semantic_blockers: []
+  release_blockers: []
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
+  lifecycle:
+    source_readiness:
+      state: bounded_config_imported
+      meaningful_property: true
+      runtime_report: null
+    simple_diagnostics:
+      state: not_run
+      diagnostic_only: true
+      profile:
+        state: missing
+        compliant: false
+        expected: *id003
+        observed: null
+      reason_codes:
+      - report_missing
+      gates:
+        package: not_run
+        sany: not_run
+        original_tlc: not_run
+        required_api: not_run
+        action_coverage_observed: not_run
+        required_action_reachability: not_run
+        basic_non_vacuity: not_run
+      report: null
+    frontier_diagnostics:
+      state: not_recorded
+      runs: []
+    mechanical_binding:
+      state: present_unvalidated
+      contract: *id242
+      components:
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
+        configured_constraints: needs_review
+    exact_source_identity:
+      state: legacy_pass_needs_exact_config_review
+      report:
+        path: registry/declared-surface-sany-export-first10-v1.json
+        sha256: a4bd3c63eb470156c93e530bb30c601134c8b5725b34f8e925a5aef876cfa366
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 1
+          distinct_states: 129
+          duration_seconds: 0.671831042000008
+          states_generated: 3851
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 1
+          distinct_states: 129
+          duration_seconds: 0.6679940419999753
+          states_generated: 3851
+          verdict: pass
+    calibration:
+      state: not_started
+      decision: null
+      blockers:
+      - missing_calibration_decision
+    replacement:
+      state: not_needed
+      reason_codes: []
+    official_score:
+      eligible: false
+      blockers:
+      - mechanical_binding_not_exact
+      - exact_source_identity_not_passed
+      - calibration_not_accepted
+- task_id: tcp-connection-establishment
+  domain: distributed
+  category: reconfiguration_topology_coordination
+  manifest_path: breadth-tasks/tcp-connection-establishment/breadth-task.yaml
+  classification: contract_mapping_available
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: specifications/tcp/MCtcp.tla
+      local_path: breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla
+      sha256: 7b8b8167e2bd0ab8991168afd4a1c057906939ffb6166cd93ea283fe002c606e
+    imported_configs:
+      count: 1
+      files:
+      - upstream_path: specifications/tcp/MCtcp.cfg
+        local_path: breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.cfg
+        sha256: bcff6863df5e5bb08459ce22596c03ab988dd28fea3cfd5b0be2266ea0ca6876
+    observable_interface:
+      present: true
+      path: breadth-tasks/tcp-connection-establishment/observable-interface.yaml
+    finite_evaluation_dossier:
+      present: false
+      path: null
+    semantic_contract: &id244
+      present: true
+      path: breadth-tasks/tcp-connection-establishment/semantic-contract.yaml
+  semantic_blockers:
+  - missing_finite_evaluation_dossier
+  release_blockers: []
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
+  lifecycle:
+    source_readiness:
+      state: runtime_verified
+      meaningful_property: true
+      runtime_report: &id243
+        path: registry/simple-evaluator-tcp-connection-establishment-source-v3.json
+        sha256: 85b1b4199f62119126f43a6ebfaaa198068341aa2ac9ad9b0c8ebaa080945df3
+    simple_diagnostics:
+      state: partial
+      diagnostic_only: true
+      profile:
+        state: mismatch
+        compliant: false
+        expected: *id003
+        observed:
+          kind: upstream_artifact_smoke_diagnostic
+          toolchain_version: 1.7.4
+          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+          tlc_timeout_seconds_per_config: 120
+          workers: 1
+          max_heap_mb: null
+      reason_codes:
+      - profile_mismatch
+      - required_action_reachability_not_run
+      gates:
+        package: pass
+        sany: pass
+        original_tlc: pass
+        required_api: pass
+        action_coverage_observed: pass
+        required_action_reachability: not_run
+        basic_non_vacuity: pass
+      report: *id243
+    frontier_diagnostics:
+      state: agent_error
+      runs:
+      - agent: claude
+        model: claude-fable-5
+        seed: 1
+        status: infrastructure_error
+        termination_reason: agent_api_error
+        duration_seconds: 613.658
+        tokens_used: 34736
+        tool_calls: 2
+        candidate_present: false
+        report:
+          path: registry/frontier-diagnostic-tcp-connection-establishment-fable-seed1-v1.json
+          sha256: 6dc6b393ce66097f15fed0f1c27d7f5cf63fa0c45f964f9e6ed1afad7a9fc46a
+      - agent: claude
+        model: claude-fable-5
+        seed: 2
+        status: agent_error
+        termination_reason: token_limit
+        duration_seconds: 675.87
+        tokens_used: 267996
+        tool_calls: 4
+        candidate_present: false
+        report:
+          path: registry/frontier-diagnostic-tcp-connection-establishment-fable-seed2-v1.json
+          sha256: cb432f4ea1641e7af62cc28426a66ded046c3472a6eed3295b7f9d95735cc1f0
+    mechanical_binding:
+      state: exact
+      contract: *id244
+      components:
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
+        configured_constraints: exact
+    exact_source_identity:
+      state: exact_config_pass
+      report:
+        path: registry/declared-surface-tcp-replacement-v5.json
+        sha256: 7323627195d735c36abc9900688df6722f4677bcd80669af6bae2911b25ef0ec
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 14
+          distinct_states: 1182
+          duration_seconds: 0.786914501
+          states_generated: 4388
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 14
+          distinct_states: 1182
+          duration_seconds: 0.838140208
+          states_generated: 4388
+          verdict: pass
+    calibration:
+      state: not_started
+      decision: null
+      blockers:
+      - missing_calibration_decision
+    replacement:
+      state: not_needed
+      reason_codes: []
+    official_score:
+      eligible: false
+      blockers:
+      - calibration_not_accepted
+- task_id: teaching-concurrency-simple-regular
+  domain: concurrent
+  category: concurrent_transactions_misc
+  manifest_path: breadth-tasks/teaching-concurrency-simple-regular/breadth-task.yaml
+  classification: contract_mapping_available
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: specifications/TeachingConcurrency/SimpleRegular.tla
+      local_path: breadth-tasks/teaching-concurrency-simple-regular/upstream/specifications/TeachingConcurrency/SimpleRegular.tla
+      sha256: bf3872f04d71f7b80fcb55cecd07bf1b38fac3861fbb3452eb179c593c1bcdb5
+    imported_configs:
+      count: 1
+      files:
+      - upstream_path: specifications/TeachingConcurrency/SimpleRegular.cfg
+        local_path: breadth-tasks/teaching-concurrency-simple-regular/upstream/specifications/TeachingConcurrency/SimpleRegular.cfg
+        sha256: 8520b95eddae24778e6f099010d8da0b25ab6667c32a0284b2e16e9528924960
+    observable_interface:
+      present: true
+      path: breadth-tasks/teaching-concurrency-simple-regular/observable-interface.yaml
+    finite_evaluation_dossier:
+      present: true
+      path: breadth-tasks/teaching-concurrency-simple-regular/finite-evaluation-dossier.yaml
+    semantic_contract: &id245
+      present: true
+      path: breadth-tasks/teaching-concurrency-simple-regular/semantic-contract.yaml
+  semantic_blockers: []
+  release_blockers: []
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
+  lifecycle:
+    source_readiness:
+      state: bounded_config_imported
+      meaningful_property: true
+      runtime_report: null
+    simple_diagnostics:
+      state: not_run
+      diagnostic_only: true
+      profile:
+        state: missing
+        compliant: false
+        expected: *id003
+        observed: null
+      reason_codes:
+      - report_missing
+      gates:
+        package: not_run
+        sany: not_run
+        original_tlc: not_run
+        required_api: not_run
+        action_coverage_observed: not_run
+        required_action_reachability: not_run
+        basic_non_vacuity: not_run
+      report: null
+    frontier_diagnostics:
+      state: not_recorded
+      runs: []
+    mechanical_binding:
+      state: present_unvalidated
+      contract: *id245
+      components:
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
+        configured_constraints: needs_review
+    exact_source_identity:
+      state: legacy_pass_needs_exact_config_review
+      report:
+        path: registry/declared-surface-gold-probe-smallest10-v3.json
+        sha256: 0ba30c70ec739ccd01764c5c78fcf5041608f2107a252e08c6eeeff84c58a942
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 25
+          distinct_states: 277726
+          duration_seconds: 5.909082503000036
+          states_generated: 1732502
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 25
+          distinct_states: 277726
+          duration_seconds: 5.929040085999986
+          states_generated: 1732502
+          verdict: pass
+    calibration:
+      state: not_started
+      decision: null
+      blockers:
+      - missing_calibration_decision
+    replacement:
+      state: not_needed
+      reason_codes: []
+    official_score:
+      eligible: false
+      blockers:
+      - mechanical_binding_not_exact
+      - exact_source_identity_not_passed
+      - calibration_not_accepted
+- task_id: two-phase-commit-btm
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  manifest_path: breadth-tasks/two-phase-commit-btm/breadth-task.yaml
+  classification: bounded_config_available
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: specifications/transaction_commit/2PCwithBTM.tla
+      local_path: breadth-tasks/two-phase-commit-btm/upstream/specifications/transaction_commit/2PCwithBTM.tla
+      sha256: ea518313d91f44080ddd8a062439e24be52c6851173952558436124f35227198
+    imported_configs:
+      count: 1
+      files:
+      - upstream_path: specifications/transaction_commit/2PCwithBTM.cfg
+        local_path: breadth-tasks/two-phase-commit-btm/upstream/specifications/transaction_commit/2PCwithBTM.cfg
+        sha256: 3da95f63bdd374311f671f5cda8c0504517fa910811f7491ac9c96482c3a55d7
+    observable_interface:
+      present: false
+      path: null
+    finite_evaluation_dossier:
+      present: false
+      path: null
+    semantic_contract: &id246
+      present: false
+      path: null
+  semantic_blockers:
+  - missing_observable_interface
+  - missing_finite_evaluation_dossier
+  - missing_semantic_contract
+  release_blockers: []
+  next_action: Curate an observable interface and finite evaluation dossier before
+    attempting candidate/oracle semantic comparison.
+  lifecycle:
+    source_readiness:
+      state: bounded_config_imported
+      meaningful_property: true
+      runtime_report: null
+    simple_diagnostics:
+      state: not_run
+      diagnostic_only: true
+      profile:
+        state: missing
+        compliant: false
+        expected: *id003
+        observed: null
+      reason_codes:
+      - report_missing
+      gates:
+        package: not_run
+        sany: not_run
+        original_tlc: not_run
+        required_api: not_run
+        action_coverage_observed: not_run
+        required_action_reachability: not_run
+        basic_non_vacuity: not_run
+      report: null
+    frontier_diagnostics:
+      state: not_recorded
+      runs: []
+    mechanical_binding:
+      state: absent
+      contract: *id246
+      components:
+        observable_state: missing
+        init_next: missing
+        constants_and_finite_config: missing
+        configured_constraints: needs_review
+    exact_source_identity:
+      state: not_run
+      report: null
+      directions: {}
+    calibration:
+      state: not_started
+      decision: null
+      blockers:
+      - missing_calibration_decision
+    replacement:
+      state: not_needed
+      reason_codes: []
+    official_score:
+      eligible: false
+      blockers:
+      - mechanical_binding_not_exact
+      - exact_source_identity_not_passed
+      - calibration_not_accepted
+- task_id: ubisoft-task-scheduler
+  domain: concurrent
+  category: scheduling_work_stealing_barriers
+  manifest_path: breadth-tasks/ubisoft-task-scheduler/breadth-task.yaml
+  classification: bounded_config_available
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: tla/TaskScheduler.tla
+      local_path: breadth-tasks/ubisoft-task-scheduler/upstream/tla/TaskScheduler.tla
+      sha256: be8a61139cb2ad3f99b1dbc379fa0deedc42c9da1e300dbb20e117bc2946cc63
+    imported_configs:
+      count: 1
+      files:
+      - upstream_path: tla/TaskScheduler.cfg
+        local_path: breadth-tasks/ubisoft-task-scheduler/upstream/tla/TaskScheduler.cfg
+        sha256: 6e62487b978b2f09608eebfad1903e967fa65f0d45ba0325d71c7406645391e3
+    observable_interface:
+      present: false
+      path: null
+    finite_evaluation_dossier:
+      present: false
+      path: null
+    semantic_contract: &id247
+      present: false
+      path: null
+  semantic_blockers:
+  - missing_observable_interface
+  - missing_finite_evaluation_dossier
+  - missing_semantic_contract
+  release_blockers: []
+  next_action: Curate an observable interface and finite evaluation dossier before
+    attempting candidate/oracle semantic comparison.
+  lifecycle:
+    source_readiness:
+      state: bounded_config_imported
+      meaningful_property: true
+      runtime_report: null
+    simple_diagnostics:
+      state: not_run
+      diagnostic_only: true
+      profile:
+        state: missing
+        compliant: false
+        expected: *id003
+        observed: null
+      reason_codes:
+      - report_missing
+      gates:
+        package: not_run
+        sany: not_run
+        original_tlc: not_run
+        required_api: not_run
+        action_coverage_observed: not_run
+        required_action_reachability: not_run
+        basic_non_vacuity: not_run
+      report: null
+    frontier_diagnostics:
+      state: not_recorded
+      runs: []
+    mechanical_binding:
+      state: absent
+      contract: *id247
+      components:
+        observable_state: missing
+        init_next: missing
+        constants_and_finite_config: missing
+        configured_constraints: needs_review
+    exact_source_identity:
+      state: not_run
+      report: null
+      directions: {}
+    calibration:
+      state: not_started
+      decision: null
+      blockers:
+      - missing_calibration_decision
+    replacement:
+      state: not_needed
+      reason_codes: []
+    official_score:
+      eligible: false
+      blockers:
+      - mechanical_binding_not_exact
+      - exact_source_identity_not_passed
+      - calibration_not_accepted
+- task_id: unreliable-failure-detector
+  domain: distributed
+  category: election_membership_clocks_snapshots_termination
+  manifest_path: breadth-tasks/unreliable-failure-detector/breadth-task.yaml
+  classification: bounded_config_available
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: specifications/detector_chan96/EnvironmentController.tla
+      local_path: breadth-tasks/unreliable-failure-detector/upstream/specifications/detector_chan96/EnvironmentController.tla
+      sha256: 27d4468fd8dae883b066b2e9aba0b3bae1402260e373362ed7b79935c0480372
+    imported_configs:
+      count: 1
+      files:
+      - upstream_path: specifications/detector_chan96/EnvironmentController.cfg
+        local_path: breadth-tasks/unreliable-failure-detector/upstream/specifications/detector_chan96/EnvironmentController.cfg
+        sha256: 1cb9f21665fbe58dcc90cf0d05d99f69e8c87a01258d58c5cb952168ff2a3388
+    observable_interface:
+      present: false
+      path: null
+    finite_evaluation_dossier:
+      present: false
+      path: null
+    semantic_contract: &id248
+      present: false
+      path: null
+  semantic_blockers:
+  - missing_observable_interface
+  - missing_finite_evaluation_dossier
+  - missing_semantic_contract
+  release_blockers: []
+  next_action: Curate an observable interface and finite evaluation dossier before
+    attempting candidate/oracle semantic comparison.
+  lifecycle:
+    source_readiness:
+      state: bounded_config_imported
+      meaningful_property: true
+      runtime_report: null
+    simple_diagnostics:
+      state: not_run
+      diagnostic_only: true
+      profile:
+        state: missing
+        compliant: false
+        expected: *id003
+        observed: null
+      reason_codes:
+      - report_missing
+      gates:
+        package: not_run
+        sany: not_run
+        original_tlc: not_run
+        required_api: not_run
+        action_coverage_observed: not_run
+        required_action_reachability: not_run
+        basic_non_vacuity: not_run
+      report: null
+    frontier_diagnostics:
+      state: not_recorded
+      runs: []
+    mechanical_binding:
+      state: absent
+      contract: *id248
+      components:
+        observable_state: missing
+        init_next: missing
+        constants_and_finite_config: missing
+        configured_constraints: needs_review
+    exact_source_identity:
+      state: not_run
+      report: null
+      directions: {}
+    calibration:
+      state: not_started
+      decision: null
+      blockers:
+      - missing_calibration_decision
+    replacement:
+      state: not_needed
+      reason_codes: []
+    official_score:
+      eligible: false
+      blockers:
+      - mechanical_binding_not_exact
+      - exact_source_identity_not_passed
+      - calibration_not_accepted
 - task_id: voucher-transaction-lifecycle
   domain: concurrent
   category: concurrent_transactions_misc
@@ -13828,7 +13909,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/voucher-transaction-lifecycle/finite-evaluation-dossier.yaml
-    semantic_contract: &id241
+    semantic_contract: &id249
       present: true
       path: breadth-tasks/voucher-transaction-lifecycle/semantic-contract.yaml
   semantic_blockers:
@@ -13865,7 +13946,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id241
+      contract: *id249
       components:
         observable_state: present
         init_next: present
@@ -13926,7 +14007,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/vsr-revisited/finite-evaluation-dossier.yaml
-    semantic_contract: &id242
+    semantic_contract: &id250
       present: true
       path: breadth-tasks/vsr-revisited/semantic-contract.yaml
   semantic_blockers: []
@@ -13962,7 +14043,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id242
+      contract: *id250
       components:
         observable_state: present
         init_next: present
@@ -14009,7 +14090,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id243
+    semantic_contract: &id251
       present: true
       path: breadth-tasks/vsr-view-change-assume-new-view-change/semantic-contract.yaml
   semantic_blockers:
@@ -14046,7 +14127,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id243
+      contract: *id251
       components:
         observable_state: present
         init_next: present
@@ -14093,7 +14174,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id244
+    semantic_contract: &id252
       present: true
       path: breadth-tasks/vsr-view-change-incremental-resend/semantic-contract.yaml
   semantic_blockers:
@@ -14130,7 +14211,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id244
+      contract: *id252
       components:
         observable_state: present
         init_next: present
@@ -14177,7 +14258,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id245
+    semantic_contract: &id253
       present: true
       path: breadth-tasks/wasp-asynchronous-verifiable-secret-sharing/semantic-contract.yaml
   semantic_blockers:
@@ -14215,7 +14296,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id245
+      contract: *id253
       components:
         observable_state: present
         init_next: present
@@ -14276,7 +14357,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id246
+    semantic_contract: &id254
       present: true
       path: breadth-tasks/wasp-bracha-reliable-broadcast/semantic-contract.yaml
   semantic_blockers:
@@ -14314,7 +14395,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id246
+      contract: *id254
       components:
         observable_state: present
         init_next: present
@@ -14375,7 +14456,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id248
+    semantic_contract: &id256
       present: false
       path: null
   semantic_blockers:
@@ -14389,7 +14470,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id247
+      runtime_report: &id255
         path: breadth-tasks/wasp-consensus-journal-recovery/source-smoke.json
         sha256: b18ae39033735170c6ab1c49de791a6ba733973a0322af874cdca6ea6cfc6f96
     simple_diagnostics:
@@ -14418,13 +14499,13 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id247
+      report: *id255
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id248
+      contract: *id256
       components:
         observable_state: missing
         init_next: missing
@@ -14471,7 +14552,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id249
+    semantic_contract: &id257
       present: false
       path: null
   semantic_blockers:
@@ -14510,7 +14591,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id249
+      contract: *id257
       components:
         observable_state: missing
         init_next: missing
@@ -14557,7 +14638,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/yoyo-election-all-graphs/finite-evaluation-dossier.yaml
-    semantic_contract: &id250
+    semantic_contract: &id258
       present: true
       path: breadth-tasks/yoyo-election-all-graphs/semantic-contract.yaml
   semantic_blockers: []
@@ -14593,7 +14674,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id250
+      contract: *id258
       components:
         observable_state: present
         init_next: present
@@ -14654,7 +14735,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/yoyo-election-with-pruning/finite-evaluation-dossier.yaml
-    semantic_contract: &id251
+    semantic_contract: &id259
       present: true
       path: breadth-tasks/yoyo-election-with-pruning/semantic-contract.yaml
   semantic_blockers: []
@@ -14690,7 +14771,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id251
+      contract: *id259
       components:
         observable_state: present
         init_next: present
@@ -14751,7 +14832,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/yoyo-election-without-pruning/finite-evaluation-dossier.yaml
-    semantic_contract: &id252
+    semantic_contract: &id260
       present: true
       path: breadth-tasks/yoyo-election-without-pruning/semantic-contract.yaml
   semantic_blockers: []
@@ -14787,7 +14868,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id252
+      contract: *id260
       components:
         observable_state: present
         init_next: present
