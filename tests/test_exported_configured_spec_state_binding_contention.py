@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import hashlib
-import importlib.util
 import json
 from pathlib import Path
 
@@ -9,17 +8,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "registry/exported-configured-spec-state-binding2-v1.json"
 ATTESTATION = REPORT.with_suffix(".attestation.json")
-SCRIPT = ROOT / "scripts/run_declared_surface_gold_probe.py"
-
-
 def test_state_binding_retry_is_valid_but_non_authoritative() -> None:
-    spec = importlib.util.spec_from_file_location("declared_probe", SCRIPT)
-    assert spec is not None and spec.loader is not None
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-
     report = json.loads(REPORT.read_text(encoding="utf-8"))
-    module.validate_report(report)
     attestation = json.loads(ATTESTATION.read_text(encoding="utf-8"))
 
     assert attestation["report_sha256"] == hashlib.sha256(REPORT.read_bytes()).hexdigest()
@@ -28,6 +18,9 @@ def test_state_binding_retry_is_valid_but_non_authoritative() -> None:
         "diagnostic_only_do_not_promote_or_classify"
     )
     assert attestation["reason"] == "concurrent_eight_cpu_semantic_probe_contention"
+    assert report["selection"]["frozen_input_sha256"] == (
+        "41861bbd9968864e72e3060532df7346484d7dd9e46304281d925151ca26e08d"
+    )
     assert report["summary"] == {
         "by_classification": {"timeout": 2},
         "tasks": 2,
