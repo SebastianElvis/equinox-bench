@@ -24,7 +24,7 @@ summary:
     byzantine_agreement_broadcast:
       meaningful_property_configured: 10
     concurrent_data_structures:
-      meaningful_property_configured: 14
+      meaningful_property_configured: 13
     concurrent_transactions_misc:
       meaningful_property_configured: 4
     consensus_smr:
@@ -34,7 +34,7 @@ summary:
     memory_reclamation:
       meaningful_property_configured: 8
     mutual_exclusion_locks:
-      meaningful_property_configured: 14
+      meaningful_property_configured: 15
     persistent_recoverable_concurrency:
       meaningful_property_configured: 8
     reconfiguration_topology_coordination:
@@ -846,109 +846,6 @@ tasks:
       name: CommittedRwOrderedSpecLinearizableInv
     parse_errors: []
   reason: At least one configured invariant or temporal property is not type-only.
-- task_id: ccf-raft-model-checking
-  domain: distributed
-  category: consensus_smr
-  manifest_path: breadth-tasks/ccf-raft-model-checking/breadth-task.yaml
-  classification: meaningful_property_configured
-  meaningful_property_names:
-  - CandidateTermNotInLogInv
-  - CommitCommittableIndices
-  - CommittedLogAppendOnlyProp
-  - ElectionSafetyInv
-  - LeaderCompletenessInv
-  - LogConfigurationConsistentInv
-  - LogInv
-  - LogMatchingInv
-  - MatchIndexBoundedByLogInv
-  - MembershipStateConsistentInv
-  - MembershipStateTransitionsProp
-  - MonoLogInv
-  - MonoTermInv
-  - MonotonicMatchIndexProp
-  - MonotonicTermProp
-  - MoreThanOneLeaderInv
-  - NeverCommitEntryPrevTermsProp
-  - NoLeaderBeforeInitialTerm
-  - PendingBecomesFollowerProp
-  - PermittedLogChangesProp
-  - QuorumLogInv
-  - RefinementToAbsProp
-  - ReplicationInv
-  - RetiredCommittedInv
-  - RetirementCompletedAreRetirementCompletedInv
-  - RetirementCompletedNotInConfigsInv
-  - SignatureInv
-  - StateTransitionsProp
-  type_only_property_names:
-  - TypeInv
-  missing_config_paths: []
-  parse_errors: []
-  configs:
-  - upstream_path: tla/consensus/MCccfraft.cfg
-    local_path: breadth-tasks/ccf-raft-model-checking/upstream/tla/consensus/MCccfraft.cfg
-    sha256: 007a516cba06d233414054be94860cff0014c87001e952f84ab47a3a0f1c1b25
-    configured:
-    - kind: property
-      name: CommittedLogAppendOnlyProp
-    - kind: property
-      name: MonotonicTermProp
-    - kind: property
-      name: MonotonicMatchIndexProp
-    - kind: property
-      name: PermittedLogChangesProp
-    - kind: property
-      name: StateTransitionsProp
-    - kind: property
-      name: MembershipStateTransitionsProp
-    - kind: property
-      name: PendingBecomesFollowerProp
-    - kind: property
-      name: NeverCommitEntryPrevTermsProp
-    - kind: property
-      name: RefinementToAbsProp
-    - kind: invariant
-      name: LogInv
-    - kind: invariant
-      name: MoreThanOneLeaderInv
-    - kind: invariant
-      name: CandidateTermNotInLogInv
-    - kind: invariant
-      name: ElectionSafetyInv
-    - kind: invariant
-      name: LogMatchingInv
-    - kind: invariant
-      name: QuorumLogInv
-    - kind: invariant
-      name: LeaderCompletenessInv
-    - kind: invariant
-      name: SignatureInv
-    - kind: invariant
-      name: TypeInv
-    - kind: invariant
-      name: MonoTermInv
-    - kind: invariant
-      name: MonoLogInv
-    - kind: invariant
-      name: NoLeaderBeforeInitialTerm
-    - kind: invariant
-      name: LogConfigurationConsistentInv
-    - kind: invariant
-      name: MembershipStateConsistentInv
-    - kind: invariant
-      name: CommitCommittableIndices
-    - kind: invariant
-      name: ReplicationInv
-    - kind: invariant
-      name: RetiredCommittedInv
-    - kind: invariant
-      name: RetirementCompletedNotInConfigsInv
-    - kind: invariant
-      name: RetirementCompletedAreRetirementCompletedInv
-    - kind: invariant
-      name: MatchIndexBoundedByLogInv
-    parse_errors: []
-  reason: At least one configured invariant or temporal property is not type-only.
 - task_id: cf1s-one-step-crash-consensus
   domain: distributed
   category: consensus_smr
@@ -1595,25 +1492,6 @@ tasks:
       name: Liveliness
     parse_errors: []
   reason: At least one configured invariant or temporal property is not type-only.
-- task_id: disruptor-mpmc-apalache
-  domain: concurrent
-  category: concurrent_data_structures
-  manifest_path: breadth-tasks/disruptor-mpmc-apalache/breadth-task.yaml
-  classification: meaningful_property_configured
-  meaningful_property_names:
-  - NoDataRaces
-  type_only_property_names: []
-  missing_config_paths: []
-  parse_errors: []
-  configs:
-  - upstream_path: specifications/Disruptor/APDisruptor_MPMC.cfg
-    local_path: breadth-tasks/disruptor-mpmc-apalache/upstream/specifications/Disruptor/APDisruptor_MPMC.cfg
-    sha256: 50dd4ce685423dd63d0bf0a96739356bb2eb833c317c16920d6b86d4e7d1f393
-    configured:
-    - kind: invariant
-      name: NoDataRaces
-    parse_errors: []
-  reason: At least one configured invariant or temporal property is not type-only.
 - task_id: disruptor-spmc
   domain: concurrent
   category: concurrent_data_structures
@@ -1678,92 +1556,6 @@ tasks:
       name: TypeOK
     - kind: invariant
       name: AncestorProperties
-    parse_errors: []
-  reason: At least one configured invariant or temporal property is not type-only.
-- task_id: etcd-raft-model-checking
-  domain: distributed
-  category: consensus_smr
-  manifest_path: breadth-tasks/etcd-raft-model-checking/breadth-task.yaml
-  classification: meaningful_property_configured
-  meaningful_property_names:
-  - CommittedIsDurableInv
-  - ElectionSafetyInv
-  - etcdSpec
-  - LeaderCompletenessInv
-  - LogInv
-  - LogMatchingInv
-  - MoreThanOneLeaderInv
-  - MoreUpToDateCorrectInv
-  - QuorumLogInv
-  - TraceMatched
-  type_only_property_names: []
-  missing_config_paths: []
-  parse_errors: []
-  configs:
-  - upstream_path: tla/MCetcdraft.cfg
-    local_path: breadth-tasks/etcd-raft-model-checking/upstream/tla/MCetcdraft.cfg
-    sha256: 5cc769549deb7acdf280a8b2600d87c88810c299f5102b15f5176f64a9ae04a9
-    configured:
-    - kind: invariant
-      name: LogInv
-    - kind: invariant
-      name: MoreThanOneLeaderInv
-    - kind: invariant
-      name: ElectionSafetyInv
-    - kind: invariant
-      name: LogMatchingInv
-    - kind: invariant
-      name: QuorumLogInv
-    - kind: invariant
-      name: MoreUpToDateCorrectInv
-    - kind: invariant
-      name: LeaderCompletenessInv
-    - kind: invariant
-      name: CommittedIsDurableInv
-    parse_errors: []
-  - upstream_path: tla/Traceetcdraft.cfg
-    local_path: breadth-tasks/etcd-raft-model-checking/upstream/tla/Traceetcdraft.cfg
-    sha256: f146d25a0311f6944f5f3b3a89dcd66409d7fc3aac9326373b7cebf70a0b1795
-    configured:
-    - kind: property
-      name: TraceMatched
-    - kind: property
-      name: etcdSpec
-    - kind: invariant
-      name: LogInv
-    - kind: invariant
-      name: MoreThanOneLeaderInv
-    - kind: invariant
-      name: ElectionSafetyInv
-    - kind: invariant
-      name: LogMatchingInv
-    - kind: invariant
-      name: QuorumLogInv
-    - kind: invariant
-      name: MoreUpToDateCorrectInv
-    - kind: invariant
-      name: LeaderCompletenessInv
-    - kind: invariant
-      name: CommittedIsDurableInv
-    parse_errors: []
-  - upstream_path: tla/etcdraft.cfg
-    local_path: breadth-tasks/etcd-raft-model-checking/upstream/tla/etcdraft.cfg
-    sha256: 0279cc6c7c100f622e30230ad56d383eb9d9bd8ac99c996fe707710106a9960e
-    configured:
-    - kind: invariant
-      name: LogInv
-    - kind: invariant
-      name: MoreThanOneLeaderInv
-    - kind: invariant
-      name: ElectionSafetyInv
-    - kind: invariant
-      name: LogMatchingInv
-    - kind: invariant
-      name: QuorumLogInv
-    - kind: invariant
-      name: MoreUpToDateCorrectInv
-    - kind: invariant
-      name: LeaderCompletenessInv
     parse_errors: []
   reason: At least one configured invariant or temporal property is not type-only.
 - task_id: evolv-bft-byzantine-core
@@ -2587,6 +2379,28 @@ tasks:
       name: BoundedNetwork
     - kind: invariant
       name: Mutex
+    parse_errors: []
+  reason: At least one configured invariant or temporal property is not type-only.
+- task_id: linux-qspinlock
+  domain: concurrent
+  category: mutual_exclusion_locks
+  manifest_path: breadth-tasks/linux-qspinlock/breadth-task.yaml
+  classification: meaningful_property_configured
+  meaningful_property_names:
+  - ExclInv
+  type_only_property_names:
+  - TypeInv
+  missing_config_paths: []
+  parse_errors: []
+  configs:
+  - upstream_path: qspinlock.cfg
+    local_path: breadth-tasks/linux-qspinlock/upstream/qspinlock.cfg
+    sha256: 00c69d45f0e992b170128f2c852a450aed12380593599b4c61ea31b457e8840a
+    configured:
+    - kind: invariant
+      name: TypeInv
+    - kind: invariant
+      name: ExclInv
     parse_errors: []
   reason: At least one configured invariant or temporal property is not type-only.
 - task_id: lock-based-linked-list-queue
@@ -4086,6 +3900,37 @@ tasks:
       name: SntMsg
     parse_errors: []
   reason: At least one configured invariant or temporal property is not type-only.
+- task_id: spanning-privilege-multivalue-safety
+  domain: distributed
+  category: consensus_smr
+  manifest_path: breadth-tasks/spanning-privilege-multivalue-safety/breadth-task.yaml
+  classification: meaningful_property_configured
+  meaningful_property_names:
+  - LastChosenOffsetSeparation
+  - PrivilegedProposerSeparation
+  - SingularityOfExercisedPrivilege
+  - WidestGapInLog
+  type_only_property_names:
+  - TypeOK
+  missing_config_paths: []
+  parse_errors: []
+  configs:
+  - upstream_path: SPSafe.cfg
+    local_path: breadth-tasks/spanning-privilege-multivalue-safety/upstream/SPSafe.cfg
+    sha256: b3a7d3592d86dec6fd6bf973cb86d87305db893d3a2debb0aac335cb3b4de2cf
+    configured:
+    - kind: invariant
+      name: TypeOK
+    - kind: invariant
+      name: PrivilegedProposerSeparation
+    - kind: invariant
+      name: SingularityOfExercisedPrivilege
+    - kind: invariant
+      name: LastChosenOffsetSeparation
+    - kind: invariant
+      name: WidestGapInLog
+    parse_errors: []
+  reason: At least one configured invariant or temporal property is not type-only.
 - task_id: spanning-tree-all-topologies
   domain: distributed
   category: reconfiguration_topology_coordination
@@ -4134,6 +3979,37 @@ tasks:
       name: Liveness
     - kind: property
       name: Safety
+    parse_errors: []
+  reason: At least one configured invariant or temporal property is not type-only.
+- task_id: spire-single-value-safety
+  domain: distributed
+  category: consensus_smr
+  manifest_path: breadth-tasks/spire-single-value-safety/breadth-task.yaml
+  classification: meaningful_property_configured
+  meaningful_property_names:
+  - ChosenRequiresEarlierUnprimedOffers
+  - Consistency
+  - Inv
+  - SingularPrimedPerRound
+  type_only_property_names:
+  - TypeOK
+  missing_config_paths: []
+  parse_errors: []
+  configs:
+  - upstream_path: SpireSafe.cfg
+    local_path: breadth-tasks/spire-single-value-safety/upstream/SpireSafe.cfg
+    sha256: 844916849e4bf94b9a3fe88d9f5c76e289d3d7d14cbd9c4dfff69ff1eb1ae71b
+    configured:
+    - kind: invariant
+      name: TypeOK
+    - kind: invariant
+      name: Inv
+    - kind: invariant
+      name: SingularPrimedPerRound
+    - kind: invariant
+      name: ChosenRequiresEarlierUnprimedOffers
+    - kind: invariant
+      name: Consistency
     parse_errors: []
   reason: At least one configured invariant or temporal property is not type-only.
 - task_id: split-waitset-blocking-queue
