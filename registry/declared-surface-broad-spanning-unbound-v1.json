@@ -1,0 +1,441 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [
+    {
+      "operator_export_candidate_rank": 1,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 90,
+      "task_id": "phantom-read-copy-update-memory-safety"
+    },
+    {
+      "operator_export_candidate_rank": 2,
+      "reason": "excluded_by_report",
+      "source_bytes": 92,
+      "task_id": "snapshot-isolation-key-value-store"
+    }
+  ],
+  "execution": {
+    "all_parser_supported_surfaces": true,
+    "audited_config_binding_retry": false,
+    "audited_configured_spec_alias_retry": false,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "config_binding_policy": "disabled",
+    "configured_spec_alias_policy": "disabled",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "source_grounded_sany_operator_export_v1",
+    "sany_operator_export_preflight": true,
+    "sequential": true,
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-21",
+  "official_pass": null,
+  "probe_version": "declared-surface-broad-spanning-unbound-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "9261a8a5e36b17de7fb0cf62d77963107ba6f69dab6b953c227894bc565beb96",
+    "classification": null,
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "exclude_reports": [
+      {
+        "path": "registry/declared-surface-broad-first1-v1.json",
+        "sha256": "969b5658a456406067bee1efba8b5f6ed264fb82ef764416fbdf55eaf2ad7ec5"
+      },
+      {
+        "path": "registry/declared-surface-config-binding-ckbtc-v1.json",
+        "sha256": "59ecb849603ccf3b403237b387d33f671cf24fbba5c0a2daac592fb540e0da4f"
+      },
+      {
+        "path": "registry/declared-surface-config-binding-retry-v1.json",
+        "sha256": "fe4bfbdc5b15e40c688ad9b39b69d7f10eca0d373aa21046c11acbb1e12dbc1e"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-btree-override-v1.json",
+        "sha256": "67047ca870fb6a1e78fa7631c389666c0dd70bb8a539977bccd5c3193603d121"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-btree-unbound-v1.json",
+        "sha256": "56b2f0b3dffe11ae186cd2a7dea49811e85f84def43183238d1b858fabc39452"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-collapse-alias-v1.json",
+        "sha256": "593d4931ca933d1dccfbef6c6d141daccb06daa93933140ee6aa14f371c38390"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-cosmos-alias-v1.json",
+        "sha256": "dba0c9a49225f9018e7f8cfa49b4be5288026cb1e72bf3a5b99c753937e21b16"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-eighth1-v1.json",
+        "sha256": "5b4e439151cb7a118666d0fc26a1b28bd9ba4fbae778d0769354f5a9af2da01e"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-fifth1-v1.json",
+        "sha256": "114bd5d75bd4854863b1c93a6f67950a74bd41db4078a7f0974408758cdb6ebe"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-first10-v1.json",
+        "sha256": "2b9f1ed4874820093e28bb99c9dadd01c52e589edbd8960c2e5b86bf438af2bf"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-fourth4-v1.json",
+        "sha256": "5e23c7fddd543a2b1f776bc81b1285434f5502c26800286a883c94639b553dd0"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-percolator-alias-v1.json",
+        "sha256": "b870c23f1efab473c8fbf26fb7d0cbd4e878474b3e308c99cd0fb8c0e552ed67"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-second5-v1.json",
+        "sha256": "51d2b36e807931f326564f011a880709d0c1a19825c91e744562c8b1691467d2"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-seventh1-v1.json",
+        "sha256": "4c98a7281f48631e695eb7dbc1724acb4d729a539f3688dfbc48f3254e7ce646"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-sixth1-v1.json",
+        "sha256": "caca86dbd12ec8e39fcb1c0d8f75a927a2fca40e6fad23b0866c67248b514f63"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-third4-v1.json",
+        "sha256": "57d76d4acf0ca0250e7df9c1226a379c4e81a854ffdda1668554ffd15d6bc81c"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10-v2.json",
+        "sha256": "c45d586820d3017fd5b7c8b9936894ad2a2c1d7915f49d500a22de33dcea1965"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10-v3.json",
+        "sha256": "0ba30c70ec739ccd01764c5c78fcf5041608f2107a252e08c6eeeff84c58a942"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10-v4.json",
+        "sha256": "c4378bce6fdbb36ce1b4930fb0696187e88444d729f1a54cda0f4ff6a7676a1f"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10-v5.json",
+        "sha256": "fa77413e977bd74b24b06c514ee0abda97039c3a015945f47223b6a187991e0a"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10.json",
+        "sha256": "e8cc1e767f2872f24f30590ca9bf971b1b101a1f4842ed3921a5486f0186f743"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest7-v6.json",
+        "sha256": "91dce10b5b07816aca9a3dce267bf78045580e7af7e711c300be2876d3bfbeed"
+      },
+      {
+        "path": "registry/declared-surface-ringmaster-operator-binding-retry-v1.json",
+        "sha256": "c002a0141f2d33e5560592f2a25d5e5f810ecd56069bdc65159a2bd0828bc501"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-binding-retry-v1.json",
+        "sha256": "1602cb135f1604a375f309640d3e4af08ece8da24f7b71075c34c189a0538bd8"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-binding-retry-v2.json",
+        "sha256": "3654e7cd03a3a160279dc92e5237bdf5c7db83228ffcf5712c9b14c820295df9"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-final1-v1.json",
+        "sha256": "80ec4dcf6a5f56e5f71fd20a52c7dff87b7a99da54347808440790961ba7aaf8"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-first10-v1.json",
+        "sha256": "a4bd3c63eb470156c93e530bb30c601134c8b5725b34f8e925a5aef876cfa366"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-next8-binding-retry-v1.json",
+        "sha256": "f60537f54238b9c5bb9dc33e172f7e028e2ae8e5b6db948badd1af5ce7341c8f"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-next8-binding-retry-v2.json",
+        "sha256": "b8232491e67f8c1140d9c8bed1d95f1f3dadcee6b2b6754a1840c133094160c2"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-next8-v2.json",
+        "sha256": "196d7a5baed2414f6b0077f77663b03d6734c0fc34d43d6cf5445206315c2904"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-state-retry-v1.json",
+        "sha256": "882b597935c9954abda1c9bd3108b6a91c17f64612f694e74865b40d2a77cd0b"
+      }
+    ],
+    "excluded_task_ids": [
+      "aiorwlock-current-production",
+      "asynchronous-byzantine-agreement",
+      "asynchronous-termination-abstraction",
+      "asyncio-lock-cancel-holder-bug",
+      "asyncio-lock-canceled-waiter-bug",
+      "asyncio-lock-canceled-waiter-fix",
+      "authenticated-byzantine-broadcast",
+      "auxiliary-variable-lock",
+      "azure-bufferpool-singleflight-recovery",
+      "azure-engine-reclamation-recovery",
+      "azure-fabric-completion-recovery",
+      "bookkeeper-ledger-recovery",
+      "bosco-byzantine-consensus",
+      "bosco-one-step-core",
+      "boulangerie-model-checker",
+      "bounded-blocking-queue",
+      "bounded-btree-operations",
+      "btree-key-value-store-core",
+      "byzantine-paxos-consensus",
+      "cartesi-optimistic-batch-recovery",
+      "cartesi-preemptive-batch-recovery",
+      "ccf-consistency-generic",
+      "ccf-multi-node-consistency",
+      "chameneos-concurrency-game",
+      "chang-roberts-ring-election-checker",
+      "cigarette-smokers-synchronization",
+      "cosmos-anomalies",
+      "crash-fault-folklore-broadcast",
+      "dfinity-ckbtc",
+      "dfinity-ii-migration",
+      "dfinity-ledger-archive",
+      "dfinity-people-parties",
+      "dining-philosophers",
+      "disruptor-mpmc",
+      "disruptor-mpmc-apalache",
+      "disruptor-spmc",
+      "disruptor-spmc-apalache",
+      "distributed-spanning-tree",
+      "ewd426-self-stabilizing-token-ring",
+      "ewd840-apalache-instance",
+      "ewd840-ring-termination",
+      "flexible-raft",
+      "hazmat-secret-store-recovery",
+      "herlihy-wing-prophecy-queue",
+      "kame-atomic-shared-orphan-chain",
+      "kame-chunk-claim-publication",
+      "kame-chunk-recycle-microscopic",
+      "kame-orphan-chain-adoption",
+      "kame-separate-counts-orphan-chain",
+      "kame-thread-epoch-seqlock-reclamation",
+      "kayadb-wal-crash-recovery",
+      "lamport-bakery-model-checker",
+      "lamport-clocked-mutual-exclusion",
+      "lamport-fast-mutual-exclusion",
+      "lock-based-linked-list-queue",
+      "lock-history-prophecy-refinement",
+      "multiple-consumer-single-producer-queue",
+      "one-communication-step-consensus",
+      "parallel-misra-reachability",
+      "paxos-commit-protocol",
+      "peterson-lock-refinement",
+      "pingcap-collapse-rollbacks",
+      "pingcap-distributed-transaction",
+      "pingcap-percolator",
+      "poison-pill-blocking-queue",
+      "pull-raft",
+      "resource-allocator-implementation",
+      "reusable-thread-barrier-core",
+      "ringmaster-checkpoint-coordination",
+      "safra-asynchronous-termination",
+      "simplified-fast-paxos",
+      "snapshot-isolation-key-value-store",
+      "spanning-tree-all-topologies",
+      "spanning-tree-topology",
+      "split-waitset-blocking-queue",
+      "synchronous-termination-abstraction",
+      "synchronous-termination-apalache-instance",
+      "teaching-concurrency-simple-regular",
+      "two-phase-commit-protocol",
+      "ubisoft-task-scheduler",
+      "unreliable-failure-detector",
+      "voucher-transaction-lifecycle",
+      "yoyo-election-all-graphs",
+      "yoyo-election-with-pruning",
+      "yoyo-election-without-pruning"
+    ],
+    "frozen_input": null,
+    "frozen_input_sha256": null,
+    "frozen_task_ids": null,
+    "init_next_resolution_policy": "source_grounded_sany_operator_export_v1",
+    "operator_export_candidate_rank_limit": 200,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "explicit_all_parser_supported_no_contract_surfaces_v1"
+  },
+  "summary": {
+    "by_classification": {
+      "infrastructure_error": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "classification": "infrastructure_error",
+      "config_local_path": "upstream/specifications/spanning/MC_spanning.cfg",
+      "config_sha256": "a97ff67b862219417ee44f435538b2976b693bcb72c5774191a30b473905d009",
+      "config_upstream_path": "specifications/spanning/MC_spanning.cfg",
+      "constants": [],
+      "directions": {},
+      "docker_returncode": 1,
+      "domain": "distributed",
+      "error": "{\n  \"valid\": false,\n  \"error\": \"undeclared root-level finite operator override: NoPrnt, Proc, root\"\n}\n",
+      "header_rename": {
+        "byte_start": 12,
+        "candidate_sha256": "d69c204984f35a7b6f8f1e343119970fb8a78ec098ddeba27758ff4c4e0ad441",
+        "from": "MC_spanning",
+        "reversible_header_only": true,
+        "source_sha256": "08e4703ccdcf45be11aaacb91971bf0bcbd69adc8e27b227e7085189df2d6bc5",
+        "to": "Solution"
+      },
+      "init_next_operator_evidence": {
+        "manifest": {
+          "path": "breadth-tasks/spanning-algorithm-checker/breadth-task.yaml",
+          "sha256": "032a0c91ba18292b1aa17cf4c1eac3de3720683a6dee531dcf8a85aeb0315467"
+        },
+        "mode": "source_grounded_sany_operator_export_v1",
+        "module_closure": [
+          {
+            "bytes": 109,
+            "local_path": "breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/MC_spanning.tla",
+            "module": "MC_spanning",
+            "sha256": "08e4703ccdcf45be11aaacb91971bf0bcbd69adc8e27b227e7085189df2d6bc5"
+          },
+          {
+            "bytes": 2235,
+            "local_path": "breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/spanning.tla",
+            "module": "spanning",
+            "sha256": "878e917b075f6cd2bfa2a2d0083c1c66e9eb47fe2baaed41dd9a0a28fbcb2c36"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_alias": "ExportedInit",
+            "name": "Init",
+            "preflight_reference": "Init"
+          },
+          "next": {
+            "export_alias": "ExportedNext",
+            "name": "Next",
+            "preflight_reference": "Next"
+          }
+        },
+        "passed": true,
+        "preflight_module": {
+          "module": "SemanticOperatorExportPreflight",
+          "sha256": "9e06eb79cd01ca9dd5c3887f61f81dbe7aa2d8e068cbaf5e47b4c0319f6a7fd1"
+        },
+        "result": {
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "e79689bb4dd4019c8eabda5f1ecac42ddcc6dd85e0ba943ed9f033f99d4706a1",
+          "timed_out": false
+        },
+        "root": {
+          "module": "MC_spanning",
+          "source_path": "breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/MC_spanning.tla",
+          "source_sha256": "08e4703ccdcf45be11aaacb91971bf0bcbd69adc8e27b227e7085189df2d6bc5"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 5,
+              "declaration_module": "spanning",
+              "declaration_path": "breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/spanning.tla",
+              "declaration_sha256": "878e917b075f6cd2bfa2a2d0083c1c66e9eb47fe2baaed41dd9a0a28fbcb2c36",
+              "declaration_text": "VARIABLES prnt, rpt, msg",
+              "export_path": [
+                {
+                  "from": "MC_spanning",
+                  "kind": "EXTENDS",
+                  "to": "spanning"
+                }
+              ],
+              "name": "prnt"
+            },
+            {
+              "declaration_line": 5,
+              "declaration_module": "spanning",
+              "declaration_path": "breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/spanning.tla",
+              "declaration_sha256": "878e917b075f6cd2bfa2a2d0083c1c66e9eb47fe2baaed41dd9a0a28fbcb2c36",
+              "declaration_text": "VARIABLES prnt, rpt, msg",
+              "export_path": [
+                {
+                  "from": "MC_spanning",
+                  "kind": "EXTENDS",
+                  "to": "spanning"
+                }
+              ],
+              "name": "rpt"
+            },
+            {
+              "declaration_line": 5,
+              "declaration_module": "spanning",
+              "declaration_path": "breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/spanning.tla",
+              "declaration_sha256": "878e917b075f6cd2bfa2a2d0083c1c66e9eb47fe2baaed41dd9a0a28fbcb2c36",
+              "declaration_text": "VARIABLES prnt, rpt, msg",
+              "export_path": [
+                {
+                  "from": "MC_spanning",
+                  "kind": "EXTENDS",
+                  "to": "spanning"
+                }
+              ],
+              "name": "msg"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "prnt",
+            "rpt",
+            "msg"
+          ]
+        },
+        "toolchain": {
+          "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+          "sany_class": "tla2sany.SANY"
+        }
+      },
+      "manifest_path": "breadth-tasks/spanning-algorithm-checker/breadth-task.yaml",
+      "module_name": "MC_spanning",
+      "official_pass": null,
+      "operator_export_candidate_rank": 3,
+      "package_path": "breadth-tasks/spanning-algorithm-checker",
+      "scope": {
+        "constants_only": "CONSTANTS\n  Proc = {1, 2, 3}\n  NoPrnt =  NoPrnt\n  root = 1\n  nbrs <- Neighbors",
+        "constants_only_sha256": "3b9e341ac7a6f9efbaa8eb494a7c3180192e4ec248766e2cc178f4c2dea826bf",
+        "source_config_local_path": "upstream/specifications/spanning/MC_spanning.cfg",
+        "source_config_sha256": "a97ff67b862219417ee44f435538b2976b693bcb72c5774191a30b473905d009",
+        "source_config_upstream_path": "specifications/spanning/MC_spanning.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": null,
+      "semantic_pass": null,
+      "source_bytes": 109,
+      "source_path": "breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/MC_spanning.tla",
+      "source_sha256": "08e4703ccdcf45be11aaacb91971bf0bcbd69adc8e27b227e7085189df2d6bc5",
+      "surface_audit_evidence": {
+        "classification": "empty_top_level_surface",
+        "mode": "explicit_all_parser_supported_no_contract_surfaces_v1",
+        "parser": {
+          "issues": [],
+          "supported": true
+        },
+        "semantic_contract_present": false
+      },
+      "task_id": "spanning-algorithm-checker",
+      "toolchain": null,
+      "variables": [
+        "prnt",
+        "rpt",
+        "msg"
+      ]
+    }
+  ]
+}

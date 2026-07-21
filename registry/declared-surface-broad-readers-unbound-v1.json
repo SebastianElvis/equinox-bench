@@ -1,0 +1,499 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [
+    {
+      "operator_export_candidate_rank": 1,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 90,
+      "task_id": "phantom-read-copy-update-memory-safety"
+    },
+    {
+      "operator_export_candidate_rank": 2,
+      "reason": "excluded_by_report",
+      "source_bytes": 92,
+      "task_id": "snapshot-isolation-key-value-store"
+    },
+    {
+      "operator_export_candidate_rank": 3,
+      "reason": "excluded_by_report",
+      "source_bytes": 109,
+      "task_id": "spanning-algorithm-checker"
+    },
+    {
+      "operator_export_candidate_rank": 4,
+      "reason": "excluded_by_report",
+      "source_bytes": 243,
+      "task_id": "lamport-fast-mutual-exclusion"
+    },
+    {
+      "operator_export_candidate_rank": 5,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 270,
+      "task_id": "disk-paxos-hdisk-synod"
+    }
+  ],
+  "execution": {
+    "all_parser_supported_surfaces": true,
+    "audited_config_binding_retry": false,
+    "audited_configured_spec_alias_retry": false,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "config_binding_policy": "disabled",
+    "configured_spec_alias_policy": "disabled",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "source_grounded_sany_operator_export_v1",
+    "sany_operator_export_preflight": true,
+    "sequential": true,
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-21",
+  "official_pass": null,
+  "probe_version": "declared-surface-broad-readers-unbound-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "9261a8a5e36b17de7fb0cf62d77963107ba6f69dab6b953c227894bc565beb96",
+    "classification": null,
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "exclude_reports": [
+      {
+        "path": "registry/declared-surface-broad-first1-v1.json",
+        "sha256": "969b5658a456406067bee1efba8b5f6ed264fb82ef764416fbdf55eaf2ad7ec5"
+      },
+      {
+        "path": "registry/declared-surface-broad-spanning-unbound-v1.json",
+        "sha256": "ad96d35eb9962e18bdbb9e7abc604898e42073585d7b8591fc8a45de486e833b"
+      },
+      {
+        "path": "registry/declared-surface-config-binding-ckbtc-v1.json",
+        "sha256": "59ecb849603ccf3b403237b387d33f671cf24fbba5c0a2daac592fb540e0da4f"
+      },
+      {
+        "path": "registry/declared-surface-config-binding-retry-v1.json",
+        "sha256": "fe4bfbdc5b15e40c688ad9b39b69d7f10eca0d373aa21046c11acbb1e12dbc1e"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-btree-override-v1.json",
+        "sha256": "67047ca870fb6a1e78fa7631c389666c0dd70bb8a539977bccd5c3193603d121"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-btree-unbound-v1.json",
+        "sha256": "56b2f0b3dffe11ae186cd2a7dea49811e85f84def43183238d1b858fabc39452"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-collapse-alias-v1.json",
+        "sha256": "593d4931ca933d1dccfbef6c6d141daccb06daa93933140ee6aa14f371c38390"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-cosmos-alias-v1.json",
+        "sha256": "dba0c9a49225f9018e7f8cfa49b4be5288026cb1e72bf3a5b99c753937e21b16"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-eighth1-v1.json",
+        "sha256": "5b4e439151cb7a118666d0fc26a1b28bd9ba4fbae778d0769354f5a9af2da01e"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-fifth1-v1.json",
+        "sha256": "114bd5d75bd4854863b1c93a6f67950a74bd41db4078a7f0974408758cdb6ebe"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-first10-v1.json",
+        "sha256": "2b9f1ed4874820093e28bb99c9dadd01c52e589edbd8960c2e5b86bf438af2bf"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-fourth4-v1.json",
+        "sha256": "5e23c7fddd543a2b1f776bc81b1285434f5502c26800286a883c94639b553dd0"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-percolator-alias-v1.json",
+        "sha256": "b870c23f1efab473c8fbf26fb7d0cbd4e878474b3e308c99cd0fb8c0e552ed67"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-second5-v1.json",
+        "sha256": "51d2b36e807931f326564f011a880709d0c1a19825c91e744562c8b1691467d2"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-seventh1-v1.json",
+        "sha256": "4c98a7281f48631e695eb7dbc1724acb4d729a539f3688dfbc48f3254e7ce646"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-sixth1-v1.json",
+        "sha256": "caca86dbd12ec8e39fcb1c0d8f75a927a2fca40e6fad23b0866c67248b514f63"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-third4-v1.json",
+        "sha256": "57d76d4acf0ca0250e7df9c1226a379c4e81a854ffdda1668554ffd15d6bc81c"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10-v2.json",
+        "sha256": "c45d586820d3017fd5b7c8b9936894ad2a2c1d7915f49d500a22de33dcea1965"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10-v3.json",
+        "sha256": "0ba30c70ec739ccd01764c5c78fcf5041608f2107a252e08c6eeeff84c58a942"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10-v4.json",
+        "sha256": "c4378bce6fdbb36ce1b4930fb0696187e88444d729f1a54cda0f4ff6a7676a1f"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10-v5.json",
+        "sha256": "fa77413e977bd74b24b06c514ee0abda97039c3a015945f47223b6a187991e0a"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10.json",
+        "sha256": "e8cc1e767f2872f24f30590ca9bf971b1b101a1f4842ed3921a5486f0186f743"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest7-v6.json",
+        "sha256": "91dce10b5b07816aca9a3dce267bf78045580e7af7e711c300be2876d3bfbeed"
+      },
+      {
+        "path": "registry/declared-surface-ringmaster-operator-binding-retry-v1.json",
+        "sha256": "c002a0141f2d33e5560592f2a25d5e5f810ecd56069bdc65159a2bd0828bc501"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-binding-retry-v1.json",
+        "sha256": "1602cb135f1604a375f309640d3e4af08ece8da24f7b71075c34c189a0538bd8"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-binding-retry-v2.json",
+        "sha256": "3654e7cd03a3a160279dc92e5237bdf5c7db83228ffcf5712c9b14c820295df9"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-final1-v1.json",
+        "sha256": "80ec4dcf6a5f56e5f71fd20a52c7dff87b7a99da54347808440790961ba7aaf8"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-first10-v1.json",
+        "sha256": "a4bd3c63eb470156c93e530bb30c601134c8b5725b34f8e925a5aef876cfa366"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-next8-binding-retry-v1.json",
+        "sha256": "f60537f54238b9c5bb9dc33e172f7e028e2ae8e5b6db948badd1af5ce7341c8f"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-next8-binding-retry-v2.json",
+        "sha256": "b8232491e67f8c1140d9c8bed1d95f1f3dadcee6b2b6754a1840c133094160c2"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-next8-v2.json",
+        "sha256": "196d7a5baed2414f6b0077f77663b03d6734c0fc34d43d6cf5445206315c2904"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-state-retry-v1.json",
+        "sha256": "882b597935c9954abda1c9bd3108b6a91c17f64612f694e74865b40d2a77cd0b"
+      }
+    ],
+    "excluded_task_ids": [
+      "aiorwlock-current-production",
+      "asynchronous-byzantine-agreement",
+      "asynchronous-termination-abstraction",
+      "asyncio-lock-cancel-holder-bug",
+      "asyncio-lock-canceled-waiter-bug",
+      "asyncio-lock-canceled-waiter-fix",
+      "authenticated-byzantine-broadcast",
+      "auxiliary-variable-lock",
+      "azure-bufferpool-singleflight-recovery",
+      "azure-engine-reclamation-recovery",
+      "azure-fabric-completion-recovery",
+      "bookkeeper-ledger-recovery",
+      "bosco-byzantine-consensus",
+      "bosco-one-step-core",
+      "boulangerie-model-checker",
+      "bounded-blocking-queue",
+      "bounded-btree-operations",
+      "btree-key-value-store-core",
+      "byzantine-paxos-consensus",
+      "cartesi-optimistic-batch-recovery",
+      "cartesi-preemptive-batch-recovery",
+      "ccf-consistency-generic",
+      "ccf-multi-node-consistency",
+      "chameneos-concurrency-game",
+      "chang-roberts-ring-election-checker",
+      "cigarette-smokers-synchronization",
+      "cosmos-anomalies",
+      "crash-fault-folklore-broadcast",
+      "dfinity-ckbtc",
+      "dfinity-ii-migration",
+      "dfinity-ledger-archive",
+      "dfinity-people-parties",
+      "dining-philosophers",
+      "disruptor-mpmc",
+      "disruptor-mpmc-apalache",
+      "disruptor-spmc",
+      "disruptor-spmc-apalache",
+      "distributed-spanning-tree",
+      "ewd426-self-stabilizing-token-ring",
+      "ewd840-apalache-instance",
+      "ewd840-ring-termination",
+      "flexible-raft",
+      "hazmat-secret-store-recovery",
+      "herlihy-wing-prophecy-queue",
+      "kame-atomic-shared-orphan-chain",
+      "kame-chunk-claim-publication",
+      "kame-chunk-recycle-microscopic",
+      "kame-orphan-chain-adoption",
+      "kame-separate-counts-orphan-chain",
+      "kame-thread-epoch-seqlock-reclamation",
+      "kayadb-wal-crash-recovery",
+      "lamport-bakery-model-checker",
+      "lamport-clocked-mutual-exclusion",
+      "lamport-fast-mutual-exclusion",
+      "lock-based-linked-list-queue",
+      "lock-history-prophecy-refinement",
+      "multiple-consumer-single-producer-queue",
+      "one-communication-step-consensus",
+      "parallel-misra-reachability",
+      "paxos-commit-protocol",
+      "peterson-lock-refinement",
+      "pingcap-collapse-rollbacks",
+      "pingcap-distributed-transaction",
+      "pingcap-percolator",
+      "poison-pill-blocking-queue",
+      "pull-raft",
+      "resource-allocator-implementation",
+      "reusable-thread-barrier-core",
+      "ringmaster-checkpoint-coordination",
+      "safra-asynchronous-termination",
+      "simplified-fast-paxos",
+      "snapshot-isolation-key-value-store",
+      "spanning-algorithm-checker",
+      "spanning-tree-all-topologies",
+      "spanning-tree-topology",
+      "split-waitset-blocking-queue",
+      "synchronous-termination-abstraction",
+      "synchronous-termination-apalache-instance",
+      "teaching-concurrency-simple-regular",
+      "two-phase-commit-protocol",
+      "ubisoft-task-scheduler",
+      "unreliable-failure-detector",
+      "voucher-transaction-lifecycle",
+      "yoyo-election-all-graphs",
+      "yoyo-election-with-pruning",
+      "yoyo-election-without-pruning"
+    ],
+    "frozen_input": null,
+    "frozen_input_sha256": null,
+    "frozen_task_ids": null,
+    "init_next_resolution_policy": "source_grounded_sany_operator_export_v1",
+    "operator_export_candidate_rank_limit": 200,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "explicit_all_parser_supported_no_contract_surfaces_v1"
+  },
+  "summary": {
+    "by_classification": {
+      "infrastructure_error": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "classification": "infrastructure_error",
+      "config_local_path": "upstream/specifications/ReadersWriters/MC.cfg",
+      "config_sha256": "71c402125bae63c3ac0cf685d990282ab50f8b360f1cfdc8749ad9c1a33f636f",
+      "config_upstream_path": "specifications/ReadersWriters/MC.cfg",
+      "constants": [],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-readers-writers-lock-vx0rogek/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-readers-writers-lock-vx0rogek/Solution.tla\nParsing file /tmp/tlabench-semantic-readers-writers-lock-vx0rogek/ReadersWriters.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/tlabench-semantic-readers-writers-lock-vx0rogek/MC.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module ReadersWriters\nSemantic processing of module TLC\nSemantic processing of module Solution\nSemantic processing of module MC\nSemantic processing of module SemanticCandidateToOracle\nSemantic errors:\n\n*** Errors: 2\n\nline 7, col 1 to line 10, col 26 of module SemanticCandidateToOracle\n\nSubstitution missing for symbol NumActors declared at line 9, col 10 to line 9, col 18 of module ReadersWriters \nand instantiated in module SemanticCandidateToOracle.\n\n\nline 12, col 1 to line 15, col 26 of module SemanticCandidateToOracle\n\nSubstitution missing for symbol NumActors declared at line 9, col 10 to line 9, col 18 of module ReadersWriters \nand instantiated in module SemanticCandidateToOracle.\n\n\n\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": ""
+          },
+          "distinct_states": null,
+          "duration_seconds": null,
+          "states_generated": null,
+          "verdict": null
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-readers-writers-lock-vx0rogek/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-readers-writers-lock-vx0rogek/MC.tla\nParsing file /tmp/tlabench-semantic-readers-writers-lock-vx0rogek/ReadersWriters.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/tlabench-semantic-readers-writers-lock-vx0rogek/Solution.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module ReadersWriters\nSemantic processing of module TLC\nSemantic processing of module MC\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\nSemantic errors:\n\n*** Errors: 2\n\nline 7, col 1 to line 10, col 26 of module SemanticOracleToCandidate\n\nSubstitution missing for symbol NumActors declared at line 9, col 10 to line 9, col 18 of module ReadersWriters \nand instantiated in module SemanticOracleToCandidate.\n\n\nline 12, col 1 to line 15, col 26 of module SemanticOracleToCandidate\n\nSubstitution missing for symbol NumActors declared at line 9, col 10 to line 9, col 18 of module ReadersWriters \nand instantiated in module SemanticOracleToCandidate.\n\n\n\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": ""
+          },
+          "distinct_states": null,
+          "duration_seconds": null,
+          "states_generated": null,
+          "verdict": null
+        }
+      },
+      "docker_returncode": 2,
+      "domain": "concurrent",
+      "error": "exact identity probe did not pass: None, None",
+      "header_rename": {
+        "byte_start": 12,
+        "candidate_sha256": "dc21cccdf434ed2600f5d3a343b35f8f49fb1db6da64e23d6711569741c85c0d",
+        "from": "MC",
+        "reversible_header_only": true,
+        "source_sha256": "ebaa5772aab4758cfc62d249dcae493c60008ced982f428764212feb14a33366",
+        "to": "Solution"
+      },
+      "init_next_operator_evidence": {
+        "manifest": {
+          "path": "breadth-tasks/readers-writers-lock/breadth-task.yaml",
+          "sha256": "5c5f4e3bfdca4f571225fe9b1b2ae5cc5e6c569b20a87310b59f2df67e4ec308"
+        },
+        "mode": "source_grounded_sany_operator_export_v1",
+        "module_closure": [
+          {
+            "bytes": 287,
+            "local_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla",
+            "module": "MC",
+            "sha256": "ebaa5772aab4758cfc62d249dcae493c60008ced982f428764212feb14a33366"
+          },
+          {
+            "bytes": 3415,
+            "local_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+            "module": "ReadersWriters",
+            "sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_alias": "ExportedInit",
+            "name": "Init",
+            "preflight_reference": "Init"
+          },
+          "next": {
+            "export_alias": "ExportedNext",
+            "name": "Next",
+            "preflight_reference": "Next"
+          }
+        },
+        "passed": true,
+        "preflight_module": {
+          "module": "SemanticOperatorExportPreflight",
+          "sha256": "6f8b49e527dc3bc38ed64d9662a5ca2ade0c20ec9f369a76e93b589fe99da526"
+        },
+        "result": {
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "10ed3973f6d897071365f210e2ee9269adf4bfd69f4ab481b19947b0d131679e",
+          "timed_out": false
+        },
+        "root": {
+          "module": "MC",
+          "source_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla",
+          "source_sha256": "ebaa5772aab4758cfc62d249dcae493c60008ced982f428764212feb14a33366"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 11,
+              "declaration_module": "ReadersWriters",
+              "declaration_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+              "declaration_sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d",
+              "declaration_text": "VARIABLES",
+              "export_path": [
+                {
+                  "from": "MC",
+                  "kind": "EXTENDS",
+                  "to": "ReadersWriters"
+                }
+              ],
+              "name": "readers"
+            },
+            {
+              "declaration_line": 11,
+              "declaration_module": "ReadersWriters",
+              "declaration_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+              "declaration_sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d",
+              "declaration_text": "VARIABLES",
+              "export_path": [
+                {
+                  "from": "MC",
+                  "kind": "EXTENDS",
+                  "to": "ReadersWriters"
+                }
+              ],
+              "name": "writers"
+            },
+            {
+              "declaration_line": 11,
+              "declaration_module": "ReadersWriters",
+              "declaration_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+              "declaration_sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d",
+              "declaration_text": "VARIABLES",
+              "export_path": [
+                {
+                  "from": "MC",
+                  "kind": "EXTENDS",
+                  "to": "ReadersWriters"
+                }
+              ],
+              "name": "waiting"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "readers",
+            "writers",
+            "waiting"
+          ]
+        },
+        "toolchain": {
+          "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+          "sany_class": "tla2sany.SANY"
+        }
+      },
+      "manifest_path": "breadth-tasks/readers-writers-lock/breadth-task.yaml",
+      "module_name": "MC",
+      "official_pass": null,
+      "operator_export_candidate_rank": 6,
+      "package_path": "breadth-tasks/readers-writers-lock",
+      "scope": {
+        "constants_only": "CONSTANT\n    NumActors <- n",
+        "constants_only_sha256": "a8263468b515c8e6895cb0a55a3807da41df0cd8cf60077bfe12936877bb3643",
+        "source_config_local_path": "upstream/specifications/ReadersWriters/MC.cfg",
+        "source_config_sha256": "71c402125bae63c3ac0cf685d990282ab50f8b360f1cfdc8749ad9c1a33f636f",
+        "source_config_upstream_path": "specifications/ReadersWriters/MC.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": false,
+      "semantic_pass": null,
+      "source_bytes": 287,
+      "source_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla",
+      "source_sha256": "ebaa5772aab4758cfc62d249dcae493c60008ced982f428764212feb14a33366",
+      "surface_audit_evidence": {
+        "classification": "empty_top_level_surface",
+        "mode": "explicit_all_parser_supported_no_contract_surfaces_v1",
+        "parser": {
+          "issues": [],
+          "supported": true
+        },
+        "semantic_contract_present": false
+      },
+      "task_id": "readers-writers-lock",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "readers",
+        "writers",
+        "waiting"
+      ]
+    }
+  ]
+}
