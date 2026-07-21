@@ -12,16 +12,15 @@ policy:
   unmatched_slots_remain_open: true
   no_benchmark_authored_protocol_repair: true
 summary:
-  replacement_slots: 17
-  completed_prior_replacements: 9
+  replacement_slots: 16
+  completed_prior_replacements: 10
   assigned_for_import: 0
-  open_source_search_required: 17
+  open_source_search_required: 16
   open_by_category:
     byzantine_agreement_broadcast: 3
     concurrent_data_structures: 1
     election_membership_clocks_snapshots_termination: 2
     memory_reclamation: 1
-    reconfiguration_topology_coordination: 1
     transactions_storage_replication_consistency: 3
     weak_memory: 6
 slots:
@@ -93,13 +92,6 @@ slots:
   category: transactions_storage_replication_consistency
   blocker: no_property_directive
   blocker_manifest: breadth-tasks/dfinity-ledger-archive/breadth-task.yaml
-  status: open_source_search_required
-  replacement: null
-- slot_task_id: distributed-spanning-tree
-  domain: distributed
-  category: reconfiguration_topology_coordination
-  blocker: type_only_configured
-  blocker_manifest: breadth-tasks/distributed-spanning-tree/breadth-task.yaml
   status: open_source_search_required
   replacement: null
 - slot_task_id: herlihy-wing-prophecy-queue
