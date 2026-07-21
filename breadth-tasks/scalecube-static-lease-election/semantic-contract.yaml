@@ -1,0 +1,15 @@
+schema_version: '1.0'
+oracle_module: LeaseElection
+candidate_module: Solution
+constants:
+- MaxEpoch
+- NONE
+- Nodes
+- Owners
+variables:
+- acc
+- valid
+- promised
+init_operator: Init
+next_operator: Next
+allow_stuttering: true

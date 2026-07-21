@@ -1,0 +1,496 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": true,
+    "audited_config_binding_retry": true,
+    "audited_configured_spec_alias_retry": false,
+    "audited_exact_config_semantics": false,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "audited_timeout_retry": false,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "configured_spec_alias_policy": "disabled",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "source_grounded_sany_operator_export_v1",
+    "sany_operator_export_preflight": true,
+    "sequential": true,
+    "timeout_retry_policy": "disabled",
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-22",
+  "official_pass": null,
+  "probe_version": "scalecube-exact-config-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "5bd988cd01ef9c59df7ff0448787fd9dfaf0bc9ff95abfcea3dcc282a0044bc4",
+    "classification": null,
+    "count": 2,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "explicit_task_ids": [
+      "scalecube-self-electing-quorum",
+      "scalecube-static-lease-election"
+    ],
+    "frozen_input": null,
+    "frozen_input_sha256": null,
+    "frozen_task_ids": null,
+    "init_next_resolution_policy": "source_grounded_sany_operator_export_v1",
+    "operator_export_candidate_rank_limit": 18,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "explicit_all_parser_supported_no_contract_surfaces_v1"
+  },
+  "summary": {
+    "by_classification": {
+      "pass": 1,
+      "timeout": 1
+    },
+    "tasks": 2
+  },
+  "tasks": [
+    {
+      "classification": "pass",
+      "config_binding_evidence": {
+        "assignments": [],
+        "config_local_path": "upstream/prism-docs/spec/LeaseElection.cfg",
+        "config_sha256": "7c04ec804dd922956e9bd551a8f4e605d3496faa20daea70cb26b1a0a437c9ec",
+        "direct_local_modules": [],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "LeaseElection",
+            "source_path": "breadth-tasks/scalecube-static-lease-election/upstream/prism-docs/spec/LeaseElection.tla",
+            "source_sha256": "adb66b9290cae9bac97d9303e0d9b115f557f69b42cb93494efa983bbd000a85"
+          }
+        ],
+        "scanned_local_modules": [
+          {
+            "module": "LeaseElection",
+            "source_path": "breadth-tasks/scalecube-static-lease-election/upstream/prism-docs/spec/LeaseElection.tla",
+            "source_sha256": "adb66b9290cae9bac97d9303e0d9b115f557f69b42cb93494efa983bbd000a85"
+          }
+        ],
+        "source_path": "breadth-tasks/scalecube-static-lease-election/upstream/prism-docs/spec/LeaseElection.tla",
+        "source_sha256": "adb66b9290cae9bac97d9303e0d9b115f557f69b42cb93494efa983bbd000a85"
+      },
+      "config_local_path": "upstream/prism-docs/spec/LeaseElection.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_substitutions": {},
+      "config_sha256": "7c04ec804dd922956e9bd551a8f4e605d3496faa20daea70cb26b1a0a437c9ec",
+      "config_upstream_path": "prism-docs/spec/LeaseElection.cfg",
+      "configured_behavior_substitutions": {},
+      "constants": [
+        "MaxEpoch",
+        "NONE",
+        "Nodes",
+        "Owners"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 10,
+          "distinct_states": 12333,
+          "duration_seconds": 15.022430548000003,
+          "states_generated": 792348,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 10,
+          "distinct_states": 12333,
+          "duration_seconds": 15.155100549,
+          "states_generated": 792348,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "distributed",
+      "error": null,
+      "exported_constant_substitutions": {},
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 40,
+        "candidate_sha256": "d56430a2e68671c7e20859f7e6d228b9834e7086bfe39cfc1ce5eba389cad4c1",
+        "from": "LeaseElection",
+        "reversible_header_only": true,
+        "source_sha256": "adb66b9290cae9bac97d9303e0d9b115f557f69b42cb93494efa983bbd000a85",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {},
+      "init_next_operator_evidence": {
+        "configuration": null,
+        "manifest": {
+          "path": "breadth-tasks/scalecube-static-lease-election/breadth-task.yaml",
+          "sha256": "8b395643e0ba4810451f93857da9e8087cccc9863878babac6412bb605d459ec"
+        },
+        "mode": "source_grounded_sany_operator_export_v1",
+        "module_closure": [
+          {
+            "bytes": 6326,
+            "local_path": "breadth-tasks/scalecube-static-lease-election/upstream/prism-docs/spec/LeaseElection.tla",
+            "module": "LeaseElection",
+            "sha256": "adb66b9290cae9bac97d9303e0d9b115f557f69b42cb93494efa983bbd000a85"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_alias": "ExportedInit",
+            "name": "Init",
+            "preflight_reference": "Init"
+          },
+          "next": {
+            "export_alias": "ExportedNext",
+            "name": "Next",
+            "preflight_reference": "Next"
+          }
+        },
+        "passed": true,
+        "preflight_module": {
+          "module": "SemanticOperatorExportPreflight",
+          "sha256": "88199a43ee703a237e6586930581b1d0d8bd7162c0f3e819b90de3c1d6dc9727"
+        },
+        "result": {
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "02e468d00fee0771c2edf8fb3ecc94b11ec561b5ff191092656d64eb82779b2b",
+          "timed_out": false
+        },
+        "root": {
+          "module": "LeaseElection",
+          "source_path": "breadth-tasks/scalecube-static-lease-election/upstream/prism-docs/spec/LeaseElection.tla",
+          "source_sha256": "adb66b9290cae9bac97d9303e0d9b115f557f69b42cb93494efa983bbd000a85"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 38,
+              "declaration_module": "LeaseElection",
+              "declaration_path": "breadth-tasks/scalecube-static-lease-election/upstream/prism-docs/spec/LeaseElection.tla",
+              "declaration_sha256": "adb66b9290cae9bac97d9303e0d9b115f557f69b42cb93494efa983bbd000a85",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "acc"
+            },
+            {
+              "declaration_line": 38,
+              "declaration_module": "LeaseElection",
+              "declaration_path": "breadth-tasks/scalecube-static-lease-election/upstream/prism-docs/spec/LeaseElection.tla",
+              "declaration_sha256": "adb66b9290cae9bac97d9303e0d9b115f557f69b42cb93494efa983bbd000a85",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "valid"
+            },
+            {
+              "declaration_line": 38,
+              "declaration_module": "LeaseElection",
+              "declaration_path": "breadth-tasks/scalecube-static-lease-election/upstream/prism-docs/spec/LeaseElection.tla",
+              "declaration_sha256": "adb66b9290cae9bac97d9303e0d9b115f557f69b42cb93494efa983bbd000a85",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "promised"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "acc",
+            "valid",
+            "promised"
+          ]
+        },
+        "toolchain": {
+          "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+          "sany_class": "tla2sany.SANY"
+        }
+      },
+      "manifest_path": "breadth-tasks/scalecube-static-lease-election/breadth-task.yaml",
+      "module_name": "LeaseElection",
+      "module_scoped_operator_overrides": {},
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 1,
+      "package_path": "breadth-tasks/scalecube-static-lease-election",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANTS\n  Nodes = {n1, n2, n3}\n  Owners = {a, b}\n  NONE = NONE\n  MaxEpoch = 4",
+        "constants_only_sha256": "f5fb88fa9353038480f655495fd4b031d7034d0eb1e97777731497225b575425",
+        "source_config_local_path": "upstream/prism-docs/spec/LeaseElection.cfg",
+        "source_config_sha256": "7c04ec804dd922956e9bd551a8f4e605d3496faa20daea70cb26b1a0a437c9ec",
+        "source_config_upstream_path": "prism-docs/spec/LeaseElection.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 6326,
+      "source_path": "breadth-tasks/scalecube-static-lease-election/upstream/prism-docs/spec/LeaseElection.tla",
+      "source_sha256": "adb66b9290cae9bac97d9303e0d9b115f557f69b42cb93494efa983bbd000a85",
+      "surface_audit_evidence": {
+        "classification": "high_confidence_declared_surface",
+        "mode": "explicit_all_parser_supported_no_contract_surfaces_v1",
+        "parser": {
+          "issues": [],
+          "supported": true
+        },
+        "semantic_contract_present": false
+      },
+      "task_id": "scalecube-static-lease-election",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "acc",
+        "valid",
+        "promised"
+      ]
+    },
+    {
+      "classification": "timeout",
+      "config_binding_evidence": {
+        "assignments": [],
+        "config_local_path": "upstream/prism-docs/spec/SelfElectingQuorum.cfg",
+        "config_sha256": "79caf228080fd7b5d86049d2ca3c2af0ea94ba0d460ce196be83cf82c69c140f",
+        "direct_local_modules": [],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "SelfElectingQuorum",
+            "source_path": "breadth-tasks/scalecube-self-electing-quorum/upstream/prism-docs/spec/SelfElectingQuorum.tla",
+            "source_sha256": "e2c4bcee90e69a0fe739cea5e93f26b9152f9b8ba8708650f4651eac040f4149"
+          }
+        ],
+        "scanned_local_modules": [
+          {
+            "module": "SelfElectingQuorum",
+            "source_path": "breadth-tasks/scalecube-self-electing-quorum/upstream/prism-docs/spec/SelfElectingQuorum.tla",
+            "source_sha256": "e2c4bcee90e69a0fe739cea5e93f26b9152f9b8ba8708650f4651eac040f4149"
+          }
+        ],
+        "source_path": "breadth-tasks/scalecube-self-electing-quorum/upstream/prism-docs/spec/SelfElectingQuorum.tla",
+        "source_sha256": "e2c4bcee90e69a0fe739cea5e93f26b9152f9b8ba8708650f4651eac040f4149"
+      },
+      "config_local_path": "upstream/prism-docs/spec/SelfElectingQuorum.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_substitutions": {},
+      "config_sha256": "79caf228080fd7b5d86049d2ca3c2af0ea94ba0d460ce196be83cf82c69c140f",
+      "config_upstream_path": "prism-docs/spec/SelfElectingQuorum.cfg",
+      "configured_behavior_substitutions": {},
+      "constants": [
+        "LeaderDriven",
+        "MaxEpoch",
+        "MinQuorum",
+        "NONE",
+        "Nodes",
+        "Owners",
+        "ReconfigDelta"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-scalecube-self-electing-quorum-67_3p0tk/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-scalecube-self-electing-quorum-67_3p0tk/Solution.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/tlabench-semantic-scalecube-self-electing-quorum-67_3p0tk/SelfElectingQuorum.tla\nParsing file /tmp/Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Solution\nSemantic processing of module SelfElectingQuorum\nSemantic processing of module SemanticCandidateToOracle\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 1 and seed -4034407307529684817 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 88] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-scalecube-self-electing-quorum-67_3p0tk/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-scalecube-self-electing-quorum-67_3p0tk/Solution.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/tlabench-semantic-scalecube-self-electing-quorum-67_3p0tk/SelfElectingQuorum.tla\nParsing file /tmp/Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Solution\nSemantic processing of module SelfElectingQuorum\nSemantic processing of module SemanticCandidateToOracle\nStarting... (2026-07-21 21:37:50)\nComputing initial states...\nComputed 2 initial states...\nComputed 4 initial states...\nComputed 8 initial states...\nFinished computing initial states: 10 distinct states generated at 2026-07-21 21:37:50.\nProgress(4) at 2026-07-21 21:37:53: 69,674 states generated (69,674 s/min), 5,368 distinct states found (5,368 ds/min), 4,029 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 60.00922481900001,
+          "states_generated": null,
+          "verdict": "timeout"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-scalecube-self-electing-quorum-67_3p0tk/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-scalecube-self-electing-quorum-67_3p0tk/SelfElectingQuorum.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/tlabench-semantic-scalecube-self-electing-quorum-67_3p0tk/Solution.tla\nParsing file /tmp/Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module SelfElectingQuorum\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 107 and seed -4919334231967941910 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 27] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-scalecube-self-electing-quorum-67_3p0tk/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-scalecube-self-electing-quorum-67_3p0tk/SelfElectingQuorum.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/tlabench-semantic-scalecube-self-electing-quorum-67_3p0tk/Solution.tla\nParsing file /tmp/Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module SelfElectingQuorum\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\nStarting... (2026-07-21 21:36:50)\nComputing initial states...\nComputed 2 initial states...\nComputed 4 initial states...\nComputed 8 initial states...\nFinished computing initial states: 10 distinct states generated at 2026-07-21 21:36:50.\nProgress(4) at 2026-07-21 21:36:53: 68,924 states generated (68,924 s/min), 5,322 distinct states found (5,322 ds/min), 3,998 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 60.065650610999995,
+          "states_generated": null,
+          "verdict": "timeout"
+        }
+      },
+      "docker_returncode": 2,
+      "domain": "distributed",
+      "error": null,
+      "exported_constant_substitutions": {},
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 38,
+        "candidate_sha256": "698bc31f2210157a42229b4152b64677776f965b974e42160766ee77d5170348",
+        "from": "SelfElectingQuorum",
+        "reversible_header_only": true,
+        "source_sha256": "e2c4bcee90e69a0fe739cea5e93f26b9152f9b8ba8708650f4651eac040f4149",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {},
+      "init_next_operator_evidence": {
+        "configuration": null,
+        "manifest": {
+          "path": "breadth-tasks/scalecube-self-electing-quorum/breadth-task.yaml",
+          "sha256": "b54f5b0b8a95652257a80497cbbb4a24f74a4c6c9d22c6816d7143a61d86d84d"
+        },
+        "mode": "source_grounded_sany_operator_export_v1",
+        "module_closure": [
+          {
+            "bytes": 7918,
+            "local_path": "breadth-tasks/scalecube-self-electing-quorum/upstream/prism-docs/spec/SelfElectingQuorum.tla",
+            "module": "SelfElectingQuorum",
+            "sha256": "e2c4bcee90e69a0fe739cea5e93f26b9152f9b8ba8708650f4651eac040f4149"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_alias": "ExportedInit",
+            "name": "Init",
+            "preflight_reference": "Init"
+          },
+          "next": {
+            "export_alias": "ExportedNext",
+            "name": "Next",
+            "preflight_reference": "Next"
+          }
+        },
+        "passed": true,
+        "preflight_module": {
+          "module": "SemanticOperatorExportPreflight",
+          "sha256": "2981031639766148f027446772e29e96ed5ccfe52ea18148ed11c96013ccb58a"
+        },
+        "result": {
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "2de0f8f62fbf81f8fa2e913e3d6b0661d5c14269719a167e017484bac369e33a",
+          "timed_out": false
+        },
+        "root": {
+          "module": "SelfElectingQuorum",
+          "source_path": "breadth-tasks/scalecube-self-electing-quorum/upstream/prism-docs/spec/SelfElectingQuorum.tla",
+          "source_sha256": "e2c4bcee90e69a0fe739cea5e93f26b9152f9b8ba8708650f4651eac040f4149"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 48,
+              "declaration_module": "SelfElectingQuorum",
+              "declaration_path": "breadth-tasks/scalecube-self-electing-quorum/upstream/prism-docs/spec/SelfElectingQuorum.tla",
+              "declaration_sha256": "e2c4bcee90e69a0fe739cea5e93f26b9152f9b8ba8708650f4651eac040f4149",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "acc"
+            },
+            {
+              "declaration_line": 48,
+              "declaration_module": "SelfElectingQuorum",
+              "declaration_path": "breadth-tasks/scalecube-self-electing-quorum/upstream/prism-docs/spec/SelfElectingQuorum.tla",
+              "declaration_sha256": "e2c4bcee90e69a0fe739cea5e93f26b9152f9b8ba8708650f4651eac040f4149",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "valid"
+            },
+            {
+              "declaration_line": 48,
+              "declaration_module": "SelfElectingQuorum",
+              "declaration_path": "breadth-tasks/scalecube-self-electing-quorum/upstream/prism-docs/spec/SelfElectingQuorum.tla",
+              "declaration_sha256": "e2c4bcee90e69a0fe739cea5e93f26b9152f9b8ba8708650f4651eac040f4149",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "config"
+            },
+            {
+              "declaration_line": 48,
+              "declaration_module": "SelfElectingQuorum",
+              "declaration_path": "breadth-tasks/scalecube-self-electing-quorum/upstream/prism-docs/spec/SelfElectingQuorum.tla",
+              "declaration_sha256": "e2c4bcee90e69a0fe739cea5e93f26b9152f9b8ba8708650f4651eac040f4149",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "prevConfig"
+            },
+            {
+              "declaration_line": 48,
+              "declaration_module": "SelfElectingQuorum",
+              "declaration_path": "breadth-tasks/scalecube-self-electing-quorum/upstream/prism-docs/spec/SelfElectingQuorum.tla",
+              "declaration_sha256": "e2c4bcee90e69a0fe739cea5e93f26b9152f9b8ba8708650f4651eac040f4149",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "maxCommitted"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "acc",
+            "valid",
+            "config",
+            "prevConfig",
+            "maxCommitted"
+          ]
+        },
+        "toolchain": {
+          "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+          "sany_class": "tla2sany.SANY"
+        }
+      },
+      "manifest_path": "breadth-tasks/scalecube-self-electing-quorum/breadth-task.yaml",
+      "module_name": "SelfElectingQuorum",
+      "module_scoped_operator_overrides": {},
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 2,
+      "package_path": "breadth-tasks/scalecube-self-electing-quorum",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANTS\n  Nodes = {n1, n2, n3, n4, n5}\n  Owners = {a, b}\n  NONE = NONE\n  MaxEpoch = 3\n  MinQuorum = 3\n  ReconfigDelta = 1\n  LeaderDriven = TRUE",
+        "constants_only_sha256": "96bc7b5f7b9171c0f9175162d09308fe5ddb62715efef9e2fdcf0191df8924c7",
+        "source_config_local_path": "upstream/prism-docs/spec/SelfElectingQuorum.cfg",
+        "source_config_sha256": "79caf228080fd7b5d86049d2ca3c2af0ea94ba0d460ce196be83cf82c69c140f",
+        "source_config_upstream_path": "prism-docs/spec/SelfElectingQuorum.cfg"
+      },
+      "selection_rank": 2,
+      "semantic_equivalence_assessed": false,
+      "semantic_pass": null,
+      "source_bytes": 7918,
+      "source_path": "breadth-tasks/scalecube-self-electing-quorum/upstream/prism-docs/spec/SelfElectingQuorum.tla",
+      "source_sha256": "e2c4bcee90e69a0fe739cea5e93f26b9152f9b8ba8708650f4651eac040f4149",
+      "surface_audit_evidence": {
+        "classification": "high_confidence_declared_surface",
+        "mode": "explicit_all_parser_supported_no_contract_surfaces_v1",
+        "parser": {
+          "issues": [],
+          "supported": true
+        },
+        "semantic_contract_present": false
+      },
+      "task_id": "scalecube-self-electing-quorum",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "acc",
+        "valid",
+        "config",
+        "prevConfig",
+        "maxCommitted"
+      ]
+    }
+  ]
+}

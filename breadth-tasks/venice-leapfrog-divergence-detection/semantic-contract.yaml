@@ -1,0 +1,29 @@
+schema_version: '1.0'
+oracle_module: MCleapfrog
+candidate_module: Solution
+constants:
+- COLOS
+- KEYS
+- MAX_WRITES
+- VALUES
+variables:
+- WALs
+- coloCounters
+- dataDiverges
+- divergenceDetected
+- keyValueStores
+- leapFrogIndexes
+- leapFrogHighWaterMarks
+- leapFrogLatestUpdates
+- KEY_SPACE
+- WRITES
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+oracle_init_operator_path:
+- Init
+oracle_next_operator_path:
+- Next
+oracle_state_constraints:
+- TerminateComparison
+- NoSuccessiveControlMessages

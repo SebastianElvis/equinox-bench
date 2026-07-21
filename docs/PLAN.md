@@ -1265,6 +1265,12 @@ the entire benchmark is finished.
   diagnostics still do not observe `Send` and `Receive`, respectively, so the
   mechanical bindings are valid but calibration acceptance remains blocked by
   required-action reachability.
+- [x] Create strict bindings for Venice LeapFrog and Scalecube static lease
+  election. Venice passes both directions with 52,917 distinct states while
+  preserving its two exact source state constraints. Static lease passes both
+  directions with 12,333 distinct states. Dynamic self-electing quorum is
+  SANY-clean but times out in both directions at the audited 120-second retry;
+  it remains high-resource infrastructure work and is not promoted.
 - [x] The fast-fill phase is complete: all 150 selected tasks are source-ready
   and all source-ineligible placeholders are replaced. Run the first complete
   pass@1 immediately after all exact semantic bindings are validated, and
