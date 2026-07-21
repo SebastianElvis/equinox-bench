@@ -2338,6 +2338,37 @@ def infer_audited_config_bindings(
         model_values=model_values,
         root_definitions=definitions,
     )
+    # A source-absent RHS is initially conservative because the finite scope
+    # module is audited only after the root assignments. Once that exact
+    # stateless module proves the RHS is an operator, classify the binding as
+    # an operator substitution rather than inventing a same-named model value.
+    audited_scope_operator_names = set(
+        config_scope.get("config_scope_operators", {})
+    )
+    for constant_name, target_name in list(
+        config_model_value_substitutions.items()
+    ):
+        if target_name not in audited_scope_operator_names:
+            continue
+        del config_model_value_substitutions[constant_name]
+        config_scope_substitutions[constant_name] = target_name
+        matching_entries = [
+            entry
+            for entry in entries
+            if entry.get("name") == constant_name
+            and entry.get("kind") == "root_constant_source_absent_model_value"
+        ]
+        if len(matching_entries) != 1:
+            raise ValueError(
+                f"{probe['task_id']}: config scope substitution evidence is "
+                f"ambiguous: {constant_name}"
+            )
+        entry = matching_entries[0]
+        entry["kind"] = "root_constant_config_scope_operator"
+        entry["assigned_operator"] = entry.pop("assigned_value")
+        entry.pop("rhs_absent_from_local_source_names")
+        entry.pop("rhs_absent_from_other_config_assignments")
+        entry["rhs_exact_audited_scope_operator"] = True
     overlapping_scope_operators = sorted(
         set(root_scope_operators).intersection(
             config_scope.get("config_scope_operators", {})
@@ -3991,6 +4022,19 @@ def validate_report(report: dict[str, Any]) -> None:
             expected_aliases, expected_alias_evidence = (
                 infer_audited_configured_spec_aliases(task)
             )
+            if (
+                expected_alias_evidence["specification_definition"].get("mode")
+                == EXPORTED_CONFIGURED_SPEC_MODE
+            ):
+                expected_state = infer_exported_state_variables(task)
+                if task.get("variables") != expected_state["names"]:
+                    raise ValueError(
+                        f"{task['task_id']} exported configured-spec state drift"
+                    )
+                expected_alias_evidence = {
+                    **expected_alias_evidence,
+                    "state_variables": expected_state,
+                }
             for key, value in expected_aliases.items():
                 if task.get(key) != value:
                     raise ValueError(
