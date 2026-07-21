@@ -1,0 +1,341 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": false,
+    "audited_config_binding_retry": true,
+    "audited_configured_spec_alias_retry": true,
+    "audited_exact_config_semantics": true,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "audited_timeout_retry": false,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "configured_spec_alias_policy": "source_grounded_configured_spec_alias_v1",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_retry_policy": "disabled",
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-22",
+  "official_pass": null,
+  "probe_version": "declared-surface-lock-history-prophecy-refinement-exact-config-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "9405d4fcf1f0652a3aa690d1d9e6b6ecc74be8e42e52da9d5e1935802d63ccc0",
+    "classification": "high_confidence_declared_surface",
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "explicit_task_ids": null,
+    "frozen_input": "registry/declared-surface-configured-spec-fourth4-v1.json",
+    "frozen_input_sha256": "5e23c7fddd543a2b1f776bc81b1285434f5502c26800286a883c94639b553dd0",
+    "frozen_task_ids": [
+      "lock-history-prophecy-refinement"
+    ],
+    "init_next_resolution_policy": "source_grounded_configured_spec_alias_v1",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "high_confidence_declared_surface_only"
+  },
+  "summary": {
+    "by_classification": {
+      "pass": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "candidate_action_constraints": [],
+      "candidate_init_operator_path": [
+        "InitHS"
+      ],
+      "candidate_next_operator_path": [
+        "NextHS"
+      ],
+      "candidate_state_constraints": [],
+      "classification": "pass",
+      "config_binding_evidence": {
+        "assignments": [
+          {
+            "assigned_value": "lock",
+            "declaration_line": 34,
+            "declaration_module": "Lock",
+            "declaration_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Lock.tla",
+            "declaration_text": "VARIABLES pc, lock",
+            "kind": "directly_extended_variable",
+            "name": "lock"
+          },
+          {
+            "assigned_value": "pc",
+            "declaration_line": 34,
+            "declaration_module": "Lock",
+            "declaration_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Lock.tla",
+            "declaration_text": "VARIABLES pc, lock",
+            "kind": "directly_extended_variable",
+            "name": "pc"
+          }
+        ],
+        "config_local_path": "upstream/specifications/locks_auxiliary_vars/LockHS.cfg",
+        "config_sha256": "cc57190fa6da336bc232d649869eb95825361634241b7013411da85660d8fc44",
+        "direct_local_modules": [
+          {
+            "module": "Lock",
+            "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Lock.tla",
+            "source_sha256": "f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f"
+          },
+          {
+            "module": "NaturalsInduction",
+            "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/external/tlapm-library/library/NaturalsInduction.tla",
+            "source_sha256": "08f52420cdaaf11292ed366782b5ce5b596bb7cbe789526a1cfd8806dbf98624"
+          },
+          {
+            "module": "TLAPS",
+            "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/external/tlapm-library/library/TLAPS.tla",
+            "source_sha256": "5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563"
+          }
+        ],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "LockHS",
+            "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/LockHS.tla",
+            "source_sha256": "a34543670fc7fb46332624aa46ab6f350b67de5f0ffb59ec0b1c50cfe3500d10"
+          },
+          {
+            "module": "Lock",
+            "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Lock.tla",
+            "source_sha256": "f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f"
+          },
+          {
+            "module": "NaturalsInduction",
+            "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/external/tlapm-library/library/NaturalsInduction.tla",
+            "source_sha256": "08f52420cdaaf11292ed366782b5ce5b596bb7cbe789526a1cfd8806dbf98624"
+          },
+          {
+            "module": "TLAPS",
+            "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/external/tlapm-library/library/TLAPS.tla",
+            "source_sha256": "5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563"
+          }
+        ],
+        "scanned_local_modules": [
+          {
+            "module": "NaturalsInduction",
+            "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/external/tlapm-library/library/NaturalsInduction.tla",
+            "source_sha256": "08f52420cdaaf11292ed366782b5ce5b596bb7cbe789526a1cfd8806dbf98624"
+          },
+          {
+            "module": "TLAPS",
+            "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/external/tlapm-library/library/TLAPS.tla",
+            "source_sha256": "5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563"
+          },
+          {
+            "module": "Lock",
+            "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Lock.tla",
+            "source_sha256": "f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f"
+          },
+          {
+            "module": "LockHS",
+            "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/LockHS.tla",
+            "source_sha256": "a34543670fc7fb46332624aa46ab6f350b67de5f0ffb59ec0b1c50cfe3500d10"
+          },
+          {
+            "module": "Peterson",
+            "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Peterson.tla",
+            "source_sha256": "0cad3a0a34bdf495606aa0b3a27d58d2a6568b4d1a4fe4bdc4b45d723a90cba7"
+          },
+          {
+            "module": "Stuttering",
+            "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Stuttering.tla",
+            "source_sha256": "4556219687510d41abfeb20587260278346b17ffa9cfff24142d6c089d8ba834"
+          }
+        ],
+        "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/LockHS.tla",
+        "source_sha256": "a34543670fc7fb46332624aa46ab6f350b67de5f0ffb59ec0b1c50cfe3500d10"
+      },
+      "config_local_path": "upstream/specifications/locks_auxiliary_vars/LockHS.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_substitutions": {},
+      "config_sha256": "cc57190fa6da336bc232d649869eb95825361634241b7013411da85660d8fc44",
+      "config_upstream_path": "specifications/locks_auxiliary_vars/LockHS.cfg",
+      "configured_behavior_substitutions": {},
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/specifications/locks_auxiliary_vars/LockHS.cfg",
+          "sha256": "cc57190fa6da336bc232d649869eb95825361634241b7013411da85660d8fc44",
+          "specification": {
+            "directive_line": 1,
+            "line": 1,
+            "name": "SpecHS",
+            "name_line": 1,
+            "text": "SPECIFICATION SpecHS"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 3158,
+            "local_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Lock.tla",
+            "module": "Lock",
+            "sha256": "f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f"
+          },
+          {
+            "bytes": 16689,
+            "local_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/LockHS.tla",
+            "module": "LockHS",
+            "sha256": "a34543670fc7fb46332624aa46ab6f350b67de5f0ffb59ec0b1c50cfe3500d10"
+          },
+          {
+            "bytes": 8950,
+            "local_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/external/tlapm-library/library/NaturalsInduction.tla",
+            "module": "NaturalsInduction",
+            "sha256": "08f52420cdaaf11292ed366782b5ce5b596bb7cbe789526a1cfd8806dbf98624"
+          },
+          {
+            "bytes": 6038,
+            "local_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Peterson.tla",
+            "module": "Peterson",
+            "sha256": "0cad3a0a34bdf495606aa0b3a27d58d2a6568b4d1a4fe4bdc4b45d723a90cba7"
+          },
+          {
+            "bytes": 12287,
+            "local_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/Stuttering.tla",
+            "module": "Stuttering",
+            "sha256": "4556219687510d41abfeb20587260278346b17ffa9cfff24142d6c089d8ba834"
+          },
+          {
+            "bytes": 24588,
+            "local_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/external/tlapm-library/library/TLAPS.tla",
+            "module": "TLAPS",
+            "sha256": "5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563"
+          }
+        ],
+        "operators": {
+          "init": {
+            "module": "LockHS",
+            "nullary": true,
+            "path": [
+              "InitHS"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 77,
+            "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/LockHS.tla",
+            "source_sha256": "a34543670fc7fb46332624aa46ab6f350b67de5f0ffb59ec0b1c50cfe3500d10",
+            "source_text": "InitHS == Init /\\ (h_turn = 1) /\\ (s = top)"
+          },
+          "next": {
+            "module": "LockHS",
+            "nullary": true,
+            "path": [
+              "NextHS"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 93,
+            "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/LockHS.tla",
+            "source_sha256": "a34543670fc7fb46332624aa46ab6f350b67de5f0ffb59ec0b1c50cfe3500d10",
+            "source_text": "NextHS == (\\E self \\in 1..2: procHS(self))"
+          }
+        },
+        "root": {
+          "module": "LockHS",
+          "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/LockHS.tla",
+          "source_sha256": "a34543670fc7fb46332624aa46ab6f350b67de5f0ffb59ec0b1c50cfe3500d10"
+        },
+        "specification_definition": {
+          "body_end_line": 98,
+          "line": 95,
+          "name": "SpecHS",
+          "text": "SpecHS == InitHS /\\ [][NextHS]_<<vars, h_turn, s>>"
+        }
+      },
+      "constants": [],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 10,
+          "distinct_states": 28,
+          "duration_seconds": 0.7403274589999995,
+          "states_generated": 69,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 10,
+          "distinct_states": 28,
+          "duration_seconds": 0.7000785,
+          "states_generated": 69,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "concurrent",
+      "error": null,
+      "exported_constant_substitutions": {},
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 40,
+        "candidate_sha256": "26c968817213ce69fbf7046e10c386b39f208f1e63c66f567677bf17d7a74528",
+        "from": "LockHS",
+        "reversible_header_only": true,
+        "source_sha256": "a34543670fc7fb46332624aa46ab6f350b67de5f0ffb59ec0b1c50cfe3500d10",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {
+        "lock": "lock",
+        "pc": "pc"
+      },
+      "init_next_operator_evidence": null,
+      "manifest_path": "breadth-tasks/lock-history-prophecy-refinement/breadth-task.yaml",
+      "module_name": "LockHS",
+      "module_scoped_operator_overrides": {},
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 26,
+      "oracle_init_operator_path": [
+        "InitHS"
+      ],
+      "oracle_next_operator_path": [
+        "NextHS"
+      ],
+      "package_path": "breadth-tasks/lock-history-prophecy-refinement",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "",
+        "constants_only_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "source_config_local_path": "upstream/specifications/locks_auxiliary_vars/LockHS.cfg",
+        "source_config_sha256": "cc57190fa6da336bc232d649869eb95825361634241b7013411da85660d8fc44",
+        "source_config_upstream_path": "specifications/locks_auxiliary_vars/LockHS.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 16689,
+      "source_path": "breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/LockHS.tla",
+      "source_sha256": "a34543670fc7fb46332624aa46ab6f350b67de5f0ffb59ec0b1c50cfe3500d10",
+      "task_id": "lock-history-prophecy-refinement",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "h_turn",
+        "s",
+        "lock",
+        "pc"
+      ]
+    }
+  ]
+}
