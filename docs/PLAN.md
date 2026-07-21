@@ -34,10 +34,10 @@ the frozen scored slate contains exactly 150 upstream-derived tasks, with 90
 distributed and 60 concurrent tasks and every category quota in Section 3.1
 preserved. Current work is therefore not task-count expansion. It is the
 fast conversion of those packages into runnable semantic bindings, followed
-by immediate frontier measurement. As of 2026-07-21, 56 tasks have bounded
-semantic contracts, 79 have imported bounded configurations but still need a
+by immediate frontier measurement. As of 2026-07-21, 57 tasks have bounded
+semantic contracts, 78 have imported bounded configurations but still need a
 contract binding, and 15 have only the imported oracle and need both a finite
-environment and a binding. Thus 94 scored tasks remain to be bound.
+environment and a binding. Thus 93 scored tasks remain to be bound.
 
 The release calibration target is deliberately demanding:
 
@@ -407,7 +407,7 @@ Dataset work proceeds in three deliberately separated readiness levels:
    150 scored tasks.
 2. **Calibration-ready binding:** an executable finite environment and an
    observable `Init`/`Next` contract sufficient for bounded bidirectional
-   comparison. Fifty-six tasks have this level; 94 remain.
+   comparison. Fifty-seven tasks have this level; 93 remain.
 3. **Release-complete dossier:** all configurations, traces, mutants,
    temporal checks, robustness checks, and independent review required by
    Sections 3.4 and 3.6.
@@ -643,9 +643,9 @@ the entire benchmark is finished.
   rejects fenced code/TLA fragments; every committed package passes.
 - [x] Semantic-readiness and contract-scaffolding inventories cover the exact
   150-task slate from committed Git blobs. Fifty-six tasks currently have
-  bounded semantic contracts; 79 have an imported bounded configuration but
+  bounded semantic contracts; 78 have an imported bounded configuration but
   no contract binding, and 15 remain oracle-only and need a source-grounded
-  finite environment. Exactly 94 bindings remain.
+  finite environment. Exactly 93 bindings remain.
 - [x] The first automatic declared-surface gold batch validated nine permanent
   promotion candidates bidirectionally and classified one operator-override
   case as evaluator infrastructure rather than semantic failure.
@@ -685,7 +685,7 @@ the entire benchmark is finished.
   history refinement after both bounded directions passed; finite operator
   gaps in other roots remain explicit source/config diagnostics.
 - [x] The fast-fill/early-evaluation policy is frozen: preserve the exact
-  150-task quota slate, finish the remaining 94 semantic bindings, run the
+  150-task quota slate, finish the remaining 93 semantic bindings, run the
   first complete pass@1 immediately, and strengthen or replace same-category
   tasks only in response to measured eligible results.
 - [ ] Thirty public development tasks completed.
@@ -881,9 +881,9 @@ sharing private scored lineages.
   fully scored upstream-derived tasks.
 - [x] Add deterministic, network-disabled automatic gold probing and promote
   48 passing declared-surface, transitive-export, configured-specification,
-  and audited-config tasks; 56 task-local bounded contracts are now committed
+  and audited-config tasks; 57 task-local bounded contracts are now committed
   in total.
-- [ ] Bind the remaining 94 tasks: 79 bounded-config-only tasks need contract
+- [ ] Bind the remaining 93 tasks: 78 bounded-config-only tasks need contract
   mappings and 15 oracle-only tasks need finite environments plus mappings.
 - [ ] Run the full frontier pass@1 evaluation immediately after all 150 have
   calibration-ready semantic bindings.
@@ -975,7 +975,7 @@ Work resumes in this order after this plan revision:
 
 1. preserve the frozen 150-task selection, exact category quotas, and 90/60
    domain split; do not expand task count merely to accumulate candidates;
-2. bind the 79 bounded-config-only packages using automatic audited extraction
+2. bind the 78 bounded-config-only packages using automatic audited extraction
    and bidirectional source-oracle probes;
 3. derive source-grounded finite environments and bindings for the 15
    oracle-only packages without authoring protocol transitions;
