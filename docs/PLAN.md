@@ -1060,6 +1060,8 @@ the entire benchmark is finished.
   committed semantic contract, exact finite semantic config, and calibration
   dossier. This promotion changes only evaluator metadata; the pinned upstream
   root, dependencies, configuration, and checked property remain unchanged.
+  A separate exact-config audit rerun confirms both directions again at 8,488
+  distinct states and records the strict exact-config lifecycle evidence.
 - [x] Replace three failing scored sources with the ready qspinlock and Spire
   packages. `linux-qspinlock` replaces the Disruptor MPMC Apalache surface;
   the two Spire safety surfaces replace the CCF and etcd Raft surfaces. The
