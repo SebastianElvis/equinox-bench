@@ -2,12 +2,25 @@
 
 [`registry/scored-slate.yaml`](../registry/scored-slate.yaml) is the
 machine-readable selection of 150 scored breadth packages. It is generated
-from the 153 Git-tracked `breadth-task.yaml` manifests and excludes exactly
-these scheduling reserves:
+from 157 Git-tracked `breadth-task.yaml` manifests. It excludes three
+scheduling reserves:
 
 - `resource-allocator-refinement`
 - `scheduling-resource-allocator`
 - `simple-resource-allocator`
+
+It also keeps four source-ineligible packages only as audit history and
+replaces each one with a ready upstream task:
+
+| Retired package | Scored replacement |
+|---|---|
+| `abstract-thread-barrier` | `julia-scheduler-wakeup` |
+| `nonblocking-atomic-commit-state-model` | `nbacg-failure-sensitive-atomic-commit` |
+| `zookeeper-system-3-7` | `sdp-zero-trust-access-protocol` |
+| `zookeeper-zab` | `cf1s-one-step-crash-consensus` |
+
+Each replacement keeps the same domain and category quota. The old packages
+are not deleted because their source audits explain why they were rejected.
 
 The resulting allocation is 90 distributed and 60 concurrent tasks and
 matches every predeclared category quota. Six weak-memory packages have

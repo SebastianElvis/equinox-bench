@@ -23,7 +23,7 @@ from tla_agent_bench.io import load_model  # noqa: E402
 
 OUTPUT = ROOT / "registry" / "scored-slate.yaml"
 GENERATED_AT = "2026-07-21"
-EXPECTED_PACKAGE_COUNT = 153
+EXPECTED_PACKAGE_COUNT = 157
 EXPECTED_SCORED_COUNT = 150
 EXPECTED_PROVISIONAL_LICENSE_COUNT = 6
 HARD_PILOT_SIZE = 24
@@ -34,6 +34,15 @@ RESERVE_IDS = (
     "scheduling-resource-allocator",
     "simple-resource-allocator",
 )
+REPLACEMENTS = {
+    "abstract-thread-barrier": "julia-scheduler-wakeup",
+    "nonblocking-atomic-commit-state-model": (
+        "nbacg-failure-sensitive-atomic-commit"
+    ),
+    "zookeeper-system-3-7": "sdp-zero-trust-access-protocol",
+    "zookeeper-zab": "cf1s-one-step-crash-consensus",
+}
+RETIRED_REPLACED_IDS = tuple(sorted(REPLACEMENTS))
 VSR_ANCHORS = (
     "vsr-revisited",
     "vsr-view-change-assume-new-view-change",
@@ -212,8 +221,12 @@ def validate_slate(data: dict[str, Any]) -> None:
         raise ValueError(f"expected {EXPECTED_SCORED_COUNT} scored tasks")
     if task_ids != sorted(task_ids) or len(task_ids) != len(set(task_ids)):
         raise ValueError("scored task records must be uniquely sorted by task_id")
-    if set(task_ids).intersection(RESERVE_IDS):
-        raise ValueError("a reserve task appears in the scored slate")
+    excluded_ids = set(RESERVE_IDS) | set(RETIRED_REPLACED_IDS)
+    if set(task_ids).intersection(excluded_ids):
+        raise ValueError("a reserve or replaced task appears in the scored slate")
+    replacement_ids = set(REPLACEMENTS.values())
+    if not replacement_ids.issubset(task_ids):
+        raise ValueError("one or more replacement tasks are missing from the slate")
     provisional = sum(record["provisional_license"] for record in records)
     if provisional != EXPECTED_PROVISIONAL_LICENSE_COUNT:
         raise ValueError(
@@ -249,8 +262,23 @@ def build_slate(root: Path = ROOT) -> dict[str, Any]:
     all_ids = [task.task_id for task, _ in loaded]
     if len(all_ids) != len(set(all_ids)):
         raise ValueError("committed breadth task IDs are not unique")
-    if set(RESERVE_IDS).difference(all_ids):
-        raise ValueError("one or more declared reserve tasks are missing")
+    excluded_ids = set(RESERVE_IDS) | set(RETIRED_REPLACED_IDS)
+    if excluded_ids.difference(all_ids):
+        raise ValueError("one or more declared reserve or replaced tasks are missing")
+    if set(REPLACEMENTS.values()).difference(all_ids):
+        raise ValueError("one or more declared replacement tasks are missing")
+    by_id = {task.task_id: task for task, _ in loaded}
+    for retired_id, replacement_id in REPLACEMENTS.items():
+        retired = by_id[retired_id]
+        replacement = by_id[replacement_id]
+        if (
+            retired.domain != replacement.domain
+            or retired.category != replacement.category
+        ):
+            raise ValueError(
+                f"{replacement_id}: replacement changes the domain or category "
+                f"of {retired_id}"
+            )
     for task, manifest in loaded:
         if manifest.parent.name != task.task_id:
             raise ValueError(
@@ -259,7 +287,7 @@ def build_slate(root: Path = ROOT) -> dict[str, Any]:
             )
 
     selected = [
-        (task, manifest) for task, manifest in loaded if task.task_id not in RESERVE_IDS
+        (task, manifest) for task, manifest in loaded if task.task_id not in excluded_ids
     ]
     records = [
         {
@@ -286,10 +314,13 @@ def build_slate(root: Path = ROOT) -> dict[str, Any]:
             "packages; inclusion does not imply hidden semantic-evaluation readiness."
         ),
         "reserve_task_ids": list(RESERVE_IDS),
+        "retired_replaced_task_ids": list(RETIRED_REPLACED_IDS),
+        "replacements": REPLACEMENTS,
         "counts": {
             "committed_packages": len(manifests),
             "scored_tasks": len(records),
             "reserve_tasks": len(RESERVE_IDS),
+            "retired_replaced_tasks": len(RETIRED_REPLACED_IDS),
             "provisional_license_tasks": provisional,
             "by_domain": dict(sorted(domains.items())),
             "by_category": {

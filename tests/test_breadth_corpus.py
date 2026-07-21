@@ -33,6 +33,19 @@ PROVISIONAL_PRIVATE_TASKS = {
     "wildfire-cache-coherence",
 }
 
+RESERVE_TASKS = {
+    "resource-allocator-refinement",
+    "scheduling-resource-allocator",
+    "simple-resource-allocator",
+}
+
+RETIRED_REPLACED_TASKS = {
+    "abstract-thread-barrier",
+    "nonblocking-atomic-commit-state-model",
+    "zookeeper-system-3-7",
+    "zookeeper-zab",
+}
+
 
 def _selected_manifests() -> list[Path]:
     paths = subprocess.check_output(
@@ -53,6 +66,8 @@ def test_selected_breadth_corpus_is_prompt_ready_and_quota_accounted() -> None:
     categories: Counter[str] = Counter()
     domains: Counter[str] = Counter()
     provisional: set[str] = set()
+    scored_categories: Counter[str] = Counter()
+    scored_domains: Counter[str] = Counter()
 
     for manifest in manifests:
         task, result = validate_breadth_task(manifest)
@@ -60,24 +75,18 @@ def test_selected_breadth_corpus_is_prompt_ready_and_quota_accounted() -> None:
         assert task.status.value == "prompt_ready"
         categories[task.category.value] += 1
         domains[task.domain.value] += 1
+        if task.task_id not in RESERVE_TASKS | RETIRED_REPLACED_TASKS:
+            scored_categories[task.category.value] += 1
+            scored_domains[task.domain.value] += 1
         if task.source.license.identifier == "license_pending_private_calibration_only":
             provisional.add(task.task_id)
 
-    assert len(manifests) == 153
-    assert domains == {"distributed": 90, "concurrent": 63}
-    assert categories["scheduling_work_stealing_barriers"] == 11
+    assert len(manifests) == 157
+    assert domains == {"distributed": 93, "concurrent": 64}
+    assert categories["scheduling_work_stealing_barriers"] == 12
     assert categories["persistent_recoverable_concurrency"] == 6
     assert categories["weak_memory"] == 6
     assert provisional == PROVISIONAL_PRIVATE_TASKS
-
-    additions = sum(
-        max(0, quota - categories[category])
-        for category, quota in QUOTAS.items()
-    )
-    reserves = sum(
-        max(0, categories[category] - quota)
-        for category, quota in QUOTAS.items()
-    )
-    assert additions == 0
-    assert reserves == 3
-    assert len(manifests) - reserves == 150
+    assert scored_domains == {"distributed": 90, "concurrent": 60}
+    assert scored_categories == QUOTAS
+    assert len(manifests) - len(RESERVE_TASKS | RETIRED_REPLACED_TASKS) == 150
