@@ -607,9 +607,9 @@ weak-memory/non-weak-memory.
 
 Official runs use:
 
-- 60 minutes wall time;
-- 500,000 tokens;
-- 200 tool calls;
+- 90 minutes wall time;
+- 2,000,000 tokens;
+- 300 tool calls;
 - 8 CPUs and 16 GiB RAM;
 - local TLA+ documentation, SANY, TLC, and PlusCal translator;
 - no network access.
@@ -937,13 +937,20 @@ the entire benchmark is finished.
   Official and future construction runs therefore use 60 minutes, 500,000
   tokens, and 200 tool calls. The CPU and memory limits remain 8 CPUs and
   16 GiB because the attested Docker runtime exposes 10 CPUs and about 16 GiB.
+- [x] Raise the generation budget again after reviewing frontier token use.
+  Earlier Sol diagnostics reported about 1 to 3.4 million cumulative tokens,
+  so 500,000 tokens can create artificial budget failures. Official runs now
+  receive 90 minutes, 2,000,000 tokens, and 300 tool calls. Generation keeps
+  8 CPUs and 16 GiB RAM. Semantic scoring remains separate and uses the exact
+  task-specific TLC limits. Runs already started under 500,000 tokens remain
+  diagnostic evidence and do not enter the official score.
 - [x] Freeze the complete old-budget six-task Fable 5 batch as neutral frontier
   diagnostics. Three produced candidates and passed both bounded behavioral
   directions; two transaction tasks stopped at the old token limit without a
   candidate; TCP ended after a provider connection closure. This batch has no
   official score. A reusable freezer now commits the raw run record and hashes
   excluded trajectories and semantic sidecars. The three incomplete tasks are
-  being rerun under the current 60-minute and 500,000-token profile.
+  being rerun under the then-current 60-minute and 500,000-token profile.
 - [x] Add two source-faithful evaluator adapters. One applies `-deadlock` only
   when an exact imported upstream document requests it; nine tasks now carry
   this evidence. The other maps a config to an exact same-stem upstream wrapper

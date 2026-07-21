@@ -40,7 +40,7 @@ delivered `interface.yaml` contains only the same solver-visible fields as the
 supervised CLI runner. This prevents the Inspect path from becoming a
 side-channel that identifies an anonymized private protocol.
 
-Inspect enforces the 45-minute and 250,000-token limits. The adapter records the
-100-tool-call budget and uses a 100-message hard limit; experiment launchers
+Inspect enforces the 90-minute and 2,000,000-token limits. The adapter records
+the 300-tool-call budget and uses a 300-message hard limit; experiment launchers
 using bridge agents must additionally enforce the exact tool-event count,
 because message count is not identical to tool calls.

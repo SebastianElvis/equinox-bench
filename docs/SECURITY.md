@@ -15,8 +15,8 @@ an unsandboxed run official.
 Untrusted scoring uses the container profile in `docker/compose.yaml`: no
 network, read-only root filesystem, all Linux capabilities dropped, no new
 privileges, 256-process limit, 8 CPUs, 16 GB RAM, and an isolated temporary
-filesystem. Production deployment must additionally enforce a 45-minute wall
-clock limit, 250,000 model-token budget, and 100 agent tool calls outside the
+filesystem. Production deployment must additionally enforce a 90-minute wall
+clock limit, 2,000,000 model-token budget, and 300 agent tool calls outside the
 container.
 
 Before an official agent trajectory starts, the runner reads the Docker
@@ -40,7 +40,7 @@ denominator. This intentionally invalidates the eligibility labels emitted by
 the pre-attestation pilot runner without discarding its trajectories or
 semantic calibration evidence.
 
-The 45-minute limit applies to agent generation, not to the trusted
+The 90-minute limit applies to agent generation, not to the trusted
 post-generation scorer. The scorer runs many TLC stages sequentially, each
 with its task-declared timeout. Its outer Docker deadline is derived from the
 sum of those check, trace-replay, and possible refinement limits plus bounded

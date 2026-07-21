@@ -38,9 +38,9 @@ DEFAULT_MODELS = {
     AgentKind.CLAUDE: "claude-fable-5",
 }
 
-OFFICIAL_WALL_TIME_SECONDS = 3_600
-OFFICIAL_TOKEN_LIMIT = 500_000
-OFFICIAL_TOOL_CALL_LIMIT = 200
+OFFICIAL_WALL_TIME_SECONDS = 5_400
+OFFICIAL_TOKEN_LIMIT = 2_000_000
+OFFICIAL_TOOL_CALL_LIMIT = 300
 OFFICIAL_CPUS = 8
 OFFICIAL_MEMORY_GB = 16
 
@@ -418,7 +418,7 @@ helper filenames listed in auxiliary_files when needed):
 
 For PlusCal, set mode to "pluscal". Do not copy task metadata into this file.
 
-Budgets: 60 minutes, 500,000 total tokens, 200 tool calls, 8 CPUs, 16 GB RAM.
+Budgets: 90 minutes, 2,000,000 total tokens, 300 tool calls, 8 CPUs, 16 GB RAM.
 
 --- protocol description ---
 

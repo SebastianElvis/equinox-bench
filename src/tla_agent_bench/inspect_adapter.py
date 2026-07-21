@@ -95,8 +95,8 @@ def build_inspect_task(
         "\n\nWork offline. Write the final package under /workspace/submission. "
         "Do not stop after explaining it; create Solution.tla, Solution.cfg, "
         "submission.json, and any declared helper modules. You may use the local "
-        "TLA+ toolchain and documentation. The generation budget is 60 minutes, "
-        "500,000 tokens, and 200 tool calls."
+        "TLA+ toolchain and documentation. The generation budget is 90 minutes, "
+        "2,000,000 tokens, and 300 tool calls."
     )
 
     @scorer(metrics=[accuracy()])
