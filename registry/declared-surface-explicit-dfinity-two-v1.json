@@ -1,0 +1,282 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": false,
+    "audited_config_binding_retry": false,
+    "audited_configured_spec_alias_retry": false,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "audited_timeout_retry": false,
+    "config_binding_policy": "disabled",
+    "configured_spec_alias_policy": "disabled",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_retry_policy": "disabled",
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-21",
+  "official_pass": null,
+  "probe_version": "declared-surface-explicit-dfinity-two-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "8c68088b6a7730a148b438d020dc1d03ba4e213f42dde395f8d80c1e59425a79",
+    "classification": "high_confidence_declared_surface",
+    "count": 2,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "explicit_task_ids": [
+      "dfinity-file-based-lease",
+      "dfinity-sns-swap"
+    ],
+    "frozen_input": null,
+    "frozen_input_sha256": null,
+    "frozen_task_ids": null,
+    "init_next_resolution_policy": "textual_root_definitions_only",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "high_confidence_declared_surface_only"
+  },
+  "summary": {
+    "by_classification": {
+      "infrastructure_error": 2
+    },
+    "tasks": 2
+  },
+  "tasks": [
+    {
+      "classification": "infrastructure_error",
+      "config_local_path": "upstream/tla/file_based_lease/Lease.cfg",
+      "config_sha256": "075015bd2198321ff4e1d5a6f30d68b9a936f034fcd10f30009da85cad633141",
+      "config_upstream_path": "tla/file_based_lease/Lease.cfg",
+      "constants": [
+        "MARK_EXPIRED_ID",
+        "PROCESSES"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 255,
+            "sany_stderr_tail": "File does not exist: /tmp/tlabench-semantic-dfinity-file-based-lease-o5wxd5vi/Functions.tla while looking in these directories: jar:file:/opt/tla/tla2tools.jar!/tla2sany/StandardModules/\n",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-dfinity-file-based-lease-o5wxd5vi/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-dfinity-file-based-lease-o5wxd5vi/Solution.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/tlabench-semantic-dfinity-file-based-lease-o5wxd5vi/SequencesExt.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/tlabench-semantic-dfinity-file-based-lease-o5wxd5vi/FiniteSetsExt.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-dfinity-file-based-lease-o5wxd5vi/Lease.tla\n\nFatal errors while parsing TLA+ spec in file SemanticCandidateToOracle.tla\n\ntla2sany.semantic.AbortException\n*** Abort messages: 1\n\nUnknown location\n\nCannot find source file for module Functions imported in module SequencesExt.\n\n\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": ""
+          },
+          "distinct_states": null,
+          "duration_seconds": null,
+          "states_generated": null,
+          "verdict": null
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 255,
+            "sany_stderr_tail": "File does not exist: /tmp/tlabench-semantic-dfinity-file-based-lease-o5wxd5vi/Functions.tla while looking in these directories: jar:file:/opt/tla/tla2tools.jar!/tla2sany/StandardModules/\n",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-dfinity-file-based-lease-o5wxd5vi/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-dfinity-file-based-lease-o5wxd5vi/Lease.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/tlabench-semantic-dfinity-file-based-lease-o5wxd5vi/SequencesExt.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/tlabench-semantic-dfinity-file-based-lease-o5wxd5vi/FiniteSetsExt.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-dfinity-file-based-lease-o5wxd5vi/Solution.tla\n\nFatal errors while parsing TLA+ spec in file SemanticOracleToCandidate.tla\n\ntla2sany.semantic.AbortException\n*** Abort messages: 1\n\nUnknown location\n\nCannot find source file for module Functions imported in module SequencesExt.\n\n\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": ""
+          },
+          "distinct_states": null,
+          "duration_seconds": null,
+          "states_generated": null,
+          "verdict": null
+        }
+      },
+      "docker_returncode": 2,
+      "domain": "distributed",
+      "error": "exact identity probe did not pass: None, None",
+      "header_rename": {
+        "byte_start": 12,
+        "candidate_sha256": "65570e8b7ef903992e8958a7f3c25f75305f61fffd167bbed8e8da56e8640df4",
+        "from": "Lease",
+        "reversible_header_only": true,
+        "source_sha256": "5e45be94ae27630b508101c1505a40525e6d3e1590e76f85457ef60418b2fba4",
+        "to": "Solution"
+      },
+      "init_next_operator_evidence": {
+        "mode": "textual_root_definitions_v1",
+        "operators": {
+          "init": "Init",
+          "next": "Next"
+        },
+        "root": {
+          "module": "Lease",
+          "source_path": "breadth-tasks/dfinity-file-based-lease/upstream/tla/file_based_lease/Lease.tla",
+          "source_sha256": "5e45be94ae27630b508101c1505a40525e6d3e1590e76f85457ef60418b2fba4"
+        }
+      },
+      "manifest_path": "breadth-tasks/dfinity-file-based-lease/breadth-task.yaml",
+      "module_name": "Lease",
+      "official_pass": null,
+      "operator_export_candidate_rank": 1,
+      "package_path": "breadth-tasks/dfinity-file-based-lease",
+      "scope": {
+        "constants_only": "CONSTANTS\n    PROCESSES = {P1, P2, P3, P4, P5, P6}\n    MARK_EXPIRED_ID = MARK_EXPIRED_ID",
+        "constants_only_sha256": "36a4d992e47eb31fc413c3f82b493fefb4274ee165fc06a2e8b03bd3a1c2ece5",
+        "source_config_local_path": "upstream/tla/file_based_lease/Lease.cfg",
+        "source_config_sha256": "075015bd2198321ff4e1d5a6f30d68b9a936f034fcd10f30009da85cad633141",
+        "source_config_upstream_path": "tla/file_based_lease/Lease.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": false,
+      "semantic_pass": null,
+      "source_bytes": 10252,
+      "source_path": "breadth-tasks/dfinity-file-based-lease/upstream/tla/file_based_lease/Lease.tla",
+      "source_sha256": "5e45be94ae27630b508101c1505a40525e6d3e1590e76f85457ef60418b2fba4",
+      "task_id": "dfinity-file-based-lease",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "critical",
+        "dead",
+        "files",
+        "idx",
+        "pc",
+        "result_buffer"
+      ]
+    },
+    {
+      "classification": "infrastructure_error",
+      "config_local_path": "upstream/tla/sns-swap/Swap.cfg",
+      "config_sha256": "1d3f7ef472463ef487f581e56d4ded48389912a988165349d6bf011348e658d4",
+      "config_upstream_path": "tla/sns-swap/Swap.cfg",
+      "constants": [
+        "ABORTED",
+        "COMMITTED",
+        "GOVERNANCE_PRINCIPAL",
+        "INITIAL_PER_USER_BALANCE",
+        "MAX_REFUND_AMOUNT",
+        "OPEN",
+        "PIDS_FINALIZE",
+        "PIDS_REFRESH_BUYER_TOKEN",
+        "PIDS_REFUND_ICP",
+        "PID_ABORT",
+        "PID_COMMIT",
+        "PID_ICP_LEDGER",
+        "PID_ICP_LEDGER_ERROR",
+        "PID_ICP_USER_TRANSFER",
+        "PID_SNS_LEDGER",
+        "PID_SNS_LEDGER_ERROR",
+        "SWAP_PRINCIPAL",
+        "USERS",
+        "defaultInitValue"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 255,
+            "sany_stderr_tail": "File does not exist: /tmp/tlabench-semantic-dfinity-sns-swap-u8pd75qg/Functions.tla while looking in these directories: jar:file:/opt/tla/tla2tools.jar!/tla2sany/StandardModules/\n",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-dfinity-sns-swap-u8pd75qg/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-dfinity-sns-swap-u8pd75qg/Solution.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/Integers.tla\n\nFatal errors while parsing TLA+ spec in file SemanticCandidateToOracle.tla\n\ntla2sany.semantic.AbortException\n*** Abort messages: 1\n\nUnknown location\n\nCannot find source file for module Functions imported in module Solution.\n\n\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": ""
+          },
+          "distinct_states": null,
+          "duration_seconds": null,
+          "states_generated": null,
+          "verdict": null
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 255,
+            "sany_stderr_tail": "File does not exist: /tmp/tlabench-semantic-dfinity-sns-swap-u8pd75qg/Functions.tla while looking in these directories: jar:file:/opt/tla/tla2tools.jar!/tla2sany/StandardModules/\n",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-dfinity-sns-swap-u8pd75qg/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-dfinity-sns-swap-u8pd75qg/Swap.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/Integers.tla\n\nFatal errors while parsing TLA+ spec in file SemanticOracleToCandidate.tla\n\ntla2sany.semantic.AbortException\n*** Abort messages: 1\n\nUnknown location\n\nCannot find source file for module Functions imported in module Swap.\n\n\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": ""
+          },
+          "distinct_states": null,
+          "duration_seconds": null,
+          "states_generated": null,
+          "verdict": null
+        }
+      },
+      "docker_returncode": 2,
+      "domain": "distributed",
+      "error": "exact identity probe did not pass: None, None",
+      "header_rename": {
+        "byte_start": 2368,
+        "candidate_sha256": "bf9b549598aca5055b16e4d3e2f54f1886d6323fdcfc19474441334c5cbf00a9",
+        "from": "Swap",
+        "reversible_header_only": true,
+        "source_sha256": "3b393556ce1e320585d21561e6c876dedbb9dfccacdc0bbfd45098ada5b493d8",
+        "to": "Solution"
+      },
+      "init_next_operator_evidence": {
+        "mode": "textual_root_definitions_v1",
+        "operators": {
+          "init": "Init",
+          "next": "Next"
+        },
+        "root": {
+          "module": "Swap",
+          "source_path": "breadth-tasks/dfinity-sns-swap/upstream/tla/sns-swap/Swap.tla",
+          "source_sha256": "3b393556ce1e320585d21561e6c876dedbb9dfccacdc0bbfd45098ada5b493d8"
+        }
+      },
+      "manifest_path": "breadth-tasks/dfinity-sns-swap/breadth-task.yaml",
+      "module_name": "Swap",
+      "official_pass": null,
+      "operator_export_candidate_rank": 2,
+      "package_path": "breadth-tasks/dfinity-sns-swap",
+      "scope": {
+        "constants_only": "CONSTANT defaultInitValue = defaultInitValue\n\\* Add statements after this line.\n\nCONSTANT \n    USERS = { u1, u2 }\n    MAX_REFUND_AMOUNT = 1\n    INITIAL_PER_USER_BALANCE = 2\n    OPEN = OPEN\n    ABORTED = ABORTED\n    COMMITTED = COMMITTED\n    SWAP_PRINCIPAL = SWAP_PRINCIPAL\n    GOVERNANCE_PRINCIPAL = GOVERNANCE_PRINCIPAL\n\n    PIDS_REFRESH_BUYER_TOKEN = { PID_REFRESH_BUYER_TOKEN_1 }\n    PIDS_FINALIZE = { PID_FINALIZE_1, PID_FINALIZE_2 }\n    PIDS_REFUND_ICP = { PID_REFUND_ICP_1 }\n    PID_ICP_LEDGER = PID_ICP_LEDGER\n    PID_SNS_LEDGER = PID_SNS_LEDGER\n    PID_COMMIT = PID_COMMIT\n    PID_ABORT = PID_ABORT\n    PID_ICP_USER_TRANSFER = PID_ICP_USER_TRANSFER\n    PID_ICP_LEDGER_ERROR = PID_ICP_LEDGER_ERROR\n    PID_SNS_LEDGER_ERROR = PID_SNS_LEDGER_ERROR",
+        "constants_only_sha256": "5ac7209436975f343d4d5ecae162619a5bfe398c91e535114bc23718b0782415",
+        "source_config_local_path": "upstream/tla/sns-swap/Swap.cfg",
+        "source_config_sha256": "1d3f7ef472463ef487f581e56d4ded48389912a988165349d6bf011348e658d4",
+        "source_config_upstream_path": "tla/sns-swap/Swap.cfg"
+      },
+      "selection_rank": 2,
+      "semantic_equivalence_assessed": false,
+      "semantic_pass": null,
+      "source_bytes": 49232,
+      "source_path": "breadth-tasks/dfinity-sns-swap/upstream/tla/sns-swap/Swap.tla",
+      "source_sha256": "3b393556ce1e320585d21561e6c876dedbb9dfccacdc0bbfd45098ada5b493d8",
+      "task_id": "dfinity-sns-swap",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "account",
+        "buyers",
+        "icp_balances",
+        "icp_ledger_to_swap",
+        "lifecycle",
+        "neuron_recipes",
+        "next_buyer",
+        "next_investor",
+        "pc",
+        "refund_args",
+        "remaining_buyers",
+        "remaining_investors",
+        "sns_balances",
+        "sns_ledger_to_swap",
+        "swap_to_icp_ledger",
+        "swap_to_sns_ledger"
+      ]
+    }
+  ]
+}

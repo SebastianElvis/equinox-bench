@@ -1,0 +1,250 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": false,
+    "audited_config_binding_retry": false,
+    "audited_configured_spec_alias_retry": false,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "audited_timeout_retry": false,
+    "config_binding_policy": "disabled",
+    "configured_spec_alias_policy": "disabled",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_retry_policy": "disabled",
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-21",
+  "official_pass": null,
+  "probe_version": "declared-surface-explicit-dfinity-two-v2",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "8c68088b6a7730a148b438d020dc1d03ba4e213f42dde395f8d80c1e59425a79",
+    "classification": "high_confidence_declared_surface",
+    "count": 2,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "explicit_task_ids": [
+      "dfinity-file-based-lease",
+      "dfinity-sns-swap"
+    ],
+    "frozen_input": null,
+    "frozen_input_sha256": null,
+    "frozen_task_ids": null,
+    "init_next_resolution_policy": "textual_root_definitions_only",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "high_confidence_declared_surface_only"
+  },
+  "summary": {
+    "by_classification": {
+      "pass": 2
+    },
+    "tasks": 2
+  },
+  "tasks": [
+    {
+      "classification": "pass",
+      "config_local_path": "upstream/tla/file_based_lease/Lease.cfg",
+      "config_sha256": "075015bd2198321ff4e1d5a6f30d68b9a936f034fcd10f30009da85cad633141",
+      "config_upstream_path": "tla/file_based_lease/Lease.cfg",
+      "constants": [
+        "MARK_EXPIRED_ID",
+        "PROCESSES"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 19,
+          "distinct_states": 49030,
+          "duration_seconds": 2.2720644169999957,
+          "states_generated": 343211,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 19,
+          "distinct_states": 49030,
+          "duration_seconds": 2.3881488349999813,
+          "states_generated": 343211,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "distributed",
+      "error": null,
+      "header_rename": {
+        "byte_start": 12,
+        "candidate_sha256": "65570e8b7ef903992e8958a7f3c25f75305f61fffd167bbed8e8da56e8640df4",
+        "from": "Lease",
+        "reversible_header_only": true,
+        "source_sha256": "5e45be94ae27630b508101c1505a40525e6d3e1590e76f85457ef60418b2fba4",
+        "to": "Solution"
+      },
+      "init_next_operator_evidence": {
+        "mode": "textual_root_definitions_v1",
+        "operators": {
+          "init": "Init",
+          "next": "Next"
+        },
+        "root": {
+          "module": "Lease",
+          "source_path": "breadth-tasks/dfinity-file-based-lease/upstream/tla/file_based_lease/Lease.tla",
+          "source_sha256": "5e45be94ae27630b508101c1505a40525e6d3e1590e76f85457ef60418b2fba4"
+        }
+      },
+      "manifest_path": "breadth-tasks/dfinity-file-based-lease/breadth-task.yaml",
+      "module_name": "Lease",
+      "official_pass": null,
+      "operator_export_candidate_rank": 1,
+      "package_path": "breadth-tasks/dfinity-file-based-lease",
+      "scope": {
+        "constants_only": "CONSTANTS\n    PROCESSES = {P1, P2, P3, P4, P5, P6}\n    MARK_EXPIRED_ID = MARK_EXPIRED_ID",
+        "constants_only_sha256": "36a4d992e47eb31fc413c3f82b493fefb4274ee165fc06a2e8b03bd3a1c2ece5",
+        "source_config_local_path": "upstream/tla/file_based_lease/Lease.cfg",
+        "source_config_sha256": "075015bd2198321ff4e1d5a6f30d68b9a936f034fcd10f30009da85cad633141",
+        "source_config_upstream_path": "tla/file_based_lease/Lease.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 10252,
+      "source_path": "breadth-tasks/dfinity-file-based-lease/upstream/tla/file_based_lease/Lease.tla",
+      "source_sha256": "5e45be94ae27630b508101c1505a40525e6d3e1590e76f85457ef60418b2fba4",
+      "task_id": "dfinity-file-based-lease",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "critical",
+        "dead",
+        "files",
+        "idx",
+        "pc",
+        "result_buffer"
+      ]
+    },
+    {
+      "classification": "pass",
+      "config_local_path": "upstream/tla/sns-swap/Swap.cfg",
+      "config_sha256": "1d3f7ef472463ef487f581e56d4ded48389912a988165349d6bf011348e658d4",
+      "config_upstream_path": "tla/sns-swap/Swap.cfg",
+      "constants": [
+        "ABORTED",
+        "COMMITTED",
+        "GOVERNANCE_PRINCIPAL",
+        "INITIAL_PER_USER_BALANCE",
+        "MAX_REFUND_AMOUNT",
+        "OPEN",
+        "PIDS_FINALIZE",
+        "PIDS_REFRESH_BUYER_TOKEN",
+        "PIDS_REFUND_ICP",
+        "PID_ABORT",
+        "PID_COMMIT",
+        "PID_ICP_LEDGER",
+        "PID_ICP_LEDGER_ERROR",
+        "PID_ICP_USER_TRANSFER",
+        "PID_SNS_LEDGER",
+        "PID_SNS_LEDGER_ERROR",
+        "SWAP_PRINCIPAL",
+        "USERS",
+        "defaultInitValue"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 41,
+          "distinct_states": 180369,
+          "duration_seconds": 13.318496672999999,
+          "states_generated": 1544728,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 41,
+          "distinct_states": 180369,
+          "duration_seconds": 13.307423131000007,
+          "states_generated": 1544728,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "distributed",
+      "error": null,
+      "header_rename": {
+        "byte_start": 2368,
+        "candidate_sha256": "bf9b549598aca5055b16e4d3e2f54f1886d6323fdcfc19474441334c5cbf00a9",
+        "from": "Swap",
+        "reversible_header_only": true,
+        "source_sha256": "3b393556ce1e320585d21561e6c876dedbb9dfccacdc0bbfd45098ada5b493d8",
+        "to": "Solution"
+      },
+      "init_next_operator_evidence": {
+        "mode": "textual_root_definitions_v1",
+        "operators": {
+          "init": "Init",
+          "next": "Next"
+        },
+        "root": {
+          "module": "Swap",
+          "source_path": "breadth-tasks/dfinity-sns-swap/upstream/tla/sns-swap/Swap.tla",
+          "source_sha256": "3b393556ce1e320585d21561e6c876dedbb9dfccacdc0bbfd45098ada5b493d8"
+        }
+      },
+      "manifest_path": "breadth-tasks/dfinity-sns-swap/breadth-task.yaml",
+      "module_name": "Swap",
+      "official_pass": null,
+      "operator_export_candidate_rank": 2,
+      "package_path": "breadth-tasks/dfinity-sns-swap",
+      "scope": {
+        "constants_only": "CONSTANT defaultInitValue = defaultInitValue\n\\* Add statements after this line.\n\nCONSTANT \n    USERS = { u1, u2 }\n    MAX_REFUND_AMOUNT = 1\n    INITIAL_PER_USER_BALANCE = 2\n    OPEN = OPEN\n    ABORTED = ABORTED\n    COMMITTED = COMMITTED\n    SWAP_PRINCIPAL = SWAP_PRINCIPAL\n    GOVERNANCE_PRINCIPAL = GOVERNANCE_PRINCIPAL\n\n    PIDS_REFRESH_BUYER_TOKEN = { PID_REFRESH_BUYER_TOKEN_1 }\n    PIDS_FINALIZE = { PID_FINALIZE_1, PID_FINALIZE_2 }\n    PIDS_REFUND_ICP = { PID_REFUND_ICP_1 }\n    PID_ICP_LEDGER = PID_ICP_LEDGER\n    PID_SNS_LEDGER = PID_SNS_LEDGER\n    PID_COMMIT = PID_COMMIT\n    PID_ABORT = PID_ABORT\n    PID_ICP_USER_TRANSFER = PID_ICP_USER_TRANSFER\n    PID_ICP_LEDGER_ERROR = PID_ICP_LEDGER_ERROR\n    PID_SNS_LEDGER_ERROR = PID_SNS_LEDGER_ERROR",
+        "constants_only_sha256": "5ac7209436975f343d4d5ecae162619a5bfe398c91e535114bc23718b0782415",
+        "source_config_local_path": "upstream/tla/sns-swap/Swap.cfg",
+        "source_config_sha256": "1d3f7ef472463ef487f581e56d4ded48389912a988165349d6bf011348e658d4",
+        "source_config_upstream_path": "tla/sns-swap/Swap.cfg"
+      },
+      "selection_rank": 2,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 49232,
+      "source_path": "breadth-tasks/dfinity-sns-swap/upstream/tla/sns-swap/Swap.tla",
+      "source_sha256": "3b393556ce1e320585d21561e6c876dedbb9dfccacdc0bbfd45098ada5b493d8",
+      "task_id": "dfinity-sns-swap",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "account",
+        "buyers",
+        "icp_balances",
+        "icp_ledger_to_swap",
+        "lifecycle",
+        "neuron_recipes",
+        "next_buyer",
+        "next_investor",
+        "pc",
+        "refund_args",
+        "remaining_buyers",
+        "remaining_investors",
+        "sns_balances",
+        "sns_ledger_to_swap",
+        "swap_to_icp_ledger",
+        "swap_to_sns_ledger"
+      ]
+    }
+  ]
+}

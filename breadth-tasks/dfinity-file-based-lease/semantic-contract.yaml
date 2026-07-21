@@ -1,0 +1,16 @@
+schema_version: '1.0'
+oracle_module: Lease
+candidate_module: Solution
+constants:
+- MARK_EXPIRED_ID
+- PROCESSES
+variables:
+- critical
+- dead
+- files
+- idx
+- pc
+- result_buffer
+init_operator: Init
+next_operator: Next
+allow_stuttering: true

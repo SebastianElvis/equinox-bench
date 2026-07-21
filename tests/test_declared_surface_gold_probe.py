@@ -114,7 +114,10 @@ def test_current_selector_advances_past_promoted_frozen_batch() -> None:
 
 def test_selector_supports_an_exact_audited_task_subset() -> None:
     module = probe_module()
-    requested = {"dfinity-file-based-lease", "dfinity-sns-swap"}
+    requested = {
+        "asynchronous-byzantine-agreement",
+        "asynchronous-termination-abstraction",
+    }
     probes, _ = module.select_probes(
         count=2,
         include_task_ids=requested,
