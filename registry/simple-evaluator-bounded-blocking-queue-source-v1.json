@@ -1,0 +1,95 @@
+{
+  "artifact_validation": {
+    "files_verified": 6,
+    "has_upstream_config": true,
+    "prompt_verified": true,
+    "status": "prompt_ready",
+    "task_id": "bounded-blocking-queue",
+    "valid": true
+  },
+  "diagnostic_only": true,
+  "diagnostic_passed": true,
+  "execution_attempted": true,
+  "gates": {
+    "action_coverage_observed": true,
+    "basic_non_vacuity": true,
+    "original_tlc": true,
+    "package": true,
+    "required_action_reachability": null,
+    "required_api": true,
+    "sany": true
+  },
+  "kind": "upstream_artifact_smoke_diagnostic",
+  "limitations": [
+    "This checks artifact integrity, parsing, and declared TLC configurations only.",
+    "It does not test natural-language reconstruction or behavioral equivalence.",
+    "It must not be counted as a benchmark task pass."
+  ],
+  "limits": {
+    "configs": [
+      "BlockingQueue.cfg"
+    ],
+    "sany_timeout_seconds": 60,
+    "tlc_timeout_seconds_per_config": 120,
+    "workers": 1
+  },
+  "official_pass": null,
+  "required_api": {
+    "available": true,
+    "limitations": "This checks required names and arities only. It does not prove reachability, types, or behavior.",
+    "missing": {
+      "actions": [],
+      "constants": [],
+      "operators": [],
+      "variables": []
+    },
+    "passed": true,
+    "reason": null,
+    "required_counts": {
+      "actions": 4,
+      "constants": 3,
+      "operators": 3,
+      "variables": 2
+    },
+    "scope": "provided TLA+ module set",
+    "unsupported_modules": []
+  },
+  "sany": {
+    "action_counts": {},
+    "distinct_states": null,
+    "duration_seconds": 0.407126166857779,
+    "exit_code": 0,
+    "passed": true,
+    "states_found": null,
+    "stderr_tail": "",
+    "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-bounded-blocking-queue-1p24c427/BlockingQueue.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module BlockingQueue\n",
+    "timed_out": false
+  },
+  "schema_version": "1.0",
+  "semantic_score": null,
+  "task_id": "bounded-blocking-queue",
+  "task_status": "prompt_ready",
+  "tlc": [
+    {
+      "action_counts": {
+        "Get": 8448,
+        "Init": 1,
+        "Put": 3864
+      },
+      "config": "BlockingQueue.cfg",
+      "distinct_states": 1600,
+      "duration_seconds": 4.027827833313495,
+      "exit_code": 0,
+      "passed": true,
+      "states_found": 12313,
+      "stderr_tail": "",
+      "stdout_tail": "mporal checking--satisfiability problem has 1 branches.\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-07-21 21:14:14.\nProgress(16) at 2026-07-21 21:14:15: 12,313 states generated, 1,600 distinct states found, 0 states left on queue.\nChecking temporal properties for the complete state space with 1600 total distinct states at (2026-07-21 21:14:15)\nFinished checking temporal properties in 01s at 2026-07-21 21:14:17\nModel checking completed. No error has been found.\n  Estimates of the probability that TLC did not check all reachable states\n  because two distinct states had the same fingerprint:\n  calculated (optimistic):  val = 9.3E-13\nThe coverage statistics at 2026-07-21 21:14:17\n<Init line 51, col 1 to line 51, col 4 of module BlockingQueue>: 1:1\n  line 51, col 9 to line 52, col 23 of module BlockingQueue: 1\n<Put line 32, col 1 to line 32, col 9 of module BlockingQueue>: 1296:3864\n  line 33, col 4 to line 33, col 19 of module BlockingQueue: 10028\n  |line 33, col 4 to line 33, col 4 of module BlockingQueue: 6400\n  |line 33, col 13 to line 33, col 19 of module BlockingQueue: 6400\n  line 34, col 10 to line 34, col 34 of module BlockingQueue: 1580\n  |line 34, col 10 to line 34, col 20 of module BlockingQueue: 3628\n  |line 34, col 24 to line 34, col 34 of module BlockingQueue: 3628\n  line 35, col 10 to line 35, col 36 of module BlockingQueue: 1580\n  line 22, col 8 to line 22, col 31 of module BlockingQueue: 1580\n  line 23, col 41 to line 23, col 64 of module BlockingQueue: 1176\n  line 23, col 19 to line 23, col 37 of module BlockingQueue: 940\n  line 24, col 10 to line 24, col 26 of module BlockingQueue: 640\n  line 36, col 22 to line 36, col 30 of module BlockingQueue: 1580\n  line 37, col 10 to line 37, col 34 of module BlockingQueue: 5676\n  |line 37, col 10 to line 37, col 20 of module BlockingQueue: 3628\n  |line 37, col 24 to line 37, col 34 of module BlockingQueue: 3628\n  line 27, col 15 to line 27, col 41 of module BlockingQueue: 2048\n  line 28, col 15 to line 28, col 34 of module BlockingQueue: 2048\n  line 38, col 15 to line 38, col 15 of module BlockingQueue: 2048\n<Get line 40, col 1 to line 40, col 6 of module BlockingQueue>: 303:8448\n  line 41, col 4 to line 41, col 19 of module BlockingQueue: 9240\n  |line 41, col 4 to line 41, col 4 of module BlockingQueue: 4800\n  |line 41, col 13 to line 41, col 19 of module BlockingQueue: 4800\n  line 42, col 10 to line 42, col 22 of module BlockingQueue: 8820\n  |line 42, col 10 to line 42, col 15 of module BlockingQueue: 4440\n  |line 42, col 19 to line 42, col 22 of module BlockingQueue: 4440\n  line 43, col 10 to line 43, col 31 of module BlockingQueue: 4380\n  line 22, col 8 to line 22, col 31 of module BlockingQueue: 4380\n  line 23, col 41 to line 23, col 64 of module BlockingQueue: 8004\n  line 23, col 19 to line 23, col 37 of module BlockingQueue: 3996\n  line 24, col 10 to line 24, col 26 of module BlockingQueue: 384\n  line 44, col 22 to line 44, col 30 of module BlockingQueue: 4380\n  line 45, col 10 to line 45, col 22 of module BlockingQueue: 4500\n  |line 45, col 10 to line 45, col 15 of module BlockingQueue: 4440\n  |line 45, col 19 to line 45, col 22 of module BlockingQueue: 4440\n  line 27, col 15 to line 27, col 41 of module BlockingQueue: 60\n  line 28, col 15 to line 28, col 34 of module BlockingQueue: 60\n  line 46, col 15 to line 46, col 15 of module BlockingQueue: 60\n<Invariant line 66, col 1 to line 66, col 9 of module BlockingQueue>\n  line 66, col 14 to line 66, col 49 of module BlockingQueue: 1600\n<TypeInv line 61, col 1 to line 61, col 7 of module BlockingQueue>\n  line 61, col 12 to line 63, col 59 of module BlockingQueue: 1600\nEnd of statistics.\n12313 states generated, 1600 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 16.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 12 and the 95th percentile is 4).\nFinished in 03s at (2026-07-21 21:14:17)\n",
+      "timed_out": false
+    }
+  ],
+  "toolchain": {
+    "pinned": true,
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "version": "1.7.4"
+  }
+}

@@ -834,6 +834,11 @@ the entire benchmark is finished.
 - [x] Verify the required-API checker against all 47 automatically generated
   observable interfaces and their pinned upstream module sets. Every interface
   matches its source names and arities; this remains a static surface check.
+- [x] Run the first eight-task source-ready simple-evaluator batch after the API
+  checker landed. Seven upstream configurations pass package, SANY, TLC,
+  non-vacuity, and required API. `asyncio-lock-cancel-holder-bug` correctly
+  retains its configured temporal counterexample as a diagnostic TLC failure.
+  No result contributes to semantic correctness.
 - [x] Run TCP with Claude Code and Fable 5 seed 1 under the staged policy. The
   service connection closed after 613.658 seconds, 34,736 tokens, and two tool
   calls, before `Solution.tla` was produced. Record this as a hash-linked
