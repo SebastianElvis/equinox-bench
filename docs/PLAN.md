@@ -1056,6 +1056,10 @@ the entire benchmark is finished.
   single-value Spire surface is SANY-clean in both directions but still has a
   growing queue at the audited 120-second retry, so it remains a high-resource
   identity TODO rather than a semantic failure.
+- [x] Promote the validated Spanning Privilege identity binding into its
+  committed semantic contract, exact finite semantic config, and calibration
+  dossier. This promotion changes only evaluator metadata; the pinned upstream
+  root, dependencies, configuration, and checked property remain unchanged.
 - [x] Replace three failing scored sources with the ready qspinlock and Spire
   packages. `linux-qspinlock` replaces the Disruptor MPMC Apalache surface;
   the two Spire safety surfaces replace the CCF and etcd Raft surfaces. The
