@@ -19,13 +19,13 @@ disposition_classes:
   - replace_source_defect
   - tool_incompatible
 summary:
-  non_clean_tasks: 43
-  expected_counterexample: 6
+  non_clean_tasks: 39
+  expected_counterexample: 7
   general_adapter_pending: 16
   high_resource_retry_pending: 16
-  replace_source_defect: 4
-  tool_incompatible: 1
-  keep_after_expected_verdict: 6
+  replace_source_defect: 0
+  tool_incompatible: 0
+  keep_after_expected_verdict: 7
 tasks:
   - task_id: alexander-dual-writes-vector-clock
     disposition: expected_counterexample
@@ -85,6 +85,19 @@ tasks:
     source_url: https://github.com/cartesi/sequencer
     manifest: breadth-tasks/cartesi-preemptive-batch-recovery/breadth-task.yaml
     report: breadth-tasks/cartesi-preemptive-batch-recovery/source-smoke.json
+  - task_id: ccf-single-node-consistency
+    disposition: expected_counterexample
+    reason_code: expected_upstream_reachability_counterexample
+    action: keep exact MCSingleNode.cfg as the positive surface and
+      MCSingleNodeCommitReachability.cfg as an expected negative reachability
+      control
+    source_url: https://github.com/microsoft/CCF
+    manifest: breadth-tasks/ccf-single-node-consistency/breadth-task.yaml
+    report: breadth-tasks/ccf-single-node-consistency/source-smoke.json
+    evidence: Upstream labels SomeCommittedTxDebugInv as a debugging invariant
+      for checking that a specific state is reachable. The exact negative config
+      violates it after 34 distinct states and proves that a transaction can
+      become committed. The separate positive config passes unchanged.
   - task_id: byzantine-paxos-consistency-proof
     disposition: high_resource_retry_pending
     reason_code: exact_config_timeout_600s
@@ -149,13 +162,6 @@ tasks:
     source_url: https://github.com/Vanlightly/kafka-tlaplus
     manifest: breadth-tasks/kafka-kraft-kip-996/breadth-task.yaml
     report: breadth-tasks/kafka-kraft-kip-996/source-smoke.json
-  - task_id: ewd426-self-stabilizing-token-ring
-    disposition: tool_incompatible
-    reason_code: alias_directive_unsupported_by_pinned_tlc
-    action: replace under fixed TLA+ Tools 1.7.4; do not rewrite the exact config
-    source_url: https://github.com/tlaplus/Examples
-    manifest: breadth-tasks/ewd426-self-stabilizing-token-ring/breadth-task.yaml
-    report: breadth-tasks/ewd426-self-stabilizing-token-ring/source-smoke.json
   - task_id: ewd687a-diffusing-termination
     disposition: general_adapter_pending
     reason_code: diagnostic_report_capture_insufficient
@@ -306,14 +312,6 @@ tasks:
     source_url: https://github.com/tlaplus/Examples
     manifest: breadth-tasks/snapshot-isolation-key-value-store/breadth-task.yaml
     report: breadth-tasks/snapshot-isolation-key-value-store/source-smoke.json
-  - task_id: spanning-algorithm-checker
-    disposition: replace_source_defect
-    reason_code: undocumented_upstream_invariant_counterexample
-    action: replace; configured TypeOK fails and no expected-negative provenance
-      was found
-    source_url: https://github.com/tlaplus/Examples
-    manifest: breadth-tasks/spanning-algorithm-checker/breadth-task.yaml
-    report: breadth-tasks/spanning-algorithm-checker/source-smoke.json
   - task_id: standard-raft
     disposition: general_adapter_pending
     reason_code: upstream_deadlock_check_disabled
@@ -328,26 +326,3 @@ tasks:
     source_url: https://github.com/tlaplus/Examples
     manifest: breadth-tasks/unreliable-failure-detector/breadth-task.yaml
     report: breadth-tasks/unreliable-failure-detector/source-smoke.json
-  - task_id: vsr-revisited
-    disposition: replace_source_defect
-    reason_code: exact_source_spec_evaluation_error
-    action: replace; do not repair the source transition system
-    source_url: https://github.com/Vanlightly/vsr-tlaplus
-    manifest: breadth-tasks/vsr-revisited/breadth-task.yaml
-    report: breadth-tasks/vsr-revisited/source-smoke.json
-  - task_id: vsr-view-change-assume-new-view-change
-    disposition: replace_source_defect
-    reason_code: undocumented_upstream_deadlock
-    action: replace unless exact source evidence for -deadlock is found
-    source_url: https://github.com/Vanlightly/vsr-tlaplus
-    manifest: breadth-tasks/vsr-view-change-assume-new-view-change/breadth-task.yaml
-    report: breadth-tasks/vsr-view-change-assume-new-view-change/source-smoke.json
-    provisional: true
-  - task_id: vsr-view-change-incremental-resend
-    disposition: replace_source_defect
-    reason_code: undocumented_upstream_deadlock
-    action: replace unless exact source evidence for -deadlock is found
-    source_url: https://github.com/Vanlightly/vsr-tlaplus
-    manifest: breadth-tasks/vsr-view-change-incremental-resend/breadth-task.yaml
-    report: breadth-tasks/vsr-view-change-incremental-resend/source-smoke.json
-    provisional: true

@@ -3,7 +3,7 @@ audit_version: contract-scaffolding-surface-150-v1
 generated_at: '2026-07-21'
 source_slate:
   path: registry/scored-slate.yaml
-  sha256: ce5fbea461cf5fd1e1b5fd09ffb5e05b0da17196e5d0cd9193bad1653f4942cf
+  sha256: 741dea470772710adbebb52d57cbd8ce4067b553637c298ca7facb76d8a8c8b4
   slate_version: breadth-calibration-150-v1
 policy:
   basis: Committed HEAD bytes of each imported root and structured prompt Observable
@@ -17,14 +17,14 @@ summary:
   tasks: 150
   parser_supported: 147
   parser_unsupported: 3
-  semantic_contract_present: 92
-  remaining_without_contract: 58
-  high_confidence_without_contract: 36
+  semantic_contract_present: 87
+  remaining_without_contract: 63
+  high_confidence_without_contract: 41
   by_classification:
-    high_confidence_declared_surface: 114
+    high_confidence_declared_surface: 115
     partial_declared_surface_mentions: 9
     no_declared_surface_mentions: 7
-    empty_top_level_surface: 17
+    empty_top_level_surface: 16
     unsupported_parser_case: 3
 tasks:
 - task_id: aiorwlock-current-production
@@ -2423,6 +2423,241 @@ tasks:
     path: null
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
+- task_id: byzantine-paxos-vote-proof
+  domain: distributed
+  category: byzantine_agreement_broadcast
+  manifest_path: breadth-tasks/byzantine-paxos-vote-proof/breadth-task.yaml
+  root:
+    upstream_path: specifications/byzpaxos/VoteProof.tla
+    local_path: breadth-tasks/byzantine-paxos-vote-proof/upstream/specifications/byzpaxos/VoteProof.tla
+    sha256: 89f9ca0345801ed0834542c1332bc2b6bb3feb9a95da40d750793e8948d696da
+    module_name: VoteProof
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants:
+    - Acceptor
+    - Quorum
+    - Value
+    variables:
+    - maxBal
+    - votes
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/byzantine-paxos-vote-proof/prompt.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Acceptor
+    - Action
+    - Ballot
+    - Constants
+    - DidNotVoteIn
+    - Expose
+    - Init
+    - Names
+    - Next
+    - Operators
+    - Quorum
+    - Refines
+    - SafeAt
+    - Spec
+    - The
+    - TypeOK
+    - VInv1
+    - VInv2
+    - VInv3
+    - VInv4
+    - Value
+    - Variables
+    - VotedFor
+    - a
+    - above
+    - acceptor
+    - acceptors
+    - and
+    - are
+    - assigns
+    - b
+    - ballots
+    - evaluator
+    - exact
+    - exactly
+    - finite
+    - four
+    - intersecting
+    - listed
+    - lists
+    - maxBal
+    - parameter
+    - quorums
+    - self
+    - the
+    - three
+    - two
+    - v
+    - values
+    - vars
+    - votes
+    mentioned_constants:
+    - Acceptor
+    - Quorum
+    - Value
+    mentioned_variables:
+    - maxBal
+    - votes
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 5
+      declared: 5
+  classification: high_confidence_declared_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
+- task_id: cactus-double-buffer
+  domain: concurrent
+  category: concurrent_data_structures
+  manifest_path: breadth-tasks/cactus-double-buffer/breadth-task.yaml
+  root:
+    upstream_path: tla/double_buffer/original/double_buffer.tla
+    local_path: breadth-tasks/cactus-double-buffer/upstream/tla/double_buffer/original/double_buffer.tla
+    sha256: d43b175de7fa3722b7a5476360dbd2196f1cc5e2ff0e7b36ad5d1cfb42d58e30
+    module_name: double_buffer
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants:
+    - defaultInitValue
+    - kObjectSize
+    - kTotalIterationsCount
+    variables:
+    - g_idx
+    - g_slots
+    - hReaderGotNewData
+    - hReaderMaximumData
+    - hReaderOuterLoopIdx
+    - hWriterMaximumData
+    - hWriterOuterLoopIdx
+    - kStartingIdx
+    - pc
+    - r_current
+    - r_data_read_i
+    - r_local_data
+    - r_new_value
+    - w_data_write_i
+    - w_idx
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/cactus-double-buffer/prompt.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Constants
+    - DataIsNotTorn
+    - Do
+    - Expose
+    - FlipIndex
+    - Helpers
+    - Init
+    - Next
+    - ObjectWithValue
+    - ProcSet
+    - ReaderAfterReadData
+    - ReaderCAS
+    - ReaderCASPrep
+    - ReaderCheckNewData
+    - ReaderLoadIndex
+    - ReaderOuterLoop
+    - ReaderReadDataLoop
+    - Required
+    - Spec
+    - Terminating
+    - Termination
+    - The
+    - Variables
+    - WriterAfterWriteData
+    - WriterLoadIdx
+    - WriterOuterLoop
+    - WriterWriteDataLoop
+    - action
+    - actions
+    - and
+    - assigns
+    - change
+    - configuration
+    - core
+    - data
+    - defaultInitValue
+    - exact
+    - exactly
+    - finite
+    - g_idx
+    - g_slots
+    - hReaderGotNewData
+    - hReaderMaximumData
+    - hReaderOuterLoopIdx
+    - hWriterMaximumData
+    - hWriterOuterLoopIdx
+    - index
+    - its
+    - kObjectSize
+    - kStartingIdx
+    - kTotalIterationsCount
+    - model
+    - not
+    - operators
+    - own
+    - pc
+    - r_current
+    - r_data_read_i
+    - r_local_data
+    - r_new_value
+    - reader
+    - scope
+    - sets
+    - source
+    - terminal
+    - this
+    - three
+    - to
+    - two
+    - value
+    - vars
+    - w_data_write_i
+    - w_idx
+    - writer
+    mentioned_constants:
+    - defaultInitValue
+    - kObjectSize
+    - kTotalIterationsCount
+    mentioned_variables:
+    - g_idx
+    - g_slots
+    - hReaderGotNewData
+    - hReaderMaximumData
+    - hReaderOuterLoopIdx
+    - hWriterMaximumData
+    - hWriterOuterLoopIdx
+    - kStartingIdx
+    - pc
+    - r_current
+    - r_data_read_i
+    - r_local_data
+    - r_new_value
+    - w_data_write_i
+    - w_idx
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 18
+      declared: 18
+  classification: high_confidence_declared_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
 - task_id: cartesi-optimistic-batch-recovery
   domain: distributed
   category: transactions_storage_replication_consistency
@@ -2762,6 +2997,83 @@ tasks:
   semantic_contract_evidence:
     present: true
     path: breadth-tasks/ccf-multi-node-consistency/semantic-contract.yaml
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
+- task_id: ccf-single-node-consistency
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  manifest_path: breadth-tasks/ccf-single-node-consistency/breadth-task.yaml
+  root:
+    upstream_path: tla/consistency/MCSingleNode.tla
+    local_path: breadth-tasks/ccf-single-node-consistency/upstream/tla/consistency/MCSingleNode.tla
+    sha256: 98ed10e9bfd079d09e5a5445edd5797f804c2441295ca35536500b05591e1942
+    module_name: MCSingleNode
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants:
+    - HistoryLimit
+    variables: []
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/ccf-single-node-consistency/prompt.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - AllCommittedObservedInv
+    - AllReceivedIsFirstSentInv
+    - AtMostOnceObservedInv
+    - CommittedOrInvalidStrongInv
+    - CommittedRwSerializableInv
+    - CommittedStatus
+    - Constants
+    - FirstBranch
+    - HistoryLimit
+    - Init
+    - InvalidNotObservedByCommittedInv
+    - InvalidNotObservedInv
+    - InvalidStatus
+    - LedgerTypeOK
+    - LedgersMonoProp
+    - MCNextSingleNodeAction
+    - MCRwTxRequestAction
+    - MCRwTxResponseAction
+    - MCSpecSingleNode
+    - MCStatusCommittedResponseAction
+    - Names
+    - OnlyObserveSentRequestsInv
+    - Required
+    - RoTxRequest
+    - RoTxResponse
+    - RwSerializableInv
+    - RwTxExecuteAction
+    - RwTxRequest
+    - RwTxResponse
+    - SomeCommittedTxDebugInv
+    - TxStatusReceived
+    - TypeOK
+    - UniqueSeqNumsInv
+    - UniqueTxIdsInv
+    - UniqueTxsInv
+    - Variables
+    - actions
+    - are
+    - exact
+    - history
+    - ledgerBranches
+    - operators
+    - vars
+    mentioned_constants:
+    - HistoryLimit
+    mentioned_variables: []
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 1
+      declared: 1
+  classification: high_confidence_declared_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: cf1s-one-step-crash-consensus
@@ -4681,63 +4993,6 @@ tasks:
   semantic_contract_evidence:
     present: true
     path: breadth-tasks/evolv-bft-byzantine-core/semantic-contract.yaml
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
-- task_id: ewd426-self-stabilizing-token-ring
-  domain: distributed
-  category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/ewd426-self-stabilizing-token-ring/breadth-task.yaml
-  root:
-    upstream_path: specifications/ewd426/TokenRing.tla
-    local_path: breadth-tasks/ewd426-self-stabilizing-token-ring/upstream/specifications/ewd426/TokenRing.tla
-    sha256: e13841dfa43b3bd65a35d53c0c7c02bf8de42bb6864bd202ba30b724b33a056f
-    module_name: TokenRing
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - M
-    - N
-    variables:
-    - c
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/ewd426-self-stabilizing-token-ring/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - Actions
-    - Constants
-    - CreateToken
-    - Expose
-    - Init
-    - M
-    - N
-    - Next
-    - Node
-    - Operators
-    - PassToken
-    - Spec
-    - Stab
-    - TypeOK
-    - UniqueToken
-    - Variable
-    - c
-    - exactly
-    - i
-    mentioned_constants:
-    - M
-    - N
-    mentioned_variables:
-    - c
-    missing_constants: []
-    missing_variables: []
-    coverage:
-      mentioned: 3
-      declared: 3
-  classification: high_confidence_declared_surface
-  semantic_contract_evidence:
-    present: true
-    path: breadth-tasks/ewd426-self-stabilizing-token-ring/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: ewd687a-diffusing-termination
@@ -11470,64 +11725,6 @@ tasks:
     path: null
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
-- task_id: spanning-algorithm-checker
-  domain: distributed
-  category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/spanning-algorithm-checker/breadth-task.yaml
-  root:
-    upstream_path: specifications/spanning/MC_spanning.tla
-    local_path: breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/MC_spanning.tla
-    sha256: 08e4703ccdcf45be11aaacb91971bf0bcbd69adc8e27b227e7085189df2d6bc5
-    module_name: MC_spanning
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants: []
-    variables: []
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/spanning-algorithm-checker/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - Actions
-    - CanSend
-    - Constants
-    - Expose
-    - Init
-    - Next
-    - NoPrnt
-    - OneParent
-    - Operators
-    - Parent
-    - Proc
-    - Send
-    - SntMsg
-    - Spec
-    - Termination
-    - TypeOK
-    - Update
-    - Variables
-    - exactly
-    - i
-    - j
-    - msg
-    - nbrs
-    - prnt
-    - root
-    - rpt
-    mentioned_constants: []
-    mentioned_variables: []
-    missing_constants: []
-    missing_variables: []
-    coverage:
-      mentioned: 0
-      declared: 0
-  classification: empty_top_level_surface
-  semantic_contract_evidence:
-    present: true
-    path: breadth-tasks/spanning-algorithm-checker/semantic-contract.yaml
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
 - task_id: spanning-privilege-multivalue-safety
   domain: distributed
   category: consensus_smr
@@ -12347,6 +12544,240 @@ tasks:
     path: breadth-tasks/teaching-concurrency-simple-regular/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
+- task_id: tlaplus-nano-blockchain-small
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  manifest_path: breadth-tasks/tlaplus-nano-blockchain-small/breadth-task.yaml
+  root:
+    upstream_path: specifications/NanoBlockchain/MCNano.tla
+    local_path: breadth-tasks/tlaplus-nano-blockchain-small/upstream/specifications/NanoBlockchain/MCNano.tla
+    sha256: 592643677b45b85a7889c784dc97968090813e1697487e60e4858f6b15726a48
+    module_name: MCNano
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants:
+    - CalculateHash
+    - GenesisBalance
+    - Hash
+    - NoBlockVal
+    - NoHashVal
+    - Node
+    - PrivateKey
+    - PublicKey
+    variables:
+    - distributedLedger
+    - hashFunction
+    - lastHash
+    - received
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/tlaplus-nano-blockchain-small/prompt.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - CalculateHash
+    - CalculateHashImpl
+    - Checker
+    - Constants
+    - CreateBlock
+    - CreateGenesisBlock
+    - Do
+    - Expose
+    - GenesisBalance
+    - Hash
+    - HashOf
+    - Init
+    - KeyPair
+    - Next
+    - NoBlockVal
+    - NoHashVal
+    - Node
+    - Ownership
+    - PrivateKey
+    - ProcessBlock
+    - Protocol
+    - PublicKey
+    - Required
+    - SafetyInvariant
+    - SignHash
+    - Spec
+    - StutterWhenHashesDepleted
+    - TypeInvariant
+    - UndefinedHashesExist
+    - ValidateChangeBlock
+    - ValidateOpenBlock
+    - ValidateReceiveBlock
+    - ValidateSendBlock
+    - ValidateSignature
+    - Variables
+    - Vars
+    - View
+    - You
+    - action
+    - add
+    - and
+    - auxiliary
+    - block
+    - boundaries
+    - checker
+    - distributedLedger
+    - exactly
+    - expectedHash
+    - expectedPublicKey
+    - hash
+    - hashFunction
+    - helper
+    - helpers
+    - lastHash
+    - ledger
+    - lists
+    - may
+    - names
+    - newLastHash
+    - node
+    - not
+    - observable
+    - oldLastHash
+    - omit
+    - operators
+    - or
+    - parameter
+    - privateKey
+    - received
+    - rename
+    - required
+    - signature
+    - source
+    - state
+    - the
+    - these
+    - transition
+    mentioned_constants:
+    - CalculateHash
+    - GenesisBalance
+    - Hash
+    - NoBlockVal
+    - NoHashVal
+    - Node
+    - PrivateKey
+    - PublicKey
+    mentioned_variables:
+    - distributedLedger
+    - hashFunction
+    - lastHash
+    - received
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 12
+      declared: 12
+  classification: high_confidence_declared_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
+- task_id: turso-sqlite-wal-transactions
+  domain: concurrent
+  category: concurrent_transactions_misc
+  manifest_path: breadth-tasks/turso-sqlite-wal-transactions/breadth-task.yaml
+  root:
+    upstream_path: tlaplus/sqlite-tx/SqliteTx.tla
+    local_path: breadth-tasks/turso-sqlite-wal-transactions/upstream/tlaplus/sqlite-tx/SqliteTx.tla
+    sha256: da8e612d99010b069a971a4a5029c6cfacb97c4c98590c6db2724f546268533e
+    module_name: SqliteTx
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants:
+    - Connections
+    - MaxVersion
+    - NoWriter
+    variables:
+    - mxFrame
+    - txSnapshot
+    - txState
+    - writeLock
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/turso-sqlite-wal-transactions/prompt.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Actions
+    - BeginRead
+    - BeginWrite
+    - CommitRead
+    - CommitWrite
+    - Connections
+    - Constants
+    - Expose
+    - Init
+    - MaxVersion
+    - Names
+    - Next
+    - NoFutureReads
+    - NoWriter
+    - Operators
+    - RollbackRead
+    - RollbackWrite
+    - SingleWriter
+    - SnapshotValidity
+    - Spec
+    - TypeOK
+    - UpgradeToWrite
+    - Variables
+    - WriteLockConsistency
+    - You
+    - action
+    - add
+    - and
+    - are
+    - auxiliary
+    - available
+    - behavior
+    - but
+    - c
+    - exact
+    - exactly
+    - helper
+    - may
+    - must
+    - mxFrame
+    - names
+    - observable
+    - operators
+    - order
+    - parameter
+    - remain
+    - required
+    - state
+    - the
+    - these
+    - txSnapshot
+    - txState
+    - under
+    - vars
+    - writeLock
+    mentioned_constants:
+    - Connections
+    - MaxVersion
+    - NoWriter
+    mentioned_variables:
+    - mxFrame
+    - txSnapshot
+    - txState
+    - writeLock
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 7
+      declared: 7
+  classification: high_confidence_declared_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
 - task_id: two-phase-commit-btm
   domain: distributed
   category: transactions_storage_replication_consistency
@@ -12940,505 +13371,6 @@ tasks:
   semantic_contract_evidence:
     present: true
     path: breadth-tasks/voucher-transaction-lifecycle/semantic-contract.yaml
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
-- task_id: vsr-revisited
-  domain: distributed
-  category: consensus_smr
-  manifest_path: breadth-tasks/vsr-revisited/breadth-task.yaml
-  root:
-    upstream_path: vsr-revisited/paper/VSR.tla
-    local_path: breadth-tasks/vsr-revisited/upstream/vsr-revisited/paper/VSR.tla
-    sha256: f37efb7b055316624c885e2805550097fa609864b1b7a782279c189f8e2dbf22
-    module_name: VSR
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - ClientCount
-    - CommitMsg
-    - DoViewChangeMsg
-    - GetStateMsg
-    - NewStateMsg
-    - Nil
-    - Normal
-    - PrepareMsg
-    - PrepareOkMsg
-    - Recovering
-    - RecoveryMsg
-    - RecoveryResponseMsg
-    - ReplicaCount
-    - ReplyMsg
-    - RequestMsg
-    - RestartEmptyLimit
-    - StartViewChangeMsg
-    - StartViewMsg
-    - StartViewOnTimerLimit
-    - Values
-    - ViewChange
-    variables:
-    - aux_client_acked
-    - aux_restart
-    - aux_svc
-    - clients
-    - messages
-    - rep_client_table
-    - rep_commit_number
-    - rep_dvc_recv
-    - rep_last_normal_view
-    - rep_log
-    - rep_op_number
-    - rep_peer_op_number
-    - rep_rec_number
-    - rep_rec_recv
-    - rep_sent_dvc
-    - rep_sent_sv
-    - rep_status
-    - rep_svc_recv
-    - rep_view_number
-    - replicas
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/vsr-revisited/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - AcknowledgedWriteNotLost
-    - AcknowledgedWritesExistOnMajority
-    - AllReplicasMoveToSameView
-    - ClientCount
-    - CommitMsg
-    - CompleteRecovery
-    - DoViewChangeMsg
-    - ExecuteOp
-    - Expose
-    - GetStateMsg
-    - HighestLog
-    - Init
-    - IsPrimary
-    - NewStateMsg
-    - Next
-    - Nil
-    - NoLogDivergence
-    - Normal
-    - PrepareMsg
-    - PrepareOkMsg
-    - Primary
-    - ReceiveClientRequest
-    - ReceiveGetState
-    - ReceiveHigherDVC
-    - ReceiveHigherSVC
-    - ReceiveMatchingDVC
-    - ReceiveMatchingSVC
-    - ReceiveNewState
-    - ReceivePrepareMsg
-    - ReceivePrepareOkMsg
-    - ReceiveSV
-    - ReceivesRecoveryMsg
-    - ReceivesRecoveryResponseMsg
-    - Recovering
-    - RecoveryMsg
-    - RecoveryResponseMsg
-    - ReplicaCount
-    - ReplyMsg
-    - RequestMsg
-    - RestartEmpty
-    - RestartEmptyLimit
-    - SendDVC
-    - SendGetState
-    - SendSV
-    - Spec
-    - StartViewChangeMsg
-    - StartViewMsg
-    - StartViewOnTimerLimit
-    - TimerSendSVC
-    - Values
-    - ViewChange
-    - ViewChangeCompletes
-    - actions
-    - and
-    - aux_client_acked
-    - aux_restart
-    - aux_svc
-    - clients
-    - constants
-    - messages
-    - operators
-    - r
-    - rep_client_table
-    - rep_commit_number
-    - rep_dvc_recv
-    - rep_last_normal_view
-    - rep_log
-    - rep_op_number
-    - rep_peer_op_number
-    - rep_rec_number
-    - rep_rec_recv
-    - rep_sent_dvc
-    - rep_sent_sv
-    - rep_status
-    - rep_svc_recv
-    - rep_view_number
-    - replicas
-    - v
-    - variables
-    mentioned_constants:
-    - ClientCount
-    - CommitMsg
-    - DoViewChangeMsg
-    - GetStateMsg
-    - NewStateMsg
-    - Nil
-    - Normal
-    - PrepareMsg
-    - PrepareOkMsg
-    - Recovering
-    - RecoveryMsg
-    - RecoveryResponseMsg
-    - ReplicaCount
-    - ReplyMsg
-    - RequestMsg
-    - RestartEmptyLimit
-    - StartViewChangeMsg
-    - StartViewMsg
-    - StartViewOnTimerLimit
-    - Values
-    - ViewChange
-    mentioned_variables:
-    - aux_client_acked
-    - aux_restart
-    - aux_svc
-    - clients
-    - messages
-    - rep_client_table
-    - rep_commit_number
-    - rep_dvc_recv
-    - rep_last_normal_view
-    - rep_log
-    - rep_op_number
-    - rep_peer_op_number
-    - rep_rec_number
-    - rep_rec_recv
-    - rep_sent_dvc
-    - rep_sent_sv
-    - rep_status
-    - rep_svc_recv
-    - rep_view_number
-    - replicas
-    missing_constants: []
-    missing_variables: []
-    coverage:
-      mentioned: 41
-      declared: 41
-  classification: high_confidence_declared_surface
-  semantic_contract_evidence:
-    present: true
-    path: breadth-tasks/vsr-revisited/semantic-contract.yaml
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
-- task_id: vsr-view-change-assume-new-view-change
-  domain: distributed
-  category: consensus_smr
-  manifest_path: breadth-tasks/vsr-view-change-assume-new-view-change/breadth-task.yaml
-  root:
-    upstream_path: vsr-revisited/paper/analysis/01-view-changes/VR_ASSUME_NEWVIEWCHANGE.tla
-    local_path: breadth-tasks/vsr-view-change-assume-new-view-change/upstream/vsr-revisited/paper/analysis/01-view-changes/VR_ASSUME_NEWVIEWCHANGE.tla
-    sha256: 8aa50be92fb2eec69bce94be3fce38f66b9dd2838bf915fc5015d76e512cfb01
-    module_name: VR_ASSUME_NEWVIEWCHANGE
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - DoViewChangeMsg
-    - Nil
-    - NoProgressChangeLimit
-    - Normal
-    - PrepareMsg
-    - PrepareOkMsg
-    - ReplicaCount
-    - StartViewChangeMsg
-    - StartViewMsg
-    - StartViewOnTimerLimit
-    - Values
-    - ViewChange
-    variables:
-    - aux_client_acked
-    - aux_svc
-    - messages
-    - no_progress
-    - no_progress_ctr
-    - rep_commit_number
-    - rep_last_normal_view
-    - rep_log
-    - rep_op_number
-    - rep_peer_op_number
-    - rep_sent_dvc
-    - rep_sent_sv
-    - rep_status
-    - rep_view_number
-    - replicas
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/vsr-view-change-assume-new-view-change/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - AcknowledgedWriteNotLost
-    - AcknowledgedWritesExistOnMajority
-    - Actions
-    - AllReplicasMoveToSameView
-    - BlockedOnLastViewChange
-    - Constants
-    - ConvergenceToView
-    - DoViewChangeMsg
-    - ExecuteOp
-    - Expose
-    - HighestLog
-    - Init
-    - Liveness
-    - LivenessSpec
-    - Next
-    - Nil
-    - NoLogDivergence
-    - NoProgressChange
-    - NoProgressChangeLimit
-    - Normal
-    - OpEventuallyAllOrNothing
-    - Operators
-    - PrepareMsg
-    - PrepareOkMsg
-    - ReceiveClientRequest
-    - ReceiveHigherDVC
-    - ReceiveHigherSVC
-    - ReceiveMatchingDVC
-    - ReceiveMatchingSVC
-    - ReceivePrepareMsg
-    - ReceivePrepareOkMsg
-    - ReceiveSV
-    - ReplicaCount
-    - SendDVC
-    - SendSV
-    - Spec
-    - StartViewChangeMsg
-    - StartViewMsg
-    - StartViewOnTimerLimit
-    - TestInv
-    - TimerSendSVC
-    - ValidDvc
-    - Values
-    - Variables
-    - ViewChange
-    - aux_client_acked
-    - aux_svc
-    - exactly
-    - m
-    - messages
-    - no_progress
-    - no_progress_ctr
-    - r
-    - rep_commit_number
-    - rep_last_normal_view
-    - rep_log
-    - rep_op_number
-    - rep_peer_op_number
-    - rep_sent_dvc
-    - rep_sent_sv
-    - rep_status
-    - rep_view_number
-    - replicas
-    mentioned_constants:
-    - DoViewChangeMsg
-    - Nil
-    - NoProgressChangeLimit
-    - Normal
-    - PrepareMsg
-    - PrepareOkMsg
-    - ReplicaCount
-    - StartViewChangeMsg
-    - StartViewMsg
-    - StartViewOnTimerLimit
-    - Values
-    - ViewChange
-    mentioned_variables:
-    - aux_client_acked
-    - aux_svc
-    - messages
-    - no_progress
-    - no_progress_ctr
-    - rep_commit_number
-    - rep_last_normal_view
-    - rep_log
-    - rep_op_number
-    - rep_peer_op_number
-    - rep_sent_dvc
-    - rep_sent_sv
-    - rep_status
-    - rep_view_number
-    - replicas
-    missing_constants: []
-    missing_variables: []
-    coverage:
-      mentioned: 27
-      declared: 27
-  classification: high_confidence_declared_surface
-  semantic_contract_evidence:
-    present: true
-    path: breadth-tasks/vsr-view-change-assume-new-view-change/semantic-contract.yaml
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
-- task_id: vsr-view-change-incremental-resend
-  domain: distributed
-  category: consensus_smr
-  manifest_path: breadth-tasks/vsr-view-change-incremental-resend/breadth-task.yaml
-  root:
-    upstream_path: vsr-revisited/paper/analysis/01-view-changes/VR_INC_RESEND.tla
-    local_path: breadth-tasks/vsr-view-change-incremental-resend/upstream/vsr-revisited/paper/analysis/01-view-changes/VR_INC_RESEND.tla
-    sha256: 86e148c56c1e647394a05558c61b11eb49cc5ecb5c00cd244b1adf1603c918de
-    module_name: VR_INC_RESEND
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - DoViewChangeMsg
-    - Nil
-    - NoProgressChangeLimit
-    - Normal
-    - PrepareMsg
-    - PrepareOkMsg
-    - ReplicaCount
-    - StartViewChangeMsg
-    - StartViewMsg
-    - StartViewOnTimerLimit
-    - Values
-    - ViewChange
-    variables:
-    - aux_client_acked
-    - aux_svc
-    - messages
-    - no_progress
-    - no_progress_ctr
-    - rep_commit_number
-    - rep_last_normal_view
-    - rep_log
-    - rep_op_number
-    - rep_peer_op_number
-    - rep_recv_dvc
-    - rep_sent_dvc
-    - rep_sent_sv
-    - rep_sent_svc
-    - rep_status
-    - rep_view_number
-    - replicas
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/vsr-view-change-incremental-resend/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - AcknowledgedWriteNotLost
-    - AcknowledgedWritesExistOnMajority
-    - Actions
-    - AllReplicasMoveToSameView
-    - BlockedOnLastViewChange
-    - Constants
-    - ConvergenceToView
-    - DoViewChangeMsg
-    - ExecuteOp
-    - Expose
-    - HighestLog
-    - Init
-    - Liveness
-    - LivenessSpec
-    - Next
-    - Nil
-    - NoLogDivergence
-    - NoProgressChange
-    - NoProgressChangeLimit
-    - NoReplicaMoreThanOneViewAheadOfMajority
-    - Normal
-    - OpEventuallyAllOrNothing
-    - Operators
-    - PrepareMsg
-    - PrepareOkMsg
-    - ReceiveClientRequest
-    - ReceiveHigherDVC
-    - ReceiveHigherSVC
-    - ReceiveMatchingDVC
-    - ReceiveMatchingSVC
-    - ReceivePrepareMsg
-    - ReceivePrepareOkMsg
-    - ReceiveSV
-    - ReplicaCount
-    - ResendSVC
-    - SendDVC
-    - SendSV
-    - Spec
-    - StartViewChangeMsg
-    - StartViewMsg
-    - StartViewOnTimerLimit
-    - TestInv
-    - TimerSendSVC
-    - ValidDvc
-    - Values
-    - Variables
-    - ViewChange
-    - aux_client_acked
-    - aux_svc
-    - exactly
-    - m
-    - messages
-    - no_progress
-    - no_progress_ctr
-    - r
-    - rep_commit_number
-    - rep_last_normal_view
-    - rep_log
-    - rep_op_number
-    - rep_peer_op_number
-    - rep_recv_dvc
-    - rep_sent_dvc
-    - rep_sent_sv
-    - rep_sent_svc
-    - rep_status
-    - rep_view_number
-    - replicas
-    mentioned_constants:
-    - DoViewChangeMsg
-    - Nil
-    - NoProgressChangeLimit
-    - Normal
-    - PrepareMsg
-    - PrepareOkMsg
-    - ReplicaCount
-    - StartViewChangeMsg
-    - StartViewMsg
-    - StartViewOnTimerLimit
-    - Values
-    - ViewChange
-    mentioned_variables:
-    - aux_client_acked
-    - aux_svc
-    - messages
-    - no_progress
-    - no_progress_ctr
-    - rep_commit_number
-    - rep_last_normal_view
-    - rep_log
-    - rep_op_number
-    - rep_peer_op_number
-    - rep_recv_dvc
-    - rep_sent_dvc
-    - rep_sent_sv
-    - rep_sent_svc
-    - rep_status
-    - rep_view_number
-    - replicas
-    missing_constants: []
-    missing_variables: []
-    coverage:
-      mentioned: 29
-      declared: 29
-  classification: high_confidence_declared_surface
-  semantic_contract_evidence:
-    present: true
-    path: breadth-tasks/vsr-view-change-incremental-resend/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: wasp-asynchronous-verifiable-secret-sharing

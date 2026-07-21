@@ -12,16 +12,16 @@ policy:
   non_claim: Static binding triage only; exact evidence still requires semantic identity execution and
     normal promotion checks.
 summary:
-  tasks_without_contract: 58
+  tasks_without_contract: 63
   by_domain:
-    concurrent: 13
-    distributed: 45
+    concurrent: 15
+    distributed: 48
   by_group:
     align_prompt_then_exact_direct_root: 6
-    config_binding_adapter_gap: 7
+    config_binding_adapter_gap: 9
     operator_resolution_adapter_gap: 5
-    retry_exact_configured_alias: 15
-    retry_exact_direct_root: 25
+    retry_exact_configured_alias: 16
+    retry_exact_direct_root: 27
 recommended_batches:
 - priority: 1
   name: prompt_alignment_then_exact_direct_probe
@@ -43,22 +43,24 @@ recommended_batches:
   name: config_binding_adapter_audit
   task_ids:
   - disk-paxos-hdisk-synod
+  - tlaplus-nano-blockchain-small
   - armonik-task-processing-1
   - two-phase-commit-btm
   - authenticated-byzantine-broadcast
   - kafka-kraft-kip-853
   - kafka-kraft-kip-996
+  - byzantine-paxos-vote-proof
   - byzantine-paxos-consistency-proof
   reason: Resolve only recurrent parser/binding defects from immutable source and config evidence; do
     not synthesize replacements.
-  count: 7
+  count: 9
   by_domain:
-    distributed: 7
+    distributed: 9
   by_category:
-    byzantine_agreement_broadcast: 2
+    byzantine_agreement_broadcast: 3
     consensus_smr: 2
     reconfiguration_topology_coordination: 2
-    transactions_storage_replication_consistency: 1
+    transactions_storage_replication_consistency: 2
 - priority: 4
   name: exact_large_state_retries
   task_ids:
@@ -67,6 +69,7 @@ recommended_batches:
   - disruptor-spmc
   - scalecube-self-electing-quorum
   - safra-asynchronous-termination
+  - turso-sqlite-wal-transactions
   - bosco-one-step-core
   - disruptor-mpmc
   - alexander-dual-writes-vector-clock
@@ -79,6 +82,7 @@ recommended_batches:
   - unreliable-failure-detector
   - cartesi-optimistic-batch-recovery
   - pingcap-collapse-rollbacks
+  - cactus-double-buffer
   - dfinity-people-parties
   - flexible-raft
   - pull-raft
@@ -98,26 +102,27 @@ recommended_batches:
   - dijkstra-mutex-four-processors
   - ringmaster-checkpoint-coordination
   - lamport-clocked-mutual-exclusion
+  - ccf-single-node-consistency
   - ewd687a-diffusing-termination
   - one-communication-step-consensus
   - simplified-fast-paxos
   - unodb-olc-upsert-erase
   reason: Operator and config mappings are exact, but tracked probes already mostly timeout; retry only
     when a smaller upstream config is imported.
-  count: 40
+  count: 43
   by_domain:
-    concurrent: 12
-    distributed: 28
+    concurrent: 14
+    distributed: 29
   by_category:
     byzantine_agreement_broadcast: 4
-    concurrent_data_structures: 5
-    concurrent_transactions_misc: 1
+    concurrent_data_structures: 6
+    concurrent_transactions_misc: 2
     consensus_smr: 5
     election_membership_clocks_snapshots_termination: 7
     mutual_exclusion_locks: 4
     reconfiguration_topology_coordination: 3
     scheduling_work_stealing_barriers: 2
-    transactions_storage_replication_consistency: 9
+    transactions_storage_replication_consistency: 10
 tasks:
 - task_id: snapshot-isolation-key-value-store
   domain: distributed
@@ -349,6 +354,20 @@ tasks:
   adapter_diagnostics:
     configured_spec_alias: null
     config_bindings: null
+- task_id: ccf-single-node-consistency
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 662
+  imported_config_count: 2
+  textual_root_init_next: false
+  configured_spec_alias_exact: true
+  config_bindings_exact: true
+  group: retry_exact_configured_alias
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
 - task_id: ewd687a-diffusing-termination
   domain: distributed
   category: election_membership_clocks_snapshots_termination
@@ -437,6 +456,20 @@ tasks:
   adapter_diagnostics:
     configured_spec_alias: null
     config_bindings: null
+- task_id: tlaplus-nano-blockchain-small
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 4555
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: config_binding_adapter_gap
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: parameterized constant CalculateHash target must be one single-line definition
 - task_id: asynchronous-termination-abstraction
   domain: distributed
   category: election_membership_clocks_snapshots_termination
@@ -628,6 +661,20 @@ tasks:
     outcome: infrastructure_error
   - report: registry/declared-surface-upstream-small-safra-v2.json
     outcome: timeout
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: turso-sqlite-wal-transactions
+  domain: concurrent
+  category: concurrent_transactions_misc
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 8687
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: retry_exact_direct_root
+  prior_tracked_probes: []
   adapter_diagnostics:
     configured_spec_alias: null
     config_bindings: null
@@ -864,6 +911,20 @@ tasks:
   prior_tracked_probes:
   - report: registry/declared-surface-broad-nineteenth1-v1.json
     outcome: timeout
+  adapter_diagnostics:
+    configured_spec_alias: null
+    config_bindings: null
+- task_id: cactus-double-buffer
+  domain: concurrent
+  category: concurrent_data_structures
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 22230
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: true
+  group: retry_exact_direct_root
+  prior_tracked_probes: []
   adapter_diagnostics:
     configured_spec_alias: null
     config_bindings: null
@@ -1113,6 +1174,22 @@ tasks:
   adapter_diagnostics:
     configured_spec_alias: null
     config_bindings: null
+- task_id: byzantine-paxos-vote-proof
+  domain: distributed
+  category: byzantine_agreement_broadcast
+  surface_classification: high_confidence_declared_surface
+  source_bytes: 68485
+  imported_config_count: 1
+  textual_root_init_next: true
+  configured_spec_alias_exact: false
+  config_bindings_exact: false
+  group: config_binding_adapter_gap
+  prior_tracked_probes: []
+  adapter_diagnostics:
+    configured_spec_alias: 'unsupported parameterized root operator definition: OpToRel(_\prec_, S) ==
+      {ss \in S \X S : ss[1] \prec ss[2]}'
+    config_bindings: 'unsupported parameterized root operator definition: OpToRel(_\prec_, S) == {ss \in
+      S \X S : ss[1] \prec ss[2]}'
 - task_id: byzantine-paxos-consistency-proof
   domain: distributed
   category: byzantine_agreement_broadcast

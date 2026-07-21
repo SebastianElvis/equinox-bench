@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import sys
 from pathlib import Path
 
@@ -89,6 +90,77 @@ def test_parser_ignores_nested_block_comments_after_property() -> None:
         "configured": [{"kind": "invariant", "name": "Coherence"}],
         "parse_errors": [],
     }
+
+
+def test_embedded_assertion_parser_keeps_only_nontrivial_tlc_checks() -> None:
+    result = load_module().find_meaningful_assertions(
+        br"""---- MODULE Sample ----
+        EXTENDS TLC, Naturals
+        \* Assert(CommentOnly, "not executable")
+        A == Assert(TRUE, "vacuous")
+        B == Assert(TypeOK, "typing only")
+        C == Assert(x > 0, "meaningful")
+        ====
+        """
+    )
+
+    assert result == [
+        {"module": "Sample", "line": 6, "predicate": "x > 0"}
+    ]
+
+
+def test_line_coverage_requires_exact_positive_assertion_location() -> None:
+    module = load_module()
+    output = """
+      line 12, col 5 to line 12, col 31 of module Sample: 0
+      |line 13, col 5 to line 14, col 20 of module Sample: 27
+    """
+
+    assert module._positive_line_coverage(output, module="Sample", line=12) is None
+    assert module._positive_line_coverage(output, module="Sample", line=13) == 27
+    assert module._positive_line_coverage(output, module="Other", line=13) is None
+
+
+def test_embedded_assertion_evidence_fails_closed_without_pinned_run(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    module = load_module()
+    report = {
+        "task_id": "sample",
+        "diagnostic_passed": True,
+        "toolchain": {"pinned": False},
+    }
+    monkeypatch.setattr(module, "git_blob", lambda _path: json.dumps(report).encode())
+
+    evidence = module.embedded_assertion_evidence(
+        "sample",
+        "breadth-tasks/sample/breadth-task.yaml",
+        {"source": {"configs": ["Sample.cfg"]}},
+    )
+
+    assert evidence["reachable"] == []
+    assert evidence["errors"] == ["source diagnostic is not a passing pinned run"]
+
+
+def test_cactus_embedded_assertions_have_committed_reachability_evidence() -> None:
+    module = load_module()
+    manifest_path = "breadth-tasks/cactus-double-buffer/breadth-task.yaml"
+    manifest = module.load_yaml_blob(manifest_path)
+
+    evidence = module.embedded_assertion_evidence(
+        "cactus-double-buffer", manifest_path, manifest
+    )
+
+    assert evidence["errors"] == []
+    assert {(item["line"], item["coverage_count"]) for item in evidence["reachable"]} == {
+        (359, 628),
+        (361, 628),
+    }
+    assert {item["line"] for item in evidence["rejected"]} == {344}
+    assert all(
+        item["config"].endswith("double_buffer.cfg")
+        for item in evidence["reachable"]
+    )
 
 
 def test_generated_audit_matches_scored_slate_and_independent_reviews() -> None:

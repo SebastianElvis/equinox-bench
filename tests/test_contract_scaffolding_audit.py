@@ -46,13 +46,13 @@ def test_contract_scaffolding_audit_summary_and_non_claims() -> None:
         "tasks": 150,
         "parser_supported": 147,
         "parser_unsupported": 3,
-        "semantic_contract_present": 74,
-        "remaining_without_contract": 76,
-        "high_confidence_without_contract": 43,
+        "semantic_contract_present": 87,
+        "remaining_without_contract": 63,
+        "high_confidence_without_contract": 41,
         "by_classification": {
-            "high_confidence_declared_surface": 109,
-            "partial_declared_surface_mentions": 12,
-            "no_declared_surface_mentions": 10,
+            "high_confidence_declared_surface": 115,
+            "partial_declared_surface_mentions": 9,
+            "no_declared_surface_mentions": 7,
             "empty_top_level_surface": 16,
             "unsupported_parser_case": 3,
         },
@@ -65,53 +65,17 @@ def test_contract_scaffolding_audit_summary_and_non_claims() -> None:
     )
 
 
-def test_known_vsr_surface_is_parsed_without_inference() -> None:
-    record = _records()["vsr-revisited"]
-    assert record["root"]["module_name"] == "VSR"
+def test_known_vote_proof_surface_is_parsed_without_inference() -> None:
+    record = _records()["byzantine-paxos-vote-proof"]
+    assert record["root"]["module_name"] == "VoteProof"
     assert record["declared_surface"]["constants"] == [
-        "ClientCount",
-        "CommitMsg",
-        "DoViewChangeMsg",
-        "GetStateMsg",
-        "NewStateMsg",
-        "Nil",
-        "Normal",
-        "PrepareMsg",
-        "PrepareOkMsg",
-        "Recovering",
-        "RecoveryMsg",
-        "RecoveryResponseMsg",
-        "ReplicaCount",
-        "ReplyMsg",
-        "RequestMsg",
-        "RestartEmptyLimit",
-        "StartViewChangeMsg",
-        "StartViewMsg",
-        "StartViewOnTimerLimit",
-        "Values",
-        "ViewChange",
+        "Acceptor",
+        "Quorum",
+        "Value",
     ]
     assert record["declared_surface"]["variables"] == [
-        "aux_client_acked",
-        "aux_restart",
-        "aux_svc",
-        "clients",
-        "messages",
-        "rep_client_table",
-        "rep_commit_number",
-        "rep_dvc_recv",
-        "rep_last_normal_view",
-        "rep_log",
-        "rep_op_number",
-        "rep_peer_op_number",
-        "rep_rec_number",
-        "rep_rec_recv",
-        "rep_sent_dvc",
-        "rep_sent_sv",
-        "rep_status",
-        "rep_svc_recv",
-        "rep_view_number",
-        "replicas",
+        "maxBal",
+        "votes",
     ]
     assert record["classification"] == "high_confidence_declared_surface"
 

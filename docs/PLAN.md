@@ -39,13 +39,15 @@ source-ineligible placeholder, including
 the six weak-memory placeholders for which repeated searches found no ready
 source.
 
-All 150 selected tasks now have a pinned executable root and an upstream finite
-configuration. The five last source-defect replacements are selected. Their
-aggregate property, contract, and lifecycle audits are being regenerated; the
-new cactus task uses exact embedded `TLC!Assert` safety checks rather than a
-configuration-level `INVARIANT` directive. This completes the first source
-collection pass, but not source acceptance or semantic calibration. Zero tasks
-are eligible for official scoring. Curators must not manufacture
+All 150 selected tasks now have a pinned executable root, an upstream finite
+configuration, and a source-grounded correctness check. The property audit
+classifies all 150 as meaningful. The new cactus task uses exact embedded
+`TLC!Assert` safety checks rather than a configuration-level `INVARIANT`;
+admission requires positive line coverage from its pinned exhaustive run. The
+contract audit records 87 task contracts and 63 remaining bindings. This
+completes the first source collection pass, but not source acceptance or
+semantic calibration. Zero tasks are eligible for official scoring. Curators
+must not manufacture
 finite scopes, transition relations, or invariants to speed up that work. The
 immediate objective is to bind the remaining tasks and continue diagnostic
 frontier runs while calibration proceeds.
@@ -1362,6 +1364,13 @@ the entire benchmark is finished.
   with four reserves and 47 retired packages. This is an explicit
   readiness-first deviation from the initial 90/60 target. Aggregate property
   and semantic lifecycle regeneration remains the next milestone.
+- [x] Regenerate the property and contract queues for the final slate. All 150
+  tasks retain meaningful upstream checks. A general fail-closed adapter admits
+  embedded `TLC!Assert` checks only when an exact pinned run has positive
+  coverage on the exact assertion line; cactus has two such reached checks.
+  The selected set has 87 contracts and 63 remaining bindings. The next queue
+  contains 48 distributed and 15 concurrent tasks. Semantic lifecycle refresh
+  remains separate because it reads only committed audit inputs.
 - [ ] Thirty public development tasks completed.
 - [ ] All 150 private scored tasks are calibration-ready and release-complete.
 - [ ] Final lineage deduplication and upstream-version accounting validated.
@@ -1644,7 +1653,7 @@ sharing private scored lineages.
   69 passing declared-surface, transitive-export, configured-specification,
   and audited-config tasks; 92 task-local bounded contracts are now committed
   in total.
-- [ ] Bind the 58 tasks without semantic contracts using exact upstream
+- [ ] Bind the 63 tasks without semantic contracts using exact upstream
   configurations and generalized fail-closed adapters.
 - [x] Replace all known source-ineligible slots with licensed open-source tasks
   that already provide executable finite configurations and meaningful

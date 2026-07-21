@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import re
 import subprocess
 from collections import Counter, defaultdict
@@ -38,6 +39,8 @@ TYPE_ONLY = re.compile(
     r"Type|[A-Za-z0-9_]*Types(?:OK|Ok)|[A-Za-z0-9_]*TypingInvariant|"
     r"[A-Za-z0-9_]*WellTyped)$"
 )
+ASSERT_CALL = re.compile(r"(?:(?P<qualifier>[A-Za-z_][A-Za-z0-9_]*)!)?Assert\s*\(")
+MODULE_NAME = re.compile(r"^-+\s*MODULE\s+([A-Za-z_][A-Za-z0-9_]*)\s*-+", re.MULTILINE)
 
 
 def git_blob(relative: str) -> bytes:
@@ -177,6 +180,183 @@ def is_type_only(name: str) -> bool:
     return TYPE_ONLY.fullmatch(name) is not None
 
 
+def _first_argument(text: str, open_paren: int) -> str | None:
+    """Return an Assert call's first argument, or None for unsupported syntax."""
+
+    depth = 1
+    index = open_paren + 1
+    start = index
+    while index < len(text):
+        char = text[index]
+        if char == "(":
+            depth += 1
+        elif char == ")":
+            depth -= 1
+            if depth == 0:
+                return text[start:index].strip()
+        elif char == "," and depth == 1:
+            return text[start:index].strip()
+        index += 1
+    return None
+
+
+def find_meaningful_assertions(content: bytes) -> list[dict[str, Any]]:
+    """Find nontrivial TLC Assert calls without interpreting TLA+ expressions."""
+
+    text = content.decode("utf-8")
+    clean = strip_config_comments_and_strings(text)
+    module_match = MODULE_NAME.search(clean)
+    if module_match is None:
+        return []
+    imports_tlc = re.search(r"\bEXTENDS\b[^\n]*\bTLC\b", clean) is not None
+    calls: list[dict[str, Any]] = []
+    for match in ASSERT_CALL.finditer(clean):
+        qualifier = match.group("qualifier")
+        qualified_tlc = qualifier == "TLC" or (
+            qualifier is not None
+            and re.search(
+                rf"\b{re.escape(qualifier)}\s*==\s*INSTANCE\s+TLC\b", clean
+            )
+            is not None
+        )
+        if not qualified_tlc and not (qualifier is None and imports_tlc):
+            continue
+        argument = _first_argument(clean, match.end() - 1)
+        if not argument or argument in {"TRUE", "FALSE"}:
+            continue
+        if IDENTIFIER.fullmatch(argument) and is_type_only(argument):
+            continue
+        calls.append(
+            {
+                "module": module_match.group(1),
+                "line": clean.count("\n", 0, match.start()) + 1,
+                "predicate": " ".join(argument.split()),
+            }
+        )
+    return calls
+
+
+def _positive_line_coverage(output: str, *, module: str, line: int) -> int | None:
+    pattern = re.compile(
+        rf"(?m)^\s*\|*line {line}, col \d+(?: to line \d+, col \d+)? "
+        rf"of module {re.escape(module)}:\s*(\d+)\s*$"
+    )
+    counts = [int(match.group(1)) for match in pattern.finditer(output)]
+    positive = [count for count in counts if count > 0]
+    return max(positive) if positive else None
+
+
+def embedded_assertion_evidence(
+    task_id: str, manifest_path: str, manifest: dict[str, Any]
+) -> dict[str, Any]:
+    """Require a completed TLC run and positive expression coverage for Assert.
+
+    Static presence alone does not count. The stored source diagnostic must be
+    committed, pinned, successful, and show positive TLC coverage at the exact
+    source line of at least one nontrivial assertion.
+    """
+
+    report_path = f"{Path(manifest_path).parent.as_posix()}/source-smoke.json"
+    result: dict[str, Any] = {
+        "report_path": report_path,
+        "report_sha256": None,
+        "reachable": [],
+        "rejected": [],
+        "errors": [],
+    }
+    try:
+        report_blob = git_blob(report_path)
+        report = json.loads(report_blob.decode("utf-8"))
+    except (subprocess.CalledProcessError, UnicodeDecodeError, json.JSONDecodeError) as error:
+        result["errors"].append(f"missing or invalid committed source diagnostic: {error}")
+        return result
+    result["report_sha256"] = sha256(report_blob)
+    if report.get("task_id") != task_id:
+        result["errors"].append("source diagnostic task ID mismatch")
+        return result
+    if not report.get("diagnostic_passed") or not report.get("toolchain", {}).get(
+        "pinned"
+    ):
+        result["errors"].append("source diagnostic is not a passing pinned run")
+        return result
+
+    config_paths = set(manifest.get("source", {}).get("configs", []))
+    if (
+        report.get("artifact_validation", {}).get("valid") is not True
+        or report.get("gates", {}).get("original_tlc") is not True
+        or set(report.get("limits", {}).get("configs", [])) != config_paths
+    ):
+        result["errors"].append(
+            "source diagnostic does not attest the exact imported config set"
+        )
+        return result
+    usable_runs: list[dict[str, Any]] = []
+    for run in report.get("tlc", []):
+        if (
+            run.get("config") in config_paths
+            and run.get("passed") is True
+            and run.get("timed_out") is False
+            and run.get("exit_code") == 0
+            and isinstance(run.get("states_found"), int)
+            and run["states_found"] > 0
+            and isinstance(run.get("distinct_states"), int)
+            and run["distinct_states"] > 0
+            and re.search(r"\b0 states left on queue\b", run.get("stdout_tail", ""))
+        ):
+            usable_runs.append(run)
+    if not usable_runs:
+        result["errors"].append("no complete passing configured TLC run with coverage")
+        return result
+
+    package = Path(manifest_path).parent
+    for item in manifest.get("local_files", []):
+        if item.get("role") not in {
+            "root",
+            "dependency",
+            "external_dependency",
+        }:
+            continue
+        local_path = f"{package.as_posix()}/{item['local_path']}"
+        try:
+            content = git_blob(local_path)
+        except subprocess.CalledProcessError as error:
+            result["errors"].append(
+                f"missing committed assertion source: {local_path}: {error}"
+            )
+            continue
+        if sha256(content) != item.get("sha256"):
+            result["errors"].append(f"declared source hash mismatch: {local_path}")
+            continue
+        try:
+            assertions = find_meaningful_assertions(content)
+        except (UnicodeDecodeError, ValueError) as error:
+            result["errors"].append(f"cannot inspect assertions in {local_path}: {error}")
+            continue
+        for assertion in assertions:
+            witness = None
+            for run in usable_runs:
+                count = _positive_line_coverage(
+                    run.get("stdout_tail", ""),
+                    module=assertion["module"],
+                    line=assertion["line"],
+                )
+                if count is not None:
+                    witness = {
+                        **assertion,
+                        "local_path": local_path,
+                        "config": run["config"],
+                        "coverage_count": count,
+                        "states_found": run["states_found"],
+                        "distinct_states": run["distinct_states"],
+                    }
+                    break
+            if witness is None:
+                result["rejected"].append({**assertion, "local_path": local_path})
+            else:
+                result["reachable"].append(witness)
+    return result
+
+
 def task_record(slate_item: dict[str, Any]) -> dict[str, Any]:
     task_id = slate_item["task_id"]
     manifest_path = slate_item["manifest_path"]
@@ -228,6 +408,14 @@ def task_record(slate_item: dict[str, Any]) -> dict[str, Any]:
         {item["name"] for item in configured_names if is_type_only(item["name"])},
         key=lambda value: (value.casefold(), value),
     )
+    assertions: dict[str, Any] | None = None
+    if (
+        not missing
+        and manifest["source"].get("configs")
+        and not parse_errors
+        and not meaningful
+    ):
+        assertions = embedded_assertion_evidence(task_id, manifest_path, manifest)
 
     if missing or not manifest["source"].get("configs"):
         classification = "missing_imported_config"
@@ -238,6 +426,12 @@ def task_record(slate_item: dict[str, Any]) -> dict[str, Any]:
     elif meaningful:
         classification = "meaningful_property_configured"
         reason = "At least one configured invariant or temporal property is not type-only."
+    elif assertions is not None and assertions["reachable"]:
+        classification = "meaningful_property_configured"
+        reason = (
+            "A pinned, complete configured TLC run has positive expression coverage "
+            "for at least one nontrivial embedded TLC Assert check."
+        )
     elif type_only:
         classification = "type_only_configured"
         reason = "Every configured invariant or temporal property is type-only."
@@ -245,7 +439,7 @@ def task_record(slate_item: dict[str, Any]) -> dict[str, Any]:
         classification = "no_property_directive"
         reason = "The imported configs contain no INVARIANT or PROPERTY directive."
 
-    return {
+    record = {
         "task_id": task_id,
         "domain": slate_item["domain"],
         "category": slate_item["category"],
@@ -258,6 +452,9 @@ def task_record(slate_item: dict[str, Any]) -> dict[str, Any]:
         "configs": configs,
         "reason": reason,
     }
+    if assertions is not None:
+        record["embedded_assertions"] = assertions
+    return record
 
 
 def build(*, generated_at: str) -> dict[str, Any]:
@@ -293,6 +490,7 @@ def build(*, generated_at: str) -> dict[str, Any]:
             "specification_and_deadlock_directives_do_not_count": True,
             "automatic_screen_is_not_final_human_admission": True,
             "unknown_syntax_fails_closed": True,
+            "embedded_assertions_require_positive_expression_coverage": True,
         },
         "summary": {
             "tasks": len(records),
