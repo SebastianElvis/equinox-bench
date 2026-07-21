@@ -39,14 +39,14 @@ upstream bounded configurations. The full upstream-property audit found that
 two of the contract-mapped tasks and four of the bounded-config-only tasks lack
 a meaningful configured correctness property. Together with the 15 tasks that
 lack a usable imported config, the original slate had 26 replacement slots.
-Ten ready upstream replacements now pass import, prompt, SANY, TLC, and
+Thirteen ready upstream replacements now pass import, prompt, SANY, TLC, and
 property checks. Nine already passed bidirectional bounded comparison. This
 leaves 72 source-eligible contract mappings, 62 source-eligible bounded configs
 that require mechanical evaluator bindings,
-and 16 open replacement searches. Curators must not
+and 13 open replacement searches. Curators must not
 manufacture finite scopes, transition relations, or invariants to retain
 failed lineages. The immediate objective is to bind those 62 configurations,
-replace the remaining 16 slots with quota-matched ready-to-run open-source
+replace the remaining 13 slots with quota-matched ready-to-run open-source
 artifacts, and measure frontier agents continuously.
 
 The release calibration target is deliberately demanding:
@@ -706,11 +706,11 @@ the entire benchmark is finished.
   implemented and regression-tested.
 - [x] Fast import ledger contains 150 slots at 90 distributed / 60 concurrent
   with the exact category quotas in Section 3.1.
-- [x] 163 breadth packages are retained from pinned upstream artifacts. Every
+- [x] 167 breadth packages are retained from pinned upstream artifacts. Every
   package has a short what/why rationale and immutable source identity.
-- [x] The physical quota slate is full. Three over-quota scheduling packages
-  remain reserves and ten rejected packages remain as audit history:
-  `163 - 3 - 10 = 150`, yielding the required scored allocation of 90
+- [x] The physical quota slate is full. Four packages remain reserves and 13
+  replaced packages remain as audit history:
+  `167 - 4 - 13 = 150`, yielding the required scored allocation of 90
   distributed and 60 concurrent tasks.
 - [x] The exact 150-task scored selection and 24-task early-calibration
   shortlist are reproducibly frozen in
@@ -741,18 +741,18 @@ the entire benchmark is finished.
   confirmed 17 ready lineages, but 12 were already selected. Five are net-new,
   and at most four match the corrected quota gaps.
 - [x] The meaningful-upstream-property audit covers all 150 selected packages.
-  The current generated audit finds 134 tasks with a configured non-type
-  property, while 10 lack a config, four check only types, and two enable no
-  correctness property. The prior independent domain audits still agree on
+  The current generated audit finds 137 tasks with a configured non-type
+  property and 13 source-ineligible tasks remain explicit replacement slots.
+  The prior independent domain audits still agree on
   all 140 unchanged tasks; the ten replacements have separate TLC evidence.
 - [x] The known replacement lower bound is 26. This includes the 15 earlier
   semantic gaps plus 11 tasks exposed by the property audit.
 - [x] The quota-preserving replacement plan is frozen for all 26 original
-  slots. Ten ready replacements are imported, TLC-validated, and selected;
-  16 category-specific source searches remain open.
+  slots. Thirteen ready replacements are imported, TLC-validated, and selected;
+  13 category-specific source searches remain open.
 - [x] Import and validate Julia scheduler wakeup, cf1s consensus, nbacg atomic
   commit, and SDP coordination, then update the scored slate.
-- [x] All 163 retained packages have structured source-grounded NL prompts
+- [x] All 167 retained packages have structured source-grounded NL prompts
   with exact observable interfaces and pinned provenance.
 - [x] Prompt-readiness validation enforces the ten-section NL contract and
   rejects fenced code/TLA fragments; every committed package passes.
@@ -763,7 +763,7 @@ the entire benchmark is finished.
   The property audit rejects two contract mappings and four bounded-config-only
   tasks. Eight replacement tasks have passed bidirectional bounded comparison. The
   corrected working set is 72 source-eligible contracts, 62 configurations to
-  bind, and 16 remaining replacements after ten validated substitutions.
+  bind, and 13 remaining replacements after thirteen validated substitutions.
 - [x] The first automatic declared-surface gold batch validated nine permanent
   promotion candidates bidirectionally and classified one operator-override
   case as evaluator infrastructure rather than semantic failure.
@@ -877,7 +877,7 @@ the entire benchmark is finished.
   vary between runs; do not repair or rewrite that transition semantics.
 - [x] The fast-fill/early-evaluation policy is frozen: preserve the exact
   150-task quota slate, bind the 62 source-eligible configurations, replace the
-  16 remaining source-ineligible slots, run the first complete pass@1 immediately,
+  13 remaining source-ineligible slots, run the first complete pass@1 immediately,
   and strengthen or replace same-category tasks only in response to measured
   eligible results.
 - [ ] Thirty public development tasks completed.
@@ -1228,7 +1228,7 @@ Work resumes in this order after this plan revision:
 
 1. preserve the exact category quotas and 90/60 domain split while treating
    every source-ineligible entry as an explicit replacement slot rather than
-   an immutable selection; 16 remain after ten validated replacements;
+   an immutable selection; 13 remain after thirteen validated replacements;
 2. bind the 62 source-eligible bounded-config-only packages using automatic
    audited extraction and bidirectional source-oracle probes;
 3. replace the remaining known slots from ready-to-run open-source TLA+/PlusCal projects;

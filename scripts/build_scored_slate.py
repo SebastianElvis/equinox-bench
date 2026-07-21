@@ -23,13 +23,14 @@ from tla_agent_bench.io import load_model  # noqa: E402
 
 OUTPUT = ROOT / "registry" / "scored-slate.yaml"
 GENERATED_AT = "2026-07-21"
-EXPECTED_PACKAGE_COUNT = 163
+EXPECTED_PACKAGE_COUNT = 167
 EXPECTED_SCORED_COUNT = 150
 EXPECTED_PROVISIONAL_LICENSE_COUNT = 6
 HARD_PILOT_SIZE = 24
 TOP_METRIC_COUNT = 8
 PROVISIONAL_LICENSE = "license_pending_private_calibration_only"
 RESERVE_IDS = (
+    "bully-leader-election",
     "resource-allocator-refinement",
     "scheduling-resource-allocator",
     "simple-resource-allocator",
@@ -49,6 +50,9 @@ REPLACEMENTS = {
     "ccf-consistency-generic": "one-shot-primary-backup-replication",
     "btree-key-value-store-core": "fortress-rollback-input-queue",
     "distributed-spanning-tree": "tcp-connection-establishment",
+    "herlihy-wing-prophecy-queue": "mpmc-condition-variable-queue",
+    "dfinity-ledger-archive": "mvcc-transaction-termination",
+    "two-phase-commit-protocol": "client-centric-two-phase-locking",
 }
 RETIRED_REPLACED_IDS = tuple(sorted(REPLACEMENTS))
 VSR_ANCHORS = (
