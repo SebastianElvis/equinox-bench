@@ -1,0 +1,248 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": false,
+    "audited_config_binding_retry": true,
+    "audited_configured_spec_alias_retry": true,
+    "audited_exact_config_semantics": true,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "audited_timeout_retry": false,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "configured_spec_alias_policy": "source_grounded_configured_spec_alias_v1",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_retry_policy": "disabled",
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-22",
+  "official_pass": null,
+  "probe_version": "declared-surface-resource-allocator-implementation-exact-config-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "9405d4fcf1f0652a3aa690d1d9e6b6ecc74be8e42e52da9d5e1935802d63ccc0",
+    "classification": "high_confidence_declared_surface",
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "explicit_task_ids": null,
+    "frozen_input": "registry/declared-surface-gold-probe-smallest10-v2.json",
+    "frozen_input_sha256": "c45d586820d3017fd5b7c8b9936894ad2a2c1d7915f49d500a22de33dcea1965",
+    "frozen_task_ids": [
+      "resource-allocator-implementation"
+    ],
+    "init_next_resolution_policy": "source_grounded_configured_spec_alias_v1",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "high_confidence_declared_surface_only"
+  },
+  "summary": {
+    "by_classification": {
+      "pass": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "candidate_action_constraints": [],
+      "candidate_init_operator_path": [
+        "Init"
+      ],
+      "candidate_next_operator_path": [
+        "Next"
+      ],
+      "candidate_state_constraints": [],
+      "classification": "pass",
+      "config_binding_evidence": {
+        "assignments": [],
+        "config_local_path": "upstream/specifications/allocator/AllocatorImplementation.cfg",
+        "config_sha256": "89187ace6f8b6f743fc8bd0cdf0a7efbfdabbd992ce989f037e22b4edcc08b70",
+        "direct_local_modules": [],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "AllocatorImplementation",
+            "source_path": "breadth-tasks/resource-allocator-implementation/upstream/specifications/allocator/AllocatorImplementation.tla",
+            "source_sha256": "209c8953785972a12c699370fc39085ad732ec534bd7ed5b573a48a6ea3ba72e"
+          }
+        ],
+        "scanned_local_modules": [
+          {
+            "module": "AllocatorImplementation",
+            "source_path": "breadth-tasks/resource-allocator-implementation/upstream/specifications/allocator/AllocatorImplementation.tla",
+            "source_sha256": "209c8953785972a12c699370fc39085ad732ec534bd7ed5b573a48a6ea3ba72e"
+          },
+          {
+            "module": "SchedulingAllocator",
+            "source_path": "breadth-tasks/resource-allocator-implementation/upstream/specifications/allocator/SchedulingAllocator.tla",
+            "source_sha256": "2079cbb8770147eff672f1f3fddd759064e63c0e2c31bfa6a08de57d2d3bac79"
+          }
+        ],
+        "source_path": "breadth-tasks/resource-allocator-implementation/upstream/specifications/allocator/AllocatorImplementation.tla",
+        "source_sha256": "209c8953785972a12c699370fc39085ad732ec534bd7ed5b573a48a6ea3ba72e"
+      },
+      "config_local_path": "upstream/specifications/allocator/AllocatorImplementation.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_substitutions": {},
+      "config_sha256": "89187ace6f8b6f743fc8bd0cdf0a7efbfdabbd992ce989f037e22b4edcc08b70",
+      "config_upstream_path": "specifications/allocator/AllocatorImplementation.cfg",
+      "configured_behavior_substitutions": {},
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/specifications/allocator/AllocatorImplementation.cfg",
+          "sha256": "89187ace6f8b6f743fc8bd0cdf0a7efbfdabbd992ce989f037e22b4edcc08b70",
+          "specification": {
+            "directive_line": 5,
+            "line": 5,
+            "name": "Specification",
+            "name_line": 6,
+            "name_text": "Specification",
+            "text": "SPECIFICATION"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 8394,
+            "local_path": "breadth-tasks/resource-allocator-implementation/upstream/specifications/allocator/AllocatorImplementation.tla",
+            "module": "AllocatorImplementation",
+            "sha256": "209c8953785972a12c699370fc39085ad732ec534bd7ed5b573a48a6ea3ba72e"
+          },
+          {
+            "bytes": 7301,
+            "local_path": "breadth-tasks/resource-allocator-implementation/upstream/specifications/allocator/SchedulingAllocator.tla",
+            "module": "SchedulingAllocator",
+            "sha256": "2079cbb8770147eff672f1f3fddd759064e63c0e2c31bfa6a08de57d2d3bac79"
+          }
+        ],
+        "operators": {
+          "init": {
+            "module": "AllocatorImplementation",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 55,
+            "source_path": "breadth-tasks/resource-allocator-implementation/upstream/specifications/allocator/AllocatorImplementation.tla",
+            "source_sha256": "209c8953785972a12c699370fc39085ad732ec534bd7ed5b573a48a6ea3ba72e",
+            "source_text": "Init =="
+          },
+          "next": {
+            "module": "AllocatorImplementation",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 120,
+            "source_path": "breadth-tasks/resource-allocator-implementation/upstream/specifications/allocator/AllocatorImplementation.tla",
+            "source_sha256": "209c8953785972a12c699370fc39085ad732ec534bd7ed5b573a48a6ea3ba72e",
+            "source_text": "Next =="
+          }
+        },
+        "root": {
+          "module": "AllocatorImplementation",
+          "source_path": "breadth-tasks/resource-allocator-implementation/upstream/specifications/allocator/AllocatorImplementation.tla",
+          "source_sha256": "209c8953785972a12c699370fc39085ad732ec534bd7ed5b573a48a6ea3ba72e"
+        },
+        "specification_definition": {
+          "body_end_line": 152,
+          "line": 149,
+          "name": "Specification",
+          "text": "Specification == Init /\\ [][Next]_vars /\\ Liveness"
+        }
+      },
+      "constants": [
+        "Clients",
+        "Resources"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 16,
+          "distinct_states": 17701,
+          "duration_seconds": 1.524952833999997,
+          "states_generated": 82115,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 16,
+          "distinct_states": 17701,
+          "duration_seconds": 1.538139459,
+          "states_generated": 82115,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "concurrent",
+      "error": null,
+      "exported_constant_substitutions": {},
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 30,
+        "candidate_sha256": "e99ef78df63f1247bb878499fbc8ca390a016294454567cf75f096ddbb1083ba",
+        "from": "AllocatorImplementation",
+        "reversible_header_only": true,
+        "source_sha256": "209c8953785972a12c699370fc39085ad732ec534bd7ed5b573a48a6ea3ba72e",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {},
+      "manifest_path": "breadth-tasks/resource-allocator-implementation/breadth-task.yaml",
+      "module_name": "AllocatorImplementation",
+      "module_scoped_operator_overrides": {},
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "oracle_init_operator_path": [
+        "Init"
+      ],
+      "oracle_next_operator_path": [
+        "Next"
+      ],
+      "package_path": "breadth-tasks/resource-allocator-implementation",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANT\n  Clients = {c1,c2,c3}\n  Resources = {r1,r2}",
+        "constants_only_sha256": "04c9ad78e5f5a065280c9ea2b5c1abbf9a634a91b9be35c9d0b237f59bf2f358",
+        "source_config_local_path": "upstream/specifications/allocator/AllocatorImplementation.cfg",
+        "source_config_sha256": "89187ace6f8b6f743fc8bd0cdf0a7efbfdabbd992ce989f037e22b4edcc08b70",
+        "source_config_upstream_path": "specifications/allocator/AllocatorImplementation.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 8394,
+      "source_path": "breadth-tasks/resource-allocator-implementation/upstream/specifications/allocator/AllocatorImplementation.tla",
+      "source_sha256": "209c8953785972a12c699370fc39085ad732ec534bd7ed5b573a48a6ea3ba72e",
+      "task_id": "resource-allocator-implementation",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "alloc",
+        "holding",
+        "network",
+        "requests",
+        "sched",
+        "unsat"
+      ]
+    }
+  ]
+}
