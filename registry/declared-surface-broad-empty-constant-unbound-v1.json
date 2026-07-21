@@ -1,0 +1,565 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [
+    {
+      "operator_export_candidate_rank": 1,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 90,
+      "task_id": "phantom-read-copy-update-memory-safety"
+    },
+    {
+      "operator_export_candidate_rank": 2,
+      "reason": "excluded_by_report",
+      "source_bytes": 92,
+      "task_id": "snapshot-isolation-key-value-store"
+    },
+    {
+      "operator_export_candidate_rank": 3,
+      "reason": "excluded_by_report",
+      "source_bytes": 109,
+      "task_id": "spanning-algorithm-checker"
+    },
+    {
+      "operator_export_candidate_rank": 4,
+      "reason": "excluded_by_report",
+      "source_bytes": 243,
+      "task_id": "lamport-fast-mutual-exclusion"
+    },
+    {
+      "operator_export_candidate_rank": 5,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 270,
+      "task_id": "disk-paxos-hdisk-synod"
+    },
+    {
+      "operator_export_candidate_rank": 6,
+      "reason": "excluded_by_report",
+      "source_bytes": 287,
+      "task_id": "readers-writers-lock"
+    },
+    {
+      "operator_export_candidate_rank": 7,
+      "reason": "excluded_by_report",
+      "source_bytes": 304,
+      "task_id": "boulangerie-model-checker"
+    },
+    {
+      "operator_export_candidate_rank": 8,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 447,
+      "task_id": "pingcap-resolved-ts"
+    },
+    {
+      "operator_export_candidate_rank": 9,
+      "reason": "excluded_by_report",
+      "source_bytes": 467,
+      "task_id": "dfinity-governance-ledger"
+    },
+    {
+      "operator_export_candidate_rank": 10,
+      "reason": "excluded_by_report",
+      "source_bytes": 468,
+      "task_id": "dfinity-sns-governance-ledger"
+    },
+    {
+      "operator_export_candidate_rank": 11,
+      "reason": "excluded_by_report",
+      "source_bytes": 539,
+      "task_id": "ccf-abstract-consensus"
+    },
+    {
+      "operator_export_candidate_rank": 12,
+      "reason": "excluded_by_report",
+      "source_bytes": 546,
+      "task_id": "bosco-byzantine-consensus"
+    }
+  ],
+  "execution": {
+    "all_parser_supported_surfaces": true,
+    "audited_config_binding_retry": false,
+    "audited_configured_spec_alias_retry": false,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "config_binding_policy": "disabled",
+    "configured_spec_alias_policy": "disabled",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "source_grounded_sany_operator_export_v1",
+    "sany_operator_export_preflight": true,
+    "sequential": true,
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-21",
+  "official_pass": null,
+  "probe_version": "declared-surface-broad-empty-constant-unbound-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "9261a8a5e36b17de7fb0cf62d77963107ba6f69dab6b953c227894bc565beb96",
+    "classification": null,
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "exclude_reports": [
+      {
+        "path": "registry/declared-surface-broad-ccf-unbound-v1.json",
+        "sha256": "adb8e998cf3c1df08d3790ad80036aec7ab84b7cab8eb540cb3b4e65f1287db4"
+      },
+      {
+        "path": "registry/declared-surface-broad-fifth1-v1.json",
+        "sha256": "f0dd225c3492c4108f720cb7ff6422f8d2a4311f768faedc917906d731866bdd"
+      },
+      {
+        "path": "registry/declared-surface-broad-first1-v1.json",
+        "sha256": "969b5658a456406067bee1efba8b5f6ed264fb82ef764416fbdf55eaf2ad7ec5"
+      },
+      {
+        "path": "registry/declared-surface-broad-governance-unbound-v1.json",
+        "sha256": "4c870a06ce7f2e0ba160e919b6033790464f0cc26ed3e37f355ba98c1c8a2bc5"
+      },
+      {
+        "path": "registry/declared-surface-broad-readers-unbound-v1.json",
+        "sha256": "197ed51b473454f1f33c4927fb1e69092d6c9fdc85746b9f312b8b76ddd82cf1"
+      },
+      {
+        "path": "registry/declared-surface-broad-spanning-unbound-v1.json",
+        "sha256": "ad96d35eb9962e18bdbb9e7abc604898e42073585d7b8591fc8a45de486e833b"
+      },
+      {
+        "path": "registry/declared-surface-config-binding-ckbtc-v1.json",
+        "sha256": "59ecb849603ccf3b403237b387d33f671cf24fbba5c0a2daac592fb540e0da4f"
+      },
+      {
+        "path": "registry/declared-surface-config-binding-retry-v1.json",
+        "sha256": "fe4bfbdc5b15e40c688ad9b39b69d7f10eca0d373aa21046c11acbb1e12dbc1e"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-btree-override-v1.json",
+        "sha256": "67047ca870fb6a1e78fa7631c389666c0dd70bb8a539977bccd5c3193603d121"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-btree-unbound-v1.json",
+        "sha256": "56b2f0b3dffe11ae186cd2a7dea49811e85f84def43183238d1b858fabc39452"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-collapse-alias-v1.json",
+        "sha256": "593d4931ca933d1dccfbef6c6d141daccb06daa93933140ee6aa14f371c38390"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-cosmos-alias-v1.json",
+        "sha256": "dba0c9a49225f9018e7f8cfa49b4be5288026cb1e72bf3a5b99c753937e21b16"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-eighth1-v1.json",
+        "sha256": "5b4e439151cb7a118666d0fc26a1b28bd9ba4fbae778d0769354f5a9af2da01e"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-fifth1-v1.json",
+        "sha256": "114bd5d75bd4854863b1c93a6f67950a74bd41db4078a7f0974408758cdb6ebe"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-first10-v1.json",
+        "sha256": "2b9f1ed4874820093e28bb99c9dadd01c52e589edbd8960c2e5b86bf438af2bf"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-fourth4-v1.json",
+        "sha256": "5e23c7fddd543a2b1f776bc81b1285434f5502c26800286a883c94639b553dd0"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-percolator-alias-v1.json",
+        "sha256": "b870c23f1efab473c8fbf26fb7d0cbd4e878474b3e308c99cd0fb8c0e552ed67"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-second5-v1.json",
+        "sha256": "51d2b36e807931f326564f011a880709d0c1a19825c91e744562c8b1691467d2"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-seventh1-v1.json",
+        "sha256": "4c98a7281f48631e695eb7dbc1724acb4d729a539f3688dfbc48f3254e7ce646"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-sixth1-v1.json",
+        "sha256": "caca86dbd12ec8e39fcb1c0d8f75a927a2fca40e6fad23b0866c67248b514f63"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-third4-v1.json",
+        "sha256": "57d76d4acf0ca0250e7df9c1226a379c4e81a854ffdda1668554ffd15d6bc81c"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10-v2.json",
+        "sha256": "c45d586820d3017fd5b7c8b9936894ad2a2c1d7915f49d500a22de33dcea1965"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10-v3.json",
+        "sha256": "0ba30c70ec739ccd01764c5c78fcf5041608f2107a252e08c6eeeff84c58a942"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10-v4.json",
+        "sha256": "c4378bce6fdbb36ce1b4930fb0696187e88444d729f1a54cda0f4ff6a7676a1f"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10-v5.json",
+        "sha256": "fa77413e977bd74b24b06c514ee0abda97039c3a015945f47223b6a187991e0a"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10.json",
+        "sha256": "e8cc1e767f2872f24f30590ca9bf971b1b101a1f4842ed3921a5486f0186f743"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest7-v6.json",
+        "sha256": "91dce10b5b07816aca9a3dce267bf78045580e7af7e711c300be2876d3bfbeed"
+      },
+      {
+        "path": "registry/declared-surface-ringmaster-operator-binding-retry-v1.json",
+        "sha256": "c002a0141f2d33e5560592f2a25d5e5f810ecd56069bdc65159a2bd0828bc501"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-binding-retry-v1.json",
+        "sha256": "1602cb135f1604a375f309640d3e4af08ece8da24f7b71075c34c189a0538bd8"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-binding-retry-v2.json",
+        "sha256": "3654e7cd03a3a160279dc92e5237bdf5c7db83228ffcf5712c9b14c820295df9"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-final1-v1.json",
+        "sha256": "80ec4dcf6a5f56e5f71fd20a52c7dff87b7a99da54347808440790961ba7aaf8"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-first10-v1.json",
+        "sha256": "a4bd3c63eb470156c93e530bb30c601134c8b5725b34f8e925a5aef876cfa366"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-next8-binding-retry-v1.json",
+        "sha256": "f60537f54238b9c5bb9dc33e172f7e028e2ae8e5b6db948badd1af5ce7341c8f"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-next8-binding-retry-v2.json",
+        "sha256": "b8232491e67f8c1140d9c8bed1d95f1f3dadcee6b2b6754a1840c133094160c2"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-next8-v2.json",
+        "sha256": "196d7a5baed2414f6b0077f77663b03d6734c0fc34d43d6cf5445206315c2904"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-state-retry-v1.json",
+        "sha256": "882b597935c9954abda1c9bd3108b6a91c17f64612f694e74865b40d2a77cd0b"
+      }
+    ],
+    "excluded_task_ids": [
+      "aiorwlock-current-production",
+      "asynchronous-byzantine-agreement",
+      "asynchronous-termination-abstraction",
+      "asyncio-lock-cancel-holder-bug",
+      "asyncio-lock-canceled-waiter-bug",
+      "asyncio-lock-canceled-waiter-fix",
+      "authenticated-byzantine-broadcast",
+      "auxiliary-variable-lock",
+      "azure-bufferpool-singleflight-recovery",
+      "azure-engine-reclamation-recovery",
+      "azure-fabric-completion-recovery",
+      "bookkeeper-ledger-recovery",
+      "bosco-byzantine-consensus",
+      "bosco-one-step-core",
+      "boulangerie-model-checker",
+      "bounded-blocking-queue",
+      "bounded-btree-operations",
+      "btree-key-value-store-core",
+      "byzantine-paxos-consensus",
+      "cartesi-optimistic-batch-recovery",
+      "cartesi-preemptive-batch-recovery",
+      "ccf-abstract-consensus",
+      "ccf-consistency-generic",
+      "ccf-multi-node-consistency",
+      "chameneos-concurrency-game",
+      "chang-roberts-ring-election-checker",
+      "cigarette-smokers-synchronization",
+      "cosmos-anomalies",
+      "crash-fault-folklore-broadcast",
+      "dfinity-ckbtc",
+      "dfinity-governance-ledger",
+      "dfinity-ii-migration",
+      "dfinity-ledger-archive",
+      "dfinity-people-parties",
+      "dfinity-sns-governance-ledger",
+      "dining-philosophers",
+      "disruptor-mpmc",
+      "disruptor-mpmc-apalache",
+      "disruptor-spmc",
+      "disruptor-spmc-apalache",
+      "distributed-spanning-tree",
+      "ewd426-self-stabilizing-token-ring",
+      "ewd840-apalache-instance",
+      "ewd840-ring-termination",
+      "flexible-raft",
+      "hazmat-secret-store-recovery",
+      "herlihy-wing-prophecy-queue",
+      "kame-atomic-shared-orphan-chain",
+      "kame-chunk-claim-publication",
+      "kame-chunk-recycle-microscopic",
+      "kame-orphan-chain-adoption",
+      "kame-separate-counts-orphan-chain",
+      "kame-thread-epoch-seqlock-reclamation",
+      "kayadb-wal-crash-recovery",
+      "lamport-bakery-model-checker",
+      "lamport-clocked-mutual-exclusion",
+      "lamport-fast-mutual-exclusion",
+      "lock-based-linked-list-queue",
+      "lock-history-prophecy-refinement",
+      "multiple-consumer-single-producer-queue",
+      "one-communication-step-consensus",
+      "parallel-misra-reachability",
+      "paxos-commit-protocol",
+      "peterson-lock-refinement",
+      "pingcap-collapse-rollbacks",
+      "pingcap-distributed-transaction",
+      "pingcap-percolator",
+      "poison-pill-blocking-queue",
+      "pull-raft",
+      "readers-writers-lock",
+      "resource-allocator-implementation",
+      "reusable-thread-barrier-core",
+      "ringmaster-checkpoint-coordination",
+      "safra-asynchronous-termination",
+      "simplified-fast-paxos",
+      "snapshot-isolation-key-value-store",
+      "spanning-algorithm-checker",
+      "spanning-tree-all-topologies",
+      "spanning-tree-topology",
+      "split-waitset-blocking-queue",
+      "synchronous-termination-abstraction",
+      "synchronous-termination-apalache-instance",
+      "teaching-concurrency-simple-regular",
+      "two-phase-commit-protocol",
+      "ubisoft-task-scheduler",
+      "unreliable-failure-detector",
+      "voucher-transaction-lifecycle",
+      "yoyo-election-all-graphs",
+      "yoyo-election-with-pruning",
+      "yoyo-election-without-pruning"
+    ],
+    "frozen_input": null,
+    "frozen_input_sha256": null,
+    "frozen_task_ids": null,
+    "init_next_resolution_policy": "source_grounded_sany_operator_export_v1",
+    "operator_export_candidate_rank_limit": 200,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "explicit_all_parser_supported_no_contract_surfaces_v1"
+  },
+  "summary": {
+    "by_classification": {
+      "infrastructure_error": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "classification": "infrastructure_error",
+      "config_local_path": "upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.cfg",
+      "config_sha256": "79ddb5aa21a423288c73c129cbb8a4b74e6582f462e959a9a2927a0a43adb788",
+      "config_upstream_path": "specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.cfg",
+      "constants": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "directions": {},
+      "docker_returncode": 1,
+      "domain": "concurrent",
+      "error": "{\n  \"valid\": false,\n  \"error\": \"undeclared root-level finite operator override: defaultInitValue\"\n}\n",
+      "header_rename": {
+        "byte_start": 12,
+        "candidate_sha256": "e20f2f8b5d78c68bb97d3d1bd038fa29204aabfd49bea5934385e92fca49d86b",
+        "from": "MC",
+        "reversible_header_only": true,
+        "source_sha256": "ed5b3aaaf9ffacc4f2821d646472f35e73faf5fed2148a31c468787a558046c4",
+        "to": "Solution"
+      },
+      "init_next_operator_evidence": {
+        "manifest": {
+          "path": "breadth-tasks/dijkstra-mutex-four-processors/breadth-task.yaml",
+          "sha256": "dc6b2b2d2189b0f8898decdc5e7a845eb58d54bbd3ce4091ec7e29e04adc3d2b"
+        },
+        "mode": "source_grounded_sany_operator_export_v1",
+        "module_closure": [
+          {
+            "bytes": 18106,
+            "local_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
+            "module": "DijkstraMutex",
+            "sha256": "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d"
+          },
+          {
+            "bytes": 558,
+            "local_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.tla",
+            "module": "MC",
+            "sha256": "ed5b3aaaf9ffacc4f2821d646472f35e73faf5fed2148a31c468787a558046c4"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_alias": "ExportedInit",
+            "name": "Init",
+            "preflight_reference": "Init"
+          },
+          "next": {
+            "export_alias": "ExportedNext",
+            "name": "Next",
+            "preflight_reference": "Next"
+          }
+        },
+        "passed": true,
+        "preflight_module": {
+          "module": "SemanticOperatorExportPreflight",
+          "sha256": "6f8b49e527dc3bc38ed64d9662a5ca2ade0c20ec9f369a76e93b589fe99da526"
+        },
+        "result": {
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "e211ea1ead770fb7fac36e53765d3ae8831268cb374ea6b5bbc33dae46db7803",
+          "timed_out": false
+        },
+        "root": {
+          "module": "MC",
+          "source_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.tla",
+          "source_sha256": "ed5b3aaaf9ffacc4f2821d646472f35e73faf5fed2148a31c468787a558046c4"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 98,
+              "declaration_module": "DijkstraMutex",
+              "declaration_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
+              "declaration_sha256": "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d",
+              "declaration_text": "VARIABLES b, c, k, pc, temp",
+              "export_path": [
+                {
+                  "from": "MC",
+                  "kind": "EXTENDS",
+                  "to": "DijkstraMutex"
+                }
+              ],
+              "name": "b"
+            },
+            {
+              "declaration_line": 98,
+              "declaration_module": "DijkstraMutex",
+              "declaration_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
+              "declaration_sha256": "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d",
+              "declaration_text": "VARIABLES b, c, k, pc, temp",
+              "export_path": [
+                {
+                  "from": "MC",
+                  "kind": "EXTENDS",
+                  "to": "DijkstraMutex"
+                }
+              ],
+              "name": "c"
+            },
+            {
+              "declaration_line": 98,
+              "declaration_module": "DijkstraMutex",
+              "declaration_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
+              "declaration_sha256": "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d",
+              "declaration_text": "VARIABLES b, c, k, pc, temp",
+              "export_path": [
+                {
+                  "from": "MC",
+                  "kind": "EXTENDS",
+                  "to": "DijkstraMutex"
+                }
+              ],
+              "name": "k"
+            },
+            {
+              "declaration_line": 98,
+              "declaration_module": "DijkstraMutex",
+              "declaration_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
+              "declaration_sha256": "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d",
+              "declaration_text": "VARIABLES b, c, k, pc, temp",
+              "export_path": [
+                {
+                  "from": "MC",
+                  "kind": "EXTENDS",
+                  "to": "DijkstraMutex"
+                }
+              ],
+              "name": "pc"
+            },
+            {
+              "declaration_line": 98,
+              "declaration_module": "DijkstraMutex",
+              "declaration_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
+              "declaration_sha256": "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d",
+              "declaration_text": "VARIABLES b, c, k, pc, temp",
+              "export_path": [
+                {
+                  "from": "MC",
+                  "kind": "EXTENDS",
+                  "to": "DijkstraMutex"
+                }
+              ],
+              "name": "temp"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "b",
+            "c",
+            "k",
+            "pc",
+            "temp"
+          ]
+        },
+        "toolchain": {
+          "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+          "sany_class": "tla2sany.SANY"
+        }
+      },
+      "manifest_path": "breadth-tasks/dijkstra-mutex-four-processors/breadth-task.yaml",
+      "module_name": "MC",
+      "official_pass": null,
+      "operator_export_candidate_rank": 13,
+      "package_path": "breadth-tasks/dijkstra-mutex-four-processors",
+      "scope": {
+        "constants_only": "CONSTANTS\np1 = p1\np2 = p2\np3 = p3\np4 = p4\n\\* MV CONSTANT definitions\nCONSTANT\nProc <- const_1293897507996435000\n\\* CONSTANT declarations\nCONSTANT defaultInitValue = defaultInitValue\n\\* SPECIFICATION definition",
+        "constants_only_sha256": "45166467766c2428d36f664b3c1738a85ba51a367b22c11ab84a0c77124c83e8",
+        "source_config_local_path": "upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.cfg",
+        "source_config_sha256": "79ddb5aa21a423288c73c129cbb8a4b74e6582f462e959a9a2927a0a43adb788",
+        "source_config_upstream_path": "specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": null,
+      "semantic_pass": null,
+      "source_bytes": 558,
+      "source_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.tla",
+      "source_sha256": "ed5b3aaaf9ffacc4f2821d646472f35e73faf5fed2148a31c468787a558046c4",
+      "surface_audit_evidence": {
+        "classification": "no_declared_surface_mentions",
+        "mode": "explicit_all_parser_supported_no_contract_surfaces_v1",
+        "parser": {
+          "issues": [],
+          "supported": true
+        },
+        "semantic_contract_present": false
+      },
+      "task_id": "dijkstra-mutex-four-processors",
+      "toolchain": null,
+      "variables": [
+        "b",
+        "c",
+        "k",
+        "pc",
+        "temp"
+      ]
+    }
+  ]
+}

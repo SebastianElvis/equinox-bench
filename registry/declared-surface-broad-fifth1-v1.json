@@ -1,0 +1,1206 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [
+    {
+      "operator_export_candidate_rank": 1,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 90,
+      "task_id": "phantom-read-copy-update-memory-safety"
+    },
+    {
+      "operator_export_candidate_rank": 2,
+      "reason": "excluded_by_report",
+      "source_bytes": 92,
+      "task_id": "snapshot-isolation-key-value-store"
+    },
+    {
+      "operator_export_candidate_rank": 3,
+      "reason": "excluded_by_report",
+      "source_bytes": 109,
+      "task_id": "spanning-algorithm-checker"
+    },
+    {
+      "operator_export_candidate_rank": 4,
+      "reason": "excluded_by_report",
+      "source_bytes": 243,
+      "task_id": "lamport-fast-mutual-exclusion"
+    },
+    {
+      "operator_export_candidate_rank": 5,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 270,
+      "task_id": "disk-paxos-hdisk-synod"
+    },
+    {
+      "operator_export_candidate_rank": 6,
+      "reason": "excluded_by_report",
+      "source_bytes": 287,
+      "task_id": "readers-writers-lock"
+    },
+    {
+      "operator_export_candidate_rank": 7,
+      "reason": "excluded_by_report",
+      "source_bytes": 304,
+      "task_id": "boulangerie-model-checker"
+    },
+    {
+      "operator_export_candidate_rank": 8,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 447,
+      "task_id": "pingcap-resolved-ts"
+    },
+    {
+      "operator_export_candidate_rank": 9,
+      "reason": "excluded_by_report",
+      "source_bytes": 467,
+      "task_id": "dfinity-governance-ledger"
+    }
+  ],
+  "execution": {
+    "all_parser_supported_surfaces": true,
+    "audited_config_binding_retry": true,
+    "audited_configured_spec_alias_retry": false,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "configured_spec_alias_policy": "disabled",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "source_grounded_sany_operator_export_v1",
+    "sany_operator_export_preflight": true,
+    "sequential": true,
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-21",
+  "official_pass": null,
+  "probe_version": "declared-surface-broad-fifth1-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "9261a8a5e36b17de7fb0cf62d77963107ba6f69dab6b953c227894bc565beb96",
+    "classification": null,
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "exclude_reports": [
+      {
+        "path": "registry/declared-surface-broad-first1-v1.json",
+        "sha256": "969b5658a456406067bee1efba8b5f6ed264fb82ef764416fbdf55eaf2ad7ec5"
+      },
+      {
+        "path": "registry/declared-surface-broad-governance-unbound-v1.json",
+        "sha256": "4c870a06ce7f2e0ba160e919b6033790464f0cc26ed3e37f355ba98c1c8a2bc5"
+      },
+      {
+        "path": "registry/declared-surface-broad-readers-unbound-v1.json",
+        "sha256": "197ed51b473454f1f33c4927fb1e69092d6c9fdc85746b9f312b8b76ddd82cf1"
+      },
+      {
+        "path": "registry/declared-surface-broad-spanning-unbound-v1.json",
+        "sha256": "ad96d35eb9962e18bdbb9e7abc604898e42073585d7b8591fc8a45de486e833b"
+      },
+      {
+        "path": "registry/declared-surface-config-binding-ckbtc-v1.json",
+        "sha256": "59ecb849603ccf3b403237b387d33f671cf24fbba5c0a2daac592fb540e0da4f"
+      },
+      {
+        "path": "registry/declared-surface-config-binding-retry-v1.json",
+        "sha256": "fe4bfbdc5b15e40c688ad9b39b69d7f10eca0d373aa21046c11acbb1e12dbc1e"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-btree-override-v1.json",
+        "sha256": "67047ca870fb6a1e78fa7631c389666c0dd70bb8a539977bccd5c3193603d121"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-btree-unbound-v1.json",
+        "sha256": "56b2f0b3dffe11ae186cd2a7dea49811e85f84def43183238d1b858fabc39452"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-collapse-alias-v1.json",
+        "sha256": "593d4931ca933d1dccfbef6c6d141daccb06daa93933140ee6aa14f371c38390"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-cosmos-alias-v1.json",
+        "sha256": "dba0c9a49225f9018e7f8cfa49b4be5288026cb1e72bf3a5b99c753937e21b16"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-eighth1-v1.json",
+        "sha256": "5b4e439151cb7a118666d0fc26a1b28bd9ba4fbae778d0769354f5a9af2da01e"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-fifth1-v1.json",
+        "sha256": "114bd5d75bd4854863b1c93a6f67950a74bd41db4078a7f0974408758cdb6ebe"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-first10-v1.json",
+        "sha256": "2b9f1ed4874820093e28bb99c9dadd01c52e589edbd8960c2e5b86bf438af2bf"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-fourth4-v1.json",
+        "sha256": "5e23c7fddd543a2b1f776bc81b1285434f5502c26800286a883c94639b553dd0"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-percolator-alias-v1.json",
+        "sha256": "b870c23f1efab473c8fbf26fb7d0cbd4e878474b3e308c99cd0fb8c0e552ed67"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-second5-v1.json",
+        "sha256": "51d2b36e807931f326564f011a880709d0c1a19825c91e744562c8b1691467d2"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-seventh1-v1.json",
+        "sha256": "4c98a7281f48631e695eb7dbc1724acb4d729a539f3688dfbc48f3254e7ce646"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-sixth1-v1.json",
+        "sha256": "caca86dbd12ec8e39fcb1c0d8f75a927a2fca40e6fad23b0866c67248b514f63"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-third4-v1.json",
+        "sha256": "57d76d4acf0ca0250e7df9c1226a379c4e81a854ffdda1668554ffd15d6bc81c"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10-v2.json",
+        "sha256": "c45d586820d3017fd5b7c8b9936894ad2a2c1d7915f49d500a22de33dcea1965"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10-v3.json",
+        "sha256": "0ba30c70ec739ccd01764c5c78fcf5041608f2107a252e08c6eeeff84c58a942"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10-v4.json",
+        "sha256": "c4378bce6fdbb36ce1b4930fb0696187e88444d729f1a54cda0f4ff6a7676a1f"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10-v5.json",
+        "sha256": "fa77413e977bd74b24b06c514ee0abda97039c3a015945f47223b6a187991e0a"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10.json",
+        "sha256": "e8cc1e767f2872f24f30590ca9bf971b1b101a1f4842ed3921a5486f0186f743"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest7-v6.json",
+        "sha256": "91dce10b5b07816aca9a3dce267bf78045580e7af7e711c300be2876d3bfbeed"
+      },
+      {
+        "path": "registry/declared-surface-ringmaster-operator-binding-retry-v1.json",
+        "sha256": "c002a0141f2d33e5560592f2a25d5e5f810ecd56069bdc65159a2bd0828bc501"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-binding-retry-v1.json",
+        "sha256": "1602cb135f1604a375f309640d3e4af08ece8da24f7b71075c34c189a0538bd8"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-binding-retry-v2.json",
+        "sha256": "3654e7cd03a3a160279dc92e5237bdf5c7db83228ffcf5712c9b14c820295df9"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-final1-v1.json",
+        "sha256": "80ec4dcf6a5f56e5f71fd20a52c7dff87b7a99da54347808440790961ba7aaf8"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-first10-v1.json",
+        "sha256": "a4bd3c63eb470156c93e530bb30c601134c8b5725b34f8e925a5aef876cfa366"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-next8-binding-retry-v1.json",
+        "sha256": "f60537f54238b9c5bb9dc33e172f7e028e2ae8e5b6db948badd1af5ce7341c8f"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-next8-binding-retry-v2.json",
+        "sha256": "b8232491e67f8c1140d9c8bed1d95f1f3dadcee6b2b6754a1840c133094160c2"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-next8-v2.json",
+        "sha256": "196d7a5baed2414f6b0077f77663b03d6734c0fc34d43d6cf5445206315c2904"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-state-retry-v1.json",
+        "sha256": "882b597935c9954abda1c9bd3108b6a91c17f64612f694e74865b40d2a77cd0b"
+      }
+    ],
+    "excluded_task_ids": [
+      "aiorwlock-current-production",
+      "asynchronous-byzantine-agreement",
+      "asynchronous-termination-abstraction",
+      "asyncio-lock-cancel-holder-bug",
+      "asyncio-lock-canceled-waiter-bug",
+      "asyncio-lock-canceled-waiter-fix",
+      "authenticated-byzantine-broadcast",
+      "auxiliary-variable-lock",
+      "azure-bufferpool-singleflight-recovery",
+      "azure-engine-reclamation-recovery",
+      "azure-fabric-completion-recovery",
+      "bookkeeper-ledger-recovery",
+      "bosco-byzantine-consensus",
+      "bosco-one-step-core",
+      "boulangerie-model-checker",
+      "bounded-blocking-queue",
+      "bounded-btree-operations",
+      "btree-key-value-store-core",
+      "byzantine-paxos-consensus",
+      "cartesi-optimistic-batch-recovery",
+      "cartesi-preemptive-batch-recovery",
+      "ccf-consistency-generic",
+      "ccf-multi-node-consistency",
+      "chameneos-concurrency-game",
+      "chang-roberts-ring-election-checker",
+      "cigarette-smokers-synchronization",
+      "cosmos-anomalies",
+      "crash-fault-folklore-broadcast",
+      "dfinity-ckbtc",
+      "dfinity-governance-ledger",
+      "dfinity-ii-migration",
+      "dfinity-ledger-archive",
+      "dfinity-people-parties",
+      "dining-philosophers",
+      "disruptor-mpmc",
+      "disruptor-mpmc-apalache",
+      "disruptor-spmc",
+      "disruptor-spmc-apalache",
+      "distributed-spanning-tree",
+      "ewd426-self-stabilizing-token-ring",
+      "ewd840-apalache-instance",
+      "ewd840-ring-termination",
+      "flexible-raft",
+      "hazmat-secret-store-recovery",
+      "herlihy-wing-prophecy-queue",
+      "kame-atomic-shared-orphan-chain",
+      "kame-chunk-claim-publication",
+      "kame-chunk-recycle-microscopic",
+      "kame-orphan-chain-adoption",
+      "kame-separate-counts-orphan-chain",
+      "kame-thread-epoch-seqlock-reclamation",
+      "kayadb-wal-crash-recovery",
+      "lamport-bakery-model-checker",
+      "lamport-clocked-mutual-exclusion",
+      "lamport-fast-mutual-exclusion",
+      "lock-based-linked-list-queue",
+      "lock-history-prophecy-refinement",
+      "multiple-consumer-single-producer-queue",
+      "one-communication-step-consensus",
+      "parallel-misra-reachability",
+      "paxos-commit-protocol",
+      "peterson-lock-refinement",
+      "pingcap-collapse-rollbacks",
+      "pingcap-distributed-transaction",
+      "pingcap-percolator",
+      "poison-pill-blocking-queue",
+      "pull-raft",
+      "readers-writers-lock",
+      "resource-allocator-implementation",
+      "reusable-thread-barrier-core",
+      "ringmaster-checkpoint-coordination",
+      "safra-asynchronous-termination",
+      "simplified-fast-paxos",
+      "snapshot-isolation-key-value-store",
+      "spanning-algorithm-checker",
+      "spanning-tree-all-topologies",
+      "spanning-tree-topology",
+      "split-waitset-blocking-queue",
+      "synchronous-termination-abstraction",
+      "synchronous-termination-apalache-instance",
+      "teaching-concurrency-simple-regular",
+      "two-phase-commit-protocol",
+      "ubisoft-task-scheduler",
+      "unreliable-failure-detector",
+      "voucher-transaction-lifecycle",
+      "yoyo-election-all-graphs",
+      "yoyo-election-with-pruning",
+      "yoyo-election-without-pruning"
+    ],
+    "frozen_input": null,
+    "frozen_input_sha256": null,
+    "frozen_task_ids": null,
+    "init_next_resolution_policy": "source_grounded_sany_operator_export_v1",
+    "operator_export_candidate_rank_limit": 200,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "explicit_all_parser_supported_no_contract_surfaces_v1"
+  },
+  "summary": {
+    "by_classification": {
+      "infrastructure_error": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "classification": "infrastructure_error",
+      "config_binding_evidence": {
+        "assignments": [
+          {
+            "assigned_value": "account_id",
+            "declaration_line": 598,
+            "declaration_module": "Governance",
+            "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+            "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+            "kind": "directly_extended_variable",
+            "name": "account_id"
+          },
+          {
+            "assigned_value": "account_id_",
+            "declaration_line": 598,
+            "declaration_module": "Governance",
+            "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+            "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+            "kind": "directly_extended_variable",
+            "name": "account_id_"
+          },
+          {
+            "assigned_value": "account_id_D",
+            "declaration_line": 598,
+            "declaration_module": "Governance",
+            "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+            "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+            "kind": "directly_extended_variable",
+            "name": "account_id_D"
+          },
+          {
+            "assigned_value": "account_id_M",
+            "declaration_line": 598,
+            "declaration_module": "Governance",
+            "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+            "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+            "kind": "directly_extended_variable",
+            "name": "account_id_M"
+          },
+          {
+            "assigned_value": "account_id_R",
+            "declaration_line": 598,
+            "declaration_module": "Governance",
+            "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+            "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+            "kind": "directly_extended_variable",
+            "name": "account_id_R"
+          },
+          {
+            "assigned_value": "amount",
+            "declaration_line": 598,
+            "declaration_module": "Governance",
+            "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+            "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+            "kind": "directly_extended_variable",
+            "name": "amount"
+          },
+          {
+            "assigned_value": "amount_",
+            "declaration_line": 598,
+            "declaration_module": "Governance",
+            "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+            "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+            "kind": "directly_extended_variable",
+            "name": "amount_"
+          },
+          {
+            "assigned_value": "amount_D",
+            "declaration_line": 598,
+            "declaration_module": "Governance",
+            "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+            "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+            "kind": "directly_extended_variable",
+            "name": "amount_D"
+          },
+          {
+            "assigned_value": "balances",
+            "declaration_line": 598,
+            "declaration_module": "Governance",
+            "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+            "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+            "kind": "directly_extended_variable",
+            "name": "balances"
+          },
+          {
+            "assigned_value": "burned",
+            "declaration_line": 598,
+            "declaration_module": "Governance",
+            "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+            "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+            "kind": "directly_extended_variable",
+            "name": "burned"
+          },
+          {
+            "assigned_value": "child_account_id",
+            "declaration_line": 598,
+            "declaration_module": "Governance",
+            "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+            "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+            "kind": "directly_extended_variable",
+            "name": "child_account_id"
+          },
+          {
+            "assigned_value": "fees_amount",
+            "declaration_line": 598,
+            "declaration_module": "Governance",
+            "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+            "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+            "kind": "directly_extended_variable",
+            "name": "fees_amount"
+          },
+          {
+            "assigned_value": "governance_to_ledger",
+            "declaration_line": 598,
+            "declaration_module": "Governance",
+            "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+            "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+            "kind": "directly_extended_variable",
+            "name": "governance_to_ledger"
+          },
+          {
+            "assigned_value": "ledger_to_governance",
+            "declaration_line": 598,
+            "declaration_module": "Governance",
+            "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+            "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+            "kind": "directly_extended_variable",
+            "name": "ledger_to_governance"
+          },
+          {
+            "assigned_value": "locks",
+            "declaration_line": 598,
+            "declaration_module": "Governance",
+            "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+            "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+            "kind": "directly_extended_variable",
+            "name": "locks"
+          },
+          {
+            "assigned_value": "maturity_to_merge",
+            "declaration_line": 598,
+            "declaration_module": "Governance",
+            "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+            "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+            "kind": "directly_extended_variable",
+            "name": "maturity_to_merge"
+          },
+          {
+            "assigned_value": "minted",
+            "declaration_line": 598,
+            "declaration_module": "Governance",
+            "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+            "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+            "kind": "directly_extended_variable",
+            "name": "minted"
+          },
+          {
+            "assigned_value": "neuron",
+            "declaration_line": 598,
+            "declaration_module": "Governance",
+            "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+            "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+            "kind": "directly_extended_variable",
+            "name": "neuron"
+          },
+          {
+            "assigned_value": "neuron_count",
+            "declaration_line": 598,
+            "declaration_module": "Governance",
+            "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+            "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+            "kind": "directly_extended_variable",
+            "name": "neuron_count"
+          },
+          {
+            "assigned_value": "nr_transfers",
+            "declaration_line": 598,
+            "declaration_module": "Governance",
+            "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+            "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+            "kind": "directly_extended_variable",
+            "name": "nr_transfers"
+          },
+          {
+            "assigned_value": "parent_account_id",
+            "declaration_line": 598,
+            "declaration_module": "Governance",
+            "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+            "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+            "kind": "directly_extended_variable",
+            "name": "parent_account_id"
+          },
+          {
+            "assigned_value": "pc",
+            "declaration_line": 598,
+            "declaration_module": "Governance",
+            "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+            "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+            "kind": "directly_extended_variable",
+            "name": "pc"
+          },
+          {
+            "assigned_value": "to_account",
+            "declaration_line": 598,
+            "declaration_module": "Governance",
+            "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+            "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+            "kind": "directly_extended_variable",
+            "name": "to_account"
+          },
+          {
+            "assigned_value": "to_account_",
+            "declaration_line": 598,
+            "declaration_module": "Governance",
+            "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+            "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+            "kind": "directly_extended_variable",
+            "name": "to_account_"
+          },
+          {
+            "assigned_value": "total_rewards",
+            "declaration_line": 598,
+            "declaration_module": "Governance",
+            "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+            "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+            "kind": "directly_extended_variable",
+            "name": "total_rewards"
+          }
+        ],
+        "config_local_path": "upstream/tla/sns-governance-ledger/Governance.cfg",
+        "config_sha256": "27a283f21b8eb068857a71564e661704690c0c5fd147ef19ce375667a73ea11d",
+        "direct_local_modules": [
+          {
+            "module": "Governance",
+            "source_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+            "source_sha256": "c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d"
+          }
+        ],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "Governance_TLC",
+            "source_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance_TLC.tla",
+            "source_sha256": "97d04824acdb80110175a403bafa17ab5524727d8c725abb30c2608641d20ba0"
+          },
+          {
+            "module": "Governance",
+            "source_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+            "source_sha256": "c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d"
+          }
+        ],
+        "scanned_local_modules": [
+          {
+            "module": "Governance",
+            "source_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+            "source_sha256": "c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d"
+          },
+          {
+            "module": "Governance_TLC",
+            "source_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance_TLC.tla",
+            "source_sha256": "97d04824acdb80110175a403bafa17ab5524727d8c725abb30c2608641d20ba0"
+          }
+        ],
+        "source_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance_TLC.tla",
+        "source_sha256": "97d04824acdb80110175a403bafa17ab5524727d8c725abb30c2608641d20ba0"
+      },
+      "config_local_path": "upstream/tla/sns-governance-ledger/Governance.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_substitutions": {},
+      "config_sha256": "27a283f21b8eb068857a71564e661704690c0c5fd147ef19ce375667a73ea11d",
+      "config_upstream_path": "tla/sns-governance-ledger/Governance.cfg",
+      "constants": [],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "ndidateToOracle.\n\n\nline 34, col 1 to line 59, col 36 of module SemanticCandidateToOracle\n\nSubstitution missing for symbol Disburse_Neuron_Process_Ids declared at line 71, col 5 to line 71, col 31 of module Governance \nand instantiated in module SemanticCandidateToOracle.\n\n\nline 34, col 1 to line 59, col 36 of module SemanticCandidateToOracle\n\nSubstitution missing for symbol OP_QUERY_BALANCE declared at line 141, col 5 to line 141, col 20 of module Governance \nand instantiated in module SemanticCandidateToOracle.\n\n\nline 34, col 1 to line 59, col 36 of module SemanticCandidateToOracle\n\nSubstitution missing for symbol Minting_Account_Id declared at line 94, col 5 to line 94, col 22 of module Governance \nand instantiated in module SemanticCandidateToOracle.\n\n\nline 34, col 1 to line 59, col 36 of module SemanticCandidateToOracle\n\nSubstitution missing for symbol MAX_NEURON_FEE declared at line 125, col 5 to line 125, col 18 of module Governance \nand instantiated in module SemanticCandidateToOracle.\n\n\nline 34, col 1 to line 59, col 36 of module SemanticCandidateToOracle\n\nSubstitution missing for symbol Increase_Neuron_Maturity_Process_Ids declared at line 83, col 5 to line 83, col 40 of module Governance \nand instantiated in module SemanticCandidateToOracle.\n\n\nline 34, col 1 to line 59, col 36 of module SemanticCandidateToOracle\n\nSubstitution missing for symbol TRANSFER_FAIL declared at line 147, col 5 to line 147, col 17 of module Governance \nand instantiated in module SemanticCandidateToOracle.\n\n\nline 34, col 1 to line 59, col 36 of module SemanticCandidateToOracle\n\nSubstitution missing for symbol OP_TRANSFER declared at line 143, col 5 to line 143, col 15 of module Governance \nand instantiated in module SemanticCandidateToOracle.\n\n\nline 34, col 1 to line 59, col 36 of module SemanticCandidateToOracle\n\nSubstitution missing for symbol TRANSFER_OK declared at line 145, col 5 to line 145, col 15 of module Governance \nand instantiated in module SemanticCandidateToOracle.\n\n\n\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": ""
+          },
+          "distinct_states": null,
+          "duration_seconds": null,
+          "states_generated": null,
+          "verdict": null
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "acleToCandidate.\n\n\nline 34, col 1 to line 59, col 36 of module SemanticOracleToCandidate\n\nSubstitution missing for symbol Disburse_Neuron_Process_Ids declared at line 71, col 5 to line 71, col 31 of module Governance \nand instantiated in module SemanticOracleToCandidate.\n\n\nline 34, col 1 to line 59, col 36 of module SemanticOracleToCandidate\n\nSubstitution missing for symbol OP_QUERY_BALANCE declared at line 141, col 5 to line 141, col 20 of module Governance \nand instantiated in module SemanticOracleToCandidate.\n\n\nline 34, col 1 to line 59, col 36 of module SemanticOracleToCandidate\n\nSubstitution missing for symbol Minting_Account_Id declared at line 94, col 5 to line 94, col 22 of module Governance \nand instantiated in module SemanticOracleToCandidate.\n\n\nline 34, col 1 to line 59, col 36 of module SemanticOracleToCandidate\n\nSubstitution missing for symbol MAX_NEURON_FEE declared at line 125, col 5 to line 125, col 18 of module Governance \nand instantiated in module SemanticOracleToCandidate.\n\n\nline 34, col 1 to line 59, col 36 of module SemanticOracleToCandidate\n\nSubstitution missing for symbol Increase_Neuron_Maturity_Process_Ids declared at line 83, col 5 to line 83, col 40 of module Governance \nand instantiated in module SemanticOracleToCandidate.\n\n\nline 34, col 1 to line 59, col 36 of module SemanticOracleToCandidate\n\nSubstitution missing for symbol TRANSFER_FAIL declared at line 147, col 5 to line 147, col 17 of module Governance \nand instantiated in module SemanticOracleToCandidate.\n\n\nline 34, col 1 to line 59, col 36 of module SemanticOracleToCandidate\n\nSubstitution missing for symbol OP_TRANSFER declared at line 143, col 5 to line 143, col 15 of module Governance \nand instantiated in module SemanticOracleToCandidate.\n\n\nline 34, col 1 to line 59, col 36 of module SemanticOracleToCandidate\n\nSubstitution missing for symbol TRANSFER_OK declared at line 145, col 5 to line 145, col 15 of module Governance \nand instantiated in module SemanticOracleToCandidate.\n\n\n\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": ""
+          },
+          "distinct_states": null,
+          "duration_seconds": null,
+          "states_generated": null,
+          "verdict": null
+        }
+      },
+      "docker_returncode": 2,
+      "domain": "distributed",
+      "error": "exact identity probe did not pass: None, None",
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 12,
+        "candidate_sha256": "b92b7be41c9810ca304716185f47ed557548f7cc32a1cd4530125fe5e87eb4f3",
+        "from": "Governance_TLC",
+        "reversible_header_only": true,
+        "source_sha256": "97d04824acdb80110175a403bafa17ab5524727d8c725abb30c2608641d20ba0",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {
+        "account_id": "account_id",
+        "account_id_": "account_id_",
+        "account_id_D": "account_id_D",
+        "account_id_M": "account_id_M",
+        "account_id_R": "account_id_R",
+        "amount": "amount",
+        "amount_": "amount_",
+        "amount_D": "amount_D",
+        "balances": "balances",
+        "burned": "burned",
+        "child_account_id": "child_account_id",
+        "fees_amount": "fees_amount",
+        "governance_to_ledger": "governance_to_ledger",
+        "ledger_to_governance": "ledger_to_governance",
+        "locks": "locks",
+        "maturity_to_merge": "maturity_to_merge",
+        "minted": "minted",
+        "neuron": "neuron",
+        "neuron_count": "neuron_count",
+        "nr_transfers": "nr_transfers",
+        "parent_account_id": "parent_account_id",
+        "pc": "pc",
+        "to_account": "to_account",
+        "to_account_": "to_account_",
+        "total_rewards": "total_rewards"
+      },
+      "init_next_operator_evidence": {
+        "manifest": {
+          "path": "breadth-tasks/dfinity-sns-governance-ledger/breadth-task.yaml",
+          "sha256": "da4f8ba337fdf6c39ea98d37ddf06ec538e85fa3693c53ec3c4a9dfae5664926"
+        },
+        "mode": "source_grounded_sany_operator_export_v1",
+        "module_closure": [
+          {
+            "bytes": 67253,
+            "local_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+            "module": "Governance",
+            "sha256": "c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d"
+          },
+          {
+            "bytes": 468,
+            "local_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance_TLC.tla",
+            "module": "Governance_TLC",
+            "sha256": "97d04824acdb80110175a403bafa17ab5524727d8c725abb30c2608641d20ba0"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_alias": "ExportedInit",
+            "name": "Init",
+            "preflight_reference": "Init"
+          },
+          "next": {
+            "export_alias": "ExportedNext",
+            "name": "Next",
+            "preflight_reference": "Next"
+          }
+        },
+        "passed": true,
+        "preflight_module": {
+          "module": "SemanticOperatorExportPreflight",
+          "sha256": "1b5278f722acbccab399605efa0b019c5b4df2c404ce5c03e99da3ddd57ad33f"
+        },
+        "result": {
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "28f3bd9ce74ab6193f3253766e3dc7145602d8b187116989438e710f5048fcb7",
+          "timed_out": false
+        },
+        "root": {
+          "module": "Governance_TLC",
+          "source_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance_TLC.tla",
+          "source_sha256": "97d04824acdb80110175a403bafa17ab5524727d8c725abb30c2608641d20ba0"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 598,
+              "declaration_module": "Governance",
+              "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+              "declaration_sha256": "c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d",
+              "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+              "export_path": [
+                {
+                  "from": "Governance_TLC",
+                  "kind": "EXTENDS",
+                  "to": "Governance"
+                }
+              ],
+              "name": "neuron"
+            },
+            {
+              "declaration_line": 598,
+              "declaration_module": "Governance",
+              "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+              "declaration_sha256": "c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d",
+              "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+              "export_path": [
+                {
+                  "from": "Governance_TLC",
+                  "kind": "EXTENDS",
+                  "to": "Governance"
+                }
+              ],
+              "name": "locks"
+            },
+            {
+              "declaration_line": 598,
+              "declaration_module": "Governance",
+              "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+              "declaration_sha256": "c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d",
+              "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+              "export_path": [
+                {
+                  "from": "Governance_TLC",
+                  "kind": "EXTENDS",
+                  "to": "Governance"
+                }
+              ],
+              "name": "neuron_count"
+            },
+            {
+              "declaration_line": 598,
+              "declaration_module": "Governance",
+              "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+              "declaration_sha256": "c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d",
+              "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+              "export_path": [
+                {
+                  "from": "Governance_TLC",
+                  "kind": "EXTENDS",
+                  "to": "Governance"
+                }
+              ],
+              "name": "total_rewards"
+            },
+            {
+              "declaration_line": 598,
+              "declaration_module": "Governance",
+              "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+              "declaration_sha256": "c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d",
+              "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+              "export_path": [
+                {
+                  "from": "Governance_TLC",
+                  "kind": "EXTENDS",
+                  "to": "Governance"
+                }
+              ],
+              "name": "minted"
+            },
+            {
+              "declaration_line": 598,
+              "declaration_module": "Governance",
+              "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+              "declaration_sha256": "c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d",
+              "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+              "export_path": [
+                {
+                  "from": "Governance_TLC",
+                  "kind": "EXTENDS",
+                  "to": "Governance"
+                }
+              ],
+              "name": "burned"
+            },
+            {
+              "declaration_line": 598,
+              "declaration_module": "Governance",
+              "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+              "declaration_sha256": "c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d",
+              "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+              "export_path": [
+                {
+                  "from": "Governance_TLC",
+                  "kind": "EXTENDS",
+                  "to": "Governance"
+                }
+              ],
+              "name": "governance_to_ledger"
+            },
+            {
+              "declaration_line": 598,
+              "declaration_module": "Governance",
+              "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+              "declaration_sha256": "c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d",
+              "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+              "export_path": [
+                {
+                  "from": "Governance_TLC",
+                  "kind": "EXTENDS",
+                  "to": "Governance"
+                }
+              ],
+              "name": "ledger_to_governance"
+            },
+            {
+              "declaration_line": 598,
+              "declaration_module": "Governance",
+              "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+              "declaration_sha256": "c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d",
+              "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+              "export_path": [
+                {
+                  "from": "Governance_TLC",
+                  "kind": "EXTENDS",
+                  "to": "Governance"
+                }
+              ],
+              "name": "pc"
+            },
+            {
+              "declaration_line": 598,
+              "declaration_module": "Governance",
+              "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+              "declaration_sha256": "c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d",
+              "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+              "export_path": [
+                {
+                  "from": "Governance_TLC",
+                  "kind": "EXTENDS",
+                  "to": "Governance"
+                }
+              ],
+              "name": "account_id_"
+            },
+            {
+              "declaration_line": 598,
+              "declaration_module": "Governance",
+              "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+              "declaration_sha256": "c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d",
+              "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+              "export_path": [
+                {
+                  "from": "Governance_TLC",
+                  "kind": "EXTENDS",
+                  "to": "Governance"
+                }
+              ],
+              "name": "account_id_R"
+            },
+            {
+              "declaration_line": 598,
+              "declaration_module": "Governance",
+              "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+              "declaration_sha256": "c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d",
+              "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+              "export_path": [
+                {
+                  "from": "Governance_TLC",
+                  "kind": "EXTENDS",
+                  "to": "Governance"
+                }
+              ],
+              "name": "account_id_D"
+            },
+            {
+              "declaration_line": 598,
+              "declaration_module": "Governance",
+              "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+              "declaration_sha256": "c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d",
+              "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+              "export_path": [
+                {
+                  "from": "Governance_TLC",
+                  "kind": "EXTENDS",
+                  "to": "Governance"
+                }
+              ],
+              "name": "amount_"
+            },
+            {
+              "declaration_line": 598,
+              "declaration_module": "Governance",
+              "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+              "declaration_sha256": "c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d",
+              "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+              "export_path": [
+                {
+                  "from": "Governance_TLC",
+                  "kind": "EXTENDS",
+                  "to": "Governance"
+                }
+              ],
+              "name": "to_account_"
+            },
+            {
+              "declaration_line": 598,
+              "declaration_module": "Governance",
+              "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+              "declaration_sha256": "c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d",
+              "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+              "export_path": [
+                {
+                  "from": "Governance_TLC",
+                  "kind": "EXTENDS",
+                  "to": "Governance"
+                }
+              ],
+              "name": "fees_amount"
+            },
+            {
+              "declaration_line": 598,
+              "declaration_module": "Governance",
+              "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+              "declaration_sha256": "c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d",
+              "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+              "export_path": [
+                {
+                  "from": "Governance_TLC",
+                  "kind": "EXTENDS",
+                  "to": "Governance"
+                }
+              ],
+              "name": "account_id_M"
+            },
+            {
+              "declaration_line": 598,
+              "declaration_module": "Governance",
+              "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+              "declaration_sha256": "c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d",
+              "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+              "export_path": [
+                {
+                  "from": "Governance_TLC",
+                  "kind": "EXTENDS",
+                  "to": "Governance"
+                }
+              ],
+              "name": "maturity_to_merge"
+            },
+            {
+              "declaration_line": 598,
+              "declaration_module": "Governance",
+              "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+              "declaration_sha256": "c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d",
+              "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+              "export_path": [
+                {
+                  "from": "Governance_TLC",
+                  "kind": "EXTENDS",
+                  "to": "Governance"
+                }
+              ],
+              "name": "account_id"
+            },
+            {
+              "declaration_line": 598,
+              "declaration_module": "Governance",
+              "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+              "declaration_sha256": "c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d",
+              "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+              "export_path": [
+                {
+                  "from": "Governance_TLC",
+                  "kind": "EXTENDS",
+                  "to": "Governance"
+                }
+              ],
+              "name": "to_account"
+            },
+            {
+              "declaration_line": 598,
+              "declaration_module": "Governance",
+              "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+              "declaration_sha256": "c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d",
+              "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+              "export_path": [
+                {
+                  "from": "Governance_TLC",
+                  "kind": "EXTENDS",
+                  "to": "Governance"
+                }
+              ],
+              "name": "amount_D"
+            },
+            {
+              "declaration_line": 598,
+              "declaration_module": "Governance",
+              "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+              "declaration_sha256": "c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d",
+              "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+              "export_path": [
+                {
+                  "from": "Governance_TLC",
+                  "kind": "EXTENDS",
+                  "to": "Governance"
+                }
+              ],
+              "name": "parent_account_id"
+            },
+            {
+              "declaration_line": 598,
+              "declaration_module": "Governance",
+              "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+              "declaration_sha256": "c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d",
+              "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+              "export_path": [
+                {
+                  "from": "Governance_TLC",
+                  "kind": "EXTENDS",
+                  "to": "Governance"
+                }
+              ],
+              "name": "amount"
+            },
+            {
+              "declaration_line": 598,
+              "declaration_module": "Governance",
+              "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+              "declaration_sha256": "c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d",
+              "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+              "export_path": [
+                {
+                  "from": "Governance_TLC",
+                  "kind": "EXTENDS",
+                  "to": "Governance"
+                }
+              ],
+              "name": "child_account_id"
+            },
+            {
+              "declaration_line": 598,
+              "declaration_module": "Governance",
+              "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+              "declaration_sha256": "c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d",
+              "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+              "export_path": [
+                {
+                  "from": "Governance_TLC",
+                  "kind": "EXTENDS",
+                  "to": "Governance"
+                }
+              ],
+              "name": "balances"
+            },
+            {
+              "declaration_line": 598,
+              "declaration_module": "Governance",
+              "declaration_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+              "declaration_sha256": "c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d",
+              "declaration_text": "VARIABLES neuron, locks, neuron_count, total_rewards, minted, burned,",
+              "export_path": [
+                {
+                  "from": "Governance_TLC",
+                  "kind": "EXTENDS",
+                  "to": "Governance"
+                }
+              ],
+              "name": "nr_transfers"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "neuron",
+            "locks",
+            "neuron_count",
+            "total_rewards",
+            "minted",
+            "burned",
+            "governance_to_ledger",
+            "ledger_to_governance",
+            "pc",
+            "account_id_",
+            "account_id_R",
+            "account_id_D",
+            "amount_",
+            "to_account_",
+            "fees_amount",
+            "account_id_M",
+            "maturity_to_merge",
+            "account_id",
+            "to_account",
+            "amount_D",
+            "parent_account_id",
+            "amount",
+            "child_account_id",
+            "balances",
+            "nr_transfers"
+          ]
+        },
+        "toolchain": {
+          "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+          "sany_class": "tla2sany.SANY"
+        }
+      },
+      "manifest_path": "breadth-tasks/dfinity-sns-governance-ledger/breadth-task.yaml",
+      "module_name": "Governance_TLC",
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 10,
+      "package_path": "breadth-tasks/dfinity-sns-governance-ledger",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "",
+        "constants_only_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "source_config_local_path": "upstream/tla/sns-governance-ledger/Governance.cfg",
+        "source_config_sha256": "27a283f21b8eb068857a71564e661704690c0c5fd147ef19ce375667a73ea11d",
+        "source_config_upstream_path": "tla/sns-governance-ledger/Governance.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": false,
+      "semantic_pass": null,
+      "source_bytes": 468,
+      "source_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance_TLC.tla",
+      "source_sha256": "97d04824acdb80110175a403bafa17ab5524727d8c725abb30c2608641d20ba0",
+      "surface_audit_evidence": {
+        "classification": "empty_top_level_surface",
+        "mode": "explicit_all_parser_supported_no_contract_surfaces_v1",
+        "parser": {
+          "issues": [],
+          "supported": true
+        },
+        "semantic_contract_present": false
+      },
+      "task_id": "dfinity-sns-governance-ledger",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "neuron",
+        "locks",
+        "neuron_count",
+        "total_rewards",
+        "minted",
+        "burned",
+        "governance_to_ledger",
+        "ledger_to_governance",
+        "pc",
+        "account_id_",
+        "account_id_R",
+        "account_id_D",
+        "amount_",
+        "to_account_",
+        "fees_amount",
+        "account_id_M",
+        "maturity_to_merge",
+        "account_id",
+        "to_account",
+        "amount_D",
+        "parent_account_id",
+        "amount",
+        "child_account_id",
+        "balances",
+        "nr_transfers"
+      ]
+    }
+  ]
+}
