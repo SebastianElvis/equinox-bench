@@ -1,0 +1,472 @@
+schema_version: '1.0'
+generated_at: '2026-07-22'
+purpose: >-
+  Fail-closed GitHub-wide audit for fresh source-ready distributed storage,
+  replication, transaction, and coordination specifications. This registry
+  records evidence only. It does not admit a task to the scored slate.
+
+policy:
+  excluded_prior_audits_and_slate: true
+  unchanged_protocol_and_config_only: true
+  exact_committed_root_required: true
+  exact_finite_config_required: true
+  complete_dependencies_required: true
+  meaningful_configured_property_required: true
+  independent_operational_prose_required: true
+  runtime_gate: >-
+    TLC must use the exact committed root and configuration with TLA+ Tools
+    1.7.4, terminate in at most 600 seconds, and report no parse, evaluation,
+    invariant, temporal-property, or deadlock error. Deadlock stays enabled
+    unless the committed configuration disables it.
+  contamination_gate: >-
+    Explicit evaluated-model authorship or generation markers reject a source.
+    Very recent, compressed provenance without such a marker remains
+    unresolved and is not recommended.
+
+toolchain:
+  tla2tools_path: tools/tla2tools.jar
+  tla2tools_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  tlc_version: TLC2 2.19 of 08 August 2024
+  java_image: eclipse-temurin@sha256:273396ed5998598ed1091e8d72711c2d36980a0e65103859c55a4e977a41ffd3
+  network: none
+  maximum_runtime_seconds: 600
+  preferred_runtime_seconds: 120
+  resources:
+    standard: {cpus: 4, memory_gb: 8, heap_gb: 6}
+    generous: {cpus: 8, memory_gb: 16, heap_gb: 14}
+
+summary:
+  repositories_audited: 13
+  recommended_repository_families: 2
+  recommended_task_surfaces: 2
+  recommended:
+    - mongodb-range-deletion-secondary-safety
+    - venice-leapfrog-divergence-detection
+  rejected_or_blocked_repositories: 11
+  conclusion: >-
+    MongoDB's secondary range-deletion model and LinkedIn Venice's LeapFrog
+    divergence detector are fully clean. The MongoDB model is a small anchor;
+    LeapFrog is a richer storage-protocol task. Several other strong sources
+    fail the exact runtime, pinned-tool dependency, license, or contamination
+    gates.
+
+repositories:
+  - repository: mongodb/mongo
+    repository_url: https://github.com/mongodb/mongo
+    commit: ddcda7a3b670c3d3b7cbc08f912723fa3d2ba7af
+    pinned_url: https://github.com/mongodb/mongo/tree/ddcda7a3b670c3d3b7cbc08f912723fa3d2ba7af
+    license:
+      status: pass
+      expression: CC-BY-3.0-US
+      note: >-
+        Both TLA+ modules carry an explicit Creative Commons Attribution 3.0
+        United States header. This file-level license governs these sources;
+        the wider repository uses SSPL-1.0.
+      url: https://github.com/mongodb/mongo/blob/ddcda7a3b670c3d3b7cbc08f912723fa3d2ba7af/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/RangeDeletionsSecondaryNodes.tla
+    documentation:
+      status: pass
+      url: https://github.com/mongodb/mongo/blob/ddcda7a3b670c3d3b7cbc08f912723fa3d2ba7af/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/RangeDeletionsSecondaryNodes.tla
+      note: >-
+        The module header independently describes the query, two oplog
+        appliers, batch commit, snapshot advancement, range-preserver
+        invalidation, assumptions, state machines, and checked behavior.
+    contamination:
+      status: low_risk
+      evidence: >-
+        The public source commit is dated 2025-03-20 and names a MongoDB
+        engineer. No Claude, OpenAI, ChatGPT, Codex, Copilot, Gemini, generated
+        by AI, or evaluated-model co-authorship marker occurs in the source or
+        its path history.
+      history_url: https://github.com/mongodb/mongo/commits/ddcda7a3b670c3d3b7cbc08f912723fa3d2ba7af/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes
+    lineage:
+      name: mongodb-secondary-range-deletion-and-query-snapshot
+      likely_slate_duplication: low
+      difficulty_note: >-
+        This is a useful precise storage-concurrency anchor, but 39 reachable
+        states make it too small to serve as a hard replacement by itself.
+    surfaces:
+      - id: mongodb-range-deletion-secondary-safety
+        what: >-
+          Models a range deletion applied on a MongoDB secondary concurrently
+          with a query that advances its storage snapshot.
+        why: >-
+          It distinguishes the invalidation signal from deletion visibility
+          and checks both safety ordering and termination under explicit
+          fairness. The model is directly tied to a production storage race.
+        root:
+          path: src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.tla
+          url: https://github.com/mongodb/mongo/blob/ddcda7a3b670c3d3b7cbc08f912723fa3d2ba7af/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.tla
+          sha256: 9a7aab6ab61a4d2ed334e962c40799dbaa016386ec1915935f95fe9fc63e88f4
+        dependencies:
+          - path: src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/RangeDeletionsSecondaryNodes.tla
+            url: https://github.com/mongodb/mongo/blob/ddcda7a3b670c3d3b7cbc08f912723fa3d2ba7af/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/RangeDeletionsSecondaryNodes.tla
+            sha256: aec2756d7587d161cd7357afa4136568ca86f3c13621ee797cdac3a28617d986
+        config:
+          path: src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.cfg
+          url: https://github.com/mongodb/mongo/blob/ddcda7a3b670c3d3b7cbc08f912723fa3d2ba7af/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.cfg
+          sha256: dc6effb651894d4c6dd126ec88bacea9955df3e4a031a57bbd37b0b07dc8b08c
+        configured_properties:
+          invariants: [TypeOK]
+          temporal:
+            - QueryShouldReadAllDocs
+            - RangePreserverShouldBeInvalidatedBeforeRangeDeletionGetsVisible
+            - RangeDeletionIsExecuted
+            - RangePreserverIsInvalidated
+            - Termination
+        unchanged_tlc:
+          attempted: true
+          verdict: pass
+          resources: {cpus: 4, memory_gb: 8, heap_gb: 6}
+          elapsed_seconds_tlc: 1
+          elapsed_seconds_container: 5.31
+          states_generated: 72
+          distinct_states: 39
+          depth: 8
+          deadlock_check: enabled
+    repository_verdict: recommend_anchor_surface
+
+  - repository: linkedin/venice
+    repository_url: https://github.com/linkedin/venice
+    commit: 2534e6acd6076ac000a8fc9b2b6d98f7e5724bd5
+    pinned_url: https://github.com/linkedin/venice/tree/2534e6acd6076ac000a8fc9b2b6d98f7e5724bd5
+    license:
+      status: pass
+      expression: BSD-2-Clause
+      url: https://github.com/linkedin/venice/blob/2534e6acd6076ac000a8fc9b2b6d98f7e5724bd5/LICENSE
+    documentation:
+      status: pass
+      url: https://github.com/linkedin/venice/tree/2534e6acd6076ac000a8fc9b2b6d98f7e5724bd5/specs/TLA%2B
+      note: >-
+        Each main module contains substantial operational prose. The shared
+        README supplies model-checking instructions.
+    contamination:
+      status: low_risk
+      evidence: >-
+        Leader-follower was committed in 2022 and LeapFrog in 2024. Their path
+        histories contain no evaluated-model attribution or AI-generation
+        marker.
+    surfaces:
+      - id: venice-leader-follower-eventual-consistency
+        what: >-
+          Models client writes, a Venice leader, a version topic, and follower
+          consumption for one partition.
+        why: >-
+          The exact configuration checks eventual replica consistency under
+          strong and weak fairness and a finite write constraint.
+        root:
+          path: specs/TLA+/LeaderFollower/MCAbstractVeniceLeaderFollower.tla
+          url: https://github.com/linkedin/venice/blob/2534e6acd6076ac000a8fc9b2b6d98f7e5724bd5/specs/TLA%2B/LeaderFollower/MCAbstractVeniceLeaderFollower.tla
+          sha256: cbbdbb01651d36abb0d826ac09aa5991fa25821b184ebec67052b5f94fd57a1e
+        dependency:
+          path: specs/TLA+/LeaderFollower/AbstractVeniceLeaderFollower.tla
+          url: https://github.com/linkedin/venice/blob/2534e6acd6076ac000a8fc9b2b6d98f7e5724bd5/specs/TLA%2B/LeaderFollower/AbstractVeniceLeaderFollower.tla
+          sha256: 34bb7cddfc73a7146ba960a1d6cf4a9239376c9777f28cdda275363fa5a72fe6
+        config:
+          path: specs/TLA+/LeaderFollower/MCAbstractVeniceLeaderFollower.cfg
+          url: https://github.com/linkedin/venice/blob/2534e6acd6076ac000a8fc9b2b6d98f7e5724bd5/specs/TLA%2B/LeaderFollower/MCAbstractVeniceLeaderFollower.cfg
+          sha256: ab0fc104d950b6aed2a9c9026c8fea360d0c1f1a507f08acf6c472e4caee2dcf
+        configured_properties: [EventuallyConsistent]
+        unchanged_tlc:
+          attempted: true
+          verdict: timeout
+          resources: {cpus: 8, memory_gb: 16, heap_gb: 14}
+          elapsed_seconds: 600
+          elapsed_seconds_container: 603.47
+          latest_states_generated: 45782193
+          latest_distinct_states: 6635379
+          latest_depth: 27
+          latest_states_queued: 1260363
+          note: >-
+            TLC entered another temporal-property check with 6,187,737
+            distinct states and did not terminate before the exact 600-second
+            gate. No scope or property was changed.
+      - id: venice-bounded-collection-crdt
+        what: >-
+          Models commutative writes, deletes, sets, tombstones, and a bounded
+          replicated collection result.
+        why: >-
+          It checks size safety and eventual agreement with a deterministic
+          expected result.
+        unchanged_tlc:
+          attempted: true
+          verdict: fail_deadlock
+          elapsed_seconds_tlc: 0
+          states_generated: 82
+          distinct_states: 34
+          depth: 6
+          note: >-
+            The exact configuration does not disable deadlock checking. TLC
+            reaches the intended completed state and reports deadlock, so the
+            audit does not repair the configuration.
+      - id: venice-leapfrog-divergence-detection
+        what: >-
+          Models WAL-based comparison of two replicas using vector high-water
+          marks to detect permanent divergence without flagging transient
+          eventual-consistency histories.
+        why: >-
+          This is a distinctive storage-diagnostics protocol with configured
+          safety and liveness properties.
+        root:
+          path: specs/TLA+/LeapFrog/MCleapfrog.tla
+          url: https://github.com/linkedin/venice/blob/2534e6acd6076ac000a8fc9b2b6d98f7e5724bd5/specs/TLA%2B/LeapFrog/MCleapfrog.tla
+          sha256: a72d028c64d962957a9618a0bd9a6809657df5ede360490c63b5c2cba597f9e6
+        dependency:
+          path: specs/TLA+/LeapFrog/leapfrog.tla
+          url: https://github.com/linkedin/venice/blob/2534e6acd6076ac000a8fc9b2b6d98f7e5724bd5/specs/TLA%2B/LeapFrog/leapfrog.tla
+          sha256: 8d84438caf73ee2a8e7da0dedbf2bf28afa52fca5bfadeccf1e9d284174eaaa7
+        config:
+          path: specs/TLA+/LeapFrog/MCleapfrog.cfg
+          url: https://github.com/linkedin/venice/blob/2534e6acd6076ac000a8fc9b2b6d98f7e5724bd5/specs/TLA%2B/LeapFrog/MCleapfrog.cfg
+          sha256: 888fa2cb2d254d2b71eb10e29f8478f59facb102e47f6d1b634c8922b573c3cc
+        configured_properties: [MaxDiameter, Safe, Live]
+        unchanged_tlc:
+          attempted: true
+          verdict: pass
+          resources: {cpus: 8, memory_gb: 16, heap_gb: 14}
+          elapsed_seconds_tlc: 22
+          elapsed_seconds_container: 25.70
+          states_generated: 1322926
+          distinct_states: 52917
+          depth: 7
+          deadlock_check: enabled
+    repository_verdict: recommend_leapfrog_surface_only
+
+  - repository: muratdem/MDBTLA
+    repository_url: https://github.com/muratdem/MDBTLA
+    commit: 39ba8ba327c57366e82f7aee970f2c1e366e94b7
+    pinned_url: https://github.com/muratdem/MDBTLA/tree/39ba8ba327c57366e82f7aee970f2c1e366e94b7
+    license: {status: pass, expression: MIT, url: https://github.com/muratdem/MDBTLA/blob/39ba8ba327c57366e82f7aee970f2c1e366e94b7/LICENSE}
+    documentation:
+      status: pass
+      url: https://github.com/muratdem/MDBTLA/tree/39ba8ba327c57366e82f7aee970f2c1e366e94b7/MultiShardTxn
+      note: >-
+        The READMEs explain replica-set read/write concerns, rollback, the
+        cross-shard transaction roles, 2PC, timestamp semantics, isolation
+        properties, limitations, and exact model-checking scopes.
+    contamination:
+      status: low_risk
+      evidence: >-
+        The repository has incremental 2024-2025 history by named researchers
+        and no evaluated-model attribution or generation marker.
+    surfaces:
+      - id: mongodb-single-log-read-your-writes
+        root: SingleLog/MCMDBProps.tla
+        config: SingleLog/MCMDBProps.cfg
+        configured_properties: [TypesOK, HistoryTokensUnique, PointsValid, ReadYourWrites]
+        unchanged_tlc:
+          attempted: true
+          verdict: blocked_pinned_dependency_binary
+          note: >-
+            The upstream CommunityModules dependency is complete but its Java
+            override classes target newer TLC internals. With Tools 1.7.4, TLC
+            throws NoClassDefFoundError for KSubsetValue. A diagnostic run that
+            mechanically retained only the exact TLA module entries parsed and
+            began exploration, but that repack is not an unchanged dependency
+            run and cannot satisfy this audit gate.
+      - id: mongodb-cross-shard-snapshot-isolation
+        root: MultiShardTxn/MCMultiShardTxn.tla
+        config: MultiShardTxn/MCMultiShardTxn.cfg
+        configured_properties: [SnapshotIsolation]
+        unchanged_tlc:
+          attempted: false
+          reason: same_pinned_dependency_binary_incompatibility
+    repository_verdict: block_pinned_tool_dependency_incompatibility
+
+  - repository: muratdem/RaftLeaderLeases
+    repository_url: https://github.com/muratdem/RaftLeaderLeases
+    commit: c773c123bdbbf9aeb18031feddd6b291317faf5e
+    pinned_url: https://github.com/muratdem/RaftLeaderLeases/tree/c773c123bdbbf9aeb18031feddd6b291317faf5e
+    license: {status: pass, expression: MIT, url: https://github.com/muratdem/RaftLeaderLeases/blob/c773c123bdbbf9aeb18031feddd6b291317faf5e/LICENSE}
+    documentation:
+      status: pass
+      url: https://github.com/muratdem/RaftLeaderLeases/blob/c773c123bdbbf9aeb18031feddd6b291317faf5e/README.md
+    contamination:
+      status: low_risk
+      evidence: >-
+        TLA+ history is from 2024-2025 and has no evaluated-model attribution
+        or AI-generation marker.
+    surfaces:
+      - id: raft-leaseguard-linearizable-reads
+        what: >-
+          Models Raft log replication and elections with LeaseGuard read
+          leases, including limbo-region handling after leadership changes.
+        why: >-
+          It checks standard Raft safety together with linearizable reads,
+          which is a useful composition of replication and timing semantics.
+        root:
+          path: TLA/mcLeaseGuard.tla
+          url: https://github.com/muratdem/RaftLeaderLeases/blob/c773c123bdbbf9aeb18031feddd6b291317faf5e/TLA/mcLeaseGuard.tla
+          sha256: 50dacddf7f2b819756b92ef975cf2abdb13ce19165c4936d17a102a0387ab990
+        dependency:
+          path: TLA/leaseGuard.tla
+          url: https://github.com/muratdem/RaftLeaderLeases/blob/c773c123bdbbf9aeb18031feddd6b291317faf5e/TLA/leaseGuard.tla
+          sha256: 71af499d488e059c9bf1d6ae808d8338711e756ab150cee9fa9ff588ff1eb6b8
+        config:
+          path: TLA/mcLeaseGuard.cfg
+          url: https://github.com/muratdem/RaftLeaderLeases/blob/c773c123bdbbf9aeb18031feddd6b291317faf5e/TLA/mcLeaseGuard.cfg
+          sha256: 6d2ab72c018c53086fcac588887180e300b4637a20a47c5adbaee6221ba8ce00
+        configured_properties:
+          - TypeOK
+          - EntryIndexes
+          - OneLeaderPerTerm
+          - LeaderCompleteness
+          - StateMachineSafety
+          - LinearizableReads
+        unchanged_tlc:
+          attempted: true
+          sany_verdict: pass
+          verdict: timeout
+          resources: {cpus: 8, memory_gb: 16, heap_gb: 14}
+          elapsed_seconds: 600
+          elapsed_seconds_container: 602.81
+          latest_states_generated: 85394654
+          latest_distinct_states: 16472005
+          latest_depth: 16
+          latest_states_queued: 9160081
+          note: >-
+            The exact upstream scope kept expanding and did not terminate
+            before the 600-second gate. No source or configuration was changed.
+    repository_verdict: reject_exact_runtime_timeout
+
+  - repository: oxia-db/oxia
+    repository_url: https://github.com/oxia-db/oxia
+    commit: 9011f11ffee385e6133b43e72ab5f3796768689e
+    pinned_url: https://github.com/oxia-db/oxia/tree/9011f11ffee385e6133b43e72ab5f3796768689e
+    license: {status: pass, expression: Apache-2.0, url: https://github.com/oxia-db/oxia/blob/9011f11ffee385e6133b43e72ab5f3796768689e/LICENSE}
+    documentation:
+      status: pass
+      url: https://github.com/oxia-db/oxia/blob/9011f11ffee385e6133b43e72ab5f3796768689e/tlaplus/OxiaReplication.tla
+    contamination:
+      status: low_risk
+      evidence: >-
+        The replication model has incremental 2022-2023 history and no AI
+        generation or evaluated-model marker.
+    surfaces:
+      - id: oxia-replication-election-and-log-safety
+        root: tlaplus/OxiaReplication.tla
+        config: tlaplus/OxiaReplication.cfg
+        configured_properties: [NoLogDivergence, NoLossOfConfirmedWrite, ValidMessages, LegalLeaderAndEnsemble]
+        unchanged_tlc:
+          attempted: false
+          reason: upstream_documentation_warns_nontrivial_scopes_require_simulation
+    repository_verdict: reject_not_exhaustive_source_ready
+
+  - repository: amazon-mq/rabbitmq-stream-s3
+    repository_url: https://github.com/amazon-mq/rabbitmq-stream-s3
+    commit: 5a9c659528d19fac245056076ecef5aed033daad
+    pinned_url: https://github.com/amazon-mq/rabbitmq-stream-s3/tree/5a9c659528d19fac245056076ecef5aed033daad
+    license: {status: pass, expression: Apache-2.0, url: https://github.com/amazon-mq/rabbitmq-stream-s3/blob/5a9c659528d19fac245056076ecef5aed033daad/LICENSE}
+    documentation:
+      status: pass
+      url: https://github.com/amazon-mq/rabbitmq-stream-s3/blob/5a9c659528d19fac245056076ecef5aed033daad/tla/README.md
+    surfaces:
+      - id: rabbitmq-manifest-replication
+        root: tla/manifest-replication/ManifestReplicationMC.tla
+        config: tla/manifest-replication/ManifestReplication.cfg
+        configured_properties: [SeqBounded, ReplicaConsistent, EpochBounded]
+      - id: rabbitmq-osiris-tiered-replication
+        root: tla/osiris-replication/MC.tla
+        config: tla/osiris-replication/MC.cfg
+        configured_properties: [TypeOK]
+    unchanged_tlc:
+      attempted: false
+      reason: >-
+        The upstream README states that both committed configurations are too
+        large for exhaustive checking and instructs users to run simulation.
+    contamination:
+      status: unresolved
+      evidence: >-
+        The TLA models were introduced in May 2026. No explicit evaluated-model
+        marker was found, but the recent compressed provenance is insufficient
+        for a clean hidden-benchmark decision.
+    repository_verdict: reject_simulation_only_and_provenance_unresolved
+
+  - repository: drpcorg/chotki
+    repository_url: https://github.com/drpcorg/chotki
+    commit: 1f9812c22b0e92719cb4c03511a75c283e1579b1
+    pinned_url: https://github.com/drpcorg/chotki/tree/1f9812c22b0e92719cb4c03511a75c283e1579b1
+    license: {status: pass, expression: Apache-2.0, url: https://github.com/drpcorg/chotki/blob/1f9812c22b0e92719cb4c03511a75c283e1579b1/LICENSE}
+    documentation:
+      status: pass
+      url: https://github.com/drpcorg/chotki/blob/1f9812c22b0e92719cb4c03511a75c283e1579b1/tla/README.md
+    contamination:
+      status: unresolved
+      evidence: >-
+        The rich end-to-end TLA model and most fixes appeared in a small set of
+        July 2026 commits. No explicit evaluated-model marker was found, but
+        this is too recent and compressed for a clean contamination decision.
+    repository_verdict: reject_provenance_unresolved
+
+  - repository: tarantool/tarantool
+    repository_url: https://github.com/tarantool/tarantool
+    commit: a142c3b308982c7dd6140253c8da188a274a1314
+    pinned_url: https://github.com/tarantool/tarantool/tree/a142c3b308982c7dd6140253c8da188a274a1314
+    license: {status: pass, expression: BSD-2-Clause, url: https://github.com/tarantool/tarantool/blob/a142c3b308982c7dd6140253c8da188a274a1314/LICENSE}
+    rejection: >-
+      The committed configs under proofs/tla/test are unit tests for isolated
+      helper modules. The production transaction, WAL, relay, and Raft modules
+      do not have a ready finite protocol root/config with a configured
+      correctness property and independent operational task prose.
+    repository_verdict: reject_no_ready_protocol_root_config
+
+  - repository: reddb-io/reddb
+    repository_url: https://github.com/reddb-io/reddb
+    commit: b5406feb4cd21fae8715bd661a7ed45cfba6136e
+    pinned_url: https://github.com/reddb-io/reddb/tree/b5406feb4cd21fae8715bd661a7ed45cfba6136e
+    license: {status: pass_with_restrictions, expression: BUSL-1.1, url: https://github.com/reddb-io/reddb/blob/b5406feb4cd21fae8715bd661a7ed45cfba6136e/LICENSE}
+    contamination:
+      status: unresolved
+      evidence: >-
+        The replication TLA model first appears in one June 2026 commit. No
+        explicit model co-author marker was found, but provenance is too recent
+        and compressed for a clean hidden-set decision.
+    repository_verdict: reject_provenance_and_license_complexity
+
+  - repository: LabOverWire/MQDB
+    repository_url: https://github.com/LabOverWire/MQDB
+    commit: 77c58a2fd316049b5d6427f012b28d9130cb11dd
+    pinned_url: https://github.com/LabOverWire/MQDB/tree/77c58a2fd316049b5d6427f012b28d9130cb11dd
+    license: {status: pass, expression: Apache-2.0-or-AGPL-3.0, url: https://github.com/LabOverWire/MQDB/tree/77c58a2fd316049b5d6427f012b28d9130cb11dd}
+    contamination:
+      status: unresolved
+      evidence: >-
+        The candidate reconfiguration surfaces are actively changing in July
+        2026. No explicit marker was found, but the provenance is not clean
+        enough for this hidden benchmark.
+    repository_verdict: reject_provenance_unresolved
+
+  - repository: goetztj/LakeVilla
+    repository_url: https://github.com/goetztj/LakeVilla
+    commit: 8872fd9b09d85e1912e373ac0fad41c6b9082bd6
+    pinned_url: https://github.com/goetztj/LakeVilla/tree/8872fd9b09d85e1912e373ac0fad41c6b9082bd6
+    license:
+      status: fail
+      expression: null
+      note: No repository LICENSE or COPYING file is present.
+    repository_verdict: reject_redistribution_rights_unclear
+
+  - repository: hassard0/KesselDB
+    repository_url: https://github.com/hassard0/KesselDB
+    commit: 9a946b1165fbaa0f28c135b6351126e45ece173d
+    pinned_url: https://github.com/hassard0/KesselDB/tree/9a946b1165fbaa0f28c135b6351126e45ece173d
+    license: {status: pass, expression: MIT, url: https://github.com/hassard0/KesselDB/blob/9a946b1165fbaa0f28c135b6351126e45ece173d/LICENSE}
+    contamination:
+      status: fail
+      evidence: >-
+        TLA replication commits explicitly contain Co-Authored-By: Claude
+        Opus 4.7 (1M context). This is direct evaluated-model contamination.
+      commit_url: https://github.com/hassard0/KesselDB/commit/2e638bac5fd4481bf19b231e392e18ae875b460b
+    repository_verdict: reject_evaluated_model_coauthorship
+
+  - repository: quickwit-oss/quickwit
+    repository_url: https://github.com/quickwit-oss/quickwit
+    commit: 8c25901368163947ef391d972966cfe84f7b2e7a
+    pinned_url: https://github.com/quickwit-oss/quickwit/tree/8c25901368163947ef391d972966cfe84f7b2e7a
+    license: {status: pass, expression: Apache-2.0, url: https://github.com/quickwit-oss/quickwit/blob/8c25901368163947ef391d972966cfe84f7b2e7a/LICENSE}
+    contamination:
+      status: fail
+      evidence: >-
+        The commit that introduced the TLA+ compaction sources explicitly
+        credits Claude Opus 4.6 (1M context) as co-author many times.
+      commit_url: https://github.com/quickwit-oss/quickwit/commit/a92e7447508663a58e80b3efac133bfbe9fe513d
+    repository_verdict: reject_evaluated_model_coauthorship

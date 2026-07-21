@@ -1,0 +1,359 @@
+schema_version: "1.0"
+audit_version: github-fresh-reconfiguration-v3
+generated_at: "2026-07-22"
+
+search:
+  purpose: >-
+    Find fresh upstream TLA+ tasks for distributed reconfiguration,
+    membership, topology, leader election, clocks, snapshots, and termination.
+  github_code_queries_attempted: 10
+  github_code_queries_completed: 7
+  raw_code_results: 655
+  repositories_in_raw_results: 249
+  repositories_on_exclusion_list: 136
+  fresh_repositories_in_raw_results: 215
+  deeply_audited_repositories: 20
+  exclusion_sources:
+    - registry/github-audit-*.yaml
+    - registry/scored-slate.yaml
+  note: >-
+    GitHub rate-limited the final three queries. The seven completed queries
+    covered reconfiguration, membership, leader election, spanning trees,
+    distributed snapshots, termination detection, and failure detectors.
+
+policy:
+  admission_rules: docs/SOURCE-ADMISSION.md
+  runtime_limit_seconds: 600
+  preferred_runtime_seconds: 120
+  no_benchmark_authored_semantics: true
+  runtime_rule: >-
+    Run the exact committed root and exact finite config. Do not remove ALIAS,
+    add a property, create a config, add a missing dependency, translate a
+    different language, or change constants, constraints, fairness, or symmetry.
+  authorship_rule: >-
+    Reject an exact source whose path history or repository evidence names an
+    evaluated coding model or agent as a coauthor or generation tool.
+  tool:
+    artifact: tools/tla2tools.jar
+    sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+    tlc_banner: "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)"
+    workers: 4_to_8
+
+accepted:
+  - id: scalecube-self-electing-quorum
+    repository: https://github.com/scalecube/scalecube-prism
+    commit: 8c78f56f1bae7b6876be7b8eb2d180306518ded9
+    license: Apache-2.0
+    domain: distributed
+    category: reconfiguration_topology_coordination
+    lineage: leader-driven-self-electing-lease-quorum
+    related_lineage: scalecube-static-lease-election
+    what: >-
+      A dynamic lease-election protocol whose current quorum can change one
+      member at a time. A certified leader carries its fencing epoch into a
+      majority of the new configuration.
+    why: >-
+      It combines quorum intersection, expiring leases, fencing epochs, and
+      leader-driven reconfiguration. Two unchanged unsafe configs show that
+      unconstrained shrinking and multi-member changes break different safety
+      properties.
+    root:
+      path: prism-docs/spec/SelfElectingQuorum.tla
+      module: SelfElectingQuorum
+      sha256: e2c4bcee90e69a0fe739cea5e93f26b9152f9b8ba8708650f4651eac040f4149
+      immutable_url: https://github.com/scalecube/scalecube-prism/blob/8c78f56f1bae7b6876be7b8eb2d180306518ded9/prism-docs/spec/SelfElectingQuorum.tla
+    config:
+      path: prism-docs/spec/SelfElectingQuorum.cfg
+      sha256: 79caf228080fd7b5d86049d2ca3c2af0ea94ba0d460ce196be83cf82c69c140f
+      constants:
+        Nodes: "{n1, n2, n3, n4, n5}"
+        Owners: "{a, b}"
+        NONE: NONE
+        MaxEpoch: 3
+        MinQuorum: 3
+        ReconfigDelta: 1
+        LeaderDriven: true
+      invariants: [TypeOK, AtMostOneLeader, NoTokenRegression]
+    dependencies:
+      standard_modules: [Naturals, FiniteSets]
+      non_standard_modules: []
+    docs:
+      - path: prism-docs/spec/README.md
+        sha256: 696bbcfdb0c5adcc2b34d31b644766c3ae2e6217de1637e80ac452ff3385da83
+        evidence: >-
+          Explains the lease, fencing, single-member reconfiguration rule,
+          leader-driven handoff, safe config, and both negative controls.
+      - path: prism-docs/spec/SelfElectingQuorum.tla
+        evidence: Detailed protocol header and action comments.
+    negative_controls:
+      - prism-docs/spec/SelfElectingQuorum_nofence.cfg
+      - prism-docs/spec/SelfElectingQuorum_unsafe.cfg
+    authorship:
+      first_path_commit: 8c78f56f1bae7b6876be7b8eb2d180306518ded9
+      date: "2026-06-30"
+      authors: [Ronen Hamias]
+      evaluated_model_marker_result: none_found_in_path_history
+    runtime:
+      result: pass
+      elapsed_seconds: 156
+      generated_states: 12729070
+      distinct_states: 614330
+      depth: 16
+
+  - id: scalecube-static-lease-election
+    repository: https://github.com/scalecube/scalecube-prism
+    commit: 8c78f56f1bae7b6876be7b8eb2d180306518ded9
+    license: Apache-2.0
+    domain: distributed
+    category: election_membership_clocks
+    lineage: static-expiring-lease-election
+    related_lineage: leader-driven-self-electing-lease-quorum
+    what: >-
+      A static-majority lease election protocol with per-acceptor owner and
+      epoch state, expiration, renewal, and promise epochs.
+    why: >-
+      It gives a compact leader-election task where time is abstracted through
+      explicit expiration and safety depends on both majority overlap and
+      monotone fencing epochs.
+    root:
+      path: prism-docs/spec/LeaseElection.tla
+      module: LeaseElection
+      sha256: adb66b9290cae9bac97d9303e0d9b115f557f69b42cb93494efa983bbd000a85
+      immutable_url: https://github.com/scalecube/scalecube-prism/blob/8c78f56f1bae7b6876be7b8eb2d180306518ded9/prism-docs/spec/LeaseElection.tla
+    config:
+      path: prism-docs/spec/LeaseElection.cfg
+      sha256: 7c04ec804dd922956e9bd551a8f4e605d3496faa20daea70cb26b1a0a437c9ec
+      constants:
+        Nodes: "{n1, n2, n3}"
+        Owners: "{a, b}"
+        NONE: NONE
+        MaxEpoch: 4
+      invariants: [TypeOK, AtMostOneLeader, AgreementPerEpoch]
+    dependencies:
+      standard_modules: [Naturals, FiniteSets]
+      non_standard_modules: []
+    docs:
+      - path: prism-docs/spec/README.md
+        sha256: 696bbcfdb0c5adcc2b34d31b644766c3ae2e6217de1637e80ac452ff3385da83
+        evidence: Maps the model to accept, acquire, expire, and fencing rules.
+      - path: prism-docs/spec/LeaseElection.tla
+        evidence: Detailed operational comments and property definitions.
+    authorship:
+      first_path_commit: 8c78f56f1bae7b6876be7b8eb2d180306518ded9
+      date: "2026-06-30"
+      authors: [Ronen Hamias]
+      evaluated_model_marker_result: none_found_in_path_history
+    runtime:
+      result: pass
+      elapsed_seconds: 4
+      generated_states: 780015
+      distinct_states: 12333
+      depth: 11
+    selection_note: >-
+      This is the static base of the dynamic task above. Treat it as a linked
+      semantic surface, not as a second independent lineage.
+
+  - id: pduarte-vector-clocks
+    repository: https://github.com/pduarte21/tla-plus-by-example
+    commit: e95ed0ca7925fd307a3b7dc3475519e5190d0ec6
+    license: MIT
+    domain: distributed
+    category: election_membership_clocks
+    lineage: bounded-vector-clock-causality
+    what: >-
+      Three nodes perform local events, send vector-clock snapshots, and merge
+      received clocks by pointwise maximum followed by a local increment.
+    why: >-
+      The task tests causal metadata, concurrent events, message reordering,
+      bounded network state, and monotonic knowledge without consensus.
+    root:
+      path: models/03-distributed-systems/vector-clocks/VectorClocks.tla
+      module: VectorClocks
+      sha256: dc528837d59f300d4ac019e09aaa1a1b99bb6a330ca062f60944dd0281697572
+      immutable_url: https://github.com/pduarte21/tla-plus-by-example/blob/e95ed0ca7925fd307a3b7dc3475519e5190d0ec6/models/03-distributed-systems/vector-clocks/VectorClocks.tla
+    config:
+      path: models/03-distributed-systems/vector-clocks/VectorClocks.cfg
+      sha256: 986ddab0fa5abaacb03ff8020b0993aeec418cdb5f2d6cf7e31758731ad81e1c
+      constants: {Node: "{1, 2, 3}", MaxNet: 3, MaxClock: 3}
+      invariants: [TypeInvariant, Monotonic]
+      check_deadlock: false
+    dependencies:
+      standard_modules: [Naturals, FiniteSets]
+      non_standard_modules: []
+    docs:
+      - path: models/03-distributed-systems/vector-clocks/README.md
+        sha256: 5fe1a8240baf2644c17588a2202b492f25c3e1e34e03829b8d452e5c5dc91b77
+        evidence: >-
+          Gives the model, actions, exact merge rule, network assumptions,
+          checked invariants, bounds, and limitations.
+    authorship:
+      first_path_commit: 03a07b1ba1d7f7cd676fde1ee84b33b3bdeee009
+      date: "2026-04-10"
+      authors: [Paulo Duarte]
+      evaluated_model_marker_result: none_found_in_path_history_or_repository_history
+    runtime:
+      result: pass
+      elapsed_seconds: 8
+      generated_states: 1413835
+      distinct_states: 563212
+      depth: 10
+
+  - id: pduarte-refined-gossip
+    repository: https://github.com/pduarte21/tla-plus-by-example
+    commit: e95ed0ca7925fd307a3b7dc3475519e5190d0ec6
+    license: MIT
+    domain: distributed
+    category: reconfiguration_topology_coordination
+    lineage: fair-pair-channel-gossip
+    what: >-
+      Nodes gossip growing knowledge sets through explicit directed pair
+      channels. Weak fairness on each structured send and receive path drives
+      eventual convergence.
+    why: >-
+      It makes communication topology and fairness operational. The paired
+      base model documents why a global message pool does not give the same
+      convergence guarantee.
+    root:
+      path: models/03-distributed-systems/gossip-protocol/model-2-refined-gossip/RefinedGossip.tla
+      module: RefinedGossip
+      sha256: 7e7e5d0e0c8d8e34a6bc09a7a5087ce6030a1c7c4a10e4b2ded4ecd59ff64630
+      immutable_url: https://github.com/pduarte21/tla-plus-by-example/blob/e95ed0ca7925fd307a3b7dc3475519e5190d0ec6/models/03-distributed-systems/gossip-protocol/model-2-refined-gossip/RefinedGossip.tla
+    config:
+      path: models/03-distributed-systems/gossip-protocol/model-2-refined-gossip/RefinedGossip.cfg
+      sha256: 49c9db507ff3d2c7466f353c30370a5187373b303d6153285a3c9795e6711339
+      constants: {Proc: "{1, 2, 3}", Data: "{A, B}"}
+      invariants: [TypeInvariant]
+      temporal_properties: [Convergence]
+    dependencies:
+      standard_modules: [Naturals, FiniteSets]
+      non_standard_modules: []
+    docs:
+      - path: models/03-distributed-systems/gossip-protocol/README.md
+        sha256: 96a69cf06ffd8827c063816a60d896eb0acce3a81b7e3d9cfc922ccf27be63b5
+        evidence: >-
+          Describes both network models, actions, fairness, convergence,
+          counterexample from the base model, and the refined pair channels.
+    authorship:
+      first_path_commit: e86c063001872097f54716f75e932a69b4089dd8
+      date: "2026-04-02"
+      authors: [Paulo Duarte]
+      evaluated_model_marker_result: none_found_in_path_history_or_repository_history
+    runtime:
+      result: pass
+      elapsed_seconds: 1
+      generated_states: 58825
+      distinct_states: 10108
+      depth: 13
+
+rejected:
+  - repository: https://github.com/neondatabase/neon
+    candidate: Safekeeper proposer-acceptor reconfiguration
+    code: config_unsupported_by_pinned_tool
+    evidence: >-
+      The exact finite config ends with ALIAS Alias. The pinned tool rejects
+      ALIAS at config line 21. The source says ALIAS needs TLA+ Tools 1.8.0.
+  - repository: https://github.com/oxidecomputer/omicron
+    candidate: Trust quorum reconfiguration and unlock
+    code: missing_dependency
+    evidence: >-
+      The exact root extends TLCExt, but the repository does not contain
+      TLCExt.tla and the pinned tool cannot load it.
+  - repository: https://github.com/will62794/logless-reconfig
+    candidate: Mongo logless dynamic Raft
+    code: config_unsupported_and_no_license
+    evidence: >-
+      The smallest exact config ends with ALIAS Alias, which the pinned tool
+      rejects at line 14. The repository also has no reusable license file.
+  - repository: https://github.com/apache/zookeeper
+    candidate: FastLeaderElection and ZooKeeper 3.7 system model
+    code: no_committed_finite_config
+    evidence: No .cfg file is committed beside either TLA+ root.
+  - repository: https://github.com/ease-lab/Hermes
+    candidate: Hermes membership and replication protocol
+    code: no_committed_finite_config
+    evidence: The repository has documented TLA+ roots but no TLC config.
+  - repository: https://github.com/will62794/initial-sync-tla
+    candidate: MongoDB initial synchronization
+    code: no_config_and_no_license
+    evidence: The repository has model-checking wrappers but no .cfg or license.
+  - repository: https://github.com/dranov/raft-tla
+    candidate: Raft membership
+    code: no_committed_finite_config
+    evidence: TLA+ modules and dependencies are committed, but no TLC config is present.
+  - repository: https://github.com/tier4/leader_election
+    candidate: ROS 2 leader election
+    code: no_meaningful_configured_property
+    evidence: >-
+      The exact config has a PROPERTIES heading with no property beneath it and
+      configures no invariant. A large parseable state graph is not enough.
+  - repository: https://github.com/kevburnsjr/tla-plus
+    candidate: Chandy-Lamport distributed snapshot
+    code: no_repository_license
+    evidence: >-
+      The exact config passes SnapshotCorrect and SnapshotTerminates over
+      453,177 distinct states in 205 seconds, but the repository has no root
+      license. A license inside a copied book directory does not cover this path.
+  - repository: https://github.com/kimberlitedb/kimberlite
+    candidate: Database reconfiguration
+    code: no_exact_config_and_evaluated_agent_marker
+    evidence: >-
+      Reconfiguration.tla has no matching config. The repository also contains
+      active CLAUDE.md development instructions.
+  - repository: https://github.com/adityavkk/chronicle
+    candidate: Membership safety and convergence
+    code: evaluated_agent_marker
+    evidence: >-
+      The repository has exact roots and configs, but CLAUDE.md gives active
+      Claude-agent commit instructions.
+  - repository: https://github.com/AmeyaBorkar/throttlekit
+    candidate: Heartbeat leasing membership
+    code: evaluated_agent_marker
+    evidence: >-
+      The exact run passes 76 distinct states, but repository history records
+      Claude Code session state in .claude and therefore fails the authorship gate.
+  - repository: https://github.com/LabOverWire/MQDB
+    candidate: Gated quorum membership reconfiguration
+    code: evaluated_agent_marker
+    evidence: >-
+      The exact run passes 24,760 distinct states, but repository history
+      explicitly adds CLAUDE.md to ignore rules.
+  - repository: https://github.com/see-quick/verification
+    candidate: Kafka leader election
+    code: no_repository_license
+    evidence: No reusable repository license is committed.
+  - repository: https://github.com/chatmail/models
+    candidate: Delta Chat group membership
+    code: runtime_limit_and_liveness_constraint_warning
+    evidence: >-
+      The exact run did not exhaust within 600 seconds. The last complete
+      progress report had generated 20,662,757 states, found 2,819,000 distinct
+      states, and left 1,720,986 states queued at depth 14. The config also
+      checks a temporal property under state and action constraints, which TLC
+      warns can make liveness results unsound.
+  - repository: https://github.com/amazon-mq/rabbitmq-stream-s3
+    candidate: Osiris replication
+    code: duplicate_existing_lineage
+    evidence: The protocol duplicates the already selected RabbitMQ Osiris lineage.
+  - repository: https://github.com/tlaplus-workshops/ewd998
+    candidate: Safra asynchronous termination detection
+    code: duplicate_existing_lineage
+    evidence: >-
+      This is the same EWD998 family already represented by the scored
+      asynchronous-termination and Safra tasks.
+  - repository: https://github.com/tlaplus/DrTLAPlus
+    candidate: Chandy-Lamport global snapshot lecture
+    code: no_executable_source
+    evidence: >-
+      The GSnapshot directory contains a paper, lecture documentation, and
+      media links, but no committed TLA+ root or TLC config.
+
+summary:
+  accepted_tasks: 4
+  independent_lineages: 3
+  linked_semantic_surfaces: 1
+  accepted_by_category:
+    election_membership_clocks: 2
+    reconfiguration_topology_coordination: 2
+  important_limit: >-
+    The two Scalecube tasks are linked. If both enter the scored set, count one
+    as a semantic variant rather than claiming two independent lineages.

@@ -1,0 +1,246 @@
+schema_version: '1.0'
+generated_at: '2026-07-22'
+purpose: >-
+  Fail-closed GitHub search for fresh, licensed, source-ready TLA+ consensus,
+  state-machine-replication, and closely adjacent distributed-protocol tasks.
+  This registry does not add a task to the scored slate.
+
+policy:
+  excluded_sources: >-
+    Every repository already named by registry/github-audit-*.yaml and every
+    current scored source was excluded before deep audit.
+  unchanged_upstream_only: true
+  no_authored_repairs: true
+  exact_source_gate: >-
+    A recommended surface needs an exact pinned TLA+ root, exact finite TLC
+    configuration, all imported modules, a meaningful configured property,
+    independent operational prose, clear redistribution rights, and a clean
+    unchanged TLA+ Tools 1.7.4 run in at most 600 seconds.
+  contamination_gate: >-
+    Explicit Codex, Claude, Fable, or other evaluated-model authorship rejects
+    a source. A post-frontier squashed or implausibly compressed history with
+    no independent provenance remains unresolved and is not recommended.
+
+toolchain:
+  tla2tools_path: tools/tla2tools.jar
+  tla2tools_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  tlc_version: TLC2 2.19 of 08 August 2024
+  java_image: eclipse-temurin@sha256:273396ed5998598ed1091e8d72711c2d36980a0e65103859c55a4e977a41ffd3
+  network: none
+  resources: {cpus: 8, memory_gb: 16, heap_gb: 14}
+
+summary:
+  repositories_deep_audited: 18
+  direct_consensus_candidates: 17
+  direct_consensus_recommended: 0
+  adjacent_distributed_reserves: 1
+  rejected_or_unresolved: 17
+  adjacent_reserves:
+    - zcash-pre-ai-block-synchronization
+  conclusion: >-
+    No new direct consensus or SMR repository passed every hard gate. One
+    useful pre-AI Zcash block-synchronization pin is fully source-ready, but it
+    is an adjacent distributed-protocol lineage rather than consensus. The
+    direct Raft candidate has a clean source and exact config, but its unchanged
+    run exceeded the preferred small budget and is recorded below with its
+    final 600-second verdict.
+
+recommended_adjacent_reserves:
+  - id: zcash-pre-ai-block-synchronization
+    what: >-
+      A PlusCal/TLA+ message-level Zcash peer block-synchronization protocol.
+      Listener and synchronizer processes perform discovery, handshake,
+      getblocks/inventory/data exchange, and parallel block download.
+    why: >-
+      It is a real distributed synchronization state machine with explicit
+      messages, multiple peers, load balancing, a temporal synchronization
+      property, and an inductive invariant. It can replace a distributed
+      coordination slot, but must not be counted as a consensus lineage.
+    repository: oxarbitrage/zcash-p2p-spec
+    repository_url: https://github.com/oxarbitrage/zcash-p2p-spec
+    commit: c0bc981c64af39a978d0b4d709d27c5c3cca8172
+    pinned_url: https://github.com/oxarbitrage/zcash-p2p-spec/tree/c0bc981c64af39a978d0b4d709d27c5c3cca8172
+    pin_reason: >-
+      This 2024-11-05 commit predates all Claude co-authored protocol changes.
+      Its ancestor history has no evaluated-model marker. Current repository
+      HEAD is rejected because later protocol commits explicitly name Claude
+      Sonnet 4.6 and Claude Opus 4.8.
+    license:
+      status: pass
+      expression: MIT
+      path: LICENSE
+      url: https://github.com/oxarbitrage/zcash-p2p-spec/blob/c0bc981c64af39a978d0b4d709d27c5c3cca8172/LICENSE
+      sha256: 2baa8788ce8b5624f108307ac339775c8d7d87fde74594289e88260196a88cce
+    documentation:
+      status: pass
+      path: README.md
+      url: https://github.com/oxarbitrage/zcash-p2p-spec/blob/c0bc981c64af39a978d0b4d709d27c5c3cca8172/README.md
+      sha256: 38ca7b1c834fec4fbf72749f72258c76a38176ef4bb1c6fa10492727c71eee54
+    root:
+      path: p2p.tla
+      url: https://github.com/oxarbitrage/zcash-p2p-spec/blob/c0bc981c64af39a978d0b4d709d27c5c3cca8172/p2p.tla
+      sha256: 2144c09df4ca55018550267ff830b72b1068674e91b24466707cf9ae1f87d0a7
+    config:
+      path: p2p.cfg
+      url: https://github.com/oxarbitrage/zcash-p2p-spec/blob/c0bc981c64af39a978d0b4d709d27c5c3cca8172/p2p.cfg
+      sha256: 0990db47e4a2746a000aba66cc6152daedaf03b10d3257ba8e7893d11cd1c5f5
+      finite_scope:
+        running_blockchain: Blockchain7
+        max_getblocks_inventory_response: 3
+        max_connections_per_peer: 2
+    dependencies:
+      - {path: Blockchain.tla, sha256: bb0aa31d00c38588d49c9f1e41466ba930b0baa6b911c6511363541c09a0ed70}
+      - {path: Operators.tla, sha256: 3b1f03da34ca2b14f822db05dd657911e6c28a851a1ce45ca65d8b040256a42b}
+      - {path: Utils.tla, sha256: d869b415b6b5f9b36e78b1f6c08fa9732f2680935dea5efb29ea7e54edba51ac}
+    configured_properties: [ExistsSyncPath, InductiveInvariant]
+    unchanged_tlc:
+      verdict: pass
+      exit_code: 0
+      elapsed_seconds: 1
+      states_generated: 1927
+      distinct_states: 727
+      depth: 44
+      temporal_branches: 3
+      error: null
+
+repositories:
+  - repository: Double-oxygeN/Raft.tla
+    commit: 206a2ee3465053bbd9fc7339bebd6ee984f06e56
+    pinned_url: https://github.com/Double-oxygeN/Raft.tla/tree/206a2ee3465053bbd9fc7339bebd6ee984f06e56
+    license: {status: pass, expression: CC-BY-4.0, sha256: 7e7170e3cebf88a9f60c7b8421418323c09304da1af4d5e90f4da1dc1c8a2661}
+    documentation:
+      status: pass
+      url: https://github.com/Double-oxygeN/Raft.tla/blob/206a2ee3465053bbd9fc7339bebd6ee984f06e56/README.md
+      sha256: abb77ed177cce2861969ea84835a99753ac9d36ef9b307c62b0bc9d42c1938ed
+    root:
+      path: MC.tla
+      sha256: da1cb7f608970becd1fc7cb916c83d186b0427ae25324ebe75ea0c250e0a53ba
+      dependency: {path: Raft.tla, sha256: f6de59649d38481623448fe5eb7d7b99f6b06c843cf64b9ff7af5e4d53869f04}
+    config:
+      path: MC.cfg
+      sha256: 3220bb319ed773467ef53ee69fff3cbeef3604c8722b73855d73b4771bed2f7a
+      finite_scope: {servers: 3, max_client_requests: 8, max_log_length: 8}
+    configured_properties: [ElectionSafety]
+    contamination: low_risk_pre_frontier_history
+    unchanged_tlc:
+      verdict: fail_timeout
+      elapsed_seconds_at_stop: 607
+      resources: {cpus: 8, memory_gb: 8, heap_gb: 8}
+      states_generated_lower_bound: 185386
+      distinct_states_lower_bound: 60827
+      state_directory_size_gb_at_stop: 3.6
+      note: >-
+        The unchanged root parsed and explored deeply, but did not terminate
+        by the 600-second gate. It was stopped seven seconds after the cutoff.
+        No constant, scope, property, or configuration was changed.
+    repository_verdict: reject_exceeds_600_second_runtime_gate
+
+  - repository: HappyCS-Gu/Parallel-Raft-tla
+    commit: 567f3ee16432b778899d4802d9291bceea9306ad
+    pinned_url: https://github.com/HappyCS-Gu/Parallel-Raft-tla/tree/567f3ee16432b778899d4802d9291bceea9306ad
+    license: {status: pass, expression: MIT}
+    documentation: {status: pass, note: Parallel-Raft SE/CE, Multi-Paxos refinement, and ghost-log issue are explained.}
+    repository_verdict: reject_no_exact_finite_cfg
+
+  - repository: Disalg-ICS-NJU/PaxosStore-TLA
+    commit: 0188955e7023b4350943a9961d9b83a0d87e9fe9
+    pinned_url: https://github.com/Disalg-ICS-NJU/PaxosStore-TLA/tree/0188955e7023b4350943a9961d9b83a0d87e9fe9
+    license: {status: pass, expression: MIT}
+    documentation: {status: pass}
+    repository_verdict: reject_no_exact_finite_cfg
+
+  - repository: sbnair/equity
+    commit: 80e96a716c0e8d2283ed2d353a45b7507c0875bb
+    pinned_url: https://github.com/sbnair/equity/tree/80e96a716c0e8d2283ed2d353a45b7507c0875bb
+    license: {status: pass, expression: Apache-2.0}
+    config: Onomy.toolbox/Model_1/MC.cfg
+    repository_verdict: reject_no_meaningful_configured_property_and_no_protocol_readme
+
+  - repository: evelynmitchell/queso
+    commit: fa002493588e073eb9d420253eabf8219c1f0d95
+    pinned_url: https://github.com/evelynmitchell/queso/tree/fa002493588e073eb9d420253eabf8219c1f0d95
+    license: {status: pass, expression: Apache-2.0 OR MIT}
+    surfaces: [spec/QuePaxaAbstract.tla, spec/QuePaxaConcrete.tla]
+    repository_verdict: reject_explicit_claude_opus_4_8_authorship
+
+  - repository: stonysystems/jetpack
+    commit: c03e318ec355b11edd42aac56c68d0765f88d1d2
+    pinned_url: https://github.com/stonysystems/jetpack/tree/c03e318ec355b11edd42aac56c68d0765f88d1d2
+    license: {status: pass}
+    repository_verdict: reject_explicit_claude_opus_and_codex_artifacts
+    note: >-
+      Pre-frontier history contains only a Janus module and Toolbox launch
+      files, not a committed exact finite cfg pair suitable for this gate.
+
+  - repository: gosuda/moreconsensus
+    commit: e9b18d8a73a97e1944890b6fd1d116b5416fb0a0
+    pinned_url: https://github.com/gosuda/moreconsensus/tree/e9b18d8a73a97e1944890b6fd1d116b5416fb0a0
+    license: {status: pass}
+    repository_verdict: reject_unresolved_post_frontier_provenance
+    note: >-
+      The repository presents 178 commits and a very large generated-looking
+      EPaxos matrix on one calendar date. No independent provenance establishes
+      a contamination-clean source.
+
+  - repository: deterministicstatemachine/dsm
+    commit: 1306a273ec2e90dd12bb9e31f6b5dd14b623fd83
+    pinned_url: https://github.com/deterministicstatemachine/dsm/tree/1306a273ec2e90dd12bb9e31f6b5dd14b623fd83
+    license: {status: pass, expression: Apache-2.0 OR MIT}
+    repository_verdict: reject_unresolved_squashed_post_frontier_history
+
+  - repository: quantumcoinproject/quantum-coin-go
+    commit: a5fb8e312c3d75f33a91eb3cc03df1677344285d
+    pinned_url: https://github.com/quantumcoinproject/quantum-coin-go/tree/a5fb8e312c3d75f33a91eb3cc03df1677344285d
+    license: {status: pass, expression: LGPL-3.0}
+    root: consensus/proofofstake/tla/MCQuantumCoinConsensus.tla
+    config: consensus/proofofstake/tla/QuantumCoinConsensus.cfg
+    repository_verdict: reject_evaluated_model_marker
+    note: The history contains a commit named "security hardening fable".
+
+  - repository: LeaveSHY/AdaptiveBFT-Supplement
+    commit: c34b0759b65c1341f9a89af90656d0be5404e5d9
+    pinned_url: https://github.com/LeaveSHY/AdaptiveBFT-Supplement/tree/c34b0759b65c1341f9a89af90656d0be5404e5d9
+    license: {status: fail, expression: null}
+    repository_verdict: reject_no_repository_license
+
+  - repository: mwhittaker/bipartisan_paxos
+    commit: cbd99cc735215d18c163dc41cb0a05edcb55437d
+    pinned_url: https://github.com/mwhittaker/bipartisan_paxos/tree/cbd99cc735215d18c163dc41cb0a05edcb55437d
+    license: {status: fail, expression: null}
+    repository_verdict: reject_no_repository_license
+
+  - repository: will62794/logless-reconfig
+    commit: 05178a700a05e3a3e7f1808c39a5f61f2e6cece0
+    pinned_url: https://github.com/will62794/logless-reconfig/tree/05178a700a05e3a3e7f1808c39a5f61f2e6cece0
+    license: {status: fail, expression: null}
+    repository_verdict: reject_no_repository_license
+
+  - repository: karolinagrzeszkiewicz/verified-byzantine-consensus
+    commit: 521540146bddd337f9bf5ca24319a988281fa651
+    pinned_url: https://github.com/karolinagrzeszkiewicz/verified-byzantine-consensus/tree/521540146bddd337f9bf5ca24319a988281fa651
+    license: {status: fail, expression: null}
+    repository_verdict: reject_no_repository_license
+
+  - repository: nano-o/anonymous-consensus
+    commit: 997e27ee75fe515db4c5d63821e61e935cc26578
+    pinned_url: https://github.com/nano-o/anonymous-consensus/tree/997e27ee75fe515db4c5d63821e61e935cc26578
+    license: {status: fail, expression: null}
+    repository_verdict: reject_no_repository_license
+
+  - repository: qyu100/SFSailfish
+    commit: 91c23e9a683fd3ca5a2b3891f417caa5cce5dd24
+    pinned_url: https://github.com/qyu100/SFSailfish/tree/91c23e9a683fd3ca5a2b3891f417caa5cce5dd24
+    license: {status: fail, expression: null}
+    repository_verdict: reject_no_repository_license
+
+  - repository: pranavg5526/Reusable-Formal-Verification-of-DAG-based-Consensus
+    commit: 9e4c9629eb283c7c34b6ffcf7956bc72a3e26e5d
+    pinned_url: https://github.com/pranavg5526/Reusable-Formal-Verification-of-DAG-based-Consensus/tree/9e4c9629eb283c7c34b6ffcf7956bc72a3e26e5d
+    license: {status: pass, expression: BSD-3-Clause}
+    repository_verdict: reject_no_exact_finite_tlc_cfg
+
+  - repository: czhang-fm/Gasper-TLA-
+    commit: 0e33298a98756281f4445598e8d8027e4a550e06
+    pinned_url: https://github.com/czhang-fm/Gasper-TLA-/tree/0e33298a98756281f4445598e8d8027e4a550e06
+    license: {status: pass, expression: Apache-2.0}
+    repository_verdict: reject_no_exact_finite_cfg

@@ -1187,6 +1187,17 @@ the entire benchmark is finished.
   129,800). The first three are quota-matched ready replacements. Keep Bully
   as a reserve because its upstream `RandomSubset` makes the explored graph
   vary between runs; do not repair or rewrite that transition semantics.
+- [x] Complete a fresh parallel GitHub search over consensus, reconfiguration,
+  membership, clocks, storage, and replication repositories. Forty-nine fresh
+  repositories or source surfaces received deep review. Seven exact-ready
+  surfaces across six independent lineages remain as import candidates: a
+  pre-AI Zcash block-synchronization model, two linked Scalecube election
+  surfaces, vector clocks, refined gossip, MongoDB secondary range deletion,
+  and Venice LeapFrog divergence detection. The two Scalecube surfaces count
+  as one lineage. Direct Raft, Chatmail membership, Venice leader-follower,
+  and Raft LeaseGuard sources exceeded the unchanged 600-second limit and were
+  rejected without reducing their upstream scopes. These candidates do not
+  reduce the 12 replacement slots until they are imported and validated.
 - [x] The fast-fill phase is complete: all 150 selected tasks are source-ready
   and all source-ineligible placeholders are replaced. Run the first complete
   pass@1 immediately after all exact semantic bindings are validated, and
