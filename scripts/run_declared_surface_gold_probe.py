@@ -75,6 +75,9 @@ NULLARY_MODEL_VALUE_OVERRIDE_RETRY_MODE = (
 CONFIG_BINDING_RETRY_MODE = "audited_source_grounded_config_bindings_v1"
 SANY_OPERATOR_EXPORT_MODE = "source_grounded_sany_operator_export_v1"
 CONFIGURED_SPEC_ALIAS_MODE = "source_grounded_configured_spec_alias_v1"
+EXPORTED_CONFIGURED_SPEC_MODE = (
+    "source_grounded_transitive_configured_spec_export_v1"
+)
 SANY_OPERATOR_EXPORT_RANK_LIMIT = 18
 SANY_OPERATOR_EXPORT_MODULE = "SemanticOperatorExportPreflight"
 ALL_PARSER_SUPPORTED_SURFACES_MODE = (
@@ -1038,6 +1041,82 @@ def _root_operator_body(
     }
 
 
+def _reachable_unqualified_export_inventory(
+    probe: dict[str, Any],
+    *,
+    root: Path,
+    inventory: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Return exact public exports through EXTENDS or bare unnamed INSTANCE.
+
+    Named instances are excluded by _module_export_edges. Unnamed instances
+    with substitutions fail closed there because substitutions can alter the
+    exported operator body.
+    """
+
+    modules = {item["module"]: item for item in inventory}
+    root_module = probe["module_name"]
+    if root_module not in modules:
+        raise ValueError("root module is absent from pinned closure")
+    paths: dict[str, list[dict[str, str]]] = {root_module: []}
+    queue = [root_module]
+    while queue:
+        module = queue.pop(0)
+        text = _outer_module_text(
+            (root / modules[module]["local_path"]).read_text(encoding="utf-8")
+        )
+        for edge in _module_export_edges(text):
+            dependency = edge["module"]
+            if dependency not in modules:
+                continue
+            candidate = [
+                *paths[module],
+                {"from": module, "kind": edge["kind"], "to": dependency},
+            ]
+            if dependency not in paths:
+                paths[dependency] = candidate
+                queue.append(dependency)
+    return [{**modules[module], "export_path": paths[module]} for module in paths]
+
+
+def _exported_configured_spec_body(
+    probe: dict[str, Any],
+    name: str,
+    *,
+    root: Path,
+    inventory: list[dict[str, Any]],
+) -> tuple[str, dict[str, Any]]:
+    """Resolve one configured spec uniquely from the public source closure."""
+
+    candidates: list[tuple[str, dict[str, Any], dict[str, Any]]] = []
+    for item in _reachable_unqualified_export_inventory(
+        probe, root=root, inventory=inventory
+    ):
+        text = _outer_module_text(
+            (root / item["local_path"]).read_text(encoding="utf-8")
+        )
+        definitions = _root_operator_definitions(text).get(name, [])
+        for definition in definitions:
+            if definition["arity"] == 0:
+                candidates.append((text, item, definition))
+    if len(candidates) != 1:
+        raise ValueError(
+            "configured specification is not one uniquely exported nullary "
+            f"operator: {name}"
+        )
+    text, item, _ = candidates[0]
+    body, definition = _root_operator_body(text, name)
+    return body, {
+        **definition,
+        "mode": EXPORTED_CONFIGURED_SPEC_MODE,
+        "resolution": "transitive_unqualified_export",
+        "module": item["module"],
+        "source_path": item["local_path"],
+        "source_sha256": item["sha256"],
+        "export_path": item["export_path"],
+    }
+
+
 def _decompose_spec_body(body: str) -> tuple[list[str], list[str]]:
     """Recognize only the canonical ``Init /\\ [][Next]_vars`` prefix."""
 
@@ -1064,6 +1143,7 @@ def _resolve_operator_path(
     *,
     root: Path,
     inventory: list[dict[str, Any]],
+    allow_unnamed_instance_exports: bool = False,
 ) -> dict[str, Any]:
     """Resolve an unqualified export or one unsubstituted named INSTANCE path."""
 
@@ -1074,7 +1154,14 @@ def _resolve_operator_path(
     )
     if len(path) == 1:
         candidates: list[dict[str, Any]] = []
-        for item in _reachable_extends_inventory(probe, root=root):
+        reachable = (
+            _reachable_unqualified_export_inventory(
+                probe, root=root, inventory=inventory
+            )
+            if allow_unnamed_instance_exports
+            else _reachable_extends_inventory(probe, root=root)
+        )
+        for item in reachable:
             text = _outer_module_text(
                 (root / item["local_path"]).read_text(encoding="utf-8")
             )
@@ -1088,12 +1175,21 @@ def _resolve_operator_path(
         found = candidates[0]
         return {
             "path": path,
-            "resolution": "reachable_extends_export",
+            "resolution": (
+                "reachable_unqualified_export"
+                if allow_unnamed_instance_exports
+                else "reachable_extends_export"
+            ),
             "module": found["module"],
             "source_path": found["local_path"],
             "source_sha256": found["sha256"],
             "source_line": found["line"],
             "source_text": found["text"],
+            **(
+                {"export_path": found["export_path"]}
+                if allow_unnamed_instance_exports
+                else {}
+            ),
             "nullary": True,
         }
     if len(path) != 2:
@@ -1166,16 +1262,35 @@ def infer_audited_configured_spec_aliases(
     if sha256(config_bytes) != probe["config_sha256"]:
         raise ValueError(f"{probe['task_id']}: config hash drift")
     configured = _configured_specification_evidence(config_bytes.decode("utf-8"))
-    body, definition = _root_operator_body(
-        _outer_module_text(source_bytes.decode("utf-8")), configured["name"]
-    )
-    init_path, next_path = _decompose_spec_body(body)
     inventory = _imported_module_inventory(probe, root=root)
+    try:
+        body, definition = _root_operator_body(
+            _outer_module_text(source_bytes.decode("utf-8")), configured["name"]
+        )
+    except ValueError as error:
+        if "not one root nullary operator" not in str(error):
+            raise
+        body, definition = _exported_configured_spec_body(
+            probe,
+            configured["name"],
+            root=root,
+            inventory=inventory,
+        )
+    init_path, next_path = _decompose_spec_body(body)
+    exported_definition = definition.get("mode") == EXPORTED_CONFIGURED_SPEC_MODE
     init_resolution = _resolve_operator_path(
-        probe, init_path, root=root, inventory=inventory
+        probe,
+        init_path,
+        root=root,
+        inventory=inventory,
+        allow_unnamed_instance_exports=exported_definition,
     )
     next_resolution = _resolve_operator_path(
-        probe, next_path, root=root, inventory=inventory
+        probe,
+        next_path,
+        root=root,
+        inventory=inventory,
+        allow_unnamed_instance_exports=exported_definition,
     )
     aliases = {
         "oracle_init_operator_path": init_path,
