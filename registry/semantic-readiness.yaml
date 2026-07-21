@@ -3,7 +3,7 @@ inventory_version: semantic-evidence-150-v1
 generated_at: '2026-07-21'
 source_slate:
   path: registry/scored-slate.yaml
-  sha256: 208ee78c562214aae16f91fc2e29016f80f79e5780c482005c01328022c5ea66
+  sha256: b739e92383bf22b9b734fa18f26577d229695ca250889ed00b5a868fad3f5eae
   slate_version: breadth-calibration-150-v1
 policy:
   basis: 'Committed HEAD package evidence only: imported oracle root, imported declared
@@ -16,15 +16,15 @@ policy:
 summary:
   tasks: 150
   by_classification:
-    contract_mapping_available: 70
-    bounded_config_available: 70
+    contract_mapping_available: 69
+    bounded_config_available: 71
     oracle_only: 8
     evidence_incomplete: 2
   semantic_blockers:
     missing_imported_config: 10
-    missing_observable_interface: 102
-    missing_finite_evaluation_dossier: 87
-    missing_semantic_contract: 80
+    missing_observable_interface: 103
+    missing_finite_evaluation_dossier: 88
+    missing_semantic_contract: 81
   release_blockers:
     license_pending_private_calibration_only: 6
 tasks:
@@ -787,36 +787,6 @@ tasks:
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
     contract is sufficient for candidate/oracle comparison.
-- task_id: btree-key-value-store-core
-  domain: concurrent
-  category: concurrent_data_structures
-  manifest_path: breadth-tasks/btree-key-value-store-core/breadth-task.yaml
-  classification: contract_mapping_available
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: specifications/btree/kvstore.tla
-      local_path: breadth-tasks/btree-key-value-store-core/upstream/specifications/btree/kvstore.tla
-      sha256: c1131a8591f91c110f2a739dc91d20564542ac6f201d5b76be581e485cfbb376
-    imported_configs:
-      count: 1
-      files:
-      - upstream_path: specifications/btree/kvstore.cfg
-        local_path: breadth-tasks/btree-key-value-store-core/upstream/specifications/btree/kvstore.cfg
-        sha256: 7b0120df31cb29eb12fa2a8a6f3b7e355921e58268b4d27384c1a94978e7246a
-    observable_interface:
-      present: true
-      path: breadth-tasks/btree-key-value-store-core/observable-interface.yaml
-    finite_evaluation_dossier:
-      present: true
-      path: breadth-tasks/btree-key-value-store-core/finite-evaluation-dossier.yaml
-    semantic_contract:
-      present: true
-      path: breadth-tasks/btree-key-value-store-core/semantic-contract.yaml
-  semantic_blockers: []
-  release_blockers: []
-  next_action: Run a deterministic semantic smoke evaluation and audit whether the
-    contract is sufficient for candidate/oracle comparison.
 - task_id: byzantine-paxos-consensus
   domain: distributed
   category: byzantine_agreement_broadcast
@@ -963,39 +933,6 @@ tasks:
       - upstream_path: tla/consensus/MCabs.cfg
         local_path: breadth-tasks/ccf-abstract-consensus/upstream/tla/consensus/MCabs.cfg
         sha256: a51ace07968d2b1f391ae4b1625b3670fd6156da9c71cc929bfdfe6bf37fd80e
-    observable_interface:
-      present: false
-      path: null
-    finite_evaluation_dossier:
-      present: false
-      path: null
-    semantic_contract:
-      present: false
-      path: null
-  semantic_blockers:
-  - missing_observable_interface
-  - missing_finite_evaluation_dossier
-  - missing_semantic_contract
-  release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
-- task_id: ccf-consistency-generic
-  domain: distributed
-  category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/ccf-consistency-generic/breadth-task.yaml
-  classification: bounded_config_available
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: tla/consistency/Consistency.tla
-      local_path: breadth-tasks/ccf-consistency-generic/upstream/tla/consistency/Consistency.tla
-      sha256: b934df795700e4e765ad3b342cd0896ea06122f960636eb94cbe5d4b15ffbadd
-    imported_configs:
-      count: 1
-      files:
-      - upstream_path: tla/consistency/Consistency.cfg
-        local_path: breadth-tasks/ccf-consistency-generic/upstream/tla/consistency/Consistency.cfg
-        sha256: 8362e2bef330d27fd0ca19d267ad5ce690f5c9632fcc83b381253c8243862f39
     observable_interface:
       present: false
       path: null
@@ -2345,6 +2282,39 @@ tasks:
   release_blockers: []
   next_action: Curate an observable interface and finite evaluation dossier before
     attempting candidate/oracle semantic comparison.
+- task_id: fortress-rollback-input-queue
+  domain: concurrent
+  category: concurrent_data_structures
+  manifest_path: breadth-tasks/fortress-rollback-input-queue/breadth-task.yaml
+  classification: bounded_config_available
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: specs/tla/InputQueue.tla
+      local_path: breadth-tasks/fortress-rollback-input-queue/upstream/specs/tla/InputQueue.tla
+      sha256: c31cd28c08707e2d657361baa48ee6163d8ec9fcb66ec21a4ee4600cc6485507
+    imported_configs:
+      count: 1
+      files:
+      - upstream_path: specs/tla/InputQueue.cfg
+        local_path: breadth-tasks/fortress-rollback-input-queue/upstream/specs/tla/InputQueue.cfg
+        sha256: dc5e74b521ad02ca2b7680922d07cb12f54ea82d7eb9c73248b4a6f6c3a8cd79
+    observable_interface:
+      present: false
+      path: null
+    finite_evaluation_dossier:
+      present: false
+      path: null
+    semantic_contract:
+      present: false
+      path: null
+  semantic_blockers:
+  - missing_observable_interface
+  - missing_finite_evaluation_dossier
+  - missing_semantic_contract
+  release_blockers: []
+  next_action: Curate an observable interface and finite evaluation dossier before
+    attempting candidate/oracle semantic comparison.
 - task_id: hazmat-secret-store-recovery
   domain: concurrent
   category: concurrent_transactions_misc
@@ -3158,6 +3128,39 @@ tasks:
       - upstream_path: specifications/c1cs/APc1cs.cfg
         local_path: breadth-tasks/one-communication-step-consensus/upstream/specifications/c1cs/APc1cs.cfg
         sha256: 66da9a9c13e1f1d22c238460fbf381c438961ecc073ee6b225a6b358671da0ff
+    observable_interface:
+      present: false
+      path: null
+    finite_evaluation_dossier:
+      present: false
+      path: null
+    semantic_contract:
+      present: false
+      path: null
+  semantic_blockers:
+  - missing_observable_interface
+  - missing_finite_evaluation_dossier
+  - missing_semantic_contract
+  release_blockers: []
+  next_action: Curate an observable interface and finite evaluation dossier before
+    attempting candidate/oracle semantic comparison.
+- task_id: one-shot-primary-backup-replication
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  manifest_path: breadth-tasks/one-shot-primary-backup-replication/breadth-task.yaml
+  classification: bounded_config_available
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: spec.tla
+      local_path: breadth-tasks/one-shot-primary-backup-replication/upstream/spec.tla
+      sha256: fd6ea2633d27bc1201a5420ec9f049c7fc8034019f47a99bb09671bf664c95d3
+    imported_configs:
+      count: 1
+      files:
+      - upstream_path: spec.cfg
+        local_path: breadth-tasks/one-shot-primary-backup-replication/upstream/spec.cfg
+        sha256: f25dabf142b9c5b8a4acde12edfbeb7596ca21ad16d1ee22a6275d98bc8074dd
     observable_interface:
       present: false
       path: null

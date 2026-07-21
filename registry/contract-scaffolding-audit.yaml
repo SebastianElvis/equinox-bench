@@ -3,7 +3,7 @@ audit_version: contract-scaffolding-surface-150-v1
 generated_at: '2026-07-21'
 source_slate:
   path: registry/scored-slate.yaml
-  sha256: 208ee78c562214aae16f91fc2e29016f80f79e5780c482005c01328022c5ea66
+  sha256: b739e92383bf22b9b734fa18f26577d229695ca250889ed00b5a868fad3f5eae
   slate_version: breadth-calibration-150-v1
 policy:
   basis: Committed HEAD bytes of each imported root and structured prompt Observable
@@ -17,9 +17,9 @@ summary:
   tasks: 150
   parser_supported: 147
   parser_unsupported: 3
-  semantic_contract_present: 70
-  remaining_without_contract: 80
-  high_confidence_without_contract: 47
+  semantic_contract_present: 69
+  remaining_without_contract: 81
+  high_confidence_without_contract: 48
   by_classification:
     high_confidence_declared_surface: 110
     partial_declared_surface_mentions: 11
@@ -2253,88 +2253,6 @@ tasks:
     path: breadth-tasks/bounded-btree-operations/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
-- task_id: btree-key-value-store-core
-  domain: concurrent
-  category: concurrent_data_structures
-  manifest_path: breadth-tasks/btree-key-value-store-core/breadth-task.yaml
-  root:
-    upstream_path: specifications/btree/kvstore.tla
-    local_path: breadth-tasks/btree-key-value-store-core/upstream/specifications/btree/kvstore.tla
-    sha256: c1131a8591f91c110f2a739dc91d20564542ac6f201d5b76be581e485cfbb376
-    module_name: kvstore
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - Keys
-    - MISSING
-    - NIL
-    - Vals
-    variables:
-    - args
-    - dict
-    - op
-    - ret
-    - state
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/btree-key-value-store-core/PROMPT.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - Absent
-    - Actions
-    - Constants
-    - DeleteReq
-    - DeleteResp
-    - Expose
-    - GetReq
-    - GetResp
-    - Init
-    - InsertReq
-    - InsertResp
-    - Keys
-    - MISSING
-    - NIL
-    - Next
-    - Operators
-    - Ops
-    - Present
-    - Spec
-    - TypeOK
-    - UpdateReq
-    - UpdateResp
-    - Vals
-    - Variables
-    - args
-    - dict
-    - exactly
-    - key
-    - op
-    - ret
-    - state
-    - val
-    mentioned_constants:
-    - Keys
-    - MISSING
-    - NIL
-    - Vals
-    mentioned_variables:
-    - args
-    - dict
-    - op
-    - ret
-    - state
-    missing_constants: []
-    missing_variables: []
-    coverage:
-      mentioned: 9
-      declared: 9
-  classification: high_confidence_declared_surface
-  semantic_contract_evidence:
-    present: true
-    path: breadth-tasks/btree-key-value-store-core/semantic-contract.yaml
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
 - task_id: byzantine-paxos-consensus
   domain: distributed
   category: byzantine_agreement_broadcast
@@ -2739,75 +2657,6 @@ tasks:
       mentioned: 0
       declared: 3
   classification: no_declared_surface_mentions
-  semantic_contract_evidence:
-    present: false
-    path: null
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
-- task_id: ccf-consistency-generic
-  domain: distributed
-  category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/ccf-consistency-generic/breadth-task.yaml
-  root:
-    upstream_path: tla/consistency/Consistency.tla
-    local_path: breadth-tasks/ccf-consistency-generic/upstream/tla/consistency/Consistency.tla
-    sha256: b934df795700e4e765ad3b342cd0896ea06122f960636eb94cbe5d4b15ffbadd
-    module_name: Consistency
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants: []
-    variables:
-    - action
-    - history
-    - ledgerBranches
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/ccf-consistency-generic/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - AllCommittedObservedRoInv
-    - AppendOtherTxnAction
-    - HistoryTypeOK
-    - Init
-    - LedgerTypeOK
-    - LedgersMonoProp
-    - Names
-    - Next
-    - Required
-    - RoTxRequestAction
-    - RoTxResponseAction
-    - RwTxExecuteAction
-    - RwTxRequestAction
-    - RwTxResponseAction
-    - Spec
-    - StatusCommittedResponseAction
-    - StatusInvalidResponseAction
-    - TruncateLedgerAction
-    - TypeOK
-    - Variables
-    - action
-    - actions
-    - and
-    - are
-    - exact
-    - history
-    - i
-    - ledgerBranches
-    - operators
-    - order
-    - parameter
-    mentioned_constants: []
-    mentioned_variables:
-    - action
-    - history
-    - ledgerBranches
-    missing_constants: []
-    missing_variables: []
-    coverage:
-      mentioned: 3
-      declared: 3
-  classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: false
     path: null
@@ -6678,6 +6527,150 @@ tasks:
     path: null
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
+- task_id: fortress-rollback-input-queue
+  domain: concurrent
+  category: concurrent_data_structures
+  manifest_path: breadth-tasks/fortress-rollback-input-queue/breadth-task.yaml
+  root:
+    upstream_path: specs/tla/InputQueue.tla
+    local_path: breadth-tasks/fortress-rollback-input-queue/upstream/specs/tla/InputQueue.tla
+    sha256: c31cd28c08707e2d657361baa48ee6163d8ec9fcb66ec21a4ee4600cc6485507
+    module_name: InputQueue
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants:
+    - MAX_FRAME
+    - NULL_FRAME
+    - QUEUE_LENGTH
+    variables:
+    - firstIncorrectFrame
+    - frameDelay
+    - freezeFrame
+    - frozen
+    - head
+    - inputs
+    - lastAddedFrame
+    - lastConfirmedInput
+    - lastRequestedFrame
+    - length
+    - tail
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/fortress-rollback-input-queue/PROMPT.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Actions
+    - AddInput
+    - AddRemoteInput
+    - BlankInput
+    - BufferIndex
+    - ConfirmedInputAt
+    - Constants
+    - DiscardConfirmed
+    - Do
+    - Expose
+    - FIFOOrdering
+    - Frame
+    - Freeze
+    - FreezeAt
+    - FreezeFrameHonest
+    - FrozenValueDeterminism
+    - GetInput
+    - HasConfirmedInputAt
+    - IncorrectEventuallyCleared
+    - Init
+    - Input
+    - InputValue
+    - LengthConsistent
+    - MAX_FRAME
+    - Mod
+    - NULL_FRAME
+    - Next
+    - NextIndex
+    - NoBufferOverflow
+    - NoFrameGaps
+    - Predicates
+    - PrevIndex
+    - Properties
+    - QUEUE_LENGTH
+    - QueueIndexValid
+    - QueueLengthBounded
+    - ResetPrediction
+    - SafetyInvariant
+    - SetFrameDelay
+    - SetFrozenValueAt
+    - Spec
+    - StateConstraint
+    - TypeInvariant
+    - Types
+    - Variables
+    - You
+    - a
+    - action
+    - add
+    - and
+    - auxiliary
+    - exactly
+    - f
+    - firstIncorrectFrame
+    - frame
+    - frameDelay
+    - freezeFrame
+    - frozen
+    - head
+    - helpers
+    - i
+    - input
+    - inputs
+    - lastAddedFrame
+    - lastConfirmedInput
+    - lastRequestedFrame
+    - length
+    - listed
+    - may
+    - n
+    - names
+    - newDelay
+    - not
+    - omit
+    - operator
+    - or
+    - rename
+    - source
+    - tail
+    - these
+    - upToFrame
+    - variable
+    - variables
+    - vars
+    mentioned_constants:
+    - MAX_FRAME
+    - NULL_FRAME
+    - QUEUE_LENGTH
+    mentioned_variables:
+    - firstIncorrectFrame
+    - frameDelay
+    - freezeFrame
+    - frozen
+    - head
+    - inputs
+    - lastAddedFrame
+    - lastConfirmedInput
+    - lastRequestedFrame
+    - length
+    - tail
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 14
+      declared: 14
+  classification: high_confidence_declared_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
 - task_id: hazmat-secret-store-recovery
   domain: concurrent
   category: concurrent_transactions_misc
@@ -9393,6 +9386,117 @@ tasks:
     coverage:
       mentioned: 10
       declared: 10
+  classification: high_confidence_declared_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
+- task_id: one-shot-primary-backup-replication
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  manifest_path: breadth-tasks/one-shot-primary-backup-replication/breadth-task.yaml
+  root:
+    upstream_path: spec.tla
+    local_path: breadth-tasks/one-shot-primary-backup-replication/upstream/spec.tla
+    sha256: fd6ea2633d27bc1201a5420ec9f049c7fc8034019f47a99bb09671bf664c95d3
+    module_name: spec
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants: []
+    variables:
+    - action
+    - clientPrimary
+    - crashed
+    - fifo
+    - nextGUID
+    - responses
+    - servers
+    - value
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/one-shot-primary-backup-replication/PROMPT.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Actions
+    - Agreement
+    - CLIENT
+    - ClientGiveup
+    - ClientSend
+    - ClientSucceed
+    - Constants
+    - Constructors
+    - Do
+    - Expose
+    - Fail
+    - Init
+    - Inv
+    - Next
+    - NotifyFail
+    - NullInt
+    - NullStr
+    - PrimaryBeginUpdate
+    - PrimaryCompleteUpdate
+    - Properties
+    - ReceiveResponse
+    - ReceiveSync
+    - SERVERS
+    - State
+    - TargetValue
+    - Variables
+    - You
+    - _response
+    - _sync
+    - _updateHist
+    - a
+    - action
+    - add
+    - and
+    - auxiliary
+    - clientPrimary
+    - crashed
+    - exactly
+    - fifo
+    - guid
+    - helper
+    - listed
+    - may
+    - names
+    - nextGUID
+    - not
+    - omit
+    - operator
+    - operators
+    - or
+    - predicate
+    - rename
+    - response
+    - responses
+    - servers
+    - source
+    - sync
+    - tags
+    - these
+    - updateHist
+    - value
+    - variable
+    - variables
+    mentioned_constants: []
+    mentioned_variables:
+    - action
+    - clientPrimary
+    - crashed
+    - fifo
+    - nextGUID
+    - responses
+    - servers
+    - value
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 8
+      declared: 8
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: false

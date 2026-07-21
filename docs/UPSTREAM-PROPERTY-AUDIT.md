@@ -37,8 +37,8 @@ from Git. It records config hashes and extracts `INVARIANT(S)` and
 prefixed forms such as `PCTypeOK`, are excluded.
 
 Two independent audits reviewed the earlier distributed and concurrent halves.
-Their classifications agree with all 143 unchanged tasks in the current
-generated audit. The seven replacements were separately checked by their import
+Their classifications agree with all 141 unchanged tasks in the current
+generated audit. The nine replacements were separately checked by their import
 agents and exhaustive TLC runs.
 
 Evidence:
@@ -51,21 +51,21 @@ Evidence:
 
 | Classification | Tasks |
 |---|---:|
-| Meaningful configured property | 131 |
+| Meaningful configured property | 133 |
 | Missing imported config | 10 |
-| Type-only configured checks | 6 |
-| Config present but no property directive | 3 |
+| Type-only configured checks | 5 |
+| Config present but no property directive | 2 |
 | Unresolved config syntax | 0 |
-| **Requires replacement or further source evidence** | **19** |
+| **Requires replacement or further source evidence** | **17** |
 
-The 19-task gap by fixed category is:
+The 17-task gap by fixed category is:
 
 | Category | Gaps |
 |---|---:|
 | Weak memory | 6 |
 | Byzantine agreement and broadcast | 3 |
-| Transactions, storage, replication, and consistency | 4 |
-| Concurrent data structures | 2 |
+| Transactions, storage, replication, and consistency | 3 |
+| Concurrent data structures | 1 |
 | Election, membership, clocks, snapshots, and termination | 2 |
 | Reconfiguration, topology, and coordination | 1 |
 | Memory reclamation | 1 |
@@ -82,7 +82,6 @@ The 19-task gap by fixed category is:
 
 ### Type-only configs
 
-- `btree-key-value-store-core`
 - `crash-fault-folklore-broadcast`
 - `distributed-spanning-tree`
 - `paxos-commit-protocol`
@@ -91,14 +90,13 @@ The 19-task gap by fixed category is:
 
 ### Configs with no enabled correctness property
 
-- `ccf-consistency-generic`
 - `dfinity-ledger-archive`
 - `herlihy-wing-prophecy-queue`
 
 ## Effect on source selection
 
 The previous 16-task replacement estimate was incomplete. The corrected audit
-found 26 slots. Seven are now replaced without changing quotas:
+found 26 slots. Nine are now replaced without changing quotas:
 
 1. Julia scheduler wakeup for scheduling;
 2. cf1s for consensus;
@@ -107,6 +105,8 @@ found 26 slots. Seven are now replaced without changing quotas:
 5. Wasp Bracha reliable broadcast;
 6. Wasp asynchronous verifiable secret sharing;
 7. Evolv-BFT.
+8. one-shot primary-backup replication;
+9. Fortress Rollback input queue.
 
-The current minimum is 19 replacement tasks. The six weak-memory gaps remain
+The current minimum is 17 replacement tasks. The six weak-memory gaps remain
 the largest source problem.
