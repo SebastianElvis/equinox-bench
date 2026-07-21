@@ -425,6 +425,14 @@ def test_audited_config_binding_retry_classifies_v6_failures() -> None:
     )
     tasks = {task["task_id"]: task for task in report["tasks"]}
 
+    inventory = module._imported_module_inventory(
+        tasks["pingcap-distributed-transaction"]
+    )
+    assert {item["module"] for item in inventory} == {
+        "DistributedTransaction",
+        "Test1",
+    }
+
     pingcap, pingcap_evidence = module.infer_audited_config_bindings(
         tasks["pingcap-distributed-transaction"]
     )

@@ -967,6 +967,12 @@ the entire benchmark is finished.
   the pinned imported module closure, and retains exact state/action
   constraints. This is an evaluator adapter, not a source repair, and unlocks
   direct binding for several upstream packages that TLC already supports.
+- [x] Scope same-stem config-entry wrappers to the active TLC configuration.
+  Multi-config upstream packages may contain one wrapper per config; an
+  unrelated broken sibling wrapper must not change the active root/config
+  closure. The adapter now includes only the exact same-stem wrapper and its
+  reachable protocol modules, with all hashes still checked. This removes the
+  PingCAP Test4 source defect from Test1/Test3 evaluation without editing it.
 - [x] Replace the coarse semantic-readiness classification with independent
   per-task lifecycle axes and hash-linked evidence. Do not infer calibration
   from artifact presence. The first v2 snapshot records 74 contracts, 65

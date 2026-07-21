@@ -172,6 +172,15 @@ def _imported_module_inventory(
     filenames: set[str] = set()
     module_names: set[str] = set()
     module_roles = {"root", "dependency", "external_dependency"}
+    config_entry_paths = {
+        Path(str(item["local_path"])).with_suffix(".tla").as_posix()
+        for item in manifest.get("local_files", [])
+        if item.get("role") == "config"
+        and isinstance(item.get("local_path"), str)
+    }
+    active_config_entry = Path(probe["config_local_path"]).with_suffix(
+        ".tla"
+    ).as_posix()
     for item in manifest.get("local_files", []):
         if item.get("role") not in module_roles or not str(
             item.get("local_path", "")
@@ -183,6 +192,15 @@ def _imported_module_inventory(
             raise ValueError(
                 f"{probe['task_id']}: imported spec lacks path/hash evidence"
             )
+        if (
+            local_path in config_entry_paths
+            and local_path != active_config_entry
+        ):
+            # Some upstream packages ship one wrapper module per config. Only
+            # the exact same-stem wrapper is part of this TLC run. Unrelated
+            # wrappers must not create module collisions or make a broken
+            # sibling config affect the active source/config pair.
+            continue
         path = package / local_path
         if path.is_symlink() or not path.is_file():
             raise ValueError(
