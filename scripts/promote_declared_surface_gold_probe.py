@@ -38,7 +38,7 @@ from tla_agent_bench.breadth_semantic import (  # noqa: E402
 
 MODULE_HEADER = re.compile(
     rb"(?m)^[ \t]*-{4,}[ \t]+MODULE[ \t]+"
-    rb"([A-Za-z][A-Za-z0-9_]*)[ \t]+-{4,}[ \t]*$"
+    rb"([A-Za-z][A-Za-z0-9_]*)[ \t]+-{4,}[ \t]*\r?$"
 )
 
 
