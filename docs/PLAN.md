@@ -964,6 +964,12 @@ the entire benchmark is finished.
   meaningful configured property. Cache-coherence and sequentially consistent
   cache models were rejected rather than counted as weak memory. All six slots
   remain open.
+- [x] Complete an additional mixed GitHub replacement audit over six
+  repositories. No source is admitted: four repositories have no reusable
+  license, Promscale exceeds the unchanged-config screening limit and has a
+  stale PlusCal translation, and the MIT-licensed U2PC repository lacks enough
+  independent protocol prose for an NL task. These are source-gate decisions;
+  no protocol behavior was repaired or inferred from TLA+ code.
 - [x] Complete the second transaction/storage and memory-reclamation GitHub
   search. The human-authored Succinct Atomic Swap model and the minimalstdlib
   lock-free skip-list reclamation model pass every strict source gate with
