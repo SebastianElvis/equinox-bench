@@ -46,8 +46,10 @@ classifies all 150 as meaningful. The new cactus task uses exact embedded
 admission requires positive line coverage from its pinned exhaustive run. The
 contract audit records 87 task contracts and 63 remaining bindings. This
 completes the first source collection pass, but not source acceptance or
-semantic calibration. Zero tasks are eligible for official scoring. Curators
-must not manufacture
+semantic calibration. Sixty-eight tasks have exact bidirectional identity,
+19 have unvalidated mechanical contracts, and 63 have no contract. All 150
+calibration decisions remain `not_started`, so zero tasks are eligible for
+official scoring. Curators must not manufacture
 finite scopes, transition relations, or invariants to speed up that work. The
 immediate objective is to bind the remaining tasks and continue diagnostic
 frontier runs while calibration proceeds.
@@ -1371,6 +1373,12 @@ the entire benchmark is finished.
   The selected set has 87 contracts and 63 remaining bindings. The next queue
   contains 48 distributed and 15 concurrent tasks. Semantic lifecycle refresh
   remains separate because it reads only committed audit inputs.
+- [x] Refresh the per-task lifecycle registry from the committed final-slate
+  audits. It records 68 exact mechanical bindings, 19 present but unvalidated
+  bindings, and 63 absent bindings. All 150 replacement states are now
+  `not_needed`; all 150 calibration decisions remain `not_started`; official
+  eligibility remains zero. Simple diagnostics report 17 pass, 66 partial,
+  and 67 fail, but these values remain diagnostic-only.
 - [ ] Thirty public development tasks completed.
 - [ ] All 150 private scored tasks are calibration-ready and release-complete.
 - [ ] Final lineage deduplication and upstream-version accounting validated.

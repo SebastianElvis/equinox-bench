@@ -3,15 +3,15 @@ inventory_version: semantic-readiness-150-v4
 generated_at: '2026-07-21'
 source_slate:
   path: registry/scored-slate.yaml
-  sha256: ce5fbea461cf5fd1e1b5fd09ffb5e05b0da17196e5d0cd9193bad1653f4942cf
+  sha256: 741dea470772710adbebb52d57cbd8ce4067b553637c298ca7facb76d8a8c8b4
   slate_version: breadth-calibration-150-v1
 property_audit:
   path: registry/upstream-property-audit-v1.yaml
-  sha256: d22c0baaf0388bcbb2413dd175ae864a48d68f642690bc7c1a5723cbfb06876a
+  sha256: 287895d914d51849fff22faec9883bf8c01fa170076384aeb31dccebc4703ca9
   audit_version: upstream-property-audit-v1
 source_diagnostic_dispositions:
   path: registry/source-diagnostic-dispositions.yaml
-  sha256: bbea086ccb22e5388367b95b6c999049061a5de55ba6cb1ca4dcd7b8968bf141
+  sha256: b043e1968a0d1a01f3089dd65697273e3c6a732b32ffa2b4e4220d2393ef53bc
   diagnostic_only: true
 calibration_decisions:
   path: registry/calibration-decisions.yaml
@@ -31,35 +31,35 @@ policy:
 summary:
   tasks: 150
   by_classification:
-    contract_mapping_available: 92
+    contract_mapping_available: 87
     bounded_config_available: 52
-    evidence_incomplete: 6
+    evidence_incomplete: 11
   semantic_blockers:
     missing_observable_interface: 91
-    missing_finite_evaluation_dossier: 95
-    missing_semantic_contract: 58
+    missing_finite_evaluation_dossier: 98
+    missing_semantic_contract: 63
   release_blockers: {}
   lifecycle:
     source_readiness:
-      bounded_config_imported: 43
-      runtime_verified: 107
+      bounded_config_imported: 39
+      runtime_verified: 111
     simple_diagnostics:
       states:
-        fail: 70
+        fail: 67
         partial: 66
-        pass: 14
+        pass: 17
       profiles:
         generous_v1: 148
         mismatch: 2
       reason_codes:
-        action_coverage_missing: 20
-        basic_non_vacuity_failed: 22
+        action_coverage_missing: 19
+        basic_non_vacuity_failed: 21
         profile_mismatch: 2
-        required_action_reachability_failed: 29
-        required_action_reachability_not_run: 105
+        required_action_reachability_failed: 30
+        required_action_reachability_not_run: 100
         required_api_unavailable: 91
         sany_failed: 2
-        tlc_nonzero: 26
+        tlc_nonzero: 22
         tlc_not_attempted: 2
         tlc_timeout: 16
       gates:
@@ -69,46 +69,43 @@ summary:
           fail: 2
           pass: 148
         original_tlc:
-          fail: 43
-          pass: 107
+          fail: 39
+          pass: 111
         required_api:
           not_run: 91
           pass: 59
         action_coverage_observed:
-          fail: 20
-          pass: 130
+          fail: 19
+          pass: 131
         required_action_reachability:
-          fail: 29
-          not_run: 105
-          pass: 16
+          fail: 30
+          not_run: 100
+          pass: 20
         basic_non_vacuity:
-          fail: 22
-          pass: 128
+          fail: 21
+          pass: 129
     source_diagnostic_disposition:
-      clean: 107
-      expected_counterexample: 6
+      clean: 111
+      expected_counterexample: 7
       general_adapter_pending: 16
       high_resource_retry_pending: 16
-      replace_source_defect: 4
-      tool_incompatible: 1
     frontier_diagnostics:
-      agent_error: 2
+      agent_error: 3
       completed: 4
-      not_recorded: 144
+      not_recorded: 143
     mechanical_binding:
-      absent: 58
-      exact: 69
-      present_unvalidated: 23
+      absent: 63
+      exact: 68
+      present_unvalidated: 19
     exact_source_identity:
       evaluator_infrastructure: 4
-      exact_config_pass: 69
-      legacy_pass_needs_exact_config_review: 10
-      not_run: 67
+      exact_config_pass: 68
+      legacy_pass_needs_exact_config_review: 9
+      not_run: 69
     calibration:
       not_started: 150
     replacement:
-      not_needed: 145
-      search_required: 5
+      not_needed: 150
     official_eligible: 0
 tasks:
 - task_id: aiorwlock-current-production
@@ -2788,6 +2785,203 @@ tasks:
       - exact_source_identity_not_passed
       - calibration_not_accepted
       - source_high_resource_retry_pending
+- task_id: byzantine-paxos-vote-proof
+  domain: distributed
+  category: byzantine_agreement_broadcast
+  manifest_path: breadth-tasks/byzantine-paxos-vote-proof/breadth-task.yaml
+  classification: evidence_incomplete
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: specifications/byzpaxos/VoteProof.tla
+      local_path: breadth-tasks/byzantine-paxos-vote-proof/upstream/specifications/byzpaxos/VoteProof.tla
+      sha256: 89f9ca0345801ed0834542c1332bc2b6bb3feb9a95da40d750793e8948d696da
+    imported_configs:
+      count: 1
+      files:
+      - upstream_path: specifications/byzpaxos/VoteProof.cfg
+        local_path: breadth-tasks/byzantine-paxos-vote-proof/upstream/specifications/byzpaxos/VoteProof.cfg
+        sha256: 5b0d03e72f8141ae48d179ebba5b5a64867071941a324a0bb73f8a2283eafb7d
+    observable_interface:
+      present: true
+      path: breadth-tasks/byzantine-paxos-vote-proof/observable-interface.yaml
+    finite_evaluation_dossier:
+      present: false
+      path: null
+    semantic_contract: &id053
+      present: false
+      path: null
+  semantic_blockers:
+  - missing_finite_evaluation_dossier
+  - missing_semantic_contract
+  release_blockers: []
+  next_action: Resolve the inconsistent partial evidence set before evaluation.
+  lifecycle:
+    source_readiness:
+      state: runtime_verified
+      meaningful_property: true
+      runtime_report: &id052
+        path: breadth-tasks/byzantine-paxos-vote-proof/source-smoke.json
+        sha256: a4c14d73e1c53d5dcf4f11a1ff7aa1beecba69857cf0a63a99db58de0cf112da
+    simple_diagnostics:
+      state: fail
+      diagnostic_only: true
+      profile:
+        state: generous_v1
+        compliant: true
+        expected: *id003
+        observed:
+          kind: upstream_artifact_smoke_diagnostic
+          toolchain_version: 1.7.4
+          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+          tlc_timeout_seconds_per_config: 600
+          workers: 8
+          max_heap_mb: 16384
+      reason_codes:
+      - required_action_reachability_failed
+      gates:
+        package: pass
+        sany: pass
+        original_tlc: pass
+        required_api: pass
+        action_coverage_observed: pass
+        required_action_reachability: fail
+        basic_non_vacuity: pass
+      report: *id052
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
+    frontier_diagnostics:
+      state: not_recorded
+      runs: []
+    mechanical_binding:
+      state: absent
+      contract: *id053
+      components:
+        observable_state: missing
+        init_next: missing
+        constants_and_finite_config: missing
+        configured_constraints: needs_review
+    exact_source_identity:
+      state: not_run
+      report: null
+      directions: {}
+      error_code: null
+    calibration:
+      state: not_started
+      decision: null
+      blockers:
+      - missing_calibration_decision
+    replacement:
+      state: not_needed
+      reason_codes: []
+    official_score:
+      eligible: false
+      blockers:
+      - mechanical_binding_not_exact
+      - exact_source_identity_not_passed
+      - calibration_not_accepted
+- task_id: cactus-double-buffer
+  domain: concurrent
+  category: concurrent_data_structures
+  manifest_path: breadth-tasks/cactus-double-buffer/breadth-task.yaml
+  classification: evidence_incomplete
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: tla/double_buffer/original/double_buffer.tla
+      local_path: breadth-tasks/cactus-double-buffer/upstream/tla/double_buffer/original/double_buffer.tla
+      sha256: d43b175de7fa3722b7a5476360dbd2196f1cc5e2ff0e7b36ad5d1cfb42d58e30
+    imported_configs:
+      count: 1
+      files:
+      - upstream_path: tla/double_buffer/original/double_buffer.cfg
+        local_path: breadth-tasks/cactus-double-buffer/upstream/tla/double_buffer/original/double_buffer.cfg
+        sha256: 9c7d2829e680eb15c42ee62f3c228bd436de491cef9b52f215c687a6ce63aa65
+    observable_interface:
+      present: true
+      path: breadth-tasks/cactus-double-buffer/observable-interface.yaml
+    finite_evaluation_dossier:
+      present: false
+      path: null
+    semantic_contract: &id055
+      present: false
+      path: null
+  semantic_blockers:
+  - missing_finite_evaluation_dossier
+  - missing_semantic_contract
+  release_blockers: []
+  next_action: Resolve the inconsistent partial evidence set before evaluation.
+  lifecycle:
+    source_readiness:
+      state: runtime_verified
+      meaningful_property: true
+      runtime_report: &id054
+        path: breadth-tasks/cactus-double-buffer/source-smoke.json
+        sha256: fc7f4a26cf3bb39feca1585114f154c9187f4100ae1e40dc1a7d8f107daaa181
+    simple_diagnostics:
+      state: pass
+      diagnostic_only: true
+      profile:
+        state: generous_v1
+        compliant: true
+        expected: *id003
+        observed:
+          kind: upstream_artifact_smoke_diagnostic
+          toolchain_version: 1.7.4
+          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+          tlc_timeout_seconds_per_config: 600
+          workers: 8
+          max_heap_mb: 16384
+      reason_codes: []
+      gates:
+        package: pass
+        sany: pass
+        original_tlc: pass
+        required_api: pass
+        action_coverage_observed: pass
+        required_action_reachability: pass
+        basic_non_vacuity: pass
+      report: *id054
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
+    frontier_diagnostics:
+      state: not_recorded
+      runs: []
+    mechanical_binding:
+      state: absent
+      contract: *id055
+      components:
+        observable_state: missing
+        init_next: missing
+        constants_and_finite_config: missing
+        configured_constraints: needs_review
+    exact_source_identity:
+      state: not_run
+      report: null
+      directions: {}
+      error_code: null
+    calibration:
+      state: not_started
+      decision: null
+      blockers:
+      - missing_calibration_decision
+    replacement:
+      state: not_needed
+      reason_codes: []
+    official_score:
+      eligible: false
+      blockers:
+      - mechanical_binding_not_exact
+      - exact_source_identity_not_passed
+      - calibration_not_accepted
 - task_id: cartesi-optimistic-batch-recovery
   domain: distributed
   category: transactions_storage_replication_consistency
@@ -2811,7 +3005,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id053
+    semantic_contract: &id057
       present: false
       path: null
   semantic_blockers:
@@ -2825,7 +3019,7 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id052
+      runtime_report: &id056
         path: breadth-tasks/cartesi-optimistic-batch-recovery/source-smoke.json
         sha256: 47df9cf1c337b75233ef877d4ee8d311f968dc77927b53e794a2546a75fa08eb
     simple_diagnostics:
@@ -2854,7 +3048,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id052
+      report: *id056
     source_diagnostic_disposition:
       state: general_adapter_pending
       diagnostic_only: true
@@ -2868,7 +3062,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id053
+      contract: *id057
       components:
         observable_state: missing
         init_next: missing
@@ -2917,7 +3111,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id055
+    semantic_contract: &id059
       present: false
       path: null
   semantic_blockers:
@@ -2931,7 +3125,7 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id054
+      runtime_report: &id058
         path: breadth-tasks/cartesi-preemptive-batch-recovery/source-smoke.json
         sha256: 9c8a49e458244e2c67183e482786c675d11c70f86d14a3e2e62d9d777730b47c
     simple_diagnostics:
@@ -2960,7 +3154,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id054
+      report: *id058
     source_diagnostic_disposition:
       state: general_adapter_pending
       diagnostic_only: true
@@ -2974,7 +3168,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id055
+      contract: *id059
       components:
         observable_state: missing
         init_next: missing
@@ -3023,7 +3217,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id057
+    semantic_contract: &id061
       present: false
       path: null
   semantic_blockers:
@@ -3037,7 +3231,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id056
+      runtime_report: &id060
         path: breadth-tasks/ccf-abstract-consensus/source-smoke.json
         sha256: a460c5f3f3a2f610a879ee0ca0a3b3fa6073c67b3b22fa60bfc3181979ef7f1a
     simple_diagnostics:
@@ -3065,7 +3259,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id056
+      report: *id060
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -3077,7 +3271,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id057
+      contract: *id061
       components:
         observable_state: missing
         init_next: missing
@@ -3125,7 +3319,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/ccf-multi-node-consistency/finite-evaluation-dossier.yaml
-    semantic_contract: &id059
+    semantic_contract: &id063
       present: true
       path: breadth-tasks/ccf-multi-node-consistency/semantic-contract.yaml
   semantic_blockers:
@@ -3137,7 +3331,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id058
+      runtime_report: &id062
         path: breadth-tasks/ccf-multi-node-consistency/source-smoke.json
         sha256: 8e88efdcb1bb10df8bd6507afa30bc68d7d7bce51354e8b8011031eea5f6a159
     simple_diagnostics:
@@ -3165,7 +3359,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id058
+      report: *id062
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -3177,7 +3371,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id059
+      contract: *id063
       components:
         observable_state: present
         init_next: present
@@ -3216,6 +3410,112 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+- task_id: ccf-single-node-consistency
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  manifest_path: breadth-tasks/ccf-single-node-consistency/breadth-task.yaml
+  classification: evidence_incomplete
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: tla/consistency/MCSingleNode.tla
+      local_path: breadth-tasks/ccf-single-node-consistency/upstream/tla/consistency/MCSingleNode.tla
+      sha256: 98ed10e9bfd079d09e5a5445edd5797f804c2441295ca35536500b05591e1942
+    imported_configs:
+      count: 2
+      files:
+      - upstream_path: tla/consistency/MCSingleNode.cfg
+        local_path: breadth-tasks/ccf-single-node-consistency/upstream/tla/consistency/MCSingleNode.cfg
+        sha256: 8c697f2544cdd017d20b4d41b602b73ba9041a2e279af898344ceec08787a4ab
+      - upstream_path: tla/consistency/MCSingleNodeCommitReachability.cfg
+        local_path: breadth-tasks/ccf-single-node-consistency/upstream/tla/consistency/MCSingleNodeCommitReachability.cfg
+        sha256: ced02585339159b09bb94f44863641e5b81116b01071e74986705a754f8c041a
+    observable_interface:
+      present: true
+      path: breadth-tasks/ccf-single-node-consistency/observable-interface.yaml
+    finite_evaluation_dossier:
+      present: false
+      path: null
+    semantic_contract: &id065
+      present: false
+      path: null
+  semantic_blockers:
+  - missing_finite_evaluation_dossier
+  - missing_semantic_contract
+  release_blockers: []
+  next_action: Resolve the inconsistent partial evidence set before evaluation.
+  lifecycle:
+    source_readiness:
+      state: bounded_config_imported
+      meaningful_property: true
+      runtime_report: &id064
+        path: breadth-tasks/ccf-single-node-consistency/source-smoke.json
+        sha256: 6243807a0cac73ce07f0c335eb280ceeae85973d5f41f8af3c64032a4542ddb5
+    simple_diagnostics:
+      state: fail
+      diagnostic_only: true
+      profile:
+        state: generous_v1
+        compliant: true
+        expected: *id003
+        observed:
+          kind: upstream_artifact_smoke_diagnostic
+          toolchain_version: 1.7.4
+          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+          tlc_timeout_seconds_per_config: 600
+          workers: 8
+          max_heap_mb: 16384
+      reason_codes:
+      - tlc_nonzero
+      gates:
+        package: pass
+        sany: pass
+        original_tlc: fail
+        required_api: pass
+        action_coverage_observed: pass
+        required_action_reachability: pass
+        basic_non_vacuity: pass
+      report: *id064
+    source_diagnostic_disposition:
+      state: expected_counterexample
+      diagnostic_only: true
+      reason_code: expected_upstream_reachability_counterexample
+      action: keep exact MCSingleNode.cfg as the positive surface and MCSingleNodeCommitReachability.cfg
+        as an expected negative reachability control
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: ccf-single-node-consistency
+    frontier_diagnostics:
+      state: not_recorded
+      runs: []
+    mechanical_binding:
+      state: absent
+      contract: *id065
+      components:
+        observable_state: missing
+        init_next: missing
+        constants_and_finite_config: missing
+        configured_constraints: needs_review
+    exact_source_identity:
+      state: not_run
+      report: null
+      directions: {}
+      error_code: null
+    calibration:
+      state: not_started
+      decision: null
+      blockers:
+      - missing_calibration_decision
+    replacement:
+      state: not_needed
+      reason_codes: []
+    official_score:
+      eligible: false
+      blockers:
+      - mechanical_binding_not_exact
+      - exact_source_identity_not_passed
+      - calibration_not_accepted
+      - expected_verdict_binding_pending
 - task_id: cf1s-one-step-crash-consensus
   domain: distributed
   category: consensus_smr
@@ -3239,7 +3539,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id061
+    semantic_contract: &id067
       present: true
       path: breadth-tasks/cf1s-one-step-crash-consensus/semantic-contract.yaml
   semantic_blockers:
@@ -3252,7 +3552,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id060
+      runtime_report: &id066
         path: breadth-tasks/cf1s-one-step-crash-consensus/source-smoke.json
         sha256: b1f5da9db659e11c44f49044d939ec81aefff421211a6baf0df8580ae0b73fd0
     simple_diagnostics:
@@ -3280,7 +3580,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id060
+      report: *id066
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -3292,7 +3592,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id061
+      contract: *id067
       components:
         observable_state: present
         init_next: present
@@ -3354,7 +3654,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id063
+    semantic_contract: &id069
       present: true
       path: breadth-tasks/chameneos-concurrency-game/semantic-contract.yaml
   semantic_blockers:
@@ -3366,7 +3666,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id062
+      runtime_report: &id068
         path: breadth-tasks/chameneos-concurrency-game/source-smoke.json
         sha256: c5484281c51dad47fdab9caba5cceeddef76471ba622cb400d8a85ed8ebfdf3f
     simple_diagnostics:
@@ -3393,7 +3693,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: fail
         basic_non_vacuity: pass
-      report: *id062
+      report: *id068
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -3405,7 +3705,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id063
+      contract: *id069
       components:
         observable_state: present
         init_next: present
@@ -3453,7 +3753,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/chang-roberts-apalache-instance/finite-evaluation-dossier.yaml
-    semantic_contract: &id065
+    semantic_contract: &id071
       present: true
       path: breadth-tasks/chang-roberts-apalache-instance/semantic-contract.yaml
   semantic_blockers: []
@@ -3464,7 +3764,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id064
+      runtime_report: &id070
         path: breadth-tasks/chang-roberts-apalache-instance/source-smoke.json
         sha256: 57b8e3ee63018348e32d7b86460421fd521a02a6cf4cc96a3508c0fea0f41a93
     simple_diagnostics:
@@ -3491,7 +3791,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id064
+      report: *id070
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -3503,7 +3803,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id065
+      contract: *id071
       components:
         observable_state: present
         init_next: present
@@ -3563,7 +3863,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/chang-roberts-ring-election-checker/finite-evaluation-dossier.yaml
-    semantic_contract: &id067
+    semantic_contract: &id073
       present: true
       path: breadth-tasks/chang-roberts-ring-election-checker/semantic-contract.yaml
   semantic_blockers: []
@@ -3574,7 +3874,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id066
+      runtime_report: &id072
         path: breadth-tasks/chang-roberts-ring-election-checker/source-smoke.json
         sha256: 3eb84c4ca24634eb485967c5a3f97aaf5bfc5bcdb22e939a4fc73eb430308a27
     simple_diagnostics:
@@ -3601,7 +3901,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id066
+      report: *id072
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -3613,7 +3913,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id067
+      contract: *id073
       components:
         observable_state: present
         init_next: present
@@ -3673,7 +3973,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/cigarette-smokers-synchronization/finite-evaluation-dossier.yaml
-    semantic_contract: &id069
+    semantic_contract: &id075
       present: true
       path: breadth-tasks/cigarette-smokers-synchronization/semantic-contract.yaml
   semantic_blockers:
@@ -3685,7 +3985,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id068
+      runtime_report: &id074
         path: breadth-tasks/cigarette-smokers-synchronization/source-smoke.json
         sha256: 83bc957b10b6284b061e8ac198871652326fc965634a6cdaaf01bf801026305c
     simple_diagnostics:
@@ -3713,7 +4013,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id068
+      report: *id074
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -3737,7 +4037,7 @@ tasks:
           sha256: f0e57d7ec8d9d551dcadb0db4ab280cfbcaad53af0917522e9938274917fb252
     mechanical_binding:
       state: exact
-      contract: *id069
+      contract: *id075
       components:
         observable_state: present
         init_next: present
@@ -3797,7 +4097,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id071
+    semantic_contract: &id077
       present: true
       path: breadth-tasks/client-centric-two-phase-locking/semantic-contract.yaml
   semantic_blockers:
@@ -3810,7 +4110,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id070
+      runtime_report: &id076
         path: breadth-tasks/client-centric-two-phase-locking/source-smoke.json
         sha256: 8840fa53ceed26db620aad0208b9733b543f0b5038a58c51021ed023dd49ee9e
     simple_diagnostics:
@@ -3838,7 +4138,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id070
+      report: *id076
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -3886,7 +4186,7 @@ tasks:
           sha256: d33178b25472836fedf3a17f3a68e09573657e9d9e0321d06211d9c1a955f51c
     mechanical_binding:
       state: exact
-      contract: *id071
+      contract: *id077
       components:
         observable_state: present
         init_next: present
@@ -3946,7 +4246,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/cosmos-anomalies/finite-evaluation-dossier.yaml
-    semantic_contract: &id073
+    semantic_contract: &id079
       present: true
       path: breadth-tasks/cosmos-anomalies/semantic-contract.yaml
   semantic_blockers:
@@ -3958,7 +4258,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id072
+      runtime_report: &id078
         path: breadth-tasks/cosmos-anomalies/source-smoke.json
         sha256: 6addebfb91d351c582ea71b318ce7f473ec1c7838be11a8a457412839865a64d
     simple_diagnostics:
@@ -3986,7 +4286,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id072
+      report: *id078
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -3998,7 +4298,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id073
+      contract: *id079
       components:
         observable_state: present
         init_next: present
@@ -4061,7 +4361,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/dfinity-file-based-lease/finite-evaluation-dossier.yaml
-    semantic_contract: &id075
+    semantic_contract: &id081
       present: true
       path: breadth-tasks/dfinity-file-based-lease/semantic-contract.yaml
   semantic_blockers: []
@@ -4072,7 +4372,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id074
+      runtime_report: &id080
         path: breadth-tasks/dfinity-file-based-lease/source-smoke.json
         sha256: 3e592d3697632671e52b5c45aaca65e547f90d64e50662ddbfa25b1f5f98304e
     simple_diagnostics:
@@ -4099,7 +4399,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: fail
         basic_non_vacuity: pass
-      report: *id074
+      report: *id080
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -4111,7 +4411,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id075
+      contract: *id081
       components:
         observable_state: present
         init_next: present
@@ -4161,7 +4461,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id077
+    semantic_contract: &id083
       present: false
       path: null
   semantic_blockers:
@@ -4175,7 +4475,7 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id076
+      runtime_report: &id082
         path: breadth-tasks/dfinity-governance-ledger/source-smoke.json
         sha256: e8422ecafae02f9bc1f00d97395c56b4228ad20fb990a321ccb306b645575b6d
     simple_diagnostics:
@@ -4206,7 +4506,7 @@ tasks:
         action_coverage_observed: fail
         required_action_reachability: not_run
         basic_non_vacuity: fail
-      report: *id076
+      report: *id082
     source_diagnostic_disposition:
       state: high_resource_retry_pending
       diagnostic_only: true
@@ -4220,7 +4520,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id077
+      contract: *id083
       components:
         observable_state: missing
         init_next: missing
@@ -4269,7 +4569,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id079
+    semantic_contract: &id085
       present: false
       path: null
   semantic_blockers:
@@ -4283,7 +4583,7 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id078
+      runtime_report: &id084
         path: breadth-tasks/dfinity-ii-migration/source-smoke.json
         sha256: e95578498cc09035e77473cc37fe33d38be28bfd2ac2bca6bc53a71586b900be
     simple_diagnostics:
@@ -4314,7 +4614,7 @@ tasks:
         action_coverage_observed: fail
         required_action_reachability: not_run
         basic_non_vacuity: fail
-      report: *id078
+      report: *id084
     source_diagnostic_disposition:
       state: high_resource_retry_pending
       diagnostic_only: true
@@ -4328,7 +4628,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id079
+      contract: *id085
       components:
         observable_state: missing
         init_next: missing
@@ -4377,7 +4677,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id081
+    semantic_contract: &id087
       present: false
       path: null
   semantic_blockers:
@@ -4391,7 +4691,7 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id080
+      runtime_report: &id086
         path: breadth-tasks/dfinity-people-parties/source-smoke.json
         sha256: 1b087532917b51dd49ac8504ab9bdb2c8f4e536a1abbf9fce8d75477a6c9251c
     simple_diagnostics:
@@ -4422,7 +4722,7 @@ tasks:
         action_coverage_observed: fail
         required_action_reachability: not_run
         basic_non_vacuity: fail
-      report: *id080
+      report: *id086
     source_diagnostic_disposition:
       state: high_resource_retry_pending
       diagnostic_only: true
@@ -4436,7 +4736,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id081
+      contract: *id087
       components:
         observable_state: missing
         init_next: missing
@@ -4488,7 +4788,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id083
+    semantic_contract: &id089
       present: false
       path: null
   semantic_blockers:
@@ -4502,7 +4802,7 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id082
+      runtime_report: &id088
         path: breadth-tasks/dfinity-sns-governance-ledger/source-smoke.json
         sha256: e4902f81b97316980c3ee74075fadb12afad0f7d98e53c1d9b1d7a7adb80e5a0
     simple_diagnostics:
@@ -4534,7 +4834,7 @@ tasks:
         action_coverage_observed: fail
         required_action_reachability: not_run
         basic_non_vacuity: fail
-      report: *id082
+      report: *id088
     source_diagnostic_disposition:
       state: high_resource_retry_pending
       diagnostic_only: true
@@ -4548,7 +4848,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id083
+      contract: *id089
       components:
         observable_state: missing
         init_next: missing
@@ -4597,7 +4897,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/dfinity-sns-swap/finite-evaluation-dossier.yaml
-    semantic_contract: &id085
+    semantic_contract: &id091
       present: true
       path: breadth-tasks/dfinity-sns-swap/semantic-contract.yaml
   semantic_blockers: []
@@ -4608,7 +4908,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id084
+      runtime_report: &id090
         path: breadth-tasks/dfinity-sns-swap/source-smoke.json
         sha256: d9f446162577a11411b21851064d6021db17544a5870874a55021a8a9307a200
     simple_diagnostics:
@@ -4635,7 +4935,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: fail
         basic_non_vacuity: pass
-      report: *id084
+      report: *id090
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -4647,7 +4947,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id085
+      contract: *id091
       components:
         observable_state: present
         init_next: present
@@ -4707,7 +5007,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id087
+    semantic_contract: &id093
       present: false
       path: null
   semantic_blockers:
@@ -4721,7 +5021,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id086
+      runtime_report: &id092
         path: breadth-tasks/dijkstra-mutex-four-processors/source-smoke.json
         sha256: 4e225662e51d066088dca46d68b281f56e08ebbd43766e1ee5407559531dd02e
     simple_diagnostics:
@@ -4749,7 +5049,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id086
+      report: *id092
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -4761,7 +5061,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id087
+      contract: *id093
       components:
         observable_state: missing
         init_next: missing
@@ -4809,7 +5109,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/dijkstra-mutual-exclusion/finite-evaluation-dossier.yaml
-    semantic_contract: &id089
+    semantic_contract: &id095
       present: true
       path: breadth-tasks/dijkstra-mutual-exclusion/semantic-contract.yaml
   semantic_blockers: []
@@ -4820,7 +5120,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id088
+      runtime_report: &id094
         path: breadth-tasks/dijkstra-mutual-exclusion/source-smoke.json
         sha256: 7b2c8248c1990e19289fbf33e0e0f8e171ad5552c48914eaa26800269ad0d7c3
     simple_diagnostics:
@@ -4847,7 +5147,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: fail
         basic_non_vacuity: pass
-      report: *id088
+      report: *id094
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -4859,7 +5159,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id089
+      contract: *id095
       components:
         observable_state: present
         init_next: present
@@ -4919,7 +5219,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/dining-philosophers/finite-evaluation-dossier.yaml
-    semantic_contract: &id091
+    semantic_contract: &id097
       present: true
       path: breadth-tasks/dining-philosophers/semantic-contract.yaml
   semantic_blockers: []
@@ -4930,7 +5230,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id090
+      runtime_report: &id096
         path: breadth-tasks/dining-philosophers/source-smoke.json
         sha256: 30e60e6026ed14d942a4d7662b8060ed2fb0405854f83866f967ec5d34a3f70f
     simple_diagnostics:
@@ -4957,7 +5257,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: fail
         basic_non_vacuity: pass
-      report: *id090
+      report: *id096
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -4969,7 +5269,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id091
+      contract: *id097
       components:
         observable_state: present
         init_next: present
@@ -5029,7 +5329,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id093
+    semantic_contract: &id099
       present: false
       path: null
   semantic_blockers:
@@ -5043,7 +5343,7 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id092
+      runtime_report: &id098
         path: breadth-tasks/disk-paxos-hdisk-synod/source-smoke.json
         sha256: 7e0a9633926ab303af21afbf48e33482aecba250890101c89ee6730bcd1303a7
     simple_diagnostics:
@@ -5074,7 +5374,7 @@ tasks:
         action_coverage_observed: fail
         required_action_reachability: not_run
         basic_non_vacuity: fail
-      report: *id092
+      report: *id098
     source_diagnostic_disposition:
       state: high_resource_retry_pending
       diagnostic_only: true
@@ -5088,7 +5388,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id093
+      contract: *id099
       components:
         observable_state: missing
         init_next: missing
@@ -5140,7 +5440,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id095
+    semantic_contract: &id101
       present: false
       path: null
   semantic_blockers:
@@ -5154,7 +5454,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id094
+      runtime_report: &id100
         path: breadth-tasks/disruptor-mpmc/source-smoke.json
         sha256: 62b777af0ebadab0c3412b46c05ed0ecc372a79941e0a90a5b66e9352f6eb844
     simple_diagnostics:
@@ -5182,7 +5482,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id094
+      report: *id100
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -5194,7 +5494,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id095
+      contract: *id101
       components:
         observable_state: missing
         init_next: missing
@@ -5242,7 +5542,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id097
+    semantic_contract: &id103
       present: false
       path: null
   semantic_blockers:
@@ -5256,7 +5556,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id096
+      runtime_report: &id102
         path: breadth-tasks/disruptor-spmc/source-smoke.json
         sha256: 349a2a8cfbeab17d7b1cdb51aee08d8d3bf04800fe13f3d608ac81fd5c93146a
     simple_diagnostics:
@@ -5284,7 +5584,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id096
+      report: *id102
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -5296,7 +5596,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id097
+      contract: *id103
       components:
         observable_state: missing
         init_next: missing
@@ -5344,7 +5644,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id099
+    semantic_contract: &id105
       present: false
       path: null
   semantic_blockers:
@@ -5358,7 +5658,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id098
+      runtime_report: &id104
         path: breadth-tasks/echo-wave-checker/source-smoke.json
         sha256: f207755b3dc0024ff4a2476568c17c6ca4c1075679b9b2a59a4e7bb6e026760b
     simple_diagnostics:
@@ -5386,7 +5686,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id098
+      report: *id104
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -5398,7 +5698,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id099
+      contract: *id105
       components:
         observable_state: missing
         init_next: missing
@@ -5446,7 +5746,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id101
+    semantic_contract: &id107
       present: true
       path: breadth-tasks/evolv-bft-byzantine-core/semantic-contract.yaml
   semantic_blockers:
@@ -5459,7 +5759,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id100
+      runtime_report: &id106
         path: breadth-tasks/evolv-bft-byzantine-core/source-smoke.json
         sha256: 38625b8f08679b8ecac948bb3496721a93b8eb642c8a0b70d6c78bea69a9ae3f
     simple_diagnostics:
@@ -5487,7 +5787,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id100
+      report: *id106
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -5499,7 +5799,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id101
+      contract: *id107
       components:
         observable_state: present
         init_next: present
@@ -5536,125 +5836,6 @@ tasks:
       eligible: false
       blockers:
       - calibration_not_accepted
-- task_id: ewd426-self-stabilizing-token-ring
-  domain: distributed
-  category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/ewd426-self-stabilizing-token-ring/breadth-task.yaml
-  classification: contract_mapping_available
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: specifications/ewd426/TokenRing.tla
-      local_path: breadth-tasks/ewd426-self-stabilizing-token-ring/upstream/specifications/ewd426/TokenRing.tla
-      sha256: e13841dfa43b3bd65a35d53c0c7c02bf8de42bb6864bd202ba30b724b33a056f
-    imported_configs:
-      count: 1
-      files:
-      - upstream_path: specifications/ewd426/TokenRing.cfg
-        local_path: breadth-tasks/ewd426-self-stabilizing-token-ring/upstream/specifications/ewd426/TokenRing.cfg
-        sha256: 8dcdfc79502bc6074033e444e96adb838b89224a53a00a4d21fac94a7a70c740
-    observable_interface:
-      present: true
-      path: breadth-tasks/ewd426-self-stabilizing-token-ring/observable-interface.yaml
-    finite_evaluation_dossier:
-      present: true
-      path: breadth-tasks/ewd426-self-stabilizing-token-ring/finite-evaluation-dossier.yaml
-    semantic_contract: &id103
-      present: true
-      path: breadth-tasks/ewd426-self-stabilizing-token-ring/semantic-contract.yaml
-  semantic_blockers: []
-  release_blockers: []
-  next_action: Run a deterministic semantic smoke evaluation and audit whether the
-    contract is sufficient for candidate/oracle comparison.
-  lifecycle:
-    source_readiness:
-      state: bounded_config_imported
-      meaningful_property: true
-      runtime_report: &id102
-        path: breadth-tasks/ewd426-self-stabilizing-token-ring/source-smoke.json
-        sha256: d044535d5d221c2bc5cbb6e012491c2b9eb85f10de87a3973f99f359bbb68f2c
-    simple_diagnostics:
-      state: fail
-      diagnostic_only: true
-      profile:
-        state: generous_v1
-        compliant: true
-        expected: *id003
-        observed:
-          kind: upstream_artifact_smoke_diagnostic
-          toolchain_version: 1.7.4
-          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-          tlc_timeout_seconds_per_config: 600
-          workers: 8
-          max_heap_mb: 16384
-      reason_codes:
-      - action_coverage_missing
-      - basic_non_vacuity_failed
-      - required_action_reachability_not_run
-      - tlc_nonzero
-      gates:
-        package: pass
-        sany: pass
-        original_tlc: fail
-        required_api: pass
-        action_coverage_observed: fail
-        required_action_reachability: not_run
-        basic_non_vacuity: fail
-      report: *id102
-    source_diagnostic_disposition:
-      state: tool_incompatible
-      diagnostic_only: true
-      reason_code: alias_directive_unsupported_by_pinned_tlc
-      action: replace under fixed TLA+ Tools 1.7.4; do not rewrite the exact config
-      audit:
-        path: registry/source-diagnostic-dispositions.yaml
-        task_id: ewd426-self-stabilizing-token-ring
-    frontier_diagnostics:
-      state: not_recorded
-      runs: []
-    mechanical_binding:
-      state: present_unvalidated
-      contract: *id103
-      components:
-        observable_state: present
-        init_next: present
-        constants_and_finite_config: present
-        configured_constraints: needs_review
-    exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
-      report:
-        path: registry/declared-surface-gold-probe-smallest10.json
-        sha256: e8cc1e767f2872f24f30590ca9bf971b1b101a1f4842ed3921a5486f0186f743
-      directions:
-        candidate_behavior_in_oracle:
-          depth: 1
-          distinct_states: 46656
-          duration_seconds: 1.1040179999999964
-          states_generated: 295488
-          verdict: pass
-        oracle_behavior_in_candidate:
-          depth: 1
-          distinct_states: 46656
-          duration_seconds: 1.1281549170000176
-          states_generated: 295488
-          verdict: pass
-      error_code: null
-    calibration:
-      state: not_started
-      decision: null
-      blockers:
-      - missing_calibration_decision
-    replacement:
-      state: search_required
-      reason_codes:
-      - alias_directive_unsupported_by_pinned_tlc
-    official_score:
-      eligible: false
-      blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
-      - calibration_not_accepted
-      - replacement_required
 - task_id: ewd687a-diffusing-termination
   domain: distributed
   category: election_membership_clocks_snapshots_termination
@@ -5678,7 +5859,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id105
+    semantic_contract: &id109
       present: false
       path: null
   semantic_blockers:
@@ -5692,7 +5873,7 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id104
+      runtime_report: &id108
         path: breadth-tasks/ewd687a-diffusing-termination/source-smoke.json
         sha256: 11960138421306ce8e560302f20979181c4db457e3492e01dda2d223a4a2e1b2
     simple_diagnostics:
@@ -5721,7 +5902,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id104
+      report: *id108
     source_diagnostic_disposition:
       state: general_adapter_pending
       diagnostic_only: true
@@ -5735,7 +5916,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id105
+      contract: *id109
       components:
         observable_state: missing
         init_next: missing
@@ -5784,7 +5965,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/ewd840-apalache-instance/finite-evaluation-dossier.yaml
-    semantic_contract: &id107
+    semantic_contract: &id111
       present: true
       path: breadth-tasks/ewd840-apalache-instance/semantic-contract.yaml
   semantic_blockers:
@@ -5796,7 +5977,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id106
+      runtime_report: &id110
         path: breadth-tasks/ewd840-apalache-instance/source-smoke.json
         sha256: 1c1c6fea1f242cb0b0a8d34922a77c1d0bede370b2fd4e5e0083738c2e46f9d5
     simple_diagnostics:
@@ -5824,7 +6005,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id106
+      report: *id110
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -5836,7 +6017,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id107
+      contract: *id111
       components:
         observable_state: present
         init_next: present
@@ -5896,7 +6077,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/ewd840-ring-termination/finite-evaluation-dossier.yaml
-    semantic_contract: &id109
+    semantic_contract: &id113
       present: true
       path: breadth-tasks/ewd840-ring-termination/semantic-contract.yaml
   semantic_blockers:
@@ -5908,7 +6089,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id108
+      runtime_report: &id112
         path: breadth-tasks/ewd840-ring-termination/source-smoke.json
         sha256: 6dcb3db0e63a30c4a27dac60368e668ef85c1855f1fbaaaea7255291d63fb4bc
     simple_diagnostics:
@@ -5936,7 +6117,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id108
+      report: *id112
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -5948,7 +6129,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id109
+      contract: *id113
       components:
         observable_state: present
         init_next: present
@@ -6008,7 +6189,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id111
+    semantic_contract: &id115
       present: false
       path: null
   semantic_blockers:
@@ -6022,7 +6203,7 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id110
+      runtime_report: &id114
         path: breadth-tasks/flexible-raft/source-smoke.json
         sha256: c6b127ac581a04823700518b534dd63e64fc410486de4cd7fed851066e6e91cd
     simple_diagnostics:
@@ -6053,7 +6234,7 @@ tasks:
         action_coverage_observed: fail
         required_action_reachability: not_run
         basic_non_vacuity: fail
-      report: *id110
+      report: *id114
     source_diagnostic_disposition:
       state: high_resource_retry_pending
       diagnostic_only: true
@@ -6067,7 +6248,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id111
+      contract: *id115
       components:
         observable_state: missing
         init_next: missing
@@ -6116,7 +6297,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id113
+    semantic_contract: &id117
       present: true
       path: breadth-tasks/fortress-rollback-input-queue/semantic-contract.yaml
   semantic_blockers:
@@ -6129,7 +6310,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id112
+      runtime_report: &id116
         path: breadth-tasks/fortress-rollback-input-queue/source-smoke.json
         sha256: 9e46e1813c88291eb90fa9ac5e448f5dec6fd2fd6d9a8b284338ce21a855f650
     simple_diagnostics:
@@ -6157,7 +6338,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id112
+      report: *id116
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -6169,7 +6350,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id113
+      contract: *id117
       components:
         observable_state: present
         init_next: present
@@ -6229,7 +6410,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/hazmat-secret-store-recovery/finite-evaluation-dossier.yaml
-    semantic_contract: &id115
+    semantic_contract: &id119
       present: true
       path: breadth-tasks/hazmat-secret-store-recovery/semantic-contract.yaml
   semantic_blockers: []
@@ -6240,7 +6421,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id114
+      runtime_report: &id118
         path: breadth-tasks/hazmat-secret-store-recovery/source-smoke.json
         sha256: 1259061792a8afa8733835c36877a6973773e86fca03b70db302516e93cdaf53
     simple_diagnostics:
@@ -6266,7 +6447,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: pass
         basic_non_vacuity: pass
-      report: *id114
+      report: *id118
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -6278,7 +6459,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id115
+      contract: *id119
       components:
         observable_state: present
         init_next: present
@@ -6338,7 +6519,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id117
+    semantic_contract: &id121
       present: true
       path: breadth-tasks/julia-scheduler-wakeup/semantic-contract.yaml
   semantic_blockers:
@@ -6351,7 +6532,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id116
+      runtime_report: &id120
         path: breadth-tasks/julia-scheduler-wakeup/source-smoke.json
         sha256: 23dec8d0c20a09523046a3c6c9397f15ea24469d81acf2c63916e25094c31be5
     simple_diagnostics:
@@ -6379,7 +6560,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id116
+      report: *id120
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -6391,7 +6572,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id117
+      contract: *id121
       components:
         observable_state: present
         init_next: present
@@ -6454,7 +6635,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id119
+    semantic_contract: &id123
       present: false
       path: null
   semantic_blockers:
@@ -6468,7 +6649,7 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id118
+      runtime_report: &id122
         path: breadth-tasks/kafka-kraft-kip-853/source-smoke.json
         sha256: b9e621b20c13a5b76add828fb00e3c54324b50e7a39fa8a4e61ff99ca06ba92d
     simple_diagnostics:
@@ -6500,7 +6681,7 @@ tasks:
         action_coverage_observed: fail
         required_action_reachability: not_run
         basic_non_vacuity: fail
-      report: *id118
+      report: *id122
     source_diagnostic_disposition:
       state: general_adapter_pending
       diagnostic_only: true
@@ -6514,7 +6695,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id119
+      contract: *id123
       components:
         observable_state: missing
         init_next: missing
@@ -6566,7 +6747,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id121
+    semantic_contract: &id125
       present: false
       path: null
   semantic_blockers:
@@ -6580,7 +6761,7 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id120
+      runtime_report: &id124
         path: breadth-tasks/kafka-kraft-kip-996/source-smoke.json
         sha256: c10943278c3bb368b27217f7e8d3f71c35a829c692eb74acce5d514f4a1087ce
     simple_diagnostics:
@@ -6612,7 +6793,7 @@ tasks:
         action_coverage_observed: fail
         required_action_reachability: not_run
         basic_non_vacuity: fail
-      report: *id120
+      report: *id124
     source_diagnostic_disposition:
       state: general_adapter_pending
       diagnostic_only: true
@@ -6626,7 +6807,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id121
+      contract: *id125
       components:
         observable_state: missing
         init_next: missing
@@ -6675,7 +6856,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/kame-atomic-shared-orphan-chain/finite-evaluation-dossier.yaml
-    semantic_contract: &id123
+    semantic_contract: &id127
       present: true
       path: breadth-tasks/kame-atomic-shared-orphan-chain/semantic-contract.yaml
   semantic_blockers: []
@@ -6686,7 +6867,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id122
+      runtime_report: &id126
         path: breadth-tasks/kame-atomic-shared-orphan-chain/source-smoke.json
         sha256: 463896f58c90b2ad40b933481bbb7a77b8615079956bef98dd45f522efb0f521
     simple_diagnostics:
@@ -6713,7 +6894,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: fail
         basic_non_vacuity: pass
-      report: *id122
+      report: *id126
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -6725,7 +6906,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id123
+      contract: *id127
       components:
         observable_state: present
         init_next: present
@@ -6785,7 +6966,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/kame-chunk-claim-publication/finite-evaluation-dossier.yaml
-    semantic_contract: &id125
+    semantic_contract: &id129
       present: true
       path: breadth-tasks/kame-chunk-claim-publication/semantic-contract.yaml
   semantic_blockers: []
@@ -6796,7 +6977,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id124
+      runtime_report: &id128
         path: breadth-tasks/kame-chunk-claim-publication/source-smoke.json
         sha256: fa2f5021088afc53fb8c6acab12172f91c8841e585dea3452a8048188c8b6c86
     simple_diagnostics:
@@ -6823,7 +7004,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: fail
         basic_non_vacuity: pass
-      report: *id124
+      report: *id128
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -6835,7 +7016,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id125
+      contract: *id129
       components:
         observable_state: present
         init_next: present
@@ -6885,7 +7066,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/kame-chunk-recycle-microscopic/finite-evaluation-dossier.yaml
-    semantic_contract: &id127
+    semantic_contract: &id131
       present: true
       path: breadth-tasks/kame-chunk-recycle-microscopic/semantic-contract.yaml
   semantic_blockers: []
@@ -6896,7 +7077,7 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id126
+      runtime_report: &id130
         path: breadth-tasks/kame-chunk-recycle-microscopic/source-smoke.json
         sha256: fa653bcf382ff625e35ab8e24200f1c3fb9a6204d0da3ae243145043bce61827
     simple_diagnostics:
@@ -6924,7 +7105,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id126
+      report: *id130
     source_diagnostic_disposition:
       state: expected_counterexample
       diagnostic_only: true
@@ -6938,7 +7119,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id127
+      contract: *id131
       components:
         observable_state: present
         init_next: present
@@ -7001,7 +7182,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/kame-orphan-chain-adoption/finite-evaluation-dossier.yaml
-    semantic_contract: &id129
+    semantic_contract: &id133
       present: true
       path: breadth-tasks/kame-orphan-chain-adoption/semantic-contract.yaml
   semantic_blockers: []
@@ -7012,7 +7193,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id128
+      runtime_report: &id132
         path: breadth-tasks/kame-orphan-chain-adoption/source-smoke.json
         sha256: 6ca124ea40a6686b1cdcb451bf8ed2e772d788bf0db33d1f23fbf910a83b6838
     simple_diagnostics:
@@ -7038,7 +7219,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: pass
         basic_non_vacuity: pass
-      report: *id128
+      report: *id132
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -7050,7 +7231,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id129
+      contract: *id133
       components:
         observable_state: present
         init_next: present
@@ -7110,7 +7291,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/kame-separate-counts-orphan-chain/finite-evaluation-dossier.yaml
-    semantic_contract: &id131
+    semantic_contract: &id135
       present: true
       path: breadth-tasks/kame-separate-counts-orphan-chain/semantic-contract.yaml
   semantic_blockers: []
@@ -7121,7 +7302,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id130
+      runtime_report: &id134
         path: breadth-tasks/kame-separate-counts-orphan-chain/source-smoke.json
         sha256: 79f9c720c3349f7905ff357e207cfe68588a2aa3736ede8aa31f7ddb16e2f836
     simple_diagnostics:
@@ -7147,7 +7328,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: pass
         basic_non_vacuity: pass
-      report: *id130
+      report: *id134
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -7159,7 +7340,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id131
+      contract: *id135
       components:
         observable_state: present
         init_next: present
@@ -7219,7 +7400,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/kayadb-wal-crash-recovery/finite-evaluation-dossier.yaml
-    semantic_contract: &id133
+    semantic_contract: &id137
       present: true
       path: breadth-tasks/kayadb-wal-crash-recovery/semantic-contract.yaml
   semantic_blockers: []
@@ -7230,7 +7411,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id132
+      runtime_report: &id136
         path: breadth-tasks/kayadb-wal-crash-recovery/source-smoke.json
         sha256: 22318d4bdf84d4c41275419403fd86be563b21281ab43a841059ffc00db80db8
     simple_diagnostics:
@@ -7256,7 +7437,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: pass
         basic_non_vacuity: pass
-      report: *id132
+      report: *id136
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -7268,7 +7449,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id133
+      contract: *id137
       components:
         observable_state: present
         init_next: present
@@ -7328,7 +7509,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/lamport-bakery-model-checker/finite-evaluation-dossier.yaml
-    semantic_contract: &id135
+    semantic_contract: &id139
       present: true
       path: breadth-tasks/lamport-bakery-model-checker/semantic-contract.yaml
   semantic_blockers:
@@ -7340,7 +7521,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id134
+      runtime_report: &id138
         path: breadth-tasks/lamport-bakery-model-checker/source-smoke.json
         sha256: a3feadff763368d61db39c58f8b5bf3b1450eb2857521ddcc8252aa735f045b1
     simple_diagnostics:
@@ -7368,7 +7549,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id134
+      report: *id138
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -7380,7 +7561,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id135
+      contract: *id139
       components:
         observable_state: present
         init_next: present
@@ -7440,7 +7621,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id137
+    semantic_contract: &id141
       present: false
       path: null
   semantic_blockers:
@@ -7454,7 +7635,7 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id136
+      runtime_report: &id140
         path: breadth-tasks/lamport-clocked-mutual-exclusion/source-smoke.json
         sha256: db62efe25dd9df506915ce0e9c621212d24d5f2c4cb90c8ccef4ecd1f1274cd3
     simple_diagnostics:
@@ -7485,7 +7666,7 @@ tasks:
         action_coverage_observed: fail
         required_action_reachability: not_run
         basic_non_vacuity: fail
-      report: *id136
+      report: *id140
     source_diagnostic_disposition:
       state: high_resource_retry_pending
       diagnostic_only: true
@@ -7499,7 +7680,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id137
+      contract: *id141
       components:
         observable_state: missing
         init_next: missing
@@ -7548,7 +7729,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id139
+    semantic_contract: &id143
       present: false
       path: null
   semantic_blockers:
@@ -7562,7 +7743,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id138
+      runtime_report: &id142
         path: breadth-tasks/lamport-fast-mutual-exclusion/source-smoke.json
         sha256: 7495ca96dd3aa7ae042f4330c9c923207568eea8ba3df965aeec5171ccf280a2
     simple_diagnostics:
@@ -7590,7 +7771,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id138
+      report: *id142
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -7602,7 +7783,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id139
+      contract: *id143
       components:
         observable_state: missing
         init_next: missing
@@ -7650,7 +7831,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id141
+    semantic_contract: &id145
       present: true
       path: breadth-tasks/linux-qspinlock/semantic-contract.yaml
   semantic_blockers:
@@ -7662,7 +7843,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id140
+      runtime_report: &id144
         path: breadth-tasks/linux-qspinlock/source-smoke.json
         sha256: 44901ffe7707a1250798bdce46c13999ade3c2c94000866337464ef18c8f5e94
     simple_diagnostics:
@@ -7689,7 +7870,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: fail
         basic_non_vacuity: pass
-      report: *id140
+      report: *id144
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -7701,7 +7882,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id141
+      contract: *id145
       components:
         observable_state: present
         init_next: present
@@ -7749,7 +7930,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id143
+    semantic_contract: &id147
       present: false
       path: null
   semantic_blockers:
@@ -7763,7 +7944,7 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id142
+      runtime_report: &id146
         path: breadth-tasks/lock-based-linked-list-queue/source-smoke.json
         sha256: 69d8bf129f797c29007e5a2baba19ee0c4d7721c9dffd66a9af281566ffaf3c6
     simple_diagnostics:
@@ -7794,7 +7975,7 @@ tasks:
         action_coverage_observed: fail
         required_action_reachability: not_run
         basic_non_vacuity: fail
-      report: *id142
+      report: *id146
     source_diagnostic_disposition:
       state: high_resource_retry_pending
       diagnostic_only: true
@@ -7808,7 +7989,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id143
+      contract: *id147
       components:
         observable_state: missing
         init_next: missing
@@ -7857,7 +8038,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/lock-history-prophecy-refinement/finite-evaluation-dossier.yaml
-    semantic_contract: &id145
+    semantic_contract: &id149
       present: true
       path: breadth-tasks/lock-history-prophecy-refinement/semantic-contract.yaml
   semantic_blockers:
@@ -7869,7 +8050,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id144
+      runtime_report: &id148
         path: breadth-tasks/lock-history-prophecy-refinement/source-smoke.json
         sha256: b1c2d080073897786ae34dc94c4e5358fac19ffb67a44968772a2fbdbf5a3238
     simple_diagnostics:
@@ -7897,7 +8078,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id144
+      report: *id148
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -7909,7 +8090,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id145
+      contract: *id149
       components:
         observable_state: present
         init_next: present
@@ -7981,7 +8162,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id147
+    semantic_contract: &id151
       present: true
       path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/semantic-contract.yaml
   semantic_blockers:
@@ -7994,7 +8175,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id146
+      runtime_report: &id150
         path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/source-smoke.json
         sha256: 28b16db11d3e961d418618e4f2d68be74cebe294519ebcd887b8b0fbf420b07f
     simple_diagnostics:
@@ -8022,7 +8203,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id146
+      report: *id150
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -8034,7 +8215,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id147
+      contract: *id151
       components:
         observable_state: present
         init_next: present
@@ -8094,7 +8275,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id149
+    semantic_contract: &id153
       present: true
       path: breadth-tasks/mongodb-range-deletion-secondary-safety/semantic-contract.yaml
   semantic_blockers:
@@ -8106,7 +8287,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id148
+      runtime_report: &id152
         path: breadth-tasks/mongodb-range-deletion-secondary-safety/source-smoke.json
         sha256: a320f032a8eed0b0fb15f44ca4501ef5fea35f571a5e425fb00b7e3fbac78284
     simple_diagnostics:
@@ -8132,7 +8313,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: pass
         basic_non_vacuity: pass
-      report: *id148
+      report: *id152
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -8144,7 +8325,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id149
+      contract: *id153
       components:
         observable_state: present
         init_next: present
@@ -8204,7 +8385,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id151
+    semantic_contract: &id155
       present: true
       path: breadth-tasks/mpmc-condition-variable-queue/semantic-contract.yaml
   semantic_blockers:
@@ -8217,7 +8398,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id150
+      runtime_report: &id154
         path: breadth-tasks/mpmc-condition-variable-queue/source-smoke.json
         sha256: f1f1152983ce068e6dce08c17ceb8038a3e45ff4a2cf2c0884830e8057716456
     simple_diagnostics:
@@ -8245,7 +8426,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id150
+      report: *id154
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -8257,7 +8438,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id151
+      contract: *id155
       components:
         observable_state: present
         init_next: present
@@ -8317,7 +8498,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/multiple-consumer-single-producer-queue/finite-evaluation-dossier.yaml
-    semantic_contract: &id153
+    semantic_contract: &id157
       present: true
       path: breadth-tasks/multiple-consumer-single-producer-queue/semantic-contract.yaml
   semantic_blockers: []
@@ -8328,7 +8509,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id152
+      runtime_report: &id156
         path: breadth-tasks/multiple-consumer-single-producer-queue/source-smoke.json
         sha256: 5aaa529a3308bd8a01fda8797a9ff14cf92a894efd59571a73ed0213cdb39c54
     simple_diagnostics:
@@ -8355,7 +8536,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: fail
         basic_non_vacuity: pass
-      report: *id152
+      report: *id156
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -8367,7 +8548,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id153
+      contract: *id157
       components:
         observable_state: present
         init_next: present
@@ -8427,7 +8608,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id155
+    semantic_contract: &id159
       present: true
       path: breadth-tasks/mvcc-transaction-termination/semantic-contract.yaml
   semantic_blockers:
@@ -8440,7 +8621,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id154
+      runtime_report: &id158
         path: breadth-tasks/mvcc-transaction-termination/source-smoke.json
         sha256: 76e7796af78b339ffee1fd0d92a1ce2f9f8fbebe72cdf5aef4eece5ca7ba9d6b
     simple_diagnostics:
@@ -8468,7 +8649,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id154
+      report: *id158
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -8516,7 +8697,7 @@ tasks:
           sha256: 5da58885b9b0889359d27cac2ea35a5e835f173fcd53654987ba7269cbfe902b
     mechanical_binding:
       state: exact
-      contract: *id155
+      contract: *id159
       components:
         observable_state: present
         init_next: present
@@ -8576,7 +8757,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id157
+    semantic_contract: &id161
       present: true
       path: breadth-tasks/nbacg-failure-sensitive-atomic-commit/semantic-contract.yaml
   semantic_blockers:
@@ -8589,7 +8770,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id156
+      runtime_report: &id160
         path: breadth-tasks/nbacg-failure-sensitive-atomic-commit/source-smoke.json
         sha256: 739225780227ed3ef9d38625c8184dd51af9b322cc9fb0a31da1ecc6229b5dff
     simple_diagnostics:
@@ -8617,7 +8798,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id156
+      report: *id160
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -8629,7 +8810,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id157
+      contract: *id161
       components:
         observable_state: present
         init_next: present
@@ -8689,7 +8870,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id159
+    semantic_contract: &id163
       present: true
       path: breadth-tasks/nonblocking-atomic-commit/semantic-contract.yaml
   semantic_blockers:
@@ -8702,7 +8883,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id158
+      runtime_report: &id162
         path: breadth-tasks/nonblocking-atomic-commit/source-smoke.json
         sha256: 5e24e00f475a0fcb1066e1f50b29965c9c8288ae9ea647368cab804def83aa39
     simple_diagnostics:
@@ -8730,7 +8911,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id158
+      report: *id162
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -8738,11 +8919,23 @@ tasks:
       action: null
       audit: null
     frontier_diagnostics:
-      state: not_recorded
-      runs: []
+      state: agent_error
+      runs:
+      - agent: codex
+        model: gpt-5.6-sol
+        seed: 1
+        status: agent_error
+        termination_reason: token_limit
+        duration_seconds: 727.663
+        tokens_used: 2411062
+        tool_calls: 29
+        candidate_present: true
+        report:
+          path: registry/frontier-diagnostic-nonblocking-atomic-commit-codex-seed1-v1.json
+          sha256: ec73e693995f1ec92b4698f4218473b02761ecdd0103d27f85b157d6f8aeddbe
     mechanical_binding:
       state: exact
-      contract: *id159
+      contract: *id163
       components:
         observable_state: present
         init_next: present
@@ -8802,7 +8995,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id161
+    semantic_contract: &id165
       present: false
       path: null
   semantic_blockers:
@@ -8816,7 +9009,7 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id160
+      runtime_report: &id164
         path: breadth-tasks/one-communication-step-consensus/source-smoke.json
         sha256: 9673bdfc41cf589337e914f6d0ad2097df04186be60950f6f482e86e4218d497
     simple_diagnostics:
@@ -8847,7 +9040,7 @@ tasks:
         action_coverage_observed: fail
         required_action_reachability: not_run
         basic_non_vacuity: fail
-      report: *id160
+      report: *id164
     source_diagnostic_disposition:
       state: high_resource_retry_pending
       diagnostic_only: true
@@ -8861,7 +9054,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id161
+      contract: *id165
       components:
         observable_state: missing
         init_next: missing
@@ -8910,7 +9103,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id163
+    semantic_contract: &id167
       present: true
       path: breadth-tasks/one-shot-chain-replication/semantic-contract.yaml
   semantic_blockers:
@@ -8923,7 +9116,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id162
+      runtime_report: &id166
         path: breadth-tasks/one-shot-chain-replication/source-smoke.json
         sha256: 3f407d19bc7bdb8c1df08ab34622aa48e21319776443998ba584b2a7d96e1b23
     simple_diagnostics:
@@ -8951,7 +9144,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id162
+      report: *id166
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -8963,7 +9156,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id163
+      contract: *id167
       components:
         observable_state: present
         init_next: present
@@ -9023,7 +9216,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id165
+    semantic_contract: &id169
       present: true
       path: breadth-tasks/one-shot-primary-backup-replication/semantic-contract.yaml
   semantic_blockers:
@@ -9036,7 +9229,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id164
+      runtime_report: &id168
         path: breadth-tasks/one-shot-primary-backup-replication/source-smoke.json
         sha256: c740674a0c753cee978bc148deb55dd26dbd8327e47f6f8c6d459b1da500c1e3
     simple_diagnostics:
@@ -9064,7 +9257,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id164
+      report: *id168
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -9076,7 +9269,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id165
+      contract: *id169
       components:
         observable_state: present
         init_next: present
@@ -9136,7 +9329,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/parallel-misra-reachability/finite-evaluation-dossier.yaml
-    semantic_contract: &id167
+    semantic_contract: &id171
       present: true
       path: breadth-tasks/parallel-misra-reachability/semantic-contract.yaml
   semantic_blockers:
@@ -9148,7 +9341,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id166
+      runtime_report: &id170
         path: breadth-tasks/parallel-misra-reachability/source-smoke.json
         sha256: 68d01a46d7822dc0d3a6f5b5e95344a16a1ff18c6be89896b8a7bb7cf2c86c6b
     simple_diagnostics:
@@ -9176,7 +9369,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id166
+      report: *id170
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -9188,7 +9381,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id167
+      contract: *id171
       components:
         observable_state: present
         init_next: present
@@ -9248,7 +9441,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/paxos-model-checker/finite-evaluation-dossier.yaml
-    semantic_contract: &id169
+    semantic_contract: &id173
       present: true
       path: breadth-tasks/paxos-model-checker/semantic-contract.yaml
   semantic_blockers:
@@ -9260,7 +9453,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id168
+      runtime_report: &id172
         path: breadth-tasks/paxos-model-checker/source-smoke.json
         sha256: e11400908763939565a516164e37ead2d772d82506fc6ce73e6180fa64eb57b1
     simple_diagnostics:
@@ -9288,7 +9481,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id168
+      report: *id172
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -9300,7 +9493,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id169
+      contract: *id173
       components:
         observable_state: present
         init_next: present
@@ -9360,7 +9553,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id171
+    semantic_contract: &id175
       present: true
       path: breadth-tasks/pduarte-refined-gossip/semantic-contract.yaml
   semantic_blockers:
@@ -9372,7 +9565,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id170
+      runtime_report: &id174
         path: breadth-tasks/pduarte-refined-gossip/source-smoke.json
         sha256: 1dce523bac5cd77dc0c8f8235ddb7a5dc1ccc78e668c7db3717bdb7663e7e1d4
     simple_diagnostics:
@@ -9399,7 +9592,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: fail
         basic_non_vacuity: pass
-      report: *id170
+      report: *id174
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -9411,7 +9604,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id171
+      contract: *id175
       components:
         observable_state: present
         init_next: present
@@ -9471,7 +9664,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id173
+    semantic_contract: &id177
       present: true
       path: breadth-tasks/pduarte-vector-clocks/semantic-contract.yaml
   semantic_blockers:
@@ -9483,7 +9676,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id172
+      runtime_report: &id176
         path: breadth-tasks/pduarte-vector-clocks/source-smoke.json
         sha256: 47c62e334aafb1b6f8ccbda86f86f03720a643c4deabf334bd1f1be91463ac86
     simple_diagnostics:
@@ -9510,7 +9703,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: fail
         basic_non_vacuity: pass
-      report: *id172
+      report: *id176
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -9522,7 +9715,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id173
+      contract: *id177
       components:
         observable_state: present
         init_next: present
@@ -9582,7 +9775,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id175
+    semantic_contract: &id179
       present: false
       path: null
   semantic_blockers:
@@ -9596,7 +9789,7 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id174
+      runtime_report: &id178
         path: breadth-tasks/peter-zeller-reliable-broadcast/source-smoke.json
         sha256: cbd1ab298dbab7f261291a49aa337cc82eec017b2635f9d592b2f899185b145c
     simple_diagnostics:
@@ -9625,7 +9818,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id174
+      report: *id178
     source_diagnostic_disposition:
       state: general_adapter_pending
       diagnostic_only: true
@@ -9639,7 +9832,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id175
+      contract: *id179
       components:
         observable_state: missing
         init_next: missing
@@ -9688,7 +9881,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/peterson-lock-refinement/finite-evaluation-dossier.yaml
-    semantic_contract: &id177
+    semantic_contract: &id181
       present: true
       path: breadth-tasks/peterson-lock-refinement/semantic-contract.yaml
   semantic_blockers:
@@ -9700,7 +9893,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id176
+      runtime_report: &id180
         path: breadth-tasks/peterson-lock-refinement/source-smoke.json
         sha256: dc91ef070914cd20df0e40aa2e7d910d8c3a1dba24e6a89c497797d3f5e0a6bb
     simple_diagnostics:
@@ -9728,7 +9921,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id176
+      report: *id180
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -9740,7 +9933,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id177
+      contract: *id181
       components:
         observable_state: present
         init_next: present
@@ -9803,7 +9996,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id179
+    semantic_contract: &id183
       present: false
       path: null
   semantic_blockers:
@@ -9817,7 +10010,7 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id178
+      runtime_report: &id182
         path: breadth-tasks/pingcap-collapse-rollbacks/source-smoke.json
         sha256: fa2673ebd078c9634acd1d17c0a95ad2105112cbfaa7d2a4118c84ce683b3dc7
     simple_diagnostics:
@@ -9848,7 +10041,7 @@ tasks:
         action_coverage_observed: fail
         required_action_reachability: not_run
         basic_non_vacuity: fail
-      report: *id178
+      report: *id182
     source_diagnostic_disposition:
       state: general_adapter_pending
       diagnostic_only: true
@@ -9863,7 +10056,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id179
+      contract: *id183
       components:
         observable_state: missing
         init_next: missing
@@ -9924,7 +10117,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/pingcap-distributed-transaction/finite-evaluation-dossier.yaml
-    semantic_contract: &id181
+    semantic_contract: &id185
       present: true
       path: breadth-tasks/pingcap-distributed-transaction/semantic-contract.yaml
   semantic_blockers: []
@@ -9935,7 +10128,7 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id180
+      runtime_report: &id184
         path: breadth-tasks/pingcap-distributed-transaction/source-smoke.json
         sha256: 82aaf07bc63ad3fe0467608639cbeee9c077542247461f319eaf110441a7224d
     simple_diagnostics:
@@ -9965,7 +10158,7 @@ tasks:
         action_coverage_observed: fail
         required_action_reachability: not_run
         basic_non_vacuity: fail
-      report: *id180
+      report: *id184
     source_diagnostic_disposition:
       state: general_adapter_pending
       diagnostic_only: true
@@ -9980,7 +10173,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id181
+      contract: *id185
       components:
         observable_state: present
         init_next: present
@@ -10044,7 +10237,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id183
+    semantic_contract: &id187
       present: false
       path: null
   semantic_blockers:
@@ -10058,7 +10251,7 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id182
+      runtime_report: &id186
         path: breadth-tasks/pingcap-percolator/source-smoke.json
         sha256: 1de95293c4a4827426f9ca2429fa6f7b57c3ef8d352f6327243d7c827699a5e6
     simple_diagnostics:
@@ -10089,7 +10282,7 @@ tasks:
         action_coverage_observed: fail
         required_action_reachability: not_run
         basic_non_vacuity: fail
-      report: *id182
+      report: *id186
     source_diagnostic_disposition:
       state: general_adapter_pending
       diagnostic_only: true
@@ -10104,7 +10297,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id183
+      contract: *id187
       components:
         observable_state: missing
         init_next: missing
@@ -10162,7 +10355,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id185
+    semantic_contract: &id189
       present: false
       path: null
   semantic_blockers:
@@ -10176,7 +10369,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id184
+      runtime_report: &id188
         path: breadth-tasks/pingcap-raft-merge/source-smoke.json
         sha256: bccb6659c54e8b17141a0a2a62e5ae6a3560458b8838d1b06bf91fdfdd640fb3
     simple_diagnostics:
@@ -10204,7 +10397,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id184
+      report: *id188
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -10216,7 +10409,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id185
+      contract: *id189
       components:
         observable_state: missing
         init_next: missing
@@ -10264,7 +10457,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id187
+    semantic_contract: &id191
       present: false
       path: null
   semantic_blockers:
@@ -10278,7 +10471,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id186
+      runtime_report: &id190
         path: breadth-tasks/pingcap-resolved-ts/source-smoke.json
         sha256: 2c0906b272be748bca7dab25e7d396963ab22b7f7f48ddedd835f05026494b9e
     simple_diagnostics:
@@ -10306,7 +10499,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id186
+      report: *id190
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -10318,7 +10511,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id187
+      contract: *id191
       components:
         observable_state: missing
         init_next: missing
@@ -10366,7 +10559,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id189
+    semantic_contract: &id193
       present: false
       path: null
   semantic_blockers:
@@ -10380,7 +10573,7 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id188
+      runtime_report: &id192
         path: breadth-tasks/poison-apple-blocking-queue/source-smoke.json
         sha256: 8220c36654742ca46ff656271348fcd4ffa8cfbb772af6f0e8d43141421bfc43
     simple_diagnostics:
@@ -10411,7 +10604,7 @@ tasks:
         action_coverage_observed: fail
         required_action_reachability: not_run
         basic_non_vacuity: fail
-      report: *id188
+      report: *id192
     source_diagnostic_disposition:
       state: high_resource_retry_pending
       diagnostic_only: true
@@ -10425,7 +10618,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id189
+      contract: *id193
       components:
         observable_state: missing
         init_next: missing
@@ -10474,7 +10667,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/poison-pill-blocking-queue/finite-evaluation-dossier.yaml
-    semantic_contract: &id191
+    semantic_contract: &id195
       present: true
       path: breadth-tasks/poison-pill-blocking-queue/semantic-contract.yaml
   semantic_blockers:
@@ -10486,7 +10679,7 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id190
+      runtime_report: &id194
         path: breadth-tasks/poison-pill-blocking-queue/source-smoke.json
         sha256: d30ed58cba6d692eaa66fe96632cec943bb828dd4b09f50191891daf097b83fe
     simple_diagnostics:
@@ -10515,7 +10708,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id190
+      report: *id194
     source_diagnostic_disposition:
       state: general_adapter_pending
       diagnostic_only: true
@@ -10529,7 +10722,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id191
+      contract: *id195
       components:
         observable_state: present
         init_next: present
@@ -10595,7 +10788,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id193
+    semantic_contract: &id197
       present: true
       path: breadth-tasks/practical-smr-multipaxos/semantic-contract.yaml
   semantic_blockers:
@@ -10607,7 +10800,7 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id192
+      runtime_report: &id196
         path: breadth-tasks/practical-smr-multipaxos/source-smoke.json
         sha256: 4ba95e6b2519253665421d5680114e01569f4ecd81cc5008414c8a90b26a674b
     simple_diagnostics:
@@ -10636,7 +10829,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: fail
         basic_non_vacuity: fail
-      report: *id192
+      report: *id196
     source_diagnostic_disposition:
       state: high_resource_retry_pending
       diagnostic_only: true
@@ -10651,7 +10844,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id193
+      contract: *id197
       components:
         observable_state: present
         init_next: present
@@ -10714,7 +10907,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id195
+    semantic_contract: &id199
       present: false
       path: null
   semantic_blockers:
@@ -10728,7 +10921,7 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id194
+      runtime_report: &id198
         path: breadth-tasks/pull-raft/source-smoke.json
         sha256: 3928d64db218871086ce7d87005ea8840aeab98b9c7f16abe78b09252ed06755
     simple_diagnostics:
@@ -10757,7 +10950,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id194
+      report: *id198
     source_diagnostic_disposition:
       state: general_adapter_pending
       diagnostic_only: true
@@ -10771,7 +10964,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id195
+      contract: *id199
       components:
         observable_state: missing
         init_next: missing
@@ -10820,7 +11013,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id197
+    semantic_contract: &id201
       present: false
       path: null
   semantic_blockers:
@@ -10834,7 +11027,7 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id196
+      runtime_report: &id200
         path: breadth-tasks/pull-raft-variant-2/source-smoke.json
         sha256: 90ce8db4dea2d72811a0eae019160f54c9226f386fe642d8a0f66a4480513d7a
     simple_diagnostics:
@@ -10863,7 +11056,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id196
+      report: *id200
     source_diagnostic_disposition:
       state: general_adapter_pending
       diagnostic_only: true
@@ -10877,7 +11070,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id197
+      contract: *id201
       components:
         observable_state: missing
         init_next: missing
@@ -10926,7 +11119,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id199
+    semantic_contract: &id203
       present: false
       path: null
   semantic_blockers:
@@ -10940,7 +11133,7 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id198
+      runtime_report: &id202
         path: breadth-tasks/raft-and-fsync/source-smoke.json
         sha256: cca0df0855459e436dfe8bec926cd8a4dba7564c1b7c8b407c4c6f0274e6d8aa
     simple_diagnostics:
@@ -10969,7 +11162,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id198
+      report: *id202
     source_diagnostic_disposition:
       state: general_adapter_pending
       diagnostic_only: true
@@ -10983,7 +11176,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id199
+      contract: *id203
       components:
         observable_state: missing
         init_next: missing
@@ -11032,7 +11225,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id201
+    semantic_contract: &id205
       present: false
       path: null
   semantic_blockers:
@@ -11046,7 +11239,7 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id200
+      runtime_report: &id204
         path: breadth-tasks/raft-reconfiguration-joint-consensus/source-smoke.json
         sha256: 7a36698c63e6af277cc2582188bd957699efc47fa2f7a8725c24c9e49633089a
     simple_diagnostics:
@@ -11075,7 +11268,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id200
+      report: *id204
     source_diagnostic_disposition:
       state: general_adapter_pending
       diagnostic_only: true
@@ -11089,7 +11282,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id201
+      contract: *id205
       components:
         observable_state: missing
         init_next: missing
@@ -11138,7 +11331,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/readers-writers-lock/finite-evaluation-dossier.yaml
-    semantic_contract: &id203
+    semantic_contract: &id207
       present: true
       path: breadth-tasks/readers-writers-lock/semantic-contract.yaml
   semantic_blockers: []
@@ -11149,7 +11342,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id202
+      runtime_report: &id206
         path: breadth-tasks/readers-writers-lock/source-smoke.json
         sha256: ce6754cdbd3876976089297f85d733a91f8ae24e125438b4376aa38647911dd3
     simple_diagnostics:
@@ -11176,7 +11369,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: fail
         basic_non_vacuity: pass
-      report: *id202
+      report: *id206
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -11188,7 +11381,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id203
+      contract: *id207
       components:
         observable_state: present
         init_next: present
@@ -11248,7 +11441,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/resource-allocator-implementation/finite-evaluation-dossier.yaml
-    semantic_contract: &id205
+    semantic_contract: &id209
       present: true
       path: breadth-tasks/resource-allocator-implementation/semantic-contract.yaml
   semantic_blockers:
@@ -11260,7 +11453,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id204
+      runtime_report: &id208
         path: breadth-tasks/resource-allocator-implementation/source-smoke.json
         sha256: 1dc38d122e0b13a7ed73be72fb12879c4620a1ef272b6b9fc15eb89095806a7a
     simple_diagnostics:
@@ -11288,7 +11481,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id204
+      report: *id208
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -11300,7 +11493,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id205
+      contract: *id209
       components:
         observable_state: present
         init_next: present
@@ -11360,7 +11553,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id207
+    semantic_contract: &id211
       present: true
       path: breadth-tasks/resource-allocator-refinement/semantic-contract.yaml
   semantic_blockers:
@@ -11373,7 +11566,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id206
+      runtime_report: &id210
         path: breadth-tasks/resource-allocator-refinement/source-smoke.json
         sha256: ee9214253d3494f5ce76851aa41efaf50d6d1eb00715add0cf286a2e55a257a7
     simple_diagnostics:
@@ -11401,7 +11594,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id206
+      report: *id210
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -11413,7 +11606,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id207
+      contract: *id211
       components:
         observable_state: present
         init_next: present
@@ -11473,7 +11666,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/reusable-thread-barrier-core/finite-evaluation-dossier.yaml
-    semantic_contract: &id209
+    semantic_contract: &id213
       present: true
       path: breadth-tasks/reusable-thread-barrier-core/semantic-contract.yaml
   semantic_blockers: []
@@ -11484,7 +11677,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id208
+      runtime_report: &id212
         path: breadth-tasks/reusable-thread-barrier-core/source-smoke.json
         sha256: 706d383b24e04002fd435ba2a23f0110d88cf3c9fab34147e21ff9cbde308c23
     simple_diagnostics:
@@ -11510,7 +11703,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: pass
         basic_non_vacuity: pass
-      report: *id208
+      report: *id212
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -11522,7 +11715,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id209
+      contract: *id213
       components:
         observable_state: present
         init_next: present
@@ -11585,7 +11778,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id211
+    semantic_contract: &id215
       present: false
       path: null
   semantic_blockers:
@@ -11599,7 +11792,7 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id210
+      runtime_report: &id214
         path: breadth-tasks/ringmaster-checkpoint-coordination/source-smoke.json
         sha256: 86e66348a1d657107f01e7eda921714563322f81516ad5da7a4f3119cff61986
     simple_diagnostics:
@@ -11628,7 +11821,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id210
+      report: *id214
     source_diagnostic_disposition:
       state: expected_counterexample
       diagnostic_only: true
@@ -11642,7 +11835,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id211
+      contract: *id215
       components:
         observable_state: missing
         init_next: missing
@@ -11691,7 +11884,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id213
+    semantic_contract: &id217
       present: true
       path: breadth-tasks/safeatomic-atomic-visibility/semantic-contract.yaml
   semantic_blockers:
@@ -11704,7 +11897,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id212
+      runtime_report: &id216
         path: breadth-tasks/safeatomic-atomic-visibility/source-smoke.json
         sha256: 0377a3aa8460ef39c20ff7a4a22693607a5b4b6bfa693759df263e77cac04b5e
     simple_diagnostics:
@@ -11732,7 +11925,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id212
+      report: *id216
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -11744,7 +11937,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id213
+      contract: *id217
       components:
         observable_state: present
         init_next: present
@@ -11804,7 +11997,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id215
+    semantic_contract: &id219
       present: true
       path: breadth-tasks/safeatomic-checksum-sidecar/semantic-contract.yaml
   semantic_blockers:
@@ -11817,7 +12010,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id214
+      runtime_report: &id218
         path: breadth-tasks/safeatomic-checksum-sidecar/source-smoke.json
         sha256: a4302f8d7a7c1ededf8070534f7b4cefc67ef946f083e91d68cf311439cb1995
     simple_diagnostics:
@@ -11845,7 +12038,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id214
+      report: *id218
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -11857,7 +12050,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id215
+      contract: *id219
       components:
         observable_state: present
         init_next: present
@@ -11920,7 +12113,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id217
+    semantic_contract: &id221
       present: false
       path: null
   semantic_blockers:
@@ -11934,7 +12127,7 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id216
+      runtime_report: &id220
         path: breadth-tasks/safra-asynchronous-termination/source-smoke.json
         sha256: e464dbb6cb46712dd50c31469896072489d5214c65427ed69992807be629cb1d
     simple_diagnostics:
@@ -11964,7 +12157,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: fail
-      report: *id216
+      report: *id220
     source_diagnostic_disposition:
       state: high_resource_retry_pending
       diagnostic_only: true
@@ -11979,7 +12172,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id217
+      contract: *id221
       components:
         observable_state: missing
         init_next: missing
@@ -12028,7 +12221,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id219
+    semantic_contract: &id223
       present: false
       path: null
   semantic_blockers:
@@ -12042,7 +12235,7 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id218
+      runtime_report: &id222
         path: breadth-tasks/sailfish-dag-consensus-checker/source-smoke.json
         sha256: 989f662f05ddd59b7e5b9ba7a67cf6f1ce6dd88e5d70ebc9c7200896970f0beb
     simple_diagnostics:
@@ -12073,7 +12266,7 @@ tasks:
         action_coverage_observed: fail
         required_action_reachability: not_run
         basic_non_vacuity: fail
-      report: *id218
+      report: *id222
     source_diagnostic_disposition:
       state: high_resource_retry_pending
       diagnostic_only: true
@@ -12087,7 +12280,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id219
+      contract: *id223
       components:
         observable_state: missing
         init_next: missing
@@ -12136,7 +12329,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id221
+    semantic_contract: &id225
       present: false
       path: null
   semantic_blockers:
@@ -12150,7 +12343,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id220
+      runtime_report: &id224
         path: breadth-tasks/saswap-succinct-atomic-swap/source-smoke.json
         sha256: 4089d4f965effc21eb915dc700d7fe48826b7d8f488b3dd41a813ee822a89180
     simple_diagnostics:
@@ -12178,7 +12371,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id220
+      report: *id224
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -12190,7 +12383,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id221
+      contract: *id225
       components:
         observable_state: missing
         init_next: missing
@@ -12238,7 +12431,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id223
+    semantic_contract: &id227
       present: false
       path: null
   semantic_blockers:
@@ -12250,7 +12443,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id222
+      runtime_report: &id226
         path: breadth-tasks/scalecube-self-electing-quorum/source-smoke.json
         sha256: 53f0133df48ef85a33dedd246a3bdcfac1f3cdc7aa452899123a6bb73d359ceb
     simple_diagnostics:
@@ -12276,7 +12469,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: pass
         basic_non_vacuity: pass
-      report: *id222
+      report: *id226
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -12288,7 +12481,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id223
+      contract: *id227
       components:
         observable_state: missing
         init_next: missing
@@ -12336,7 +12529,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id225
+    semantic_contract: &id229
       present: true
       path: breadth-tasks/scalecube-static-lease-election/semantic-contract.yaml
   semantic_blockers:
@@ -12348,7 +12541,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id224
+      runtime_report: &id228
         path: breadth-tasks/scalecube-static-lease-election/source-smoke.json
         sha256: 96eb80695fd756d38e8150b92f2c87860dfd12fa70d3219829fdbd92c819a3e0
     simple_diagnostics:
@@ -12374,7 +12567,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: pass
         basic_non_vacuity: pass
-      report: *id224
+      report: *id228
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -12386,7 +12579,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id225
+      contract: *id229
       components:
         observable_state: present
         init_next: present
@@ -12448,7 +12641,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id227
+    semantic_contract: &id231
       present: true
       path: breadth-tasks/scalene-lock-queue-topology/semantic-contract.yaml
   semantic_blockers:
@@ -12460,7 +12653,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id226
+      runtime_report: &id230
         path: breadth-tasks/scalene-lock-queue-topology/source-smoke.json
         sha256: 53309b751684c011d0cab4608f77cca9eeff335e936ee3a70682e25b886e225f
     simple_diagnostics:
@@ -12486,7 +12679,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: pass
         basic_non_vacuity: pass
-      report: *id226
+      report: *id230
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -12498,7 +12691,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id227
+      contract: *id231
       components:
         observable_state: present
         init_next: present
@@ -12549,7 +12742,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id229
+    semantic_contract: &id233
       present: true
       path: breadth-tasks/scalene-signal-snapshot-safety/semantic-contract.yaml
   semantic_blockers:
@@ -12561,7 +12754,7 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id228
+      runtime_report: &id232
         path: breadth-tasks/scalene-signal-snapshot-safety/source-smoke.json
         sha256: ac07aea7f3ba0cf5d37c86f2bef877471cb839b5b069b208addb340e457493ae
     simple_diagnostics:
@@ -12589,7 +12782,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: fail
         basic_non_vacuity: pass
-      report: *id228
+      report: *id232
     source_diagnostic_disposition:
       state: expected_counterexample
       diagnostic_only: true
@@ -12604,7 +12797,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id229
+      contract: *id233
       components:
         observable_state: present
         init_next: present
@@ -12653,7 +12846,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id231
+    semantic_contract: &id235
       present: true
       path: breadth-tasks/scheduling-resource-allocator/semantic-contract.yaml
   semantic_blockers:
@@ -12666,7 +12859,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id230
+      runtime_report: &id234
         path: breadth-tasks/scheduling-resource-allocator/source-smoke.json
         sha256: bceeac741242334236cd310ab80f5383520af7f982a9b4529174c0a64c240074
     simple_diagnostics:
@@ -12694,7 +12887,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id230
+      report: *id234
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -12706,7 +12899,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id231
+      contract: *id235
       components:
         observable_state: present
         init_next: present
@@ -12766,7 +12959,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id233
+    semantic_contract: &id237
       present: false
       path: null
   semantic_blockers:
@@ -12780,7 +12973,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id232
+      runtime_report: &id236
         path: breadth-tasks/sdp-zero-trust-access-protocol/source-smoke.json
         sha256: e81c0ce1df777d8fe02ccabca658798e27decd7130b0428e71650d2613d2805c
     simple_diagnostics:
@@ -12808,7 +13001,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id232
+      report: *id236
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -12820,7 +13013,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id233
+      contract: *id237
       components:
         observable_state: missing
         init_next: missing
@@ -12868,7 +13061,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id235
+    semantic_contract: &id239
       present: false
       path: null
   semantic_blockers:
@@ -12880,7 +13073,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id234
+      runtime_report: &id238
         path: breadth-tasks/serverbox-mcsp-queue/source-smoke.json
         sha256: cb0c002496dddeaddfbddad04de8026e6eca074b6ed93706091c22ff7e009874
     simple_diagnostics:
@@ -12907,7 +13100,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: fail
         basic_non_vacuity: pass
-      report: *id234
+      report: *id238
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -12919,7 +13112,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id235
+      contract: *id239
       components:
         observable_state: missing
         init_next: missing
@@ -12967,7 +13160,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id237
+    semantic_contract: &id241
       present: false
       path: null
   semantic_blockers:
@@ -12979,7 +13172,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id236
+      runtime_report: &id240
         path: breadth-tasks/serverbox-task-scheduler/source-smoke.json
         sha256: 3b86e4e7dcac62355e207a5597e4c8ce275eea73b9ac3e7fbe467f4241681128
     simple_diagnostics:
@@ -13006,7 +13199,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: fail
         basic_non_vacuity: pass
-      report: *id236
+      report: *id240
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -13018,7 +13211,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id237
+      contract: *id241
       components:
         observable_state: missing
         init_next: missing
@@ -13066,7 +13259,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id239
+    semantic_contract: &id243
       present: true
       path: breadth-tasks/simple-resource-allocator/semantic-contract.yaml
   semantic_blockers:
@@ -13079,7 +13272,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id238
+      runtime_report: &id242
         path: breadth-tasks/simple-resource-allocator/source-smoke.json
         sha256: e63119715dec0b618223ee5f33ccfce9ceca2cbeb67d1af64a9f5e420e510005
     simple_diagnostics:
@@ -13107,7 +13300,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id238
+      report: *id242
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -13119,7 +13312,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id239
+      contract: *id243
       components:
         observable_state: present
         init_next: present
@@ -13179,7 +13372,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id241
+    semantic_contract: &id245
       present: false
       path: null
   semantic_blockers:
@@ -13193,7 +13386,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id240
+      runtime_report: &id244
         path: breadth-tasks/simplified-fast-paxos/source-smoke.json
         sha256: 0c4353d1abfc3493574effabd83fbf3a9c8a132fd7234d5fba8fb50f937e4bca
     simple_diagnostics:
@@ -13221,7 +13414,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id240
+      report: *id244
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -13233,7 +13426,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id241
+      contract: *id245
       components:
         observable_state: missing
         init_next: missing
@@ -13281,7 +13474,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/single-lane-bridge-coordination/finite-evaluation-dossier.yaml
-    semantic_contract: &id243
+    semantic_contract: &id247
       present: true
       path: breadth-tasks/single-lane-bridge-coordination/semantic-contract.yaml
   semantic_blockers: []
@@ -13292,7 +13485,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id242
+      runtime_report: &id246
         path: breadth-tasks/single-lane-bridge-coordination/source-smoke.json
         sha256: 9c6cb270d63e2eb54c5ceab38290a9e6ddb8f130eda53639dab675b1e6a4d063
     simple_diagnostics:
@@ -13319,7 +13512,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: fail
         basic_non_vacuity: pass
-      report: *id242
+      report: *id246
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -13331,7 +13524,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id243
+      contract: *id247
       components:
         observable_state: present
         init_next: present
@@ -13397,7 +13590,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id245
+    semantic_contract: &id249
       present: false
       path: null
   semantic_blockers:
@@ -13411,7 +13604,7 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id244
+      runtime_report: &id248
         path: breadth-tasks/snapshot-isolation-key-value-store/source-smoke.json
         sha256: ccf62ea25cf0a13799569f9ca369486664fb4d85d398300dd8129aa27e2389d4
     simple_diagnostics:
@@ -13441,7 +13634,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: fail
-      report: *id244
+      report: *id248
     source_diagnostic_disposition:
       state: high_resource_retry_pending
       diagnostic_only: true
@@ -13455,7 +13648,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id245
+      contract: *id249
       components:
         observable_state: missing
         init_next: missing
@@ -13481,122 +13674,6 @@ tasks:
       - exact_source_identity_not_passed
       - calibration_not_accepted
       - source_high_resource_retry_pending
-- task_id: spanning-algorithm-checker
-  domain: distributed
-  category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/spanning-algorithm-checker/breadth-task.yaml
-  classification: contract_mapping_available
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: specifications/spanning/MC_spanning.tla
-      local_path: breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/MC_spanning.tla
-      sha256: 08e4703ccdcf45be11aaacb91971bf0bcbd69adc8e27b227e7085189df2d6bc5
-    imported_configs:
-      count: 1
-      files:
-      - upstream_path: specifications/spanning/MC_spanning.cfg
-        local_path: breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/MC_spanning.cfg
-        sha256: a97ff67b862219417ee44f435538b2976b693bcb72c5774191a30b473905d009
-    observable_interface:
-      present: true
-      path: breadth-tasks/spanning-algorithm-checker/observable-interface.yaml
-    finite_evaluation_dossier:
-      present: true
-      path: breadth-tasks/spanning-algorithm-checker/finite-evaluation-dossier.yaml
-    semantic_contract: &id247
-      present: true
-      path: breadth-tasks/spanning-algorithm-checker/semantic-contract.yaml
-  semantic_blockers: []
-  release_blockers: []
-  next_action: Run a deterministic semantic smoke evaluation and audit whether the
-    contract is sufficient for candidate/oracle comparison.
-  lifecycle:
-    source_readiness:
-      state: bounded_config_imported
-      meaningful_property: true
-      runtime_report: &id246
-        path: breadth-tasks/spanning-algorithm-checker/source-smoke.json
-        sha256: bd283b3361fd47efb82d0ae48adaffe22f792e0070ac926d647fbffc716f6521
-    simple_diagnostics:
-      state: fail
-      diagnostic_only: true
-      profile:
-        state: generous_v1
-        compliant: true
-        expected: *id003
-        observed:
-          kind: upstream_artifact_smoke_diagnostic
-          toolchain_version: 1.7.4
-          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-          tlc_timeout_seconds_per_config: 600
-          workers: 8
-          max_heap_mb: 16384
-      reason_codes:
-      - required_action_reachability_not_run
-      - tlc_nonzero
-      gates:
-        package: pass
-        sany: pass
-        original_tlc: fail
-        required_api: pass
-        action_coverage_observed: pass
-        required_action_reachability: not_run
-        basic_non_vacuity: pass
-      report: *id246
-    source_diagnostic_disposition:
-      state: replace_source_defect
-      diagnostic_only: true
-      reason_code: undocumented_upstream_invariant_counterexample
-      action: replace; configured TypeOK fails and no expected-negative provenance
-        was found
-      audit:
-        path: registry/source-diagnostic-dispositions.yaml
-        task_id: spanning-algorithm-checker
-    frontier_diagnostics:
-      state: not_recorded
-      runs: []
-    mechanical_binding:
-      state: exact
-      contract: *id247
-      components:
-        observable_state: present
-        init_next: present
-        constants_and_finite_config: present
-        configured_constraints: exact
-    exact_source_identity:
-      state: exact_config_pass
-      report:
-        path: registry/declared-surface-spanning-exact-config-v1.json
-        sha256: 9d4ea7fab4a20eb78cef8f9ed980181bc40618f020be6e1245bd5c9dd6e4dcfa
-      directions:
-        candidate_behavior_in_oracle:
-          depth: 7
-          distinct_states: 16
-          duration_seconds: 0.8430320840002423
-          states_generated: 209
-          verdict: pass
-        oracle_behavior_in_candidate:
-          depth: 7
-          distinct_states: 16
-          duration_seconds: 0.8120283749999544
-          states_generated: 209
-          verdict: pass
-      error_code: null
-    calibration:
-      state: not_started
-      decision: null
-      blockers:
-      - missing_calibration_decision
-    replacement:
-      state: search_required
-      reason_codes:
-      - undocumented_upstream_invariant_counterexample
-    official_score:
-      eligible: false
-      blockers:
-      - calibration_not_accepted
-      - replacement_required
 - task_id: spanning-privilege-multivalue-safety
   domain: distributed
   category: consensus_smr
@@ -13620,7 +13697,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id249
+    semantic_contract: &id251
       present: true
       path: breadth-tasks/spanning-privilege-multivalue-safety/semantic-contract.yaml
   semantic_blockers:
@@ -13632,7 +13709,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id248
+      runtime_report: &id250
         path: breadth-tasks/spanning-privilege-multivalue-safety/source-smoke.json
         sha256: 17fe98c68c585965c57ffe7637fe9e9e8b8482e25c6e4a2a995b245e57fa0db6
     simple_diagnostics:
@@ -13659,7 +13736,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: pass
         basic_non_vacuity: pass
-      report: *id248
+      report: *id250
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -13671,7 +13748,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id249
+      contract: *id251
       components:
         observable_state: present
         init_next: present
@@ -13731,7 +13808,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/spanning-tree-all-topologies/finite-evaluation-dossier.yaml
-    semantic_contract: &id251
+    semantic_contract: &id253
       present: true
       path: breadth-tasks/spanning-tree-all-topologies/semantic-contract.yaml
   semantic_blockers: []
@@ -13742,7 +13819,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id250
+      runtime_report: &id252
         path: breadth-tasks/spanning-tree-all-topologies/source-smoke.json
         sha256: 7b35b86caf87b665a5399cd2584aedb8a4d3eca26caaca27b185422e45ebed04
     simple_diagnostics:
@@ -13769,7 +13846,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id250
+      report: *id252
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -13781,7 +13858,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id251
+      contract: *id253
       components:
         observable_state: present
         init_next: present
@@ -13841,7 +13918,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/spanning-tree-topology/finite-evaluation-dossier.yaml
-    semantic_contract: &id253
+    semantic_contract: &id255
       present: true
       path: breadth-tasks/spanning-tree-topology/semantic-contract.yaml
   semantic_blockers: []
@@ -13852,7 +13929,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id252
+      runtime_report: &id254
         path: breadth-tasks/spanning-tree-topology/source-smoke.json
         sha256: 21a37efa48c00118930cd7708ea83ed17142c0eff59a5bbe6c2cf698ffed150e
     simple_diagnostics:
@@ -13879,7 +13956,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id252
+      report: *id254
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -13891,7 +13968,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id253
+      contract: *id255
       components:
         observable_state: present
         init_next: present
@@ -13951,7 +14028,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id255
+    semantic_contract: &id257
       present: false
       path: null
   semantic_blockers:
@@ -13963,7 +14040,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id254
+      runtime_report: &id256
         path: breadth-tasks/spire-single-value-safety/source-smoke.json
         sha256: 8ad57be183782d7b9e25cef3210ebdb3b8453d432649507261d431dca7cd388e
     simple_diagnostics:
@@ -13990,7 +14067,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: pass
         basic_non_vacuity: pass
-      report: *id254
+      report: *id256
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -14002,7 +14079,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id255
+      contract: *id257
       components:
         observable_state: missing
         init_next: missing
@@ -14050,7 +14127,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/split-waitset-blocking-queue/finite-evaluation-dossier.yaml
-    semantic_contract: &id257
+    semantic_contract: &id259
       present: true
       path: breadth-tasks/split-waitset-blocking-queue/semantic-contract.yaml
   semantic_blockers:
@@ -14062,7 +14139,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id256
+      runtime_report: &id258
         path: breadth-tasks/split-waitset-blocking-queue/source-smoke.json
         sha256: 80955f1f6ab902a1e299d2f17adaf4d2b171139ae2bf38379f80def89b788639
     simple_diagnostics:
@@ -14090,7 +14167,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id256
+      report: *id258
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -14102,7 +14179,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id257
+      contract: *id259
       components:
         observable_state: present
         init_next: present
@@ -14162,7 +14239,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id259
+    semantic_contract: &id261
       present: false
       path: null
   semantic_blockers:
@@ -14176,7 +14253,7 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id258
+      runtime_report: &id260
         path: breadth-tasks/standard-raft/source-smoke.json
         sha256: 49e53d1c35a224e6324f3572cf5e0d63e3cb0363e505a4ddfe4f3d79b0389800
     simple_diagnostics:
@@ -14205,7 +14282,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id258
+      report: *id260
     source_diagnostic_disposition:
       state: general_adapter_pending
       diagnostic_only: true
@@ -14219,7 +14296,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id259
+      contract: *id261
       components:
         observable_state: missing
         init_next: missing
@@ -14268,7 +14345,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/synchronous-termination-abstraction/finite-evaluation-dossier.yaml
-    semantic_contract: &id261
+    semantic_contract: &id263
       present: true
       path: breadth-tasks/synchronous-termination-abstraction/semantic-contract.yaml
   semantic_blockers: []
@@ -14279,7 +14356,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id260
+      runtime_report: &id262
         path: breadth-tasks/synchronous-termination-abstraction/source-smoke.json
         sha256: e1f853f82db8cd9a1fad652042e34cb77c6596cf9108610a3e7b4fcdcb8c57b3
     simple_diagnostics:
@@ -14305,7 +14382,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: pass
         basic_non_vacuity: pass
-      report: *id260
+      report: *id262
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -14317,7 +14394,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id261
+      contract: *id263
       components:
         observable_state: present
         init_next: present
@@ -14377,7 +14454,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/synchronous-termination-apalache-instance/finite-evaluation-dossier.yaml
-    semantic_contract: &id263
+    semantic_contract: &id265
       present: true
       path: breadth-tasks/synchronous-termination-apalache-instance/semantic-contract.yaml
   semantic_blockers: []
@@ -14388,7 +14465,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id262
+      runtime_report: &id264
         path: breadth-tasks/synchronous-termination-apalache-instance/source-smoke.json
         sha256: 155b5fc60d1f8a5c54f6a94cd1dd221f4051b56df55a2d75d5f1ec35a2a04d2b
     simple_diagnostics:
@@ -14415,7 +14492,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id262
+      report: *id264
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -14427,7 +14504,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id263
+      contract: *id265
       components:
         observable_state: present
         init_next: present
@@ -14487,7 +14564,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id265
+    semantic_contract: &id267
       present: true
       path: breadth-tasks/tcp-connection-establishment/semantic-contract.yaml
   semantic_blockers:
@@ -14499,7 +14576,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id264
+      runtime_report: &id266
         path: breadth-tasks/tcp-connection-establishment/source-smoke.json
         sha256: 658871aacb6749eb1a825839c5bb27a7b55aea40fe54c418005e84620d4408c5
     simple_diagnostics:
@@ -14525,7 +14602,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: pass
         basic_non_vacuity: pass
-      report: *id264
+      report: *id266
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -14597,7 +14674,7 @@ tasks:
           sha256: cb432f4ea1641e7af62cc28426a66ded046c3472a6eed3295b7f9d95735cc1f0
     mechanical_binding:
       state: exact
-      contract: *id265
+      contract: *id267
       components:
         observable_state: present
         init_next: present
@@ -14657,7 +14734,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/teaching-concurrency-simple-regular/finite-evaluation-dossier.yaml
-    semantic_contract: &id267
+    semantic_contract: &id269
       present: true
       path: breadth-tasks/teaching-concurrency-simple-regular/semantic-contract.yaml
   semantic_blockers: []
@@ -14668,7 +14745,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id266
+      runtime_report: &id268
         path: breadth-tasks/teaching-concurrency-simple-regular/source-smoke.json
         sha256: fcbf53b3410d6642a7bc5845856bda53c3888fc5941210d3186e6ba25352355e
     simple_diagnostics:
@@ -14695,7 +14772,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: fail
         basic_non_vacuity: pass
-      report: *id266
+      report: *id268
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -14707,7 +14784,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id267
+      contract: *id269
       components:
         observable_state: present
         init_next: present
@@ -14744,129 +14821,26 @@ tasks:
       eligible: false
       blockers:
       - calibration_not_accepted
-- task_id: two-phase-commit-btm
+- task_id: tlaplus-nano-blockchain-small
   domain: distributed
   category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/two-phase-commit-btm/breadth-task.yaml
-  classification: bounded_config_available
+  manifest_path: breadth-tasks/tlaplus-nano-blockchain-small/breadth-task.yaml
+  classification: evidence_incomplete
   evidence:
     imported_oracle_root:
       present: true
-      upstream_path: specifications/transaction_commit/2PCwithBTM.tla
-      local_path: breadth-tasks/two-phase-commit-btm/upstream/specifications/transaction_commit/2PCwithBTM.tla
-      sha256: ea518313d91f44080ddd8a062439e24be52c6851173952558436124f35227198
+      upstream_path: specifications/NanoBlockchain/MCNano.tla
+      local_path: breadth-tasks/tlaplus-nano-blockchain-small/upstream/specifications/NanoBlockchain/MCNano.tla
+      sha256: 592643677b45b85a7889c784dc97968090813e1697487e60e4858f6b15726a48
     imported_configs:
       count: 1
       files:
-      - upstream_path: specifications/transaction_commit/2PCwithBTM.cfg
-        local_path: breadth-tasks/two-phase-commit-btm/upstream/specifications/transaction_commit/2PCwithBTM.cfg
-        sha256: 3da95f63bdd374311f671f5cda8c0504517fa910811f7491ac9c96482c3a55d7
+      - upstream_path: specifications/NanoBlockchain/MCNanoSmall.cfg
+        local_path: breadth-tasks/tlaplus-nano-blockchain-small/upstream/specifications/NanoBlockchain/MCNanoSmall.cfg
+        sha256: b8ebca7e99b81409fa4831e4ec7304a613324f4dd969ff279002a9c2c2532198
     observable_interface:
-      present: false
-      path: null
-    finite_evaluation_dossier:
-      present: false
-      path: null
-    semantic_contract: &id269
-      present: false
-      path: null
-  semantic_blockers:
-  - missing_observable_interface
-  - missing_finite_evaluation_dossier
-  - missing_semantic_contract
-  release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
-  lifecycle:
-    source_readiness:
-      state: runtime_verified
-      meaningful_property: true
-      runtime_report: &id268
-        path: breadth-tasks/two-phase-commit-btm/source-smoke.json
-        sha256: efbc25c0964a91579de0008926b03f8e57ce551e2a3b6f2001416f6007519804
-    simple_diagnostics:
-      state: partial
-      diagnostic_only: true
-      profile:
-        state: generous_v1
-        compliant: true
-        expected: *id003
-        observed:
-          kind: upstream_artifact_smoke_diagnostic
-          toolchain_version: 1.7.4
-          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-          tlc_timeout_seconds_per_config: 600
-          workers: 8
-          max_heap_mb: 16384
-      reason_codes:
-      - action_coverage_missing
-      - required_action_reachability_not_run
-      - required_api_unavailable
-      gates:
-        package: pass
-        sany: pass
-        original_tlc: pass
-        required_api: not_run
-        action_coverage_observed: fail
-        required_action_reachability: not_run
-        basic_non_vacuity: pass
-      report: *id268
-    source_diagnostic_disposition:
-      state: clean
-      diagnostic_only: true
-      reason_code: null
-      action: null
-      audit: null
-    frontier_diagnostics:
-      state: not_recorded
-      runs: []
-    mechanical_binding:
-      state: absent
-      contract: *id269
-      components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
-    exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
-      error_code: null
-    calibration:
-      state: not_started
-      decision: null
-      blockers:
-      - missing_calibration_decision
-    replacement:
-      state: not_needed
-      reason_codes: []
-    official_score:
-      eligible: false
-      blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
-      - calibration_not_accepted
-- task_id: ubisoft-task-scheduler
-  domain: concurrent
-  category: scheduling_work_stealing_barriers
-  manifest_path: breadth-tasks/ubisoft-task-scheduler/breadth-task.yaml
-  classification: bounded_config_available
-  evidence:
-    imported_oracle_root:
       present: true
-      upstream_path: tla/TaskScheduler.tla
-      local_path: breadth-tasks/ubisoft-task-scheduler/upstream/tla/TaskScheduler.tla
-      sha256: be8a61139cb2ad3f99b1dbc379fa0deedc42c9da1e300dbb20e117bc2946cc63
-    imported_configs:
-      count: 1
-      files:
-      - upstream_path: tla/TaskScheduler.cfg
-        local_path: breadth-tasks/ubisoft-task-scheduler/upstream/tla/TaskScheduler.cfg
-        sha256: 6e62487b978b2f09608eebfad1903e967fa65f0d45ba0325d71c7406645391e3
-    observable_interface:
-      present: false
-      path: null
+      path: breadth-tasks/tlaplus-nano-blockchain-small/observable-interface.yaml
     finite_evaluation_dossier:
       present: false
       path: null
@@ -14874,21 +14848,19 @@ tasks:
       present: false
       path: null
   semantic_blockers:
-  - missing_observable_interface
   - missing_finite_evaluation_dossier
   - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Resolve the inconsistent partial evidence set before evaluation.
   lifecycle:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
       runtime_report: &id270
-        path: breadth-tasks/ubisoft-task-scheduler/source-smoke.json
-        sha256: 456be603dd31660b3544b48afcf4b1dce42dfffd358e840d81516da7d0114c9b
+        path: breadth-tasks/tlaplus-nano-blockchain-small/source-smoke.json
+        sha256: 4b690913f885c4f24ed251ef3fcacc85f8bcafbc93b43605bad31d983c3168b0
     simple_diagnostics:
-      state: partial
+      state: pass
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -14901,16 +14873,14 @@ tasks:
           tlc_timeout_seconds_per_config: 600
           workers: 8
           max_heap_mb: 16384
-      reason_codes:
-      - required_action_reachability_not_run
-      - required_api_unavailable
+      reason_codes: []
       gates:
         package: pass
         sany: pass
         original_tlc: pass
-        required_api: not_run
+        required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: pass
         basic_non_vacuity: pass
       report: *id270
     source_diagnostic_disposition:
@@ -14949,26 +14919,26 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
-- task_id: unodb-olc-upsert-erase
+- task_id: turso-sqlite-wal-transactions
   domain: concurrent
-  category: concurrent_data_structures
-  manifest_path: breadth-tasks/unodb-olc-upsert-erase/breadth-task.yaml
+  category: concurrent_transactions_misc
+  manifest_path: breadth-tasks/turso-sqlite-wal-transactions/breadth-task.yaml
   classification: evidence_incomplete
   evidence:
     imported_oracle_root:
       present: true
-      upstream_path: spec/tla/OLCUpsertErase.tla
-      local_path: breadth-tasks/unodb-olc-upsert-erase/upstream/spec/tla/OLCUpsertErase.tla
-      sha256: fd4fbad1b7570d9a14080e05767bc811e5d71f62bde473d8e912d61ebcfb475a
+      upstream_path: tlaplus/sqlite-tx/SqliteTx.tla
+      local_path: breadth-tasks/turso-sqlite-wal-transactions/upstream/tlaplus/sqlite-tx/SqliteTx.tla
+      sha256: da8e612d99010b069a971a4a5029c6cfacb97c4c98590c6db2724f546268533e
     imported_configs:
       count: 1
       files:
-      - upstream_path: spec/tla/OLCUpsertErase.cfg
-        local_path: breadth-tasks/unodb-olc-upsert-erase/upstream/spec/tla/OLCUpsertErase.cfg
-        sha256: 4d541a2f7964080fe17afd3b34f1894b44693219df2de242e576f01efb3e08fb
+      - upstream_path: tlaplus/sqlite-tx/SqliteTx.cfg
+        local_path: breadth-tasks/turso-sqlite-wal-transactions/upstream/tlaplus/sqlite-tx/SqliteTx.cfg
+        sha256: 748548a8dbf229fbda684b31f318206ea3b8067d1cd91dd9c4e91b8b5bffb775
     observable_interface:
       present: true
-      path: breadth-tasks/unodb-olc-upsert-erase/observable-interface.yaml
+      path: breadth-tasks/turso-sqlite-wal-transactions/observable-interface.yaml
     finite_evaluation_dossier:
       present: false
       path: null
@@ -14985,8 +14955,8 @@ tasks:
       state: runtime_verified
       meaningful_property: true
       runtime_report: &id272
-        path: breadth-tasks/unodb-olc-upsert-erase/source-smoke.json
-        sha256: b9f8b20dd461878ff4391035e22399afe774ec8ab2b25a9c5e4702c3b895d27d
+        path: breadth-tasks/turso-sqlite-wal-transactions/source-smoke.json
+        sha256: f82207eaa5c9c1bdea45ea2763b9d6e435892a961be57247e377139511975bdf
     simple_diagnostics:
       state: pass
       diagnostic_only: true
@@ -15047,6 +15017,309 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+- task_id: two-phase-commit-btm
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  manifest_path: breadth-tasks/two-phase-commit-btm/breadth-task.yaml
+  classification: bounded_config_available
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: specifications/transaction_commit/2PCwithBTM.tla
+      local_path: breadth-tasks/two-phase-commit-btm/upstream/specifications/transaction_commit/2PCwithBTM.tla
+      sha256: ea518313d91f44080ddd8a062439e24be52c6851173952558436124f35227198
+    imported_configs:
+      count: 1
+      files:
+      - upstream_path: specifications/transaction_commit/2PCwithBTM.cfg
+        local_path: breadth-tasks/two-phase-commit-btm/upstream/specifications/transaction_commit/2PCwithBTM.cfg
+        sha256: 3da95f63bdd374311f671f5cda8c0504517fa910811f7491ac9c96482c3a55d7
+    observable_interface:
+      present: false
+      path: null
+    finite_evaluation_dossier:
+      present: false
+      path: null
+    semantic_contract: &id275
+      present: false
+      path: null
+  semantic_blockers:
+  - missing_observable_interface
+  - missing_finite_evaluation_dossier
+  - missing_semantic_contract
+  release_blockers: []
+  next_action: Curate an observable interface and finite evaluation dossier before
+    attempting candidate/oracle semantic comparison.
+  lifecycle:
+    source_readiness:
+      state: runtime_verified
+      meaningful_property: true
+      runtime_report: &id274
+        path: breadth-tasks/two-phase-commit-btm/source-smoke.json
+        sha256: efbc25c0964a91579de0008926b03f8e57ce551e2a3b6f2001416f6007519804
+    simple_diagnostics:
+      state: partial
+      diagnostic_only: true
+      profile:
+        state: generous_v1
+        compliant: true
+        expected: *id003
+        observed:
+          kind: upstream_artifact_smoke_diagnostic
+          toolchain_version: 1.7.4
+          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+          tlc_timeout_seconds_per_config: 600
+          workers: 8
+          max_heap_mb: 16384
+      reason_codes:
+      - action_coverage_missing
+      - required_action_reachability_not_run
+      - required_api_unavailable
+      gates:
+        package: pass
+        sany: pass
+        original_tlc: pass
+        required_api: not_run
+        action_coverage_observed: fail
+        required_action_reachability: not_run
+        basic_non_vacuity: pass
+      report: *id274
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
+    frontier_diagnostics:
+      state: not_recorded
+      runs: []
+    mechanical_binding:
+      state: absent
+      contract: *id275
+      components:
+        observable_state: missing
+        init_next: missing
+        constants_and_finite_config: missing
+        configured_constraints: needs_review
+    exact_source_identity:
+      state: not_run
+      report: null
+      directions: {}
+      error_code: null
+    calibration:
+      state: not_started
+      decision: null
+      blockers:
+      - missing_calibration_decision
+    replacement:
+      state: not_needed
+      reason_codes: []
+    official_score:
+      eligible: false
+      blockers:
+      - mechanical_binding_not_exact
+      - exact_source_identity_not_passed
+      - calibration_not_accepted
+- task_id: ubisoft-task-scheduler
+  domain: concurrent
+  category: scheduling_work_stealing_barriers
+  manifest_path: breadth-tasks/ubisoft-task-scheduler/breadth-task.yaml
+  classification: bounded_config_available
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: tla/TaskScheduler.tla
+      local_path: breadth-tasks/ubisoft-task-scheduler/upstream/tla/TaskScheduler.tla
+      sha256: be8a61139cb2ad3f99b1dbc379fa0deedc42c9da1e300dbb20e117bc2946cc63
+    imported_configs:
+      count: 1
+      files:
+      - upstream_path: tla/TaskScheduler.cfg
+        local_path: breadth-tasks/ubisoft-task-scheduler/upstream/tla/TaskScheduler.cfg
+        sha256: 6e62487b978b2f09608eebfad1903e967fa65f0d45ba0325d71c7406645391e3
+    observable_interface:
+      present: false
+      path: null
+    finite_evaluation_dossier:
+      present: false
+      path: null
+    semantic_contract: &id277
+      present: false
+      path: null
+  semantic_blockers:
+  - missing_observable_interface
+  - missing_finite_evaluation_dossier
+  - missing_semantic_contract
+  release_blockers: []
+  next_action: Curate an observable interface and finite evaluation dossier before
+    attempting candidate/oracle semantic comparison.
+  lifecycle:
+    source_readiness:
+      state: runtime_verified
+      meaningful_property: true
+      runtime_report: &id276
+        path: breadth-tasks/ubisoft-task-scheduler/source-smoke.json
+        sha256: 456be603dd31660b3544b48afcf4b1dce42dfffd358e840d81516da7d0114c9b
+    simple_diagnostics:
+      state: partial
+      diagnostic_only: true
+      profile:
+        state: generous_v1
+        compliant: true
+        expected: *id003
+        observed:
+          kind: upstream_artifact_smoke_diagnostic
+          toolchain_version: 1.7.4
+          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+          tlc_timeout_seconds_per_config: 600
+          workers: 8
+          max_heap_mb: 16384
+      reason_codes:
+      - required_action_reachability_not_run
+      - required_api_unavailable
+      gates:
+        package: pass
+        sany: pass
+        original_tlc: pass
+        required_api: not_run
+        action_coverage_observed: pass
+        required_action_reachability: not_run
+        basic_non_vacuity: pass
+      report: *id276
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
+    frontier_diagnostics:
+      state: not_recorded
+      runs: []
+    mechanical_binding:
+      state: absent
+      contract: *id277
+      components:
+        observable_state: missing
+        init_next: missing
+        constants_and_finite_config: missing
+        configured_constraints: needs_review
+    exact_source_identity:
+      state: not_run
+      report: null
+      directions: {}
+      error_code: null
+    calibration:
+      state: not_started
+      decision: null
+      blockers:
+      - missing_calibration_decision
+    replacement:
+      state: not_needed
+      reason_codes: []
+    official_score:
+      eligible: false
+      blockers:
+      - mechanical_binding_not_exact
+      - exact_source_identity_not_passed
+      - calibration_not_accepted
+- task_id: unodb-olc-upsert-erase
+  domain: concurrent
+  category: concurrent_data_structures
+  manifest_path: breadth-tasks/unodb-olc-upsert-erase/breadth-task.yaml
+  classification: evidence_incomplete
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: spec/tla/OLCUpsertErase.tla
+      local_path: breadth-tasks/unodb-olc-upsert-erase/upstream/spec/tla/OLCUpsertErase.tla
+      sha256: fd4fbad1b7570d9a14080e05767bc811e5d71f62bde473d8e912d61ebcfb475a
+    imported_configs:
+      count: 1
+      files:
+      - upstream_path: spec/tla/OLCUpsertErase.cfg
+        local_path: breadth-tasks/unodb-olc-upsert-erase/upstream/spec/tla/OLCUpsertErase.cfg
+        sha256: 4d541a2f7964080fe17afd3b34f1894b44693219df2de242e576f01efb3e08fb
+    observable_interface:
+      present: true
+      path: breadth-tasks/unodb-olc-upsert-erase/observable-interface.yaml
+    finite_evaluation_dossier:
+      present: false
+      path: null
+    semantic_contract: &id279
+      present: false
+      path: null
+  semantic_blockers:
+  - missing_finite_evaluation_dossier
+  - missing_semantic_contract
+  release_blockers: []
+  next_action: Resolve the inconsistent partial evidence set before evaluation.
+  lifecycle:
+    source_readiness:
+      state: runtime_verified
+      meaningful_property: true
+      runtime_report: &id278
+        path: breadth-tasks/unodb-olc-upsert-erase/source-smoke.json
+        sha256: b9f8b20dd461878ff4391035e22399afe774ec8ab2b25a9c5e4702c3b895d27d
+    simple_diagnostics:
+      state: pass
+      diagnostic_only: true
+      profile:
+        state: generous_v1
+        compliant: true
+        expected: *id003
+        observed:
+          kind: upstream_artifact_smoke_diagnostic
+          toolchain_version: 1.7.4
+          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+          tlc_timeout_seconds_per_config: 600
+          workers: 8
+          max_heap_mb: 16384
+      reason_codes: []
+      gates:
+        package: pass
+        sany: pass
+        original_tlc: pass
+        required_api: pass
+        action_coverage_observed: pass
+        required_action_reachability: pass
+        basic_non_vacuity: pass
+      report: *id278
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
+    frontier_diagnostics:
+      state: not_recorded
+      runs: []
+    mechanical_binding:
+      state: absent
+      contract: *id279
+      components:
+        observable_state: missing
+        init_next: missing
+        constants_and_finite_config: missing
+        configured_constraints: needs_review
+    exact_source_identity:
+      state: not_run
+      report: null
+      directions: {}
+      error_code: null
+    calibration:
+      state: not_started
+      decision: null
+      blockers:
+      - missing_calibration_decision
+    replacement:
+      state: not_needed
+      reason_codes: []
+    official_score:
+      eligible: false
+      blockers:
+      - mechanical_binding_not_exact
+      - exact_source_identity_not_passed
+      - calibration_not_accepted
 - task_id: unreliable-failure-detector
   domain: distributed
   category: election_membership_clocks_snapshots_termination
@@ -15070,7 +15343,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id275
+    semantic_contract: &id281
       present: false
       path: null
   semantic_blockers:
@@ -15084,7 +15357,7 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: &id274
+      runtime_report: &id280
         path: breadth-tasks/unreliable-failure-detector/source-smoke.json
         sha256: 8c9d7025d6146d1e6cc3a1b7c36f1c8942cb5617b73abbbdceada1cadf42bbd2
     simple_diagnostics:
@@ -15115,7 +15388,7 @@ tasks:
         action_coverage_observed: fail
         required_action_reachability: not_run
         basic_non_vacuity: fail
-      report: *id274
+      report: *id280
     source_diagnostic_disposition:
       state: high_resource_retry_pending
       diagnostic_only: true
@@ -15129,7 +15402,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id275
+      contract: *id281
       components:
         observable_state: missing
         init_next: missing
@@ -15178,7 +15451,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id277
+    semantic_contract: &id283
       present: true
       path: breadth-tasks/venice-leapfrog-divergence-detection/semantic-contract.yaml
   semantic_blockers:
@@ -15190,7 +15463,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id276
+      runtime_report: &id282
         path: breadth-tasks/venice-leapfrog-divergence-detection/source-smoke.json
         sha256: 457ab4a65083f4039c2e6da40abb34a1e361ab3492c3fdbc3737e1b7e529e9eb
     simple_diagnostics:
@@ -15216,7 +15489,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: pass
         basic_non_vacuity: pass
-      report: *id276
+      report: *id282
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -15228,7 +15501,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id277
+      contract: *id283
       components:
         observable_state: present
         init_next: present
@@ -15288,7 +15561,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/voucher-transaction-lifecycle/finite-evaluation-dossier.yaml
-    semantic_contract: &id279
+    semantic_contract: &id285
       present: true
       path: breadth-tasks/voucher-transaction-lifecycle/semantic-contract.yaml
   semantic_blockers:
@@ -15300,7 +15573,7 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id278
+      runtime_report: &id284
         path: breadth-tasks/voucher-transaction-lifecycle/source-smoke.json
         sha256: 4f5929731ee0250774a5df8bbb4be2af42d3abc74cb88c5fa9d3f918bc6ff47b
     simple_diagnostics:
@@ -15328,7 +15601,7 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id278
+      report: *id284
     source_diagnostic_disposition:
       state: clean
       diagnostic_only: true
@@ -15340,7 +15613,7 @@ tasks:
       runs: []
     mechanical_binding:
       state: exact
-      contract: *id279
+      contract: *id285
       components:
         observable_state: present
         init_next: present
@@ -15377,317 +15650,6 @@ tasks:
       eligible: false
       blockers:
       - calibration_not_accepted
-- task_id: vsr-revisited
-  domain: distributed
-  category: consensus_smr
-  manifest_path: breadth-tasks/vsr-revisited/breadth-task.yaml
-  classification: contract_mapping_available
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: vsr-revisited/paper/VSR.tla
-      local_path: breadth-tasks/vsr-revisited/upstream/vsr-revisited/paper/VSR.tla
-      sha256: f37efb7b055316624c885e2805550097fa609864b1b7a782279c189f8e2dbf22
-    imported_configs:
-      count: 1
-      files:
-      - upstream_path: vsr-revisited/paper/VSR.cfg
-        local_path: breadth-tasks/vsr-revisited/upstream/vsr-revisited/paper/VSR.cfg
-        sha256: 92fd4d7fbae5eb6ffbfc287fba51a0815e5007ad92b9f95b8cae1c5f70024f01
-    observable_interface:
-      present: true
-      path: breadth-tasks/vsr-revisited/observable-interface.yaml
-    finite_evaluation_dossier:
-      present: true
-      path: breadth-tasks/vsr-revisited/finite-evaluation-dossier.yaml
-    semantic_contract: &id281
-      present: true
-      path: breadth-tasks/vsr-revisited/semantic-contract.yaml
-  semantic_blockers: []
-  release_blockers: []
-  next_action: Run a deterministic semantic smoke evaluation and audit whether the
-    contract is sufficient for candidate/oracle comparison.
-  lifecycle:
-    source_readiness:
-      state: bounded_config_imported
-      meaningful_property: true
-      runtime_report: &id280
-        path: breadth-tasks/vsr-revisited/source-smoke.json
-        sha256: ea162ed9382c5894cd57b96a580af513de49760572445e6f817955f303bd64b5
-    simple_diagnostics:
-      state: fail
-      diagnostic_only: true
-      profile:
-        state: generous_v1
-        compliant: true
-        expected: *id003
-        observed:
-          kind: upstream_artifact_smoke_diagnostic
-          toolchain_version: 1.7.4
-          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-          tlc_timeout_seconds_per_config: 600
-          workers: 8
-          max_heap_mb: 16384
-      reason_codes:
-      - required_action_reachability_not_run
-      - tlc_nonzero
-      gates:
-        package: pass
-        sany: pass
-        original_tlc: fail
-        required_api: pass
-        action_coverage_observed: pass
-        required_action_reachability: not_run
-        basic_non_vacuity: pass
-      report: *id280
-    source_diagnostic_disposition:
-      state: replace_source_defect
-      diagnostic_only: true
-      reason_code: exact_source_spec_evaluation_error
-      action: replace; do not repair the source transition system
-      audit:
-        path: registry/source-diagnostic-dispositions.yaml
-        task_id: vsr-revisited
-    frontier_diagnostics:
-      state: not_recorded
-      runs: []
-    mechanical_binding:
-      state: present_unvalidated
-      contract: *id281
-      components:
-        observable_state: present
-        init_next: present
-        constants_and_finite_config: present
-        configured_constraints: needs_review
-    exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
-      error_code: null
-    calibration:
-      state: not_started
-      decision: null
-      blockers:
-      - missing_calibration_decision
-    replacement:
-      state: search_required
-      reason_codes:
-      - exact_source_spec_evaluation_error
-    official_score:
-      eligible: false
-      blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
-      - calibration_not_accepted
-      - replacement_required
-- task_id: vsr-view-change-assume-new-view-change
-  domain: distributed
-  category: consensus_smr
-  manifest_path: breadth-tasks/vsr-view-change-assume-new-view-change/breadth-task.yaml
-  classification: contract_mapping_available
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: vsr-revisited/paper/analysis/01-view-changes/VR_ASSUME_NEWVIEWCHANGE.tla
-      local_path: breadth-tasks/vsr-view-change-assume-new-view-change/upstream/vsr-revisited/paper/analysis/01-view-changes/VR_ASSUME_NEWVIEWCHANGE.tla
-      sha256: 8aa50be92fb2eec69bce94be3fce38f66b9dd2838bf915fc5015d76e512cfb01
-    imported_configs:
-      count: 1
-      files:
-      - upstream_path: vsr-revisited/paper/analysis/01-view-changes/VR_ASSUME_NEWVIEWCHANGE.cfg
-        local_path: breadth-tasks/vsr-view-change-assume-new-view-change/upstream/vsr-revisited/paper/analysis/01-view-changes/VR_ASSUME_NEWVIEWCHANGE.cfg
-        sha256: 59954975d34d3225b850d1bf5bde672f657c637a6860296d81274ec60a93ef42
-    observable_interface:
-      present: true
-      path: breadth-tasks/vsr-view-change-assume-new-view-change/observable-interface.yaml
-    finite_evaluation_dossier:
-      present: false
-      path: null
-    semantic_contract: &id283
-      present: true
-      path: breadth-tasks/vsr-view-change-assume-new-view-change/semantic-contract.yaml
-  semantic_blockers:
-  - missing_finite_evaluation_dossier
-  release_blockers: []
-  next_action: Run a deterministic semantic smoke evaluation and audit whether the
-    contract is sufficient for candidate/oracle comparison.
-  lifecycle:
-    source_readiness:
-      state: bounded_config_imported
-      meaningful_property: true
-      runtime_report: &id282
-        path: breadth-tasks/vsr-view-change-assume-new-view-change/source-smoke.json
-        sha256: 41c4103ba9195dccf5b4537b71081b473541f8bce70655e6dc45b15cadc72cc1
-    simple_diagnostics:
-      state: fail
-      diagnostic_only: true
-      profile:
-        state: generous_v1
-        compliant: true
-        expected: *id003
-        observed:
-          kind: upstream_artifact_smoke_diagnostic
-          toolchain_version: 1.7.4
-          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-          tlc_timeout_seconds_per_config: 600
-          workers: 8
-          max_heap_mb: 16384
-      reason_codes:
-      - required_action_reachability_not_run
-      - tlc_nonzero
-      gates:
-        package: pass
-        sany: pass
-        original_tlc: fail
-        required_api: pass
-        action_coverage_observed: pass
-        required_action_reachability: not_run
-        basic_non_vacuity: pass
-      report: *id282
-    source_diagnostic_disposition:
-      state: replace_source_defect
-      diagnostic_only: true
-      reason_code: undocumented_upstream_deadlock
-      action: replace unless exact source evidence for -deadlock is found
-      audit:
-        path: registry/source-diagnostic-dispositions.yaml
-        task_id: vsr-view-change-assume-new-view-change
-    frontier_diagnostics:
-      state: not_recorded
-      runs: []
-    mechanical_binding:
-      state: present_unvalidated
-      contract: *id283
-      components:
-        observable_state: present
-        init_next: present
-        constants_and_finite_config: present
-        configured_constraints: needs_review
-    exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
-      error_code: null
-    calibration:
-      state: not_started
-      decision: null
-      blockers:
-      - missing_calibration_decision
-    replacement:
-      state: search_required
-      reason_codes:
-      - undocumented_upstream_deadlock
-    official_score:
-      eligible: false
-      blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
-      - calibration_not_accepted
-      - replacement_required
-- task_id: vsr-view-change-incremental-resend
-  domain: distributed
-  category: consensus_smr
-  manifest_path: breadth-tasks/vsr-view-change-incremental-resend/breadth-task.yaml
-  classification: contract_mapping_available
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: vsr-revisited/paper/analysis/01-view-changes/VR_INC_RESEND.tla
-      local_path: breadth-tasks/vsr-view-change-incremental-resend/upstream/vsr-revisited/paper/analysis/01-view-changes/VR_INC_RESEND.tla
-      sha256: 86e148c56c1e647394a05558c61b11eb49cc5ecb5c00cd244b1adf1603c918de
-    imported_configs:
-      count: 1
-      files:
-      - upstream_path: vsr-revisited/paper/analysis/01-view-changes/VR_INC_RESEND.cfg
-        local_path: breadth-tasks/vsr-view-change-incremental-resend/upstream/vsr-revisited/paper/analysis/01-view-changes/VR_INC_RESEND.cfg
-        sha256: 5f2d71c29ed701a2e0cd081f211efb3e643a33e83b6e2209ff2473b5444d7f33
-    observable_interface:
-      present: true
-      path: breadth-tasks/vsr-view-change-incremental-resend/observable-interface.yaml
-    finite_evaluation_dossier:
-      present: false
-      path: null
-    semantic_contract: &id285
-      present: true
-      path: breadth-tasks/vsr-view-change-incremental-resend/semantic-contract.yaml
-  semantic_blockers:
-  - missing_finite_evaluation_dossier
-  release_blockers: []
-  next_action: Run a deterministic semantic smoke evaluation and audit whether the
-    contract is sufficient for candidate/oracle comparison.
-  lifecycle:
-    source_readiness:
-      state: bounded_config_imported
-      meaningful_property: true
-      runtime_report: &id284
-        path: breadth-tasks/vsr-view-change-incremental-resend/source-smoke.json
-        sha256: b95f73b4a3e76e2f84a7c5c90ecccefb0dc454007bf12f78edb41482690637dc
-    simple_diagnostics:
-      state: fail
-      diagnostic_only: true
-      profile:
-        state: generous_v1
-        compliant: true
-        expected: *id003
-        observed:
-          kind: upstream_artifact_smoke_diagnostic
-          toolchain_version: 1.7.4
-          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-          tlc_timeout_seconds_per_config: 600
-          workers: 8
-          max_heap_mb: 16384
-      reason_codes:
-      - required_action_reachability_not_run
-      - tlc_nonzero
-      gates:
-        package: pass
-        sany: pass
-        original_tlc: fail
-        required_api: pass
-        action_coverage_observed: pass
-        required_action_reachability: not_run
-        basic_non_vacuity: pass
-      report: *id284
-    source_diagnostic_disposition:
-      state: replace_source_defect
-      diagnostic_only: true
-      reason_code: undocumented_upstream_deadlock
-      action: replace unless exact source evidence for -deadlock is found
-      audit:
-        path: registry/source-diagnostic-dispositions.yaml
-        task_id: vsr-view-change-incremental-resend
-    frontier_diagnostics:
-      state: not_recorded
-      runs: []
-    mechanical_binding:
-      state: present_unvalidated
-      contract: *id285
-      components:
-        observable_state: present
-        init_next: present
-        constants_and_finite_config: present
-        configured_constraints: needs_review
-    exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
-      error_code: null
-    calibration:
-      state: not_started
-      decision: null
-      blockers:
-      - missing_calibration_decision
-    replacement:
-      state: search_required
-      reason_codes:
-      - undocumented_upstream_deadlock
-    official_score:
-      eligible: false
-      blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
-      - calibration_not_accepted
-      - replacement_required
 - task_id: wasp-asynchronous-verifiable-secret-sharing
   domain: distributed
   category: byzantine_agreement_broadcast
