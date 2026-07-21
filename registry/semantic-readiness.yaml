@@ -16,15 +16,15 @@ policy:
 summary:
   tasks: 150
   by_classification:
-    contract_mapping_available: 69
-    bounded_config_available: 68
+    contract_mapping_available: 70
+    bounded_config_available: 67
     oracle_only: 9
     evidence_incomplete: 4
   semantic_blockers:
     missing_imported_config: 13
     missing_observable_interface: 102
     missing_finite_evaluation_dossier: 85
-    missing_semantic_contract: 81
+    missing_semantic_contract: 80
   release_blockers:
     license_pending_private_calibration_only: 6
 tasks:
@@ -1077,7 +1077,7 @@ tasks:
   domain: distributed
   category: consensus_smr
   manifest_path: breadth-tasks/cf1s-one-step-crash-consensus/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -1097,15 +1097,14 @@ tasks:
       present: false
       path: null
     semantic_contract:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/cf1s-one-step-crash-consensus/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
 - task_id: chameneos-concurrency-game
   domain: concurrent
   category: scheduling_work_stealing_barriers
