@@ -37,6 +37,7 @@ accepted:
       path: COPYING
       license_text: SPECIFICATION_LICENSE
       sha256: a74f81f49d1bc2e74e99e95c35e394caed4ed815d0cb88b33da5007933b537e1
+      license_text_sha256: 0eccccc963cdb872c72cc613a23d722312e85f3b8deb0a00d6094954d2d3d66e
       immutable_url: https://github.com/dgpv/SASwap_TLAplus_spec/blob/82674da3f5d5d8c06a9e1ea8c79a23f25191566d/COPYING
     root:
       path: MC.tla
@@ -95,6 +96,7 @@ accepted:
     license:
       identifier: BSD-3-Clause
       path: LICENSE
+      sha256: 883e44b1aecd3acededfc713102bc63785b67949b4cc94fd4c13a55138b9c340
       immutable_url: https://github.com/stephanfr/minimalstdlib/blob/2602e4eb394ce4644a4d50c786228a18ffe01a3b/LICENSE
     root:
       path: tlaplus/lockfree_skiplist/LockfreeSkiplist.tla
@@ -169,8 +171,11 @@ accepted:
       immutable_url: https://github.com/tursodatabase/turso/blob/5e17d8ea0287de98f08b3cee11afbeab78530348/tlaplus/sqlite-tx/SqliteTx.cfg
     properties: [SingleWriter, WriteLockConsistency, SnapshotValidity, NoFutureReads]
     docs:
-      - tlaplus/sqlite-tx/README.md
-      - embedded_typeset_comments_in_SqliteTx.tla
+      readme:
+        path: tlaplus/sqlite-tx/README.md
+        sha256: e56b560799e0860a3467796c2842b58debc52220814e06702369db21d6bf9e54
+        immutable_url: https://github.com/tursodatabase/turso/blob/5e17d8ea0287de98f08b3cee11afbeab78530348/tlaplus/sqlite-tx/README.md
+      additional: embedded_typeset_comments_in_SqliteTx.tla
     authorship_evidence: >
       Pekka Enberg introduced the complete TLA+ directory in commit
       32b755e9f083a82a6e40ec10323d72fce912b426. That commit has no AI marker.
