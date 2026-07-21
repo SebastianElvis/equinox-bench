@@ -1259,6 +1259,12 @@ the entire benchmark is finished.
   reachability still explicitly `not_run` for all 150. Exact bindings remain
   53, contracts remain 75, replacement searches fall from 12 to 5, and zero
   tasks are officially eligible.
+- [x] Create strict exact-config bindings for the two Pduarte tasks. Refined
+  gossip passes both directions with 10,108 distinct states; vector clocks
+  passes both directions with 563,212 distinct states. Their source simple
+  diagnostics still do not observe `Send` and `Receive`, respectively, so the
+  mechanical bindings are valid but calibration acceptance remains blocked by
+  required-action reachability.
 - [x] The fast-fill phase is complete: all 150 selected tasks are source-ready
   and all source-ineligible placeholders are replaced. Run the first complete
   pass@1 immediately after all exact semantic bindings are validated, and
