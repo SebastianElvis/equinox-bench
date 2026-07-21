@@ -168,6 +168,12 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     )
     tcp = records["tcp-connection-establishment"]["lifecycle"]
     assert tcp["simple_diagnostics"]["state"] == "partial"
+    assert tcp["simple_diagnostics"]["gates"]["action_coverage_observed"] == (
+        "pass"
+    )
+    assert tcp["simple_diagnostics"]["gates"][
+        "required_action_reachability"
+    ] == "not_run"
     assert tcp["mechanical_binding"]["state"] == "exact"
     assert tcp["exact_source_identity"]["state"] == "exact_config_pass"
     assert tcp["calibration"]["state"] == "not_started"

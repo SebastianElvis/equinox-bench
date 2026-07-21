@@ -812,6 +812,10 @@ the entire benchmark is finished.
   from artifact presence. The first v2 snapshot records 74 contracts, 65
   legacy identity passes that need exact-config review, one exact-config pass,
   16 replacement searches, and zero officially eligible tasks.
+- [x] Link simple diagnostic reports into the lifecycle registry. The TCP row
+  now records package, SANY, original TLC, non-vacuity, and observed coverage
+  separately while required API and required-action reachability remain
+  explicit `not_run` gates.
 - [x] The only untried strictly smaller configuration among 38 exact-retry
   candidates was Safra's upstream `EWD998Small.cfg` (`N = 3` instead of 4).
   Its missing CommunityModules closure was recovered byte-for-byte; both

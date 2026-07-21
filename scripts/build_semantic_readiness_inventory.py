@@ -317,6 +317,7 @@ def _record(
     simple = simple_candidates[-1] if simple_candidates else None
     simple_payload = simple["payload"] if simple is not None else None
     simple_tlc = simple_payload.get("tlc", []) if simple_payload else []
+    simple_gates = simple_payload.get("gates", {}) if simple_payload else {}
     source_smoke_pass = bool(
         simple_payload
         and simple_payload.get("diagnostic_passed") is True
@@ -428,7 +429,12 @@ def _record(
                     "sany": "pass" if source_smoke_pass else "not_run",
                     "original_tlc": "pass" if source_smoke_pass else "not_run",
                     "required_api": "not_run",
-                    "action_reachability": "not_run",
+                    "action_coverage_observed": (
+                        "pass"
+                        if simple_gates.get("action_coverage_observed") is True
+                        else "not_run"
+                    ),
+                    "required_action_reachability": "not_run",
                     "basic_non_vacuity": (
                         "pass"
                         if source_smoke_pass
