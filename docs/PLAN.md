@@ -1064,6 +1064,9 @@ sharing private scored lineages.
 - [ ] Finish machine-readable required-API and required-action reachability
   checks for every source-ready task. Coverage observation alone does not prove
   that each required action is reachable under the configured behavior.
+- [x] Normalize TCP's observable interface into exact source-backed action
+  signatures and required operator names so the fail-closed interface generator
+  can bind its API without inferring arities.
 - [ ] **TODO — semantic calibration:** finish validated mechanical bindings
   for every scored task; simple-evaluator success does not complete this item.
 - [x] Complete the first artifact-only Sol/Fable semantic pilot on the retained

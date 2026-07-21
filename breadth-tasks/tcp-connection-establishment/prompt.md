@@ -94,18 +94,23 @@ under `NoRetransmission` and `SingleActiveOpen`.
 
 ## Observable Interface
 
-Expose the following names exactly:
+Expose the following names and signatures exactly:
 
-- Wrapper constants and helpers: `A`, `B`, `peers`, `Symmetry`, `MCInit`,
-  `NoRetransmission`, `SingleActiveOpen`
-- Protocol constant and state: `Peers`, `States`, `tcb`, `connstate`, `network`
-- User actions: `PASSIVE_OPEN`, `ACTIVE_OPEN`, `CLOSE_SYN_SENT`,
-  `CLOSE_SYN_RECEIVED`, `SEND`, `CLOSE_LISTEN`, `CLOSE_ESTABLISHED`,
-  `CLOSE_CLOSE_WAIT`, `User`
-- System and reset actions: `SynSent`, `SynReceived`, `Listen`, `Established`,
-  `FinWait1`, `FinWait2`, `Closing`, `LastAck`, `TimeWait`, `Note2`, `System`,
-  `Note3`, `Reset`
-- Behavior and properties: `Init`, `Next`, `Spec`, `TypeOK`, `Inv`, `Prop`
+- Constants: `A`, `B`, `Peers`
+- Variables: `tcb`, `connstate`, `network`
+- Required actions and signatures: `PASSIVE_OPEN(local, remote)`,
+  `ACTIVE_OPEN(local, remote)`, `CLOSE_SYN_SENT(local, remote)`,
+  `CLOSE_SYN_RECEIVED(local, remote)`, `SEND(local, remote)`,
+  `CLOSE_LISTEN(local, remote)`, `CLOSE_ESTABLISHED(local, remote)`,
+  `CLOSE_CLOSE_WAIT(local, remote)`, `SynSent(local, remote)`,
+  `SynReceived(local, remote)`, `Listen(local, remote)`,
+  `Established(local, remote)`, `FinWait1(local, remote)`,
+  `FinWait2(local, remote)`, `Closing(local, remote)`,
+  `LastAck(local, remote)`, `TimeWait(local, remote)`,
+  `Note2(local, remote)`, `Note3(local, remote)`
+- Required operators: `peers`, `Symmetry`, `MCInit`, `NoRetransmission`,
+  `SingleActiveOpen`, `States`, `User`, `System`, `Reset`, `Init`, `Next`,
+  `Spec`, `TypeOK`, `Inv`, `Prop`
 
 Names are exact. Helper operators may be added.
 
