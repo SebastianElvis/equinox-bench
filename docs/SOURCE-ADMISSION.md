@@ -178,6 +178,24 @@ finite bounds to qualify a source.
 **Reason:** Mechanical evaluator work preserves upstream behavior. Protocol
 repair creates a new oracle owned by the benchmark team.
 
+### 13. Auditable independent authorship
+
+**Rule:** The exact oracle path must have an auditable history independent of
+the model families evaluated by this benchmark. Reject a source when its TLA+
+or configuration commits name Codex, Claude, Fable, or another evaluated model
+as an author or co-author. Also reject a fresh mirror that hides the original
+path history unless independent provenance can be established.
+
+**Reason:** A model-generated oracle creates circular evaluation. The same
+model family may reproduce its earlier output, style, mistakes, or identifiers.
+This can inflate scores and makes the oracle weaker evidence than a reviewed
+human or long-lived project artifact. A hidden history prevents the same
+check.
+
+**Evidence:** Path-specific commit history, author names and dates, commit
+messages, AI co-author markers, original repository links, and any paper or
+implementation review record.
+
 ## Rejection reasons
 
 Audits use stable rejection codes:
@@ -194,6 +212,8 @@ Audits use stable rejection codes:
 - `duplicate_lineage`
 - `prompt_not_self_contained`
 - `runtime_failure`
+- `ai_authorship_risk`
+- `unauditable_authorship_history`
 
 A rejected project stays in the search registry. It may be checked again after
 the upstream project changes. We do not delete negative results.

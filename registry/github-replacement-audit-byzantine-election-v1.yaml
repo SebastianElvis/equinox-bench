@@ -1,0 +1,459 @@
+schema_version: "1.0"
+audit_version: github-replacement-audit-byzantine-election-v1
+generated_at: "2026-07-21"
+
+policy:
+  admission_rules: docs/SOURCE-ADMISSION.md
+  target_slots:
+    byzantine_agreement_broadcast: 3
+    election_membership_clocks_snapshots_termination: 2
+  runtime_limit_seconds: 120
+  default_workers: 2
+  toolchain:
+    tla_tools: "1.7.4; TLC2 2.19 rev 5a47802"
+    tla2tools_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+    java: "Eclipse Temurin 21 in an isolated container"
+  no_benchmark_authored_repairs: true
+  contamination_policy: >-
+    A task is not admitted when the exact TLA+ path has explicit AI model
+    co-authorship from a model family used for evaluation. A task is also not
+    admitted when its source history was deliberately omitted and authorship
+    cannot be audited.
+  decision: >-
+    Admission requires the exact upstream root, dependency graph, finite
+    config, property, documented run flags, and license. The audit did not add
+    transitions, properties, constants, bounds, or replacement configs.
+
+runtime_verified_candidates:
+  - id: gemot-chained-hotstuff
+    admission_status: rejected_after_contamination_check
+    rejection_codes: [ai_authorship_risk]
+    authorship_evidence:
+      commit: 17b77784c02e46ba47fbd5ff46ca81427ad839ab
+      url: https://github.com/justinstimatze/gemot/commit/17b77784c02e46ba47fbd5ff46ca81427ad839ab
+      fact: "The exact HotStuff.tla path commit names Claude Opus 4.7 as co-author."
+    category: byzantine_agreement_broadcast
+    lineage: gemot-chained-hotstuff
+    repository: https://github.com/justinstimatze/gemot
+    commit: bfd99b5f8b98e0292aaa00427d49b8b1801c2268
+    license:
+      expression: Apache-2.0
+      path: LICENSE
+      sha256: 8f7f7423ef7c36f740ce4fb478ddb560a2864ffb7f8178484e3684810bd73898
+      url: https://github.com/justinstimatze/gemot/blob/bfd99b5f8b98e0292aaa00427d49b8b1801c2268/LICENSE
+    root:
+      path: specs/HotStuff.tla
+      sha256: 4672d1de6320c2d8fbfb5f8fd8c94b1fba03fe8224a152d9e0c5544672aa950c
+      url: https://github.com/justinstimatze/gemot/blob/bfd99b5f8b98e0292aaa00427d49b8b1801c2268/specs/HotStuff.tla
+    config:
+      path: specs/HotStuff.cfg
+      sha256: cf4d6580f20b6e98376eb3006f26821d0b4d0763eb55001c356177f1ae20befa
+      url: https://github.com/justinstimatze/gemot/blob/bfd99b5f8b98e0292aaa00427d49b8b1801c2268/specs/HotStuff.cfg
+      scope: "four replicas, one Byzantine replica, two views, height two"
+    dependency_graph: "Only standard TLA+ modules."
+    documentation:
+      - path: specs/README.md
+        sha256: 536d7e50b277a89c56191999134272709da3be8a591cbe16850a845fe16ff4d9
+        url: https://github.com/justinstimatze/gemot/blob/bfd99b5f8b98e0292aaa00427d49b8b1801c2268/specs/README.md
+      - path: specs/hotstuff-design.md
+        sha256: dd146f25cf03f1251858a1a84090c8671897333a9c315309ac0c5d7cd8767cd5
+        url: https://github.com/justinstimatze/gemot/blob/bfd99b5f8b98e0292aaa00427d49b8b1801c2268/specs/hotstuff-design.md
+    configured_properties:
+      invariants: [NoDoubleVoteInView, AgreementAtHeight, CommittedChainConsistent, QCRequiresQuorum, CommitRequiresQC, ByzantineBound, NewViewQCIsReal]
+      temporal: [ViewMonotonic, CommittedMonotonic, QCsMonotonic, VotesMonotonic, BlocksMonotonic, NewViewsMonotonic]
+    runtime:
+      result: pass
+      command: "tlc2.TLC -workers 2 -config HotStuff.cfg HotStuff"
+      exit_code: 0
+      elapsed_seconds: 3
+      generated_states: 18557
+      distinct_states: 7227
+      depth: 20
+
+  - id: navio-weighted-checkpoint-accountability
+    admission_status: rejected_after_contamination_check
+    rejection_codes: [ai_authorship_risk]
+    authorship_evidence:
+      commit: 1505a6c5fe635641a2a63efece6c31d16b8eaa08
+      url: https://github.com/nav-io/navio-bridge-protocol/commit/1505a6c5fe635641a2a63efece6c31d16b8eaa08
+      fact: "The initial exact TLA+ artifact commit names Claude Fable 5 as co-author."
+    category: byzantine_agreement_broadcast
+    lineage: weighted-checkpoint-accountability
+    repository: https://github.com/nav-io/navio-bridge-protocol
+    commit: 797b8fae549bbab201a9c8a0247f772e213a3003
+    license:
+      expression: MIT
+      path: LICENSE
+      sha256: 5c5c53dbde13175867a822318f3bd6550c05d58d61b3fff2e79e3c52c24df87e
+      url: https://github.com/nav-io/navio-bridge-protocol/blob/797b8fae549bbab201a9c8a0247f772e213a3003/LICENSE
+    root:
+      path: spec/bridge/tla/MC.tla
+      sha256: 3aef88812d13f92cb232d15b50519f828f82bc4859a4c25654a65f94d9be386d
+      url: https://github.com/nav-io/navio-bridge-protocol/blob/797b8fae549bbab201a9c8a0247f772e213a3003/spec/bridge/tla/MC.tla
+    dependencies:
+      - path: spec/bridge/tla/NBP.tla
+        sha256: 0a8d83dcd17db682a0f2901b70b780fa308fa71ef46262ee8c9af7d34550e4db
+        url: https://github.com/nav-io/navio-bridge-protocol/blob/797b8fae549bbab201a9c8a0247f772e213a3003/spec/bridge/tla/NBP.tla
+    config:
+      path: spec/bridge/tla/MC_byz3.cfg
+      sha256: 268ee4968ec0d13014723f3d58a79e96b61fb07975a86aad5d34af6568ef2e40
+      url: https://github.com/nav-io/navio-bridge-protocol/blob/797b8fae549bbab201a9c8a0247f772e213a3003/spec/bridge/tla/MC_byz3.cfg
+      scope: "weighted guardians, three-quarters Byzantine weight, two epochs"
+    documentation:
+      - https://github.com/nav-io/navio-bridge-protocol/blob/797b8fae549bbab201a9c8a0247f772e213a3003/README.md
+      - https://github.com/nav-io/navio-bridge-protocol/blob/797b8fae549bbab201a9c8a0247f772e213a3003/spec/bridge/tla/NBP.tla
+    configured_properties:
+      invariants: [NoHonestSlashable, Accountable]
+    runtime:
+      result: pass
+      command: "tlc2.TLC -workers 2 -config MC_byz3.cfg MC"
+      exit_code: 0
+      elapsed_seconds: 4
+      generated_states: 231917
+      distinct_states: 34040
+      depth: 18
+    category_note: >-
+      This is agreement and accountability for conflicting checkpoints. It is
+      not general state-machine replication, but it directly exercises a
+      Byzantine quorum protocol.
+
+  - id: elara-in-zone-byzantine-seal-liveness
+    admission_status: rejected_after_contamination_check
+    rejection_codes: [unauditable_authorship_history]
+    authorship_evidence:
+      commit: 7058ed7607f7b648fce33e3de502d8134661aabc
+      url: https://github.com/navigatorbuilds/elara-mesh/commit/7058ed7607f7b648fce33e3de502d8134661aabc
+      fact: >-
+        The same-day initial public release says it is a curated fresh-history
+        mirror and that internal operations history is not included.
+    category: byzantine_agreement_broadcast
+    lineage: elara-mesh-bft-seal-liveness
+    repository: https://github.com/navigatorbuilds/elara-mesh
+    commit: 7058ed7607f7b648fce33e3de502d8134661aabc
+    license:
+      expression: AGPL-3.0-only
+      path: LICENSE
+      sha256: 57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6
+      url: https://github.com/navigatorbuilds/elara-mesh/blob/7058ed7607f7b648fce33e3de502d8134661aabc/LICENSE
+    root:
+      path: spec/tla/MCInZoneLiveSafe.tla
+      sha256: a93e6a9daf0caa9c65b3b3f6d855bb1ff5237879014329390361a5d79ae9c
+      url: https://github.com/navigatorbuilds/elara-mesh/blob/7058ed7607f7b648fce33e3de502d8134661aabc/spec/tla/MCInZoneLiveSafe.tla
+    dependencies:
+      - path: spec/tla/Liveness.tla
+        sha256: ab8863e3943a90fce8c547dc0c0a17b152173464599cecc687c392432b03e910
+        url: https://github.com/navigatorbuilds/elara-mesh/blob/7058ed7607f7b648fce33e3de502d8134661aabc/spec/tla/Liveness.tla
+    config:
+      path: spec/tla/MCInZoneLiveSafe_Local.cfg
+      sha256: 5ba248a524fe6c7ade5ac274ec9ed621049b79ecdc18ef2c95e0df3360ea8d50
+      url: https://github.com/navigatorbuilds/elara-mesh/blob/7058ed7607f7b648fce33e3de502d8134661aabc/spec/tla/MCInZoneLiveSafe_Local.cfg
+      scope: "three proposer ranks, four witnesses with one Byzantine, local GST"
+    documentation:
+      path: spec/tla/README.md
+      sha256: c07e49afd096caec464ecc06e98c477e4ba61d37ef2ce08a3c6ca18498896ccd
+      url: https://github.com/navigatorbuilds/elara-mesh/blob/7058ed7607f7b648fce33e3de502d8134661aabc/spec/tla/README.md
+    configured_properties:
+      invariants: [EscalImpliesSealed, LadderBeforeEscal]
+      temporal: [LiveLocal]
+    runtime:
+      result: pass
+      command: "tlc2.TLC -workers 2 -config MCInZoneLiveSafe_Local.cfg MCInZoneLiveSafe"
+      exit_code: 0
+      elapsed_seconds: 1
+      generated_states: 367
+      distinct_states: 96
+      depth: 11
+    caution: >-
+      This repository is new and has little outside use. The artifact passes
+      the stated source rules, but an independent protocol review is important.
+
+  - id: alexander-dual-writes-vector-clock
+    admission_status: admitted
+    category: election_membership_clocks_snapshots_termination
+    lineage: dual-write-vector-clock-race
+    repository: https://github.com/Alexander-N/tla-specs
+    commit: e17070a97205ced3b306bfb80268517781578b7c
+    license:
+      expression: MIT
+      path: LICENSE
+      sha256: 7e0ef668946707cc99d1402026ac4bc452c9fe31fca44cef8d4586115c9f3ccc
+      url: https://github.com/Alexander-N/tla-specs/blob/e17070a97205ced3b306bfb80268517781578b7c/LICENSE
+    root:
+      path: dual-writes/vector_clock/dual_writes_vector_clock.tla
+      sha256: 422590be20ba0013e2af5dcc315b1ce85c1298be4acf267869f23ed5abf254a8
+      url: https://github.com/Alexander-N/tla-specs/blob/e17070a97205ced3b306bfb80268517781578b7c/dual-writes/vector_clock/dual_writes_vector_clock.tla
+    dependencies:
+      - repository: https://github.com/tlaplus/CommunityModules
+        commit: c2f2c77b1a399e56875d52afd92f4ffd1acb43f2
+        path: modules/Json.tla
+        sha256: 2c148bc47f20e6d2585029dcbeb9cdfc75fd423c7ce13fee2933cee84154c6cb
+        url: https://github.com/tlaplus/CommunityModules/blob/c2f2c77b1a399e56875d52afd92f4ffd1acb43f2/modules/Json.tla
+    config:
+      path: dual-writes/vector_clock/dual_writes_vector_clock.cfg
+      sha256: 4cdd906919f78d40fa6b4d7fd659e77d13d478394f7607aba228eccba3d5a53f
+      url: https://github.com/Alexander-N/tla-specs/blob/e17070a97205ced3b306bfb80268517781578b7c/dual-writes/vector_clock/dual_writes_vector_clock.cfg
+      scope: "two clients, one database, one cache, FIFO queues"
+    documentation:
+      path: dual-writes/README.md
+      sha256: ef94ec9bfac2c1b45551611d478a77fd915133a532b01df06277c9202cb3691f
+      url: https://github.com/Alexander-N/tla-specs/blob/e17070a97205ced3b306bfb80268517781578b7c/dual-writes/README.md
+    configured_properties:
+      temporal: [EventuallyConsistent]
+    runtime:
+      result: expected_counterexample
+      command: "tlc2.TLC -workers 2 -config dual_writes_vector_clock.cfg dual_writes_vector_clock"
+      exit_code: 13
+      elapsed_seconds: 1
+      generated_states: 325
+      distinct_states: 201
+      counterexample_transitions: 17
+      expected_reason: "The source intentionally demonstrates a dual-write race."
+    category_note: >-
+      Vector-clock state is explicit and updated on every send and receive.
+      The application is also a storage-consistency task.
+
+  - id: melissi-neighbourhood-supply
+    admission_status: rejected_after_contamination_check
+    rejection_codes: [ai_authorship_risk]
+    authorship_evidence:
+      commit: 7948427d756b8b2ddd878bb2e7e9b81470012ba6
+      url: https://github.com/misaakidis/melissi/commit/7948427d756b8b2ddd878bb2e7e9b81470012ba6
+      fact: "The exact Neighbourhood.tla path commit names Claude Opus 4.8 as co-author."
+    category: election_membership_clocks_snapshots_termination
+    lineage: gossip-neighbourhood-membership-supply
+    repository: https://github.com/misaakidis/melissi
+    commit: 9ccc1c48e7cf43069b3e325fb3462d3d441290ec
+    license:
+      expression: BSD-3-Clause
+      path: LICENSE
+      sha256: fc7f46424b591ca7eb7a1e39974be89835f8e986a45506bb692d5f963062d813
+      url: https://github.com/misaakidis/melissi/blob/9ccc1c48e7cf43069b3e325fb3462d3d441290ec/LICENSE
+    root:
+      path: formal-models/tla/MC_nhood.tla
+      sha256: 5691ecbe90357f13ba7ce155e93bd966943592abeb1db005a3157aa0dbbd8680
+      url: https://github.com/misaakidis/melissi/blob/9ccc1c48e7cf43069b3e325fb3462d3d441290ec/formal-models/tla/MC_nhood.tla
+    dependencies:
+      - path: formal-models/tla/Neighbourhood.tla
+        sha256: ef80778165c58e7ae40780861b000839fe3017f33dd71916c4a11866fdbbd666
+        url: https://github.com/misaakidis/melissi/blob/9ccc1c48e7cf43069b3e325fb3462d3d441290ec/formal-models/tla/Neighbourhood.tla
+    config:
+      path: formal-models/tla/MC_nhood.cfg
+      sha256: 87098deedd02470731b78e46f13a21a1e68df5bcc8dff96d5ec2850e89e3d994
+      url: https://github.com/misaakidis/melissi/blob/9ccc1c48e7cf43069b3e325fb3462d3d441290ec/formal-models/tla/MC_nhood.cfg
+      scope: "three willing neighbours, one declining peer, one bootstrap peer"
+    documentation:
+      path: formal-models/tla/README.md
+      sha256: 5c23d4f7daa967b211b4f1b54d39385ed59fa5650420ba4793960889d69a3fbc
+      url: https://github.com/misaakidis/melissi/blob/9ccc1c48e7cf43069b3e325fb3462d3d441290ec/formal-models/tla/README.md
+    configured_properties:
+      invariants: [ConnLeKnown]
+      temporal: [DiscoveryFinds, SupplyComplete]
+    runtime:
+      result: pass
+      command: "tlc2.TLC -deadlock -workers 2 -config MC_nhood.cfg MC_nhood"
+      run_flag_source: formal-models/tla/run.sh
+      exit_code: 0
+      elapsed_seconds: 1
+      generated_states: 21
+      distinct_states: 13
+      depth: 7
+
+runtime_qualified_reserves:
+  - id: polikow-bully-leader-election
+    category: election_membership_clocks_snapshots_termination
+    repository: https://github.com/polikow/bully_election
+    commit: 84a9ff5da170ca4966fc0e0e3fa1a02098e55e44
+    root: https://github.com/polikow/bully_election/blob/84a9ff5da170ca4966fc0e0e3fa1a02098e55e44/bully.tla
+    config: https://github.com/polikow/bully_election/blob/84a9ff5da170ca4966fc0e0e3fa1a02098e55e44/bully.cfg
+    license: MIT
+    configured_properties: [EventuallySolved]
+    runtime:
+      result: pass
+      elapsed_seconds: 6
+      generated_states: 528945
+      distinct_states: 129990
+      depth: 39
+    rejection_codes: [unsupported_tool_semantics]
+    reason: >-
+      The root uses RandomSubset to choose failed peers. Repeated TLC runs can
+      explore different initial failures and report different state counts.
+      Keep it as a pilot reserve until deterministic scoring policy is clear.
+
+  - id: viri-hotstuff2-byzantine
+    category: byzantine_agreement_broadcast
+    repository: https://github.com/RockyOmvi/Viri
+    commit: b270c7b57aa3cf7a316a6ac1d11ba82e79c53fb8
+    root: https://github.com/RockyOmvi/Viri/blob/b270c7b57aa3cf7a316a6ac1d11ba82e79c53fb8/docs/tla/HotStuff.tla
+    config: https://github.com/RockyOmvi/Viri/blob/b270c7b57aa3cf7a316a6ac1d11ba82e79c53fb8/docs/tla/HotStuff_N4_byzantine.cfg
+    license: BUSL-1.1
+    runtime:
+      result: pass
+      elapsed_seconds: 2
+      generated_states: 9618
+      distinct_states: 920
+      depth: 8
+    rejection_codes: [duplicate_lineage]
+    reason: >-
+      This is another HotStuff-family encoding. It also has a non-commercial
+      license restriction until the stated change date. It must not count as
+      an independent lineage beside Gemot.
+
+rejected_candidates:
+  - id: isaac-defrain-bft-specs-aba
+    repository: https://github.com/Isaac-DeFrain/bft-specs
+    commit: 226075dcc530c3951a22be6b2f5c202e54fb3a39
+    source: https://github.com/Isaac-DeFrain/bft-specs/blob/226075dcc530c3951a22be6b2f5c202e54fb3a39/aba_asyn_byz/MC1.tla
+    config: https://github.com/Isaac-DeFrain/bft-specs/blob/226075dcc530c3951a22be6b2f5c202e54fb3a39/aba_asyn_byz/MC1.cfg
+    rejection_codes: [missing_meaningful_property, duplicate_lineage]
+    reason: >-
+      The committed config checks TypeOK only. The ABA protocol is also the
+      same published lineage already represented by the existing task.
+
+  - id: filecoin-gossip-pbft
+    repository: https://github.com/filecoin-project/tla-f3
+    commit: 8f2da293a36b55ec79666f1b2a5545db4cbf0399
+    source: https://github.com/filecoin-project/tla-f3/blob/8f2da293a36b55ec79666f1b2a5545db4cbf0399/GossiPBFT.tla
+    rejection_codes: [missing_finite_config, missing_meaningful_property]
+    reason: "The repository has no committed TLC config or configured property."
+
+  - id: adaptive-bft-supplement
+    repository: https://github.com/LeaveSHY/AdaptiveBFT-Supplement
+    commit: c34b0759b65c1341f9a89af90656d0be5404e5d9
+    source: https://github.com/LeaveSHY/AdaptiveBFT-Supplement/blob/c34b0759b65c1341f9a89af90656d0be5404e5d9/models/MC_AdaptiveAttack.tla
+    rejection_codes: [missing_license]
+    reason: "The complete artifact has configs and prose but no repository license."
+
+  - id: heidihoward-pbft
+    repository: https://github.com/heidihoward/pbft-tlaplus
+    commit: b051d12f9ae0e6b6247f21c0cb34f305211e27e4
+    source: https://github.com/heidihoward/pbft-tlaplus/blob/b051d12f9ae0e6b6247f21c0cb34f305211e27e4/MCpbft.tla
+    config: https://github.com/heidihoward/pbft-tlaplus/blob/b051d12f9ae0e6b6247f21c0cb34f305211e27e4/MCpbft.cfg
+    rejection_codes: [unbounded_or_over_budget]
+    reason: "The exact finite run did not finish inside 120 seconds."
+
+  - id: rz-hotstuff-alpha
+    repository: https://github.com/RZRussel/hotstuff-model-checking
+    commit: ca21a12c7320bff4027f433d0ca85153384a5260
+    source: https://github.com/RZRussel/hotstuff-model-checking/blob/ca21a12c7320bff4027f433d0ca85153384a5260/HotStuffAlpha.tla
+    config: https://github.com/RZRussel/hotstuff-model-checking/blob/ca21a12c7320bff4027f433d0ca85153384a5260/HotStuffAlpha.cfg
+    rejection_codes: [runtime_failure]
+    reason: "The config does not assign the required Leader constant."
+
+  - id: pcta-byzantine-aggregation
+    repository: https://github.com/CharlesCNorton/ternary-impossibility
+    commit: 0774553aaed76333557cc3e7c8bf3595a154071b
+    source: https://github.com/CharlesCNorton/ternary-impossibility/blob/0774553aaed76333557cc3e7c8bf3595a154071b/tla/PCTA_Byzantine.tla
+    rejection_codes: [out_of_scope]
+    reason: >-
+      The six-state model is scalar aggregation without distributed messages
+      or an agreement/broadcast protocol.
+
+  - id: blazingmq-leader-election
+    repository: https://github.com/bloomberg/blazingmq
+    commit: d45a6f39bcdc74a54ec04e152632a67d012bfefe
+    source: https://github.com/bloomberg/blazingmq/blob/d45a6f39bcdc74a54ec04e152632a67d012bfefe/etc/tlaplus/BlazingMQElection.tla
+    config: https://github.com/bloomberg/blazingmq/blob/d45a6f39bcdc74a54ec04e152632a67d012bfefe/etc/tlaplus/BlazingMQLeaderElection.cfg
+    rejection_codes: [runtime_failure]
+    reason: >-
+      The file is named BlazingMQElection.tla but declares module
+      BlazingMQLeaderElection. SANY rejects the exact upstream file. Renaming
+      it would be a benchmark repair.
+
+  - id: tier4-leader-election
+    repository: https://github.com/tier4/leader_election
+    commit: 480476d2ac8fe707eae4eb32622b88e633356c6a
+    source: https://github.com/tier4/leader_election/blob/480476d2ac8fe707eae4eb32622b88e633356c6a/specification/TLA%2B/general/leader_election.tla
+    config: https://github.com/tier4/leader_election/blob/480476d2ac8fe707eae4eb32622b88e633356c6a/specification/TLA%2B/general/leader_election.cfg
+    rejection_codes: [missing_meaningful_property]
+    reason: "The committed config has an empty PROPERTIES section."
+
+  - id: antfly-snapshot-transfer
+    repository: https://github.com/antflydb/antfly
+    commit: 12541980db6e9f4a9fee3ad16fec42818edff056
+    source: https://github.com/antflydb/antfly/blob/12541980db6e9f4a9fee3ad16fec42818edff056/specs/tla/SnapshotTransferMC.tla
+    config: https://github.com/antflydb/antfly/blob/12541980db6e9f4a9fee3ad16fec42818edff056/specs/tla/AntflySnapshotTransfer-safety.cfg
+    rejection_codes: [unbounded_or_over_budget]
+    reason: >-
+      The exact documented safety run remained active at 120 seconds, with
+      2,288,942 distinct states and a large live queue at 64 seconds. The
+      audit did not reduce the committed constants.
+
+  - id: common-vector-clock-repositories
+    repositories:
+      - https://github.com/nano-o/vector-clocks
+      - https://github.com/oscarcosta/vector-clocks
+      - https://github.com/lizziehv/snapshot-tla-proof
+    rejection_codes: [missing_license]
+    reason: "Each public repository lacks an explicit redistribution license."
+
+  - id: edgedlt-hotstuff2
+    repository: https://github.com/edgedlt/hotstuff2
+    commit: 3befaaf5238063e03a22cb0719b64cb929289383
+    source: https://github.com/edgedlt/hotstuff2/blob/3befaaf5238063e03a22cb0719b64cb929289383/formal-models/tla/hotstuff2.tla
+    config: https://github.com/edgedlt/hotstuff2/blob/3befaaf5238063e03a22cb0719b64cb929289383/formal-models/tla/hotstuff2_fault_tolerance.cfg
+    rejection_codes: [runtime_failure]
+    reason: >-
+      The Apache-licensed repository has strong documentation, but the exact
+      committed configs fail in TLC 2.19. A constant assignment such as
+      Nil = -1 appears before the SPECIFICATION entry and is not a valid TLC
+      config value expression. Editing the config is not allowed.
+
+  - id: solidus-hotstuff2
+    repository: https://github.com/solidusnetwork/protocol
+    commit: b243cbb6da52fe5cdd9890ddf61a9dc8de442975
+    source: https://github.com/solidusnetwork/protocol/blob/b243cbb6da52fe5cdd9890ddf61a9dc8de442975/crates/solidus-hotstuff2/tla%2B/HotStuff2Commit.tla
+    config: https://github.com/solidusnetwork/protocol/blob/b243cbb6da52fe5cdd9890ddf61a9dc8de442975/crates/solidus-hotstuff2/tla%2B/MC_small.cfg
+    rejection_codes: [missing_license, duplicate_lineage]
+    reason: >-
+      The implementation, prose, model, configs, and run reports are present,
+      but the repository has no license file or other clear redistribution
+      grant. It is also another HotStuff-family model.
+
+  - id: ultradag-consensus
+    repository: https://github.com/UltraDAGcom/core
+    commit: 45338167fa926d1ab9b19b78b9942df1bd9c65ee
+    source: https://github.com/UltraDAGcom/core/blob/45338167fa926d1ab9b19b78b9942df1bd9c65ee/formal/UltraDAGConsensus.tla
+    config: https://github.com/UltraDAGcom/core/blob/45338167fa926d1ab9b19b78b9942df1bd9c65ee/formal/UltraDAGConsensus-invariants-small.cfg
+    rejection_codes: [restrictive_license]
+    reason: >-
+      The implementation-backed model has finite safety and liveness configs,
+      but the repository uses BUSL-1.1 with restrictions on competing networks
+      until 2030. It is not a clear open-source redistribution source for v1.
+
+  - id: brrq-consensus-rotation
+    repository: https://github.com/brrq-net/brrq
+    commit: 045124191b0a35756a6f54a97dac4886b3b62fa9
+    source: https://github.com/brrq-net/brrq/blob/045124191b0a35756a6f54a97dac4886b3b62fa9/crates/brrq-consensus/tla/MC_Rotation.tla
+    config: https://github.com/brrq-net/brrq/blob/045124191b0a35756a6f54a97dac4886b3b62fa9/crates/brrq-consensus/tla/Rotation.cfg
+    rejection_codes: [runtime_failure]
+    reason: >-
+      The MIT-licensed implementation repository has a finite config with
+      safety and liveness properties. SANY cannot parse the exact upstream
+      Rotation.tla file: it encounters a comma where a variable identifier is
+      required at line 47. Repairing the source is not allowed.
+
+summary:
+  target_slots: 5
+  runtime_verified_candidates: 5
+  admitted_candidates: 1
+  contamination_exclusions: 4
+  remaining_slots: 4
+  runtime_qualified_reserves: 2
+  rejected_candidates: 14
+  by_category:
+    byzantine_agreement_broadcast:
+      target: 3
+      admitted: 0
+      remaining: 3
+      reserve: 1
+    election_membership_clocks_snapshots_termination:
+      target: 2
+      admitted: 1
+      remaining: 1
+      reserve: 1
+  conclusion: >-
+    Runtime and source checks produced five candidates, but the contamination
+    audit excludes four. Gemot, Navio, and Melissi have explicit AI co-authors
+    in the exact TLA+ path history. Elara omits its internal source history, so
+    authorship cannot be audited. Only the Alexander vector-clock task remains
+    admitted. Four slots remain: three Byzantine and one coordination task.

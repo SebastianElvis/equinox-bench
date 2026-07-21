@@ -859,6 +859,18 @@ the entire benchmark is finished.
   the registry count remains 13 until their packages and scored-slate
   replacements are committed. SQLite WAL transactions and a real-time double
   buffer also passed as quota-compatible reserves.
+- [x] Add an independent-authorship source gate before official admission.
+  Exact oracle commits co-authored by an evaluated model family, and fresh
+  mirrors that hide the original path history, are contamination risks rather
+  than benchmark sources.
+- [x] Complete the second Byzantine and coordination GitHub search. Five
+  sources passed file and runtime checks, but the authorship gate excludes
+  Gemot, Navio, and Melissi because their exact TLA+ histories name Claude as a
+  co-author; Elara hides its original history. Only the 2021 Alexander
+  vector-clock source is admitted. Together with the two transaction and
+  reclamation sources above, three of the 13 open registry slots now have
+  strict replacements ready for import. Ten remain: six weak-memory, three
+  Byzantine, and one coordination task.
 - [x] Link simple diagnostic reports into the lifecycle registry. The TCP row
   now records package, SANY, original TLC, non-vacuity, and observed coverage
   separately. Required API now passes; required-action reachability remains an
