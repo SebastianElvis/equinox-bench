@@ -1,0 +1,144 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": false,
+    "audited_config_binding_retry": false,
+    "audited_configured_spec_alias_retry": false,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "audited_timeout_retry": true,
+    "config_binding_policy": "disabled",
+    "configured_spec_alias_policy": "disabled",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_retry_policy": "frozen_sany_clean_timeout_only_max_120_seconds_v1",
+    "timeout_seconds_per_direction": 120
+  },
+  "generated_at": "2026-07-21",
+  "official_pass": null,
+  "probe_version": "declared-surface-cf1s-timeout120-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "8a621bc7e0510323fc366ff3aeadd62fabd58078145718c2c2e027bef1cce7bf",
+    "classification": "high_confidence_declared_surface",
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "explicit_task_ids": null,
+    "frozen_input": "registry/declared-surface-cf1s-first-v1.json",
+    "frozen_input_sha256": "0854b4cef8be3acecf9a80f6e5a010ac9cadff48c8425b0c32be9d22aba4e09d",
+    "frozen_task_ids": [
+      "cf1s-one-step-crash-consensus"
+    ],
+    "init_next_resolution_policy": "textual_root_definitions_only",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "high_confidence_declared_surface_only"
+  },
+  "summary": {
+    "by_classification": {
+      "pass": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "classification": "pass",
+      "config_local_path": "upstream/specifications/cf1s-folklore/cf1s_folklore.cfg",
+      "config_sha256": "7d0a10cbdee6feff4759fdbfd28f08ff3aefae05d665a03177486d787bcf8af8",
+      "config_upstream_path": "specifications/cf1s-folklore/cf1s_folklore.cfg",
+      "constants": [
+        "F",
+        "N",
+        "T"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 25,
+          "distinct_states": 2057174,
+          "duration_seconds": 79.93292411999994,
+          "states_generated": 24495606,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 25,
+          "distinct_states": 2057174,
+          "duration_seconds": 101.66140463000005,
+          "states_generated": 24495606,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "distributed",
+      "error": null,
+      "header_rename": {
+        "byte_start": 38,
+        "candidate_sha256": "dce6fdddcbe934430ce07d1eb3848266c71a9deb2c625316f2022b83a5d4af60",
+        "from": "cf1s_folklore",
+        "reversible_header_only": true,
+        "source_sha256": "50dec6842e4af32c020bf0d72dd2c7b11cc89b574218aa206c23c04ad3d1e7e2",
+        "to": "Solution"
+      },
+      "init_next_operator_evidence": {
+        "mode": "textual_root_definitions_v1",
+        "operators": {
+          "init": "Init",
+          "next": "Next"
+        },
+        "root": {
+          "module": "cf1s_folklore",
+          "source_path": "breadth-tasks/cf1s-one-step-crash-consensus/upstream/specifications/cf1s-folklore/cf1s_folklore.tla",
+          "source_sha256": "50dec6842e4af32c020bf0d72dd2c7b11cc89b574218aa206c23c04ad3d1e7e2"
+        }
+      },
+      "manifest_path": "breadth-tasks/cf1s-one-step-crash-consensus/breadth-task.yaml",
+      "module_name": "cf1s_folklore",
+      "official_pass": null,
+      "operator_export_candidate_rank": 1,
+      "package_path": "breadth-tasks/cf1s-one-step-crash-consensus",
+      "scope": {
+        "constants_only": "CONSTANTS\n  N = 4\n  T = 1\n  F = 1",
+        "constants_only_sha256": "af8ab333affe88ffda1685f30f4c77f99f48a89888a56022d19f441498c00371",
+        "source_config_local_path": "upstream/specifications/cf1s-folklore/cf1s_folklore.cfg",
+        "source_config_sha256": "7d0a10cbdee6feff4759fdbfd28f08ff3aefae05d665a03177486d787bcf8af8",
+        "source_config_upstream_path": "specifications/cf1s-folklore/cf1s_folklore.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 5267,
+      "source_path": "breadth-tasks/cf1s-one-step-crash-consensus/upstream/specifications/cf1s-folklore/cf1s_folklore.tla",
+      "source_sha256": "50dec6842e4af32c020bf0d72dd2c7b11cc89b574218aa206c23c04ad3d1e7e2",
+      "task_id": "cf1s-one-step-crash-consensus",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "nFaulty",
+        "nRcvd0",
+        "nRcvd1",
+        "nSnt0",
+        "nSnt0F",
+        "nSnt1",
+        "nSnt1F",
+        "pc"
+      ]
+    }
+  ]
+}
