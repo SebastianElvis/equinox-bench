@@ -41,7 +41,7 @@ source.
 
 All 150 selected tasks now have a pinned executable root, an upstream finite
 configuration, and a meaningful upstream property. The property audit reports
-150 of 150 statically ready. The full runtime audit now identifies 12 sources
+150 of 150 statically ready. The full runtime audit now identifies 5 sources
 that need replacement, 16 reusable evaluator adapters, 16 high-resource
 retries, and 6 documented negative-oracle verdicts. This completes the first
 source collection pass, but not source acceptance or semantic calibration: 75
@@ -1240,6 +1240,11 @@ the entire benchmark is finished.
   bindings. The remaining contract queue is 8 prompt alignments, 10 config
   bindings, 5 operator resolutions, 18 configured aliases, and 34 direct-root
   bindings.
+- [x] Remove the seven retired source defects from the active diagnostic
+  disposition registry. The selected set now has 43 non-clean source
+  diagnostics: 6 expected counterexamples, 16 general adapters, 16
+  high-resource retries, 4 source defects, and 1 pinned-tool incompatibility.
+  The last two classes define the remaining five replacement slots.
 - [x] The fast-fill phase is complete: all 150 selected tasks are source-ready
   and all source-ineligible placeholders are replaced. Run the first complete
   pass@1 immediately after all exact semantic bindings are validated, and
@@ -1590,7 +1595,7 @@ required before release.
 
 Work resumes in this order after this plan revision:
 
-1. replace the 12 audited source/config or tool-incompatible tasks with
+1. replace the 5 audited source/config or tool-incompatible tasks with
    quota-compatible ready upstream sources;
 2. implement the reusable source adapters and complete the 16 high-resource
    retries without changing upstream semantics;

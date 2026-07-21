@@ -17,11 +17,11 @@ disposition_classes:
   - replace_source_defect
   - tool_incompatible
 summary:
-  non_clean_tasks: 50
+  non_clean_tasks: 43
   expected_counterexample: 6
   general_adapter_pending: 16
   high_resource_retry_pending: 16
-  replace_source_defect: 11
+  replace_source_defect: 4
   tool_incompatible: 1
   keep_after_expected_verdict: 6
 tasks:
@@ -104,14 +104,6 @@ tasks:
     source_url: https://github.com/dfinity/formal-models
     manifest: breadth-tasks/dfinity-ii-migration/breadth-task.yaml
     report: breadth-tasks/dfinity-ii-migration/source-smoke.json
-  - task_id: dfinity-ckbtc
-    disposition: replace_source_defect
-    reason_code: exact_source_spec_evaluation_error
-    action: replace without repairing upstream transitions or translation
-    source_url: https://github.com/dfinity/formal-models
-    manifest: breadth-tasks/dfinity-ckbtc/breadth-task.yaml
-    report: breadth-tasks/dfinity-ckbtc/source-smoke.json
-
   - task_id: dfinity-people-parties
     disposition: high_resource_retry_pending
     reason_code: exact_config_timeout_600s
@@ -141,20 +133,6 @@ tasks:
     source_url: https://github.com/Vanlightly/raft-tlaplus
     manifest: breadth-tasks/flexible-raft/breadth-task.yaml
     report: breadth-tasks/flexible-raft/source-smoke.json
-  - task_id: dfinity-subnet-splitting-v1
-    disposition: replace_source_defect
-    reason_code: upstream_configs_missing_init_routing_table
-    action: replace; all exact upstream configs omit INIT_ROUTING_TABLE
-    source_url: https://github.com/dfinity/formal-models
-    manifest: breadth-tasks/dfinity-subnet-splitting-v1/breadth-task.yaml
-    report: breadth-tasks/dfinity-subnet-splitting-v1/source-smoke.json
-  - task_id: dfinity-subnet-splitting-v2
-    disposition: replace_source_defect
-    reason_code: upstream_configs_missing_subnet_id_list
-    action: replace; all exact upstream configs omit SUBNET_ID_LIST
-    source_url: https://github.com/dfinity/formal-models
-    manifest: breadth-tasks/dfinity-subnet-splitting-v2/breadth-task.yaml
-    report: breadth-tasks/dfinity-subnet-splitting-v2/source-smoke.json
   - task_id: kafka-kraft-kip-853
     disposition: general_adapter_pending
     reason_code: exact_dependency_missing_types_module
@@ -176,29 +154,6 @@ tasks:
     source_url: https://github.com/tlaplus/Examples
     manifest: breadth-tasks/ewd426-self-stabilizing-token-ring/breadth-task.yaml
     report: breadth-tasks/ewd426-self-stabilizing-token-ring/source-smoke.json
-  - task_id: kafka-replication-kraft-v3-5
-    disposition: replace_source_defect
-    reason_code: configured_safety_counterexample
-    action: replace because the configuration enables the documented safety knob
-    source_url: https://github.com/Vanlightly/kafka-tlaplus
-    manifest: breadth-tasks/kafka-replication-kraft-v3-5/breadth-task.yaml
-    report: breadth-tasks/kafka-replication-kraft-v3-5/source-smoke.json
-    provisional: true
-  - task_id: kraft-pull-raft
-    disposition: replace_source_defect
-    reason_code: undocumented_invariant_counterexample
-    action: replace with a distinct ready source unless expected-witness evidence
-      is found
-    source_url: https://github.com/Vanlightly/raft-tlaplus
-    manifest: breadth-tasks/kraft-pull-raft/breadth-task.yaml
-    report: breadth-tasks/kraft-pull-raft/source-smoke.json
-  - task_id: kraft-with-reconfiguration
-    disposition: replace_source_defect
-    reason_code: undocumented_invariant_counterexample
-    action: replace because upstream prose claims the design satisfies safety
-    source_url: https://github.com/Vanlightly/raft-tlaplus
-    manifest: breadth-tasks/kraft-with-reconfiguration/breadth-task.yaml
-    report: breadth-tasks/kraft-with-reconfiguration/source-smoke.json
   - task_id: ewd687a-diffusing-termination
     disposition: general_adapter_pending
     reason_code: diagnostic_report_capture_insufficient
@@ -310,13 +265,6 @@ tasks:
     source_url: https://github.com/Vanlightly/raft-tlaplus
     manifest: breadth-tasks/raft-and-fsync/breadth-task.yaml
     report: breadth-tasks/raft-and-fsync/source-smoke.json
-  - task_id: raft-reconfiguration-add-remove
-    disposition: replace_source_defect
-    reason_code: upstream_config_missing_constant
-    action: replace; do not guess MaxClusterSize
-    source_url: https://github.com/Vanlightly/raft-tlaplus
-    manifest: breadth-tasks/raft-reconfiguration-add-remove/breadth-task.yaml
-    report: breadth-tasks/raft-reconfiguration-add-remove/source-smoke.json
   - task_id: raft-reconfiguration-joint-consensus
     disposition: general_adapter_pending
     reason_code: upstream_deadlock_check_disabled
