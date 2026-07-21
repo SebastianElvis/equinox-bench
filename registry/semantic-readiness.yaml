@@ -85,12 +85,12 @@ summary:
       not_recorded: 149
     mechanical_binding:
       absent: 76
-      exact: 44
-      present_unvalidated: 30
+      exact: 48
+      present_unvalidated: 26
     exact_source_identity:
-      evaluator_infrastructure: 2
-      exact_config_pass: 44
-      legacy_pass_needs_exact_config_review: 20
+      evaluator_infrastructure: 3
+      exact_config_pass: 48
+      legacy_pass_needs_exact_config_review: 15
       not_run: 84
     calibration:
       not_started: 150
@@ -2324,24 +2324,12 @@ tasks:
         constants_and_finite_config: present
         configured_constraints: needs_review
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: evaluator_infrastructure
       report:
-        path: registry/declared-surface-configured-spec-btree-override-v1.json
-        sha256: 67047ca870fb6a1e78fa7631c389666c0dd70bb8a539977bccd5c3193603d121
-      directions:
-        candidate_behavior_in_oracle:
-          depth: 38
-          distinct_states: 374727
-          duration_seconds: 36.26877772399985
-          states_generated: 3194818
-          verdict: pass
-        oracle_behavior_in_candidate:
-          depth: 38
-          distinct_states: 374727
-          duration_seconds: 35.64207547499973
-          states_generated: 3194818
-          verdict: pass
-      error_code: null
+        path: registry/declared-surface-bounded-btree-operations-exact-config-v1.json
+        sha256: f73be9298ce78a5811ddb1b0345ab6f65a0cc44733f64939d5debc3a6d110e7e
+      directions: {}
+      error_code: exact_config_setup_unsupported
     calibration:
       state: not_started
       decision: null
@@ -4702,29 +4690,29 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id087
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-explicit-dfinity-two-v2.json
-        sha256: 75f4168d9c5f2a8d91209cce4d7097decfcedcf9ecdf6d624fdcd7e92aa1e5c4
+        path: registry/declared-surface-dfinity-sns-swap-exact-config-v1.json
+        sha256: b73c3598a6049a98b9bd9ceb40f694c1cf4fcbe26e67249011ec9a600ba90975
       directions:
         candidate_behavior_in_oracle:
           depth: 41
           distinct_states: 180369
-          duration_seconds: 13.318496672999999
+          duration_seconds: 13.374137756
           states_generated: 1544728
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 41
           distinct_states: 180369
-          duration_seconds: 13.307423131000007
+          duration_seconds: 14.134949216
           states_generated: 1544728
           verdict: pass
       error_code: null
@@ -4739,8 +4727,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: dfinity-subnet-splitting-v1
   domain: distributed
@@ -6232,29 +6218,29 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id115
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-replacements-next5-v1.json
-        sha256: df31162b41a51427abfc2f91747c1f6ee7e0d177328f9d2b814cc6207965c9aa
+        path: registry/declared-surface-evolv-bft-byzantine-core-exact-config-v1.json
+        sha256: b617e9a9bb191f0ee5c816ae11de8439d468fe367573a4738e804546ae5e2c30
       directions:
         candidate_behavior_in_oracle:
           depth: 20
           distinct_states: 224502
-          duration_seconds: 53.94799777499999
+          duration_seconds: 55.541526233
           states_generated: 1965203
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 20
           distinct_states: 224502
-          duration_seconds: 54.104121066000005
+          duration_seconds: 49.219961065
           states_generated: 1965203
           verdict: pass
       error_code: null
@@ -6269,8 +6255,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: ewd426-self-stabilizing-token-ring
   domain: distributed
@@ -9647,29 +9631,29 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id177
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-configured-spec-third4-v1.json
-        sha256: 57d76d4acf0ca0250e7df9c1226a379c4e81a854ffdda1668554ffd15d6bc81c
+        path: registry/declared-surface-multiple-consumer-single-producer-queue-exact-config-v1.json
+        sha256: 3a4ed9edadc6d1c6c33d39f9ac09d10f83518e18b39878ba55014a25e0c9d34f
       directions:
         candidate_behavior_in_oracle:
           depth: 49
           distinct_states: 78347
-          duration_seconds: 3.4590683770002215
+          duration_seconds: 3.355149419000001
           states_generated: 394311
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 49
           distinct_states: 78347
-          duration_seconds: 3.4103056270000707
+          duration_seconds: 3.4672906269999997
           states_generated: 394311
           verdict: pass
       error_code: null
@@ -9684,8 +9668,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: mvcc-transaction-termination
   domain: distributed
@@ -14901,29 +14883,29 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id273
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-gold-probe-smallest10-v3.json
-        sha256: 0ba30c70ec739ccd01764c5c78fcf5041608f2107a252e08c6eeeff84c58a942
+        path: registry/declared-surface-teaching-concurrency-simple-regular-exact-config-v1.json
+        sha256: e6dc336ccf38ca388d4e2c66d376546d6d9560108614e2c4533b7c4e53150ca1
       directions:
         candidate_behavior_in_oracle:
           depth: 25
           distinct_states: 277726
-          duration_seconds: 5.909082503000036
+          duration_seconds: 10.453336047000022
           states_generated: 1732502
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 25
           distinct_states: 277726
-          duration_seconds: 5.929040085999986
+          duration_seconds: 10.505109462000007
           states_generated: 1732502
           verdict: pass
       error_code: null
@@ -14938,8 +14920,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: two-phase-commit-btm
   domain: distributed

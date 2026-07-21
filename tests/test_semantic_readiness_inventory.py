@@ -117,13 +117,13 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     )
     assert lifecycle_summary["mechanical_binding"] == {
         "absent": 76,
-        "exact": 44,
-        "present_unvalidated": 30,
+        "exact": 48,
+        "present_unvalidated": 26,
     }
     assert lifecycle_summary["exact_source_identity"] == {
-        "evaluator_infrastructure": 2,
-        "exact_config_pass": 44,
-        "legacy_pass_needs_exact_config_review": 20,
+        "evaluator_infrastructure": 3,
+        "exact_config_pass": 48,
+        "legacy_pass_needs_exact_config_review": 15,
         "not_run": 84,
     }
     assert lifecycle_summary["source_diagnostic_disposition"] == {
