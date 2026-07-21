@@ -280,6 +280,14 @@ def render_interface(
     operators: list[dict[str, Any]],
     symbol_evidence: list[dict[str, Any]],
 ) -> bytes:
+    required_constants = list(
+        dict.fromkeys(
+            [
+                *contract["constants"],
+                *contract.get("exported_constant_substitutions", {}),
+            ]
+        )
+    )
     root = next(
         item
         for item in modules
@@ -302,7 +310,7 @@ def render_interface(
             ],
         ],
         "interface": {
-            "constants": contract["constants"],
+            "constants": required_constants,
             "variables": contract["variables"],
             "actions": [item["signature"] for item in actions],
             "operators": [item["signature"] for item in operators],
@@ -381,7 +389,11 @@ def task_record(task_id: str, paths: set[str]) -> tuple[dict[str, Any], bytes | 
         variable_names = {
             name for _, surface in declarations for name in surface["variables"]
         }
-        missing_constants = sorted(set(contract["constants"]) - constant_names)
+        required_constants = {
+            *contract["constants"],
+            *contract.get("exported_constant_substitutions", {}),
+        }
+        missing_constants = sorted(required_constants - constant_names)
         missing_variables = sorted(set(contract["variables"]) - variable_names)
         if missing_constants:
             raise ValueError("contract_constants_absent_from_closure:" + ",".join(missing_constants))

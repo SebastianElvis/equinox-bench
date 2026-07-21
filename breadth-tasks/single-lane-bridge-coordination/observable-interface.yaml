@@ -22,7 +22,11 @@ evidence_files:
   path: breadth-tasks/single-lane-bridge-coordination/upstream/specifications/SingleLaneBridge/SingleLaneBridge.tla
   sha256: 57315058ea10d408fd00bf6142bcd735d5848a0f835fbb6c3721a64b9e7465a5
 interface:
-  constants: []
+  constants:
+  - Bridge
+  - CarsLeft
+  - CarsRight
+  - Positions
   variables:
   - Location
   - WaitingBeforeBridge

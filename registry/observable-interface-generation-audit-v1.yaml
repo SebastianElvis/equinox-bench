@@ -9,18 +9,18 @@ policy:
   source_check: unique name and arity match in pinned upstream module closure
   ambiguity: fail closed without semantic inference or classification guessing
 summary:
-  semantic_contract_tasks: 68
-  automatic_exact: 46
+  semantic_contract_tasks: 77
+  automatic_exact: 47
   preexisting_interface_preserved: 3
-  unresolved: 19
+  unresolved: 27
   unresolved_by_reason:
     action_operator_overlap: 1
     ambiguous_action_definition: 3
-    ambiguous_interface_label: 1
+    ambiguous_interface_label: 4
     ambiguous_operator_definition: 4
     missing_operator_definition: 6
-    no_explicit_action_or_operator_labels: 3
-    prompt_omits_contract_entrypoint: 1
+    no_explicit_action_or_operator_labels: 7
+    prompt_omits_contract_entrypoint: 2
 tasks:
 - task_id: abstract-thread-barrier
   contract_path: breadth-tasks/abstract-thread-barrier/semantic-contract.yaml
@@ -379,6 +379,11 @@ tasks:
   classification: preexisting_interface_preserved
   reason: preexisting_interface_requires_separate_audit
   existing_sha256: a5860a073b5619ea5b00e67103fb12071755bbfb9b03a4b68b984213f109072b
+- task_id: cf1s-one-step-crash-consensus
+  contract_path: breadth-tasks/cf1s-one-step-crash-consensus/semantic-contract.yaml
+  output_path: breadth-tasks/cf1s-one-step-crash-consensus/observable-interface.yaml
+  classification: unresolved
+  reason: no_explicit_action_or_operator_labels
 - task_id: chameneos-concurrency-game
   contract_path: breadth-tasks/chameneos-concurrency-game/semantic-contract.yaml
   output_path: breadth-tasks/chameneos-concurrency-game/observable-interface.yaml
@@ -632,7 +637,7 @@ tasks:
   - ProcSet
   - Spec
   - StarvationFree
-  output_sha256: 99fae1330ed3111310246f92190ef51db6bcfdcf6504063d757d80e9eaef7899
+  output_sha256: 4708c6d08869220277eef6d19db7d0e6974133a85c1d7cb53938121ea29b8969
 - task_id: dining-philosophers
   contract_path: breadth-tasks/dining-philosophers/semantic-contract.yaml
   output_path: breadth-tasks/dining-philosophers/observable-interface.yaml
@@ -700,6 +705,11 @@ tasks:
   - Termination
   - TypeOK
   output_sha256: fa8e720dd7d7380392301d05b15045a0e35e4420d87318a3de6223979f61a7d4
+- task_id: evolv-bft-byzantine-core
+  contract_path: breadth-tasks/evolv-bft-byzantine-core/semantic-contract.yaml
+  output_path: breadth-tasks/evolv-bft-byzantine-core/observable-interface.yaml
+  classification: unresolved
+  reason: ambiguous_interface_label:required actions and behavior
 - task_id: ewd426-self-stabilizing-token-ring
   contract_path: breadth-tasks/ewd426-self-stabilizing-token-ring/semantic-contract.yaml
   output_path: breadth-tasks/ewd426-self-stabilizing-token-ring/observable-interface.yaml
@@ -735,6 +745,11 @@ tasks:
   output_path: breadth-tasks/ewd840-ring-termination/observable-interface.yaml
   classification: unresolved
   reason: ambiguous_interface_label:actions/combinators
+- task_id: fortress-rollback-input-queue
+  contract_path: breadth-tasks/fortress-rollback-input-queue/semantic-contract.yaml
+  output_path: breadth-tasks/fortress-rollback-input-queue/observable-interface.yaml
+  classification: unresolved
+  reason: ambiguous_interface_label:types and helpers
 - task_id: hazmat-secret-store-recovery
   contract_path: breadth-tasks/hazmat-secret-store-recovery/semantic-contract.yaml
   output_path: breadth-tasks/hazmat-secret-store-recovery/observable-interface.yaml
@@ -777,6 +792,11 @@ tasks:
   - Spec
   - TypeOK
   output_sha256: 8a0d0912a458b679c6a0bab3acd692141a9c657884c002013b0e3abf9fc177ee
+- task_id: julia-scheduler-wakeup
+  contract_path: breadth-tasks/julia-scheduler-wakeup/semantic-contract.yaml
+  output_path: breadth-tasks/julia-scheduler-wakeup/observable-interface.yaml
+  classification: unresolved
+  reason: ambiguous_interface_label:concrete instance operators
 - task_id: kame-atomic-shared-orphan-chain
   contract_path: breadth-tasks/kame-atomic-shared-orphan-chain/semantic-contract.yaml
   output_path: breadth-tasks/kame-atomic-shared-orphan-chain/observable-interface.yaml
@@ -1140,6 +1160,16 @@ tasks:
   - TerminalProperty
   - TotalInvariant
   output_sha256: bf6086d467fa644e62caf9b0cfe5f8e1a58fced1cde76d93fc551d3465e5966e
+- task_id: nbacg-failure-sensitive-atomic-commit
+  contract_path: breadth-tasks/nbacg-failure-sensitive-atomic-commit/semantic-contract.yaml
+  output_path: breadth-tasks/nbacg-failure-sensitive-atomic-commit/observable-interface.yaml
+  classification: unresolved
+  reason: no_explicit_action_or_operator_labels
+- task_id: one-shot-primary-backup-replication
+  contract_path: breadth-tasks/one-shot-primary-backup-replication/semantic-contract.yaml
+  output_path: breadth-tasks/one-shot-primary-backup-replication/observable-interface.yaml
+  classification: unresolved
+  reason: prompt_omits_contract_entrypoint
 - task_id: parallel-misra-reachability
   contract_path: breadth-tasks/parallel-misra-reachability/semantic-contract.yaml
   output_path: breadth-tasks/parallel-misra-reachability/observable-interface.yaml
@@ -1296,7 +1326,7 @@ tasks:
   - Terminating
   - Termination
   - TypeOK
-  output_sha256: 66955588b40b7628a1d4a9ce6ca47e8900cba7fba8fc63a5315383370132b971
+  output_sha256: 92b98316789c6cdc54c4390acbe31e699630ded70c9e3d37ff8672c8244e3731
 - task_id: readers-writers-lock
   contract_path: breadth-tasks/readers-writers-lock/semantic-contract.yaml
   output_path: breadth-tasks/readers-writers-lock/observable-interface.yaml
@@ -1337,7 +1367,7 @@ tasks:
   - WaitingToWrite
   - read(s)
   - write(s)
-  output_sha256: b645824ff3101aa5c3ef0c33cbb43e299d22a76ea2a15fa9f693c9a56ea87044
+  output_sha256: 80ece728a5fb584a8f11da3e3180802a7d05cb760ff752e7a0b41b41aab1ad93
 - task_id: resource-allocator-implementation
   contract_path: breadth-tasks/resource-allocator-implementation/semantic-contract.yaml
   output_path: breadth-tasks/resource-allocator-implementation/observable-interface.yaml
@@ -1411,7 +1441,7 @@ tasks:
   - StartBridge
   - StartPos
   - TypeOK
-  output_sha256: 6b9d9e24a089427f9f39b9f94c52ed30afe98b177c5b7620721d99ff4341cf37
+  output_sha256: 95720b1b1de62b6f7559246275f06069e76e6951fc0308ccf8d5595d3de2a797
 - task_id: spanning-algorithm-checker
   contract_path: breadth-tasks/spanning-algorithm-checker/semantic-contract.yaml
   output_path: breadth-tasks/spanning-algorithm-checker/observable-interface.yaml
@@ -1443,7 +1473,7 @@ tasks:
   - Spec
   - Termination
   - TypeOK
-  output_sha256: ed70aa70a155b84b089d84418ef231a0b979095e72ace5179e10b2ebd6a58ca9
+  output_sha256: a20318b562b663853a7b430e8dd4175d1d9d3fd2874d3bdb555e63026103b980
 - task_id: spanning-tree-all-topologies
   contract_path: breadth-tasks/spanning-tree-all-topologies/semantic-contract.yaml
   output_path: breadth-tasks/spanning-tree-all-topologies/observable-interface.yaml
@@ -1551,6 +1581,61 @@ tasks:
   - TDCorrect
   - TypeOK
   output_sha256: 2fe0f2e7d47a5c5464713aa12f2abff46a5abf7a38a2f7d3c8ad089aad6fc0eb
+- task_id: tcp-connection-establishment
+  contract_path: breadth-tasks/tcp-connection-establishment/semantic-contract.yaml
+  output_path: breadth-tasks/tcp-connection-establishment/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/tcp-connection-establishment/prompt.md
+  prompt_section_sha256: 16d5cc72fc20ac3c0c5d3512626062239173f9e25c50ceab5cc28df441166c94
+  contract_sha256: 28f01ad050d55f6eb276e4960654bffe2c97c14dbfa59c2fa5abd7e9913d4782
+  module_closure:
+  - module: MCtcp
+    path: breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla
+    upstream_path: specifications/tcp/MCtcp.tla
+    sha256: 7b8b8167e2bd0ab8991168afd4a1c057906939ffb6166cd93ea283fe002c606e
+    immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/tcp/MCtcp.tla
+  - module: tcp
+    path: breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla
+    upstream_path: specifications/tcp/tcp.tla
+    sha256: c77f6c0c33e54d4b3ce8ecfd934967569be3f7c613c89b4fdcdfa3768fc56e92
+    immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/tcp/tcp.tla
+  actions:
+  - ACTIVE_OPEN(local, remote)
+  - CLOSE_CLOSE_WAIT(local, remote)
+  - CLOSE_ESTABLISHED(local, remote)
+  - CLOSE_LISTEN(local, remote)
+  - CLOSE_SYN_RECEIVED(local, remote)
+  - CLOSE_SYN_SENT(local, remote)
+  - Closing(local, remote)
+  - Established(local, remote)
+  - FinWait1(local, remote)
+  - FinWait2(local, remote)
+  - LastAck(local, remote)
+  - Listen(local, remote)
+  - Note2(local, remote)
+  - Note3(local, remote)
+  - PASSIVE_OPEN(local, remote)
+  - SEND(local, remote)
+  - SynReceived(local, remote)
+  - SynSent(local, remote)
+  - TimeWait(local, remote)
+  operators:
+  - Init
+  - Inv
+  - MCInit
+  - Next
+  - NoRetransmission
+  - Prop
+  - Reset
+  - SingleActiveOpen
+  - Spec
+  - States
+  - Symmetry
+  - System
+  - TypeOK
+  - User
+  - peers
+  output_sha256: 0fb2904433f8a5289077126c4af737a935a0f750f88d1fc4759cfce4007e0015
 - task_id: teaching-concurrency-simple-regular
   contract_path: breadth-tasks/teaching-concurrency-simple-regular/semantic-contract.yaml
   output_path: breadth-tasks/teaching-concurrency-simple-regular/observable-interface.yaml
@@ -1685,6 +1770,16 @@ tasks:
   - TestInv
   - ValidDvc(r, m)
   output_sha256: 726d3764fe3a37edb756b2ea72919a65a6536e2c230107789d8a1043012d1c92
+- task_id: wasp-asynchronous-verifiable-secret-sharing
+  contract_path: breadth-tasks/wasp-asynchronous-verifiable-secret-sharing/semantic-contract.yaml
+  output_path: breadth-tasks/wasp-asynchronous-verifiable-secret-sharing/observable-interface.yaml
+  classification: unresolved
+  reason: no_explicit_action_or_operator_labels
+- task_id: wasp-bracha-reliable-broadcast
+  contract_path: breadth-tasks/wasp-bracha-reliable-broadcast/semantic-contract.yaml
+  output_path: breadth-tasks/wasp-bracha-reliable-broadcast/observable-interface.yaml
+  classification: unresolved
+  reason: no_explicit_action_or_operator_labels
 - task_id: yoyo-election-all-graphs
   contract_path: breadth-tasks/yoyo-election-all-graphs/semantic-contract.yaml
   output_path: breadth-tasks/yoyo-election-all-graphs/observable-interface.yaml

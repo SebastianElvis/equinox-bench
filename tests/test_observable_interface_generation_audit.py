@@ -45,7 +45,10 @@ def test_observable_interface_audit_is_deterministic_and_complete() -> None:
     )
     audit = yaml.safe_load(AUDIT.read_text(encoding="utf-8"))
     summary = audit["summary"]
-    assert summary["semantic_contract_tasks"] == 67
+    contract_count = len(
+        list((ROOT / "breadth-tasks").glob("*/semantic-contract.yaml"))
+    )
+    assert summary["semantic_contract_tasks"] == contract_count
     assert sum(
         summary[key]
         for key in (
@@ -53,10 +56,17 @@ def test_observable_interface_audit_is_deterministic_and_complete() -> None:
             "preexisting_interface_preserved",
             "unresolved",
         )
-    ) == 67
-    assert summary["automatic_exact"] == 46
-    assert summary["preexisting_interface_preserved"] == 3
-    assert summary["unresolved"] == 18
+    ) == contract_count
+    assert summary["automatic_exact"] == sum(
+        item["classification"] == "automatic_exact" for item in audit["tasks"]
+    )
+    assert summary["preexisting_interface_preserved"] == sum(
+        item["classification"] == "preexisting_interface_preserved"
+        for item in audit["tasks"]
+    )
+    assert summary["unresolved"] == sum(
+        item["classification"] == "unresolved" for item in audit["tasks"]
+    )
     assert [item["task_id"] for item in audit["tasks"]] == sorted(
         item["task_id"] for item in audit["tasks"]
     )

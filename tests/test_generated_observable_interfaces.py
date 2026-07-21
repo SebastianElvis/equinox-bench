@@ -29,7 +29,7 @@ def test_all_automatic_interfaces_match_the_frozen_audit() -> None:
     exact = [
         item for item in audit["tasks"] if item["classification"] == "automatic_exact"
     ]
-    assert len(exact) == 44
+    assert len(exact) == audit["summary"]["automatic_exact"]
     for record in exact:
         path = ROOT / record["output_path"]
         assert hashlib.sha256(path.read_bytes()).hexdigest() == record["output_sha256"]
@@ -39,7 +39,15 @@ def test_all_automatic_interfaces_match_the_frozen_audit() -> None:
         )
         assert interface["schema_version"] == "0.2"
         assert interface["generation"] == "fail_closed_prompt_surface_v1"
-        assert interface["interface"]["constants"] == contract["constants"]
+        required_constants = list(
+            dict.fromkeys(
+                [
+                    *contract["constants"],
+                    *contract.get("exported_constant_substitutions", {}),
+                ]
+            )
+        )
+        assert interface["interface"]["constants"] == required_constants
         assert interface["interface"]["variables"] == contract["variables"]
         assert interface["interface"]["actions"] == record["actions"]
         assert interface["interface"]["operators"] == record["operators"]
@@ -57,5 +65,5 @@ def test_unresolved_tasks_have_no_generator_owned_output() -> None:
     unresolved = [
         item for item in audit["tasks"] if item["classification"] == "unresolved"
     ]
-    assert len(unresolved) == 18
+    assert len(unresolved) == audit["summary"]["unresolved"]
     assert all(not (ROOT / item["output_path"]).exists() for item in unresolved)
