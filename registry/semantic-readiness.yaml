@@ -48,11 +48,11 @@ summary:
       not_recorded: 149
     mechanical_binding:
       absent: 76
-      exact: 3
-      present_unvalidated: 71
+      exact: 4
+      present_unvalidated: 70
     exact_source_identity:
-      exact_config_pass: 3
-      legacy_pass_needs_exact_config_review: 63
+      exact_config_pass: 4
+      legacy_pass_needs_exact_config_review: 62
       not_run: 84
     calibration:
       not_started: 150
@@ -3128,29 +3128,29 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id044
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-sany-export-next8-binding-retry-v2.json
-        sha256: b8232491e67f8c1140d9c8bed1d95f1f3dadcee6b2b6754a1840c133094160c2
+        path: registry/declared-surface-cigarette-smokers-exact-config-v1.json
+        sha256: 6a91fbd9fd85e6faa2a668912b7d5d0914e11ef1ed81cb72e5f693e49fe21506
       directions:
         candidate_behavior_in_oracle:
           depth: 2
           distinct_states: 6
-          duration_seconds: 0.638959874999955
+          duration_seconds: 0.7364282919998004
           states_generated: 21
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 2
           distinct_states: 6
-          duration_seconds: 0.6440141260000019
+          duration_seconds: 0.8157306250000147
           states_generated: 21
           verdict: pass
     calibration:
@@ -3166,8 +3166,6 @@ tasks:
       blockers:
       - source_runtime_not_verified
       - simple_diagnostics_incomplete
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: cometbft-light-client-supervisor
   domain: distributed

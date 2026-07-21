@@ -67,12 +67,12 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
             },
             "mechanical_binding": {
                 "absent": 76,
-                "exact": 3,
-                "present_unvalidated": 71,
+                "exact": 4,
+                "present_unvalidated": 70,
             },
             "exact_source_identity": {
-                "exact_config_pass": 3,
-                "legacy_pass_needs_exact_config_review": 63,
+                "exact_config_pass": 4,
+                "legacy_pass_needs_exact_config_review": 62,
                 "not_run": 84,
             },
             "calibration": {"not_started": 150},
@@ -88,6 +88,9 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     auxiliary = records["auxiliary-variable-lock"]["lifecycle"]
     assert auxiliary["mechanical_binding"]["state"] == "exact"
     assert auxiliary["exact_source_identity"]["state"] == "exact_config_pass"
+    smokers = records["cigarette-smokers-synchronization"]["lifecycle"]
+    assert smokers["mechanical_binding"]["state"] == "exact"
+    assert smokers["exact_source_identity"]["state"] == "exact_config_pass"
     asyncio_bug = records["asyncio-lock-cancel-holder-bug"]["lifecycle"]
     assert asyncio_bug["simple_diagnostics"]["state"] == "fail"
     assert asyncio_bug["simple_diagnostics"]["gates"]["required_api"] == "pass"
