@@ -1093,7 +1093,8 @@ def _toolbox_finite_expression(expression: str) -> bool:
     if not expression.startswith("{") or not expression.endswith("}"):
         return False
     token = re.compile(
-        r"\s+|[A-Za-z][A-Za-z0-9_]*|-?[0-9]+|<<|>>|\{|\}|,"
+        r'\s+|"(?:\\.|[^"\\])*"|[A-Za-z][A-Za-z0-9_]*|-?[0-9]+'
+        r"|<<|>>|\{|\}|,"
     )
     stack: list[str] = []
     position = 0
@@ -2341,11 +2342,15 @@ def infer_audited_config_bindings(
                         f"target has no expression before inline comment: "
                         f"{target_name}"
                     )
+            stripped_expression = _strip_tla_comments_and_strings(expression)
             identifiers = set(
-                re.findall(r"\b[A-Za-z][A-Za-z0-9_]*\b", expression)
+                re.findall(r"\b[A-Za-z][A-Za-z0-9_]*\b", stripped_expression)
             )
             field_labels = set(
-                re.findall(r"\b([A-Za-z][A-Za-z0-9_]*)\s*\|->", expression)
+                re.findall(
+                    r"\b([A-Za-z][A-Za-z0-9_]*)\s*\|->",
+                    stripped_expression,
+                )
             )
             allowed = {
                 *all_local_constant_declarations,
@@ -4399,7 +4404,13 @@ def validate_report(report: dict[str, Any]) -> None:
                 ),
             )
             for key, value in expected_bindings.items():
-                if task.get(key, {}) != value:
+                if key == "config_scope_extends" and key not in task:
+                    # Reports frozen before external standard-module closure
+                    # became explicit remain self-validating under their
+                    # original wrapper. New reports must carry the field.
+                    continue
+                empty = [] if isinstance(value, list) else {}
+                if task.get(key, empty) != value:
                     raise ValueError(
                         f"{task['task_id']} config-binding mapping drift: {key}"
                     )
@@ -4416,13 +4427,35 @@ def validate_report(report: dict[str, Any]) -> None:
                         or not path.is_file()
                         or sha256(path.read_bytes()) != item["source_sha256"]
                     ):
-                        raise ValueError(
-                            f"{task['task_id']} legacy config-binding source drift"
-                        )
-            elif binding_evidence != expected_evidence:
-                raise ValueError(
-                    f"{task['task_id']} config-binding evidence drift"
+                            raise ValueError(
+                                f"{task['task_id']} legacy config-binding source drift"
+                            )
+            else:
+                expected_for_validation = expected_evidence
+                actual_environment = binding_evidence.get(
+                    "root_operator_environment", {}
                 )
+                expected_environment = expected_evidence.get(
+                    "root_operator_environment", {}
+                )
+                if (
+                    isinstance(actual_environment, dict)
+                    and isinstance(expected_environment, dict)
+                    and "external_extends" not in actual_environment
+                    and "external_extends" in expected_environment
+                ):
+                    expected_for_validation = {
+                        **expected_evidence,
+                        "root_operator_environment": {
+                            key: value
+                            for key, value in expected_environment.items()
+                            if key != "external_extends"
+                        },
+                    }
+                if binding_evidence != expected_for_validation:
+                    raise ValueError(
+                        f"{task['task_id']} config-binding evidence drift"
+                    )
         alias_evidence = task.get("configured_spec_alias_evidence")
         if alias_evidence is not None and not alias_retry_enabled:
             raise ValueError(

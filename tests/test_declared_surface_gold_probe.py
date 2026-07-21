@@ -139,7 +139,7 @@ def test_selector_rejects_an_ineligible_explicit_task() -> None:
     assert probes == []
 
 
-def test_explicit_selector_can_name_a_parser_supported_configured_wrapper() -> None:
+def test_explicit_selector_excludes_a_promoted_configured_wrapper() -> None:
     module = probe_module()
     probes, _ = module.select_probes(
         count=1,
@@ -147,12 +147,7 @@ def test_explicit_selector_can_name_a_parser_supported_configured_wrapper() -> N
         configured_spec_alias_preflight=True,
     )
 
-    assert [probe["task_id"] for probe in probes] == [
-        "phantom-read-copy-update-memory-safety"
-    ]
-    assert probes[0]["surface_audit_evidence"]["mode"] == (
-        module.EXPLICIT_PARSER_SUPPORTED_SURFACE_MODE
-    )
+    assert probes == []
 
 
 def test_candidate_generation_is_a_reversible_header_only_rename() -> None:
@@ -576,7 +571,12 @@ def test_audited_config_binding_retry_classifies_v6_failures() -> None:
     assert ckbtc["config_scope_operator_parameters"] == {
         "BTC_To_W": ["btc_addr"]
     }
-    assert ckbtc_evidence["root_operator_environment"] == {
+    environment = ckbtc_evidence["root_operator_environment"]
+    assert {
+        key: value
+        for key, value in environment.items()
+        if key != "external_extends"
+    } == {
         "module": "Ck_BTC",
         "source_path": tasks["dfinity-ckbtc"]["source_path"],
         "source_sha256": tasks["dfinity-ckbtc"]["source_sha256"],
@@ -591,6 +591,11 @@ def test_audited_config_binding_retry_classifies_v6_failures() -> None:
             }
         ],
     }
+    assert [item["module"] for item in environment["external_extends"]] == [
+        "Sequences",
+        "Integers",
+        "FiniteSets",
+    ]
     ckbtc_contract = module.semantic_contract(
         {**tasks["dfinity-ckbtc"], **ckbtc}
     )
@@ -850,6 +855,8 @@ def test_root_expressions_accept_only_toolbox_finite_continuations() -> None:
         "---- MODULE MC ----\n"
         "Value ==\n"
         "{p1, <<p1, p2>>, -1}\n"
+        "StringValues ==\n"
+        "{\"left\", \"right\\\\lane\"}\n"
         "Alias ==\n"
         "p1\n"
         "Local ==\n"
@@ -859,6 +866,7 @@ def test_root_expressions_accept_only_toolbox_finite_continuations() -> None:
     )
     assert module._root_nullary_operator_expressions(source) == {
         "Value": "{p1, <<p1, p2>>, -1}",
+        "StringValues": "{\"left\", \"right\\\\lane\"}",
         "Alias": "p1",
     }
 
@@ -984,6 +992,36 @@ def test_tracked_toolbox_bindings_accept_exact_finite_helpers() -> None:
             module._toolbox_finite_expression(item["target_expression"])
             for item in entries
         )
+
+
+def test_toolbox_string_sets_are_exact_finite_exported_bindings() -> None:
+    module = probe_module()
+    report = json.loads(
+        (
+            ROOT / "registry/declared-surface-broad-bridge-unbound-v1.json"
+        ).read_text(encoding="utf-8")
+    )
+    task = report["tasks"][0]
+    assert task["task_id"] == "single-lane-bridge-coordination"
+    bindings, evidence = module.infer_audited_config_bindings(task)
+    assert bindings["exported_constant_substitutions"] == {
+        "Bridge": "const_1615720459299213000",
+        "CarsLeft": "const_1615720459299212000",
+        "CarsRight": "const_1615720459299211000",
+        "Positions": "const_1615720459299214000",
+    }
+    substitutions = [
+        item
+        for item in evidence["assignments"]
+        if item["kind"] == "exported_constant_substitution"
+    ]
+    assert len(substitutions) == 4
+    assert all(item["lhs_resolution"]["public_extends_closure"] for item in substitutions)
+    assert all(item["target_module"] == "MC" for item in substitutions)
+    assert all(
+        module._toolbox_finite_expression(item["target_expression"])
+        for item in substitutions
+    )
 
 
 def test_tracked_toolbox_semantic_retry_reports() -> None:
