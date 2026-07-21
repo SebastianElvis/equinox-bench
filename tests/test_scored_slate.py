@@ -46,13 +46,13 @@ def test_scored_slate_freezes_exact_counts_and_reserves() -> None:
     excluded = set(builder.RESERVE_IDS) | set(builder.RETIRED_REPLACED_IDS)
     assert not set(task_ids).intersection(excluded)
     assert set(builder.REPLACEMENTS.values()).issubset(task_ids)
-    assert slate["counts"]["committed_packages"] == 196
+    assert slate["counts"]["committed_packages"] == 201
     assert slate["counts"]["reserve_tasks"] == 4
-    assert slate["counts"]["retired_replaced_tasks"] == 42
+    assert slate["counts"]["retired_replaced_tasks"] == 47
     assert slate["counts"]["provisional_license_tasks"] == 0
     assert Counter(record["domain"] for record in records) == {
-        "distributed": 88,
-        "concurrent": 62,
+        "distributed": 86,
+        "concurrent": 64,
     }
     assert Counter(record["category"] for record in records) == {
         category: count
@@ -63,8 +63,8 @@ def test_scored_slate_freezes_exact_counts_and_reserves() -> None:
         builder.TARGET_DOMAINS
     )
     assert slate["allocation_policy"]["domain_delta"] == {
-        "distributed": -2,
-        "concurrent": 2,
+        "distributed": -4,
+        "concurrent": 4,
     }
     assert any(slate["allocation_policy"]["category_delta"].values())
 
@@ -88,7 +88,7 @@ def test_hard_pilot_is_reproducible_but_not_labeled_semantically_ready() -> None
     pilot_ids = [record["task_id"] for record in pilot["tasks"]]
 
     assert len(pilot_ids) == builder.HARD_PILOT_SIZE
-    assert set(builder.VSR_ANCHORS).issubset(pilot_ids)
+    assert set(builder.SOURCE_READY_ANCHORS).issubset(pilot_ids)
     assert "not a semantic readiness" in pilot["purpose"]
     assert "not a claim" in pilot["purpose"]
     assert all(record["source_tla_loc"] > 0 for record in pilot["tasks"])

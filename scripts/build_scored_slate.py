@@ -23,7 +23,7 @@ from tla_agent_bench.io import load_model  # noqa: E402
 
 OUTPUT = ROOT / "registry" / "scored-slate.yaml"
 GENERATED_AT = "2026-07-21"
-EXPECTED_PACKAGE_COUNT = 196
+EXPECTED_PACKAGE_COUNT = 201
 EXPECTED_SCORED_COUNT = 150
 EXPECTED_PROVISIONAL_LICENSE_COUNT = 0
 HARD_PILOT_SIZE = 24
@@ -84,12 +84,19 @@ REPLACEMENTS = {
     "kraft-pull-raft": "venice-leapfrog-divergence-detection",
     "kraft-with-reconfiguration": "scalecube-self-electing-quorum",
     "raft-reconfiguration-add-remove": "scalecube-static-lease-election",
+    "ewd426-self-stabilizing-token-ring": "cactus-double-buffer",
+    "spanning-algorithm-checker": "tlaplus-nano-blockchain-small",
+    "vsr-revisited": "byzantine-paxos-vote-proof",
+    "vsr-view-change-assume-new-view-change": "ccf-single-node-consistency",
+    "vsr-view-change-incremental-resend": "turso-sqlite-wal-transactions",
 }
 RETIRED_REPLACED_IDS = tuple(sorted(REPLACEMENTS))
-VSR_ANCHORS = (
-    "vsr-revisited",
-    "vsr-view-change-assume-new-view-change",
-    "vsr-view-change-incremental-resend",
+SOURCE_READY_ANCHORS = (
+    "byzantine-paxos-vote-proof",
+    "cactus-double-buffer",
+    "ccf-single-node-consistency",
+    "tlaplus-nano-blockchain-small",
+    "turso-sqlite-wal-transactions",
 )
 CATEGORY_QUOTAS = {
     "consensus_smr": 20,
@@ -182,14 +189,16 @@ def _rank_map(
 
 def build_hard_pilot(metrics: list[dict[str, Any]]) -> dict[str, Any]:
     by_id = {item["task_id"]: item for item in metrics}
-    missing_anchors = sorted(set(VSR_ANCHORS).difference(by_id))
+    missing_anchors = sorted(set(SOURCE_READY_ANCHORS).difference(by_id))
     if missing_anchors:
-        raise ValueError("missing VSR anchors: " + ", ".join(missing_anchors))
+        raise ValueError(
+            "missing source-ready anchors: " + ", ".join(missing_anchors)
+        )
 
     loc_rank, loc_order = _rank_map(metrics, "source_tla_loc")
     prompt_rank, prompt_order = _rank_map(metrics, "prompt_complexity_score")
     mandatory = (
-        set(VSR_ANCHORS)
+        set(SOURCE_READY_ANCHORS)
         | set(loc_order[:TOP_METRIC_COUNT])
         | set(prompt_order[:TOP_METRIC_COUNT])
     )
@@ -215,8 +224,8 @@ def build_hard_pilot(metrics: list[dict[str, Any]]) -> dict[str, Any]:
     for pilot_rank, item in enumerate(ordered_selected, start=1):
         task_id = item["task_id"]
         reasons: list[str] = []
-        if task_id in VSR_ANCHORS:
-            reasons.append("vsr_anchor")
+        if task_id in SOURCE_READY_ANCHORS:
+            reasons.append("source_ready_anchor")
         if task_id in loc_order[:TOP_METRIC_COUNT]:
             reasons.append("top_8_source_tla_loc")
         if task_id in prompt_order[:TOP_METRIC_COUNT]:
@@ -248,7 +257,8 @@ def build_hard_pilot(metrics: list[dict[str, Any]]) -> dict[str, Any]:
                 "prompt_word_count + 12*prompt_list_items + 8*prompt_headings"
             ),
             "selection": (
-                "Include all VSR anchors, the top eight tasks under each metric, "
+                "Include all source-ready anchors and the top eight tasks under "
+                "each metric, "
                 "then fill to 24 by ascending sum of ordinal metric ranks; all "
                 "ties break by task_id."
             ),
@@ -289,8 +299,8 @@ def validate_slate(data: dict[str, Any]) -> None:
     pilot_ids = [record["task_id"] for record in data["hard_pilot"]["tasks"]]
     if len(pilot_ids) != HARD_PILOT_SIZE or len(pilot_ids) != len(set(pilot_ids)):
         raise ValueError("hard-pilot IDs must be unique and fixed-size")
-    if not set(VSR_ANCHORS).issubset(pilot_ids):
-        raise ValueError("hard pilot must retain all VSR anchors")
+    if not set(SOURCE_READY_ANCHORS).issubset(pilot_ids):
+        raise ValueError("hard pilot must retain all source-ready anchors")
     if not set(pilot_ids).issubset(task_ids):
         raise ValueError("hard pilot must be a subset of the scored slate")
 

@@ -2,36 +2,32 @@
 
 [`registry/scored-slate.yaml`](../registry/scored-slate.yaml) is the
 machine-readable selection of 150 scored breadth packages. It is generated
-from 163 Git-tracked `breadth-task.yaml` manifests. It excludes three
-scheduling reserves:
+from 201 Git-tracked `breadth-task.yaml` manifests. It excludes four reserves
+and 47 retired packages. The reserve set is:
 
-- `resource-allocator-refinement`
-- `scheduling-resource-allocator`
-- `simple-resource-allocator`
+- `armonik-object-processing-1`
+- `armonik-object-processing-2`
+- `armonik-object-processing-3`
+- `armonik-session-processing-1`
 
-It also keeps ten source-ineligible packages only as audit history and
-replaces each one with a ready upstream task:
+The full replacement map is stored in the generated registry. The latest five
+source-defect replacements are:
 
 | Retired package | Scored replacement |
 |---|---|
-| `abstract-thread-barrier` | `julia-scheduler-wakeup` |
-| `nonblocking-atomic-commit-state-model` | `nbacg-failure-sensitive-atomic-commit` |
-| `zookeeper-system-3-7` | `sdp-zero-trust-access-protocol` |
-| `zookeeper-zab` | `cf1s-one-step-crash-consensus` |
-| `cometbft-light-client-accountability` | `evolv-bft-byzantine-core` |
-| `cometbft-light-client-attacks` | `wasp-asynchronous-verifiable-secret-sharing` |
-| `cometbft-light-client-detection` | `wasp-bracha-reliable-broadcast` |
-| `ccf-consistency-generic` | `one-shot-primary-backup-replication` |
-| `btree-key-value-store-core` | `fortress-rollback-input-queue` |
-| `distributed-spanning-tree` | `tcp-connection-establishment` |
+| `ewd426-self-stabilizing-token-ring` | `cactus-double-buffer` |
+| `spanning-algorithm-checker` | `tlaplus-nano-blockchain-small` |
+| `vsr-revisited` | `byzantine-paxos-vote-proof` |
+| `vsr-view-change-assume-new-view-change` | `ccf-single-node-consistency` |
+| `vsr-view-change-incremental-resend` | `turso-sqlite-wal-transactions` |
 
-Each replacement keeps the same domain and category quota. The old packages
-are not deleted because their source audits explain why they were rejected.
+The old packages are not deleted because their source audits explain why they
+were rejected.
 
-The resulting allocation is 90 distributed and 60 concurrent tasks and
-matches every predeclared category quota. Six weak-memory packages have
-`provisional_license: true`; they remain private-calibration-only until their
-redistribution status is resolved.
+The resulting allocation is 86 distributed and 64 concurrent tasks. It is a
+documented readiness-first deviation from the initial 90/60 target. The exact
+category counts and deviations are stored in the registry. No selected task
+has a provisional license.
 
 This registry freezes breadth and early-calibration selection only. A task's
 presence does not mean that its oracle, observable contract, hidden traces,
@@ -56,7 +52,7 @@ hard-pilot invariants.
 ## Hard-pilot shortlist
 
 The same registry records a 24-task deterministic early-calibration shortlist.
-It always includes the three VSR artifacts, the eight tasks with the largest
+It always includes the five latest source-ready replacements, the eight tasks with the largest
 imported primary TLA+ source footprint, and the eight tasks with the largest
 structured-prompt complexity score. Remaining positions use the sum of the
 two ordinal ranks, with `task_id` as the final tie-breaker.

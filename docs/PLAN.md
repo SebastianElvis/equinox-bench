@@ -30,24 +30,22 @@ The planned release contains:
 - three independent pass@1 runs per task as the official measurement;
 - pass@3 and gate-level diagnostics as secondary measurements.
 
-The breadth registry now contains 197 upstream-derived packages. The scored
-slate selects exactly 150: 88 distributed and 62 concurrent tasks. Four
-packages are reserves and 42 replaced packages remain only as audit history.
-The selection differs from the initial 90/60 target by two tasks in each
+The breadth registry now contains 201 upstream-derived packages. The scored
+slate selects exactly 150: 86 distributed and 64 concurrent tasks. Four
+packages are reserves and 47 replaced packages remain only as audit history.
+The selection differs from the initial 90/60 target by four tasks in each
 direction. This readiness-first change removed every unlicensed or
 source-ineligible placeholder, including
 the six weak-memory placeholders for which repeated searches found no ready
 source.
 
-All 150 selected tasks now have a pinned executable root, an upstream finite
-configuration, and a meaningful upstream property. The property audit reports
-150 of 150 statically ready. The full runtime audit now identifies 5 sources
-that need replacement, 16 reusable evaluator adapters, 16 high-resource
-retries, and 6 documented negative-oracle verdicts. This completes the first
-source collection pass, but not source acceptance or semantic calibration: 92
-tasks have contract mappings, 58 still need contracts, 69 have validated exact
-mechanical bindings and bidirectional identity results, and zero are eligible
-for official scoring. Curators must not manufacture
+All 150 selected tasks now have a pinned executable root and an upstream finite
+configuration. The five last source-defect replacements are selected. Their
+aggregate property, contract, and lifecycle audits are being regenerated; the
+new cactus task uses exact embedded `TLC!Assert` safety checks rather than a
+configuration-level `INVARIANT` directive. This completes the first source
+collection pass, but not source acceptance or semantic calibration. Zero tasks
+are eligible for official scoring. Curators must not manufacture
 finite scopes, transition relations, or invariants to speed up that work. The
 immediate objective is to bind the remaining tasks and continue diagnostic
 frontier runs while calibration proceeds.
@@ -1357,10 +1355,17 @@ the entire benchmark is finished.
   `Next` reachability diagnostics with 3,003 distinct states at depth 7. The
   package includes source links and what/why docs. Semantic binding and the
   scored-slate replacement remain TODOs.
+- [x] Insert the five final audited sources into the exact 150-task slate.
+  They replace EWD426, the spanning checker, and three VSR surfaces that could
+  not meet the unchanged-source runtime requirements. The authoritative set is
+  now 86 distributed and 64 concurrent tasks from 201 committed packages,
+  with four reserves and 47 retired packages. This is an explicit
+  readiness-first deviation from the initial 90/60 target. Aggregate property
+  and semantic lifecycle regeneration remains the next milestone.
 - [ ] Thirty public development tasks completed.
 - [ ] All 150 private scored tasks are calibration-ready and release-complete.
 - [ ] Final lineage deduplication and upstream-version accounting validated.
-- [x] Final 88/62 domain allocation and every category deviation are recorded
+- [x] Final 86/64 domain allocation and every category deviation are recorded
   by the deterministic scored-slate registry and regression tests.
 
 The hand-authored reset is complete. Git history preserves the old retirement
@@ -1564,7 +1569,7 @@ submissions receive deterministic expected verdicts.
 - [x] Fifty hand-authored or independently transcribed families retired.
 - [x] Six remaining packages pass the initial file-level provenance audit.
 - [x] Artifact importer and provenance checker implemented.
-- [x] 197 byte-preserving breadth packages retained and prompt-validated;
+- [x] 201 byte-preserving breadth packages retained and prompt-validated;
   exactly 150 are selected after reserves and audit-only replacements.
 - [x] Canonical quota audit completed: all category counts are physically
   full, six weak-memory packages are provisional/private-only, and three
