@@ -1335,6 +1335,11 @@ the entire benchmark is finished.
   and checks the protocol-specific safety invariant. The source has an MIT
   project license and January 2023 history. Use it instead of the unresolved
   MongoDB license lead.
+- [x] Import the exact Turso SQLite WAL transaction surface. The package keeps
+  the pinned MIT license, source, config, and documentation. Its generous
+  unchanged diagnostic passes with 1,750,336 distinct states, all five
+  configured invariants, and all seven required actions reached. Semantic
+  binding and scored-slate replacement remain TODOs.
 - [ ] Thirty public development tasks completed.
 - [ ] All 150 private scored tasks are calibration-ready and release-complete.
 - [ ] Final lineage deduplication and upstream-version accounting validated.

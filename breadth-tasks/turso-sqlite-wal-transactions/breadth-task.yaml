@@ -1,0 +1,47 @@
+schema_version: '1.0'
+task_id: turso-sqlite-wal-transactions
+domain: concurrent
+category: concurrent_transactions_misc
+source:
+  repository: https://github.com/tursodatabase/turso
+  commit: 5e17d8ea0287de98f08b3cee11afbeab78530348
+  root: tlaplus/sqlite-tx/SqliteTx.tla
+  configs:
+  - tlaplus/sqlite-tx/SqliteTx.cfg
+  documents:
+  - tlaplus/sqlite-tx/README.md
+  module_search_paths: []
+  external_sources: []
+  tlc: null
+  license:
+    identifier: MIT
+    url: https://github.com/tursodatabase/turso/blob/5e17d8ea0287de98f08b3cee11afbeab78530348/LICENSE.md
+    upstream_path: LICENSE.md
+local_files:
+- source_id: primary
+  role: license
+  upstream_path: LICENSE.md
+  local_path: upstream/LICENSE.md
+  sha256: b646f9ee8bcaf87e8de75153b9df7a2861c7ac445c87e741768b3c2bccf47bc5
+- source_id: primary
+  role: document
+  upstream_path: tlaplus/sqlite-tx/README.md
+  local_path: upstream/tlaplus/sqlite-tx/README.md
+  sha256: e56b560799e0860a3467796c2842b58debc52220814e06702369db21d6bf9e54
+- source_id: primary
+  role: config
+  upstream_path: tlaplus/sqlite-tx/SqliteTx.cfg
+  local_path: upstream/tlaplus/sqlite-tx/SqliteTx.cfg
+  sha256: 748548a8dbf229fbda684b31f318206ea3b8067d1cd91dd9c4e91b8b5bffb775
+- source_id: primary
+  role: root
+  upstream_path: tlaplus/sqlite-tx/SqliteTx.tla
+  local_path: upstream/tlaplus/sqlite-tx/SqliteTx.tla
+  sha256: da8e612d99010b069a971a4a5029c6cfacb97c4c98590c6db2724f546268533e
+prompt_path: prompt.md
+status: prompt_ready
+notes: >-
+  Exact upstream SQLite WAL transaction model and finite configuration. The
+  prompt and observable interface use only pinned source declarations and
+  comments. No transition, property, constant, finite scope, or checker option
+  is changed. Semantic calibration remains separate.
