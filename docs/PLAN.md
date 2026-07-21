@@ -35,9 +35,12 @@ distributed and 60 concurrent tasks and every category quota in Section 3.1
 preserved. Current work is therefore not task-count expansion. It is the
 fast conversion of those packages into runnable semantic bindings, followed
 by immediate frontier measurement. As of 2026-07-21, 61 tasks have bounded
-semantic contracts, 74 have imported bounded configurations but still need a
-contract binding, and 15 have only the imported oracle and need both a finite
-environment and a binding. Thus 89 scored tasks remain to be bound.
+semantic contracts and 74 have imported bounded configurations but still need
+a contract binding. Of the remaining 15, five now have exact finite evidence
+recovered from pinned upstream artifacts but cannot yet execute under the TLC
+path, while ten still have only the imported oracle. Thus 89 scored tasks
+remain to be bound; the five recovered dossiers improve provenance evidence
+without being misreported as runnable bindings.
 
 The release calibration target is deliberately demanding:
 
@@ -419,6 +422,14 @@ after both refinement directions pass against the pinned source artifact;
 timeouts and evaluator/configuration defects remain diagnostics, never model
 failures. No benchmark-authored protocol transition relation is permitted at
 any level.
+
+The 2026-07-21 missing-configuration audit recovered exact upstream finite
+evidence for five of the fifteen prior oracle-only tasks. They remain below
+Level 2 because two source checkers use unbounded integer constructions, two
+depend on Apalache-specific initialization or built-ins, and the documented
+ZooKeeper scope is outside the runtime budget. The other ten have frozen
+negative source audits. No guessed binding or reduced curator-authored scope
+was substituted.
 
 Frontier runs occur continuously while binding proceeds, and the first
 complete 150-task pass@1 round begins immediately at Level 2 completion.

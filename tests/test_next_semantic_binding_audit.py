@@ -29,7 +29,11 @@ def test_first_batch_has_only_unattempted_exact_upstream_surfaces() -> None:
     tasks = {task["task_id"]: task for task in report["tasks"]}
     first = report["recommended_batches"][0]
     assert first["name"] == "prompt_alignment_then_exact_direct_probe"
-    assert first["count"] == 9
+    assert first["count"] == 2
+    assert first["task_ids"] == [
+        "dfinity-file-based-lease",
+        "dfinity-sns-swap",
+    ]
     for task_id in first["task_ids"]:
         task = tasks[task_id]
         assert task["textual_root_init_next"] is True

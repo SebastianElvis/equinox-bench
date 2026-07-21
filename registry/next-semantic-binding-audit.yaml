@@ -28,24 +28,15 @@ recommended_batches:
   name: prompt_alignment_then_exact_direct_probe
   task_ids:
   - dfinity-file-based-lease
-  - pull-raft-variant-2
-  - standard-raft
-  - kraft-pull-raft
-  - raft-reconfiguration-add-remove
-  - kafka-consumer-group-kip-848
   - dfinity-sns-swap
-  - raft-reconfiguration-joint-consensus
-  - kafka-replication-kraft-v3-5
   reason: Untouched roots already have exact upstream Init/Next and exact upstream config bindings; align
     the NL observable API before probing.
-  count: 9
+  count: 2
   by_domain:
-    distributed: 9
+    distributed: 2
   by_category:
-    consensus_smr: 3
-    election_membership_clocks_snapshots_termination: 1
-    reconfiguration_topology_coordination: 3
-    transactions_storage_replication_consistency: 2
+    reconfiguration_topology_coordination: 1
+    transactions_storage_replication_consistency: 1
 - priority: 2
   name: operator_resolution_preflight
   task_ids:
@@ -159,6 +150,8 @@ tasks:
   group: operator_resolution_adapter_gap
   prior_tracked_probes:
   - report: registry/declared-surface-broad-first1-v1.json
+    outcome: timeout
+  - report: registry/declared-surface-upstream-small-snapshot-v1.json
     outcome: timeout
   adapter_diagnostics:
     configured_spec_alias: 'configured specification is not one root nullary operator: Spec'
@@ -470,6 +463,8 @@ tasks:
   prior_tracked_probes:
   - report: registry/declared-surface-broad-thirteenth1-v1.json
     outcome: timeout
+  - report: registry/declared-surface-sailfish-timeout120-v1.json
+    outcome: timeout
   adapter_diagnostics:
     configured_spec_alias: configured specification must begin with canonical Init /\ [][Next]_state decomposition
     config_bindings: null
@@ -569,6 +564,8 @@ tasks:
   - report: registry/declared-surface-broad-multipaxos-unbound-v1.json
     outcome: infrastructure_error
   - report: registry/declared-surface-multipaxos-exported-constant-retry-v1.json
+    outcome: timeout
+  - report: registry/declared-surface-upstream-small-multipaxos-v1.json
     outcome: timeout
   adapter_diagnostics:
     configured_spec_alias: 'configured specification is not one root nullary operator: Spec'
@@ -1112,7 +1109,11 @@ tasks:
   configured_spec_alias_exact: false
   config_bindings_exact: true
   group: align_prompt_then_exact_direct_root
-  prior_tracked_probes: []
+  prior_tracked_probes:
+  - report: registry/declared-surface-broad-twentyfirst1-v1.json
+    outcome: timeout
+  - report: registry/declared-surface-pull-raft-v2-timeout120-v1.json
+    outcome: timeout
   adapter_diagnostics:
     configured_spec_alias: config must contain exactly one SPECIFICATION directive
     config_bindings: null
@@ -1126,7 +1127,11 @@ tasks:
   configured_spec_alias_exact: false
   config_bindings_exact: true
   group: align_prompt_then_exact_direct_root
-  prior_tracked_probes: []
+  prior_tracked_probes:
+  - report: registry/declared-surface-broad-twentysecond1-v1.json
+    outcome: timeout
+  - report: registry/declared-surface-standard-raft-timeout120-v1.json
+    outcome: timeout
   adapter_diagnostics:
     configured_spec_alias: config must contain exactly one SPECIFICATION directive
     config_bindings: null
@@ -1272,7 +1277,9 @@ tasks:
   configured_spec_alias_exact: false
   config_bindings_exact: true
   group: align_prompt_then_exact_direct_root
-  prior_tracked_probes: []
+  prior_tracked_probes:
+  - report: registry/declared-surface-broad-twentythird1-v1.json
+    outcome: timeout
   adapter_diagnostics:
     configured_spec_alias: config must contain exactly one SPECIFICATION directive
     config_bindings: null
@@ -1322,7 +1329,9 @@ tasks:
   configured_spec_alias_exact: false
   config_bindings_exact: true
   group: align_prompt_then_exact_direct_root
-  prior_tracked_probes: []
+  prior_tracked_probes:
+  - report: registry/declared-surface-broad-twentyfourth1-v1.json
+    outcome: infrastructure_error
   adapter_diagnostics:
     configured_spec_alias: config must contain exactly one SPECIFICATION directive
     config_bindings: null
@@ -1354,7 +1363,9 @@ tasks:
   configured_spec_alias_exact: false
   config_bindings_exact: true
   group: align_prompt_then_exact_direct_root
-  prior_tracked_probes: []
+  prior_tracked_probes:
+  - report: registry/declared-surface-broad-twentyfifth1-v1.json
+    outcome: timeout
   adapter_diagnostics:
     configured_spec_alias: null
     config_bindings: null
@@ -1382,7 +1393,9 @@ tasks:
   configured_spec_alias_exact: false
   config_bindings_exact: true
   group: align_prompt_then_exact_direct_root
-  prior_tracked_probes: []
+  prior_tracked_probes:
+  - report: registry/declared-surface-broad-twentysixth1-v1.json
+    outcome: timeout
   adapter_diagnostics:
     configured_spec_alias: config must contain exactly one SPECIFICATION directive
     config_bindings: null
@@ -1472,7 +1485,9 @@ tasks:
   configured_spec_alias_exact: false
   config_bindings_exact: true
   group: align_prompt_then_exact_direct_root
-  prior_tracked_probes: []
+  prior_tracked_probes:
+  - report: registry/declared-surface-broad-twentyseventh1-v1.json
+    outcome: timeout
   adapter_diagnostics:
     configured_spec_alias: config must contain exactly one SPECIFICATION directive
     config_bindings: null

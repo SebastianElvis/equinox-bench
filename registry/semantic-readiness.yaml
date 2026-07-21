@@ -18,11 +18,12 @@ summary:
   by_classification:
     contract_mapping_available: 61
     bounded_config_available: 74
-    oracle_only: 15
+    oracle_only: 10
+    evidence_incomplete: 5
   semantic_blockers:
     missing_imported_config: 15
     missing_observable_interface: 147
-    missing_finite_evaluation_dossier: 147
+    missing_finite_evaluation_dossier: 142
     missing_semantic_contract: 89
   release_blockers:
     license_pending_private_calibration_only: 6
@@ -1258,7 +1259,7 @@ tasks:
   domain: distributed
   category: byzantine_agreement_broadcast
   manifest_path: breadth-tasks/cometbft-light-client-accountability/breadth-task.yaml
-  classification: oracle_only
+  classification: evidence_incomplete
   evidence:
     imported_oracle_root:
       present: true
@@ -1272,19 +1273,17 @@ tasks:
       present: false
       path: null
     finite_evaluation_dossier:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/cometbft-light-client-accountability/finite-evaluation-dossier.yaml
     semantic_contract:
       present: false
       path: null
   semantic_blockers:
   - missing_imported_config
   - missing_observable_interface
-  - missing_finite_evaluation_dossier
   - missing_semantic_contract
   release_blockers: []
-  next_action: Import or derive a source-grounded finite configuration without adding
-    protocol transition semantics.
+  next_action: Resolve the inconsistent partial evidence set before evaluation.
 - task_id: cometbft-light-client-attacks
   domain: distributed
   category: byzantine_agreement_broadcast
@@ -1320,7 +1319,7 @@ tasks:
   domain: distributed
   category: byzantine_agreement_broadcast
   manifest_path: breadth-tasks/cometbft-light-client-detection/breadth-task.yaml
-  classification: oracle_only
+  classification: evidence_incomplete
   evidence:
     imported_oracle_root:
       present: true
@@ -1334,19 +1333,17 @@ tasks:
       present: false
       path: null
     finite_evaluation_dossier:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/cometbft-light-client-detection/finite-evaluation-dossier.yaml
     semantic_contract:
       present: false
       path: null
   semantic_blockers:
   - missing_imported_config
   - missing_observable_interface
-  - missing_finite_evaluation_dossier
   - missing_semantic_contract
   release_blockers: []
-  next_action: Import or derive a source-grounded finite configuration without adding
-    protocol transition semantics.
+  next_action: Resolve the inconsistent partial evidence set before evaluation.
 - task_id: cometbft-light-client-supervisor
   domain: distributed
   category: election_membership_clocks_snapshots_termination
@@ -1382,7 +1379,7 @@ tasks:
   domain: distributed
   category: byzantine_agreement_broadcast
   manifest_path: breadth-tasks/cometbft-light-client-verification/breadth-task.yaml
-  classification: oracle_only
+  classification: evidence_incomplete
   evidence:
     imported_oracle_root:
       present: true
@@ -1396,24 +1393,22 @@ tasks:
       present: false
       path: null
     finite_evaluation_dossier:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/cometbft-light-client-verification/finite-evaluation-dossier.yaml
     semantic_contract:
       present: false
       path: null
   semantic_blockers:
   - missing_imported_config
   - missing_observable_interface
-  - missing_finite_evaluation_dossier
   - missing_semantic_contract
   release_blockers: []
-  next_action: Import or derive a source-grounded finite configuration without adding
-    protocol transition semantics.
+  next_action: Resolve the inconsistent partial evidence set before evaluation.
 - task_id: cometbft-proposer-based-timestamp
   domain: distributed
   category: byzantine_agreement_broadcast
   manifest_path: breadth-tasks/cometbft-proposer-based-timestamp/breadth-task.yaml
-  classification: oracle_only
+  classification: evidence_incomplete
   evidence:
     imported_oracle_root:
       present: true
@@ -1427,19 +1422,17 @@ tasks:
       present: false
       path: null
     finite_evaluation_dossier:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/cometbft-proposer-based-timestamp/finite-evaluation-dossier.yaml
     semantic_contract:
       present: false
       path: null
   semantic_blockers:
   - missing_imported_config
   - missing_observable_interface
-  - missing_finite_evaluation_dossier
   - missing_semantic_contract
   release_blockers: []
-  next_action: Import or derive a source-grounded finite configuration without adding
-    protocol transition semantics.
+  next_action: Resolve the inconsistent partial evidence set before evaluation.
 - task_id: cosmos-anomalies
   domain: distributed
   category: transactions_storage_replication_consistency
@@ -4943,7 +4936,7 @@ tasks:
   domain: distributed
   category: consensus_smr
   manifest_path: breadth-tasks/zookeeper-zab/breadth-task.yaml
-  classification: oracle_only
+  classification: evidence_incomplete
   evidence:
     imported_oracle_root:
       present: true
@@ -4957,16 +4950,14 @@ tasks:
       present: false
       path: null
     finite_evaluation_dossier:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/zookeeper-zab/finite-evaluation-dossier.yaml
     semantic_contract:
       present: false
       path: null
   semantic_blockers:
   - missing_imported_config
   - missing_observable_interface
-  - missing_finite_evaluation_dossier
   - missing_semantic_contract
   release_blockers: []
-  next_action: Import or derive a source-grounded finite configuration without adding
-    protocol transition semantics.
+  next_action: Resolve the inconsistent partial evidence set before evaluation.
