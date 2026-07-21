@@ -859,6 +859,13 @@ the entire benchmark is finished.
   the registry count remains 13 until their packages and scored-slate
   replacements are committed. SQLite WAL transactions and a real-time double
   buffer also passed as quota-compatible reserves.
+- [x] Import the exact Succinct Atomic Swap and minimalstdlib lock-free
+  skip-list reclamation packages with pinned source files, configs, licenses,
+  structured NL prompts, task rationales, and diagnostic source-smoke reports.
+  Both package validators pass. All five skip-list configs pass the simple
+  diagnostic. Atomic swap passes unchanged TLC without coverage, while the
+  coverage-enabled diagnostic exceeds 120 seconds; this is recorded as
+  evaluator overhead and not a semantic failure.
 - [x] Add an independent-authorship source gate before official admission.
   Exact oracle commits co-authored by an evaluated model family, and fresh
   mirrors that hide the original path history, are contamination risks rather
