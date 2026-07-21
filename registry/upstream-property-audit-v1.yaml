@@ -14,20 +14,20 @@ policy:
 summary:
   tasks: 150
   by_classification:
-    meaningful_property_configured: 124
-    missing_imported_config: 15
-    no_property_directive: 4
-    type_only_configured: 7
+    meaningful_property_configured: 128
+    missing_imported_config: 13
+    no_property_directive: 3
+    type_only_configured: 6
   by_domain:
     concurrent:
-      meaningful_property_configured: 50
+      meaningful_property_configured: 51
       missing_imported_config: 6
       no_property_directive: 1
-      type_only_configured: 3
+      type_only_configured: 2
     distributed:
-      meaningful_property_configured: 74
-      missing_imported_config: 9
-      no_property_directive: 3
+      meaningful_property_configured: 77
+      missing_imported_config: 7
+      no_property_directive: 2
       type_only_configured: 4
   by_category:
     byzantine_agreement_broadcast:
@@ -41,8 +41,7 @@ summary:
     concurrent_transactions_misc:
       meaningful_property_configured: 4
     consensus_smr:
-      meaningful_property_configured: 19
-      missing_imported_config: 1
+      meaningful_property_configured: 20
     election_membership_clocks_snapshots_termination:
       meaningful_property_configured: 18
       missing_imported_config: 2
@@ -54,21 +53,18 @@ summary:
     persistent_recoverable_concurrency:
       meaningful_property_configured: 6
     reconfiguration_topology_coordination:
-      meaningful_property_configured: 14
-      missing_imported_config: 1
+      meaningful_property_configured: 15
       type_only_configured: 1
     scheduling_work_stealing_barriers:
-      meaningful_property_configured: 7
-      type_only_configured: 1
+      meaningful_property_configured: 8
     transactions_storage_replication_consistency:
-      meaningful_property_configured: 17
-      no_property_directive: 3
+      meaningful_property_configured: 18
+      no_property_directive: 2
       type_only_configured: 2
     weak_memory:
       missing_imported_config: 6
-  tasks_requiring_manual_or_replacement_review: 26
+  tasks_requiring_manual_or_replacement_review: 22
   review_task_ids:
-  - abstract-thread-barrier
   - alpha-memory-barrier
   - alpha-memory-full
   - alpha-memory-llsc
@@ -86,34 +82,12 @@ summary:
   - dfinity-ledger-archive
   - distributed-spanning-tree
   - herlihy-wing-prophecy-queue
-  - nonblocking-atomic-commit-state-model
   - paxos-commit-protocol
   - phantom-read-copy-update-memory-safety
   - two-phase-commit-protocol
   - wildfire-cache-coherence
   - zookeeper-fast-leader-election
-  - zookeeper-system-3-7
-  - zookeeper-zab
 tasks:
-- task_id: abstract-thread-barrier
-  domain: concurrent
-  category: scheduling_work_stealing_barriers
-  manifest_path: breadth-tasks/abstract-thread-barrier/breadth-task.yaml
-  classification: type_only_configured
-  meaningful_property_names: []
-  type_only_property_names:
-  - TypeOK
-  missing_config_paths: []
-  parse_errors: []
-  configs:
-  - upstream_path: specifications/barriers/APBarrier.cfg
-    local_path: breadth-tasks/abstract-thread-barrier/upstream/specifications/barriers/APBarrier.cfg
-    sha256: f540df1090b1ca0986763b26a2ccffb133f15b991fa777b43b9127f4200c5a29
-    configured:
-    - kind: invariant
-      name: TypeOK
-    parse_errors: []
-  reason: Every configured invariant or temporal property is type-only.
 - task_id: aiorwlock-current-production
   domain: concurrent
   category: mutual_exclusion_locks
@@ -1033,6 +1007,31 @@ tasks:
       name: RetirementCompletedAreRetirementCompletedInv
     - kind: invariant
       name: MatchIndexBoundedByLogInv
+    parse_errors: []
+  reason: At least one configured invariant or temporal property is not type-only.
+- task_id: cf1s-one-step-crash-consensus
+  domain: distributed
+  category: consensus_smr
+  manifest_path: breadth-tasks/cf1s-one-step-crash-consensus/breadth-task.yaml
+  classification: meaningful_property_configured
+  meaningful_property_names:
+  - OneStep0_Ltl
+  - OneStep1_Ltl
+  type_only_property_names:
+  - TypeOK
+  missing_config_paths: []
+  parse_errors: []
+  configs:
+  - upstream_path: specifications/cf1s-folklore/cf1s_folklore.cfg
+    local_path: breadth-tasks/cf1s-one-step-crash-consensus/upstream/specifications/cf1s-folklore/cf1s_folklore.cfg
+    sha256: 7d0a10cbdee6feff4759fdbfd28f08ff3aefae05d665a03177486d787bcf8af8
+    configured:
+    - kind: invariant
+      name: TypeOK
+    - kind: property
+      name: OneStep0_Ltl
+    - kind: property
+      name: OneStep1_Ltl
     parse_errors: []
   reason: At least one configured invariant or temporal property is not type-only.
 - task_id: chameneos-concurrency-game
@@ -2122,6 +2121,28 @@ tasks:
     configured: []
     parse_errors: []
   reason: The imported configs contain no INVARIANT or PROPERTY directive.
+- task_id: julia-scheduler-wakeup
+  domain: concurrent
+  category: scheduling_work_stealing_barriers
+  manifest_path: breadth-tasks/julia-scheduler-wakeup/breadth-task.yaml
+  classification: meaningful_property_configured
+  meaningful_property_names:
+  - NoLostWakeup
+  type_only_property_names:
+  - TypeOK
+  missing_config_paths: []
+  parse_errors: []
+  configs:
+  - upstream_path: doc/src/devdocs/scheduler-wakeup/MCFixed.cfg
+    local_path: breadth-tasks/julia-scheduler-wakeup/upstream/doc/src/devdocs/scheduler-wakeup/MCFixed.cfg
+    sha256: 1b3022471187ad0ff07c2c7e9b6d6ba39b9c0e86f6f80821fca87b9037de30c4
+    configured:
+    - kind: invariant
+      name: TypeOK
+    - kind: invariant
+      name: NoLostWakeup
+    parse_errors: []
+  reason: At least one configured invariant or temporal property is not type-only.
 - task_id: kafka-consumer-group-kip-848
   domain: distributed
   category: election_membership_clocks_snapshots_termination
@@ -2773,6 +2794,37 @@ tasks:
       name: TerminalProperty
     parse_errors: []
   reason: At least one configured invariant or temporal property is not type-only.
+- task_id: nbacg-failure-sensitive-atomic-commit
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  manifest_path: breadth-tasks/nbacg-failure-sensitive-atomic-commit/breadth-task.yaml
+  classification: meaningful_property_configured
+  meaningful_property_names:
+  - AbortValidityLtl
+  - AgrrLtl
+  - CommitValidityLtl
+  - TerminationLtl
+  type_only_property_names:
+  - TypeOK
+  missing_config_paths: []
+  parse_errors: []
+  configs:
+  - upstream_path: specifications/nbacg_guer01/nbacg_guer01.cfg
+    local_path: breadth-tasks/nbacg-failure-sensitive-atomic-commit/upstream/specifications/nbacg_guer01/nbacg_guer01.cfg
+    sha256: b1199492ce23f3cbbd4d06d3df6461c52df20de86808a4335747867c8968d717
+    configured:
+    - kind: invariant
+      name: TypeOK
+    - kind: property
+      name: AgrrLtl
+    - kind: property
+      name: AbortValidityLtl
+    - kind: property
+      name: CommitValidityLtl
+    - kind: property
+      name: TerminationLtl
+    parse_errors: []
+  reason: At least one configured invariant or temporal property is not type-only.
 - task_id: nonblocking-atomic-commit
   domain: distributed
   category: transactions_storage_replication_consistency
@@ -2807,22 +2859,6 @@ tasks:
       name: AC5
     parse_errors: []
   reason: At least one configured invariant or temporal property is not type-only.
-- task_id: nonblocking-atomic-commit-state-model
-  domain: distributed
-  category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/nonblocking-atomic-commit-state-model/breadth-task.yaml
-  classification: no_property_directive
-  meaningful_property_names: []
-  type_only_property_names: []
-  missing_config_paths: []
-  parse_errors: []
-  configs:
-  - upstream_path: specifications/acp/ACP_SB_TLC.cfg
-    local_path: breadth-tasks/nonblocking-atomic-commit-state-model/upstream/specifications/acp/ACP_SB_TLC.cfg
-    sha256: c3192ca50e1182d77d0d3a1d8050345cecdb93d208562abb141296c4df41061e
-    configured: []
-    parse_errors: []
-  reason: The imported configs contain no INVARIANT or PROPERTY directive.
 - task_id: one-communication-step-consensus
   domain: distributed
   category: consensus_smr
@@ -3691,6 +3727,46 @@ tasks:
       name: Liveness
     parse_errors: []
   reason: At least one configured invariant or temporal property is not type-only.
+- task_id: sdp-zero-trust-access-protocol
+  domain: distributed
+  category: reconfiguration_topology_coordination
+  manifest_path: breadth-tasks/sdp-zero-trust-access-protocol/breadth-task.yaml
+  classification: meaningful_property_configured
+  meaningful_property_names:
+  - DataAccessSafeLaw
+  - FwCorrectProperty
+  - FwRuleConsistentProperty
+  - SPA_AntiDosProperty
+  - SPA_AvailableProperty
+  - SPASafeLaw
+  - SvrHidenProperty
+  - UserAccessAvailProperty
+  type_only_property_names: []
+  missing_config_paths: []
+  parse_errors: []
+  configs:
+  - upstream_path: specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.cfg
+    local_path: breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.cfg
+    sha256: 6ed0c71c0bd9442d2e91c78f65a112a08d90aa8d729ef89f2619a07ee2f2218c
+    configured:
+    - kind: invariant
+      name: SPASafeLaw
+    - kind: invariant
+      name: DataAccessSafeLaw
+    - kind: property
+      name: SPA_AvailableProperty
+    - kind: property
+      name: SPA_AntiDosProperty
+    - kind: property
+      name: UserAccessAvailProperty
+    - kind: property
+      name: SvrHidenProperty
+    - kind: property
+      name: FwRuleConsistentProperty
+    - kind: property
+      name: FwCorrectProperty
+    parse_errors: []
+  reason: At least one configured invariant or temporal property is not type-only.
 - task_id: simplified-fast-paxos
   domain: distributed
   category: consensus_smr
@@ -4284,28 +4360,6 @@ tasks:
   domain: distributed
   category: election_membership_clocks_snapshots_termination
   manifest_path: breadth-tasks/zookeeper-fast-leader-election/breadth-task.yaml
-  classification: missing_imported_config
-  meaningful_property_names: []
-  type_only_property_names: []
-  missing_config_paths: []
-  parse_errors: []
-  configs: []
-  reason: No complete imported upstream TLC configuration is available.
-- task_id: zookeeper-system-3-7
-  domain: distributed
-  category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/zookeeper-system-3-7/breadth-task.yaml
-  classification: missing_imported_config
-  meaningful_property_names: []
-  type_only_property_names: []
-  missing_config_paths: []
-  parse_errors: []
-  configs: []
-  reason: No complete imported upstream TLC configuration is available.
-- task_id: zookeeper-zab
-  domain: distributed
-  category: consensus_smr
-  manifest_path: breadth-tasks/zookeeper-zab/breadth-task.yaml
   classification: missing_imported_config
   meaningful_property_names: []
   type_only_property_names: []

@@ -97,7 +97,7 @@ def test_generated_audit_matches_scored_slate_and_independent_reviews() -> None:
         (ROOT / "registry" / "upstream-property-audit-v1.yaml").read_text()
     )
     assert combined == module.build(generated_at="2026-07-21")
-    assert combined["summary"]["tasks_requiring_manual_or_replacement_review"] == 26
+    assert combined["summary"]["tasks_requiring_manual_or_replacement_review"] == 22
 
     combined_classes = {
         item["task_id"]: item["classification"] for item in combined["tasks"]
@@ -128,4 +128,17 @@ def test_generated_audit_matches_scored_slate_and_independent_reviews() -> None:
             ).read_text()
         )
         for item in review["tasks"]:
-            assert combined_classes[item["task_id"]] == mapping[item["classification"]]
+            if item["task_id"] in combined_classes:
+                assert combined_classes[item["task_id"]] == mapping[
+                    item["classification"]
+                ]
+
+    assert all(
+        combined_classes[task_id] == "meaningful_property_configured"
+        for task_id in {
+            "cf1s-one-step-crash-consensus",
+            "julia-scheduler-wakeup",
+            "nbacg-failure-sensitive-atomic-commit",
+            "sdp-zero-trust-access-protocol",
+        }
+    )

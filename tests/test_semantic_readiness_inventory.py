@@ -40,16 +40,16 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     assert data["summary"] == {
         "tasks": 150,
         "by_classification": {
-            "contract_mapping_available": 68,
-            "bounded_config_available": 67,
-            "oracle_only": 10,
-            "evidence_incomplete": 5,
+            "contract_mapping_available": 67,
+            "bounded_config_available": 70,
+            "oracle_only": 9,
+            "evidence_incomplete": 4,
         },
         "semantic_blockers": {
-            "missing_imported_config": 15,
-            "missing_observable_interface": 101,
-            "missing_finite_evaluation_dossier": 84,
-            "missing_semantic_contract": 82,
+            "missing_imported_config": 13,
+            "missing_observable_interface": 102,
+            "missing_finite_evaluation_dossier": 85,
+            "missing_semantic_contract": 83,
         },
         "release_blockers": {
             "license_pending_private_calibration_only": 6,
@@ -62,7 +62,6 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         for task_id, record in records.items()
         if record["classification"] == "contract_mapping_available"
     } == {
-            "abstract-thread-barrier",
             "aiorwlock-current-production",
             "asyncio-lock-cancel-holder-bug",
             "asyncio-lock-canceled-waiter-bug",

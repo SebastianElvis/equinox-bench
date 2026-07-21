@@ -3,7 +3,7 @@ inventory_version: semantic-evidence-150-v1
 generated_at: '2026-07-21'
 source_slate:
   path: registry/scored-slate.yaml
-  sha256: c713b8e888e5f83a6731e2a5b04c06b3f6eaaa0057e483ddb964182451199367
+  sha256: fd7b4e1f1466e449d6fecd4b21761fb1d28dce1420f5ad56ef8aefb45d075371
   slate_version: breadth-calibration-150-v1
 policy:
   basis: 'Committed HEAD package evidence only: imported oracle root, imported declared
@@ -16,49 +16,18 @@ policy:
 summary:
   tasks: 150
   by_classification:
-    contract_mapping_available: 68
-    bounded_config_available: 67
-    oracle_only: 10
-    evidence_incomplete: 5
+    contract_mapping_available: 67
+    bounded_config_available: 70
+    oracle_only: 9
+    evidence_incomplete: 4
   semantic_blockers:
-    missing_imported_config: 15
-    missing_observable_interface: 101
-    missing_finite_evaluation_dossier: 84
-    missing_semantic_contract: 82
+    missing_imported_config: 13
+    missing_observable_interface: 102
+    missing_finite_evaluation_dossier: 85
+    missing_semantic_contract: 83
   release_blockers:
     license_pending_private_calibration_only: 6
 tasks:
-- task_id: abstract-thread-barrier
-  domain: concurrent
-  category: scheduling_work_stealing_barriers
-  manifest_path: breadth-tasks/abstract-thread-barrier/breadth-task.yaml
-  classification: contract_mapping_available
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: specifications/barriers/APBarrier.tla
-      local_path: breadth-tasks/abstract-thread-barrier/upstream/specifications/barriers/APBarrier.tla
-      sha256: 09e60969912d06bdbb88e391d821acb8e29718f78e6a15352a758ea826f4090a
-    imported_configs:
-      count: 1
-      files:
-      - upstream_path: specifications/barriers/APBarrier.cfg
-        local_path: breadth-tasks/abstract-thread-barrier/upstream/specifications/barriers/APBarrier.cfg
-        sha256: f540df1090b1ca0986763b26a2ccffb133f15b991fa777b43b9127f4200c5a29
-    observable_interface:
-      present: true
-      path: breadth-tasks/abstract-thread-barrier/observable-interface.yaml
-    finite_evaluation_dossier:
-      present: false
-      path: null
-    semantic_contract:
-      present: true
-      path: breadth-tasks/abstract-thread-barrier/semantic-contract.yaml
-  semantic_blockers:
-  - missing_finite_evaluation_dossier
-  release_blockers: []
-  next_action: Run a deterministic semantic smoke evaluation and audit whether the
-    contract is sufficient for candidate/oracle comparison.
 - task_id: aiorwlock-current-production
   domain: concurrent
   category: mutual_exclusion_locks
@@ -1104,6 +1073,39 @@ tasks:
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
     contract is sufficient for candidate/oracle comparison.
+- task_id: cf1s-one-step-crash-consensus
+  domain: distributed
+  category: consensus_smr
+  manifest_path: breadth-tasks/cf1s-one-step-crash-consensus/breadth-task.yaml
+  classification: bounded_config_available
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: specifications/cf1s-folklore/cf1s_folklore.tla
+      local_path: breadth-tasks/cf1s-one-step-crash-consensus/upstream/specifications/cf1s-folklore/cf1s_folklore.tla
+      sha256: 50dec6842e4af32c020bf0d72dd2c7b11cc89b574218aa206c23c04ad3d1e7e2
+    imported_configs:
+      count: 1
+      files:
+      - upstream_path: specifications/cf1s-folklore/cf1s_folklore.cfg
+        local_path: breadth-tasks/cf1s-one-step-crash-consensus/upstream/specifications/cf1s-folklore/cf1s_folklore.cfg
+        sha256: 7d0a10cbdee6feff4759fdbfd28f08ff3aefae05d665a03177486d787bcf8af8
+    observable_interface:
+      present: false
+      path: null
+    finite_evaluation_dossier:
+      present: false
+      path: null
+    semantic_contract:
+      present: false
+      path: null
+  semantic_blockers:
+  - missing_observable_interface
+  - missing_finite_evaluation_dossier
+  - missing_semantic_contract
+  release_blockers: []
+  next_action: Curate an observable interface and finite evaluation dossier before
+    attempting candidate/oracle semantic comparison.
 - task_id: chameneos-concurrency-game
   domain: concurrent
   category: scheduling_work_stealing_barriers
@@ -2463,6 +2465,39 @@ tasks:
   release_blockers: []
   next_action: Curate an observable interface and finite evaluation dossier before
     attempting candidate/oracle semantic comparison.
+- task_id: julia-scheduler-wakeup
+  domain: concurrent
+  category: scheduling_work_stealing_barriers
+  manifest_path: breadth-tasks/julia-scheduler-wakeup/breadth-task.yaml
+  classification: bounded_config_available
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: doc/src/devdocs/scheduler-wakeup/MCFixed.tla
+      local_path: breadth-tasks/julia-scheduler-wakeup/upstream/doc/src/devdocs/scheduler-wakeup/MCFixed.tla
+      sha256: 2fbc197b19ed43df87e61eea91738273c52f05b3f62d14adb680c8f654b50648
+    imported_configs:
+      count: 1
+      files:
+      - upstream_path: doc/src/devdocs/scheduler-wakeup/MCFixed.cfg
+        local_path: breadth-tasks/julia-scheduler-wakeup/upstream/doc/src/devdocs/scheduler-wakeup/MCFixed.cfg
+        sha256: 1b3022471187ad0ff07c2c7e9b6d6ba39b9c0e86f6f80821fca87b9037de30c4
+    observable_interface:
+      present: false
+      path: null
+    finite_evaluation_dossier:
+      present: false
+      path: null
+    semantic_contract:
+      present: false
+      path: null
+  semantic_blockers:
+  - missing_observable_interface
+  - missing_finite_evaluation_dossier
+  - missing_semantic_contract
+  release_blockers: []
+  next_action: Curate an observable interface and finite evaluation dossier before
+    attempting candidate/oracle semantic comparison.
 - task_id: kafka-consumer-group-kip-848
   domain: distributed
   category: election_membership_clocks_snapshots_termination
@@ -3099,6 +3134,39 @@ tasks:
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
     contract is sufficient for candidate/oracle comparison.
+- task_id: nbacg-failure-sensitive-atomic-commit
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  manifest_path: breadth-tasks/nbacg-failure-sensitive-atomic-commit/breadth-task.yaml
+  classification: bounded_config_available
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: specifications/nbacg_guer01/nbacg_guer01.tla
+      local_path: breadth-tasks/nbacg-failure-sensitive-atomic-commit/upstream/specifications/nbacg_guer01/nbacg_guer01.tla
+      sha256: 01beedb7aa321e51e626d11fd71298113c56995173569a9814be599f5943703d
+    imported_configs:
+      count: 1
+      files:
+      - upstream_path: specifications/nbacg_guer01/nbacg_guer01.cfg
+        local_path: breadth-tasks/nbacg-failure-sensitive-atomic-commit/upstream/specifications/nbacg_guer01/nbacg_guer01.cfg
+        sha256: b1199492ce23f3cbbd4d06d3df6461c52df20de86808a4335747867c8968d717
+    observable_interface:
+      present: false
+      path: null
+    finite_evaluation_dossier:
+      present: false
+      path: null
+    semantic_contract:
+      present: false
+      path: null
+  semantic_blockers:
+  - missing_observable_interface
+  - missing_finite_evaluation_dossier
+  - missing_semantic_contract
+  release_blockers: []
+  next_action: Curate an observable interface and finite evaluation dossier before
+    attempting candidate/oracle semantic comparison.
 - task_id: nonblocking-atomic-commit
   domain: distributed
   category: transactions_storage_replication_consistency
@@ -3116,39 +3184,6 @@ tasks:
       - upstream_path: specifications/acp/ACP_NB_TLC.cfg
         local_path: breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB_TLC.cfg
         sha256: 141d9501efb5d97473e639c70d37134bdfb5241f11acdbed55ae0965c51cb96e
-    observable_interface:
-      present: false
-      path: null
-    finite_evaluation_dossier:
-      present: false
-      path: null
-    semantic_contract:
-      present: false
-      path: null
-  semantic_blockers:
-  - missing_observable_interface
-  - missing_finite_evaluation_dossier
-  - missing_semantic_contract
-  release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
-- task_id: nonblocking-atomic-commit-state-model
-  domain: distributed
-  category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/nonblocking-atomic-commit-state-model/breadth-task.yaml
-  classification: bounded_config_available
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: specifications/acp/ACP_SB_TLC.tla
-      local_path: breadth-tasks/nonblocking-atomic-commit-state-model/upstream/specifications/acp/ACP_SB_TLC.tla
-      sha256: fc5e9d4cc4312e03eaf73288683c24a8e755f467f2da63ce56a7c48cd97c8cb1
-    imported_configs:
-      count: 1
-      files:
-      - upstream_path: specifications/acp/ACP_SB_TLC.cfg
-        local_path: breadth-tasks/nonblocking-atomic-commit-state-model/upstream/specifications/acp/ACP_SB_TLC.cfg
-        sha256: c3192ca50e1182d77d0d3a1d8050345cecdb93d208562abb141296c4df41061e
     observable_interface:
       present: false
       path: null
@@ -4005,6 +4040,39 @@ tasks:
   release_blockers: []
   next_action: Curate an observable interface and finite evaluation dossier before
     attempting candidate/oracle semantic comparison.
+- task_id: sdp-zero-trust-access-protocol
+  domain: distributed
+  category: reconfiguration_topology_coordination
+  manifest_path: breadth-tasks/sdp-zero-trust-access-protocol/breadth-task.yaml
+  classification: bounded_config_available
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.tla
+      local_path: breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.tla
+      sha256: 298d32e25f4a63bd1d631ae531dfd58638a44df69c3cfcb0b9601973022efe79
+    imported_configs:
+      count: 1
+      files:
+      - upstream_path: specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.cfg
+        local_path: breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.cfg
+        sha256: 6ed0c71c0bd9442d2e91c78f65a112a08d90aa8d729ef89f2619a07ee2f2218c
+    observable_interface:
+      present: false
+      path: null
+    finite_evaluation_dossier:
+      present: false
+      path: null
+    semantic_contract:
+      present: false
+      path: null
+  semantic_blockers:
+  - missing_observable_interface
+  - missing_finite_evaluation_dossier
+  - missing_semantic_contract
+  release_blockers: []
+  next_action: Curate an observable interface and finite evaluation dossier before
+    attempting candidate/oracle semantic comparison.
 - task_id: simplified-fast-paxos
   domain: distributed
   category: consensus_smr
@@ -4790,63 +4858,3 @@ tasks:
   release_blockers: []
   next_action: Import or derive a source-grounded finite configuration without adding
     protocol transition semantics.
-- task_id: zookeeper-system-3-7
-  domain: distributed
-  category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/zookeeper-system-3-7/breadth-task.yaml
-  classification: oracle_only
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: zookeeper-specifications/system-spec/zk-3.7/ZkV3_7_0.tla
-      local_path: breadth-tasks/zookeeper-system-3-7/upstream/zookeeper-specifications/system-spec/zk-3.7/ZkV3_7_0.tla
-      sha256: 805e3800a5bfbfa821186aea11fc206d0695253f539ef6e6169702967f259b70
-    imported_configs:
-      count: 0
-      files: []
-    observable_interface:
-      present: false
-      path: null
-    finite_evaluation_dossier:
-      present: false
-      path: null
-    semantic_contract:
-      present: false
-      path: null
-  semantic_blockers:
-  - missing_imported_config
-  - missing_observable_interface
-  - missing_finite_evaluation_dossier
-  - missing_semantic_contract
-  release_blockers: []
-  next_action: Import or derive a source-grounded finite configuration without adding
-    protocol transition semantics.
-- task_id: zookeeper-zab
-  domain: distributed
-  category: consensus_smr
-  manifest_path: breadth-tasks/zookeeper-zab/breadth-task.yaml
-  classification: evidence_incomplete
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: zookeeper-specifications/protocol-spec/Zab.tla
-      local_path: breadth-tasks/zookeeper-zab/upstream/zookeeper-specifications/protocol-spec/Zab.tla
-      sha256: 3d4b39c99dc24fbc61bf397d3bac6ea5e035fb2ceb4dd9f98f79268453c48efe
-    imported_configs:
-      count: 0
-      files: []
-    observable_interface:
-      present: false
-      path: null
-    finite_evaluation_dossier:
-      present: true
-      path: breadth-tasks/zookeeper-zab/finite-evaluation-dossier.yaml
-    semantic_contract:
-      present: false
-      path: null
-  semantic_blockers:
-  - missing_imported_config
-  - missing_observable_interface
-  - missing_semantic_contract
-  release_blockers: []
-  next_action: Resolve the inconsistent partial evidence set before evaluation.
