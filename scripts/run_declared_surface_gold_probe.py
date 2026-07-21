@@ -3536,6 +3536,77 @@ def classify_result(
     )
 
 
+def _safe_exact_config_setup_error(error: ValueError) -> tuple[str, str]:
+    """Map exact-config setup errors to stable, non-sensitive diagnostics."""
+
+    detail = str(error)
+    if "exactly one SPECIFICATION directive" in detail:
+        return (
+            "exact_config_specification_missing_or_ambiguous",
+            "The pinned TLC configuration does not contain exactly one usable "
+            "SPECIFICATION directive.",
+        )
+    if "configured SPECIFICATION" in detail:
+        return (
+            "exact_config_specification_invalid",
+            "The pinned TLC SPECIFICATION directive is not a supported operator "
+            "reference.",
+        )
+    if "must begin with canonical" in detail:
+        return (
+            "exact_config_temporal_composition_unsupported",
+            "The configured temporal formula is outside the evaluator's supported "
+            "canonical Init /\\ [][Next]_state form.",
+        )
+    if (
+        "configured state constraint" in detail
+        or "configured action constraint" in detail
+    ):
+        return (
+            "exact_config_constraint_unsupported",
+            "The pinned TLC configuration uses a state or action constraint form "
+            "that the exact-config adapter does not support.",
+        )
+    return (
+        "exact_config_setup_unsupported",
+        "The pinned source and TLC configuration could not be connected by the "
+        "exact-config evaluator adapter.",
+    )
+
+
+def exact_config_setup_failure_record(
+    probe: dict[str, Any],
+    error: ValueError,
+    *,
+    root: Path = ROOT,
+) -> dict[str, Any]:
+    """Return a neutral task record when audited exact-config setup cannot run."""
+
+    source = (root / probe["source_path"]).read_bytes()
+    _, rename = verified_header_rename(source, probe["module_name"])
+    error_code, message = _safe_exact_config_setup_error(error)
+    return {
+        **probe,
+        "selection_rank": None,
+        "classification": "evaluator_infrastructure",
+        "error_code": error_code,
+        "error": message,
+        "setup_stage": "audited_exact_config",
+        "header_rename": rename,
+        "scope": {
+            "source_config_local_path": probe["config_local_path"],
+            "source_config_upstream_path": probe["config_upstream_path"],
+            "source_config_sha256": probe["config_sha256"],
+        },
+        "directions": {},
+        "semantic_pass": None,
+        "semantic_equivalence_assessed": False,
+        "official_pass": None,
+        "toolchain": None,
+        "docker_returncode": None,
+    }
+
+
 def run_one(
     probe: dict[str, Any],
     *,
@@ -4066,44 +4137,50 @@ def build_report(
     results = []
     for rank, probe in enumerate(probes, start=1):
         if audited_configured_spec_alias_retry:
-            aliases, evidence = infer_audited_configured_spec_aliases(
-                probe,
-                include_configured_semantics=audited_exact_config_semantics,
-            )
-            if (
-                evidence["specification_definition"].get("mode")
-                == EXPORTED_CONFIGURED_SPEC_MODE
-            ):
-                state_variables = infer_exported_state_variables(probe)
+            try:
+                aliases, evidence = infer_audited_configured_spec_aliases(
+                    probe,
+                    include_configured_semantics=audited_exact_config_semantics,
+                )
+                if (
+                    evidence["specification_definition"].get("mode")
+                    == EXPORTED_CONFIGURED_SPEC_MODE
+                ):
+                    state_variables = infer_exported_state_variables(probe)
+                    probe = {
+                        **probe,
+                        "variables": state_variables["names"],
+                    }
+                    evidence = {
+                        **evidence,
+                        "state_variables": state_variables,
+                    }
                 probe = {
                     **probe,
-                    "variables": state_variables["names"],
+                    **aliases,
+                    # The diagnostic candidate is the same immutable source with
+                    # a header-only rename. Preserve that exact operator API for
+                    # identity probing; promotion deliberately keeps candidates
+                    # on the benchmark's Init/Next API.
+                    "candidate_init_operator_path": aliases[
+                        "oracle_init_operator_path"
+                    ],
+                    "candidate_next_operator_path": aliases[
+                        "oracle_next_operator_path"
+                    ],
+                    "candidate_state_constraints": aliases.get(
+                        "oracle_state_constraints", []
+                    ),
+                    "candidate_action_constraints": aliases.get(
+                        "oracle_action_constraints", []
+                    ),
+                    "configured_spec_alias_evidence": evidence,
                 }
-                evidence = {
-                    **evidence,
-                    "state_variables": state_variables,
-                }
-            probe = {
-                **probe,
-                **aliases,
-                # The diagnostic candidate is the same immutable source with
-                # a header-only rename. Preserve that exact operator API for
-                # identity probing; promotion deliberately keeps candidates
-                # on the benchmark's Init/Next API.
-                "candidate_init_operator_path": aliases[
-                    "oracle_init_operator_path"
-                ],
-                "candidate_next_operator_path": aliases[
-                    "oracle_next_operator_path"
-                ],
-                "candidate_state_constraints": aliases.get(
-                    "oracle_state_constraints", []
-                ),
-                "candidate_action_constraints": aliases.get(
-                    "oracle_action_constraints", []
-                ),
-                "configured_spec_alias_evidence": evidence,
-            }
+            except ValueError as error:
+                result = exact_config_setup_failure_record(probe, error)
+                result["selection_rank"] = rank
+                results.append(result)
+                continue
         if audited_nullary_self_override_retry:
             overrides, evidence = infer_audited_nullary_self_overrides(probe)
             probe = {
@@ -4655,6 +4732,34 @@ def validate_report(report: dict[str, Any]) -> None:
             raise ValueError(f"{task['task_id']} source drift")
         if not task["header_rename"]["reversible_header_only"]:
             raise ValueError(f"{task['task_id']} rename was not verified")
+        if task.get("classification") == "evaluator_infrastructure":
+            if task.get("setup_stage") != "audited_exact_config":
+                raise ValueError(
+                    f"{task['task_id']} has an unknown infrastructure stage"
+                )
+            if (
+                not isinstance(task.get("error_code"), str)
+                or not task["error_code"].startswith("exact_config_")
+                or not isinstance(task.get("error"), str)
+                or not task["error"]
+            ):
+                raise ValueError(
+                    f"{task['task_id']} lacks a safe exact-config diagnostic"
+                )
+            if (
+                task.get("semantic_pass", "missing") is not None
+                or task.get("semantic_equivalence_assessed") is not False
+                or task.get("directions") != {}
+                or task.get("docker_returncode", "missing") is not None
+            ):
+                raise ValueError(
+                    f"{task['task_id']} infrastructure result is not neutral"
+                )
+            if not alias_retry_enabled:
+                raise ValueError(
+                    f"{task['task_id']} exact-config diagnostic lacks retry mode"
+                )
+            continue
         operator_evidence = task.get("init_next_operator_evidence")
         if operator_evidence is not None:
             _validate_init_next_operator_evidence(

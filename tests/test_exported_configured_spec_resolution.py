@@ -264,3 +264,58 @@ def test_exported_spec_still_requires_canonical_decomposition(
     )
     with pytest.raises(ValueError, match="canonical"):
         module.infer_audited_configured_spec_aliases(probe, root=root)
+
+
+@pytest.mark.parametrize(
+    ("task_id", "frozen_report"),
+    [
+        (
+            "byzantine-paxos-consensus",
+            "registry/declared-surface-gold-probe-smallest10-v3.json",
+        ),
+        (
+            "bounded-blocking-queue",
+            "registry/declared-surface-gold-probe-smallest10-v2.json",
+        ),
+    ],
+)
+def test_exact_config_setup_failure_is_a_neutral_diagnostic_record(
+    task_id: str,
+    frozen_report: str,
+) -> None:
+    module = _module()
+    report = module.build_report(
+        image="unused:test",
+        timeout_seconds=60,
+        probe_count=1,
+        frozen_input=ROOT / frozen_report,
+        frozen_task_ids=[task_id],
+        audited_configured_spec_alias_retry=True,
+        audited_exact_config_semantics=True,
+    )
+    module.validate_report(report)
+
+    assert report["summary"]["by_classification"] == {
+        "evaluator_infrastructure": 1
+    }
+    task = report["tasks"][0]
+    assert task["classification"] == "evaluator_infrastructure"
+    assert task["error_code"] == "exact_config_temporal_composition_unsupported"
+    assert "canonical" in task["error"]
+    assert task["semantic_pass"] is None
+    assert task["semantic_equivalence_assessed"] is False
+    assert task["official_pass"] is None
+    assert task["directions"] == {}
+    assert task["docker_returncode"] is None
+
+
+def test_missing_specification_has_a_safe_setup_error() -> None:
+    module = _module()
+    code, message = module._safe_exact_config_setup_error(
+        ValueError("config must contain exactly one SPECIFICATION directive")
+    )
+    assert code == "exact_config_specification_missing_or_ambiguous"
+    assert message == (
+        "The pinned TLC configuration does not contain exactly one usable "
+        "SPECIFICATION directive."
+    )
