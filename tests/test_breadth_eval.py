@@ -8,6 +8,7 @@ import yaml
 
 from tla_agent_bench.breadth_eval import (
     TLAPLUS_TOOLS_SHA256,
+    _required_action_reachability,
     diagnose_breadth_candidate,
     smoke_breadth_task,
 )
@@ -78,6 +79,45 @@ def test_action_coverage_accepts_upstream_and_candidate_modules() -> None:
         ("Send", "7"),
         ("Receive", "9"),
     ]
+
+
+def test_required_action_reachability_unions_successful_configs() -> None:
+    result = _required_action_reachability(
+        {
+            "available": True,
+            "passed": True,
+            "required_actions": ["Receive", "Send"],
+        },
+        [
+            {"passed": True, "action_counts": {"Send": 3}},
+            {"passed": True, "action_counts": {"Receive": 4}},
+            {"passed": False, "action_counts": {}},
+        ],
+    )
+
+    assert result == {
+        "available": True,
+        "passed": True,
+        "reason": None,
+        "required_actions": ["Receive", "Send"],
+        "observed_counts": {"Receive": 4, "Send": 3},
+        "missing_actions": [],
+    }
+
+
+def test_required_action_reachability_reports_zero_count_actions() -> None:
+    result = _required_action_reachability(
+        {
+            "available": True,
+            "passed": True,
+            "required_actions": ["Receive", "Send"],
+        },
+        [{"passed": True, "action_counts": {"Receive": 0, "Send": 8}}],
+    )
+
+    assert result["passed"] is False
+    assert result["reason"] == "required_actions_not_observed"
+    assert result["missing_actions"] == ["Receive"]
 
 def _make_pinned_jar(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     jar = tmp_path / "tla2tools.jar"

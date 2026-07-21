@@ -203,6 +203,7 @@ def _required_api_diagnostic(
         "available": True,
         "passed": passed,
         "reason": None,
+        "required_actions": sorted(name for name, _ in required_actions),
         "required_counts": {
             "constants": len(required_constants),
             "variables": len(required_variables),
@@ -216,6 +217,75 @@ def _required_api_diagnostic(
             "This checks required names and arities only. It does not prove "
             "reachability, types, or behavior."
         ),
+    }
+
+
+def _required_action_reachability(
+    required_api: dict[str, Any],
+    runs: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Check declared action reachability from existing TLC coverage counts."""
+
+    if required_api.get("available") is not True:
+        return {
+            "available": False,
+            "passed": None,
+            "reason": "observable_interface_missing",
+            "required_actions": [],
+            "observed_counts": {},
+            "missing_actions": [],
+        }
+    required = required_api.get("required_actions")
+    if not isinstance(required, list) or any(
+        not isinstance(name, str) for name in required
+    ):
+        raise ValueError("required API lacks normalized action names")
+    if required_api.get("passed") is not True:
+        return {
+            "available": True,
+            "passed": None,
+            "reason": "required_api_failed",
+            "required_actions": required,
+            "observed_counts": {},
+            "missing_actions": required,
+        }
+    if not required:
+        return {
+            "available": True,
+            "passed": None,
+            "reason": "no_required_actions_declared",
+            "required_actions": [],
+            "observed_counts": {},
+            "missing_actions": [],
+        }
+    successful_runs = [run for run in runs if run.get("passed") is True]
+    if not successful_runs:
+        return {
+            "available": True,
+            "passed": None,
+            "reason": "no_successful_tlc_run",
+            "required_actions": required,
+            "observed_counts": {name: 0 for name in required},
+            "missing_actions": required,
+        }
+    observed = {name: 0 for name in required}
+    for run in successful_runs:
+        counts = run.get("action_counts", {})
+        if not isinstance(counts, dict):
+            raise ValueError("TLC action counts must be a mapping")
+        for name in required:
+            count = counts.get(name, 0)
+            if isinstance(count, bool) or not isinstance(count, int) or count < 0:
+                raise ValueError("TLC action counts must be nonnegative integers")
+            observed[name] += count
+    missing = sorted(name for name, count in observed.items() if count == 0)
+    return {
+        "available": True,
+        "passed": not missing,
+        "reason": None if not missing else "required_actions_not_observed",
+        "required_actions": required,
+        "observed_counts": observed,
+        "missing_actions": missing,
     }
 
 
@@ -368,10 +438,14 @@ def smoke_breadth_task(
             (work / config_name).unlink()
 
     execution_attempted = any(run["attempted"] for run in runs)
+    required_action_reachability = _required_action_reachability(
+        required_api, runs
+    )
     diagnostic_passed = (
         sany_ok
         and all(run["passed"] for run in runs)
         and required_api["passed"] is not False
+        and required_action_reachability["passed"] is not False
     )
     return {
         "schema_version": "1.0",
@@ -412,9 +486,12 @@ def smoke_breadth_task(
             "action_coverage_observed": execution_attempted
             and any(bool(run.get("action_counts")) for run in runs),
             "required_api": required_api["passed"],
-            "required_action_reachability": None,
+            "required_action_reachability": required_action_reachability[
+                "passed"
+            ],
         },
         "required_api": required_api,
+        "required_action_reachability": required_action_reachability,
         "limitations": [
             "This checks artifact integrity, parsing, and declared TLC configurations only.",
             "It does not test natural-language reconstruction or behavioral equivalence.",
@@ -524,10 +601,15 @@ def diagnose_breadth_candidate(
             }
 
     execution_attempted = sany_ok and selected_config is not None
+    reachability_runs = [tlc_summary] if tlc_summary is not None else []
+    required_action_reachability = _required_action_reachability(
+        required_api, reachability_runs
+    )
     diagnostic_passed = (
         sany_ok
         and (tlc_summary is None or bool(tlc_summary["passed"]))
         and required_api["passed"] is not False
+        and required_action_reachability["passed"] is not False
     )
     return {
         "schema_version": "1.0",
@@ -559,9 +641,12 @@ def diagnose_breadth_candidate(
                 tlc_summary and tlc_summary.get("action_counts")
             ),
             "required_api": required_api["passed"],
-            "required_action_reachability": None,
+            "required_action_reachability": required_action_reachability[
+                "passed"
+            ],
         },
         "required_api": required_api,
+        "required_action_reachability": required_action_reachability,
         "execution_attempted": execution_attempted,
         "diagnostic_passed": diagnostic_passed,
         "limitations": [

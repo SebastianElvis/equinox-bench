@@ -1165,6 +1165,14 @@ the entire benchmark is finished.
   committed observable interface. TCP passes with 3 constants, 3 variables,
   19 actions, and 15 operators. This is a surface check only; required-action
   reachability and semantic correctness remain unproved.
+- [x] Add the missing required-action reachability gate to the simple
+  evaluator. It now unions exact TLC coverage counts across successful
+  upstream configurations and compares them with the declared action names.
+  On the seven fresh replacements, MongoDB, Venice, and both Scalecube tasks
+  pass. Zcash and the two Pduarte tasks report specific unobserved action names.
+  Those three results are diagnostic interface/config evidence, not semantic
+  failures or official scores, and must be resolved before calibration can be
+  accepted.
 - [x] Verify the required-API checker against all 47 automatically generated
   observable interfaces and their pinned upstream module sets. Every interface
   matches its source names and arities; this remains a static surface check.
