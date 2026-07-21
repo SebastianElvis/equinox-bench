@@ -363,6 +363,10 @@ def _record(
         and (not source_smoke_pass or simple_gates.get("required_api") is False)
         else ("partial" if source_smoke_pass else "not_run")
     )
+    def simple_gate(name: str) -> str:
+        value = simple_gates.get(name)
+        return "pass" if value is True else ("fail" if value is False else "not_run")
+
     frontier_candidates = frontier_reports.get(task_id, [])
     frontier_runs = [
         {
@@ -476,33 +480,15 @@ def _record(
                 "state": simple_state,
                 "diagnostic_only": True,
                 "gates": {
-                    "package": "pass" if source_smoke_pass else "not_run",
-                    "sany": "pass" if source_smoke_pass else "not_run",
-                    "original_tlc": "pass" if source_smoke_pass else "not_run",
-                    "required_api": (
-                        "pass"
-                        if simple_gates.get("required_api") is True
-                        else (
-                            "fail"
-                            if simple_gates.get("required_api") is False
-                            else "not_run"
-                        )
-                    ),
-                    "action_coverage_observed": (
-                        "pass"
-                        if simple_gates.get("action_coverage_observed") is True
-                        else "not_run"
+                    "package": simple_gate("package"),
+                    "sany": simple_gate("sany"),
+                    "original_tlc": simple_gate("original_tlc"),
+                    "required_api": simple_gate("required_api"),
+                    "action_coverage_observed": simple_gate(
+                        "action_coverage_observed"
                     ),
                     "required_action_reachability": "not_run",
-                    "basic_non_vacuity": (
-                        "pass"
-                        if source_smoke_pass
-                        and all(
-                            (item.get("distinct_states") or 0) > 0
-                            for item in simple_tlc
-                        )
-                        else "not_run"
-                    ),
+                    "basic_non_vacuity": simple_gate("basic_non_vacuity"),
                 },
                 "report": simple["report"] if simple is not None else None,
             },

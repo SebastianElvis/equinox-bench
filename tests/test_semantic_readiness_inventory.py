@@ -56,11 +56,11 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         },
         "lifecycle": {
             "source_readiness": {
-                "bounded_config_imported": 139,
+                "bounded_config_imported": 132,
                 "oracle_only": 10,
-                "runtime_verified": 1,
+                "runtime_verified": 8,
             },
-            "simple_diagnostics": {"not_run": 149, "partial": 1},
+            "simple_diagnostics": {"fail": 1, "not_run": 141, "partial": 8},
             "frontier_diagnostics": {
                 "infrastructure_error": 1,
                 "not_recorded": 149,
@@ -85,6 +85,12 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     aiorwlock = records["aiorwlock-current-production"]["lifecycle"]
     assert aiorwlock["mechanical_binding"]["state"] == "exact"
     assert aiorwlock["exact_source_identity"]["state"] == "exact_config_pass"
+    asyncio_bug = records["asyncio-lock-cancel-holder-bug"]["lifecycle"]
+    assert asyncio_bug["simple_diagnostics"]["state"] == "fail"
+    assert asyncio_bug["simple_diagnostics"]["gates"]["required_api"] == "pass"
+    assert asyncio_bug["simple_diagnostics"]["gates"]["package"] == "pass"
+    assert asyncio_bug["simple_diagnostics"]["gates"]["sany"] == "pass"
+    assert asyncio_bug["simple_diagnostics"]["gates"]["original_tlc"] == "fail"
     assert {
         task_id
         for task_id, record in records.items()
