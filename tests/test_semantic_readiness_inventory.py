@@ -40,16 +40,16 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     assert data["summary"] == {
         "tasks": 150,
         "by_classification": {
-            "contract_mapping_available": 75,
-            "bounded_config_available": 65,
-            "oracle_only": 8,
+            "contract_mapping_available": 74,
+            "bounded_config_available": 67,
+            "oracle_only": 7,
             "evidence_incomplete": 2,
         },
         "semantic_blockers": {
-            "missing_imported_config": 10,
-            "missing_observable_interface": 103,
-            "missing_finite_evaluation_dossier": 90,
-            "missing_semantic_contract": 75,
+            "missing_imported_config": 9,
+            "missing_observable_interface": 104,
+            "missing_finite_evaluation_dossier": 91,
+            "missing_semantic_contract": 76,
         },
         "release_blockers": {
             "license_pending_private_calibration_only": 6,
@@ -57,26 +57,26 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         "lifecycle": {
             "source_readiness": {
                 "bounded_config_imported": 129,
-                "oracle_only": 10,
-                "runtime_verified": 11,
+                "oracle_only": 9,
+                "runtime_verified": 12,
             },
-            "simple_diagnostics": {"fail": 1, "not_run": 138, "partial": 11},
+            "simple_diagnostics": {"fail": 3, "not_run": 135, "partial": 12},
             "frontier_diagnostics": {
                 "agent_error": 1,
                 "not_recorded": 149,
             },
             "mechanical_binding": {
-                "absent": 75,
+                "absent": 76,
                 "exact": 7,
-                "present_unvalidated": 68,
+                "present_unvalidated": 67,
             },
             "exact_source_identity": {
                 "exact_config_pass": 7,
-                "legacy_pass_needs_exact_config_review": 60,
-                "not_run": 83,
+                "legacy_pass_needs_exact_config_review": 59,
+                "not_run": 84,
             },
             "calibration": {"not_started": 150},
-            "replacement": {"not_needed": 137, "search_required": 13},
+            "replacement": {"not_needed": 140, "search_required": 10},
             "official_eligible": 0,
         },
     }
@@ -174,8 +174,7 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
             "one-shot-primary-backup-replication",
             "parallel-misra-reachability",
             "paxos-model-checker",
-            "phantom-read-copy-update-memory-safety",
-            "pingcap-distributed-transaction",
+                "pingcap-distributed-transaction",
             "peterson-lock-refinement",
             "poison-pill-blocking-queue",
         "practical-smr-multipaxos",

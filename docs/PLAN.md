@@ -840,8 +840,10 @@ the entire benchmark is finished.
 - [x] Make the lifecycle registry directly queryable with
   `scripts/task_state.py` and define every state in `docs/TASK-STATE.md`. The
   current registry has exactly 150 rows: 7 exact mechanical bindings and
-  exact-config identity passes, 13 replacement searches, 150 calibrations not
-  started, and zero tasks eligible for official scoring.
+  exact-config identity passes, 10 replacement searches, 150 calibrations not
+  started, and zero tasks eligible for official scoring. Evidence maturity is
+  74 contract mappings, 67 bounded configs without contracts, 7 oracle-only
+  tasks, and 2 incomplete records.
 - [x] Complete a second broad GitHub search for the six weak-memory
   replacement slots. Seven new repositories were deeply audited and eight
   strong older leads were rechecked. No candidate combines true weak-memory

@@ -41,7 +41,7 @@ def test_replacement_filter_returns_exact_open_slots() -> None:
     module = _module()
     records = module.select_records(_registry(), needs_replacement=True)
 
-    assert len(records) == 13
+    assert len(records) == 10
     assert all(
         record["lifecycle"]["replacement"]["state"] == "search_required"
         for record in records
