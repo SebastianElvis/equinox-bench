@@ -1,0 +1,66 @@
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+RESULTS = ROOT / "results" / "breadth-agents-post-api"
+RUN_ROOT = RESULTS / "paxos-model-checker-claude-seed1-breadth"
+BATCH = RESULTS / "paxos-model-checker-claude-seed1-batch.json"
+EXPECTED_HASHES = {
+    "run.json": "ef6d5aac3878002fade3e683178ac33165f971af7a16cc9d23e31ccb437ddbdc",
+    "trajectory.jsonl": (
+        "3c4fb3b23c6d6d26f17e3aea0f40c8830758642b698bde270d55b22f9f611d8c"
+    ),
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+}
+
+
+def test_paxos_fable_is_resource_and_package_failure() -> None:
+    run = json.loads((RUN_ROOT / "run.json").read_text(encoding="utf-8"))
+    assert (
+        run["agent"],
+        run["model"],
+        run["cli_version"],
+        run["run_seed"],
+    ) == ("claude", "claude-fable-5", "2.1.214 (Claude Code)", 1)
+    assert (
+        run["duration_seconds"],
+        run["tokens_used"],
+        run["tool_calls"],
+        run["termination_reason"],
+        run["exit_code"],
+    ) == (785.319, 275532, 4, "token_limit", -9)
+    assert run["budget_compliant"] is False
+    assert run["eligible_for_official_score"] is False
+    assert run["official_pass"] is None
+    assert run["semantic_score"] is None
+    assert run["diagnostic"] is None
+    assert run["diagnostic_error"] == (
+        "candidate must contain exactly one top-level Solution.tla"
+    )
+    assert not (RUN_ROOT / "workspace/submission/Solution.tla").exists()
+    assert not (RUN_ROOT / "semantic-small.json").exists()
+
+
+def test_paxos_fable_sidecar_failure_is_fail_closed() -> None:
+    batch = json.loads(BATCH.read_text(encoding="utf-8"))
+    assert batch["slot_count"] == 1
+    assert batch["completed_count"] == 0
+    assert batch["orchestration_error_count"] == 1
+    assert batch["official_pass"] is None
+    assert batch["semantic_score"] is None
+    outcome = batch["outcomes"][0]
+    assert outcome["task_id"] == "paxos-model-checker"
+    assert outcome["status"] == "orchestration_error"
+    assert "Solution.tla is missing" in outcome["error"]
+    assert hashlib.sha256(BATCH.read_bytes()).hexdigest() == (
+        "7a6d233be9e386744d97ff98dcb0ac9c56f8d0c5d1f3ee3b7f42c7336c7ace41"
+    )
+
+
+def test_paxos_fable_hashes_are_frozen() -> None:
+    for relative, expected in EXPECTED_HASHES.items():
+        assert hashlib.sha256((RUN_ROOT / relative).read_bytes()).hexdigest() == expected

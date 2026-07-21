@@ -711,3 +711,11 @@ so it fails the mandatory token budget. The bounded semantic pass shows that
 this task is not hard enough by itself; it remains useful as a positive
 anchor. See
 [`calibration/readers-writers-lock-fable-seed1.md`](calibration/readers-writers-lock-fable-seed1.md).
+
+The next current-prompt run targeted the upstream Paxos model checker. Fable 5
+seed 1 used 275,532 runtime-metered tokens over 785.319 seconds and made four
+tool calls before token-limit termination, without producing `Solution.tla`.
+It therefore fails the mandatory resource and package gates. Behavioral
+equivalence is unassessed, and the semantic sidecar correctly failed closed on
+the missing candidate. See
+[`calibration/paxos-model-checker-fable-seed1.md`](calibration/paxos-model-checker-fable-seed1.md).
