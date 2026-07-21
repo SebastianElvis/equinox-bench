@@ -95,3 +95,58 @@ def test_provider_error_is_infrastructure(tmp_path: Path) -> None:
     assert result["status"] == "infrastructure_error"
     assert result["failure"]["code"] == "provider_api_error"
     assert result["official_pass"] is None
+
+
+def test_token_limit_with_unassessed_semantic_file_is_agent_error(
+    tmp_path: Path,
+) -> None:
+    candidate = _write(tmp_path / "Solution.tla", "---- MODULE Solution ----\n====\n")
+    trajectory = _write(tmp_path / "trajectory.jsonl", "{}\n")
+    stderr = _write(tmp_path / "stderr.log", "")
+    semantic_path = _write(tmp_path / "semantic.json", "{}\n")
+    run = {
+        "task_id": "task",
+        "run_id": "run",
+        "agent": "claude",
+        "model": "claude-fable-5",
+        "run_seed": 1,
+        "agent_completed": False,
+        "termination_reason": "token_limit",
+        "duration_seconds": 10,
+        "tokens_used": 2_000_001,
+        "tool_calls": 15,
+        "usage_verified": False,
+        "budget_compliant": False,
+        "limits": {"token_limit": 2_000_000},
+        "docker_resources": {},
+    }
+    result = build_diagnostic(
+        run,
+        raw_run_path="registry/raw.json",
+        raw_run_sha256="a" * 64,
+        semantic={
+            "semantic_pass": None,
+            "semantic_equivalence_assessed": False,
+            "gates": {
+                "candidate_behavior_in_oracle": {
+                    "verdict": "infrastructure_error"
+                }
+            },
+        },
+        semantic_path=semantic_path,
+        trajectory_path=trajectory,
+        stderr_path=stderr,
+        candidate_path=candidate,
+    )
+
+    assert result["status"] == "agent_error"
+    assert result["semantic_equivalence_assessed"] is False
+    assert result["failure"] == {
+        "stage": "resource_budget",
+        "code": "token_limit",
+        "message": (
+            "The agent reached its resource limit before producing a "
+            "semantically assessable candidate."
+        ),
+    }
+    assert result["bounded_semantic_diagnostic"]["semantic_pass"] is None

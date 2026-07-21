@@ -959,6 +959,12 @@ the entire benchmark is finished.
   without producing `Solution.tla`. No semantic comparison or score exists.
   This confirms the need for the current 2,000,000-token diagnostic rerun; it
   is resource evidence, not task-hardness evidence.
+- [x] Make the frontier-diagnostic freezer distinguish a real behavioral
+  assessment from the mere presence of a semantic sidecar. A token-limited
+  run whose candidate fails package or SANY setup is now an agent resource
+  error with `semantic_equivalence_assessed: false`, not a completed semantic
+  run. The diagnostic still keeps the sidecar hash and never sets an official
+  score.
 - [x] Add two source-faithful evaluator adapters. One applies `-deadlock` only
   when an exact imported upstream document requests it; nine tasks now carry
   this evidence. The other maps a config to an exact same-stem upstream wrapper

@@ -57,11 +57,14 @@ def build_diagnostic(
     termination = run["termination_reason"]
     candidate_present = candidate_path.is_file()
     has_semantic = semantic is not None
+    semantic_assessed = bool(
+        semantic and semantic.get("semantic_equivalence_assessed") is True
+    )
     provider_error = _provider_error(trajectory_path)
-    if has_semantic:
-        status = "completed"
-    elif provider_error:
+    if provider_error:
         status = "infrastructure_error"
+    elif semantic_assessed or run.get("agent_completed") is True:
+        status = "completed"
     elif termination == "wall_time":
         status = "timeout"
     else:
@@ -73,9 +76,7 @@ def build_diagnostic(
         "diagnostic_only": True,
         "official_pass": None,
         "semantic_score": None,
-        "semantic_equivalence_assessed": bool(
-            semantic and semantic.get("semantic_equivalence_assessed") is True
-        ),
+        "semantic_equivalence_assessed": semantic_assessed,
         "task_id": task_id,
         "run_id": run["run_id"],
         "agent": run["agent"],
@@ -109,19 +110,35 @@ def build_diagnostic(
                 if isinstance(gate, dict)
             },
         }
-    else:
-        result["failure"] = {
-            "stage": "agent_generation",
-            "code": (
-                "provider_api_error"
-                if provider_error
-                else "candidate_missing_after_agent_termination"
-            ),
-            "message": (
+    if status != "completed":
+        if provider_error:
+            failure_stage = "agent_generation"
+            failure_code = "provider_api_error"
+            failure_message = (
                 "The provider connection closed before a candidate was produced."
-                if provider_error
-                else "The agent stopped without producing Solution.tla."
-            ),
+            )
+        elif termination in {"token_limit", "tool_call_limit", "wall_time"}:
+            failure_stage = "resource_budget"
+            failure_code = termination
+            failure_message = (
+                "The agent reached its resource limit before producing a "
+                "semantically assessable candidate."
+            )
+        elif candidate_present:
+            failure_stage = "candidate_build_or_semantic_evaluation"
+            failure_code = "semantic_equivalence_not_assessed"
+            failure_message = (
+                "A candidate exists, but package/build or semantic setup did "
+                "not reach an assessable behavioral verdict."
+            )
+        else:
+            failure_stage = "agent_generation"
+            failure_code = "candidate_missing_after_agent_termination"
+            failure_message = "The agent stopped without producing Solution.tla."
+        result["failure"] = {
+            "stage": failure_stage,
+            "code": failure_code,
+            "message": failure_message,
         }
     return result
 
