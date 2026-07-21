@@ -1,0 +1,66 @@
+{
+  "artifact_validation": {
+    "files_verified": 12,
+    "has_upstream_config": true,
+    "prompt_verified": true,
+    "status": "prompt_ready",
+    "task_id": "dfinity-subnet-splitting-v1",
+    "valid": true
+  },
+  "diagnostic_only": true,
+  "diagnostic_passed": false,
+  "execution_attempted": false,
+  "gates": {
+    "action_coverage_observed": false,
+    "basic_non_vacuity": false,
+    "original_tlc": false,
+    "package": true,
+    "required_action_reachability": null,
+    "required_api": null,
+    "sany": false
+  },
+  "kind": "upstream_artifact_smoke_diagnostic",
+  "limitations": [
+    "This checks artifact integrity, parsing, and declared TLC configurations only.",
+    "It does not test natural-language reconstruction or behavioral equivalence.",
+    "It must not be counted as a benchmark task pass."
+  ],
+  "limits": {
+    "configs": [
+      "tla/subnet-splitting/Subnet_Splitting.cfg",
+      "tla/subnet-splitting/Splitting_Safety.cfg",
+      "tla/subnet-splitting/Splitting_Liveness.cfg"
+    ],
+    "max_heap_mb": 16384,
+    "sany_timeout_seconds": 60,
+    "tlc_timeout_seconds_per_config": 600,
+    "workers": 8
+  },
+  "official_pass": null,
+  "required_api": {
+    "available": false,
+    "passed": null,
+    "reason": "observable_interface_missing"
+  },
+  "sany": {
+    "action_counts": {},
+    "distinct_states": null,
+    "duration_seconds": 0.11675141658633947,
+    "exit_code": 255,
+    "passed": false,
+    "states_found": null,
+    "stderr_tail": "File does not exist: /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-uwmslynv/Functions.tla while looking in these directories: jar:file:/Users/runchaohan/Projects/Personal/fv-agent-bench/tools/tla2tools.jar!/tla2sany/StandardModules/\n",
+    "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-uwmslynv/Subnet_Splitting.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-uwmslynv/Apalache.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-uwmslynv/Variants.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-uwmslynv/SequencesExt.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-subnet-splitting-v1-uwmslynv/FiniteSetsExt.tla\n\nFatal errors while parsing TLA+ spec in file Subnet_Splitting.tla\n\ntla2sany.semantic.AbortException\n*** Abort messages: 1\n\nUnknown location\n\nCannot find source file for module Functions imported in module SequencesExt.\n\n\n",
+    "timed_out": false
+  },
+  "schema_version": "1.0",
+  "semantic_score": null,
+  "task_id": "dfinity-subnet-splitting-v1",
+  "task_status": "prompt_ready",
+  "tlc": [],
+  "toolchain": {
+    "pinned": true,
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "version": "1.7.4"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "artifact_validation": {
+    "files_verified": 5,
+    "has_upstream_config": true,
+    "prompt_verified": true,
+    "status": "prompt_ready",
+    "task_id": "dfinity-people-parties",
+    "valid": true
+  },
+  "diagnostic_only": true,
+  "diagnostic_passed": false,
+  "execution_attempted": true,
+  "gates": {
+    "action_coverage_observed": false,
+    "basic_non_vacuity": false,
+    "original_tlc": false,
+    "package": true,
+    "required_action_reachability": null,
+    "required_api": null,
+    "sany": true
+  },
+  "kind": "upstream_artifact_smoke_diagnostic",
+  "limitations": [
+    "This checks artifact integrity, parsing, and declared TLC configurations only.",
+    "It does not test natural-language reconstruction or behavioral equivalence.",
+    "It must not be counted as a benchmark task pass."
+  ],
+  "limits": {
+    "configs": [
+      "tla/people-parties/Connections.cfg"
+    ],
+    "max_heap_mb": 16384,
+    "sany_timeout_seconds": 60,
+    "tlc_timeout_seconds_per_config": 600,
+    "workers": 8
+  },
+  "official_pass": null,
+  "required_api": {
+    "available": false,
+    "passed": null,
+    "reason": "observable_interface_missing"
+  },
+  "sany": {
+    "action_counts": {},
+    "distinct_states": null,
+    "duration_seconds": 0.12742224987596273,
+    "exit_code": 0,
+    "passed": true,
+    "states_found": null,
+    "stderr_tail": "",
+    "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-dfinity-people-parties-2rx8569y/Connections.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module Connections\n",
+    "timed_out": false
+  },
+  "schema_version": "1.0",
+  "semantic_score": null,
+  "task_id": "dfinity-people-parties",
+  "task_status": "prompt_ready",
+  "tlc": [
+    {
+      "action_counts": {},
+      "config": "tla/people-parties/Connections.cfg",
+      "distinct_states": null,
+      "duration_seconds": 600.0436795842834,
+      "exit_code": null,
+      "passed": false,
+      "states_found": null,
+      "stderr_tail": "",
+      "stdout_tail": "ol 75 of module Connections: 10404132\n  line 360, col 8 to line 360, col 48 of module Connections: 13142592\n  line 389, col 22 to line 389, col 23 of module Connections: 10404133\n  line 375, col 23 to line 375, col 37 of module Connections: 1156016\n  line 496, col 19 to line 496, col 38 of module Connections: 86472843\n  |line 496, col 19 to line 496, col 27 of module Connections: 86472846\n  ||line 496, col 19 to line 496, col 26 of module Connections: 86472850\n  |||line 136, col 13 to line 136, col 34 of module Connections: 86472859\n  ||||line 66, col 12 to line 66, col 20 of module Connections: 86472861\n  ||||line 136, col 18 to line 136, col 33 of module Connections: 172945730\n  |line 496, col 31 to line 496, col 38 of module Connections: 86472876\n<Participant_Doesnt_Connect_To_Itself line 397, col 1 to line 397, col 36 of module Connections>\n  line 397, col 41 to line 402, col 40 of module Connections: 2378043\n  |line 399, col 20 to line 399, col 33 of module Connections: 7134132\n  |line 401, col 9 to line 402, col 40 of module Connections: 7134132\n  |line 397, col 50 to line 397, col 64 of module Connections: 2378044\n<Initiate_All_Or_None line 408, col 1 to line 408, col 20 of module Connections>\n  line 408, col 25 to line 411, col 83 of module Connections: 2378044\n  |line 409, col 5 to line 411, col 83 of module Connections: 7134132\n  ||line 410, col 9 to line 411, col 83 of module Connections: 8664677\n  |||line 410, col 9 to line 410, col 100 of module Connections: 8664677\n  ||||line 410, col 9 to line 410, col 52 of module Connections: 8664677\n  ||||line 410, col 57 to line 410, col 100 of module Connections: 1618330\n  |||line 411, col 13 to line 411, col 83 of module Connections: 1209002\n  ||line 409, col 19 to line 409, col 45 of module Connections: 7134132\n  |line 408, col 34 to line 408, col 48 of module Connections: 2378044\n<One_Inbound_Connection line 413, col 1 to line 413, col 22 of module Connections>\n  line 413, col 27 to line 418, col 16 of module Connections: 2378044\n  |line 414, col 5 to line 418, col 16 of module Connections: 7134132\n  ||line 415, col 9 to line 418, col 16 of module Connections: 8664677\n  |||line 415, col 9 to line 417, col 55 of module Connections: 8664677\n  ||||line 415, col 12 to line 415, col 53 of module Connections: 8664681\n  ||||line 416, col 12 to line 416, col 55 of module Connections: 4610782\n  ||||line 417, col 12 to line 417, col 55 of module Connections: 375189\n  |||line 418, col 10 to line 418, col 16 of module Connections: 315040\n  ||line 414, col 19 to line 414, col 45 of module Connections: 7134135\n  |line 413, col 36 to line 413, col 50 of module Connections: 2378045\n<Audio_Connections_Properly_Initiated line 421, col 1 to line 421, col 36 of module Connections>\n  line 421, col 41 to line 423, col 60 of module Connections: 2378045\n  |line 422, col 5 to line 423, col 60 of module Connections: 7134135\n  ||line 423, col 9 to line 423, col 60 of module Connections: 7549589\n  |||line 423, col 9 to line 423, col 21 of module Connections: 7549589\n  ||||line 157, col 19 to line 160, col 27 of module Connections: 7549589\n  |||||line 158, col 5 to line 160, col 27 of module Connections: 57973175\n  ||||||line 158, col 8 to line 158, col 12 of module Connections: 57973175\n  ||||||line 159, col 8 to line 159, col 27 of module Connections: 18911905\n  ||||||line 160, col 8 to line 160, col 27 of module Connections: 6253771\n  |||||line 157, col 31 to line 157, col 50 of module Connections: 7549589\n  ||||line 423, col 16 to line 423, col 16 of module Connections: 7549589\n  ||||line 423, col 19 to line 423, col 20 of module Connections: 5010095\n  |||line 423, col 27 to line 423, col 60 of module Connections: 7549589\n  ||line 422, col 15 to line 422, col 41 of module Connections: 7134135\n  |line 421, col 50 to line 421, col 64 of module Connections: 2378045\nEnd of statistics (please note that for performance reasons large models\nare best checked with coverage and cost statistics disabled).\n",
+      "timed_out": true
+    }
+  ],
+  "toolchain": {
+    "pinned": true,
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "version": "1.7.4"
+  }
+}
