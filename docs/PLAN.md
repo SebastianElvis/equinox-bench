@@ -838,6 +838,12 @@ authoritative for provenance.
   semantic result is excluded. Commit `2584b6e` declares the exact page and
   in-flight schemas; a current-prompt rerun is required. The mandatory token
   failure remains valid selected-task resource evidence.
+- [x] Azure-CoW-B+tree-crash-consistency current-schema Fable 5 seed 1 used
+  288,984 tokens in 470.967 seconds and six tool calls. The token limit alone
+  fails the task. Its SANY/TLC-clean candidate admits oracle behavior, but the
+  candidate-to-oracle direction fails after one step. The exact record schemas
+  were present in this prompt, so the mismatch is valid selected-task post-fix
+  semantic evidence. It is not a complete-set score.
 - [x] CCF-multi-node-consistency Fable 5 seed 1 is retained only as a
   pre-API-alignment resource diagnostic. It used 288,598 tokens over
   1,394.584 seconds and four tool calls, exceeded the mandatory budget, and

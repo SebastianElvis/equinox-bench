@@ -749,3 +749,13 @@ seconds and produced a SANY/TLC-clean candidate. Its bounded mismatch depended
 on record-field names omitted by the prompt, so that semantic result is
 excluded and the corrected prompt requires a rerun. See
 [`calibration/azure-cow-btree-fable-seed1-pre-schema.md`](calibration/azure-cow-btree-fable-seed1-pre-schema.md).
+
+The corrected-schema Azure CoW B+tree rerun supplies valid selected-task
+post-fix evidence. Fable 5 seed 1 produced a SANY/TLC-clean candidate but used
+288,984 tokens in 470.967 seconds and six tool calls. The token-limit failure
+alone fails the task. Independently, oracle behavior in candidate passed while
+candidate behavior in oracle produced a one-step semantic mismatch. Because
+the rerun prompt contains the exact observable record schemas, this mismatch
+is now valid semantic evidence rather than a prompt defect. This remains a
+selected-task result, not a complete-set score. See
+[`calibration/azure-cow-btree-fable-seed1-current-schema.md`](calibration/azure-cow-btree-fable-seed1-current-schema.md).
