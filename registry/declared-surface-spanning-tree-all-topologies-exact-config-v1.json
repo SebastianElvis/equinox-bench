@@ -1,0 +1,234 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": false,
+    "audited_config_binding_retry": true,
+    "audited_configured_spec_alias_retry": true,
+    "audited_exact_config_semantics": true,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "audited_timeout_retry": false,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "configured_spec_alias_policy": "source_grounded_configured_spec_alias_v1",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_retry_policy": "disabled",
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-22",
+  "official_pass": null,
+  "probe_version": "declared-surface-spanning-tree-all-topologies-exact-config-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "9405d4fcf1f0652a3aa690d1d9e6b6ecc74be8e42e52da9d5e1935802d63ccc0",
+    "classification": "high_confidence_declared_surface",
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "explicit_task_ids": null,
+    "frozen_input": "registry/declared-surface-gold-probe-smallest10.json",
+    "frozen_input_sha256": "e8cc1e767f2872f24f30590ca9bf971b1b101a1f4842ed3921a5486f0186f743",
+    "frozen_task_ids": [
+      "spanning-tree-all-topologies"
+    ],
+    "init_next_resolution_policy": "source_grounded_configured_spec_alias_v1",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "high_confidence_declared_surface_only"
+  },
+  "summary": {
+    "by_classification": {
+      "pass": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "candidate_action_constraints": [],
+      "candidate_init_operator_path": [
+        "Init"
+      ],
+      "candidate_next_operator_path": [
+        "Next"
+      ],
+      "candidate_state_constraints": [],
+      "classification": "pass",
+      "config_binding_evidence": {
+        "assignments": [],
+        "config_local_path": "upstream/specifications/SpanningTree/SpanTreeTest4Nodes.cfg",
+        "config_sha256": "c60475ed3e88944ebf8e17d9b13eae3e49bf8cc8311ef4fee88938b48ad6047a",
+        "direct_local_modules": [],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "SpanTreeTest",
+            "source_path": "breadth-tasks/spanning-tree-all-topologies/upstream/specifications/SpanningTree/SpanTreeTest.tla",
+            "source_sha256": "474ae020a81dc380a89b829366db79698eaaca6afb9cafb6579748d2838c6e5c"
+          }
+        ],
+        "scanned_local_modules": [
+          {
+            "module": "SpanTreeTest",
+            "source_path": "breadth-tasks/spanning-tree-all-topologies/upstream/specifications/SpanningTree/SpanTreeTest.tla",
+            "source_sha256": "474ae020a81dc380a89b829366db79698eaaca6afb9cafb6579748d2838c6e5c"
+          }
+        ],
+        "source_path": "breadth-tasks/spanning-tree-all-topologies/upstream/specifications/SpanningTree/SpanTreeTest.tla",
+        "source_sha256": "474ae020a81dc380a89b829366db79698eaaca6afb9cafb6579748d2838c6e5c"
+      },
+      "config_local_path": "upstream/specifications/SpanningTree/SpanTreeTest4Nodes.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_substitutions": {},
+      "config_sha256": "c60475ed3e88944ebf8e17d9b13eae3e49bf8cc8311ef4fee88938b48ad6047a",
+      "config_upstream_path": "specifications/SpanningTree/SpanTreeTest4Nodes.cfg",
+      "configured_behavior_substitutions": {},
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/specifications/SpanningTree/SpanTreeTest4Nodes.cfg",
+          "sha256": "c60475ed3e88944ebf8e17d9b13eae3e49bf8cc8311ef4fee88938b48ad6047a",
+          "specification": {
+            "directive_line": 7,
+            "line": 7,
+            "name": "Spec",
+            "name_line": 7,
+            "text": "SPECIFICATION Spec"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 3483,
+            "local_path": "breadth-tasks/spanning-tree-all-topologies/upstream/specifications/SpanningTree/SpanTreeTest.tla",
+            "module": "SpanTreeTest",
+            "sha256": "474ae020a81dc380a89b829366db79698eaaca6afb9cafb6579748d2838c6e5c"
+          }
+        ],
+        "operators": {
+          "init": {
+            "module": "SpanTreeTest",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 27,
+            "source_path": "breadth-tasks/spanning-tree-all-topologies/upstream/specifications/SpanningTree/SpanTreeTest.tla",
+            "source_sha256": "474ae020a81dc380a89b829366db79698eaaca6afb9cafb6579748d2838c6e5c",
+            "source_text": "Init == /\\ mom = [n \\in Nodes |-> n]"
+          },
+          "next": {
+            "module": "SpanTreeTest",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 36,
+            "source_path": "breadth-tasks/spanning-tree-all-topologies/upstream/specifications/SpanningTree/SpanTreeTest.tla",
+            "source_sha256": "474ae020a81dc380a89b829366db79698eaaca6afb9cafb6579748d2838c6e5c",
+            "source_text": "Next == \\E n \\in Nodes :"
+          }
+        },
+        "root": {
+          "module": "SpanTreeTest",
+          "source_path": "breadth-tasks/spanning-tree-all-topologies/upstream/specifications/SpanningTree/SpanTreeTest.tla",
+          "source_sha256": "474ae020a81dc380a89b829366db79698eaaca6afb9cafb6579748d2838c6e5c"
+        },
+        "specification_definition": {
+          "body_end_line": 45,
+          "line": 44,
+          "name": "Spec",
+          "text": "Spec == Init /\\ [][Next]_vars /\\ WF_vars(Next)"
+        }
+      },
+      "constants": [
+        "MaxCardinality",
+        "Nodes",
+        "Root"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 4,
+          "distinct_states": 3984,
+          "duration_seconds": 0.8711169169999948,
+          "states_generated": 25768,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 4,
+          "distinct_states": 3984,
+          "duration_seconds": 0.7939014590000397,
+          "states_generated": 25768,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "distributed",
+      "error": null,
+      "exported_constant_substitutions": {},
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 38,
+        "candidate_sha256": "f26fd64a9dc6d304814af9e5b89478482fb55d1f9e83463685ce024605e8895d",
+        "from": "SpanTreeTest",
+        "reversible_header_only": true,
+        "source_sha256": "474ae020a81dc380a89b829366db79698eaaca6afb9cafb6579748d2838c6e5c",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {},
+      "manifest_path": "breadth-tasks/spanning-tree-all-topologies/breadth-task.yaml",
+      "module_name": "SpanTreeTest",
+      "module_scoped_operator_overrides": {},
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "oracle_init_operator_path": [
+        "Init"
+      ],
+      "oracle_next_operator_path": [
+        "Next"
+      ],
+      "package_path": "breadth-tasks/spanning-tree-all-topologies",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANTS\n  Nodes = {n1, n2, n3, n4}\n  MaxCardinality = 5\n  Root = n1",
+        "constants_only_sha256": "e8a9360fa44d5e1879df551e786fea4b6d71ad09cc1f49e5a911cdcf2e692b2c",
+        "source_config_local_path": "upstream/specifications/SpanningTree/SpanTreeTest4Nodes.cfg",
+        "source_config_sha256": "c60475ed3e88944ebf8e17d9b13eae3e49bf8cc8311ef4fee88938b48ad6047a",
+        "source_config_upstream_path": "specifications/SpanningTree/SpanTreeTest4Nodes.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 3483,
+      "source_path": "breadth-tasks/spanning-tree-all-topologies/upstream/specifications/SpanningTree/SpanTreeTest.tla",
+      "source_sha256": "474ae020a81dc380a89b829366db79698eaaca6afb9cafb6579748d2838c6e5c",
+      "task_id": "spanning-tree-all-topologies",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "Edges",
+        "dist",
+        "mom"
+      ]
+    }
+  ]
+}
