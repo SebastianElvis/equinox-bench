@@ -30,11 +30,12 @@ The planned release contains:
 - three independent pass@1 runs per task as the official measurement;
 - pass@3 and gate-level diagnostics as secondary measurements.
 
-The breadth registry now contains 183 upstream-derived packages. The scored
-slate selects exactly 150: 91 distributed and 59 concurrent tasks. Four
-packages are reserves and 29 replaced packages remain only as audit history.
-The selection differs from the initial 90/60 target by one task. This small
-change removed every unlicensed or source-ineligible placeholder, including
+The breadth registry now contains 189 upstream-derived packages. The scored
+slate selects exactly 150: 88 distributed and 62 concurrent tasks. Four
+packages are reserves and 35 replaced packages remain only as audit history.
+The selection differs from the initial 90/60 target by two tasks in each
+direction. This readiness-first change removed every unlicensed or
+source-ineligible placeholder, including
 the six weak-memory placeholders for which repeated searches found no ready
 source.
 
@@ -1076,6 +1077,12 @@ the entire benchmark is finished.
   declared actions observed. Bengal exhausts 1,900,552 distinct states; its
   exact safety config disables aborts, so retry-only action reachability stays
   an explicit semantic-calibration TODO rather than an inferred failure.
+- [x] Insert all six fresh concurrent imports into the 150-task scored slate.
+  They replace three concurrent and three distributed sources that failed the
+  unchanged-source runtime or tool-compatibility gates. The set now contains
+  88 distributed and 62 concurrent tasks. This deliberate quota adjustment
+  follows the readiness-first policy and reduces the replacement queue from
+  18 to 12 without changing the total task count.
 - [x] Complete the second transaction/storage and memory-reclamation GitHub
   search. The human-authored Succinct Atomic Swap model and the minimalstdlib
   lock-free skip-list reclamation model pass every strict source gate with
