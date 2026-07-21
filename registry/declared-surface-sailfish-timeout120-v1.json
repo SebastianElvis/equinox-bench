@@ -1,0 +1,314 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": false,
+    "audited_config_binding_retry": true,
+    "audited_configured_spec_alias_retry": false,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "audited_timeout_retry": true,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "configured_spec_alias_policy": "disabled",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_retry_policy": "frozen_sany_clean_timeout_only_max_120_seconds_v1",
+    "timeout_seconds_per_direction": 120
+  },
+  "generated_at": "2026-07-21",
+  "official_pass": null,
+  "probe_version": "declared-surface-sailfish-timeout120-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "42938dcf2aeaa977bad5ff95b130d3d10e350d248f468371382f3468641df7c9",
+    "classification": "high_confidence_declared_surface",
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "frozen_input": "registry/declared-surface-broad-thirteenth1-v1.json",
+    "frozen_input_sha256": "f8df81bffe4f764a753b8b6fe5b528a353baf6094b45a42616807648b5184b78",
+    "frozen_task_ids": [
+      "sailfish-dag-consensus-checker"
+    ],
+    "init_next_resolution_policy": "textual_root_definitions_only",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "high_confidence_declared_surface_only"
+  },
+  "summary": {
+    "by_classification": {
+      "timeout": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "classification": "timeout",
+      "config_binding_evidence": {
+        "assignments": [],
+        "config_local_path": "upstream/specifications/dag-consensus/TLCSailfish2.cfg",
+        "config_sha256": "c2e2517d52b97e7dba6bf2296c70bfc4116c1cbfc88f68f48969f8c109236d0f",
+        "direct_local_modules": [],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "TLCSailfish2",
+            "source_path": "breadth-tasks/sailfish-dag-consensus-checker/upstream/specifications/dag-consensus/TLCSailfish2.tla",
+            "source_sha256": "1ecaedb6ea3cf1c42e3039651fe367b0861a418d255560bd1cffd248c77531f3"
+          }
+        ],
+        "scanned_local_modules": [
+          {
+            "module": "BlockDag",
+            "source_path": "breadth-tasks/sailfish-dag-consensus-checker/upstream/specifications/dag-consensus/BlockDag.tla",
+            "source_sha256": "6d581d7e2abf65fbe2adca591fdf999e2868210b1b2d740f46d6e4cb6a723a29"
+          },
+          {
+            "module": "Digraph",
+            "source_path": "breadth-tasks/sailfish-dag-consensus-checker/upstream/specifications/dag-consensus/Digraph.tla",
+            "source_sha256": "d89e6b7ffb1f25e288bdfef9b80c2259493ae5381929a10b8bb4a949b0db6be5"
+          },
+          {
+            "module": "Sailfish",
+            "source_path": "breadth-tasks/sailfish-dag-consensus-checker/upstream/specifications/dag-consensus/Sailfish.tla",
+            "source_sha256": "8230344952934bf6b4c8dfdb7b66b421877d4cc16056657d02b35ad18551588b"
+          },
+          {
+            "module": "TLCSailfish2",
+            "source_path": "breadth-tasks/sailfish-dag-consensus-checker/upstream/specifications/dag-consensus/TLCSailfish2.tla",
+            "source_sha256": "1ecaedb6ea3cf1c42e3039651fe367b0861a418d255560bd1cffd248c77531f3"
+          },
+          {
+            "module": "Utils",
+            "source_path": "breadth-tasks/sailfish-dag-consensus-checker/upstream/specifications/dag-consensus/Utils.tla",
+            "source_sha256": "b38f43403c4d5cfd4b733613935e9ac92149c26d055d44b77f0b9c81c6644a1e"
+          }
+        ],
+        "source_path": "breadth-tasks/sailfish-dag-consensus-checker/upstream/specifications/dag-consensus/TLCSailfish2.tla",
+        "source_sha256": "1ecaedb6ea3cf1c42e3039651fe367b0861a418d255560bd1cffd248c77531f3"
+      },
+      "config_local_path": "upstream/specifications/dag-consensus/TLCSailfish2.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_substitutions": {},
+      "config_sha256": "c2e2517d52b97e7dba6bf2296c70bfc4116c1cbfc88f68f48969f8c109236d0f",
+      "config_upstream_path": "specifications/dag-consensus/TLCSailfish2.cfg",
+      "constants": [
+        "n1",
+        "n2",
+        "n3",
+        "n4"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-sailfish-dag-consensus-checker-a2mes1sv/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-sailfish-dag-consensus-checker-a2mes1sv/Solution.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-sailfish-dag-consensus-checker-a2mes1sv/TLCSailfish2.tla\nParsing file /tmp/tlabench-semantic-sailfish-dag-consensus-checker-a2mes1sv/Sailfish.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/tlabench-semantic-sailfish-dag-consensus-checker-a2mes1sv/BlockDag.tla\nParsing file /tmp/tlabench-semantic-sailfish-dag-consensus-checker-a2mes1sv/Utils.tla\nParsing file /tmp/tlabench-semantic-sailfish-dag-consensus-checker-a2mes1sv/Digraph.tla\nParsing file /tmp/TLC.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Utils\nSemantic processing of module Digraph\nSemantic processing of module TLC\nSemantic processing of module BlockDag\nSemantic processing of module Sailfish\nSemantic processing of module Solution\nSemantic processing of module TLCSailfish2\nSemantic processing of module SemanticCandidateToOracle\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "arning.)\nRunning breadth-first search Model-Checking with fp 64 and seed -1648194135893541007 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 88] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-sailfish-dag-consensus-checker-a2mes1sv/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-sailfish-dag-consensus-checker-a2mes1sv/Solution.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-sailfish-dag-consensus-checker-a2mes1sv/TLCSailfish2.tla\nParsing file /tmp/tlabench-semantic-sailfish-dag-consensus-checker-a2mes1sv/Sailfish.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/tlabench-semantic-sailfish-dag-consensus-checker-a2mes1sv/BlockDag.tla\nParsing file /tmp/tlabench-semantic-sailfish-dag-consensus-checker-a2mes1sv/Utils.tla\nParsing file /tmp/tlabench-semantic-sailfish-dag-consensus-checker-a2mes1sv/Digraph.tla\nParsing file /tmp/TLC.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Utils\nSemantic processing of module Digraph\nSemantic processing of module TLC\nSemantic processing of module BlockDag\nSemantic processing of module Sailfish\nSemantic processing of module Solution\nSemantic processing of module TLCSailfish2\nSemantic processing of module SemanticCandidateToOracle\nStarting... (2026-07-21 01:22:13)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-07-21 01:22:13.\nProgress(11) at 2026-07-21 01:22:17: 51,230 states generated (51,230 s/min), 24,493 distinct states found (24,493 ds/min), 20,098 states left on queue.\nProgress(13) at 2026-07-21 01:23:17: 932,740 states generated (881,510 s/min), 312,640 distinct states found (288,147 ds/min), 226,874 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 120.05417343100001,
+          "states_generated": null,
+          "verdict": "timeout"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-sailfish-dag-consensus-checker-a2mes1sv/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-sailfish-dag-consensus-checker-a2mes1sv/TLCSailfish2.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-sailfish-dag-consensus-checker-a2mes1sv/Solution.tla\nParsing file /tmp/tlabench-semantic-sailfish-dag-consensus-checker-a2mes1sv/Sailfish.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/tlabench-semantic-sailfish-dag-consensus-checker-a2mes1sv/BlockDag.tla\nParsing file /tmp/tlabench-semantic-sailfish-dag-consensus-checker-a2mes1sv/Utils.tla\nParsing file /tmp/tlabench-semantic-sailfish-dag-consensus-checker-a2mes1sv/Digraph.tla\nParsing file /tmp/TLC.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Utils\nSemantic processing of module Digraph\nSemantic processing of module TLC\nSemantic processing of module BlockDag\nSemantic processing of module Sailfish\nSemantic processing of module TLCSailfish2\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "warning.)\nRunning breadth-first search Model-Checking with fp 74 and seed 5649670116478355652 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 27] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-sailfish-dag-consensus-checker-a2mes1sv/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-sailfish-dag-consensus-checker-a2mes1sv/TLCSailfish2.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-sailfish-dag-consensus-checker-a2mes1sv/Solution.tla\nParsing file /tmp/tlabench-semantic-sailfish-dag-consensus-checker-a2mes1sv/Sailfish.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/tlabench-semantic-sailfish-dag-consensus-checker-a2mes1sv/BlockDag.tla\nParsing file /tmp/tlabench-semantic-sailfish-dag-consensus-checker-a2mes1sv/Utils.tla\nParsing file /tmp/tlabench-semantic-sailfish-dag-consensus-checker-a2mes1sv/Digraph.tla\nParsing file /tmp/TLC.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Utils\nSemantic processing of module Digraph\nSemantic processing of module TLC\nSemantic processing of module BlockDag\nSemantic processing of module Sailfish\nSemantic processing of module TLCSailfish2\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\nStarting... (2026-07-21 01:20:13)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-07-21 01:20:13.\nProgress(11) at 2026-07-21 01:20:16: 51,297 states generated (51,297 s/min), 24,532 distinct states found (24,532 ds/min), 20,132 states left on queue.\nProgress(13) at 2026-07-21 01:21:16: 936,511 states generated (885,214 s/min), 314,587 distinct states found (290,055 ds/min), 228,478 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 120.03203372,
+          "states_generated": null,
+          "verdict": "timeout"
+        }
+      },
+      "docker_returncode": 2,
+      "domain": "distributed",
+      "error": null,
+      "exported_constant_substitutions": {},
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 37,
+        "candidate_sha256": "a5ae73cc6a2c244be616c5575f35706b42938064b6df154147028ed9d1f9a49e",
+        "from": "TLCSailfish2",
+        "reversible_header_only": true,
+        "source_sha256": "1ecaedb6ea3cf1c42e3039651fe367b0861a418d255560bd1cffd248c77531f3",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {},
+      "init_next_operator_evidence": {
+        "manifest": {
+          "path": "breadth-tasks/sailfish-dag-consensus-checker/breadth-task.yaml",
+          "sha256": "f05b8bad9396c553c11440e423be7b7adc64c6b0af9aa10a22ec2667ae25a824"
+        },
+        "mode": "source_grounded_sany_operator_export_v1",
+        "module_closure": [
+          {
+            "bytes": 3908,
+            "local_path": "breadth-tasks/sailfish-dag-consensus-checker/upstream/specifications/dag-consensus/BlockDag.tla",
+            "module": "BlockDag",
+            "sha256": "6d581d7e2abf65fbe2adca591fdf999e2868210b1b2d740f46d6e4cb6a723a29"
+          },
+          {
+            "bytes": 1667,
+            "local_path": "breadth-tasks/sailfish-dag-consensus-checker/upstream/specifications/dag-consensus/Digraph.tla",
+            "module": "Digraph",
+            "sha256": "d89e6b7ffb1f25e288bdfef9b80c2259493ae5381929a10b8bb4a949b0db6be5"
+          },
+          {
+            "bytes": 10221,
+            "local_path": "breadth-tasks/sailfish-dag-consensus-checker/upstream/specifications/dag-consensus/Sailfish.tla",
+            "module": "Sailfish",
+            "sha256": "8230344952934bf6b4c8dfdb7b66b421877d4cc16056657d02b35ad18551588b"
+          },
+          {
+            "bytes": 1150,
+            "local_path": "breadth-tasks/sailfish-dag-consensus-checker/upstream/specifications/dag-consensus/TLCSailfish2.tla",
+            "module": "TLCSailfish2",
+            "sha256": "1ecaedb6ea3cf1c42e3039651fe367b0861a418d255560bd1cffd248c77531f3"
+          },
+          {
+            "bytes": 200,
+            "local_path": "breadth-tasks/sailfish-dag-consensus-checker/upstream/specifications/dag-consensus/Utils.tla",
+            "module": "Utils",
+            "sha256": "b38f43403c4d5cfd4b733613935e9ac92149c26d055d44b77f0b9c81c6644a1e"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_alias": "ExportedInit",
+            "name": "Init",
+            "preflight_reference": "Init"
+          },
+          "next": {
+            "export_alias": "ExportedNext",
+            "name": "Next",
+            "preflight_reference": "Next"
+          }
+        },
+        "passed": true,
+        "preflight_module": {
+          "module": "SemanticOperatorExportPreflight",
+          "sha256": "cb50917c5c6484ba408dbd19d84b1b9e0bfa78799c2bb6b01107527ab48daddd"
+        },
+        "result": {
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "e60cffdf93d65b76e586b836e31bf6484b5e5ad6030fa1ad751e297a399d9ac2",
+          "timed_out": false
+        },
+        "root": {
+          "module": "TLCSailfish2",
+          "source_path": "breadth-tasks/sailfish-dag-consensus-checker/upstream/specifications/dag-consensus/TLCSailfish2.tla",
+          "source_sha256": "1ecaedb6ea3cf1c42e3039651fe367b0861a418d255560bd1cffd248c77531f3"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 11,
+              "declaration_module": "TLCSailfish2",
+              "declaration_path": "breadth-tasks/sailfish-dag-consensus-checker/upstream/specifications/dag-consensus/TLCSailfish2.tla",
+              "declaration_sha256": "1ecaedb6ea3cf1c42e3039651fe367b0861a418d255560bd1cffd248c77531f3",
+              "declaration_text": "VARIABLES vs, es, round, log",
+              "export_path": [],
+              "name": "vs"
+            },
+            {
+              "declaration_line": 11,
+              "declaration_module": "TLCSailfish2",
+              "declaration_path": "breadth-tasks/sailfish-dag-consensus-checker/upstream/specifications/dag-consensus/TLCSailfish2.tla",
+              "declaration_sha256": "1ecaedb6ea3cf1c42e3039651fe367b0861a418d255560bd1cffd248c77531f3",
+              "declaration_text": "VARIABLES vs, es, round, log",
+              "export_path": [],
+              "name": "es"
+            },
+            {
+              "declaration_line": 11,
+              "declaration_module": "TLCSailfish2",
+              "declaration_path": "breadth-tasks/sailfish-dag-consensus-checker/upstream/specifications/dag-consensus/TLCSailfish2.tla",
+              "declaration_sha256": "1ecaedb6ea3cf1c42e3039651fe367b0861a418d255560bd1cffd248c77531f3",
+              "declaration_text": "VARIABLES vs, es, round, log",
+              "export_path": [],
+              "name": "round"
+            },
+            {
+              "declaration_line": 11,
+              "declaration_module": "TLCSailfish2",
+              "declaration_path": "breadth-tasks/sailfish-dag-consensus-checker/upstream/specifications/dag-consensus/TLCSailfish2.tla",
+              "declaration_sha256": "1ecaedb6ea3cf1c42e3039651fe367b0861a418d255560bd1cffd248c77531f3",
+              "declaration_text": "VARIABLES vs, es, round, log",
+              "export_path": [],
+              "name": "log"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "vs",
+            "es",
+            "round",
+            "log"
+          ]
+        },
+        "toolchain": {
+          "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+          "sany_class": "tla2sany.SANY"
+        }
+      },
+      "manifest_path": "breadth-tasks/sailfish-dag-consensus-checker/breadth-task.yaml",
+      "module_name": "TLCSailfish2",
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 25,
+      "package_path": "breadth-tasks/sailfish-dag-consensus-checker",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANTS\n    n1 = n1\n    n2 = n2\n    n3 = n3\n    n4 = n4",
+        "constants_only_sha256": "0ef105535b6f476541c1310c0f7c4d44124e591d755a02177d91480c3e122ef9",
+        "source_config_local_path": "upstream/specifications/dag-consensus/TLCSailfish2.cfg",
+        "source_config_sha256": "c2e2517d52b97e7dba6bf2296c70bfc4116c1cbfc88f68f48969f8c109236d0f",
+        "source_config_upstream_path": "specifications/dag-consensus/TLCSailfish2.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": false,
+      "semantic_pass": null,
+      "source_bytes": 1150,
+      "source_path": "breadth-tasks/sailfish-dag-consensus-checker/upstream/specifications/dag-consensus/TLCSailfish2.tla",
+      "source_sha256": "1ecaedb6ea3cf1c42e3039651fe367b0861a418d255560bd1cffd248c77531f3",
+      "task_id": "sailfish-dag-consensus-checker",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "vs",
+        "es",
+        "round",
+        "log"
+      ]
+    }
+  ]
+}
