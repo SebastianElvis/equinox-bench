@@ -1082,7 +1082,9 @@ the entire benchmark is finished.
   unchanged-source runtime or tool-compatibility gates. The set now contains
   88 distributed and 62 concurrent tasks. This deliberate quota adjustment
   follows the readiness-first policy and reduces the replacement queue from
-  18 to 12 without changing the total task count.
+  18 to 12 without changing the total task count. The contract-surface audit
+  has been refreshed for the new slate: 74 tasks have contracts and 76 still
+  need them; artifact presence alone does not change calibration state.
 - [x] Complete the second transaction/storage and memory-reclamation GitHub
   search. The human-authored Succinct Atomic Swap model and the minimalstdlib
   lock-free skip-list reclamation model pass every strict source gate with

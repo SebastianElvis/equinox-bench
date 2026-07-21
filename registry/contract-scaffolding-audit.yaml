@@ -3,7 +3,7 @@ audit_version: contract-scaffolding-surface-150-v1
 generated_at: '2026-07-21'
 source_slate:
   path: registry/scored-slate.yaml
-  sha256: e79020ee5260ba3477260cadcf6ed4e40d4ab2d95763341915a4424de2ce63b7
+  sha256: 39f46d858d444e1ba1827bf7baea32c97bc8e89d4aa9249b289316acd02b6d82
   slate_version: breadth-calibration-150-v1
 policy:
   basis: Committed HEAD bytes of each imported root and structured prompt Observable
@@ -19,12 +19,12 @@ summary:
   parser_unsupported: 3
   semantic_contract_present: 74
   remaining_without_contract: 76
-  high_confidence_without_contract: 40
+  high_confidence_without_contract: 43
   by_classification:
-    high_confidence_declared_surface: 106
+    high_confidence_declared_surface: 109
     partial_declared_surface_mentions: 12
-    no_declared_surface_mentions: 12
-    empty_top_level_surface: 17
+    no_declared_surface_mentions: 10
+    empty_top_level_surface: 16
     unsupported_parser_case: 3
 tasks:
 - task_id: aiorwlock-current-production
@@ -1369,6 +1369,190 @@ tasks:
   semantic_contract_evidence:
     present: true
     path: breadth-tasks/azure-fabric-completion-recovery/semantic-contract.yaml
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
+- task_id: bengal-stm-scheduler
+  domain: concurrent
+  category: concurrent_transactions_misc
+  manifest_path: breadth-tasks/bengal-stm-scheduler/breadth-task.yaml
+  root:
+    upstream_path: specs/scheduler/Scheduler.tla
+    local_path: breadth-tasks/bengal-stm-scheduler/upstream/specs/scheduler/Scheduler.tla
+    sha256: 72daed53344c0ffd2e209f0173d6dc31a20dcd9f73b3eaad5ea67f0bb95e4d6c
+    module_name: Scheduler
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants:
+    - AbortsEnabled
+    - MaxInc
+    - MaxVer
+    - Txns
+    variables:
+    - active
+    - cascadeFired
+    - completedCount
+    - curContained
+    - curDir
+    - curTarget
+    - declared
+    - doublePub
+    - droppedSpawn
+    - droppedSweep
+    - exec
+    - graphSem
+    - hasDown
+    - inc
+    - parkChk
+    - parked
+    - publishedInc
+    - retrySem
+    - scanPending
+    - snap
+    - status
+    - submitMode
+    - submitPc
+    - sweep
+    - tally
+    - truncatedWake
+    - unsubW
+    - unsubs
+    - version
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/bengal-stm-scheduler/prompt.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - AbortsEnabled
+    - All
+    - AsymCompat
+    - BoundsNeverBind
+    - CombinedIds
+    - CombinedRawIds
+    - CompletionAtMostOnce
+    - Constants
+    - ContractC
+    - Covers
+    - EmptyFootprint
+    - Expose
+    - FP
+    - FPU
+    - InExecWindow
+    - Init
+    - IsCompatible
+    - MaxInc
+    - MaxVer
+    - MergeWith
+    - Next
+    - NoDoubleExec
+    - NoDoublePublish
+    - NoDroppedSpawn
+    - NoExecOnCompleted
+    - NoParent
+    - Operators
+    - ReadRawIds
+    - Spec
+    - StateConstraint
+    - TallyNonNegative
+    - Terminating
+    - The
+    - Transitions
+    - Txns
+    - TypeOK
+    - UpdateRawIds
+    - Validated
+    - Variables
+    - actions
+    - active
+    - actual
+    - also
+    - and
+    - cascadeFired
+    - completedCount
+    - curContained
+    - curDir
+    - curTarget
+    - declared
+    - dependency
+    - doublePub
+    - droppedSpawn
+    - droppedSweep
+    - exactly
+    - exec
+    - expose
+    - f
+    - footprint
+    - g
+    - graphSem
+    - hasDown
+    - in
+    - inc
+    - listed
+    - must
+    - parameterized
+    - parkChk
+    - parked
+    - plus
+    - publishedInc
+    - reads
+    - retrySem
+    - scanPending
+    - snap
+    - status
+    - submitMode
+    - submitPc
+    - sweep
+    - t
+    - tally
+    - truncatedWake
+    - unsubW
+    - unsubs
+    - updates
+    - version
+    mentioned_constants:
+    - AbortsEnabled
+    - MaxInc
+    - MaxVer
+    - Txns
+    mentioned_variables:
+    - active
+    - cascadeFired
+    - completedCount
+    - curContained
+    - curDir
+    - curTarget
+    - declared
+    - doublePub
+    - droppedSpawn
+    - droppedSweep
+    - exec
+    - graphSem
+    - hasDown
+    - inc
+    - parkChk
+    - parked
+    - publishedInc
+    - retrySem
+    - scanPending
+    - snap
+    - status
+    - submitMode
+    - submitPc
+    - sweep
+    - tally
+    - truncatedWake
+    - unsubW
+    - unsubs
+    - version
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 33
+      declared: 33
+  classification: high_confidence_declared_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: bookkeeper-ledger-recovery
@@ -4340,78 +4524,6 @@ tasks:
     path: breadth-tasks/dijkstra-mutual-exclusion/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
-- task_id: dijkstra-scholten-termination-checker
-  domain: distributed
-  category: election_membership_clocks_snapshots_termination
-  manifest_path: breadth-tasks/dijkstra-scholten-termination-checker/breadth-task.yaml
-  root:
-    upstream_path: specifications/ewd687a/MCEWD687a.tla
-    local_path: breadth-tasks/dijkstra-scholten-termination-checker/upstream/specifications/ewd687a/MCEWD687a.tla
-    sha256: d042d17c49b3acdcaf3edba594df436b7962b077601a20f13a4af5f41522b2c7
-    module_name: MCEWD687a
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - L
-    - P1
-    - P2
-    - P3
-    variables: []
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/dijkstra-scholten-termination-checker/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - CountersConsistent
-    - DT1Inv
-    - DT2
-    - Edges
-    - Expose
-    - Idle
-    - InEdges
-    - Init
-    - Leader
-    - Next
-    - NotAnEdge
-    - OutEdges
-    - Procs
-    - RcvAck
-    - RcvMsg
-    - SendAck
-    - SendMsg
-    - Spec
-    - Terminated
-    - TreeWithRoot
-    - TypeOK
-    - acks
-    - active
-    - and
-    - constants
-    - msgs
-    - neutral
-    - p
-    - rcvdUnacked
-    - sentUnacked
-    - upEdge
-    - variables
-    mentioned_constants: []
-    mentioned_variables: []
-    missing_constants:
-    - L
-    - P1
-    - P2
-    - P3
-    missing_variables: []
-    coverage:
-      mentioned: 0
-      declared: 4
-  classification: no_declared_surface_mentions
-  semantic_contract_evidence:
-    present: false
-    path: null
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
 - task_id: dining-philosophers
   domain: concurrent
   category: mutual_exclusion_locks
@@ -4718,105 +4830,6 @@ tasks:
     - read
     - reader
     - ringbuffer
-    - writer
-    mentioned_constants:
-    - MaxPublished
-    - 'NULL'
-    - Readers
-    - Size
-    - Writers
-    mentioned_variables:
-    - consumed
-    - pc
-    - published
-    - read
-    - ringbuffer
-    missing_constants: []
-    missing_variables: []
-    coverage:
-      mentioned: 10
-      declared: 10
-  classification: high_confidence_declared_surface
-  semantic_contract_evidence:
-    present: false
-    path: null
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
-- task_id: disruptor-spmc-apalache
-  domain: concurrent
-  category: concurrent_data_structures
-  manifest_path: breadth-tasks/disruptor-spmc-apalache/breadth-task.yaml
-  root:
-    upstream_path: specifications/Disruptor/APDisruptor_SPMC.tla
-    local_path: breadth-tasks/disruptor-spmc-apalache/upstream/specifications/Disruptor/APDisruptor_SPMC.tla
-    sha256: 08d0de05055752ef3dcd8c484992c330180dfd2738d62922c61c5f78e8315e72
-    module_name: APDisruptor_SPMC
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - MaxPublished
-    - 'NULL'
-    - Readers
-    - Size
-    - Writers
-    variables:
-    - consumed
-    - pc
-    - published
-    - read
-    - ringbuffer
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/disruptor-spmc-apalache/PROMPT.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - Access
-    - Advance
-    - Auxiliary
-    - BeginRead
-    - BeginWrite
-    - Constants
-    - EndRead
-    - EndWrite
-    - Fairness
-    - Init
-    - Liveliness
-    - MaxPublished
-    - MinReadSequence
-    - 'NULL'
-    - Names
-    - Next
-    - NoDataRaces
-    - Range
-    - Readers
-    - Required
-    - Size
-    - Spec
-    - StateConstraint
-    - Transition
-    - TypeOk
-    - Variables
-    - Writers
-    - actions
-    - allowed
-    - and
-    - are
-    - consumed
-    - exact
-    - f
-    - from
-    - helper
-    - operators
-    - order
-    - parameter
-    - pc
-    - published
-    - read
-    - reader
-    - ringbuffer
-    - t
-    - to
     - writer
     mentioned_constants:
     - MaxPublished
@@ -5233,54 +5246,6 @@ tasks:
   semantic_contract_evidence:
     present: true
     path: breadth-tasks/ewd840-apalache-instance/semantic-contract.yaml
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
-- task_id: ewd840-json-trace-export
-  domain: distributed
-  category: election_membership_clocks_snapshots_termination
-  manifest_path: breadth-tasks/ewd840-json-trace-export/breadth-task.yaml
-  root:
-    upstream_path: specifications/ewd840/EWD840_json.tla
-    local_path: breadth-tasks/ewd840-json-trace-export/upstream/specifications/ewd840/EWD840_json.tla
-    sha256: c0a4dca40a55ab18fc2c32bd1352905ed025ea5e047862401bb3f4afcaf08801
-    module_name: EWD840_json
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants: []
-    variables: []
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/ewd840-json-trace-export/prompt.md
-    manifest_path_case_mismatch: true
-    identifiers:
-    - EWD840
-    - Expose
-    - JsonInv
-    - N
-    - active
-    - all
-    - and
-    - color
-    - constant
-    - exporter
-    - operator
-    - operators
-    - source
-    - tcolor
-    - tpos
-    - variables
-    mentioned_constants: []
-    mentioned_variables: []
-    missing_constants: []
-    missing_variables: []
-    coverage:
-      mentioned: 0
-      declared: 0
-  classification: empty_top_level_surface
-  semantic_contract_evidence:
-    present: false
-    path: null
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: ewd840-ring-termination
@@ -5873,145 +5838,6 @@ tasks:
     path: breadth-tasks/julia-scheduler-wakeup/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
-- task_id: kafka-consumer-group-kip-848
-  domain: distributed
-  category: election_membership_clocks_snapshots_termination
-  manifest_path: breadth-tasks/kafka-consumer-group-kip-848/breadth-task.yaml
-  root:
-    upstream_path: groupprotocol/consumer_group_protocol_kip_848_v2.tla
-    local_path: breadth-tasks/kafka-consumer-group-kip-848/upstream/groupprotocol/consumer_group_protocol_kip_848_v2.tla
-    sha256: d3a25bf417c4ffddddeea9927c36f62f238effd868c4c4820ef9e9ddaae0007a
-    module_name: consumer_group_protocol_kip_848_v2
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - ACKNOWLEDGING
-    - ASSIGNING
-    - Clients
-    - EMPTY
-    - FAILED
-    - FATAL
-    - FENCED
-    - FENCED_MEMBER_EPOCH
-    - ILLEGAL_STATE
-    - JOINING
-    - LEAVING
-    - MaxPerturbations
-    - Nil
-    - PREPARE_LEAVING
-    - PartitionsPerTopic
-    - RECONCILING
-    - REVOKING
-    - STABLE
-    - TopicCount
-    - UNKNOWN_MEMBER_ID
-    - UNSUBSCRIBED
-    variables:
-    - aux_conn_id
-    - aux_member_id
-    - aux_perturb_ctr
-    - client_leave_proc
-    - client_recon_proc
-    - client_state
-    - group_epoch
-    - group_member_state
-    - group_members
-    - group_partition_epoch
-    - group_status
-    - group_target_assignment
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/kafka-consumer-group-kip-848/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - Converged
-    - Expose
-    - Fairness
-    - Init
-    - LivenessSpec
-    - Next
-    - Properties
-    - Spec
-    - The
-    - actions
-    - all
-    - and
-    - are
-    - assignment
-    - bad
-    - builders
-    - by
-    - candidate
-    - client
-    - constants
-    - coordinator
-    - crash
-    - declared
-    - entry
-    - every
-    - exact
-    - expiry
-    - handlers
-    - heartbeat
-    - leave
-    - names
-    - operator
-    - points
-    - reconciliation
-    - regular
-    - require
-    - semantic
-    - source
-    - the
-    - these
-    - variables
-    mentioned_constants: []
-    mentioned_variables: []
-    missing_constants:
-    - ACKNOWLEDGING
-    - ASSIGNING
-    - Clients
-    - EMPTY
-    - FAILED
-    - FATAL
-    - FENCED
-    - FENCED_MEMBER_EPOCH
-    - ILLEGAL_STATE
-    - JOINING
-    - LEAVING
-    - MaxPerturbations
-    - Nil
-    - PREPARE_LEAVING
-    - PartitionsPerTopic
-    - RECONCILING
-    - REVOKING
-    - STABLE
-    - TopicCount
-    - UNKNOWN_MEMBER_ID
-    - UNSUBSCRIBED
-    missing_variables:
-    - aux_conn_id
-    - aux_member_id
-    - aux_perturb_ctr
-    - client_leave_proc
-    - client_recon_proc
-    - client_state
-    - group_epoch
-    - group_member_state
-    - group_members
-    - group_partition_epoch
-    - group_status
-    - group_target_assignment
-    coverage:
-      mentioned: 0
-      declared: 33
-  classification: no_declared_surface_mentions
-  semantic_contract_evidence:
-    present: false
-    path: null
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
 - task_id: kafka-kraft-kip-853
   domain: distributed
   category: consensus_smr
@@ -6385,134 +6211,6 @@ tasks:
   semantic_contract_evidence:
     present: true
     path: breadth-tasks/kame-atomic-shared-orphan-chain/semantic-contract.yaml
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
-- task_id: kame-chunk-allocation
-  domain: concurrent
-  category: memory_reclamation
-  manifest_path: breadth-tasks/kame-chunk-allocation/breadth-task.yaml
-  root:
-    upstream_path: kamepoolalloc/tests/tlaplus/ChunkAlloc_microscopic.tla
-    local_path: breadth-tasks/kame-chunk-allocation/upstream/kamepoolalloc/tests/tlaplus/ChunkAlloc_microscopic.tla
-    sha256: be943f79ab63ea755f7d667ef28f659a55e95fa398b0cc01cd73300c7bef687b
-    module_name: ChunkAlloc_microscopic
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - BitsPerWord
-    - MaxOps
-    - 'Null'
-    - NumWords
-    - OwnerThread
-    - Threads
-    variables:
-    - crossBatch
-    - flagsPacked
-    - localBit
-    - localExitWasReleaser
-    - localFlushWasReleaser
-    - localOldv
-    - mflags
-    - opsLeft
-    - owned
-    - pc
-    - reclaimed
-    - tlsFree
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/kame-chunk-allocation/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - A_BumpCount
-    - A_CAS
-    - A_Done
-    - A_PickBit
-    - A_ReadFlags
-    - Actions
-    - BitsInWord
-    - BitsPerWord
-    - Constants
-    - Expose
-    - F_CrossEnqueue
-    - F_CrossEnqueueDone
-    - F_FlushBit
-    - F_FlushCheckRel
-    - F_OwnerPush
-    - F_OwnerPushDone
-    - Init
-    - Inv_AtMostOneReclaim
-    - Inv_BitmapAccountedFor
-    - Inv_FlagsPackedConsistency
-    - Inv_NoDoubleClaim
-    - Inv_NoUseAfterReclaim
-    - MaxOps
-    - Next
-    - 'Null'
-    - NumNonZeroWords
-    - NumWords
-    - O_OwnerExit
-    - O_OwnerExitCheck
-    - O_OwnerRelease
-    - Operators
-    - OwnerThread
-    - PCs
-    - Quiescent
-    - Slots
-    - SlotsInWord
-    - Spec
-    - Threads
-    - Variables
-    - WordOf
-    - Words
-    - X_Reclaim
-    - crossBatch
-    - exactly
-    - flagsPacked
-    - localBit
-    - localExitWasReleaser
-    - localFlushWasReleaser
-    - localOldv
-    - mflags
-    - opsLeft
-    - owned
-    - pc
-    - reclaimed
-    - s
-    - set
-    - t
-    - tlsFree
-    - u
-    - w
-    mentioned_constants:
-    - BitsPerWord
-    - MaxOps
-    - 'Null'
-    - NumWords
-    - OwnerThread
-    - Threads
-    mentioned_variables:
-    - crossBatch
-    - flagsPacked
-    - localBit
-    - localExitWasReleaser
-    - localFlushWasReleaser
-    - localOldv
-    - mflags
-    - opsLeft
-    - owned
-    - pc
-    - reclaimed
-    - tlsFree
-    missing_constants: []
-    missing_variables: []
-    coverage:
-      mentioned: 18
-      declared: 18
-  classification: high_confidence_declared_surface
-  semantic_contract_evidence:
-    present: true
-    path: breadth-tasks/kame-chunk-allocation/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: kame-chunk-claim-publication
@@ -6949,130 +6647,6 @@ tasks:
   semantic_contract_evidence:
     present: true
     path: breadth-tasks/kame-separate-counts-orphan-chain/semantic-contract.yaml
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
-- task_id: kame-thread-epoch-seqlock-reclamation
-  domain: concurrent
-  category: memory_reclamation
-  manifest_path: breadth-tasks/kame-thread-epoch-seqlock-reclamation/breadth-task.yaml
-  root:
-    upstream_path: kamepoolalloc/tests/tlaplus/ChunkRecycle_threadepoch.tla
-    local_path: breadth-tasks/kame-thread-epoch-seqlock-reclamation/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_threadepoch.tla
-    sha256: 17ac12408d2058ae80353b1776aa8b96857fabec15184483fddf851cb9a04ca6
-    module_name: ChunkRecycle_threadepoch
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - AllowWrap
-    - MaxLocalEpoch
-    - 'Null'
-    - NumUnits
-    - SinglePayout
-    - Threads
-    variables:
-    - allocGenOf
-    - backOff
-    - chunkEpoch
-    - chunkSpan
-    - dBase
-    - dChunkEpoch
-    - dExpectEpoch
-    - dMetaBackOff
-    - dMetaEpoch
-    - dPalloc
-    - dUnit
-    - epoch
-    - localEpoch
-    - palloc
-    - pc
-    - staleRead
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/kame-thread-epoch-seqlock-reclamation/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - A_Allocate
-    - Actions
-    - AllowWrap
-    - Constants
-    - D_LoadMeta
-    - D_LoadPal
-    - D_Resolve
-    - D_Start
-    - EpochValues
-    - Expose
-    - Init
-    - Inv_BackOffInRange
-    - Inv_LiveSlotConsistent
-    - Inv_NoStaleRead
-    - MaxLocalEpoch
-    - Next
-    - NextLocal
-    - 'Null'
-    - NumUnits
-    - Operators
-    - R_Reclaim
-    - ReclaimableBase
-    - SinglePayout
-    - SpanFree
-    - Spec
-    - Threads
-    - Units
-    - Variables
-    - allocGenOf
-    - backOff
-    - chunkEpoch
-    - chunkSpan
-    - dBase
-    - dChunkEpoch
-    - dExpectEpoch
-    - dMetaBackOff
-    - dMetaEpoch
-    - dPalloc
-    - dUnit
-    - epoch
-    - exactly
-    - localEpoch
-    - palloc
-    - pc
-    - span
-    - staleRead
-    - t
-    - u
-    mentioned_constants:
-    - AllowWrap
-    - MaxLocalEpoch
-    - 'Null'
-    - NumUnits
-    - SinglePayout
-    - Threads
-    mentioned_variables:
-    - allocGenOf
-    - backOff
-    - chunkEpoch
-    - chunkSpan
-    - dBase
-    - dChunkEpoch
-    - dExpectEpoch
-    - dMetaBackOff
-    - dMetaEpoch
-    - dPalloc
-    - dUnit
-    - epoch
-    - localEpoch
-    - palloc
-    - pc
-    - staleRead
-    missing_constants: []
-    missing_variables: []
-    coverage:
-      mentioned: 22
-      declared: 22
-  classification: high_confidence_declared_surface
-  semantic_contract_evidence:
-    present: true
-    path: breadth-tasks/kame-thread-epoch-seqlock-reclamation/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: kayadb-wal-crash-recovery
@@ -11584,6 +11158,196 @@ tasks:
     path: null
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
+- task_id: scalene-lock-queue-topology
+  domain: concurrent
+  category: mutual_exclusion_locks
+  manifest_path: breadth-tasks/scalene-lock-queue-topology/breadth-task.yaml
+  root:
+    upstream_path: formal/tla/Deadlock.tla
+    local_path: breadth-tasks/scalene-lock-queue-topology/upstream/formal/tla/Deadlock.tla
+    sha256: 1f735b57b1ad1f238eb2d31c6652174c35e2671612f72f8264ff70e8c12473a2
+    module_name: Deadlock
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants:
+    - MaxHandler
+    - N
+    variables:
+    - handlerRuns
+    - onext
+    - ostate
+    - owner
+    - wstate
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/scalene-lock-queue-topology/prompt.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Actions
+    - Auxiliary
+    - Constants
+    - Expose
+    - Fairness
+    - HandlerFire
+    - HandlerNeverBlocks
+    - Init
+    - Locks
+    - MaxHandler
+    - MutualExclusion
+    - N
+    - Next
+    - Operators
+    - OutputAcquire
+    - OutputEnterCritical
+    - OutputMakesProgress
+    - OutputRelease
+    - OutputStart
+    - Spec
+    - TypeOK
+    - Variables
+    - WorkerAcquire
+    - WorkerRelease
+    - actions
+    - allowed
+    - and
+    - are
+    - arities
+    - behavior
+    - but
+    - change
+    - exactly
+    - handlerRuns
+    - helper
+    - must
+    - names
+    - not
+    - of
+    - onext
+    - operators
+    - ostate
+    - owner
+    - projected
+    - required
+    - source
+    - state
+    - the
+    - these
+    - they
+    - vars
+    - w
+    - wstate
+    mentioned_constants:
+    - MaxHandler
+    - N
+    mentioned_variables:
+    - handlerRuns
+    - onext
+    - ostate
+    - owner
+    - wstate
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 7
+      declared: 7
+  classification: high_confidence_declared_surface
+  semantic_contract_evidence:
+    present: true
+    path: breadth-tasks/scalene-lock-queue-topology/semantic-contract.yaml
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
+- task_id: scalene-signal-snapshot-safety
+  domain: concurrent
+  category: concurrent_data_structures
+  manifest_path: breadth-tasks/scalene-signal-snapshot-safety/breadth-task.yaml
+  root:
+    upstream_path: formal/tla/SignalSafety.tla
+    local_path: breadth-tasks/scalene-signal-snapshot-safety/upstream/formal/tla/SignalSafety.tla
+    sha256: 9e179925ebc727a5f66051907ca6ae63517db207ddcaa924a7066ff47e1ac1dc
+    module_name: SignalSafety
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants:
+    - Keys
+    - UseSnapshot
+    variables:
+    - live
+    - outPC
+    - snap
+    - visited
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/scalene-signal-snapshot-safety/prompt.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Actions
+    - Auxiliary
+    - Constants
+    - Expose
+    - HandlerFire
+    - Init
+    - IterStepLive
+    - IterStepSnapshot
+    - Keys
+    - Next
+    - NoIterationFault
+    - Operators
+    - OutputStart
+    - SnapshotComplete
+    - SnapshotSound
+    - Spec
+    - TypeOK
+    - UseSnapshot
+    - Variables
+    - actions
+    - allowed
+    - and
+    - are
+    - arities
+    - behavior
+    - but
+    - change
+    - exactly
+    - helper
+    - k
+    - live
+    - must
+    - names
+    - not
+    - of
+    - operators
+    - outPC
+    - projected
+    - required
+    - snap
+    - source
+    - state
+    - the
+    - these
+    - they
+    - vars
+    - visited
+    mentioned_constants:
+    - Keys
+    - UseSnapshot
+    mentioned_variables:
+    - live
+    - outPC
+    - snap
+    - visited
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 6
+      declared: 6
+  classification: high_confidence_declared_surface
+  semantic_contract_evidence:
+    present: true
+    path: breadth-tasks/scalene-signal-snapshot-safety/semantic-contract.yaml
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
 - task_id: scheduling-resource-allocator
   domain: concurrent
   category: scheduling_work_stealing_barriers
@@ -11766,6 +11530,204 @@ tasks:
       mentioned: 0
       declared: 0
   classification: empty_top_level_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
+- task_id: serverbox-mcsp-queue
+  domain: concurrent
+  category: concurrent_data_structures
+  manifest_path: breadth-tasks/serverbox-mcsp-queue/breadth-task.yaml
+  root:
+    upstream_path: MCSPQueue.tla
+    local_path: breadth-tasks/serverbox-mcsp-queue/upstream/MCSPQueue.tla
+    sha256: 206f90b385ef65296d4b6515752cc4ef8e3d589f68c3a5734f92586db00e56f8
+    module_name: MCSPQueue
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants:
+    - BlockSize
+    - ConsumerIDs
+    - Count
+    - GARBAGE
+    - 'NULL'
+    variables:
+    - Consumers
+    - LockCount
+    - PendingCount
+    - ProducerState
+    - Queue
+    - QueueSize
+    - RecvCount
+    - SentCount
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/serverbox-mcsp-queue/prompt.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Actions
+    - BlockSize
+    - Constants
+    - ConsumerIDs
+    - ConsumerInvariant
+    - Consumers
+    - Count
+    - Expose
+    - GARBAGE
+    - Init
+    - LockCount
+    - LockInvariant
+    - 'NULL'
+    - Next
+    - Operators
+    - PendingCount
+    - Perms
+    - Pop
+    - PopAny
+    - PopNextBlock
+    - ProducerState
+    - Push
+    - PushAny
+    - PushFlushBlock
+    - PushNextBlock
+    - PushPending
+    - Queue
+    - QueueInvariant
+    - QueueSize
+    - RecvCount
+    - SentCount
+    - Spec
+    - TerminalProperty
+    - TotalInvariant
+    - Variables
+    - exactly
+    - i
+    mentioned_constants:
+    - BlockSize
+    - ConsumerIDs
+    - Count
+    - GARBAGE
+    - 'NULL'
+    mentioned_variables:
+    - Consumers
+    - LockCount
+    - PendingCount
+    - ProducerState
+    - Queue
+    - QueueSize
+    - RecvCount
+    - SentCount
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 13
+      declared: 13
+  classification: high_confidence_declared_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
+- task_id: serverbox-task-scheduler
+  domain: concurrent
+  category: scheduling_work_stealing_barriers
+  manifest_path: breadth-tasks/serverbox-task-scheduler/breadth-task.yaml
+  root:
+    upstream_path: TaskScheduler.tla
+    local_path: breadth-tasks/serverbox-task-scheduler/upstream/TaskScheduler.tla
+    sha256: f93f464791ba64607a56cd79829fd32d1e0f7403be7b934d36095091634bf76f
+    module_name: TaskScheduler
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants:
+    - ExecTarget
+    - 'NULL'
+    - TaskIDs
+    - UserThreadIDs
+    - WorkerThreadIDs
+    variables:
+    - FrontQueue
+    - IsFrontSignaled
+    - IsReadySignaled
+    - IsSchedulerTaken
+    - ReadyQueue
+    - TaskPool
+    - Tasks
+    - UserSignalCount
+    - UserThreads
+    - WaitingQueue
+    - WorkerThreads
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/serverbox-task-scheduler/prompt.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Actions
+    - Constants
+    - ExecTarget
+    - Expose
+    - FrontQueue
+    - Init
+    - IsFrontSignaled
+    - IsReadySignaled
+    - IsSchedulerTaken
+    - 'NULL'
+    - Next
+    - NextUser
+    - NextWorker
+    - Operators
+    - Perms
+    - ReadyQueue
+    - Sched
+    - SinglePlaceInvariant
+    - Spec
+    - TaskIDs
+    - TaskPool
+    - Tasks
+    - TerminalProperty
+    - TotalInvariant
+    - User
+    - UserPostTask
+    - UserSignalCount
+    - UserSignalTask
+    - UserThreadIDs
+    - UserThreads
+    - UserWakeupTask
+    - Variables
+    - WaitingQueue
+    - Worker
+    - WorkerThreadIDs
+    - WorkerThreads
+    - exactly
+    - uid
+    - wid
+    mentioned_constants:
+    - ExecTarget
+    - 'NULL'
+    - TaskIDs
+    - UserThreadIDs
+    - WorkerThreadIDs
+    mentioned_variables:
+    - FrontQueue
+    - IsFrontSignaled
+    - IsReadySignaled
+    - IsSchedulerTaken
+    - ReadyQueue
+    - TaskPool
+    - Tasks
+    - UserSignalCount
+    - UserThreads
+    - WaitingQueue
+    - WorkerThreads
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 16
+      declared: 16
+  classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: false
     path: null
@@ -13132,6 +13094,99 @@ tasks:
     coverage:
       mentioned: 16
       declared: 16
+  classification: high_confidence_declared_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
+- task_id: unodb-olc-upsert-erase
+  domain: concurrent
+  category: concurrent_data_structures
+  manifest_path: breadth-tasks/unodb-olc-upsert-erase/breadth-task.yaml
+  root:
+    upstream_path: spec/tla/OLCUpsertErase.tla
+    local_path: breadth-tasks/unodb-olc-upsert-erase/upstream/spec/tla/OLCUpsertErase.tla
+    sha256: fd4fbad1b7570d9a14080e05767bc811e5d71f62bde473d8e912d61ebcfb475a
+    module_name: OLCUpsertErase
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants:
+    - Empty
+    - Values
+    variables:
+    - u_obs_ver
+    - u_observed
+    - upc
+    - value
+    - version
+    - w_new_val
+    - wpc
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/unodb-olc-upsert-erase/prompt.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Actions
+    - CASSafety
+    - Constants
+    - Empty
+    - Expose
+    - Init
+    - MutualExclusion
+    - NoEraseOfEmpty
+    - Operators
+    - Spec
+    - StateConstraint
+    - Step
+    - TypeOK
+    - UDone
+    - UErase
+    - UInsertOnAbsent
+    - UInsertUnlock
+    - UKeyGone
+    - UObserve
+    - UObserveAbsent
+    - URelease
+    - URestartOnLocked
+    - URetraverse
+    - UUnlock
+    - UValidate
+    - UpsertProgress
+    - Values
+    - Variables
+    - VersionConsistency
+    - WDone
+    - WErase
+    - WLock
+    - WUnlockErase
+    - WUnlockWrite
+    - WWrite
+    - exactly
+    - u_obs_ver
+    - u_observed
+    - upc
+    - value
+    - version
+    - w_new_val
+    - wpc
+    mentioned_constants:
+    - Empty
+    - Values
+    mentioned_variables:
+    - u_obs_ver
+    - u_observed
+    - upc
+    - value
+    - version
+    - w_new_val
+    - wpc
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 9
+      declared: 9
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: false
