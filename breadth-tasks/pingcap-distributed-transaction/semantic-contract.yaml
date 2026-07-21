@@ -1,0 +1,48 @@
+schema_version: '1.0'
+oracle_module: DistributedTransaction
+candidate_module: Solution
+constants:
+- CLIENT_PRIMARY
+- CLIENT_READ_KEY
+- CLIENT_WRITE_KEY
+- KEY
+- OPTIMISTIC_CLIENT
+- PESSIMISTIC_CLIENT
+variables:
+- client_key
+- client_read
+- client_stage
+- client_ts
+- key_data
+- key_lock
+- key_write
+- next_ts
+- req_msgs
+- resp_msgs
+config_model_values:
+  c1: c1
+  c2: c2
+  k1: k1
+  k2: k2
+config_scope_constants:
+- c1
+- c2
+- k1
+- k2
+config_scope_operators:
+  ClientPrimary: c1 :> k1 @@ c2 :> k1
+  ClientReadKeys: c1 :> {} @@ c2 :> {k1, k2}
+  ClientWriteKeys: c1 :> {k1, k2} @@ c2 :> {k1, k2}
+  Keys: '{k1, k2}'
+  OptimistiicClient: '{c2}'
+  PessimisticClient: '{c1}'
+config_scope_substitutions:
+  CLIENT_PRIMARY: ClientPrimary
+  CLIENT_READ_KEY: ClientReadKeys
+  CLIENT_WRITE_KEY: ClientWriteKeys
+  KEY: Keys
+  OPTIMISTIC_CLIENT: OptimistiicClient
+  PESSIMISTIC_CLIENT: PessimisticClient
+init_operator: Init
+next_operator: Next
+allow_stuttering: true

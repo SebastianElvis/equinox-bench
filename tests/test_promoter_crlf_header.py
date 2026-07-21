@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import sys
 from pathlib import Path
 
@@ -32,14 +33,12 @@ def test_promoter_accepts_pinned_crlf_outer_header() -> None:
 
 def test_pingcap_promotion_plan_is_valid() -> None:
     module = promoter_module()
-    planned, summary = module.plan_promotions(
-        REPORT,
+    report = json.loads(REPORT.read_text(encoding="utf-8"))
+    task_id, package, contract, constants = module._validate_record(
+        report["tasks"][0],
         root=ROOT,
-        calibration_stubs=True,
     )
-    assert summary["promoted_task_ids"] == ["pingcap-distributed-transaction"]
-    assert {item.kind for item in planned} == {
-        "semantic_contract",
-        "semantic_small_config",
-        "calibration_stub",
-    }
+    assert task_id == "pingcap-distributed-transaction"
+    assert package == ROOT / "breadth-tasks/pingcap-distributed-transaction"
+    assert contract.config_scope_substitutions["KEY"] == "Keys"
+    assert "KEY <- Keys" in constants
