@@ -16,7 +16,7 @@ Untrusted scoring uses the container profile in `docker/compose.yaml`: no
 network, read-only root filesystem, all Linux capabilities dropped, no new
 privileges, 256-process limit, 8 CPUs, 16 GB RAM, and an isolated temporary
 filesystem. Production deployment must additionally enforce a 90-minute wall
-clock limit, 2,000,000 model-token budget, and 300 agent tool calls outside the
+clock limit, 5,000,000 model-token budget, and 300 agent tool calls outside the
 container.
 
 Before an official agent trajectory starts, the runner reads the Docker

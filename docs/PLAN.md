@@ -611,7 +611,7 @@ weak-memory/non-weak-memory.
 Official runs use:
 
 - 90 minutes wall time;
-- 2,000,000 tokens;
+- 5,000,000 measured tokens;
 - 300 tool calls;
 - 8 CPUs and 16 GiB RAM;
 - local TLA+ documentation, SANY, TLC, and PlusCal translator;
@@ -943,8 +943,8 @@ the entire benchmark is finished.
   16 GiB because the attested Docker runtime exposes 10 CPUs and about 16 GiB.
 - [x] Raise the generation budget again after reviewing frontier token use.
   Earlier Sol diagnostics reported about 1 to 3.4 million cumulative tokens,
-  so 500,000 tokens can create artificial budget failures. Official runs now
-  receive 90 minutes, 2,000,000 tokens, and 300 tool calls. Generation keeps
+  so 500,000 tokens can create artificial budget failures. At that stage,
+  runs moved to 90 minutes, 2,000,000 tokens, and 300 tool calls. Generation keeps
   8 CPUs and 16 GiB RAM. Semantic scoring remains separate and uses the exact
   task-specific TLC limits. Runs already started under 500,000 tokens remain
   diagnostic evidence and do not enter the official score.
@@ -1411,6 +1411,13 @@ registry is authoritative for provenance.
   correctness result. The evidence shows that the token cap must be raised
   and retested before the official schedule is frozen. Full evidence is in
   `docs/calibration/nonblocking-atomic-commit-sol-seed1-2m.md`.
+- [x] Raise the official generation token ceiling to 5,000,000 measured tokens.
+  The two-million-token Sol diagnostic reached its cap after only 727.663
+  seconds and 29 tool calls, so it did not exercise the 90-minute or 300-call
+  limits. Keep those limits and the 8-CPU/16-GiB sandbox unchanged. Retest both
+  frontier systems before freezing the official schedule; if token exhaustion
+  remains a common first-order failure, revise the ceiling again before any
+  official run begins.
 - [x] A post-attestation provider transport failure was excluded and rerun in
   the same seed slot.
 - [x] First artifact-only frontier semantic smoke evaluation completed before

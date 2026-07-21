@@ -96,7 +96,7 @@ def build_inspect_task(
         "Do not stop after explaining it; create Solution.tla, Solution.cfg, "
         "submission.json, and any declared helper modules. You may use the local "
         "TLA+ toolchain and documentation. The generation budget is 90 minutes, "
-        "2,000,000 tokens, and 300 tool calls."
+        "5,000,000 tokens, and 300 tool calls."
     )
 
     @scorer(metrics=[accuracy()])

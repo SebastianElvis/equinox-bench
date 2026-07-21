@@ -94,13 +94,13 @@ def test_plan_task_filter_uses_slate_order_and_rejects_unmapped(
         result_root=tmp_path,
         agent=AgentKind.CLAUDE,
         task_ids=[
-            "ccf-raft-model-checking",
-            "abstract-thread-barrier",
+            "auxiliary-variable-lock",
+            "aiorwlock-current-production",
         ],
     )
     assert [slot.task_id for slot in plan.slots] == [
-        "abstract-thread-barrier",
-        "ccf-raft-model-checking",
+        "aiorwlock-current-production",
+        "auxiliary-variable-lock",
     ]
 
     with pytest.raises(ValueError, match="lack committed semantic contracts"):
@@ -113,7 +113,7 @@ def test_plan_task_filter_uses_slate_order_and_rejects_unmapped(
 
 def test_plan_skips_only_matching_terminal_run_records(tmp_path: Path) -> None:
     result = _result(
-        "abstract-thread-barrier",
+        "aiorwlock-current-production",
         AgentKind.CODEX,
         "gpt-5.6-sol",
         1,
@@ -123,7 +123,7 @@ def test_plan_skips_only_matching_terminal_run_records(tmp_path: Path) -> None:
     plan = plan_breadth_batch(
         result_root=tmp_path,
         agent=AgentKind.CODEX,
-        task_ids=["abstract-thread-barrier"],
+        task_ids=["aiorwlock-current-production"],
     )
     assert plan.slots[0].terminal_run_exists is True
 
@@ -139,14 +139,14 @@ def test_plan_skips_only_matching_terminal_run_records(tmp_path: Path) -> None:
         plan_breadth_batch(
             result_root=tmp_path,
             agent=AgentKind.CODEX,
-            task_ids=["abstract-thread-barrier"],
+            task_ids=["aiorwlock-current-production"],
         )
 
 
 def test_plan_rejects_semantic_sidecar_that_claims_a_score(
     tmp_path: Path,
 ) -> None:
-    run_id = "abstract-thread-barrier-codex-seed1-breadth"
+    run_id = "aiorwlock-current-production-codex-seed1-breadth"
     destination = tmp_path / run_id
     destination.mkdir(parents=True)
     (destination / "semantic-small.json").write_text(
@@ -158,7 +158,7 @@ def test_plan_rejects_semantic_sidecar_that_claims_a_score(
         plan_breadth_batch(
             result_root=tmp_path,
             agent=AgentKind.CODEX,
-            task_ids=["abstract-thread-barrier"],
+            task_ids=["aiorwlock-current-production"],
             semantic=True,
         )
 
@@ -212,7 +212,7 @@ def test_execute_resumes_terminal_slot_and_runs_missing_semantic_sidecar(
     tmp_path: Path,
 ) -> None:
     result = _result(
-        "abstract-thread-barrier",
+        "aiorwlock-current-production",
         AgentKind.CLAUDE,
         "claude-fable-5",
         1,
@@ -227,7 +227,7 @@ def test_execute_resumes_terminal_slot_and_runs_missing_semantic_sidecar(
     plan = plan_breadth_batch(
         result_root=tmp_path,
         agent=AgentKind.CLAUDE,
-        task_ids=["abstract-thread-barrier"],
+        task_ids=["aiorwlock-current-production"],
         semantic=True,
     )
     semantic_calls: list[str] = []
@@ -276,7 +276,7 @@ def test_seed_parser_and_cli_dry_run_surface() -> None:
             "--limit",
             "3",
             "--task-id",
-            "abstract-thread-barrier",
+            "aiorwlock-current-production",
             "--dry-run",
             "--semantic",
         ]
@@ -286,5 +286,5 @@ def test_seed_parser_and_cli_dry_run_surface() -> None:
     assert args.dry_run is True
     assert args.semantic is True
     assert args.wall_time_seconds == 5_400
-    assert args.token_limit == 2_000_000
+    assert args.token_limit == 5_000_000
     assert args.tool_call_limit == 300
