@@ -1433,6 +1433,11 @@ the entire benchmark is finished.
   states. The task-local evidence is stored as diagnostic probes with explicit
   `exact_config_timeout` status. Neither task has been promoted or counted as
   an exact binding.
+- [x] Bind the Serverbox task scheduler with its unchanged upstream finite
+  configuration. Both exact behavioral directions finish with 2,240,171
+  distinct states at depth 59, in 90.93 and 94.59 seconds. The prompt,
+  semantic contract, constants, observable state, `Init`, and `Next` match the
+  pinned upstream model. This is an exact binding, not a calibration decision.
 - [ ] Thirty public development tasks completed.
 - [ ] All 150 private scored tasks are calibration-ready and release-complete.
 - [ ] Final lineage deduplication and upstream-version accounting validated.
