@@ -1,0 +1,436 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": false,
+    "audited_config_binding_retry": true,
+    "audited_configured_spec_alias_retry": false,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "audited_timeout_retry": false,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "configured_spec_alias_policy": "disabled",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_retry_policy": "disabled",
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-21",
+  "official_pass": null,
+  "probe_version": "upstream-exact-smaller-config-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "42938dcf2aeaa977bad5ff95b130d3d10e350d248f468371382f3468641df7c9",
+    "classification": "high_confidence_declared_surface",
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "frozen_input": "registry/upstream-smaller-config-audit-v1.json",
+    "frozen_input_sha256": "14d1d218928fb4270717b9ed1d155d5a6298c3737c5ae56559abec1b67bc2194",
+    "frozen_task_ids": [
+      "snapshot-isolation-key-value-store"
+    ],
+    "init_next_resolution_policy": "textual_root_definitions_only",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "high_confidence_declared_surface_only"
+  },
+  "summary": {
+    "by_classification": {
+      "timeout": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "classification": "timeout",
+      "config_binding_evidence": {
+        "assignments": [
+          {
+            "assigned_value": "{k1, k2}",
+            "config_line": 2,
+            "config_text": "Key = {k1, k2}",
+            "declaration_line": 10,
+            "declaration_module": "KeyValueStore",
+            "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "declaration_text": "CONSTANTS   Key,            \\* The set of all keys.",
+            "kind": "directly_extended_constant",
+            "name": "Key"
+          },
+          {
+            "assigned_value": "NoVal",
+            "config_line": 5,
+            "config_text": "NoVal = NoVal",
+            "declaration_line": 19,
+            "declaration_module": "KeyValueStore",
+            "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "declaration_text": "NoVal ==    \\* Choose something to represent the absence of a value.",
+            "kind": "exported_nullary_operator_override",
+            "name": "NoVal",
+            "nullary": true,
+            "self_assignment": true
+          },
+          {
+            "assigned_value": "{t1, t2, t3}",
+            "config_line": 4,
+            "config_text": "TxId = {t1, t2, t3}",
+            "declaration_line": 10,
+            "declaration_module": "KeyValueStore",
+            "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "declaration_text": "CONSTANTS   Key,            \\* The set of all keys.",
+            "kind": "directly_extended_constant",
+            "name": "TxId"
+          },
+          {
+            "assigned_value": "{v1, v2}",
+            "config_line": 3,
+            "config_text": "Val = {v1, v2}",
+            "declaration_line": 10,
+            "declaration_module": "KeyValueStore",
+            "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "declaration_text": "CONSTANTS   Key,            \\* The set of all keys.",
+            "kind": "directly_extended_constant",
+            "name": "Val"
+          },
+          {
+            "assigned_value": "missed",
+            "declaration_line": 13,
+            "declaration_module": "KeyValueStore",
+            "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "declaration_text": "VARIABLES   store,          \\* A data store mapping keys to values.",
+            "kind": "directly_extended_variable",
+            "name": "missed"
+          },
+          {
+            "assigned_value": "snapshotStore",
+            "declaration_line": 13,
+            "declaration_module": "KeyValueStore",
+            "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "declaration_text": "VARIABLES   store,          \\* A data store mapping keys to values.",
+            "kind": "directly_extended_variable",
+            "name": "snapshotStore"
+          },
+          {
+            "assigned_value": "store",
+            "declaration_line": 13,
+            "declaration_module": "KeyValueStore",
+            "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "declaration_text": "VARIABLES   store,          \\* A data store mapping keys to values.",
+            "kind": "directly_extended_variable",
+            "name": "store"
+          },
+          {
+            "assigned_value": "tx",
+            "declaration_line": 13,
+            "declaration_module": "KeyValueStore",
+            "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "declaration_text": "VARIABLES   store,          \\* A data store mapping keys to values.",
+            "kind": "directly_extended_variable",
+            "name": "tx"
+          },
+          {
+            "assigned_value": "written",
+            "declaration_line": 13,
+            "declaration_module": "KeyValueStore",
+            "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "declaration_text": "VARIABLES   store,          \\* A data store mapping keys to values.",
+            "kind": "directly_extended_variable",
+            "name": "written"
+          }
+        ],
+        "config_local_path": "upstream/specifications/KeyValueStore/MCKVSSafetySmall.cfg",
+        "config_sha256": "2360ddff6cac82d84a7077e35cd5e77e7acf81a5d37fc37bc10f335082854103",
+        "direct_local_modules": [
+          {
+            "module": "KeyValueStore",
+            "source_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "source_sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07"
+          }
+        ],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "MCKVS",
+            "source_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla",
+            "source_sha256": "4d66a40abeb29558b473770b736dc1bd16c841d9ac847b4644b36cd47d8c8962"
+          },
+          {
+            "module": "KeyValueStore",
+            "source_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "source_sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07"
+          }
+        ],
+        "scanned_local_modules": [
+          {
+            "module": "KeyValueStore",
+            "source_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "source_sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07"
+          },
+          {
+            "module": "MCKVS",
+            "source_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla",
+            "source_sha256": "4d66a40abeb29558b473770b736dc1bd16c841d9ac847b4644b36cd47d8c8962"
+          }
+        ],
+        "source_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla",
+        "source_sha256": "4d66a40abeb29558b473770b736dc1bd16c841d9ac847b4644b36cd47d8c8962"
+      },
+      "config_local_path": "upstream/specifications/KeyValueStore/MCKVSSafetySmall.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_substitutions": {},
+      "config_sha256": "2360ddff6cac82d84a7077e35cd5e77e7acf81a5d37fc37bc10f335082854103",
+      "config_upstream_path": "specifications/KeyValueStore/MCKVSSafetySmall.cfg",
+      "constants": [
+        "Key",
+        "TxId",
+        "Val"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-snapshot-isolation-key-value-store-uf9le27a/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-snapshot-isolation-key-value-store-uf9le27a/Solution.tla\nParsing file /tmp/tlabench-semantic-snapshot-isolation-key-value-store-uf9le27a/KeyValueStore.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-snapshot-isolation-key-value-store-uf9le27a/MCKVS.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/FiniteSets.tla\nSemantic processing of module KeyValueStore\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Solution\nSemantic processing of module MCKVS\nSemantic processing of module SemanticCandidateToOracle\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 122 and seed -7280289398620351128 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 85] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-snapshot-isolation-key-value-store-uf9le27a/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-snapshot-isolation-key-value-store-uf9le27a/Solution.tla\nParsing file /tmp/tlabench-semantic-snapshot-isolation-key-value-store-uf9le27a/KeyValueStore.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-snapshot-isolation-key-value-store-uf9le27a/MCKVS.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/FiniteSets.tla\nSemantic processing of module KeyValueStore\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Solution\nSemantic processing of module MCKVS\nSemantic processing of module SemanticCandidateToOracle\nStarting... (2026-07-21 01:25:19)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-07-21 01:25:19.\nProgress(11) at 2026-07-21 01:25:22: 498,547 states generated (498,547 s/min), 77,253 distinct states found (77,253 ds/min), 44,548 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 60.062703235000015,
+          "states_generated": null,
+          "verdict": "timeout"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-snapshot-isolation-key-value-store-uf9le27a/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-snapshot-isolation-key-value-store-uf9le27a/MCKVS.tla\nParsing file /tmp/tlabench-semantic-snapshot-isolation-key-value-store-uf9le27a/KeyValueStore.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-snapshot-isolation-key-value-store-uf9le27a/Solution.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/FiniteSets.tla\nSemantic processing of module KeyValueStore\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module MCKVS\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 101 and seed 6067056644929949232 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 27] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-snapshot-isolation-key-value-store-uf9le27a/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-snapshot-isolation-key-value-store-uf9le27a/MCKVS.tla\nParsing file /tmp/tlabench-semantic-snapshot-isolation-key-value-store-uf9le27a/KeyValueStore.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-snapshot-isolation-key-value-store-uf9le27a/Solution.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/FiniteSets.tla\nSemantic processing of module KeyValueStore\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module MCKVS\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\nStarting... (2026-07-21 01:24:19)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-07-21 01:24:19.\nProgress(11) at 2026-07-21 01:24:22: 450,281 states generated (450,281 s/min), 70,157 distinct states found (70,157 ds/min), 40,572 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 60.02459977699999,
+          "states_generated": null,
+          "verdict": "timeout"
+        }
+      },
+      "docker_returncode": 2,
+      "domain": "distributed",
+      "error": null,
+      "exported_constant_substitutions": {},
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 12,
+        "candidate_sha256": "76a08cdfbced090253568b80c08c1369848002f0127ba45ba55b6dad9bfaaf5f",
+        "from": "MCKVS",
+        "reversible_header_only": true,
+        "source_sha256": "4d66a40abeb29558b473770b736dc1bd16c841d9ac847b4644b36cd47d8c8962",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {
+        "Key": "{k1, k2}",
+        "TxId": "{t1, t2, t3}",
+        "Val": "{v1, v2}"
+      },
+      "inherited_variable_bindings": {
+        "missed": "missed",
+        "snapshotStore": "snapshotStore",
+        "store": "store",
+        "tx": "tx",
+        "written": "written"
+      },
+      "init_next_operator_evidence": {
+        "manifest": {
+          "path": "breadth-tasks/snapshot-isolation-key-value-store/breadth-task.yaml",
+          "sha256": "7d871f705bed26f162f1250037c79254c2b8f8b0353cd88ae656d4a8c050c4ae"
+        },
+        "mode": "source_grounded_sany_operator_export_v1",
+        "module_closure": [
+          {
+            "bytes": 5241,
+            "local_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "module": "KeyValueStore",
+            "sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07"
+          },
+          {
+            "bytes": 92,
+            "local_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla",
+            "module": "MCKVS",
+            "sha256": "4d66a40abeb29558b473770b736dc1bd16c841d9ac847b4644b36cd47d8c8962"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_alias": "ExportedInit",
+            "name": "Init",
+            "preflight_reference": "Init"
+          },
+          "next": {
+            "export_alias": "ExportedNext",
+            "name": "Next",
+            "preflight_reference": "Next"
+          }
+        },
+        "passed": true,
+        "preflight_module": {
+          "module": "SemanticOperatorExportPreflight",
+          "sha256": "93ccd6a861e855d2a14d913b218ae17dee60b67ba2e3bb3bc5e379c63e21e749"
+        },
+        "result": {
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "c18aa7a430634e6cd3ef4cdc5dbd64c84d84ee3d92b71628ca68088c29dc054d",
+          "timed_out": false
+        },
+        "root": {
+          "module": "MCKVS",
+          "source_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla",
+          "source_sha256": "4d66a40abeb29558b473770b736dc1bd16c841d9ac847b4644b36cd47d8c8962"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 13,
+              "declaration_module": "KeyValueStore",
+              "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+              "declaration_sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07",
+              "declaration_text": "VARIABLES   store,          \\* A data store mapping keys to values.",
+              "export_path": [
+                {
+                  "from": "MCKVS",
+                  "kind": "EXTENDS",
+                  "to": "KeyValueStore"
+                }
+              ],
+              "name": "store"
+            },
+            {
+              "declaration_line": 13,
+              "declaration_module": "KeyValueStore",
+              "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+              "declaration_sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07",
+              "declaration_text": "VARIABLES   store,          \\* A data store mapping keys to values.",
+              "export_path": [
+                {
+                  "from": "MCKVS",
+                  "kind": "EXTENDS",
+                  "to": "KeyValueStore"
+                }
+              ],
+              "name": "tx"
+            },
+            {
+              "declaration_line": 13,
+              "declaration_module": "KeyValueStore",
+              "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+              "declaration_sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07",
+              "declaration_text": "VARIABLES   store,          \\* A data store mapping keys to values.",
+              "export_path": [
+                {
+                  "from": "MCKVS",
+                  "kind": "EXTENDS",
+                  "to": "KeyValueStore"
+                }
+              ],
+              "name": "snapshotStore"
+            },
+            {
+              "declaration_line": 13,
+              "declaration_module": "KeyValueStore",
+              "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+              "declaration_sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07",
+              "declaration_text": "VARIABLES   store,          \\* A data store mapping keys to values.",
+              "export_path": [
+                {
+                  "from": "MCKVS",
+                  "kind": "EXTENDS",
+                  "to": "KeyValueStore"
+                }
+              ],
+              "name": "written"
+            },
+            {
+              "declaration_line": 13,
+              "declaration_module": "KeyValueStore",
+              "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+              "declaration_sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07",
+              "declaration_text": "VARIABLES   store,          \\* A data store mapping keys to values.",
+              "export_path": [
+                {
+                  "from": "MCKVS",
+                  "kind": "EXTENDS",
+                  "to": "KeyValueStore"
+                }
+              ],
+              "name": "missed"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "store",
+            "tx",
+            "snapshotStore",
+            "written",
+            "missed"
+          ]
+        },
+        "toolchain": {
+          "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+          "sany_class": "tla2sany.SANY"
+        }
+      },
+      "manifest_path": "breadth-tasks/snapshot-isolation-key-value-store/breadth-task.yaml",
+      "module_name": "MCKVS",
+      "nullary_operator_overrides": {
+        "NoVal": "NoVal"
+      },
+      "official_pass": null,
+      "operator_export_candidate_rank": 2,
+      "package_path": "breadth-tasks/snapshot-isolation-key-value-store",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANTS\n    Key = {k1, k2}\n    Val = {v1, v2}\n    TxId = {t1, t2, t3}\n    NoVal = NoVal",
+        "constants_only_sha256": "036dac8276b09b247e56dade77663bcd2d589627f51b70ad595d46ef50cc38cd",
+        "source_config_local_path": "upstream/specifications/KeyValueStore/MCKVSSafetySmall.cfg",
+        "source_config_sha256": "2360ddff6cac82d84a7077e35cd5e77e7acf81a5d37fc37bc10f335082854103",
+        "source_config_upstream_path": "specifications/KeyValueStore/MCKVSSafetySmall.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": false,
+      "semantic_pass": null,
+      "source_bytes": 92,
+      "source_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla",
+      "source_sha256": "4d66a40abeb29558b473770b736dc1bd16c841d9ac847b4644b36cd47d8c8962",
+      "task_id": "snapshot-isolation-key-value-store",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "store",
+        "tx",
+        "snapshotStore",
+        "written",
+        "missed"
+      ]
+    }
+  ]
+}
