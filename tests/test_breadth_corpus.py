@@ -44,6 +44,9 @@ RETIRED_REPLACED_TASKS = {
     "nonblocking-atomic-commit-state-model",
     "zookeeper-system-3-7",
     "zookeeper-zab",
+    "cometbft-light-client-accountability",
+    "cometbft-light-client-attacks",
+    "cometbft-light-client-detection",
 }
 
 
@@ -81,8 +84,8 @@ def test_selected_breadth_corpus_is_prompt_ready_and_quota_accounted() -> None:
         if task.source.license.identifier == "license_pending_private_calibration_only":
             provisional.add(task.task_id)
 
-    assert len(manifests) == 157
-    assert domains == {"distributed": 93, "concurrent": 64}
+    assert len(manifests) == 160
+    assert domains == {"distributed": 96, "concurrent": 64}
     assert categories["scheduling_work_stealing_barriers"] == 12
     assert categories["persistent_recoverable_concurrency"] == 6
     assert categories["weak_memory"] == 6

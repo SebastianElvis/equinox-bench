@@ -23,7 +23,7 @@ from tla_agent_bench.io import load_model  # noqa: E402
 
 OUTPUT = ROOT / "registry" / "scored-slate.yaml"
 GENERATED_AT = "2026-07-21"
-EXPECTED_PACKAGE_COUNT = 157
+EXPECTED_PACKAGE_COUNT = 160
 EXPECTED_SCORED_COUNT = 150
 EXPECTED_PROVISIONAL_LICENSE_COUNT = 6
 HARD_PILOT_SIZE = 24
@@ -41,6 +41,11 @@ REPLACEMENTS = {
     ),
     "zookeeper-system-3-7": "sdp-zero-trust-access-protocol",
     "zookeeper-zab": "cf1s-one-step-crash-consensus",
+    "cometbft-light-client-accountability": "evolv-bft-byzantine-core",
+    "cometbft-light-client-attacks": (
+        "wasp-asynchronous-verifiable-secret-sharing"
+    ),
+    "cometbft-light-client-detection": "wasp-bracha-reliable-broadcast",
 }
 RETIRED_REPLACED_IDS = tuple(sorted(REPLACEMENTS))
 VSR_ANCHORS = (
