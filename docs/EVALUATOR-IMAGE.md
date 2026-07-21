@@ -5,17 +5,17 @@
 The current evaluator image is:
 
 ```text
-tla-agent-bench@sha256:29a044c7a5f1cfae6b25e7d010333e0da2ea525eec4d391c53a5afe6531367af
+tla-agent-bench@sha256:05940031580ef2166ae44126ef5ea97e51fe4e058323f9be9ac29655e6d4b1ae
 ```
 
 Its Docker image ID and local repository digest are the same SHA-256 value.
 The image is tagged `tla-agent-bench:local` and
 `tla-agent-bench:semantic-current`. It was built on 2026-07-22 from source
-commit `9c00729` (`Audit fresh distributed TLA sources`). The build context
+commit `6b9fe06` (`Refresh lifecycle at sixty-nine exact bindings`). The build context
 was created with `git archive`, so uncommitted workspace files were excluded.
 
-This pin replaces the historical local image
-`sha256:e75f372fb3d5c3ed190e84c380d956e02ba16eba977102f161bb7ab2c8e07a6d`.
+This pin replaces local image
+`sha256:29a044c7a5f1cfae6b25e7d010333e0da2ea525eec4d391c53a5afe6531367af`.
 The current image includes the latest semantic evaluator, breadth-agent runner,
 diagnostic resource controls, and deterministic lifecycle support from HEAD.
 
@@ -35,7 +35,7 @@ capabilities, a PID limit, and explicit CPU and memory limits.
 ## Reproduction and inspection
 
 ```sh
-git checkout 9c00729
+git checkout 6b9fe06
 docker build -f docker/Dockerfile -t tla-agent-bench:local .
 docker tag tla-agent-bench:local tla-agent-bench:semantic-current
 docker image inspect tla-agent-bench:local --format '{{.Id}}'
@@ -44,21 +44,23 @@ docker image inspect tla-agent-bench:local --format '{{.Id}}'
 The expected inspection result is:
 
 ```text
-sha256:29a044c7a5f1cfae6b25e7d010333e0da2ea525eec4d391c53a5afe6531367af
+sha256:05940031580ef2166ae44126ef5ea97e51fe4e058323f9be9ac29655e6d4b1ae
 ```
 
-The sandbox, agent-runner, toolchain, contract, curation, registry, result,
-statistics, and trace regression suites pass at this source revision.
-Exact-image Red Belly goldens at task digest
+Focused config-binding, semantic-engine, promotion, frontier-freezing, and
+lifecycle tests pass at this source revision. The full release suite must run
+again after the scored set is frozen.
+
+Historical exact-image Red Belly goldens at task digest
 `sha256:6cff414a3d6bea5c9f0a5dbb98e4a72d7f4de6815c60a73659a98eb5ca71aae5`
-pass all ten gates with eight TLC workers:
+passed all ten gates with eight TLC workers on the prior pinned image:
 
 - direct TLA+ result SHA-256
   `e0088a992c69bc91268effaba2d642f4d68784844002768f835a0dc94b396b35`;
 - genuine PlusCal result SHA-256
   `43f013073fc0b2798059c3d0465aa5de9f99304b36009769a537ee8e1809d7f1`.
 
-The direct small execution and both refinement directions each exhaust
+Those historical direct executions and both refinement directions each exhaust
 817,284 distinct states in 55–63 seconds. The PlusCal small execution remains
 under the public 120-second limit; its generated two-model refinement uses the
 separate derived allowance. Both modes admit all 28 scored positive checks,

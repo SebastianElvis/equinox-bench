@@ -1593,6 +1593,11 @@ sharing private scored lineages.
   builder now verifies every evidence path and SHA-256 hash at committed
   `HEAD`, requires two distinct reviewers and all eleven checks for acceptance,
   and removes `calibration_not_accepted` only for a valid accepted decision.
+- [x] Rebuild the semantic evaluator from clean committed `HEAD` after the
+  config-adapter changes. The local content pin is
+  `sha256:05940031580ef2166ae44126ef5ea97e51fe4e058323f9be9ac29655e6d4b1ae`
+  from commit `6b9fe06`; uncommitted workspace files were excluded with
+  `git archive`.
 - [x] Complete the first artifact-only Sol/Fable semantic pilot on the retained
   fully scored upstream-derived tasks.
 - [x] Add deterministic, network-disabled automatic gold probing and promote
