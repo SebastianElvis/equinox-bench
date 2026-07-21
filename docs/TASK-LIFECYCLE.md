@@ -30,6 +30,19 @@ configuration but still lack a semantic binding.
 Simple diagnostics are always diagnostic only. They never count as semantic
 correctness or an official task pass.
 
+### Frontier diagnostics
+
+- `not_recorded`: no committed frontier-agent report exists.
+- `completed`: the agent run completed and produced its declared package.
+- `agent_error`: the agent stopped without completing for a model-side reason.
+- `infrastructure_error`: the service, CLI, sandbox, or evaluator failed. This
+  is not an agent correctness failure.
+- `timeout`: the run reached its wall-time limit.
+
+Each run records its agent, model, seed, duration, tokens, tool calls, package
+presence, termination reason, and a hash-linked raw run record. Frontier
+diagnostics remain separate from calibration and official scoring.
+
 ### Mechanical binding
 
 - `absent`: no semantic contract is committed.

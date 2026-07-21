@@ -47,7 +47,7 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         },
         "semantic_blockers": {
             "missing_imported_config": 10,
-            "missing_observable_interface": 104,
+            "missing_observable_interface": 103,
             "missing_finite_evaluation_dossier": 89,
             "missing_semantic_contract": 76,
         },
@@ -61,6 +61,10 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
                 "runtime_verified": 1,
             },
             "simple_diagnostics": {"not_run": 149, "partial": 1},
+            "frontier_diagnostics": {
+                "infrastructure_error": 1,
+                "not_recorded": 149,
+            },
             "mechanical_binding": {
                 "absent": 76,
                 "exact": 1,
@@ -174,6 +178,9 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     assert tcp["simple_diagnostics"]["gates"][
         "required_action_reachability"
     ] == "not_run"
+    assert tcp["frontier_diagnostics"]["state"] == "infrastructure_error"
+    assert tcp["frontier_diagnostics"]["runs"][0]["model"] == "claude-fable-5"
+    assert tcp["frontier_diagnostics"]["runs"][0]["tokens_used"] == 34736
     assert tcp["mechanical_binding"]["state"] == "exact"
     assert tcp["exact_source_identity"]["state"] == "exact_config_pass"
     assert tcp["calibration"]["state"] == "not_started"

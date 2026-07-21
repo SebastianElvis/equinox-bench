@@ -822,6 +822,10 @@ the entire benchmark is finished.
   `A`, `B`, and substituted constant `Peers`; the same rule repaired five older
   generated interfaces. The generator remains fail closed and does not infer
   protocol semantics.
+- [x] Run TCP with Claude Code and Fable 5 seed 1 under the staged policy. The
+  service connection closed after 613.658 seconds, 34,736 tokens, and two tool
+  calls, before `Solution.tla` was produced. Record this as a hash-linked
+  infrastructure error, not as an agent failure or semantic verdict.
 - [x] The only untried strictly smaller configuration among 38 exact-retry
   candidates was Safra's upstream `EWD998Small.cfg` (`N = 3` instead of 4).
   Its missing CommunityModules closure was recovered byte-for-byte; both

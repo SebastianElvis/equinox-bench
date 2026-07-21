@@ -50,6 +50,7 @@ BLOCKER_ORDER = (
     "missing_semantic_contract",
 )
 SIMPLE_REPORT = re.compile(r"^registry/simple-evaluator-.+-v[0-9]+\.json$")
+FRONTIER_REPORT = re.compile(r"^registry/frontier-diagnostic-.+-v[0-9]+\.json$")
 IDENTITY_REPORT = re.compile(r"^registry/declared-surface-.+\.json$")
 
 
@@ -110,6 +111,35 @@ def _simple_reports(head_paths: set[str]) -> dict[str, list[dict[str, Any]]]:
             or payload.get("official_pass", "missing") is not None
         ):
             raise ValueError(f"invalid simple diagnostic report: {path}")
+        reports.setdefault(task_id, []).append(
+            {"payload": payload, "report": _report_ref(path, content)}
+        )
+    return reports
+
+
+def _frontier_reports(head_paths: set[str]) -> dict[str, list[dict[str, Any]]]:
+    reports: dict[str, list[dict[str, Any]]] = {}
+    allowed_states = {"completed", "agent_error", "infrastructure_error", "timeout"}
+    for path in sorted(item for item in head_paths if FRONTIER_REPORT.fullmatch(item)):
+        content = _git_head_blob(ROOT, path)
+        payload = _load_json_bytes(content, label=path)
+        task_id = payload.get("task_id")
+        status = payload.get("status")
+        raw_run = payload.get("raw_run")
+        if (
+            not isinstance(task_id, str)
+            or status not in allowed_states
+            or payload.get("kind") != "frontier_agent_diagnostic"
+            or payload.get("diagnostic_only") is not True
+            or payload.get("official_pass", "missing") is not None
+            or not isinstance(raw_run, dict)
+            or not isinstance(raw_run.get("path"), str)
+            or not isinstance(raw_run.get("sha256"), str)
+            or raw_run["path"] not in head_paths
+            or _sha256_bytes(_git_head_blob(ROOT, raw_run["path"]))
+            != raw_run["sha256"]
+        ):
+            raise ValueError(f"invalid frontier diagnostic report: {path}")
         reports.setdefault(task_id, []).append(
             {"payload": payload, "report": _report_ref(path, content)}
         )
@@ -236,6 +266,7 @@ def _record(
     slate_record: dict[str, Any],
     head_paths: set[str],
     simple_reports: dict[str, list[dict[str, Any]]],
+    frontier_reports: dict[str, list[dict[str, Any]]],
     identity_reports: dict[str, list[dict[str, Any]]],
     property_records: dict[str, dict[str, Any]],
 ) -> dict[str, Any]:
@@ -329,6 +360,23 @@ def _record(
     simple_state = "partial" if source_smoke_pass else (
         "fail" if simple is not None else "not_run"
     )
+    frontier_candidates = frontier_reports.get(task_id, [])
+    frontier_runs = [
+        {
+            "agent": item["payload"]["agent"],
+            "model": item["payload"]["model"],
+            "seed": item["payload"]["seed"],
+            "status": item["payload"]["status"],
+            "termination_reason": item["payload"]["termination_reason"],
+            "duration_seconds": item["payload"]["duration_seconds"],
+            "tokens_used": item["payload"]["tokens_used"],
+            "tool_calls": item["payload"]["tool_calls"],
+            "candidate_present": item["payload"]["candidate_present"],
+            "report": item["report"],
+        }
+        for item in frontier_candidates
+    ]
+    frontier_state = frontier_runs[-1]["status"] if frontier_runs else "not_recorded"
 
     matching_identity = [
         item
@@ -448,8 +496,8 @@ def _record(
                 "report": simple["report"] if simple is not None else None,
             },
             "frontier_diagnostics": {
-                "state": "not_recorded",
-                "runs": [],
+                "state": frontier_state,
+                "runs": frontier_runs,
             },
             "mechanical_binding": {
                 "state": mechanical_state,
@@ -528,6 +576,10 @@ def validate_inventory(data: dict[str, Any]) -> None:
             record["lifecycle"]["simple_diagnostics"]["state"]
             for record in records
         ),
+        "frontier_diagnostics": Counter(
+            record["lifecycle"]["frontier_diagnostics"]["state"]
+            for record in records
+        ),
         "mechanical_binding": Counter(
             record["lifecycle"]["mechanical_binding"]["state"]
             for record in records
@@ -586,6 +638,7 @@ def build_inventory(root: Path = ROOT) -> dict[str, Any]:
         item["task_id"]: item for item in property_audit.get("tasks", [])
     }
     simple_reports = _simple_reports(head_paths)
+    frontier_reports = _frontier_reports(head_paths)
     identity_reports = _identity_reports(head_paths)
 
     records = [
@@ -593,6 +646,7 @@ def build_inventory(root: Path = ROOT) -> dict[str, Any]:
             record,
             head_paths,
             simple_reports,
+            frontier_reports,
             identity_reports,
             property_records,
         )
@@ -612,6 +666,10 @@ def build_inventory(root: Path = ROOT) -> dict[str, Any]:
         ),
         "simple_diagnostics": Counter(
             record["lifecycle"]["simple_diagnostics"]["state"]
+            for record in records
+        ),
+        "frontier_diagnostics": Counter(
+            record["lifecycle"]["frontier_diagnostics"]["state"]
             for record in records
         ),
         "mechanical_binding": Counter(

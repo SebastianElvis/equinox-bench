@@ -42,6 +42,9 @@ summary:
     simple_diagnostics:
       not_run: 149
       partial: 1
+    frontier_diagnostics:
+      infrastructure_error: 1
+      not_recorded: 149
     mechanical_binding:
       absent: 76
       exact: 1
@@ -11548,8 +11551,20 @@ tasks:
         basic_non_vacuity: pass
       report: *id133
     frontier_diagnostics:
-      state: not_recorded
-      runs: []
+      state: infrastructure_error
+      runs:
+      - agent: claude
+        model: claude-fable-5
+        seed: 1
+        status: infrastructure_error
+        termination_reason: agent_api_error
+        duration_seconds: 613.658
+        tokens_used: 34736
+        tool_calls: 2
+        candidate_present: false
+        report:
+          path: registry/frontier-diagnostic-tcp-connection-establishment-fable-seed1-v1.json
+          sha256: 6dc6b393ce66097f15fed0f1c27d7f5cf63fa0c45f964f9e6ed1afad7a9fc46a
     mechanical_binding:
       state: exact
       contract: *id134
