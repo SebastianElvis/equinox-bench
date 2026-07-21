@@ -97,7 +97,7 @@ def test_generated_audit_matches_scored_slate_and_independent_reviews() -> None:
         (ROOT / "registry" / "upstream-property-audit-v1.yaml").read_text()
     )
     assert combined == module.build(generated_at="2026-07-21")
-    assert combined["summary"]["tasks_requiring_manual_or_replacement_review"] == 10
+    assert combined["summary"]["tasks_requiring_manual_or_replacement_review"] == 0
 
     combined_classes = {
         item["task_id"]: item["classification"] for item in combined["tasks"]

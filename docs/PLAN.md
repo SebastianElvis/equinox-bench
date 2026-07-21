@@ -2,7 +2,7 @@
 
 **Document status:** living design specification
 
-**Last updated:** 2026-07-21
+**Last updated:** 2026-07-22
 
 **Repository:** private, incremental development on `main`
 
@@ -30,9 +30,9 @@ The planned release contains:
 - three independent pass@1 runs per task as the official measurement;
 - pass@3 and gate-level diagnostics as secondary measurements.
 
-The breadth registry now contains 180 upstream-derived packages. The scored
+The breadth registry now contains 183 upstream-derived packages. The scored
 slate selects exactly 150: 91 distributed and 59 concurrent tasks. Four
-packages are reserves and 26 replaced packages remain only as audit history.
+packages are reserves and 29 replaced packages remain only as audit history.
 The selection differs from the initial 90/60 target by one task. This small
 change removed every unlicensed or source-ineligible placeholder, including
 the six weak-memory placeholders for which repeated searches found no ready
@@ -1038,6 +1038,12 @@ the entire benchmark is finished.
   Privilege passes the standard diagnostic. The larger single-value Spire run
   passes unchanged at the 600-second tier with 697,505 generated and 116,708
   distinct states. Both remain calibration TODOs and count as one lineage.
+- [x] Replace three failing scored sources with the ready qspinlock and Spire
+  packages. `linux-qspinlock` replaces the Disruptor MPMC Apalache surface;
+  the two Spire safety surfaces replace the CCF and etcd Raft surfaces. The
+  scored slate remains exactly 150 tasks, with 91 distributed and 59
+  concurrent tasks. Readiness takes priority over the old category targets:
+  mutual exclusion now has 15 tasks and concurrent data structures has 13.
 - [x] Complete the second transaction/storage and memory-reclamation GitHub
   search. The human-authored Succinct Atomic Swap model and the minimalstdlib
   lock-free skip-list reclamation model pass every strict source gate with
