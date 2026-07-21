@@ -1,0 +1,990 @@
+{
+  "artifact_kind": "bounded_projected_trace_basis",
+  "claims": {
+    "machine_extracted_from_exhausted_oracle_graph": true,
+    "official_benchmark_pass": null,
+    "unbounded_completeness": false
+  },
+  "determinism": {
+    "fingerprint_polynomial_index": 0,
+    "seed": 20260721,
+    "trace_order": "breadth_first_sorted_action_target",
+    "workers": 1
+  },
+  "diagnostic_only": true,
+  "exhaustion": {
+    "distinct_raw_states": 17,
+    "search_depth": 5,
+    "states_generated": 22,
+    "states_left_on_queue": 0
+  },
+  "limits": {
+    "fail_closed_on_timeout_or_truncation": true,
+    "max_graph_bytes": 16777216,
+    "max_raw_states": 1000,
+    "max_trace_depth": 12,
+    "requested_positive_traces": 20,
+    "timeout_seconds": 120
+  },
+  "official_pass": null,
+  "positive_traces": [
+    {
+      "initial_state_id": "s-0f4bedabd84fe4457b55",
+      "steps": [
+        {
+          "action": "ScanChoose",
+          "from_state_id": "s-0f4bedabd84fe4457b55",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 0, p4 |-> 0]",
+            "phase": "[p2 |-> \"idle\", p4 |-> \"scanned\"]"
+          },
+          "to_state_id": "s-efe0a6ada730f35e8794"
+        }
+      ],
+      "trace_id": "positive-001"
+    },
+    {
+      "initial_state_id": "s-0f4bedabd84fe4457b55",
+      "steps": [
+        {
+          "action": "ScanChoose",
+          "from_state_id": "s-0f4bedabd84fe4457b55",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 0, p4 |-> 0]",
+            "phase": "[p2 |-> \"scanned\", p4 |-> \"idle\"]"
+          },
+          "to_state_id": "s-8f537725f52015e5c4c7"
+        }
+      ],
+      "trace_id": "positive-002"
+    },
+    {
+      "initial_state_id": "s-0f4bedabd84fe4457b55",
+      "steps": [
+        {
+          "action": "ScanChoose",
+          "from_state_id": "s-0f4bedabd84fe4457b55",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 2, p4 |-> 0]",
+            "phase": "[p2 |-> \"scanned\", p4 |-> \"idle\"]"
+          },
+          "to_state_id": "s-e1dc0c143c5fc4a6b506"
+        }
+      ],
+      "trace_id": "positive-003"
+    },
+    {
+      "initial_state_id": "s-0f4bedabd84fe4457b55",
+      "steps": [
+        {
+          "action": "ScanChoose",
+          "from_state_id": "s-0f4bedabd84fe4457b55",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 0, p4 |-> 0]",
+            "phase": "[p2 |-> \"idle\", p4 |-> \"scanned\"]"
+          },
+          "to_state_id": "s-efe0a6ada730f35e8794"
+        },
+        {
+          "action": "CasPost",
+          "from_state_id": "s-efe0a6ada730f35e8794",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 1 @@ 2 :> 2 @@ 3 :> 3)",
+            "claim": "(0 :> \"p4\" @@ 1 :> \"p4\" @@ 2 :> \"p4\" @@ 3 :> \"p4\")",
+            "myBase": "[p2 |-> 0, p4 |-> 0]",
+            "phase": "[p2 |-> \"idle\", p4 |-> \"claimed\"]"
+          },
+          "to_state_id": "s-6d4d1470bbbe1b61992c"
+        }
+      ],
+      "trace_id": "positive-004"
+    },
+    {
+      "initial_state_id": "s-0f4bedabd84fe4457b55",
+      "steps": [
+        {
+          "action": "ScanChoose",
+          "from_state_id": "s-0f4bedabd84fe4457b55",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 0, p4 |-> 0]",
+            "phase": "[p2 |-> \"idle\", p4 |-> \"scanned\"]"
+          },
+          "to_state_id": "s-efe0a6ada730f35e8794"
+        },
+        {
+          "action": "ScanChoose",
+          "from_state_id": "s-efe0a6ada730f35e8794",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 0, p4 |-> 0]",
+            "phase": "[p2 |-> \"scanned\", p4 |-> \"scanned\"]"
+          },
+          "to_state_id": "s-709329f8df1cbc5d1729"
+        }
+      ],
+      "trace_id": "positive-005"
+    },
+    {
+      "initial_state_id": "s-0f4bedabd84fe4457b55",
+      "steps": [
+        {
+          "action": "ScanChoose",
+          "from_state_id": "s-0f4bedabd84fe4457b55",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 0, p4 |-> 0]",
+            "phase": "[p2 |-> \"idle\", p4 |-> \"scanned\"]"
+          },
+          "to_state_id": "s-efe0a6ada730f35e8794"
+        },
+        {
+          "action": "ScanChoose",
+          "from_state_id": "s-efe0a6ada730f35e8794",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 2, p4 |-> 0]",
+            "phase": "[p2 |-> \"scanned\", p4 |-> \"scanned\"]"
+          },
+          "to_state_id": "s-395c8161627dd0d02d84"
+        }
+      ],
+      "trace_id": "positive-006"
+    },
+    {
+      "initial_state_id": "s-0f4bedabd84fe4457b55",
+      "steps": [
+        {
+          "action": "ScanChoose",
+          "from_state_id": "s-0f4bedabd84fe4457b55",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 0, p4 |-> 0]",
+            "phase": "[p2 |-> \"scanned\", p4 |-> \"idle\"]"
+          },
+          "to_state_id": "s-8f537725f52015e5c4c7"
+        },
+        {
+          "action": "CasPost",
+          "from_state_id": "s-8f537725f52015e5c4c7",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 1 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"p2\" @@ 1 :> \"p2\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 0, p4 |-> 0]",
+            "phase": "[p2 |-> \"claimed\", p4 |-> \"idle\"]"
+          },
+          "to_state_id": "s-3d5413ef0a71d733cf34"
+        }
+      ],
+      "trace_id": "positive-007"
+    },
+    {
+      "initial_state_id": "s-0f4bedabd84fe4457b55",
+      "steps": [
+        {
+          "action": "ScanChoose",
+          "from_state_id": "s-0f4bedabd84fe4457b55",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 0, p4 |-> 0]",
+            "phase": "[p2 |-> \"scanned\", p4 |-> \"idle\"]"
+          },
+          "to_state_id": "s-8f537725f52015e5c4c7"
+        },
+        {
+          "action": "ScanChoose",
+          "from_state_id": "s-8f537725f52015e5c4c7",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 0, p4 |-> 0]",
+            "phase": "[p2 |-> \"scanned\", p4 |-> \"scanned\"]"
+          },
+          "to_state_id": "s-709329f8df1cbc5d1729"
+        }
+      ],
+      "trace_id": "positive-008"
+    },
+    {
+      "initial_state_id": "s-0f4bedabd84fe4457b55",
+      "steps": [
+        {
+          "action": "ScanChoose",
+          "from_state_id": "s-0f4bedabd84fe4457b55",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 2, p4 |-> 0]",
+            "phase": "[p2 |-> \"scanned\", p4 |-> \"idle\"]"
+          },
+          "to_state_id": "s-e1dc0c143c5fc4a6b506"
+        },
+        {
+          "action": "CasPost",
+          "from_state_id": "s-e1dc0c143c5fc4a6b506",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 1)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"p2\" @@ 3 :> \"p2\")",
+            "myBase": "[p2 |-> 2, p4 |-> 0]",
+            "phase": "[p2 |-> \"claimed\", p4 |-> \"idle\"]"
+          },
+          "to_state_id": "s-b9cca3f684df7c62dd08"
+        }
+      ],
+      "trace_id": "positive-009"
+    },
+    {
+      "initial_state_id": "s-0f4bedabd84fe4457b55",
+      "steps": [
+        {
+          "action": "ScanChoose",
+          "from_state_id": "s-0f4bedabd84fe4457b55",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 2, p4 |-> 0]",
+            "phase": "[p2 |-> \"scanned\", p4 |-> \"idle\"]"
+          },
+          "to_state_id": "s-e1dc0c143c5fc4a6b506"
+        },
+        {
+          "action": "ScanChoose",
+          "from_state_id": "s-e1dc0c143c5fc4a6b506",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 2, p4 |-> 0]",
+            "phase": "[p2 |-> \"scanned\", p4 |-> \"scanned\"]"
+          },
+          "to_state_id": "s-395c8161627dd0d02d84"
+        }
+      ],
+      "trace_id": "positive-010"
+    },
+    {
+      "initial_state_id": "s-0f4bedabd84fe4457b55",
+      "steps": [
+        {
+          "action": "ScanChoose",
+          "from_state_id": "s-0f4bedabd84fe4457b55",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 0, p4 |-> 0]",
+            "phase": "[p2 |-> \"idle\", p4 |-> \"scanned\"]"
+          },
+          "to_state_id": "s-efe0a6ada730f35e8794"
+        },
+        {
+          "action": "CasPost",
+          "from_state_id": "s-efe0a6ada730f35e8794",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 1 @@ 2 :> 2 @@ 3 :> 3)",
+            "claim": "(0 :> \"p4\" @@ 1 :> \"p4\" @@ 2 :> \"p4\" @@ 3 :> \"p4\")",
+            "myBase": "[p2 |-> 0, p4 |-> 0]",
+            "phase": "[p2 |-> \"idle\", p4 |-> \"claimed\"]"
+          },
+          "to_state_id": "s-6d4d1470bbbe1b61992c"
+        },
+        {
+          "action": "GiveUp",
+          "from_state_id": "s-6d4d1470bbbe1b61992c",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 1 @@ 2 :> 2 @@ 3 :> 3)",
+            "claim": "(0 :> \"p4\" @@ 1 :> \"p4\" @@ 2 :> \"p4\" @@ 3 :> \"p4\")",
+            "myBase": "[p2 |-> 0, p4 |-> 0]",
+            "phase": "[p2 |-> \"done\", p4 |-> \"claimed\"]"
+          },
+          "to_state_id": "s-07e6990bb862941ce964"
+        }
+      ],
+      "trace_id": "positive-011"
+    },
+    {
+      "initial_state_id": "s-0f4bedabd84fe4457b55",
+      "steps": [
+        {
+          "action": "ScanChoose",
+          "from_state_id": "s-0f4bedabd84fe4457b55",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 0, p4 |-> 0]",
+            "phase": "[p2 |-> \"idle\", p4 |-> \"scanned\"]"
+          },
+          "to_state_id": "s-efe0a6ada730f35e8794"
+        },
+        {
+          "action": "ScanChoose",
+          "from_state_id": "s-efe0a6ada730f35e8794",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 0, p4 |-> 0]",
+            "phase": "[p2 |-> \"scanned\", p4 |-> \"scanned\"]"
+          },
+          "to_state_id": "s-709329f8df1cbc5d1729"
+        },
+        {
+          "action": "CasPost",
+          "from_state_id": "s-709329f8df1cbc5d1729",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 1 @@ 2 :> 2 @@ 3 :> 3)",
+            "claim": "(0 :> \"p4\" @@ 1 :> \"p4\" @@ 2 :> \"p4\" @@ 3 :> \"p4\")",
+            "myBase": "[p2 |-> 0, p4 |-> 0]",
+            "phase": "[p2 |-> \"scanned\", p4 |-> \"claimed\"]"
+          },
+          "to_state_id": "s-817518c02206243ce4c7"
+        }
+      ],
+      "trace_id": "positive-012"
+    },
+    {
+      "initial_state_id": "s-0f4bedabd84fe4457b55",
+      "steps": [
+        {
+          "action": "ScanChoose",
+          "from_state_id": "s-0f4bedabd84fe4457b55",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 0, p4 |-> 0]",
+            "phase": "[p2 |-> \"idle\", p4 |-> \"scanned\"]"
+          },
+          "to_state_id": "s-efe0a6ada730f35e8794"
+        },
+        {
+          "action": "ScanChoose",
+          "from_state_id": "s-efe0a6ada730f35e8794",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 0, p4 |-> 0]",
+            "phase": "[p2 |-> \"scanned\", p4 |-> \"scanned\"]"
+          },
+          "to_state_id": "s-709329f8df1cbc5d1729"
+        },
+        {
+          "action": "CasPost",
+          "from_state_id": "s-709329f8df1cbc5d1729",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 1 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"p2\" @@ 1 :> \"p2\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 0, p4 |-> 0]",
+            "phase": "[p2 |-> \"claimed\", p4 |-> \"scanned\"]"
+          },
+          "to_state_id": "s-55777baf669c19ea59b3"
+        }
+      ],
+      "trace_id": "positive-013"
+    },
+    {
+      "initial_state_id": "s-0f4bedabd84fe4457b55",
+      "steps": [
+        {
+          "action": "ScanChoose",
+          "from_state_id": "s-0f4bedabd84fe4457b55",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 0, p4 |-> 0]",
+            "phase": "[p2 |-> \"idle\", p4 |-> \"scanned\"]"
+          },
+          "to_state_id": "s-efe0a6ada730f35e8794"
+        },
+        {
+          "action": "ScanChoose",
+          "from_state_id": "s-efe0a6ada730f35e8794",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 2, p4 |-> 0]",
+            "phase": "[p2 |-> \"scanned\", p4 |-> \"scanned\"]"
+          },
+          "to_state_id": "s-395c8161627dd0d02d84"
+        },
+        {
+          "action": "CasPost",
+          "from_state_id": "s-395c8161627dd0d02d84",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 1)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"p2\" @@ 3 :> \"p2\")",
+            "myBase": "[p2 |-> 2, p4 |-> 0]",
+            "phase": "[p2 |-> \"claimed\", p4 |-> \"scanned\"]"
+          },
+          "to_state_id": "s-5607540b726b665c357c"
+        }
+      ],
+      "trace_id": "positive-014"
+    },
+    {
+      "initial_state_id": "s-0f4bedabd84fe4457b55",
+      "steps": [
+        {
+          "action": "ScanChoose",
+          "from_state_id": "s-0f4bedabd84fe4457b55",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 0, p4 |-> 0]",
+            "phase": "[p2 |-> \"idle\", p4 |-> \"scanned\"]"
+          },
+          "to_state_id": "s-efe0a6ada730f35e8794"
+        },
+        {
+          "action": "ScanChoose",
+          "from_state_id": "s-efe0a6ada730f35e8794",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 2, p4 |-> 0]",
+            "phase": "[p2 |-> \"scanned\", p4 |-> \"scanned\"]"
+          },
+          "to_state_id": "s-395c8161627dd0d02d84"
+        },
+        {
+          "action": "CasPost",
+          "from_state_id": "s-395c8161627dd0d02d84",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 1 @@ 2 :> 2 @@ 3 :> 3)",
+            "claim": "(0 :> \"p4\" @@ 1 :> \"p4\" @@ 2 :> \"p4\" @@ 3 :> \"p4\")",
+            "myBase": "[p2 |-> 2, p4 |-> 0]",
+            "phase": "[p2 |-> \"scanned\", p4 |-> \"claimed\"]"
+          },
+          "to_state_id": "s-a541e388331e8f98fc05"
+        }
+      ],
+      "trace_id": "positive-015"
+    },
+    {
+      "initial_state_id": "s-0f4bedabd84fe4457b55",
+      "steps": [
+        {
+          "action": "ScanChoose",
+          "from_state_id": "s-0f4bedabd84fe4457b55",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 0, p4 |-> 0]",
+            "phase": "[p2 |-> \"scanned\", p4 |-> \"idle\"]"
+          },
+          "to_state_id": "s-8f537725f52015e5c4c7"
+        },
+        {
+          "action": "CasPost",
+          "from_state_id": "s-8f537725f52015e5c4c7",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 1 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"p2\" @@ 1 :> \"p2\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 0, p4 |-> 0]",
+            "phase": "[p2 |-> \"claimed\", p4 |-> \"idle\"]"
+          },
+          "to_state_id": "s-3d5413ef0a71d733cf34"
+        },
+        {
+          "action": "GiveUp",
+          "from_state_id": "s-3d5413ef0a71d733cf34",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 1 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"p2\" @@ 1 :> \"p2\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 0, p4 |-> 0]",
+            "phase": "[p2 |-> \"claimed\", p4 |-> \"done\"]"
+          },
+          "to_state_id": "s-0ba536ffa1f31e595290"
+        }
+      ],
+      "trace_id": "positive-016"
+    },
+    {
+      "initial_state_id": "s-0f4bedabd84fe4457b55",
+      "steps": [
+        {
+          "action": "ScanChoose",
+          "from_state_id": "s-0f4bedabd84fe4457b55",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 0, p4 |-> 0]",
+            "phase": "[p2 |-> \"scanned\", p4 |-> \"idle\"]"
+          },
+          "to_state_id": "s-8f537725f52015e5c4c7"
+        },
+        {
+          "action": "ScanChoose",
+          "from_state_id": "s-8f537725f52015e5c4c7",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 0, p4 |-> 0]",
+            "phase": "[p2 |-> \"scanned\", p4 |-> \"scanned\"]"
+          },
+          "to_state_id": "s-709329f8df1cbc5d1729"
+        },
+        {
+          "action": "CasPost",
+          "from_state_id": "s-709329f8df1cbc5d1729",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 1 @@ 2 :> 2 @@ 3 :> 3)",
+            "claim": "(0 :> \"p4\" @@ 1 :> \"p4\" @@ 2 :> \"p4\" @@ 3 :> \"p4\")",
+            "myBase": "[p2 |-> 0, p4 |-> 0]",
+            "phase": "[p2 |-> \"scanned\", p4 |-> \"claimed\"]"
+          },
+          "to_state_id": "s-817518c02206243ce4c7"
+        }
+      ],
+      "trace_id": "positive-017"
+    },
+    {
+      "initial_state_id": "s-0f4bedabd84fe4457b55",
+      "steps": [
+        {
+          "action": "ScanChoose",
+          "from_state_id": "s-0f4bedabd84fe4457b55",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 0, p4 |-> 0]",
+            "phase": "[p2 |-> \"scanned\", p4 |-> \"idle\"]"
+          },
+          "to_state_id": "s-8f537725f52015e5c4c7"
+        },
+        {
+          "action": "ScanChoose",
+          "from_state_id": "s-8f537725f52015e5c4c7",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 0, p4 |-> 0]",
+            "phase": "[p2 |-> \"scanned\", p4 |-> \"scanned\"]"
+          },
+          "to_state_id": "s-709329f8df1cbc5d1729"
+        },
+        {
+          "action": "CasPost",
+          "from_state_id": "s-709329f8df1cbc5d1729",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 1 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"p2\" @@ 1 :> \"p2\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 0, p4 |-> 0]",
+            "phase": "[p2 |-> \"claimed\", p4 |-> \"scanned\"]"
+          },
+          "to_state_id": "s-55777baf669c19ea59b3"
+        }
+      ],
+      "trace_id": "positive-018"
+    },
+    {
+      "initial_state_id": "s-0f4bedabd84fe4457b55",
+      "steps": [
+        {
+          "action": "ScanChoose",
+          "from_state_id": "s-0f4bedabd84fe4457b55",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 2, p4 |-> 0]",
+            "phase": "[p2 |-> \"scanned\", p4 |-> \"idle\"]"
+          },
+          "to_state_id": "s-e1dc0c143c5fc4a6b506"
+        },
+        {
+          "action": "CasPost",
+          "from_state_id": "s-e1dc0c143c5fc4a6b506",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 1)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"p2\" @@ 3 :> \"p2\")",
+            "myBase": "[p2 |-> 2, p4 |-> 0]",
+            "phase": "[p2 |-> \"claimed\", p4 |-> \"idle\"]"
+          },
+          "to_state_id": "s-b9cca3f684df7c62dd08"
+        },
+        {
+          "action": "GiveUp",
+          "from_state_id": "s-b9cca3f684df7c62dd08",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 1)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"p2\" @@ 3 :> \"p2\")",
+            "myBase": "[p2 |-> 2, p4 |-> 0]",
+            "phase": "[p2 |-> \"claimed\", p4 |-> \"done\"]"
+          },
+          "to_state_id": "s-da7ff981594d6e685079"
+        }
+      ],
+      "trace_id": "positive-019"
+    },
+    {
+      "initial_state_id": "s-0f4bedabd84fe4457b55",
+      "steps": [
+        {
+          "action": "ScanChoose",
+          "from_state_id": "s-0f4bedabd84fe4457b55",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 2, p4 |-> 0]",
+            "phase": "[p2 |-> \"scanned\", p4 |-> \"idle\"]"
+          },
+          "to_state_id": "s-e1dc0c143c5fc4a6b506"
+        },
+        {
+          "action": "ScanChoose",
+          "from_state_id": "s-e1dc0c143c5fc4a6b506",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+            "myBase": "[p2 |-> 2, p4 |-> 0]",
+            "phase": "[p2 |-> \"scanned\", p4 |-> \"scanned\"]"
+          },
+          "to_state_id": "s-395c8161627dd0d02d84"
+        },
+        {
+          "action": "CasPost",
+          "from_state_id": "s-395c8161627dd0d02d84",
+          "post": {
+            "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 1)",
+            "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"p2\" @@ 3 :> \"p2\")",
+            "myBase": "[p2 |-> 2, p4 |-> 0]",
+            "phase": "[p2 |-> \"claimed\", p4 |-> \"scanned\"]"
+          },
+          "to_state_id": "s-5607540b726b665c357c"
+        }
+      ],
+      "trace_id": "positive-020"
+    }
+  ],
+  "projected_graph": {
+    "actions": [
+      "CasPost",
+      "GiveUp",
+      "ScanChoose"
+    ],
+    "edges": [
+      {
+        "action": "ScanChoose",
+        "from_state_id": "s-0f4bedabd84fe4457b55",
+        "to_state_id": "s-8f537725f52015e5c4c7"
+      },
+      {
+        "action": "ScanChoose",
+        "from_state_id": "s-0f4bedabd84fe4457b55",
+        "to_state_id": "s-e1dc0c143c5fc4a6b506"
+      },
+      {
+        "action": "ScanChoose",
+        "from_state_id": "s-0f4bedabd84fe4457b55",
+        "to_state_id": "s-efe0a6ada730f35e8794"
+      },
+      {
+        "action": "CasPost",
+        "from_state_id": "s-395c8161627dd0d02d84",
+        "to_state_id": "s-5607540b726b665c357c"
+      },
+      {
+        "action": "CasPost",
+        "from_state_id": "s-395c8161627dd0d02d84",
+        "to_state_id": "s-a541e388331e8f98fc05"
+      },
+      {
+        "action": "GiveUp",
+        "from_state_id": "s-3d5413ef0a71d733cf34",
+        "to_state_id": "s-0ba536ffa1f31e595290"
+      },
+      {
+        "action": "CasPost",
+        "from_state_id": "s-55777baf669c19ea59b3",
+        "to_state_id": "s-0ba536ffa1f31e595290"
+      },
+      {
+        "action": "CasPost",
+        "from_state_id": "s-5607540b726b665c357c",
+        "to_state_id": "s-da7ff981594d6e685079"
+      },
+      {
+        "action": "GiveUp",
+        "from_state_id": "s-6d4d1470bbbe1b61992c",
+        "to_state_id": "s-07e6990bb862941ce964"
+      },
+      {
+        "action": "CasPost",
+        "from_state_id": "s-709329f8df1cbc5d1729",
+        "to_state_id": "s-55777baf669c19ea59b3"
+      },
+      {
+        "action": "CasPost",
+        "from_state_id": "s-709329f8df1cbc5d1729",
+        "to_state_id": "s-817518c02206243ce4c7"
+      },
+      {
+        "action": "CasPost",
+        "from_state_id": "s-817518c02206243ce4c7",
+        "to_state_id": "s-07e6990bb862941ce964"
+      },
+      {
+        "action": "CasPost",
+        "from_state_id": "s-8f537725f52015e5c4c7",
+        "to_state_id": "s-3d5413ef0a71d733cf34"
+      },
+      {
+        "action": "ScanChoose",
+        "from_state_id": "s-8f537725f52015e5c4c7",
+        "to_state_id": "s-709329f8df1cbc5d1729"
+      },
+      {
+        "action": "CasPost",
+        "from_state_id": "s-a541e388331e8f98fc05",
+        "to_state_id": "s-500972218420e86cfe19"
+      },
+      {
+        "action": "GiveUp",
+        "from_state_id": "s-b9cca3f684df7c62dd08",
+        "to_state_id": "s-da7ff981594d6e685079"
+      },
+      {
+        "action": "CasPost",
+        "from_state_id": "s-e1dc0c143c5fc4a6b506",
+        "to_state_id": "s-b9cca3f684df7c62dd08"
+      },
+      {
+        "action": "ScanChoose",
+        "from_state_id": "s-e1dc0c143c5fc4a6b506",
+        "to_state_id": "s-395c8161627dd0d02d84"
+      },
+      {
+        "action": "CasPost",
+        "from_state_id": "s-efe0a6ada730f35e8794",
+        "to_state_id": "s-6d4d1470bbbe1b61992c"
+      },
+      {
+        "action": "ScanChoose",
+        "from_state_id": "s-efe0a6ada730f35e8794",
+        "to_state_id": "s-395c8161627dd0d02d84"
+      },
+      {
+        "action": "ScanChoose",
+        "from_state_id": "s-efe0a6ada730f35e8794",
+        "to_state_id": "s-709329f8df1cbc5d1729"
+      }
+    ],
+    "initial_state_ids": [
+      "s-0f4bedabd84fe4457b55"
+    ],
+    "states": [
+      {
+        "state_id": "s-07e6990bb862941ce964",
+        "values": {
+          "backoff": "(0 :> 0 @@ 1 :> 1 @@ 2 :> 2 @@ 3 :> 3)",
+          "claim": "(0 :> \"p4\" @@ 1 :> \"p4\" @@ 2 :> \"p4\" @@ 3 :> \"p4\")",
+          "myBase": "[p2 |-> 0, p4 |-> 0]",
+          "phase": "[p2 |-> \"done\", p4 |-> \"claimed\"]"
+        }
+      },
+      {
+        "state_id": "s-0ba536ffa1f31e595290",
+        "values": {
+          "backoff": "(0 :> 0 @@ 1 :> 1 @@ 2 :> 0 @@ 3 :> 0)",
+          "claim": "(0 :> \"p2\" @@ 1 :> \"p2\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+          "myBase": "[p2 |-> 0, p4 |-> 0]",
+          "phase": "[p2 |-> \"claimed\", p4 |-> \"done\"]"
+        }
+      },
+      {
+        "state_id": "s-0f4bedabd84fe4457b55",
+        "values": {
+          "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+          "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+          "myBase": "[p2 |-> 0, p4 |-> 0]",
+          "phase": "[p2 |-> \"idle\", p4 |-> \"idle\"]"
+        }
+      },
+      {
+        "state_id": "s-395c8161627dd0d02d84",
+        "values": {
+          "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+          "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+          "myBase": "[p2 |-> 2, p4 |-> 0]",
+          "phase": "[p2 |-> \"scanned\", p4 |-> \"scanned\"]"
+        }
+      },
+      {
+        "state_id": "s-3d5413ef0a71d733cf34",
+        "values": {
+          "backoff": "(0 :> 0 @@ 1 :> 1 @@ 2 :> 0 @@ 3 :> 0)",
+          "claim": "(0 :> \"p2\" @@ 1 :> \"p2\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+          "myBase": "[p2 |-> 0, p4 |-> 0]",
+          "phase": "[p2 |-> \"claimed\", p4 |-> \"idle\"]"
+        }
+      },
+      {
+        "state_id": "s-500972218420e86cfe19",
+        "values": {
+          "backoff": "(0 :> 0 @@ 1 :> 1 @@ 2 :> 2 @@ 3 :> 3)",
+          "claim": "(0 :> \"p4\" @@ 1 :> \"p4\" @@ 2 :> \"p4\" @@ 3 :> \"p4\")",
+          "myBase": "[p2 |-> 2, p4 |-> 0]",
+          "phase": "[p2 |-> \"done\", p4 |-> \"claimed\"]"
+        }
+      },
+      {
+        "state_id": "s-55777baf669c19ea59b3",
+        "values": {
+          "backoff": "(0 :> 0 @@ 1 :> 1 @@ 2 :> 0 @@ 3 :> 0)",
+          "claim": "(0 :> \"p2\" @@ 1 :> \"p2\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+          "myBase": "[p2 |-> 0, p4 |-> 0]",
+          "phase": "[p2 |-> \"claimed\", p4 |-> \"scanned\"]"
+        }
+      },
+      {
+        "state_id": "s-5607540b726b665c357c",
+        "values": {
+          "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 1)",
+          "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"p2\" @@ 3 :> \"p2\")",
+          "myBase": "[p2 |-> 2, p4 |-> 0]",
+          "phase": "[p2 |-> \"claimed\", p4 |-> \"scanned\"]"
+        }
+      },
+      {
+        "state_id": "s-6d4d1470bbbe1b61992c",
+        "values": {
+          "backoff": "(0 :> 0 @@ 1 :> 1 @@ 2 :> 2 @@ 3 :> 3)",
+          "claim": "(0 :> \"p4\" @@ 1 :> \"p4\" @@ 2 :> \"p4\" @@ 3 :> \"p4\")",
+          "myBase": "[p2 |-> 0, p4 |-> 0]",
+          "phase": "[p2 |-> \"idle\", p4 |-> \"claimed\"]"
+        }
+      },
+      {
+        "state_id": "s-709329f8df1cbc5d1729",
+        "values": {
+          "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+          "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+          "myBase": "[p2 |-> 0, p4 |-> 0]",
+          "phase": "[p2 |-> \"scanned\", p4 |-> \"scanned\"]"
+        }
+      },
+      {
+        "state_id": "s-817518c02206243ce4c7",
+        "values": {
+          "backoff": "(0 :> 0 @@ 1 :> 1 @@ 2 :> 2 @@ 3 :> 3)",
+          "claim": "(0 :> \"p4\" @@ 1 :> \"p4\" @@ 2 :> \"p4\" @@ 3 :> \"p4\")",
+          "myBase": "[p2 |-> 0, p4 |-> 0]",
+          "phase": "[p2 |-> \"scanned\", p4 |-> \"claimed\"]"
+        }
+      },
+      {
+        "state_id": "s-8f537725f52015e5c4c7",
+        "values": {
+          "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+          "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+          "myBase": "[p2 |-> 0, p4 |-> 0]",
+          "phase": "[p2 |-> \"scanned\", p4 |-> \"idle\"]"
+        }
+      },
+      {
+        "state_id": "s-a541e388331e8f98fc05",
+        "values": {
+          "backoff": "(0 :> 0 @@ 1 :> 1 @@ 2 :> 2 @@ 3 :> 3)",
+          "claim": "(0 :> \"p4\" @@ 1 :> \"p4\" @@ 2 :> \"p4\" @@ 3 :> \"p4\")",
+          "myBase": "[p2 |-> 2, p4 |-> 0]",
+          "phase": "[p2 |-> \"scanned\", p4 |-> \"claimed\"]"
+        }
+      },
+      {
+        "state_id": "s-b9cca3f684df7c62dd08",
+        "values": {
+          "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 1)",
+          "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"p2\" @@ 3 :> \"p2\")",
+          "myBase": "[p2 |-> 2, p4 |-> 0]",
+          "phase": "[p2 |-> \"claimed\", p4 |-> \"idle\"]"
+        }
+      },
+      {
+        "state_id": "s-da7ff981594d6e685079",
+        "values": {
+          "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 1)",
+          "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"p2\" @@ 3 :> \"p2\")",
+          "myBase": "[p2 |-> 2, p4 |-> 0]",
+          "phase": "[p2 |-> \"claimed\", p4 |-> \"done\"]"
+        }
+      },
+      {
+        "state_id": "s-e1dc0c143c5fc4a6b506",
+        "values": {
+          "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+          "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+          "myBase": "[p2 |-> 2, p4 |-> 0]",
+          "phase": "[p2 |-> \"scanned\", p4 |-> \"idle\"]"
+        }
+      },
+      {
+        "state_id": "s-efe0a6ada730f35e8794",
+        "values": {
+          "backoff": "(0 :> 0 @@ 1 :> 0 @@ 2 :> 0 @@ 3 :> 0)",
+          "claim": "(0 :> \"FREE\" @@ 1 :> \"FREE\" @@ 2 :> \"FREE\" @@ 3 :> \"FREE\")",
+          "myBase": "[p2 |-> 0, p4 |-> 0]",
+          "phase": "[p2 |-> \"idle\", p4 |-> \"scanned\"]"
+        }
+      }
+    ]
+  },
+  "projection": {
+    "auxiliary_state_semantics": "exhaust_full_graph_then_existentially_merge_projection",
+    "variables": [
+      "backoff",
+      "claim",
+      "myBase",
+      "phase"
+    ]
+  },
+  "provenance": {
+    "extractor": {
+      "path": "scripts/extract_projected_trace_basis.py",
+      "projection_library_path": "src/tla_agent_bench/projected_trace_basis.py",
+      "projection_library_sha256": "199f12fc7a7fb83670fc51cc24cb673bb07a570ccc826d4463b997c10ffecb90",
+      "sha256": "c2c9aa8c9f0a2c5e991b425826f02f3fe364fa9bc896ba814bba315bdbb3019c"
+    },
+    "finite_evaluation_dossier": {
+      "path": "breadth-tasks/kame-chunk-claim-publication/finite-evaluation-dossier.yaml",
+      "sha256": "967cb6e7f92b7f3992441c6a54e7fbd5fdc033e9f66fb2480c89bce6ea3ec943"
+    },
+    "manifest": {
+      "path": "breadth-tasks/kame-chunk-claim-publication/breadth-task.yaml",
+      "sha256": "1c42a6832d637f10f9aa3d31285ddc8319969f91ef3d1f045a67ecbc17b03b41"
+    },
+    "semantic_contract": {
+      "path": "breadth-tasks/kame-chunk-claim-publication/semantic-contract.yaml",
+      "sha256": "a636e5abf8ef8b4fbc25bee7aecebe3281238eee8067acf253b1f5e9e5516af5"
+    },
+    "semantic_small_config": {
+      "path": "breadth-tasks/kame-chunk-claim-publication/semantic-small.cfg",
+      "sha256": "1a1c679c5cb21334f2a7cb4ca6ffde947dfa7f98af2adf1adcfa6ac994bd0cf3"
+    },
+    "source_modules": [
+      {
+        "path": "breadth-tasks/kame-chunk-claim-publication/upstream/kamepoolalloc/tests/tlaplus/ChunkClaim.tla",
+        "role": "root",
+        "sha256": "372ea1c7a3c046524055d0ef7dd1446c099b9366534a10333810e2a27ab54982"
+      }
+    ],
+    "toolchain": {
+      "docker_image": "tla-agent-bench:semantic-current",
+      "docker_image_id": "sha256:4f566d1f44a373ffd0e000bb0cf84018322505f51dd95da6dea1fe60c884455d",
+      "tla_tools_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+      "tla_tools_version": "1.7.4"
+    }
+  },
+  "schema_version": "1.0",
+  "task_id": "kame-chunk-claim-publication",
+  "trace_shortfall": 0
+}

@@ -1,0 +1,2752 @@
+{
+  "artifact_kind": "bounded_projected_trace_basis",
+  "claims": {
+    "machine_extracted_from_exhausted_oracle_graph": true,
+    "official_benchmark_pass": null,
+    "unbounded_completeness": false
+  },
+  "determinism": {
+    "fingerprint_polynomial_index": 0,
+    "seed": 20260721,
+    "trace_order": "breadth_first_sorted_action_target",
+    "workers": 1
+  },
+  "diagnostic_only": true,
+  "exhaustion": {
+    "distinct_raw_states": 102,
+    "search_depth": 31,
+    "states_generated": 157,
+    "states_left_on_queue": 0
+  },
+  "limits": {
+    "fail_closed_on_timeout_or_truncation": true,
+    "max_graph_bytes": 16777216,
+    "max_raw_states": 1000,
+    "max_trace_depth": 12,
+    "requested_positive_traces": 20,
+    "timeout_seconds": 120
+  },
+  "official_pass": null,
+  "positive_traces": [
+    {
+      "initial_state_id": "s-472ade46f52b185d6fd4",
+      "steps": [
+        {
+          "action": "Next",
+          "from_state_id": "s-472ade46f52b185d6fd4",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]} >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"down\", \"down\", \"up\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-eece5caa807aaaa6649a"
+        }
+      ],
+      "trace_id": "positive-001"
+    },
+    {
+      "initial_state_id": "s-472ade46f52b185d6fd4",
+      "steps": [
+        {
+          "action": "Next",
+          "from_state_id": "s-472ade46f52b185d6fd4",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"down\", \"down\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-f1821bc864df5566fe64"
+        }
+      ],
+      "trace_id": "positive-002"
+    },
+    {
+      "initial_state_id": "s-472ade46f52b185d6fd4",
+      "steps": [
+        {
+          "action": "Next",
+          "from_state_id": "s-472ade46f52b185d6fd4",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]} >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"down\", \"down\", \"up\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-eece5caa807aaaa6649a"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-eece5caa807aaaa6649a",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"down\", \"up\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-3f16bdc5915840ec7550"
+        }
+      ],
+      "trace_id": "positive-003"
+    },
+    {
+      "initial_state_id": "s-472ade46f52b185d6fd4",
+      "steps": [
+        {
+          "action": "Next",
+          "from_state_id": "s-472ade46f52b185d6fd4",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]} >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"down\", \"down\", \"up\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-eece5caa807aaaa6649a"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-eece5caa807aaaa6649a",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"down\", val |-> 3, sndr |-> 4] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"down\", \"down\", \"up\", \"up\", \"down\">>"
+          },
+          "to_state_id": "s-2ae0ab10ff7c81c8fab6"
+        }
+      ],
+      "trace_id": "positive-004"
+    },
+    {
+      "initial_state_id": "s-472ade46f52b185d6fd4",
+      "steps": [
+        {
+          "action": "Next",
+          "from_state_id": "s-472ade46f52b185d6fd4",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"down\", \"down\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-f1821bc864df5566fe64"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-f1821bc864df5566fe64",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"down\", \"up\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-3f16bdc5915840ec7550"
+        }
+      ],
+      "trace_id": "positive-005"
+    },
+    {
+      "initial_state_id": "s-472ade46f52b185d6fd4",
+      "steps": [
+        {
+          "action": "Next",
+          "from_state_id": "s-472ade46f52b185d6fd4",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"down\", \"down\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-f1821bc864df5566fe64"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-f1821bc864df5566fe64",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"up\", \"down\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-66650904bf0ed9e78c02"
+        }
+      ],
+      "trace_id": "positive-006"
+    },
+    {
+      "initial_state_id": "s-472ade46f52b185d6fd4",
+      "steps": [
+        {
+          "action": "Next",
+          "from_state_id": "s-472ade46f52b185d6fd4",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]} >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"down\", \"down\", \"up\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-eece5caa807aaaa6649a"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-eece5caa807aaaa6649a",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"down\", \"up\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-3f16bdc5915840ec7550"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-3f16bdc5915840ec7550",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"up\", \"up\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-a84afda92275f4db2199"
+        }
+      ],
+      "trace_id": "positive-007"
+    },
+    {
+      "initial_state_id": "s-472ade46f52b185d6fd4",
+      "steps": [
+        {
+          "action": "Next",
+          "from_state_id": "s-472ade46f52b185d6fd4",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]} >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"down\", \"down\", \"up\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-eece5caa807aaaa6649a"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-eece5caa807aaaa6649a",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"down\", \"up\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-3f16bdc5915840ec7550"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-3f16bdc5915840ec7550",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"down\", val |-> 3, sndr |-> 4] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"down\", \"up\", \"up\", \"down\">>"
+          },
+          "to_state_id": "s-71d4e117242a54969b38"
+        }
+      ],
+      "trace_id": "positive-008"
+    },
+    {
+      "initial_state_id": "s-472ade46f52b185d6fd4",
+      "steps": [
+        {
+          "action": "Next",
+          "from_state_id": "s-472ade46f52b185d6fd4",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]} >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"down\", \"down\", \"up\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-eece5caa807aaaa6649a"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-eece5caa807aaaa6649a",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"down\", val |-> 3, sndr |-> 4] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"down\", \"down\", \"up\", \"up\", \"down\">>"
+          },
+          "to_state_id": "s-2ae0ab10ff7c81c8fab6"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-2ae0ab10ff7c81c8fab6",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"down\", val |-> 3, sndr |-> 4] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"down\", \"up\", \"up\", \"down\">>"
+          },
+          "to_state_id": "s-71d4e117242a54969b38"
+        }
+      ],
+      "trace_id": "positive-009"
+    },
+    {
+      "initial_state_id": "s-472ade46f52b185d6fd4",
+      "steps": [
+        {
+          "action": "Next",
+          "from_state_id": "s-472ade46f52b185d6fd4",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"down\", \"down\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-f1821bc864df5566fe64"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-f1821bc864df5566fe64",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"down\", \"up\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-3f16bdc5915840ec7550"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-3f16bdc5915840ec7550",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"up\", \"up\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-a84afda92275f4db2199"
+        }
+      ],
+      "trace_id": "positive-010"
+    },
+    {
+      "initial_state_id": "s-472ade46f52b185d6fd4",
+      "steps": [
+        {
+          "action": "Next",
+          "from_state_id": "s-472ade46f52b185d6fd4",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"down\", \"down\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-f1821bc864df5566fe64"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-f1821bc864df5566fe64",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"down\", \"up\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-3f16bdc5915840ec7550"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-3f16bdc5915840ec7550",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"down\", val |-> 3, sndr |-> 4] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"down\", \"up\", \"up\", \"down\">>"
+          },
+          "to_state_id": "s-71d4e117242a54969b38"
+        }
+      ],
+      "trace_id": "positive-011"
+    },
+    {
+      "initial_state_id": "s-472ade46f52b185d6fd4",
+      "steps": [
+        {
+          "action": "Next",
+          "from_state_id": "s-472ade46f52b185d6fd4",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"down\", \"down\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-f1821bc864df5566fe64"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-f1821bc864df5566fe64",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"up\", \"down\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-66650904bf0ed9e78c02"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-66650904bf0ed9e78c02",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"up\", \"up\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-a84afda92275f4db2199"
+        }
+      ],
+      "trace_id": "positive-012"
+    },
+    {
+      "initial_state_id": "s-472ade46f52b185d6fd4",
+      "steps": [
+        {
+          "action": "Next",
+          "from_state_id": "s-472ade46f52b185d6fd4",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"down\", \"down\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-f1821bc864df5566fe64"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-f1821bc864df5566fe64",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"up\", \"down\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-66650904bf0ed9e78c02"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-66650904bf0ed9e78c02",
+          "post": {
+            "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {[phase |-> \"up\", sndr |-> 2, reply |-> \"yes\", prune |-> TRUE]},\n   {},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"down\", \"down\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-7f217ff05997610a5ff8"
+        }
+      ],
+      "trace_id": "positive-013"
+    },
+    {
+      "initial_state_id": "s-472ade46f52b185d6fd4",
+      "steps": [
+        {
+          "action": "Next",
+          "from_state_id": "s-472ade46f52b185d6fd4",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]} >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"down\", \"down\", \"up\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-eece5caa807aaaa6649a"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-eece5caa807aaaa6649a",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"down\", \"up\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-3f16bdc5915840ec7550"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-3f16bdc5915840ec7550",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"up\", \"up\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-a84afda92275f4db2199"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-a84afda92275f4db2199",
+          "post": {
+            "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {[phase |-> \"up\", sndr |-> 2, reply |-> \"yes\", prune |-> TRUE]},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"down\", \"up\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-0491ebcb83ff1455a2f0"
+        }
+      ],
+      "trace_id": "positive-014"
+    },
+    {
+      "initial_state_id": "s-472ade46f52b185d6fd4",
+      "steps": [
+        {
+          "action": "Next",
+          "from_state_id": "s-472ade46f52b185d6fd4",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]} >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"down\", \"down\", \"up\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-eece5caa807aaaa6649a"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-eece5caa807aaaa6649a",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"down\", \"up\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-3f16bdc5915840ec7550"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-3f16bdc5915840ec7550",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"up\", \"up\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-a84afda92275f4db2199"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-a84afda92275f4db2199",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"down\", val |-> 3, sndr |-> 4] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"up\", \"up\", \"up\", \"down\">>"
+          },
+          "to_state_id": "s-0010356a61edf238efd8"
+        }
+      ],
+      "trace_id": "positive-015"
+    },
+    {
+      "initial_state_id": "s-472ade46f52b185d6fd4",
+      "steps": [
+        {
+          "action": "Next",
+          "from_state_id": "s-472ade46f52b185d6fd4",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]} >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"down\", \"down\", \"up\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-eece5caa807aaaa6649a"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-eece5caa807aaaa6649a",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"down\", \"up\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-3f16bdc5915840ec7550"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-3f16bdc5915840ec7550",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"down\", val |-> 3, sndr |-> 4] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"down\", \"up\", \"up\", \"down\">>"
+          },
+          "to_state_id": "s-71d4e117242a54969b38"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-71d4e117242a54969b38",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"down\", val |-> 3, sndr |-> 4] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"down\", \"up\", \"up\", \"up\">>"
+          },
+          "to_state_id": "s-d49784e1147308f93204"
+        }
+      ],
+      "trace_id": "positive-016"
+    },
+    {
+      "initial_state_id": "s-472ade46f52b185d6fd4",
+      "steps": [
+        {
+          "action": "Next",
+          "from_state_id": "s-472ade46f52b185d6fd4",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]} >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"down\", \"down\", \"up\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-eece5caa807aaaa6649a"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-eece5caa807aaaa6649a",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"down\", \"up\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-3f16bdc5915840ec7550"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-3f16bdc5915840ec7550",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"down\", val |-> 3, sndr |-> 4] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"down\", \"up\", \"up\", \"down\">>"
+          },
+          "to_state_id": "s-71d4e117242a54969b38"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-71d4e117242a54969b38",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"down\", val |-> 3, sndr |-> 4] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"up\", \"up\", \"up\", \"down\">>"
+          },
+          "to_state_id": "s-0010356a61edf238efd8"
+        }
+      ],
+      "trace_id": "positive-017"
+    },
+    {
+      "initial_state_id": "s-472ade46f52b185d6fd4",
+      "steps": [
+        {
+          "action": "Next",
+          "from_state_id": "s-472ade46f52b185d6fd4",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]} >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"down\", \"down\", \"up\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-eece5caa807aaaa6649a"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-eece5caa807aaaa6649a",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"down\", val |-> 3, sndr |-> 4] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"down\", \"down\", \"up\", \"up\", \"down\">>"
+          },
+          "to_state_id": "s-2ae0ab10ff7c81c8fab6"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-2ae0ab10ff7c81c8fab6",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"down\", val |-> 3, sndr |-> 4] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"down\", \"up\", \"up\", \"down\">>"
+          },
+          "to_state_id": "s-71d4e117242a54969b38"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-71d4e117242a54969b38",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"down\", val |-> 3, sndr |-> 4] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"down\", \"up\", \"up\", \"up\">>"
+          },
+          "to_state_id": "s-d49784e1147308f93204"
+        }
+      ],
+      "trace_id": "positive-018"
+    },
+    {
+      "initial_state_id": "s-472ade46f52b185d6fd4",
+      "steps": [
+        {
+          "action": "Next",
+          "from_state_id": "s-472ade46f52b185d6fd4",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]} >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"down\", \"down\", \"up\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-eece5caa807aaaa6649a"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-eece5caa807aaaa6649a",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"down\", val |-> 3, sndr |-> 4] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"down\", \"down\", \"up\", \"up\", \"down\">>"
+          },
+          "to_state_id": "s-2ae0ab10ff7c81c8fab6"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-2ae0ab10ff7c81c8fab6",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"down\", val |-> 3, sndr |-> 4] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"down\", \"up\", \"up\", \"down\">>"
+          },
+          "to_state_id": "s-71d4e117242a54969b38"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-71d4e117242a54969b38",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"down\", val |-> 3, sndr |-> 4] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"up\", \"up\", \"up\", \"down\">>"
+          },
+          "to_state_id": "s-0010356a61edf238efd8"
+        }
+      ],
+      "trace_id": "positive-019"
+    },
+    {
+      "initial_state_id": "s-472ade46f52b185d6fd4",
+      "steps": [
+        {
+          "action": "Next",
+          "from_state_id": "s-472ade46f52b185d6fd4",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"down\", \"down\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-f1821bc864df5566fe64"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-f1821bc864df5566fe64",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"down\", \"up\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-3f16bdc5915840ec7550"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-3f16bdc5915840ec7550",
+          "post": {
+            "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"up\", \"up\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-a84afda92275f4db2199"
+        },
+        {
+          "action": "Next",
+          "from_state_id": "s-a84afda92275f4db2199",
+          "post": {
+            "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+            "incoming": "<<{}, {}, {}, {3}, {1, 3, 4}>>",
+            "mailbox": "<< {[phase |-> \"up\", sndr |-> 2, reply |-> \"yes\", prune |-> TRUE]},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3] } >>",
+            "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+            "phase": "<<\"up\", \"down\", \"up\", \"down\", \"down\">>"
+          },
+          "to_state_id": "s-0491ebcb83ff1455a2f0"
+        }
+      ],
+      "trace_id": "positive-020"
+    }
+  ],
+  "projected_graph": {
+    "actions": [
+      "Next"
+    ],
+    "edges": [
+      {
+        "action": "Next",
+        "from_state_id": "s-0010356a61edf238efd8",
+        "to_state_id": "s-c6d84e2789e57a4080a0"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-0010356a61edf238efd8",
+        "to_state_id": "s-da47496380f657d4861b"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-04916e0abb3395c724a2",
+        "to_state_id": "s-a93fb5222c171a3125ff"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-0491ebcb83ff1455a2f0",
+        "to_state_id": "s-c6d84e2789e57a4080a0"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-073ce86e20137f342a02",
+        "to_state_id": "s-a95f9100ad5e79a0006d"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-073ce86e20137f342a02",
+        "to_state_id": "s-d6292a9f2740ebc231ea"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-079e4dbd7c5867b69448",
+        "to_state_id": "s-7484e92367580ec0221c"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-08ce47c591cd6777f48c",
+        "to_state_id": "s-380e6caa6e518d39feec"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-0f9f08bf7f2d67e5c27b",
+        "to_state_id": "s-4edb4fd467fab36e38f8"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-0f9f08bf7f2d67e5c27b",
+        "to_state_id": "s-7cba7093578d4d2f468a"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-156a582c1579eafe4082",
+        "to_state_id": "s-30b9f6d43d9fb77995e1"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-156a582c1579eafe4082",
+        "to_state_id": "s-bc42fdd6050bce683222"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-1a6b4ade6ad56d8924f9",
+        "to_state_id": "s-4a8da299786f756a5fbb"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-1bd564fe6e3ecf2c1dd7",
+        "to_state_id": "s-b418e979c633e92258d4"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-1df1559ab25e6093eacc",
+        "to_state_id": "s-3db8393aebcff03cb19c"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-1df1559ab25e6093eacc",
+        "to_state_id": "s-a52e22b27725ec1ce132"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-2221a58a99b208b2ecd1",
+        "to_state_id": "s-5c4b12e4fd006df15d07"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-2221a58a99b208b2ecd1",
+        "to_state_id": "s-e66b4a08ab0bf275b653"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-24dc44d2f62117b5d336",
+        "to_state_id": "s-3db8393aebcff03cb19c"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-24dc44d2f62117b5d336",
+        "to_state_id": "s-6e7d8e1da47d27d6bcac"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-2ae0ab10ff7c81c8fab6",
+        "to_state_id": "s-71d4e117242a54969b38"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-2f93142d860b8d50330a",
+        "to_state_id": "s-156a582c1579eafe4082"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-2f93142d860b8d50330a",
+        "to_state_id": "s-e66b4a08ab0bf275b653"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-30b9f6d43d9fb77995e1",
+        "to_state_id": "s-662a550892118c34cc01"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-30d56a6f52fa5cdf357b",
+        "to_state_id": "s-7cba7093578d4d2f468a"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-30d56a6f52fa5cdf357b",
+        "to_state_id": "s-d2e2e6a1e5128016fc38"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-30f2c7babf65d8891afa",
+        "to_state_id": "s-04916e0abb3395c724a2"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-30f2c7babf65d8891afa",
+        "to_state_id": "s-6f50af0be60f704ef52b"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-35b293b2dc973993d20d",
+        "to_state_id": "s-079e4dbd7c5867b69448"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-35b293b2dc973993d20d",
+        "to_state_id": "s-b3de2e6bb150066d8bec"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-369651f5084bb356f0da",
+        "to_state_id": "s-073ce86e20137f342a02"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-369651f5084bb356f0da",
+        "to_state_id": "s-4348065bc8f995142626"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-380e6caa6e518d39feec",
+        "to_state_id": "s-5504d96f582fbf9e36fe"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-3c870dbe7323ba5a8c65",
+        "to_state_id": "s-f7ecfa133abaea7c9dc6"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-3c98e7fb825ad188a7f2",
+        "to_state_id": "s-b04e93aea797fc1b041f"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-3db8393aebcff03cb19c",
+        "to_state_id": "s-2221a58a99b208b2ecd1"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-3db8393aebcff03cb19c",
+        "to_state_id": "s-2f93142d860b8d50330a"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-3f16bdc5915840ec7550",
+        "to_state_id": "s-71d4e117242a54969b38"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-3f16bdc5915840ec7550",
+        "to_state_id": "s-a84afda92275f4db2199"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-404ca374d622894ecbd8",
+        "to_state_id": "s-583ced9f52ad61b11ba2"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-407732939f22acb2427a",
+        "to_state_id": "s-669338f8d1a0ded90b8c"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-4348065bc8f995142626",
+        "to_state_id": "s-a95f9100ad5e79a0006d"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-45f7ec18ca4106af7ae5",
+        "to_state_id": "s-3c870dbe7323ba5a8c65"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-472ade46f52b185d6fd4",
+        "to_state_id": "s-eece5caa807aaaa6649a"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-472ade46f52b185d6fd4",
+        "to_state_id": "s-f1821bc864df5566fe64"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-4a8da299786f756a5fbb",
+        "to_state_id": "s-ba45c9232d054ee32f3c"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-4ac23aa42d917de4365d",
+        "to_state_id": "s-e09ccd1758dd13645d54"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-4ac23aa42d917de4365d",
+        "to_state_id": "s-f6fcfef22c5eb5128a39"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-4edb4fd467fab36e38f8",
+        "to_state_id": "s-5d011b8de1fdd7cabb90"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-51119a5562cde7760e07",
+        "to_state_id": "s-4348065bc8f995142626"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-541adac17c34ab4d2b72",
+        "to_state_id": "s-407732939f22acb2427a"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-5504d96f582fbf9e36fe",
+        "to_state_id": "s-45f7ec18ca4106af7ae5"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-583ced9f52ad61b11ba2",
+        "to_state_id": "s-b418e979c633e92258d4"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-5b5775faf46fd311e376",
+        "to_state_id": "s-6f62a9e09cc6a2ad03c2"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-5c4b12e4fd006df15d07",
+        "to_state_id": "s-cf7d59c8825aa36cda91"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-5d011b8de1fdd7cabb90",
+        "to_state_id": "s-3c98e7fb825ad188a7f2"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-5d0904425b0172cb8862",
+        "to_state_id": "s-4edb4fd467fab36e38f8"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-5d0904425b0172cb8862",
+        "to_state_id": "s-d2e2e6a1e5128016fc38"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-5daefb8befec2477c680",
+        "to_state_id": "s-5f41450b39a982a6acbe"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-5f41450b39a982a6acbe",
+        "to_state_id": "s-8a06e3e5c1b3269441a2"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-636d120f8dc03f8fc417",
+        "to_state_id": "s-8b23468e0f2c4f3aaf9c"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-636d120f8dc03f8fc417",
+        "to_state_id": "s-eb763e68bf41df4f114d"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-662a550892118c34cc01",
+        "to_state_id": "s-5b5775faf46fd311e376"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-662a550892118c34cc01",
+        "to_state_id": "s-fa9290d0772dce620058"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-66650904bf0ed9e78c02",
+        "to_state_id": "s-7f217ff05997610a5ff8"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-66650904bf0ed9e78c02",
+        "to_state_id": "s-a84afda92275f4db2199"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-669338f8d1a0ded90b8c",
+        "to_state_id": "s-6a32c610f1d18f98f944"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-6a32c610f1d18f98f944",
+        "to_state_id": "s-e3bc51062c043faf9a56"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-6e7d8e1da47d27d6bcac",
+        "to_state_id": "s-74a1fbeec9bd84fcc27b"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-6e7d8e1da47d27d6bcac",
+        "to_state_id": "s-90704c560092c0add54e"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-6f492b1c7dd466d90674",
+        "to_state_id": "s-5daefb8befec2477c680"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-6f492b1c7dd466d90674",
+        "to_state_id": "s-8c1df8dd46748ae0e85c"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-6f50af0be60f704ef52b",
+        "to_state_id": "s-30d56a6f52fa5cdf357b"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-6f50af0be60f704ef52b",
+        "to_state_id": "s-a93fb5222c171a3125ff"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-6f62a9e09cc6a2ad03c2",
+        "to_state_id": "s-541adac17c34ab4d2b72"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-71d4e117242a54969b38",
+        "to_state_id": "s-0010356a61edf238efd8"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-71d4e117242a54969b38",
+        "to_state_id": "s-d49784e1147308f93204"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-723856a84e317b4f421a",
+        "to_state_id": "s-74a1fbeec9bd84fcc27b"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-723856a84e317b4f421a",
+        "to_state_id": "s-b3de2e6bb150066d8bec"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-723856a84e317b4f421a",
+        "to_state_id": "s-bee746ff921dcabb7334"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-7484e92367580ec0221c",
+        "to_state_id": "s-04916e0abb3395c724a2"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-74a1fbeec9bd84fcc27b",
+        "to_state_id": "s-30f2c7babf65d8891afa"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-74a1fbeec9bd84fcc27b",
+        "to_state_id": "s-c0f3523b48d69b366345"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-74a1fbeec9bd84fcc27b",
+        "to_state_id": "s-f2406f96d31ba63068ce"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-7cba7093578d4d2f468a",
+        "to_state_id": "s-5d011b8de1fdd7cabb90"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-7d24871e75eb7070164a",
+        "to_state_id": "s-1df1559ab25e6093eacc"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-7d24871e75eb7070164a",
+        "to_state_id": "s-cafed671dffe6a379d50"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-7d41ae2ab105ee94e810",
+        "to_state_id": "s-5c4b12e4fd006df15d07"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-7f217ff05997610a5ff8",
+        "to_state_id": "s-0491ebcb83ff1455a2f0"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-867f7347417c50f0073c",
+        "to_state_id": "s-079e4dbd7c5867b69448"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-867f7347417c50f0073c",
+        "to_state_id": "s-bee746ff921dcabb7334"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-8a06e3e5c1b3269441a2",
+        "to_state_id": "s-d24e8d8097bdce129638"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-8b23468e0f2c4f3aaf9c",
+        "to_state_id": "s-6e7d8e1da47d27d6bcac"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-8b23468e0f2c4f3aaf9c",
+        "to_state_id": "s-723856a84e317b4f421a"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-8c1df8dd46748ae0e85c",
+        "to_state_id": "s-5f41450b39a982a6acbe"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-90704c560092c0add54e",
+        "to_state_id": "s-4ac23aa42d917de4365d"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-90704c560092c0add54e",
+        "to_state_id": "s-c0f3523b48d69b366345"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-991233308baf8a80f903",
+        "to_state_id": "s-5d0904425b0172cb8862"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-991233308baf8a80f903",
+        "to_state_id": "s-a93fb5222c171a3125ff"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-a52e22b27725ec1ce132",
+        "to_state_id": "s-2221a58a99b208b2ecd1"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-a52e22b27725ec1ce132",
+        "to_state_id": "s-7d41ae2ab105ee94e810"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-a84afda92275f4db2199",
+        "to_state_id": "s-0010356a61edf238efd8"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-a84afda92275f4db2199",
+        "to_state_id": "s-0491ebcb83ff1455a2f0"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-a93fb5222c171a3125ff",
+        "to_state_id": "s-d2e2e6a1e5128016fc38"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-a95f9100ad5e79a0006d",
+        "to_state_id": "s-cb677701b0852c84cd82"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-aeb59d28b5bb612f10f1",
+        "to_state_id": "s-7d41ae2ab105ee94e810"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-b04e93aea797fc1b041f",
+        "to_state_id": "s-369651f5084bb356f0da"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-b04e93aea797fc1b041f",
+        "to_state_id": "s-51119a5562cde7760e07"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-b3de2e6bb150066d8bec",
+        "to_state_id": "s-30f2c7babf65d8891afa"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-b3de2e6bb150066d8bec",
+        "to_state_id": "s-7484e92367580ec0221c"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-b418e979c633e92258d4",
+        "to_state_id": "s-e7c0a1d76c95f292d444"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-ba45c9232d054ee32f3c",
+        "to_state_id": "s-73347fb0f04aff68447b"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-bc42fdd6050bce683222",
+        "to_state_id": "s-662a550892118c34cc01"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-bc42fdd6050bce683222",
+        "to_state_id": "s-d4c38c5431ac25879b17"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-bee746ff921dcabb7334",
+        "to_state_id": "s-7484e92367580ec0221c"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-bee746ff921dcabb7334",
+        "to_state_id": "s-f2406f96d31ba63068ce"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-c0f3523b48d69b366345",
+        "to_state_id": "s-6f50af0be60f704ef52b"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-c0f3523b48d69b366345",
+        "to_state_id": "s-991233308baf8a80f903"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-c0f3523b48d69b366345",
+        "to_state_id": "s-f6fcfef22c5eb5128a39"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-c6d84e2789e57a4080a0",
+        "to_state_id": "s-24dc44d2f62117b5d336"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-cafed671dffe6a379d50",
+        "to_state_id": "s-a52e22b27725ec1ce132"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-cafed671dffe6a379d50",
+        "to_state_id": "s-aeb59d28b5bb612f10f1"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-cb677701b0852c84cd82",
+        "to_state_id": "s-8c1df8dd46748ae0e85c"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-cc03afe97f670204a872",
+        "to_state_id": "s-edc0e73eba34c5fd7514"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-cf7d59c8825aa36cda91",
+        "to_state_id": "s-d4c38c5431ac25879b17"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-d24e8d8097bdce129638",
+        "to_state_id": "s-08ce47c591cd6777f48c"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-d2e2e6a1e5128016fc38",
+        "to_state_id": "s-5d011b8de1fdd7cabb90"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-d49784e1147308f93204",
+        "to_state_id": "s-636d120f8dc03f8fc417"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-d49784e1147308f93204",
+        "to_state_id": "s-7d24871e75eb7070164a"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-d49784e1147308f93204",
+        "to_state_id": "s-da47496380f657d4861b"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-d4c38c5431ac25879b17",
+        "to_state_id": "s-5b5775faf46fd311e376"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-d6292a9f2740ebc231ea",
+        "to_state_id": "s-6f492b1c7dd466d90674"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-d6292a9f2740ebc231ea",
+        "to_state_id": "s-cb677701b0852c84cd82"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-da47496380f657d4861b",
+        "to_state_id": "s-1df1559ab25e6093eacc"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-da47496380f657d4861b",
+        "to_state_id": "s-24dc44d2f62117b5d336"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-da47496380f657d4861b",
+        "to_state_id": "s-8b23468e0f2c4f3aaf9c"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-e09ccd1758dd13645d54",
+        "to_state_id": "s-0f9f08bf7f2d67e5c27b"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-e3bc51062c043faf9a56",
+        "to_state_id": "s-cc03afe97f670204a872"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-e66b4a08ab0bf275b653",
+        "to_state_id": "s-bc42fdd6050bce683222"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-e66b4a08ab0bf275b653",
+        "to_state_id": "s-cf7d59c8825aa36cda91"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-e7c0a1d76c95f292d444",
+        "to_state_id": "s-1a6b4ade6ad56d8924f9"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-eb763e68bf41df4f114d",
+        "to_state_id": "s-35b293b2dc973993d20d"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-eb763e68bf41df4f114d",
+        "to_state_id": "s-723856a84e317b4f421a"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-eb763e68bf41df4f114d",
+        "to_state_id": "s-867f7347417c50f0073c"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-edc0e73eba34c5fd7514",
+        "to_state_id": "s-404ca374d622894ecbd8"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-eece5caa807aaaa6649a",
+        "to_state_id": "s-2ae0ab10ff7c81c8fab6"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-eece5caa807aaaa6649a",
+        "to_state_id": "s-3f16bdc5915840ec7550"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-f1821bc864df5566fe64",
+        "to_state_id": "s-3f16bdc5915840ec7550"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-f1821bc864df5566fe64",
+        "to_state_id": "s-66650904bf0ed9e78c02"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-f2406f96d31ba63068ce",
+        "to_state_id": "s-04916e0abb3395c724a2"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-f2406f96d31ba63068ce",
+        "to_state_id": "s-991233308baf8a80f903"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-f6fcfef22c5eb5128a39",
+        "to_state_id": "s-0f9f08bf7f2d67e5c27b"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-f6fcfef22c5eb5128a39",
+        "to_state_id": "s-30d56a6f52fa5cdf357b"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-f6fcfef22c5eb5128a39",
+        "to_state_id": "s-5d0904425b0172cb8862"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-f7ecfa133abaea7c9dc6",
+        "to_state_id": "s-1bd564fe6e3ecf2c1dd7"
+      },
+      {
+        "action": "Next",
+        "from_state_id": "s-fa9290d0772dce620058",
+        "to_state_id": "s-6f62a9e09cc6a2ad03c2"
+      }
+    ],
+    "initial_state_ids": [
+      "s-472ade46f52b185d6fd4"
+    ],
+    "states": [
+      {
+        "state_id": "s-0010356a61edf238efd8",
+        "values": {
+          "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+          "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"down\", val |-> 3, sndr |-> 4] } >>",
+          "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+          "phase": "<<\"up\", \"up\", \"up\", \"up\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-04916e0abb3395c724a2",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {4, 5}, {}, {1}>>",
+          "mailbox": "<< { [phase |-> \"up\", sndr |-> 2, reply |-> \"yes\", prune |-> TRUE],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"yes\", prune |-> FALSE] },\n   {},\n   {[phase |-> \"down\", val |-> 4, sndr |-> 4]},\n   {},\n   {} >>",
+          "outgoing": "<<{2, 5}, {}, {}, {3}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"up\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-0491ebcb83ff1455a2f0",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {3}, {1, 3, 4}>>",
+          "mailbox": "<< {[phase |-> \"up\", sndr |-> 2, reply |-> \"yes\", prune |-> TRUE]},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3] } >>",
+          "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-073ce86e20137f342a02",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {5}, {}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   {},\n   {[phase |-> \"up\", sndr |-> 3, reply |-> \"no\", prune |-> FALSE]},\n   {} >>",
+          "outgoing": "<<{5}, {}, {4}, {3}, {3}>>",
+          "phase": "<<\"down\", \"down\", \"down\", \"up\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-079e4dbd7c5867b69448",
+        "values": {
+          "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {1}, {4, 5}, {}, {1}>>",
+          "mailbox": "<< {[phase |-> \"up\", sndr |-> 5, reply |-> \"yes\", prune |-> FALSE]},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {[phase |-> \"down\", val |-> 4, sndr |-> 4]},\n   {},\n   {} >>",
+          "outgoing": "<<{2, 5}, {}, {}, {3}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"up\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-08ce47c591cd6777f48c",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, FALSE, TRUE>>",
+          "incoming": "<<{}, {}, {5}, {}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   {},\n   {},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"up\", sndr |-> 3, reply |-> \"yes\", prune |-> FALSE] } >>",
+          "outgoing": "<<{5}, {}, {}, {}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"down\", \"up\">>"
+        }
+      },
+      {
+        "state_id": "s-0f9f08bf7f2d67e5c27b",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 5],\n     [phase |-> \"up\", sndr |-> 4, reply |-> \"no\", prune |-> FALSE],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> FALSE] },\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+          "outgoing": "<<{5}, {}, {4, 5}, {3}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"down\", \"up\">>"
+        }
+      },
+      {
+        "state_id": "s-156a582c1579eafe4082",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {3}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   {[phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> TRUE]},\n   { [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> FALSE] },\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+          "outgoing": "<<{5}, {}, {4, 5}, {5}, {4}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"up\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-1a6b4ade6ad56d8924f9",
+        "values": {
+          "active": "<<TRUE, FALSE, FALSE, FALSE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {}, {1}>>",
+          "mailbox": "<<{}, {}, {}, {}, {[phase |-> \"down\", val |-> 1, sndr |-> 1]}>>",
+          "outgoing": "<<{5}, {}, {}, {}, {}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-1bd564fe6e3ecf2c1dd7",
+        "values": {
+          "active": "<<TRUE, FALSE, FALSE, FALSE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   {},\n   {},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"up\", sndr |-> 3, reply |-> \"yes\", prune |-> TRUE] } >>",
+          "outgoing": "<<{5}, {}, {}, {}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"down\", \"up\">>"
+        }
+      },
+      {
+        "state_id": "s-1df1559ab25e6093eacc",
+        "values": {
+          "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {1}, {}, {3}, {1}>>",
+          "mailbox": "<< {[phase |-> \"up\", sndr |-> 5, reply |-> \"yes\", prune |-> FALSE]},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {[phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> TRUE]},\n   { [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> FALSE] },\n   {} >>",
+          "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {4}>>",
+          "phase": "<<\"up\", \"up\", \"up\", \"up\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-2221a58a99b208b2ecd1",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {5}, {1}>>",
+          "mailbox": "<< { [phase |-> \"up\", sndr |-> 2, reply |-> \"yes\", prune |-> TRUE],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"yes\", prune |-> FALSE] },\n   {},\n   { [phase |-> \"up\", sndr |-> 4, reply |-> \"no\", prune |-> FALSE],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> TRUE] },\n   {},\n   {} >>",
+          "outgoing": "<<{2, 5}, {}, {4, 5}, {3}, {4}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-24dc44d2f62117b5d336",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {3}, {1, 3, 4}>>",
+          "mailbox": "<< {[phase |-> \"up\", sndr |-> 2, reply |-> \"yes\", prune |-> TRUE]},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"down\", val |-> 3, sndr |-> 4] } >>",
+          "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"up\", \"up\">>"
+        }
+      },
+      {
+        "state_id": "s-2ae0ab10ff7c81c8fab6",
+        "values": {
+          "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+          "mailbox": "<< {},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"down\", val |-> 3, sndr |-> 4] } >>",
+          "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+          "phase": "<<\"down\", \"down\", \"up\", \"up\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-2f93142d860b8d50330a",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {3}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   {[phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> TRUE]},\n   { [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> FALSE] },\n   {} >>",
+          "outgoing": "<<{5}, {}, {4, 5}, {5}, {4}>>",
+          "phase": "<<\"down\", \"down\", \"up\", \"up\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-30b9f6d43d9fb77995e1",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {3}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   {[phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> TRUE]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 5],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> FALSE] },\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+          "outgoing": "<<{5}, {}, {4, 5}, {5}, {4}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"up\", \"up\">>"
+        }
+      },
+      {
+        "state_id": "s-30d56a6f52fa5cdf357b",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   { [phase |-> \"down\", val |-> 4, sndr |-> 4],\n     [phase |-> \"up\", sndr |-> 4, reply |-> \"no\", prune |-> FALSE],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> FALSE] },\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+          "outgoing": "<<{5}, {}, {4, 5}, {3}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"up\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-30f2c7babf65d8891afa",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {}, {1}>>",
+          "mailbox": "<< { [phase |-> \"up\", sndr |-> 2, reply |-> \"yes\", prune |-> TRUE],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"yes\", prune |-> FALSE] },\n   {},\n   { [phase |-> \"down\", val |-> 4, sndr |-> 4],\n     [phase |-> \"up\", sndr |-> 4, reply |-> \"no\", prune |-> FALSE],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> FALSE] },\n   {},\n   {} >>",
+          "outgoing": "<<{2, 5}, {}, {4, 5}, {3}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"up\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-35b293b2dc973993d20d",
+        "values": {
+          "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {1}, {}, {}, {1}>>",
+          "mailbox": "<< {[phase |-> \"up\", sndr |-> 5, reply |-> \"yes\", prune |-> FALSE]},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   { [phase |-> \"down\", val |-> 4, sndr |-> 4],\n     [phase |-> \"up\", sndr |-> 4, reply |-> \"no\", prune |-> FALSE],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> FALSE] },\n   {},\n   {} >>",
+          "outgoing": "<<{2, 5}, {}, {4, 5}, {3}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"up\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-369651f5084bb356f0da",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {5}, {}, {1}>>",
+          "mailbox": "<< {[phase |-> \"up\", sndr |-> 5, reply |-> \"yes\", prune |-> FALSE]},\n   {},\n   {},\n   {[phase |-> \"up\", sndr |-> 3, reply |-> \"no\", prune |-> FALSE]},\n   {} >>",
+          "outgoing": "<<{5}, {}, {4}, {3}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"up\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-380e6caa6e518d39feec",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, FALSE, TRUE>>",
+          "incoming": "<<{}, {}, {5}, {}, {1}>>",
+          "mailbox": "<< {[phase |-> \"up\", sndr |-> 5, reply |-> \"yes\", prune |-> FALSE]},\n   {},\n   {},\n   {},\n   {} >>",
+          "outgoing": "<<{5}, {}, {}, {}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-3c870dbe7323ba5a8c65",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, FALSE, TRUE>>",
+          "incoming": "<<{}, {}, {5}, {}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 5]},\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+          "outgoing": "<<{5}, {}, {}, {}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"down\", \"up\">>"
+        }
+      },
+      {
+        "state_id": "s-3c98e7fb825ad188a7f2",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {4, 5}, {}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 5],\n     [phase |-> \"down\", val |-> 4, sndr |-> 4] },\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+          "outgoing": "<<{5}, {}, {}, {3}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"up\", \"up\">>"
+        }
+      },
+      {
+        "state_id": "s-3db8393aebcff03cb19c",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {3}, {1}>>",
+          "mailbox": "<< { [phase |-> \"up\", sndr |-> 2, reply |-> \"yes\", prune |-> TRUE],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"yes\", prune |-> FALSE] },\n   {},\n   {[phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> TRUE]},\n   { [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> FALSE] },\n   {} >>",
+          "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {4}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"up\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-3f16bdc5915840ec7550",
+        "values": {
+          "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+          "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3] } >>",
+          "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-404ca374d622894ecbd8",
+        "values": {
+          "active": "<<TRUE, FALSE, FALSE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {5}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 5]},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+          "outgoing": "<<{5}, {}, {}, {}, {4}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"up\", \"up\">>"
+        }
+      },
+      {
+        "state_id": "s-407732939f22acb2427a",
+        "values": {
+          "active": "<<TRUE, FALSE, FALSE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {5}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   {},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 5],\n     [phase |-> \"up\", sndr |-> 3, reply |-> \"yes\", prune |-> TRUE] },\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+          "outgoing": "<<{5}, {}, {}, {3}, {4}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"up\", \"up\">>"
+        }
+      },
+      {
+        "state_id": "s-4348065bc8f995142626",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {5}, {3}, {1}>>",
+          "mailbox": "<< {[phase |-> \"up\", sndr |-> 5, reply |-> \"yes\", prune |-> FALSE]},\n   {},\n   {},\n   {},\n   {} >>",
+          "outgoing": "<<{5}, {}, {4}, {}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-45f7ec18ca4106af7ae5",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, FALSE, TRUE>>",
+          "incoming": "<<{}, {}, {5}, {}, {1}>>",
+          "mailbox": "<<{}, {}, {}, {}, {[phase |-> \"down\", val |-> 1, sndr |-> 1]}>>",
+          "outgoing": "<<{5}, {}, {}, {}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-472ade46f52b185d6fd4",
+        "values": {
+          "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+          "mailbox": "<<{}, {}, {}, {}, {}>>",
+          "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+          "phase": "<<\"down\", \"down\", \"down\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-4a8da299786f756a5fbb",
+        "values": {
+          "active": "<<TRUE, FALSE, FALSE, FALSE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {}, {1}>>",
+          "mailbox": "<<{}, {}, {}, {}, {[phase |-> \"down\", val |-> 1, sndr |-> 1]}>>",
+          "outgoing": "<<{5}, {}, {}, {}, {}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"down\", \"up\">>"
+        }
+      },
+      {
+        "state_id": "s-4ac23aa42d917de4365d",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {3}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   {[phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> FALSE]},\n   { [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> TRUE] },\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+          "outgoing": "<<{5}, {}, {4, 5}, {5}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"up\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-4edb4fd467fab36e38f8",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {4, 5}, {}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 5]},\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+          "outgoing": "<<{5}, {}, {}, {3}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"down\", \"up\">>"
+        }
+      },
+      {
+        "state_id": "s-51119a5562cde7760e07",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {5}, {3}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   {},\n   {},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"up\", sndr |-> 3, reply |-> \"yes\", prune |-> FALSE] } >>",
+          "outgoing": "<<{5}, {}, {4}, {}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"down\", \"up\">>"
+        }
+      },
+      {
+        "state_id": "s-541adac17c34ab4d2b72",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {4}, {5}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 4]},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 5]},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+          "outgoing": "<<{5}, {}, {}, {3}, {4}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"up\", \"up\">>"
+        }
+      },
+      {
+        "state_id": "s-5504d96f582fbf9e36fe",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, FALSE, TRUE>>",
+          "incoming": "<<{}, {}, {5}, {}, {1}>>",
+          "mailbox": "<<{}, {}, {}, {}, {}>>",
+          "outgoing": "<<{5}, {}, {}, {}, {3}>>",
+          "phase": "<<\"down\", \"down\", \"down\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-583ced9f52ad61b11ba2",
+        "values": {
+          "active": "<<TRUE, FALSE, FALSE, FALSE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   {},\n   {},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"up\", sndr |-> 4, reply |-> \"yes\", prune |-> TRUE] } >>",
+          "outgoing": "<<{5}, {}, {}, {}, {4}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"down\", \"up\">>"
+        }
+      },
+      {
+        "state_id": "s-5b5775faf46fd311e376",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {4}, {5}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 5]},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+          "outgoing": "<<{5}, {}, {}, {3}, {4}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"down\", \"up\">>"
+        }
+      },
+      {
+        "state_id": "s-5c4b12e4fd006df15d07",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {4}, {5}, {1}>>",
+          "mailbox": "<< { [phase |-> \"up\", sndr |-> 2, reply |-> \"yes\", prune |-> TRUE],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"yes\", prune |-> FALSE] },\n   {},\n   {},\n   {},\n   {} >>",
+          "outgoing": "<<{2, 5}, {}, {}, {3}, {4}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-5d011b8de1fdd7cabb90",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {4, 5}, {}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 5],\n     [phase |-> \"down\", val |-> 4, sndr |-> 4] },\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+          "outgoing": "<<{5}, {}, {}, {3}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"up\", \"up\">>"
+        }
+      },
+      {
+        "state_id": "s-5d0904425b0172cb8862",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {4, 5}, {}, {1}>>",
+          "mailbox": "<<{}, {}, {}, {}, {[phase |-> \"down\", val |-> 1, sndr |-> 1]}>>",
+          "outgoing": "<<{5}, {}, {}, {3}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-5daefb8befec2477c680",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {5}, {}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 5]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 3],\n     [phase |-> \"up\", sndr |-> 3, reply |-> \"no\", prune |-> FALSE] },\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+          "outgoing": "<<{5}, {}, {4}, {3}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"up\", \"up\">>"
+        }
+      },
+      {
+        "state_id": "s-5f41450b39a982a6acbe",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {5}, {3}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 5]},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 3]},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+          "outgoing": "<<{5}, {}, {4}, {}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"down\", \"up\">>"
+        }
+      },
+      {
+        "state_id": "s-636d120f8dc03f8fc417",
+        "values": {
+          "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {1}, {}, {3}, {1}>>",
+          "mailbox": "<< {[phase |-> \"up\", sndr |-> 5, reply |-> \"yes\", prune |-> FALSE]},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {[phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> FALSE]},\n   { [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> TRUE] },\n   {} >>",
+          "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"up\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-662a550892118c34cc01",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {5}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   { [phase |-> \"up\", sndr |-> 4, reply |-> \"no\", prune |-> FALSE],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> TRUE] },\n   {[phase |-> \"down\", val |-> 1, sndr |-> 5]},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+          "outgoing": "<<{5}, {}, {4, 5}, {3}, {4}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"down\", \"up\">>"
+        }
+      },
+      {
+        "state_id": "s-66650904bf0ed9e78c02",
+        "values": {
+          "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+          "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+          "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+          "phase": "<<\"up\", \"up\", \"down\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-669338f8d1a0ded90b8c",
+        "values": {
+          "active": "<<TRUE, FALSE, FALSE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {5}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   {},\n   {},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"up\", sndr |-> 4, reply |-> \"yes\", prune |-> FALSE] } >>",
+          "outgoing": "<<{5}, {}, {}, {}, {4}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"down\", \"up\">>"
+        }
+      },
+      {
+        "state_id": "s-6a32c610f1d18f98f944",
+        "values": {
+          "active": "<<TRUE, FALSE, FALSE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {5}, {1}>>",
+          "mailbox": "<< {[phase |-> \"up\", sndr |-> 5, reply |-> \"yes\", prune |-> FALSE]},\n   {},\n   {},\n   {},\n   {} >>",
+          "outgoing": "<<{5}, {}, {}, {}, {4}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-6e7d8e1da47d27d6bcac",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {3}, {1}>>",
+          "mailbox": "<< { [phase |-> \"up\", sndr |-> 2, reply |-> \"yes\", prune |-> TRUE],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"yes\", prune |-> FALSE] },\n   {},\n   {[phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> FALSE]},\n   { [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> TRUE] },\n   {} >>",
+          "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"up\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-6f492b1c7dd466d90674",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {5}, {}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 5]},\n   {[phase |-> \"up\", sndr |-> 3, reply |-> \"no\", prune |-> FALSE]},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+          "outgoing": "<<{5}, {}, {4}, {3}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"up\", \"up\">>"
+        }
+      },
+      {
+        "state_id": "s-6f50af0be60f704ef52b",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   { [phase |-> \"down\", val |-> 4, sndr |-> 4],\n     [phase |-> \"up\", sndr |-> 4, reply |-> \"no\", prune |-> FALSE],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> FALSE] },\n   {},\n   {} >>",
+          "outgoing": "<<{5}, {}, {4, 5}, {3}, {3}>>",
+          "phase": "<<\"down\", \"down\", \"up\", \"up\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-6f62a9e09cc6a2ad03c2",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {4}, {5}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 4]},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 5]},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+          "outgoing": "<<{5}, {}, {}, {3}, {4}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"up\", \"up\">>"
+        }
+      },
+      {
+        "state_id": "s-71d4e117242a54969b38",
+        "values": {
+          "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+          "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"down\", val |-> 3, sndr |-> 4] } >>",
+          "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"up\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-723856a84e317b4f421a",
+        "values": {
+          "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {1}, {}, {}, {1}>>",
+          "mailbox": "<< {[phase |-> \"up\", sndr |-> 5, reply |-> \"yes\", prune |-> FALSE]},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   { [phase |-> \"up\", sndr |-> 4, reply |-> \"no\", prune |-> FALSE],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> FALSE] },\n   {},\n   {} >>",
+          "outgoing": "<<{2, 5}, {}, {4, 5}, {3}, {3}>>",
+          "phase": "<<\"up\", \"up\", \"up\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-73347fb0f04aff68447b",
+        "values": {
+          "active": "<<TRUE, FALSE, FALSE, FALSE, FALSE>>",
+          "incoming": "<<{}, {}, {}, {}, {}>>",
+          "mailbox": "<<{}, {}, {}, {}, {}>>",
+          "outgoing": "<<{}, {}, {}, {}, {}>>",
+          "phase": "<<\"down\", \"down\", \"down\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-7484e92367580ec0221c",
+        "values": {
+          "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {1}, {4, 5}, {}, {1}>>",
+          "mailbox": "<< {[phase |-> \"up\", sndr |-> 5, reply |-> \"yes\", prune |-> FALSE]},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {[phase |-> \"down\", val |-> 4, sndr |-> 4]},\n   {},\n   {} >>",
+          "outgoing": "<<{2, 5}, {}, {}, {3}, {3}>>",
+          "phase": "<<\"up\", \"up\", \"down\", \"up\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-74a1fbeec9bd84fcc27b",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {}, {1}>>",
+          "mailbox": "<< { [phase |-> \"up\", sndr |-> 2, reply |-> \"yes\", prune |-> TRUE],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"yes\", prune |-> FALSE] },\n   {},\n   { [phase |-> \"up\", sndr |-> 4, reply |-> \"no\", prune |-> FALSE],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> FALSE] },\n   {},\n   {} >>",
+          "outgoing": "<<{2, 5}, {}, {4, 5}, {3}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-7cba7093578d4d2f468a",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 5],\n     [phase |-> \"down\", val |-> 4, sndr |-> 4],\n     [phase |-> \"up\", sndr |-> 4, reply |-> \"no\", prune |-> FALSE],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> FALSE] },\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+          "outgoing": "<<{5}, {}, {4, 5}, {3}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"up\", \"up\">>"
+        }
+      },
+      {
+        "state_id": "s-7d24871e75eb7070164a",
+        "values": {
+          "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {1}, {}, {3}, {1}>>",
+          "mailbox": "<< {[phase |-> \"up\", sndr |-> 5, reply |-> \"yes\", prune |-> FALSE]},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {[phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> TRUE]},\n   { [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> FALSE] },\n   {} >>",
+          "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {4}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"up\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-7d41ae2ab105ee94e810",
+        "values": {
+          "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {1}, {4}, {5}, {1}>>",
+          "mailbox": "<< {[phase |-> \"up\", sndr |-> 5, reply |-> \"yes\", prune |-> FALSE]},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {},\n   {} >>",
+          "outgoing": "<<{2, 5}, {}, {}, {3}, {4}>>",
+          "phase": "<<\"up\", \"up\", \"down\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-7f217ff05997610a5ff8",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {3}, {1, 3, 4}>>",
+          "mailbox": "<< {[phase |-> \"up\", sndr |-> 2, reply |-> \"yes\", prune |-> TRUE]},\n   {},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+          "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-867f7347417c50f0073c",
+        "values": {
+          "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {1}, {4, 5}, {}, {1}>>",
+          "mailbox": "<< {[phase |-> \"up\", sndr |-> 5, reply |-> \"yes\", prune |-> FALSE]},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {},\n   {} >>",
+          "outgoing": "<<{2, 5}, {}, {}, {3}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-8a06e3e5c1b3269441a2",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {5}, {3}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 5]},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 3]},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+          "outgoing": "<<{5}, {}, {4}, {}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"up\", \"up\">>"
+        }
+      },
+      {
+        "state_id": "s-8b23468e0f2c4f3aaf9c",
+        "values": {
+          "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {1}, {}, {3}, {1}>>",
+          "mailbox": "<< {[phase |-> \"up\", sndr |-> 5, reply |-> \"yes\", prune |-> FALSE]},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {[phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> FALSE]},\n   { [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> TRUE] },\n   {} >>",
+          "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {3}>>",
+          "phase": "<<\"up\", \"up\", \"up\", \"up\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-8c1df8dd46748ae0e85c",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {5}, {3}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 5]},\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+          "outgoing": "<<{5}, {}, {4}, {}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"down\", \"up\">>"
+        }
+      },
+      {
+        "state_id": "s-90704c560092c0add54e",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {3}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   {[phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> FALSE]},\n   { [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> TRUE] },\n   {} >>",
+          "outgoing": "<<{5}, {}, {4, 5}, {5}, {3}>>",
+          "phase": "<<\"down\", \"down\", \"up\", \"up\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-991233308baf8a80f903",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {4, 5}, {}, {1}>>",
+          "mailbox": "<<{}, {}, {}, {}, {}>>",
+          "outgoing": "<<{5}, {}, {}, {3}, {3}>>",
+          "phase": "<<\"down\", \"down\", \"down\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-a52e22b27725ec1ce132",
+        "values": {
+          "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {1}, {}, {5}, {1}>>",
+          "mailbox": "<< {[phase |-> \"up\", sndr |-> 5, reply |-> \"yes\", prune |-> FALSE]},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   { [phase |-> \"up\", sndr |-> 4, reply |-> \"no\", prune |-> FALSE],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> TRUE] },\n   {},\n   {} >>",
+          "outgoing": "<<{2, 5}, {}, {4, 5}, {3}, {4}>>",
+          "phase": "<<\"up\", \"up\", \"up\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-a84afda92275f4db2199",
+        "values": {
+          "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+          "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3] } >>",
+          "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+          "phase": "<<\"up\", \"up\", \"up\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-a93fb5222c171a3125ff",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {4, 5}, {}, {1}>>",
+          "mailbox": "<<{}, {}, {[phase |-> \"down\", val |-> 4, sndr |-> 4]}, {}, {}>>",
+          "outgoing": "<<{5}, {}, {}, {3}, {3}>>",
+          "phase": "<<\"down\", \"down\", \"down\", \"up\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-a95f9100ad5e79a0006d",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {5}, {3}, {1}>>",
+          "mailbox": "<<{}, {}, {}, {}, {}>>",
+          "outgoing": "<<{5}, {}, {4}, {}, {3}>>",
+          "phase": "<<\"down\", \"down\", \"down\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-aeb59d28b5bb612f10f1",
+        "values": {
+          "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {1}, {4}, {5}, {1}>>",
+          "mailbox": "<< {[phase |-> \"up\", sndr |-> 5, reply |-> \"yes\", prune |-> FALSE]},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {},\n   {} >>",
+          "outgoing": "<<{2, 5}, {}, {}, {3}, {4}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-b04e93aea797fc1b041f",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {5}, {}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   {},\n   {[phase |-> \"up\", sndr |-> 3, reply |-> \"no\", prune |-> FALSE]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"up\", sndr |-> 3, reply |-> \"yes\", prune |-> FALSE] } >>",
+          "outgoing": "<<{5}, {}, {4}, {3}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"up\", \"up\">>"
+        }
+      },
+      {
+        "state_id": "s-b3de2e6bb150066d8bec",
+        "values": {
+          "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {1}, {}, {}, {1}>>",
+          "mailbox": "<< {[phase |-> \"up\", sndr |-> 5, reply |-> \"yes\", prune |-> FALSE]},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   { [phase |-> \"down\", val |-> 4, sndr |-> 4],\n     [phase |-> \"up\", sndr |-> 4, reply |-> \"no\", prune |-> FALSE],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> FALSE] },\n   {},\n   {} >>",
+          "outgoing": "<<{2, 5}, {}, {4, 5}, {3}, {3}>>",
+          "phase": "<<\"up\", \"up\", \"up\", \"up\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-b418e979c633e92258d4",
+        "values": {
+          "active": "<<TRUE, FALSE, FALSE, FALSE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {}, {1}>>",
+          "mailbox": "<< {[phase |-> \"up\", sndr |-> 5, reply |-> \"yes\", prune |-> FALSE]},\n   {},\n   {},\n   {},\n   {} >>",
+          "outgoing": "<<{5}, {}, {}, {}, {}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-ba45c9232d054ee32f3c",
+        "values": {
+          "active": "<<TRUE, FALSE, FALSE, FALSE, FALSE>>",
+          "incoming": "<<{}, {}, {}, {}, {}>>",
+          "mailbox": "<< {[phase |-> \"up\", sndr |-> 5, reply |-> \"yes\", prune |-> TRUE]},\n   {},\n   {},\n   {},\n   {} >>",
+          "outgoing": "<<{5}, {}, {}, {}, {}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-bc42fdd6050bce683222",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {5}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   { [phase |-> \"up\", sndr |-> 4, reply |-> \"no\", prune |-> FALSE],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> TRUE] },\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+          "outgoing": "<<{5}, {}, {4, 5}, {3}, {4}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-bee746ff921dcabb7334",
+        "values": {
+          "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {1}, {4, 5}, {}, {1}>>",
+          "mailbox": "<< {[phase |-> \"up\", sndr |-> 5, reply |-> \"yes\", prune |-> FALSE]},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {},\n   {} >>",
+          "outgoing": "<<{2, 5}, {}, {}, {3}, {3}>>",
+          "phase": "<<\"up\", \"up\", \"down\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-c0f3523b48d69b366345",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   { [phase |-> \"up\", sndr |-> 4, reply |-> \"no\", prune |-> FALSE],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> FALSE] },\n   {},\n   {} >>",
+          "outgoing": "<<{5}, {}, {4, 5}, {3}, {3}>>",
+          "phase": "<<\"down\", \"down\", \"up\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-c6d84e2789e57a4080a0",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {3}, {1, 3, 4}>>",
+          "mailbox": "<< {[phase |-> \"up\", sndr |-> 2, reply |-> \"yes\", prune |-> TRUE]},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"down\", val |-> 3, sndr |-> 4] } >>",
+          "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"up\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-cafed671dffe6a379d50",
+        "values": {
+          "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {1}, {}, {5}, {1}>>",
+          "mailbox": "<< {[phase |-> \"up\", sndr |-> 5, reply |-> \"yes\", prune |-> FALSE]},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   { [phase |-> \"up\", sndr |-> 4, reply |-> \"no\", prune |-> FALSE],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> TRUE] },\n   {},\n   {} >>",
+          "outgoing": "<<{2, 5}, {}, {4, 5}, {3}, {4}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-cb677701b0852c84cd82",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {5}, {3}, {1}>>",
+          "mailbox": "<<{}, {}, {}, {}, {[phase |-> \"down\", val |-> 1, sndr |-> 1]}>>",
+          "outgoing": "<<{5}, {}, {4}, {}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-cc03afe97f670204a872",
+        "values": {
+          "active": "<<TRUE, FALSE, FALSE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {5}, {1}>>",
+          "mailbox": "<<{}, {}, {}, {}, {[phase |-> \"down\", val |-> 1, sndr |-> 1]}>>",
+          "outgoing": "<<{5}, {}, {}, {}, {4}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-cf7d59c8825aa36cda91",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {4}, {5}, {1}>>",
+          "mailbox": "<<{}, {}, {}, {}, {}>>",
+          "outgoing": "<<{5}, {}, {}, {3}, {4}>>",
+          "phase": "<<\"down\", \"down\", \"down\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-d24e8d8097bdce129638",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, FALSE, TRUE>>",
+          "incoming": "<<{}, {}, {5}, {}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 5],\n     [phase |-> \"up\", sndr |-> 4, reply |-> \"yes\", prune |-> TRUE] },\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+          "outgoing": "<<{5}, {}, {4}, {}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"down\", \"up\">>"
+        }
+      },
+      {
+        "state_id": "s-d2e2e6a1e5128016fc38",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {4, 5}, {}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   {[phase |-> \"down\", val |-> 4, sndr |-> 4]},\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+          "outgoing": "<<{5}, {}, {}, {3}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"up\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-d49784e1147308f93204",
+        "values": {
+          "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+          "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"down\", val |-> 3, sndr |-> 4] } >>",
+          "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"up\", \"up\">>"
+        }
+      },
+      {
+        "state_id": "s-d4c38c5431ac25879b17",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {4}, {5}, {1}>>",
+          "mailbox": "<<{}, {}, {}, {}, {[phase |-> \"down\", val |-> 1, sndr |-> 1]}>>",
+          "outgoing": "<<{5}, {}, {}, {3}, {4}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-d6292a9f2740ebc231ea",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {5}, {}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   {},\n   {[phase |-> \"up\", sndr |-> 3, reply |-> \"no\", prune |-> FALSE]},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+          "outgoing": "<<{5}, {}, {4}, {3}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"up\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-da47496380f657d4861b",
+        "values": {
+          "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+          "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 1],\n     [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"down\", val |-> 3, sndr |-> 4] } >>",
+          "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+          "phase": "<<\"up\", \"up\", \"up\", \"up\", \"up\">>"
+        }
+      },
+      {
+        "state_id": "s-e09ccd1758dd13645d54",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {3}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 5],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> FALSE] },\n   { [phase |-> \"down\", val |-> 3, sndr |-> 3],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> TRUE] },\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+          "outgoing": "<<{5}, {}, {4, 5}, {5}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"up\", \"up\">>"
+        }
+      },
+      {
+        "state_id": "s-e3bc51062c043faf9a56",
+        "values": {
+          "active": "<<TRUE, FALSE, FALSE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {5}, {1}>>",
+          "mailbox": "<<{}, {}, {}, {}, {}>>",
+          "outgoing": "<<{5}, {}, {}, {}, {4}>>",
+          "phase": "<<\"down\", \"down\", \"down\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-e66b4a08ab0bf275b653",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {5}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   { [phase |-> \"up\", sndr |-> 4, reply |-> \"no\", prune |-> FALSE],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> TRUE] },\n   {},\n   {} >>",
+          "outgoing": "<<{5}, {}, {4, 5}, {3}, {4}>>",
+          "phase": "<<\"down\", \"down\", \"up\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-e7c0a1d76c95f292d444",
+        "values": {
+          "active": "<<TRUE, FALSE, FALSE, FALSE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {}, {1}>>",
+          "mailbox": "<<{}, {}, {}, {}, {}>>",
+          "outgoing": "<<{5}, {}, {}, {}, {}>>",
+          "phase": "<<\"down\", \"down\", \"down\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-eb763e68bf41df4f114d",
+        "values": {
+          "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {1}, {}, {}, {1}>>",
+          "mailbox": "<< {[phase |-> \"up\", sndr |-> 5, reply |-> \"yes\", prune |-> FALSE]},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   { [phase |-> \"up\", sndr |-> 4, reply |-> \"no\", prune |-> FALSE],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> FALSE] },\n   {},\n   {} >>",
+          "outgoing": "<<{2, 5}, {}, {4, 5}, {3}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-edc0e73eba34c5fd7514",
+        "values": {
+          "active": "<<TRUE, FALSE, FALSE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {5}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 5]},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+          "outgoing": "<<{5}, {}, {}, {}, {4}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"down\", \"up\">>"
+        }
+      },
+      {
+        "state_id": "s-eece5caa807aaaa6649a",
+        "values": {
+          "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+          "mailbox": "<< {},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]},\n   {[phase |-> \"down\", val |-> 3, sndr |-> 3]} >>",
+          "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+          "phase": "<<\"down\", \"down\", \"up\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-f1821bc864df5566fe64",
+        "values": {
+          "active": "<<TRUE, TRUE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {1}, {}, {3}, {1, 3, 4}>>",
+          "mailbox": "<< {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]},\n   {},\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+          "outgoing": "<<{2, 5}, {}, {4, 5}, {5}, {}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-f2406f96d31ba63068ce",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {4, 5}, {}, {1}>>",
+          "mailbox": "<< { [phase |-> \"up\", sndr |-> 2, reply |-> \"yes\", prune |-> TRUE],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"yes\", prune |-> FALSE] },\n   {},\n   {},\n   {},\n   {} >>",
+          "outgoing": "<<{2, 5}, {}, {}, {3}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"down\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-f6fcfef22c5eb5128a39",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   { [phase |-> \"up\", sndr |-> 4, reply |-> \"no\", prune |-> FALSE],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> FALSE] },\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+          "outgoing": "<<{5}, {}, {4, 5}, {3}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"down\", \"down\">>"
+        }
+      },
+      {
+        "state_id": "s-f7ecfa133abaea7c9dc6",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, FALSE, TRUE>>",
+          "incoming": "<<{}, {}, {5}, {}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 5]},\n   {},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+          "outgoing": "<<{5}, {}, {}, {}, {3}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"down\", \"up\">>"
+        }
+      },
+      {
+        "state_id": "s-fa9290d0772dce620058",
+        "values": {
+          "active": "<<TRUE, FALSE, TRUE, TRUE, TRUE>>",
+          "incoming": "<<{}, {}, {}, {5}, {1}>>",
+          "mailbox": "<< {},\n   {},\n   { [phase |-> \"down\", val |-> 1, sndr |-> 4],\n     [phase |-> \"up\", sndr |-> 4, reply |-> \"no\", prune |-> FALSE],\n     [phase |-> \"up\", sndr |-> 5, reply |-> \"no\", prune |-> TRUE] },\n   {[phase |-> \"down\", val |-> 1, sndr |-> 5]},\n   {[phase |-> \"down\", val |-> 1, sndr |-> 1]} >>",
+          "outgoing": "<<{5}, {}, {4, 5}, {3}, {4}>>",
+          "phase": "<<\"up\", \"down\", \"up\", \"up\", \"up\">>"
+        }
+      }
+    ]
+  },
+  "projection": {
+    "auxiliary_state_semantics": "exhaust_full_graph_then_existentially_merge_projection",
+    "variables": [
+      "active",
+      "incoming",
+      "mailbox",
+      "outgoing",
+      "phase"
+    ]
+  },
+  "provenance": {
+    "extractor": {
+      "path": "scripts/extract_projected_trace_basis.py",
+      "projection_library_path": "src/tla_agent_bench/projected_trace_basis.py",
+      "projection_library_sha256": "199f12fc7a7fb83670fc51cc24cb673bb07a570ccc826d4463b997c10ffecb90",
+      "sha256": "c2c9aa8c9f0a2c5e991b425826f02f3fe364fa9bc896ba814bba315bdbb3019c"
+    },
+    "finite_evaluation_dossier": {
+      "path": "breadth-tasks/yoyo-election-with-pruning/finite-evaluation-dossier.yaml",
+      "sha256": "1172b301f6e734bbe311cfeae963bb227dae38f8b1a2e6f114a5e4f8d0b1422c"
+    },
+    "manifest": {
+      "path": "breadth-tasks/yoyo-election-with-pruning/breadth-task.yaml",
+      "sha256": "176e3f291dbee02d96ac6252f65fbe5c526a0be4aaa84be33e0dbbb59e11818b"
+    },
+    "semantic_contract": {
+      "path": "breadth-tasks/yoyo-election-with-pruning/semantic-contract.yaml",
+      "sha256": "b674caa6fa869d2b9f57d0984f456e8d45cef0871e6b3b415fb2c5da97ecd06f"
+    },
+    "semantic_small_config": {
+      "path": "breadth-tasks/yoyo-election-with-pruning/semantic-small.cfg",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_modules": [
+      {
+        "path": "breadth-tasks/yoyo-election-with-pruning/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+        "role": "external_dependency",
+        "sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
+      },
+      {
+        "path": "breadth-tasks/yoyo-election-with-pruning/upstream/external/community-modules/modules/Folds.tla",
+        "role": "external_dependency",
+        "sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
+      },
+      {
+        "path": "breadth-tasks/yoyo-election-with-pruning/upstream/external/community-modules/modules/Functions.tla",
+        "role": "external_dependency",
+        "sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
+      },
+      {
+        "path": "breadth-tasks/yoyo-election-with-pruning/upstream/external/community-modules/modules/SequencesExt.tla",
+        "role": "external_dependency",
+        "sha256": "30bd6e158e6683a409e0a0cf9e3627aabc7002de034a5aef63922cf3e5c9dce1"
+      },
+      {
+        "path": "breadth-tasks/yoyo-election-with-pruning/upstream/external/community-modules/modules/UndirectedGraphs.tla",
+        "role": "external_dependency",
+        "sha256": "8577eaf6ff67334b1baba022997d55ea164c3c2a595d21ce103c0ee61410f1b0"
+      },
+      {
+        "path": "breadth-tasks/yoyo-election-with-pruning/upstream/specifications/YoYo/MCYoYoPruning.tla",
+        "role": "root",
+        "sha256": "f34a24d781f9a0580f2377678e38b2084e13d29f5acc3066b97b579097ffe85e"
+      },
+      {
+        "path": "breadth-tasks/yoyo-election-with-pruning/upstream/specifications/YoYo/YoYoPruning.tla",
+        "role": "dependency",
+        "sha256": "231e63a373b7552b2eecd61c31b148a3dfe89fcc7f41afe67ac2f2863e16dec0"
+      }
+    ],
+    "toolchain": {
+      "docker_image": "tla-agent-bench:semantic-current",
+      "docker_image_id": "sha256:4f566d1f44a373ffd0e000bb0cf84018322505f51dd95da6dea1fe60c884455d",
+      "tla_tools_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+      "tla_tools_version": "1.7.4"
+    }
+  },
+  "schema_version": "1.0",
+  "task_id": "yoyo-election-with-pruning",
+  "trace_shortfall": 0
+}

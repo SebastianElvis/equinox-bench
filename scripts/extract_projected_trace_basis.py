@@ -125,7 +125,11 @@ def inspect_toolchain(image: str) -> dict[str, Any]:
     }
 
 
-def wrapper_text(contract: dict[str, Any]) -> str:
+def wrapper_text(
+    contract: dict[str, Any],
+    *,
+    predefined_scope_operators: set[str] | None = None,
+) -> str:
     unsupported = {
         key
         for key in (
@@ -149,8 +153,11 @@ def wrapper_text(contract: dict[str, Any]) -> str:
     declarations = f"CONSTANTS {', '.join(extra_constants)}\n" if extra_constants else ""
     scope_operators = contract.get("config_scope_operators", {})
     parameters = contract.get("config_scope_operator_parameters", {})
+    predefined = predefined_scope_operators or set()
     rendered_operators = []
     for name, expression in scope_operators.items():
+        if name in predefined:
+            continue
         args = parameters.get(name, [])
         signature = f"{name}({', '.join(args)})" if args else name
         rendered_operators.append(f"{signature} == {expression}")
@@ -199,6 +206,7 @@ def extract(
     module_dirs: list[str] = []
     module_names: dict[str, str] = {}
     source_hashes = []
+    oracle_definitions: set[str] = set()
     for item in manifest.get("local_files", []):
         if item.get("role") not in MODULE_ROLES or not item.get(
             "local_path", ""
@@ -214,6 +222,14 @@ def extract(
         if previous is not None and previous != digest:
             raise ValueError(f"ambiguous module filename: {name}")
         module_names[name] = digest
+        if name == f"{contract['oracle_module']}.tla":
+            oracle_definitions = set(
+                re.findall(
+                    r"(?m)^[ \t]*([A-Za-z][A-Za-z0-9_]*)"
+                    r"(?:\([^\n=]*\))?[ \t]*==",
+                    content.decode("utf-8"),
+                )
+            )
         directory = f"/task/{path.parent.relative_to(package).as_posix()}"
         if directory not in module_dirs:
             module_dirs.append(directory)
@@ -229,7 +245,13 @@ def extract(
     toolchain: dict[str, Any]
     with tempfile.TemporaryDirectory(prefix=f"trace-basis-{task_id}-") as raw:
         work = Path(raw)
-        (work / "ProjectedTraceBasis.tla").write_text(wrapper_text(contract), encoding="utf-8")
+        (work / "ProjectedTraceBasis.tla").write_text(
+            wrapper_text(
+                contract,
+                predefined_scope_operators=oracle_definitions,
+            ),
+            encoding="utf-8",
+        )
         (work / "ProjectedTraceBasis.cfg").write_bytes(
             config_content
             + (b"\n" if config_content and not config_content.endswith(b"\n") else b"")

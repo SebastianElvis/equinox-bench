@@ -73,6 +73,13 @@ def test_parser_and_projection_fail_closed() -> None:
         project_graph(raw, ["missing"])
 
 
+def test_single_variable_tlc_state_form_is_supported() -> None:
+    raw = parse_dot_graph(
+        'strict digraph DiskGraph {\n1 [label="chosen = {v1}",style = filled]\n}'
+    )
+    assert raw.states == {"1": {"chosen": "{v1}"}}
+
+
 def test_wrapper_rejects_unsafe_override_modes() -> None:
     module = load_script()
     with pytest.raises(ValueError, match="does not safely support"):
@@ -83,6 +90,19 @@ def test_wrapper_rejects_unsafe_override_modes() -> None:
                 "nullary_operator_overrides": {"None": "None"},
             }
         )
+
+
+def test_wrapper_does_not_redefine_root_exported_scope_operator() -> None:
+    module = load_script()
+    rendered = module.wrapper_text(
+        {
+            "oracle_module": "Root",
+            "variables": ["x"],
+            "config_scope_operators": {"FiniteNodes": "{n1, n2}"},
+        },
+        predefined_scope_operators={"FiniteNodes"},
+    )
+    assert "FiniteNodes ==" not in rendered
 
 
 def test_extractor_rejects_oversized_promoted_graph_before_docker(
@@ -103,7 +123,7 @@ def test_extractor_rejects_oversized_promoted_graph_before_docker(
 
 def test_frozen_upstream_demo_has_twenty_positive_traces() -> None:
     assert hashlib.sha256(EVIDENCE.read_bytes()).hexdigest() == (
-        "39844357f13e427bc7b9b5af406fefce1b2314a47e0520739ec4790e8a85cd79"
+        "5550f9911848c9608b594ac7fc317b01fc780c783901c6622cda78376c4f6d66"
     )
     payload = json.loads(EVIDENCE.read_text(encoding="utf-8"))
     assert payload["task_id"] == "auxiliary-variable-lock"

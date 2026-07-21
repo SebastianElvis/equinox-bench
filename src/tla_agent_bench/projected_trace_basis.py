@@ -46,7 +46,14 @@ def _unescape_dot(value: str) -> str:
 def parse_state_label(label: str) -> dict[str, str]:
     matches = list(ASSIGNMENT_RE.finditer(label))
     if not matches:
-        raise ValueError("TLC DOT node has no state assignments")
+        single = re.fullmatch(
+            r"\s*([A-Za-z][A-Za-z0-9_]*)\s*=\s*(.*?)\s*",
+            label,
+            re.DOTALL,
+        )
+        if single is None or not single.group(2):
+            raise ValueError("TLC DOT node has no state assignments")
+        return {single.group(1): single.group(2)}
     state: dict[str, str] = {}
     for index, match in enumerate(matches):
         name = match.group(1)
