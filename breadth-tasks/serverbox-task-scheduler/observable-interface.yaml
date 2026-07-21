@@ -1,0 +1,49 @@
+schema_version: '0.2'
+artifact_kind: observable_interface
+generation: exact_pinned_source_declarations_v1
+task_id: serverbox-task-scheduler
+interface:
+  constants: [ExecTarget, 'NULL', TaskIDs, WorkerThreadIDs, UserThreadIDs]
+  variables: [TaskPool, Tasks, WorkerThreads, IsReadySignaled, ReadyQueue,
+    UserThreads, UserSignalCount, IsFrontSignaled, FrontQueue,
+    IsSchedulerTaken, WaitingQueue]
+  actions: [UserPostTask(uid), UserWakeupTask(uid), UserSignalTask(uid),
+    User(uid), Sched(wid), Worker(wid), NextUser, NextWorker]
+  operators: [Perms, Init, Next, Spec, TerminalProperty,
+    SinglePlaceInvariant, TotalInvariant]
+declaration_evidence:
+- kind: constants
+  names: [ExecTarget, 'NULL', TaskIDs, WorkerThreadIDs, UserThreadIDs]
+  module: TaskScheduler
+  line: 129
+  immutable_url: https://github.com/Gerold103/serverbox/blob/1845eb09c528f131e25b7c250ef5d390a2078701/tla/TaskScheduler.tla#L129
+- kind: variables
+  names: [TaskPool, Tasks, WorkerThreads, IsReadySignaled, ReadyQueue,
+    UserThreads, UserSignalCount, IsFrontSignaled, FrontQueue,
+    IsSchedulerTaken, WaitingQueue]
+  module: TaskScheduler
+  line: 158
+  immutable_url: https://github.com/Gerold103/serverbox/blob/1845eb09c528f131e25b7c250ef5d390a2078701/tla/TaskScheduler.tla#L158
+symbol_evidence:
+- {kind: action, signature: 'UserPostTask(uid)', module: TaskScheduler, line: 355}
+- {kind: action, signature: 'UserWakeupTask(uid)', module: TaskScheduler, line: 389}
+- {kind: action, signature: 'UserSignalTask(uid)', module: TaskScheduler, line: 428}
+- {kind: action, signature: 'User(uid)', module: TaskScheduler, line: 450}
+- {kind: action, signature: 'Sched(wid)', module: TaskScheduler, line: 617}
+- {kind: action, signature: 'Worker(wid)', module: TaskScheduler, line: 690}
+- {kind: action, signature: NextWorker, module: TaskScheduler, line: 702}
+- {kind: action, signature: NextUser, module: TaskScheduler, line: 704}
+- {kind: operator, signature: Init, module: TaskScheduler, line: 276}
+- {kind: operator, signature: Next, module: TaskScheduler, line: 706}
+- {kind: operator, signature: TerminalProperty, module: TaskScheduler, line: 718}
+- {kind: operator, signature: SinglePlaceInvariant, module: TaskScheduler, line: 734}
+- {kind: operator, signature: TotalInvariant, module: TaskScheduler, line: 742}
+- {kind: operator, signature: Spec, module: TaskScheduler, line: 745}
+provenance:
+- label: Pinned Serverbox task-scheduler source
+  commit: 1845eb09c528f131e25b7c250ef5d390a2078701
+  url: https://github.com/Gerold103/serverbox/blob/1845eb09c528f131e25b7c250ef5d390a2078701/tla/TaskScheduler.tla
+limitations:
+- The interface records exact source names and arities only; it is not a semantic contract.
+- The source groups many internal phases inside each role action.
+- Hidden bidirectional semantic calibration remains TODO.

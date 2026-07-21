@@ -1054,6 +1054,13 @@ the entire benchmark is finished.
   Bengal STM scheduling. This pass found no ready reclamation, recoverable
   concurrency, or weak-memory task. Exact paths, hashes, properties, runtime
   results, and rejection reasons are frozen in the v2 audit registry.
+- [x] Import the two Serverbox tasks from the fresh audit. Both packages keep
+  the pinned MIT-licensed roots, configs, and implementation documentation and
+  include structured source-grounded prompts, observable interfaces, task
+  rationales, and generous-profile diagnostics. MCSPQueue exhausts 16,228
+  distinct states; TaskScheduler exhausts 334,877. Their configured safety
+  checks are authoritative, while symmetry makes the upstream liveness checks
+  diagnostic until semantic calibration supplies an exact valid treatment.
 - [x] Complete the second transaction/storage and memory-reclamation GitHub
   search. The human-authored Succinct Atomic Swap model and the minimalstdlib
   lock-free skip-list reclamation model pass every strict source gate with
