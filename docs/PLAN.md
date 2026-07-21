@@ -1205,6 +1205,12 @@ the entire benchmark is finished.
   and Raft LeaseGuard sources exceeded the unchanged 600-second limit and were
   rejected without reducing their upstream scopes. These candidates do not
   reduce the 12 replacement slots until they are imported and validated.
+- [x] Import the pre-AI Zcash block-synchronization candidate with its exact
+  MIT-licensed root, three dependencies, finite config, README, and source
+  hashes. The simple diagnostic passes package, SANY, TLC, required API,
+  observed action coverage, and basic non-vacuity with 1,927 generated and 727
+  distinct states. Required-action reachability and semantic calibration
+  remain explicit TODOs; this import is not yet in the scored slate.
 - [x] The fast-fill phase is complete: all 150 selected tasks are source-ready
   and all source-ineligible placeholders are replaced. Run the first complete
   pass@1 immediately after all exact semantic bindings are validated, and
