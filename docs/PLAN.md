@@ -850,6 +850,10 @@ the entire benchmark is finished.
   service connection closed after 613.658 seconds, 34,736 tokens, and two tool
   calls, before `Solution.tla` was produced. Record this as a hash-linked
   infrastructure error, not as an agent failure or semantic verdict.
+- [x] Retry TCP with Claude Code and Fable 5 seed 2. The agent exceeded the
+  250,000-token limit after 675.87 seconds and four tool calls without creating
+  `Solution.tla`. Record this as an agent-side budget failure, separate from the
+  seed-1 infrastructure failure and from semantic correctness.
 - [x] The only untried strictly smaller configuration among 38 exact-retry
   candidates was Safra's upstream `EWD998Small.cfg` (`N = 3` instead of 4).
   Its missing CommunityModules closure was recovered byte-for-byte; both
