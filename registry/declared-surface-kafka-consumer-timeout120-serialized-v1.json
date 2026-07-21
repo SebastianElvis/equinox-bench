@@ -1,0 +1,569 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": false,
+    "audited_config_binding_retry": true,
+    "audited_configured_spec_alias_retry": false,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "audited_timeout_retry": true,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "configured_spec_alias_policy": "disabled",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "host_resource_attestation": {
+      "classification_authoritative": true,
+      "monitoring": "shared host lock and docker ps showed one probe container",
+      "serialized": true
+    },
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_retry_policy": "frozen_sany_clean_timeout_only_max_120_seconds_v1",
+    "timeout_seconds_per_direction": 120
+  },
+  "generated_at": "2026-07-21",
+  "official_pass": null,
+  "probe_version": "declared-surface-kafka-consumer-timeout120-serialized-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "bf32391486d915e70f7049027e2998136e1c5265b283569b81f4bd02141659fd",
+    "classification": "high_confidence_declared_surface",
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "frozen_input": "registry/declared-surface-broad-twentyfifth1-v1.json",
+    "frozen_input_sha256": "7b3333e91c2c277ce784ec3d54af42f1c675df8a2998632fb03809db0f8fc6b1",
+    "frozen_task_ids": [
+      "kafka-consumer-group-kip-848"
+    ],
+    "init_next_resolution_policy": "textual_root_definitions_only",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "high_confidence_declared_surface_only"
+  },
+  "summary": {
+    "by_classification": {
+      "timeout": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "classification": "timeout",
+      "config_binding_evidence": {
+        "assignments": [
+          {
+            "assigned_value": "HeartbeatRequestMsg",
+            "config_line": 24,
+            "config_text": "HeartbeatRequestMsg = HeartbeatRequestMsg",
+            "declaration_line": 4,
+            "declaration_module": "network",
+            "declaration_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/groupprotocol/network.tla",
+            "declaration_text": "CONSTANTS HeartbeatRequestMsg,",
+            "kind": "directly_extended_constant",
+            "name": "HeartbeatRequestMsg"
+          },
+          {
+            "assigned_value": "HeartbeatResponseMsg",
+            "config_line": 25,
+            "config_text": "HeartbeatResponseMsg = HeartbeatResponseMsg",
+            "declaration_line": 4,
+            "declaration_module": "network",
+            "declaration_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/groupprotocol/network.tla",
+            "declaration_text": "CONSTANTS HeartbeatRequestMsg,",
+            "kind": "directly_extended_constant",
+            "name": "HeartbeatResponseMsg"
+          },
+          {
+            "assigned_value": "messages",
+            "declaration_line": 7,
+            "declaration_module": "network",
+            "declaration_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/groupprotocol/network.tla",
+            "declaration_text": "VARIABLES messages,",
+            "kind": "directly_extended_variable",
+            "name": "messages"
+          },
+          {
+            "assigned_value": "messages_last_discard",
+            "declaration_line": 7,
+            "declaration_module": "network",
+            "declaration_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/groupprotocol/network.tla",
+            "declaration_text": "VARIABLES messages,",
+            "kind": "directly_extended_variable",
+            "name": "messages_last_discard"
+          }
+        ],
+        "config_local_path": "upstream/groupprotocol/consumer_group_protocol_kip_848_v2.cfg",
+        "config_sha256": "5839f6ff3cccb65b609edf00c06b001ba8e5474ace1f5214fdfa417945b853e2",
+        "direct_local_modules": [
+          {
+            "module": "Functions",
+            "source_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/external/community-modules/modules/Functions.tla",
+            "source_sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
+          },
+          {
+            "module": "FiniteSetsExt",
+            "source_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "source_sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
+          },
+          {
+            "module": "SequencesExt",
+            "source_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/external/community-modules/modules/SequencesExt.tla",
+            "source_sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
+          },
+          {
+            "module": "network",
+            "source_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/groupprotocol/network.tla",
+            "source_sha256": "7a368de0ea7d472f63898549a09221269bc5176af724567071957c3d552a1f2e"
+          },
+          {
+            "module": "Folds",
+            "source_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/external/community-modules/modules/Folds.tla",
+            "source_sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
+          }
+        ],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "consumer_group_protocol_kip_848_v2",
+            "source_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/groupprotocol/consumer_group_protocol_kip_848_v2.tla",
+            "source_sha256": "d3a25bf417c4ffddddeea9927c36f62f238effd868c4c4820ef9e9ddaae0007a"
+          },
+          {
+            "module": "Functions",
+            "source_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/external/community-modules/modules/Functions.tla",
+            "source_sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
+          },
+          {
+            "module": "FiniteSetsExt",
+            "source_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "source_sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
+          },
+          {
+            "module": "SequencesExt",
+            "source_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/external/community-modules/modules/SequencesExt.tla",
+            "source_sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
+          },
+          {
+            "module": "network",
+            "source_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/groupprotocol/network.tla",
+            "source_sha256": "7a368de0ea7d472f63898549a09221269bc5176af724567071957c3d552a1f2e"
+          },
+          {
+            "module": "Folds",
+            "source_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/external/community-modules/modules/Folds.tla",
+            "source_sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
+          }
+        ],
+        "scanned_local_modules": [
+          {
+            "module": "FiniteSetsExt",
+            "source_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "source_sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
+          },
+          {
+            "module": "Folds",
+            "source_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/external/community-modules/modules/Folds.tla",
+            "source_sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
+          },
+          {
+            "module": "Functions",
+            "source_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/external/community-modules/modules/Functions.tla",
+            "source_sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
+          },
+          {
+            "module": "SequencesExt",
+            "source_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/external/community-modules/modules/SequencesExt.tla",
+            "source_sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
+          },
+          {
+            "module": "consumer_group_protocol_kip_848_v2",
+            "source_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/groupprotocol/consumer_group_protocol_kip_848_v2.tla",
+            "source_sha256": "d3a25bf417c4ffddddeea9927c36f62f238effd868c4c4820ef9e9ddaae0007a"
+          },
+          {
+            "module": "network",
+            "source_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/groupprotocol/network.tla",
+            "source_sha256": "7a368de0ea7d472f63898549a09221269bc5176af724567071957c3d552a1f2e"
+          }
+        ],
+        "source_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/groupprotocol/consumer_group_protocol_kip_848_v2.tla",
+        "source_sha256": "d3a25bf417c4ffddddeea9927c36f62f238effd868c4c4820ef9e9ddaae0007a"
+      },
+      "config_local_path": "upstream/groupprotocol/consumer_group_protocol_kip_848_v2.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_substitutions": {},
+      "config_sha256": "5839f6ff3cccb65b609edf00c06b001ba8e5474ace1f5214fdfa417945b853e2",
+      "config_upstream_path": "groupprotocol/consumer_group_protocol_kip_848_v2.cfg",
+      "constants": [
+        "ACKNOWLEDGING",
+        "ASSIGNING",
+        "Clients",
+        "EMPTY",
+        "FAILED",
+        "FATAL",
+        "FENCED",
+        "FENCED_MEMBER_EPOCH",
+        "ILLEGAL_STATE",
+        "JOINING",
+        "LEAVING",
+        "MaxPerturbations",
+        "Nil",
+        "PREPARE_LEAVING",
+        "PartitionsPerTopic",
+        "RECONCILING",
+        "REVOKING",
+        "STABLE",
+        "TopicCount",
+        "UNKNOWN_MEMBER_ID",
+        "UNSUBSCRIBED",
+        "HeartbeatRequestMsg",
+        "HeartbeatResponseMsg"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-kafka-consumer-group-kip-848-hmlkz1_l/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-kafka-consumer-group-kip-848-hmlkz1_l/Solution.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-kafka-consumer-group-kip-848-hmlkz1_l/Functions.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/tlabench-semantic-kafka-consumer-group-kip-848-hmlkz1_l/FiniteSetsExt.tla\nParsing file /tmp/tlabench-semantic-kafka-consumer-group-kip-848-hmlkz1_l/SequencesExt.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-kafka-consumer-group-kip-848-hmlkz1_l/network.tla\nParsing file /tmp/tlabench-semantic-kafka-consumer-group-kip-848-hmlkz1_l/Folds.tla\nParsing file /tmp/Bags.tla\nParsing file /tmp/tlabench-semantic-kafka-consumer-group-kip-848-hmlkz1_l/consumer_group_protocol_kip_848_v2.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Folds\nSemantic processing of module Functions\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module FiniteSetsExt\nSemantic processing of module TLC\nSemantic processing of module Bags\nSemantic processing of module SequencesExt\nSemantic processing of module network\nSemantic processing of module Solution\nSemantic processing of module consumer_group_protocol_kip_848_v2\nSemantic processing of module SemanticCandidateToOracle\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "kFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-kafka-consumer-group-kip-848-hmlkz1_l/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-kafka-consumer-group-kip-848-hmlkz1_l/Solution.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-kafka-consumer-group-kip-848-hmlkz1_l/Functions.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/tlabench-semantic-kafka-consumer-group-kip-848-hmlkz1_l/FiniteSetsExt.tla\nParsing file /tmp/tlabench-semantic-kafka-consumer-group-kip-848-hmlkz1_l/SequencesExt.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-kafka-consumer-group-kip-848-hmlkz1_l/network.tla\nParsing file /tmp/tlabench-semantic-kafka-consumer-group-kip-848-hmlkz1_l/Folds.tla\nParsing file /tmp/Bags.tla\nParsing file /tmp/tlabench-semantic-kafka-consumer-group-kip-848-hmlkz1_l/consumer_group_protocol_kip_848_v2.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Folds\nSemantic processing of module Functions\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module FiniteSetsExt\nSemantic processing of module TLC\nSemantic processing of module Bags\nSemantic processing of module SequencesExt\nSemantic processing of module network\nSemantic processing of module Solution\nSemantic processing of module consumer_group_protocol_kip_848_v2\nSemantic processing of module SemanticCandidateToOracle\nStarting... (2026-07-21 02:19:54)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-07-21 02:19:54.\nProgress(11) at 2026-07-21 02:19:57: 58,732 states generated (58,732 s/min), 26,769 distinct states found (26,769 ds/min), 14,626 states left on queue.\nProgress(17) at 2026-07-21 02:20:57: 1,413,406 states generated (1,354,674 s/min), 469,620 distinct states found (442,851 ds/min), 141,530 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 120.07013772099981,
+          "states_generated": null,
+          "verdict": "timeout"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-kafka-consumer-group-kip-848-hmlkz1_l/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-kafka-consumer-group-kip-848-hmlkz1_l/consumer_group_protocol_kip_848_v2.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-kafka-consumer-group-kip-848-hmlkz1_l/Functions.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/tlabench-semantic-kafka-consumer-group-kip-848-hmlkz1_l/FiniteSetsExt.tla\nParsing file /tmp/tlabench-semantic-kafka-consumer-group-kip-848-hmlkz1_l/SequencesExt.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-kafka-consumer-group-kip-848-hmlkz1_l/network.tla\nParsing file /tmp/tlabench-semantic-kafka-consumer-group-kip-848-hmlkz1_l/Folds.tla\nParsing file /tmp/Bags.tla\nParsing file /tmp/tlabench-semantic-kafka-consumer-group-kip-848-hmlkz1_l/Solution.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Folds\nSemantic processing of module Functions\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module FiniteSetsExt\nSemantic processing of module TLC\nSemantic processing of module Bags\nSemantic processing of module SequencesExt\nSemantic processing of module network\nSemantic processing of module consumer_group_protocol_kip_848_v2\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "kFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-kafka-consumer-group-kip-848-hmlkz1_l/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-kafka-consumer-group-kip-848-hmlkz1_l/consumer_group_protocol_kip_848_v2.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-kafka-consumer-group-kip-848-hmlkz1_l/Functions.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/tlabench-semantic-kafka-consumer-group-kip-848-hmlkz1_l/FiniteSetsExt.tla\nParsing file /tmp/tlabench-semantic-kafka-consumer-group-kip-848-hmlkz1_l/SequencesExt.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-kafka-consumer-group-kip-848-hmlkz1_l/network.tla\nParsing file /tmp/tlabench-semantic-kafka-consumer-group-kip-848-hmlkz1_l/Folds.tla\nParsing file /tmp/Bags.tla\nParsing file /tmp/tlabench-semantic-kafka-consumer-group-kip-848-hmlkz1_l/Solution.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Folds\nSemantic processing of module Functions\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module FiniteSetsExt\nSemantic processing of module TLC\nSemantic processing of module Bags\nSemantic processing of module SequencesExt\nSemantic processing of module network\nSemantic processing of module consumer_group_protocol_kip_848_v2\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\nStarting... (2026-07-21 02:17:54)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-07-21 02:17:54.\nProgress(11) at 2026-07-21 02:17:57: 65,400 states generated (65,400 s/min), 29,712 distinct states found (29,712 ds/min), 16,199 states left on queue.\nProgress(17) at 2026-07-21 02:18:57: 1,446,975 states generated (1,381,575 s/min), 479,252 distinct states found (449,540 ds/min), 143,419 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 120.0381780140001,
+          "states_generated": null,
+          "verdict": "timeout"
+        }
+      },
+      "docker_returncode": 2,
+      "domain": "distributed",
+      "error": null,
+      "exported_constant_substitutions": {},
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 27,
+        "candidate_sha256": "77004da68c26e2bf1e737e3c21881745f89a28d2e2eee7b42d0bfbc71225709f",
+        "from": "consumer_group_protocol_kip_848_v2",
+        "reversible_header_only": true,
+        "source_sha256": "d3a25bf417c4ffddddeea9927c36f62f238effd868c4c4820ef9e9ddaae0007a",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {
+        "HeartbeatRequestMsg": "HeartbeatRequestMsg",
+        "HeartbeatResponseMsg": "HeartbeatResponseMsg"
+      },
+      "inherited_variable_bindings": {
+        "messages": "messages",
+        "messages_last_discard": "messages_last_discard"
+      },
+      "init_next_operator_evidence": {
+        "manifest": {
+          "path": "breadth-tasks/kafka-consumer-group-kip-848/breadth-task.yaml",
+          "sha256": "bf88352a1a4ca3655c0663c5d425f557c1f0b41e15d6a64264cc874142ae78cf"
+        },
+        "mode": "source_grounded_sany_operator_export_v1",
+        "module_closure": [
+          {
+            "bytes": 10499,
+            "local_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "module": "FiniteSetsExt",
+            "sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
+          },
+          {
+            "bytes": 2753,
+            "local_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/external/community-modules/modules/Folds.tla",
+            "module": "Folds",
+            "sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
+          },
+          {
+            "bytes": 11385,
+            "local_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/external/community-modules/modules/Functions.tla",
+            "module": "Functions",
+            "sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
+          },
+          {
+            "bytes": 30164,
+            "local_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/external/community-modules/modules/SequencesExt.tla",
+            "module": "SequencesExt",
+            "sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
+          },
+          {
+            "bytes": 48561,
+            "local_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/groupprotocol/consumer_group_protocol_kip_848_v2.tla",
+            "module": "consumer_group_protocol_kip_848_v2",
+            "sha256": "d3a25bf417c4ffddddeea9927c36f62f238effd868c4c4820ef9e9ddaae0007a"
+          },
+          {
+            "bytes": 1551,
+            "local_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/groupprotocol/network.tla",
+            "module": "network",
+            "sha256": "7a368de0ea7d472f63898549a09221269bc5176af724567071957c3d552a1f2e"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_alias": "ExportedInit",
+            "name": "Init",
+            "preflight_reference": "Init"
+          },
+          "next": {
+            "export_alias": "ExportedNext",
+            "name": "Next",
+            "preflight_reference": "Next"
+          }
+        },
+        "passed": true,
+        "preflight_module": {
+          "module": "SemanticOperatorExportPreflight",
+          "sha256": "5d4a4361c601263487dbcee7fd5b8a602c52db86178683e615ec148d74bc0a00"
+        },
+        "result": {
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "9db5946183a0f1b1a4c7fa7277578596f3ef86271da3b578093e234e3e027b41",
+          "timed_out": false
+        },
+        "root": {
+          "module": "consumer_group_protocol_kip_848_v2",
+          "source_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/groupprotocol/consumer_group_protocol_kip_848_v2.tla",
+          "source_sha256": "d3a25bf417c4ffddddeea9927c36f62f238effd868c4c4820ef9e9ddaae0007a"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 55,
+              "declaration_module": "consumer_group_protocol_kip_848_v2",
+              "declaration_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/groupprotocol/consumer_group_protocol_kip_848_v2.tla",
+              "declaration_sha256": "d3a25bf417c4ffddddeea9927c36f62f238effd868c4c4820ef9e9ddaae0007a",
+              "declaration_text": "VARIABLES group_members,            \\* the current group members",
+              "export_path": [],
+              "name": "group_members"
+            },
+            {
+              "declaration_line": 55,
+              "declaration_module": "consumer_group_protocol_kip_848_v2",
+              "declaration_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/groupprotocol/consumer_group_protocol_kip_848_v2.tla",
+              "declaration_sha256": "d3a25bf417c4ffddddeea9927c36f62f238effd868c4c4820ef9e9ddaae0007a",
+              "declaration_text": "VARIABLES group_members,            \\* the current group members",
+              "export_path": [],
+              "name": "group_member_state"
+            },
+            {
+              "declaration_line": 55,
+              "declaration_module": "consumer_group_protocol_kip_848_v2",
+              "declaration_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/groupprotocol/consumer_group_protocol_kip_848_v2.tla",
+              "declaration_sha256": "d3a25bf417c4ffddddeea9927c36f62f238effd868c4c4820ef9e9ddaae0007a",
+              "declaration_text": "VARIABLES group_members,            \\* the current group members",
+              "export_path": [],
+              "name": "group_epoch"
+            },
+            {
+              "declaration_line": 55,
+              "declaration_module": "consumer_group_protocol_kip_848_v2",
+              "declaration_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/groupprotocol/consumer_group_protocol_kip_848_v2.tla",
+              "declaration_sha256": "d3a25bf417c4ffddddeea9927c36f62f238effd868c4c4820ef9e9ddaae0007a",
+              "declaration_text": "VARIABLES group_members,            \\* the current group members",
+              "export_path": [],
+              "name": "group_status"
+            },
+            {
+              "declaration_line": 55,
+              "declaration_module": "consumer_group_protocol_kip_848_v2",
+              "declaration_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/groupprotocol/consumer_group_protocol_kip_848_v2.tla",
+              "declaration_sha256": "d3a25bf417c4ffddddeea9927c36f62f238effd868c4c4820ef9e9ddaae0007a",
+              "declaration_text": "VARIABLES group_members,            \\* the current group members",
+              "export_path": [],
+              "name": "group_target_assignment"
+            },
+            {
+              "declaration_line": 55,
+              "declaration_module": "consumer_group_protocol_kip_848_v2",
+              "declaration_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/groupprotocol/consumer_group_protocol_kip_848_v2.tla",
+              "declaration_sha256": "d3a25bf417c4ffddddeea9927c36f62f238effd868c4c4820ef9e9ddaae0007a",
+              "declaration_text": "VARIABLES group_members,            \\* the current group members",
+              "export_path": [],
+              "name": "group_partition_epoch"
+            },
+            {
+              "declaration_line": 63,
+              "declaration_module": "consumer_group_protocol_kip_848_v2",
+              "declaration_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/groupprotocol/consumer_group_protocol_kip_848_v2.tla",
+              "declaration_sha256": "d3a25bf417c4ffddddeea9927c36f62f238effd868c4c4820ef9e9ddaae0007a",
+              "declaration_text": "VARIABLES client_state,             \\* the client-side member and hb state of each client",
+              "export_path": [],
+              "name": "client_state"
+            },
+            {
+              "declaration_line": 63,
+              "declaration_module": "consumer_group_protocol_kip_848_v2",
+              "declaration_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/groupprotocol/consumer_group_protocol_kip_848_v2.tla",
+              "declaration_sha256": "d3a25bf417c4ffddddeea9927c36f62f238effd868c4c4820ef9e9ddaae0007a",
+              "declaration_text": "VARIABLES client_state,             \\* the client-side member and hb state of each client",
+              "export_path": [],
+              "name": "client_recon_proc"
+            },
+            {
+              "declaration_line": 63,
+              "declaration_module": "consumer_group_protocol_kip_848_v2",
+              "declaration_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/groupprotocol/consumer_group_protocol_kip_848_v2.tla",
+              "declaration_sha256": "d3a25bf417c4ffddddeea9927c36f62f238effd868c4c4820ef9e9ddaae0007a",
+              "declaration_text": "VARIABLES client_state,             \\* the client-side member and hb state of each client",
+              "export_path": [],
+              "name": "client_leave_proc"
+            },
+            {
+              "declaration_line": 68,
+              "declaration_module": "consumer_group_protocol_kip_848_v2",
+              "declaration_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/groupprotocol/consumer_group_protocol_kip_848_v2.tla",
+              "declaration_sha256": "d3a25bf417c4ffddddeea9927c36f62f238effd868c4c4820ef9e9ddaae0007a",
+              "declaration_text": "VARIABLES aux_member_id,            \\* used to generate unique member ids",
+              "export_path": [],
+              "name": "aux_member_id"
+            },
+            {
+              "declaration_line": 68,
+              "declaration_module": "consumer_group_protocol_kip_848_v2",
+              "declaration_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/groupprotocol/consumer_group_protocol_kip_848_v2.tla",
+              "declaration_sha256": "d3a25bf417c4ffddddeea9927c36f62f238effd868c4c4820ef9e9ddaae0007a",
+              "declaration_text": "VARIABLES aux_member_id,            \\* used to generate unique member ids",
+              "export_path": [],
+              "name": "aux_conn_id"
+            },
+            {
+              "declaration_line": 68,
+              "declaration_module": "consumer_group_protocol_kip_848_v2",
+              "declaration_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/groupprotocol/consumer_group_protocol_kip_848_v2.tla",
+              "declaration_sha256": "d3a25bf417c4ffddddeea9927c36f62f238effd868c4c4820ef9e9ddaae0007a",
+              "declaration_text": "VARIABLES aux_member_id,            \\* used to generate unique member ids",
+              "export_path": [],
+              "name": "aux_perturb_ctr"
+            },
+            {
+              "declaration_line": 7,
+              "declaration_module": "network",
+              "declaration_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/groupprotocol/network.tla",
+              "declaration_sha256": "7a368de0ea7d472f63898549a09221269bc5176af724567071957c3d552a1f2e",
+              "declaration_text": "VARIABLES messages,",
+              "export_path": [
+                {
+                  "from": "consumer_group_protocol_kip_848_v2",
+                  "kind": "EXTENDS",
+                  "to": "network"
+                }
+              ],
+              "name": "messages"
+            },
+            {
+              "declaration_line": 7,
+              "declaration_module": "network",
+              "declaration_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/groupprotocol/network.tla",
+              "declaration_sha256": "7a368de0ea7d472f63898549a09221269bc5176af724567071957c3d552a1f2e",
+              "declaration_text": "VARIABLES messages,",
+              "export_path": [
+                {
+                  "from": "consumer_group_protocol_kip_848_v2",
+                  "kind": "EXTENDS",
+                  "to": "network"
+                }
+              ],
+              "name": "messages_last_discard"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "group_members",
+            "group_member_state",
+            "group_epoch",
+            "group_status",
+            "group_target_assignment",
+            "group_partition_epoch",
+            "client_state",
+            "client_recon_proc",
+            "client_leave_proc",
+            "aux_member_id",
+            "aux_conn_id",
+            "aux_perturb_ctr",
+            "messages",
+            "messages_last_discard"
+          ]
+        },
+        "toolchain": {
+          "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+          "sany_class": "tla2sany.SANY"
+        }
+      },
+      "manifest_path": "breadth-tasks/kafka-consumer-group-kip-848/breadth-task.yaml",
+      "module_name": "consumer_group_protocol_kip_848_v2",
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 75,
+      "package_path": "breadth-tasks/kafka-consumer-group-kip-848",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANTS \\* model parameters\n          Clients = {c1, c2}\n          TopicCount = 2\n          PartitionsPerTopic = 1\n          MaxPerturbations = 1\n          \\* model values\n          ASSIGNING = ASSIGNING\n          REVOKING = REVOKING\n          STABLE = STABLE\n          RECONCILING = RECONCILING\n          FENCED = FENCED\n          FAILED = FAILED\n          UNSUBSCRIBED = UNSUBSCRIBED\n          JOINING = JOINING\n          ACKNOWLEDGING = ACKNOWLEDGING\n          PREPARE_LEAVING = PREPARE_LEAVING  \n          LEAVING = LEAVING\n          FATAL = FATAL\n          EMPTY = EMPTY\n          ILLEGAL_STATE = ILLEGAL_STATE\n          FENCED_MEMBER_EPOCH = FENCED_MEMBER_EPOCH\n          UNKNOWN_MEMBER_ID = UNKNOWN_MEMBER_ID\n          Nil = Nil\n          HeartbeatRequestMsg = HeartbeatRequestMsg \n          HeartbeatResponseMsg = HeartbeatResponseMsg",
+        "constants_only_sha256": "a99d33e7f74540a132292c026462a56ef469d1bf350b99027f45c2877928b1b0",
+        "source_config_local_path": "upstream/groupprotocol/consumer_group_protocol_kip_848_v2.cfg",
+        "source_config_sha256": "5839f6ff3cccb65b609edf00c06b001ba8e5474ace1f5214fdfa417945b853e2",
+        "source_config_upstream_path": "groupprotocol/consumer_group_protocol_kip_848_v2.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": false,
+      "semantic_pass": null,
+      "source_bytes": 48561,
+      "source_path": "breadth-tasks/kafka-consumer-group-kip-848/upstream/groupprotocol/consumer_group_protocol_kip_848_v2.tla",
+      "source_sha256": "d3a25bf417c4ffddddeea9927c36f62f238effd868c4c4820ef9e9ddaae0007a",
+      "task_id": "kafka-consumer-group-kip-848",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "group_members",
+        "group_member_state",
+        "group_epoch",
+        "group_status",
+        "group_target_assignment",
+        "group_partition_epoch",
+        "client_state",
+        "client_recon_proc",
+        "client_leave_proc",
+        "aux_member_id",
+        "aux_conn_id",
+        "aux_perturb_ctr",
+        "messages",
+        "messages_last_discard"
+      ]
+    }
+  ]
+}
