@@ -16,15 +16,15 @@ policy:
 summary:
   tasks: 150
   by_classification:
-    contract_mapping_available: 69
-    bounded_config_available: 71
+    contract_mapping_available: 74
+    bounded_config_available: 66
     oracle_only: 8
     evidence_incomplete: 2
   semantic_blockers:
     missing_imported_config: 10
     missing_observable_interface: 103
     missing_finite_evaluation_dossier: 88
-    missing_semantic_contract: 81
+    missing_semantic_contract: 76
   release_blockers:
     license_pending_private_calibration_only: 6
 tasks:
@@ -2062,7 +2062,7 @@ tasks:
   domain: distributed
   category: byzantine_agreement_broadcast
   manifest_path: breadth-tasks/evolv-bft-byzantine-core/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -2082,15 +2082,14 @@ tasks:
       present: false
       path: null
     semantic_contract:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/evolv-bft-byzantine-core/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
 - task_id: ewd426-self-stabilizing-token-ring
   domain: distributed
   category: reconfiguration_topology_coordination
@@ -2286,7 +2285,7 @@ tasks:
   domain: concurrent
   category: concurrent_data_structures
   manifest_path: breadth-tasks/fortress-rollback-input-queue/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -2306,15 +2305,14 @@ tasks:
       present: false
       path: null
     semantic_contract:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/fortress-rollback-input-queue/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
 - task_id: hazmat-secret-store-recovery
   domain: concurrent
   category: concurrent_transactions_misc
@@ -3148,7 +3146,7 @@ tasks:
   domain: distributed
   category: transactions_storage_replication_consistency
   manifest_path: breadth-tasks/one-shot-primary-backup-replication/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -3168,15 +3166,14 @@ tasks:
       present: false
       path: null
     semantic_contract:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/one-shot-primary-backup-replication/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
 - task_id: parallel-misra-reachability
   domain: concurrent
   category: scheduling_work_stealing_barriers
@@ -4620,7 +4617,7 @@ tasks:
   domain: distributed
   category: byzantine_agreement_broadcast
   manifest_path: breadth-tasks/wasp-asynchronous-verifiable-secret-sharing/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -4640,20 +4637,19 @@ tasks:
       present: false
       path: null
     semantic_contract:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/wasp-asynchronous-verifiable-secret-sharing/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
 - task_id: wasp-bracha-reliable-broadcast
   domain: distributed
   category: byzantine_agreement_broadcast
   manifest_path: breadth-tasks/wasp-bracha-reliable-broadcast/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -4673,15 +4669,14 @@ tasks:
       present: false
       path: null
     semantic_contract:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/wasp-bracha-reliable-broadcast/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
 - task_id: wildfire-cache-coherence
   domain: concurrent
   category: weak_memory

@@ -34,18 +34,18 @@ slate selects exactly 150, with 90 distributed and 60 concurrent slots and
 every category quota in Section 3.1 preserved. Three packages are reserves and
 nine replaced packages remain only as audit history. The slate is not yet a
 150-task executable semantic benchmark. As of
-2026-07-21, 69 tasks have bounded semantic contracts and 71 more have authentic
+2026-07-21, 74 tasks have bounded semantic contracts and 66 more have authentic
 upstream bounded configurations. The full upstream-property audit found that
 three of the contract-mapped tasks and four of the bounded-config-only tasks lack
 a meaningful configured correctness property. Together with the 15 tasks that
 lack a usable imported config, the original slate had 26 replacement slots.
 Nine ready upstream replacements now pass import, prompt, SANY, TLC, and
-property checks. Three already passed bidirectional bounded comparison. This
-leaves 66 source-eligible contract mappings, 67 source-eligible bounded configs
+property checks. Eight already passed bidirectional bounded comparison. This
+leaves 71 source-eligible contract mappings, 62 source-eligible bounded configs
 that require mechanical evaluator bindings,
 and 17 open replacement searches. Curators must not
 manufacture finite scopes, transition relations, or invariants to retain
-failed lineages. The immediate objective is to bind those 67 configurations,
+failed lineages. The immediate objective is to bind those 62 configurations,
 replace the remaining 17 slots with quota-matched ready-to-run open-source
 artifacts, and measure frontier agents continuously.
 
@@ -423,7 +423,7 @@ Dataset work proceeds in three deliberately separated readiness levels:
 2. **Calibration-ready binding:** an executable, upstream-authored finite
    environment and an observable `Init`/`Next` contract sufficient for bounded
    bidirectional comparison plus a meaningful upstream correctness property.
-   Sixty-six tasks have this level; 67 source-eligible bounded configurations
+   Seventy-one tasks have this level; 62 source-eligible bounded configurations
    require mechanical bindings and 17 inventory slots still require replacement.
 3. **Release-complete dossier:** all configurations, traces, mutants,
    temporal checks, robustness checks, and independent review required by
@@ -718,12 +718,12 @@ the entire benchmark is finished.
 - [x] Prompt-readiness validation enforces the ten-section NL contract and
   rejects fenced code/TLA fragments; every committed package passes.
 - [x] Semantic-readiness and contract-scaffolding inventories cover the exact
-  150-task slate from committed Git blobs. Sixty-nine tasks currently have
-  bounded semantic contracts; 71 have an authentic upstream bounded
+  150-task slate from committed Git blobs. Seventy-four tasks currently have
+  bounded semantic contracts; 66 have an authentic upstream bounded
   configuration but no contract binding; and 10 lack a usable imported config.
-  The property audit rejects four contract mappings and five bounded-config-only
-  tasks. After Julia, NBACG, and CF1S passed bidirectional bounded comparison, the
-  corrected working set is 66 source-eligible contracts, 67 configurations to
+  The property audit rejects three contract mappings and four bounded-config-only
+  tasks. Eight replacement tasks have passed bidirectional bounded comparison. The
+  corrected working set is 71 source-eligible contracts, 62 configurations to
   bind, and 17 remaining replacements after nine validated substitutions.
 - [x] The first automatic declared-surface gold batch validated nine permanent
   promotion candidates bidirectionally and classified one operator-override
@@ -770,7 +770,7 @@ the entire benchmark is finished.
   120 seconds, reaching about 4.7 million distinct states with growing queues.
   No semantic verdict or contract is claimed.
 - [x] The fast-fill/early-evaluation policy is frozen: preserve the exact
-  150-task quota slate, bind the 67 source-eligible configurations, replace the
+  150-task quota slate, bind the 62 source-eligible configurations, replace the
   17 remaining source-ineligible slots, run the first complete pass@1 immediately,
   and strengthen or replace same-category tasks only in response to measured
   eligible results.
@@ -1010,7 +1010,7 @@ sharing private scored lineages.
   52 passing declared-surface, transitive-export, configured-specification,
   and audited-config tasks; 68 task-local bounded contracts are now committed
   in total.
-- [ ] Bind the 67 source-eligible bounded-config-only tasks using exact upstream
+- [ ] Bind the 62 source-eligible bounded-config-only tasks using exact upstream
   configurations and generalized fail-closed adapters.
 - [ ] Replace all known source-ineligible slots with quota-matched, licensed
   open-source tasks that already provide executable finite configurations and
@@ -1106,7 +1106,7 @@ Work resumes in this order after this plan revision:
 1. preserve the exact category quotas and 90/60 domain split while treating
    every source-ineligible entry as an explicit replacement slot rather than
    an immutable selection; 17 remain after nine validated replacements;
-2. bind the 67 source-eligible bounded-config-only packages using automatic
+2. bind the 62 source-eligible bounded-config-only packages using automatic
    audited extraction and bidirectional source-oracle probes;
 3. replace the remaining known slots from ready-to-run open-source TLA+/PlusCal projects;
    require an upstream bounded configuration, upstream properties, a pinned
