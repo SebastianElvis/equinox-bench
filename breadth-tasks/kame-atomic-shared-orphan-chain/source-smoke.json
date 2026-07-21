@@ -1,0 +1,101 @@
+{
+  "artifact_validation": {
+    "files_verified": 7,
+    "has_upstream_config": true,
+    "prompt_verified": true,
+    "status": "prompt_ready",
+    "task_id": "kame-atomic-shared-orphan-chain",
+    "valid": true
+  },
+  "diagnostic_only": true,
+  "diagnostic_passed": true,
+  "execution_attempted": true,
+  "gates": {
+    "action_coverage_observed": true,
+    "basic_non_vacuity": true,
+    "original_tlc": true,
+    "package": true,
+    "required_action_reachability": null,
+    "required_api": true,
+    "sany": true
+  },
+  "kind": "upstream_artifact_smoke_diagnostic",
+  "limitations": [
+    "This checks artifact integrity, parsing, and declared TLC configurations only.",
+    "It does not test natural-language reconstruction or behavioral equivalence.",
+    "It must not be counted as a benchmark task pass."
+  ],
+  "limits": {
+    "configs": [
+      "kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared_selfref_mc.cfg"
+    ],
+    "max_heap_mb": 16384,
+    "sany_timeout_seconds": 60,
+    "tlc_timeout_seconds_per_config": 600,
+    "workers": 8
+  },
+  "official_pass": null,
+  "required_api": {
+    "available": true,
+    "limitations": "This checks required names and arities only. It does not prove reachability, types, or behavior.",
+    "missing": {
+      "actions": [],
+      "constants": [],
+      "operators": [],
+      "variables": []
+    },
+    "passed": true,
+    "reason": null,
+    "required_counts": {
+      "actions": 7,
+      "constants": 8,
+      "operators": 17,
+      "variables": 7
+    },
+    "scope": "provided TLA+ module set",
+    "unsupported_modules": []
+  },
+  "sany": {
+    "action_counts": {},
+    "distinct_states": null,
+    "duration_seconds": 0.11648987466469407,
+    "exit_code": 0,
+    "passed": true,
+    "states_found": null,
+    "stderr_tail": "",
+    "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-kame-atomic-shared-orphan-chain-bx2yeafm/OrphanChain_atomicshared.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module OrphanChain_atomicshared\n",
+    "timed_out": false
+  },
+  "schema_version": "1.0",
+  "semantic_score": null,
+  "task_id": "kame-atomic-shared-orphan-chain",
+  "task_status": "prompt_ready",
+  "tlc": [
+    {
+      "action_counts": {
+        "Free": 216,
+        "HeadAdvance": 114,
+        "Init": 1,
+        "Push": 0,
+        "Release": 250,
+        "Revive": 88,
+        "SelfResetNext": 171,
+        "SweepRelink": 126
+      },
+      "config": "kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared_selfref_mc.cfg",
+      "distinct_states": 269,
+      "duration_seconds": 0.5973534998483956,
+      "exit_code": 0,
+      "passed": true,
+      "states_found": 966,
+      "stderr_tail": "",
+      "stdout_tail": "99, col 71 of module OrphanChain_atomicshared: 216\n  |line 299, col 35 to line 299, col 39 of module OrphanChain_atomicshared: 269\n<Inv_NoDanglingNext line 303, col 1 to line 303, col 18 of module OrphanChain_atomicshared>\n  line 304, col 5 to line 304, col 76 of module OrphanChain_atomicshared: 269\n  |line 304, col 22 to line 304, col 76 of module OrphanChain_atomicshared: 807\n  ||line 304, col 23 to line 304, col 54 of module OrphanChain_atomicshared: 807\n  |||line 304, col 23 to line 304, col 34 of module OrphanChain_atomicshared: 807\n  |||line 304, col 39 to line 304, col 54 of module OrphanChain_atomicshared: 670\n  ||line 304, col 60 to line 304, col 76 of module OrphanChain_atomicshared: 223\n  |line 304, col 14 to line 304, col 18 of module OrphanChain_atomicshared: 269\n<Inv_HeadAlive line 307, col 1 to line 307, col 13 of module OrphanChain_atomicshared>\n  line 307, col 18 to line 307, col 50 of module OrphanChain_atomicshared: 269\n  |line 307, col 18 to line 307, col 31 of module OrphanChain_atomicshared: 269\n  |line 307, col 36 to line 307, col 50 of module OrphanChain_atomicshared: 203\n<Inv_ReleasedNoIncoming line 311, col 1 to line 311, col 22 of module OrphanChain_atomicshared>\n  line 311, col 27 to line 311, col 75 of module OrphanChain_atomicshared: 269\n  |line 311, col 44 to line 311, col 75 of module OrphanChain_atomicshared: 807\n  ||line 311, col 44 to line 311, col 54 of module OrphanChain_atomicshared: 807\n  ||line 311, col 59 to line 311, col 75 of module OrphanChain_atomicshared: 137\n  |||line 311, col 59 to line 311, col 71 of module OrphanChain_atomicshared: 137\n  ||||line 159, col 18 to line 159, col 73 of module OrphanChain_atomicshared: 137\n  |||||line 159, col 18 to line 159, col 27 of module OrphanChain_atomicshared: 137\n  ||||||line 152, col 15 to line 153, col 43 of module OrphanChain_atomicshared: 137\n  |||||||line 152, col 15 to line 152, col 55 of module OrphanChain_atomicshared: 137\n  ||||||||line 152, col 27 to line 152, col 54 of module OrphanChain_atomicshared: 137\n  |||||||||line 152, col 43 to line 152, col 52 of module OrphanChain_atomicshared: 411\n  |||||||||line 152, col 35 to line 152, col 39 of module OrphanChain_atomicshared: 137\n  |||||||line 153, col 18 to line 153, col 42 of module OrphanChain_atomicshared: 137\n  |||||line 159, col 32 to line 159, col 72 of module OrphanChain_atomicshared: 137\n  ||||line 311, col 70 to line 311, col 70 of module OrphanChain_atomicshared: 137\n  |line 311, col 36 to line 311, col 40 of module OrphanChain_atomicshared: 269\n<Inv_Acyclic line 317, col 1 to line 317, col 11 of module OrphanChain_atomicshared>\n  line 317, col 16 to line 317, col 65 of module OrphanChain_atomicshared: 269\n  |line 317, col 33 to line 317, col 65 of module OrphanChain_atomicshared: 807\n  ||line 317, col 33 to line 317, col 59 of module OrphanChain_atomicshared: 807\n  |||line 316, col 15 to line 316, col 65 of module OrphanChain_atomicshared: 1865\n  ||||line 316, col 18 to line 316, col 33 of module OrphanChain_atomicshared: 1865\n  |||||line 316, col 18 to line 316, col 22 of module OrphanChain_atomicshared: 1865\n  |||||line 316, col 27 to line 316, col 33 of module OrphanChain_atomicshared: 1837\n  ||||line 316, col 40 to line 316, col 40 of module OrphanChain_atomicshared: 807\n  ||||line 316, col 47 to line 316, col 65 of module OrphanChain_atomicshared: 1058\n  |||line 317, col 38 to line 317, col 38 of module OrphanChain_atomicshared: 807\n  |||line 317, col 41 to line 317, col 58 of module OrphanChain_atomicshared: 807\n  ||line 317, col 63 to line 317, col 65 of module OrphanChain_atomicshared: 807\n  |line 317, col 25 to line 317, col 29 of module OrphanChain_atomicshared: 269\nEnd of statistics.\n966 states generated, 269 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 10.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 6 and the 95th percentile is 3).\nFinished in 00s at (2026-07-22 00:50:34)\n",
+      "timed_out": false
+    }
+  ],
+  "toolchain": {
+    "pinned": true,
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "version": "1.7.4"
+  }
+}
