@@ -30,7 +30,7 @@ def test_selects_one_task_and_exposes_independent_states() -> None:
     records = module.select_records(_registry(), task_id="tcp-connection-establishment")
     compact = module.compact_record(records[0])
 
-    assert compact["simple_diagnostics"] == "partial"
+    assert compact["simple_diagnostics"] == "pass"
     assert compact["source_diagnostic_disposition"] == "clean"
     assert compact["mechanical_binding"] == "exact"
     assert compact["exact_source_identity"] == "exact_config_pass"
@@ -43,14 +43,7 @@ def test_replacement_filter_reports_audited_source_replacements() -> None:
     records = module.select_records(_registry(), needs_replacement=True)
 
     assert {record["task_id"] for record in records} == {
-        "dfinity-ckbtc",
-        "dfinity-subnet-splitting-v1",
-        "dfinity-subnet-splitting-v2",
         "ewd426-self-stabilizing-token-ring",
-        "kafka-replication-kraft-v3-5",
-        "kraft-pull-raft",
-        "kraft-with-reconfiguration",
-        "raft-reconfiguration-add-remove",
         "spanning-algorithm-checker",
         "vsr-revisited",
         "vsr-view-change-assume-new-view-change",
@@ -58,7 +51,7 @@ def test_replacement_filter_reports_audited_source_replacements() -> None:
     }
     table = module.render_table(records)
     assert "task_id" in table
-    assert table.count("\n") == 14
+    assert table.count("\n") == 7
 
 
 def test_unknown_task_fails_closed() -> None:

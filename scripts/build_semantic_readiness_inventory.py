@@ -30,6 +30,7 @@ SLATE = ROOT / "registry" / "scored-slate.yaml"
 OUTPUT = ROOT / "registry" / "semantic-readiness.yaml"
 PROPERTY_AUDIT = ROOT / "registry" / "upstream-property-audit-v1.yaml"
 SOURCE_DISPOSITIONS = ROOT / "registry" / "source-diagnostic-dispositions.yaml"
+CALIBRATION_DECISIONS = ROOT / "registry" / "calibration-decisions.yaml"
 GENERATED_AT = "2026-07-21"
 EXPECTED_TASKS = 150
 PROVISIONAL_LICENSE = "license_pending_private_calibration_only"
@@ -74,6 +75,19 @@ SIMPLE_GATE_NAMES = (
     "required_action_reachability",
     "basic_non_vacuity",
 )
+CALIBRATION_CHECKS = (
+    "pinned_source_and_license",
+    "exact_finite_config",
+    "observable_state_binding",
+    "init_next_binding",
+    "constants_substitutions_and_constraints",
+    "exact_identity_both_directions",
+    "required_action_reachability",
+    "positive_and_negative_trace_discrimination",
+    "hidden_safety_properties",
+    "liveness_and_fairness_when_applicable",
+    "constant_and_permutation_robustness",
+)
 
 
 def _sha256_bytes(content: bytes) -> str:
@@ -108,6 +122,87 @@ def _load_yaml_bytes(content: bytes, *, label: str) -> dict[str, Any]:
     if not isinstance(payload, dict):
         raise ValueError(f"expected a YAML mapping: {label}")
     return payload
+
+
+def _validated_calibration_decisions(
+    payload: dict[str, Any],
+    *,
+    head_paths: set[str],
+    selected_task_ids: set[str],
+) -> dict[str, dict[str, Any]]:
+    """Validate fail-closed curator decisions and their committed evidence."""
+
+    if payload.get("schema_version") != "1.0":
+        raise ValueError("unsupported calibration decision schema")
+    if tuple(payload.get("required_checks", [])) != CALIBRATION_CHECKS:
+        raise ValueError("calibration required checks differ from policy")
+    items = payload.get("decisions")
+    if not isinstance(items, list):
+        raise ValueError("calibration decisions must be a list")
+    decisions: dict[str, dict[str, Any]] = {}
+    for item in items:
+        if not isinstance(item, dict):
+            raise ValueError("calibration decision must be a mapping")
+        task_id = item.get("task_id")
+        if task_id not in selected_task_ids:
+            raise ValueError(f"calibration decision is not on scored slate: {task_id}")
+        if task_id in decisions:
+            raise ValueError(f"duplicate calibration decision: {task_id}")
+        decision = item.get("decision")
+        if decision not in {"accepted", "rejected"}:
+            raise ValueError(f"invalid calibration decision: {task_id}")
+        reviewers = item.get("reviewers")
+        if (
+            not isinstance(reviewers, list)
+            or len(reviewers) < 2
+            or len(set(reviewers)) != len(reviewers)
+            or not all(isinstance(value, str) and value for value in reviewers)
+        ):
+            raise ValueError(f"calibration needs two independent reviewers: {task_id}")
+        if not isinstance(item.get("decided_at"), str) or not item["decided_at"]:
+            raise ValueError(f"calibration decision date is missing: {task_id}")
+        if not isinstance(item.get("reason"), str) or not item["reason"]:
+            raise ValueError(f"calibration decision reason is missing: {task_id}")
+        checks = item.get("checks")
+        if not isinstance(checks, dict) or set(checks) != set(CALIBRATION_CHECKS):
+            raise ValueError(f"calibration checks are incomplete: {task_id}")
+        passed_values: list[bool] = []
+        for check_name in CALIBRATION_CHECKS:
+            check = checks[check_name]
+            if not isinstance(check, dict) or not isinstance(
+                check.get("passed"), bool
+            ):
+                raise ValueError(
+                    f"invalid calibration check {check_name}: {task_id}"
+                )
+            evidence = check.get("evidence")
+            if not isinstance(evidence, list) or not evidence:
+                raise ValueError(
+                    f"calibration check lacks evidence {check_name}: {task_id}"
+                )
+            for reference in evidence:
+                if not isinstance(reference, dict):
+                    raise ValueError(f"invalid calibration evidence: {task_id}")
+                path = reference.get("path")
+                digest = reference.get("sha256")
+                if not isinstance(path, str) or path not in head_paths:
+                    raise ValueError(
+                        f"calibration evidence is not committed: {task_id} {path}"
+                    )
+                if (
+                    not isinstance(digest, str)
+                    or _sha256_bytes(_git_head_blob(ROOT, path)) != digest
+                ):
+                    raise ValueError(
+                        f"calibration evidence hash differs: {task_id} {path}"
+                    )
+            passed_values.append(check["passed"])
+        if decision == "accepted" and not all(passed_values):
+            raise ValueError(f"accepted calibration has a failed check: {task_id}")
+        if decision == "rejected" and all(passed_values):
+            raise ValueError(f"rejected calibration has no failed check: {task_id}")
+        decisions[task_id] = item
+    return decisions
 
 
 def _load_json_bytes(content: bytes, *, label: str) -> dict[str, Any]:
@@ -441,6 +536,7 @@ def _record(
     identity_reports: dict[str, list[dict[str, Any]]],
     property_records: dict[str, dict[str, Any]],
     source_dispositions: dict[str, dict[str, Any]],
+    calibration_decisions: dict[str, dict[str, Any]],
 ) -> dict[str, Any]:
     task_id = slate_record["task_id"]
     manifest_relative = slate_record["manifest_path"]
@@ -614,12 +710,28 @@ def _record(
     replacement_required = (
         not configs or not meaningful_property or replacement_from_source
     )
+    calibration_decision = calibration_decisions.get(task_id)
+    calibration_state = (
+        calibration_decision["decision"]
+        if calibration_decision is not None
+        else "not_started"
+    )
+    calibration_blockers = (
+        []
+        if calibration_state == "accepted"
+        else (
+            ["calibration_rejected"]
+            if calibration_state == "rejected"
+            else ["missing_calibration_decision"]
+        )
+    )
     official_blockers = []
     if mechanical_state != "exact":
         official_blockers.append("mechanical_binding_not_exact")
     if identity_state != "exact_config_pass":
         official_blockers.append("exact_source_identity_not_passed")
-    official_blockers.append("calibration_not_accepted")
+    if calibration_state != "accepted":
+        official_blockers.append("calibration_not_accepted")
     if replacement_required:
         official_blockers.append("replacement_required")
     if source_disposition_state == "general_adapter_pending":
@@ -733,9 +845,9 @@ def _record(
                 ),
             },
             "calibration": {
-                "state": "not_started",
-                "decision": None,
-                "blockers": ["missing_calibration_decision"],
+                "state": calibration_state,
+                "decision": calibration_decision,
+                "blockers": calibration_blockers,
             },
             "replacement": {
                 "state": "search_required" if replacement_required else "not_needed",
@@ -924,6 +1036,19 @@ def build_inventory(root: Path = ROOT) -> dict[str, Any]:
     }
     if len(source_dispositions) != len(disposition_items):
         raise ValueError("source diagnostic dispositions contain duplicate task IDs")
+    calibration_relative = CALIBRATION_DECISIONS.relative_to(root).as_posix()
+    if calibration_relative not in head_paths:
+        raise ValueError("calibration decisions must be committed at HEAD")
+    calibration_blob = _git_head_blob(root, calibration_relative)
+    calibration_payload = _load_yaml_bytes(
+        calibration_blob, label=calibration_relative
+    )
+    selected_task_ids = {item["task_id"] for item in slate_records}
+    calibration_decisions = _validated_calibration_decisions(
+        calibration_payload,
+        head_paths=head_paths,
+        selected_task_ids=selected_task_ids,
+    )
     simple_reports = _simple_reports(head_paths)
     frontier_reports = _frontier_reports(head_paths)
     identity_reports = _identity_reports(head_paths)
@@ -937,6 +1062,7 @@ def build_inventory(root: Path = ROOT) -> dict[str, Any]:
             identity_reports,
             property_records,
             source_dispositions,
+            calibration_decisions,
         )
         for record in sorted(slate_records, key=lambda item: item["task_id"])
     ]
@@ -962,7 +1088,7 @@ def build_inventory(root: Path = ROOT) -> dict[str, Any]:
         blocker for record in records for blocker in record["release_blockers"]
     )
     data = {
-        "schema_version": "2.2",
+        "schema_version": "2.3",
         "inventory_version": "semantic-readiness-150-v4",
         "generated_at": GENERATED_AT,
         "source_slate": {
@@ -979,6 +1105,11 @@ def build_inventory(root: Path = ROOT) -> dict[str, Any]:
             "path": disposition_relative,
             "sha256": _sha256_bytes(disposition_blob),
             "diagnostic_only": True,
+        },
+        "calibration_decisions": {
+            "path": calibration_relative,
+            "sha256": _sha256_bytes(calibration_blob),
+            "accepted_requires_all_checks": True,
         },
         "policy": {
             "basis": (

@@ -1,4 +1,4 @@
-schema_version: '2.2'
+schema_version: '2.3'
 inventory_version: semantic-readiness-150-v4
 generated_at: '2026-07-21'
 source_slate:
@@ -13,6 +13,10 @@ source_diagnostic_dispositions:
   path: registry/source-diagnostic-dispositions.yaml
   sha256: bbea086ccb22e5388367b95b6c999049061a5de55ba6cb1ca4dcd7b8968bf141
   diagnostic_only: true
+calibration_decisions:
+  path: registry/calibration-decisions.yaml
+  sha256: d61870ddb9294cb5dc60e5f232e50b397d0c89536e585ea6c5e8ba8547f168d8
+  accepted_requires_all_checks: true
 policy:
   basis: 'Committed HEAD package evidence only: imported oracle root, imported declared
     configurations, observable interface, finite evaluation dossier, and semantic

@@ -4,6 +4,7 @@ import importlib.util
 import subprocess
 from pathlib import Path
 
+import pytest
 import yaml
 
 
@@ -100,6 +101,49 @@ def test_isolated_action_reachability_failure_is_not_a_source_defect() -> None:
 
     outcome["reason_codes"].append("tlc_timeout")
     assert module._needs_source_disposition(outcome) is True
+
+
+def test_calibration_decisions_fail_closed() -> None:
+    module = _builder_module()
+    evidence_path = "docs/PLAN.md"
+    evidence = {
+        "path": evidence_path,
+        "sha256": module._sha256_bytes(
+            module._git_head_blob(ROOT, evidence_path)
+        ),
+    }
+    checks = {
+        name: {"passed": True, "evidence": [evidence]}
+        for name in module.CALIBRATION_CHECKS
+    }
+    payload = {
+        "schema_version": "1.0",
+        "required_checks": list(module.CALIBRATION_CHECKS),
+        "decisions": [
+            {
+                "task_id": "sample",
+                "decision": "accepted",
+                "decided_at": "2026-07-22",
+                "reviewers": ["reviewer-a", "reviewer-b"],
+                "reason": "all required checks passed",
+                "checks": checks,
+            }
+        ],
+    }
+    accepted = module._validated_calibration_decisions(
+        payload,
+        head_paths={evidence_path},
+        selected_task_ids={"sample"},
+    )
+    assert accepted["sample"]["decision"] == "accepted"
+
+    checks["required_action_reachability"]["passed"] = False
+    with pytest.raises(ValueError, match="accepted calibration has a failed check"):
+        module._validated_calibration_decisions(
+            payload,
+            head_paths={evidence_path},
+            selected_task_ids={"sample"},
+        )
 
 
 def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:

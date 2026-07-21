@@ -55,7 +55,7 @@ correctness, and an exact identity pass does not imply final calibration.
 | Frontier diagnostics | `not_recorded`, `completed`, `agent_error`, `infrastructure_error` | Early Codex or Claude agent runs used to measure completion and resource behavior. |
 | Mechanical binding | `absent`, `present_unvalidated`, `exact` | Whether observable state, `Init`, `Next`, constants, and the finite config are connected to the evaluator. |
 | Exact source identity | `not_run`, `legacy_pass_needs_exact_config_review`, `evaluator_infrastructure`, `exact_config_pass` | Whether an unchanged source candidate passed both bounded behavioral directions under exact upstream config semantics, or the evaluator stopped before comparison. |
-| Calibration | `not_started`, `accepted`, `rejected` | Curator decision after all required semantic checks. No task is calibrated merely because files exist. |
+| Calibration | `not_started`, `accepted`, `rejected` | Hash-validated curator decision after all required semantic checks. No task is calibrated merely because files exist. |
 | Replacement | `not_needed`, `search_required` | Whether the current source lacks a finite config or meaningful configured property. |
 | Official score | Boolean plus blocker list | True only after every mandatory prerequisite and calibration acceptance pass. |
 
@@ -69,6 +69,13 @@ For a normal task, progress is:
 4. pass exact-source identity in both directions;
 5. run semantic calibration and record the curator decision;
 6. mark the task official-eligible only when its blocker list is empty.
+
+Calibration decisions come from
+[`registry/calibration-decisions.yaml`](../registry/calibration-decisions.yaml).
+The builder rejects missing checks, stale hashes, uncommitted evidence,
+duplicate tasks, fewer than two reviewers, and accepted decisions containing
+any failed check. See
+[`docs/CALIBRATION-DECISIONS.md`](CALIBRATION-DECISIONS.md) for the full policy.
 
 Simple diagnostics use neutral reason codes. A TLC timeout or nonzero result is
 an infrastructure/source diagnostic, not proof that the protocol is wrong.

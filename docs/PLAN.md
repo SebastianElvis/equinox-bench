@@ -1575,6 +1575,10 @@ sharing private scored lineages.
   positive/negative trace discrimination, hidden safety, applicable
   liveness/fairness, robustness, and two independent reviewers. The registry
   starts empty, so all 150 decisions remain `not_started`.
+- [x] Connect calibration decisions to the generated task-state registry. The
+  builder now verifies every evidence path and SHA-256 hash at committed
+  `HEAD`, requires two distinct reviewers and all eleven checks for acceptance,
+  and removes `calibration_not_accepted` only for a valid accepted decision.
 - [x] Complete the first artifact-only Sol/Fable semantic pilot on the retained
   fully scored upstream-derived tasks.
 - [x] Add deterministic, network-disabled automatic gold probing and promote
