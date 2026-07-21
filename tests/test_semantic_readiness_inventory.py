@@ -47,8 +47,8 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         },
         "semantic_blockers": {
             "missing_imported_config": 15,
-            "missing_observable_interface": 118,
-            "missing_finite_evaluation_dossier": 142,
+            "missing_observable_interface": 105,
+            "missing_finite_evaluation_dossier": 89,
             "missing_semantic_contract": 87,
         },
         "release_blockers": {

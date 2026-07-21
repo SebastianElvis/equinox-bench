@@ -21,8 +21,8 @@ summary:
   remaining_without_contract: 87
   high_confidence_without_contract: 49
   by_classification:
-    high_confidence_declared_surface: 105
-    partial_declared_surface_mentions: 16
+    high_confidence_declared_surface: 107
+    partial_declared_surface_mentions: 14
     no_declared_surface_mentions: 11
     empty_top_level_surface: 15
     unsupported_parser_case: 3
@@ -2159,7 +2159,6 @@ tasks:
     - entry
     - exactly
     - helper
-    - helpers
     - legacy
     - observable
     - operators
@@ -3194,49 +3193,39 @@ tasks:
     prompt_path: breadth-tasks/chang-roberts-apalache-instance/prompt.md
     manifest_path_case_mismatch: true
     identifiers:
-    - Apalache
+    - Constants
     - Correctness
     - Expose
+    - Id
+    - IdVal
     - Init
     - Liveness
     - N
     - NVal
     - Next
+    - Operators
     - Spec
-    - The
     - TypeOK
-    - also
-    - and
-    - annotated
-    - concrete
-    - constant
-    - expose
-    - identity
+    - Variables
+    - exactly
     - initiator
-    - instance
-    - its
     - msgs
-    - must
-    - operators
     - pc
-    - sequence
     - state
-    - variables
-    - wrapper
     mentioned_constants:
+    - Id
     - N
     mentioned_variables:
     - initiator
     - msgs
     - pc
     - state
-    missing_constants:
-    - Id
+    missing_constants: []
     missing_variables: []
     coverage:
-      mentioned: 5
+      mentioned: 6
       declared: 6
-  classification: partial_declared_surface_mentions
+  classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
     path: breadth-tasks/chang-roberts-apalache-instance/semantic-contract.yaml
@@ -3274,7 +3263,6 @@ tasks:
     - N
     - Next
     - Required
-    - Solution
     - Spec
     - The
     - TypeOK
@@ -3288,6 +3276,7 @@ tasks:
     - exactly
     - exposed
     - following
+    - from
     - identity
     - initiator
     - it
@@ -3299,9 +3288,11 @@ tasks:
     - operators
     - pc
     - sequence
+    - solution
     - state
     - supplies
     - the
+    - through
     - to
     mentioned_constants:
     - N
@@ -6205,6 +6196,7 @@ tasks:
     prompt_path: breadth-tasks/distributed-spanning-tree/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
+    - Actions
     - CanSend
     - Constants
     - Expose
@@ -6222,7 +6214,6 @@ tasks:
     - TypeOK
     - Update
     - Variables
-    - actions
     - exactly
     - i
     - j
@@ -6443,6 +6434,7 @@ tasks:
     prompt_path: breadth-tasks/ewd426-self-stabilizing-token-ring/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
+    - Actions
     - Constants
     - CreateToken
     - Expose
@@ -6458,7 +6450,6 @@ tasks:
     - TypeOK
     - UniqueToken
     - Variable
-    - actions
     - c
     - exactly
     - i
@@ -10560,6 +10551,8 @@ tasks:
     manifest_path_case_mismatch: false
     identifiers:
     - AckPosOfCmd
+    - Actions
+    - Constants
     - Expose
     - Init
     - InitPending
@@ -10568,6 +10561,7 @@ tasks:
     - MaxBallot
     - Next
     - ObeysRealTime
+    - Operators
     - Reads
     - Replica
     - Replicas
@@ -10577,17 +10571,18 @@ tasks:
     - Terminating
     - Termination
     - TypeOK
+    - Variables
     - Writes
-    - and
-    - constants
+    - c
+    - exactly
     - msgs
     - node
     - observed
+    - order
     - pc
     - pending
     - rloop
     - self
-    - variables
     mentioned_constants: []
     mentioned_variables: []
     missing_constants: []
@@ -12048,12 +12043,15 @@ tasks:
     prompt_path: breadth-tasks/spanning-algorithm-checker/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
+    - Actions
     - CanSend
+    - Constants
     - Expose
     - Init
     - Next
     - NoPrnt
     - OneParent
+    - Operators
     - Parent
     - Proc
     - Send
@@ -12062,8 +12060,7 @@ tasks:
     - Termination
     - TypeOK
     - Update
-    - and
-    - constants
+    - Variables
     - exactly
     - i
     - j
@@ -12072,7 +12069,6 @@ tasks:
     - prnt
     - root
     - rpt
-    - variables
     mentioned_constants: []
     mentioned_variables: []
     missing_constants: []
@@ -12183,6 +12179,7 @@ tasks:
     prompt_path: breadth-tasks/spanning-tree-topology/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
+    - Constants
     - Edges
     - Expose
     - Init
@@ -12191,16 +12188,17 @@ tasks:
     - Nbrs
     - Next
     - Nodes
+    - Operators
     - PostCondition
     - Root
     - Safety
     - Spec
     - TypeOK
-    - constants
+    - Variables
     - dist
+    - exactly
     - mom
     - n
-    - variables
     mentioned_constants:
     - Edges
     - MaxCardinality
@@ -12543,27 +12541,41 @@ tasks:
     manifest_path_case_mismatch: true
     identifiers:
     - Apalache
+    - Constant
     - Expose
     - Init
     - Liveness
     - N
     - Next
+    - Operators
     - Quiescence
     - Spec
     - TDCorrect
+    - The
     - TypeOK
+    - Variables
+    - a
     - active
+    - add
     - and
-    - annotated
-    - concrete
-    - constant
-    - instance
+    - annotations
+    - does
+    - exactly
+    - instantiates
+    - it
+    - named
+    - not
+    - observable
+    - operator
     - operators
-    - plus
+    - provides
+    - same
+    - separately
+    - supplied
     - terminationDetected
     - the
-    - value
-    - variables
+    - type
+    - wrapper
     mentioned_constants:
     - N
     mentioned_variables:
@@ -13370,6 +13382,13 @@ tasks:
     prompt_path: breadth-tasks/vsr-view-change-assume-new-view-change/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
+    - AcknowledgedWriteNotLost
+    - AcknowledgedWritesExistOnMajority
+    - Actions
+    - AllReplicasMoveToSameView
+    - BlockedOnLastViewChange
+    - Constants
+    - ConvergenceToView
     - DoViewChangeMsg
     - ExecuteOp
     - Expose
@@ -13379,9 +13398,12 @@ tasks:
     - LivenessSpec
     - Next
     - Nil
+    - NoLogDivergence
     - NoProgressChange
     - NoProgressChangeLimit
     - Normal
+    - OpEventuallyAllOrNothing
+    - Operators
     - PrepareMsg
     - PrepareOkMsg
     - ReceiveClientRequest
@@ -13403,19 +13425,15 @@ tasks:
     - TimerSendSVC
     - ValidDvc
     - Values
+    - Variables
     - ViewChange
-    - above
-    - actions
-    - and
     - aux_client_acked
     - aux_svc
-    - constants
+    - exactly
     - m
     - messages
-    - named
     - no_progress
     - no_progress_ctr
-    - properties
     - r
     - rep_commit_number
     - rep_last_normal_view
@@ -13427,9 +13445,6 @@ tasks:
     - rep_status
     - rep_view_number
     - replicas
-    - source
-    - the
-    - variables
     mentioned_constants:
     - DoViewChangeMsg
     - Nil
@@ -13520,9 +13535,10 @@ tasks:
     identifiers:
     - AcknowledgedWriteNotLost
     - AcknowledgedWritesExistOnMajority
+    - Actions
     - AllReplicasMoveToSameView
-    - Also
     - BlockedOnLastViewChange
+    - Constants
     - ConvergenceToView
     - DoViewChangeMsg
     - ExecuteOp
@@ -13539,6 +13555,7 @@ tasks:
     - NoReplicaMoreThanOneViewAheadOfMajority
     - Normal
     - OpEventuallyAllOrNothing
+    - Operators
     - PrepareMsg
     - PrepareOkMsg
     - ReceiveClientRequest
@@ -13557,26 +13574,32 @@ tasks:
     - StartViewChangeMsg
     - StartViewMsg
     - StartViewOnTimerLimit
-    - State
     - TestInv
     - TimerSendSVC
     - ValidDvc
     - Values
+    - Variables
     - ViewChange
-    - and
-    - constants
-    - every
-    - expose
-    - helpers
-    - in
-    - listed
-    - liveness
+    - aux_client_acked
+    - aux_svc
+    - exactly
     - m
-    - property
+    - messages
+    - no_progress
+    - no_progress_ctr
     - r
-    - source
-    - the
-    - variable
+    - rep_commit_number
+    - rep_last_normal_view
+    - rep_log
+    - rep_op_number
+    - rep_peer_op_number
+    - rep_recv_dvc
+    - rep_sent_dvc
+    - rep_sent_sv
+    - rep_sent_svc
+    - rep_status
+    - rep_view_number
+    - replicas
     mentioned_constants:
     - DoViewChangeMsg
     - Nil
@@ -13590,9 +13613,7 @@ tasks:
     - StartViewOnTimerLimit
     - Values
     - ViewChange
-    mentioned_variables: []
-    missing_constants: []
-    missing_variables:
+    mentioned_variables:
     - aux_client_acked
     - aux_svc
     - messages
@@ -13610,10 +13631,12 @@ tasks:
     - rep_status
     - rep_view_number
     - replicas
+    missing_constants: []
+    missing_variables: []
     coverage:
-      mentioned: 12
+      mentioned: 29
       declared: 29
-  classification: partial_declared_surface_mentions
+  classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
     path: breadth-tasks/vsr-view-change-incremental-resend/semantic-contract.yaml
@@ -13932,30 +13955,51 @@ tasks:
     prompt_path: breadth-tasks/yoyo-election-with-pruning/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
+    - Actions
+    - Constants
     - Down
+    - DownOther
+    - DownSource
     - Edges
     - Expose
+    - FinishIffTerminated
     - Init
+    - Liveness
+    - Message
+    - Messages
+    - Min
+    - MoreThanOneSource
+    - NeighborInv
+    - Neighbors
     - Next
+    - NoNewSource
     - Nodes
-    - Properties
+    - Operators
+    - S
     - Spec
+    - Termination
+    - TypeOK
     - Up
-    - action
+    - UpOther
+    - UpSource
+    - Variables
     - active
-    - all
     - and
-    - constants
-    - every
+    - classification
+    - downMsg
+    - exactly
     - helpers
     - incoming
     - kind
     - mailbox
-    - message
-    - operators
+    - n
     - outgoing
+    - p
     - phase
-    - variables
+    - r
+    - s
+    - upMsg
+    - v
     mentioned_constants: []
     mentioned_variables:
     - active
@@ -13997,29 +14041,48 @@ tasks:
     prompt_path: breadth-tasks/yoyo-election-without-pruning/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
+    - Actions
+    - Constants
     - Down
+    - DownOther
+    - DownSource
     - Edges
     - Expose
     - Init
+    - Liveness
+    - Message
+    - Messages
+    - Min
+    - MoreThanOneSource
+    - NeighborInv
+    - Neighbors
     - Next
+    - NoNewSource
     - Nodes
-    - Properties
+    - Operators
+    - S
     - Spec
+    - Stabilization
+    - TypeOK
     - Up
-    - action
-    - all
+    - UpOther
+    - UpSource
+    - Variables
     - and
-    - constants
-    - every
+    - classification
+    - downMsg
+    - exactly
     - helpers
     - incoming
     - kind
     - mailbox
-    - message
-    - operators
+    - n
     - outgoing
     - phase
-    - variables
+    - r
+    - s
+    - upMsg
+    - v
     mentioned_constants: []
     mentioned_variables:
     - incoming

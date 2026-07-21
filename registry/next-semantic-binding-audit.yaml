@@ -576,6 +576,8 @@ tasks:
   config_bindings_exact: true
   group: retry_exact_direct_root
   prior_tracked_probes:
+  - report: registry/declared-surface-configured-async-termination-timeout120-v1.json
+    outcome: timeout
   - report: registry/declared-surface-configured-spec-first10-v1.json
     outcome: timeout
   - report: registry/declared-surface-gold-probe-smallest10-v2.json
@@ -627,6 +629,8 @@ tasks:
   config_bindings_exact: true
   group: retry_exact_direct_root
   prior_tracked_probes:
+  - report: registry/declared-surface-configured-async-byzantine-timeout120-v1.json
+    outcome: timeout
   - report: registry/declared-surface-configured-spec-first10-v1.json
     outcome: timeout
   - report: registry/declared-surface-gold-probe-smallest10-v2.json

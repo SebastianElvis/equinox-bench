@@ -50,8 +50,8 @@ def test_contract_scaffolding_audit_summary_and_non_claims() -> None:
         "remaining_without_contract": 87,
         "high_confidence_without_contract": 49,
         "by_classification": {
-            "high_confidence_declared_surface": 105,
-            "partial_declared_surface_mentions": 16,
+            "high_confidence_declared_surface": 107,
+            "partial_declared_surface_mentions": 14,
             "no_declared_surface_mentions": 11,
             "empty_top_level_surface": 15,
             "unsupported_parser_case": 3,
