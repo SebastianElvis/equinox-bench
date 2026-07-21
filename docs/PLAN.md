@@ -819,6 +819,10 @@ the entire benchmark is finished.
   exact configured paths during exact-config validation. This general validator
   fix promotes `cigarette-smokers-synchronization`: both directions exhaust at
   21 generated states, 6 distinct states, and depth 2.
+- [x] Upgrade `spanning-algorithm-checker` to exact-config identity while
+  preserving its upstream `nbrs <- Neighbors` exported-constant substitution.
+  Both directions exhaust at 209 generated states, 16 distinct states, and
+  depth 7.
 - [ ] Extend the general configured-spec adapter for a source `LiveSpec` that
   composes canonical safety `Spec` with temporal obligations. The Byzantine
   Paxos exact-config retry stopped at this infrastructure gap; no semantic
