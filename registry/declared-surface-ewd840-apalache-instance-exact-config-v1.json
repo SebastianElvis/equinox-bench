@@ -1,0 +1,435 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": false,
+    "audited_config_binding_retry": true,
+    "audited_configured_spec_alias_retry": true,
+    "audited_exact_config_semantics": true,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "audited_timeout_retry": false,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "configured_spec_alias_policy": "source_grounded_configured_spec_alias_v1",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_retry_policy": "disabled",
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-22",
+  "official_pass": null,
+  "probe_version": "declared-surface-ewd840-apalache-instance-exact-config-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "9405d4fcf1f0652a3aa690d1d9e6b6ecc74be8e42e52da9d5e1935802d63ccc0",
+    "classification": "high_confidence_declared_surface",
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "explicit_task_ids": null,
+    "frozen_input": "registry/declared-surface-sany-export-first10-v1.json",
+    "frozen_input_sha256": "a4bd3c63eb470156c93e530bb30c601134c8b5725b34f8e925a5aef876cfa366",
+    "frozen_task_ids": [
+      "ewd840-apalache-instance"
+    ],
+    "init_next_resolution_policy": "source_grounded_configured_spec_alias_v1",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "high_confidence_declared_surface_only"
+  },
+  "summary": {
+    "by_classification": {
+      "pass": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "candidate_action_constraints": [],
+      "candidate_init_operator_path": [
+        "Init"
+      ],
+      "candidate_next_operator_path": [
+        "Next"
+      ],
+      "candidate_state_constraints": [],
+      "classification": "pass",
+      "config_binding_evidence": {
+        "assignments": [],
+        "config_local_path": "upstream/specifications/ewd840/APEWD840.cfg",
+        "config_sha256": "873b1fd00d46d200063b3d8b08e11ada4b5c162bf9ad7282065e205e419d7bef",
+        "direct_local_modules": [],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "APEWD840",
+            "source_path": "breadth-tasks/ewd840-apalache-instance/upstream/specifications/ewd840/APEWD840.tla",
+            "source_sha256": "821ef5e07819ebf6d923c99112a3a5b75ebc6cb36f7b8e1f1be51ea09e29e90b"
+          }
+        ],
+        "scanned_local_modules": [
+          {
+            "module": "APEWD840",
+            "source_path": "breadth-tasks/ewd840-apalache-instance/upstream/specifications/ewd840/APEWD840.tla",
+            "source_sha256": "821ef5e07819ebf6d923c99112a3a5b75ebc6cb36f7b8e1f1be51ea09e29e90b"
+          },
+          {
+            "module": "EWD840",
+            "source_path": "breadth-tasks/ewd840-apalache-instance/upstream/specifications/ewd840/EWD840.tla",
+            "source_sha256": "4a42e8a67c7ecb8425c6e370a5d3b180ad697751128d7b331e778afbcd29b747"
+          },
+          {
+            "module": "SyncTerminationDetection",
+            "source_path": "breadth-tasks/ewd840-apalache-instance/upstream/specifications/ewd840/SyncTerminationDetection.tla",
+            "source_sha256": "3626ab87e7431a7c07cf0f92b442fdf38363e6d7a9928f2391476c54a1e4fb2e"
+          }
+        ],
+        "source_path": "breadth-tasks/ewd840-apalache-instance/upstream/specifications/ewd840/APEWD840.tla",
+        "source_sha256": "821ef5e07819ebf6d923c99112a3a5b75ebc6cb36f7b8e1f1be51ea09e29e90b"
+      },
+      "config_local_path": "upstream/specifications/ewd840/APEWD840.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_substitutions": {},
+      "config_sha256": "873b1fd00d46d200063b3d8b08e11ada4b5c162bf9ad7282065e205e419d7bef",
+      "config_upstream_path": "specifications/ewd840/APEWD840.cfg",
+      "configured_behavior_substitutions": {},
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/specifications/ewd840/APEWD840.cfg",
+          "sha256": "873b1fd00d46d200063b3d8b08e11ada4b5c162bf9ad7282065e205e419d7bef",
+          "specification": {
+            "directive_line": 7,
+            "line": 7,
+            "name": "Spec",
+            "name_line": 7,
+            "text": "SPECIFICATION Spec"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 493,
+            "local_path": "breadth-tasks/ewd840-apalache-instance/upstream/specifications/ewd840/APEWD840.tla",
+            "module": "APEWD840",
+            "sha256": "821ef5e07819ebf6d923c99112a3a5b75ebc6cb36f7b8e1f1be51ea09e29e90b"
+          },
+          {
+            "bytes": 8874,
+            "local_path": "breadth-tasks/ewd840-apalache-instance/upstream/specifications/ewd840/EWD840.tla",
+            "module": "EWD840",
+            "sha256": "4a42e8a67c7ecb8425c6e370a5d3b180ad697751128d7b331e778afbcd29b747"
+          },
+          {
+            "bytes": 2288,
+            "local_path": "breadth-tasks/ewd840-apalache-instance/upstream/specifications/ewd840/SyncTerminationDetection.tla",
+            "module": "SyncTerminationDetection",
+            "sha256": "3626ab87e7431a7c07cf0f92b442fdf38363e6d7a9928f2391476c54a1e4fb2e"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_path": [
+              {
+                "from": "APEWD840",
+                "kind": "INSTANCE",
+                "to": "EWD840"
+              }
+            ],
+            "module": "EWD840",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 28,
+            "source_path": "breadth-tasks/ewd840-apalache-instance/upstream/specifications/ewd840/EWD840.tla",
+            "source_sha256": "4a42e8a67c7ecb8425c6e370a5d3b180ad697751128d7b331e778afbcd29b747",
+            "source_text": "Init =="
+          },
+          "next": {
+            "export_path": [
+              {
+                "from": "APEWD840",
+                "kind": "INSTANCE",
+                "to": "EWD840"
+              }
+            ],
+            "module": "EWD840",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 98,
+            "source_path": "breadth-tasks/ewd840-apalache-instance/upstream/specifications/ewd840/EWD840.tla",
+            "source_sha256": "4a42e8a67c7ecb8425c6e370a5d3b180ad697751128d7b331e778afbcd29b747",
+            "source_text": "Next == System \\/ Environment"
+          }
+        },
+        "root": {
+          "module": "APEWD840",
+          "source_path": "breadth-tasks/ewd840-apalache-instance/upstream/specifications/ewd840/APEWD840.tla",
+          "source_sha256": "821ef5e07819ebf6d923c99112a3a5b75ebc6cb36f7b8e1f1be51ea09e29e90b"
+        },
+        "specification_definition": {
+          "body_end_line": 108,
+          "export_path": [
+            {
+              "from": "APEWD840",
+              "kind": "INSTANCE",
+              "to": "EWD840"
+            }
+          ],
+          "line": 102,
+          "mode": "source_grounded_transitive_configured_spec_export_v1",
+          "module": "EWD840",
+          "name": "Spec",
+          "resolution": "transitive_unqualified_export",
+          "source_path": "breadth-tasks/ewd840-apalache-instance/upstream/specifications/ewd840/EWD840.tla",
+          "source_sha256": "4a42e8a67c7ecb8425c6e370a5d3b180ad697751128d7b331e778afbcd29b747",
+          "text": "Spec == Init /\\ [][Next]_vars /\\ WF_vars(System)"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 11,
+              "declaration_module": "APEWD840",
+              "declaration_path": "breadth-tasks/ewd840-apalache-instance/upstream/specifications/ewd840/APEWD840.tla",
+              "declaration_sha256": "821ef5e07819ebf6d923c99112a3a5b75ebc6cb36f7b8e1f1be51ea09e29e90b",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "active"
+            },
+            {
+              "declaration_line": 11,
+              "declaration_module": "APEWD840",
+              "declaration_path": "breadth-tasks/ewd840-apalache-instance/upstream/specifications/ewd840/APEWD840.tla",
+              "declaration_sha256": "821ef5e07819ebf6d923c99112a3a5b75ebc6cb36f7b8e1f1be51ea09e29e90b",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "color"
+            },
+            {
+              "declaration_line": 11,
+              "declaration_module": "APEWD840",
+              "declaration_path": "breadth-tasks/ewd840-apalache-instance/upstream/specifications/ewd840/APEWD840.tla",
+              "declaration_sha256": "821ef5e07819ebf6d923c99112a3a5b75ebc6cb36f7b8e1f1be51ea09e29e90b",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "tpos"
+            },
+            {
+              "declaration_line": 11,
+              "declaration_module": "APEWD840",
+              "declaration_path": "breadth-tasks/ewd840-apalache-instance/upstream/specifications/ewd840/APEWD840.tla",
+              "declaration_sha256": "821ef5e07819ebf6d923c99112a3a5b75ebc6cb36f7b8e1f1be51ea09e29e90b",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "tcolor"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "active",
+            "color",
+            "tpos",
+            "tcolor"
+          ]
+        }
+      },
+      "constants": [
+        "N"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 9,
+          "distinct_states": 302,
+          "duration_seconds": 0.6720059589999892,
+          "states_generated": 2303,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 9,
+          "distinct_states": 302,
+          "duration_seconds": 0.663791291999928,
+          "states_generated": 2303,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "distributed",
+      "error": null,
+      "exported_constant_substitutions": {},
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 38,
+        "candidate_sha256": "2b649df97c8ecd08117391f60423abc4a4da8cabe7d056dfebd14070125ad846",
+        "from": "APEWD840",
+        "reversible_header_only": true,
+        "source_sha256": "821ef5e07819ebf6d923c99112a3a5b75ebc6cb36f7b8e1f1be51ea09e29e90b",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {},
+      "init_next_operator_evidence": {
+        "manifest": {
+          "path": "breadth-tasks/ewd840-apalache-instance/breadth-task.yaml",
+          "sha256": "9627aca178eab2d98b82f0cebce971e7467929a863511004d5c0895ab953e8fa"
+        },
+        "mode": "source_grounded_sany_operator_export_v1",
+        "module_closure": [
+          {
+            "bytes": 493,
+            "local_path": "breadth-tasks/ewd840-apalache-instance/upstream/specifications/ewd840/APEWD840.tla",
+            "module": "APEWD840",
+            "sha256": "821ef5e07819ebf6d923c99112a3a5b75ebc6cb36f7b8e1f1be51ea09e29e90b"
+          },
+          {
+            "bytes": 8874,
+            "local_path": "breadth-tasks/ewd840-apalache-instance/upstream/specifications/ewd840/EWD840.tla",
+            "module": "EWD840",
+            "sha256": "4a42e8a67c7ecb8425c6e370a5d3b180ad697751128d7b331e778afbcd29b747"
+          },
+          {
+            "bytes": 2288,
+            "local_path": "breadth-tasks/ewd840-apalache-instance/upstream/specifications/ewd840/SyncTerminationDetection.tla",
+            "module": "SyncTerminationDetection",
+            "sha256": "3626ab87e7431a7c07cf0f92b442fdf38363e6d7a9928f2391476c54a1e4fb2e"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_alias": "ExportedInit",
+            "name": "Init",
+            "preflight_reference": "Init"
+          },
+          "next": {
+            "export_alias": "ExportedNext",
+            "name": "Next",
+            "preflight_reference": "Next"
+          }
+        },
+        "passed": true,
+        "preflight_module": {
+          "module": "SemanticOperatorExportPreflight",
+          "sha256": "bf1183b26c7c8178e316a562cc641d36693330e68356f77b2524a6ca03f00b48"
+        },
+        "result": {
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "0f1661ee6e04d3719ae0b125fe5d93990008101672a1f134384ae7c930251615",
+          "timed_out": false
+        },
+        "root": {
+          "module": "APEWD840",
+          "source_path": "breadth-tasks/ewd840-apalache-instance/upstream/specifications/ewd840/APEWD840.tla",
+          "source_sha256": "821ef5e07819ebf6d923c99112a3a5b75ebc6cb36f7b8e1f1be51ea09e29e90b"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 11,
+              "declaration_module": "APEWD840",
+              "declaration_path": "breadth-tasks/ewd840-apalache-instance/upstream/specifications/ewd840/APEWD840.tla",
+              "declaration_sha256": "821ef5e07819ebf6d923c99112a3a5b75ebc6cb36f7b8e1f1be51ea09e29e90b",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "active"
+            },
+            {
+              "declaration_line": 11,
+              "declaration_module": "APEWD840",
+              "declaration_path": "breadth-tasks/ewd840-apalache-instance/upstream/specifications/ewd840/APEWD840.tla",
+              "declaration_sha256": "821ef5e07819ebf6d923c99112a3a5b75ebc6cb36f7b8e1f1be51ea09e29e90b",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "color"
+            },
+            {
+              "declaration_line": 11,
+              "declaration_module": "APEWD840",
+              "declaration_path": "breadth-tasks/ewd840-apalache-instance/upstream/specifications/ewd840/APEWD840.tla",
+              "declaration_sha256": "821ef5e07819ebf6d923c99112a3a5b75ebc6cb36f7b8e1f1be51ea09e29e90b",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "tpos"
+            },
+            {
+              "declaration_line": 11,
+              "declaration_module": "APEWD840",
+              "declaration_path": "breadth-tasks/ewd840-apalache-instance/upstream/specifications/ewd840/APEWD840.tla",
+              "declaration_sha256": "821ef5e07819ebf6d923c99112a3a5b75ebc6cb36f7b8e1f1be51ea09e29e90b",
+              "declaration_text": "VARIABLES",
+              "export_path": [],
+              "name": "tcolor"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "active",
+            "color",
+            "tpos",
+            "tcolor"
+          ]
+        },
+        "toolchain": {
+          "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+          "sany_class": "tla2sany.SANY"
+        }
+      },
+      "manifest_path": "breadth-tasks/ewd840-apalache-instance/breadth-task.yaml",
+      "module_name": "APEWD840",
+      "module_scoped_operator_overrides": {},
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 6,
+      "oracle_init_operator_path": [
+        "Init"
+      ],
+      "oracle_next_operator_path": [
+        "Next"
+      ],
+      "package_path": "breadth-tasks/ewd840-apalache-instance",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANT N = 3",
+        "constants_only_sha256": "425022fc7e1e20fd44e5b587884e741baea6c7c0fec593eab488bc9d2268534a",
+        "source_config_local_path": "upstream/specifications/ewd840/APEWD840.cfg",
+        "source_config_sha256": "873b1fd00d46d200063b3d8b08e11ada4b5c162bf9ad7282065e205e419d7bef",
+        "source_config_upstream_path": "specifications/ewd840/APEWD840.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 493,
+      "source_path": "breadth-tasks/ewd840-apalache-instance/upstream/specifications/ewd840/APEWD840.tla",
+      "source_sha256": "821ef5e07819ebf6d923c99112a3a5b75ebc6cb36f7b8e1f1be51ea09e29e90b",
+      "task_id": "ewd840-apalache-instance",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "active",
+        "color",
+        "tpos",
+        "tcolor"
+      ]
+    }
+  ]
+}

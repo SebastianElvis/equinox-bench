@@ -1,0 +1,418 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": false,
+    "audited_config_binding_retry": true,
+    "audited_configured_spec_alias_retry": true,
+    "audited_exact_config_semantics": true,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "audited_timeout_retry": false,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "configured_spec_alias_policy": "source_grounded_configured_spec_alias_v1",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_retry_policy": "disabled",
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-22",
+  "official_pass": null,
+  "probe_version": "declared-surface-chang-roberts-ring-election-checker-exact-config-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "9405d4fcf1f0652a3aa690d1d9e6b6ecc74be8e42e52da9d5e1935802d63ccc0",
+    "classification": "high_confidence_declared_surface",
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "explicit_task_ids": null,
+    "frozen_input": "registry/declared-surface-sany-export-first10-v1.json",
+    "frozen_input_sha256": "a4bd3c63eb470156c93e530bb30c601134c8b5725b34f8e925a5aef876cfa366",
+    "frozen_task_ids": [
+      "chang-roberts-ring-election-checker"
+    ],
+    "init_next_resolution_policy": "source_grounded_configured_spec_alias_v1",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "high_confidence_declared_surface_only"
+  },
+  "summary": {
+    "by_classification": {
+      "pass": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "candidate_action_constraints": [],
+      "candidate_init_operator_path": [
+        "Init"
+      ],
+      "candidate_next_operator_path": [
+        "Next"
+      ],
+      "candidate_state_constraints": [],
+      "classification": "pass",
+      "config_binding_evidence": {
+        "assignments": [],
+        "config_local_path": "upstream/specifications/chang_roberts/MCChangRoberts.cfg",
+        "config_sha256": "225c5006ca95dfb375285d06e1812ec82229f3a2acff9cb6942f0688a11a93ef",
+        "direct_local_modules": [],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "MCChangRoberts",
+            "source_path": "breadth-tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/MCChangRoberts.tla",
+            "source_sha256": "5005fd1f2e674a146399044de17c89c268c79b2bcc1f08297f878f2adad96614"
+          }
+        ],
+        "scanned_local_modules": [
+          {
+            "module": "ChangRoberts",
+            "source_path": "breadth-tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/ChangRoberts.tla",
+            "source_sha256": "867fa5151013b9999f4f0337e813a48255840ff438a5d0498524ea313ed83937"
+          },
+          {
+            "module": "MCChangRoberts",
+            "source_path": "breadth-tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/MCChangRoberts.tla",
+            "source_sha256": "5005fd1f2e674a146399044de17c89c268c79b2bcc1f08297f878f2adad96614"
+          }
+        ],
+        "source_path": "breadth-tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/MCChangRoberts.tla",
+        "source_sha256": "5005fd1f2e674a146399044de17c89c268c79b2bcc1f08297f878f2adad96614"
+      },
+      "config_local_path": "upstream/specifications/chang_roberts/MCChangRoberts.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_substitutions": {},
+      "config_sha256": "225c5006ca95dfb375285d06e1812ec82229f3a2acff9cb6942f0688a11a93ef",
+      "config_upstream_path": "specifications/chang_roberts/MCChangRoberts.cfg",
+      "configured_behavior_substitutions": {},
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/specifications/chang_roberts/MCChangRoberts.cfg",
+          "sha256": "225c5006ca95dfb375285d06e1812ec82229f3a2acff9cb6942f0688a11a93ef",
+          "specification": {
+            "directive_line": 4,
+            "line": 4,
+            "name": "Spec",
+            "name_line": 4,
+            "text": "SPECIFICATION Spec"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 6046,
+            "local_path": "breadth-tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/ChangRoberts.tla",
+            "module": "ChangRoberts",
+            "sha256": "867fa5151013b9999f4f0337e813a48255840ff438a5d0498524ea313ed83937"
+          },
+          {
+            "bytes": 288,
+            "local_path": "breadth-tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/MCChangRoberts.tla",
+            "module": "MCChangRoberts",
+            "sha256": "5005fd1f2e674a146399044de17c89c268c79b2bcc1f08297f878f2adad96614"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_path": [
+              {
+                "from": "MCChangRoberts",
+                "kind": "INSTANCE",
+                "to": "ChangRoberts"
+              }
+            ],
+            "module": "ChangRoberts",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 72,
+            "source_path": "breadth-tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/ChangRoberts.tla",
+            "source_sha256": "867fa5151013b9999f4f0337e813a48255840ff438a5d0498524ea313ed83937",
+            "source_text": "Init == (* Global variables *)"
+          },
+          "next": {
+            "export_path": [
+              {
+                "from": "MCChangRoberts",
+                "kind": "INSTANCE",
+                "to": "ChangRoberts"
+              }
+            ],
+            "module": "ChangRoberts",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 110,
+            "source_path": "breadth-tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/ChangRoberts.tla",
+            "source_sha256": "867fa5151013b9999f4f0337e813a48255840ff438a5d0498524ea313ed83937",
+            "source_text": "Next == (\\E self \\in Node: node(self))"
+          }
+        },
+        "root": {
+          "module": "MCChangRoberts",
+          "source_path": "breadth-tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/MCChangRoberts.tla",
+          "source_sha256": "5005fd1f2e674a146399044de17c89c268c79b2bcc1f08297f878f2adad96614"
+        },
+        "specification_definition": {
+          "body_end_line": 115,
+          "export_path": [
+            {
+              "from": "MCChangRoberts",
+              "kind": "INSTANCE",
+              "to": "ChangRoberts"
+            }
+          ],
+          "line": 113,
+          "mode": "source_grounded_transitive_configured_spec_export_v1",
+          "module": "ChangRoberts",
+          "name": "Spec",
+          "resolution": "transitive_unqualified_export",
+          "source_path": "breadth-tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/ChangRoberts.tla",
+          "source_sha256": "867fa5151013b9999f4f0337e813a48255840ff438a5d0498524ea313ed83937",
+          "text": "Spec == /\\ Init /\\ [][Next]_vars"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 4,
+              "declaration_module": "MCChangRoberts",
+              "declaration_path": "breadth-tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/MCChangRoberts.tla",
+              "declaration_sha256": "5005fd1f2e674a146399044de17c89c268c79b2bcc1f08297f878f2adad96614",
+              "declaration_text": "VARIABLES msgs, pc, initiator, state",
+              "export_path": [],
+              "name": "msgs"
+            },
+            {
+              "declaration_line": 4,
+              "declaration_module": "MCChangRoberts",
+              "declaration_path": "breadth-tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/MCChangRoberts.tla",
+              "declaration_sha256": "5005fd1f2e674a146399044de17c89c268c79b2bcc1f08297f878f2adad96614",
+              "declaration_text": "VARIABLES msgs, pc, initiator, state",
+              "export_path": [],
+              "name": "pc"
+            },
+            {
+              "declaration_line": 4,
+              "declaration_module": "MCChangRoberts",
+              "declaration_path": "breadth-tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/MCChangRoberts.tla",
+              "declaration_sha256": "5005fd1f2e674a146399044de17c89c268c79b2bcc1f08297f878f2adad96614",
+              "declaration_text": "VARIABLES msgs, pc, initiator, state",
+              "export_path": [],
+              "name": "initiator"
+            },
+            {
+              "declaration_line": 4,
+              "declaration_module": "MCChangRoberts",
+              "declaration_path": "breadth-tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/MCChangRoberts.tla",
+              "declaration_sha256": "5005fd1f2e674a146399044de17c89c268c79b2bcc1f08297f878f2adad96614",
+              "declaration_text": "VARIABLES msgs, pc, initiator, state",
+              "export_path": [],
+              "name": "state"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "msgs",
+            "pc",
+            "initiator",
+            "state"
+          ]
+        }
+      },
+      "constants": [
+        "N"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 10,
+          "distinct_states": 137,
+          "duration_seconds": 0.6496069999999463,
+          "states_generated": 364,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 10,
+          "distinct_states": 137,
+          "duration_seconds": 0.6421146249999765,
+          "states_generated": 364,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "distributed",
+      "error": null,
+      "exported_constant_substitutions": {},
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 35,
+        "candidate_sha256": "2c97769d1412ecc7cc8ff33457e15f9fa4585ae1edbbc1bbbcc3527af059710d",
+        "from": "MCChangRoberts",
+        "reversible_header_only": true,
+        "source_sha256": "5005fd1f2e674a146399044de17c89c268c79b2bcc1f08297f878f2adad96614",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {},
+      "init_next_operator_evidence": {
+        "manifest": {
+          "path": "breadth-tasks/chang-roberts-ring-election-checker/breadth-task.yaml",
+          "sha256": "565217b2f9dc5eec3c416b870b8a2137d668fb2c43f745e7e472064ef2a4d941"
+        },
+        "mode": "source_grounded_sany_operator_export_v1",
+        "module_closure": [
+          {
+            "bytes": 6046,
+            "local_path": "breadth-tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/ChangRoberts.tla",
+            "module": "ChangRoberts",
+            "sha256": "867fa5151013b9999f4f0337e813a48255840ff438a5d0498524ea313ed83937"
+          },
+          {
+            "bytes": 288,
+            "local_path": "breadth-tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/MCChangRoberts.tla",
+            "module": "MCChangRoberts",
+            "sha256": "5005fd1f2e674a146399044de17c89c268c79b2bcc1f08297f878f2adad96614"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_alias": "ExportedInit",
+            "name": "Init",
+            "preflight_reference": "Init"
+          },
+          "next": {
+            "export_alias": "ExportedNext",
+            "name": "Next",
+            "preflight_reference": "Next"
+          }
+        },
+        "passed": true,
+        "preflight_module": {
+          "module": "SemanticOperatorExportPreflight",
+          "sha256": "e804f166380685aa0d57d6b31b263cab99d35a3b38c07218fce8fc04289dadf8"
+        },
+        "result": {
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "0a70965a1257abd76bb0168df1307ebeadba12a30dc9e10d7202a40ba178d0a6",
+          "timed_out": false
+        },
+        "root": {
+          "module": "MCChangRoberts",
+          "source_path": "breadth-tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/MCChangRoberts.tla",
+          "source_sha256": "5005fd1f2e674a146399044de17c89c268c79b2bcc1f08297f878f2adad96614"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 4,
+              "declaration_module": "MCChangRoberts",
+              "declaration_path": "breadth-tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/MCChangRoberts.tla",
+              "declaration_sha256": "5005fd1f2e674a146399044de17c89c268c79b2bcc1f08297f878f2adad96614",
+              "declaration_text": "VARIABLES msgs, pc, initiator, state",
+              "export_path": [],
+              "name": "msgs"
+            },
+            {
+              "declaration_line": 4,
+              "declaration_module": "MCChangRoberts",
+              "declaration_path": "breadth-tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/MCChangRoberts.tla",
+              "declaration_sha256": "5005fd1f2e674a146399044de17c89c268c79b2bcc1f08297f878f2adad96614",
+              "declaration_text": "VARIABLES msgs, pc, initiator, state",
+              "export_path": [],
+              "name": "pc"
+            },
+            {
+              "declaration_line": 4,
+              "declaration_module": "MCChangRoberts",
+              "declaration_path": "breadth-tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/MCChangRoberts.tla",
+              "declaration_sha256": "5005fd1f2e674a146399044de17c89c268c79b2bcc1f08297f878f2adad96614",
+              "declaration_text": "VARIABLES msgs, pc, initiator, state",
+              "export_path": [],
+              "name": "initiator"
+            },
+            {
+              "declaration_line": 4,
+              "declaration_module": "MCChangRoberts",
+              "declaration_path": "breadth-tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/MCChangRoberts.tla",
+              "declaration_sha256": "5005fd1f2e674a146399044de17c89c268c79b2bcc1f08297f878f2adad96614",
+              "declaration_text": "VARIABLES msgs, pc, initiator, state",
+              "export_path": [],
+              "name": "state"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "msgs",
+            "pc",
+            "initiator",
+            "state"
+          ]
+        },
+        "toolchain": {
+          "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+          "sany_class": "tla2sany.SANY"
+        }
+      },
+      "manifest_path": "breadth-tasks/chang-roberts-ring-election-checker/breadth-task.yaml",
+      "module_name": "MCChangRoberts",
+      "module_scoped_operator_overrides": {},
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 3,
+      "oracle_init_operator_path": [
+        "Init"
+      ],
+      "oracle_next_operator_path": [
+        "Next"
+      ],
+      "package_path": "breadth-tasks/chang-roberts-ring-election-checker",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANT N = 3",
+        "constants_only_sha256": "425022fc7e1e20fd44e5b587884e741baea6c7c0fec593eab488bc9d2268534a",
+        "source_config_local_path": "upstream/specifications/chang_roberts/MCChangRoberts.cfg",
+        "source_config_sha256": "225c5006ca95dfb375285d06e1812ec82229f3a2acff9cb6942f0688a11a93ef",
+        "source_config_upstream_path": "specifications/chang_roberts/MCChangRoberts.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 288,
+      "source_path": "breadth-tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/MCChangRoberts.tla",
+      "source_sha256": "5005fd1f2e674a146399044de17c89c268c79b2bcc1f08297f878f2adad96614",
+      "task_id": "chang-roberts-ring-election-checker",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "msgs",
+        "pc",
+        "initiator",
+        "state"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,501 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": false,
+    "audited_config_binding_retry": true,
+    "audited_configured_spec_alias_retry": true,
+    "audited_exact_config_semantics": true,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "audited_timeout_retry": false,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "configured_spec_alias_policy": "source_grounded_configured_spec_alias_v1",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_retry_policy": "disabled",
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-22",
+  "official_pass": null,
+  "probe_version": "declared-surface-yoyo-election-without-pruning-exact-config-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "9405d4fcf1f0652a3aa690d1d9e6b6ecc74be8e42e52da9d5e1935802d63ccc0",
+    "classification": "high_confidence_declared_surface",
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "explicit_task_ids": null,
+    "frozen_input": "registry/declared-surface-sany-export-first10-v1.json",
+    "frozen_input_sha256": "a4bd3c63eb470156c93e530bb30c601134c8b5725b34f8e925a5aef876cfa366",
+    "frozen_task_ids": [
+      "yoyo-election-without-pruning"
+    ],
+    "init_next_resolution_policy": "source_grounded_configured_spec_alias_v1",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "high_confidence_declared_surface_only"
+  },
+  "summary": {
+    "by_classification": {
+      "pass": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "candidate_action_constraints": [],
+      "candidate_init_operator_path": [
+        "Init"
+      ],
+      "candidate_next_operator_path": [
+        "Next"
+      ],
+      "candidate_state_constraints": [],
+      "classification": "pass",
+      "config_binding_evidence": {
+        "assignments": [],
+        "config_local_path": "upstream/specifications/YoYo/MCYoYoNoPruning.cfg",
+        "config_sha256": "86e031979880f25bf4cc1130c7d17e2f1e4b4b1771125708330a527e90c0ba12",
+        "direct_local_modules": [],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "MCYoYoNoPruning",
+            "source_path": "breadth-tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/MCYoYoNoPruning.tla",
+            "source_sha256": "fe7df0862a86e31dc9d5dd783fd88ac442c8b5bd7e07550741c85fadda857a38"
+          }
+        ],
+        "scanned_local_modules": [
+          {
+            "module": "FiniteSetsExt",
+            "source_path": "breadth-tasks/yoyo-election-without-pruning/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "source_sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
+          },
+          {
+            "module": "Folds",
+            "source_path": "breadth-tasks/yoyo-election-without-pruning/upstream/external/community-modules/modules/Folds.tla",
+            "source_sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
+          },
+          {
+            "module": "Functions",
+            "source_path": "breadth-tasks/yoyo-election-without-pruning/upstream/external/community-modules/modules/Functions.tla",
+            "source_sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
+          },
+          {
+            "module": "SequencesExt",
+            "source_path": "breadth-tasks/yoyo-election-without-pruning/upstream/external/community-modules/modules/SequencesExt.tla",
+            "source_sha256": "30bd6e158e6683a409e0a0cf9e3627aabc7002de034a5aef63922cf3e5c9dce1"
+          },
+          {
+            "module": "UndirectedGraphs",
+            "source_path": "breadth-tasks/yoyo-election-without-pruning/upstream/external/community-modules/modules/UndirectedGraphs.tla",
+            "source_sha256": "8577eaf6ff67334b1baba022997d55ea164c3c2a595d21ce103c0ee61410f1b0"
+          },
+          {
+            "module": "MCYoYoNoPruning",
+            "source_path": "breadth-tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/MCYoYoNoPruning.tla",
+            "source_sha256": "fe7df0862a86e31dc9d5dd783fd88ac442c8b5bd7e07550741c85fadda857a38"
+          },
+          {
+            "module": "YoYoNoPruning",
+            "source_path": "breadth-tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/YoYoNoPruning.tla",
+            "source_sha256": "d3485c1eda14899424b6c26129cc8fdcb9db595083116768b7452e22ba8bbbe8"
+          }
+        ],
+        "source_path": "breadth-tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/MCYoYoNoPruning.tla",
+        "source_sha256": "fe7df0862a86e31dc9d5dd783fd88ac442c8b5bd7e07550741c85fadda857a38"
+      },
+      "config_local_path": "upstream/specifications/YoYo/MCYoYoNoPruning.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_substitutions": {},
+      "config_sha256": "86e031979880f25bf4cc1130c7d17e2f1e4b4b1771125708330a527e90c0ba12",
+      "config_upstream_path": "specifications/YoYo/MCYoYoNoPruning.cfg",
+      "configured_behavior_substitutions": {},
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/specifications/YoYo/MCYoYoNoPruning.cfg",
+          "sha256": "86e031979880f25bf4cc1130c7d17e2f1e4b4b1771125708330a527e90c0ba12",
+          "specification": {
+            "directive_line": 1,
+            "line": 1,
+            "name": "Spec",
+            "name_line": 1,
+            "text": "SPECIFICATION Spec"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 10499,
+            "local_path": "breadth-tasks/yoyo-election-without-pruning/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "module": "FiniteSetsExt",
+            "sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
+          },
+          {
+            "bytes": 2753,
+            "local_path": "breadth-tasks/yoyo-election-without-pruning/upstream/external/community-modules/modules/Folds.tla",
+            "module": "Folds",
+            "sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
+          },
+          {
+            "bytes": 11385,
+            "local_path": "breadth-tasks/yoyo-election-without-pruning/upstream/external/community-modules/modules/Functions.tla",
+            "module": "Functions",
+            "sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
+          },
+          {
+            "bytes": 500,
+            "local_path": "breadth-tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/MCYoYoNoPruning.tla",
+            "module": "MCYoYoNoPruning",
+            "sha256": "fe7df0862a86e31dc9d5dd783fd88ac442c8b5bd7e07550741c85fadda857a38"
+          },
+          {
+            "bytes": 28386,
+            "local_path": "breadth-tasks/yoyo-election-without-pruning/upstream/external/community-modules/modules/SequencesExt.tla",
+            "module": "SequencesExt",
+            "sha256": "30bd6e158e6683a409e0a0cf9e3627aabc7002de034a5aef63922cf3e5c9dce1"
+          },
+          {
+            "bytes": 2763,
+            "local_path": "breadth-tasks/yoyo-election-without-pruning/upstream/external/community-modules/modules/UndirectedGraphs.tla",
+            "module": "UndirectedGraphs",
+            "sha256": "8577eaf6ff67334b1baba022997d55ea164c3c2a595d21ce103c0ee61410f1b0"
+          },
+          {
+            "bytes": 13747,
+            "local_path": "breadth-tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/YoYoNoPruning.tla",
+            "module": "YoYoNoPruning",
+            "sha256": "d3485c1eda14899424b6c26129cc8fdcb9db595083116768b7452e22ba8bbbe8"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_path": [
+              {
+                "from": "MCYoYoNoPruning",
+                "kind": "INSTANCE",
+                "to": "YoYoNoPruning"
+              }
+            ],
+            "module": "YoYoNoPruning",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 115,
+            "source_path": "breadth-tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/YoYoNoPruning.tla",
+            "source_sha256": "d3485c1eda14899424b6c26129cc8fdcb9db595083116768b7452e22ba8bbbe8",
+            "source_text": "Init =="
+          },
+          "next": {
+            "export_path": [
+              {
+                "from": "MCYoYoNoPruning",
+                "kind": "INSTANCE",
+                "to": "YoYoNoPruning"
+              }
+            ],
+            "module": "YoYoNoPruning",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 205,
+            "source_path": "breadth-tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/YoYoNoPruning.tla",
+            "source_sha256": "d3485c1eda14899424b6c26129cc8fdcb9db595083116768b7452e22ba8bbbe8",
+            "source_text": "Next == \\E n \\in Nodes : Down(n) \\/ Up(n)"
+          }
+        },
+        "root": {
+          "module": "MCYoYoNoPruning",
+          "source_path": "breadth-tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/MCYoYoNoPruning.tla",
+          "source_sha256": "fe7df0862a86e31dc9d5dd783fd88ac442c8b5bd7e07550741c85fadda857a38"
+        },
+        "specification_definition": {
+          "body_end_line": 218,
+          "export_path": [
+            {
+              "from": "MCYoYoNoPruning",
+              "kind": "INSTANCE",
+              "to": "YoYoNoPruning"
+            }
+          ],
+          "line": 207,
+          "mode": "source_grounded_transitive_configured_spec_export_v1",
+          "module": "YoYoNoPruning",
+          "name": "Spec",
+          "resolution": "transitive_unqualified_export",
+          "source_path": "breadth-tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/YoYoNoPruning.tla",
+          "source_sha256": "d3485c1eda14899424b6c26129cc8fdcb9db595083116768b7452e22ba8bbbe8",
+          "text": "Spec == Init /\\ [][Next]_vars /\\ WF_vars(Next)"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 14,
+              "declaration_module": "MCYoYoNoPruning",
+              "declaration_path": "breadth-tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/MCYoYoNoPruning.tla",
+              "declaration_sha256": "fe7df0862a86e31dc9d5dd783fd88ac442c8b5bd7e07550741c85fadda857a38",
+              "declaration_text": "VARIABLES phase, incoming, outgoing, mailbox",
+              "export_path": [],
+              "name": "phase"
+            },
+            {
+              "declaration_line": 14,
+              "declaration_module": "MCYoYoNoPruning",
+              "declaration_path": "breadth-tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/MCYoYoNoPruning.tla",
+              "declaration_sha256": "fe7df0862a86e31dc9d5dd783fd88ac442c8b5bd7e07550741c85fadda857a38",
+              "declaration_text": "VARIABLES phase, incoming, outgoing, mailbox",
+              "export_path": [],
+              "name": "incoming"
+            },
+            {
+              "declaration_line": 14,
+              "declaration_module": "MCYoYoNoPruning",
+              "declaration_path": "breadth-tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/MCYoYoNoPruning.tla",
+              "declaration_sha256": "fe7df0862a86e31dc9d5dd783fd88ac442c8b5bd7e07550741c85fadda857a38",
+              "declaration_text": "VARIABLES phase, incoming, outgoing, mailbox",
+              "export_path": [],
+              "name": "outgoing"
+            },
+            {
+              "declaration_line": 14,
+              "declaration_module": "MCYoYoNoPruning",
+              "declaration_path": "breadth-tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/MCYoYoNoPruning.tla",
+              "declaration_sha256": "fe7df0862a86e31dc9d5dd783fd88ac442c8b5bd7e07550741c85fadda857a38",
+              "declaration_text": "VARIABLES phase, incoming, outgoing, mailbox",
+              "export_path": [],
+              "name": "mailbox"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "phase",
+            "incoming",
+            "outgoing",
+            "mailbox"
+          ]
+        }
+      },
+      "constants": [],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 19,
+          "distinct_states": 60,
+          "duration_seconds": 0.7190839999999525,
+          "states_generated": 170,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 19,
+          "distinct_states": 60,
+          "duration_seconds": 0.7096822089999932,
+          "states_generated": 170,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "distributed",
+      "error": null,
+      "exported_constant_substitutions": {},
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 35,
+        "candidate_sha256": "b77fdcb5fdba21fd5bb7dd91748494a6477b26ce0739fea88011f98c25f5c178",
+        "from": "MCYoYoNoPruning",
+        "reversible_header_only": true,
+        "source_sha256": "fe7df0862a86e31dc9d5dd783fd88ac442c8b5bd7e07550741c85fadda857a38",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {},
+      "init_next_operator_evidence": {
+        "manifest": {
+          "path": "breadth-tasks/yoyo-election-without-pruning/breadth-task.yaml",
+          "sha256": "5ce57a5d18d01f9ed19345cd98aaf57546b33fadd6e37ec15c516024d92c0dc3"
+        },
+        "mode": "source_grounded_sany_operator_export_v1",
+        "module_closure": [
+          {
+            "bytes": 10499,
+            "local_path": "breadth-tasks/yoyo-election-without-pruning/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "module": "FiniteSetsExt",
+            "sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
+          },
+          {
+            "bytes": 2753,
+            "local_path": "breadth-tasks/yoyo-election-without-pruning/upstream/external/community-modules/modules/Folds.tla",
+            "module": "Folds",
+            "sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
+          },
+          {
+            "bytes": 11385,
+            "local_path": "breadth-tasks/yoyo-election-without-pruning/upstream/external/community-modules/modules/Functions.tla",
+            "module": "Functions",
+            "sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
+          },
+          {
+            "bytes": 500,
+            "local_path": "breadth-tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/MCYoYoNoPruning.tla",
+            "module": "MCYoYoNoPruning",
+            "sha256": "fe7df0862a86e31dc9d5dd783fd88ac442c8b5bd7e07550741c85fadda857a38"
+          },
+          {
+            "bytes": 28386,
+            "local_path": "breadth-tasks/yoyo-election-without-pruning/upstream/external/community-modules/modules/SequencesExt.tla",
+            "module": "SequencesExt",
+            "sha256": "30bd6e158e6683a409e0a0cf9e3627aabc7002de034a5aef63922cf3e5c9dce1"
+          },
+          {
+            "bytes": 2763,
+            "local_path": "breadth-tasks/yoyo-election-without-pruning/upstream/external/community-modules/modules/UndirectedGraphs.tla",
+            "module": "UndirectedGraphs",
+            "sha256": "8577eaf6ff67334b1baba022997d55ea164c3c2a595d21ce103c0ee61410f1b0"
+          },
+          {
+            "bytes": 13747,
+            "local_path": "breadth-tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/YoYoNoPruning.tla",
+            "module": "YoYoNoPruning",
+            "sha256": "d3485c1eda14899424b6c26129cc8fdcb9db595083116768b7452e22ba8bbbe8"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_alias": "ExportedInit",
+            "name": "Init",
+            "preflight_reference": "Init"
+          },
+          "next": {
+            "export_alias": "ExportedNext",
+            "name": "Next",
+            "preflight_reference": "Next"
+          }
+        },
+        "passed": true,
+        "preflight_module": {
+          "module": "SemanticOperatorExportPreflight",
+          "sha256": "83d3f1bac7d0da2780b79d2cd541aa51c7b3dc7b5674de758bc3cc49d072ecfe"
+        },
+        "result": {
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "7bb5215bd73cdb197f496a9c3283db2f34580a1d395260cea09f07c0d9ac4007",
+          "timed_out": false
+        },
+        "root": {
+          "module": "MCYoYoNoPruning",
+          "source_path": "breadth-tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/MCYoYoNoPruning.tla",
+          "source_sha256": "fe7df0862a86e31dc9d5dd783fd88ac442c8b5bd7e07550741c85fadda857a38"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 14,
+              "declaration_module": "MCYoYoNoPruning",
+              "declaration_path": "breadth-tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/MCYoYoNoPruning.tla",
+              "declaration_sha256": "fe7df0862a86e31dc9d5dd783fd88ac442c8b5bd7e07550741c85fadda857a38",
+              "declaration_text": "VARIABLES phase, incoming, outgoing, mailbox",
+              "export_path": [],
+              "name": "phase"
+            },
+            {
+              "declaration_line": 14,
+              "declaration_module": "MCYoYoNoPruning",
+              "declaration_path": "breadth-tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/MCYoYoNoPruning.tla",
+              "declaration_sha256": "fe7df0862a86e31dc9d5dd783fd88ac442c8b5bd7e07550741c85fadda857a38",
+              "declaration_text": "VARIABLES phase, incoming, outgoing, mailbox",
+              "export_path": [],
+              "name": "incoming"
+            },
+            {
+              "declaration_line": 14,
+              "declaration_module": "MCYoYoNoPruning",
+              "declaration_path": "breadth-tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/MCYoYoNoPruning.tla",
+              "declaration_sha256": "fe7df0862a86e31dc9d5dd783fd88ac442c8b5bd7e07550741c85fadda857a38",
+              "declaration_text": "VARIABLES phase, incoming, outgoing, mailbox",
+              "export_path": [],
+              "name": "outgoing"
+            },
+            {
+              "declaration_line": 14,
+              "declaration_module": "MCYoYoNoPruning",
+              "declaration_path": "breadth-tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/MCYoYoNoPruning.tla",
+              "declaration_sha256": "fe7df0862a86e31dc9d5dd783fd88ac442c8b5bd7e07550741c85fadda857a38",
+              "declaration_text": "VARIABLES phase, incoming, outgoing, mailbox",
+              "export_path": [],
+              "name": "mailbox"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "phase",
+            "incoming",
+            "outgoing",
+            "mailbox"
+          ]
+        },
+        "toolchain": {
+          "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+          "sany_class": "tla2sany.SANY"
+        }
+      },
+      "manifest_path": "breadth-tasks/yoyo-election-without-pruning/breadth-task.yaml",
+      "module_name": "MCYoYoNoPruning",
+      "module_scoped_operator_overrides": {},
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 7,
+      "oracle_init_operator_path": [
+        "Init"
+      ],
+      "oracle_next_operator_path": [
+        "Next"
+      ],
+      "package_path": "breadth-tasks/yoyo-election-without-pruning",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "",
+        "constants_only_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "source_config_local_path": "upstream/specifications/YoYo/MCYoYoNoPruning.cfg",
+        "source_config_sha256": "86e031979880f25bf4cc1130c7d17e2f1e4b4b1771125708330a527e90c0ba12",
+        "source_config_upstream_path": "specifications/YoYo/MCYoYoNoPruning.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 500,
+      "source_path": "breadth-tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/MCYoYoNoPruning.tla",
+      "source_sha256": "fe7df0862a86e31dc9d5dd783fd88ac442c8b5bd7e07550741c85fadda857a38",
+      "task_id": "yoyo-election-without-pruning",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "phase",
+        "incoming",
+        "outgoing",
+        "mailbox"
+      ]
+    }
+  ]
+}

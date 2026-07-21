@@ -1,0 +1,534 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": false,
+    "audited_config_binding_retry": true,
+    "audited_configured_spec_alias_retry": true,
+    "audited_exact_config_semantics": true,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "audited_timeout_retry": false,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "configured_spec_alias_policy": "source_grounded_configured_spec_alias_v1",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_retry_policy": "disabled",
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-22",
+  "official_pass": null,
+  "probe_version": "declared-surface-readers-writers-lock-exact-config-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "9405d4fcf1f0652a3aa690d1d9e6b6ecc74be8e42e52da9d5e1935802d63ccc0",
+    "classification": "high_confidence_declared_surface",
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "explicit_task_ids": null,
+    "frozen_input": "registry/declared-surface-readers-exported-constant-retry-v1.json",
+    "frozen_input_sha256": "a95b3b0315cf6aeb7ea02a23cf3d87b349803d6a19a2772870d34430cf079612",
+    "frozen_task_ids": [
+      "readers-writers-lock"
+    ],
+    "init_next_resolution_policy": "source_grounded_configured_spec_alias_v1",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "high_confidence_declared_surface_only"
+  },
+  "summary": {
+    "by_classification": {
+      "pass": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "candidate_action_constraints": [],
+      "candidate_init_operator_path": [
+        "Init"
+      ],
+      "candidate_next_operator_path": [
+        "Next"
+      ],
+      "candidate_state_constraints": [],
+      "classification": "pass",
+      "config_binding_evidence": {
+        "assignments": [
+          {
+            "assigned_operator": "n",
+            "config_line": 2,
+            "config_text": "NumActors <- n",
+            "kind": "exported_constant_substitution",
+            "lhs_resolution": {
+              "kind": "reachable_constant_declaration",
+              "module": "ReadersWriters",
+              "public_extends_closure": true,
+              "source_line": 9,
+              "source_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+              "source_text": "CONSTANT NumActors"
+            },
+            "name": "NumActors",
+            "nullary": true,
+            "single_line": true,
+            "target_expression": "3",
+            "target_line": 5,
+            "target_module": "MC",
+            "target_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla",
+            "target_text": "n == 3"
+          },
+          {
+            "assigned_value": "readers",
+            "declaration_line": 11,
+            "declaration_module": "ReadersWriters",
+            "declaration_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+            "declaration_text": "VARIABLES",
+            "kind": "directly_extended_variable",
+            "name": "readers"
+          },
+          {
+            "assigned_value": "waiting",
+            "declaration_line": 11,
+            "declaration_module": "ReadersWriters",
+            "declaration_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+            "declaration_text": "VARIABLES",
+            "kind": "directly_extended_variable",
+            "name": "waiting"
+          },
+          {
+            "assigned_value": "writers",
+            "declaration_line": 11,
+            "declaration_module": "ReadersWriters",
+            "declaration_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+            "declaration_text": "VARIABLES",
+            "kind": "directly_extended_variable",
+            "name": "writers"
+          }
+        ],
+        "config_local_path": "upstream/specifications/ReadersWriters/MC.cfg",
+        "config_sha256": "71c402125bae63c3ac0cf685d990282ab50f8b360f1cfdc8749ad9c1a33f636f",
+        "direct_local_modules": [
+          {
+            "module": "ReadersWriters",
+            "source_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+            "source_sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d"
+          }
+        ],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "MC",
+            "source_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla",
+            "source_sha256": "ebaa5772aab4758cfc62d249dcae493c60008ced982f428764212feb14a33366"
+          },
+          {
+            "module": "ReadersWriters",
+            "source_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+            "source_sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d"
+          }
+        ],
+        "root_operator_environment": {
+          "external_extends": [
+            {
+              "kind": "EXTENDS",
+              "module": "FiniteSets",
+              "owner_module": "ReadersWriters",
+              "owner_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+              "owner_sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d"
+            },
+            {
+              "kind": "EXTENDS",
+              "module": "Sequences",
+              "owner_module": "ReadersWriters",
+              "owner_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+              "owner_sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d"
+            }
+          ],
+          "module": "MC",
+          "operators": [
+            {
+              "expression": "3",
+              "name": "n",
+              "parameters": []
+            }
+          ],
+          "source_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla",
+          "source_sha256": "ebaa5772aab4758cfc62d249dcae493c60008ced982f428764212feb14a33366"
+        },
+        "scanned_local_modules": [
+          {
+            "module": "MC",
+            "source_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla",
+            "source_sha256": "ebaa5772aab4758cfc62d249dcae493c60008ced982f428764212feb14a33366"
+          },
+          {
+            "module": "ReadersWriters",
+            "source_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+            "source_sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d"
+          }
+        ],
+        "source_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla",
+        "source_sha256": "ebaa5772aab4758cfc62d249dcae493c60008ced982f428764212feb14a33366"
+      },
+      "config_local_path": "upstream/specifications/ReadersWriters/MC.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_extends": [
+        "FiniteSets",
+        "Sequences"
+      ],
+      "config_scope_operators": {
+        "n": "3"
+      },
+      "config_scope_substitutions": {},
+      "config_sha256": "71c402125bae63c3ac0cf685d990282ab50f8b360f1cfdc8749ad9c1a33f636f",
+      "config_upstream_path": "specifications/ReadersWriters/MC.cfg",
+      "configured_behavior_substitutions": {},
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/specifications/ReadersWriters/MC.cfg",
+          "sha256": "71c402125bae63c3ac0cf685d990282ab50f8b360f1cfdc8749ad9c1a33f636f",
+          "specification": {
+            "directive_line": 4,
+            "line": 4,
+            "name": "Spec",
+            "name_line": 5,
+            "name_text": "Spec",
+            "text": "SPECIFICATION"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 287,
+            "local_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla",
+            "module": "MC",
+            "sha256": "ebaa5772aab4758cfc62d249dcae493c60008ced982f428764212feb14a33366"
+          },
+          {
+            "bytes": 3415,
+            "local_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+            "module": "ReadersWriters",
+            "sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_path": [
+              {
+                "from": "MC",
+                "kind": "EXTENDS",
+                "to": "ReadersWriters"
+              }
+            ],
+            "module": "ReadersWriters",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 79,
+            "source_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+            "source_sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d",
+            "source_text": "Init =="
+          },
+          "next": {
+            "export_path": [
+              {
+                "from": "MC",
+                "kind": "EXTENDS",
+                "to": "ReadersWriters"
+              }
+            ],
+            "module": "ReadersWriters",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 84,
+            "source_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+            "source_sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d",
+            "source_text": "Next =="
+          }
+        },
+        "root": {
+          "module": "MC",
+          "source_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla",
+          "source_sha256": "ebaa5772aab4758cfc62d249dcae493c60008ced982f428764212feb14a33366"
+        },
+        "specification_definition": {
+          "body_end_line": 103,
+          "export_path": [
+            {
+              "from": "MC",
+              "kind": "EXTENDS",
+              "to": "ReadersWriters"
+            }
+          ],
+          "line": 96,
+          "mode": "source_grounded_transitive_configured_spec_export_v1",
+          "module": "ReadersWriters",
+          "name": "Spec",
+          "resolution": "transitive_unqualified_export",
+          "source_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+          "source_sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d",
+          "text": "Spec == Init /\\ [][Next]_vars /\\ Fairness"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 11,
+              "declaration_module": "ReadersWriters",
+              "declaration_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+              "declaration_sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d",
+              "declaration_text": "VARIABLES",
+              "export_path": [
+                {
+                  "from": "MC",
+                  "kind": "EXTENDS",
+                  "to": "ReadersWriters"
+                }
+              ],
+              "name": "readers"
+            },
+            {
+              "declaration_line": 11,
+              "declaration_module": "ReadersWriters",
+              "declaration_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+              "declaration_sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d",
+              "declaration_text": "VARIABLES",
+              "export_path": [
+                {
+                  "from": "MC",
+                  "kind": "EXTENDS",
+                  "to": "ReadersWriters"
+                }
+              ],
+              "name": "writers"
+            },
+            {
+              "declaration_line": 11,
+              "declaration_module": "ReadersWriters",
+              "declaration_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+              "declaration_sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d",
+              "declaration_text": "VARIABLES",
+              "export_path": [
+                {
+                  "from": "MC",
+                  "kind": "EXTENDS",
+                  "to": "ReadersWriters"
+                }
+              ],
+              "name": "waiting"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "readers",
+            "writers",
+            "waiting"
+          ]
+        }
+      },
+      "constants": [],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 13,
+          "distinct_states": 21527,
+          "duration_seconds": 1.0639498750000485,
+          "states_generated": 81201,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 13,
+          "distinct_states": 21527,
+          "duration_seconds": 1.0609697090000054,
+          "states_generated": 81201,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "concurrent",
+      "error": null,
+      "exported_constant_substitutions": {
+        "NumActors": "n"
+      },
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 12,
+        "candidate_sha256": "dc21cccdf434ed2600f5d3a343b35f8f49fb1db6da64e23d6711569741c85c0d",
+        "from": "MC",
+        "reversible_header_only": true,
+        "source_sha256": "ebaa5772aab4758cfc62d249dcae493c60008ced982f428764212feb14a33366",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {
+        "readers": "readers",
+        "waiting": "waiting",
+        "writers": "writers"
+      },
+      "init_next_operator_evidence": {
+        "manifest": {
+          "path": "breadth-tasks/readers-writers-lock/breadth-task.yaml",
+          "sha256": "5c5f4e3bfdca4f571225fe9b1b2ae5cc5e6c569b20a87310b59f2df67e4ec308"
+        },
+        "mode": "source_grounded_sany_operator_export_v1",
+        "module_closure": [
+          {
+            "bytes": 287,
+            "local_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla",
+            "module": "MC",
+            "sha256": "ebaa5772aab4758cfc62d249dcae493c60008ced982f428764212feb14a33366"
+          },
+          {
+            "bytes": 3415,
+            "local_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+            "module": "ReadersWriters",
+            "sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_alias": "ExportedInit",
+            "name": "Init",
+            "preflight_reference": "Init"
+          },
+          "next": {
+            "export_alias": "ExportedNext",
+            "name": "Next",
+            "preflight_reference": "Next"
+          }
+        },
+        "passed": true,
+        "preflight_module": {
+          "module": "SemanticOperatorExportPreflight",
+          "sha256": "6f8b49e527dc3bc38ed64d9662a5ca2ade0c20ec9f369a76e93b589fe99da526"
+        },
+        "result": {
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "10ed3973f6d897071365f210e2ee9269adf4bfd69f4ab481b19947b0d131679e",
+          "timed_out": false
+        },
+        "root": {
+          "module": "MC",
+          "source_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla",
+          "source_sha256": "ebaa5772aab4758cfc62d249dcae493c60008ced982f428764212feb14a33366"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 11,
+              "declaration_module": "ReadersWriters",
+              "declaration_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+              "declaration_sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d",
+              "declaration_text": "VARIABLES",
+              "export_path": [
+                {
+                  "from": "MC",
+                  "kind": "EXTENDS",
+                  "to": "ReadersWriters"
+                }
+              ],
+              "name": "readers"
+            },
+            {
+              "declaration_line": 11,
+              "declaration_module": "ReadersWriters",
+              "declaration_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+              "declaration_sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d",
+              "declaration_text": "VARIABLES",
+              "export_path": [
+                {
+                  "from": "MC",
+                  "kind": "EXTENDS",
+                  "to": "ReadersWriters"
+                }
+              ],
+              "name": "writers"
+            },
+            {
+              "declaration_line": 11,
+              "declaration_module": "ReadersWriters",
+              "declaration_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+              "declaration_sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d",
+              "declaration_text": "VARIABLES",
+              "export_path": [
+                {
+                  "from": "MC",
+                  "kind": "EXTENDS",
+                  "to": "ReadersWriters"
+                }
+              ],
+              "name": "waiting"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "readers",
+            "writers",
+            "waiting"
+          ]
+        },
+        "toolchain": {
+          "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+          "sany_class": "tla2sany.SANY"
+        }
+      },
+      "manifest_path": "breadth-tasks/readers-writers-lock/breadth-task.yaml",
+      "module_name": "MC",
+      "module_scoped_operator_overrides": {},
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 6,
+      "oracle_init_operator_path": [
+        "Init"
+      ],
+      "oracle_next_operator_path": [
+        "Next"
+      ],
+      "package_path": "breadth-tasks/readers-writers-lock",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANT\n    NumActors <- n",
+        "constants_only_sha256": "a8263468b515c8e6895cb0a55a3807da41df0cd8cf60077bfe12936877bb3643",
+        "source_config_local_path": "upstream/specifications/ReadersWriters/MC.cfg",
+        "source_config_sha256": "71c402125bae63c3ac0cf685d990282ab50f8b360f1cfdc8749ad9c1a33f636f",
+        "source_config_upstream_path": "specifications/ReadersWriters/MC.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 287,
+      "source_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla",
+      "source_sha256": "ebaa5772aab4758cfc62d249dcae493c60008ced982f428764212feb14a33366",
+      "task_id": "readers-writers-lock",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "readers",
+        "writers",
+        "waiting"
+      ]
+    }
+  ]
+}
