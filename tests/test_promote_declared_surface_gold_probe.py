@@ -43,6 +43,29 @@ def test_render_contract_preserves_audited_config_model_values() -> None:
     assert rendered["config_model_values"] == {"n1": "n1"}
 
 
+def test_render_contract_preserves_module_scoped_operator_overrides() -> None:
+    module = _module()
+    contract = module.ObservableSemanticContract(
+        oracle_module="Protocol",
+        candidate_module="Solution",
+        constants=["Node"],
+        variables=["state"],
+        module_scoped_operator_overrides={
+            "Epochs": {
+                "module": "ProtocolCore",
+                "expression": "{0, 1, 2}",
+            }
+        },
+    )
+    rendered = yaml.safe_load(module._render_contract(contract))
+    assert rendered["module_scoped_operator_overrides"] == {
+        "Epochs": {
+            "module": "ProtocolCore",
+            "expression": "{0, 1, 2}",
+        }
+    }
+
+
 def test_render_contract_preserves_parameterized_constant_signatures() -> None:
     module = _module()
     contract = module.ObservableSemanticContract(

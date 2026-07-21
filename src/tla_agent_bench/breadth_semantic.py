@@ -52,6 +52,28 @@ def _operator_override_binding(operator_name: str) -> str:
     return f"{_OPERATOR_OVERRIDE_BINDING_PREFIX}{operator_name}"
 
 
+class ModuleScopedOperatorOverride(StrictModel):
+    """One exact TLC ``Op = [Module] expression`` finite override."""
+
+    module: Identifier
+    expression: str
+
+    @model_validator(mode="after")
+    def safe_single_line_expression(self) -> "ModuleScopedOperatorOverride":
+        if (
+            not self.expression
+            or self.expression != self.expression.strip()
+            or "\n" in self.expression
+            or "\r" in self.expression
+            or any(
+                token in self.expression
+                for token in ("----", "====", "(*", "\\*")
+            )
+        ):
+            raise ValueError("unsafe module-scoped operator override expression")
+        return self
+
+
 class ObservableSemanticContract(StrictModel):
     """Identity projection contract for the first semantic breadth prototype."""
 
@@ -66,6 +88,9 @@ class ObservableSemanticContract(StrictModel):
     nullary_operator_overrides: dict[Identifier, Identifier] = Field(
         default_factory=dict
     )
+    module_scoped_operator_overrides: dict[
+        Identifier, ModuleScopedOperatorOverride
+    ] = Field(default_factory=dict)
     config_model_values: dict[Identifier, Identifier] = Field(
         default_factory=dict
     )
@@ -133,6 +158,9 @@ class ObservableSemanticContract(StrictModel):
                 + ", ".join(invalid_arities)
             )
         override_names = set(self.nullary_operator_overrides)
+        module_scoped_override_names = set(
+            self.module_scoped_operator_overrides
+        )
         config_model_value_names = set(self.config_model_values)
         scope_constant_names = set(self.config_scope_constants)
         scope_operator_names = set(self.config_scope_operators)
@@ -323,6 +351,27 @@ class ObservableSemanticContract(StrictModel):
                 "nullary operator overrides must be disjoint from constants "
                 "and variables: " + ", ".join(declaration_overlap)
             )
+        module_scoped_overlap = sorted(
+            module_scoped_override_names.intersection(
+                [
+                    *self.constants,
+                    *self.variables,
+                    *override_names,
+                    *config_model_value_names,
+                    *scope_constant_names,
+                    *scope_operator_names,
+                    *substitution_names,
+                    *constant_substitution_names,
+                    *_WRAPPER_RESERVED_IDENTIFIERS,
+                ]
+            )
+        )
+        if module_scoped_overlap:
+            raise ValueError(
+                "module-scoped operator overrides must be disjoint from "
+                "contract and generated identifiers: "
+                + ", ".join(module_scoped_overlap)
+            )
         config_declaration_overlap = sorted(
             config_model_value_names.intersection(
                 [*self.constants, *self.variables, *override_names]
@@ -380,6 +429,16 @@ class ObservableSemanticContract(StrictModel):
             raise ValueError(
                 "unsafe or reserved nullary operator override: "
                 + ", ".join(unsafe_overrides)
+            )
+        unsafe_scoped_overrides = sorted(
+            module_scoped_override_names.intersection(
+                _WRAPPER_RESERVED_IDENTIFIERS.union(unsafe_names)
+            )
+        )
+        if unsafe_scoped_overrides:
+            raise ValueError(
+                "unsafe or reserved module-scoped operator override: "
+                + ", ".join(unsafe_scoped_overrides)
             )
         unsafe_substitutions = sorted(
             substitution_names.intersection(
@@ -456,6 +515,10 @@ def render_semantic_config(
     *,
     state_constraint: str | None = None,
     nullary_operator_overrides: dict[str, str] | None = None,
+    module_scoped_operator_overrides: dict[
+        str, ModuleScopedOperatorOverride
+    ]
+    | None = None,
     config_model_values: dict[str, str] | None = None,
     declared_constants: Sequence[str] | None = None,
     parameterized_constant_arities: dict[str, int] | None = None,
@@ -467,6 +530,7 @@ def render_semantic_config(
 ) -> str:
     constants = extract_constant_config(finite_config)
     overrides = nullary_operator_overrides or {}
+    scoped_overrides = module_scoped_operator_overrides or {}
     model_values = config_model_values or {}
     substitutions = exported_operator_substitutions or {}
     constant_substitutions = exported_constant_substitutions or {}
@@ -475,6 +539,7 @@ def render_semantic_config(
     validate_nullary_operator_overrides(
         constants,
         overrides,
+        module_scoped_operator_overrides=scoped_overrides,
         config_model_values=model_values,
         declared_constants=declared_constants,
         parameterized_constant_arities=parameterized_constant_arities,
@@ -701,6 +766,10 @@ def validate_nullary_operator_overrides(
     constants_config: str,
     overrides: dict[str, str],
     *,
+    module_scoped_operator_overrides: dict[
+        str, ModuleScopedOperatorOverride
+    ]
+    | None = None,
     config_model_values: dict[str, str] | None = None,
     declared_constants: Sequence[str] | None = None,
     parameterized_constant_arities: dict[str, int] | None = None,
@@ -709,9 +778,12 @@ def validate_nullary_operator_overrides(
 
     assignments = _simple_config_assignments(constants_config)
     model_values = config_model_values or {}
+    scoped_overrides = module_scoped_operator_overrides or {}
     parameterized_constants = parameterized_constant_arities or {}
     if declared_constants is not None:
-        allowed_equals = set(declared_constants).union(overrides, model_values)
+        allowed_equals = set(declared_constants).union(
+            overrides, scoped_overrides, model_values
+        )
         undeclared = sorted(
             name
             for name, values in assignments.items()
@@ -758,6 +830,24 @@ def validate_nullary_operator_overrides(
             raise ValueError(
                 f"config model-value declaration {declaration_name} must "
                 f"equal {expected_value}, got {actual_value}"
+            )
+    for operator_name, override in scoped_overrides.items():
+        operator_assignments = assignments.get(operator_name, [])
+        if len(operator_assignments) != 1:
+            raise ValueError(
+                "finite config must assign module-scoped operator override "
+                f"{operator_name} exactly once"
+            )
+        assignment_operator, actual_value = operator_assignments[0]
+        if assignment_operator != "=":
+            raise ValueError(
+                f"module-scoped operator override {operator_name} must use '='"
+            )
+        expected_value = f"[{override.module}]{override.expression}"
+        if actual_value != expected_value:
+            raise ValueError(
+                f"module-scoped operator override {operator_name} must equal "
+                f"{expected_value}, got {actual_value}"
             )
     for operator_name, expected_value in overrides.items():
         operator_assignments = assignments.get(operator_name, [])
@@ -1081,6 +1171,9 @@ def evaluate_breadth_semantics(
                     ),
                     nullary_operator_overrides=(
                         contract.nullary_operator_overrides
+                    ),
+                    module_scoped_operator_overrides=(
+                        contract.module_scoped_operator_overrides
                     ),
                     config_model_values=contract.config_model_values,
                     declared_constants=contract.constants,

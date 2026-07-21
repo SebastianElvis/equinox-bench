@@ -430,6 +430,53 @@ def _reachable_extends_inventory(
     return [modules[module] for module in reachable]
 
 
+def _reachable_dependency_inventory(
+    probe: dict[str, Any],
+    *,
+    root: Path = ROOT,
+) -> list[dict[str, Any]]:
+    """Return pinned modules reached by EXTENDS or a plain INSTANCE."""
+
+    inventory = _imported_module_inventory(probe, root=root)
+    modules = {item["module"]: item for item in inventory}
+    root_module = probe["module_name"]
+    paths: dict[str, list[dict[str, str]]] = {root_module: []}
+    queue = [root_module]
+    while queue:
+        module = queue.pop(0)
+        text = _outer_module_text(
+            (root / modules[module]["local_path"]).read_text(encoding="utf-8")
+        )
+        edges = list(_module_export_edges(text))
+        stripped = _strip_tla_comments_and_strings(text)
+        for line in stripped.splitlines():
+            match = re.fullmatch(
+                r"([A-Za-z][A-Za-z0-9_]*)\s*==\s*INSTANCE\s+"
+                r"([A-Za-z][A-Za-z0-9_]*)\s*",
+                line,
+            )
+            if match is not None:
+                edges.append(
+                    {
+                        "kind": "NAMED_INSTANCE",
+                        "module": match.group(2),
+                    }
+                )
+        for edge in edges:
+            dependency = edge["module"]
+            if dependency not in modules or dependency in paths:
+                continue
+            paths[dependency] = [
+                *paths[module],
+                {"from": module, "kind": edge["kind"], "to": dependency},
+            ]
+            queue.append(dependency)
+    return [
+        {**modules[module], "dependency_path": paths[module]}
+        for module in paths
+    ]
+
+
 def _outer_module_text(source_text: str) -> str:
     """Trim archival prose after the balanced outer module end."""
 
@@ -1860,6 +1907,7 @@ def infer_audited_config_bindings(
     all_local_variable_declarations: dict[str, list[dict[str, Any]]] = {}
     legacy_fixture = "manifest_path" not in probe
     reachable_inventory = _reachable_extends_inventory(probe, root=root)
+    dependency_inventory: list[dict[str, Any]] | None = None
     if not reachable_inventory:
         raise ValueError(f"{probe['task_id']}: empty reachable module closure")
     for inventory_item in reachable_inventory:
@@ -2064,6 +2112,7 @@ def infer_audited_config_bindings(
     root_scope_parameters: dict[str, list[str]] = {}
     config_scope_substitutions: dict[str, str] = {}
     exported_operator_overrides: dict[str, str] = {}
+    module_scoped_operator_overrides: dict[str, dict[str, str]] = {}
     exported_operator_substitutions: dict[str, str] = {}
     exported_constant_substitutions: dict[str, str] = {}
     config_model_value_substitutions: dict[str, str] = {}
@@ -2487,6 +2536,75 @@ def infer_audited_config_bindings(
             )
             continue
         operator_definitions = all_local_operator_definitions.get(name, [])
+        scoped_match = re.fullmatch(
+            r"\[([A-Za-z][A-Za-z0-9_]*)\](.+)", assignment["value"]
+        )
+        if scoped_match is not None:
+            if dependency_inventory is None:
+                if "manifest_path" not in probe:
+                    raise ValueError(
+                        f"{probe['task_id']}: module-scoped operator override "
+                        "requires a pinned manifest"
+                    )
+                dependency_inventory = _reachable_dependency_inventory(
+                    probe, root=root
+                )
+            module_name = scoped_match.group(1)
+            expression = scoped_match.group(2).strip()
+            matching_modules = [
+                item
+                for item in dependency_inventory
+                if item["module"] == module_name
+            ]
+            if len(matching_modules) != 1:
+                raise ValueError(
+                    f"{probe['task_id']}: module-scoped operator override "
+                    f"module is not uniquely reachable: {module_name}"
+                )
+            module_item = matching_modules[0]
+            module_text = _outer_module_text(
+                (root / module_item["local_path"]).read_text(encoding="utf-8")
+            )
+            matching_definitions = _root_operator_definitions(module_text).get(
+                name, []
+            )
+            if (
+                len(matching_definitions) != 1
+                or matching_definitions[0]["arity"] != 0
+            ):
+                raise ValueError(
+                    f"{probe['task_id']}: module-scoped operator override "
+                    f"does not resolve uniquely: {name} in {module_name}"
+                )
+            if not _toolbox_finite_expression(expression):
+                raise ValueError(
+                    f"{probe['task_id']}: module-scoped operator override "
+                    f"is not an exact finite literal: {name}"
+                )
+            definition = matching_definitions[0]
+            module_scoped_operator_overrides[name] = {
+                "module": module_name,
+                "expression": expression,
+            }
+            entries.append(
+                {
+                    "kind": "module_scoped_operator_override",
+                    "name": name,
+                    "module": module_name,
+                    "expression": expression,
+                    "config_line": assignment["line"],
+                    "config_text": assignment["text"],
+                    "declaration_module": module_name,
+                    "declaration_path": module_item["local_path"],
+                    "declaration_sha256": module_item["sha256"],
+                    "declaration_line": definition["line"],
+                    "declaration_text": definition["text"],
+                    "dependency_path": module_item["dependency_path"],
+                    "nullary": True,
+                    "rhs_exact_finite_literal": True,
+                }
+            )
+            continue
         if operator_definitions and assignment["value"] == name:
             if len(operator_definitions) != 1 or operator_definitions[0]["arity"] != 0:
                 raise ValueError(
@@ -2785,6 +2903,7 @@ def infer_audited_config_bindings(
         "inherited_constant_bindings": inherited,
         "inherited_variable_bindings": inherited_variables,
         "nullary_operator_overrides": exported_operator_overrides,
+        "module_scoped_operator_overrides": module_scoped_operator_overrides,
         **config_scope,
     }
     if include_exported_operator_substitutions:
@@ -3170,6 +3289,9 @@ def semantic_contract(probe: dict[str, Any]) -> dict[str, Any]:
     overrides = probe.get("nullary_operator_overrides", {})
     if overrides:
         contract["nullary_operator_overrides"] = overrides
+    scoped_overrides = probe.get("module_scoped_operator_overrides", {})
+    if scoped_overrides:
+        contract["module_scoped_operator_overrides"] = scoped_overrides
     parameterized = probe.get("parameterized_constant_arities", {})
     if parameterized:
         contract["parameterized_constant_arities"] = parameterized

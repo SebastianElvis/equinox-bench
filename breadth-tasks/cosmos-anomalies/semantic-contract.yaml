@@ -1,0 +1,48 @@
+schema_version: '1.0'
+oracle_module: AnomaliesCosmosDB
+candidate_module: Solution
+constants:
+- BoundedStaleness
+- ConsistentPrefix
+- EventualConsistency
+- Keys
+- NoValue
+- SessionConsistency
+- StalenessBound
+- StrongConsistency
+- Values
+- VersionBound
+- k1
+- k2
+- v1
+- v2
+- v3
+variables:
+- AnomalyTrace
+- WriteConsistencyLevel
+- commitIndex
+- epoch
+- log
+- read
+- readConsistency
+- readIndex
+- readKey
+- traceIdx
+- writeHistory
+module_scoped_operator_overrides:
+  Checkpoints:
+    module: CosmosDB
+    expression: '{0,1,2,3,4}'
+  Epochs:
+    module: CosmosDB
+    expression: '{1,2,3,4}'
+  LogIndices:
+    module: CosmosDB
+    expression: '{1,2,3,4}'
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+oracle_init_operator_path:
+- Init
+oracle_next_operator_path:
+- Next

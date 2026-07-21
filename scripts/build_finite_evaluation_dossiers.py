@@ -77,6 +77,7 @@ def expected_contract(record: dict[str, Any]) -> dict[str, Any]:
     optional = (
         "parameterized_constant_arities",
         "nullary_operator_overrides",
+        "module_scoped_operator_overrides",
         "config_model_values",
         "config_model_value_substitutions",
         "config_scope_constants",

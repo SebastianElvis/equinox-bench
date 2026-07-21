@@ -7,6 +7,7 @@ import pytest
 import yaml
 
 from tla_agent_bench.breadth_semantic import (
+    ModuleScopedOperatorOverride,
     ObservableSemanticContract,
     _classify_tlc,
     evaluate_breadth_semantics,
@@ -213,6 +214,50 @@ CONSTANTS
     )
     assert "Empty <- [Protocol] SemanticOverride_Empty" in config
     assert "Empty <- [Solution] SemanticOverride_Empty" in config
+
+
+def test_module_scoped_operator_override_is_kept_exact() -> None:
+    override = ModuleScopedOperatorOverride(
+        module="ProtocolCore",
+        expression="{0, 1, 2}",
+    )
+    original = """\
+CONSTANTS
+  Node = n1
+  Epochs = [ProtocolCore]{0, 1, 2}
+"""
+    rendered = render_semantic_config(
+        original,
+        module_scoped_operator_overrides={"Epochs": override},
+        declared_constants=["Node"],
+    )
+
+    assert "Epochs = [ProtocolCore]{0, 1, 2}" in rendered
+    assert "SemanticOverride_Epochs" not in rendered
+
+
+def test_module_scoped_operator_override_fails_on_rhs_change() -> None:
+    override = ModuleScopedOperatorOverride(
+        module="ProtocolCore",
+        expression="{0, 1, 2}",
+    )
+    with pytest.raises(ValueError, match="must equal"):
+        render_semantic_config(
+            "CONSTANT Epochs = [ProtocolCore]{0, 1}",
+            module_scoped_operator_overrides={"Epochs": override},
+            declared_constants=[],
+        )
+
+
+@pytest.mark.parametrize("expression", ["", "{0}\nNext == TRUE", "{0} \\* bad"])
+def test_module_scoped_operator_override_rejects_unsafe_expression(
+    expression: str,
+) -> None:
+    with pytest.raises(ValueError, match="unsafe module-scoped"):
+        ModuleScopedOperatorOverride(
+            module="ProtocolCore",
+            expression=expression,
+        )
 
 
 @pytest.mark.parametrize(

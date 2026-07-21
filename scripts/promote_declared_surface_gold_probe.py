@@ -513,6 +513,9 @@ def _validate_record(
         ),
         variables=record.get("variables"),
         nullary_operator_overrides=overrides,
+        module_scoped_operator_overrides=record.get(
+            "module_scoped_operator_overrides", {}
+        ),
         config_model_values=config_model_values,
         config_model_value_substitutions=record.get(
             "config_model_value_substitutions", {}
@@ -569,6 +572,13 @@ def _render_contract(contract: ObservableSemanticContract) -> bytes:
         payload["nullary_operator_overrides"] = {
             str(name): str(value)
             for name, value in contract.nullary_operator_overrides.items()
+        }
+    if contract.module_scoped_operator_overrides:
+        payload["module_scoped_operator_overrides"] = {
+            str(name): value.model_dump(mode="json")
+            for name, value in (
+                contract.module_scoped_operator_overrides.items()
+            )
         }
     if contract.config_model_values:
         payload["config_model_values"] = {

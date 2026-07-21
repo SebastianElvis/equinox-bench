@@ -32,13 +32,13 @@ The planned release contains:
 The breadth inventory contains exactly 150 upstream-derived packages, with 90
 distributed and 60 concurrent slots and every category quota in Section 3.1
 preserved. That inventory is not yet a 150-task executable benchmark. As of
-2026-07-21, 67 tasks have bounded semantic contracts and 68 more have authentic
+2026-07-21, 68 tasks have bounded semantic contracts and 67 more have authentic
 upstream bounded configurations that require only mechanical evaluator
 bindings. The remaining 15 packages fail the revised admission bar: five have
 partial finite evidence that cannot execute under the supported TLC path and
 ten have only an imported oracle. Those 15 are replacement slots. Curators
 must not manufacture finite scopes, transition relations, or invariants to
-retain their lineages. The immediate objective is therefore to bind the 68
+retain their lineages. The immediate objective is therefore to bind the 67
 authentic configurations, replace the 15 non-ready packages with quota-matched
 ready-to-run open-source artifacts, and measure frontier agents continuously.
 
@@ -410,7 +410,7 @@ Dataset work proceeds in three deliberately separated readiness levels:
    150 scored tasks.
 2. **Calibration-ready binding:** an executable, upstream-authored finite
    environment and an observable `Init`/`Next` contract sufficient for bounded
-   bidirectional comparison. Sixty-seven tasks have this level; 68 authentic
+   bidirectional comparison. Sixty-eight tasks have this level; 67 authentic
    bounded configurations require mechanical bindings and 15 inventory slots
    require replacement.
 3. **Release-complete dossier:** all configurations, traces, mutants,
@@ -732,7 +732,7 @@ the entire benchmark is finished.
   120 seconds, reaching about 4.7 million distinct states with growing queues.
   No semantic verdict or contract is claimed.
 - [x] The fast-fill/early-evaluation policy is frozen: preserve the exact
-  150-task quota slate, finish the remaining 83 semantic bindings, run the
+  150-task quota slate, finish the remaining 82 semantic bindings, run the
   first complete pass@1 immediately, and strengthen or replace same-category
   tasks only in response to measured eligible results.
 - [ ] Thirty public development tasks completed.
@@ -967,9 +967,9 @@ sharing private scored lineages.
   fully scored upstream-derived tasks.
 - [x] Add deterministic, network-disabled automatic gold probing and promote
   52 passing declared-surface, transitive-export, configured-specification,
-  and audited-config tasks; 67 task-local bounded contracts are now committed
+  and audited-config tasks; 68 task-local bounded contracts are now committed
   in total.
-- [ ] Bind the 68 bounded-config-only tasks using exact upstream
+- [ ] Bind the 67 bounded-config-only tasks using exact upstream
   configurations and generalized fail-closed adapters.
 - [ ] Replace the 15 oracle-only/evidence-incomplete slots with quota-matched,
   licensed open-source tasks that already provide executable finite
@@ -1065,7 +1065,7 @@ Work resumes in this order after this plan revision:
 1. preserve the exact category quotas and 90/60 domain split while treating
    the 15 oracle-only/evidence-incomplete entries as explicit replacement
    slots rather than immutable selections;
-2. bind the 68 bounded-config-only packages using automatic audited extraction
+2. bind the 67 bounded-config-only packages using automatic audited extraction
    and bidirectional source-oracle probes;
 3. replace those 15 slots from ready-to-run open-source TLA+/PlusCal projects;
    require an upstream bounded configuration, upstream properties, a pinned
