@@ -32,6 +32,7 @@ DEFAULT_OUTPUT = (
 CLASSIFICATION = "high_confidence_declared_surface"
 PROBE_COUNT = 10
 TIMEOUT_SECONDS = 60
+MAX_AUDITED_TIMEOUT_RETRY_SECONDS = 120
 MODULE_HEADER = re.compile(
     rb"(?m)^(\s*-{4,}\s*MODULE\s+)([A-Za-z][A-Za-z0-9_]*)(\s*-{4,}\s*)$"
 )
@@ -78,6 +79,9 @@ SANY_OPERATOR_EXPORT_RANK_LIMIT = 18
 SANY_OPERATOR_EXPORT_MODULE = "SemanticOperatorExportPreflight"
 ALL_PARSER_SUPPORTED_SURFACES_MODE = (
     "explicit_all_parser_supported_no_contract_surfaces_v1"
+)
+AUDITED_TIMEOUT_RETRY_MODE = (
+    "frozen_sany_clean_timeout_only_max_120_seconds_v1"
 )
 
 
@@ -3100,6 +3104,61 @@ def frozen_probe_inputs(
     return frozen
 
 
+def validate_audited_timeout_retry_input(
+    path: Path,
+    task_ids: Sequence[str] | None = None,
+) -> None:
+    """Require an exact frozen timeout result with clean SANY in both directions."""
+
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    tasks = payload.get("tasks")
+    if not isinstance(tasks, list):
+        raise ValueError("audited timeout retry input tasks must be a list")
+    selected = tasks
+    if task_ids is not None:
+        requested = list(task_ids)
+        requested_set = set(requested)
+        selected = [
+            task
+            for task in tasks
+            if isinstance(task, dict) and task.get("task_id") in requested_set
+        ]
+        if len(selected) != len(requested):
+            raise ValueError("audited timeout retry task subset differs")
+    if not selected:
+        raise ValueError("audited timeout retry input must select at least one task")
+    for task in selected:
+        task_id = task.get("task_id", "<unknown>")
+        if task.get("classification") != "timeout":
+            raise ValueError(
+                f"{task_id} audited timeout retry requires a frozen timeout"
+            )
+        directions = task.get("directions")
+        if not isinstance(directions, dict) or set(directions) != {
+            "candidate_behavior_in_oracle",
+            "oracle_behavior_in_candidate",
+        }:
+            raise ValueError(
+                f"{task_id} audited timeout retry requires both frozen directions"
+            )
+        for direction_name, direction in directions.items():
+            if not isinstance(direction, dict):
+                raise ValueError(
+                    f"{task_id} {direction_name} is not a SANY-clean timeout"
+                )
+            diagnostic = (
+                direction.get("diagnostic")
+            )
+            if (
+                direction.get("verdict") != "timeout"
+                or not isinstance(diagnostic, dict)
+                or diagnostic.get("sany_exit_code") != 0
+            ):
+                raise ValueError(
+                    f"{task_id} {direction_name} is not a SANY-clean timeout"
+                )
+
+
 def build_report(
     *,
     image: str,
@@ -3117,7 +3176,22 @@ def build_report(
     all_parser_supported_surfaces: bool = False,
     operator_export_rank_limit: int = SANY_OPERATOR_EXPORT_RANK_LIMIT,
     probe_count: int = PROBE_COUNT,
+    audited_timeout_retry: bool = False,
 ) -> dict[str, Any]:
+    if timeout_seconds < 1 or timeout_seconds > MAX_AUDITED_TIMEOUT_RETRY_SECONDS:
+        raise ValueError("timeout_seconds must be between 1 and 120")
+    if audited_timeout_retry:
+        if timeout_seconds <= TIMEOUT_SECONDS:
+            raise ValueError(
+                "audited timeout retry requires more than the default 60 seconds"
+            )
+        if frozen_input is None:
+            raise ValueError("audited timeout retry requires a frozen input report")
+        validate_audited_timeout_retry_input(frozen_input, frozen_task_ids)
+    elif timeout_seconds > TIMEOUT_SECONDS:
+        raise ValueError(
+            "timeouts above 60 seconds require explicit audited timeout retry"
+        )
     if probe_count < 1 or probe_count > PROBE_COUNT:
         raise ValueError(f"probe_count must be between 1 and {PROBE_COUNT}")
     retry_modes = (
@@ -3311,6 +3385,12 @@ def build_report(
             "network": "none",
             "docker_image": image,
             "timeout_seconds_per_direction": timeout_seconds,
+            "audited_timeout_retry": audited_timeout_retry,
+            "timeout_retry_policy": (
+                AUDITED_TIMEOUT_RETRY_MODE
+                if audited_timeout_retry
+                else "disabled"
+            ),
             "audited_nullary_self_override_retry": (
                 audited_nullary_self_override_retry
             ),
@@ -3540,8 +3620,40 @@ def validate_report(report: dict[str, Any]) -> None:
         raise ValueError("frozen report tasks are not in declared selection order")
     if report.get("official_pass", "missing") is not None:
         raise ValueError("report must preserve official_pass=null")
-    if report["execution"]["timeout_seconds_per_direction"] > TIMEOUT_SECONDS:
-        raise ValueError("probe timeout exceeds 60 seconds per direction")
+    timeout_seconds = report["execution"]["timeout_seconds_per_direction"]
+    if (
+        not isinstance(timeout_seconds, int)
+        or isinstance(timeout_seconds, bool)
+        or timeout_seconds < 1
+        or timeout_seconds > MAX_AUDITED_TIMEOUT_RETRY_SECONDS
+    ):
+        raise ValueError("probe timeout must be between 1 and 120 seconds")
+    timeout_retry_enabled = report["execution"].get(
+        "audited_timeout_retry", False
+    )
+    if timeout_retry_enabled not in {True, False}:
+        raise ValueError("audited timeout retry flag must be boolean")
+    expected_timeout_retry_policy = (
+        AUDITED_TIMEOUT_RETRY_MODE if timeout_retry_enabled else "disabled"
+    )
+    if report["execution"].get(
+        "timeout_retry_policy", "disabled"
+    ) != expected_timeout_retry_policy:
+        raise ValueError("audited timeout retry policy differs")
+    if timeout_retry_enabled:
+        if timeout_seconds <= TIMEOUT_SECONDS:
+            raise ValueError(
+                "audited timeout retry requires more than the default 60 seconds"
+            )
+        frozen_input = report["selection"].get("frozen_input")
+        if not isinstance(frozen_input, str):
+            raise ValueError(
+                "audited timeout retry requires a frozen input report"
+            )
+    elif timeout_seconds > TIMEOUT_SECONDS:
+        raise ValueError(
+            "timeouts above 60 seconds require explicit audited timeout retry"
+        )
     retry_enabled = report["execution"].get(
         "audited_nullary_self_override_retry", False
     )
@@ -3641,6 +3753,11 @@ def validate_report(report: dict[str, Any]) -> None:
     frozen_task_ids = report["selection"].get("frozen_task_ids")
     if frozen_task_ids is not None and actual_ids != frozen_task_ids:
         raise ValueError("frozen task subset differs from report task order")
+    if timeout_retry_enabled:
+        validate_audited_timeout_retry_input(
+            ROOT / report["selection"]["frozen_input"],
+            frozen_task_ids,
+        )
     for task in report["tasks"]:
         if task.get("official_pass", "missing") is not None:
             raise ValueError(f"{task['task_id']} official_pass must be null")
@@ -3771,6 +3888,14 @@ def main() -> int:
     parser.add_argument("--image", default="tla-agent-bench:semantic-current")
     parser.add_argument("--timeout-seconds", type=int, default=TIMEOUT_SECONDS)
     parser.add_argument(
+        "--audited-timeout-retry",
+        action="store_true",
+        help=(
+            "explicitly allow 61-120 seconds only for tasks selected from a "
+            "frozen report that records SANY-clean bidirectional timeouts"
+        ),
+    )
+    parser.add_argument(
         "--probe-count",
         type=int,
         default=PROBE_COUNT,
@@ -3848,8 +3973,22 @@ def main() -> int:
     )
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    if args.timeout_seconds < 1 or args.timeout_seconds > TIMEOUT_SECONDS:
-        parser.error("--timeout-seconds must be between 1 and 60")
+    if (
+        args.timeout_seconds < 1
+        or args.timeout_seconds > MAX_AUDITED_TIMEOUT_RETRY_SECONDS
+    ):
+        parser.error("--timeout-seconds must be between 1 and 120")
+    if args.audited_timeout_retry:
+        if args.timeout_seconds <= TIMEOUT_SECONDS:
+            parser.error(
+                "--audited-timeout-retry requires --timeout-seconds above 60"
+            )
+        if args.frozen_input is None:
+            parser.error("--audited-timeout-retry requires --frozen-input")
+    elif args.timeout_seconds > TIMEOUT_SECONDS:
+        parser.error(
+            "--timeout-seconds above 60 requires --audited-timeout-retry"
+        )
     if args.probe_count < 1 or args.probe_count > PROBE_COUNT:
         parser.error(f"--probe-count must be between 1 and {PROBE_COUNT}")
     if args.operator_export_rank_limit < 1:
@@ -3930,6 +4069,7 @@ def main() -> int:
         all_parser_supported_surfaces=args.all_parser_supported_surfaces,
         operator_export_rank_limit=args.operator_export_rank_limit,
         probe_count=args.probe_count,
+        audited_timeout_retry=args.audited_timeout_retry,
     )
     validate_report(report)
     args.output.parent.mkdir(parents=True, exist_ok=True)
