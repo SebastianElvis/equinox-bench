@@ -89,6 +89,9 @@ SANY_OPERATOR_EXPORT_MODULE = "SemanticOperatorExportPreflight"
 ALL_PARSER_SUPPORTED_SURFACES_MODE = (
     "explicit_all_parser_supported_no_contract_surfaces_v1"
 )
+EXPLICIT_PARSER_SUPPORTED_SURFACE_MODE = (
+    "explicit_named_parser_supported_no_contract_surfaces_v1"
+)
 AUDITED_TIMEOUT_RETRY_MODE = (
     "frozen_sany_clean_timeout_only_max_120_seconds_v1"
 )
@@ -699,6 +702,10 @@ def select_probes(
                 and record.get("parser", {}).get("supported") is True
             )
             or (
+                include_task_ids is not None
+                and record.get("parser", {}).get("supported") is True
+            )
+            or (
                 not all_parser_supported_surfaces
                 and record["classification"] == CLASSIFICATION
             )
@@ -842,9 +849,13 @@ def select_probes(
                         "candidate_next_operator_path": [next_name],
                     }
                 )
-        if all_parser_supported_surfaces:
+        if all_parser_supported_surfaces or include_task_ids is not None:
             selected["surface_audit_evidence"] = {
-                "mode": ALL_PARSER_SUPPORTED_SURFACES_MODE,
+                "mode": (
+                    ALL_PARSER_SUPPORTED_SURFACES_MODE
+                    if all_parser_supported_surfaces
+                    else EXPLICIT_PARSER_SUPPORTED_SURFACE_MODE
+                ),
                 "classification": record["classification"],
                 "parser": record["parser"],
                 "semantic_contract_present": False,
@@ -1025,6 +1036,53 @@ def _root_nullary_operator_expressions(source_text: str) -> dict[str, str]:
             continue
         expressions[name] = expression
     return expressions
+
+
+def _root_parameterized_operator_expression(
+    source_text: str,
+    name: str,
+    arity: int,
+) -> tuple[list[str], str]:
+    """Recover one exact outer parameterized operator body and formals."""
+
+    definitions = _root_operator_definitions(source_text).get(name, [])
+    if len(definitions) != 1 or definitions[0]["arity"] != arity:
+        raise ValueError(
+            f"parameterized operator lacks one exact arity-{arity} definition: {name}"
+        )
+    original = source_text.splitlines()
+    start = definitions[0]["line"] - 1
+    match = re.fullmatch(
+        rf"{re.escape(name)}\s*\(([^)]*)\)\s*==\s*(.*)",
+        original[start].strip(),
+    )
+    if match is None:
+        raise ValueError(f"unsupported parameterized operator body: {name}")
+    parameters = [item.strip() for item in match.group(1).split(",")]
+    if (
+        len(parameters) != arity
+        or len(parameters) != len(set(parameters))
+        or any(
+            re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", item) is None
+            for item in parameters
+        )
+    ):
+        raise ValueError(f"unsupported parameterized operator formals: {name}")
+    pieces = [match.group(2).strip()]
+    index = start + 1
+    while index < len(original):
+        line = original[index]
+        if not line.strip() or not line[:1].isspace():
+            break
+        pieces.append(line.strip())
+        index += 1
+    expression = " ".join(piece for piece in pieces if piece)
+    if (
+        not expression
+        or any(token in expression for token in ("----", "====", "(*", "\\*"))
+    ):
+        raise ValueError(f"unsupported parameterized operator expression: {name}")
+    return parameters, expression
 
 
 def _toolbox_finite_expression(expression: str) -> bool:
@@ -2008,6 +2066,62 @@ def infer_audited_config_bindings(
     exported_operator_substitutions: dict[str, str] = {}
     exported_constant_substitutions: dict[str, str] = {}
     config_model_value_substitutions: dict[str, str] = {}
+    inherited_parameterized: set[str] = set()
+    for name, declarations in sorted(local_module_constants.items()):
+        if name in root_constants:
+            continue
+        if len(declarations) != 1 or len(
+            all_local_constant_declarations.get(name, [])
+        ) != 1:
+            continue
+        declaration = declarations[0]
+        arity = declaration["arity"]
+        if arity < 1:
+            continue
+        occurrences = by_name.get(name, [])
+        if len(occurrences) != 1:
+            raise ValueError(
+                f"{probe['task_id']}: inherited parameterized constant {name} "
+                "must have exactly one config binding"
+            )
+        assignment = occurrences[0]
+        target_name = assignment["value"]
+        if assignment["operator"] != "<-" or re.fullmatch(
+            r"[A-Za-z][A-Za-z0-9_]*", target_name
+        ) is None:
+            raise ValueError(
+                f"{probe['task_id']}: inherited parameterized constant {name} "
+                "must bind one simple source operator"
+            )
+        parameters, expression = _root_parameterized_operator_expression(
+            source_text, target_name, arity
+        )
+        if target_name in root_scope_operators:
+            raise ValueError(
+                f"{probe['task_id']}: duplicate parameterized target: {target_name}"
+            )
+        root_scope_operators[target_name] = expression
+        root_scope_parameters[target_name] = parameters
+        inherited[name] = target_name
+        exported_constant_substitutions[name] = target_name
+        inherited_parameterized.add(name)
+        entries.append(
+            {
+                "kind": "inherited_parameterized_constant",
+                "name": name,
+                "arity": arity,
+                "assigned_operator": target_name,
+                "config_line": assignment["line"],
+                "config_text": assignment["text"],
+                "declaration_module": declaration["module"],
+                "declaration_path": declaration["source_path"],
+                "declaration_line": declaration["line"],
+                "declaration_text": declaration["text"],
+                "target_parameters": parameters,
+                "target_expression": expression,
+                "source_grounded": True,
+            }
+        )
     for name, declaration in sorted(root_constants.items()):
         arity = declaration["arity"]
         if arity == 0:
@@ -2178,7 +2292,7 @@ def infer_audited_config_bindings(
         )
         pending_scope_operators.extend(dependencies)
     for name in sorted(by_name):
-        if name in root_constants:
+        if name in root_constants or name in inherited_parameterized:
             continue
         occurrences = by_name[name]
         if len(occurrences) != 1:
@@ -2594,14 +2708,23 @@ def infer_audited_config_bindings(
 
     original_constants = list(probe["constants"])
     original_set = set(original_constants)
-    if original_set != set(root_constants) and original_set != set(
-        root_constants
-    ).union(inherited):
+    expected_enriched_constants = set(root_constants).union(inherited).difference(
+        exported_constant_substitutions
+    )
+    if (
+        original_set != set(root_constants)
+        and original_set != set(root_constants).union(inherited)
+        and original_set != expected_enriched_constants
+    ):
         raise ValueError(f"{probe['task_id']}: declared constant evidence drift")
     enriched = {
         "constants": [
             *original_constants,
-            *sorted(set(inherited) - set(original_constants)),
+            *sorted(
+                set(inherited)
+                - set(original_constants)
+                - set(exported_constant_substitutions)
+            ),
         ],
         "variables": [
             *original_variables,
@@ -2620,6 +2743,7 @@ def infer_audited_config_bindings(
                 }.items()
             )
             if declaration["arity"] > 0
+            and name not in exported_constant_substitutions
         },
         "config_model_values": model_values,
         "config_model_value_substitutions": (
@@ -3668,13 +3792,19 @@ def build_report(
         "audit_path": AUDIT.relative_to(ROOT).as_posix(),
         "audit_sha256": sha256(AUDIT.read_bytes()),
         "classification": (
-            None if all_parser_supported_surfaces else CLASSIFICATION
+            None
+            if all_parser_supported_surfaces or explicit_task_ids is not None
+            else CLASSIFICATION
         ),
         "requires_semantic_contract_absent": True,
         "surface_selection_policy": (
             ALL_PARSER_SUPPORTED_SURFACES_MODE
             if all_parser_supported_surfaces
-            else "high_confidence_declared_surface_only"
+            else (
+                EXPLICIT_PARSER_SUPPORTED_SURFACE_MODE
+                if explicit_task_ids is not None
+                else "high_confidence_declared_surface_only"
+            )
         ),
         "order": ["source_bytes", "task_id"],
         "count": probe_count,
@@ -3905,10 +4035,15 @@ def _validate_surface_selection_evidence(
     enabled = execution.get("all_parser_supported_surfaces", False)
     if enabled not in {True, False}:
         raise ValueError("all-parser-supported surface flag must be boolean")
+    explicit = selection.get("explicit_task_ids") is not None
     expected_policy = (
         ALL_PARSER_SUPPORTED_SURFACES_MODE
         if enabled
-        else "high_confidence_declared_surface_only"
+        else (
+            EXPLICIT_PARSER_SUPPORTED_SURFACE_MODE
+            if explicit
+            else "high_confidence_declared_surface_only"
+        )
     )
     if selection.get(
         "surface_selection_policy", "high_confidence_declared_surface_only"
@@ -3923,6 +4058,9 @@ def _validate_surface_selection_evidence(
             raise ValueError(
                 "broad surface selection must not claim one classification"
             )
+    elif explicit:
+        if selection.get("classification", "missing") is not None:
+            raise ValueError("explicit surface selection must not claim one classification")
     elif selection.get("classification") != CLASSIFICATION:
         raise ValueError("default surface selection classification differs")
 
@@ -3931,7 +4069,7 @@ def _validate_surface_selection_evidence(
     records = {record["task_id"]: record for record in audit["tasks"]}
     for task in report["tasks"]:
         evidence = task.get("surface_audit_evidence")
-        if not enabled:
+        if not enabled and not explicit:
             if evidence is not None:
                 raise ValueError(
                     f"{task['task_id']} broad surface evidence requires opt-in"
@@ -3941,7 +4079,11 @@ def _validate_surface_selection_evidence(
         if record is None:
             raise ValueError(f"{task['task_id']} is absent from surface audit")
         expected = {
-            "mode": ALL_PARSER_SUPPORTED_SURFACES_MODE,
+            "mode": (
+                ALL_PARSER_SUPPORTED_SURFACES_MODE
+                if enabled
+                else EXPLICIT_PARSER_SUPPORTED_SURFACE_MODE
+            ),
             "classification": record["classification"],
             "parser": record["parser"],
             "semantic_contract_present": False,

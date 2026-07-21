@@ -139,6 +139,22 @@ def test_selector_rejects_an_ineligible_explicit_task() -> None:
     assert probes == []
 
 
+def test_explicit_selector_can_name_a_parser_supported_configured_wrapper() -> None:
+    module = probe_module()
+    probes, _ = module.select_probes(
+        count=1,
+        include_task_ids={"phantom-read-copy-update-memory-safety"},
+        configured_spec_alias_preflight=True,
+    )
+
+    assert [probe["task_id"] for probe in probes] == [
+        "phantom-read-copy-update-memory-safety"
+    ]
+    assert probes[0]["surface_audit_evidence"]["mode"] == (
+        module.EXPLICIT_PARSER_SUPPORTED_SURFACE_MODE
+    )
+
+
 def test_candidate_generation_is_a_reversible_header_only_rename() -> None:
     module = probe_module()
     report = json.loads(REPORT.read_text(encoding="utf-8"))
