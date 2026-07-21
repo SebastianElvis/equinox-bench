@@ -1,0 +1,85 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  generator: scripts/build_finite_evaluation_dossiers.py
+  no_new_execution: true
+task_id: poison-pill-blocking-queue
+evidence:
+  manifest:
+    path: breadth-tasks/poison-pill-blocking-queue/breadth-task.yaml
+    sha256: f72ddfb35a4f1812b62d5c4a4baa2368347ba5f7a47c298e7393a7c9df07bd8f
+  semantic_contract:
+    path: breadth-tasks/poison-pill-blocking-queue/semantic-contract.yaml
+    sha256: 81bf6716b0c5fbe6d25d80324cc759f94f597ea3345e73dc7c8540036339e819
+  semantic_small_config:
+    path: breadth-tasks/poison-pill-blocking-queue/semantic-small.cfg
+    sha256: 2a6f75d2157dfe72c1015b146e2719212619a49758f8c8961cd62434474b559f
+  gold_report:
+    path: registry/declared-surface-configured-spec-first10-v1.json
+    sha256: 2b9f1ed4874820093e28bb99c9dadd01c52e589edbd8960c2e5b86bf438af2bf
+    probe_version: declared-surface-configured-spec-first10-v1
+upstream:
+  repository: https://github.com/lemmy/BlockingQueue
+  commit: 68715979666344cbcc66fa621b27039f281bdd5c
+  root: BlockingQueuePoisonPill.tla
+  selected_config: BlockingQueuePoisonPill.cfg
+  artifact_files:
+  - role: document
+    path: breadth-tasks/poison-pill-blocking-queue/upstream/.github/notes.md
+    upstream_path: .github/notes.md
+    sha256: 7f274b94962bfcba5f7fb21269e45cf4be36e817000a3f5576468ee68c580851
+  - role: document
+    path: breadth-tasks/poison-pill-blocking-queue/upstream/BlockingQueue.swud.md
+    upstream_path: BlockingQueue.swud.md
+    sha256: 6487c3e1ce9330ce4d929a22d81706bebeb4c2b50bd9d3f723be5add8651d4fe
+  - role: dependency
+    path: breadth-tasks/poison-pill-blocking-queue/upstream/BlockingQueue.tla
+    upstream_path: BlockingQueue.tla
+    sha256: f69a5717596f1989cd5a5b933005f3ea6cccadada4e45438a8cf4500ee68935a
+  - role: config
+    path: breadth-tasks/poison-pill-blocking-queue/upstream/BlockingQueuePoisonPill.cfg
+    upstream_path: BlockingQueuePoisonPill.cfg
+    sha256: 28343800e7b15c4adceb38b36381f5cfaf4b994f875fe87fab87f9406b71dbd5
+  - role: root
+    path: breadth-tasks/poison-pill-blocking-queue/upstream/BlockingQueuePoisonPill.tla
+    upstream_path: BlockingQueuePoisonPill.tla
+    sha256: 4bb60a1dd82683329cb79ad5eec634c542c7959dc93e9632d8fe8b2e5d80c219
+  - role: license
+    path: breadth-tasks/poison-pill-blocking-queue/upstream/LICENSE
+    upstream_path: LICENSE
+    sha256: 2de023fc32ba1d9c172e1ace74ef30f09cd3338a535753b01d8a402ba9b7045c
+  - role: document
+    path: breadth-tasks/poison-pill-blocking-queue/upstream/README.md
+    upstream_path: README.md
+    sha256: ad3f8c7fa98427a9a8159feb5d2134028bb37aacb0c19a095c78b804b22a8489
+finite_scope:
+  config_text_sha256: 2a6f75d2157dfe72c1015b146e2719212619a49758f8c8961cd62434474b559f
+  source_config_sha256: 28343800e7b15c4adceb38b36381f5cfaf4b994f875fe87fab87f9406b71dbd5
+  constants_only: "CONSTANTS\n    BufCapacity = 7\n    Producers = {p1,p2,p3}\n  \
+    \  Consumers = {c1,c2,c3}\n    Poison = Poison"
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 5005559
+      distinct_states: 977598
+      depth: 15
+      duration_seconds: 12.39548125600004
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 5005559
+      distinct_states: 977598
+      depth: 15
+      duration_seconds: 12.393646047000061
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

@@ -1,0 +1,85 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  generator: scripts/build_finite_evaluation_dossiers.py
+  no_new_execution: true
+task_id: parallel-misra-reachability
+evidence:
+  manifest:
+    path: breadth-tasks/parallel-misra-reachability/breadth-task.yaml
+    sha256: 65e880ed709985311291b2f00f7a0fc94b793bd2b02560ccce80e9d04356666a
+  semantic_contract:
+    path: breadth-tasks/parallel-misra-reachability/semantic-contract.yaml
+    sha256: c25024525dd8796aaa9441a9dbfde2cda1d213781bc51652822814dbf68e49b1
+  semantic_small_config:
+    path: breadth-tasks/parallel-misra-reachability/semantic-small.cfg
+    sha256: bd2c6403c51987130c2241717f11a5060beee61a7588ad3d4f78e10a6b7ace2e
+  gold_report:
+    path: registry/declared-surface-sany-export-next8-binding-retry-v2.json
+    sha256: b8232491e67f8c1140d9c8bed1d95f1f3dadcee6b2b6754a1840c133094160c2
+    probe_version: declared-surface-sany-export-next8-binding-retry-v2
+upstream:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/MisraReachability/APParReach.tla
+  selected_config: specifications/MisraReachability/APParReach.cfg
+  artifact_files:
+  - role: license
+    path: breadth-tasks/parallel-misra-reachability/upstream/LICENSE.md
+    upstream_path: LICENSE.md
+    sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+  - role: config
+    path: breadth-tasks/parallel-misra-reachability/upstream/specifications/MisraReachability/APParReach.cfg
+    upstream_path: specifications/MisraReachability/APParReach.cfg
+    sha256: f90ea4628f6abef0821b2d064cf4c2115c706483114c6bd0b7b10004525ced62
+  - role: root
+    path: breadth-tasks/parallel-misra-reachability/upstream/specifications/MisraReachability/APParReach.tla
+    upstream_path: specifications/MisraReachability/APParReach.tla
+    sha256: 332a28d6cce37977f41f0738da3037683a45b33225f364f4575c9354730c0caa
+  - role: dependency
+    path: breadth-tasks/parallel-misra-reachability/upstream/specifications/MisraReachability/ParReach.tla
+    upstream_path: specifications/MisraReachability/ParReach.tla
+    sha256: 9d830d1f015a7ec320c4a93ea2af4287ee886caa09acbf1ca6434fa2d7ef9d3c
+  - role: document
+    path: breadth-tasks/parallel-misra-reachability/upstream/specifications/MisraReachability/README
+    upstream_path: specifications/MisraReachability/README
+    sha256: 94c9a97983b5dd9e2db4fef2d2809a0d2fcd7755338fb1f6debbe5c12498a796
+  - role: dependency
+    path: breadth-tasks/parallel-misra-reachability/upstream/specifications/MisraReachability/Reachability.tla
+    upstream_path: specifications/MisraReachability/Reachability.tla
+    sha256: 00d8f9751c26e8eb5fd542fa569b123ff6fb961e71325f4765887dc3b4d1dfae
+  - role: dependency
+    path: breadth-tasks/parallel-misra-reachability/upstream/specifications/MisraReachability/Reachable.tla
+    upstream_path: specifications/MisraReachability/Reachable.tla
+    sha256: 4ebb3f079b1bb76361b0473b26b8c833dedf6b0437f422b7b02c4514dcf32a12
+finite_scope:
+  config_text_sha256: bd2c6403c51987130c2241717f11a5060beee61a7588ad3d4f78e10a6b7ace2e
+  source_config_sha256: f90ea4628f6abef0821b2d064cf4c2115c706483114c6bd0b7b10004525ced62
+  constants_only: "CONSTANTS\n  Nodes <- NodesVal\n  Succ <- SuccVal\n  Root <- RootVal\n\
+    \  Procs <- ProcsVal"
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 6868
+      distinct_states: 2094
+      depth: 24
+      duration_seconds: 0.7016237919999639
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 6868
+      distinct_states: 2094
+      depth: 24
+      duration_seconds: 0.7159572919999846
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

@@ -1,0 +1,104 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  generator: scripts/build_finite_evaluation_dossiers.py
+  no_new_execution: true
+task_id: byzantine-paxos-consensus
+evidence:
+  manifest:
+    path: breadth-tasks/byzantine-paxos-consensus/breadth-task.yaml
+    sha256: 9cc8d91636dad8b50a851ec24782b3e71c9fe11b73725b40c06931e7e915f307
+  semantic_contract:
+    path: breadth-tasks/byzantine-paxos-consensus/semantic-contract.yaml
+    sha256: da0d8a4cfbf0a55585520d2a1f69535635bd8125b7e2448f7a37e97c3e7badd5
+  semantic_small_config:
+    path: breadth-tasks/byzantine-paxos-consensus/semantic-small.cfg
+    sha256: 2d5164d963776b6076088852964b4c5e7884fb44309ba9762a0d1907ad193112
+  gold_report:
+    path: registry/declared-surface-gold-probe-smallest10-v3.json
+    sha256: 0ba30c70ec739ccd01764c5c78fcf5041608f2107a252e08c6eeeff84c58a942
+    probe_version: declared-surface-smallest10-v3
+upstream:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/byzpaxos/Consensus.tla
+  selected_config: specifications/byzpaxos/Consensus.cfg
+  artifact_files:
+  - role: external_license
+    path: breadth-tasks/byzantine-paxos-consensus/upstream/external/community-modules/LICENSE
+    upstream_path: LICENSE
+    sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
+  - role: external_dependency
+    path: breadth-tasks/byzantine-paxos-consensus/upstream/external/community-modules/modules/Folds.tla
+    upstream_path: modules/Folds.tla
+    sha256: aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da
+  - role: external_dependency
+    path: breadth-tasks/byzantine-paxos-consensus/upstream/external/community-modules/modules/Functions.tla
+    upstream_path: modules/Functions.tla
+    sha256: b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063
+  - role: license
+    path: breadth-tasks/byzantine-paxos-consensus/upstream/LICENSE.md
+    upstream_path: LICENSE.md
+    sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+  - role: config
+    path: breadth-tasks/byzantine-paxos-consensus/upstream/specifications/byzpaxos/Consensus.cfg
+    upstream_path: specifications/byzpaxos/Consensus.cfg
+    sha256: b565780a83d15ee93ae45529170484cefe56d948318b25389c68b5442fd0a34c
+  - role: root
+    path: breadth-tasks/byzantine-paxos-consensus/upstream/specifications/byzpaxos/Consensus.tla
+    upstream_path: specifications/byzpaxos/Consensus.tla
+    sha256: 5b877e93b31c982e80b1443127bc2c50c090d7f8d729d468f3b42849315205bf
+  - role: document
+    path: breadth-tasks/byzantine-paxos-consensus/upstream/specifications/byzpaxos/README.md
+    upstream_path: specifications/byzpaxos/README.md
+    sha256: d35af2c6f3fa456512369949b21087fb31d4aff9f5ef997d3a2a295eb79c2bdf
+  - role: external_license
+    path: breadth-tasks/byzantine-paxos-consensus/upstream/external/tlapm-library/LICENSE
+    upstream_path: LICENSE
+    sha256: a6e4dd639b035596eed1764b6f6f33a610f1d449f5cb632138b9fde65d5e8826
+  - role: external_dependency
+    path: breadth-tasks/byzantine-paxos-consensus/upstream/external/tlapm-library/library/FiniteSetTheorems.tla
+    upstream_path: library/FiniteSetTheorems.tla
+    sha256: 484bf0f9ab6a69ef45f7282f7f92dcf1e6ae139e44117b0d5a4427635818e773
+  - role: external_dependency
+    path: breadth-tasks/byzantine-paxos-consensus/upstream/external/tlapm-library/library/NaturalsInduction.tla
+    upstream_path: library/NaturalsInduction.tla
+    sha256: 08f52420cdaaf11292ed366782b5ce5b596bb7cbe789526a1cfd8806dbf98624
+  - role: external_dependency
+    path: breadth-tasks/byzantine-paxos-consensus/upstream/external/tlapm-library/library/TLAPS.tla
+    upstream_path: library/TLAPS.tla
+    sha256: 5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563
+  - role: external_dependency
+    path: breadth-tasks/byzantine-paxos-consensus/upstream/external/tlapm-library/library/WellFoundedInduction.tla
+    upstream_path: library/WellFoundedInduction.tla
+    sha256: 6f2f274c2e987d1edcf004d8e37b053f1f82b912e66d6a51bae0af8012ddcbec
+finite_scope:
+  config_text_sha256: 2d5164d963776b6076088852964b4c5e7884fb44309ba9762a0d1907ad193112
+  source_config_sha256: b565780a83d15ee93ae45529170484cefe56d948318b25389c68b5442fd0a34c
+  constants_only: CONSTANT Value = {v1, v2, v3}
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 8
+      distinct_states: 4
+      depth: 2
+      duration_seconds: 0.6983334999999897
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 8
+      distinct_states: 4
+      depth: 2
+      duration_seconds: 0.6668736669998907
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

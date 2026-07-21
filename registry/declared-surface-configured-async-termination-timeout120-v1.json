@@ -1,0 +1,250 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": false,
+    "audited_config_binding_retry": true,
+    "audited_configured_spec_alias_retry": true,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "audited_timeout_retry": true,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "configured_spec_alias_policy": "source_grounded_configured_spec_alias_v1",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "host_resource_attestation": {
+      "classification_authoritative": true,
+      "monitoring": "shared semantic-probe host lock",
+      "serialized": true
+    },
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_retry_policy": "frozen_sany_clean_timeout_only_max_120_seconds_v1",
+    "timeout_seconds_per_direction": 120
+  },
+  "generated_at": "2026-07-21",
+  "official_pass": null,
+  "probe_version": "configured-async-termination-timeout120-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "6537fd47f055fbc639dfe513976ae512c596f93ad138db33d189e85a09ac657d",
+    "classification": "high_confidence_declared_surface",
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "frozen_input": "registry/declared-surface-configured-spec-first10-v1.json",
+    "frozen_input_sha256": "2b9f1ed4874820093e28bb99c9dadd01c52e589edbd8960c2e5b86bf438af2bf",
+    "frozen_task_ids": [
+      "asynchronous-termination-abstraction"
+    ],
+    "init_next_resolution_policy": "source_grounded_configured_spec_alias_v1",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "high_confidence_declared_surface_only"
+  },
+  "summary": {
+    "by_classification": {
+      "timeout": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "candidate_init_operator_path": [
+        "Init"
+      ],
+      "candidate_next_operator_path": [
+        "Next"
+      ],
+      "classification": "timeout",
+      "config_binding_evidence": {
+        "assignments": [],
+        "config_local_path": "upstream/specifications/ewd998/AsyncTerminationDetection.cfg",
+        "config_sha256": "6affac15002d814a67775f16affa001d9e01c2a758a9d35dbfbaccdd1fc9f5c6",
+        "direct_local_modules": [],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "AsyncTerminationDetection",
+            "source_path": "breadth-tasks/asynchronous-termination-abstraction/upstream/specifications/ewd998/AsyncTerminationDetection.tla",
+            "source_sha256": "c1b15be68a73c6e5f69c5c09f2736870182a9b0765ad9860452240119911b030"
+          }
+        ],
+        "scanned_local_modules": [
+          {
+            "module": "AsyncTerminationDetection",
+            "source_path": "breadth-tasks/asynchronous-termination-abstraction/upstream/specifications/ewd998/AsyncTerminationDetection.tla",
+            "source_sha256": "c1b15be68a73c6e5f69c5c09f2736870182a9b0765ad9860452240119911b030"
+          }
+        ],
+        "source_path": "breadth-tasks/asynchronous-termination-abstraction/upstream/specifications/ewd998/AsyncTerminationDetection.tla",
+        "source_sha256": "c1b15be68a73c6e5f69c5c09f2736870182a9b0765ad9860452240119911b030"
+      },
+      "config_local_path": "upstream/specifications/ewd998/AsyncTerminationDetection.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_substitutions": {},
+      "config_sha256": "6affac15002d814a67775f16affa001d9e01c2a758a9d35dbfbaccdd1fc9f5c6",
+      "config_upstream_path": "specifications/ewd998/AsyncTerminationDetection.cfg",
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/specifications/ewd998/AsyncTerminationDetection.cfg",
+          "sha256": "6affac15002d814a67775f16affa001d9e01c2a758a9d35dbfbaccdd1fc9f5c6",
+          "specification": {
+            "directive_line": 1,
+            "line": 1,
+            "name": "Spec",
+            "name_line": 2,
+            "name_text": "Spec",
+            "text": "SPECIFICATION"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 4783,
+            "local_path": "breadth-tasks/asynchronous-termination-abstraction/upstream/specifications/ewd998/AsyncTerminationDetection.tla",
+            "module": "AsyncTerminationDetection",
+            "sha256": "c1b15be68a73c6e5f69c5c09f2736870182a9b0765ad9860452240119911b030"
+          }
+        ],
+        "operators": {
+          "init": {
+            "module": "AsyncTerminationDetection",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 34,
+            "source_path": "breadth-tasks/asynchronous-termination-abstraction/upstream/specifications/ewd998/AsyncTerminationDetection.tla",
+            "source_sha256": "c1b15be68a73c6e5f69c5c09f2736870182a9b0765ad9860452240119911b030",
+            "source_text": "Init =="
+          },
+          "next": {
+            "module": "AsyncTerminationDetection",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 62,
+            "source_path": "breadth-tasks/asynchronous-termination-abstraction/upstream/specifications/ewd998/AsyncTerminationDetection.tla",
+            "source_sha256": "c1b15be68a73c6e5f69c5c09f2736870182a9b0765ad9860452240119911b030",
+            "source_text": "Next =="
+          }
+        },
+        "root": {
+          "module": "AsyncTerminationDetection",
+          "source_path": "breadth-tasks/asynchronous-termination-abstraction/upstream/specifications/ewd998/AsyncTerminationDetection.tla",
+          "source_sha256": "c1b15be68a73c6e5f69c5c09f2736870182a9b0765ad9860452240119911b030"
+        },
+        "specification_definition": {
+          "body_end_line": 73,
+          "line": 68,
+          "name": "Spec",
+          "text": "Spec == /\\ Init /\\ [][Next]_vars"
+        }
+      },
+      "constants": [
+        "N"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-asynchronous-termination-abstraction-ui5_lq46/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-asynchronous-termination-abstraction-ui5_lq46/Solution.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-asynchronous-termination-abstraction-ui5_lq46/AsyncTerminationDetection.tla\nSemantic processing of module Naturals\nSemantic processing of module Solution\nSemantic processing of module AsyncTerminationDetection\nSemantic processing of module SemanticCandidateToOracle\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 76 and seed 6880252852846126416 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 88] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-asynchronous-termination-abstraction-ui5_lq46/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-asynchronous-termination-abstraction-ui5_lq46/Solution.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-asynchronous-termination-abstraction-ui5_lq46/AsyncTerminationDetection.tla\nSemantic processing of module Naturals\nSemantic processing of module Solution\nSemantic processing of module AsyncTerminationDetection\nSemantic processing of module SemanticCandidateToOracle\nStarting... (2026-07-21 02:25:35)\nComputing initial states...\nComputed 2 initial states...\nComputed 4 initial states...\nComputed 8 initial states...\nComputed 16 initial states...\nFinished computing initial states: 17 distinct states generated at 2026-07-21 02:25:35.\nProgress(19) at 2026-07-21 02:25:38: 1,260,907 states generated (1,260,907 s/min), 109,866 distinct states found (109,866 ds/min), 20,276 states left on queue.\nProgress(41) at 2026-07-21 02:26:38: 27,040,939 states generated (25,780,032 s/min), 2,049,731 distinct states found (1,939,865 ds/min), 189,016 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 120.07312009599991,
+          "states_generated": null,
+          "verdict": "timeout"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-asynchronous-termination-abstraction-ui5_lq46/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-asynchronous-termination-abstraction-ui5_lq46/AsyncTerminationDetection.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-asynchronous-termination-abstraction-ui5_lq46/Solution.tla\nSemantic processing of module Naturals\nSemantic processing of module AsyncTerminationDetection\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 44 and seed -4696121053677907448 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 27] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-asynchronous-termination-abstraction-ui5_lq46/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-asynchronous-termination-abstraction-ui5_lq46/AsyncTerminationDetection.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-asynchronous-termination-abstraction-ui5_lq46/Solution.tla\nSemantic processing of module Naturals\nSemantic processing of module AsyncTerminationDetection\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\nStarting... (2026-07-21 02:23:35)\nComputing initial states...\nComputed 2 initial states...\nComputed 4 initial states...\nComputed 8 initial states...\nComputed 16 initial states...\nFinished computing initial states: 17 distinct states generated at 2026-07-21 02:23:35.\nProgress(19) at 2026-07-21 02:23:38: 1,275,196 states generated (1,275,196 s/min), 110,844 distinct states found (110,844 ds/min), 20,422 states left on queue.\nProgress(41) at 2026-07-21 02:24:38: 26,800,090 states generated (25,524,894 s/min), 2,032,438 distinct states found (1,921,594 ds/min), 187,802 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 120.04513188800001,
+          "states_generated": null,
+          "verdict": "timeout"
+        }
+      },
+      "docker_returncode": 2,
+      "domain": "distributed",
+      "error": null,
+      "exported_constant_substitutions": {},
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 30,
+        "candidate_sha256": "b081eb8993d7394d81b756dbdee95d6c85064bfd9397219c60ae9d68b818ddeb",
+        "from": "AsyncTerminationDetection",
+        "reversible_header_only": true,
+        "source_sha256": "c1b15be68a73c6e5f69c5c09f2736870182a9b0765ad9860452240119911b030",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {},
+      "init_next_operator_evidence": null,
+      "manifest_path": "breadth-tasks/asynchronous-termination-abstraction/breadth-task.yaml",
+      "module_name": "AsyncTerminationDetection",
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 15,
+      "oracle_init_operator_path": [
+        "Init"
+      ],
+      "oracle_next_operator_path": [
+        "Next"
+      ],
+      "package_path": "breadth-tasks/asynchronous-termination-abstraction",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANT\n  N = 4",
+        "constants_only_sha256": "970ec96977ca16aec34050727302096661cc72d1e11b4888734f18f11c6b7e7c",
+        "source_config_local_path": "upstream/specifications/ewd998/AsyncTerminationDetection.cfg",
+        "source_config_sha256": "6affac15002d814a67775f16affa001d9e01c2a758a9d35dbfbaccdd1fc9f5c6",
+        "source_config_upstream_path": "specifications/ewd998/AsyncTerminationDetection.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": false,
+      "semantic_pass": null,
+      "source_bytes": 4783,
+      "source_path": "breadth-tasks/asynchronous-termination-abstraction/upstream/specifications/ewd998/AsyncTerminationDetection.tla",
+      "source_sha256": "c1b15be68a73c6e5f69c5c09f2736870182a9b0765ad9860452240119911b030",
+      "task_id": "asynchronous-termination-abstraction",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "active",
+        "pending",
+        "terminationDetected"
+      ]
+    }
+  ]
+}

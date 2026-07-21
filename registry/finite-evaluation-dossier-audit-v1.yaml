@@ -1,0 +1,316 @@
+schema_version: '1.0'
+audit_version: finite-evaluation-dossiers-v1
+generated_at: '2026-07-21'
+policy:
+  committed_head_inputs_only: true
+  require_exact_semantic_contract: true
+  require_exact_promoted_scope_bytes: true
+  require_immutable_manifest_hashes: true
+  require_unique_bidirectional_exhaustive_pass: true
+  invented_scope_or_runtime: false
+summary:
+  semantic_contract_tasks: 63
+  generated_dossiers: 53
+  by_status:
+    generated_exact_dossier: 53
+    missing_passing_gold_evidence: 9
+    rejected_non_exact_evidence: 1
+tasks:
+- task_id: abstract-thread-barrier
+  status: missing_passing_gold_evidence
+  detail: no committed passing bidirectional gold record
+- task_id: aiorwlock-current-production
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-configured-spec-first10-v1.json
+- task_id: asyncio-lock-cancel-holder-bug
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-gold-probe-smallest10.json
+- task_id: asyncio-lock-canceled-waiter-bug
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-configured-spec-first10-v1.json
+- task_id: asyncio-lock-canceled-waiter-fix
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-configured-spec-first10-v1.json
+- task_id: auxiliary-variable-lock
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-gold-probe-smallest10.json
+- task_id: azure-bufferpool-singleflight-recovery
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-gold-probe-smallest7-v6.json
+- task_id: azure-bufferpool-wake-before-release-wedge
+  status: missing_passing_gold_evidence
+  detail: no committed passing bidirectional gold record
+- task_id: azure-cow-btree-crash-consistency
+  status: missing_passing_gold_evidence
+  detail: no committed passing bidirectional gold record
+- task_id: azure-engine-reclamation-recovery
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-gold-probe-smallest10-v5.json
+- task_id: azure-fabric-completion-recovery
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-gold-probe-smallest10-v5.json
+- task_id: bounded-blocking-queue
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-gold-probe-smallest10-v2.json
+- task_id: bounded-btree-operations
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-configured-spec-btree-override-v1.json
+- task_id: btree-key-value-store-core
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-gold-probe-smallest10.json
+- task_id: byzantine-paxos-consensus
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-gold-probe-smallest10-v3.json
+- task_id: ccf-multi-node-consistency
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-configured-spec-first10-v1.json
+- task_id: ccf-raft-model-checking
+  status: missing_passing_gold_evidence
+  detail: no committed passing bidirectional gold record
+- task_id: chameneos-concurrency-game
+  status: missing_passing_gold_evidence
+  detail: no committed passing bidirectional gold record
+- task_id: chang-roberts-apalache-instance
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-broad-tenth1-v1.json
+- task_id: chang-roberts-ring-election-checker
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-sany-export-first10-v1.json
+- task_id: cigarette-smokers-synchronization
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-sany-export-next8-binding-retry-v2.json
+- task_id: dijkstra-mutual-exclusion
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-broad-empty-constant2-retry-v2.json
+- task_id: dining-philosophers
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-gold-probe-smallest10-v2.json
+- task_id: distributed-spanning-tree
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-sany-export-next8-binding-retry-v2.json
+- task_id: ewd426-self-stabilizing-token-ring
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-gold-probe-smallest10.json
+- task_id: ewd840-apalache-instance
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-sany-export-first10-v1.json
+- task_id: ewd840-ring-termination
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-gold-probe-smallest10-v3.json
+- task_id: hazmat-secret-store-recovery
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-configured-spec-third4-v1.json
+- task_id: kame-atomic-shared-orphan-chain
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-gold-probe-smallest10-v4.json
+- task_id: kame-chunk-allocation
+  status: missing_passing_gold_evidence
+  detail: no committed passing bidirectional gold record
+- task_id: kame-chunk-claim-publication
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-gold-probe-smallest10-v3.json
+- task_id: kame-chunk-recycle-microscopic
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-gold-probe-smallest10-v5.json
+- task_id: kame-orphan-chain-adoption
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-gold-probe-smallest10-v4.json
+- task_id: kame-separate-counts-orphan-chain
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-gold-probe-smallest10-v3.json
+- task_id: kame-thread-epoch-seqlock-reclamation
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-gold-probe-smallest10-v5.json
+- task_id: kayadb-wal-crash-recovery
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-gold-probe-smallest10.json
+- task_id: lamport-bakery-model-checker
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-sany-export-binding-retry-v2.json
+- task_id: lock-history-prophecy-refinement
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-configured-spec-fourth4-v1.json
+- task_id: multiple-consumer-single-producer-queue
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-configured-spec-third4-v1.json
+- task_id: parallel-misra-reachability
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-sany-export-next8-binding-retry-v2.json
+- task_id: paxos-model-checker
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-paxos-exported-constant-retry-v1.json
+- task_id: peterson-lock-refinement
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-gold-probe-smallest10-v2.json
+- task_id: pingcap-distributed-transaction
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-upstream-small-pingcap-transaction-v2.json
+- task_id: poison-pill-blocking-queue
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-configured-spec-first10-v1.json
+- task_id: practical-smr-multipaxos
+  status: rejected_non_exact_evidence
+  detail: 'practical-smr-multipaxos: semantic-small.cfg is not the exact promoted
+    scope'
+  gold_reports:
+  - registry/declared-surface-upstream-small-multipaxos-timeout120-v1.json
+- task_id: readers-writers-lock
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-readers-exported-constant-retry-v1.json
+- task_id: resource-allocator-implementation
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-gold-probe-smallest10-v2.json
+- task_id: reusable-thread-barrier-core
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-gold-probe-smallest10.json
+- task_id: spanning-algorithm-checker
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-spanning-exported-constant-retry-v1.json
+- task_id: spanning-tree-all-topologies
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-gold-probe-smallest10.json
+- task_id: spanning-tree-topology
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-gold-probe-smallest10-v3.json
+- task_id: split-waitset-blocking-queue
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-gold-probe-smallest10.json
+- task_id: synchronous-termination-abstraction
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-gold-probe-smallest10.json
+- task_id: synchronous-termination-apalache-instance
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-sany-export-first10-v1.json
+- task_id: teaching-concurrency-simple-regular
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-gold-probe-smallest10-v3.json
+- task_id: two-phase-commit-protocol
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-configured-spec-second5-v1.json
+- task_id: voucher-transaction-lifecycle
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-configured-spec-first10-v1.json
+- task_id: vsr-revisited
+  status: missing_passing_gold_evidence
+  detail: no committed passing bidirectional gold record
+- task_id: vsr-view-change-assume-new-view-change
+  status: missing_passing_gold_evidence
+  detail: no committed passing bidirectional gold record
+- task_id: vsr-view-change-incremental-resend
+  status: missing_passing_gold_evidence
+  detail: no committed passing bidirectional gold record
+- task_id: yoyo-election-all-graphs
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-gold-probe-smallest10-v3.json
+- task_id: yoyo-election-with-pruning
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-sany-export-first10-v1.json
+- task_id: yoyo-election-without-pruning
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-sany-export-first10-v1.json
