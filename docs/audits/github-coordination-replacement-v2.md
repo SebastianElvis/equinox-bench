@@ -9,7 +9,7 @@ package passed every strict source gate. I did not weaken a gate to fill that
 category.
 
 Under the approved flexible quota policy, this pass found one ready distributed
-fallback: [Peter Zeller's reliable-broadcast model](https://github.com/peterzeller/TLA-broadcast-algorithms/tree/cfeeba46f415de9dda387d7e168318b2c16e7688).
+fallback: [Peter Zeller's reliable-broadcast model](https://github.com/peterzeller/TLA-broadcast-algorithms/tree/78fc568257491910df9ad35909c989938b094f64).
 It is based on the reliable-broadcast presentation in Cachin, Guerraoui, and
 Rodrigues, has an Apache-2.0 license, includes operational prose and a committed
 finite config, and checks type safety plus temporal agreement and validity.
@@ -19,9 +19,10 @@ states, and depth 27. The run used the unchanged upstream model and config. It
 disabled deadlock checking as required by the upstream TLA README for these
 finite executions. It did not use random sampling or a varying graph.
 
-The relevant repository history is one human commit by Peter Zeller dated
-2020-06-22. Exact-path and all-branch history contain no AI or bot markers.
-This is an independent repository, not a copy of a TLA+ Examples task.
+Peter Zeller committed the complete model and config in 2020. The pinned 2022
+commit adds the Apache-2.0 license without changing those files. Exact-path and
+all-branch history contain no AI or bot markers. This is an independent
+repository, not a copy of a TLA+ Examples task.
 
 ## Why no coordination candidate was accepted
 

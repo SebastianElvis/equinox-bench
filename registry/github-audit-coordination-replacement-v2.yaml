@@ -29,7 +29,7 @@ accepted:
     category: byzantine_agreement_and_broadcast
     subcategory: reliable_broadcast
     repository: https://github.com/peterzeller/TLA-broadcast-algorithms
-    commit: cfeeba46f415de9dda387d7e168318b2c16e7688
+    commit: 78fc568257491910df9ad35909c989938b094f64
     lineage: cachin-guerraoui-rodrigues-reliable-broadcast
     description: >
       A PlusCal/TLA+ model of reliable broadcast over best-effort broadcast.
@@ -47,11 +47,11 @@ accepted:
       identifier: Apache-2.0
       path: LICENSE
       sha256: 3355517eedc24a67851a4bb7a71355fbac3906a9ff9283d7c4c75e71b19956bc
-      immutable_url: https://github.com/peterzeller/TLA-broadcast-algorithms/blob/cfeeba46f415de9dda387d7e168318b2c16e7688/LICENSE
+      immutable_url: https://github.com/peterzeller/TLA-broadcast-algorithms/blob/78fc568257491910df9ad35909c989938b094f64/LICENSE
     root:
       path: tla/reliable_broadcast.tla
       sha256: d0a1df418f86ee70e3d92823cc11622c70b938678bcdba4b59cd909d57e04e51
-      immutable_url: https://github.com/peterzeller/TLA-broadcast-algorithms/blob/cfeeba46f415de9dda387d7e168318b2c16e7688/tla/reliable_broadcast.tla
+      immutable_url: https://github.com/peterzeller/TLA-broadcast-algorithms/blob/78fc568257491910df9ad35909c989938b094f64/tla/reliable_broadcast.tla
     dependency_graph:
       - {module: Naturals, source: pinned_standard_library}
       - {module: FiniteSets, source: pinned_standard_library}
@@ -60,7 +60,7 @@ accepted:
     config:
       path: tla/temporary.cfg
       sha256: 30818580e98f21b84fde64fc19dec1b023bf930cc4ec6fa53fd52c7532def50e
-      immutable_url: https://github.com/peterzeller/TLA-broadcast-algorithms/blob/cfeeba46f415de9dda387d7e168318b2c16e7688/tla/temporary.cfg
+      immutable_url: https://github.com/peterzeller/TLA-broadcast-algorithms/blob/78fc568257491910df9ad35909c989938b094f64/tla/temporary.cfg
       finite_scope:
         Process: [p1, p2]
         Message: [m1, m2]
@@ -71,16 +71,17 @@ accepted:
       root:
         path: readme.md
         sha256: 75333f570d18c67b7d7252c349c4b7f4c3496bfa17987e8b4ac822b2b157e718
-        immutable_url: https://github.com/peterzeller/TLA-broadcast-algorithms/blob/cfeeba46f415de9dda387d7e168318b2c16e7688/readme.md
+        immutable_url: https://github.com/peterzeller/TLA-broadcast-algorithms/blob/78fc568257491910df9ad35909c989938b094f64/readme.md
       tla:
         path: tla/readme.md
         sha256: 83f4aab1aaa5d0d30e46e72a1a152ff61cffdbbc295ee8e3d46894bc4116ad84
-        immutable_url: https://github.com/peterzeller/TLA-broadcast-algorithms/blob/cfeeba46f415de9dda387d7e168318b2c16e7688/tla/readme.md
+        immutable_url: https://github.com/peterzeller/TLA-broadcast-algorithms/blob/78fc568257491910df9ad35909c989938b094f64/tla/readme.md
     authorship_evidence: >
       Peter Zeller committed the complete relevant path on 2020-06-22 from a
-      university email address. The exact-path and all-branch history has one
-      human-authored commit and no Claude, Codex, Copilot, Gemini, bot, or AI
-      marker. The history predates current coding agents.
+      university email address. Commit 78fc568 later added Apache-2.0 without
+      changing the model or config. The exact-path and all-branch history has
+      no Claude, Codex, Copilot, Gemini, bot, or AI marker. The source history
+      predates current coding agents.
     runtime:
       command: >
         java -Xmx12g -cp tla2tools.jar tlc2.TLC -workers 2 -deadlock
