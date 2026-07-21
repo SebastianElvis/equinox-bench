@@ -48,11 +48,11 @@ summary:
       not_recorded: 149
     mechanical_binding:
       absent: 76
-      exact: 2
-      present_unvalidated: 72
+      exact: 3
+      present_unvalidated: 71
     exact_source_identity:
-      exact_config_pass: 2
-      legacy_pass_needs_exact_config_review: 64
+      exact_config_pass: 3
+      legacy_pass_needs_exact_config_review: 63
       not_run: 84
     calibration:
       not_started: 150
@@ -1146,29 +1146,29 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id015
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-gold-probe-smallest10.json
-        sha256: e8cc1e767f2872f24f30590ca9bf971b1b101a1f4842ed3921a5486f0186f743
+        path: registry/declared-surface-auxiliary-lock-exact-config-v1.json
+        sha256: ce6cd6a4f12294eaa5d937fa491ec8fb2b14c3d372919907c0995c2375eb0c1d
       directions:
         candidate_behavior_in_oracle:
           depth: 5
           distinct_states: 12
-          duration_seconds: 0.6457955420000303
+          duration_seconds: 0.8388045829997282
           states_generated: 33
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 5
           distinct_states: 12
-          duration_seconds: 0.6669617500000413
+          duration_seconds: 0.9291135839998788
           states_generated: 33
           verdict: pass
     calibration:
@@ -1183,8 +1183,6 @@ tasks:
       eligible: false
       blockers:
       - simple_diagnostics_incomplete
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: azure-bufferpool-singleflight-recovery
   domain: concurrent
