@@ -1,0 +1,2594 @@
+{
+  "adapter_mode": "source_grounded_transitive_configured_spec_export_v1",
+  "audit_version": "exported-configured-spec-resolution-v1",
+  "generated_at": "2026-07-21",
+  "inputs": {
+    "adapter": {
+      "path": "scripts/run_declared_surface_gold_probe.py",
+      "sha256": "7d8d2d4d19533e3c28a11f0efd59a744167719fe20f1f2b59b48681ff8d54cbe"
+    },
+    "contract_audit": {
+      "path": "registry/contract-scaffolding-audit.yaml",
+      "use": "task root and declared-surface lookup"
+    },
+    "next_audit": {
+      "frozen_group": "operator_resolution_adapter_gap",
+      "path": "registry/next-semantic-binding-audit.yaml"
+    }
+  },
+  "policy": {
+    "ambiguous_definitions": "rejected",
+    "canonical_spec_decomposition_required": true,
+    "instance_substitutions": "rejected",
+    "invented_constants_or_transitions": false,
+    "manifest_hashed_module_closure_only": true,
+    "named_instances": "rejected",
+    "public_exports": [
+      "EXTENDS",
+      "bare unnamed INSTANCE"
+    ]
+  },
+  "schema_version": "1.0",
+  "summary": {
+    "by_outcome": {
+      "rejected": 8,
+      "resolved_transitive_unqualified_export": 19
+    },
+    "tasks_audited": 27
+  },
+  "tasks": [
+    {
+      "adapter_outcome": "resolved_transitive_unqualified_export",
+      "config_local_path": "upstream/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.cfg",
+      "config_sha256": "28455baefb4814af1d7feb2cf7c8738fa0a5df6ce158a6ee41233e8566752ed1",
+      "config_upstream_path": "Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.cfg",
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.cfg",
+          "sha256": "28455baefb4814af1d7feb2cf7c8738fa0a5df6ce158a6ee41233e8566752ed1",
+          "specification": {
+            "directive_line": 1,
+            "line": 1,
+            "name": "Spec",
+            "name_line": 1,
+            "text": "SPECIFICATION Spec"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 90,
+            "local_path": "breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla",
+            "module": "MCReadCopyUpdate_MemorySafety",
+            "sha256": "b8da457105c425a0f5e698875255d0a1a79e56f4c953fa5b6a8c5b51f7fdb216"
+          },
+          {
+            "bytes": 18301,
+            "local_path": "breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
+            "module": "ReadCopyUpdate_MemorySafety",
+            "sha256": "8f29c1e1b7e31b69801de50557a25e3d5f47e66eed2ddb8c301207c033419dd0"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_path": [
+              {
+                "from": "MCReadCopyUpdate_MemorySafety",
+                "kind": "EXTENDS",
+                "to": "ReadCopyUpdate_MemorySafety"
+              }
+            ],
+            "module": "ReadCopyUpdate_MemorySafety",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 251,
+            "source_path": "breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
+            "source_sha256": "8f29c1e1b7e31b69801de50557a25e3d5f47e66eed2ddb8c301207c033419dd0",
+            "source_text": "Init == (* Global variables *)"
+          },
+          "next": {
+            "export_path": [
+              {
+                "from": "MCReadCopyUpdate_MemorySafety",
+                "kind": "EXTENDS",
+                "to": "ReadCopyUpdate_MemorySafety"
+              }
+            ],
+            "module": "ReadCopyUpdate_MemorySafety",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 401,
+            "source_path": "breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
+            "source_sha256": "8f29c1e1b7e31b69801de50557a25e3d5f47e66eed2ddb8c301207c033419dd0",
+            "source_text": "Next == (\\E self \\in SectionId: section(self))"
+          }
+        },
+        "root": {
+          "module": "MCReadCopyUpdate_MemorySafety",
+          "source_path": "breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla",
+          "source_sha256": "b8da457105c425a0f5e698875255d0a1a79e56f4c953fa5b6a8c5b51f7fdb216"
+        },
+        "specification_definition": {
+          "body_end_line": 406,
+          "export_path": [
+            {
+              "from": "MCReadCopyUpdate_MemorySafety",
+              "kind": "EXTENDS",
+              "to": "ReadCopyUpdate_MemorySafety"
+            }
+          ],
+          "line": 405,
+          "mode": "source_grounded_transitive_configured_spec_export_v1",
+          "module": "ReadCopyUpdate_MemorySafety",
+          "name": "Spec",
+          "resolution": "transitive_unqualified_export",
+          "source_path": "breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
+          "source_sha256": "8f29c1e1b7e31b69801de50557a25e3d5f47e66eed2ddb8c301207c033419dd0",
+          "text": "Spec == Init /\\ [][Next]_vars"
+        }
+      },
+      "constants": [],
+      "domain": "concurrent",
+      "manifest_path": "breadth-tasks/phantom-read-copy-update-memory-safety/breadth-task.yaml",
+      "module_name": "MCReadCopyUpdate_MemorySafety",
+      "package_path": "breadth-tasks/phantom-read-copy-update-memory-safety",
+      "resolved_aliases": {
+        "oracle_init_operator_path": [
+          "Init"
+        ],
+        "oracle_next_operator_path": [
+          "Next"
+        ]
+      },
+      "source_bytes": 90,
+      "source_path": "breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla",
+      "source_sha256": "b8da457105c425a0f5e698875255d0a1a79e56f4c953fa5b6a8c5b51f7fdb216",
+      "task_id": "phantom-read-copy-update-memory-safety",
+      "variables": []
+    },
+    {
+      "adapter_outcome": "resolved_transitive_unqualified_export",
+      "config_local_path": "upstream/specifications/KeyValueStore/MCKVSSafetyLarge.cfg",
+      "config_sha256": "c1f414a1caf84df31089ecb569de0dd6b835fad640f7545b2b7b239b7aad7964",
+      "config_upstream_path": "specifications/KeyValueStore/MCKVSSafetyLarge.cfg",
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/specifications/KeyValueStore/MCKVSSafetyLarge.cfg",
+          "sha256": "c1f414a1caf84df31089ecb569de0dd6b835fad640f7545b2b7b239b7aad7964",
+          "specification": {
+            "directive_line": 10,
+            "line": 10,
+            "name": "Spec",
+            "name_line": 11,
+            "name_text": "Spec",
+            "text": "SPECIFICATION"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 5241,
+            "local_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "module": "KeyValueStore",
+            "sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07"
+          },
+          {
+            "bytes": 92,
+            "local_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla",
+            "module": "MCKVS",
+            "sha256": "4d66a40abeb29558b473770b736dc1bd16c841d9ac847b4644b36cd47d8c8962"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_path": [
+              {
+                "from": "MCKVS",
+                "kind": "EXTENDS",
+                "to": "KeyValueStore"
+              }
+            ],
+            "module": "KeyValueStore",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 25,
+            "source_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "source_sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07",
+            "source_text": "Init == \\* The initial predicate."
+          },
+          "next": {
+            "export_path": [
+              {
+                "from": "MCKVS",
+                "kind": "EXTENDS",
+                "to": "KeyValueStore"
+              }
+            ],
+            "module": "KeyValueStore",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 94,
+            "source_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "source_sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07",
+            "source_text": "Next == \\* The next-state relation."
+          }
+        },
+        "root": {
+          "module": "MCKVS",
+          "source_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla",
+          "source_sha256": "4d66a40abeb29558b473770b736dc1bd16c841d9ac847b4644b36cd47d8c8962"
+        },
+        "specification_definition": {
+          "body_end_line": 105,
+          "export_path": [
+            {
+              "from": "MCKVS",
+              "kind": "EXTENDS",
+              "to": "KeyValueStore"
+            }
+          ],
+          "line": 102,
+          "mode": "source_grounded_transitive_configured_spec_export_v1",
+          "module": "KeyValueStore",
+          "name": "Spec",
+          "resolution": "transitive_unqualified_export",
+          "source_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+          "source_sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07",
+          "text": "Spec == \\* Initialize state with Init and transition with Next."
+        }
+      },
+      "constants": [],
+      "domain": "distributed",
+      "manifest_path": "breadth-tasks/snapshot-isolation-key-value-store/breadth-task.yaml",
+      "module_name": "MCKVS",
+      "package_path": "breadth-tasks/snapshot-isolation-key-value-store",
+      "resolved_aliases": {
+        "oracle_init_operator_path": [
+          "Init"
+        ],
+        "oracle_next_operator_path": [
+          "Next"
+        ]
+      },
+      "source_bytes": 92,
+      "source_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla",
+      "source_sha256": "4d66a40abeb29558b473770b736dc1bd16c841d9ac847b4644b36cd47d8c8962",
+      "task_id": "snapshot-isolation-key-value-store",
+      "variables": []
+    },
+    {
+      "adapter_outcome": "resolved_transitive_unqualified_export",
+      "config_local_path": "upstream/specifications/lamport_mutex/MCLamportMutex.cfg",
+      "config_sha256": "b91d46fb0a2f3af22fa65147c4c971d5cb9e42d141f63ad9035aa30cad51d118",
+      "config_upstream_path": "specifications/lamport_mutex/MCLamportMutex.cfg",
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/specifications/lamport_mutex/MCLamportMutex.cfg",
+          "sha256": "b91d46fb0a2f3af22fa65147c4c971d5cb9e42d141f63ad9035aa30cad51d118",
+          "specification": {
+            "directive_line": 7,
+            "line": 7,
+            "name": "Spec",
+            "name_line": 7,
+            "text": "SPECIFICATION Spec"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 8922,
+            "local_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+            "module": "LamportMutex",
+            "sha256": "dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a"
+          },
+          {
+            "bytes": 243,
+            "local_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
+            "module": "MCLamportMutex",
+            "sha256": "2ebf6f863f504f76cfcb4a3bc8228aae1c5a896e7f2f8d046f8ab763656ccca8"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_path": [
+              {
+                "from": "MCLamportMutex",
+                "kind": "EXTENDS",
+                "to": "LamportMutex"
+              }
+            ],
+            "module": "LamportMutex",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 63,
+            "source_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+            "source_sha256": "dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a",
+            "source_text": "Init =="
+          },
+          "next": {
+            "export_path": [
+              {
+                "from": "MCLamportMutex",
+                "kind": "EXTENDS",
+                "to": "LamportMutex"
+              }
+            ],
+            "module": "LamportMutex",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 157,
+            "source_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+            "source_sha256": "dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a",
+            "source_text": "Next =="
+          }
+        },
+        "root": {
+          "module": "MCLamportMutex",
+          "source_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
+          "source_sha256": "2ebf6f863f504f76cfcb4a3bc8228aae1c5a896e7f2f8d046f8ab763656ccca8"
+        },
+        "specification_definition": {
+          "body_end_line": 170,
+          "export_path": [
+            {
+              "from": "MCLamportMutex",
+              "kind": "EXTENDS",
+              "to": "LamportMutex"
+            }
+          ],
+          "line": 164,
+          "mode": "source_grounded_transitive_configured_spec_export_v1",
+          "module": "LamportMutex",
+          "name": "Spec",
+          "resolution": "transitive_unqualified_export",
+          "source_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+          "source_sha256": "dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a",
+          "text": "Spec == Init /\\ [][Next]_vars"
+        }
+      },
+      "constants": [
+        "MaxNat"
+      ],
+      "domain": "concurrent",
+      "manifest_path": "breadth-tasks/lamport-fast-mutual-exclusion/breadth-task.yaml",
+      "module_name": "MCLamportMutex",
+      "package_path": "breadth-tasks/lamport-fast-mutual-exclusion",
+      "resolved_aliases": {
+        "oracle_init_operator_path": [
+          "Init"
+        ],
+        "oracle_next_operator_path": [
+          "Next"
+        ]
+      },
+      "source_bytes": 243,
+      "source_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
+      "source_sha256": "2ebf6f863f504f76cfcb4a3bc8228aae1c5a896e7f2f8d046f8ab763656ccca8",
+      "task_id": "lamport-fast-mutual-exclusion",
+      "variables": []
+    },
+    {
+      "adapter_outcome": "rejected",
+      "config_local_path": "upstream/specifications/diskpaxos/MC_HDiskSynod.cfg",
+      "config_sha256": "76994aae4c323b971b05cc6604f92213f7bf6f147cf40074c1b03fecf5d1005c",
+      "config_upstream_path": "specifications/diskpaxos/MC_HDiskSynod.cfg",
+      "constants": [
+        "BallotCountPerProcess"
+      ],
+      "domain": "distributed",
+      "manifest_path": "breadth-tasks/disk-paxos-hdisk-synod/breadth-task.yaml",
+      "module_name": "MC_HDiskSynod",
+      "package_path": "breadth-tasks/disk-paxos-hdisk-synod",
+      "rejection": {
+        "message": "config must contain exactly one SPECIFICATION directive",
+        "type": "ValueError"
+      },
+      "source_bytes": 270,
+      "source_path": "breadth-tasks/disk-paxos-hdisk-synod/upstream/specifications/diskpaxos/MC_HDiskSynod.tla",
+      "source_sha256": "f70a04902aaa20b175daddeead891e2f687128b8fe43b30cee3049bbb46af041",
+      "task_id": "disk-paxos-hdisk-synod",
+      "variables": []
+    },
+    {
+      "adapter_outcome": "resolved_transitive_unqualified_export",
+      "config_local_path": "upstream/specifications/Bakery-Boulangerie/MCBoulanger.cfg",
+      "config_sha256": "7e0e8f28fc849e16ca20b909e3816d8b80fbfd96bf7d94f45dadb7a62735a8c9",
+      "config_upstream_path": "specifications/Bakery-Boulangerie/MCBoulanger.cfg",
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/specifications/Bakery-Boulangerie/MCBoulanger.cfg",
+          "sha256": "7e0e8f28fc849e16ca20b909e3816d8b80fbfd96bf7d94f45dadb7a62735a8c9",
+          "specification": {
+            "directive_line": 6,
+            "line": 6,
+            "name": "Spec",
+            "name_line": 6,
+            "text": "SPECIFICATION Spec"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 31633,
+            "local_path": "breadth-tasks/boulangerie-model-checker/upstream/specifications/Bakery-Boulangerie/Boulanger.tla",
+            "module": "Boulanger",
+            "sha256": "e0f76da20c999aa23ed494d319119575f678ccd77f3c1e105eead18d3fe66fa0"
+          },
+          {
+            "bytes": 304,
+            "local_path": "breadth-tasks/boulangerie-model-checker/upstream/specifications/Bakery-Boulangerie/MCBoulanger.tla",
+            "module": "MCBoulanger",
+            "sha256": "e1a52928940ae952cd25a3888cecb962f615237d5e81e4c164c9bfd64f82f3fa"
+          },
+          {
+            "bytes": 24588,
+            "local_path": "breadth-tasks/boulangerie-model-checker/upstream/external/tlapm-library/library/TLAPS.tla",
+            "module": "TLAPS",
+            "sha256": "5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_path": [
+              {
+                "from": "MCBoulanger",
+                "kind": "EXTENDS",
+                "to": "Boulanger"
+              }
+            ],
+            "module": "Boulanger",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 177,
+            "source_path": "breadth-tasks/boulangerie-model-checker/upstream/specifications/Bakery-Boulangerie/Boulanger.tla",
+            "source_sha256": "e0f76da20c999aa23ed494d319119575f678ccd77f3c1e105eead18d3fe66fa0",
+            "source_text": "Init == (* Global variables *)"
+          },
+          "next": {
+            "export_path": [
+              {
+                "from": "MCBoulanger",
+                "kind": "EXTENDS",
+                "to": "Boulanger"
+              }
+            ],
+            "module": "Boulanger",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 275,
+            "source_path": "breadth-tasks/boulangerie-model-checker/upstream/specifications/Bakery-Boulangerie/Boulanger.tla",
+            "source_sha256": "e0f76da20c999aa23ed494d319119575f678ccd77f3c1e105eead18d3fe66fa0",
+            "source_text": "Next == (\\E self \\in Procs: p(self))"
+          }
+        },
+        "root": {
+          "module": "MCBoulanger",
+          "source_path": "breadth-tasks/boulangerie-model-checker/upstream/specifications/Bakery-Boulangerie/MCBoulanger.tla",
+          "source_sha256": "e1a52928940ae952cd25a3888cecb962f615237d5e81e4c164c9bfd64f82f3fa"
+        },
+        "specification_definition": {
+          "body_end_line": 285,
+          "export_path": [
+            {
+              "from": "MCBoulanger",
+              "kind": "EXTENDS",
+              "to": "Boulanger"
+            }
+          ],
+          "line": 277,
+          "mode": "source_grounded_transitive_configured_spec_export_v1",
+          "module": "Boulanger",
+          "name": "Spec",
+          "resolution": "transitive_unqualified_export",
+          "source_path": "breadth-tasks/boulangerie-model-checker/upstream/specifications/Bakery-Boulangerie/Boulanger.tla",
+          "source_sha256": "e0f76da20c999aa23ed494d319119575f678ccd77f3c1e105eead18d3fe66fa0",
+          "text": "Spec == /\\ Init /\\ [][Next]_vars"
+        }
+      },
+      "constants": [
+        "MaxNat"
+      ],
+      "domain": "concurrent",
+      "manifest_path": "breadth-tasks/boulangerie-model-checker/breadth-task.yaml",
+      "module_name": "MCBoulanger",
+      "package_path": "breadth-tasks/boulangerie-model-checker",
+      "resolved_aliases": {
+        "oracle_init_operator_path": [
+          "Init"
+        ],
+        "oracle_next_operator_path": [
+          "Next"
+        ]
+      },
+      "source_bytes": 304,
+      "source_path": "breadth-tasks/boulangerie-model-checker/upstream/specifications/Bakery-Boulangerie/MCBoulanger.tla",
+      "source_sha256": "e1a52928940ae952cd25a3888cecb962f615237d5e81e4c164c9bfd64f82f3fa",
+      "task_id": "boulangerie-model-checker",
+      "variables": []
+    },
+    {
+      "adapter_outcome": "rejected",
+      "config_local_path": "upstream/ResolvedTS/MC.cfg",
+      "config_sha256": "3ef88ab834321c4ba7bdce610b0e2a62f30229e3f83a792cb25f29b845afb700",
+      "config_upstream_path": "ResolvedTS/MC.cfg",
+      "constants": [
+        "k1",
+        "k2"
+      ],
+      "domain": "distributed",
+      "manifest_path": "breadth-tasks/pingcap-resolved-ts/breadth-task.yaml",
+      "module_name": "MC",
+      "package_path": "breadth-tasks/pingcap-resolved-ts",
+      "rejection": {
+        "message": "configured SPECIFICATION continuation must name one identifier",
+        "type": "ValueError"
+      },
+      "source_bytes": 447,
+      "source_path": "breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/MC.tla",
+      "source_sha256": "dba4e20d92e6d6d50de2d5cf8a85bb2d08770cd3b0119a06c271b9629360547c",
+      "task_id": "pingcap-resolved-ts",
+      "variables": []
+    },
+    {
+      "adapter_outcome": "resolved_transitive_unqualified_export",
+      "config_local_path": "upstream/tla/governance-ledger/Governance.cfg",
+      "config_sha256": "5312928fcd5776d76a7e8bf2a963e88f1e1a986b403fb14ad2dd1a3a4f69580c",
+      "config_upstream_path": "tla/governance-ledger/Governance.cfg",
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/tla/governance-ledger/Governance.cfg",
+          "sha256": "5312928fcd5776d76a7e8bf2a963e88f1e1a986b403fb14ad2dd1a3a4f69580c",
+          "specification": {
+            "directive_line": 1,
+            "line": 1,
+            "name": "Spec",
+            "name_line": 1,
+            "text": "SPECIFICATION Spec"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 108044,
+            "local_path": "breadth-tasks/dfinity-governance-ledger/upstream/tla/governance-ledger/Governance.tla",
+            "module": "Governance",
+            "sha256": "4dce1c584893a061b821b57ae06768552dfb22ed04ba39275de0bd8adb6327fc"
+          },
+          {
+            "bytes": 467,
+            "local_path": "breadth-tasks/dfinity-governance-ledger/upstream/tla/governance-ledger/Governance_TLC.tla",
+            "module": "Governance_TLC",
+            "sha256": "e23713a6b3ae555834c151828839dacd9f7b6a23f2f8653d5e06cfa6cb404207"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_path": [
+              {
+                "from": "Governance_TLC",
+                "kind": "EXTENDS",
+                "to": "Governance"
+              }
+            ],
+            "module": "Governance",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 841,
+            "source_path": "breadth-tasks/dfinity-governance-ledger/upstream/tla/governance-ledger/Governance.tla",
+            "source_sha256": "4dce1c584893a061b821b57ae06768552dfb22ed04ba39275de0bd8adb6327fc",
+            "source_text": "Init == (* Global variables *)"
+          },
+          "next": {
+            "export_path": [
+              {
+                "from": "Governance_TLC",
+                "kind": "EXTENDS",
+                "to": "Governance"
+              }
+            ],
+            "module": "Governance",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 1596,
+            "source_path": "breadth-tasks/dfinity-governance-ledger/upstream/tla/governance-ledger/Governance.tla",
+            "source_sha256": "4dce1c584893a061b821b57ae06768552dfb22ed04ba39275de0bd8adb6327fc",
+            "source_text": "Next == Ledger"
+          }
+        },
+        "root": {
+          "module": "Governance_TLC",
+          "source_path": "breadth-tasks/dfinity-governance-ledger/upstream/tla/governance-ledger/Governance_TLC.tla",
+          "source_sha256": "e23713a6b3ae555834c151828839dacd9f7b6a23f2f8653d5e06cfa6cb404207"
+        },
+        "specification_definition": {
+          "body_end_line": 1611,
+          "export_path": [
+            {
+              "from": "Governance_TLC",
+              "kind": "EXTENDS",
+              "to": "Governance"
+            }
+          ],
+          "line": 1607,
+          "mode": "source_grounded_transitive_configured_spec_export_v1",
+          "module": "Governance",
+          "name": "Spec",
+          "resolution": "transitive_unqualified_export",
+          "source_path": "breadth-tasks/dfinity-governance-ledger/upstream/tla/governance-ledger/Governance.tla",
+          "source_sha256": "4dce1c584893a061b821b57ae06768552dfb22ed04ba39275de0bd8adb6327fc",
+          "text": "Spec == Init /\\ [][Next]_vars"
+        }
+      },
+      "constants": [],
+      "domain": "distributed",
+      "manifest_path": "breadth-tasks/dfinity-governance-ledger/breadth-task.yaml",
+      "module_name": "Governance_TLC",
+      "package_path": "breadth-tasks/dfinity-governance-ledger",
+      "resolved_aliases": {
+        "oracle_init_operator_path": [
+          "Init"
+        ],
+        "oracle_next_operator_path": [
+          "Next"
+        ]
+      },
+      "source_bytes": 467,
+      "source_path": "breadth-tasks/dfinity-governance-ledger/upstream/tla/governance-ledger/Governance_TLC.tla",
+      "source_sha256": "e23713a6b3ae555834c151828839dacd9f7b6a23f2f8653d5e06cfa6cb404207",
+      "task_id": "dfinity-governance-ledger",
+      "variables": []
+    },
+    {
+      "adapter_outcome": "resolved_transitive_unqualified_export",
+      "config_local_path": "upstream/tla/sns-governance-ledger/Governance.cfg",
+      "config_sha256": "27a283f21b8eb068857a71564e661704690c0c5fd147ef19ce375667a73ea11d",
+      "config_upstream_path": "tla/sns-governance-ledger/Governance.cfg",
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/tla/sns-governance-ledger/Governance.cfg",
+          "sha256": "27a283f21b8eb068857a71564e661704690c0c5fd147ef19ce375667a73ea11d",
+          "specification": {
+            "directive_line": 1,
+            "line": 1,
+            "name": "Spec",
+            "name_line": 1,
+            "text": "SPECIFICATION Spec"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 67253,
+            "local_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+            "module": "Governance",
+            "sha256": "c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d"
+          },
+          {
+            "bytes": 468,
+            "local_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance_TLC.tla",
+            "module": "Governance_TLC",
+            "sha256": "97d04824acdb80110175a403bafa17ab5524727d8c725abb30c2608641d20ba0"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_path": [
+              {
+                "from": "Governance_TLC",
+                "kind": "EXTENDS",
+                "to": "Governance"
+              }
+            ],
+            "module": "Governance",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 613,
+            "source_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+            "source_sha256": "c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d",
+            "source_text": "Init == (* Global variables *)"
+          },
+          "next": {
+            "export_path": [
+              {
+                "from": "Governance_TLC",
+                "kind": "EXTENDS",
+                "to": "Governance"
+              }
+            ],
+            "module": "Governance",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 1080,
+            "source_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+            "source_sha256": "c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d",
+            "source_text": "Next == Ledger \\/ Idle"
+          }
+        },
+        "root": {
+          "module": "Governance_TLC",
+          "source_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance_TLC.tla",
+          "source_sha256": "97d04824acdb80110175a403bafa17ab5524727d8c725abb30c2608641d20ba0"
+        },
+        "specification_definition": {
+          "body_end_line": 1094,
+          "export_path": [
+            {
+              "from": "Governance_TLC",
+              "kind": "EXTENDS",
+              "to": "Governance"
+            }
+          ],
+          "line": 1090,
+          "mode": "source_grounded_transitive_configured_spec_export_v1",
+          "module": "Governance",
+          "name": "Spec",
+          "resolution": "transitive_unqualified_export",
+          "source_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance.tla",
+          "source_sha256": "c3ecf7fa75b6d817546936a08d0d0d2fff024d8f0a19ffe81a8573c4b494422d",
+          "text": "Spec == Init /\\ [][Next]_vars"
+        }
+      },
+      "constants": [],
+      "domain": "distributed",
+      "manifest_path": "breadth-tasks/dfinity-sns-governance-ledger/breadth-task.yaml",
+      "module_name": "Governance_TLC",
+      "package_path": "breadth-tasks/dfinity-sns-governance-ledger",
+      "resolved_aliases": {
+        "oracle_init_operator_path": [
+          "Init"
+        ],
+        "oracle_next_operator_path": [
+          "Next"
+        ]
+      },
+      "source_bytes": 468,
+      "source_path": "breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance_TLC.tla",
+      "source_sha256": "97d04824acdb80110175a403bafa17ab5524727d8c725abb30c2608641d20ba0",
+      "task_id": "dfinity-sns-governance-ledger",
+      "variables": []
+    },
+    {
+      "adapter_outcome": "resolved_transitive_unqualified_export",
+      "config_local_path": "upstream/tla/consensus/MCabs.cfg",
+      "config_sha256": "a51ace07968d2b1f391ae4b1625b3670fd6156da9c71cc929bfdfe6bf37fd80e",
+      "config_upstream_path": "tla/consensus/MCabs.cfg",
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/tla/consensus/MCabs.cfg",
+          "sha256": "a51ace07968d2b1f391ae4b1625b3670fd6156da9c71cc929bfdfe6bf37fd80e",
+          "specification": {
+            "directive_line": 1,
+            "line": 1,
+            "name": "AbsSpec",
+            "name_line": 1,
+            "text": "SPECIFICATION AbsSpec"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 10499,
+            "local_path": "breadth-tasks/ccf-abstract-consensus/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "module": "FiniteSetsExt",
+            "sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
+          },
+          {
+            "bytes": 2753,
+            "local_path": "breadth-tasks/ccf-abstract-consensus/upstream/external/community-modules/modules/Folds.tla",
+            "module": "Folds",
+            "sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
+          },
+          {
+            "bytes": 11385,
+            "local_path": "breadth-tasks/ccf-abstract-consensus/upstream/external/community-modules/modules/Functions.tla",
+            "module": "Functions",
+            "sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
+          },
+          {
+            "bytes": 539,
+            "local_path": "breadth-tasks/ccf-abstract-consensus/upstream/tla/consensus/MCabs.tla",
+            "module": "MCabs",
+            "sha256": "51b98a25b4919c26b9b0bccf96ff558b0630b09ae10dac60eae6f2f5e2b5e963"
+          },
+          {
+            "bytes": 13843,
+            "local_path": "breadth-tasks/ccf-abstract-consensus/upstream/external/community-modules/modules/Relation.tla",
+            "module": "Relation",
+            "sha256": "89807adef4e91e63d1cb54bc91199063ec50c39106aa27373cf49e475dd828af"
+          },
+          {
+            "bytes": 30164,
+            "local_path": "breadth-tasks/ccf-abstract-consensus/upstream/external/community-modules/modules/SequencesExt.tla",
+            "module": "SequencesExt",
+            "sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
+          },
+          {
+            "bytes": 3912,
+            "local_path": "breadth-tasks/ccf-abstract-consensus/upstream/tla/consensus/abs.tla",
+            "module": "abs",
+            "sha256": "866a450afe70f14fd711bd65c431a6683d828ea67c88dd21cdc87f1a6617cab7"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_path": [
+              {
+                "from": "MCabs",
+                "kind": "EXTENDS",
+                "to": "abs"
+              }
+            ],
+            "module": "abs",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 29,
+            "source_path": "breadth-tasks/ccf-abstract-consensus/upstream/tla/consensus/abs.tla",
+            "source_sha256": "866a450afe70f14fd711bd65c431a6683d828ea67c88dd21cdc87f1a6617cab7",
+            "source_text": "Init =="
+          },
+          "next": {
+            "export_path": [
+              {
+                "from": "MCabs",
+                "kind": "EXTENDS",
+                "to": "abs"
+              }
+            ],
+            "module": "abs",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 93,
+            "source_path": "breadth-tasks/ccf-abstract-consensus/upstream/tla/consensus/abs.tla",
+            "source_sha256": "866a450afe70f14fd711bd65c431a6683d828ea67c88dd21cdc87f1a6617cab7",
+            "source_text": "Next =="
+          }
+        },
+        "root": {
+          "module": "MCabs",
+          "source_path": "breadth-tasks/ccf-abstract-consensus/upstream/tla/consensus/MCabs.tla",
+          "source_sha256": "51b98a25b4919c26b9b0bccf96ff558b0630b09ae10dac60eae6f2f5e2b5e963"
+        },
+        "specification_definition": {
+          "body_end_line": 100,
+          "export_path": [
+            {
+              "from": "MCabs",
+              "kind": "EXTENDS",
+              "to": "abs"
+            }
+          ],
+          "line": 99,
+          "mode": "source_grounded_transitive_configured_spec_export_v1",
+          "module": "abs",
+          "name": "AbsSpec",
+          "resolution": "transitive_unqualified_export",
+          "source_path": "breadth-tasks/ccf-abstract-consensus/upstream/tla/consensus/abs.tla",
+          "source_sha256": "866a450afe70f14fd711bd65c431a6683d828ea67c88dd21cdc87f1a6617cab7",
+          "text": "AbsSpec == Init /\\ [][Next]_cLogs"
+        }
+      },
+      "constants": [
+        "NodeOne",
+        "NodeThree",
+        "NodeTwo"
+      ],
+      "domain": "distributed",
+      "manifest_path": "breadth-tasks/ccf-abstract-consensus/breadth-task.yaml",
+      "module_name": "MCabs",
+      "package_path": "breadth-tasks/ccf-abstract-consensus",
+      "resolved_aliases": {
+        "oracle_init_operator_path": [
+          "Init"
+        ],
+        "oracle_next_operator_path": [
+          "Next"
+        ]
+      },
+      "source_bytes": 539,
+      "source_path": "breadth-tasks/ccf-abstract-consensus/upstream/tla/consensus/MCabs.tla",
+      "source_sha256": "51b98a25b4919c26b9b0bccf96ff558b0630b09ae10dac60eae6f2f5e2b5e963",
+      "task_id": "ccf-abstract-consensus",
+      "variables": []
+    },
+    {
+      "adapter_outcome": "resolved_transitive_unqualified_export",
+      "config_local_path": "upstream/specifications/bosco/APbosco.cfg",
+      "config_sha256": "57d21f0e97a0e5afdcad23833d4b5356cc9210c004019d48d793b749377ab718",
+      "config_upstream_path": "specifications/bosco/APbosco.cfg",
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/specifications/bosco/APbosco.cfg",
+          "sha256": "57d21f0e97a0e5afdcad23833d4b5356cc9210c004019d48d793b749377ab718",
+          "specification": {
+            "directive_line": 13,
+            "line": 13,
+            "name": "Spec",
+            "name_line": 13,
+            "text": "SPECIFICATION Spec"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 546,
+            "local_path": "breadth-tasks/bosco-byzantine-consensus/upstream/specifications/bosco/APbosco.tla",
+            "module": "APbosco",
+            "sha256": "be3a14daab5b7c0402aa7acf50f0841c073382ce69bb3b3138a2d626e73db47c"
+          },
+          {
+            "bytes": 8832,
+            "local_path": "breadth-tasks/bosco-byzantine-consensus/upstream/specifications/bosco/bosco.tla",
+            "module": "bosco",
+            "sha256": "a2b9f8564b658992f036dadaeb5acdc8ba8b79ba1262400ca3217721796f7fd8"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_path": [
+              {
+                "from": "APbosco",
+                "kind": "INSTANCE",
+                "to": "bosco"
+              }
+            ],
+            "module": "bosco",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 183,
+            "source_path": "breadth-tasks/bosco-byzantine-consensus/upstream/specifications/bosco/bosco.tla",
+            "source_sha256": "a2b9f8564b658992f036dadaeb5acdc8ba8b79ba1262400ca3217721796f7fd8",
+            "source_text": "Init =="
+          },
+          "next": {
+            "export_path": [
+              {
+                "from": "APbosco",
+                "kind": "INSTANCE",
+                "to": "bosco"
+              }
+            ],
+            "module": "bosco",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 188,
+            "source_path": "breadth-tasks/bosco-byzantine-consensus/upstream/specifications/bosco/bosco.tla",
+            "source_sha256": "a2b9f8564b658992f036dadaeb5acdc8ba8b79ba1262400ca3217721796f7fd8",
+            "source_text": "Next ==  (\\E self \\in Corr: Step(self))"
+          }
+        },
+        "root": {
+          "module": "APbosco",
+          "source_path": "breadth-tasks/bosco-byzantine-consensus/upstream/specifications/bosco/APbosco.tla",
+          "source_sha256": "be3a14daab5b7c0402aa7acf50f0841c073382ce69bb3b3138a2d626e73db47c"
+        },
+        "specification_definition": {
+          "body_end_line": 200,
+          "export_path": [
+            {
+              "from": "APbosco",
+              "kind": "INSTANCE",
+              "to": "bosco"
+            }
+          ],
+          "line": 190,
+          "mode": "source_grounded_transitive_configured_spec_export_v1",
+          "module": "bosco",
+          "name": "Spec",
+          "resolution": "transitive_unqualified_export",
+          "source_path": "breadth-tasks/bosco-byzantine-consensus/upstream/specifications/bosco/bosco.tla",
+          "source_sha256": "a2b9f8564b658992f036dadaeb5acdc8ba8b79ba1262400ca3217721796f7fd8",
+          "text": "Spec == Init /\\ [][Next]_vars"
+        }
+      },
+      "constants": [
+        "F",
+        "N",
+        "T"
+      ],
+      "domain": "distributed",
+      "manifest_path": "breadth-tasks/bosco-byzantine-consensus/breadth-task.yaml",
+      "module_name": "APbosco",
+      "package_path": "breadth-tasks/bosco-byzantine-consensus",
+      "resolved_aliases": {
+        "oracle_init_operator_path": [
+          "Init"
+        ],
+        "oracle_next_operator_path": [
+          "Next"
+        ]
+      },
+      "source_bytes": 546,
+      "source_path": "breadth-tasks/bosco-byzantine-consensus/upstream/specifications/bosco/APbosco.tla",
+      "source_sha256": "be3a14daab5b7c0402aa7acf50f0841c073382ce69bb3b3138a2d626e73db47c",
+      "task_id": "bosco-byzantine-consensus",
+      "variables": [
+        "pc",
+        "rcvd",
+        "sent"
+      ]
+    },
+    {
+      "adapter_outcome": "rejected",
+      "config_local_path": "upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.cfg",
+      "config_sha256": "79ddb5aa21a423288c73c129cbb8a4b74e6582f462e959a9a2927a0a43adb788",
+      "config_upstream_path": "specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.cfg",
+      "constants": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "domain": "concurrent",
+      "manifest_path": "breadth-tasks/dijkstra-mutex-four-processors/breadth-task.yaml",
+      "module_name": "MC",
+      "package_path": "breadth-tasks/dijkstra-mutex-four-processors",
+      "rejection": {
+        "message": "configured SPECIFICATION continuation must name one identifier",
+        "type": "ValueError"
+      },
+      "source_bytes": 558,
+      "source_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.tla",
+      "source_sha256": "ed5b3aaaf9ffacc4f2821d646472f35e73faf5fed2148a31c468787a558046c4",
+      "task_id": "dijkstra-mutex-four-processors",
+      "variables": []
+    },
+    {
+      "adapter_outcome": "resolved_transitive_unqualified_export",
+      "config_local_path": "upstream/specifications/CheckpointCoordination/MCCheckpointCoordination.cfg",
+      "config_sha256": "4fa3ed90387d2aa93b98d7423ac365ad22b85da109004bda9819135bcb35d5bf",
+      "config_upstream_path": "specifications/CheckpointCoordination/MCCheckpointCoordination.cfg",
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/specifications/CheckpointCoordination/MCCheckpointCoordination.cfg",
+          "sha256": "4fa3ed90387d2aa93b98d7423ac365ad22b85da109004bda9819135bcb35d5bf",
+          "specification": {
+            "directive_line": 3,
+            "line": 3,
+            "name": "Spec",
+            "name_line": 4,
+            "name_text": "Spec",
+            "text": "SPECIFICATION"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 23693,
+            "local_path": "breadth-tasks/ringmaster-checkpoint-coordination/upstream/specifications/CheckpointCoordination/CheckpointCoordination.tla",
+            "module": "CheckpointCoordination",
+            "sha256": "c69fbc8bd2b05373edf0bfb76fa00ab1cd980bf5fbd81c4fc1361e3c99199964"
+          },
+          {
+            "bytes": 600,
+            "local_path": "breadth-tasks/ringmaster-checkpoint-coordination/upstream/specifications/CheckpointCoordination/MCCheckpointCoordination.tla",
+            "module": "MCCheckpointCoordination",
+            "sha256": "b8ec0a17e4a3558e11635b4958872d2d3d02847ffe79a0a592fbc61fb6b10d4c"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_path": [
+              {
+                "from": "MCCheckpointCoordination",
+                "kind": "EXTENDS",
+                "to": "CheckpointCoordination"
+              }
+            ],
+            "module": "CheckpointCoordination",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 474,
+            "source_path": "breadth-tasks/ringmaster-checkpoint-coordination/upstream/specifications/CheckpointCoordination/CheckpointCoordination.tla",
+            "source_sha256": "c69fbc8bd2b05373edf0bfb76fa00ab1cd980bf5fbd81c4fc1361e3c99199964",
+            "source_text": "Init =="
+          },
+          "next": {
+            "export_path": [
+              {
+                "from": "MCCheckpointCoordination",
+                "kind": "EXTENDS",
+                "to": "CheckpointCoordination"
+              }
+            ],
+            "module": "CheckpointCoordination",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 490,
+            "source_path": "breadth-tasks/ringmaster-checkpoint-coordination/upstream/specifications/CheckpointCoordination/CheckpointCoordination.tla",
+            "source_sha256": "c69fbc8bd2b05373edf0bfb76fa00ab1cd980bf5fbd81c4fc1361e3c99199964",
+            "source_text": "Next =="
+          }
+        },
+        "root": {
+          "module": "MCCheckpointCoordination",
+          "source_path": "breadth-tasks/ringmaster-checkpoint-coordination/upstream/specifications/CheckpointCoordination/MCCheckpointCoordination.tla",
+          "source_sha256": "b8ec0a17e4a3558e11635b4958872d2d3d02847ffe79a0a592fbc61fb6b10d4c"
+        },
+        "specification_definition": {
+          "body_end_line": 531,
+          "export_path": [
+            {
+              "from": "MCCheckpointCoordination",
+              "kind": "EXTENDS",
+              "to": "CheckpointCoordination"
+            }
+          ],
+          "line": 519,
+          "mode": "source_grounded_transitive_configured_spec_export_v1",
+          "module": "CheckpointCoordination",
+          "name": "Spec",
+          "resolution": "transitive_unqualified_export",
+          "source_path": "breadth-tasks/ringmaster-checkpoint-coordination/upstream/specifications/CheckpointCoordination/CheckpointCoordination.tla",
+          "source_sha256": "c69fbc8bd2b05373edf0bfb76fa00ab1cd980bf5fbd81c4fc1361e3c99199964",
+          "text": "Spec =="
+        }
+      },
+      "constants": [
+        "MaxLog",
+        "MaxNat"
+      ],
+      "domain": "distributed",
+      "manifest_path": "breadth-tasks/ringmaster-checkpoint-coordination/breadth-task.yaml",
+      "module_name": "MCCheckpointCoordination",
+      "package_path": "breadth-tasks/ringmaster-checkpoint-coordination",
+      "resolved_aliases": {
+        "oracle_init_operator_path": [
+          "Init"
+        ],
+        "oracle_next_operator_path": [
+          "Next"
+        ]
+      },
+      "source_bytes": 600,
+      "source_path": "breadth-tasks/ringmaster-checkpoint-coordination/upstream/specifications/CheckpointCoordination/MCCheckpointCoordination.tla",
+      "source_sha256": "b8ec0a17e4a3558e11635b4958872d2d3d02847ffe79a0a592fbc61fb6b10d4c",
+      "task_id": "ringmaster-checkpoint-coordination",
+      "variables": []
+    },
+    {
+      "adapter_outcome": "resolved_transitive_unqualified_export",
+      "config_local_path": "upstream/specifications/bcastFolklore/APbcastFolklore.cfg",
+      "config_sha256": "854f946de04525fd519498d4fb26bf4b76d6d1091f23154e56780a4d5178991a",
+      "config_upstream_path": "specifications/bcastFolklore/APbcastFolklore.cfg",
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/specifications/bcastFolklore/APbcastFolklore.cfg",
+          "sha256": "854f946de04525fd519498d4fb26bf4b76d6d1091f23154e56780a4d5178991a",
+          "specification": {
+            "directive_line": 8,
+            "line": 8,
+            "name": "Spec",
+            "name_line": 8,
+            "text": "SPECIFICATION Spec"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 612,
+            "local_path": "breadth-tasks/crash-fault-folklore-broadcast/upstream/specifications/bcastFolklore/APbcastFolklore.tla",
+            "module": "APbcastFolklore",
+            "sha256": "d1a2ba74d6cdb1b80c3e48a1e16548dd160631eb43df71959858b6d10ecd5ad1"
+          },
+          {
+            "bytes": 6903,
+            "local_path": "breadth-tasks/crash-fault-folklore-broadcast/upstream/specifications/bcastFolklore/bcastFolklore.tla",
+            "module": "bcastFolklore",
+            "sha256": "1a5daf85a82219184ce6531d1b7600bf5dfc15dd04d98a75d06cf8109496ddd3"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_path": [
+              {
+                "from": "APbcastFolklore",
+                "kind": "INSTANCE",
+                "to": "bcastFolklore"
+              }
+            ],
+            "module": "bcastFolklore",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 39,
+            "source_path": "breadth-tasks/crash-fault-folklore-broadcast/upstream/specifications/bcastFolklore/bcastFolklore.tla",
+            "source_sha256": "1a5daf85a82219184ce6531d1b7600bf5dfc15dd04d98a75d06cf8109496ddd3",
+            "source_text": "Init =="
+          },
+          "next": {
+            "export_path": [
+              {
+                "from": "APbcastFolklore",
+                "kind": "INSTANCE",
+                "to": "bcastFolklore"
+              }
+            ],
+            "module": "bcastFolklore",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 104,
+            "source_path": "breadth-tasks/crash-fault-folklore-broadcast/upstream/specifications/bcastFolklore/bcastFolklore.tla",
+            "source_sha256": "1a5daf85a82219184ce6531d1b7600bf5dfc15dd04d98a75d06cf8109496ddd3",
+            "source_text": "Next ==  (\\E self \\in Corr: Step(self))"
+          }
+        },
+        "root": {
+          "module": "APbcastFolklore",
+          "source_path": "breadth-tasks/crash-fault-folklore-broadcast/upstream/specifications/bcastFolklore/APbcastFolklore.tla",
+          "source_sha256": "d1a2ba74d6cdb1b80c3e48a1e16548dd160631eb43df71959858b6d10ecd5ad1"
+        },
+        "specification_definition": {
+          "body_end_line": 113,
+          "export_path": [
+            {
+              "from": "APbcastFolklore",
+              "kind": "INSTANCE",
+              "to": "bcastFolklore"
+            }
+          ],
+          "line": 107,
+          "mode": "source_grounded_transitive_configured_spec_export_v1",
+          "module": "bcastFolklore",
+          "name": "Spec",
+          "resolution": "transitive_unqualified_export",
+          "source_path": "breadth-tasks/crash-fault-folklore-broadcast/upstream/specifications/bcastFolklore/bcastFolklore.tla",
+          "source_sha256": "1a5daf85a82219184ce6531d1b7600bf5dfc15dd04d98a75d06cf8109496ddd3",
+          "text": "Spec == Init /\\ [][Next]_vars"
+        }
+      },
+      "constants": [
+        "F",
+        "N",
+        "T"
+      ],
+      "domain": "distributed",
+      "manifest_path": "breadth-tasks/crash-fault-folklore-broadcast/breadth-task.yaml",
+      "module_name": "APbcastFolklore",
+      "package_path": "breadth-tasks/crash-fault-folklore-broadcast",
+      "resolved_aliases": {
+        "oracle_init_operator_path": [
+          "Init"
+        ],
+        "oracle_next_operator_path": [
+          "Next"
+        ]
+      },
+      "source_bytes": 612,
+      "source_path": "breadth-tasks/crash-fault-folklore-broadcast/upstream/specifications/bcastFolklore/APbcastFolklore.tla",
+      "source_sha256": "d1a2ba74d6cdb1b80c3e48a1e16548dd160631eb43df71959858b6d10ecd5ad1",
+      "task_id": "crash-fault-folklore-broadcast",
+      "variables": [
+        "Corr",
+        "nCrashed",
+        "pc",
+        "rcvd",
+        "sent"
+      ]
+    },
+    {
+      "adapter_outcome": "resolved_transitive_unqualified_export",
+      "config_local_path": "upstream/specifications/lamport_mutex/APLamportMutex.cfg",
+      "config_sha256": "82cf4051c034a613336fde9709a11259a4a8581ca4b600890d07b9af1b6af1b9",
+      "config_upstream_path": "specifications/lamport_mutex/APLamportMutex.cfg",
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/specifications/lamport_mutex/APLamportMutex.cfg",
+          "sha256": "82cf4051c034a613336fde9709a11259a4a8581ca4b600890d07b9af1b6af1b9",
+          "specification": {
+            "directive_line": 10,
+            "line": 10,
+            "name": "Spec",
+            "name_line": 10,
+            "text": "SPECIFICATION Spec"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 635,
+            "local_path": "breadth-tasks/lamport-clocked-mutual-exclusion/upstream/specifications/lamport_mutex/APLamportMutex.tla",
+            "module": "APLamportMutex",
+            "sha256": "4d894d361a203b91900400e0db5e9a2886ee690389311bd6944b7688194233e4"
+          },
+          {
+            "bytes": 8922,
+            "local_path": "breadth-tasks/lamport-clocked-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+            "module": "LamportMutex",
+            "sha256": "dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_path": [
+              {
+                "from": "APLamportMutex",
+                "kind": "INSTANCE",
+                "to": "LamportMutex"
+              }
+            ],
+            "module": "LamportMutex",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 63,
+            "source_path": "breadth-tasks/lamport-clocked-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+            "source_sha256": "dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a",
+            "source_text": "Init =="
+          },
+          "next": {
+            "export_path": [
+              {
+                "from": "APLamportMutex",
+                "kind": "INSTANCE",
+                "to": "LamportMutex"
+              }
+            ],
+            "module": "LamportMutex",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 157,
+            "source_path": "breadth-tasks/lamport-clocked-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+            "source_sha256": "dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a",
+            "source_text": "Next =="
+          }
+        },
+        "root": {
+          "module": "APLamportMutex",
+          "source_path": "breadth-tasks/lamport-clocked-mutual-exclusion/upstream/specifications/lamport_mutex/APLamportMutex.tla",
+          "source_sha256": "4d894d361a203b91900400e0db5e9a2886ee690389311bd6944b7688194233e4"
+        },
+        "specification_definition": {
+          "body_end_line": 170,
+          "export_path": [
+            {
+              "from": "APLamportMutex",
+              "kind": "INSTANCE",
+              "to": "LamportMutex"
+            }
+          ],
+          "line": 164,
+          "mode": "source_grounded_transitive_configured_spec_export_v1",
+          "module": "LamportMutex",
+          "name": "Spec",
+          "resolution": "transitive_unqualified_export",
+          "source_path": "breadth-tasks/lamport-clocked-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+          "source_sha256": "dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a",
+          "text": "Spec == Init /\\ [][Next]_vars"
+        }
+      },
+      "constants": [
+        "N",
+        "maxClock"
+      ],
+      "domain": "concurrent",
+      "manifest_path": "breadth-tasks/lamport-clocked-mutual-exclusion/breadth-task.yaml",
+      "module_name": "APLamportMutex",
+      "package_path": "breadth-tasks/lamport-clocked-mutual-exclusion",
+      "resolved_aliases": {
+        "oracle_init_operator_path": [
+          "Init"
+        ],
+        "oracle_next_operator_path": [
+          "Next"
+        ]
+      },
+      "source_bytes": 635,
+      "source_path": "breadth-tasks/lamport-clocked-mutual-exclusion/upstream/specifications/lamport_mutex/APLamportMutex.tla",
+      "source_sha256": "4d894d361a203b91900400e0db5e9a2886ee690389311bd6944b7688194233e4",
+      "task_id": "lamport-clocked-mutual-exclusion",
+      "variables": [
+        "ack",
+        "clock",
+        "crit",
+        "network",
+        "req"
+      ]
+    },
+    {
+      "adapter_outcome": "rejected",
+      "config_local_path": "upstream/specifications/SingleLaneBridge/MC.cfg",
+      "config_sha256": "903e5e0e79daa9e074b619acf1ffabe167bc2c5b01232da2380d279726504045",
+      "config_upstream_path": "specifications/SingleLaneBridge/MC.cfg",
+      "constants": [],
+      "domain": "concurrent",
+      "manifest_path": "breadth-tasks/single-lane-bridge-coordination/breadth-task.yaml",
+      "module_name": "MC",
+      "package_path": "breadth-tasks/single-lane-bridge-coordination",
+      "rejection": {
+        "message": "configured SPECIFICATION continuation must name one identifier",
+        "type": "ValueError"
+      },
+      "source_bytes": 638,
+      "source_path": "breadth-tasks/single-lane-bridge-coordination/upstream/specifications/SingleLaneBridge/MC.tla",
+      "source_sha256": "ffde8f33fd0c4fdf75e6e719637837397f3607550981e40516b5a56e2b70c75e",
+      "task_id": "single-lane-bridge-coordination",
+      "variables": []
+    },
+    {
+      "adapter_outcome": "resolved_transitive_unqualified_export",
+      "config_local_path": "upstream/specifications/acp/ACP_NB_TLC.cfg",
+      "config_sha256": "141d9501efb5d97473e639c70d37134bdfb5241f11acdbed55ae0965c51cb96e",
+      "config_upstream_path": "specifications/acp/ACP_NB_TLC.cfg",
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/specifications/acp/ACP_NB_TLC.cfg",
+          "sha256": "141d9501efb5d97473e639c70d37134bdfb5241f11acdbed55ae0965c51cb96e",
+          "specification": {
+            "directive_line": 22,
+            "line": 22,
+            "name": "SpecNB",
+            "name_line": 23,
+            "name_text": "SpecNB",
+            "text": "SPECIFICATION"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 7253,
+            "local_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB.tla",
+            "module": "ACP_NB",
+            "sha256": "0ef793affa1b0356021e7d512a37e0e0ef4f1e2de24b0dbfc3154b41dfbf3b22"
+          },
+          {
+            "bytes": 727,
+            "local_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB_TLC.tla",
+            "module": "ACP_NB_TLC",
+            "sha256": "f6b1fa054abc998a6601064d7339bdaeb9ce2f3825410ea068227db7122ecc43"
+          },
+          {
+            "bytes": 14652,
+            "local_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_SB.tla",
+            "module": "ACP_SB",
+            "sha256": "a62fedef4725c150efd03f5a864bb607f2f3960686b518792144e1d781c6de89"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_path": [
+              {
+                "from": "ACP_NB_TLC",
+                "kind": "EXTENDS",
+                "to": "ACP_NB"
+              }
+            ],
+            "module": "ACP_NB",
+            "nullary": true,
+            "path": [
+              "InitNB"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 47,
+            "source_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB.tla",
+            "source_sha256": "0ef793affa1b0356021e7d512a37e0e0ef4f1e2de24b0dbfc3154b41dfbf3b22",
+            "source_text": "InitNB == InitParticipantNB /\\ InitCoordinator"
+          },
+          "next": {
+            "export_path": [
+              {
+                "from": "ACP_NB_TLC",
+                "kind": "EXTENDS",
+                "to": "ACP_NB"
+              }
+            ],
+            "module": "ACP_NB",
+            "nullary": true,
+            "path": [
+              "progNNB"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 158,
+            "source_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB.tla",
+            "source_sha256": "0ef793affa1b0356021e7d512a37e0e0ef4f1e2de24b0dbfc3154b41dfbf3b22",
+            "source_text": "progNNB == parProgNNB \\/ coordProgN"
+          }
+        },
+        "root": {
+          "module": "ACP_NB_TLC",
+          "source_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB_TLC.tla",
+          "source_sha256": "f6b1fa054abc998a6601064d7339bdaeb9ce2f3825410ea068227db7122ecc43"
+        },
+        "specification_definition": {
+          "body_end_line": 168,
+          "export_path": [
+            {
+              "from": "ACP_NB_TLC",
+              "kind": "EXTENDS",
+              "to": "ACP_NB"
+            }
+          ],
+          "line": 163,
+          "mode": "source_grounded_transitive_configured_spec_export_v1",
+          "module": "ACP_NB",
+          "name": "SpecNB",
+          "resolution": "transitive_unqualified_export",
+          "source_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB.tla",
+          "source_sha256": "0ef793affa1b0356021e7d512a37e0e0ef4f1e2de24b0dbfc3154b41dfbf3b22",
+          "text": "SpecNB == InitNB /\\ [][progNNB]_<<coordinator, participant>> /\\ fairnessNB"
+        }
+      },
+      "constants": [],
+      "domain": "distributed",
+      "manifest_path": "breadth-tasks/nonblocking-atomic-commit/breadth-task.yaml",
+      "module_name": "ACP_NB_TLC",
+      "package_path": "breadth-tasks/nonblocking-atomic-commit",
+      "resolved_aliases": {
+        "oracle_init_operator_path": [
+          "InitNB"
+        ],
+        "oracle_next_operator_path": [
+          "progNNB"
+        ]
+      },
+      "source_bytes": 727,
+      "source_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB_TLC.tla",
+      "source_sha256": "f6b1fa054abc998a6601064d7339bdaeb9ce2f3825410ea068227db7122ecc43",
+      "task_id": "nonblocking-atomic-commit",
+      "variables": []
+    },
+    {
+      "adapter_outcome": "resolved_transitive_unqualified_export",
+      "config_local_path": "upstream/specifications/acp/ACP_SB_TLC.cfg",
+      "config_sha256": "c3192ca50e1182d77d0d3a1d8050345cecdb93d208562abb141296c4df41061e",
+      "config_upstream_path": "specifications/acp/ACP_SB_TLC.cfg",
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/specifications/acp/ACP_SB_TLC.cfg",
+          "sha256": "c3192ca50e1182d77d0d3a1d8050345cecdb93d208562abb141296c4df41061e",
+          "specification": {
+            "directive_line": 23,
+            "line": 23,
+            "name": "Spec",
+            "name_line": 24,
+            "name_text": "Spec",
+            "text": "SPECIFICATION"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 14652,
+            "local_path": "breadth-tasks/nonblocking-atomic-commit-state-model/upstream/specifications/acp/ACP_SB.tla",
+            "module": "ACP_SB",
+            "sha256": "a62fedef4725c150efd03f5a864bb607f2f3960686b518792144e1d781c6de89"
+          },
+          {
+            "bytes": 727,
+            "local_path": "breadth-tasks/nonblocking-atomic-commit-state-model/upstream/specifications/acp/ACP_SB_TLC.tla",
+            "module": "ACP_SB_TLC",
+            "sha256": "fc5e9d4cc4312e03eaf73288683c24a8e755f467f2da63ce56a7c48cd97c8cb1"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_path": [
+              {
+                "from": "ACP_SB_TLC",
+                "kind": "EXTENDS",
+                "to": "ACP_SB"
+              }
+            ],
+            "module": "ACP_SB",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 88,
+            "source_path": "breadth-tasks/nonblocking-atomic-commit-state-model/upstream/specifications/acp/ACP_SB.tla",
+            "source_sha256": "a62fedef4725c150efd03f5a864bb607f2f3960686b518792144e1d781c6de89",
+            "source_text": "Init == InitParticipant /\\ InitCoordinator"
+          },
+          "next": {
+            "export_path": [
+              {
+                "from": "ACP_SB_TLC",
+                "kind": "EXTENDS",
+                "to": "ACP_SB"
+              }
+            ],
+            "module": "ACP_SB",
+            "nullary": true,
+            "path": [
+              "progN"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 302,
+            "source_path": "breadth-tasks/nonblocking-atomic-commit-state-model/upstream/specifications/acp/ACP_SB.tla",
+            "source_sha256": "a62fedef4725c150efd03f5a864bb607f2f3960686b518792144e1d781c6de89",
+            "source_text": "progN == parProgN \\/ coordProgN"
+          }
+        },
+        "root": {
+          "module": "ACP_SB_TLC",
+          "source_path": "breadth-tasks/nonblocking-atomic-commit-state-model/upstream/specifications/acp/ACP_SB_TLC.tla",
+          "source_sha256": "fc5e9d4cc4312e03eaf73288683c24a8e755f467f2da63ce56a7c48cd97c8cb1"
+        },
+        "specification_definition": {
+          "body_end_line": 328,
+          "export_path": [
+            {
+              "from": "ACP_SB_TLC",
+              "kind": "EXTENDS",
+              "to": "ACP_SB"
+            }
+          ],
+          "line": 310,
+          "mode": "source_grounded_transitive_configured_spec_export_v1",
+          "module": "ACP_SB",
+          "name": "Spec",
+          "resolution": "transitive_unqualified_export",
+          "source_path": "breadth-tasks/nonblocking-atomic-commit-state-model/upstream/specifications/acp/ACP_SB.tla",
+          "source_sha256": "a62fedef4725c150efd03f5a864bb607f2f3960686b518792144e1d781c6de89",
+          "text": "Spec == Init /\\ [][progN]_<<coordinator, participant>> /\\ fairness"
+        }
+      },
+      "constants": [],
+      "domain": "distributed",
+      "manifest_path": "breadth-tasks/nonblocking-atomic-commit-state-model/breadth-task.yaml",
+      "module_name": "ACP_SB_TLC",
+      "package_path": "breadth-tasks/nonblocking-atomic-commit-state-model",
+      "resolved_aliases": {
+        "oracle_init_operator_path": [
+          "Init"
+        ],
+        "oracle_next_operator_path": [
+          "progN"
+        ]
+      },
+      "source_bytes": 727,
+      "source_path": "breadth-tasks/nonblocking-atomic-commit-state-model/upstream/specifications/acp/ACP_SB_TLC.tla",
+      "source_sha256": "fc5e9d4cc4312e03eaf73288683c24a8e755f467f2da63ce56a7c48cd97c8cb1",
+      "task_id": "nonblocking-atomic-commit-state-model",
+      "variables": []
+    },
+    {
+      "adapter_outcome": "resolved_transitive_unqualified_export",
+      "config_local_path": "upstream/specifications/ewd687a/MCEWD687a.cfg",
+      "config_sha256": "c4c20964494fa2a8b8c7eda899d964e1fa94ab5e232b4372ab52128004f7068f",
+      "config_upstream_path": "specifications/ewd687a/MCEWD687a.cfg",
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/specifications/ewd687a/MCEWD687a.cfg",
+          "sha256": "c4c20964494fa2a8b8c7eda899d964e1fa94ab5e232b4372ab52128004f7068f",
+          "specification": {
+            "directive_line": 25,
+            "line": 25,
+            "name": "Spec",
+            "name_line": 26,
+            "name_text": "Spec",
+            "text": "SPECIFICATION"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 30616,
+            "local_path": "breadth-tasks/dijkstra-scholten-termination-checker/upstream/specifications/ewd687a/EWD687a.tla",
+            "module": "EWD687a",
+            "sha256": "9a5e07de75e8c2c4df6a52a2548b7643f102d9b5c7e1ad0faa07b631247feb57"
+          },
+          {
+            "bytes": 1357,
+            "local_path": "breadth-tasks/dijkstra-scholten-termination-checker/upstream/specifications/SpecifyingSystems/AdvancedExamples/Graphs.tla",
+            "module": "Graphs",
+            "sha256": "de5a703d7a040f02e5ed68f8646117852caa6e0886ba390ae305f8393f926377"
+          },
+          {
+            "bytes": 786,
+            "local_path": "breadth-tasks/dijkstra-scholten-termination-checker/upstream/specifications/ewd687a/MCEWD687a.tla",
+            "module": "MCEWD687a",
+            "sha256": "d042d17c49b3acdcaf3edba594df436b7962b077601a20f13a4af5f41522b2c7"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_path": [
+              {
+                "from": "MCEWD687a",
+                "kind": "EXTENDS",
+                "to": "EWD687a"
+              }
+            ],
+            "module": "EWD687a",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 282,
+            "source_path": "breadth-tasks/dijkstra-scholten-termination-checker/upstream/specifications/ewd687a/EWD687a.tla",
+            "source_sha256": "9a5e07de75e8c2c4df6a52a2548b7643f102d9b5c7e1ad0faa07b631247feb57",
+            "source_text": "Init == /\\ active = [p \\in Procs |-> p = Leader]"
+          },
+          "next": {
+            "export_path": [
+              {
+                "from": "MCEWD687a",
+                "kind": "EXTENDS",
+                "to": "EWD687a"
+              }
+            ],
+            "module": "EWD687a",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 391,
+            "source_path": "breadth-tasks/dijkstra-scholten-termination-checker/upstream/specifications/ewd687a/EWD687a.tla",
+            "source_sha256": "9a5e07de75e8c2c4df6a52a2548b7643f102d9b5c7e1ad0faa07b631247feb57",
+            "source_text": "Next == \\E p \\in Procs : SendMsg(p) \\/ SendAck(p) \\/ RcvMsg(p) \\/ RcvAck(p)"
+          }
+        },
+        "root": {
+          "module": "MCEWD687a",
+          "source_path": "breadth-tasks/dijkstra-scholten-termination-checker/upstream/specifications/ewd687a/MCEWD687a.tla",
+          "source_sha256": "d042d17c49b3acdcaf3edba594df436b7962b077601a20f13a4af5f41522b2c7"
+        },
+        "specification_definition": {
+          "body_end_line": 402,
+          "export_path": [
+            {
+              "from": "MCEWD687a",
+              "kind": "EXTENDS",
+              "to": "EWD687a"
+            }
+          ],
+          "line": 394,
+          "mode": "source_grounded_transitive_configured_spec_export_v1",
+          "module": "EWD687a",
+          "name": "Spec",
+          "resolution": "transitive_unqualified_export",
+          "source_path": "breadth-tasks/dijkstra-scholten-termination-checker/upstream/specifications/ewd687a/EWD687a.tla",
+          "source_sha256": "9a5e07de75e8c2c4df6a52a2548b7643f102d9b5c7e1ad0faa07b631247feb57",
+          "text": "Spec == Init /\\ [][Next]_vars /\\ WF_vars(Next)"
+        }
+      },
+      "constants": [
+        "L",
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "domain": "distributed",
+      "manifest_path": "breadth-tasks/dijkstra-scholten-termination-checker/breadth-task.yaml",
+      "module_name": "MCEWD687a",
+      "package_path": "breadth-tasks/dijkstra-scholten-termination-checker",
+      "resolved_aliases": {
+        "oracle_init_operator_path": [
+          "Init"
+        ],
+        "oracle_next_operator_path": [
+          "Next"
+        ]
+      },
+      "source_bytes": 786,
+      "source_path": "breadth-tasks/dijkstra-scholten-termination-checker/upstream/specifications/ewd687a/MCEWD687a.tla",
+      "source_sha256": "d042d17c49b3acdcaf3edba594df436b7962b077601a20f13a4af5f41522b2c7",
+      "task_id": "dijkstra-scholten-termination-checker",
+      "variables": []
+    },
+    {
+      "adapter_outcome": "resolved_transitive_unqualified_export",
+      "config_local_path": "upstream/specifications/ewd687a/MCEWD687a.cfg",
+      "config_sha256": "c4c20964494fa2a8b8c7eda899d964e1fa94ab5e232b4372ab52128004f7068f",
+      "config_upstream_path": "specifications/ewd687a/MCEWD687a.cfg",
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/specifications/ewd687a/MCEWD687a.cfg",
+          "sha256": "c4c20964494fa2a8b8c7eda899d964e1fa94ab5e232b4372ab52128004f7068f",
+          "specification": {
+            "directive_line": 25,
+            "line": 25,
+            "name": "Spec",
+            "name_line": 26,
+            "name_text": "Spec",
+            "text": "SPECIFICATION"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 30616,
+            "local_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
+            "module": "EWD687a",
+            "sha256": "9a5e07de75e8c2c4df6a52a2548b7643f102d9b5c7e1ad0faa07b631247feb57"
+          },
+          {
+            "bytes": 10499,
+            "local_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "module": "FiniteSetsExt",
+            "sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
+          },
+          {
+            "bytes": 2753,
+            "local_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/external/community-modules/modules/Folds.tla",
+            "module": "Folds",
+            "sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
+          },
+          {
+            "bytes": 11385,
+            "local_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/external/community-modules/modules/Functions.tla",
+            "module": "Functions",
+            "sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
+          },
+          {
+            "bytes": 14634,
+            "local_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/external/community-modules/modules/Graphs.tla",
+            "module": "Graphs",
+            "sha256": "df8e76bd5841dec1e578c68f7b41e65c88e30b2670b188c6f09bd1b534eba135"
+          },
+          {
+            "bytes": 786,
+            "local_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/MCEWD687a.tla",
+            "module": "MCEWD687a",
+            "sha256": "d042d17c49b3acdcaf3edba594df436b7962b077601a20f13a4af5f41522b2c7"
+          },
+          {
+            "bytes": 13843,
+            "local_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/external/community-modules/modules/Relation.tla",
+            "module": "Relation",
+            "sha256": "89807adef4e91e63d1cb54bc91199063ec50c39106aa27373cf49e475dd828af"
+          },
+          {
+            "bytes": 30164,
+            "local_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/external/community-modules/modules/SequencesExt.tla",
+            "module": "SequencesExt",
+            "sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_path": [
+              {
+                "from": "MCEWD687a",
+                "kind": "EXTENDS",
+                "to": "EWD687a"
+              }
+            ],
+            "module": "EWD687a",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 282,
+            "source_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
+            "source_sha256": "9a5e07de75e8c2c4df6a52a2548b7643f102d9b5c7e1ad0faa07b631247feb57",
+            "source_text": "Init == /\\ active = [p \\in Procs |-> p = Leader]"
+          },
+          "next": {
+            "export_path": [
+              {
+                "from": "MCEWD687a",
+                "kind": "EXTENDS",
+                "to": "EWD687a"
+              }
+            ],
+            "module": "EWD687a",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 391,
+            "source_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
+            "source_sha256": "9a5e07de75e8c2c4df6a52a2548b7643f102d9b5c7e1ad0faa07b631247feb57",
+            "source_text": "Next == \\E p \\in Procs : SendMsg(p) \\/ SendAck(p) \\/ RcvMsg(p) \\/ RcvAck(p)"
+          }
+        },
+        "root": {
+          "module": "MCEWD687a",
+          "source_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/MCEWD687a.tla",
+          "source_sha256": "d042d17c49b3acdcaf3edba594df436b7962b077601a20f13a4af5f41522b2c7"
+        },
+        "specification_definition": {
+          "body_end_line": 402,
+          "export_path": [
+            {
+              "from": "MCEWD687a",
+              "kind": "EXTENDS",
+              "to": "EWD687a"
+            }
+          ],
+          "line": 394,
+          "mode": "source_grounded_transitive_configured_spec_export_v1",
+          "module": "EWD687a",
+          "name": "Spec",
+          "resolution": "transitive_unqualified_export",
+          "source_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
+          "source_sha256": "9a5e07de75e8c2c4df6a52a2548b7643f102d9b5c7e1ad0faa07b631247feb57",
+          "text": "Spec == Init /\\ [][Next]_vars /\\ WF_vars(Next)"
+        }
+      },
+      "constants": [
+        "L",
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "domain": "distributed",
+      "manifest_path": "breadth-tasks/ewd687a-diffusing-termination/breadth-task.yaml",
+      "module_name": "MCEWD687a",
+      "package_path": "breadth-tasks/ewd687a-diffusing-termination",
+      "resolved_aliases": {
+        "oracle_init_operator_path": [
+          "Init"
+        ],
+        "oracle_next_operator_path": [
+          "Next"
+        ]
+      },
+      "source_bytes": 786,
+      "source_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/MCEWD687a.tla",
+      "source_sha256": "d042d17c49b3acdcaf3edba594df436b7962b077601a20f13a4af5f41522b2c7",
+      "task_id": "ewd687a-diffusing-termination",
+      "variables": []
+    },
+    {
+      "adapter_outcome": "rejected",
+      "config_local_path": "upstream/specifications/echo/MCEcho.cfg",
+      "config_sha256": "72a84107ba0b85a38578590f2e9d4456cbed88a3cfcd8b4276ca2036843556ef",
+      "config_upstream_path": "specifications/echo/MCEcho.cfg",
+      "constants": [],
+      "domain": "distributed",
+      "manifest_path": "breadth-tasks/echo-wave-checker/breadth-task.yaml",
+      "module_name": "MCEcho",
+      "package_path": "breadth-tasks/echo-wave-checker",
+      "rejection": {
+        "message": "configured specification must begin with canonical Init /\\ [][Next]_state decomposition",
+        "type": "ValueError"
+      },
+      "source_bytes": 1034,
+      "source_path": "breadth-tasks/echo-wave-checker/upstream/specifications/echo/MCEcho.tla",
+      "source_sha256": "505c7e02bec386dd24cd1b0f33e16cbc1b7fe02edda7dd63689ad4172d01c2ac",
+      "task_id": "echo-wave-checker",
+      "variables": []
+    },
+    {
+      "adapter_outcome": "rejected",
+      "config_local_path": "upstream/specifications/dag-consensus/TLCSailfish2.cfg",
+      "config_sha256": "c2e2517d52b97e7dba6bf2296c70bfc4116c1cbfc88f68f48969f8c109236d0f",
+      "config_upstream_path": "specifications/dag-consensus/TLCSailfish2.cfg",
+      "constants": [
+        "n1",
+        "n2",
+        "n3",
+        "n4"
+      ],
+      "domain": "distributed",
+      "manifest_path": "breadth-tasks/sailfish-dag-consensus-checker/breadth-task.yaml",
+      "module_name": "TLCSailfish2",
+      "package_path": "breadth-tasks/sailfish-dag-consensus-checker",
+      "rejection": {
+        "message": "configured specification must begin with canonical Init /\\ [][Next]_state decomposition",
+        "type": "ValueError"
+      },
+      "source_bytes": 1150,
+      "source_path": "breadth-tasks/sailfish-dag-consensus-checker/upstream/specifications/dag-consensus/TLCSailfish2.tla",
+      "source_sha256": "1ecaedb6ea3cf1c42e3039651fe367b0861a418d255560bd1cffd248c77531f3",
+      "task_id": "sailfish-dag-consensus-checker",
+      "variables": [
+        "es",
+        "log",
+        "round",
+        "vs"
+      ]
+    },
+    {
+      "adapter_outcome": "resolved_transitive_unqualified_export",
+      "config_local_path": "upstream/specifications/ewd840/EWD840_json.cfg",
+      "config_sha256": "968c8bb8f600c45afb5e58c788db06b7a454fda7f234cc0b263f1314fb6309eb",
+      "config_upstream_path": "specifications/ewd840/EWD840_json.cfg",
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/specifications/ewd840/EWD840_json.cfg",
+          "sha256": "968c8bb8f600c45afb5e58c788db06b7a454fda7f234cc0b263f1314fb6309eb",
+          "specification": {
+            "directive_line": 3,
+            "line": 3,
+            "name": "Spec",
+            "name_line": 3,
+            "text": "SPECIFICATION Spec"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 8874,
+            "local_path": "breadth-tasks/ewd840-json-trace-export/upstream/specifications/ewd840/EWD840.tla",
+            "module": "EWD840",
+            "sha256": "4a42e8a67c7ecb8425c6e370a5d3b180ad697751128d7b331e778afbcd29b747"
+          },
+          {
+            "bytes": 1323,
+            "local_path": "breadth-tasks/ewd840-json-trace-export/upstream/specifications/ewd840/EWD840_json.tla",
+            "module": "EWD840_json",
+            "sha256": "c0a4dca40a55ab18fc2c32bd1352905ed025ea5e047862401bb3f4afcaf08801"
+          },
+          {
+            "bytes": 2288,
+            "local_path": "breadth-tasks/ewd840-json-trace-export/upstream/specifications/ewd840/SyncTerminationDetection.tla",
+            "module": "SyncTerminationDetection",
+            "sha256": "3626ab87e7431a7c07cf0f92b442fdf38363e6d7a9928f2391476c54a1e4fb2e"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_path": [
+              {
+                "from": "EWD840_json",
+                "kind": "EXTENDS",
+                "to": "EWD840"
+              }
+            ],
+            "module": "EWD840",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 28,
+            "source_path": "breadth-tasks/ewd840-json-trace-export/upstream/specifications/ewd840/EWD840.tla",
+            "source_sha256": "4a42e8a67c7ecb8425c6e370a5d3b180ad697751128d7b331e778afbcd29b747",
+            "source_text": "Init =="
+          },
+          "next": {
+            "export_path": [
+              {
+                "from": "EWD840_json",
+                "kind": "EXTENDS",
+                "to": "EWD840"
+              }
+            ],
+            "module": "EWD840",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 98,
+            "source_path": "breadth-tasks/ewd840-json-trace-export/upstream/specifications/ewd840/EWD840.tla",
+            "source_sha256": "4a42e8a67c7ecb8425c6e370a5d3b180ad697751128d7b331e778afbcd29b747",
+            "source_text": "Next == System \\/ Environment"
+          }
+        },
+        "root": {
+          "module": "EWD840_json",
+          "source_path": "breadth-tasks/ewd840-json-trace-export/upstream/specifications/ewd840/EWD840_json.tla",
+          "source_sha256": "c0a4dca40a55ab18fc2c32bd1352905ed025ea5e047862401bb3f4afcaf08801"
+        },
+        "specification_definition": {
+          "body_end_line": 108,
+          "export_path": [
+            {
+              "from": "EWD840_json",
+              "kind": "EXTENDS",
+              "to": "EWD840"
+            }
+          ],
+          "line": 102,
+          "mode": "source_grounded_transitive_configured_spec_export_v1",
+          "module": "EWD840",
+          "name": "Spec",
+          "resolution": "transitive_unqualified_export",
+          "source_path": "breadth-tasks/ewd840-json-trace-export/upstream/specifications/ewd840/EWD840.tla",
+          "source_sha256": "4a42e8a67c7ecb8425c6e370a5d3b180ad697751128d7b331e778afbcd29b747",
+          "text": "Spec == Init /\\ [][Next]_vars /\\ WF_vars(System)"
+        }
+      },
+      "constants": [],
+      "domain": "distributed",
+      "manifest_path": "breadth-tasks/ewd840-json-trace-export/breadth-task.yaml",
+      "module_name": "EWD840_json",
+      "package_path": "breadth-tasks/ewd840-json-trace-export",
+      "resolved_aliases": {
+        "oracle_init_operator_path": [
+          "Init"
+        ],
+        "oracle_next_operator_path": [
+          "Next"
+        ]
+      },
+      "source_bytes": 1323,
+      "source_path": "breadth-tasks/ewd840-json-trace-export/upstream/specifications/ewd840/EWD840_json.tla",
+      "source_sha256": "c0a4dca40a55ab18fc2c32bd1352905ed025ea5e047862401bb3f4afcaf08801",
+      "task_id": "ewd840-json-trace-export",
+      "variables": []
+    },
+    {
+      "adapter_outcome": "rejected",
+      "config_local_path": "upstream/specifications/Disruptor/APDisruptor_SPMC.cfg",
+      "config_sha256": "50dd4ce685423dd63d0bf0a96739356bb2eb833c317c16920d6b86d4e7d1f393",
+      "config_upstream_path": "specifications/Disruptor/APDisruptor_SPMC.cfg",
+      "constants": [
+        "MaxPublished",
+        "NULL",
+        "Readers",
+        "Size",
+        "Writers"
+      ],
+      "domain": "concurrent",
+      "manifest_path": "breadth-tasks/disruptor-spmc-apalache/breadth-task.yaml",
+      "module_name": "APDisruptor_SPMC",
+      "package_path": "breadth-tasks/disruptor-spmc-apalache",
+      "rejection": {
+        "message": "config must contain exactly one SPECIFICATION directive",
+        "type": "ValueError"
+      },
+      "source_bytes": 1467,
+      "source_path": "breadth-tasks/disruptor-spmc-apalache/upstream/specifications/Disruptor/APDisruptor_SPMC.tla",
+      "source_sha256": "08d0de05055752ef3dcd8c484992c330180dfd2738d62922c61c5f78e8315e72",
+      "task_id": "disruptor-spmc-apalache",
+      "variables": [
+        "consumed",
+        "pc",
+        "published",
+        "read",
+        "ringbuffer"
+      ]
+    },
+    {
+      "adapter_outcome": "resolved_transitive_unqualified_export",
+      "config_local_path": "upstream/specifications/c1cs/APc1cs.cfg",
+      "config_sha256": "66da9a9c13e1f1d22c238460fbf381c438961ecc073ee6b225a6b358671da0ff",
+      "config_upstream_path": "specifications/c1cs/APc1cs.cfg",
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/specifications/c1cs/APc1cs.cfg",
+          "sha256": "66da9a9c13e1f1d22c238460fbf381c438961ecc073ee6b225a6b358671da0ff",
+          "specification": {
+            "directive_line": 14,
+            "line": 14,
+            "name": "Spec",
+            "name_line": 14,
+            "text": "SPECIFICATION Spec"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 1493,
+            "local_path": "breadth-tasks/one-communication-step-consensus/upstream/specifications/c1cs/APc1cs.tla",
+            "module": "APc1cs",
+            "sha256": "d09488e62cdf94f7313e62e521cea9d7b62150cd4ce457659d3435dbc6e90270"
+          },
+          {
+            "bytes": 9467,
+            "local_path": "breadth-tasks/one-communication-step-consensus/upstream/specifications/c1cs/c1cs.tla",
+            "module": "c1cs",
+            "sha256": "ee222e8a5a7defc2d449ec30ee24053036560b6b7f1107ab2ab115427fb53af0"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_path": [
+              {
+                "from": "APc1cs",
+                "kind": "INSTANCE",
+                "to": "c1cs"
+              }
+            ],
+            "module": "c1cs",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 41,
+            "source_path": "breadth-tasks/one-communication-step-consensus/upstream/specifications/c1cs/c1cs.tla",
+            "source_sha256": "ee222e8a5a7defc2d449ec30ee24053036560b6b7f1107ab2ab115427fb53af0",
+            "source_text": "Init =="
+          },
+          "next": {
+            "export_path": [
+              {
+                "from": "APc1cs",
+                "kind": "INSTANCE",
+                "to": "c1cs"
+              }
+            ],
+            "module": "c1cs",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 106,
+            "source_path": "breadth-tasks/one-communication-step-consensus/upstream/specifications/c1cs/c1cs.tla",
+            "source_sha256": "ee222e8a5a7defc2d449ec30ee24053036560b6b7f1107ab2ab115427fb53af0",
+            "source_text": "Next =="
+          }
+        },
+        "root": {
+          "module": "APc1cs",
+          "source_path": "breadth-tasks/one-communication-step-consensus/upstream/specifications/c1cs/APc1cs.tla",
+          "source_sha256": "d09488e62cdf94f7313e62e521cea9d7b62150cd4ce457659d3435dbc6e90270"
+        },
+        "specification_definition": {
+          "body_end_line": 119,
+          "export_path": [
+            {
+              "from": "APc1cs",
+              "kind": "INSTANCE",
+              "to": "c1cs"
+            }
+          ],
+          "line": 114,
+          "mode": "source_grounded_transitive_configured_spec_export_v1",
+          "module": "c1cs",
+          "name": "Spec",
+          "resolution": "transitive_unqualified_export",
+          "source_path": "breadth-tasks/one-communication-step-consensus/upstream/specifications/c1cs/c1cs.tla",
+          "source_sha256": "ee222e8a5a7defc2d449ec30ee24053036560b6b7f1107ab2ab115427fb53af0",
+          "text": "Spec == Init /\\ [][Next]_<< pc, v, dValue, bcastMsg, rcvdMsg >>"
+        }
+      },
+      "constants": [
+        "Bottom",
+        "F",
+        "N",
+        "T",
+        "Values"
+      ],
+      "domain": "distributed",
+      "manifest_path": "breadth-tasks/one-communication-step-consensus/breadth-task.yaml",
+      "module_name": "APc1cs",
+      "package_path": "breadth-tasks/one-communication-step-consensus",
+      "resolved_aliases": {
+        "oracle_init_operator_path": [
+          "Init"
+        ],
+        "oracle_next_operator_path": [
+          "Next"
+        ]
+      },
+      "source_bytes": 1493,
+      "source_path": "breadth-tasks/one-communication-step-consensus/upstream/specifications/c1cs/APc1cs.tla",
+      "source_sha256": "d09488e62cdf94f7313e62e521cea9d7b62150cd4ce457659d3435dbc6e90270",
+      "task_id": "one-communication-step-consensus",
+      "variables": [
+        "bcastMsg",
+        "dValue",
+        "pc",
+        "rcvdMsg",
+        "v"
+      ]
+    },
+    {
+      "adapter_outcome": "rejected",
+      "config_local_path": "upstream/specifications/Disruptor/APDisruptor_MPMC.cfg",
+      "config_sha256": "50dd4ce685423dd63d0bf0a96739356bb2eb833c317c16920d6b86d4e7d1f393",
+      "config_upstream_path": "specifications/Disruptor/APDisruptor_MPMC.cfg",
+      "constants": [
+        "MaxPublished",
+        "NULL",
+        "Readers",
+        "Size",
+        "Writers"
+      ],
+      "domain": "concurrent",
+      "manifest_path": "breadth-tasks/disruptor-mpmc-apalache/breadth-task.yaml",
+      "module_name": "APDisruptor_MPMC",
+      "package_path": "breadth-tasks/disruptor-mpmc-apalache",
+      "rejection": {
+        "message": "config must contain exactly one SPECIFICATION directive",
+        "type": "ValueError"
+      },
+      "source_bytes": 1595,
+      "source_path": "breadth-tasks/disruptor-mpmc-apalache/upstream/specifications/Disruptor/APDisruptor_MPMC.tla",
+      "source_sha256": "67c508197e5edeec64621f52b3625e912cce9a1110c6bb312dedc6b8669f56fc",
+      "task_id": "disruptor-mpmc-apalache",
+      "variables": [
+        "claimed_sequence",
+        "consumed",
+        "next_sequence",
+        "pc",
+        "published",
+        "read",
+        "ringbuffer"
+      ]
+    },
+    {
+      "adapter_outcome": "resolved_transitive_unqualified_export",
+      "config_local_path": "upstream/specifications/MultiPaxos-SMR/MultiPaxos_MC.cfg",
+      "config_sha256": "2cf1e16aed3eb93b8f3e7d285a52974001ee86f510c842bb4030d50de2a8fb4a",
+      "config_upstream_path": "specifications/MultiPaxos-SMR/MultiPaxos_MC.cfg",
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/specifications/MultiPaxos-SMR/MultiPaxos_MC.cfg",
+          "sha256": "2cf1e16aed3eb93b8f3e7d285a52974001ee86f510c842bb4030d50de2a8fb4a",
+          "specification": {
+            "directive_line": 1,
+            "line": 1,
+            "name": "Spec",
+            "name_line": 1,
+            "text": "SPECIFICATION Spec"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 27488,
+            "local_path": "breadth-tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos.tla",
+            "module": "MultiPaxos",
+            "sha256": "80990b9d19381fd8d21290e5a5002727eff56f35f87d0b04eda3126c60dca9d6"
+          },
+          {
+            "bytes": 2322,
+            "local_path": "breadth-tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos_MC.tla",
+            "module": "MultiPaxos_MC",
+            "sha256": "de29fa4029bb0f678ce5b325faa273397a18b91f867d72cf20f3b6dd9925beee"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_path": [
+              {
+                "from": "MultiPaxos_MC",
+                "kind": "EXTENDS",
+                "to": "MultiPaxos"
+              }
+            ],
+            "module": "MultiPaxos",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 452,
+            "source_path": "breadth-tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos.tla",
+            "source_sha256": "80990b9d19381fd8d21290e5a5002727eff56f35f87d0b04eda3126c60dca9d6",
+            "source_text": "Init == (* Global variables *)"
+          },
+          "next": {
+            "export_path": [
+              {
+                "from": "MultiPaxos_MC",
+                "kind": "EXTENDS",
+                "to": "MultiPaxos"
+              }
+            ],
+            "module": "MultiPaxos",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 576,
+            "source_path": "breadth-tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos.tla",
+            "source_sha256": "80990b9d19381fd8d21290e5a5002727eff56f35f87d0b04eda3126c60dca9d6",
+            "source_text": "Next == (\\E self \\in Replicas: Replica(self))"
+          }
+        },
+        "root": {
+          "module": "MultiPaxos_MC",
+          "source_path": "breadth-tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos_MC.tla",
+          "source_sha256": "de29fa4029bb0f678ce5b325faa273397a18b91f867d72cf20f3b6dd9925beee"
+        },
+        "specification_definition": {
+          "body_end_line": 580,
+          "export_path": [
+            {
+              "from": "MultiPaxos_MC",
+              "kind": "EXTENDS",
+              "to": "MultiPaxos"
+            }
+          ],
+          "line": 579,
+          "mode": "source_grounded_transitive_configured_spec_export_v1",
+          "module": "MultiPaxos",
+          "name": "Spec",
+          "resolution": "transitive_unqualified_export",
+          "source_path": "breadth-tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos.tla",
+          "source_sha256": "80990b9d19381fd8d21290e5a5002727eff56f35f87d0b04eda3126c60dca9d6",
+          "text": "Spec == Init /\\ [][Next]_vars"
+        }
+      },
+      "constants": [],
+      "domain": "distributed",
+      "manifest_path": "breadth-tasks/practical-smr-multipaxos/breadth-task.yaml",
+      "module_name": "MultiPaxos_MC",
+      "package_path": "breadth-tasks/practical-smr-multipaxos",
+      "resolved_aliases": {
+        "oracle_init_operator_path": [
+          "Init"
+        ],
+        "oracle_next_operator_path": [
+          "Next"
+        ]
+      },
+      "source_bytes": 2322,
+      "source_path": "breadth-tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos_MC.tla",
+      "source_sha256": "de29fa4029bb0f678ce5b325faa273397a18b91f867d72cf20f3b6dd9925beee",
+      "task_id": "practical-smr-multipaxos",
+      "variables": []
+    },
+    {
+      "adapter_outcome": "resolved_transitive_unqualified_export",
+      "config_local_path": "upstream/specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.cfg",
+      "config_sha256": "70e81dc54d02f8c23b64858f1cf943a0834d1eeaef3e170622b4c460d0c13ffd",
+      "config_upstream_path": "specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.cfg",
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.cfg",
+          "sha256": "70e81dc54d02f8c23b64858f1cf943a0834d1eeaef3e170622b4c460d0c13ffd",
+          "specification": {
+            "directive_line": 1,
+            "line": 1,
+            "name": "Spec",
+            "name_line": 1,
+            "text": "SPECIFICATION Spec"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 4787,
+            "local_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.tla",
+            "module": "MCWriteThroughCache",
+            "sha256": "e17b34c769b096b638fa472198b9e52490145dd02ef3eff66b8fa00b0c734019"
+          },
+          {
+            "bytes": 951,
+            "local_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MemoryInterface.tla",
+            "module": "MemoryInterface",
+            "sha256": "cb496258606d5323b1a8f1f4450460a676df68ca0f945764ac80e763078d2e5a"
+          },
+          {
+            "bytes": 7005,
+            "local_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
+            "module": "WriteThroughCacheInstanced",
+            "sha256": "a150af608ff518b9b72bf9ceae5202bd984ed3c5de44f86a52117988cd300dd8"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_path": [
+              {
+                "from": "MCWriteThroughCache",
+                "kind": "EXTENDS",
+                "to": "WriteThroughCacheInstanced"
+              }
+            ],
+            "module": "WriteThroughCacheInstanced",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 70,
+            "source_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
+            "source_sha256": "a150af608ff518b9b72bf9ceae5202bd984ed3c5de44f86a52117988cd300dd8",
+            "source_text": "Init == /\\ M_IInit"
+          },
+          "next": {
+            "export_path": [
+              {
+                "from": "MCWriteThroughCache",
+                "kind": "EXTENDS",
+                "to": "WriteThroughCacheInstanced"
+              }
+            ],
+            "module": "WriteThroughCacheInstanced",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 143,
+            "source_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
+            "source_sha256": "a150af608ff518b9b72bf9ceae5202bd984ed3c5de44f86a52117988cd300dd8",
+            "source_text": "Next == \\/ \\E p\\in Proc : \\/ Req(p) \\/ Rsp(p)"
+          }
+        },
+        "root": {
+          "module": "MCWriteThroughCache",
+          "source_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.tla",
+          "source_sha256": "e17b34c769b096b638fa472198b9e52490145dd02ef3eff66b8fa00b0c734019"
+        },
+        "specification_definition": {
+          "body_end_line": 159,
+          "export_path": [
+            {
+              "from": "MCWriteThroughCache",
+              "kind": "EXTENDS",
+              "to": "WriteThroughCacheInstanced"
+            }
+          ],
+          "line": 148,
+          "mode": "source_grounded_transitive_configured_spec_export_v1",
+          "module": "WriteThroughCacheInstanced",
+          "name": "Spec",
+          "resolution": "transitive_unqualified_export",
+          "source_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
+          "source_sha256": "a150af608ff518b9b72bf9ceae5202bd984ed3c5de44f86a52117988cd300dd8",
+          "text": "Spec =="
+        }
+      },
+      "constants": [],
+      "domain": "concurrent",
+      "manifest_path": "breadth-tasks/write-through-cache-refinement/breadth-task.yaml",
+      "module_name": "MCWriteThroughCache",
+      "package_path": "breadth-tasks/write-through-cache-refinement",
+      "resolved_aliases": {
+        "oracle_init_operator_path": [
+          "Init"
+        ],
+        "oracle_next_operator_path": [
+          "Next"
+        ]
+      },
+      "source_bytes": 4787,
+      "source_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.tla",
+      "source_sha256": "e17b34c769b096b638fa472198b9e52490145dd02ef3eff66b8fa00b0c734019",
+      "task_id": "write-through-cache-refinement",
+      "variables": []
+    }
+  ]
+}
