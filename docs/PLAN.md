@@ -1386,6 +1386,14 @@ registry is authoritative for provenance.
   directions. No task passes bounded equivalence, and no official score is
   reported. Full evidence is in
   `docs/calibration/early-hard3-fable-seed1-2m.md`.
+- [x] Run Sol seed 1 on exact-bound nonblocking atomic commit with the generous
+  profile. It reaches 2,411,062 measured tokens in 727.663 seconds and is
+  stopped by the two-million-token cap after 29 tool calls. Its candidate is
+  SANY/TLC-clean but omits required `Init` and `Next` names, so both semantic
+  wrappers stop before comparison. This is a resource/API diagnostic, not a
+  correctness result. The evidence shows that the token cap must be raised
+  and retested before the official schedule is frozen. Full evidence is in
+  `docs/calibration/nonblocking-atomic-commit-sol-seed1-2m.md`.
 - [x] A post-attestation provider transport failure was excluded and rerun in
   the same seed slot.
 - [x] First artifact-only frontier semantic smoke evaluation completed before

@@ -2,6 +2,8 @@ import json
 import importlib.util
 from pathlib import Path
 
+import pytest
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location(
@@ -150,3 +152,54 @@ def test_token_limit_with_unassessed_semantic_file_is_agent_error(
         ),
     }
     assert result["bounded_semantic_diagnostic"]["semantic_pass"] is None
+
+
+@pytest.mark.parametrize(
+    ("termination_reason", "expected_status"),
+    [
+        ("token_limit", "agent_error"),
+        ("tool_call_limit", "agent_error"),
+        ("wall_time", "timeout"),
+        ("wall_time_limit", "timeout"),
+    ],
+)
+def test_agent_completed_does_not_override_unassessed_resource_limit(
+    tmp_path: Path,
+    termination_reason: str,
+    expected_status: str,
+) -> None:
+    candidate = _write(tmp_path / "Solution.tla", "---- MODULE Solution ----\n====\n")
+    trajectory = _write(tmp_path / "trajectory.jsonl", "{}\n")
+    stderr = _write(tmp_path / "stderr.log", "")
+    run = {
+        "task_id": "task",
+        "run_id": "run",
+        "agent": "codex",
+        "model": "gpt-5.6-sol",
+        "run_seed": 1,
+        "agent_completed": True,
+        "termination_reason": termination_reason,
+        "duration_seconds": 10,
+        "tokens_used": 2_000_001,
+        "tool_calls": 301,
+        "usage_verified": True,
+        "budget_compliant": False,
+        "limits": {},
+        "docker_resources": {},
+    }
+
+    result = build_diagnostic(
+        run,
+        raw_run_path="registry/raw.json",
+        raw_run_sha256="a" * 64,
+        semantic=None,
+        semantic_path=None,
+        trajectory_path=trajectory,
+        stderr_path=stderr,
+        candidate_path=candidate,
+    )
+
+    assert result["status"] == expected_status
+    assert result["semantic_equivalence_assessed"] is False
+    assert result["failure"]["stage"] == "resource_budget"
+    assert result["failure"]["code"] == termination_reason

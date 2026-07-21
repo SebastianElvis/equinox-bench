@@ -12,6 +12,13 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
+RESOURCE_LIMIT_TERMINATIONS = {
+    "token_limit",
+    "tool_call_limit",
+    "wall_time",
+    "wall_time_limit",
+}
+WALL_TIME_TERMINATIONS = {"wall_time", "wall_time_limit"}
 
 
 def _sha256(path: Path) -> str:
@@ -63,10 +70,14 @@ def build_diagnostic(
     provider_error = _provider_error(trajectory_path)
     if provider_error:
         status = "infrastructure_error"
-    elif semantic_assessed or run.get("agent_completed") is True:
+    elif semantic_assessed:
         status = "completed"
-    elif termination == "wall_time":
+    elif termination in WALL_TIME_TERMINATIONS:
         status = "timeout"
+    elif termination in RESOURCE_LIMIT_TERMINATIONS:
+        status = "agent_error"
+    elif run.get("agent_completed") is True:
+        status = "completed"
     else:
         status = "agent_error"
 
@@ -117,7 +128,7 @@ def build_diagnostic(
             failure_message = (
                 "The provider connection closed before a candidate was produced."
             )
-        elif termination in {"token_limit", "tool_call_limit", "wall_time"}:
+        elif termination in RESOURCE_LIMIT_TERMINATIONS:
             failure_stage = "resource_budget"
             failure_code = termination
             failure_message = (
