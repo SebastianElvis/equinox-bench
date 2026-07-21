@@ -5,22 +5,18 @@
 The current evaluator image is:
 
 ```text
-tla-agent-bench@sha256:7333fbce28926b4835304cffeaf0ad1dbe4fbba01cb7419acbae876d398f8f69
+tla-agent-bench@sha256:57513699e30975ae45017c8ea5046f37af9303035fb791672d26e6c887cc4444
 ```
 
 Its Docker image ID and local repository digest are the same SHA-256 value.
-The image is also tagged `tla-agent-bench:refinement-budget` and
-`tla-agent-bench:local`. It was built on 2026-07-19 from evaluator source
-commit `164023f` (`Budget generated refinement compositions`).
+The image is tagged `tla-agent-bench:local` and
+`tla-agent-bench:semantic-current`. It was built on 2026-07-22 from source
+commit `160a7fc` (`Record full generous diagnostic lifecycle`).
 
-This pin replaces
-`sha256:978292d42f94bc8f1be38665fec1d997085e267d893c10fc43d83d78e383f9f6`.
-The current image retains that version's task-derived outer deadline, named
-container cleanup, observable type contracts, and deterministic state-count
-aggregation. It additionally forwards the requested TLC worker count through
-the Docker boundary and gives evaluator-generated candidate/oracle refinement
-compositions twice the task's small-stage timeout. The candidate and oracle
-small executions themselves retain the task's strict declared timeout.
+This pin replaces the historical local image
+`sha256:7333fbce28926b4835304cffeaf0ad1dbe4fbba01cb7419acbae876d398f8f69`.
+The current image includes the latest semantic evaluator, breadth-agent runner,
+diagnostic resource controls, and deterministic lifecycle support from HEAD.
 
 ## Toolchain contents
 
@@ -38,16 +34,16 @@ capabilities, a PID limit, and explicit CPU and memory limits.
 ## Reproduction and inspection
 
 ```sh
-git checkout 164023f
-docker build -f docker/Dockerfile -t tla-agent-bench:refinement-budget .
-docker image inspect tla-agent-bench:refinement-budget --format '{{.Id}}'
-docker tag tla-agent-bench:refinement-budget tla-agent-bench:local
+git checkout 160a7fc
+docker build -f docker/Dockerfile -t tla-agent-bench:local .
+docker tag tla-agent-bench:local tla-agent-bench:semantic-current
+docker image inspect tla-agent-bench:local --format '{{.Id}}'
 ```
 
 The expected inspection result is:
 
 ```text
-sha256:7333fbce28926b4835304cffeaf0ad1dbe4fbba01cb7419acbae876d398f8f69
+sha256:57513699e30975ae45017c8ea5046f37af9303035fb791672d26e6c887cc4444
 ```
 
 The sandbox, agent-runner, toolchain, contract, curation, registry, result,
