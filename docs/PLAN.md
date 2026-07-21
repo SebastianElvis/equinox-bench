@@ -1245,6 +1245,12 @@ the entire benchmark is finished.
   diagnostics: 6 expected counterexamples, 16 general adapters, 16
   high-resource retries, 4 source defects, and 1 pinned-tool incompatibility.
   The last two classes define the remaining five replacement slots.
+- [x] Refresh the per-task lifecycle after the replacements. Source runtime
+  verification rises from 100 to 107 tasks; 43 remain bounded-config-only.
+  Simple diagnostics are partial for 107 and fail for 43, with required-action
+  reachability still explicitly `not_run` for all 150. Exact bindings remain
+  53, contracts remain 75, replacement searches fall from 12 to 5, and zero
+  tasks are officially eligible.
 - [x] The fast-fill phase is complete: all 150 selected tasks are source-ready
   and all source-ineligible placeholders are replaced. Run the first complete
   pass@1 immediately after all exact semantic bindings are validated, and
