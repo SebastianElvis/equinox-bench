@@ -923,6 +923,14 @@ the entire benchmark is finished.
   neutral evaluator-infrastructure results because their configs have no usable
   `SPECIFICATION` directive. The registry records 44 exact passes, 2 exact
   infrastructure stops, and 20 legacy passes needing review.
+- [x] Probe seven more exact configured bindings. The unchanged multiple-
+  consumer queue, SNS swap, Byzantine-core, and teaching-concurrency sources
+  pass both behavioral directions. CCF multi-node consistency and CF1S reach
+  the 60-second diagnostic limit and remain neutral timeout work. Bounded
+  B-tree needs a source-grounded nullary override before its exact config can
+  be connected, so it is recorded as evaluator infrastructure rather than a
+  semantic failure. The exact-config setup boundary now also catches these
+  later binding-stage adapter errors without hiding them.
 - [x] Raise the agent budget after the first Fable 5 exact-binding diagnostic.
   Two of its first three candidates passed bounded semantic identity but used
   258,448 and 272,954 accounted tokens, above the old 250,000-token limit.

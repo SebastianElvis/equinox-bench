@@ -319,3 +319,29 @@ def test_missing_specification_has_a_safe_setup_error() -> None:
         "The pinned TLC configuration does not contain exactly one usable "
         "SPECIFICATION directive."
     )
+
+
+def test_late_exact_config_binding_failure_is_neutral(monkeypatch) -> None:
+    module = _module()
+
+    def fail_binding(*args, **kwargs):
+        raise ValueError("root operator requires the nullary override retry: MISSING")
+
+    monkeypatch.setattr(module, "infer_audited_config_bindings", fail_binding)
+    report = module.build_report(
+        image="unused:test",
+        timeout_seconds=60,
+        probe_count=1,
+        frozen_input=ROOT / "registry/declared-surface-aiorwlock-exact-config-v1.json",
+        frozen_task_ids=["aiorwlock-current-production"],
+        audited_config_binding_retry=True,
+        audited_configured_spec_alias_retry=True,
+        audited_exact_config_semantics=True,
+    )
+    module.validate_report(report)
+
+    task = report["tasks"][0]
+    assert task["classification"] == "evaluator_infrastructure"
+    assert task["error_code"] == "exact_config_setup_unsupported"
+    assert task["semantic_pass"] is None
+    assert task["official_pass"] is None

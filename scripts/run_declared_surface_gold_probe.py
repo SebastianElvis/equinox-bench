@@ -4181,34 +4181,42 @@ def build_report(
                 result["selection_rank"] = rank
                 results.append(result)
                 continue
-        if audited_nullary_self_override_retry:
-            overrides, evidence = infer_audited_nullary_self_overrides(probe)
-            probe = {
-                **probe,
-                "nullary_operator_overrides": overrides,
-                "nullary_operator_override_evidence": evidence,
-            }
-        elif audited_nullary_model_value_override_retry:
-            overrides, evidence = infer_audited_nullary_model_value_overrides(
-                probe
-            )
-            probe = {
-                **probe,
-                "nullary_operator_overrides": overrides,
-                "nullary_operator_override_evidence": evidence,
-            }
-        elif audited_config_binding_retry:
-            bindings, evidence = infer_audited_config_bindings(
-                probe,
-                configured_behavior_substitutions=probe.get(
-                    "configured_behavior_substitutions", {}
-                ),
-            )
-            probe = {
-                **probe,
-                **bindings,
-                "config_binding_evidence": evidence,
-            }
+        try:
+            if audited_nullary_self_override_retry:
+                overrides, evidence = infer_audited_nullary_self_overrides(probe)
+                probe = {
+                    **probe,
+                    "nullary_operator_overrides": overrides,
+                    "nullary_operator_override_evidence": evidence,
+                }
+            elif audited_nullary_model_value_override_retry:
+                overrides, evidence = infer_audited_nullary_model_value_overrides(
+                    probe
+                )
+                probe = {
+                    **probe,
+                    "nullary_operator_overrides": overrides,
+                    "nullary_operator_override_evidence": evidence,
+                }
+            elif audited_config_binding_retry:
+                bindings, evidence = infer_audited_config_bindings(
+                    probe,
+                    configured_behavior_substitutions=probe.get(
+                        "configured_behavior_substitutions", {}
+                    ),
+                )
+                probe = {
+                    **probe,
+                    **bindings,
+                    "config_binding_evidence": evidence,
+                }
+        except ValueError as error:
+            if not audited_exact_config_semantics:
+                raise
+            result = exact_config_setup_failure_record(probe, error)
+            result["selection_rank"] = rank
+            results.append(result)
+            continue
         result = run_one(
             probe,
             image=image,

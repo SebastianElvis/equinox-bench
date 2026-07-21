@@ -1,0 +1,351 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": false,
+    "audited_config_binding_retry": true,
+    "audited_configured_spec_alias_retry": true,
+    "audited_exact_config_semantics": true,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "audited_timeout_retry": false,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "configured_spec_alias_policy": "source_grounded_configured_spec_alias_v1",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_retry_policy": "disabled",
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-22",
+  "official_pass": null,
+  "probe_version": "declared-surface-dfinity-sns-swap-exact-config-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "9405d4fcf1f0652a3aa690d1d9e6b6ecc74be8e42e52da9d5e1935802d63ccc0",
+    "classification": "high_confidence_declared_surface",
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "explicit_task_ids": null,
+    "frozen_input": "registry/declared-surface-explicit-dfinity-two-v2.json",
+    "frozen_input_sha256": "75f4168d9c5f2a8d91209cce4d7097decfcedcf9ecdf6d624fdcd7e92aa1e5c4",
+    "frozen_task_ids": [
+      "dfinity-sns-swap"
+    ],
+    "init_next_resolution_policy": "source_grounded_configured_spec_alias_v1",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "high_confidence_declared_surface_only"
+  },
+  "summary": {
+    "by_classification": {
+      "pass": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "candidate_action_constraints": [],
+      "candidate_init_operator_path": [
+        "Init"
+      ],
+      "candidate_next_operator_path": [
+        "Next"
+      ],
+      "candidate_state_constraints": [],
+      "classification": "pass",
+      "config_binding_evidence": {
+        "assignments": [],
+        "config_local_path": "upstream/tla/sns-swap/Swap.cfg",
+        "config_sha256": "1d3f7ef472463ef487f581e56d4ded48389912a988165349d6bf011348e658d4",
+        "direct_local_modules": [
+          {
+            "module": "Functions",
+            "source_path": "breadth-tasks/dfinity-sns-swap/upstream/tla/ledger-archive/Functions.tla",
+            "source_sha256": "f011ab68a14e2c7f5af19c69a7d9005a4dbb8b953653c9d10c590c28b4837c20"
+          },
+          {
+            "module": "FiniteSetsExt",
+            "source_path": "breadth-tasks/dfinity-sns-swap/upstream/tla/ledger-archive/FiniteSetsExt.tla",
+            "source_sha256": "934d904da22191cabced82cff7343013b4472f77d60e498590203800d3abdd54"
+          },
+          {
+            "module": "SequencesExt",
+            "source_path": "breadth-tasks/dfinity-sns-swap/upstream/tla/ledger-archive/SequencesExt.tla",
+            "source_sha256": "5fb2e7442092115dcf7c1b6414dd3de92787cd324fea1fef3bbc0d410de2d6a7"
+          }
+        ],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "Swap",
+            "source_path": "breadth-tasks/dfinity-sns-swap/upstream/tla/sns-swap/Swap.tla",
+            "source_sha256": "3b393556ce1e320585d21561e6c876dedbb9dfccacdc0bbfd45098ada5b493d8"
+          },
+          {
+            "module": "Functions",
+            "source_path": "breadth-tasks/dfinity-sns-swap/upstream/tla/ledger-archive/Functions.tla",
+            "source_sha256": "f011ab68a14e2c7f5af19c69a7d9005a4dbb8b953653c9d10c590c28b4837c20"
+          },
+          {
+            "module": "FiniteSetsExt",
+            "source_path": "breadth-tasks/dfinity-sns-swap/upstream/tla/ledger-archive/FiniteSetsExt.tla",
+            "source_sha256": "934d904da22191cabced82cff7343013b4472f77d60e498590203800d3abdd54"
+          },
+          {
+            "module": "SequencesExt",
+            "source_path": "breadth-tasks/dfinity-sns-swap/upstream/tla/ledger-archive/SequencesExt.tla",
+            "source_sha256": "5fb2e7442092115dcf7c1b6414dd3de92787cd324fea1fef3bbc0d410de2d6a7"
+          }
+        ],
+        "scanned_local_modules": [
+          {
+            "module": "FiniteSetsExt",
+            "source_path": "breadth-tasks/dfinity-sns-swap/upstream/tla/ledger-archive/FiniteSetsExt.tla",
+            "source_sha256": "934d904da22191cabced82cff7343013b4472f77d60e498590203800d3abdd54"
+          },
+          {
+            "module": "Folds",
+            "source_path": "breadth-tasks/dfinity-sns-swap/upstream/tla/ledger-archive/Folds.tla",
+            "source_sha256": "96e23360c9a51dd3fa0304e9496fc398ebee8b6b115f81fc8387e6d70af99506"
+          },
+          {
+            "module": "Functions",
+            "source_path": "breadth-tasks/dfinity-sns-swap/upstream/tla/ledger-archive/Functions.tla",
+            "source_sha256": "f011ab68a14e2c7f5af19c69a7d9005a4dbb8b953653c9d10c590c28b4837c20"
+          },
+          {
+            "module": "SequencesExt",
+            "source_path": "breadth-tasks/dfinity-sns-swap/upstream/tla/ledger-archive/SequencesExt.tla",
+            "source_sha256": "5fb2e7442092115dcf7c1b6414dd3de92787cd324fea1fef3bbc0d410de2d6a7"
+          },
+          {
+            "module": "Swap",
+            "source_path": "breadth-tasks/dfinity-sns-swap/upstream/tla/sns-swap/Swap.tla",
+            "source_sha256": "3b393556ce1e320585d21561e6c876dedbb9dfccacdc0bbfd45098ada5b493d8"
+          }
+        ],
+        "source_path": "breadth-tasks/dfinity-sns-swap/upstream/tla/sns-swap/Swap.tla",
+        "source_sha256": "3b393556ce1e320585d21561e6c876dedbb9dfccacdc0bbfd45098ada5b493d8"
+      },
+      "config_local_path": "upstream/tla/sns-swap/Swap.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_substitutions": {},
+      "config_sha256": "1d3f7ef472463ef487f581e56d4ded48389912a988165349d6bf011348e658d4",
+      "config_upstream_path": "tla/sns-swap/Swap.cfg",
+      "configured_behavior_substitutions": {},
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/tla/sns-swap/Swap.cfg",
+          "sha256": "1d3f7ef472463ef487f581e56d4ded48389912a988165349d6bf011348e658d4",
+          "specification": {
+            "directive_line": 33,
+            "line": 33,
+            "name": "Spec_Liveness",
+            "name_line": 33,
+            "text": "SPECIFICATION Spec_Liveness"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 8163,
+            "local_path": "breadth-tasks/dfinity-sns-swap/upstream/tla/ledger-archive/FiniteSetsExt.tla",
+            "module": "FiniteSetsExt",
+            "sha256": "934d904da22191cabced82cff7343013b4472f77d60e498590203800d3abdd54"
+          },
+          {
+            "bytes": 2089,
+            "local_path": "breadth-tasks/dfinity-sns-swap/upstream/tla/ledger-archive/Folds.tla",
+            "module": "Folds",
+            "sha256": "96e23360c9a51dd3fa0304e9496fc398ebee8b6b115f81fc8387e6d70af99506"
+          },
+          {
+            "bytes": 7241,
+            "local_path": "breadth-tasks/dfinity-sns-swap/upstream/tla/ledger-archive/Functions.tla",
+            "module": "Functions",
+            "sha256": "f011ab68a14e2c7f5af19c69a7d9005a4dbb8b953653c9d10c590c28b4837c20"
+          },
+          {
+            "bytes": 19428,
+            "local_path": "breadth-tasks/dfinity-sns-swap/upstream/tla/ledger-archive/SequencesExt.tla",
+            "module": "SequencesExt",
+            "sha256": "5fb2e7442092115dcf7c1b6414dd3de92787cd324fea1fef3bbc0d410de2d6a7"
+          },
+          {
+            "bytes": 49232,
+            "local_path": "breadth-tasks/dfinity-sns-swap/upstream/tla/sns-swap/Swap.tla",
+            "module": "Swap",
+            "sha256": "3b393556ce1e320585d21561e6c876dedbb9dfccacdc0bbfd45098ada5b493d8"
+          }
+        ],
+        "operators": {
+          "init": {
+            "module": "Swap",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 431,
+            "source_path": "breadth-tasks/dfinity-sns-swap/upstream/tla/sns-swap/Swap.tla",
+            "source_sha256": "3b393556ce1e320585d21561e6c876dedbb9dfccacdc0bbfd45098ada5b493d8",
+            "source_text": "Init == (* Global variables *)"
+          },
+          "next": {
+            "module": "Swap",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 786,
+            "source_path": "breadth-tasks/dfinity-sns-swap/upstream/tla/sns-swap/Swap.tla",
+            "source_sha256": "3b393556ce1e320585d21561e6c876dedbb9dfccacdc0bbfd45098ada5b493d8",
+            "source_text": "Next == ICP_User_Transfer \\/ ICP_Ledger_Error \\/ ICP_Ledger \\/ SNS_Ledger"
+          }
+        },
+        "root": {
+          "module": "Swap",
+          "source_path": "breadth-tasks/dfinity-sns-swap/upstream/tla/sns-swap/Swap.tla",
+          "source_sha256": "3b393556ce1e320585d21561e6c876dedbb9dfccacdc0bbfd45098ada5b493d8"
+        },
+        "specification_definition": {
+          "body_end_line": 859,
+          "line": 854,
+          "name": "Spec_Liveness",
+          "text": "Spec_Liveness =="
+        }
+      },
+      "constants": [
+        "ABORTED",
+        "COMMITTED",
+        "GOVERNANCE_PRINCIPAL",
+        "INITIAL_PER_USER_BALANCE",
+        "MAX_REFUND_AMOUNT",
+        "OPEN",
+        "PIDS_FINALIZE",
+        "PIDS_REFRESH_BUYER_TOKEN",
+        "PIDS_REFUND_ICP",
+        "PID_ABORT",
+        "PID_COMMIT",
+        "PID_ICP_LEDGER",
+        "PID_ICP_LEDGER_ERROR",
+        "PID_ICP_USER_TRANSFER",
+        "PID_SNS_LEDGER",
+        "PID_SNS_LEDGER_ERROR",
+        "SWAP_PRINCIPAL",
+        "USERS",
+        "defaultInitValue"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 41,
+          "distinct_states": 180369,
+          "duration_seconds": 13.374137756,
+          "states_generated": 1544728,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 41,
+          "distinct_states": 180369,
+          "duration_seconds": 14.134949216,
+          "states_generated": 1544728,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "distributed",
+      "error": null,
+      "exported_constant_substitutions": {},
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 2368,
+        "candidate_sha256": "bf9b549598aca5055b16e4d3e2f54f1886d6323fdcfc19474441334c5cbf00a9",
+        "from": "Swap",
+        "reversible_header_only": true,
+        "source_sha256": "3b393556ce1e320585d21561e6c876dedbb9dfccacdc0bbfd45098ada5b493d8",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {},
+      "init_next_operator_evidence": {
+        "mode": "textual_root_definitions_v1",
+        "operators": {
+          "init": "Init",
+          "next": "Next"
+        },
+        "root": {
+          "module": "Swap",
+          "source_path": "breadth-tasks/dfinity-sns-swap/upstream/tla/sns-swap/Swap.tla",
+          "source_sha256": "3b393556ce1e320585d21561e6c876dedbb9dfccacdc0bbfd45098ada5b493d8"
+        }
+      },
+      "manifest_path": "breadth-tasks/dfinity-sns-swap/breadth-task.yaml",
+      "module_name": "Swap",
+      "module_scoped_operator_overrides": {},
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 2,
+      "oracle_init_operator_path": [
+        "Init"
+      ],
+      "oracle_next_operator_path": [
+        "Next"
+      ],
+      "package_path": "breadth-tasks/dfinity-sns-swap",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANT defaultInitValue = defaultInitValue\n\\* Add statements after this line.\n\nCONSTANT \n    USERS = { u1, u2 }\n    MAX_REFUND_AMOUNT = 1\n    INITIAL_PER_USER_BALANCE = 2\n    OPEN = OPEN\n    ABORTED = ABORTED\n    COMMITTED = COMMITTED\n    SWAP_PRINCIPAL = SWAP_PRINCIPAL\n    GOVERNANCE_PRINCIPAL = GOVERNANCE_PRINCIPAL\n\n    PIDS_REFRESH_BUYER_TOKEN = { PID_REFRESH_BUYER_TOKEN_1 }\n    PIDS_FINALIZE = { PID_FINALIZE_1, PID_FINALIZE_2 }\n    PIDS_REFUND_ICP = { PID_REFUND_ICP_1 }\n    PID_ICP_LEDGER = PID_ICP_LEDGER\n    PID_SNS_LEDGER = PID_SNS_LEDGER\n    PID_COMMIT = PID_COMMIT\n    PID_ABORT = PID_ABORT\n    PID_ICP_USER_TRANSFER = PID_ICP_USER_TRANSFER\n    PID_ICP_LEDGER_ERROR = PID_ICP_LEDGER_ERROR\n    PID_SNS_LEDGER_ERROR = PID_SNS_LEDGER_ERROR",
+        "constants_only_sha256": "5ac7209436975f343d4d5ecae162619a5bfe398c91e535114bc23718b0782415",
+        "source_config_local_path": "upstream/tla/sns-swap/Swap.cfg",
+        "source_config_sha256": "1d3f7ef472463ef487f581e56d4ded48389912a988165349d6bf011348e658d4",
+        "source_config_upstream_path": "tla/sns-swap/Swap.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 49232,
+      "source_path": "breadth-tasks/dfinity-sns-swap/upstream/tla/sns-swap/Swap.tla",
+      "source_sha256": "3b393556ce1e320585d21561e6c876dedbb9dfccacdc0bbfd45098ada5b493d8",
+      "task_id": "dfinity-sns-swap",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "account",
+        "buyers",
+        "icp_balances",
+        "icp_ledger_to_swap",
+        "lifecycle",
+        "neuron_recipes",
+        "next_buyer",
+        "next_investor",
+        "pc",
+        "refund_args",
+        "remaining_buyers",
+        "remaining_investors",
+        "sns_balances",
+        "sns_ledger_to_swap",
+        "swap_to_icp_ledger",
+        "swap_to_sns_ledger"
+      ]
+    }
+  ]
+}
