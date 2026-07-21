@@ -449,10 +449,10 @@ interfaces are preserved. The remaining 18 fail closed pending source-backed
 prompt clarification. Across the full slate, 49 interfaces are present and
 101 remain; interface generation is not counted as semantic promotion.
 
-Fifty-seven calibration-ready tasks also have deterministic finite-evaluation
+Fifty-eight calibration-ready tasks also have deterministic finite-evaluation
 dossiers generated from frozen bidirectional pass evidence. Eight additional
-pre-existing dossiers remain elsewhere in the slate, so 65 of 150 tasks have
-a dossier and 85 remain. Nine promoted tasks lack passing gold evidence and
+pre-existing dossiers remain elsewhere in the slate, so 66 of 150 tasks have
+a dossier and 84 remain. Nine promoted tasks lack passing gold evidence and
 one MultiPaxos record is rejected because its frozen scope bytes do not match
 the promoted scope; neither case is silently accepted.
 
