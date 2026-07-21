@@ -609,6 +609,12 @@ the entire benchmark is finished.
 - [x] Apache-2.0 benchmark code and CC BY 4.0 prompt/document policy defined.
 - [x] Source registry, curator guide, scoring guide, baseline protocol, and
   related-work archive created.
+- [x] Repeatable GitHub-wide discovery searches completed across primary-TLA
+  repositories, embedded TLA+ modules, and TLC property/config signatures.
+  The 2026-07-21 pool contains 1,427 unique repositories. Discovery is kept
+  separate from admission.
+- [x] Source-admission checklist and the reason for every required check are
+  documented in `docs/SOURCE-ADMISSION.md`.
 - [x] Every validated task requires a what/why rationale and direct reference.
 - [ ] Human Expert B/C sign-off process completed across the scored set.
 - [ ] Blind reconstruction completed on at least 20% of scored tasks.
@@ -688,10 +694,10 @@ the entire benchmark is finished.
 - [x] Prompt-readiness validation enforces the ten-section NL contract and
   rejects fenced code/TLA fragments; every committed package passes.
 - [x] Semantic-readiness and contract-scaffolding inventories cover the exact
-  150-task slate from committed Git blobs. Sixty-six tasks currently have
-  bounded semantic contracts; 69 have an imported bounded configuration but
-  no contract binding, and 15 remain oracle-only and need a source-grounded
-  finite environment. Exactly 83 bindings remain.
+  150-task slate from committed Git blobs. Sixty-eight tasks currently have
+  bounded semantic contracts; 67 have an authentic upstream bounded
+  configuration but no contract binding; and 15 fail the admission bar and
+  are replacement slots. Exactly 82 bindings or replacements remain.
 - [x] The first automatic declared-surface gold batch validated nine permanent
   promotion candidates bidirectionally and classified one operator-override
   case as evaluator infrastructure rather than semantic failure.
