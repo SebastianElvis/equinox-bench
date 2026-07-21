@@ -1,0 +1,24 @@
+schema_version: "1.0"
+task_id: evolv-bft-byzantine-core
+domain: distributed
+category: byzantine_agreement_broadcast
+source:
+  repository: https://github.com/LeaveSHY/Evolv-BFT-Artifact
+  commit: 6847f6fc062c0c9f05bb2d173d8c0b23c92941a0
+  root: tla/EvolvbftByzantine.tla
+  configs:
+    - tla/EvolvbftByzantine_mini.cfg
+  documents:
+    - README.md
+  module_search_paths: []
+  external_sources: []
+  license:
+    identifier: Apache-2.0
+    url: https://github.com/LeaveSHY/Evolv-BFT-Artifact/blob/6847f6fc062c0c9f05bb2d173d8c0b23c92941a0/LICENSE
+    upstream_path: LICENSE
+local_files: []
+prompt_path: prompt.md
+status: inventoried
+notes: >-
+  Pinned Byzantine Evolv-BFT safety model with its original finite mini
+  configuration; admitted by the GitHub Byzantine/weak-memory audit.
