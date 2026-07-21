@@ -758,9 +758,12 @@ the entire benchmark is finished.
   confirmation recorded by the source audit.
 - [x] All 150 slots have a pinned source URL, commit, executable root,
   redistribution record, and short what/why rationale.
-- [ ] Run the generous simple evaluator on all 150 source-ready tasks. The
-  first 137 selected tasks have completed 8-worker, 16-GiB-heap, 10-minute
-  reports; the serialized sweep continues for the remaining tasks.
+- [x] Run the generous simple evaluator on all 150 source-ready tasks. Every
+  selected task now has a package-local report with 8 TLC workers, a 16 GiB
+  Java heap, and a 10-minute per-configuration limit. The diagnostic-only
+  totals are 92 clean runs and 58 non-clean runs: 16 tasks timed out, 37 had
+  at least one non-timeout TLC failure, and 6 failed SANY. Some tasks have
+  more than one diagnostic reason. These numbers are not correctness scores.
 - [x] Audit diagnostic failures for the first 40 tasks. Three are documented
   upstream liveness counterexamples, two Cartesi tasks need a general
   source-declared deadlock adapter, one BookKeeper task needs provenance
