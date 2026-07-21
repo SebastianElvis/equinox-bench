@@ -12,6 +12,12 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/run_declared_surface_gold_probe.py"
 CASES = {
+    "asynchronous-byzantine-agreement": {
+        "report": "declared-surface-configured-async-byzantine-timeout120-v1.json",
+        "frozen_input": "declared-surface-configured-spec-first10-v1.json",
+        "min_distinct": 1_990_000,
+        "min_queued": 350_000,
+    },
     "asynchronous-termination-abstraction": {
         "report": "declared-surface-configured-async-termination-timeout120-v1.json",
         "frozen_input": "declared-surface-configured-spec-first10-v1.json",
@@ -87,4 +93,3 @@ def test_configured_retry_report_passes_frozen_check(task_id: str) -> None:
         capture_output=True,
         text=True,
     )
-
