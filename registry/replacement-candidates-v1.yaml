@@ -1,0 +1,320 @@
+schema_version: '1.0'
+generated_at: '2026-07-22'
+purpose: Candidate allocation for the 19 source/tool replacement slots in
+  registry/source-diagnostic-dispositions.yaml.
+policy:
+  local_first: true
+  no_authored_semantics: true
+  preferred_requirements:
+    - pinned redistributable license
+    - exact upstream finite configuration
+    - meaningful configured property beyond TypeOK
+    - clean pinned runtime evidence
+    - no selected-lineage duplicate
+  note: A candidate is not scored or added to the slate by this registry.
+summary:
+  search_required_slots: 19
+  public_distinct_runtime_audited_candidates: 2
+  private_noncommercial_reserves: 1
+  maximum_slots_covered_without_reusing_a_candidate: 3
+  explicit_gaps: 16
+  local_imported_candidates_with_clean_generous_diagnostic: 0
+  fresh_github_provisional_hits: 1
+  github_search_needed_after_existing_audits: true
+
+candidate_catalog:
+  - candidate_id: turso-sqlite-wal-transactions
+    readiness: audited_ready_needs_import_and_generous_smoke
+    domain: concurrent
+    category: transactions_storage_replication_consistency
+    lineage: sqlite-wal-single-writer-transactions
+    source_url: https://github.com/tursodatabase/turso/tree/5e17d8ea0287de98f08b3cee11afbeab78530348/tlaplus/sqlite-tx
+    license: MIT
+    root_url: https://github.com/tursodatabase/turso/blob/5e17d8ea0287de98f08b3cee11afbeab78530348/tlaplus/sqlite-tx/SqliteTx.tla
+    config_url: https://github.com/tursodatabase/turso/blob/5e17d8ea0287de98f08b3cee11afbeab78530348/tlaplus/sqlite-tx/SqliteTx.cfg
+    properties: [SingleWriter, WriteLockConsistency, SnapshotValidity, NoFutureReads]
+    pinned_runtime: 16473921 generated states; 1750336 distinct states; 29 seconds;
+      exit 0 with TLA+ Tools 1.7.4 and two workers
+    local_evidence: registry/github-audit-storage-reclamation-final-v1.yaml
+    blockers: [not_imported, generous_v1_smoke_not_run, prompt_not_packaged]
+  - candidate_id: cactus-double-buffer
+    readiness: audited_ready_needs_import_and_generous_smoke
+    domain: concurrent
+    category: concurrent_data_structures
+    lineage: real-time-double-buffer
+    source_url: https://github.com/cactusdynamics/cactus-rt/tree/1ac871c818d4698684461e9fdbb6555c59cf549b/tla/double_buffer/original
+    license: MPL-2.0
+    root_url: https://github.com/cactusdynamics/cactus-rt/blob/1ac871c818d4698684461e9fdbb6555c59cf549b/tla/double_buffer/original/double_buffer.tla
+    config_url: https://github.com/cactusdynamics/cactus-rt/blob/1ac871c818d4698684461e9fdbb6555c59cf549b/tla/double_buffer/original/double_buffer.cfg
+    properties:
+      - embedded_assert_no_torn_slot
+      - embedded_assert_no_torn_local_read
+      - embedded_assert_new_data_is_monotonic
+    pinned_runtime: 9026 generated states; 4904 distinct states; 1 second;
+      exit 0 with pinned TLA+ Tools
+    local_evidence: registry/github-audit-storage-reclamation-final-v1.yaml
+    blockers: [not_imported, generous_v1_smoke_not_run, prompt_not_packaged]
+  - candidate_id: viri-hotstuff2-byzantine
+    readiness: private_noncommercial_reserve_needs_import_smoke_and_lineage_review
+    domain: distributed
+    category: byzantine_agreement_broadcast
+    lineage: viri-hotstuff2
+    source_url: https://github.com/RockyOmvi/Viri/tree/b270c7b57aa3cf7a316a6ac1d11ba82e79c53fb8/docs/tla
+    license: BUSL-1.1; private academic and non-commercial use only until
+      2030-05-17
+    root_url: https://github.com/RockyOmvi/Viri/blob/b270c7b57aa3cf7a316a6ac1d11ba82e79c53fb8/docs/tla/HotStuff.tla
+    config_url: https://github.com/RockyOmvi/Viri/blob/b270c7b57aa3cf7a316a6ac1d11ba82e79c53fb8/docs/tla/HotStuff_N4_byzantine.cfg
+    properties: [Safety]
+    pinned_runtime: 9618 generated states; 920 distinct states; 2 seconds; exit 0
+    local_evidence: registry/github-audit-byzantine-weak-memory-v1.yaml
+    blockers:
+      - non_osi_private_only_license
+      - not_imported
+      - generous_v1_smoke_not_run
+      - hotstuff_lineage_review
+  - candidate_id: oxia-replication
+    readiness: fresh_github_hit_needs_full_admission_and_runtime
+    domain: distributed
+    category: consensus_smr
+    lineage: oxia-coordinator-led-replication
+    source_url: https://github.com/oxia-db/oxia/tree/9011f11ffee385e6133b43e72ab5f3796768689e/tlaplus
+    license: Apache-2.0
+    root_url: https://github.com/oxia-db/oxia/blob/9011f11ffee385e6133b43e72ab5f3796768689e/tlaplus/OxiaReplication.tla
+    config_url: https://github.com/oxia-db/oxia/blob/9011f11ffee385e6133b43e72ab5f3796768689e/tlaplus/OxiaReplication.cfg
+    properties: [NoLogDivergence, NoLossOfConfirmedWrite, ValidMessages,
+      LegalLeaderAndEnsemble]
+    provenance_note: The model history predates current frontier coding agents;
+      the module documents leader election and replication actions.
+    blockers:
+      - not_imported
+      - full_license_and_contamination_audit_not_recorded
+      - exact_config_runtime_not_run
+      - module_warns_nontrivial_exhaustive_scope_is_large
+      - prompt_not_packaged
+
+local_near_candidates:
+  - candidate_id: ccf-single-node-consistency
+    package: breadth-tasks/ccf-single-node-consistency
+    source_url: https://github.com/microsoft/CCF
+    category: transactions_storage_replication_consistency
+    strengths: two exact configs and twelve meaningful consistency invariants
+    blockers: [generous_v1_smoke_not_run, ccf_consistency_lineage_already_selected]
+  - candidate_id: byzantine-paxos-vote-proof
+    package: breadth-tasks/byzantine-paxos-vote-proof
+    source_url: https://github.com/tlaplus/Examples
+    category: byzantine_agreement_broadcast
+    strengths: exact config; four safety invariants; refinement property
+    blockers: [generous_v1_smoke_not_run, prompt_not_ready,
+      byzantine_paxos_lineage_already_selected]
+  - candidate_id: barriers-refinement-stack
+    package: breadth-tasks/barriers-refinement-stack
+    source_url: https://github.com/tlaplus/Examples
+    category: scheduling_work_stealing_barriers
+    strengths: exact config; four invariants; refinement property
+    blockers: [generous_v1_smoke_not_run, barrier_lineage_already_selected]
+  - candidate_id: csp-stack-pool-reclamation
+    package: breadth-tasks/csp-stack-pool-reclamation
+    source_url: https://github.com/marcelocantos/csp
+    category: memory_reclamation
+    strengths: exact config and four non-type reclamation invariants
+    blockers: [generous_v1_smoke_not_run, ai_coauthor_contamination]
+    evidence: registry/import-sources/csp-stack-pool-reclamation.yaml
+  - candidate_id: teaching-concurrency-simple
+    package: breadth-tasks/teaching-concurrency-simple
+    source_url: https://github.com/tlaplus/Examples
+    category: concurrent_transactions_misc
+    strengths: exact config and correctness invariants
+    blockers: [generous_v1_smoke_not_run, teaching_concurrency_lineage_already_selected]
+  - candidate_id: armonik-object-processing-family
+    packages:
+      - breadth-tasks/armonik-object-processing-1
+      - breadth-tasks/armonik-object-processing-2
+      - breadth-tasks/armonik-object-processing-3
+      - breadth-tasks/armonik-session-processing-1
+    source_url: https://github.com/aneoconsulting/ArmoniK.Spec
+    category: reconfiguration_topology_coordination
+    strengths: exact configs and meaningful safety and liveness properties
+    blockers: [pinned_tla_1_7_4_tool_incompatible]
+  - candidate_id: zookeeper-family
+    packages:
+      - breadth-tasks/zookeeper-fast-leader-election
+      - breadth-tasks/zookeeper-system-3-7
+      - breadth-tasks/zookeeper-zab
+    source_url: https://github.com/apache/zookeeper
+    strengths: mature production source and Apache-2.0 license
+    blockers: [no_upstream_finite_config, no_clean_runtime_evidence]
+  - candidate_id: type_only_local_packages
+    packages:
+      - breadth-tasks/abstract-thread-barrier
+      - breadth-tasks/btree-key-value-store-core
+      - breadth-tasks/crash-fault-folklore-broadcast
+      - breadth-tasks/distributed-spanning-tree
+      - breadth-tasks/phantom-read-copy-update-memory-safety
+    blockers: [no_meaningful_configured_property_beyond_type]
+  - candidate_id: no_property_local_packages
+    packages:
+      - breadth-tasks/ccf-consistency-generic
+      - breadth-tasks/dfinity-ledger-archive
+      - breadth-tasks/herlihy-wing-prophecy-queue
+    blockers: [no_configured_correctness_property]
+
+slots:
+  - replace_task_id: ccf-raft-model-checking
+    domain: distributed
+    category: consensus_smr
+    recommended_candidate: viri-hotstuff2-byzantine
+    quota_adjustment: byzantine_agreement_broadcast replaces consensus_smr
+    status: candidate_found_private_only
+  - replace_task_id: dfinity-ckbtc
+    domain: distributed
+    category: transactions_storage_replication_consistency
+    recommended_candidate: turso-sqlite-wal-transactions
+    quota_adjustment: concurrent transaction model replaces distributed storage
+    status: candidate_found
+  - replace_task_id: dijkstra-scholten-termination-checker
+    domain: distributed
+    category: election_membership_clocks_snapshots_termination
+    recommended_candidate: null
+    near_candidates: [zookeeper-fast-leader-election]
+    status: gap
+    gap_reason: Local ZooKeeper source has no exact upstream finite config.
+  - replace_task_id: disruptor-mpmc-apalache
+    domain: concurrent
+    category: concurrent_data_structures
+    recommended_candidate: cactus-double-buffer
+    status: candidate_found
+  - replace_task_id: disruptor-spmc-apalache
+    domain: concurrent
+    category: concurrent_data_structures
+    recommended_candidate: null
+    near_candidates: [barriers-refinement-stack, btree-key-value-store-core,
+      herlihy-wing-prophecy-queue]
+    status: gap
+    gap_reason: The barrier candidate duplicates a selected lineage; the other
+      local packages lack a meaningful configured property.
+  - replace_task_id: etcd-raft-model-checking
+    domain: distributed
+    category: consensus_smr
+    recommended_candidate: null
+    near_candidates: [oxia-replication, byzantine-paxos-vote-proof, zookeeper-zab]
+    status: gap
+    gap_reason: Byzantine Paxos duplicates a selected lineage; ZooKeeper Zab
+      has no exact upstream finite config.
+  - replace_task_id: ewd426-self-stabilizing-token-ring
+    domain: distributed
+    category: reconfiguration_topology_coordination
+    recommended_candidate: null
+    near_candidates: [armonik-object-processing-family, zookeeper-system-3-7]
+    status: gap
+    gap_reason: ArmoniK fails pinned TLA+ Tools 1.7.4; ZooKeeper has no config.
+  - replace_task_id: ewd840-json-trace-export
+    domain: distributed
+    category: election_membership_clocks_snapshots_termination
+    recommended_candidate: null
+    near_candidates: [zookeeper-fast-leader-election]
+    status: gap
+    gap_reason: No distinct ready local election or termination lineage remains.
+  - replace_task_id: kafka-consumer-group-kip-848
+    domain: distributed
+    category: election_membership_clocks_snapshots_termination
+    recommended_candidate: null
+    near_candidates: [zookeeper-fast-leader-election]
+    status: gap
+    gap_reason: The only local near-candidate has no exact finite config.
+  - replace_task_id: kafka-replication-kraft-v3-5
+    domain: distributed
+    category: transactions_storage_replication_consistency
+    recommended_candidate: null
+    near_candidates: [ccf-single-node-consistency, dfinity-ledger-archive]
+    status: gap
+    gap_reason: CCF duplicates a selected consistency lineage and lacks a
+      generous smoke; Dfinity Ledger has no configured correctness property.
+  - replace_task_id: kame-chunk-allocation
+    domain: concurrent
+    category: memory_reclamation
+    recommended_candidate: null
+    near_candidates: [csp-stack-pool-reclamation,
+      phantom-read-copy-update-memory-safety]
+    status: gap
+    gap_reason: CSP has AI-coauthor contamination; Phantom checks only TypeOK.
+  - replace_task_id: kame-thread-epoch-seqlock-reclamation
+    domain: concurrent
+    category: memory_reclamation
+    recommended_candidate: null
+    near_candidates: [csp-stack-pool-reclamation,
+      phantom-read-copy-update-memory-safety]
+    status: gap
+    gap_reason: No uncontaminated distinct memory-reclamation source passes the
+      meaningful-property rule.
+  - replace_task_id: kraft-pull-raft
+    domain: distributed
+    category: consensus_smr
+    recommended_candidate: null
+    near_candidates: [oxia-replication, byzantine-paxos-vote-proof]
+    status: gap
+    gap_reason: The local vote-proof package duplicates Byzantine Paxos.
+  - replace_task_id: kraft-with-reconfiguration
+    domain: distributed
+    category: reconfiguration_topology_coordination
+    recommended_candidate: null
+    near_candidates: [armonik-object-processing-family, distributed-spanning-tree]
+    status: gap
+    gap_reason: ArmoniK is pinned-tool incompatible; spanning checks only TypeOK.
+  - replace_task_id: raft-reconfiguration-add-remove
+    domain: distributed
+    category: reconfiguration_topology_coordination
+    recommended_candidate: null
+    near_candidates: [armonik-object-processing-family, zookeeper-system-3-7]
+    status: gap
+    gap_reason: No ready pinned-tool-compatible local reconfiguration source.
+  - replace_task_id: spanning-algorithm-checker
+    domain: distributed
+    category: reconfiguration_topology_coordination
+    recommended_candidate: null
+    near_candidates: [distributed-spanning-tree, armonik-object-processing-family]
+    status: gap
+    gap_reason: The spanning alternative checks only TypeOK; ArmoniK is tool
+      incompatible.
+  - replace_task_id: vsr-revisited
+    domain: distributed
+    category: consensus_smr
+    recommended_candidate: null
+    near_candidates: [oxia-replication, byzantine-paxos-vote-proof, zookeeper-zab]
+    status: gap
+    gap_reason: No distinct ready local consensus lineage remains.
+  - replace_task_id: vsr-view-change-assume-new-view-change
+    domain: distributed
+    category: consensus_smr
+    recommended_candidate: null
+    near_candidates: [oxia-replication, byzantine-paxos-vote-proof, zookeeper-zab]
+    status: gap
+    gap_reason: No distinct ready local consensus lineage remains.
+  - replace_task_id: vsr-view-change-incremental-resend
+    domain: distributed
+    category: consensus_smr
+    recommended_candidate: null
+    near_candidates: [oxia-replication, byzantine-paxos-vote-proof, zookeeper-zab]
+    status: gap
+    gap_reason: No distinct ready local consensus lineage remains.
+
+next_search:
+  required_slots: 16
+  priority_queries:
+    - mature TLA+ Raft Paxos VSR consensus repository with cfg invariant license
+    - TLA+ leader election termination detection repository cfg invariant license
+    - TLA+ dynamic membership reconfiguration repository cfg invariant license
+    - TLA+ concurrent queue stack memory reclamation cfg invariant license
+  rejected_existing_audits:
+    - gemot-chained-hotstuff: rejected_after_contamination_check
+    - navio-weighted-checkpoint-accountability: rejected_after_contamination_check
+    - elara-in-zone-byzantine-seal-liveness: rejected_after_contamination_check
+    - melissi-neighbourhood-supply: rejected_after_contamination_check
+  fresh_search_notes:
+    - GitHub code search found OxiaReplication.tla with an exact cfg, Apache-2.0
+      license, embedded protocol documentation, and four configured invariants.
+      It remains provisional because the source warns that nontrivial exhaustive
+      scopes are large and no pinned runtime was run.
+    - Other consensus hits were duplicates, generated/derived repositories,
+      lacked a repository license, or lacked recorded finite-config evidence.
+    - GitHub code-search rate limiting stopped the last two broad queries; no
+      unverified hit was promoted because of that limitation.
