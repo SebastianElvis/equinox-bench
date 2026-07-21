@@ -759,8 +759,14 @@ the entire benchmark is finished.
 - [x] All 150 slots have a pinned source URL, commit, executable root,
   redistribution record, and short what/why rationale.
 - [ ] Run the generous simple evaluator on all 150 source-ready tasks. The
-  first 39 selected tasks have committed 8-worker, 16-GiB-heap, 10-minute
+  first 40 selected tasks have completed 8-worker, 16-GiB-heap, 10-minute
   reports; the serialized sweep continues for the remaining tasks.
+- [x] Audit diagnostic failures for the first 40 tasks. Three are documented
+  upstream liveness counterexamples, two Cartesi tasks need a general
+  source-declared deadlock adapter, one BookKeeper task needs provenance
+  review, and five tasks currently need replacement or a general runtime
+  adapter. See
+  [`generous-source-diagnostics-batch1.md`](audits/generous-source-diagnostics-batch1.md).
 - [ ] Full hidden semantic gates are completed after the first 150-task
   frontier calibration, prioritizing measured solved and high-risk strata.
 - [x] Strict weak-memory audits rejected SC-only, generated, AI-attributed,
