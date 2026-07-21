@@ -63,7 +63,7 @@ Expose the following names exactly:
   `Liveness`
 
 The checker supplies the identity sequence as the one-to-one sequence
-`<<1, ..., N>>`; it need not be exposed as a constant by `Solution`.
+from 1 through N; it need not be exposed as a constant by the solution.
 
 ## Deliverables
 

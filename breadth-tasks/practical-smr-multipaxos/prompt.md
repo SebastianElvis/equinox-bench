@@ -48,11 +48,15 @@ real-time request/ack order and returns reads from the latest preceding write.
 
 ## Observable Interface
 
-Expose constants `Replicas`, `Writes`, `Reads`, `MaxBallot`; variables `msgs`,
-`node`, `pending`, `observed`, `pc`; `InitPending`, `Init`, `rloop(self)`,
-`Replica(self)`, `Terminating`, `Next`, `Spec`, `Termination`, `TypeOK`,
-`ReqPosOfCmd`, `AckPosOfCmd`, `ResultOfCmd`, `IsLinearOrder`,
-`ObeysRealTime`, and `Linearizability`.
+Expose exactly:
+
+- Constants: `Replicas`, `Writes`, `Reads`, `MaxBallot`
+- Variables: `msgs`, `node`, `pending`, `observed`, `pc`
+- Actions: `rloop(self)`, `Replica(self)`
+- Operators: `InitPending`, `Init`, `Terminating`, `Next`, `Spec`,
+  `Termination`, `TypeOK`, `ReqPosOfCmd(c)`, `AckPosOfCmd(c)`,
+  `ResultOfCmd(c)`, `IsLinearOrder(order)`, `ObeysRealTime(order)`,
+  `Linearizability`
 
 ## Deliverables
 

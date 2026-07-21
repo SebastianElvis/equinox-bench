@@ -44,9 +44,12 @@ disabledness of `Next`.
 
 ## Observable Interface
 
-Expose constants `Nodes`, `Edges`, `Root`, `MaxCardinality`; variables `mom`,
-`dist`; `Nbrs(n)`, `TypeOK`, `Init`, `Next`, `Spec`, `PostCondition`,
-`Safety`, `Liveness`.
+Expose exactly:
+
+- Constants: `Nodes`, `Edges`, `Root`, `MaxCardinality`
+- Variables: `mom`, `dist`
+- Operators: `Nbrs(n)`, `TypeOK`, `Init`, `Next`, `Spec`, `PostCondition`,
+  `Safety`, `Liveness`
 
 ## Deliverables
 

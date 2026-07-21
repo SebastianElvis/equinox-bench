@@ -47,8 +47,8 @@ Expose exactly:
 
 - Constants: `N`, `M`
 - Variable: `c`
-- Operators/actions: `Node`, `TypeOK`, `Init`, `CreateToken`,
-  `PassToken(i)`, `Next`, `Spec`, `UniqueToken`, `Stab`
+- Actions: `CreateToken`, `PassToken(i)`
+- Operators: `Node`, `TypeOK`, `Init`, `Next`, `Spec`, `UniqueToken`, `Stab`
 
 ## Deliverables
 

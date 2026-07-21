@@ -44,9 +44,13 @@ parent changes. `SntMsg` prevents parentless non-root senders.
 
 ## Observable Interface
 
-Expose exactly constants `Proc`, `NoPrnt`, `root`, `nbrs`; variables `prnt`,
-`rpt`, `msg`; and `CanSend(i,j)`, `Update(i,j)`, `Send(i)`, `Parent(i)`,
-`Init`, `Next`, `Spec`, `TypeOK`, `Termination`, `OneParent`, `SntMsg`.
+Expose exactly:
+
+- Constants: `Proc`, `NoPrnt`, `root`, `nbrs`
+- Variables: `prnt`, `rpt`, `msg`
+- Actions: `Update(i, j)`, `Send(i)`, `Parent(i)`
+- Operators: `CanSend(i, j)`, `Init`, `Next`, `Spec`, `TypeOK`,
+  `Termination`, `OneParent`, `SntMsg`
 
 ## Deliverables
 

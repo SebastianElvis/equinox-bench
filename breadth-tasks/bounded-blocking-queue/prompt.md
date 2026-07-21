@@ -54,7 +54,7 @@ and consumer operation to recur.
 
 - Constants: `Producers`, `Consumers`, `BufCapacity`
 - Variables: `buffer`, `waitSet`
-- Actions/helpers: `NotifyOther(Others)`, `Wait(t)`, `Put(t, d)`, `Get(t)`
+- Actions: `NotifyOther(Others)`, `Wait(t)`, `Put(t, d)`, `Get(t)`
 - Initialization/transition/specification operators: `Init`, `Next`, `FairSpec`
 - Upstream checker entry points: `SPECIFICATION FairSpec`
 

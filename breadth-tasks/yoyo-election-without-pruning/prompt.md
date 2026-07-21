@@ -39,9 +39,16 @@ Require `TypeOK`, `NeighborInv`, `NoNewSource`, eventual permanent
 
 ## Observable Interface
 
-Expose constants `Nodes`, `Edges`; variables `phase`, `incoming`, `outgoing`,
-`mailbox`; message/kind helpers; every `Down*` and `Up*` action; `Init`,
-`Next`, `Spec`, and all Properties operators.
+Expose exactly:
+
+- Constants: `Nodes`, `Edges`
+- Variables: `phase`, `incoming`, `outgoing`, `mailbox`
+- Actions: `DownSource(n)`, `DownOther(n)`, `Down(n)`, `UpSource(n)`,
+  `UpOther(n)`, `Up(n)`
+- Message and classification helpers: `Neighbors(n)`, `Min(S)`, `kind(n)`,
+  `Messages`, `downMsg(s, v)`, `upMsg(s, r)`
+- Operators: `TypeOK`, `Init`, `Next`, `Spec`, `MoreThanOneSource`,
+  `NeighborInv`, `NoNewSource`, `Stabilization`, `Liveness`
 
 ## Deliverables
 

@@ -33,9 +33,15 @@ Expose `TypeOK`, `TDCorrect`, `Quiescence`, and `Liveness`.
 
 ## Observable Interface
 
-Expose constant `N`; variables `active`, `terminationDetected`; `Init`, `Next`,
-`Spec`, `TypeOK`, `TDCorrect`, `Quiescence`, `Liveness`; plus the concrete
-Apalache instance value and annotated instance operators.
+Expose exactly:
+
+- Constant: `N`
+- Variables: `active`, `terminationDetected`
+- Operators: `Init`, `Next`, `Spec`, `TypeOK`, `TDCorrect`, `Quiescence`,
+  `Liveness`
+
+The supplied Apalache wrapper provides type annotations and instantiates the
+same operators; it does not add a separately named observable operator.
 
 ## Deliverables
 

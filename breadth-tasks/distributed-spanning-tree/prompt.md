@@ -55,8 +55,9 @@ Expose exactly:
 
 - Constants: `Proc`, `NoPrnt`, `root`, `nbrs`
 - Variables: `prnt`, `rpt`, `msg`
-- Operators/actions: `CanSend(i,j)`, `Update(i,j)`, `Send(i)`, `Parent(i)`,
-  `Init`, `Next`, `Spec`, `TypeOK`, `Termination`, `OneParent`, `SntMsg`
+- Actions: `Update(i, j)`, `Send(i)`, `Parent(i)`
+- Operators: `CanSend(i, j)`, `Init`, `Next`, `Spec`, `TypeOK`,
+  `Termination`, `OneParent`, `SntMsg`
 
 ## Deliverables
 
