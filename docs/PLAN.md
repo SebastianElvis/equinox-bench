@@ -978,6 +978,13 @@ the entire benchmark is finished.
   stale PlusCal translation, and the MIT-licensed U2PC repository lacks enough
   independent protocol prose for an NL task. These are source-gate decisions;
   no protocol behavior was repaired or inferred from TLA+ code.
+- [x] Complete an additional concurrent-source audit over six repositories.
+  No source is admitted. Linux qspinlock and two Block-STM levels have usable
+  finite models but lack enough independent operational prose for a
+  self-contained NL prompt. The other candidates fail unchanged-config,
+  license, source-presence, evaluated-model authorship, or duplicate-lineage
+  gates. Keep qspinlock and the human-authored Block-STM levels as re-audit
+  leads only if authoritative prose for their exact modeled variants is found.
 - [x] Complete the second transaction/storage and memory-reclamation GitHub
   search. The human-authored Succinct Atomic Swap model and the minimalstdlib
   lock-free skip-list reclamation model pass every strict source gate with

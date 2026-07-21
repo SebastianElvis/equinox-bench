@@ -1,0 +1,326 @@
+schema_version: "1.0"
+audit_version: github-replacement-concurrent-v1
+generated_at: "2026-07-22"
+
+policy:
+  purpose: >-
+    Audit six proposed concurrent and storage repositories for unchanged,
+    source-ready TLA+ benchmark tasks.
+  admission_rules: docs/SOURCE-ADMISSION.md
+  runtime_limit_seconds: 120
+  no_benchmark_authored_semantics: true
+  runtime_rule: >-
+    Run an unchanged finite TLC configuration only after all static gates pass.
+    A SANY-only check may diagnose dependency closure, but does not make a task
+    runtime-verified.
+
+accepted: []
+
+repositories:
+  - id: rs3lab-linux-qspinlock
+    repository: https://github.com/rs3lab/kernel-tla
+    commit: c8aff149b069ec39e1f676166bcd6285b222c227
+    branch_at_audit: master
+    license:
+      identifier: GPL-2.0
+      path: COPYING
+      sha256: e6d6a009505e345fe949e1310334fcb0747f28dae2856759de102ab66b722cb4
+      immutable_url: https://github.com/rs3lab/kernel-tla/blob/c8aff149b069ec39e1f676166bcd6285b222c227/COPYING
+    root:
+      path: qspinlock.tla
+      module: qspinlock
+      sha256: da1f15eb8250fd9048831b269c945d16636d7f482a68f75f35484a21c8cf6d9f
+      immutable_url: https://github.com/rs3lab/kernel-tla/blob/c8aff149b069ec39e1f676166bcd6285b222c227/qspinlock.tla
+    config:
+      path: qspinlock.cfg
+      sha256: 00c69d45f0e992b170128f2c852a450aed12380593599b4c61ea31b457e8840a
+      immutable_url: https://github.com/rs3lab/kernel-tla/blob/c8aff149b069ec39e1f676166bcd6285b222c227/qspinlock.cfg
+      constants:
+        CPUS: "{p1, p2, p3}"
+        NoCPU: "null"
+        MAX_NODES: 1
+        PENDING_LOOPS: 1
+      specification: Spec
+      invariants: [TypeInv, ExclInv]
+      commented_out_properties: [LockAll, LockAny]
+    dependencies:
+      standard_modules: [Naturals, Sequences, FiniteSets, TLC]
+      non_standard_modules: []
+    docs:
+      path: README
+      sha256: 0b2a1d410c1b6982bf71bd6513b25d1e90a52e7a8f4e40d5faeecbb23ced5ea1
+      immutable_url: https://github.com/rs3lab/kernel-tla/blob/c8aff149b069ec39e1f676166bcd6285b222c227/README
+      assessment: >-
+        The README identifies the Linux qspinlock implementation and the
+        forward-progress modification, but gives no operational description of
+        the fast path, pending path, MCS queue, priority levels, or unlock path.
+    domain: concurrent
+    category: mutual_exclusion_and_locks
+    lineage: linux-queued-spinlock
+    lineage_decision: distinct_from_existing_reader_writer_and_asyncio_locks
+    authorship:
+      path_history: 2018-03-28_to_2018-04-13
+      authors: [Catalin Marinas]
+      ai_marker_result: none_found
+    static_parse:
+      status: pass
+      tool: TLA+ Tools 1.7.4
+      note: SANY loaded the unchanged module and standard dependencies.
+    runtime:
+      status: not_run
+      reason: static_documentation_gate_failed
+    decision: rejected
+    rejection_codes: [missing_protocol_docs, prompt_not_self_contained]
+
+  - id: yihuang-blockstm
+    repository: https://github.com/yihuang/blockstm-spec
+    commit: 7c52557d8480a3587c3cee6dbdacf92fd0be5c56
+    branch_at_audit: main
+    license:
+      identifier: MIT
+      path: LICENSE
+      sha256: 021a87b0518da2dcb29820a12913f80713d388d9ae4630bb6a99f1f3204f99e4
+      immutable_url: https://github.com/yihuang/blockstm-spec/blob/7c52557d8480a3587c3cee6dbdacf92fd0be5c56/LICENSE
+    docs:
+      path: README.md
+      sha256: 80235809d404b0a1e756172ee17670b18b1b8a53620cb0bef80c2de8fb1bc1dd
+      immutable_url: https://github.com/yihuang/blockstm-spec/blob/7c52557d8480a3587c3cee6dbdacf92fd0be5c56/README.md
+      assessment: >-
+        The README gives run and visualization commands, but describes Tx only
+        as naive parallel execution and Executor only as an executor and
+        scheduler. It does not document validation, re-execution, incarnations,
+        commit order, scheduler transitions, or fairness assumptions.
+    dependencies:
+      files:
+        - {path: Mem.tla, sha256: fab0d0d65d23b4e3baaa552d3c4c98971189f81e8c7642fcfd7a40f041bc8e82}
+        - {path: Store.tla, sha256: a8634268b521a2b9dbd5a5d174ca4e803a68c5d58ea0e8a0e312d3019fa9de3e}
+    candidates:
+      - lineage: blockstm-transaction-execution
+        root: {path: Tx.tla, module: Tx, sha256: dd98b4d26f2ff75991e5397c112959a3b58ceca910965c587e64994897067353}
+        config: {path: Tx.cfg, sha256: 03399b2037a3599d2b10f4e7e7738fcc04c6e6ff7e7dd18e9d8640e4988780ab}
+        constants: {NoVal: NoVal, Key: "{k1}", BlockSize: 3}
+        properties: [TypeOK, Properties]
+        property_meaning: [eventual_full_commit, sequentially_consistent_committed_prefix]
+        dependency_closure: [Tx.tla, Mem.tla, Store.tla]
+        sany: pass
+        authorship: human_path_history_no_ai_marker_found
+      - lineage: blockstm-executor-scheduler
+        root: {path: Executor.tla, module: Executor, sha256: d7aada192f1c9637a7024b3baebeef0ce5e6d2b50139eb9031aeec0700531382}
+        config: {path: Executor.cfg, sha256: cad652cd23767312279bd0985230be3d5b0a7ef03c4cbc89f10335962624dcf5}
+        constants: {NoVal: NoVal, Key: "{k1}", BlockSize: 3, Executors: "{e1, e2}"}
+        properties: [TypeOK, Properties]
+        property_meaning: [transaction_properties, no_concurrent_execution_of_same_transaction]
+        dependency_closure: [Executor.tla, Tx.tla, Mem.tla, Store.tla]
+        sany: pass
+        authorship: human_path_history_no_ai_marker_found
+      - lineage: blockstm-push-validation-dependencies
+        root: {path: Dependency.tla, module: Dependency, sha256: 4009dd3957d41f8fd8d55e6668ffd1990ac376af602de7d19da04cb245c5ab79}
+        config: {path: Dependency.cfg, sha256: d7222ae6fb94df57780d822d6a9c379855c5dfed403d1bcef2e1dfe7135cc77f}
+        constants: {NoVal: NoVal, Key: "{k1, k2}", BlockSize: 3}
+        properties:
+          - TypeOK
+          - ReadPreviousVersion
+          - UniqueReaderIncarnations
+          - NoWriteInBetween
+          - ConsistentReads
+          - RelationshipsDontOverlap
+          - DepsAcyclic
+          - DepsOnlyForPending
+          - FinalEqualsSequentialInv
+          - IncarnationMonotone
+          - EventuallyAllExecuted
+          - AbortCompleteness
+        dependency_closure: [Dependency.tla, Mem.tla, Store.tla]
+        authorship: >-
+          Direct root and config commits 5005a1d and bf74b4b name GitHub
+          Copilot as author; commit 60a9dd4 also names Copilot Autofix.
+        additional_rejection: ai_authorship_risk
+    domain: concurrent
+    category: concurrent_transactions
+    lineage_decision: Tx_and_Executor_are_related_levels_of_one_blockstm_family
+    runtime:
+      status: not_run
+      reason: static_documentation_gate_failed_and_one_root_has_ai_authorship
+    decision: rejected
+    rejection_codes: [missing_protocol_docs, prompt_not_self_contained, ai_authorship_risk]
+
+  - id: lorin-lsm-tree
+    repository: https://github.com/lorin/lsm-tree-tla
+    commit: 57f1beb8fb8ea3818cdab2c261d5b5289e3d8465
+    branch_at_audit: main
+    license:
+      identifier: MIT
+      path: LICENSE
+      sha256: a8cb5681fa92ebdb720f0bb7a6a2471bd556c3dfd5f032a7b925882af16b2cc5
+    root: {path: lsmtree.tla, module: lsmtree, sha256: ee01c8a9e95fecb22f93d6460280b005aff1d5b10437ea10c5b7e173b3c233db}
+    config: {path: lsmtree.cfg, sha256: 3e91843052133856112de6a039ed2dc2da302a46ead41d157defc48bbc5dcce1}
+    dependencies:
+      - {path: kvstore.tla, module: kvstore, sha256: 683f9f6c266726f0aa5f9022eca61db34501fc84b4a647bda3f6a2fb08b366e9}
+    properties: [Refinement, TypeOk]
+    docs:
+      path: README.md
+      sha256: d8af51a125a84605bb33358037bf6b87c299848232fe206e7a0e98446bf7a773
+      assessment: "Only the sentence 'Modeling LSM trees in TLA+' is present."
+    domain: concurrent
+    category: transactions_storage_replication_consistency
+    lineage: concurrent-lsm-tree-refinement
+    lineage_decision: distinct_storage_lineage
+    authorship:
+      path_history: 2024-07-10_to_2024-07-13
+      authors: [Lorin Hochstein]
+      ai_marker_result: none_found
+    runtime:
+      status: reused_prior_static_failure
+      evidence_registry: registry/github-audit-storage-data-v1.yaml
+      result: >-
+        The unchanged config's one-line ALIAS directive is rejected by the
+        pinned tools before model checking.
+    decision: rejected
+    rejection_codes: [missing_protocol_docs, prompt_not_self_contained, runtime_failure]
+
+  - id: quangtung97-jobpool
+    repository: https://github.com/QuangTung97/tla-plus
+    commit: 9fd6dfc76630a4b7e1a5ef66e4aa153051d184ec
+    branch_at_audit: master
+    license: {status: missing, search_scope: full_pinned_tree}
+    root:
+      path: JobPool/JobPool.tla
+      module: JobPool
+      sha256: 55491bae18e4b3a3cef3347ff54e97d433497d8a3199691b46eb1e8f96b1c7a8
+    config:
+      path: JobPool/JobPool.cfg
+      sha256: 9ff43a7e71791fc7c170dedb87681c7f05922e176df266b955a2b26a3e3dd346
+      specification: FairSpec
+      properties: [AlwaysTerminate, CanNotPushToChanWhenClosed]
+      invariants:
+        - TypeOK
+        - QueueNotContainDuplicate
+        - Inv
+        - HandledKeyNoDuplicate
+        - MustNotHandleSameKeyConcurrently
+        - WaitQueueNotDuplicate
+        - PendingQueueAndRunningDisjoint
+        - PendingMapIsSubsetPendingQueueAndRunningSet
+        - PendingQueueIsSubsetOfPendingMap
+        - ChannelLenNotGreaterThanOne
+        - InQueueMatchPendingQueue
+        - TerminateCondIsStopCond
+        - WaitQueueNonEmptyWhenPendingQueueEmpty
+        - PendingMapMustBeUpToDate
+      upstream_state_count_note: "17,963,755 generated; 6,259,145 distinct"
+    dependencies:
+      standard_modules: [TLC, Naturals, Sequences, FiniteSets]
+      non_standard_modules: []
+    docs:
+      path: JobPool/README.md
+      sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+      assessment: empty_file
+    domain: concurrent
+    category: scheduling_work_stealing_barriers
+    lineage: keyed-job-pool
+    lineage_decision: distinct_but_unusable_without_upstream_docs_and_license
+    authorship:
+      path_history: 2025-02-10_to_2025-02-11
+      authors: [QuangTung97]
+      ai_marker_result: none_found
+    runtime:
+      status: not_run
+      reason: license_and_documentation_static_gates_failed
+    decision: rejected
+    rejection_codes: [missing_license, missing_protocol_docs, prompt_not_self_contained]
+
+  - id: apple-xnu-rwlock
+    repository: https://github.com/apple-oss-distributions/xnu
+    commit: f6217f891ac0bb64f3d375211650a4c1ff8ca1ea
+    branch_at_audit: main
+    license:
+      identifier: Apple-Public-Source-License-2.0
+      path: APPLE_LICENSE
+      sha256: e5881019d8766c1e88a5fe1dbca4ba40c78011d41fcb18f6e9f50df60182685b
+    discovery:
+      method: full_recursive_git_tree_at_pinned_commit
+      tla_files_found: 0
+      rwlock_matches:
+        - tests/unit/mocks/fibers/rwlock.c
+        - tests/unit/mocks/fibers/rwlock.h
+      note: >-
+        The rwlock TLA+ paths found in an earlier GitHub index belong to the
+        separate apple-open-source/macos mirror, not this XNU repository.
+    domain: concurrent
+    category: mutual_exclusion_and_locks
+    runtime: {status: not_run, reason: no_executable_tla_root_or_config}
+    decision: rejected
+    rejection_codes: [missing_executable_root, missing_finite_config]
+
+  - id: marcelocantos-csp-per-worker-wake
+    repository: https://github.com/marcelocantos/csp
+    commit: e33af402c033ca7298e1a2b4c306a2c165781579
+    branch_at_audit: master
+    license:
+      identifier: Apache-2.0
+      path: LICENSE
+      sha256: b54c45c717c61cf4403db29379f264b8f08e50b6941e4e28a4a18c22d1caaa79
+    root:
+      path: formal/PerWorkerWake.tla
+      module: PerWorkerWake
+      sha256: fd1194cfd0dba09c2cfe826f587681eb9a3722818320995a4ead1ce2c9d3e6d5
+    config:
+      path: formal/PerWorkerWake.cfg
+      sha256: 2f78ec318bd0c8b29d3c1726bea812aaf41b5ba9b2ce36137aecfd9a11aea880
+      constants: {Workers: "{w1, w2}"}
+      specification: Spec
+      check_deadlock: false
+      invariants: [TypeOK, ShutdownWakesAll, NoSpuriousExit, NoteConsistency]
+    paired_bug_model:
+      root: {path: formal/PerWorkerWake_Bug.tla, sha256: d80065ab30b73d306d94676d2e17c1e8396c2b688a1ed11c141c7098b5f5bc39}
+      config: {path: formal/PerWorkerWake_Bug.cfg, sha256: ec7c1aaf48dcce3f6acf59bad48f7985155a847c8afa3fab75871548a5b9f09a}
+    docs:
+      path: docs/papers/27-web-crawler-linux-hang.md
+      sha256: 17a5c9fb5c66d184aaf7e183370248d6cebedef5c035e7ad75a40d8b53e0fc55
+      immutable_url: https://github.com/marcelocantos/csp/blob/e33af402c033ca7298e1a2b4c306a2c165781579/docs/papers/27-web-crawler-linux-hang.md
+      assessment: adequate_operational_prose
+    dependencies:
+      standard_modules: [Integers, FiniteSets]
+      non_standard_modules: []
+    domain: concurrent
+    category: scheduling_work_stealing_barriers
+    lineage: per-worker-wake-and-shutdown
+    lineage_decision: related_to_existing_scheduler_wakeup_task
+    authorship:
+      introducing_commit: d80732c0bdb22f4336f23ace535ea6ab3cea1df1
+      author: Marcelo Cantos
+      coauthor: Claude Sonnet 4.6
+      exact_paths_introduced:
+        - formal/PerWorkerWake.tla
+        - formal/PerWorkerWake.cfg
+        - formal/PerWorkerWake_Bug.tla
+        - formal/PerWorkerWake_Bug.cfg
+    runtime:
+      status: not_run
+      reason: exact_oracle_path_has_evaluated_model_family_as_coauthor
+    decision: rejected
+    rejection_codes: [ai_authorship_risk, duplicate_lineage]
+
+summary:
+  repositories_checked: 6
+  candidate_roots_checked: 8
+  admitted_tasks: 0
+  sany_diagnostic_passes: 3
+  unchanged_tlc_runs_started: 0
+  rejection_counts:
+    missing_protocol_docs: 4
+    prompt_not_self_contained: 4
+    ai_authorship_risk: 2
+    missing_license: 1
+    runtime_failure: 1
+    missing_executable_root: 1
+    missing_finite_config: 1
+    duplicate_lineage: 1
+  conclusion: >-
+    None of these repositories supplies a new ready-to-use task under the AND
+    admission rule. qspinlock is the best lineage, but its upstream prose is not
+    enough to create a standalone NL task without reconstructing behavior from
+    TLA+ or Linux code. The human-authored Block-STM Tx and Executor roots are
+    executable candidates, but their README is also too thin. They may be
+    re-audited if an authoritative paper or design document is explicitly bound
+    to the exact model semantics.
