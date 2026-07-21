@@ -52,13 +52,21 @@ Require `Only_One_Alive_Critical`, `No_Two_Files_With_Same_Id`,
 
 ## Observable Interface
 
-Expose constants `MARK_EXPIRED_ID`, `PROCESSES`; variables `pc`, `files`, `result_buffer`,
-`critical`, `dead`, `idx`; filesystem helpers `Remove_File`, `Is_Expired`,
-`Already_Exists`, `Move`; every named client control action from
-`Lease_Begin(self)` through `Release(self)`, `Loop_Expiry`, `Mark_Expired`,
-candidate semantic entry points `Init`, `Next`; `Next_With_Killing_And_Idling`,
-`Fairness`, `Spec`,
-`Spec_With_Fairness`, and all Properties operators.
+Expose exactly:
+
+- Constants: `MARK_EXPIRED_ID`, `PROCESSES`
+- Variables: `pc`, `files`, `result_buffer`, `critical`, `dead`, `idx`
+- Actions: `Lease_Begin(self)`, `Wait_For_Lock_0(self)`,
+  `Check_Stale(self)`, `Wait_For_Stale(self)`, `Wait_For_Lock_1(self)`,
+  `Wait_For_Stale_1(self)`, `Rename_Loop(self)`, `Release(self)`,
+  `Loop_Expiry`, `Mark_Expired`
+- Operators: `Remove_File(fs, id)`, `Is_Expired(fs, idx)`,
+  `Already_Exists(files, n)`, `Move(fs, from, to)`, `Client(self)`, `Init`,
+  `Next`, `Next_With_Killing_And_Idling`, `Fairness`, `Spec`,
+  `Spec_With_Fairness`, `Cant_Reach_P_Processes`,
+  `Only_One_Alive_Critical`, `No_Two_Files_With_Same_Id`,
+  `Everyone_Eventually_Gets_Lease_Or_Dies`,
+  `Someone_Always_Eventually_Gets_Lease_Or_All_Dead`
 
 ## Deliverables
 

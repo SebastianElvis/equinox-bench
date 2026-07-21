@@ -72,14 +72,13 @@ liveness properties.
   swap_to_icp_ledger, icp_ledger_to_swap, swap_to_sns_ledger,
   sns_ledger_to_swap, pc, account, remaining_buyers, next_buyer,
   remaining_investors, next_investor, refund_args`
-- Required operators: `Init, Next, Spec, Fairness, Spec_Liveness,
+- Operators: `Init, Next, Spec, Fairness, Spec_Liveness,
   Inv_Open_Amount, ICP_Liveness_Commit, ICP_Liveness_Refund`
-- Required actions: `ICP_User_Transfer, ICP_Ledger_Error, ICP_Ledger,
+- Actions: `ICP_User_Transfer, ICP_Ledger_Error, ICP_Ledger,
   SNS_Ledger, SNS_Ledger_Error, Commit, Abort, Refresh_Buyer_Token(self),
   Finalize(self), Refund_Icp(self)`
 
 Names and parameter order are exact.
-The candidate semantic entry points are `Init`, `Next`.
 
 ## Deliverables
 
