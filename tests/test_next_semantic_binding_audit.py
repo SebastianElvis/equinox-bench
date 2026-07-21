@@ -18,19 +18,21 @@ def test_next_semantic_binding_audit_is_current_and_complete() -> None:
     report = yaml.safe_load(REPORT.read_text(encoding="utf-8"))
     assert report["policy"]["upstream_only"] is True
     assert report["policy"]["handwritten_transition_systems"] is False
-    assert report["summary"]["tasks_without_contract"] == 75
+    assert report["summary"]["tasks_without_contract"] == 76
     tasks = report["tasks"]
-    assert len(tasks) == len({task["task_id"] for task in tasks}) == 75
-    assert sum(report["summary"]["by_group"].values()) == 75
+    assert len(tasks) == len({task["task_id"] for task in tasks}) == 76
+    assert sum(report["summary"]["by_group"].values()) == 76
 
 
-def test_promoted_dfinity_tasks_leave_the_binding_queue() -> None:
+def test_promoted_tasks_leave_queue_and_new_source_enters_it() -> None:
     report = yaml.safe_load(REPORT.read_text(encoding="utf-8"))
     tasks = {task["task_id"]: task for task in report["tasks"]}
     first = report["recommended_batches"][0]
     assert first["name"] == "prompt_alignment_then_exact_direct_probe"
-    assert first["count"] == 0
-    assert first["task_ids"] == []
+    assert first["count"] == 1
+    assert first["task_ids"] == [
+        "minimalstdlib-lockfree-skiplist-reclamation"
+    ]
     for task_id in ["dfinity-file-based-lease", "dfinity-sns-swap"]:
         assert task_id not in tasks
         assert (ROOT / "breadth-tasks" / task_id / "semantic-contract.yaml").is_file()

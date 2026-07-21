@@ -3,7 +3,7 @@ audit_version: contract-scaffolding-surface-150-v1
 generated_at: '2026-07-21'
 source_slate:
   path: registry/scored-slate.yaml
-  sha256: 70545ba2c6355e626762154ac4605cd63b4a2fc0ac0c54f77b13f2eb522ae142
+  sha256: 64278fa867551d69245796d9addbb66e90700cf73d87c3cf484005f799e634e6
   slate_version: breadth-calibration-150-v1
 policy:
   basis: Committed HEAD bytes of each imported root and structured prompt Observable
@@ -17,13 +17,13 @@ summary:
   tasks: 150
   parser_supported: 147
   parser_unsupported: 3
-  semantic_contract_present: 75
-  remaining_without_contract: 75
-  high_confidence_without_contract: 42
+  semantic_contract_present: 74
+  remaining_without_contract: 76
+  high_confidence_without_contract: 41
   by_classification:
-    high_confidence_declared_surface: 109
+    high_confidence_declared_surface: 108
     partial_declared_surface_mentions: 11
-    no_declared_surface_mentions: 11
+    no_declared_surface_mentions: 12
     empty_top_level_surface: 16
     unsupported_parser_case: 3
 tasks:
@@ -98,6 +98,119 @@ tasks:
   semantic_contract_evidence:
     present: true
     path: breadth-tasks/aiorwlock-current-production/semantic-contract.yaml
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
+- task_id: alexander-dual-writes-vector-clock
+  domain: distributed
+  category: election_membership_clocks_snapshots_termination
+  manifest_path: breadth-tasks/alexander-dual-writes-vector-clock/breadth-task.yaml
+  root:
+    upstream_path: dual-writes/vector_clock/dual_writes_vector_clock.tla
+    local_path: breadth-tasks/alexander-dual-writes-vector-clock/upstream/dual-writes/vector_clock/dual_writes_vector_clock.tla
+    sha256: 422590be20ba0013e2af5dcc315b1ce85c1298be4acf267869f23ed5abf254a8
+    module_name: dual_writes_vector_clock
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants:
+    - Ack
+    - Cache
+    - Clients
+    - Database
+    - 'Null'
+    variables:
+    - Event
+    - Host
+    - Messages
+    - VectorClock
+    - localVectorClock
+    - localVectorClock_
+    - pc
+    - received
+    - receivedMessage
+    - receivedMessage_
+    - value
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/alexander-dual-writes-vector-clock/PROMPT.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Ack
+    - AllValuesEqual
+    - Cache
+    - Clients
+    - Database
+    - Event
+    - EventuallyConsistent
+    - Expose
+    - GetAckCache
+    - GetAckDatabase
+    - Host
+    - Init
+    - Messages
+    - Next
+    - 'Null'
+    - ProcSet
+    - Receive
+    - SendAck
+    - SendCache
+    - SendDatabase
+    - Spec
+    - Storages
+    - Terminating
+    - Termination
+    - VectorClock
+    - a
+    - and
+    - b
+    - client
+    - clock
+    - clockA
+    - clockB
+    - constants
+    - host
+    - inc
+    - localVectorClock
+    - localVectorClock_
+    - max
+    - merge
+    - operators
+    - pc
+    - received
+    - receivedMessage
+    - receivedMessage_
+    - self
+    - storage
+    - value
+    - variables
+    - vars
+    mentioned_constants:
+    - Ack
+    - Cache
+    - Clients
+    - Database
+    - 'Null'
+    mentioned_variables:
+    - Event
+    - Host
+    - Messages
+    - VectorClock
+    - localVectorClock
+    - localVectorClock_
+    - pc
+    - received
+    - receivedMessage
+    - receivedMessage_
+    - value
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 16
+      declared: 16
+  classification: high_confidence_declared_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: alpha-memory-barrier
@@ -8831,6 +8944,134 @@ tasks:
     path: breadth-tasks/lock-history-prophecy-refinement/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
+- task_id: minimalstdlib-lockfree-skiplist-reclamation
+  domain: concurrent
+  category: memory_reclamation
+  manifest_path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/breadth-task.yaml
+  root:
+    upstream_path: tlaplus/lockfree_skiplist/LockfreeSkiplist.tla
+    local_path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist.tla
+    sha256: 9629dd039e3d6ef11811f6b2e4d9a2ddc1579b86f2e8da1adbfc967711ec366a
+    module_name: LockfreeSkiplist
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants:
+    - Cpus
+    - EpochLag
+    - Keys
+    - MaxEpoch
+    - MaxLevels
+    - MaxReadDepth
+    - MaxRetryTicks
+    - Threads
+    variables:
+    - fullyUnlinked
+    - globalEpoch
+    - level
+    - op
+    - opKey
+    - pc
+    - present
+    - readerDepth
+    - readerEpoch
+    - retired
+    - retiredAt
+    - retryTick
+    - tomb
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/prompt.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Also
+    - Auxiliary
+    - Expose
+    - Keep
+    - above
+    - all
+    - allowed
+    - and
+    - assisting
+    - behavior
+    - behaviors
+    - bounds
+    - but
+    - change
+    - checks
+    - collection
+    - components
+    - described
+    - each
+    - entry
+    - epoch
+    - exit
+    - expose
+    - fair
+    - find
+    - for
+    - garbage
+    - general
+    - initial
+    - insert
+    - is
+    - it
+    - liveness
+    - must
+    - named
+    - normal
+    - not
+    - only
+    - operation
+    - ordinary
+    - phases
+    - read
+    - reclamation
+    - remove
+    - safety
+    - section
+    - separate
+    - starting
+    - state
+    - states
+    - supplied
+    - the
+    - transitions
+    - visible
+    mentioned_constants: []
+    mentioned_variables: []
+    missing_constants:
+    - Cpus
+    - EpochLag
+    - Keys
+    - MaxEpoch
+    - MaxLevels
+    - MaxReadDepth
+    - MaxRetryTicks
+    - Threads
+    missing_variables:
+    - fullyUnlinked
+    - globalEpoch
+    - level
+    - op
+    - opKey
+    - pc
+    - present
+    - readerDepth
+    - readerEpoch
+    - retired
+    - retiredAt
+    - retryTick
+    - tomb
+    coverage:
+      mentioned: 0
+      declared: 21
+  classification: no_declared_surface_mentions
+  semantic_contract_evidence:
+    present: false
+    path: null
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
 - task_id: mpmc-condition-variable-queue
   domain: concurrent
   category: concurrent_data_structures
@@ -9558,72 +9799,6 @@ tasks:
     path: breadth-tasks/parallel-misra-reachability/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
-- task_id: paxos-commit-protocol
-  domain: distributed
-  category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/paxos-commit-protocol/breadth-task.yaml
-  root:
-    upstream_path: specifications/transaction_commit/PaxosCommit.tla
-    local_path: breadth-tasks/paxos-commit-protocol/upstream/specifications/transaction_commit/PaxosCommit.tla
-    sha256: 95ae4ea62bc1767f233a9e66d21ca6233ccf2464a4f8fd9fabea0fc5c15aebcd
-    module_name: PaxosCommit
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - Acceptor
-    - Ballot
-    - Majority
-    - RM
-    variables:
-    - aState
-    - msgs
-    - rmState
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/paxos-commit-protocol/PROMPT.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - Acceptor
-    - Ballot
-    - Constants
-    - Expose
-    - Majority
-    - PCInit
-    - PCNext
-    - PCSpec
-    - PCTypeOK
-    - RM
-    - Required
-    - Variables
-    - aState
-    - exactly
-    - following
-    - msgs
-    - names
-    - operators
-    - rmState
-    - the
-    mentioned_constants:
-    - Acceptor
-    - Ballot
-    - Majority
-    - RM
-    mentioned_variables:
-    - aState
-    - msgs
-    - rmState
-    missing_constants: []
-    missing_variables: []
-    coverage:
-      mentioned: 7
-      declared: 7
-  classification: high_confidence_declared_surface
-  semantic_contract_evidence:
-    present: false
-    path: null
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
 - task_id: paxos-model-checker
   domain: distributed
   category: consensus_smr
@@ -9774,82 +9949,6 @@ tasks:
   semantic_contract_evidence:
     present: true
     path: breadth-tasks/peterson-lock-refinement/semantic-contract.yaml
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
-- task_id: phantom-read-copy-update-memory-safety
-  domain: concurrent
-  category: memory_reclamation
-  manifest_path: breadth-tasks/phantom-read-copy-update-memory-safety/breadth-task.yaml
-  root:
-    upstream_path: Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla
-    local_path: breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla
-    sha256: b8da457105c425a0f5e698875255d0a1a79e56f4c953fa5b6a8c5b51f7fdb216
-    module_name: MCReadCopyUpdate_MemorySafety
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants: []
-    variables: []
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/phantom-read-copy-update-memory-safety/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - Actions
-    - CanRead
-    - Constants
-    - EmptyId
-    - EmptyOperation
-    - EmptyReference
-    - EmptyValue
-    - Expose
-    - Init
-    - Next
-    - OperationCount
-    - OperationId
-    - Operations
-    - Operators
-    - ProcSet
-    - SectionCount
-    - SectionDestructor
-    - SectionEnd
-    - SectionId
-    - SectionRemoveThreadReferences
-    - Sections
-    - Spec
-    - Terminating
-    - Termination
-    - ThreadCount
-    - ThreadEnd
-    - ThreadId
-    - ThreadLoop
-    - ThreadOperationId
-    - ThreadRefreshConvertOperationToHardReference
-    - ThreadRefreshOperation
-    - ThreadRefreshUpdateOperation
-    - ThreadRefreshUpdateThreadLocal
-    - ThreadWriteOperation
-    - ThreadWriteUpdateSection
-    - Threads
-    - TypeOk
-    - Variables
-    - exactly
-    - pc
-    - section
-    - self
-    - thread
-    - value
-    mentioned_constants: []
-    mentioned_variables: []
-    missing_constants: []
-    missing_variables: []
-    coverage:
-      mentioned: 0
-      declared: 0
-  classification: empty_top_level_surface
-  semantic_contract_evidence:
-    present: true
-    path: breadth-tasks/phantom-read-copy-update-memory-safety/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: pingcap-collapse-rollbacks
@@ -11805,6 +11904,92 @@ tasks:
       mentioned: 4
       declared: 8
   classification: partial_declared_surface_mentions
+  semantic_contract_evidence:
+    present: false
+    path: null
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
+- task_id: saswap-succinct-atomic-swap
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  manifest_path: breadth-tasks/saswap-succinct-atomic-swap/breadth-task.yaml
+  root:
+    upstream_path: MC.tla
+    local_path: breadth-tasks/saswap-succinct-atomic-swap/upstream/MC.tla
+    sha256: 9cce1fa91fc6d093e51380233be4e578ad67afd65736ec37b95743986d2a2328
+    module_name: MC
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants: []
+    variables: []
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/saswap-succinct-atomic-swap/prompt.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Alice
+    - Also
+    - Auxiliary
+    - Bob
+    - Expose
+    - Keep
+    - a
+    - above
+    - adding
+    - allowed
+    - and
+    - behavior
+    - behaviors
+    - block
+    - but
+    - change
+    - check
+    - checks
+    - complete
+    - components
+    - deadline
+    - described
+    - enabled
+    - eventual
+    - expose
+    - fair
+    - finish
+    - first
+    - for
+    - four
+    - heights
+    - initial
+    - is
+    - it
+    - mining
+    - monitor
+    - must
+    - named
+    - next
+    - not
+    - parameters
+    - predicate
+    - relation
+    - safety
+    - separate
+    - six
+    - state
+    - step
+    - the
+    - to
+    - transaction
+    - transitions
+    - updating
+    - visible
+    mentioned_constants: []
+    mentioned_variables: []
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 0
+      declared: 0
+  classification: empty_top_level_surface
   semantic_contract_evidence:
     present: false
     path: null
@@ -14398,141 +14583,5 @@ tasks:
   semantic_contract_evidence:
     present: true
     path: breadth-tasks/yoyo-election-without-pruning/semantic-contract.yaml
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
-- task_id: zookeeper-fast-leader-election
-  domain: distributed
-  category: election_membership_clocks_snapshots_termination
-  manifest_path: breadth-tasks/zookeeper-fast-leader-election/breadth-task.yaml
-  root:
-    upstream_path: zookeeper-specifications/system-spec/zk-3.7/FastLeaderElection.tla
-    local_path: breadth-tasks/zookeeper-fast-leader-election/upstream/zookeeper-specifications/system-spec/zk-3.7/FastLeaderElection.tla
-    sha256: 4e66ffecefd4942d341b9c36394560e641dcc74a45e576ae032c88da93769c37
-    module_name: FastLeaderElection
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - FOLLOWING
-    - LEADING
-    - LOOKING
-    - NONE
-    - NOTIFICATION
-    - Server
-    variables:
-    - currentEpoch
-    - currentVote
-    - electionMsgs
-    - history
-    - lastProcessed
-    - leadingVoteSet
-    - logicalClock
-    - outOfElection
-    - receiveVotes
-    - recvQueue
-    - state
-    - waitNotmsg
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/zookeeper-fast-leader-election/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - BroadcastNotmsg
-    - CheckLeader
-    - DiscardNotmsg
-    - Expose
-    - FOLLOWING
-    - FollowerUpdateEpoch
-    - FollowerUpdateZxid
-    - HandleNotmsg
-    - HasQuorums
-    - IdCompare
-    - InitL
-    - LEADING
-    - LOOKING
-    - LeaderAdvanceEpoch
-    - LeaderAdvanceZxid
-    - NONE
-    - NOTIFICATION
-    - NextL
-    - NotmsgTimeout
-    - Quorums
-    - ReceiveNotmsg
-    - ReceivedFollowingAndLeadingNotification
-    - ReplyNotmsg
-    - Server
-    - ShouldBeTriggered1
-    - ShouldBeTriggered2
-    - SpecL
-    - TotalOrderPredicate
-    - VoteEqual
-    - VoteSet
-    - WaitNewNotmsg
-    - ZabTimeout
-    - ZxidCompare
-    - actions
-    - and
-    - constants
-    - currentEpoch
-    - currentVote
-    - electionMsgs
-    - history
-    - i
-    - id1
-    - id2
-    - j
-    - lastProcessed
-    - leadingVoteSet
-    - logicalClock
-    - m
-    - msource
-    - n
-    - operators
-    - outOfElection
-    - rcvset
-    - receiveVotes
-    - recvQueue
-    - round1
-    - round2
-    - state
-    - thisleader
-    - thisround
-    - thisvote
-    - variables
-    - vote1
-    - vote2
-    - votes
-    - waitNotmsg
-    - z1
-    - z2
-    mentioned_constants:
-    - FOLLOWING
-    - LEADING
-    - LOOKING
-    - NONE
-    - NOTIFICATION
-    - Server
-    mentioned_variables:
-    - currentEpoch
-    - currentVote
-    - electionMsgs
-    - history
-    - lastProcessed
-    - leadingVoteSet
-    - logicalClock
-    - outOfElection
-    - receiveVotes
-    - recvQueue
-    - state
-    - waitNotmsg
-    missing_constants: []
-    missing_variables: []
-    coverage:
-      mentioned: 18
-      declared: 18
-  classification: high_confidence_declared_surface
-  semantic_contract_evidence:
-    present: false
-    path: null
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.

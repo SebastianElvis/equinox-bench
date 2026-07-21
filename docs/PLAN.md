@@ -740,8 +740,8 @@ the entire benchmark is finished.
   confirmed 17 ready lineages, but 12 were already selected. Five are net-new,
   and at most four match the corrected quota gaps.
 - [x] The meaningful-upstream-property audit covers all 150 selected packages.
-  The current generated audit finds 137 tasks with a configured non-type
-  property and 13 source-ineligible tasks remain explicit replacement slots.
+  The current generated audit finds 140 tasks with a configured non-type
+  property and 10 source-ineligible tasks remain explicit replacement slots.
   The prior independent domain audits still agree on
   all 140 unchanged tasks; the ten replacements have separate TLC evidence.
 - [x] The known replacement lower bound is 26. This includes the 15 earlier
@@ -756,13 +756,11 @@ the entire benchmark is finished.
 - [x] Prompt-readiness validation enforces the ten-section NL contract and
   rejects fenced code/TLA fragments; every committed package passes.
 - [x] Semantic-readiness and contract-scaffolding inventories cover the exact
-  150-task slate from committed Git blobs. Seventy-three tasks currently have
-  bounded semantic contracts; 67 have an authentic upstream bounded
-  configuration but no contract binding; and 10 lack a usable imported config.
-  The property audit rejects two contract mappings and four bounded-config-only
-  tasks. Eight replacement tasks have passed bidirectional bounded comparison. The
-  These counts describe the prior 13-replacement snapshot and are superseded
-  by the current generated lifecycle registry below.
+  150-task slate from committed Git blobs. The current scaffolding snapshot has
+  74 semantic contracts and 76 tasks still needing a contract. The property
+  audit finds 140 source-eligible tasks and 10 replacement slots. Lifecycle
+  state is refreshed only after its scored-slate and property inputs are
+  committed.
 - [x] The first automatic declared-surface gold batch validated nine permanent
   promotion candidates bidirectionally and classified one operator-override
   case as evaluator infrastructure rather than semantic failure.
