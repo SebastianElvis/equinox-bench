@@ -1,0 +1,54 @@
+schema_version: '0.2'
+artifact_kind: observable_interface
+generation: exact_pinned_source_declarations_v1
+task_id: byzantine-paxos-vote-proof
+interface:
+  constants: [Value, Acceptor, Quorum]
+  variables: [votes, maxBal]
+  actions:
+  - acceptor(self)
+  operators:
+  - Ballot
+  - VotedFor(a, b, v)
+  - DidNotVoteIn(a, b)
+  - SafeAt(b, v)
+  - vars
+  - Init
+  - Next
+  - Spec
+  - TypeOK
+  - VInv1
+  - VInv2
+  - VInv3
+  - VInv4
+  - Refines
+declaration_evidence:
+- kind: constants
+  names: [Value, Acceptor, Quorum]
+  module: VoteProof
+  lines: [16, 18]
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/byzpaxos/VoteProof.tla#L16-L18
+- kind: variables
+  names: [votes, maxBal]
+  module: VoteProof
+  line: 205
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/byzpaxos/VoteProof.tla#L205
+symbol_evidence:
+- {kind: action, signature: 'acceptor(self)', module: VoteProof, line: 232}
+- {kind: operator, signature: Init, module: VoteProof, line: 229}
+- {kind: operator, signature: Next, module: VoteProof, line: 247}
+- {kind: operator, signature: Spec, module: VoteProof, line: 249}
+- {kind: operator, signature: TypeOK, module: VoteProof, line: 321}
+- {kind: operator, signature: VInv1, module: VoteProof, line: 429}
+- {kind: operator, signature: VInv2, module: VoteProof, line: 432}
+- {kind: operator, signature: VInv3, module: VoteProof, line: 435}
+- {kind: operator, signature: VInv4, module: VoteProof, line: 605}
+- {kind: operator, signature: Refines, module: VoteProof, line: 924}
+provenance:
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/byzpaxos/VoteProof.tla
+  config_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/byzpaxos/VoteProof.cfg
+limitations:
+- The interface records exact source names and arities only.
+- It does not prove action reachability or behavioral equivalence.
+- Hidden bidirectional semantic calibration remains TODO.

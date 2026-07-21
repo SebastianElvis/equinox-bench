@@ -1345,6 +1345,12 @@ the entire benchmark is finished.
   and config. Its generous unchanged diagnostic passes with 4,904 distinct
   states and all twelve required leaf actions reached. Semantic binding and
   scored-slate replacement remain TODOs.
+- [x] Import Byzantine Paxos VoteProof and CCF single-node consistency from
+  exact pinned upstream files. VoteProof exhausts 6,962 distinct states; its
+  translated composed procedure lacks a named TLC coverage count, which stays
+  diagnostic-only. CCF exhausts 63,449 distinct states in its positive config
+  and reproduces the exact 34-state witness in its upstream negative-control
+  config. Both packages include what/why docs and immutable source links.
 - [ ] Thirty public development tasks completed.
 - [ ] All 150 private scored tasks are calibration-ready and release-complete.
 - [ ] Final lineage deduplication and upstream-version accounting validated.

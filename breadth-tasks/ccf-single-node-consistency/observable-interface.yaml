@@ -1,0 +1,80 @@
+schema_version: '0.2'
+artifact_kind: observable_interface
+generation: exact_pinned_source_declarations_v1
+task_id: ccf-single-node-consistency
+interface:
+  constants:
+  - RwTxRequest
+  - RwTxResponse
+  - RoTxRequest
+  - RoTxResponse
+  - TxStatusReceived
+  - CommittedStatus
+  - InvalidStatus
+  - FirstBranch
+  - HistoryLimit
+  variables: [history, ledgerBranches]
+  actions:
+  - MCRwTxRequestAction
+  - RwTxExecuteAction
+  - MCRwTxResponseAction
+  - MCStatusCommittedResponseAction
+  operators:
+  - vars
+  - Init
+  - TypeOK
+  - LedgerTypeOK
+  - LedgersMonoProp
+  - MCNextSingleNodeAction
+  - MCSpecSingleNode
+  - AllReceivedIsFirstSentInv
+  - AllCommittedObservedInv
+  - OnlyObserveSentRequestsInv
+  - UniqueTxsInv
+  - UniqueTxIdsInv
+  - UniqueSeqNumsInv
+  - CommittedOrInvalidStrongInv
+  - RwSerializableInv
+  - CommittedRwSerializableInv
+  - InvalidNotObservedInv
+  - InvalidNotObservedByCommittedInv
+  - AtMostOnceObservedInv
+  - SomeCommittedTxDebugInv
+declaration_evidence:
+- kind: constants
+  names: [RwTxRequest, RwTxResponse, RoTxRequest, RoTxResponse,
+    TxStatusReceived, CommittedStatus, InvalidStatus, FirstBranch]
+  module: ExternalHistory
+  lines: [13, 26]
+  immutable_url: https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/tla/consistency/ExternalHistory.tla#L13-L26
+- kind: constant
+  names: [HistoryLimit]
+  module: MCSingleNode
+  line: 7
+  immutable_url: https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/tla/consistency/MCSingleNode.tla#L7
+- kind: variables
+  names: [history, ledgerBranches]
+  modules: [ExternalHistory, SingleNode]
+  lines: [47, 13]
+  immutable_urls:
+  - https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/tla/consistency/ExternalHistory.tla#L47
+  - https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/tla/consistency/SingleNode.tla#L13
+symbol_evidence:
+- {kind: action, signature: MCRwTxRequestAction, module: MCSingleNode, line: 9}
+- {kind: action, signature: RwTxExecuteAction, module: SingleNode, line: 54}
+- {kind: action, signature: MCRwTxResponseAction, module: MCSingleNode, line: 13}
+- {kind: action, signature: MCStatusCommittedResponseAction, module: MCSingleNode, line: 17}
+- {kind: operator, signature: Init, module: SingleNode, line: 34}
+- {kind: operator, signature: TypeOK, module: SingleNode, line: 23}
+- {kind: operator, signature: MCNextSingleNodeAction, module: MCSingleNode, line: 21}
+- {kind: operator, signature: MCSpecSingleNode, module: MCSingleNode, line: 27}
+provenance:
+  commit: ded6766afb0dbe0604f70a1e67c5ac29a158a162
+  root_url: https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/tla/consistency/MCSingleNode.tla
+  config_urls:
+  - https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/tla/consistency/MCSingleNode.cfg
+  - https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/tla/consistency/MCSingleNodeCommitReachability.cfg
+limitations:
+- The interface records exact source names and arities only.
+- It does not prove action reachability or behavioral equivalence.
+- Hidden bidirectional semantic calibration remains TODO.
