@@ -1,0 +1,54 @@
+{
+  "agent": "claude",
+  "bounded_semantic_diagnostic": {
+    "directions": {
+      "candidate_behavior_in_oracle": "pass",
+      "oracle_behavior_in_candidate": "pass"
+    },
+    "official_pass": null,
+    "semantic_pass": true,
+    "sha256": "9beb120f34b1528dcf3dd6c39c46d2acf3e361f28a63ccc82c2441755168e393"
+  },
+  "budget_compliant": false,
+  "candidate_present": true,
+  "diagnostic_only": true,
+  "duration_seconds": 219.337,
+  "kind": "frontier_agent_diagnostic",
+  "limits": {
+    "cpus": 8,
+    "memory_gb": 16,
+    "token_limit": 250000,
+    "tool_call_limit": 100,
+    "wall_time_seconds": 2700
+  },
+  "model": "claude-fable-5",
+  "official_pass": null,
+  "raw_artifacts": {
+    "candidate_sha256": "2d73f7061bc5ccefd5cdd4439f4187836376aaf4be85abe59590a804a91184e1",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trajectory_sha256": "5c73ecff304ce177de56c64b815bc5264a55c48f395c1f4fc49f8719cb373cbc"
+  },
+  "raw_run": {
+    "path": "registry/frontier-raw-cigarette-smokers-synchronization-claude-seed1-v1.json",
+    "sha256": "cb60e1d6ef36c55ca6620ce7ec856e8258237f3548fa1f7643550d1d5c898189"
+  },
+  "resources": {
+    "effective_cpus": 10,
+    "effective_memory_bytes": 17250099200,
+    "error": null,
+    "requested_cpus": 8,
+    "requested_memory_bytes": 17179869184,
+    "sufficient": true
+  },
+  "run_id": "cigarette-smokers-synchronization-claude-seed1-breadth",
+  "schema_version": "1.0",
+  "seed": 1,
+  "semantic_equivalence_assessed": true,
+  "semantic_score": null,
+  "status": "completed",
+  "task_id": "cigarette-smokers-synchronization",
+  "termination_reason": "token_limit",
+  "tokens_used": 258448,
+  "tool_calls": 7,
+  "usage_verified": false
+}

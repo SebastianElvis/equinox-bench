@@ -1,0 +1,50 @@
+{
+  "agent": "claude",
+  "budget_compliant": false,
+  "candidate_present": false,
+  "diagnostic_only": true,
+  "duration_seconds": 681.752,
+  "failure": {
+    "code": "candidate_missing_after_agent_termination",
+    "message": "The agent stopped without producing Solution.tla.",
+    "stage": "agent_generation"
+  },
+  "kind": "frontier_agent_diagnostic",
+  "limits": {
+    "cpus": 8,
+    "memory_gb": 16,
+    "token_limit": 250000,
+    "tool_call_limit": 100,
+    "wall_time_seconds": 2700
+  },
+  "model": "claude-fable-5",
+  "official_pass": null,
+  "raw_artifacts": {
+    "candidate_sha256": null,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trajectory_sha256": "abfbf859d589a37e363d9ac2ae836c7e044815b0ea2d7168b093745606b0587e"
+  },
+  "raw_run": {
+    "path": "registry/frontier-raw-mvcc-transaction-termination-claude-seed1-v1.json",
+    "sha256": "65657e778781aa01d82e9849b40cef8adfd1b4bdc3196665395d8c9165815291"
+  },
+  "resources": {
+    "effective_cpus": 10,
+    "effective_memory_bytes": 17250099200,
+    "error": null,
+    "requested_cpus": 8,
+    "requested_memory_bytes": 17179869184,
+    "sufficient": true
+  },
+  "run_id": "mvcc-transaction-termination-claude-seed1-breadth",
+  "schema_version": "1.0",
+  "seed": 1,
+  "semantic_equivalence_assessed": false,
+  "semantic_score": null,
+  "status": "agent_error",
+  "task_id": "mvcc-transaction-termination",
+  "termination_reason": "token_limit",
+  "tokens_used": 270056,
+  "tool_calls": 5,
+  "usage_verified": false
+}

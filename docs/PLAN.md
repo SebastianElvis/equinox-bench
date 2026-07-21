@@ -937,6 +937,13 @@ the entire benchmark is finished.
   Official and future construction runs therefore use 60 minutes, 500,000
   tokens, and 200 tool calls. The CPU and memory limits remain 8 CPUs and
   16 GiB because the attested Docker runtime exposes 10 CPUs and about 16 GiB.
+- [x] Freeze the complete old-budget six-task Fable 5 batch as neutral frontier
+  diagnostics. Three produced candidates and passed both bounded behavioral
+  directions; two transaction tasks stopped at the old token limit without a
+  candidate; TCP ended after a provider connection closure. This batch has no
+  official score. A reusable freezer now commits the raw run record and hashes
+  excluded trajectories and semantic sidecars. The three incomplete tasks are
+  being rerun under the current 60-minute and 500,000-token profile.
 - [x] Add two source-faithful evaluator adapters. One applies `-deadlock` only
   when an exact imported upstream document requests it; nine tasks now carry
   this evidence. The other maps a config to an exact same-stem upstream wrapper

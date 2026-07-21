@@ -1,0 +1,97 @@
+import json
+import importlib.util
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location(
+    "freeze_frontier_diagnostics",
+    ROOT / "scripts/freeze_frontier_diagnostics.py",
+)
+assert SPEC is not None and SPEC.loader is not None
+MODULE = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(MODULE)
+build_diagnostic = MODULE.build_diagnostic
+
+
+def _write(path: Path, value: str) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(value, encoding="utf-8")
+    return path
+
+
+def test_semantic_candidate_is_completed_even_after_old_token_limit(tmp_path: Path) -> None:
+    candidate = _write(tmp_path / "Solution.tla", "---- MODULE Solution ----\n====\n")
+    trajectory = _write(tmp_path / "trajectory.jsonl", "{}\n")
+    stderr = _write(tmp_path / "stderr.log", "")
+    run = {
+        "task_id": "task",
+        "run_id": "run",
+        "agent": "claude",
+        "model": "claude-fable-5",
+        "run_seed": 1,
+        "termination_reason": "token_limit",
+        "duration_seconds": 10,
+        "tokens_used": 260000,
+        "tool_calls": 4,
+        "usage_verified": True,
+        "budget_compliant": False,
+        "limits": {},
+        "docker_resources": {},
+    }
+    semantic_path = _write(tmp_path / "semantic.json", "{}\n")
+    result = build_diagnostic(
+        run,
+        raw_run_path="registry/raw.json",
+        raw_run_sha256="a" * 64,
+        semantic={
+            "semantic_pass": True,
+            "semantic_equivalence_assessed": True,
+            "gates": {"candidate_behavior_in_oracle": {"verdict": "pass"}},
+        },
+        semantic_path=semantic_path,
+        trajectory_path=trajectory,
+        stderr_path=stderr,
+        candidate_path=candidate,
+    )
+
+    assert result["status"] == "completed"
+    assert result["official_pass"] is None
+    assert result["bounded_semantic_diagnostic"]["semantic_pass"] is True
+
+
+def test_provider_error_is_infrastructure(tmp_path: Path) -> None:
+    trajectory = _write(
+        tmp_path / "trajectory.jsonl",
+        json.dumps({"terminal_reason": "api_error"}) + "\n",
+    )
+    stderr = _write(tmp_path / "stderr.log", "")
+    run = {
+        "task_id": "task",
+        "run_id": "run",
+        "agent": "claude",
+        "model": "claude-fable-5",
+        "run_seed": 1,
+        "termination_reason": "agent_error",
+        "duration_seconds": 10,
+        "tokens_used": 1,
+        "tool_calls": 1,
+        "usage_verified": True,
+        "budget_compliant": True,
+        "limits": {},
+        "docker_resources": {},
+    }
+    result = build_diagnostic(
+        run,
+        raw_run_path="registry/raw.json",
+        raw_run_sha256="a" * 64,
+        semantic=None,
+        semantic_path=None,
+        trajectory_path=trajectory,
+        stderr_path=stderr,
+        candidate_path=tmp_path / "missing.tla",
+    )
+
+    assert result["status"] == "infrastructure_error"
+    assert result["failure"]["code"] == "provider_api_error"
+    assert result["official_pass"] is None
