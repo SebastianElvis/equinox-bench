@@ -807,6 +807,10 @@ authoritative for provenance.
   planned token/package gates, for selected-sample package success 0/4;
   none reached behavioral comparison, so this is not a semantic or 150-task
   score.
+- [x] SDP zero-trust replacement Fable 5 seed 1 completed as an early build
+  diagnostic. It reached the 45-minute limit after 214,821 measured tokens and
+  eight tool calls, with no `Solution.tla`. This is a package-completion failure,
+  not an official semantic result, because the SDP wrapper binding is not ready.
 - [x] Corrected-prompt abstract-thread-barrier Fable 5 seed 2 completed as a
   separate anchor/resource calibration. Its candidate passed SANY, TLC, and
   both bounded semantic-refinement directions, establishing that this anchor
