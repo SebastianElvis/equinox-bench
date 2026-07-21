@@ -1271,6 +1271,13 @@ the entire benchmark is finished.
   directions with 12,333 distinct states. Dynamic self-electing quorum is
   SANY-clean but times out in both directions at the audited 120-second retry;
   it remains high-resource infrastructure work and is not promoted.
+- [x] Create strict bindings for MongoDB range deletion and Zcash block
+  synchronization. MongoDB passes both directions with 39 distinct states.
+  Zcash passes both with 727 after a general fail-closed adapter learned to
+  bind a config constant to a nullary operator exported by a pinned reachable
+  module. The Zcash unsupported-shape and stale-image attempts remain frozen
+  before the strict passing report. Zcash semantic identity is valid, but its
+  required-action reachability diagnostic still blocks calibration acceptance.
 - [x] The fast-fill phase is complete: all 150 selected tasks are source-ready
   and all source-ineligible placeholders are replaced. Run the first complete
   pass@1 immediately after all exact semantic bindings are validated, and

@@ -536,6 +536,9 @@ def _validate_record(
         ),
         config_scope_constants=record.get("config_scope_constants", []),
         config_scope_extends=record.get("config_scope_extends", []),
+        config_scope_exported_operators=record.get(
+            "config_scope_exported_operators", []
+        ),
         config_scope_operators=record.get("config_scope_operators", {}),
         config_scope_operator_parameters=record.get(
             "config_scope_operator_parameters", {}
@@ -622,6 +625,10 @@ def _render_contract(contract: ObservableSemanticContract) -> bytes:
     if contract.config_scope_extends:
         payload["config_scope_extends"] = [
             str(name) for name in contract.config_scope_extends
+        ]
+    if contract.config_scope_exported_operators:
+        payload["config_scope_exported_operators"] = [
+            str(name) for name in contract.config_scope_exported_operators
         ]
     if contract.config_scope_operators:
         payload["config_scope_operators"] = {

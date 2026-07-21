@@ -96,6 +96,9 @@ class ObservableSemanticContract(StrictModel):
     )
     config_scope_constants: list[Identifier] = Field(default_factory=list)
     config_scope_extends: list[Identifier] = Field(default_factory=list)
+    config_scope_exported_operators: list[Identifier] = Field(
+        default_factory=list
+    )
     config_scope_operators: dict[Identifier, str] = Field(default_factory=dict)
     config_scope_operator_parameters: dict[
         Identifier, list[Identifier]
@@ -137,6 +140,10 @@ class ObservableSemanticContract(StrictModel):
             ("constant", self.constants),
             ("variable", self.variables),
             ("config scope EXTENDS module", self.config_scope_extends),
+            (
+                "config scope exported operator",
+                self.config_scope_exported_operators,
+            ),
             ("oracle state constraint", self.oracle_state_constraints),
             ("oracle action constraint", self.oracle_action_constraints),
             ("candidate state constraint", self.candidate_state_constraints),
@@ -194,6 +201,9 @@ class ObservableSemanticContract(StrictModel):
         )
         config_model_value_names = set(self.config_model_values)
         scope_constant_names = set(self.config_scope_constants)
+        scope_exported_operator_names = set(
+            self.config_scope_exported_operators
+        )
         scope_operator_names = set(self.config_scope_operators)
         scope_parameter_names = set(self.config_scope_operator_parameters)
         scope_substitution_names = set(self.config_scope_substitutions)
@@ -243,12 +253,36 @@ class ObservableSemanticContract(StrictModel):
                 + ", ".join(undeclared_scope_substitutions)
             )
         missing_scope_substitution_targets = sorted(
-            scope_substitution_targets.difference(scope_operator_names)
+            scope_substitution_targets.difference(
+                scope_operator_names.union(scope_exported_operator_names)
+            )
         )
         if missing_scope_substitution_targets:
             raise ValueError(
                 "config scope substitution targets must name audited scope "
                 "operators: " + ", ".join(missing_scope_substitution_targets)
+            )
+        if scope_exported_operator_names and not self.config_scope_extends:
+            raise ValueError(
+                "config scope exported operators require an audited EXTENDS "
+                "module"
+            )
+        exported_scope_overlap = sorted(
+            scope_exported_operator_names.intersection(
+                {
+                    *self.constants,
+                    *self.variables,
+                    *override_names,
+                    *scope_constant_names,
+                    *scope_operator_names,
+                    *_WRAPPER_RESERVED_IDENTIFIERS,
+                }
+            )
+        )
+        if exported_scope_overlap:
+            raise ValueError(
+                "config scope exported operators collide with contract "
+                "identifiers: " + ", ".join(exported_scope_overlap)
             )
         unsupported_behavior_substitutions = sorted(
             behavior_substitution_names.difference(
@@ -1050,8 +1084,11 @@ def render_refinement_wrapper(
     extended_modules = list(
         dict.fromkeys(["TLC", "Naturals", *contract.config_scope_extends])
     )
+    has_scope_exports = bool(contract.config_scope_exported_operators)
     scope_extends = (
-        f"EXTENDS {', '.join(extended_modules)}\n" if scope_operators else ""
+        f"EXTENDS {', '.join(extended_modules)}\n"
+        if scope_operators or has_scope_exports
+        else ""
     )
     observable = ", ".join(contract.variables)
     def operator_reference(alias: str, module: str, *, init: bool) -> str:

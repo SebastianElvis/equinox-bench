@@ -1,0 +1,457 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": false,
+    "audited_config_binding_retry": true,
+    "audited_configured_spec_alias_retry": true,
+    "audited_exact_config_semantics": true,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "audited_timeout_retry": false,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "configured_spec_alias_policy": "source_grounded_configured_spec_alias_v1",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_retry_policy": "disabled",
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-22",
+  "official_pass": null,
+  "probe_version": "mongodb-range-exact-config-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "5bd988cd01ef9c59df7ff0448787fd9dfaf0bc9ff95abfcea3dcc282a0044bc4",
+    "classification": null,
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "explicit_task_ids": [
+      "mongodb-range-deletion-secondary-safety"
+    ],
+    "frozen_input": null,
+    "frozen_input_sha256": null,
+    "frozen_task_ids": null,
+    "init_next_resolution_policy": "source_grounded_configured_spec_alias_v1",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "explicit_named_parser_supported_no_contract_surfaces_v1"
+  },
+  "summary": {
+    "by_classification": {
+      "pass": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "candidate_action_constraints": [],
+      "candidate_init_operator_path": [
+        "Init"
+      ],
+      "candidate_next_operator_path": [
+        "Next"
+      ],
+      "candidate_state_constraints": [],
+      "classification": "pass",
+      "config_binding_evidence": {
+        "assignments": [
+          {
+            "assigned_value": "batchState",
+            "declaration_line": 56,
+            "declaration_module": "RangeDeletionsSecondaryNodes",
+            "declaration_path": "breadth-tasks/mongodb-range-deletion-secondary-safety/upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/RangeDeletionsSecondaryNodes.tla",
+            "declaration_text": "VARIABLES",
+            "kind": "directly_extended_variable",
+            "name": "batchState"
+          },
+          {
+            "assigned_value": "lastAppliedSnapshot",
+            "declaration_line": 67,
+            "declaration_module": "RangeDeletionsSecondaryNodes",
+            "declaration_path": "breadth-tasks/mongodb-range-deletion-secondary-safety/upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/RangeDeletionsSecondaryNodes.tla",
+            "declaration_text": "VARIABLES",
+            "kind": "directly_extended_variable",
+            "name": "lastAppliedSnapshot"
+          },
+          {
+            "assigned_value": "opApplierState",
+            "declaration_line": 56,
+            "declaration_module": "RangeDeletionsSecondaryNodes",
+            "declaration_path": "breadth-tasks/mongodb-range-deletion-secondary-safety/upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/RangeDeletionsSecondaryNodes.tla",
+            "declaration_text": "VARIABLES",
+            "kind": "directly_extended_variable",
+            "name": "opApplierState"
+          },
+          {
+            "assigned_value": "querySnapshot",
+            "declaration_line": 61,
+            "declaration_module": "RangeDeletionsSecondaryNodes",
+            "declaration_path": "breadth-tasks/mongodb-range-deletion-secondary-safety/upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/RangeDeletionsSecondaryNodes.tla",
+            "declaration_text": "VARIABLES",
+            "kind": "directly_extended_variable",
+            "name": "querySnapshot"
+          },
+          {
+            "assigned_value": "queryState",
+            "declaration_line": 61,
+            "declaration_module": "RangeDeletionsSecondaryNodes",
+            "declaration_path": "breadth-tasks/mongodb-range-deletion-secondary-safety/upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/RangeDeletionsSecondaryNodes.tla",
+            "declaration_text": "VARIABLES",
+            "kind": "directly_extended_variable",
+            "name": "queryState"
+          },
+          {
+            "assigned_value": "rangePreserverIsValid",
+            "declaration_line": 61,
+            "declaration_module": "RangeDeletionsSecondaryNodes",
+            "declaration_path": "breadth-tasks/mongodb-range-deletion-secondary-safety/upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/RangeDeletionsSecondaryNodes.tla",
+            "declaration_text": "VARIABLES",
+            "kind": "directly_extended_variable",
+            "name": "rangePreserverIsValid"
+          }
+        ],
+        "config_local_path": "upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.cfg",
+        "config_sha256": "dc6effb651894d4c6dd126ec88bacea9955df3e4a031a57bbd37b0b07dc8b08c",
+        "direct_local_modules": [
+          {
+            "module": "RangeDeletionsSecondaryNodes",
+            "source_path": "breadth-tasks/mongodb-range-deletion-secondary-safety/upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/RangeDeletionsSecondaryNodes.tla",
+            "source_sha256": "aec2756d7587d161cd7357afa4136568ca86f3c13621ee797cdac3a28617d986"
+          }
+        ],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "MCRangeDeletionsSecondaryNodes",
+            "source_path": "breadth-tasks/mongodb-range-deletion-secondary-safety/upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.tla",
+            "source_sha256": "9a7aab6ab61a4d2ed334e962c40799dbaa016386ec1915935f95fe9fc63e88f4"
+          },
+          {
+            "module": "RangeDeletionsSecondaryNodes",
+            "source_path": "breadth-tasks/mongodb-range-deletion-secondary-safety/upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/RangeDeletionsSecondaryNodes.tla",
+            "source_sha256": "aec2756d7587d161cd7357afa4136568ca86f3c13621ee797cdac3a28617d986"
+          }
+        ],
+        "scanned_local_modules": [
+          {
+            "module": "MCRangeDeletionsSecondaryNodes",
+            "source_path": "breadth-tasks/mongodb-range-deletion-secondary-safety/upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.tla",
+            "source_sha256": "9a7aab6ab61a4d2ed334e962c40799dbaa016386ec1915935f95fe9fc63e88f4"
+          },
+          {
+            "module": "RangeDeletionsSecondaryNodes",
+            "source_path": "breadth-tasks/mongodb-range-deletion-secondary-safety/upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/RangeDeletionsSecondaryNodes.tla",
+            "source_sha256": "aec2756d7587d161cd7357afa4136568ca86f3c13621ee797cdac3a28617d986"
+          }
+        ],
+        "source_path": "breadth-tasks/mongodb-range-deletion-secondary-safety/upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.tla",
+        "source_sha256": "9a7aab6ab61a4d2ed334e962c40799dbaa016386ec1915935f95fe9fc63e88f4"
+      },
+      "config_local_path": "upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_substitutions": {},
+      "config_sha256": "dc6effb651894d4c6dd126ec88bacea9955df3e4a031a57bbd37b0b07dc8b08c",
+      "config_upstream_path": "src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.cfg",
+      "configured_behavior_substitutions": {},
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.cfg",
+          "sha256": "dc6effb651894d4c6dd126ec88bacea9955df3e4a031a57bbd37b0b07dc8b08c",
+          "specification": {
+            "directive_line": 1,
+            "line": 1,
+            "name": "Spec",
+            "name_line": 1,
+            "text": "SPECIFICATION Spec"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 828,
+            "local_path": "breadth-tasks/mongodb-range-deletion-secondary-safety/upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.tla",
+            "module": "MCRangeDeletionsSecondaryNodes",
+            "sha256": "9a7aab6ab61a4d2ed334e962c40799dbaa016386ec1915935f95fe9fc63e88f4"
+          },
+          {
+            "bytes": 11176,
+            "local_path": "breadth-tasks/mongodb-range-deletion-secondary-safety/upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/RangeDeletionsSecondaryNodes.tla",
+            "module": "RangeDeletionsSecondaryNodes",
+            "sha256": "aec2756d7587d161cd7357afa4136568ca86f3c13621ee797cdac3a28617d986"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_path": [
+              {
+                "from": "MCRangeDeletionsSecondaryNodes",
+                "kind": "EXTENDS",
+                "to": "RangeDeletionsSecondaryNodes"
+              }
+            ],
+            "module": "RangeDeletionsSecondaryNodes",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 73,
+            "source_path": "breadth-tasks/mongodb-range-deletion-secondary-safety/upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/RangeDeletionsSecondaryNodes.tla",
+            "source_sha256": "aec2756d7587d161cd7357afa4136568ca86f3c13621ee797cdac3a28617d986",
+            "source_text": "Init =="
+          },
+          "next": {
+            "export_path": [
+              {
+                "from": "MCRangeDeletionsSecondaryNodes",
+                "kind": "EXTENDS",
+                "to": "RangeDeletionsSecondaryNodes"
+              }
+            ],
+            "module": "RangeDeletionsSecondaryNodes",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 148,
+            "source_path": "breadth-tasks/mongodb-range-deletion-secondary-safety/upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/RangeDeletionsSecondaryNodes.tla",
+            "source_sha256": "aec2756d7587d161cd7357afa4136568ca86f3c13621ee797cdac3a28617d986",
+            "source_text": "Next =="
+          }
+        },
+        "root": {
+          "module": "MCRangeDeletionsSecondaryNodes",
+          "source_path": "breadth-tasks/mongodb-range-deletion-secondary-safety/upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.tla",
+          "source_sha256": "9a7aab6ab61a4d2ed334e962c40799dbaa016386ec1915935f95fe9fc63e88f4"
+        },
+        "specification_definition": {
+          "body_end_line": 172,
+          "export_path": [
+            {
+              "from": "MCRangeDeletionsSecondaryNodes",
+              "kind": "EXTENDS",
+              "to": "RangeDeletionsSecondaryNodes"
+            }
+          ],
+          "line": 167,
+          "mode": "source_grounded_transitive_configured_spec_export_v1",
+          "module": "RangeDeletionsSecondaryNodes",
+          "name": "Spec",
+          "resolution": "transitive_unqualified_export",
+          "source_path": "breadth-tasks/mongodb-range-deletion-secondary-safety/upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/RangeDeletionsSecondaryNodes.tla",
+          "source_sha256": "aec2756d7587d161cd7357afa4136568ca86f3c13621ee797cdac3a28617d986",
+          "text": "Spec == Init /\\ [][Next]_vars /\\ Fairness"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 56,
+              "declaration_module": "RangeDeletionsSecondaryNodes",
+              "declaration_path": "breadth-tasks/mongodb-range-deletion-secondary-safety/upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/RangeDeletionsSecondaryNodes.tla",
+              "declaration_sha256": "aec2756d7587d161cd7357afa4136568ca86f3c13621ee797cdac3a28617d986",
+              "declaration_text": "VARIABLES",
+              "export_path": [
+                {
+                  "from": "MCRangeDeletionsSecondaryNodes",
+                  "kind": "EXTENDS",
+                  "to": "RangeDeletionsSecondaryNodes"
+                }
+              ],
+              "name": "opApplierState"
+            },
+            {
+              "declaration_line": 56,
+              "declaration_module": "RangeDeletionsSecondaryNodes",
+              "declaration_path": "breadth-tasks/mongodb-range-deletion-secondary-safety/upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/RangeDeletionsSecondaryNodes.tla",
+              "declaration_sha256": "aec2756d7587d161cd7357afa4136568ca86f3c13621ee797cdac3a28617d986",
+              "declaration_text": "VARIABLES",
+              "export_path": [
+                {
+                  "from": "MCRangeDeletionsSecondaryNodes",
+                  "kind": "EXTENDS",
+                  "to": "RangeDeletionsSecondaryNodes"
+                }
+              ],
+              "name": "batchState"
+            },
+            {
+              "declaration_line": 61,
+              "declaration_module": "RangeDeletionsSecondaryNodes",
+              "declaration_path": "breadth-tasks/mongodb-range-deletion-secondary-safety/upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/RangeDeletionsSecondaryNodes.tla",
+              "declaration_sha256": "aec2756d7587d161cd7357afa4136568ca86f3c13621ee797cdac3a28617d986",
+              "declaration_text": "VARIABLES",
+              "export_path": [
+                {
+                  "from": "MCRangeDeletionsSecondaryNodes",
+                  "kind": "EXTENDS",
+                  "to": "RangeDeletionsSecondaryNodes"
+                }
+              ],
+              "name": "queryState"
+            },
+            {
+              "declaration_line": 61,
+              "declaration_module": "RangeDeletionsSecondaryNodes",
+              "declaration_path": "breadth-tasks/mongodb-range-deletion-secondary-safety/upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/RangeDeletionsSecondaryNodes.tla",
+              "declaration_sha256": "aec2756d7587d161cd7357afa4136568ca86f3c13621ee797cdac3a28617d986",
+              "declaration_text": "VARIABLES",
+              "export_path": [
+                {
+                  "from": "MCRangeDeletionsSecondaryNodes",
+                  "kind": "EXTENDS",
+                  "to": "RangeDeletionsSecondaryNodes"
+                }
+              ],
+              "name": "querySnapshot"
+            },
+            {
+              "declaration_line": 61,
+              "declaration_module": "RangeDeletionsSecondaryNodes",
+              "declaration_path": "breadth-tasks/mongodb-range-deletion-secondary-safety/upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/RangeDeletionsSecondaryNodes.tla",
+              "declaration_sha256": "aec2756d7587d161cd7357afa4136568ca86f3c13621ee797cdac3a28617d986",
+              "declaration_text": "VARIABLES",
+              "export_path": [
+                {
+                  "from": "MCRangeDeletionsSecondaryNodes",
+                  "kind": "EXTENDS",
+                  "to": "RangeDeletionsSecondaryNodes"
+                }
+              ],
+              "name": "rangePreserverIsValid"
+            },
+            {
+              "declaration_line": 67,
+              "declaration_module": "RangeDeletionsSecondaryNodes",
+              "declaration_path": "breadth-tasks/mongodb-range-deletion-secondary-safety/upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/RangeDeletionsSecondaryNodes.tla",
+              "declaration_sha256": "aec2756d7587d161cd7357afa4136568ca86f3c13621ee797cdac3a28617d986",
+              "declaration_text": "VARIABLES",
+              "export_path": [
+                {
+                  "from": "MCRangeDeletionsSecondaryNodes",
+                  "kind": "EXTENDS",
+                  "to": "RangeDeletionsSecondaryNodes"
+                }
+              ],
+              "name": "lastAppliedSnapshot"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "opApplierState",
+            "batchState",
+            "queryState",
+            "querySnapshot",
+            "rangePreserverIsValid",
+            "lastAppliedSnapshot"
+          ]
+        }
+      },
+      "constants": [],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 8,
+          "distinct_states": 39,
+          "duration_seconds": 0.6350785000000001,
+          "states_generated": 111,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 8,
+          "distinct_states": 39,
+          "duration_seconds": 0.6908076250000001,
+          "states_generated": 111,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "distributed",
+      "error": null,
+      "exported_constant_substitutions": {},
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 221,
+        "candidate_sha256": "ab0ffd82fd8ab838c460e19159773b1a51d7a83a8e0a66fa02a05a708f815de2",
+        "from": "MCRangeDeletionsSecondaryNodes",
+        "reversible_header_only": true,
+        "source_sha256": "9a7aab6ab61a4d2ed334e962c40799dbaa016386ec1915935f95fe9fc63e88f4",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {
+        "batchState": "batchState",
+        "lastAppliedSnapshot": "lastAppliedSnapshot",
+        "opApplierState": "opApplierState",
+        "querySnapshot": "querySnapshot",
+        "queryState": "queryState",
+        "rangePreserverIsValid": "rangePreserverIsValid"
+      },
+      "init_next_operator_evidence": null,
+      "manifest_path": "breadth-tasks/mongodb-range-deletion-secondary-safety/breadth-task.yaml",
+      "module_name": "MCRangeDeletionsSecondaryNodes",
+      "module_scoped_operator_overrides": {},
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 1,
+      "oracle_init_operator_path": [
+        "Init"
+      ],
+      "oracle_next_operator_path": [
+        "Next"
+      ],
+      "package_path": "breadth-tasks/mongodb-range-deletion-secondary-safety",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "",
+        "constants_only_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "source_config_local_path": "upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.cfg",
+        "source_config_sha256": "dc6effb651894d4c6dd126ec88bacea9955df3e4a031a57bbd37b0b07dc8b08c",
+        "source_config_upstream_path": "src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 828,
+      "source_path": "breadth-tasks/mongodb-range-deletion-secondary-safety/upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.tla",
+      "source_sha256": "9a7aab6ab61a4d2ed334e962c40799dbaa016386ec1915935f95fe9fc63e88f4",
+      "surface_audit_evidence": {
+        "classification": "empty_top_level_surface",
+        "mode": "explicit_named_parser_supported_no_contract_surfaces_v1",
+        "parser": {
+          "issues": [],
+          "supported": true
+        },
+        "semantic_contract_present": false
+      },
+      "task_id": "mongodb-range-deletion-secondary-safety",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "opApplierState",
+        "batchState",
+        "queryState",
+        "querySnapshot",
+        "rangePreserverIsValid",
+        "lastAppliedSnapshot"
+      ]
+    }
+  ]
+}

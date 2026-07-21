@@ -477,6 +477,35 @@ def test_scope_operators_extend_source_grounded_standard_modules() -> None:
     assert "Majority == Cardinality({1}) > 0" in wrapper
 
 
+def test_scope_substitution_accepts_audited_exported_operator() -> None:
+    contract = ObservableSemanticContract(
+        oracle_module="Protocol",
+        constants=["Network"],
+        variables=["state"],
+        config_scope_extends=["NetworkModel"],
+        config_scope_exported_operators=["SmallNetwork"],
+        config_scope_substitutions={"Network": "SmallNetwork"},
+    )
+
+    wrapper = render_refinement_wrapper(
+        module_name="Check",
+        source_module="Protocol",
+        target_module="Solution",
+        contract=contract,
+    )
+
+    assert "EXTENDS TLC, Naturals, NetworkModel" in wrapper
+    assert "SmallNetwork ==" not in wrapper
+    with pytest.raises(ValueError, match="require an audited EXTENDS"):
+        ObservableSemanticContract(
+            oracle_module="Protocol",
+            constants=["Network"],
+            variables=["state"],
+            config_scope_exported_operators=["SmallNetwork"],
+            config_scope_substitutions={"Network": "SmallNetwork"},
+        )
+
+
 def test_source_absent_config_rhs_is_declared_as_an_exact_model_value() -> None:
     contract = ObservableSemanticContract(
         oracle_module="Protocol",

@@ -707,6 +707,41 @@ def test_audited_retry_recovers_exact_apalache_rhs_operator_scopes() -> None:
     )
 
 
+def test_audited_retry_recovers_reachable_exported_scope_operator() -> None:
+    module = probe_module()
+    report = json.loads(
+        (
+            ROOT / "registry/declared-surface-zcash-exact-config-v1.json"
+        ).read_text(encoding="utf-8")
+    )
+    probe = report["tasks"][0]
+    aliases, alias_evidence = module.infer_audited_configured_spec_aliases(
+        probe,
+        include_configured_semantics=True,
+    )
+    probe = {
+        **probe,
+        **aliases,
+        "configured_spec_alias_evidence": alias_evidence,
+    }
+
+    bindings, evidence = module.infer_audited_config_bindings(probe)
+
+    assert bindings["config_scope_substitutions"] == {
+        "RunningBlockchain": "Blockchain7"
+    }
+    assert bindings["config_scope_extends"] == ["Blockchain"]
+    assert bindings["config_scope_exported_operators"] == ["Blockchain7"]
+    entry = next(
+        item
+        for item in evidence["assignments"]
+        if item["name"] == "RunningBlockchain"
+    )
+    assert entry["kind"] == "root_constant_reachable_exported_operator"
+    assert entry["target_module"] == "Blockchain"
+    assert entry["rhs_exact_reachable_export"] is True
+
+
 def test_audited_retry_accepts_unique_exported_constant_substitutions() -> None:
     module = probe_module()
     cases = {

@@ -1,0 +1,18 @@
+schema_version: '1.0'
+oracle_module: MCRangeDeletionsSecondaryNodes
+candidate_module: Solution
+constants: []
+variables:
+- opApplierState
+- batchState
+- queryState
+- querySnapshot
+- rangePreserverIsValid
+- lastAppliedSnapshot
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+oracle_init_operator_path:
+- Init
+oracle_next_operator_path:
+- Next

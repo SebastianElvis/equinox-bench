@@ -155,6 +155,22 @@ def test_render_contract_preserves_scope_extends() -> None:
     assert rendered["config_scope_extends"] == ["FiniteSets"]
 
 
+def test_render_contract_preserves_exported_scope_operators() -> None:
+    module = _module()
+    contract = module.ObservableSemanticContract(
+        oracle_module="Protocol",
+        constants=["Network"],
+        variables=["state"],
+        config_scope_extends=["NetworkModel"],
+        config_scope_exported_operators=["SmallNetwork"],
+        config_scope_substitutions={"Network": "SmallNetwork"},
+    )
+
+    rendered = yaml.safe_load(module._render_contract(contract))
+
+    assert rendered["config_scope_exported_operators"] == ["SmallNetwork"]
+
+
 def test_render_contract_preserves_config_rhs_scope_and_model_values() -> None:
     module = _module()
     contract = module.ObservableSemanticContract(

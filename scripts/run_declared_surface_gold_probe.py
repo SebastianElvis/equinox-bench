@@ -2012,7 +2012,7 @@ def _audited_config_operator_scope(
     root: Path,
     assignments: list[dict[str, Any]],
     model_values: dict[str, str],
-    root_definitions: dict[str, list[dict[str, Any]]],
+    source_operator_definitions: dict[str, list[dict[str, Any]]],
 ) -> tuple[dict[str, Any], dict[str, Any] | None]:
     """Recover a finite operator scope from the pinned cfg companion module.
 
@@ -2029,7 +2029,7 @@ def _audited_config_operator_scope(
         if (
             item["operator"] == "<-"
             and item["name"] in probe["constants"]
-            and item["value"] not in root_definitions
+            and item["value"] not in source_operator_definitions
         )
     ]
     if not operator_assignments:
@@ -2365,6 +2365,7 @@ def infer_audited_config_bindings(
     root_scope_operators: dict[str, str] = {}
     root_scope_parameters: dict[str, list[str]] = {}
     config_scope_substitutions: dict[str, str] = {}
+    config_scope_exported_operators: dict[str, str] = {}
     exported_operator_overrides: dict[str, str] = {}
     module_scoped_operator_overrides: dict[str, dict[str, str]] = {}
     exported_operator_substitutions: dict[str, str] = {}
@@ -2455,6 +2456,43 @@ def infer_audited_config_bindings(
                             "root_constant": True,
                             "rhs_simple_identifier": True,
                             "rhs_exact_source_operator": True,
+                        }
+                    )
+                elif target_name in all_local_operator_definitions:
+                    target_definitions = all_local_operator_definitions[target_name]
+                    if (
+                        len(target_definitions) != 1
+                        or target_definitions[0]["arity"] != 0
+                    ):
+                        raise ValueError(
+                            f"{probe['task_id']}: root constant scope target "
+                            f"is not one reachable nullary operator: {target_name}"
+                        )
+                    target = target_definitions[0]
+                    if target["module"] == probe["module_name"]:
+                        raise ValueError(
+                            f"{probe['task_id']}: root constant scope target "
+                            f"was not resolved as a root operator: {target_name}"
+                        )
+                    config_scope_substitutions[name] = target_name
+                    config_scope_exported_operators[target_name] = target["module"]
+                    entries.append(
+                        {
+                            "kind": "root_constant_reachable_exported_operator",
+                            "name": name,
+                            "assigned_operator": target_name,
+                            "config_line": assignment["line"],
+                            "config_text": assignment["text"],
+                            "declaration_line": declaration["line"],
+                            "declaration_text": declaration["text"],
+                            "target_module": target["module"],
+                            "target_path": target["source_path"],
+                            "target_line": target["line"],
+                            "target_text": target["text"],
+                            "root_constant": True,
+                            "rhs_simple_identifier": True,
+                            "rhs_exact_reachable_export": True,
+                            "nullary": True,
                         }
                     )
                 elif target_name not in all_local_names:
@@ -2581,7 +2619,11 @@ def infer_audited_config_bindings(
                 "single_line": True,
             }
         )
-    pending_scope_operators = list(config_scope_substitutions.values())
+    pending_scope_operators = [
+        name
+        for name in config_scope_substitutions.values()
+        if name in root_expressions
+    ]
     while pending_scope_operators:
         operator_name = pending_scope_operators.pop(0)
         if operator_name in root_scope_operators:
@@ -3046,8 +3088,17 @@ def infer_audited_config_bindings(
         root=root,
         assignments=assignments,
         model_values=model_values,
-        root_definitions=definitions,
+        source_operator_definitions=all_local_operator_definitions,
     )
+    if config_scope_exported_operators:
+        config_scope["config_scope_exported_operators"] = sorted(
+            config_scope_exported_operators
+        )
+        config_scope["config_scope_extends"] = sorted(
+            set(config_scope.get("config_scope_extends", [])).union(
+                config_scope_exported_operators.values()
+            )
+        )
     # A source-absent RHS is initially conservative because the finite scope
     # module is audited only after the root assignments. Once that exact
     # stateless module proves the RHS is an operator, classify the binding as
@@ -3123,7 +3174,9 @@ def infer_audited_config_bindings(
                     )
         if external_scope_edges:
             config_scope["config_scope_extends"] = sorted(
-                {item["module"] for item in external_scope_edges}
+                set(config_scope.get("config_scope_extends", [])).union(
+                    item["module"] for item in external_scope_edges
+                )
             )
 
     original_variables = list(probe["variables"])
@@ -3593,6 +3646,7 @@ def semantic_contract(probe: dict[str, Any]) -> dict[str, Any]:
         "candidate_state_constraints",
         "candidate_action_constraints",
         "config_scope_extends",
+        "config_scope_exported_operators",
     ):
         if probe.get(key):
             contract[key] = probe[key]
