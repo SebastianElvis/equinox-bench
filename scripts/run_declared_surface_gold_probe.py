@@ -1211,6 +1211,57 @@ def _configured_specification_evidence(config_text: str) -> dict[str, Any]:
     return matches[0]
 
 
+def _configured_constraint_evidence(config_text: str) -> dict[str, Any]:
+    """Return exact identifier-only state and action constraint directives."""
+
+    stripped_lines = _strip_tla_comments_and_strings(config_text).splitlines()
+    original_lines = config_text.splitlines()
+    collected: dict[str, list[dict[str, Any]]] = {
+        "state": [],
+        "action": [],
+    }
+    active: str | None = None
+    for line_number, stripped_line in enumerate(stripped_lines, start=1):
+        line = stripped_line.strip()
+        directive = CONFIG_DIRECTIVE.match(line)
+        tail = ""
+        if directive is not None:
+            keyword = directive.group(1).upper()
+            if keyword in {"CONSTRAINT", "CONSTRAINTS"}:
+                active = "state"
+            elif keyword in {"ACTION_CONSTRAINT", "ACTION_CONSTRAINTS"}:
+                active = "action"
+            else:
+                active = None
+            tail = line[directive.end() :].strip()
+        elif active is not None:
+            tail = line
+        if active is None or not tail:
+            continue
+        names = tail.split()
+        if any(
+            re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", name) is None
+            for name in names
+        ):
+            raise ValueError(
+                f"configured {active} constraint must contain only "
+                f"operator identifiers at line {line_number}"
+            )
+        collected[active].extend(
+            {
+                "name": name,
+                "line": line_number,
+                "text": original_lines[line_number - 1].strip(),
+            }
+            for name in names
+        )
+    for kind, entries in collected.items():
+        names = [entry["name"] for entry in entries]
+        if len(names) != len(set(names)):
+            raise ValueError(f"configured {kind} constraints contain duplicates")
+    return collected
+
+
 def _root_operator_body(
     source_text: str, name: str
 ) -> tuple[str, dict[str, Any]]:
@@ -1512,7 +1563,10 @@ def _resolve_operator_path(
 
 
 def infer_audited_configured_spec_aliases(
-    probe: dict[str, Any], *, root: Path = ROOT
+    probe: dict[str, Any],
+    *,
+    root: Path = ROOT,
+    include_configured_semantics: bool = False,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Recover Init/Next paths from one pinned configured specification."""
 
@@ -1548,24 +1602,106 @@ def infer_audited_configured_spec_aliases(
     )
     init_path, next_path = _decompose_spec_body(body)
     exported_definition = definition.get("mode") == EXPORTED_CONFIGURED_SPEC_MODE
-    init_resolution = _resolve_operator_path(
-        probe,
-        init_path,
-        root=root,
-        inventory=inventory,
-        allow_unnamed_instance_exports=exported_definition,
+    assignments = _constant_assignment_evidence(config_bytes.decode("utf-8"))
+    behavior_substitutions: dict[str, str] = {}
+    substitution_evidence: list[dict[str, Any]] = []
+
+    def configured_behavior_path(
+        role: str, path: list[str]
+    ) -> tuple[list[str], dict[str, Any]]:
+        original_resolution = _resolve_operator_path(
+            probe,
+            path,
+            root=root,
+            inventory=inventory,
+            allow_unnamed_instance_exports=exported_definition,
+        )
+        if not include_configured_semantics or len(path) != 1:
+            return path, original_resolution
+        matches = [
+            item
+            for item in assignments
+            if item["name"] == path[0] and item["operator"] == "<-"
+        ]
+        if not matches:
+            return path, original_resolution
+        if len(matches) != 1:
+            raise ValueError(
+                f"{probe['task_id']}: configured {role} operator has "
+                "ambiguous config substitutions"
+            )
+        assignment = matches[0]
+        target = assignment["value"]
+        if target == path[0]:
+            raise ValueError(
+                f"{probe['task_id']}: configured {role} operator has a "
+                "self substitution"
+            )
+        effective_path = [target]
+        effective_resolution = _resolve_operator_path(
+            probe,
+            effective_path,
+            root=root,
+            inventory=inventory,
+            allow_unnamed_instance_exports=exported_definition,
+        )
+        if path[0] in behavior_substitutions:
+            raise ValueError(
+                f"{probe['task_id']}: one configured behavior operator is "
+                "used for both Init and Next"
+            )
+        behavior_substitutions[path[0]] = target
+        substitution_evidence.append(
+            {
+                "role": role,
+                "name": path[0],
+                "assigned_operator": target,
+                "config_line": assignment["line"],
+                "config_text": assignment["text"],
+                "original_resolution": original_resolution,
+                "effective_resolution": effective_resolution,
+                "simple_unqualified_paths": True,
+            }
+        )
+        return effective_path, effective_resolution
+
+    init_path, init_resolution = configured_behavior_path("init", init_path)
+    next_path, next_resolution = configured_behavior_path("next", next_path)
+    configured_constraints = (
+        _configured_constraint_evidence(config_bytes.decode("utf-8"))
+        if include_configured_semantics
+        else {"state": [], "action": []}
     )
-    next_resolution = _resolve_operator_path(
-        probe,
-        next_path,
-        root=root,
-        inventory=inventory,
-        allow_unnamed_instance_exports=exported_definition,
-    )
+    resolved_constraints: dict[str, list[dict[str, Any]]] = {
+        "state": [],
+        "action": [],
+    }
+    for kind, entries in configured_constraints.items():
+        for entry in entries:
+            resolution = _resolve_operator_path(
+                probe,
+                [entry["name"]],
+                root=root,
+                inventory=inventory,
+                allow_unnamed_instance_exports=True,
+            )
+            resolved_constraints[kind].append(
+                {**entry, "resolution": resolution}
+            )
     aliases = {
         "oracle_init_operator_path": init_path,
         "oracle_next_operator_path": next_path,
     }
+    if behavior_substitutions:
+        aliases["configured_behavior_substitutions"] = behavior_substitutions
+    if configured_constraints["state"]:
+        aliases["oracle_state_constraints"] = [
+            item["name"] for item in configured_constraints["state"]
+        ]
+    if configured_constraints["action"]:
+        aliases["oracle_action_constraints"] = [
+            item["name"] for item in configured_constraints["action"]
+        ]
     return aliases, {
         "mode": CONFIGURED_SPEC_ALIAS_MODE,
         "root": {
@@ -1580,6 +1716,16 @@ def infer_audited_configured_spec_aliases(
         },
         "specification_definition": definition,
         "operators": {"init": init_resolution, "next": next_resolution},
+        **(
+            {"behavior_substitutions": substitution_evidence}
+            if substitution_evidence
+            else {}
+        ),
+        **(
+            {"constraints": resolved_constraints}
+            if any(resolved_constraints.values())
+            else {}
+        ),
         "module_closure": inventory,
     }
 
@@ -1878,6 +2024,7 @@ def infer_audited_config_bindings(
     *,
     root: Path = ROOT,
     include_exported_operator_substitutions: bool = True,
+    configured_behavior_substitutions: dict[str, str] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Classify non-root config bindings from exact local source evidence.
 
@@ -1887,6 +2034,7 @@ def infer_audited_config_bindings(
     rejected rather than guessed.
     """
 
+    behavior_substitutions = configured_behavior_substitutions or {}
     source_path = root / probe["source_path"]
     package = root / probe["package_path"]
     config_path = package / probe["config_local_path"]
@@ -2350,6 +2498,24 @@ def infer_audited_config_bindings(
                 f"{probe['task_id']}: ambiguous config assignment for {name}"
             )
         assignment = occurrences[0]
+        if name in behavior_substitutions:
+            target_name = behavior_substitutions[name]
+            if assignment["operator"] != "<-" or assignment["value"] != target_name:
+                raise ValueError(
+                    f"{probe['task_id']}: configured behavior substitution "
+                    f"drift: {name}"
+                )
+            entries.append(
+                {
+                    "kind": "configured_behavior_substitution",
+                    "name": name,
+                    "assigned_operator": target_name,
+                    "config_line": assignment["line"],
+                    "config_text": assignment["text"],
+                    "source_grounded_by_configured_spec_alias": True,
+                }
+            )
+            continue
         if assignment["operator"] == "<-":
             target_name = assignment["value"]
             if re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", target_name) is None:
@@ -2904,6 +3070,7 @@ def infer_audited_config_bindings(
         "inherited_variable_bindings": inherited_variables,
         "nullary_operator_overrides": exported_operator_overrides,
         "module_scoped_operator_overrides": module_scoped_operator_overrides,
+        "configured_behavior_substitutions": behavior_substitutions,
         **config_scope,
     }
     if include_exported_operator_substitutions:
@@ -3282,6 +3449,10 @@ def semantic_contract(probe: dict[str, Any]) -> dict[str, Any]:
         "oracle_next_operator_path",
         "candidate_init_operator_path",
         "candidate_next_operator_path",
+        "oracle_state_constraints",
+        "oracle_action_constraints",
+        "candidate_state_constraints",
+        "candidate_action_constraints",
         "config_scope_extends",
     ):
         if probe.get(key):
@@ -3321,6 +3492,13 @@ def semantic_contract(probe: dict[str, Any]) -> dict[str, Any]:
     scope_substitutions = probe.get("config_scope_substitutions", {})
     if scope_substitutions:
         contract["config_scope_substitutions"] = scope_substitutions
+    behavior_substitutions = probe.get(
+        "configured_behavior_substitutions", {}
+    )
+    if behavior_substitutions:
+        contract["configured_behavior_substitutions"] = (
+            behavior_substitutions
+        )
     substitutions = probe.get("exported_operator_substitutions", {})
     if substitutions:
         contract["exported_operator_substitutions"] = substitutions
@@ -3772,6 +3950,7 @@ def build_report(
     audited_nullary_model_value_override_retry: bool = False,
     audited_config_binding_retry: bool = False,
     audited_configured_spec_alias_retry: bool = False,
+    audited_exact_config_semantics: bool = False,
     sany_operator_export_preflight: bool = False,
     all_parser_supported_surfaces: bool = False,
     operator_export_rank_limit: int = SANY_OPERATOR_EXPORT_RANK_LIMIT,
@@ -3816,6 +3995,10 @@ def build_report(
         raise ValueError(
             "SANY operator-export and configured-spec alias preflights are "
             "mutually exclusive"
+        )
+    if audited_exact_config_semantics and not audited_configured_spec_alias_retry:
+        raise ValueError(
+            "exact config semantics require configured-spec alias retry"
         )
     if all_parser_supported_surfaces and not sany_operator_export_preflight:
         raise ValueError(
@@ -3882,31 +4065,11 @@ def build_report(
             )
     results = []
     for rank, probe in enumerate(probes, start=1):
-        if audited_nullary_self_override_retry:
-            overrides, evidence = infer_audited_nullary_self_overrides(probe)
-            probe = {
-                **probe,
-                "nullary_operator_overrides": overrides,
-                "nullary_operator_override_evidence": evidence,
-            }
-        elif audited_nullary_model_value_override_retry:
-            overrides, evidence = infer_audited_nullary_model_value_overrides(
-                probe
-            )
-            probe = {
-                **probe,
-                "nullary_operator_overrides": overrides,
-                "nullary_operator_override_evidence": evidence,
-            }
-        elif audited_config_binding_retry:
-            bindings, evidence = infer_audited_config_bindings(probe)
-            probe = {
-                **probe,
-                **bindings,
-                "config_binding_evidence": evidence,
-            }
         if audited_configured_spec_alias_retry:
-            aliases, evidence = infer_audited_configured_spec_aliases(probe)
+            aliases, evidence = infer_audited_configured_spec_aliases(
+                probe,
+                include_configured_semantics=audited_exact_config_semantics,
+            )
             if (
                 evidence["specification_definition"].get("mode")
                 == EXPORTED_CONFIGURED_SPEC_MODE
@@ -3933,7 +4096,41 @@ def build_report(
                 "candidate_next_operator_path": aliases[
                     "oracle_next_operator_path"
                 ],
+                "candidate_state_constraints": aliases.get(
+                    "oracle_state_constraints", []
+                ),
+                "candidate_action_constraints": aliases.get(
+                    "oracle_action_constraints", []
+                ),
                 "configured_spec_alias_evidence": evidence,
+            }
+        if audited_nullary_self_override_retry:
+            overrides, evidence = infer_audited_nullary_self_overrides(probe)
+            probe = {
+                **probe,
+                "nullary_operator_overrides": overrides,
+                "nullary_operator_override_evidence": evidence,
+            }
+        elif audited_nullary_model_value_override_retry:
+            overrides, evidence = infer_audited_nullary_model_value_overrides(
+                probe
+            )
+            probe = {
+                **probe,
+                "nullary_operator_overrides": overrides,
+                "nullary_operator_override_evidence": evidence,
+            }
+        elif audited_config_binding_retry:
+            bindings, evidence = infer_audited_config_bindings(
+                probe,
+                configured_behavior_substitutions=probe.get(
+                    "configured_behavior_substitutions", {}
+                ),
+            )
+            probe = {
+                **probe,
+                **bindings,
+                "config_binding_evidence": evidence,
             }
         result = run_one(
             probe,
@@ -4057,6 +4254,7 @@ def build_report(
             "audited_configured_spec_alias_retry": (
                 audited_configured_spec_alias_retry
             ),
+            "audited_exact_config_semantics": audited_exact_config_semantics,
             "configured_spec_alias_policy": (
                 CONFIGURED_SPEC_ALIAS_MODE
                 if audited_configured_spec_alias_retry
@@ -4374,6 +4572,15 @@ def validate_report(report: dict[str, Any]) -> None:
         "configured_spec_alias_policy", "disabled"
     ) != expected_alias_policy:
         raise ValueError("configured-SPECIFICATION alias retry policy differs")
+    exact_config_semantics = report["execution"].get(
+        "audited_exact_config_semantics", False
+    )
+    if exact_config_semantics not in {True, False}:
+        raise ValueError("exact config semantics flag must be boolean")
+    if exact_config_semantics and not alias_retry_enabled:
+        raise ValueError(
+            "exact config semantics require configured-spec alias retry"
+        )
     export_preflight_enabled = report["execution"].get(
         "sany_operator_export_preflight", False
     )
@@ -4524,6 +4731,9 @@ def validate_report(report: dict[str, Any]) -> None:
                 include_exported_operator_substitutions=(
                     "exported_operator_substitutions" in task
                 ),
+                configured_behavior_substitutions=task.get(
+                    "configured_behavior_substitutions", {}
+                ),
             )
             for key, value in expected_bindings.items():
                 if key == "config_scope_extends" and key not in task:
@@ -4589,7 +4799,10 @@ def validate_report(report: dict[str, Any]) -> None:
             )
         if alias_retry_enabled:
             expected_aliases, expected_alias_evidence = (
-                infer_audited_configured_spec_aliases(task)
+                infer_audited_configured_spec_aliases(
+                    task,
+                    include_configured_semantics=exact_config_semantics,
+                )
             )
             if (
                 expected_alias_evidence["specification_definition"].get("mode")
@@ -4616,6 +4829,14 @@ def validate_report(report: dict[str, Any]) -> None:
             ]:
                 raise ValueError(
                     f"{task['task_id']} configured-spec diagnostic candidate drift"
+                )
+            if task.get("candidate_state_constraints", []) != expected_aliases.get(
+                "oracle_state_constraints", []
+            ) or task.get("candidate_action_constraints", []) != expected_aliases.get(
+                "oracle_action_constraints", []
+            ):
+                raise ValueError(
+                    f"{task['task_id']} configured-spec diagnostic constraint drift"
                 )
             if alias_evidence != expected_alias_evidence:
                 raise ValueError(
@@ -4693,6 +4914,14 @@ def main() -> int:
         help=(
             "recover source-audited Init/Next paths from the exact configured "
             "SPECIFICATION operator; may compose with config-binding retry"
+        ),
+    )
+    parser.add_argument(
+        "--audited-exact-config-semantics",
+        action="store_true",
+        help=(
+            "preserve source-audited Init/Next substitutions plus state and "
+            "action constraints from the exact configured SPECIFICATION"
         ),
     )
     parser.add_argument(
@@ -4785,6 +5014,14 @@ def main() -> int:
             "SANY operator-export and configured-spec alias preflights are "
             "mutually exclusive"
         )
+    if (
+        args.audited_exact_config_semantics
+        and not args.audited_configured_spec_alias_retry
+    ):
+        parser.error(
+            "--audited-exact-config-semantics requires "
+            "--audited-configured-spec-alias-retry"
+        )
     if args.check:
         validate_report(json.loads(args.output.read_text(encoding="utf-8")))
         return 0
@@ -4816,6 +5053,9 @@ def main() -> int:
             audited_config_binding_retry=args.audited_config_binding_retry,
             audited_configured_spec_alias_retry=(
                 args.audited_configured_spec_alias_retry
+            ),
+            audited_exact_config_semantics=(
+                args.audited_exact_config_semantics
             ),
             sany_operator_export_preflight=args.sany_operator_export_preflight,
             all_parser_supported_surfaces=args.all_parser_supported_surfaces,

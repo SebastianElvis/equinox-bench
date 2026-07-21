@@ -8,6 +8,7 @@ import yaml
 from tla_agent_bench.breadth_semantic import (
     ObservableSemanticContract,
     render_refinement_wrapper,
+    render_semantic_config,
 )
 
 
@@ -94,6 +95,64 @@ def test_qualified_instance_resolution_is_exact_and_unsubstituted() -> None:
     assert init["source_text"].startswith("Init ==")
 
 
+def test_configured_behavior_substitution_resolves_effective_init() -> None:
+    module = _module()
+    probe = _probe("tcp-connection-establishment")
+
+    aliases, evidence = module.infer_audited_configured_spec_aliases(
+        probe, include_configured_semantics=True
+    )
+
+    assert aliases == {
+        "oracle_init_operator_path": ["MCInit"],
+        "oracle_next_operator_path": ["Next"],
+        "configured_behavior_substitutions": {"Init": "MCInit"},
+        "oracle_state_constraints": ["NoRetransmission"],
+        "oracle_action_constraints": ["SingleActiveOpen"],
+    }
+    assert evidence["operators"]["init"]["source_text"] == "MCInit =="
+    assert evidence["operators"]["next"]["source_text"] == "Next =="
+    assert evidence["behavior_substitutions"] == [
+        {
+            "role": "init",
+            "name": "Init",
+            "assigned_operator": "MCInit",
+            "config_line": 7,
+            "config_text": "Init <- MCInit",
+            "original_resolution": evidence["behavior_substitutions"][0][
+                "original_resolution"
+            ],
+            "effective_resolution": evidence["operators"]["init"],
+            "simple_unqualified_paths": True,
+        }
+    ]
+
+    bindings, binding_evidence = module.infer_audited_config_bindings(
+        probe,
+        configured_behavior_substitutions={"Init": "MCInit"},
+    )
+    assert bindings["exported_constant_substitutions"] == {"Peers": "peers"}
+    assert bindings["config_scope_operators"]["peers"] == "{A, B}"
+    assert bindings["configured_behavior_substitutions"] == {
+        "Init": "MCInit"
+    }
+    behavior_entries = [
+        item
+        for item in binding_evidence["assignments"]
+        if item["kind"] == "configured_behavior_substitution"
+    ]
+    assert behavior_entries == [
+        {
+            "kind": "configured_behavior_substitution",
+            "name": "Init",
+            "assigned_operator": "MCInit",
+            "config_line": 7,
+            "config_text": "Init <- MCInit",
+            "source_grounded_by_configured_spec_alias": True,
+        }
+    ]
+
+
 def test_wrapper_uses_oracle_path_but_preserves_candidate_api() -> None:
     contract = ObservableSemanticContract(
         oracle_module="step2",
@@ -117,6 +176,73 @@ def test_wrapper_uses_oracle_path_but_preserves_candidate_api() -> None:
     )
     assert "/\\ Source!Init" in candidate_to_oracle
     assert "semanticViolation = ~Target!s1!Init" in candidate_to_oracle
+
+
+def test_wrapper_removes_attested_behavior_override_from_finite_config() -> None:
+    contract = ObservableSemanticContract(
+        oracle_module="MCtcp",
+        constants=["A", "B", "Peers"],
+        variables=["tcb", "connstate", "network"],
+        oracle_init_operator_path=["MCInit"],
+        oracle_next_operator_path=["Next"],
+        oracle_state_constraints=["NoRetransmission"],
+        oracle_action_constraints=["SingleActiveOpen"],
+        configured_behavior_substitutions={"Init": "MCInit"},
+    )
+    wrapper = render_refinement_wrapper(
+        module_name="O2C",
+        source_module="MCtcp",
+        target_module="Solution",
+        contract=contract,
+    )
+    reverse_wrapper = render_refinement_wrapper(
+        module_name="C2O",
+        source_module="Solution",
+        target_module="MCtcp",
+        contract=contract,
+    )
+    rendered_config = render_semantic_config(
+        """CONSTANTS
+  A = A
+  B = B
+  Peers <- peers
+  Init <- MCInit
+""",
+        configured_behavior_substitutions={"Init": "MCInit"},
+    )
+
+    assert "Source!MCInit" in wrapper
+    assert "semanticViolation = ~Target!Init" in wrapper
+    assert "Source!NoRetransmission" in wrapper
+    assert "Source!SingleActiveOpen" in wrapper
+    assert "Target!MCInit" in reverse_wrapper
+    assert "Target!NoRetransmission" in reverse_wrapper
+    assert "Target!SingleActiveOpen" in reverse_wrapper
+    assert "Init <- MCInit" not in rendered_config
+    assert "Peers <- peers" in rendered_config
+
+
+def test_configured_behavior_substitution_contract_fails_closed() -> None:
+    for kwargs in (
+        {
+            "oracle_init_operator_path": ["MCInit"],
+            "configured_behavior_substitutions": {"Other": "MCInit"},
+        },
+        {
+            "oracle_init_operator_path": ["WrongInit"],
+            "configured_behavior_substitutions": {"Init": "MCInit"},
+        },
+    ):
+        try:
+            ObservableSemanticContract(
+                oracle_module="Protocol",
+                variables=["state"],
+                **kwargs,
+            )
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("unsafe behavior substitution was accepted")
 
 
 def test_configured_spec_parser_fails_closed_on_ambiguous_shapes() -> None:

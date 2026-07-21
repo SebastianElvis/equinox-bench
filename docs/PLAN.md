@@ -34,18 +34,18 @@ slate selects exactly 150, with 90 distributed and 60 concurrent slots and
 every category quota in Section 3.1 preserved. Three packages are reserves and
 ten replaced packages remain only as audit history. The slate is not yet a
 150-task executable semantic benchmark. As of
-2026-07-21, 73 tasks have bounded semantic contracts and 67 more have authentic
+2026-07-21, 74 tasks have bounded semantic contracts and 66 more have authentic
 upstream bounded configurations. The full upstream-property audit found that
 two of the contract-mapped tasks and four of the bounded-config-only tasks lack
 a meaningful configured correctness property. Together with the 15 tasks that
 lack a usable imported config, the original slate had 26 replacement slots.
 Ten ready upstream replacements now pass import, prompt, SANY, TLC, and
-property checks. Eight already passed bidirectional bounded comparison. This
-leaves 71 source-eligible contract mappings, 63 source-eligible bounded configs
+property checks. Nine already passed bidirectional bounded comparison. This
+leaves 72 source-eligible contract mappings, 62 source-eligible bounded configs
 that require mechanical evaluator bindings,
 and 16 open replacement searches. Curators must not
 manufacture finite scopes, transition relations, or invariants to retain
-failed lineages. The immediate objective is to bind those 63 configurations,
+failed lineages. The immediate objective is to bind those 62 configurations,
 replace the remaining 16 slots with quota-matched ready-to-run open-source
 artifacts, and measure frontier agents continuously.
 
@@ -423,11 +423,46 @@ Dataset work proceeds in three deliberately separated readiness levels:
 2. **Calibration-ready binding:** an executable, upstream-authored finite
    environment and an observable `Init`/`Next` contract sufficient for bounded
    bidirectional comparison plus a meaningful upstream correctness property.
-   Seventy-one tasks have this level; 63 source-eligible bounded configurations
+   Seventy-two tasks have this level; 62 source-eligible bounded configurations
    require mechanical bindings and 16 inventory slots still require replacement.
 3. **Release-complete dossier:** all configurations, traces, mutants,
    temporal checks, robustness checks, and independent review required by
    Sections 3.4 and 3.6.
+
+Evaluation also proceeds in stages:
+
+- [x] Use the simple evaluator immediately for feedback. It checks package
+  format, SANY parsing, TLC execution, required API names, action reachability,
+  and basic non-vacuity. Report these results as diagnostics only.
+- [ ] **TODO — semantic calibration:** make every scored task eligible for
+  bounded bidirectional comparison with its pinned upstream oracle. Generate
+  the observable `Init`/`Next` binding mechanically where possible, verify an
+  exact-source identity candidate in both directions, and keep timeouts or
+  wrapper failures classified as evaluator diagnostics.
+- [ ] **TODO — scoring transition:** run agents continuously with the simple
+  evaluator while calibration proceeds, but use only semantically calibrated
+  tasks for correctness scores. Start the official 150-task pass@1 run only
+  after all 150 tasks have validated semantic bindings.
+
+The simple evaluator gives fast information about task clarity, syntax,
+tool use, and package completion. It is not a correctness oracle: vacuous,
+over-permissive, or over-restrictive specifications can pass it. Therefore its
+results must never be mixed with the official semantic pass rate.
+
+Calibration is tracked per task in the generated semantic-readiness registry.
+Its axes are independent: source readiness, simple diagnostics, frontier
+diagnostics, mechanical binding, exact-source identity validation, calibration
+decision, replacement state, and official-score eligibility. A contract file
+is only `present_unvalidated`; it is not proof of calibration. Every executable
+claim must reference a committed report and exact input hashes. The registry
+fails closed when evidence is missing or stale.
+
+For safety behavior, `mechanical_binding: exact` requires source-grounded
+observable state, effective `Init` and `Next`, constants, finite scope, config
+substitutions, state constraints, and action constraints. The exact-source
+identity candidate must exhaust both behavioral directions. Liveness and
+fairness remain separate mandatory gates; a safety identity pass does not prove
+temporal correctness.
 
 The immediate construction objective is Level 2 for all 150 tasks. Admission
 requires an openly licensed upstream TLA+/PlusCal specification, an upstream
@@ -719,11 +754,11 @@ the entire benchmark is finished.
   rejects fenced code/TLA fragments; every committed package passes.
 - [x] Semantic-readiness and contract-scaffolding inventories cover the exact
   150-task slate from committed Git blobs. Seventy-three tasks currently have
-  bounded semantic contracts; 67 have an authentic upstream bounded
+  bounded semantic contracts; 66 have an authentic upstream bounded
   configuration but no contract binding; and 10 lack a usable imported config.
   The property audit rejects two contract mappings and four bounded-config-only
   tasks. Eight replacement tasks have passed bidirectional bounded comparison. The
-  corrected working set is 71 source-eligible contracts, 63 configurations to
+  corrected working set is 72 source-eligible contracts, 62 configurations to
   bind, and 16 remaining replacements after ten validated substitutions.
 - [x] The first automatic declared-surface gold batch validated nine permanent
   promotion candidates bidirectionally and classified one operator-override
@@ -763,6 +798,15 @@ the entire benchmark is finished.
 - [x] The next configured-specification batch promoted the prophecy-based lock
   history refinement after both bounded directions passed; finite operator
   gaps in other roots remain explicit source/config diagnostics.
+- [x] The TCP connection-establishment adapter now preserves an upstream
+  configured `Init` substitution plus state and action constraints without
+  exposing upstream helper names as the candidate API. Its exact-source
+  identity control passed both directions with 4,388 generated states, 1,182
+  distinct states, and depth 14. The original package/SANY/TLC smoke check also
+  passed and remains diagnostic only.
+- [ ] Replace the coarse semantic-readiness classification with independent
+  per-task lifecycle axes and hash-linked evidence. Do not infer calibration
+  from artifact presence.
 - [x] The only untried strictly smaller configuration among 38 exact-retry
   candidates was Safra's upstream `EWD998Small.cfg` (`N = 3` instead of 4).
   Its missing CommunityModules closure was recovered byte-for-byte; both
@@ -770,7 +814,7 @@ the entire benchmark is finished.
   120 seconds, reaching about 4.7 million distinct states with growing queues.
   No semantic verdict or contract is claimed.
 - [x] The fast-fill/early-evaluation policy is frozen: preserve the exact
-  150-task quota slate, bind the 63 source-eligible configurations, replace the
+  150-task quota slate, bind the 62 source-eligible configurations, replace the
   16 remaining source-ineligible slots, run the first complete pass@1 immediately,
   and strengthen or replace same-category tasks only in response to measured
   eligible results.
@@ -1008,13 +1052,17 @@ sharing private scored lineages.
 - [ ] Require the fast admission bar: source/license record, pinned commit,
   executable oracle, structured prompt, rationale, and one bounded run.
 - [x] Add artifact and candidate build/TLC diagnostics before 150 tasks.
+- [x] Run the simple evaluator immediately on source-ready tasks and publish
+  its package/build results as diagnostic-only evidence.
+- [ ] **TODO — semantic calibration:** finish validated mechanical bindings
+  for every scored task; simple-evaluator success does not complete this item.
 - [x] Complete the first artifact-only Sol/Fable semantic pilot on the retained
   fully scored upstream-derived tasks.
 - [x] Add deterministic, network-disabled automatic gold probing and promote
-  52 passing declared-surface, transitive-export, configured-specification,
-  and audited-config tasks; 68 task-local bounded contracts are now committed
+  53 passing declared-surface, transitive-export, configured-specification,
+  and audited-config tasks; 69 task-local bounded contracts are now committed
   in total.
-- [ ] Bind the 63 source-eligible bounded-config-only tasks using exact upstream
+- [ ] Bind the 62 source-eligible bounded-config-only tasks using exact upstream
   configurations and generalized fail-closed adapters.
 - [ ] Replace all known source-ineligible slots with quota-matched, licensed
   open-source tasks that already provide executable finite configurations and
@@ -1110,7 +1158,7 @@ Work resumes in this order after this plan revision:
 1. preserve the exact category quotas and 90/60 domain split while treating
    every source-ineligible entry as an explicit replacement slot rather than
    an immutable selection; 16 remain after ten validated replacements;
-2. bind the 63 source-eligible bounded-config-only packages using automatic
+2. bind the 62 source-eligible bounded-config-only packages using automatic
    audited extraction and bidirectional source-oracle probes;
 3. replace the remaining known slots from ready-to-run open-source TLA+/PlusCal projects;
    require an upstream bounded configuration, upstream properties, a pinned

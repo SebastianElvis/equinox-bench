@@ -109,6 +109,23 @@ def test_render_contract_preserves_exported_operator_substitutions() -> None:
     assert rendered["exported_operator_substitutions"] == {"Nat": "MCNat"}
 
 
+def test_render_contract_keeps_constraints_oracle_only() -> None:
+    module = _module()
+    contract = module.ObservableSemanticContract(
+        oracle_module="Protocol",
+        variables=["state"],
+        oracle_state_constraints=["Bounded"],
+        oracle_action_constraints=["AllowedStep"],
+    )
+
+    rendered = yaml.safe_load(module._render_contract(contract))
+
+    assert rendered["oracle_state_constraints"] == ["Bounded"]
+    assert rendered["oracle_action_constraints"] == ["AllowedStep"]
+    assert "candidate_state_constraints" not in rendered
+    assert "candidate_action_constraints" not in rendered
+
+
 def test_render_contract_preserves_exported_constant_substitutions() -> None:
     module = _module()
     contract = module.ObservableSemanticContract(

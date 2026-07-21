@@ -233,6 +233,7 @@ def _validate_record(
     record_value: Any,
     *,
     root: Path,
+    exact_config_semantics: bool = False,
 ) -> tuple[str, Path, ObservableSemanticContract, str]:
     record = _mapping(record_value, label="probe task")
     task_id = record.get("task_id")
@@ -291,6 +292,9 @@ def _validate_record(
                 root=root,
                 include_exported_operator_substitutions=(
                     "exported_operator_substitutions" in record
+                ),
+                configured_behavior_substitutions=record.get(
+                    "configured_behavior_substitutions", {}
                 ),
             )
         )
@@ -442,7 +446,9 @@ def _validate_record(
     configured_spec_evidence = record.get("configured_spec_alias_evidence")
     if configured_spec_evidence is not None:
         aliases, expected_alias_evidence = infer_audited_configured_spec_aliases(
-            record, root=root
+            record,
+            root=root,
+            include_configured_semantics=exact_config_semantics,
         )
         if (
             expected_alias_evidence["specification_definition"].get("mode")
@@ -471,6 +477,14 @@ def _validate_record(
         ]:
             raise ValueError(
                 f"{task_id}: identity-probe candidate operator paths differ"
+            )
+        if record.get("candidate_state_constraints", []) != aliases.get(
+            "oracle_state_constraints", []
+        ) or record.get("candidate_action_constraints", []) != aliases.get(
+            "oracle_action_constraints", []
+        ):
+            raise ValueError(
+                f"{task_id}: identity-probe candidate constraints differ"
             )
         if configured_spec_evidence != expected_alias_evidence:
             raise ValueError(
@@ -529,6 +543,9 @@ def _validate_record(
         config_scope_substitutions=record.get(
             "config_scope_substitutions", {}
         ),
+        configured_behavior_substitutions=record.get(
+            "configured_behavior_substitutions", {}
+        ),
         exported_operator_substitutions=record.get(
             "exported_operator_substitutions", {}
         ),
@@ -542,6 +559,12 @@ def _validate_record(
         ),
         oracle_next_operator_path=record.get(
             "oracle_next_operator_path", []
+        ),
+        oracle_state_constraints=record.get(
+            "oracle_state_constraints", []
+        ),
+        oracle_action_constraints=record.get(
+            "oracle_action_constraints", []
         ),
         allow_stuttering=True,
     )
@@ -617,6 +640,13 @@ def _render_contract(contract: ObservableSemanticContract) -> bytes:
             str(name): str(target)
             for name, target in contract.config_scope_substitutions.items()
         }
+    if contract.configured_behavior_substitutions:
+        payload["configured_behavior_substitutions"] = {
+            str(name): str(target)
+            for name, target in (
+                contract.configured_behavior_substitutions.items()
+            )
+        }
     if contract.exported_operator_substitutions:
         payload["exported_operator_substitutions"] = {
             str(name): str(target)
@@ -641,6 +671,14 @@ def _render_contract(contract: ObservableSemanticContract) -> bytes:
     if contract.oracle_next_operator_path:
         payload["oracle_next_operator_path"] = [
             str(item) for item in contract.oracle_next_operator_path
+        ]
+    if contract.oracle_state_constraints:
+        payload["oracle_state_constraints"] = [
+            str(item) for item in contract.oracle_state_constraints
+        ]
+    if contract.oracle_action_constraints:
+        payload["oracle_action_constraints"] = [
+            str(item) for item in contract.oracle_action_constraints
         ]
     return yaml.safe_dump(payload, sort_keys=False).encode("utf-8")
 
@@ -720,6 +758,11 @@ def plan_promotions(
     config_retry_enabled = execution.get(
         "audited_config_binding_retry", False
     )
+    exact_config_semantics = execution.get(
+        "audited_exact_config_semantics", False
+    )
+    if exact_config_semantics not in {True, False}:
+        raise ValueError("exact config semantics flag must be boolean")
     records: list[dict[str, Any]] = []
     seen: set[str] = set()
     for value in report["tasks"]:
@@ -773,6 +816,7 @@ def plan_promotions(
         task_id, package, contract, constants_only = _validate_record(
             record,
             root=root,
+            exact_config_semantics=exact_config_semantics,
         )
         promoted_ids.append(task_id)
         planned.extend(

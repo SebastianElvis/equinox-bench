@@ -103,6 +103,9 @@ class ObservableSemanticContract(StrictModel):
     config_scope_substitutions: dict[Identifier, Identifier] = Field(
         default_factory=dict
     )
+    configured_behavior_substitutions: dict[Identifier, Identifier] = Field(
+        default_factory=dict
+    )
     exported_operator_substitutions: dict[Identifier, Identifier] = Field(
         default_factory=dict
     )
@@ -116,8 +119,12 @@ class ObservableSemanticContract(StrictModel):
     next_operator: Identifier = "Next"
     oracle_init_operator_path: list[Identifier] = Field(default_factory=list)
     oracle_next_operator_path: list[Identifier] = Field(default_factory=list)
+    oracle_state_constraints: list[Identifier] = Field(default_factory=list)
+    oracle_action_constraints: list[Identifier] = Field(default_factory=list)
     candidate_init_operator_path: list[Identifier] = Field(default_factory=list)
     candidate_next_operator_path: list[Identifier] = Field(default_factory=list)
+    candidate_state_constraints: list[Identifier] = Field(default_factory=list)
+    candidate_action_constraints: list[Identifier] = Field(default_factory=list)
     oracle_state_constraint: Identifier | None = None
     candidate_state_constraint: Identifier | None = None
     shared_scope_module: Identifier | None = None
@@ -130,6 +137,10 @@ class ObservableSemanticContract(StrictModel):
             ("constant", self.constants),
             ("variable", self.variables),
             ("config scope EXTENDS module", self.config_scope_extends),
+            ("oracle state constraint", self.oracle_state_constraints),
+            ("oracle action constraint", self.oracle_action_constraints),
+            ("candidate state constraint", self.candidate_state_constraints),
+            ("candidate action constraint", self.candidate_action_constraints),
         ):
             if len(values) != len(set(values)):
                 raise ValueError(f"duplicate {label} name")
@@ -167,6 +178,12 @@ class ObservableSemanticContract(StrictModel):
         scope_parameter_names = set(self.config_scope_operator_parameters)
         scope_substitution_names = set(self.config_scope_substitutions)
         scope_substitution_targets = set(self.config_scope_substitutions.values())
+        behavior_substitution_names = set(
+            self.configured_behavior_substitutions
+        )
+        behavior_substitution_targets = set(
+            self.configured_behavior_substitutions.values()
+        )
         substitution_names = set(self.exported_operator_substitutions)
         substitution_targets = set(self.exported_operator_substitutions.values())
         constant_substitution_names = set(self.exported_constant_substitutions)
@@ -212,6 +229,37 @@ class ObservableSemanticContract(StrictModel):
             raise ValueError(
                 "config scope substitution targets must name audited scope "
                 "operators: " + ", ".join(missing_scope_substitution_targets)
+            )
+        unsupported_behavior_substitutions = sorted(
+            behavior_substitution_names.difference(
+                {self.init_operator, self.next_operator}
+            )
+        )
+        if unsupported_behavior_substitutions:
+            raise ValueError(
+                "configured behavior substitutions must bind only Init or "
+                "Next: " + ", ".join(unsupported_behavior_substitutions)
+            )
+        if len(behavior_substitution_targets) != len(
+            self.configured_behavior_substitutions
+        ):
+            raise ValueError(
+                "configured behavior substitution targets must be unique"
+            )
+        expected_behavior_paths = {
+            self.init_operator: self.oracle_init_operator_path,
+            self.next_operator: self.oracle_next_operator_path,
+        }
+        mismatched_behavior_paths = sorted(
+            name
+            for name, target in self.configured_behavior_substitutions.items()
+            if expected_behavior_paths[name] != [target]
+        )
+        if mismatched_behavior_paths:
+            raise ValueError(
+                "configured behavior substitutions must match effective "
+                "oracle operator paths: "
+                + ", ".join(mismatched_behavior_paths)
             )
         for name, parameters in self.config_scope_operator_parameters.items():
             if not parameters or len(parameters) != len(set(parameters)):
@@ -398,6 +446,10 @@ class ObservableSemanticContract(StrictModel):
                 if self.candidate_state_constraint is not None
                 else []
             ),
+            *self.oracle_state_constraints,
+            *self.oracle_action_constraints,
+            *self.candidate_state_constraints,
+            *self.candidate_action_constraints,
             *(
                 [self.shared_scope_module]
                 if self.shared_scope_module is not None
@@ -527,6 +579,7 @@ def render_semantic_config(
     exported_constant_substitutions: dict[str, str] | None = None,
     config_model_value_substitutions: dict[str, str] | None = None,
     config_scope_substitutions: dict[str, str] | None = None,
+    configured_behavior_substitutions: dict[str, str] | None = None,
 ) -> str:
     constants = extract_constant_config(finite_config)
     overrides = nullary_operator_overrides or {}
@@ -536,6 +589,11 @@ def render_semantic_config(
     constant_substitutions = exported_constant_substitutions or {}
     model_substitutions = config_model_value_substitutions or {}
     scope_substitutions = config_scope_substitutions or {}
+    behavior_substitutions = configured_behavior_substitutions or {}
+    if behavior_substitutions:
+        constants = _remove_configured_behavior_substitutions(
+            constants, behavior_substitutions
+        )
     validate_nullary_operator_overrides(
         constants,
         overrides,
@@ -596,6 +654,38 @@ def render_semantic_config(
     if state_constraint is not None:
         sections.append("CONSTRAINT SemanticStateConstraint")
     return "\n\n".join(sections) + "\n"
+
+
+def _remove_configured_behavior_substitutions(
+    constants_config: str,
+    substitutions: dict[str, str],
+) -> str:
+    """Remove behavior overrides represented by effective oracle paths."""
+
+    assignments = _simple_config_assignments(constants_config)
+    rewritten = constants_config
+    for operator_name, target_name in substitutions.items():
+        if operator_name not in {"Init", "Next"}:
+            raise ValueError(
+                "configured behavior substitutions may bind only Init or Next"
+            )
+        if assignments.get(operator_name, []) != [("<-", target_name)]:
+            raise ValueError(
+                "finite config must bind configured behavior substitution "
+                f"{operator_name} to {target_name} exactly once with '<-'"
+            )
+        pattern = re.compile(
+            rf"^\s*(?:CONSTANTS?\s+)?{re.escape(operator_name)}\s*<-\s*"
+            rf"{re.escape(target_name)}\s*$",
+            re.IGNORECASE | re.MULTILINE,
+        )
+        rewritten, count = pattern.subn("", rewritten)
+        if count != 1:
+            raise ValueError(
+                "could not safely remove configured behavior substitution "
+                f"{operator_name}"
+            )
+    return rewritten
 
 
 def _rewrite_exported_operator_substitutions(
@@ -966,9 +1056,92 @@ def render_refinement_wrapper(
     target_init = operator_reference("Target", target_module, init=True)
     source_next = operator_reference("Source", source_module, init=False)
     target_next = operator_reference("Target", target_module, init=False)
+
+    def module_constraints(
+        alias: str,
+        module: str,
+        oracle_names: Sequence[str],
+        candidate_names: Sequence[str],
+        *,
+        primed: bool = False,
+    ) -> list[str]:
+        if module == contract.oracle_module:
+            names = oracle_names
+        elif module == contract.candidate_module:
+            names = candidate_names
+        else:
+            return []
+        return [
+            f"({alias}!{name})'" if primed else f"{alias}!{name}"
+            for name in names
+        ]
+
+    def conjunction(terms: Sequence[str]) -> str:
+        if len(terms) == 1:
+            return terms[0]
+        return "(" + " /\\ ".join(terms) + ")"
+
+    source_init = conjunction(
+        [
+            source_init,
+            *module_constraints(
+                "Source",
+                source_module,
+                contract.oracle_state_constraints,
+                contract.candidate_state_constraints,
+            ),
+        ]
+    )
+    target_init = conjunction(
+        [
+            target_init,
+            *module_constraints(
+                "Target",
+                target_module,
+                contract.oracle_state_constraints,
+                contract.candidate_state_constraints,
+            ),
+        ]
+    )
     if contract.allow_stuttering:
         source_next = f"({source_next} \\/ UNCHANGED observableVars)"
         target_next = f"({target_next} \\/ UNCHANGED observableVars)"
+    source_next = conjunction(
+        [
+            source_next,
+            *module_constraints(
+                "Source",
+                source_module,
+                contract.oracle_action_constraints,
+                contract.candidate_action_constraints,
+            ),
+            *module_constraints(
+                "Source",
+                source_module,
+                contract.oracle_state_constraints,
+                contract.candidate_state_constraints,
+                primed=True,
+            ),
+        ]
+    )
+    target_next = conjunction(
+        [
+            target_next,
+            *module_constraints(
+                "Target",
+                target_module,
+                contract.oracle_action_constraints,
+                contract.candidate_action_constraints,
+            ),
+            *module_constraints(
+                "Target",
+                target_module,
+                contract.oracle_state_constraints,
+                contract.candidate_state_constraints,
+                primed=True,
+            ),
+        ]
+    )
     constraint = ""
     if contract.shared_scope_module is not None:
         constraint = (
@@ -1195,6 +1368,9 @@ def evaluate_breadth_semantics(
                     ),
                     config_scope_substitutions=(
                         contract.config_scope_substitutions
+                    ),
+                    configured_behavior_substitutions=(
+                        contract.configured_behavior_substitutions
                     ),
                 ),
                 encoding="utf-8",
