@@ -34,13 +34,17 @@ distributed and 60 concurrent slots and every category quota in Section 3.1
 preserved. That inventory is not yet a 150-task executable benchmark. As of
 2026-07-21, 68 tasks have bounded semantic contracts and 67 more have authentic
 upstream bounded configurations that require only mechanical evaluator
-bindings. The remaining 15 packages fail the revised admission bar: five have
-partial finite evidence that cannot execute under the supported TLC path and
-ten have only an imported oracle. Those 15 are replacement slots. Curators
-must not manufacture finite scopes, transition relations, or invariants to
-retain their lineages. The immediate objective is therefore to bind the 67
-authentic configurations, replace the 15 non-ready packages with quota-matched
-ready-to-run open-source artifacts, and measure frontier agents continuously.
+bindings. The semantic inventory identifies 15 packages that fail its revised
+bar: five have partial finite evidence that cannot execute under the supported
+TLC path and ten have only an imported oracle. A later source-admission audit
+found one more selected package, Phantom RCU, whose upstream configs check only
+`TypeOk`. The current rule requires a meaningful correctness property beyond
+`TypeOK`. At least 16 selected packages now require replacement, and the full
+property audit may increase this count. Curators must not manufacture finite
+scopes, transition relations, or invariants to retain their lineages. The
+immediate objective is to bind the 67 authentic configurations, replace every
+known non-ready package with a quota-matched ready-to-run open-source artifact,
+and measure frontier agents continuously.
 
 The release calibration target is deliberately demanding:
 
@@ -689,6 +693,15 @@ the entire benchmark is finished.
 - [x] Deep archival weak-memory and persistent/recovery audits recorded the
   best source-release and license-clearance leads without inventing or
   misclassifying tasks.
+- [x] A repeatable GitHub discovery pass found 1,427 public repositories, and
+  three parallel strict audits listed 49 high-priority repositories. They
+  confirmed 17 ready lineages, but 12 were already selected. Five are net-new,
+  and at most two match current quota gaps.
+- [x] The same audit found that selected Phantom RCU checks only `TypeOk` in
+  its upstream configs. It is now a replacement slot under the meaningful
+  property rule. The known replacement lower bound is 16.
+- [ ] Run the meaningful-upstream-property audit across all 150 selected
+  packages; 16 remains a lower bound until this finishes.
 - [x] All 153 selected packages have structured source-grounded NL prompts
   with exact observable interfaces and pinned provenance.
 - [x] Prompt-readiness validation enforces the ten-section NL contract and
@@ -697,7 +710,10 @@ the entire benchmark is finished.
   150-task slate from committed Git blobs. Sixty-eight tasks currently have
   bounded semantic contracts; 67 have an authentic upstream bounded
   configuration but no contract binding; and 15 fail the admission bar and
-  are replacement slots. Exactly 82 bindings or replacements remain.
+  are replacement slots. This inventory has 82 missing bindings or
+  replacements. A stricter source-property audit later added Phantom RCU as a
+  sixteenth known replacement because its upstream configs check only
+  `TypeOk`; the full scored-set property audit is still pending.
 - [x] The first automatic declared-surface gold batch validated nine permanent
   promotion candidates bidirectionally and classified one operator-override
   case as evaluator infrastructure rather than semantic failure.
@@ -982,9 +998,10 @@ sharing private scored lineages.
   in total.
 - [ ] Bind the 67 bounded-config-only tasks using exact upstream
   configurations and generalized fail-closed adapters.
-- [ ] Replace the 15 oracle-only/evidence-incomplete slots with quota-matched,
-  licensed open-source tasks that already provide executable finite
-  configurations and upstream properties.
+- [ ] Replace all known source-ineligible slots with quota-matched, licensed
+  open-source tasks that already provide executable finite configurations and
+  meaningful upstream properties. The current lower bound is 16: the 15
+  oracle-only/evidence-incomplete slots plus Phantom RCU.
 - [ ] Run the full frontier pass@1 evaluation immediately after all 150 have
   calibration-ready semantic bindings.
 
@@ -1074,11 +1091,11 @@ required before release.
 Work resumes in this order after this plan revision:
 
 1. preserve the exact category quotas and 90/60 domain split while treating
-   the 15 oracle-only/evidence-incomplete entries as explicit replacement
-   slots rather than immutable selections;
+   every source-ineligible entry as an explicit replacement slot rather than
+   an immutable selection; 16 are known as of 2026-07-21;
 2. bind the 67 bounded-config-only packages using automatic audited extraction
    and bidirectional source-oracle probes;
-3. replace those 15 slots from ready-to-run open-source TLA+/PlusCal projects;
+3. replace those known slots from ready-to-run open-source TLA+/PlusCal projects;
    require an upstream bounded configuration, upstream properties, a pinned
    dependency closure, and compatible redistribution terms before selection;
 4. continue Fable 5 calibration on promoted tasks and resume Sol calibration

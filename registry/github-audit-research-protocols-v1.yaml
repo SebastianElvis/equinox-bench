@@ -1,0 +1,185 @@
+schema_version: "1.0"
+audit_version: github-audit-research-protocols-v1
+generated_at: "2026-07-21"
+
+policy:
+  purpose: >-
+    Find research-protocol TLA+ sources that already provide executable finite
+    models and meaningful upstream properties.
+  admission_rules: docs/SOURCE-ADMISSION.md
+  runtime_limit_seconds: 120
+  workers_limit: 2
+  no_invented_configs: true
+  evidence_note: >-
+    The official Examples candidates were checked at the repository's pinned
+    commit with the benchmark's TLA+ Tools 1.7.4. Where needed, the run used
+    CommunityModules at the separately pinned commit recorded below. Other
+    assigned repositories remain unresolved because their inspection did not
+    finish. An unresolved repository is not a source rejection.
+
+dependencies:
+  - repository: https://github.com/tlaplus/CommunityModules
+    commit: c2f2c77b1a399e56875d52afd92f4ffd1acb43f2
+    license: MIT
+    use: [Bitwise.tla, SequencesExt.tla, transitive_imports]
+
+repositories:
+  - repository: https://github.com/tlaplus/Examples
+    commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+    license: MIT
+    status: partially_accepted
+    scored_slate_status: all_accepted_lineages_are_net_new
+    accepted_lineages:
+      - id: cf1s-one-step-crash-consensus
+        domain: distributed
+        category: consensus_smr
+        root: specifications/cf1s-folklore/cf1s_folklore.tla
+        configs: [specifications/cf1s-folklore/cf1s_folklore.cfg]
+        properties: [TypeOK, OneStep0_Ltl, OneStep1_Ltl]
+        docs: [specifications/cf1s-folklore/README.md]
+        runtime_evidence: >-
+          Fresh exhaustive TLC run passed on 2026-07-21 with two workers:
+          22,438,432 generated states, 2,057,174 distinct states, depth 25,
+          two temporal-property branches, and 53.49 seconds wall time.
+        links:
+          root: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/cf1s-folklore/cf1s_folklore.tla
+          config: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/cf1s-folklore/cf1s_folklore.cfg
+          paper: https://ieeexplore.ieee.org/document/1633503/
+        confidence: high
+      - id: nbacg-failure-sensitive-atomic-commit
+        domain: distributed
+        category: transactions_storage_replication_consistency
+        root: specifications/nbacg_guer01/nbacg_guer01.tla
+        configs: [specifications/nbacg_guer01/nbacg_guer01.cfg]
+        properties: [TypeOK, AgrrLtl, AbortValidityLtl, CommitValidityLtl, TerminationLtl]
+        docs: [specifications/nbacg_guer01/README.md]
+        runtime_evidence: >-
+          Fresh exhaustive TLC run passed on 2026-07-21 with two workers:
+          159,538 generated states, 24,922 distinct states, depth 16, three
+          temporal-property branches, and 1.92 seconds wall time.
+        links:
+          root: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/nbacg_guer01/nbacg_guer01.tla
+          config: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/nbacg_guer01/nbacg_guer01.cfg
+          paper: https://dl.acm.org/citation.cfm?id=380061
+        confidence: high
+      - id: sdp-zero-trust-access-protocol
+        domain: distributed
+        category: reconfiguration_topology_coordination
+        root: specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.tla
+        configs: [specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.cfg]
+        properties: [SPASafeLaw, DataAccessSafeLaw, SPA_AvailableProperty, SPA_AntiDosProperty, UserAccessAvailProperty, SvrHidenProperty, FwRuleConsistentProperty, FwCorrectProperty]
+        docs: [specifications/SDP_Verification/README.md]
+        runtime_evidence: >-
+          Fresh exhaustive TLC run passed on 2026-07-21 with two workers and
+          the pinned CommunityModules closure: 6,826 generated states, 2,881
+          distinct states, depth 21, one temporal branch, and 1.39 seconds.
+        links:
+          root: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.tla
+          config: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.cfg
+          paper: https://doi.org/10.1145/3558819.3558826
+        confidence: high
+        category_review: required_before_selection
+      - id: tcp-connection-establishment
+        domain: distributed
+        category: reconfiguration_topology_coordination
+        root: specifications/tcp/MCtcp.tla
+        configs: [specifications/tcp/MCtcp.cfg]
+        properties: [TypeOK, Inv, Prop]
+        docs: [https://www.rfc-editor.org/rfc/rfc9293]
+        runtime_evidence: >-
+          Fresh exhaustive TLC run passed on 2026-07-21 with two workers and
+          the pinned CommunityModules closure: 6,322 generated states, 1,182
+          distinct states, depth 14, two temporal branches, and 0.81 seconds.
+        links:
+          root: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/tcp/MCtcp.tla
+          config: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/tcp/MCtcp.cfg
+          protocol: https://www.rfc-editor.org/rfc/rfc9293
+        confidence: high
+        category_review: required_before_selection
+    rejected_candidates:
+      - ids: [finite-monotonic-crdt, finite-monotonic-replicated-log]
+        roots: [specifications/FiniteMonotonic/MCCRDT.tla, specifications/FiniteMonotonic/MCReplicatedLog.tla]
+        reason: >-
+          Both exact configs fail under the benchmark's pinned TLA+ Tools 1.7.4
+          because TLCGet(-Dtlc2.tool.impl.Tool.cdot) is undefined. They are not
+          executable under the supported evaluator version.
+      - id: slush-consensus
+        root: specifications/SlushProtocol/Slush.tla
+        reason: >-
+          SlushSmall.cfg runs in 2.82 seconds, but it checks only TypeInvariant,
+          which constrains variable types. It has no meaningful upstream safety
+          or temporal property beyond typing.
+      - id: nbacc-raynal-atomic-commit
+        root: specifications/nbacc_ray97/nbacc_ray97.tla
+        reason: "The committed config checks only TypeOK."
+    pending_candidates:
+      - id: two-phase-hardware-handshake
+        root: specifications/TwoPhase/MCTwoPhase.tla
+        reason: >-
+          The source has a finite config and Inv, but it imports TLAPS.tla. The
+          exact pinned TLAPM dependency closure was not completed in this audit.
+
+  - repository: https://github.com/fpaxos/fpaxos-tlaplus
+    status: unresolved_not_audited
+    accepted_lineages: []
+  - repository: https://github.com/fpaxos/ffpaxos-tlaplus
+    status: unresolved_not_audited
+    accepted_lineages: []
+  - repository: https://github.com/ease-lab/Zeus
+    status: unresolved_not_audited
+    accepted_lineages: []
+  - repository: https://github.com/lakestream-io/leaderless-log-protocol
+    status: unresolved_not_audited
+    accepted_lineages: []
+  - repository: https://github.com/anoma/typhon
+    status: unresolved_not_audited
+    accepted_lineages: []
+  - repository: https://github.com/afonsonf/ceph-consensus-spec
+    status: unresolved_not_audited
+    accepted_lineages: []
+  - repository: https://github.com/nano-o/PaxosMadeSimple
+    status: unresolved_not_audited
+    accepted_lineages: []
+  - repository: https://github.com/nano-o/MultiPaxos
+    status: unresolved_not_audited
+    accepted_lineages: []
+  - repository: https://github.com/Starydark/PaxosStore-tla
+    status: unresolved_not_audited
+    accepted_lineages: []
+  - repository: https://github.com/BinyuHuang-nju/zab-tla
+    status: unresolved_not_audited
+    accepted_lineages: []
+  - repository: https://github.com/cwi-swat/tla-ci
+    status: unresolved_not_audited
+    accepted_lineages: []
+  - repository: https://github.com/JYwellin/CRDT-TLA
+    status: unresolved_not_audited
+    accepted_lineages: []
+  - repository: https://github.com/statechannels/tla-specs
+    status: unresolved_not_audited
+    accepted_lineages: []
+  - repository: https://github.com/crytic/whipstaff
+    status: unresolved_not_audited
+    accepted_lineages: []
+  - repository: https://github.com/decanus/rutschblock
+    status: unresolved_not_audited
+    accepted_lineages: []
+  - repository: https://github.com/kuujo/just-in-time-paxos
+    status: unresolved_not_audited
+    accepted_lineages: []
+
+summary:
+  repositories_assigned: 17
+  repositories_with_completed_audit: 1
+  unresolved_repositories: 16
+  runtime_verified_independent_lineages: 4
+  ready_lineages_already_in_scored_slate: 0
+  net_new_ready_lineages: 4
+  net_new_lineage_ids: [cf1s-one-step-crash-consensus, nbacg-failure-sensitive-atomic-commit, sdp-zero-trust-access-protocol, tcp-connection-establishment]
+  quota_matched_candidate_lineages: [cf1s-one-step-crash-consensus, sdp-zero-trust-access-protocol, tcp-connection-establishment]
+  maximum_current_replacement_slots_fillable: 2
+  conclusion: >-
+    Four source-ready lineages are net-new. Under the current quota gaps, one
+    consensus slot can use cf1s and one coordination/topology slot may use SDP
+    or TCP after category review. This audit does not fill Byzantine,
+    election, weak-memory, or memory-reclamation gaps.

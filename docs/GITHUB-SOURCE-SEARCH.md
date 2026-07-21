@@ -73,3 +73,6 @@ Candidate processing has four fail-closed levels:
 
 Only the fourth level fills a scored slot. We do not add missing transitions,
 invariants, or finite bounds to make a candidate pass.
+
+The first strict audit results are in
+[`GITHUB-SOURCE-AUDIT-2026-07-21.md`](GITHUB-SOURCE-AUDIT-2026-07-21.md).
