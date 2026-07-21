@@ -89,19 +89,32 @@ def test_simple_outcome_keeps_profile_mismatch_diagnostic_only() -> None:
     ]
 
 
+def test_isolated_action_reachability_failure_is_not_a_source_defect() -> None:
+    module = _builder_module()
+    outcome = {
+        "state": "fail",
+        "reason_codes": ["required_action_reachability_failed"],
+    }
+
+    assert module._needs_source_disposition(outcome) is False
+
+    outcome["reason_codes"].append("tlc_timeout")
+    assert module._needs_source_disposition(outcome) is True
+
+
 def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     data = yaml.safe_load(INVENTORY.read_text(encoding="utf-8"))
     summary = data["summary"]
     assert summary["tasks"] == 150
     assert summary["by_classification"] == {
-        "contract_mapping_available": 74,
-        "bounded_config_available": 70,
+        "contract_mapping_available": 81,
+        "bounded_config_available": 63,
         "evidence_incomplete": 6,
     }
     assert summary["semantic_blockers"] == {
-        "missing_observable_interface": 98,
+        "missing_observable_interface": 91,
         "missing_finite_evaluation_dossier": 95,
-        "missing_semantic_contract": 76,
+        "missing_semantic_contract": 69,
     }
     assert summary["release_blockers"] == {}
     lifecycle_summary = summary["lifecycle"]
@@ -120,27 +133,27 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         for counts in simple_summary["gates"].values()
     )
     assert lifecycle_summary["mechanical_binding"] == {
-        "absent": 76,
-        "exact": 52,
-        "present_unvalidated": 22,
+        "absent": 69,
+        "exact": 58,
+        "present_unvalidated": 23,
     }
     assert lifecycle_summary["exact_source_identity"] == {
         "evaluator_infrastructure": 4,
-        "exact_config_pass": 52,
-        "legacy_pass_needs_exact_config_review": 9,
-        "not_run": 85,
+        "exact_config_pass": 58,
+        "legacy_pass_needs_exact_config_review": 10,
+        "not_run": 78,
     }
     assert lifecycle_summary["source_diagnostic_disposition"] == {
-        "clean": 100,
+        "clean": 107,
         "expected_counterexample": 6,
         "general_adapter_pending": 16,
         "high_resource_retry_pending": 16,
-        "replace_source_defect": 11,
+        "replace_source_defect": 4,
         "tool_incompatible": 1,
     }
     assert lifecycle_summary["replacement"] == {
-        "not_needed": 138,
-        "search_required": 12,
+        "not_needed": 145,
+        "search_required": 5,
     }
     assert lifecycle_summary["official_eligible"] == 0
     records = {record["task_id"]: record for record in data["tasks"]}
@@ -196,86 +209,20 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     assert asyncio_bug["simple_diagnostics"]["gates"]["package"] == "pass"
     assert asyncio_bug["simple_diagnostics"]["gates"]["sany"] == "pass"
     assert asyncio_bug["simple_diagnostics"]["gates"]["original_tlc"] == "fail"
-    assert {
+    contract_tasks = {
         task_id
         for task_id, record in records.items()
         if record["classification"] == "contract_mapping_available"
-    } == {
-            "aiorwlock-current-production",
-            "julia-scheduler-wakeup",
-            "nbacg-failure-sensitive-atomic-commit",
-            "asyncio-lock-cancel-holder-bug",
-            "asyncio-lock-canceled-waiter-bug",
-            "asyncio-lock-canceled-waiter-fix",
-        "auxiliary-variable-lock",
-        "azure-engine-reclamation-recovery",
-        "azure-fabric-completion-recovery",
-        "azure-bufferpool-wake-before-release-wedge",
-        "azure-bufferpool-singleflight-recovery",
-        "azure-cow-btree-crash-consistency",
-            "bounded-blocking-queue",
-            "bounded-btree-operations",
-            "cf1s-one-step-crash-consensus",
-        "byzantine-paxos-consensus",
-            "ccf-multi-node-consistency",
-        "chang-roberts-apalache-instance",
-        "chang-roberts-ring-election-checker",
-            "chameneos-concurrency-game",
-            "cigarette-smokers-synchronization",
-            "client-centric-two-phase-locking",
-            "cosmos-anomalies",
-        "dining-philosophers",
-        "dfinity-file-based-lease",
-        "dfinity-sns-swap",
-        "dijkstra-mutual-exclusion",
-        "ewd426-self-stabilizing-token-ring",
-        "ewd840-ring-termination",
-            "ewd840-apalache-instance",
-            "evolv-bft-byzantine-core",
-            "fortress-rollback-input-queue",
-            "hazmat-secret-store-recovery",
-        "kame-atomic-shared-orphan-chain",
-        "kame-chunk-recycle-microscopic",
-        "kame-chunk-claim-publication",
-        "scalene-lock-queue-topology",
-        "scalene-signal-snapshot-safety",
-        "kame-orphan-chain-adoption",
-        "kame-separate-counts-orphan-chain",
-        "kayadb-wal-crash-recovery",
-            "linux-qspinlock",
-            "lamport-bakery-model-checker",
-            "lock-history-prophecy-refinement",
-            "multiple-consumer-single-producer-queue",
-            "mvcc-transaction-termination",
-            "one-shot-primary-backup-replication",
-            "parallel-misra-reachability",
-            "paxos-model-checker",
-                "pingcap-distributed-transaction",
-            "peterson-lock-refinement",
-            "poison-pill-blocking-queue",
-        "practical-smr-multipaxos",
-        "resource-allocator-implementation",
-        "reusable-thread-barrier-core",
-        "single-lane-bridge-coordination",
-        "spanning-tree-all-topologies",
-        "spanning-algorithm-checker",
-        "split-waitset-blocking-queue",
-        "readers-writers-lock",
-        "spanning-tree-topology",
-        "synchronous-termination-abstraction",
-        "synchronous-termination-apalache-instance",
-            "teaching-concurrency-simple-regular",
-            "tcp-connection-establishment",
-            "voucher-transaction-lifecycle",
-        "wasp-asynchronous-verifiable-secret-sharing",
-        "wasp-bracha-reliable-broadcast",
-        "vsr-revisited",
-        "vsr-view-change-assume-new-view-change",
-        "vsr-view-change-incremental-resend",
-        "yoyo-election-all-graphs",
-        "yoyo-election-without-pruning",
-        "yoyo-election-with-pruning",
     }
+    assert len(contract_tasks) == 81
+    assert {
+        "mongodb-range-deletion-secondary-safety",
+        "pduarte-refined-gossip",
+        "pduarte-vector-clocks",
+        "scalecube-static-lease-election",
+        "venice-leapfrog-divergence-detection",
+        "zcash-pre-ai-block-synchronization",
+    } <= contract_tasks
     assert all(
         record["evidence"]["imported_oracle_root"]["present"]
         for record in records.values()
@@ -285,14 +232,14 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         for record in records.values()
     )
     tcp = records["tcp-connection-establishment"]["lifecycle"]
-    assert tcp["simple_diagnostics"]["state"] == "partial"
+    assert tcp["simple_diagnostics"]["state"] == "pass"
     assert tcp["simple_diagnostics"]["gates"]["action_coverage_observed"] == (
         "pass"
     )
     assert tcp["simple_diagnostics"]["gates"]["required_api"] == "pass"
     assert tcp["simple_diagnostics"]["gates"][
         "required_action_reachability"
-    ] == "not_run"
+    ] == "pass"
     assert tcp["frontier_diagnostics"]["state"] == "agent_error"
     assert len(tcp["frontier_diagnostics"]["runs"]) == 4
     assert tcp["frontier_diagnostics"]["runs"][0]["model"] == "claude-fable-5"

@@ -265,6 +265,20 @@ def _simple_diagnostic_outcome(
     }
 
 
+def _needs_source_disposition(simple_outcome: dict[str, Any]) -> bool:
+    """Return whether a diagnostic needs a source/runtime audit decision.
+
+    Required-action reachability is an agent-facing diagnostic.  An isolated
+    failure there does not mean that the pinned source or its TLC run failed.
+    Keep it in the task lifecycle, but do not classify it as a source defect.
+    """
+
+    source_reasons = set(simple_outcome["reason_codes"]) - {
+        "required_action_reachability_failed",
+    }
+    return simple_outcome["state"] == "fail" and bool(source_reasons)
+
+
 def _frontier_reports(head_paths: set[str]) -> dict[str, list[dict[str, Any]]]:
     reports: dict[str, list[dict[str, Any]]] = {}
     allowed_states = {"completed", "agent_error", "infrastructure_error", "timeout"}
@@ -509,7 +523,6 @@ def _record(
     simple_tlc = simple_payload.get("tlc", []) if simple_payload else []
     source_smoke_pass = bool(
         simple_payload
-        and simple_payload.get("diagnostic_passed") is True
         and simple_payload.get("artifact_validation", {}).get("valid") is True
         and simple_payload.get("sany", {}).get("passed") is True
         and simple_tlc
@@ -927,16 +940,18 @@ def build_inventory(root: Path = ROOT) -> dict[str, Any]:
         )
         for record in sorted(slate_records, key=lambda item: item["task_id"])
     ]
-    non_clean_task_ids = {
+    source_audit_task_ids = {
         record["task_id"]
         for record in records
-        if record["lifecycle"]["simple_diagnostics"]["state"] == "fail"
+        if _needs_source_disposition(
+            record["lifecycle"]["simple_diagnostics"]
+        )
     }
-    if set(source_dispositions) != non_clean_task_ids:
-        missing = sorted(non_clean_task_ids - set(source_dispositions))
-        extra = sorted(set(source_dispositions) - non_clean_task_ids)
+    if set(source_dispositions) != source_audit_task_ids:
+        missing = sorted(source_audit_task_ids - set(source_dispositions))
+        extra = sorted(set(source_dispositions) - source_audit_task_ids)
         raise ValueError(
-            "source diagnostic disposition coverage differs from non-clean "
+            "source diagnostic disposition coverage differs from source/runtime "
             f"tasks: missing={missing}, extra={extra}"
         )
     classes = Counter(record["classification"] for record in records)

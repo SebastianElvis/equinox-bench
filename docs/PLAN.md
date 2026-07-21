@@ -44,8 +44,8 @@ configuration, and a meaningful upstream property. The property audit reports
 150 of 150 statically ready. The full runtime audit now identifies 5 sources
 that need replacement, 16 reusable evaluator adapters, 16 high-resource
 retries, and 6 documented negative-oracle verdicts. This completes the first
-source collection pass, but not source acceptance or semantic calibration: 75
-tasks have contract mappings, 75 still need contracts, 53 have validated exact
+source collection pass, but not source acceptance or semantic calibration: 81
+tasks have contract mappings, 69 still need contracts, 58 have validated exact
 mechanical bindings and bidirectional identity results, and zero are eligible
 for official scoring. Curators must not manufacture
 finite scopes, transition relations, or invariants to speed up that work. The
@@ -1284,6 +1284,13 @@ the entire benchmark is finished.
   module. The Zcash unsupported-shape and stale-image attempts remain frozen
   before the strict passing report. Zcash semantic identity is valid, but its
   required-action reachability diagnostic still blocks calibration acceptance.
+- [x] Refresh all lifecycle records after the six new exact bindings. The
+  scored slate now has 81 semantic contracts, 69 tasks without contracts, and
+  58 validated exact-config identity bindings. The simple evaluator records
+  required-action reachability as 16 pass, 29 fail, and 105 not run. Isolated
+  reachability failures stay diagnostic-only and do not become source defects.
+  Source runtime readiness remains based on package, SANY, and TLC execution.
+  Five source replacements and all 150 calibration decisions remain open.
 - [x] The fast-fill phase is complete: all 150 selected tasks are source-ready
   and all source-ineligible placeholders are replaced. Run the first complete
   pass@1 immediately after all exact semantic bindings are validated, and
@@ -1291,7 +1298,7 @@ the entire benchmark is finished.
 - [ ] Thirty public development tasks completed.
 - [ ] All 150 private scored tasks are calibration-ready and release-complete.
 - [ ] Final lineage deduplication and upstream-version accounting validated.
-- [x] Final 91/59 domain allocation and every category deviation are recorded
+- [x] Final 88/62 domain allocation and every category deviation are recorded
   by the deterministic scored-slate registry and regression tests.
 
 The hand-authored reset is complete. Git history preserves the old retirement
@@ -1522,10 +1529,10 @@ sharing private scored lineages.
 - [x] Enable TLC coverage in source and candidate smoke diagnostics and record
   observed action labels plus basic non-vacuity without treating them as
   semantic evidence. TCP currently exposes 20 observed action labels.
-- [ ] Finish machine-readable required-API and required-action reachability
-  checks for every source-ready task. The general required-API checker is now
-  implemented and TCP passes it. Coverage observation alone does not prove that
-  each required action is reachable under the configured behavior.
+- [x] Implement machine-readable required-API and required-action reachability
+  checks and apply them to all 150 stored source diagnostics. Current results
+  are 16 pass, 29 fail, and 105 not run. These are early diagnostics only;
+  coverage observation alone does not prove semantic reachability.
 - [x] Normalize TCP's observable interface into exact source-backed action
   signatures and required operator names so the fail-closed interface generator
   can bind its API without inferring arities.
@@ -1538,10 +1545,10 @@ sharing private scored lineages.
 - [x] Complete the first artifact-only Sol/Fable semantic pilot on the retained
   fully scored upstream-derived tasks.
 - [x] Add deterministic, network-disabled automatic gold probing and promote
-  53 passing declared-surface, transitive-export, configured-specification,
-  and audited-config tasks; 69 task-local bounded contracts are now committed
+  58 passing declared-surface, transitive-export, configured-specification,
+  and audited-config tasks; 81 task-local bounded contracts are now committed
   in total.
-- [ ] Bind the 75 tasks without semantic contracts using exact upstream
+- [ ] Bind the 69 tasks without semantic contracts using exact upstream
   configurations and generalized fail-closed adapters.
 - [x] Replace all known source-ineligible slots with licensed open-source tasks
   that already provide executable finite configurations and meaningful
@@ -1638,9 +1645,9 @@ Work resumes in this order after this plan revision:
    quota-compatible ready upstream sources;
 2. implement the reusable source adapters and complete the 16 high-resource
    retries without changing upstream semantics;
-3. bind the 76 bounded-config-only packages using automatic audited extraction
+3. bind the 69 packages without contracts using automatic audited extraction
    and bidirectional source-oracle probes;
-4. review the 20 legacy identity passes under exact-config rules and preserve
+4. review the 10 legacy identity passes under exact-config rules and preserve
    infrastructure failures as diagnostics rather than semantic failures;
 5. continue Fable 5 calibration on promoted tasks and resume Sol calibration
    after the documented provider-capacity reset; exclude capacity failures;

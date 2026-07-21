@@ -27,13 +27,13 @@ policy:
 summary:
   tasks: 150
   by_classification:
-    contract_mapping_available: 75
+    contract_mapping_available: 81
     bounded_config_available: 63
-    evidence_incomplete: 12
+    evidence_incomplete: 6
   semantic_blockers:
     missing_observable_interface: 91
     missing_finite_evaluation_dossier: 95
-    missing_semantic_contract: 75
+    missing_semantic_contract: 69
   release_blockers: {}
   lifecycle:
     source_readiness:
@@ -41,16 +41,18 @@ summary:
       runtime_verified: 107
     simple_diagnostics:
       states:
-        fail: 43
-        partial: 107
+        fail: 70
+        partial: 66
+        pass: 14
       profiles:
-        generous_v1: 145
-        mismatch: 5
+        generous_v1: 148
+        mismatch: 2
       reason_codes:
         action_coverage_missing: 20
         basic_non_vacuity_failed: 22
-        profile_mismatch: 5
-        required_action_reachability_not_run: 150
+        profile_mismatch: 2
+        required_action_reachability_failed: 29
+        required_action_reachability_not_run: 105
         required_api_unavailable: 91
         sany_failed: 2
         tlc_nonzero: 26
@@ -72,7 +74,9 @@ summary:
           fail: 20
           pass: 130
         required_action_reachability:
-          not_run: 150
+          fail: 29
+          not_run: 105
+          pass: 16
         basic_non_vacuity:
           fail: 22
           pass: 128
@@ -88,14 +92,14 @@ summary:
       completed: 3
       not_recorded: 144
     mechanical_binding:
-      absent: 75
-      exact: 53
-      present_unvalidated: 22
+      absent: 69
+      exact: 58
+      present_unvalidated: 23
     exact_source_identity:
       evaluator_infrastructure: 4
-      exact_config_pass: 53
-      legacy_pass_needs_exact_config_review: 9
-      not_run: 84
+      exact_config_pass: 58
+      legacy_pass_needs_exact_config_review: 10
+      not_run: 78
     calibration:
       not_started: 150
     replacement:
@@ -681,7 +685,7 @@ tasks:
       meaningful_property: true
       runtime_report: &id012
         path: breadth-tasks/asyncio-lock-cancel-holder-bug/source-smoke.json
-        sha256: 0d3afe8908fb0437c0ab56fcdd32c6df79898d71e907672e95c639f377f0e4be
+        sha256: da6abb158b355b9c4be261bd0d25a9c1ef1327b36b1dd3707e0c90d223bf40c3
     simple_diagnostics:
       state: fail
       diagnostic_only: true
@@ -1132,9 +1136,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id020
         path: breadth-tasks/auxiliary-variable-lock/source-smoke.json
-        sha256: 26d7ff387aa0cb025dd99dc7f1bb1540869b23cc6c8c37d777a7df1c5b6e78b8
+        sha256: 377f323fd98b4a845f2e3bf8dc9e6e3854cb0928e4f7655c5c1661ee12e35631
     simple_diagnostics:
-      state: partial
+      state: fail
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -1148,14 +1152,14 @@ tasks:
           workers: 8
           max_heap_mb: 16384
       reason_codes:
-      - required_action_reachability_not_run
+      - required_action_reachability_failed
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: fail
         basic_non_vacuity: pass
       report: *id020
     source_diagnostic_disposition:
@@ -1254,9 +1258,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id022
         path: breadth-tasks/azure-bufferpool-singleflight-recovery/source-smoke.json
-        sha256: f78d576a9d483c672473a9d7b38a0784168ab203a4c27ff7186738ad54a1260a
+        sha256: 69fe05a3eeb60defe5de7afa50cbaaebf3fcbaa80bc16d7a644e8a9f9353e4ba
     simple_diagnostics:
-      state: partial
+      state: fail
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -1270,14 +1274,14 @@ tasks:
           workers: 8
           max_heap_mb: 16384
       reason_codes:
-      - required_action_reachability_not_run
+      - required_action_reachability_failed
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: fail
         basic_non_vacuity: pass
       report: *id022
     source_diagnostic_disposition:
@@ -1365,9 +1369,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id024
         path: breadth-tasks/azure-bufferpool-wake-before-release-wedge/source-smoke.json
-        sha256: a643bc76d32f5fff21843342298838d72e23e8c51dc9bef7443fc1e9ab64ff1e
+        sha256: 2b195fb34ddecc60114dbd23c20ed2bf6b2f55ed5848055f3f2241f7c9cb52fb
     simple_diagnostics:
-      state: partial
+      state: fail
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -1381,14 +1385,14 @@ tasks:
           workers: 8
           max_heap_mb: 16384
       reason_codes:
-      - required_action_reachability_not_run
+      - required_action_reachability_failed
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: fail
         basic_non_vacuity: pass
       report: *id024
     source_diagnostic_disposition:
@@ -1463,9 +1467,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id026
         path: breadth-tasks/azure-cow-btree-crash-consistency/source-smoke.json
-        sha256: 8d6eaa6105448d83e4120d96c7346872e696da67af1e3f6c70035d668cff98ba
+        sha256: c57fb62da817b4cfa53684c7275bb77cab88025777d67a4c237de00914987034
     simple_diagnostics:
-      state: partial
+      state: pass
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -1478,15 +1482,14 @@ tasks:
           tlc_timeout_seconds_per_config: 600
           workers: 8
           max_heap_mb: 16384
-      reason_codes:
-      - required_action_reachability_not_run
+      reason_codes: []
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: pass
         basic_non_vacuity: pass
       report: *id026
     source_diagnostic_disposition:
@@ -1561,9 +1564,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id028
         path: breadth-tasks/azure-engine-reclamation-recovery/source-smoke.json
-        sha256: 41736203814027c58052f0eae965080d678431898d7aa1ed79bcc734891a896b
+        sha256: 1c331059ae0c7cbbfc0827f818399bdbe3e4ddc7f143fb68bd63c79ba5ac8be4
     simple_diagnostics:
-      state: partial
+      state: fail
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -1577,14 +1580,14 @@ tasks:
           workers: 8
           max_heap_mb: 16384
       reason_codes:
-      - required_action_reachability_not_run
+      - required_action_reachability_failed
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: fail
         basic_non_vacuity: pass
       report: *id028
     source_diagnostic_disposition:
@@ -1671,9 +1674,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id030
         path: breadth-tasks/azure-fabric-completion-recovery/source-smoke.json
-        sha256: 42501bc8490a4dfb10df6bb32e09c340133decbce80330f36097f91895269cbc
+        sha256: 28d6233e81eeddc631163316922577e5df270717fd6156569dfd4c58027ec443
     simple_diagnostics:
-      state: partial
+      state: fail
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -1687,14 +1690,14 @@ tasks:
           workers: 8
           max_heap_mb: 16384
       reason_codes:
-      - required_action_reachability_not_run
+      - required_action_reachability_failed
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: fail
         basic_non_vacuity: pass
       report: *id030
     source_diagnostic_disposition:
@@ -1782,9 +1785,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id032
         path: breadth-tasks/bengal-stm-scheduler/source-smoke.json
-        sha256: c64ecb5cb6653086cbfffa1cbd8efa4caa06c067ddbb5a8b5c2a212eb710fc21
+        sha256: 6b553aec342b470e030e1c07961eddccbdf5c62e09f20eebc67097d4f52c2a7b
     simple_diagnostics:
-      state: partial
+      state: fail
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -1798,14 +1801,14 @@ tasks:
           workers: 8
           max_heap_mb: 16384
       reason_codes:
-      - required_action_reachability_not_run
+      - required_action_reachability_failed
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: fail
         basic_non_vacuity: pass
       report: *id032
     source_diagnostic_disposition:
@@ -2293,9 +2296,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id042
         path: breadth-tasks/bounded-blocking-queue/source-smoke.json
-        sha256: 97b38861be8a4e8bcb7e6153955a508569ff2fdb61d5187fa860e69e525def71
+        sha256: f4db06490bf9393b13358d9e522ef568d17392d22ace1373666ceaf271dfccb6
     simple_diagnostics:
-      state: partial
+      state: fail
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -2309,14 +2312,14 @@ tasks:
           workers: 8
           max_heap_mb: 16384
       reason_codes:
-      - required_action_reachability_not_run
+      - required_action_reachability_failed
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: fail
         basic_non_vacuity: pass
       report: *id042
     source_diagnostic_disposition:
@@ -2597,7 +2600,7 @@ tasks:
       meaningful_property: true
       runtime_report: &id048
         path: breadth-tasks/byzantine-paxos-consensus/source-smoke.json
-        sha256: e2eae4ae84209d9d5ebd1fafcbb7e0e6147e3aa8d3b797ba46222cbd50c523c2
+        sha256: 59b4265afeaa27f7ca10ecdbc9dd20bbf0da5d9c6ba9c2182097ee883b7aecbe
     simple_diagnostics:
       state: partial
       diagnostic_only: true
@@ -3361,9 +3364,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id062
         path: breadth-tasks/chameneos-concurrency-game/source-smoke.json
-        sha256: ede79c60de9d78999f37ef1c68255d3025ab30e204ad5d6f21e478fe628f8372
+        sha256: c5484281c51dad47fdab9caba5cceeddef76471ba622cb400d8a85ed8ebfdf3f
     simple_diagnostics:
-      state: partial
+      state: fail
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -3377,14 +3380,14 @@ tasks:
           workers: 8
           max_heap_mb: 16384
       reason_codes:
-      - required_action_reachability_not_run
+      - required_action_reachability_failed
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: fail
         basic_non_vacuity: pass
       report: *id062
     source_diagnostic_disposition:
@@ -3459,7 +3462,7 @@ tasks:
       meaningful_property: true
       runtime_report: &id064
         path: breadth-tasks/chang-roberts-apalache-instance/source-smoke.json
-        sha256: b5efc977fce1f2156095af597d1f11c1a71916f74fcf94b22ab0d53f39a914da
+        sha256: 57b8e3ee63018348e32d7b86460421fd521a02a6cf4cc96a3508c0fea0f41a93
     simple_diagnostics:
       state: partial
       diagnostic_only: true
@@ -3569,7 +3572,7 @@ tasks:
       meaningful_property: true
       runtime_report: &id066
         path: breadth-tasks/chang-roberts-ring-election-checker/source-smoke.json
-        sha256: a6e0b1104fb0590e0cfbf73cca9a5d92c811f07d5932e8a482e361fc477dcd17
+        sha256: 3eb84c4ca24634eb485967c5a3f97aaf5bfc5bcdb22e939a4fc73eb430308a27
     simple_diagnostics:
       state: partial
       diagnostic_only: true
@@ -4055,9 +4058,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id074
         path: breadth-tasks/dfinity-file-based-lease/source-smoke.json
-        sha256: 1ac6d0729a2a6401be4ea0632c79b2188fc0aad129b52891afbc85e8de078ae1
+        sha256: 3e592d3697632671e52b5c45aaca65e547f90d64e50662ddbfa25b1f5f98304e
     simple_diagnostics:
-      state: partial
+      state: fail
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -4071,14 +4074,14 @@ tasks:
           workers: 8
           max_heap_mb: 16384
       reason_codes:
-      - required_action_reachability_not_run
+      - required_action_reachability_failed
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: fail
         basic_non_vacuity: pass
       report: *id074
     source_diagnostic_disposition:
@@ -4591,9 +4594,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id084
         path: breadth-tasks/dfinity-sns-swap/source-smoke.json
-        sha256: b18d2624100a40cfbe96341c1aed5f3468a272a7b71635c87f7ce689ce98fb19
+        sha256: d9f446162577a11411b21851064d6021db17544a5870874a55021a8a9307a200
     simple_diagnostics:
-      state: partial
+      state: fail
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -4607,14 +4610,14 @@ tasks:
           workers: 8
           max_heap_mb: 16384
       reason_codes:
-      - required_action_reachability_not_run
+      - required_action_reachability_failed
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: fail
         basic_non_vacuity: pass
       report: *id084
     source_diagnostic_disposition:
@@ -4803,9 +4806,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id088
         path: breadth-tasks/dijkstra-mutual-exclusion/source-smoke.json
-        sha256: f011eb300ac9fca25322f871c21a0aa5ecc82268c0dc31fa944f50b00fe00dc8
+        sha256: 7b2c8248c1990e19289fbf33e0e0f8e171ad5552c48914eaa26800269ad0d7c3
     simple_diagnostics:
-      state: partial
+      state: fail
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -4819,14 +4822,14 @@ tasks:
           workers: 8
           max_heap_mb: 16384
       reason_codes:
-      - required_action_reachability_not_run
+      - required_action_reachability_failed
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: fail
         basic_non_vacuity: pass
       report: *id088
     source_diagnostic_disposition:
@@ -4913,9 +4916,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id090
         path: breadth-tasks/dining-philosophers/source-smoke.json
-        sha256: 28b00568703d9a56e336c035ec6af11810dda5d33e87f0e9c7f5c57bbf4cdf53
+        sha256: 30e60e6026ed14d942a4d7662b8060ed2fb0405854f83866f967ec5d34a3f70f
     simple_diagnostics:
-      state: partial
+      state: fail
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -4929,14 +4932,14 @@ tasks:
           workers: 8
           max_heap_mb: 16384
       reason_codes:
-      - required_action_reachability_not_run
+      - required_action_reachability_failed
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: fail
         basic_non_vacuity: pass
       report: *id090
     source_diagnostic_disposition:
@@ -5553,7 +5556,7 @@ tasks:
       meaningful_property: true
       runtime_report: &id102
         path: breadth-tasks/ewd426-self-stabilizing-token-ring/source-smoke.json
-        sha256: 7f2056f5b35b168f953564883022fbcf109885bf5c12047cbb80067e90956692
+        sha256: d044535d5d221c2bc5cbb6e012491c2b9eb85f10de87a3973f99f359bbb68f2c
     simple_diagnostics:
       state: fail
       diagnostic_only: true
@@ -6223,9 +6226,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id114
         path: breadth-tasks/hazmat-secret-store-recovery/source-smoke.json
-        sha256: fe33d9bd6c45c62f640fc86a269e59ac1849d6eed414010ee1d30116a9f85931
+        sha256: 1259061792a8afa8733835c36877a6973773e86fca03b70db302516e93cdaf53
     simple_diagnostics:
-      state: partial
+      state: pass
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -6238,15 +6241,14 @@ tasks:
           tlc_timeout_seconds_per_config: 600
           workers: 8
           max_heap_mb: 16384
-      reason_codes:
-      - required_action_reachability_not_run
+      reason_codes: []
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: pass
         basic_non_vacuity: pass
       report: *id114
     source_diagnostic_disposition:
@@ -6670,9 +6672,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id122
         path: breadth-tasks/kame-atomic-shared-orphan-chain/source-smoke.json
-        sha256: e8961b6ed45cbf4940249cd5048ec094f334e15199b65a7c8bd8ba258da2a547
+        sha256: 463896f58c90b2ad40b933481bbb7a77b8615079956bef98dd45f522efb0f521
     simple_diagnostics:
-      state: partial
+      state: fail
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -6686,14 +6688,14 @@ tasks:
           workers: 8
           max_heap_mb: 16384
       reason_codes:
-      - required_action_reachability_not_run
+      - required_action_reachability_failed
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: fail
         basic_non_vacuity: pass
       report: *id122
     source_diagnostic_disposition:
@@ -6780,9 +6782,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id124
         path: breadth-tasks/kame-chunk-claim-publication/source-smoke.json
-        sha256: f4d08aead03f5e9e4e06e5310366da5b5b6f98d466e8c7cded335f589b6bb7ff
+        sha256: fa2f5021088afc53fb8c6acab12172f91c8841e585dea3452a8048188c8b6c86
     simple_diagnostics:
-      state: partial
+      state: fail
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -6796,14 +6798,14 @@ tasks:
           workers: 8
           max_heap_mb: 16384
       reason_codes:
-      - required_action_reachability_not_run
+      - required_action_reachability_failed
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: fail
         basic_non_vacuity: pass
       report: *id124
     source_diagnostic_disposition:
@@ -6880,7 +6882,7 @@ tasks:
       meaningful_property: true
       runtime_report: &id126
         path: breadth-tasks/kame-chunk-recycle-microscopic/source-smoke.json
-        sha256: 088add2499775f408a6f52a246a0f2979ce932f41430376803b16c078ee70241
+        sha256: fa653bcf382ff625e35ab8e24200f1c3fb9a6204d0da3ae243145043bce61827
     simple_diagnostics:
       state: fail
       diagnostic_only: true
@@ -6996,9 +6998,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id128
         path: breadth-tasks/kame-orphan-chain-adoption/source-smoke.json
-        sha256: 099147db6fcd8070d2b480bea1bcfa56637d4dc3de4f2bf1969b02f333c9cac3
+        sha256: 6ca124ea40a6686b1cdcb451bf8ed2e772d788bf0db33d1f23fbf910a83b6838
     simple_diagnostics:
-      state: partial
+      state: pass
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -7011,15 +7013,14 @@ tasks:
           tlc_timeout_seconds_per_config: 600
           workers: 8
           max_heap_mb: 16384
-      reason_codes:
-      - required_action_reachability_not_run
+      reason_codes: []
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: pass
         basic_non_vacuity: pass
       report: *id128
     source_diagnostic_disposition:
@@ -7106,9 +7107,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id130
         path: breadth-tasks/kame-separate-counts-orphan-chain/source-smoke.json
-        sha256: bac61c286dcba22540068e8265ed65366e2b4fb734f11ddabe0782dccfdb5494
+        sha256: 79f9c720c3349f7905ff357e207cfe68588a2aa3736ede8aa31f7ddb16e2f836
     simple_diagnostics:
-      state: partial
+      state: pass
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -7121,15 +7122,14 @@ tasks:
           tlc_timeout_seconds_per_config: 600
           workers: 8
           max_heap_mb: 16384
-      reason_codes:
-      - required_action_reachability_not_run
+      reason_codes: []
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: pass
         basic_non_vacuity: pass
       report: *id130
     source_diagnostic_disposition:
@@ -7216,9 +7216,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id132
         path: breadth-tasks/kayadb-wal-crash-recovery/source-smoke.json
-        sha256: 9a372c284846b800a3960b585c2a28a55f7cd81fbcb851ee237de9aa2fb7621e
+        sha256: 22318d4bdf84d4c41275419403fd86be563b21281ab43a841059ffc00db80db8
     simple_diagnostics:
-      state: partial
+      state: pass
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -7231,15 +7231,14 @@ tasks:
           tlc_timeout_seconds_per_config: 600
           workers: 8
           max_heap_mb: 16384
-      reason_codes:
-      - required_action_reachability_not_run
+      reason_codes: []
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: pass
         basic_non_vacuity: pass
       report: *id132
     source_diagnostic_disposition:
@@ -7649,9 +7648,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id140
         path: breadth-tasks/linux-qspinlock/source-smoke.json
-        sha256: 08b6c2325cd5bcb3613a49ca2f50371bb40ac86440676fddd28185372d767a81
+        sha256: 44901ffe7707a1250798bdce46c13999ade3c2c94000866337464ef18c8f5e94
     simple_diagnostics:
-      state: partial
+      state: fail
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -7665,14 +7664,14 @@ tasks:
           workers: 8
           max_heap_mb: 16384
       reason_codes:
-      - required_action_reachability_not_run
+      - required_action_reachability_failed
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: fail
         basic_non_vacuity: pass
       report: *id140
     source_diagnostic_disposition:
@@ -8049,7 +8048,7 @@ tasks:
   domain: distributed
   category: transactions_storage_replication_consistency
   manifest_path: breadth-tasks/mongodb-range-deletion-secondary-safety/breadth-task.yaml
-  classification: evidence_incomplete
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -8069,22 +8068,22 @@ tasks:
       present: false
       path: null
     semantic_contract: &id149
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/mongodb-range-deletion-secondary-safety/semantic-contract.yaml
   semantic_blockers:
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Resolve the inconsistent partial evidence set before evaluation.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
       runtime_report: &id148
         path: breadth-tasks/mongodb-range-deletion-secondary-safety/source-smoke.json
-        sha256: 1dc698c8ad56ed35540839f77b20b950c9a2b6cb920960af5ddadb0d7471a626
+        sha256: a320f032a8eed0b0fb15f44ca4501ef5fea35f571a5e425fb00b7e3fbac78284
     simple_diagnostics:
-      state: partial
+      state: pass
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -8097,15 +8096,14 @@ tasks:
           tlc_timeout_seconds_per_config: 600
           workers: 8
           max_heap_mb: 16384
-      reason_codes:
-      - required_action_reachability_not_run
+      reason_codes: []
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: pass
         basic_non_vacuity: pass
       report: *id148
     source_diagnostic_disposition:
@@ -8118,17 +8116,31 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: absent
+      state: exact
       contract: *id149
       components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
+        configured_constraints: exact
     exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
+      state: exact_config_pass
+      report:
+        path: registry/declared-surface-mongodb-range-exact-config-v1.json
+        sha256: 98415e8c8857d699615c159218f1c158c15d62fee8934022c8166c744b095024
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 8
+          distinct_states: 39
+          duration_seconds: 0.6350785000000001
+          states_generated: 111
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 8
+          distinct_states: 39
+          duration_seconds: 0.6908076250000001
+          states_generated: 111
+          verdict: pass
       error_code: null
     calibration:
       state: not_started
@@ -8141,8 +8153,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: mpmc-condition-variable-queue
   domain: concurrent
@@ -8282,9 +8292,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id152
         path: breadth-tasks/multiple-consumer-single-producer-queue/source-smoke.json
-        sha256: a7a5e863b16b9075dea2c244fac22c26aa8663832e86a64f5a9bc9201efa70cb
+        sha256: 5aaa529a3308bd8a01fda8797a9ff14cf92a894efd59571a73ed0213cdb39c54
     simple_diagnostics:
-      state: partial
+      state: fail
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -8298,14 +8308,14 @@ tasks:
           workers: 8
           max_heap_mb: 16384
       reason_codes:
-      - required_action_reachability_not_run
+      - required_action_reachability_failed
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: fail
         basic_non_vacuity: pass
       report: *id152
     source_diagnostic_disposition:
@@ -9259,7 +9269,7 @@ tasks:
   domain: distributed
   category: reconfiguration_topology_coordination
   manifest_path: breadth-tasks/pduarte-refined-gossip/breadth-task.yaml
-  classification: evidence_incomplete
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -9279,44 +9289,43 @@ tasks:
       present: false
       path: null
     semantic_contract: &id171
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/pduarte-refined-gossip/semantic-contract.yaml
   semantic_blockers:
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Resolve the inconsistent partial evidence set before evaluation.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
       runtime_report: &id170
         path: breadth-tasks/pduarte-refined-gossip/source-smoke.json
-        sha256: f69560bac6f1d5f67e0f632fac54384dfd8081fdf3fae8714ea667ebb3a7d385
+        sha256: 1dce523bac5cd77dc0c8f8235ddb7a5dc1ccc78e668c7db3717bdb7663e7e1d4
     simple_diagnostics:
-      state: partial
+      state: fail
       diagnostic_only: true
       profile:
-        state: mismatch
-        compliant: false
+        state: generous_v1
+        compliant: true
         expected: *id003
         observed:
           kind: upstream_artifact_smoke_diagnostic
           toolchain_version: 1.7.4
           toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
           tlc_timeout_seconds_per_config: 600
-          workers: 4
+          workers: 8
           max_heap_mb: 16384
       reason_codes:
-      - profile_mismatch
-      - required_action_reachability_not_run
+      - required_action_reachability_failed
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: fail
         basic_non_vacuity: pass
       report: *id170
     source_diagnostic_disposition:
@@ -9329,17 +9338,31 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: absent
+      state: exact
       contract: *id171
       components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
+        configured_constraints: exact
     exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
+      state: exact_config_pass
+      report:
+        path: registry/declared-surface-pduarte-exact-config-v1.json
+        sha256: 3636095e14176897e90e2fb09ddc487363fbbab6cb575293b436cfb9792139ef
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 13
+          distinct_states: 10108
+          duration_seconds: 1.0482322919999945
+          states_generated: 68933
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 13
+          distinct_states: 10108
+          duration_seconds: 0.9799574580000012
+          states_generated: 68933
+          verdict: pass
       error_code: null
     calibration:
       state: not_started
@@ -9352,14 +9375,12 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: pduarte-vector-clocks
   domain: distributed
   category: election_membership_clocks_snapshots_termination
   manifest_path: breadth-tasks/pduarte-vector-clocks/breadth-task.yaml
-  classification: evidence_incomplete
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -9379,44 +9400,43 @@ tasks:
       present: false
       path: null
     semantic_contract: &id173
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/pduarte-vector-clocks/semantic-contract.yaml
   semantic_blockers:
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Resolve the inconsistent partial evidence set before evaluation.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
       runtime_report: &id172
         path: breadth-tasks/pduarte-vector-clocks/source-smoke.json
-        sha256: 5da3f4ffc5467da7fb122118c7fd328d4a0c0e1ae356220e6c3b23307574ee73
+        sha256: 47c62e334aafb1b6f8ccbda86f86f03720a643c4deabf334bd1f1be91463ac86
     simple_diagnostics:
-      state: partial
+      state: fail
       diagnostic_only: true
       profile:
-        state: mismatch
-        compliant: false
+        state: generous_v1
+        compliant: true
         expected: *id003
         observed:
           kind: upstream_artifact_smoke_diagnostic
           toolchain_version: 1.7.4
           toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
           tlc_timeout_seconds_per_config: 600
-          workers: 4
+          workers: 8
           max_heap_mb: 16384
       reason_codes:
-      - profile_mismatch
-      - required_action_reachability_not_run
+      - required_action_reachability_failed
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: fail
         basic_non_vacuity: pass
       report: *id172
     source_diagnostic_disposition:
@@ -9429,17 +9449,31 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: absent
+      state: exact
       contract: *id173
       components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
+        configured_constraints: exact
     exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
+      state: exact_config_pass
+      report:
+        path: registry/declared-surface-pduarte-exact-config-v1.json
+        sha256: 3636095e14176897e90e2fb09ddc487363fbbab6cb575293b436cfb9792139ef
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 10
+          distinct_states: 563212
+          duration_seconds: 14.522252963999989
+          states_generated: 1977047
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 10
+          distinct_states: 563212
+          duration_seconds: 13.050881172000004
+          states_generated: 1977047
+          verdict: pass
       error_code: null
     calibration:
       state: not_started
@@ -9452,8 +9486,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: peter-zeller-reliable-broadcast
   domain: distributed
@@ -9833,7 +9865,7 @@ tasks:
       meaningful_property: true
       runtime_report: &id180
         path: breadth-tasks/pingcap-distributed-transaction/source-smoke.json
-        sha256: d826777fe48183556d1b7a6005a86287d1c9dfe0e2360c8759a82799ae843cf7
+        sha256: 82aaf07bc63ad3fe0467608639cbeee9c077542247461f319eaf110441a7224d
     simple_diagnostics:
       state: fail
       diagnostic_only: true
@@ -10505,7 +10537,7 @@ tasks:
       meaningful_property: true
       runtime_report: &id192
         path: breadth-tasks/practical-smr-multipaxos/source-smoke.json
-        sha256: bb1de84e852733337a254121beb6c44724571636e05f83af369356570f5d2582
+        sha256: 4ba95e6b2519253665421d5680114e01569f4ecd81cc5008414c8a90b26a674b
     simple_diagnostics:
       state: fail
       diagnostic_only: true
@@ -10522,7 +10554,7 @@ tasks:
           max_heap_mb: 16384
       reason_codes:
       - basic_non_vacuity_failed
-      - required_action_reachability_not_run
+      - required_action_reachability_failed
       - tlc_timeout
       gates:
         package: pass
@@ -10530,7 +10562,7 @@ tasks:
         original_tlc: fail
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: fail
         basic_non_vacuity: fail
       report: *id192
     source_diagnostic_disposition:
@@ -11047,9 +11079,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id202
         path: breadth-tasks/readers-writers-lock/source-smoke.json
-        sha256: f776029163e662f6050ace2cd27e1056bc2a6cfbdf059f3473bf0185245f4f82
+        sha256: ce6754cdbd3876976089297f85d733a91f8ae24e125438b4376aa38647911dd3
     simple_diagnostics:
-      state: partial
+      state: fail
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -11063,14 +11095,14 @@ tasks:
           workers: 8
           max_heap_mb: 16384
       reason_codes:
-      - required_action_reachability_not_run
+      - required_action_reachability_failed
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: fail
         basic_non_vacuity: pass
       report: *id202
     source_diagnostic_disposition:
@@ -11371,9 +11403,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id208
         path: breadth-tasks/reusable-thread-barrier-core/source-smoke.json
-        sha256: 041c9b985857f9d3db8e3896c0e1b941aa88ac6f146a476554326ac591077eb1
+        sha256: 706d383b24e04002fd435ba2a23f0110d88cf3c9fab34147e21ff9cbde308c23
     simple_diagnostics:
-      state: partial
+      state: pass
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -11386,15 +11418,14 @@ tasks:
           tlc_timeout_seconds_per_config: 600
           workers: 8
           max_heap_mb: 16384
-      reason_codes:
-      - required_action_reachability_not_run
+      reason_codes: []
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: pass
         basic_non_vacuity: pass
       report: *id208
     source_diagnostic_disposition:
@@ -12116,9 +12147,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id222
         path: breadth-tasks/scalecube-self-electing-quorum/source-smoke.json
-        sha256: c31571896b1f86739ed9e6e9e5478a6b0f03dc2c67cc8e36a76919283502fc1d
+        sha256: 53f0133df48ef85a33dedd246a3bdcfac1f3cdc7aa452899123a6bb73d359ceb
     simple_diagnostics:
-      state: partial
+      state: pass
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -12131,15 +12162,14 @@ tasks:
           tlc_timeout_seconds_per_config: 600
           workers: 8
           max_heap_mb: 16384
-      reason_codes:
-      - required_action_reachability_not_run
+      reason_codes: []
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: pass
         basic_non_vacuity: pass
       report: *id222
     source_diagnostic_disposition:
@@ -12182,7 +12212,7 @@ tasks:
   domain: distributed
   category: election_membership_clocks_snapshots_termination
   manifest_path: breadth-tasks/scalecube-static-lease-election/breadth-task.yaml
-  classification: evidence_incomplete
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -12202,44 +12232,42 @@ tasks:
       present: false
       path: null
     semantic_contract: &id225
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/scalecube-static-lease-election/semantic-contract.yaml
   semantic_blockers:
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Resolve the inconsistent partial evidence set before evaluation.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
       runtime_report: &id224
         path: breadth-tasks/scalecube-static-lease-election/source-smoke.json
-        sha256: 36f7f0a5bc927024bead468bd29c589f8868b5b1c95bb267ef933e18b5601a23
+        sha256: 96eb80695fd756d38e8150b92f2c87860dfd12fa70d3219829fdbd92c819a3e0
     simple_diagnostics:
-      state: partial
+      state: pass
       diagnostic_only: true
       profile:
-        state: mismatch
-        compliant: false
+        state: generous_v1
+        compliant: true
         expected: *id003
         observed:
           kind: upstream_artifact_smoke_diagnostic
           toolchain_version: 1.7.4
           toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
           tlc_timeout_seconds_per_config: 600
-          workers: 4
+          workers: 8
           max_heap_mb: 16384
-      reason_codes:
-      - profile_mismatch
-      - required_action_reachability_not_run
+      reason_codes: []
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: pass
         basic_non_vacuity: pass
       report: *id224
     source_diagnostic_disposition:
@@ -12252,17 +12280,31 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: absent
+      state: present_unvalidated
       contract: *id225
       components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
         configured_constraints: needs_review
     exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
+      state: legacy_pass_needs_exact_config_review
+      report:
+        path: registry/declared-surface-scalecube-v1.json
+        sha256: 421380d3460a54d054e72c583cee0a721e1349df4550ede70b27ca94f79b5313
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 10
+          distinct_states: 12333
+          duration_seconds: 15.022430548000003
+          states_generated: 792348
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 10
+          distinct_states: 12333
+          duration_seconds: 15.155100549
+          states_generated: 792348
+          verdict: pass
       error_code: null
     calibration:
       state: not_started
@@ -12315,9 +12357,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id226
         path: breadth-tasks/scalene-lock-queue-topology/source-smoke.json
-        sha256: bcfd871810e58d05c885a8c98ab169cff1d3b01426278089b97b3f8bf04b8c08
+        sha256: 53309b751684c011d0cab4608f77cca9eeff335e936ee3a70682e25b886e225f
     simple_diagnostics:
-      state: partial
+      state: pass
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -12330,15 +12372,14 @@ tasks:
           tlc_timeout_seconds_per_config: 600
           workers: 8
           max_heap_mb: 16384
-      reason_codes:
-      - required_action_reachability_not_run
+      reason_codes: []
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: pass
         basic_non_vacuity: pass
       report: *id226
     source_diagnostic_disposition:
@@ -12417,7 +12458,7 @@ tasks:
       meaningful_property: true
       runtime_report: &id228
         path: breadth-tasks/scalene-signal-snapshot-safety/source-smoke.json
-        sha256: a1246b59d62d3a75e25b9a9d3abe70478a1e389120deba498a696379f0785476
+        sha256: ac07aea7f3ba0cf5d37c86f2bef877471cb839b5b069b208addb340e457493ae
     simple_diagnostics:
       state: fail
       diagnostic_only: true
@@ -12433,7 +12474,7 @@ tasks:
           workers: 8
           max_heap_mb: 16384
       reason_codes:
-      - required_action_reachability_not_run
+      - required_action_reachability_failed
       - tlc_nonzero
       gates:
         package: pass
@@ -12441,7 +12482,7 @@ tasks:
         original_tlc: fail
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: fail
         basic_non_vacuity: pass
       report: *id228
     source_diagnostic_disposition:
@@ -12725,9 +12766,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id234
         path: breadth-tasks/serverbox-mcsp-queue/source-smoke.json
-        sha256: de9f0e6f0d94835074f1e4bfaeb699c00a38141198503b9271d8ce9632359e45
+        sha256: cb0c002496dddeaddfbddad04de8026e6eca074b6ed93706091c22ff7e009874
     simple_diagnostics:
-      state: partial
+      state: fail
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -12741,14 +12782,14 @@ tasks:
           workers: 8
           max_heap_mb: 16384
       reason_codes:
-      - required_action_reachability_not_run
+      - required_action_reachability_failed
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: fail
         basic_non_vacuity: pass
       report: *id234
     source_diagnostic_disposition:
@@ -12824,9 +12865,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id236
         path: breadth-tasks/serverbox-task-scheduler/source-smoke.json
-        sha256: 2ff6b2bea087d1feacae1fb3a9be584d6e1e364548c181ebbc07d64ae121da11
+        sha256: 3b86e4e7dcac62355e207a5597e4c8ce275eea73b9ac3e7fbe467f4241681128
     simple_diagnostics:
-      state: partial
+      state: fail
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -12840,14 +12881,14 @@ tasks:
           workers: 8
           max_heap_mb: 16384
       reason_codes:
-      - required_action_reachability_not_run
+      - required_action_reachability_failed
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: fail
         basic_non_vacuity: pass
       report: *id236
     source_diagnostic_disposition:
@@ -13126,9 +13167,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id242
         path: breadth-tasks/single-lane-bridge-coordination/source-smoke.json
-        sha256: a3ca7d9597b79015665b65c57412400d1633bf3ab249bef055cc69b8df6c8327
+        sha256: 9c6cb270d63e2eb54c5ceab38290a9e6ddb8f130eda53639dab675b1e6a4d063
     simple_diagnostics:
-      state: partial
+      state: fail
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -13142,14 +13183,14 @@ tasks:
           workers: 8
           max_heap_mb: 16384
       reason_codes:
-      - required_action_reachability_not_run
+      - required_action_reachability_failed
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: fail
         basic_non_vacuity: pass
       report: *id242
     source_diagnostic_disposition:
@@ -13349,7 +13390,7 @@ tasks:
       meaningful_property: true
       runtime_report: &id246
         path: breadth-tasks/spanning-algorithm-checker/source-smoke.json
-        sha256: 0dd1663cb80506d928deca7c54b8a0eaebec3e72f8f7b4584b3654890fd96a13
+        sha256: bd283b3361fd47efb82d0ae48adaffe22f792e0070ac926d647fbffc716f6521
     simple_diagnostics:
       state: fail
       diagnostic_only: true
@@ -13466,7 +13507,7 @@ tasks:
       meaningful_property: true
       runtime_report: &id248
         path: breadth-tasks/spanning-privilege-multivalue-safety/source-smoke.json
-        sha256: 452844e068567b0af94ed54b4fe5be28dc31530be41f77d6e15d1003dd3163be
+        sha256: 17fe98c68c585965c57ffe7637fe9e9e8b8482e25c6e4a2a995b245e57fa0db6
     simple_diagnostics:
       state: partial
       diagnostic_only: true
@@ -13483,14 +13524,13 @@ tasks:
           max_heap_mb: 14336
       reason_codes:
       - profile_mismatch
-      - required_action_reachability_not_run
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: pass
         basic_non_vacuity: pass
       report: *id248
     source_diagnostic_disposition:
@@ -13577,7 +13617,7 @@ tasks:
       meaningful_property: true
       runtime_report: &id250
         path: breadth-tasks/spanning-tree-all-topologies/source-smoke.json
-        sha256: 6d60766a7adb9b721cdb7d2a9dada95d388e66510662452290b1b6fbaaa4078e
+        sha256: 7b35b86caf87b665a5399cd2584aedb8a4d3eca26caaca27b185422e45ebed04
     simple_diagnostics:
       state: partial
       diagnostic_only: true
@@ -13687,7 +13727,7 @@ tasks:
       meaningful_property: true
       runtime_report: &id252
         path: breadth-tasks/spanning-tree-topology/source-smoke.json
-        sha256: b30756398b93c9a3b25dce90a4ea5f92293325f029e3c550988a9075a9d64fb6
+        sha256: 21a37efa48c00118930cd7708ea83ed17142c0eff59a5bbe6c2cf698ffed150e
     simple_diagnostics:
       state: partial
       diagnostic_only: true
@@ -13798,7 +13838,7 @@ tasks:
       meaningful_property: true
       runtime_report: &id254
         path: breadth-tasks/spire-single-value-safety/source-smoke.json
-        sha256: 7889f53145f76d149c564e294ceeb10a646614eeccb14742978d9333457bbca0
+        sha256: 8ad57be183782d7b9e25cef3210ebdb3b8453d432649507261d431dca7cd388e
     simple_diagnostics:
       state: partial
       diagnostic_only: true
@@ -13815,14 +13855,13 @@ tasks:
           max_heap_mb: 14336
       reason_codes:
       - profile_mismatch
-      - required_action_reachability_not_run
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: pass
         basic_non_vacuity: pass
       report: *id254
     source_diagnostic_disposition:
@@ -14115,9 +14154,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id260
         path: breadth-tasks/synchronous-termination-abstraction/source-smoke.json
-        sha256: 5953e91935f4c3aba1ebcbfbaf2b892417f8a4daba1590145fd3981b5a12def4
+        sha256: e1f853f82db8cd9a1fad652042e34cb77c6596cf9108610a3e7b4fcdcb8c57b3
     simple_diagnostics:
-      state: partial
+      state: pass
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -14130,15 +14169,14 @@ tasks:
           tlc_timeout_seconds_per_config: 600
           workers: 8
           max_heap_mb: 16384
-      reason_codes:
-      - required_action_reachability_not_run
+      reason_codes: []
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: pass
         basic_non_vacuity: pass
       report: *id260
     source_diagnostic_disposition:
@@ -14225,7 +14263,7 @@ tasks:
       meaningful_property: true
       runtime_report: &id262
         path: breadth-tasks/synchronous-termination-apalache-instance/source-smoke.json
-        sha256: 9625b853596912e4ab2a1b4b18f0d547d1829d1d77d1ae22b6fe6159538b5caf
+        sha256: 155b5fc60d1f8a5c54f6a94cd1dd221f4051b56df55a2d75d5f1ec35a2a04d2b
     simple_diagnostics:
       state: partial
       diagnostic_only: true
@@ -14336,9 +14374,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id264
         path: breadth-tasks/tcp-connection-establishment/source-smoke.json
-        sha256: f46476410b44a046ff154dee60e19c8f5e53b731e47dc07dd0e32e19a534cf66
+        sha256: 658871aacb6749eb1a825839c5bb27a7b55aea40fe54c418005e84620d4408c5
     simple_diagnostics:
-      state: partial
+      state: pass
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -14351,15 +14389,14 @@ tasks:
           tlc_timeout_seconds_per_config: 600
           workers: 8
           max_heap_mb: 16384
-      reason_codes:
-      - required_action_reachability_not_run
+      reason_codes: []
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: pass
         basic_non_vacuity: pass
       report: *id264
     source_diagnostic_disposition:
@@ -14494,9 +14531,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id266
         path: breadth-tasks/teaching-concurrency-simple-regular/source-smoke.json
-        sha256: 74ce9395e9e9ba53e2058ff766a3f4304c82c376a5f4768a1c90dae02cb9ff7d
+        sha256: fcbf53b3410d6642a7bc5845856bda53c3888fc5941210d3186e6ba25352355e
     simple_diagnostics:
-      state: partial
+      state: fail
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -14510,14 +14547,14 @@ tasks:
           workers: 8
           max_heap_mb: 16384
       reason_codes:
-      - required_action_reachability_not_run
+      - required_action_reachability_failed
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: fail
         basic_non_vacuity: pass
       report: *id266
     source_diagnostic_disposition:
@@ -14810,9 +14847,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id272
         path: breadth-tasks/unodb-olc-upsert-erase/source-smoke.json
-        sha256: 7cc46cf9b87d28f8cc00a99fb3b4b2ef618126ec97ab4212965e3dc3e678071a
+        sha256: b9f8b20dd461878ff4391035e22399afe774ec8ab2b25a9c5e4702c3b895d27d
     simple_diagnostics:
-      state: partial
+      state: pass
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -14825,15 +14862,14 @@ tasks:
           tlc_timeout_seconds_per_config: 600
           workers: 8
           max_heap_mb: 16384
-      reason_codes:
-      - required_action_reachability_not_run
+      reason_codes: []
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: pass
         basic_non_vacuity: pass
       report: *id272
     source_diagnostic_disposition:
@@ -14984,7 +15020,7 @@ tasks:
   domain: distributed
   category: transactions_storage_replication_consistency
   manifest_path: breadth-tasks/venice-leapfrog-divergence-detection/breadth-task.yaml
-  classification: evidence_incomplete
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -15004,22 +15040,22 @@ tasks:
       present: false
       path: null
     semantic_contract: &id277
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/venice-leapfrog-divergence-detection/semantic-contract.yaml
   semantic_blockers:
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Resolve the inconsistent partial evidence set before evaluation.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
       runtime_report: &id276
         path: breadth-tasks/venice-leapfrog-divergence-detection/source-smoke.json
-        sha256: 360ede662b90ced2eb66bfbc29c33637c6ea154d258e85ccd0ace8bf9134f581
+        sha256: 457ab4a65083f4039c2e6da40abb34a1e361ab3492c3fdbc3737e1b7e529e9eb
     simple_diagnostics:
-      state: partial
+      state: pass
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -15032,15 +15068,14 @@ tasks:
           tlc_timeout_seconds_per_config: 600
           workers: 8
           max_heap_mb: 16384
-      reason_codes:
-      - required_action_reachability_not_run
+      reason_codes: []
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: pass
         basic_non_vacuity: pass
       report: *id276
     source_diagnostic_disposition:
@@ -15053,17 +15088,31 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: absent
+      state: exact
       contract: *id277
       components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
+        configured_constraints: exact
     exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
+      state: exact_config_pass
+      report:
+        path: registry/declared-surface-venice-v1.json
+        sha256: b6d8db28656776b548364af0be3c46da9411ae39f73b8e05a6823d6158a7c5cc
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 7
+          distinct_states: 52917
+          duration_seconds: 9.170511796
+          states_generated: 111422
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 7
+          distinct_states: 52917
+          duration_seconds: 8.832986963000025
+          states_generated: 111422
+          verdict: pass
       error_code: null
     calibration:
       state: not_started
@@ -15076,8 +15125,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: voucher-transaction-lifecycle
   domain: concurrent
@@ -15227,7 +15274,7 @@ tasks:
       meaningful_property: true
       runtime_report: &id280
         path: breadth-tasks/vsr-revisited/source-smoke.json
-        sha256: 121d7ad8aa8155ff09a2739a1db3d76e31f7074c3f568a342aad2b0cc36c5f04
+        sha256: ea162ed9382c5894cd57b96a580af513de49760572445e6f817955f303bd64b5
     simple_diagnostics:
       state: fail
       diagnostic_only: true
@@ -15331,7 +15378,7 @@ tasks:
       meaningful_property: true
       runtime_report: &id282
         path: breadth-tasks/vsr-view-change-assume-new-view-change/source-smoke.json
-        sha256: 3562a9206ca630ec8c3d60783f727051d5985d4987b728aee73e90151a95685a
+        sha256: 41c4103ba9195dccf5b4537b71081b473541f8bce70655e6dc45b15cadc72cc1
     simple_diagnostics:
       state: fail
       diagnostic_only: true
@@ -15435,7 +15482,7 @@ tasks:
       meaningful_property: true
       runtime_report: &id284
         path: breadth-tasks/vsr-view-change-incremental-resend/source-smoke.json
-        sha256: 710a1f524318b58f2f296b4c4ee2955ec5210ed8e650f9c1117e7a45929c3ee8
+        sha256: b95f73b4a3e76e2f84a7c5c90ecccefb0dc454007bf12f78edb41482690637dc
     simple_diagnostics:
       state: fail
       diagnostic_only: true
@@ -15968,9 +16015,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id294
         path: breadth-tasks/yoyo-election-all-graphs/source-smoke.json
-        sha256: f9e6e486bf58cecf5a85431d73286709111b726c4bbe5b438053b23510f6dc90
+        sha256: 82d6e6b52aa8e55130b0e38c00552f54ccdb2322ffdf705eb17ca2ee6ae9fdc6
     simple_diagnostics:
-      state: partial
+      state: fail
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -15984,14 +16031,14 @@ tasks:
           workers: 8
           max_heap_mb: 16384
       reason_codes:
-      - required_action_reachability_not_run
+      - required_action_reachability_failed
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: fail
         basic_non_vacuity: pass
       report: *id294
     source_diagnostic_disposition:
@@ -16078,9 +16125,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id296
         path: breadth-tasks/yoyo-election-with-pruning/source-smoke.json
-        sha256: 96b2ba150e5632c4844d5da9ad5a4847b694515bea8a9d11c68585abd157b2e7
+        sha256: 95ea979c810b814ac2b4d2b72d13964251d82080e7edd02a6a9ac08a67779529
     simple_diagnostics:
-      state: partial
+      state: fail
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -16094,14 +16141,14 @@ tasks:
           workers: 8
           max_heap_mb: 16384
       reason_codes:
-      - required_action_reachability_not_run
+      - required_action_reachability_failed
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: fail
         basic_non_vacuity: pass
       report: *id296
     source_diagnostic_disposition:
@@ -16188,9 +16235,9 @@ tasks:
       meaningful_property: true
       runtime_report: &id298
         path: breadth-tasks/yoyo-election-without-pruning/source-smoke.json
-        sha256: 62e5be3a169aef4cd310b28cb81042a6fb3a44952a6b630d457c3e2e622411af
+        sha256: 665e7ff20573997b09aa1bd2f7173432e7ce0cad3fd0f629f074a1883b58621d
     simple_diagnostics:
-      state: partial
+      state: fail
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -16204,14 +16251,14 @@ tasks:
           workers: 8
           max_heap_mb: 16384
       reason_codes:
-      - required_action_reachability_not_run
+      - required_action_reachability_failed
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: fail
         basic_non_vacuity: pass
       report: *id298
     source_diagnostic_disposition:
@@ -16266,7 +16313,7 @@ tasks:
   domain: distributed
   category: transactions_storage_replication_consistency
   manifest_path: breadth-tasks/zcash-pre-ai-block-synchronization/breadth-task.yaml
-  classification: evidence_incomplete
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -16286,22 +16333,22 @@ tasks:
       present: false
       path: null
     semantic_contract: &id301
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/zcash-pre-ai-block-synchronization/semantic-contract.yaml
   semantic_blockers:
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Resolve the inconsistent partial evidence set before evaluation.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
       runtime_report: &id300
         path: breadth-tasks/zcash-pre-ai-block-synchronization/source-smoke.json
-        sha256: eec084e4a5b659bf8b4e4d751bb6227bc576b4c81d145ab7da59754cbd746bfa
+        sha256: dda2afab66ae404afd6c0075865dc52dfc7d9304739b9ce04b4f67db54a424ea
     simple_diagnostics:
-      state: partial
+      state: fail
       diagnostic_only: true
       profile:
         state: generous_v1
@@ -16315,14 +16362,14 @@ tasks:
           workers: 8
           max_heap_mb: 16384
       reason_codes:
-      - required_action_reachability_not_run
+      - required_action_reachability_failed
       gates:
         package: pass
         sany: pass
         original_tlc: pass
         required_api: pass
         action_coverage_observed: pass
-        required_action_reachability: not_run
+        required_action_reachability: fail
         basic_non_vacuity: pass
       report: *id300
     source_diagnostic_disposition:
@@ -16335,17 +16382,31 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: absent
+      state: exact
       contract: *id301
       components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
+        configured_constraints: exact
     exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
+      state: exact_config_pass
+      report:
+        path: registry/declared-surface-zcash-exact-config-v3.json
+        sha256: c949b3a42440f1bb5ef9bf3d0e077c9c63afc7f8e1ad61f3b9bb465c9093c1f8
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 44
+          distinct_states: 727
+          duration_seconds: 0.9509468759999891
+          states_generated: 2654
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 44
+          distinct_states: 727
+          duration_seconds: 0.9684875840000018
+          states_generated: 2654
+          verdict: pass
       error_code: null
     calibration:
       state: not_started
@@ -16358,6 +16419,4 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted

@@ -1,6 +1,8 @@
 schema_version: '1.0'
 generated_at: '2026-07-22'
-scope: Every selected task whose generous-v1 source diagnostic was not clean.
+scope: Every selected task whose generous-v1 diagnostic found a source or runtime
+  problem. An isolated required-action reachability failure remains visible in the
+  task lifecycle but is not classified as a source defect.
 diagnostic_only: true
 policy:
   initial_profile:
