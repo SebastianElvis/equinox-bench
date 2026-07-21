@@ -1,0 +1,96 @@
+{
+  "artifact_validation": {
+    "files_verified": 5,
+    "has_upstream_config": true,
+    "prompt_verified": true,
+    "status": "prompt_ready",
+    "task_id": "raft-reconfiguration-joint-consensus",
+    "valid": true
+  },
+  "diagnostic_only": true,
+  "diagnostic_passed": false,
+  "execution_attempted": true,
+  "gates": {
+    "action_coverage_observed": true,
+    "basic_non_vacuity": true,
+    "original_tlc": false,
+    "package": true,
+    "required_action_reachability": null,
+    "required_api": null,
+    "sany": true
+  },
+  "kind": "upstream_artifact_smoke_diagnostic",
+  "limitations": [
+    "This checks artifact integrity, parsing, and declared TLC configurations only.",
+    "It does not test natural-language reconstruction or behavioral equivalence.",
+    "It must not be counted as a benchmark task pass."
+  ],
+  "limits": {
+    "configs": [
+      "specifications/standard-raft/RaftWithReconfigJointConsensus.cfg"
+    ],
+    "max_heap_mb": 16384,
+    "sany_timeout_seconds": 60,
+    "tlc_timeout_seconds_per_config": 600,
+    "workers": 8
+  },
+  "official_pass": null,
+  "required_api": {
+    "available": false,
+    "passed": null,
+    "reason": "observable_interface_missing"
+  },
+  "sany": {
+    "action_counts": {},
+    "distinct_states": null,
+    "duration_seconds": 0.15266091702505946,
+    "exit_code": 0,
+    "passed": true,
+    "states_found": null,
+    "stderr_tail": "",
+    "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-raft-reconfiguration-joint-consensus-xxnosie9/RaftWithReconfigJointConsensus.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module RaftWithReconfigJointConsensus\n",
+    "timed_out": false
+  },
+  "schema_version": "1.0",
+  "semantic_score": null,
+  "task_id": "raft-reconfiguration-joint-consensus",
+  "task_status": "prompt_ready",
+  "tlc": [
+    {
+      "action_counts": {
+        "AcceptAppendEntriesRequest": 13706,
+        "AdvanceCommitIndex": 837,
+        "AppendEntries": 47455,
+        "AppendNewConfigToLog": 187,
+        "AppendOldNewConfigToLog": 19524,
+        "BecomeLeader": 1997,
+        "ClientRequest": 18272,
+        "HandleAppendEntriesResponse": 6330,
+        "HandleRequestVoteRequest": 15759,
+        "HandleRequestVoteResponse": 6510,
+        "HandleSnapshotRequest": 4627,
+        "HandleSnapshotResponse": 1491,
+        "Init": 2,
+        "RejectAppendEntriesRequest": 22656,
+        "RequestVote": 4209,
+        "Restart": 0,
+        "SendSnapshot": 23334,
+        "UpdateTerm": 53561
+      },
+      "config": "specifications/standard-raft/RaftWithReconfigJointConsensus.cfg",
+      "distinct_states": 99844,
+      "duration_seconds": 3.7549119577743113,
+      "exit_code": 11,
+      "passed": false,
+      "states_found": 240437,
+      "stderr_tail": "",
+      "stdout_tail": " 8 to line 1059, col 40 of module RaftWithReconfigJointConsensus: 1198128\n  ||||line 1060, col 10 to line 1060, col 24 of module RaftWithReconfigJointConsensus: 281438\n  ||||line 1061, col 10 to line 1061, col 24 of module RaftWithReconfigJointConsensus: 916690\n  |||line 1071, col 50 to line 1071, col 51 of module RaftWithReconfigJointConsensus: 1198128\n  |||line 1071, col 54 to line 1071, col 55 of module RaftWithReconfigJointConsensus: 1198128\n  ||line 1072, col 16 to line 1074, col 24 of module RaftWithReconfigJointConsensus: 1198128\n  |||line 1072, col 19 to line 1072, col 36 of module RaftWithReconfigJointConsensus: 1198128\n  |||line 1073, col 21 to line 1073, col 84 of module RaftWithReconfigJointConsensus: 650658\n  ||||line 1073, col 54 to line 1073, col 84 of module RaftWithReconfigJointConsensus: 651804\n  ||||line 1073, col 34 to line 1073, col 50 of module RaftWithReconfigJointConsensus: 650658\n  |||line 1074, col 21 to line 1074, col 24 of module RaftWithReconfigJointConsensus: 547470\n  |line 1067, col 19 to line 1067, col 24 of module RaftWithReconfigJointConsensus: 99844\n<MaxOneReconfigurationAtATime line 1080, col 1 to line 1080, col 28 of module RaftWithReconfigJointConsensus>\n  line 1081, col 5 to line 1101, col 82 of module RaftWithReconfigJointConsensus: 99844\n  |line 1082, col 9 to line 1101, col 82 of module RaftWithReconfigJointConsensus: 199688\n  ||line 1083, col 13 to line 1101, col 82 of module RaftWithReconfigJointConsensus: 798752\n  |||line 1083, col 16 to line 1083, col 31 of module RaftWithReconfigJointConsensus: 798752\n  |||line 1085, col 16 to line 1101, col 82 of module RaftWithReconfigJointConsensus: 344128\n  ||||line 1085, col 19 to line 1085, col 33 of module RaftWithReconfigJointConsensus: 344128\n  ||||line 1087, col 19 to line 1101, col 82 of module RaftWithReconfigJointConsensus: 344128\n  |||||line 1087, col 20 to line 1101, col 82 of module RaftWithReconfigJointConsensus: 344128\n  ||||||line 1088, col 21 to line 1101, col 82 of module RaftWithReconfigJointConsensus: 1974898\n  |||||||line 1088, col 24 to line 1088, col 34 of module RaftWithReconfigJointConsensus: 1974898\n  |||||||line 1089, col 24 to line 1089, col 53 of module RaftWithReconfigJointConsensus: 583522\n  |||||||line 1090, col 24 to line 1090, col 53 of module RaftWithReconfigJointConsensus: 263742\n  |||||||line 1092, col 24 to line 1101, col 82 of module RaftWithReconfigJointConsensus: 323\n  ||||||||line 1092, col 27 to line 1092, col 41 of module RaftWithReconfigJointConsensus: 323\n  ||||||||line 1095, col 27 to line 1101, col 82 of module RaftWithReconfigJointConsensus: 323\n  |||||||||line 1095, col 30 to line 1095, col 44 of module RaftWithReconfigJointConsensus: 323\n  |||||||||line 1096, col 30 to line 1101, col 82 of module RaftWithReconfigJointConsensus: 323\n  ||||||||||line 1096, col 31 to line 1101, col 82 of module RaftWithReconfigJointConsensus: 323\n  |||||||||||line 1097, col 33 to line 1101, col 82 of module RaftWithReconfigJointConsensus: 647\n  ||||||||||||line 1097, col 36 to line 1097, col 46 of module RaftWithReconfigJointConsensus: 647\n  ||||||||||||line 1098, col 36 to line 1098, col 46 of module RaftWithReconfigJointConsensus: 324\n  ||||||||||||line 1099, col 36 to line 1101, col 82 of module RaftWithReconfigJointConsensus: 324\n  |||||||||||line 1096, col 43 to line 1096, col 55 of module RaftWithReconfigJointConsensus: 323\n  ||||||line 1087, col 38 to line 1087, col 50 of module RaftWithReconfigJointConsensus: 344128\n  ||line 1082, col 18 to line 1082, col 23 of module RaftWithReconfigJointConsensus: 199688\n  |line 1081, col 20 to line 1081, col 58 of module RaftWithReconfigJointConsensus: 99844:299532\nEnd of statistics.\n240437 states generated, 99844 distinct states found, 58271 states left on queue.\nThe depth of the complete state graph search is 14.\nThe average outdegree of the complete state graph is 2 (minimum is 0, the maximum 12 and the 95th percentile is 5).\nFinished in 03s at (2026-07-22 02:01:39)\n",
+      "timed_out": false
+    }
+  ],
+  "toolchain": {
+    "pinned": true,
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "version": "1.7.4"
+  }
+}
