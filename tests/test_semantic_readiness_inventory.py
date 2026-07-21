@@ -107,8 +107,8 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     simple_summary = lifecycle_summary["simple_diagnostics"]
     assert sum(simple_summary["states"].values()) == 150
     assert sum(simple_summary["profiles"].values()) == 150
-    assert simple_summary["profiles"]["generous_v1"] >= 39
-    assert simple_summary["reason_codes"]["report_missing"] == (
+    assert simple_summary["profiles"] == {"generous_v1": 150}
+    assert simple_summary["reason_codes"].get("report_missing", 0) == (
         simple_summary["profiles"].get("missing", 0)
     )
     assert all(

@@ -32,53 +32,43 @@ summary:
   release_blockers: {}
   lifecycle:
     source_readiness:
-      bounded_config_imported: 66
-      runtime_verified: 84
+      bounded_config_imported: 58
+      runtime_verified: 92
     simple_diagnostics:
       states:
-        fail: 54
-        not_run: 12
-        partial: 84
+        fail: 58
+        partial: 92
       profiles:
-        generous_v1: 137
-        mismatch: 1
-        missing: 12
+        generous_v1: 150
       reason_codes:
-        action_coverage_missing: 27
-        basic_non_vacuity_failed: 30
-        profile_mismatch: 1
-        report_missing: 12
-        required_action_reachability_not_run: 138
-        required_api_unavailable: 98
+        action_coverage_missing: 28
+        basic_non_vacuity_failed: 31
+        required_action_reachability_not_run: 150
+        required_api_unavailable: 104
         sany_failed: 6
-        tlc_nonzero: 34
+        tlc_nonzero: 37
         tlc_not_attempted: 6
-        tlc_timeout: 15
+        tlc_timeout: 16
       gates:
         package:
-          not_run: 12
-          pass: 138
+          pass: 150
         sany:
           fail: 6
-          not_run: 12
-          pass: 132
+          pass: 144
         original_tlc:
-          fail: 54
-          not_run: 12
-          pass: 84
+          fail: 58
+          pass: 92
         required_api:
-          not_run: 110
-          pass: 40
+          not_run: 104
+          pass: 46
         action_coverage_observed:
-          fail: 27
-          not_run: 12
-          pass: 111
+          fail: 28
+          pass: 122
         required_action_reachability:
           not_run: 150
         basic_non_vacuity:
-          fail: 30
-          not_run: 12
-          pass: 108
+          fail: 31
+          pass: 119
     frontier_diagnostics:
       agent_error: 1
       not_recorded: 149
@@ -14004,7 +13994,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id276
+    semantic_contract: &id277
       present: false
       path: null
   semantic_blockers:
@@ -14016,34 +14006,43 @@ tasks:
     attempting candidate/oracle semantic comparison.
   lifecycle:
     source_readiness:
-      state: bounded_config_imported
+      state: runtime_verified
       meaningful_property: true
-      runtime_report: null
+      runtime_report: &id276
+        path: breadth-tasks/ubisoft-task-scheduler/source-smoke.json
+        sha256: 456be603dd31660b3544b48afcf4b1dce42dfffd358e840d81516da7d0114c9b
     simple_diagnostics:
-      state: not_run
+      state: partial
       diagnostic_only: true
       profile:
-        state: missing
-        compliant: false
+        state: generous_v1
+        compliant: true
         expected: *id003
-        observed: null
+        observed:
+          kind: upstream_artifact_smoke_diagnostic
+          toolchain_version: 1.7.4
+          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+          tlc_timeout_seconds_per_config: 600
+          workers: 8
+          max_heap_mb: 16384
       reason_codes:
-      - report_missing
+      - required_action_reachability_not_run
+      - required_api_unavailable
       gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
+        package: pass
+        sany: pass
+        original_tlc: pass
         required_api: not_run
-        action_coverage_observed: not_run
+        action_coverage_observed: pass
         required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
+        basic_non_vacuity: pass
+      report: *id276
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id276
+      contract: *id277
       components:
         observable_state: missing
         init_next: missing
@@ -14090,7 +14089,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id277
+    semantic_contract: &id279
       present: false
       path: null
   semantic_blockers:
@@ -14104,32 +14103,44 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: null
+      runtime_report: &id278
+        path: breadth-tasks/unreliable-failure-detector/source-smoke.json
+        sha256: 8c9d7025d6146d1e6cc3a1b7c36f1c8942cb5617b73abbbdceada1cadf42bbd2
     simple_diagnostics:
-      state: not_run
+      state: fail
       diagnostic_only: true
       profile:
-        state: missing
-        compliant: false
+        state: generous_v1
+        compliant: true
         expected: *id003
-        observed: null
+        observed:
+          kind: upstream_artifact_smoke_diagnostic
+          toolchain_version: 1.7.4
+          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+          tlc_timeout_seconds_per_config: 600
+          workers: 8
+          max_heap_mb: 16384
       reason_codes:
-      - report_missing
+      - action_coverage_missing
+      - basic_non_vacuity_failed
+      - required_action_reachability_not_run
+      - required_api_unavailable
+      - tlc_timeout
       gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
+        package: pass
+        sany: pass
+        original_tlc: fail
         required_api: not_run
-        action_coverage_observed: not_run
+        action_coverage_observed: fail
         required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
+        basic_non_vacuity: fail
+      report: *id278
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id277
+      contract: *id279
       components:
         observable_state: missing
         init_next: missing
@@ -14176,7 +14187,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/voucher-transaction-lifecycle/finite-evaluation-dossier.yaml
-    semantic_contract: &id278
+    semantic_contract: &id281
       present: true
       path: breadth-tasks/voucher-transaction-lifecycle/semantic-contract.yaml
   semantic_blockers:
@@ -14186,34 +14197,43 @@ tasks:
     contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
-      state: bounded_config_imported
+      state: runtime_verified
       meaningful_property: true
-      runtime_report: null
+      runtime_report: &id280
+        path: breadth-tasks/voucher-transaction-lifecycle/source-smoke.json
+        sha256: 4f5929731ee0250774a5df8bbb4be2af42d3abc74cb88c5fa9d3f918bc6ff47b
     simple_diagnostics:
-      state: not_run
+      state: partial
       diagnostic_only: true
       profile:
-        state: missing
-        compliant: false
+        state: generous_v1
+        compliant: true
         expected: *id003
-        observed: null
+        observed:
+          kind: upstream_artifact_smoke_diagnostic
+          toolchain_version: 1.7.4
+          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+          tlc_timeout_seconds_per_config: 600
+          workers: 8
+          max_heap_mb: 16384
       reason_codes:
-      - report_missing
+      - required_action_reachability_not_run
+      - required_api_unavailable
       gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
+        package: pass
+        sany: pass
+        original_tlc: pass
         required_api: not_run
-        action_coverage_observed: not_run
+        action_coverage_observed: pass
         required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
+        basic_non_vacuity: pass
+      report: *id280
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id278
+      contract: *id281
       components:
         observable_state: present
         init_next: present
@@ -14274,7 +14294,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/vsr-revisited/finite-evaluation-dossier.yaml
-    semantic_contract: &id279
+    semantic_contract: &id283
       present: true
       path: breadth-tasks/vsr-revisited/semantic-contract.yaml
   semantic_blockers: []
@@ -14285,32 +14305,41 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: null
+      runtime_report: &id282
+        path: breadth-tasks/vsr-revisited/source-smoke.json
+        sha256: 121d7ad8aa8155ff09a2739a1db3d76e31f7074c3f568a342aad2b0cc36c5f04
     simple_diagnostics:
-      state: not_run
+      state: fail
       diagnostic_only: true
       profile:
-        state: missing
-        compliant: false
+        state: generous_v1
+        compliant: true
         expected: *id003
-        observed: null
+        observed:
+          kind: upstream_artifact_smoke_diagnostic
+          toolchain_version: 1.7.4
+          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+          tlc_timeout_seconds_per_config: 600
+          workers: 8
+          max_heap_mb: 16384
       reason_codes:
-      - report_missing
+      - required_action_reachability_not_run
+      - tlc_nonzero
       gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
-        required_api: not_run
-        action_coverage_observed: not_run
+        package: pass
+        sany: pass
+        original_tlc: fail
+        required_api: pass
+        action_coverage_observed: pass
         required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
+        basic_non_vacuity: pass
+      report: *id282
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id279
+      contract: *id283
       components:
         observable_state: present
         init_next: present
@@ -14357,7 +14386,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id280
+    semantic_contract: &id285
       present: true
       path: breadth-tasks/vsr-view-change-assume-new-view-change/semantic-contract.yaml
   semantic_blockers:
@@ -14369,32 +14398,41 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: null
+      runtime_report: &id284
+        path: breadth-tasks/vsr-view-change-assume-new-view-change/source-smoke.json
+        sha256: 3562a9206ca630ec8c3d60783f727051d5985d4987b728aee73e90151a95685a
     simple_diagnostics:
-      state: not_run
+      state: fail
       diagnostic_only: true
       profile:
-        state: missing
-        compliant: false
+        state: generous_v1
+        compliant: true
         expected: *id003
-        observed: null
+        observed:
+          kind: upstream_artifact_smoke_diagnostic
+          toolchain_version: 1.7.4
+          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+          tlc_timeout_seconds_per_config: 600
+          workers: 8
+          max_heap_mb: 16384
       reason_codes:
-      - report_missing
+      - required_action_reachability_not_run
+      - tlc_nonzero
       gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
-        required_api: not_run
-        action_coverage_observed: not_run
+        package: pass
+        sany: pass
+        original_tlc: fail
+        required_api: pass
+        action_coverage_observed: pass
         required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
+        basic_non_vacuity: pass
+      report: *id284
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id280
+      contract: *id285
       components:
         observable_state: present
         init_next: present
@@ -14441,7 +14479,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id281
+    semantic_contract: &id287
       present: true
       path: breadth-tasks/vsr-view-change-incremental-resend/semantic-contract.yaml
   semantic_blockers:
@@ -14453,32 +14491,41 @@ tasks:
     source_readiness:
       state: bounded_config_imported
       meaningful_property: true
-      runtime_report: null
+      runtime_report: &id286
+        path: breadth-tasks/vsr-view-change-incremental-resend/source-smoke.json
+        sha256: 710a1f524318b58f2f296b4c4ee2955ec5210ed8e650f9c1117e7a45929c3ee8
     simple_diagnostics:
-      state: not_run
+      state: fail
       diagnostic_only: true
       profile:
-        state: missing
-        compliant: false
+        state: generous_v1
+        compliant: true
         expected: *id003
-        observed: null
+        observed:
+          kind: upstream_artifact_smoke_diagnostic
+          toolchain_version: 1.7.4
+          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+          tlc_timeout_seconds_per_config: 600
+          workers: 8
+          max_heap_mb: 16384
       reason_codes:
-      - report_missing
+      - required_action_reachability_not_run
+      - tlc_nonzero
       gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
-        required_api: not_run
-        action_coverage_observed: not_run
+        package: pass
+        sany: pass
+        original_tlc: fail
+        required_api: pass
+        action_coverage_observed: pass
         required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
+        basic_non_vacuity: pass
+      report: *id286
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id281
+      contract: *id287
       components:
         observable_state: present
         init_next: present
@@ -14525,7 +14572,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id282
+    semantic_contract: &id289
       present: true
       path: breadth-tasks/wasp-asynchronous-verifiable-secret-sharing/semantic-contract.yaml
   semantic_blockers:
@@ -14536,34 +14583,43 @@ tasks:
     contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
-      state: bounded_config_imported
+      state: runtime_verified
       meaningful_property: true
-      runtime_report: null
+      runtime_report: &id288
+        path: breadth-tasks/wasp-asynchronous-verifiable-secret-sharing/source-smoke.json
+        sha256: 33dd6ea14d48a7588837cc8cd9ac32c4ce73a13b3cf903fc7f25c8fda22339d2
     simple_diagnostics:
-      state: not_run
+      state: partial
       diagnostic_only: true
       profile:
-        state: missing
-        compliant: false
+        state: generous_v1
+        compliant: true
         expected: *id003
-        observed: null
+        observed:
+          kind: upstream_artifact_smoke_diagnostic
+          toolchain_version: 1.7.4
+          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+          tlc_timeout_seconds_per_config: 600
+          workers: 8
+          max_heap_mb: 16384
       reason_codes:
-      - report_missing
+      - required_action_reachability_not_run
+      - required_api_unavailable
       gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
+        package: pass
+        sany: pass
+        original_tlc: pass
         required_api: not_run
-        action_coverage_observed: not_run
+        action_coverage_observed: pass
         required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
+        basic_non_vacuity: pass
+      report: *id288
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id282
+      contract: *id289
       components:
         observable_state: present
         init_next: present
@@ -14624,7 +14680,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id283
+    semantic_contract: &id291
       present: true
       path: breadth-tasks/wasp-bracha-reliable-broadcast/semantic-contract.yaml
   semantic_blockers:
@@ -14635,34 +14691,43 @@ tasks:
     contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
-      state: bounded_config_imported
+      state: runtime_verified
       meaningful_property: true
-      runtime_report: null
+      runtime_report: &id290
+        path: breadth-tasks/wasp-bracha-reliable-broadcast/source-smoke.json
+        sha256: 601cd88dcefbf86d57e980eafcbd520b57b8c3f1c21c523acc08ebec1e794e7a
     simple_diagnostics:
-      state: not_run
+      state: partial
       diagnostic_only: true
       profile:
-        state: missing
-        compliant: false
+        state: generous_v1
+        compliant: true
         expected: *id003
-        observed: null
+        observed:
+          kind: upstream_artifact_smoke_diagnostic
+          toolchain_version: 1.7.4
+          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+          tlc_timeout_seconds_per_config: 600
+          workers: 8
+          max_heap_mb: 16384
       reason_codes:
-      - report_missing
+      - required_action_reachability_not_run
+      - required_api_unavailable
       gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
+        package: pass
+        sany: pass
+        original_tlc: pass
         required_api: not_run
-        action_coverage_observed: not_run
+        action_coverage_observed: pass
         required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
+        basic_non_vacuity: pass
+      report: *id290
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id283
+      contract: *id291
       components:
         observable_state: present
         init_next: present
@@ -14723,7 +14788,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id285
+    semantic_contract: &id293
       present: false
       path: null
   semantic_blockers:
@@ -14737,25 +14802,24 @@ tasks:
     source_readiness:
       state: runtime_verified
       meaningful_property: true
-      runtime_report: &id284
+      runtime_report: &id292
         path: breadth-tasks/wasp-consensus-journal-recovery/source-smoke.json
-        sha256: b18ae39033735170c6ab1c49de791a6ba733973a0322af874cdca6ea6cfc6f96
+        sha256: 7d7552b6e7381b63dcdfd4f9fff8cc703a941f63d9ee134c595d3ec94861b788
     simple_diagnostics:
       state: partial
       diagnostic_only: true
       profile:
-        state: mismatch
-        compliant: false
+        state: generous_v1
+        compliant: true
         expected: *id003
         observed:
           kind: upstream_artifact_smoke_diagnostic
           toolchain_version: 1.7.4
           toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
-          tlc_timeout_seconds_per_config: 120
-          workers: 1
-          max_heap_mb: null
+          tlc_timeout_seconds_per_config: 600
+          workers: 8
+          max_heap_mb: 16384
       reason_codes:
-      - profile_mismatch
       - required_action_reachability_not_run
       - required_api_unavailable
       gates:
@@ -14766,13 +14830,13 @@ tasks:
         action_coverage_observed: pass
         required_action_reachability: not_run
         basic_non_vacuity: pass
-      report: *id284
+      report: *id292
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id285
+      contract: *id293
       components:
         observable_state: missing
         init_next: missing
@@ -14819,7 +14883,7 @@ tasks:
     finite_evaluation_dossier:
       present: false
       path: null
-    semantic_contract: &id286
+    semantic_contract: &id295
       present: false
       path: null
   semantic_blockers:
@@ -14831,34 +14895,43 @@ tasks:
     attempting candidate/oracle semantic comparison.
   lifecycle:
     source_readiness:
-      state: bounded_config_imported
+      state: runtime_verified
       meaningful_property: true
-      runtime_report: null
+      runtime_report: &id294
+        path: breadth-tasks/write-through-cache-refinement/source-smoke.json
+        sha256: 287aa486d69e11cf3ed5a7de903c3f1bd60d673b31930ab6fc485ac7c49a15b7
     simple_diagnostics:
-      state: not_run
+      state: partial
       diagnostic_only: true
       profile:
-        state: missing
-        compliant: false
+        state: generous_v1
+        compliant: true
         expected: *id003
-        observed: null
+        observed:
+          kind: upstream_artifact_smoke_diagnostic
+          toolchain_version: 1.7.4
+          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+          tlc_timeout_seconds_per_config: 600
+          workers: 8
+          max_heap_mb: 16384
       reason_codes:
-      - report_missing
+      - required_action_reachability_not_run
+      - required_api_unavailable
       gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
+        package: pass
+        sany: pass
+        original_tlc: pass
         required_api: not_run
-        action_coverage_observed: not_run
+        action_coverage_observed: pass
         required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
+        basic_non_vacuity: pass
+      report: *id294
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
       state: absent
-      contract: *id286
+      contract: *id295
       components:
         observable_state: missing
         init_next: missing
@@ -14905,7 +14978,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/yoyo-election-all-graphs/finite-evaluation-dossier.yaml
-    semantic_contract: &id287
+    semantic_contract: &id297
       present: true
       path: breadth-tasks/yoyo-election-all-graphs/semantic-contract.yaml
   semantic_blockers: []
@@ -14914,34 +14987,42 @@ tasks:
     contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
-      state: bounded_config_imported
+      state: runtime_verified
       meaningful_property: true
-      runtime_report: null
+      runtime_report: &id296
+        path: breadth-tasks/yoyo-election-all-graphs/source-smoke.json
+        sha256: f9e6e486bf58cecf5a85431d73286709111b726c4bbe5b438053b23510f6dc90
     simple_diagnostics:
-      state: not_run
+      state: partial
       diagnostic_only: true
       profile:
-        state: missing
-        compliant: false
+        state: generous_v1
+        compliant: true
         expected: *id003
-        observed: null
+        observed:
+          kind: upstream_artifact_smoke_diagnostic
+          toolchain_version: 1.7.4
+          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+          tlc_timeout_seconds_per_config: 600
+          workers: 8
+          max_heap_mb: 16384
       reason_codes:
-      - report_missing
+      - required_action_reachability_not_run
       gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
-        required_api: not_run
-        action_coverage_observed: not_run
+        package: pass
+        sany: pass
+        original_tlc: pass
+        required_api: pass
+        action_coverage_observed: pass
         required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
+        basic_non_vacuity: pass
+      report: *id296
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id287
+      contract: *id297
       components:
         observable_state: present
         init_next: present
@@ -15002,7 +15083,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/yoyo-election-with-pruning/finite-evaluation-dossier.yaml
-    semantic_contract: &id288
+    semantic_contract: &id299
       present: true
       path: breadth-tasks/yoyo-election-with-pruning/semantic-contract.yaml
   semantic_blockers: []
@@ -15011,34 +15092,42 @@ tasks:
     contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
-      state: bounded_config_imported
+      state: runtime_verified
       meaningful_property: true
-      runtime_report: null
+      runtime_report: &id298
+        path: breadth-tasks/yoyo-election-with-pruning/source-smoke.json
+        sha256: 96b2ba150e5632c4844d5da9ad5a4847b694515bea8a9d11c68585abd157b2e7
     simple_diagnostics:
-      state: not_run
+      state: partial
       diagnostic_only: true
       profile:
-        state: missing
-        compliant: false
+        state: generous_v1
+        compliant: true
         expected: *id003
-        observed: null
+        observed:
+          kind: upstream_artifact_smoke_diagnostic
+          toolchain_version: 1.7.4
+          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+          tlc_timeout_seconds_per_config: 600
+          workers: 8
+          max_heap_mb: 16384
       reason_codes:
-      - report_missing
+      - required_action_reachability_not_run
       gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
-        required_api: not_run
-        action_coverage_observed: not_run
+        package: pass
+        sany: pass
+        original_tlc: pass
+        required_api: pass
+        action_coverage_observed: pass
         required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
+        basic_non_vacuity: pass
+      report: *id298
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id288
+      contract: *id299
       components:
         observable_state: present
         init_next: present
@@ -15099,7 +15188,7 @@ tasks:
     finite_evaluation_dossier:
       present: true
       path: breadth-tasks/yoyo-election-without-pruning/finite-evaluation-dossier.yaml
-    semantic_contract: &id289
+    semantic_contract: &id301
       present: true
       path: breadth-tasks/yoyo-election-without-pruning/semantic-contract.yaml
   semantic_blockers: []
@@ -15108,34 +15197,42 @@ tasks:
     contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
-      state: bounded_config_imported
+      state: runtime_verified
       meaningful_property: true
-      runtime_report: null
+      runtime_report: &id300
+        path: breadth-tasks/yoyo-election-without-pruning/source-smoke.json
+        sha256: 62e5be3a169aef4cd310b28cb81042a6fb3a44952a6b630d457c3e2e622411af
     simple_diagnostics:
-      state: not_run
+      state: partial
       diagnostic_only: true
       profile:
-        state: missing
-        compliant: false
+        state: generous_v1
+        compliant: true
         expected: *id003
-        observed: null
+        observed:
+          kind: upstream_artifact_smoke_diagnostic
+          toolchain_version: 1.7.4
+          toolchain_sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+          tlc_timeout_seconds_per_config: 600
+          workers: 8
+          max_heap_mb: 16384
       reason_codes:
-      - report_missing
+      - required_action_reachability_not_run
       gates:
-        package: not_run
-        sany: not_run
-        original_tlc: not_run
-        required_api: not_run
-        action_coverage_observed: not_run
+        package: pass
+        sany: pass
+        original_tlc: pass
+        required_api: pass
+        action_coverage_observed: pass
         required_action_reachability: not_run
-        basic_non_vacuity: not_run
-      report: null
+        basic_non_vacuity: pass
+      report: *id300
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
       state: present_unvalidated
-      contract: *id289
+      contract: *id301
       components:
         observable_state: present
         init_next: present
