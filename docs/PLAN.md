@@ -827,6 +827,9 @@ the entire benchmark is finished.
   committed observable interface. TCP passes with 3 constants, 3 variables,
   19 actions, and 15 operators. This is a surface check only; required-action
   reachability and semantic correctness remain unproved.
+- [x] Verify the required-API checker against all 47 automatically generated
+  observable interfaces and their pinned upstream module sets. Every interface
+  matches its source names and arities; this remains a static surface check.
 - [x] Run TCP with Claude Code and Fable 5 seed 1 under the staged policy. The
   service connection closed after 613.658 seconds, 34,736 tokens, and two tool
   calls, before `Solution.tla` was produced. Record this as a hash-linked
