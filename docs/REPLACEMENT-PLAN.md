@@ -20,19 +20,22 @@ For every replacement slot (s) and candidate (r):
 \operatorname{category}(s) = \operatorname{category}(r).
 \]
 
-One candidate may fill only one slot. A selected task is removed only after
-its replacement passes source import, dependency, license, SANY, TLC, property,
-prompt, and semantic-binding checks.
+One candidate may fill only one slot. A task is replaced in the breadth slate
+only after its replacement passes source import, dependency, license, SANY,
+TLC, property, and prompt checks. It enters the official semantic benchmark
+only after its bounded semantic binding also passes.
 
 ## Current state
 
 | State | Tasks |
 |---|---:|
-| Source-ineligible slots | 26 |
-| Ready candidates assigned for import | 4 |
+| Original source-ineligible slots | 26 |
+| Completed and prompt-ready replacements | 4 |
+| Current source-ineligible slots | 22 |
+| Ready candidates still awaiting import | 0 |
 | Open source searches | 22 |
 
-The four assigned replacements are:
+The four completed replacements are recorded by the scored slate:
 
 | Current slot | Replacement | Category |
 |---|---|---|

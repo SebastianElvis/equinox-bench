@@ -18,44 +18,9 @@ PROPERTY_AUDIT = "registry/upstream-property-audit-v1.yaml"
 CONCURRENCY_AUDIT = "registry/github-audit-concurrency-v1.yaml"
 RESEARCH_AUDIT = "registry/github-audit-research-protocols-v1.yaml"
 DEFAULT_OUTPUT = ROOT / "registry" / "replacement-plan-v1.yaml"
-EXPECTED_REPLACEMENTS = 26
+EXPECTED_REPLACEMENTS = 22
 
-ASSIGNMENTS = {
-    "abstract-thread-barrier": {
-        "candidate_id": "julia-scheduler-wakeup",
-        "audit": CONCURRENCY_AUDIT,
-        "why": (
-            "It is a production scheduler wakeup protocol with an upstream "
-            "finite config, NoLostWakeup, deadlock checking, and a fresh "
-            "exhaustive run."
-        ),
-    },
-    "nonblocking-atomic-commit-state-model": {
-        "candidate_id": "nbacg-failure-sensitive-atomic-commit",
-        "audit": RESEARCH_AUDIT,
-        "why": (
-            "It preserves the atomic-commit subject while adding configured "
-            "agreement, validity, and termination properties."
-        ),
-    },
-    "zookeeper-system-3-7": {
-        "candidate_id": "sdp-zero-trust-access-protocol",
-        "audit": RESEARCH_AUDIT,
-        "why": (
-            "It supplies a multi-party coordination and topology-sensitive "
-            "access protocol with attacker, NAT, firewall, safety, and liveness "
-            "behavior."
-        ),
-    },
-    "zookeeper-zab": {
-        "candidate_id": "cf1s-one-step-crash-consensus",
-        "audit": RESEARCH_AUDIT,
-        "why": (
-            "It is a crash-fault consensus protocol with two configured "
-            "one-step temporal properties and a complete exhaustive run."
-        ),
-    },
-}
+ASSIGNMENTS: dict[str, dict[str, str]] = {}
 
 
 def git_yaml(relative: str) -> dict[str, Any]:
@@ -125,7 +90,6 @@ def build(*, generated_at: str) -> dict[str, Any]:
             if candidate_id in used_candidates:
                 raise ValueError(f"candidate assigned twice: {candidate_id}")
             used_candidates.add(candidate_id)
-            status = "assigned_for_import"
             replacement = {
                 "candidate_id": candidate_id,
                 "source_audit": assignment["audit"],
@@ -138,6 +102,7 @@ def build(*, generated_at: str) -> dict[str, Any]:
                 "links": candidate["links"],
                 "selection_reason": assignment["why"],
             }
+            status = "assigned_for_import"
 
         records.append(
             {
@@ -152,6 +117,9 @@ def build(*, generated_at: str) -> dict[str, Any]:
         )
 
     open_records = [record for record in records if record["replacement"] is None]
+    assigned_records = [
+        record for record in records if record["status"] == "assigned_for_import"
+    ]
     open_by_category = Counter(record["category"] for record in open_records)
     return {
         "schema_version": "1.0",
@@ -171,7 +139,8 @@ def build(*, generated_at: str) -> dict[str, Any]:
         },
         "summary": {
             "replacement_slots": len(records),
-            "assigned_for_import": len(records) - len(open_records),
+            "completed_prior_replacements": 4,
+            "assigned_for_import": len(assigned_records),
             "open_source_search_required": len(open_records),
             "open_by_category": dict(sorted(open_by_category.items())),
         },

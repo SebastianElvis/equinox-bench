@@ -12,8 +12,9 @@ policy:
   unmatched_slots_remain_open: true
   no_benchmark_authored_protocol_repair: true
 summary:
-  replacement_slots: 26
-  assigned_for_import: 4
+  replacement_slots: 22
+  completed_prior_replacements: 4
+  assigned_for_import: 0
   open_source_search_required: 22
   open_by_category:
     byzantine_agreement_broadcast: 6
@@ -24,31 +25,6 @@ summary:
     transactions_storage_replication_consistency: 4
     weak_memory: 6
 slots:
-- slot_task_id: abstract-thread-barrier
-  domain: concurrent
-  category: scheduling_work_stealing_barriers
-  blocker: type_only_configured
-  blocker_manifest: breadth-tasks/abstract-thread-barrier/breadth-task.yaml
-  status: assigned_for_import
-  replacement:
-    candidate_id: julia-scheduler-wakeup
-    source_audit: registry/github-audit-concurrency-v1.yaml
-    repository: https://github.com/JuliaLang/julia
-    commit: e9f1de4f6903c359ca0ecd506cbab7ae12998aa1
-    root: doc/src/devdocs/scheduler-wakeup/MCFixed.tla
-    configs:
-    - doc/src/devdocs/scheduler-wakeup/MCFixed.cfg
-    properties:
-    - TypeOK
-    - NoLostWakeup
-    license:
-      identifier: MIT
-      path: LICENSE.md
-      url: https://github.com/JuliaLang/julia/blob/e9f1de4f6903c359ca0ecd506cbab7ae12998aa1/LICENSE.md
-    links:
-    - https://github.com/JuliaLang/julia/tree/e9f1de4f6903c359ca0ecd506cbab7ae12998aa1/doc/src/devdocs/scheduler-wakeup
-    selection_reason: It is a production scheduler wakeup protocol with an upstream finite config, NoLostWakeup,
-      deadlock checking, and a fresh exhaustive run.
 - slot_task_id: alpha-memory-barrier
   domain: concurrent
   category: weak_memory
@@ -168,33 +144,6 @@ slots:
   blocker_manifest: breadth-tasks/herlihy-wing-prophecy-queue/breadth-task.yaml
   status: open_source_search_required
   replacement: null
-- slot_task_id: nonblocking-atomic-commit-state-model
-  domain: distributed
-  category: transactions_storage_replication_consistency
-  blocker: no_property_directive
-  blocker_manifest: breadth-tasks/nonblocking-atomic-commit-state-model/breadth-task.yaml
-  status: assigned_for_import
-  replacement:
-    candidate_id: nbacg-failure-sensitive-atomic-commit
-    source_audit: registry/github-audit-research-protocols-v1.yaml
-    repository: https://github.com/tlaplus/Examples
-    commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
-    root: specifications/nbacg_guer01/nbacg_guer01.tla
-    configs:
-    - specifications/nbacg_guer01/nbacg_guer01.cfg
-    properties:
-    - TypeOK
-    - AgrrLtl
-    - AbortValidityLtl
-    - CommitValidityLtl
-    - TerminationLtl
-    license: MIT
-    links:
-      root: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/nbacg_guer01/nbacg_guer01.tla
-      config: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/nbacg_guer01/nbacg_guer01.cfg
-      paper: https://dl.acm.org/citation.cfm?id=380061
-    selection_reason: It preserves the atomic-commit subject while adding configured agreement, validity,
-      and termination properties.
 - slot_task_id: paxos-commit-protocol
   domain: distributed
   category: transactions_storage_replication_consistency
@@ -230,61 +179,6 @@ slots:
   blocker_manifest: breadth-tasks/zookeeper-fast-leader-election/breadth-task.yaml
   status: open_source_search_required
   replacement: null
-- slot_task_id: zookeeper-system-3-7
-  domain: distributed
-  category: reconfiguration_topology_coordination
-  blocker: missing_imported_config
-  blocker_manifest: breadth-tasks/zookeeper-system-3-7/breadth-task.yaml
-  status: assigned_for_import
-  replacement:
-    candidate_id: sdp-zero-trust-access-protocol
-    source_audit: registry/github-audit-research-protocols-v1.yaml
-    repository: https://github.com/tlaplus/Examples
-    commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
-    root: specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.tla
-    configs:
-    - specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.cfg
-    properties:
-    - SPASafeLaw
-    - DataAccessSafeLaw
-    - SPA_AvailableProperty
-    - SPA_AntiDosProperty
-    - UserAccessAvailProperty
-    - SvrHidenProperty
-    - FwRuleConsistentProperty
-    - FwCorrectProperty
-    license: MIT
-    links:
-      root: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.tla
-      config: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.cfg
-      paper: https://doi.org/10.1145/3558819.3558826
-    selection_reason: It supplies a multi-party coordination and topology-sensitive access protocol with
-      attacker, NAT, firewall, safety, and liveness behavior.
-- slot_task_id: zookeeper-zab
-  domain: distributed
-  category: consensus_smr
-  blocker: missing_imported_config
-  blocker_manifest: breadth-tasks/zookeeper-zab/breadth-task.yaml
-  status: assigned_for_import
-  replacement:
-    candidate_id: cf1s-one-step-crash-consensus
-    source_audit: registry/github-audit-research-protocols-v1.yaml
-    repository: https://github.com/tlaplus/Examples
-    commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
-    root: specifications/cf1s-folklore/cf1s_folklore.tla
-    configs:
-    - specifications/cf1s-folklore/cf1s_folklore.cfg
-    properties:
-    - TypeOK
-    - OneStep0_Ltl
-    - OneStep1_Ltl
-    license: MIT
-    links:
-      root: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/cf1s-folklore/cf1s_folklore.tla
-      config: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/cf1s-folklore/cf1s_folklore.cfg
-      paper: https://ieeexplore.ieee.org/document/1633503/
-    selection_reason: It is a crash-fault consensus protocol with two configured one-step temporal properties
-      and a complete exhaustive run.
 reserves:
 - candidate_id: tcp-connection-establishment
   category: reconfiguration_topology_coordination
