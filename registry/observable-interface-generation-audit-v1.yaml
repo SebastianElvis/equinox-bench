@@ -11,15 +11,15 @@ policy:
 summary:
   semantic_contract_tasks: 63
   automatic_exact: 29
-  preexisting_interface_preserved: 1
-  unresolved: 33
+  preexisting_interface_preserved: 3
+  unresolved: 31
   unresolved_by_reason:
     action_operator_overlap: 1
     ambiguous_action_definition: 3
     ambiguous_interface_label: 4
     ambiguous_operator_definition: 3
     missing_operator_definition: 6
-    no_explicit_action_or_operator_labels: 14
+    no_explicit_action_or_operator_labels: 12
     non_signature_code_span: 1
     prompt_omits_contract_entrypoint: 1
 tasks:
@@ -359,8 +359,9 @@ tasks:
 - task_id: ccf-raft-model-checking
   contract_path: breadth-tasks/ccf-raft-model-checking/semantic-contract.yaml
   output_path: breadth-tasks/ccf-raft-model-checking/observable-interface.yaml
-  classification: unresolved
-  reason: no_explicit_action_or_operator_labels
+  classification: preexisting_interface_preserved
+  reason: preexisting_interface_requires_separate_audit
+  existing_sha256: a5860a073b5619ea5b00e67103fb12071755bbfb9b03a4b68b984213f109072b
 - task_id: chameneos-concurrency-game
   contract_path: breadth-tasks/chameneos-concurrency-game/semantic-contract.yaml
   output_path: breadth-tasks/chameneos-concurrency-game/observable-interface.yaml
@@ -1166,8 +1167,9 @@ tasks:
 - task_id: vsr-revisited
   contract_path: breadth-tasks/vsr-revisited/semantic-contract.yaml
   output_path: breadth-tasks/vsr-revisited/observable-interface.yaml
-  classification: unresolved
-  reason: no_explicit_action_or_operator_labels
+  classification: preexisting_interface_preserved
+  reason: preexisting_interface_requires_separate_audit
+  existing_sha256: d7e01195b8a42d06e1832a865f2fb922dfc40a579bac72283f9601e4e61acab8
 - task_id: vsr-view-change-assume-new-view-change
   contract_path: breadth-tasks/vsr-view-change-assume-new-view-change/semantic-contract.yaml
   output_path: breadth-tasks/vsr-view-change-assume-new-view-change/observable-interface.yaml

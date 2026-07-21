@@ -308,6 +308,15 @@ def render_interface(
     return yaml.safe_dump(payload, sort_keys=False, allow_unicode=True).encode("utf-8")
 
 
+def generator_owned_interface(blob: bytes) -> bool:
+    existing = yaml.safe_load(blob.decode("utf-8"))
+    return (
+        isinstance(existing, dict)
+        and existing.get("schema_version") == "0.2"
+        and existing.get("generation") == "fail_closed_prompt_surface_v1"
+    )
+
+
 def task_record(task_id: str, paths: set[str]) -> tuple[dict[str, Any], bytes | None]:
     package = f"breadth-tasks/{task_id}"
     contract_path = f"{package}/semantic-contract.yaml"
@@ -327,17 +336,19 @@ def task_record(task_id: str, paths: set[str]) -> tuple[dict[str, Any], bytes | 
             f"{package}/{manifest['prompt_path']}", paths
         )
         prompt_blob = head_blob(prompt_path)
+        if existing_path in paths:
+            existing_blob = head_blob(existing_path)
+            if not generator_owned_interface(existing_blob):
+                record.update(
+                    {
+                        "classification": "preexisting_interface_preserved",
+                        "reason": "preexisting_interface_requires_separate_audit",
+                        "existing_sha256": sha256(existing_blob),
+                    }
+                )
+                return record, None
         section, section_sha = observable_section(prompt_blob.decode("utf-8"))
         actions, operators = prompt_symbols(section)
-        if existing_path in paths:
-            record.update(
-                {
-                    "classification": "preexisting_interface_preserved",
-                    "reason": "preexisting_interface_requires_separate_audit",
-                    "existing_sha256": sha256(head_blob(existing_path)),
-                }
-            )
-            return record, None
         modules = module_inventory(manifest, manifest_path)
         definitions = [
             definition

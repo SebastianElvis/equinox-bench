@@ -1,0 +1,150 @@
+schema_version: '0.2'
+artifact_kind: observable_interface
+generation: fail_closed_prompt_surface_v1
+task_id: synchronous-termination-abstraction
+evidence_files:
+- role: manifest
+  path: breadth-tasks/synchronous-termination-abstraction/breadth-task.yaml
+  sha256: 3d94334dd4ee008ffb25771be86e72c239fd776491a3ecc3223a290e31408395
+- role: prompt
+  path: breadth-tasks/synchronous-termination-abstraction/PROMPT.md
+  sha256: 3c3d47d6d551f59d36b12e8e0c1ce97d0ef15bda8ee61a1e01319bf6a8cf436b
+- role: observable_interface_section
+  path: breadth-tasks/synchronous-termination-abstraction/PROMPT.md
+  sha256: 6b345af0dc7bb81b127ea1541b4002bf7d6e1bf9c90cd62f96f416b057369631
+- role: semantic_contract
+  path: breadth-tasks/synchronous-termination-abstraction/semantic-contract.yaml
+  sha256: 393afbd1c20d9bd406fdfccfc5c0856126ae7c539d1eff606694c595b0e7960d
+- role: module
+  path: breadth-tasks/synchronous-termination-abstraction/upstream/specifications/ewd840/SyncTerminationDetection.tla
+  sha256: 3626ab87e7431a7c07cf0f92b442fdf38363e6d7a9928f2391476c54a1e4fb2e
+interface:
+  constants:
+  - N
+  variables:
+  - active
+  - terminationDetected
+  actions:
+  - DetectTermination
+  - Terminate(i)
+  - Wakeup(i, j)
+  operators:
+  - Init
+  - Liveness
+  - Next
+  - Quiescence
+  - Spec
+  - TDCorrect
+  - TypeOK
+symbol_evidence:
+- kind: action
+  signature: DetectTermination
+  name: DetectTermination
+  arity: 0
+  module: SyncTerminationDetection
+  path: breadth-tasks/synchronous-termination-abstraction/upstream/specifications/ewd840/SyncTerminationDetection.tla
+  upstream_path: specifications/ewd840/SyncTerminationDetection.tla
+  sha256: 3626ab87e7431a7c07cf0f92b442fdf38363e6d7a9928f2391476c54a1e4fb2e
+  line: 42
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd840/SyncTerminationDetection.tla
+- kind: action
+  signature: Terminate(i)
+  name: Terminate
+  arity: 1
+  module: SyncTerminationDetection
+  path: breadth-tasks/synchronous-termination-abstraction/upstream/specifications/ewd840/SyncTerminationDetection.tla
+  upstream_path: specifications/ewd840/SyncTerminationDetection.tla
+  sha256: 3626ab87e7431a7c07cf0f92b442fdf38363e6d7a9928f2391476c54a1e4fb2e
+  line: 31
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd840/SyncTerminationDetection.tla
+- kind: action
+  signature: Wakeup(i, j)
+  name: Wakeup
+  arity: 2
+  module: SyncTerminationDetection
+  path: breadth-tasks/synchronous-termination-abstraction/upstream/specifications/ewd840/SyncTerminationDetection.tla
+  upstream_path: specifications/ewd840/SyncTerminationDetection.tla
+  sha256: 3626ab87e7431a7c07cf0f92b442fdf38363e6d7a9928f2391476c54a1e4fb2e
+  line: 37
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd840/SyncTerminationDetection.tla
+- kind: operator
+  signature: Init
+  name: Init
+  arity: 0
+  module: SyncTerminationDetection
+  path: breadth-tasks/synchronous-termination-abstraction/upstream/specifications/ewd840/SyncTerminationDetection.tla
+  upstream_path: specifications/ewd840/SyncTerminationDetection.tla
+  sha256: 3626ab87e7431a7c07cf0f92b442fdf38363e6d7a9928f2391476c54a1e4fb2e
+  line: 27
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd840/SyncTerminationDetection.tla
+- kind: operator
+  signature: Liveness
+  name: Liveness
+  arity: 0
+  module: SyncTerminationDetection
+  path: breadth-tasks/synchronous-termination-abstraction/upstream/specifications/ewd840/SyncTerminationDetection.tla
+  upstream_path: specifications/ewd840/SyncTerminationDetection.tla
+  sha256: 3626ab87e7431a7c07cf0f92b442fdf38363e6d7a9928f2391476c54a1e4fb2e
+  line: 62
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd840/SyncTerminationDetection.tla
+- kind: operator
+  signature: Next
+  name: Next
+  arity: 0
+  module: SyncTerminationDetection
+  path: breadth-tasks/synchronous-termination-abstraction/upstream/specifications/ewd840/SyncTerminationDetection.tla
+  upstream_path: specifications/ewd840/SyncTerminationDetection.tla
+  sha256: 3626ab87e7431a7c07cf0f92b442fdf38363e6d7a9928f2391476c54a1e4fb2e
+  line: 47
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd840/SyncTerminationDetection.tla
+- kind: operator
+  signature: Quiescence
+  name: Quiescence
+  arity: 0
+  module: SyncTerminationDetection
+  path: breadth-tasks/synchronous-termination-abstraction/upstream/specifications/ewd840/SyncTerminationDetection.tla
+  upstream_path: specifications/ewd840/SyncTerminationDetection.tla
+  sha256: 3626ab87e7431a7c07cf0f92b442fdf38363e6d7a9928f2391476c54a1e4fb2e
+  line: 60
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd840/SyncTerminationDetection.tla
+- kind: operator
+  signature: Spec
+  name: Spec
+  arity: 0
+  module: SyncTerminationDetection
+  path: breadth-tasks/synchronous-termination-abstraction/upstream/specifications/ewd840/SyncTerminationDetection.tla
+  upstream_path: specifications/ewd840/SyncTerminationDetection.tla
+  sha256: 3626ab87e7431a7c07cf0f92b442fdf38363e6d7a9928f2391476c54a1e4fb2e
+  line: 53
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd840/SyncTerminationDetection.tla
+- kind: operator
+  signature: TDCorrect
+  name: TDCorrect
+  arity: 0
+  module: SyncTerminationDetection
+  path: breadth-tasks/synchronous-termination-abstraction/upstream/specifications/ewd840/SyncTerminationDetection.tla
+  upstream_path: specifications/ewd840/SyncTerminationDetection.tla
+  sha256: 3626ab87e7431a7c07cf0f92b442fdf38363e6d7a9928f2391476c54a1e4fb2e
+  line: 58
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd840/SyncTerminationDetection.tla
+- kind: operator
+  signature: TypeOK
+  name: TypeOK
+  arity: 0
+  module: SyncTerminationDetection
+  path: breadth-tasks/synchronous-termination-abstraction/upstream/specifications/ewd840/SyncTerminationDetection.tla
+  upstream_path: specifications/ewd840/SyncTerminationDetection.tla
+  sha256: 3626ab87e7431a7c07cf0f92b442fdf38363e6d7a9928f2391476c54a1e4fb2e
+  line: 17
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd840/SyncTerminationDetection.tla
+provenance:
+- label: Pinned upstream transition root
+  url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd840/SyncTerminationDetection.tla
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+limitations:
+- Constants and variables are copied from the committed semantic contract; this generator
+  does not infer state semantics.
+- Actions and operators are included only when explicitly classified in the prompt
+  Observable Interface section and uniquely matched by name and arity in the pinned
+  module closure.
+- Helper operators not explicitly required by the prompt are intentionally omitted.

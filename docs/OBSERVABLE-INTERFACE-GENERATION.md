@@ -24,9 +24,9 @@ The current committed set contains 63 tasks with semantic contracts:
 
 - 29 are automatically exact and have deterministic prospective interface
   hashes;
-- one already has an observable interface and is preserved for a separate
+- three already have observable interfaces and are preserved for a separate
   provenance audit; and
-- 33 remain unresolved.
+- 31 remain unresolved.
 
 The unresolved set is intentional. Common reasons include unclassified flat
 prose, combined action/operator labels, missing exported helper definitions,

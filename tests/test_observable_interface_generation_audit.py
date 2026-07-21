@@ -40,8 +40,8 @@ def test_observable_interface_audit_is_deterministic_and_complete() -> None:
         )
     ) == 63
     assert summary["automatic_exact"] == 29
-    assert summary["preexisting_interface_preserved"] == 1
-    assert summary["unresolved"] == 33
+    assert summary["preexisting_interface_preserved"] == 3
+    assert summary["unresolved"] == 31
     assert [item["task_id"] for item in audit["tasks"]] == sorted(
         item["task_id"] for item in audit["tasks"]
     )
@@ -68,3 +68,16 @@ def test_generated_records_pin_unique_source_name_and_arity() -> None:
         assert record["module_closure"]
         assert "Init" in {value.split("(", 1)[0] for value in record["operators"]}
         assert "Next" in {value.split("(", 1)[0] for value in record["operators"]}
+
+
+def test_generator_owned_interface_is_not_treated_as_preexisting() -> None:
+    module = load_module()
+    owned = yaml.safe_dump(
+        {
+            "schema_version": "0.2",
+            "generation": "fail_closed_prompt_surface_v1",
+        }
+    ).encode("utf-8")
+    legacy = yaml.safe_dump({"schema_version": "0.1"}).encode("utf-8")
+    assert module.generator_owned_interface(owned)
+    assert not module.generator_owned_interface(legacy)
