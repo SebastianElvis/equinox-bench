@@ -206,7 +206,7 @@ repositories:
     accepted_lineages:
       - id: julia-scheduler-wakeup
         domain: concurrent
-        category: scheduling_work_stealing_and_barriers
+        category: scheduling_work_stealing_barriers
         root: doc/src/devdocs/scheduler-wakeup/MCFixed.tla
         configs: [doc/src/devdocs/scheduler-wakeup/MCFixed.cfg]
         properties: [TypeOK, NoLostWakeup]
@@ -301,7 +301,7 @@ repositories:
     accepted_lineages:
       - id: aiorwlock-current-production
         domain: concurrent
-        category: mutual_exclusion_and_locks
+        category: mutual_exclusion_locks
         root: spec/aiorwlock.tla
         configs: [spec/aiorwlock.cfg]
         properties: [LockInv, TypeOK]
