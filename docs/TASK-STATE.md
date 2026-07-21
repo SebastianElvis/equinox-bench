@@ -50,7 +50,7 @@ correctness, and an exact identity pass does not imply final calibration.
 | Axis | Main states | Meaning |
 |---|---|---|
 | Source readiness | `oracle_only`, `bounded_config_imported`, `runtime_verified` | Upstream files and source-run evidence. |
-| Simple diagnostics | `not_run`, `partial`, `pass`, `fail` | Diagnostic package, SANY, TLC, API, reachability, and non-vacuity checks. These never count as correctness. |
+| Simple diagnostics | `not_run`, `partial`, `pass`, `fail` | Diagnostic package, SANY, TLC, API-name, action-coverage, and non-vacuity checks. Exact required-action reachability remains incomplete. These results never count as correctness. |
 | Frontier diagnostics | `not_recorded`, `completed`, `agent_error`, `infrastructure_error` | Early Codex or Claude agent runs used to measure completion and resource behavior. |
 | Mechanical binding | `absent`, `present_unvalidated`, `exact` | Whether observable state, `Init`, `Next`, constants, and the finite config are connected to the evaluator. |
 | Exact source identity | `not_run`, `legacy_pass_needs_exact_config_review`, `exact_config_pass` | Whether an unchanged source candidate passed both bounded behavioral directions under exact upstream config semantics. |
@@ -68,6 +68,17 @@ For a normal task, progress is:
 4. pass exact-source identity in both directions;
 5. run semantic calibration and record the curator decision;
 6. mark the task official-eligible only when its blocker list is empty.
+
+Simple diagnostics use neutral reason codes. A TLC timeout or nonzero result is
+an infrastructure/source diagnostic, not proof that the protocol is wrong.
+The current generous profile uses 8 TLC workers, a 16 GiB Java heap, and a
+10-minute timeout per declared configuration. The registry prefers the
+package-local `source-smoke.json` over older historical reports.
+
+Simple diagnostic state is never an official-score blocker. Official
+eligibility depends on exact mechanical binding, exact-source identity,
+calibration acceptance, and any task-specific semantic gates. This separation
+prevents syntax or resource diagnostics from entering the correctness score.
 
 Failures stay visible. Infrastructure failures must not be changed into
 semantic failures. Replaced task IDs leave the scored slate, while their old

@@ -454,8 +454,9 @@ Dataset work proceeds in three deliberately separated readiness levels:
 Evaluation also proceeds in stages:
 
 - [x] Use the simple evaluator immediately for feedback. It checks package
-  format, SANY parsing, TLC execution, required API names, action reachability,
-  and basic non-vacuity. Report these results as diagnostics only.
+  format, SANY parsing, TLC execution, required API names, observed action
+  coverage, and basic non-vacuity. Exact required-action reachability remains
+  an explicit evaluator TODO. Report all these results as diagnostics only.
 - [ ] **TODO — semantic calibration:** make every scored task eligible for
   bounded bidirectional comparison with its pinned upstream oracle. Generate
   the observable `Init`/`Next` binding mechanically where possible, verify an
@@ -757,8 +758,9 @@ the entire benchmark is finished.
   confirmation recorded by the source audit.
 - [x] All 150 slots have a pinned source URL, commit, executable root,
   redistribution record, and short what/why rationale.
-- [ ] Run the simple evaluator on all 150 source-ready tasks. Twenty-one have
-  current diagnostic evidence; 129 still need this diagnostic-only run.
+- [ ] Run the generous simple evaluator on all 150 source-ready tasks. The
+  first 23 selected tasks have committed 8-worker, 16-GiB-heap, 10-minute
+  reports; the serialized sweep continues for the remaining tasks.
 - [ ] Full hidden semantic gates are completed after the first 150-task
   frontier calibration, prioritizing measured solved and high-risk strata.
 - [x] Strict weak-memory audits rejected SC-only, generated, AI-attributed,

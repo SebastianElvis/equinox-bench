@@ -35,6 +35,60 @@ def test_semantic_readiness_inventory_is_exact_deterministic_output() -> None:
     )
 
 
+def test_simple_report_selection_prefers_package_local_evidence() -> None:
+    module = _builder_module()
+    historical = {
+        "payload": {"task_id": "sample"},
+        "report": {"path": "registry/simple-evaluator-sample-v1.json"},
+    }
+    current = {
+        "payload": {"task_id": "sample"},
+        "report": {"path": "breadth-tasks/sample/source-smoke.json"},
+    }
+
+    assert module._select_simple_report("sample", [current, historical]) is current
+
+
+def test_simple_outcome_keeps_profile_mismatch_diagnostic_only() -> None:
+    module = _builder_module()
+    payload = {
+        "kind": "upstream_artifact_smoke_diagnostic",
+        "diagnostic_only": True,
+        "official_pass": None,
+        "artifact_validation": {"valid": True},
+        "toolchain": {
+            "pinned": True,
+            "version": "1.7.4",
+            "sha256": module.TLAPLUS_TOOLS_SHA256,
+        },
+        "limits": {
+            "tlc_timeout_seconds_per_config": 120,
+            "workers": 1,
+            "max_heap_mb": None,
+        },
+        "sany": {"passed": True, "timed_out": False},
+        "tlc": [{"passed": True, "timed_out": False}],
+        "gates": {
+            "package": True,
+            "sany": True,
+            "original_tlc": True,
+            "basic_non_vacuity": True,
+            "action_coverage_observed": True,
+            "required_api": None,
+            "required_action_reachability": None,
+        },
+    }
+
+    outcome = module._simple_diagnostic_outcome(payload)
+    assert outcome["state"] == "partial"
+    assert outcome["profile"]["state"] == "mismatch"
+    assert outcome["reason_codes"] == [
+        "profile_mismatch",
+        "required_action_reachability_not_run",
+        "required_api_unavailable",
+    ]
+
+
 def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     data = yaml.safe_load(INVENTORY.read_text(encoding="utf-8"))
     assert data["summary"] == {
@@ -51,10 +105,40 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         "release_blockers": {},
         "lifecycle": {
             "source_readiness": {
-                "bounded_config_imported": 129,
-                "runtime_verified": 21,
+                "bounded_config_imported": 119,
+                "runtime_verified": 31,
             },
-            "simple_diagnostics": {"fail": 4, "not_run": 125, "partial": 21},
+            "simple_diagnostics": {
+                "states": {"fail": 6, "not_run": 113, "partial": 31},
+                "profiles": {
+                    "generous_v1": 23,
+                    "mismatch": 14,
+                    "missing": 113,
+                },
+                "reason_codes": {
+                    "profile_mismatch": 14,
+                    "report_missing": 113,
+                    "required_action_reachability_not_run": 37,
+                    "required_api_unavailable": 27,
+                    "tlc_nonzero": 6,
+                },
+                "gates": {
+                    "package": {"not_run": 113, "pass": 37},
+                    "sany": {"not_run": 113, "pass": 37},
+                    "original_tlc": {
+                        "fail": 6,
+                        "not_run": 113,
+                        "pass": 31,
+                    },
+                    "required_api": {"not_run": 140, "pass": 10},
+                    "action_coverage_observed": {
+                        "not_run": 113,
+                        "pass": 37,
+                    },
+                    "required_action_reachability": {"not_run": 150},
+                    "basic_non_vacuity": {"not_run": 113, "pass": 37},
+                },
+            },
             "frontier_diagnostics": {
                 "agent_error": 1,
                 "not_recorded": 149,

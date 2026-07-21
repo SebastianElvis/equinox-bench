@@ -23,6 +23,7 @@ from tla_agent_bench.breadth import (  # noqa: E402
     BreadthFileRole,
     BreadthTask,
 )
+from tla_agent_bench.breadth_eval import TLAPLUS_TOOLS_SHA256  # noqa: E402
 
 
 SLATE = ROOT / "registry" / "scored-slate.yaml"
@@ -55,6 +56,23 @@ SIMPLE_REPORT = re.compile(
 )
 FRONTIER_REPORT = re.compile(r"^registry/frontier-diagnostic-.+-v[0-9]+\.json$")
 IDENTITY_REPORT = re.compile(r"^registry/declared-surface-.+\.json$")
+GENEROUS_SIMPLE_PROFILE = {
+    "kind": "upstream_artifact_smoke_diagnostic",
+    "toolchain_version": "1.7.4",
+    "toolchain_sha256": TLAPLUS_TOOLS_SHA256,
+    "tlc_timeout_seconds_per_config": 600,
+    "workers": 8,
+    "max_heap_mb": 16 * 1024,
+}
+SIMPLE_GATE_NAMES = (
+    "package",
+    "sany",
+    "original_tlc",
+    "required_api",
+    "action_coverage_observed",
+    "required_action_reachability",
+    "basic_non_vacuity",
+)
 
 
 def _sha256_bytes(content: bytes) -> str:
@@ -118,6 +136,132 @@ def _simple_reports(head_paths: set[str]) -> dict[str, list[dict[str, Any]]]:
             {"payload": payload, "report": _report_ref(path, content)}
         )
     return reports
+
+
+def _select_simple_report(
+    task_id: str,
+    candidates: list[dict[str, Any]],
+) -> dict[str, Any] | None:
+    """Prefer the task-local current report over historical registry runs."""
+
+    local_path = f"breadth-tasks/{task_id}/source-smoke.json"
+    local = [
+        item for item in candidates if item["report"]["path"] == local_path
+    ]
+    if len(local) > 1:
+        raise ValueError(f"{task_id}: duplicate task-local simple reports")
+    if local:
+        return local[0]
+    return candidates[-1] if candidates else None
+
+
+def _gate_state(value: Any) -> str:
+    return "pass" if value is True else ("fail" if value is False else "not_run")
+
+
+def _simple_diagnostic_outcome(
+    payload: dict[str, Any] | None,
+) -> dict[str, Any]:
+    """Classify diagnostic evidence without making a semantic claim."""
+
+    if payload is None:
+        return {
+            "state": "not_run",
+            "profile": {
+                "state": "missing",
+                "compliant": False,
+                "expected": GENEROUS_SIMPLE_PROFILE,
+                "observed": None,
+            },
+            "reason_codes": ["report_missing"],
+            "gates": {name: "not_run" for name in SIMPLE_GATE_NAMES},
+        }
+
+    toolchain = payload.get("toolchain", {})
+    limits = payload.get("limits", {})
+    observed_profile = {
+        "kind": payload.get("kind"),
+        "toolchain_version": toolchain.get("version"),
+        "toolchain_sha256": toolchain.get("sha256"),
+        "tlc_timeout_seconds_per_config": limits.get(
+            "tlc_timeout_seconds_per_config"
+        ),
+        "workers": limits.get("workers"),
+        "max_heap_mb": limits.get("max_heap_mb"),
+    }
+    profile_compliant = (
+        observed_profile == GENEROUS_SIMPLE_PROFILE
+        and toolchain.get("pinned") is True
+        and payload.get("diagnostic_only") is True
+        and payload.get("official_pass", "missing") is None
+    )
+    gates = payload.get("gates", {})
+    gate_states = {
+        name: _gate_state(gates.get(name)) for name in SIMPLE_GATE_NAMES
+    }
+    reasons: list[str] = []
+    if not profile_compliant:
+        reasons.append("profile_mismatch")
+    if payload.get("artifact_validation", {}).get("valid") is not True:
+        reasons.append("package_invalid")
+
+    sany = payload.get("sany", {})
+    if sany.get("timed_out") is True:
+        reasons.append("sany_timeout")
+    elif sany.get("passed") is not True:
+        reasons.append("sany_failed")
+
+    tlc = payload.get("tlc", [])
+    if not isinstance(tlc, list) or not tlc:
+        reasons.append("tlc_not_attempted")
+    else:
+        if any(item.get("timed_out") is True for item in tlc):
+            reasons.append("tlc_timeout")
+        if any(
+            item.get("passed") is not True
+            and item.get("timed_out") is not True
+            for item in tlc
+        ):
+            reasons.append("tlc_nonzero")
+
+    if gates.get("basic_non_vacuity") is False:
+        reasons.append("basic_non_vacuity_failed")
+    if gates.get("action_coverage_observed") is False:
+        reasons.append("action_coverage_missing")
+    if gates.get("required_api") is None:
+        reasons.append("required_api_unavailable")
+    elif gates.get("required_api") is False:
+        reasons.append("required_api_mismatch")
+    if gates.get("required_action_reachability") is None:
+        reasons.append("required_action_reachability_not_run")
+    elif gates.get("required_action_reachability") is False:
+        reasons.append("required_action_reachability_failed")
+
+    failure_reasons = {
+        "package_invalid",
+        "sany_timeout",
+        "sany_failed",
+        "tlc_timeout",
+        "tlc_nonzero",
+        "required_api_mismatch",
+        "required_action_reachability_failed",
+    }
+    state = (
+        "fail"
+        if failure_reasons.intersection(reasons)
+        else ("partial" if reasons else "pass")
+    )
+    return {
+        "state": state,
+        "profile": {
+            "state": "generous_v1" if profile_compliant else "mismatch",
+            "compliant": profile_compliant,
+            "expected": GENEROUS_SIMPLE_PROFILE,
+            "observed": observed_profile,
+        },
+        "reason_codes": sorted(set(reasons)),
+        "gates": gate_states,
+    }
 
 
 def _frontier_reports(head_paths: set[str]) -> dict[str, list[dict[str, Any]]]:
@@ -348,10 +492,10 @@ def _record(
         blockers.append("missing_semantic_contract")
 
     simple_candidates = simple_reports.get(task_id, [])
-    simple = simple_candidates[-1] if simple_candidates else None
+    simple = _select_simple_report(task_id, simple_candidates)
     simple_payload = simple["payload"] if simple is not None else None
+    simple_outcome = _simple_diagnostic_outcome(simple_payload)
     simple_tlc = simple_payload.get("tlc", []) if simple_payload else []
-    simple_gates = simple_payload.get("gates", {}) if simple_payload else {}
     source_smoke_pass = bool(
         simple_payload
         and simple_payload.get("diagnostic_passed") is True
@@ -360,15 +504,6 @@ def _record(
         and simple_tlc
         and all(item.get("passed") is True for item in simple_tlc)
     )
-    simple_state = (
-        "fail"
-        if simple is not None
-        and (not source_smoke_pass or simple_gates.get("required_api") is False)
-        else ("partial" if source_smoke_pass else "not_run")
-    )
-    def simple_gate(name: str) -> str:
-        value = simple_gates.get(name)
-        return "pass" if value is True else ("fail" if value is False else "not_run")
 
     frontier_candidates = frontier_reports.get(task_id, [])
     frontier_runs = [
@@ -431,10 +566,6 @@ def _record(
     )
     replacement_required = not configs or not meaningful_property
     official_blockers = []
-    if not source_smoke_pass:
-        official_blockers.append("source_runtime_not_verified")
-    if simple_state != "pass":
-        official_blockers.append("simple_diagnostics_incomplete")
     if mechanical_state != "exact":
         official_blockers.append("mechanical_binding_not_exact")
     if identity_state != "exact_config_pass":
@@ -480,19 +611,11 @@ def _record(
                 "runtime_report": simple["report"] if simple is not None else None,
             },
             "simple_diagnostics": {
-                "state": simple_state,
+                "state": simple_outcome["state"],
                 "diagnostic_only": True,
-                "gates": {
-                    "package": simple_gate("package"),
-                    "sany": simple_gate("sany"),
-                    "original_tlc": simple_gate("original_tlc"),
-                    "required_api": simple_gate("required_api"),
-                    "action_coverage_observed": simple_gate(
-                        "action_coverage_observed"
-                    ),
-                    "required_action_reachability": "not_run",
-                    "basic_non_vacuity": simple_gate("basic_non_vacuity"),
-                },
+                "profile": simple_outcome["profile"],
+                "reason_codes": simple_outcome["reason_codes"],
+                "gates": simple_outcome["gates"],
                 "report": simple["report"] if simple is not None else None,
             },
             "frontier_diagnostics": {
@@ -550,6 +673,94 @@ def _record(
     }
 
 
+def _lifecycle_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
+    simple_states = Counter(
+        record["lifecycle"]["simple_diagnostics"]["state"]
+        for record in records
+    )
+    simple_profiles = Counter(
+        record["lifecycle"]["simple_diagnostics"]["profile"]["state"]
+        for record in records
+    )
+    simple_reasons = Counter(
+        reason
+        for record in records
+        for reason in record["lifecycle"]["simple_diagnostics"][
+            "reason_codes"
+        ]
+    )
+    simple_gates = {
+        name: Counter(
+            record["lifecycle"]["simple_diagnostics"]["gates"][name]
+            for record in records
+        )
+        for name in SIMPLE_GATE_NAMES
+    }
+    return {
+        "source_readiness": dict(
+            sorted(
+                Counter(
+                    record["lifecycle"]["source_readiness"]["state"]
+                    for record in records
+                ).items()
+            )
+        ),
+        "simple_diagnostics": {
+            "states": dict(sorted(simple_states.items())),
+            "profiles": dict(sorted(simple_profiles.items())),
+            "reason_codes": dict(sorted(simple_reasons.items())),
+            "gates": {
+                name: dict(sorted(counts.items()))
+                for name, counts in simple_gates.items()
+            },
+        },
+        "frontier_diagnostics": dict(
+            sorted(
+                Counter(
+                    record["lifecycle"]["frontier_diagnostics"]["state"]
+                    for record in records
+                ).items()
+            )
+        ),
+        "mechanical_binding": dict(
+            sorted(
+                Counter(
+                    record["lifecycle"]["mechanical_binding"]["state"]
+                    for record in records
+                ).items()
+            )
+        ),
+        "exact_source_identity": dict(
+            sorted(
+                Counter(
+                    record["lifecycle"]["exact_source_identity"]["state"]
+                    for record in records
+                ).items()
+            )
+        ),
+        "calibration": dict(
+            sorted(
+                Counter(
+                    record["lifecycle"]["calibration"]["state"]
+                    for record in records
+                ).items()
+            )
+        ),
+        "replacement": dict(
+            sorted(
+                Counter(
+                    record["lifecycle"]["replacement"]["state"]
+                    for record in records
+                ).items()
+            )
+        ),
+        "official_eligible": sum(
+            record["lifecycle"]["official_score"]["eligible"]
+            for record in records
+        ),
+    }
+
+
 def validate_inventory(data: dict[str, Any]) -> None:
     records = data["tasks"]
     task_ids = [record["task_id"] for record in records]
@@ -567,38 +778,6 @@ def validate_inventory(data: dict[str, Any]) -> None:
     release_blockers = Counter(
         blocker for record in records for blocker in record["release_blockers"]
     )
-    lifecycle = {
-        "source_readiness": Counter(
-            record["lifecycle"]["source_readiness"]["state"]
-            for record in records
-        ),
-        "simple_diagnostics": Counter(
-            record["lifecycle"]["simple_diagnostics"]["state"]
-            for record in records
-        ),
-        "frontier_diagnostics": Counter(
-            record["lifecycle"]["frontier_diagnostics"]["state"]
-            for record in records
-        ),
-        "mechanical_binding": Counter(
-            record["lifecycle"]["mechanical_binding"]["state"]
-            for record in records
-        ),
-        "exact_source_identity": Counter(
-            record["lifecycle"]["exact_source_identity"]["state"]
-            for record in records
-        ),
-        "calibration": Counter(
-            record["lifecycle"]["calibration"]["state"] for record in records
-        ),
-        "replacement": Counter(
-            record["lifecycle"]["replacement"]["state"] for record in records
-        ),
-        "official_eligible": sum(
-            record["lifecycle"]["official_score"]["eligible"]
-            for record in records
-        ),
-    }
     expected_summary = {
         "tasks": len(records),
         "by_classification": {
@@ -608,10 +787,7 @@ def validate_inventory(data: dict[str, Any]) -> None:
             label: blockers[label] for label in BLOCKER_ORDER if blockers[label]
         },
         "release_blockers": dict(sorted(release_blockers.items())),
-        "lifecycle": {
-            key: dict(sorted(value.items())) if isinstance(value, Counter) else value
-            for key, value in lifecycle.items()
-        },
+        "lifecycle": _lifecycle_summary(records),
     }
     if data["summary"] != expected_summary:
         raise ValueError("inventory summary does not match task records")
@@ -659,41 +835,9 @@ def build_inventory(root: Path = ROOT) -> dict[str, Any]:
     release_blockers = Counter(
         blocker for record in records for blocker in record["release_blockers"]
     )
-    lifecycle = {
-        "source_readiness": Counter(
-            record["lifecycle"]["source_readiness"]["state"]
-            for record in records
-        ),
-        "simple_diagnostics": Counter(
-            record["lifecycle"]["simple_diagnostics"]["state"]
-            for record in records
-        ),
-        "frontier_diagnostics": Counter(
-            record["lifecycle"]["frontier_diagnostics"]["state"]
-            for record in records
-        ),
-        "mechanical_binding": Counter(
-            record["lifecycle"]["mechanical_binding"]["state"]
-            for record in records
-        ),
-        "exact_source_identity": Counter(
-            record["lifecycle"]["exact_source_identity"]["state"]
-            for record in records
-        ),
-        "calibration": Counter(
-            record["lifecycle"]["calibration"]["state"] for record in records
-        ),
-        "replacement": Counter(
-            record["lifecycle"]["replacement"]["state"] for record in records
-        ),
-        "official_eligible": sum(
-            record["lifecycle"]["official_score"]["eligible"]
-            for record in records
-        ),
-    }
     data = {
-        "schema_version": "2.0",
-        "inventory_version": "semantic-readiness-150-v2",
+        "schema_version": "2.1",
+        "inventory_version": "semantic-readiness-150-v3",
         "generated_at": GENERATED_AT,
         "source_slate": {
             "path": slate_relative,
@@ -735,14 +879,7 @@ def build_inventory(root: Path = ROOT) -> dict[str, Any]:
                 label: blockers[label] for label in BLOCKER_ORDER if blockers[label]
             },
             "release_blockers": dict(sorted(release_blockers.items())),
-            "lifecycle": {
-                key: (
-                    dict(sorted(value.items()))
-                    if isinstance(value, Counter)
-                    else value
-                )
-                for key, value in lifecycle.items()
-            },
+            "lifecycle": _lifecycle_summary(records),
         },
         "tasks": records,
     }
