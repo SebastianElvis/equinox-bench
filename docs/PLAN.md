@@ -878,6 +878,11 @@ the entire benchmark is finished.
   reclamation sources above, three of the 13 open registry slots now have
   strict replacements ready for import. Ten remain: six weak-memory, three
   Byzantine, and one coordination task.
+- [x] Import the exact 2021 Alexander dual-write vector-clock package with its
+  pinned CommunityModules dependency, two licenses, structured NL prompt, and
+  rationale. Package and SANY checks pass. The diagnostic TLC run reproduces
+  the upstream intended eventual-consistency counterexample with 325 generated
+  and 201 distinct states; this is retained as a source result, not repaired.
 - [x] Link simple diagnostic reports into the lifecycle registry. The TCP row
   now records package, SANY, original TLC, non-vacuity, and observed coverage
   separately. Required API now passes; required-action reachability remains an
