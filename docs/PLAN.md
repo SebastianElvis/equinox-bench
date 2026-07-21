@@ -1069,6 +1069,13 @@ the entire benchmark is finished.
   `NoIterationFault` witness and is recorded as an expected negative control.
   Their mechanical contracts remain unvalidated until exact bidirectional
   identity checks pass.
+- [x] Import UNOdb OLC upsert/erase and the Bengal STM scheduler from the
+  fresh audit. Both packages preserve exact licensed upstream files and finite
+  configs, provide source-grounded prompts and task rationales, and pass the
+  generous simple evaluator. UNOdb exhausts 3,592 distinct states with all 18
+  declared actions observed. Bengal exhausts 1,900,552 distinct states; its
+  exact safety config disables aborts, so retry-only action reachability stays
+  an explicit semantic-calibration TODO rather than an inferred failure.
 - [x] Complete the second transaction/storage and memory-reclamation GitHub
   search. The human-authored Succinct Atomic Swap model and the minimalstdlib
   lock-free skip-list reclamation model pass every strict source gate with
