@@ -808,6 +808,10 @@ the entire benchmark is finished.
   identity control passed both directions with 4,388 generated states, 1,182
   distinct states, and depth 14. The original package/SANY/TLC smoke check also
   passed and remains diagnostic only.
+- [x] Upgrade `aiorwlock-current-production` from a legacy identity pass to the
+  exact-config policy. Its unchanged upstream `Spec`, `Task = {t1, t2}` scope,
+  `LockInit`, and `Next` exhaust in both directions with 52 generated states,
+  17 distinct states, and depth 5.
 - [x] Replace the coarse semantic-readiness classification with independent
   per-task lifecycle axes and hash-linked evidence. Do not infer calibration
   from artifact presence. The first v2 snapshot records 74 contracts, 65
