@@ -10,6 +10,7 @@ from pydantic import Field
 
 from .agents import DEFAULT_MODELS, AgentKind, AgentLimits
 from .breadth_agents import BreadthAgentRunResult, run_breadth_agent
+from .host_lock import exclusive_host_probe_lock
 from .models import StrictModel
 
 
@@ -371,13 +372,14 @@ def run_semantic_sidecar(
         "--timeout-seconds",
         str(timeout_seconds),
     ]
-    completed = subprocess.run(
-        command,
-        check=False,
-        capture_output=True,
-        text=True,
-        timeout=timeout_seconds + 30,
-    )
+    with exclusive_host_probe_lock():
+        completed = subprocess.run(
+            command,
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=timeout_seconds + 30,
+        )
     try:
         payload = json.loads(completed.stdout)
     except json.JSONDecodeError as exc:

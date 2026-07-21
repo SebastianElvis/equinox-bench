@@ -9,20 +9,23 @@ verdict.
 from __future__ import annotations
 
 import argparse
-import fcntl
 import hashlib
 import json
-import os
 import re
 import shutil
 import subprocess
 import tempfile
-from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
 from typing import Any, Callable, Sequence
 
 import yaml
+
+from tla_agent_bench.host_lock import (
+    DEFAULT_HOST_PROBE_LOCK,
+    HOST_PROBE_LOCK_ENV,
+    exclusive_host_probe_lock,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -89,33 +92,6 @@ ALL_PARSER_SUPPORTED_SURFACES_MODE = (
 AUDITED_TIMEOUT_RETRY_MODE = (
     "frozen_sany_clean_timeout_only_max_120_seconds_v1"
 )
-HOST_PROBE_LOCK_ENV = "TLABENCH_GOLD_PROBE_LOCK"
-DEFAULT_HOST_PROBE_LOCK = Path("/tmp/tla-agent-bench-gold-probe.lock")
-
-
-@contextmanager
-def exclusive_host_probe_lock(path: Path | None = None):
-    """Serialize resource-sensitive semantic probes on one evaluator host.
-
-    Docker CPU quotas cap each container but do not reserve host capacity. Two
-    simultaneous 8-CPU TLC containers can therefore turn a semantic timeout
-    into a host-contention artifact. POSIX advisory locks are released by the
-    kernel if a probe exits or is killed, so queued invocations cannot leave a
-    stale ownership record behind.
-    """
-
-    lock_path = path or Path(
-        os.environ.get(HOST_PROBE_LOCK_ENV, str(DEFAULT_HOST_PROBE_LOCK))
-    )
-    lock_path.parent.mkdir(parents=True, exist_ok=True)
-    with lock_path.open("a+", encoding="utf-8") as handle:
-        fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
-        try:
-            yield lock_path
-        finally:
-            fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
-
-
 def sha256(content: bytes) -> str:
     return hashlib.sha256(content).hexdigest()
 
