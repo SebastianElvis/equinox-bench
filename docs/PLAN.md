@@ -961,6 +961,12 @@ the entire benchmark is finished.
   composes canonical safety `Spec` with temporal obligations. The Byzantine
   Paxos exact-config retry stopped at this infrastructure gap; no semantic
   failure is recorded and the upstream specification remains unchanged.
+- [x] Extend exact-config binding to unchanged TLC configurations that declare
+  `INIT` and `NEXT` directly instead of `SPECIFICATION`. The adapter accepts
+  exactly one identifier-only directive of each kind, resolves both through
+  the pinned imported module closure, and retains exact state/action
+  constraints. This is an evaluator adapter, not a source repair, and unlocks
+  direct binding for several upstream packages that TLC already supports.
 - [x] Replace the coarse semantic-readiness classification with independent
   per-task lifecycle axes and hash-linked evidence. Do not infer calibration
   from artifact presence. The first v2 snapshot records 74 contracts, 65

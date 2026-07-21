@@ -1211,6 +1211,59 @@ def _configured_specification_evidence(config_text: str) -> dict[str, Any]:
     return matches[0]
 
 
+def _configured_init_next_evidence(config_text: str) -> dict[str, Any]:
+    """Return one exact identifier-only ``INIT`` and ``NEXT`` pair."""
+
+    stripped_lines = _strip_tla_comments_and_strings(config_text).splitlines()
+    original_lines = config_text.splitlines()
+
+    def one_directive(keyword: str) -> dict[str, Any]:
+        matches: list[dict[str, Any]] = []
+        for line_number, line in enumerate(stripped_lines, start=1):
+            same_line = re.fullmatch(
+                rf"\s*{keyword}\s+([A-Za-z][A-Za-z0-9_]*)\s*", line
+            )
+            if same_line is not None:
+                matches.append(
+                    {
+                        "name": same_line.group(1),
+                        "directive_line": line_number,
+                        "name_line": line_number,
+                        "text": original_lines[line_number - 1].strip(),
+                    }
+                )
+                continue
+            if re.fullmatch(rf"\s*{keyword}\s*", line):
+                if line_number >= len(stripped_lines):
+                    raise ValueError(f"configured {keyword} has no operator name")
+                continuation = re.fullmatch(
+                    r"\s*([A-Za-z][A-Za-z0-9_]*)\s*",
+                    stripped_lines[line_number],
+                )
+                if continuation is None:
+                    raise ValueError(
+                        f"configured {keyword} continuation must name one identifier"
+                    )
+                matches.append(
+                    {
+                        "name": continuation.group(1),
+                        "directive_line": line_number,
+                        "name_line": line_number + 1,
+                        "text": original_lines[line_number - 1].strip(),
+                        "name_text": original_lines[line_number].strip(),
+                    }
+                )
+            elif re.match(rf"\s*{keyword}\b", line):
+                raise ValueError(f"configured {keyword} must name one identifier")
+        if len(matches) != 1:
+            raise ValueError(
+                f"config must contain exactly one {keyword} directive"
+            )
+        return matches[0]
+
+    return {"mode": "init_next", "init": one_directive("INIT"), "next": one_directive("NEXT")}
+
+
 def _configured_constraint_evidence(config_text: str) -> dict[str, Any]:
     """Return exact identifier-only state and action constraint directives."""
 
@@ -1578,31 +1631,52 @@ def infer_audited_configured_spec_aliases(
         raise ValueError(f"{probe['task_id']}: source hash drift")
     if sha256(config_bytes) != probe["config_sha256"]:
         raise ValueError(f"{probe['task_id']}: config hash drift")
-    configured = _configured_specification_evidence(config_bytes.decode("utf-8"))
-    inventory = _imported_module_inventory(probe, root=root)
+    config_text = config_bytes.decode("utf-8")
+    configured_mode = "specification"
     try:
-        body, definition = _root_operator_body(
-            _outer_module_text(source_bytes.decode("utf-8")), configured["name"]
-        )
+        configured = _configured_specification_evidence(config_text)
     except ValueError as error:
-        if "not one root nullary operator" not in str(error):
+        if str(error) != "config must contain exactly one SPECIFICATION directive":
             raise
-        body, definition = _exported_configured_spec_body(
+        configured = _configured_init_next_evidence(config_text)
+        configured_mode = "init_next"
+    inventory = _imported_module_inventory(probe, root=root)
+    if configured_mode == "specification":
+        try:
+            body, definition = _root_operator_body(
+                _outer_module_text(source_bytes.decode("utf-8")), configured["name"]
+            )
+        except ValueError as error:
+            if "not one root nullary operator" not in str(error):
+                raise
+            body, definition = _exported_configured_spec_body(
+                probe,
+                configured["name"],
+                root=root,
+                inventory=inventory,
+            )
+        body, definition = _resolve_configured_spec_alias_chain(
             probe,
-            configured["name"],
+            body,
+            definition,
             root=root,
             inventory=inventory,
         )
-    body, definition = _resolve_configured_spec_alias_chain(
-        probe,
-        body,
-        definition,
-        root=root,
-        inventory=inventory,
-    )
-    init_path, next_path = _decompose_spec_body(body)
-    exported_definition = definition.get("mode") == EXPORTED_CONFIGURED_SPEC_MODE
-    assignments = _constant_assignment_evidence(config_bytes.decode("utf-8"))
+        init_path, next_path = _decompose_spec_body(body)
+        exported_definition = definition.get("mode") == EXPORTED_CONFIGURED_SPEC_MODE
+    else:
+        init_path = [configured["init"]["name"]]
+        next_path = [configured["next"]["name"]]
+        definition = {
+            "mode": "configured_init_next_directives",
+            "init": configured["init"],
+            "next": configured["next"],
+        }
+        # TLC resolves INIT/NEXT names through the imported module closure.
+        # Let the audited resolver do the same, while still requiring one exact
+        # pinned declaration for each path.
+        exported_definition = True
+    assignments = _constant_assignment_evidence(config_text)
     behavior_substitutions: dict[str, str] = {}
     substitution_evidence: list[dict[str, Any]] = []
 
@@ -1668,7 +1742,7 @@ def infer_audited_configured_spec_aliases(
     init_path, init_resolution = configured_behavior_path("init", init_path)
     next_path, next_resolution = configured_behavior_path("next", next_path)
     configured_constraints = (
-        _configured_constraint_evidence(config_bytes.decode("utf-8"))
+        _configured_constraint_evidence(config_text)
         if include_configured_semantics
         else {"state": [], "action": []}
     )
@@ -1712,7 +1786,15 @@ def infer_audited_configured_spec_aliases(
         "config": {
             "local_path": probe["config_local_path"],
             "sha256": probe["config_sha256"],
-            "specification": configured,
+            **(
+                {"specification": configured}
+                if configured_mode == "specification"
+                else {
+                    "behavior_mode": configured_mode,
+                    "init": configured["init"],
+                    "next": configured["next"],
+                }
+            ),
         },
         "specification_definition": definition,
         "operators": {"init": init_resolution, "next": next_resolution},

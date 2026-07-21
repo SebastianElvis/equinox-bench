@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import importlib.util
+import json
 from pathlib import Path
 
 import pytest
@@ -345,3 +346,23 @@ def test_late_exact_config_binding_failure_is_neutral(monkeypatch) -> None:
     assert task["error_code"] == "exact_config_setup_unsupported"
     assert task["semantic_pass"] is None
     assert task["official_pass"] is None
+
+
+def test_exact_config_accepts_direct_init_next_directives() -> None:
+    module = _module()
+    report = json.loads(
+        (
+            ROOT
+            / "registry/declared-surface-one-shot-primary-backup-replication-exact-config-v1.json"
+        ).read_text(encoding="utf-8")
+    )
+    aliases, evidence = module.infer_audited_configured_spec_aliases(
+        report["tasks"][0], include_configured_semantics=True
+    )
+
+    assert aliases["oracle_init_operator_path"] == ["Init"]
+    assert aliases["oracle_next_operator_path"] == ["Next"]
+    assert evidence["config"]["behavior_mode"] == "init_next"
+    assert evidence["specification_definition"]["mode"] == (
+        "configured_init_next_directives"
+    )
