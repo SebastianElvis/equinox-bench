@@ -1,0 +1,15 @@
+schema_version: '1.0'
+oracle_module: MC
+candidate_module: Solution
+constants: []
+variables:
+- readers
+- writers
+- waiting
+config_scope_operators:
+  n: '3'
+exported_constant_substitutions:
+  NumActors: n
+init_operator: Init
+next_operator: Next
+allow_stuttering: true

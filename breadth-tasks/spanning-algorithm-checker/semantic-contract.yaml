@@ -1,0 +1,18 @@
+schema_version: '1.0'
+oracle_module: MC_spanning
+candidate_module: Solution
+constants:
+- NoPrnt
+- Proc
+- root
+variables:
+- prnt
+- rpt
+- msg
+config_scope_operators:
+  Neighbors: '{<<1, 2>>, <<1, 3>>}'
+exported_constant_substitutions:
+  nbrs: Neighbors
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
