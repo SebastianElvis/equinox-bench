@@ -703,6 +703,11 @@ the entire benchmark is finished.
   check only types, and four enable no correctness property.
 - [x] The known replacement lower bound is 26. This includes the 15 earlier
   semantic gaps plus 11 tasks exposed by the property audit.
+- [x] The quota-preserving replacement plan is frozen for all 26 known slots.
+  Four ready candidates are assigned for import and 22 category-specific
+  source searches remain open.
+- [ ] Import and validate Julia scheduler wakeup, cf1s consensus, nbacg atomic
+  commit, and SDP coordination before changing the scored slate.
 - [x] All 153 selected packages have structured source-grounded NL prompts
   with exact observable interfaces and pinned provenance.
 - [x] Prompt-readiness validation enforces the ten-section NL contract and
