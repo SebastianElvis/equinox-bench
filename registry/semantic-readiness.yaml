@@ -47,11 +47,11 @@ summary:
       not_recorded: 149
     mechanical_binding:
       absent: 76
-      exact: 1
-      present_unvalidated: 73
+      exact: 2
+      present_unvalidated: 72
     exact_source_identity:
-      exact_config_pass: 1
-      legacy_pass_needs_exact_config_review: 65
+      exact_config_pass: 2
+      legacy_pass_needs_exact_config_review: 64
       not_run: 84
     calibration:
       not_started: 150
@@ -112,29 +112,29 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id001
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-configured-spec-first10-v1.json
-        sha256: 2b9f1ed4874820093e28bb99c9dadd01c52e589edbd8960c2e5b86bf438af2bf
+        path: registry/declared-surface-aiorwlock-exact-config-v1.json
+        sha256: 95bdb1253ec4bfc35487325f52da67e8eb525afc33cdb5b1fe50fd82a9d4501c
       directions:
         candidate_behavior_in_oracle:
           depth: 5
           distinct_states: 17
-          duration_seconds: 0.6407275000000254
+          duration_seconds: 0.8137858339998729
           states_generated: 52
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 5
           distinct_states: 17
-          duration_seconds: 0.6281230010000058
+          duration_seconds: 0.869715584000005
           states_generated: 52
           verdict: pass
     calibration:
@@ -150,8 +150,6 @@ tasks:
       blockers:
       - source_runtime_not_verified
       - simple_diagnostics_incomplete
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: alpha-memory-barrier
   domain: concurrent
