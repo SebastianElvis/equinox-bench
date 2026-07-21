@@ -129,12 +129,33 @@ phase.
 
 ## Observable interface
 
-Expose all supplied bounds and the state components described above. Keep
-separate named transitions for starting each operation, the insert phases, the
-remove phases, normal and assisting find, garbage collection, read-section
-entry and exit, epoch checks, and reclamation. Also expose the general and
-remove-only initial states, ordinary and fair behaviors, safety checks, and
-liveness checks.
+Expose constants `Keys`, `Threads`, `Cpus`, `MaxLevels`, `MaxRetryTicks`,
+`MaxEpoch`, `EpochLag`, and `MaxReadDepth`. Expose variables `present`, `tomb`,
+`retired`, `fullyUnlinked`, `retiredAt`, `globalEpoch`, `readerDepth`,
+`readerEpoch`, `pc`, `op`, `opKey`, `level`, and `retryTick`.
+
+Expose nullary operators `vars`, `PcStates`, `Ops`, `TypeOK`, `Init`,
+`InitRemoveScenario`, `Next`, `Spec`, `SpecFair`, `SpecRemoveFair`,
+`StateConsistency`, `FullyUnlinkedSubsetRetired`, `TombDisjointFromRetired`,
+`InterruptReentrancySafe`, `EventuallyIdle`, `ActiveOpsEventuallyFinish`,
+`RemoveBottomEventuallyIdle`, `RemoveOpsEventuallyFinish`,
+`RemoveNoMarkLivelock`, and `EpochBounded`.
+
+Expose unary operators `cpu_of(t)`, `TickRetry(t)`, `ResetRetry(t)`,
+`EnterRead(t)`, `ExitRead(t)`, `FinishOpCore(t)`, `FinishOp(t)`,
+`CanAdvanceEpoch(callerCpu)`, `ReclaimableNodes(epoch)`,
+`AdvanceAndReclaim(callerCpu)`, `RetireKey(k)`, `InsertFindReject(t)`,
+`InsertFindMiss(t)`, `InsertLink0Success(t)`, `InsertLink0Fail(t)`,
+`InsertLink0Abort(t)`, `InsertUpperFinish(t)`,
+`RemoveFindMissOrSoftDeleted(t)`, `RemoveFindHit(t)`,
+`RemoveMarkProgress(t)`, `RemoveMarkGotoRetry(t)`,
+`RemoveBottomSuccess(t)`, `RemoveBottomStolenByOther(t)`,
+`RemoveBottomRetryContinue(t)`, `RemoveBottomRetryRestart(t)`,
+`FindScanNoAssist(t)`, `FindScanAssist(t)`, `GcStep(t)`, `ThreadStep(t)`, and
+`RemoveThreadStep(t)`.
+
+Expose binary operators `CanReclaim(callerCpu, epoch)`, `StartInsert(t, k)`,
+`StartRemove(t, k)`, `StartFind(t, k)`, and `StartGc(t, k)`.
 
 Auxiliary state is allowed, but it must not change visible behavior.
 

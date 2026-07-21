@@ -1291,6 +1291,12 @@ the entire benchmark is finished.
   reachability failures stay diagnostic-only and do not become source defects.
   Source runtime readiness remains based on package, SANY, and TLC execution.
   Five source replacements and all 150 calibration decisions remain open.
+- [x] Bind the SafeAtomic checksum-sidecar and Minimalstdlib lock-free skip-list
+  tasks to their exact upstream configurations. SafeAtomic passes both
+  directions with 259 distinct states and depth 9. The skip-list passes both
+  directions with 12,487 distinct states and depth 55. Prompt changes only
+  replace vague API text with exact names and arities from the pinned source;
+  no protocol behavior, property, or finite scope was added.
 - [x] The fast-fill phase is complete: all 150 selected tasks are source-ready
   and all source-ineligible placeholders are replaced. Run the first complete
   pass@1 immediately after all exact semantic bindings are validated, and

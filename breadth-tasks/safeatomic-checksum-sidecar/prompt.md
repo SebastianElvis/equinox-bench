@@ -79,8 +79,11 @@ values that may change after verification.
 
 ## Observable Interface
 
-Expose all twelve constants and all eight variables named above. Expose
-operators `TargetStates`, `ChecksumStates`, `ReadStates`, `VerifyStates`,
+Expose constants `Old`, `New`, `Corrupt`, `NoChecksum`, `OldHash`, `NewHash`,
+`WrongHash`, `NoRead`, `NotChecked`, `Match`, and `Mismatch`. Expose variables
+`target`, `checksum`, `lastRead`, `verifyResult`, `verifiedTarget`,
+`verifiedChecksum`, `writeSuccess`, and `checksumWriteSuccess`. Expose operators
+`TargetStates`, `ChecksumStates`, `ReadStates`, `VerifyStates`,
 `vars`, `Init`, `WriteTargetNew`, `WriteChecksumNew`,
 `CrashAfterTargetBeforeChecksum`, `CorruptTarget`, `CorruptChecksum`,
 `ReadTarget`, `VerifyChecksum`, `Next`, `Spec`, `TypeInvariant`,

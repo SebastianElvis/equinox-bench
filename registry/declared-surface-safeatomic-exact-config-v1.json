@@ -1,0 +1,258 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": false,
+    "audited_config_binding_retry": true,
+    "audited_configured_spec_alias_retry": true,
+    "audited_exact_config_semantics": true,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "audited_timeout_retry": false,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "configured_spec_alias_policy": "source_grounded_configured_spec_alias_v1",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_retry_policy": "disabled",
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-22",
+  "official_pass": null,
+  "probe_version": "safeatomic-exact-config-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "330e18c4c3a94ea9ec4ce118989fedd84c43bcd902bf0c4a12cd9ee551432303",
+    "classification": null,
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "explicit_task_ids": [
+      "safeatomic-checksum-sidecar"
+    ],
+    "frozen_input": null,
+    "frozen_input_sha256": null,
+    "frozen_task_ids": null,
+    "init_next_resolution_policy": "source_grounded_configured_spec_alias_v1",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "explicit_named_parser_supported_no_contract_surfaces_v1"
+  },
+  "summary": {
+    "by_classification": {
+      "pass": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "candidate_action_constraints": [],
+      "candidate_init_operator_path": [
+        "Init"
+      ],
+      "candidate_next_operator_path": [
+        "Next"
+      ],
+      "candidate_state_constraints": [],
+      "classification": "pass",
+      "config_binding_evidence": {
+        "assignments": [],
+        "config_local_path": "upstream/formal/SafeAtomicChecksum.cfg",
+        "config_sha256": "b89d30dcd3dc900ee094e79f6575bb761d05a153f6a1b98efbca794c8056d0f3",
+        "direct_local_modules": [],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "SafeAtomicChecksum",
+            "source_path": "breadth-tasks/safeatomic-checksum-sidecar/upstream/formal/SafeAtomicChecksum.tla",
+            "source_sha256": "448f34c029763e8f4236a0ae2d808462754c0ce7543865f1a3d2b137ac029183"
+          }
+        ],
+        "scanned_local_modules": [
+          {
+            "module": "SafeAtomicChecksum",
+            "source_path": "breadth-tasks/safeatomic-checksum-sidecar/upstream/formal/SafeAtomicChecksum.tla",
+            "source_sha256": "448f34c029763e8f4236a0ae2d808462754c0ce7543865f1a3d2b137ac029183"
+          }
+        ],
+        "source_path": "breadth-tasks/safeatomic-checksum-sidecar/upstream/formal/SafeAtomicChecksum.tla",
+        "source_sha256": "448f34c029763e8f4236a0ae2d808462754c0ce7543865f1a3d2b137ac029183"
+      },
+      "config_local_path": "upstream/formal/SafeAtomicChecksum.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_substitutions": {},
+      "config_sha256": "b89d30dcd3dc900ee094e79f6575bb761d05a153f6a1b98efbca794c8056d0f3",
+      "config_upstream_path": "formal/SafeAtomicChecksum.cfg",
+      "configured_behavior_substitutions": {},
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/formal/SafeAtomicChecksum.cfg",
+          "sha256": "b89d30dcd3dc900ee094e79f6575bb761d05a153f6a1b98efbca794c8056d0f3",
+          "specification": {
+            "directive_line": 14,
+            "line": 14,
+            "name": "Spec",
+            "name_line": 14,
+            "text": "SPECIFICATION Spec"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 7465,
+            "local_path": "breadth-tasks/safeatomic-checksum-sidecar/upstream/formal/SafeAtomicChecksum.tla",
+            "module": "SafeAtomicChecksum",
+            "sha256": "448f34c029763e8f4236a0ae2d808462754c0ce7543865f1a3d2b137ac029183"
+          }
+        ],
+        "operators": {
+          "init": {
+            "module": "SafeAtomicChecksum",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 55,
+            "source_path": "breadth-tasks/safeatomic-checksum-sidecar/upstream/formal/SafeAtomicChecksum.tla",
+            "source_sha256": "448f34c029763e8f4236a0ae2d808462754c0ce7543865f1a3d2b137ac029183",
+            "source_text": "Init =="
+          },
+          "next": {
+            "module": "SafeAtomicChecksum",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 134,
+            "source_path": "breadth-tasks/safeatomic-checksum-sidecar/upstream/formal/SafeAtomicChecksum.tla",
+            "source_sha256": "448f34c029763e8f4236a0ae2d808462754c0ce7543865f1a3d2b137ac029183",
+            "source_text": "Next =="
+          }
+        },
+        "root": {
+          "module": "SafeAtomicChecksum",
+          "source_path": "breadth-tasks/safeatomic-checksum-sidecar/upstream/formal/SafeAtomicChecksum.tla",
+          "source_sha256": "448f34c029763e8f4236a0ae2d808462754c0ce7543865f1a3d2b137ac029183"
+        },
+        "specification_definition": {
+          "body_end_line": 148,
+          "line": 143,
+          "name": "Spec",
+          "text": "Spec == Init /\\ [][Next]_vars"
+        }
+      },
+      "constants": [
+        "Corrupt",
+        "Match",
+        "Mismatch",
+        "New",
+        "NewHash",
+        "NoChecksum",
+        "NoRead",
+        "NotChecked",
+        "Old",
+        "OldHash",
+        "WrongHash"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 9,
+          "distinct_states": 259,
+          "duration_seconds": 0.6327947920000003,
+          "states_generated": 1807,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 9,
+          "distinct_states": 259,
+          "duration_seconds": 0.720436334,
+          "states_generated": 1807,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "concurrent",
+      "error": null,
+      "exported_constant_substitutions": {},
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 34,
+        "candidate_sha256": "00f53e611a33dc10d87b01ed82afe2e53e4486d21f1fe15580d945b08aa0e2a0",
+        "from": "SafeAtomicChecksum",
+        "reversible_header_only": true,
+        "source_sha256": "448f34c029763e8f4236a0ae2d808462754c0ce7543865f1a3d2b137ac029183",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {},
+      "init_next_operator_evidence": null,
+      "manifest_path": "breadth-tasks/safeatomic-checksum-sidecar/breadth-task.yaml",
+      "module_name": "SafeAtomicChecksum",
+      "module_scoped_operator_overrides": {},
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 1,
+      "oracle_init_operator_path": [
+        "Init"
+      ],
+      "oracle_next_operator_path": [
+        "Next"
+      ],
+      "package_path": "breadth-tasks/safeatomic-checksum-sidecar",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANTS\n  Old         = Old\n  New         = New\n  Corrupt     = Corrupt\n  NoChecksum  = NoChecksum\n  OldHash     = OldHash\n  NewHash     = NewHash\n  WrongHash   = WrongHash\n  NoRead      = NoRead\n  NotChecked  = NotChecked\n  Match       = Match\n  Mismatch    = Mismatch",
+        "constants_only_sha256": "85a7d400e5fa79008b53e73e2307a8e3111b7c9107a458a6b39f8b2d8ea4827a",
+        "source_config_local_path": "upstream/formal/SafeAtomicChecksum.cfg",
+        "source_config_sha256": "b89d30dcd3dc900ee094e79f6575bb761d05a153f6a1b98efbca794c8056d0f3",
+        "source_config_upstream_path": "formal/SafeAtomicChecksum.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 7465,
+      "source_path": "breadth-tasks/safeatomic-checksum-sidecar/upstream/formal/SafeAtomicChecksum.tla",
+      "source_sha256": "448f34c029763e8f4236a0ae2d808462754c0ce7543865f1a3d2b137ac029183",
+      "surface_audit_evidence": {
+        "classification": "no_declared_surface_mentions",
+        "mode": "explicit_named_parser_supported_no_contract_surfaces_v1",
+        "parser": {
+          "issues": [],
+          "supported": true
+        },
+        "semantic_contract_present": false
+      },
+      "task_id": "safeatomic-checksum-sidecar",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "checksum",
+        "checksumWriteSuccess",
+        "lastRead",
+        "target",
+        "verifiedChecksum",
+        "verifiedTarget",
+        "verifyResult",
+        "writeSuccess"
+      ]
+    }
+  ]
+}

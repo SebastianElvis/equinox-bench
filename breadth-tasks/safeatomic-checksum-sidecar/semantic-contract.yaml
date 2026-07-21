@@ -1,0 +1,31 @@
+schema_version: '1.0'
+oracle_module: SafeAtomicChecksum
+candidate_module: Solution
+constants:
+- Corrupt
+- Match
+- Mismatch
+- New
+- NewHash
+- NoChecksum
+- NoRead
+- NotChecked
+- Old
+- OldHash
+- WrongHash
+variables:
+- checksum
+- checksumWriteSuccess
+- lastRead
+- target
+- verifiedChecksum
+- verifiedTarget
+- verifyResult
+- writeSuccess
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+oracle_init_operator_path:
+- Init
+oracle_next_operator_path:
+- Next
