@@ -607,9 +607,9 @@ weak-memory/non-weak-memory.
 
 Official runs use:
 
-- 45 minutes wall time;
-- 250,000 tokens;
-- 100 tool calls;
+- 60 minutes wall time;
+- 500,000 tokens;
+- 200 tool calls;
 - 8 CPUs and 16 GiB RAM;
 - local TLA+ documentation, SANY, TLC, and PlusCal translator;
 - no network access.
@@ -896,6 +896,12 @@ the entire benchmark is finished.
   require replacement. Exact identity does not override this audit: the
   spanning-algorithm source still requires replacement because its configured
   `TypeOK` fails.
+- [x] Raise the agent budget after the first Fable 5 exact-binding diagnostic.
+  Two of its first three candidates passed bounded semantic identity but used
+  258,448 and 272,954 accounted tokens, above the old 250,000-token limit.
+  Official and future construction runs therefore use 60 minutes, 500,000
+  tokens, and 200 tool calls. The CPU and memory limits remain 8 CPUs and
+  16 GiB because the attested Docker runtime exposes 10 CPUs and about 16 GiB.
 - [ ] Extend the general configured-spec adapter for a source `LiveSpec` that
   composes canonical safety `Spec` with temporal obligations. The Byzantine
   Paxos exact-config retry stopped at this infrastructure gap; no semantic

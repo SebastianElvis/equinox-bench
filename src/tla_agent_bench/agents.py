@@ -38,13 +38,19 @@ DEFAULT_MODELS = {
     AgentKind.CLAUDE: "claude-fable-5",
 }
 
+OFFICIAL_WALL_TIME_SECONDS = 3_600
+OFFICIAL_TOKEN_LIMIT = 500_000
+OFFICIAL_TOOL_CALL_LIMIT = 200
+OFFICIAL_CPUS = 8
+OFFICIAL_MEMORY_GB = 16
+
 
 class AgentLimits(StrictModel):
-    wall_time_seconds: int = Field(default=2700, ge=1)
-    token_limit: int = Field(default=250_000, ge=1)
-    tool_call_limit: int = Field(default=100, ge=1)
-    cpus: int = Field(default=8, ge=1)
-    memory_gb: int = Field(default=16, ge=1)
+    wall_time_seconds: int = Field(default=OFFICIAL_WALL_TIME_SECONDS, ge=1)
+    token_limit: int = Field(default=OFFICIAL_TOKEN_LIMIT, ge=1)
+    tool_call_limit: int = Field(default=OFFICIAL_TOOL_CALL_LIMIT, ge=1)
+    cpus: int = Field(default=OFFICIAL_CPUS, ge=1)
+    memory_gb: int = Field(default=OFFICIAL_MEMORY_GB, ge=1)
 
 
 class DockerResourceAttestation(StrictModel):
@@ -412,7 +418,7 @@ helper filenames listed in auxiliary_files when needed):
 
 For PlusCal, set mode to "pluscal". Do not copy task metadata into this file.
 
-Budgets: 45 minutes, 250,000 total tokens, 100 tool calls, 8 CPUs, 16 GB RAM.
+Budgets: 60 minutes, 500,000 total tokens, 200 tool calls, 8 CPUs, 16 GB RAM.
 
 --- protocol description ---
 

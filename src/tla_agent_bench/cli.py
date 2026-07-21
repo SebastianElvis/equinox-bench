@@ -8,7 +8,14 @@ from pathlib import Path
 from pydantic import ValidationError
 
 from .io import dump_json
-from .agents import AgentKind, AgentLimits, run_agent
+from .agents import (
+    OFFICIAL_TOKEN_LIMIT,
+    OFFICIAL_TOOL_CALL_LIMIT,
+    OFFICIAL_WALL_TIME_SECONDS,
+    AgentKind,
+    AgentLimits,
+    run_agent,
+)
 from .artifact_provenance import validate_artifact_provenance
 from .baselines import summarize_agent_runs
 from .breadth import import_breadth_task, validate_breadth_task
@@ -188,17 +195,17 @@ def _parser() -> argparse.ArgumentParser:
     run_breadth_cli_agent.add_argument(
         "--wall-time-seconds",
         type=int,
-        default=2700,
+        default=OFFICIAL_WALL_TIME_SECONDS,
     )
     run_breadth_cli_agent.add_argument(
         "--token-limit",
         type=int,
-        default=250_000,
+        default=OFFICIAL_TOKEN_LIMIT,
     )
     run_breadth_cli_agent.add_argument(
         "--tool-call-limit",
         type=int,
-        default=100,
+        default=OFFICIAL_TOOL_CALL_LIMIT,
     )
     run_breadth_cli_agent.add_argument("--jar", type=Path)
     run_breadth_cli_agent.add_argument(
@@ -250,17 +257,17 @@ def _parser() -> argparse.ArgumentParser:
     run_breadth_batch.add_argument(
         "--wall-time-seconds",
         type=int,
-        default=2700,
+        default=OFFICIAL_WALL_TIME_SECONDS,
     )
     run_breadth_batch.add_argument(
         "--token-limit",
         type=int,
-        default=250_000,
+        default=OFFICIAL_TOKEN_LIMIT,
     )
     run_breadth_batch.add_argument(
         "--tool-call-limit",
         type=int,
-        default=100,
+        default=OFFICIAL_TOOL_CALL_LIMIT,
     )
     run_breadth_batch.add_argument("--jar", type=Path)
     run_breadth_batch.add_argument(
@@ -294,9 +301,15 @@ def _parser() -> argparse.ArgumentParser:
     run_cli_agent.add_argument("--model")
     run_cli_agent.add_argument("--run-seed", type=int, default=1)
     run_cli_agent.add_argument("--results", type=Path, default=Path("results/baselines"))
-    run_cli_agent.add_argument("--wall-time-seconds", type=int, default=2700)
-    run_cli_agent.add_argument("--token-limit", type=int, default=250_000)
-    run_cli_agent.add_argument("--tool-call-limit", type=int, default=100)
+    run_cli_agent.add_argument(
+        "--wall-time-seconds", type=int, default=OFFICIAL_WALL_TIME_SECONDS
+    )
+    run_cli_agent.add_argument(
+        "--token-limit", type=int, default=OFFICIAL_TOKEN_LIMIT
+    )
+    run_cli_agent.add_argument(
+        "--tool-call-limit", type=int, default=OFFICIAL_TOOL_CALL_LIMIT
+    )
     run_cli_agent.add_argument("--jar", type=Path)
     run_cli_agent.add_argument("--evaluator-image", default="tla-agent-bench:local")
     run_cli_agent.add_argument("--no-score", action="store_true")

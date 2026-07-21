@@ -9,7 +9,12 @@ from typing import Any
 
 import yaml
 
-from .agents import _prompt_text
+from .agents import (
+    OFFICIAL_TOKEN_LIMIT,
+    OFFICIAL_TOOL_CALL_LIMIT,
+    OFFICIAL_WALL_TIME_SECONDS,
+    _prompt_text,
+)
 from .models import SubmissionManifest
 from .sandbox import redact_result, score_in_docker
 
@@ -90,8 +95,8 @@ def build_inspect_task(
         "\n\nWork offline. Write the final package under /workspace/submission. "
         "Do not stop after explaining it; create Solution.tla, Solution.cfg, "
         "submission.json, and any declared helper modules. You may use the local "
-        "TLA+ toolchain and documentation. The generation budget is 45 minutes, "
-        "250,000 tokens, and 100 tool calls."
+        "TLA+ toolchain and documentation. The generation budget is 60 minutes, "
+        "500,000 tokens, and 200 tool calls."
     )
 
     @scorer(metrics=[accuracy()])
@@ -152,12 +157,12 @@ def build_inspect_task(
         dataset=[sample],
         solver=solver,
         scorer=behavioral_scorer(),
-        token_limit=250_000,
-        time_limit=2_700,
-        message_limit=100,
+        token_limit=OFFICIAL_TOKEN_LIMIT,
+        time_limit=OFFICIAL_WALL_TIME_SECONDS,
+        message_limit=OFFICIAL_TOOL_CALL_LIMIT,
         fail_on_error=False,
         metadata={
-            "tool_call_limit": 100,
+            "tool_call_limit": OFFICIAL_TOOL_CALL_LIMIT,
             "cpus": 8,
             "memory_gb": 16,
             "network": "none",

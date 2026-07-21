@@ -28,6 +28,16 @@ from tla_agent_bench.agents import (
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def test_official_agent_defaults_are_generous() -> None:
+    limits = AgentLimits()
+
+    assert limits.wall_time_seconds == 3_600
+    assert limits.token_limit == 500_000
+    assert limits.tool_call_limit == 200
+    assert limits.cpus == 8
+    assert limits.memory_gb == 16
+
+
 def test_codex_usage_and_unique_tool_events() -> None:
     tracker = _UsageTracker(AgentKind.CODEX, "gpt-5.6-sol")
     events = [

@@ -285,3 +285,6 @@ def test_seed_parser_and_cli_dry_run_surface() -> None:
     assert args.slate == REPOSITORY / "registry/scored-slate.yaml"
     assert args.dry_run is True
     assert args.semantic is True
+    assert args.wall_time_seconds == 3_600
+    assert args.token_limit == 500_000
+    assert args.tool_call_limit == 200
