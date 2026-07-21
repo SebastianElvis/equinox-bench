@@ -18,10 +18,10 @@ def test_next_semantic_binding_audit_is_current_and_complete() -> None:
     report = yaml.safe_load(REPORT.read_text(encoding="utf-8"))
     assert report["policy"]["upstream_only"] is True
     assert report["policy"]["handwritten_transition_systems"] is False
-    assert report["summary"]["tasks_without_contract"] == 94
+    assert report["summary"]["tasks_without_contract"] == 93
     tasks = report["tasks"]
-    assert len(tasks) == len({task["task_id"] for task in tasks}) == 94
-    assert sum(report["summary"]["by_group"].values()) == 94
+    assert len(tasks) == len({task["task_id"] for task in tasks}) == 93
+    assert sum(report["summary"]["by_group"].values()) == 93
 
 
 def test_first_batch_has_only_unattempted_exact_upstream_surfaces() -> None:

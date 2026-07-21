@@ -12,15 +12,15 @@ policy:
   non_claim: Static binding triage only; exact evidence still requires semantic identity execution and
     normal promotion checks.
 summary:
-  tasks_without_contract: 94
+  tasks_without_contract: 93
   by_domain:
     concurrent: 23
-    distributed: 71
+    distributed: 70
   by_group:
     align_prompt_then_exact_direct_root: 12
     blocked_missing_upstream_config: 15
     config_binding_adapter_gap: 12
-    operator_resolution_adapter_gap: 32
+    operator_resolution_adapter_gap: 31
     retry_exact_configured_alias: 2
     retry_exact_direct_root: 21
 recommended_batches:
@@ -55,44 +55,23 @@ recommended_batches:
   name: operator_resolution_preflight
   task_ids:
   - phantom-read-copy-update-memory-safety
-  - snapshot-isolation-key-value-store
-  - spanning-algorithm-checker
   - disk-paxos-hdisk-synod
-  - readers-writers-lock
   - pingcap-resolved-ts
-  - dfinity-governance-ledger
-  - dfinity-sns-governance-ledger
-  - ccf-abstract-consensus
-  - dijkstra-mutex-four-processors
-  - single-lane-bridge-coordination
-  - dijkstra-mutual-exclusion
-  - chang-roberts-apalache-instance
   - nonblocking-atomic-commit
   - nonblocking-atomic-commit-state-model
   - dijkstra-scholten-termination-checker
-  - ewd687a-diffusing-termination
-  - echo-wave-checker
-  - sailfish-dag-consensus-checker
   - ewd840-json-trace-export
-  - practical-smr-multipaxos
-  - paxos-model-checker
-  - write-through-cache-refinement
   reason: Run the existing source-grounded SANY export preflight in source-size order; retain only uniquely
     exported Init/Next and inferred state.
-  count: 23
+  count: 7
   by_domain:
-    concurrent: 6
-    distributed: 17
+    concurrent: 1
+    distributed: 6
   by_category:
-    concurrent_data_structures: 1
-    concurrent_transactions_misc: 1
-    consensus_smr: 5
-    election_membership_clocks_snapshots_termination: 5
+    consensus_smr: 1
+    election_membership_clocks_snapshots_termination: 2
     memory_reclamation: 1
-    mutual_exclusion_locks: 2
-    reconfiguration_topology_coordination: 1
-    scheduling_work_stealing_barriers: 1
-    transactions_storage_replication_consistency: 6
+    transactions_storage_replication_consistency: 3
 - priority: 3
   name: config_binding_adapter_audit
   task_ids:
@@ -183,7 +162,9 @@ tasks:
   configured_spec_alias_exact: false
   config_bindings_exact: true
   group: operator_resolution_adapter_gap
-  prior_tracked_probes: []
+  prior_tracked_probes:
+  - report: registry/declared-surface-broad-first1-v1.json
+    outcome: timeout
   adapter_diagnostics:
     configured_spec_alias: 'configured specification is not one root nullary operator: Spec'
     config_bindings: null
@@ -197,7 +178,9 @@ tasks:
   configured_spec_alias_exact: false
   config_bindings_exact: false
   group: operator_resolution_adapter_gap
-  prior_tracked_probes: []
+  prior_tracked_probes:
+  - report: registry/declared-surface-broad-spanning-unbound-v1.json
+    outcome: infrastructure_error
   adapter_diagnostics:
     configured_spec_alias: 'configured specification is not one root nullary operator: Spec'
     config_bindings: 'ambiguous exported operator LHS: nbrs'
@@ -243,7 +226,9 @@ tasks:
   configured_spec_alias_exact: false
   config_bindings_exact: false
   group: operator_resolution_adapter_gap
-  prior_tracked_probes: []
+  prior_tracked_probes:
+  - report: registry/declared-surface-broad-readers-unbound-v1.json
+    outcome: infrastructure_error
   adapter_diagnostics:
     configured_spec_alias: 'configured specification is not one root nullary operator: Spec'
     config_bindings: 'ambiguous exported operator LHS: NumActors'
@@ -289,7 +274,9 @@ tasks:
   configured_spec_alias_exact: false
   config_bindings_exact: false
   group: operator_resolution_adapter_gap
-  prior_tracked_probes: []
+  prior_tracked_probes:
+  - report: registry/declared-surface-broad-governance-unbound-v1.json
+    outcome: infrastructure_error
   adapter_diagnostics:
     configured_spec_alias: 'configured specification is not one root nullary operator: Spec'
     config_bindings: 'config-only model-value name exists in another local module: User_Account_Ids (breadth-tasks/dfinity-governance-ledger/upstream/tla/governance-ledger/Governance.tla)'
@@ -303,7 +290,9 @@ tasks:
   configured_spec_alias_exact: false
   config_bindings_exact: true
   group: operator_resolution_adapter_gap
-  prior_tracked_probes: []
+  prior_tracked_probes:
+  - report: registry/declared-surface-broad-fifth1-v1.json
+    outcome: infrastructure_error
   adapter_diagnostics:
     configured_spec_alias: 'configured specification is not one root nullary operator: Spec'
     config_bindings: null
@@ -317,7 +306,9 @@ tasks:
   configured_spec_alias_exact: false
   config_bindings_exact: false
   group: operator_resolution_adapter_gap
-  prior_tracked_probes: []
+  prior_tracked_probes:
+  - report: registry/declared-surface-broad-ccf-unbound-v1.json
+    outcome: infrastructure_error
   adapter_diagnostics:
     configured_spec_alias: 'configured specification is not one root nullary operator: AbsSpec'
     config_bindings: 'exported operator substitution target lacks one reachable nullary definition: MCSeq'
@@ -347,7 +338,9 @@ tasks:
   configured_spec_alias_exact: false
   config_bindings_exact: false
   group: operator_resolution_adapter_gap
-  prior_tracked_probes: []
+  prior_tracked_probes:
+  - report: registry/declared-surface-broad-empty-constant-unbound-v1.json
+    outcome: infrastructure_error
   adapter_diagnostics:
     configured_spec_alias: configured SPECIFICATION continuation must name one identifier
     config_bindings: empty constant declaration
@@ -413,7 +406,9 @@ tasks:
   configured_spec_alias_exact: false
   config_bindings_exact: false
   group: operator_resolution_adapter_gap
-  prior_tracked_probes: []
+  prior_tracked_probes:
+  - report: registry/declared-surface-broad-bridge-unbound-v1.json
+    outcome: infrastructure_error
   adapter_diagnostics:
     configured_spec_alias: configured SPECIFICATION continuation must name one identifier
     config_bindings: 'exported operator substitution target must be one single-line definition: const_1615720459299213000'
@@ -427,24 +422,12 @@ tasks:
   configured_spec_alias_exact: false
   config_bindings_exact: false
   group: operator_resolution_adapter_gap
-  prior_tracked_probes: []
+  prior_tracked_probes:
+  - report: registry/declared-surface-broad-empty-constant2-unbound-v1.json
+    outcome: infrastructure_error
   adapter_diagnostics:
     configured_spec_alias: configured SPECIFICATION continuation must name one identifier
     config_bindings: empty constant declaration
-- task_id: chang-roberts-apalache-instance
-  domain: distributed
-  category: election_membership_clocks_snapshots_termination
-  surface_classification: partial_declared_surface_mentions
-  source_bytes: 727
-  imported_config_count: 1
-  textual_root_init_next: false
-  configured_spec_alias_exact: false
-  config_bindings_exact: true
-  group: operator_resolution_adapter_gap
-  prior_tracked_probes: []
-  adapter_diagnostics:
-    configured_spec_alias: config must contain exactly one SPECIFICATION directive
-    config_bindings: null
 - task_id: nonblocking-atomic-commit
   domain: distributed
   category: transactions_storage_replication_consistency
@@ -497,7 +480,9 @@ tasks:
   configured_spec_alias_exact: false
   config_bindings_exact: false
   group: operator_resolution_adapter_gap
-  prior_tracked_probes: []
+  prior_tracked_probes:
+  - report: registry/declared-surface-broad-empty-constant3-unbound-v1.json
+    outcome: infrastructure_error
   adapter_diagnostics:
     configured_spec_alias: 'configured specification is not one root nullary operator: Spec'
     config_bindings: empty constant declaration
@@ -511,7 +496,9 @@ tasks:
   configured_spec_alias_exact: false
   config_bindings_exact: false
   group: operator_resolution_adapter_gap
-  prior_tracked_probes: []
+  prior_tracked_probes:
+  - report: registry/declared-surface-broad-echo-unbound-v1.json
+    outcome: infrastructure_error
   adapter_diagnostics:
     configured_spec_alias: configured specification must begin with canonical Init /\ [][Next]_state decomposition
     config_bindings: 'exported operator substitution target has unaudited dependencies: N1 (a, b, c)'
@@ -525,7 +512,9 @@ tasks:
   configured_spec_alias_exact: false
   config_bindings_exact: true
   group: operator_resolution_adapter_gap
-  prior_tracked_probes: []
+  prior_tracked_probes:
+  - report: registry/declared-surface-broad-thirteenth1-v1.json
+    outcome: timeout
   adapter_diagnostics:
     configured_spec_alias: configured specification must begin with canonical Init /\ [][Next]_state decomposition
     config_bindings: null
@@ -621,7 +610,9 @@ tasks:
   configured_spec_alias_exact: false
   config_bindings_exact: false
   group: operator_resolution_adapter_gap
-  prior_tracked_probes: []
+  prior_tracked_probes:
+  - report: registry/declared-surface-broad-multipaxos-unbound-v1.json
+    outcome: infrastructure_error
   adapter_diagnostics:
     configured_spec_alias: 'configured specification is not one root nullary operator: Spec'
     config_bindings: 'ambiguous exported operator LHS: MaxBallot'
@@ -635,7 +626,9 @@ tasks:
   configured_spec_alias_exact: false
   config_bindings_exact: false
   group: operator_resolution_adapter_gap
-  prior_tracked_probes: []
+  prior_tracked_probes:
+  - report: registry/declared-surface-broad-paxos-unbound-v1.json
+    outcome: infrastructure_error
   adapter_diagnostics:
     configured_spec_alias: 'configured specification is not one root nullary operator: Spec'
     config_bindings: 'ambiguous exported operator LHS: Acceptor'
@@ -667,7 +660,9 @@ tasks:
   configured_spec_alias_exact: false
   config_bindings_exact: false
   group: operator_resolution_adapter_gap
-  prior_tracked_probes: []
+  prior_tracked_probes:
+  - report: registry/declared-surface-broad-cache-unbound-v1.json
+    outcome: infrastructure_error
   adapter_diagnostics:
     configured_spec_alias: 'configured specification is not one root nullary operator: Spec'
     config_bindings: 'exported operator substitution target has unaudited dependencies: MCInitMemInt (CHOOSE,
@@ -682,7 +677,9 @@ tasks:
   configured_spec_alias_exact: true
   config_bindings_exact: false
   group: config_binding_adapter_gap
-  prior_tracked_probes: []
+  prior_tracked_probes:
+  - report: registry/declared-surface-broad-etcd-unbound-v1.json
+    outcome: infrastructure_error
   adapter_diagnostics:
     configured_spec_alias: null
     config_bindings: 'exported operator substitution target lacks one reachable nullary definition: MCAddLearner'
