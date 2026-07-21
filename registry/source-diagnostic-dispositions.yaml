@@ -1,0 +1,461 @@
+schema_version: '1.0'
+generated_at: '2026-07-22'
+scope: Every selected task whose generous-v1 source diagnostic was not clean.
+diagnostic_only: true
+policy:
+  initial_profile:
+    timeout_seconds_per_config: 600
+    workers: 8
+    max_heap_mb: 16384
+  timeout_policy: Every 600-second timeout receives one 30-minute high-resource
+    retry before a replacement decision.
+  semantic_policy: No disposition in this file is an official correctness score.
+disposition_classes:
+  - expected_counterexample
+  - general_adapter_pending
+  - high_resource_retry_pending
+  - replace_source_defect
+  - tool_incompatible
+summary:
+  non_clean_tasks: 58
+  expected_counterexample: 5
+  general_adapter_pending: 18
+  high_resource_retry_pending: 16
+  replace_source_defect: 14
+  tool_incompatible: 5
+  keep_after_expected_verdict: 5
+tasks:
+  - task_id: alexander-dual-writes-vector-clock
+    disposition: expected_counterexample
+    reason_code: expected_upstream_liveness_counterexample
+    action: keep
+    source_url: https://github.com/Alexander-N/tla-specs
+    manifest: breadth-tasks/alexander-dual-writes-vector-clock/breadth-task.yaml
+    report: breadth-tasks/alexander-dual-writes-vector-clock/source-smoke.json
+    evidence: Upstream documents the dual-write race and expected error trace.
+  - task_id: asyncio-lock-cancel-holder-bug
+    disposition: expected_counterexample
+    reason_code: expected_upstream_liveness_counterexample
+    action: keep
+    source_url: https://github.com/Alexander-N/tla-specs
+    manifest: breadth-tasks/asyncio-lock-cancel-holder-bug/breadth-task.yaml
+    report: breadth-tasks/asyncio-lock-cancel-holder-bug/source-smoke.json
+    evidence: Upstream documents the cancel-holder deadlock trace.
+  - task_id: asyncio-lock-canceled-waiter-bug
+    disposition: expected_counterexample
+    reason_code: expected_upstream_liveness_counterexample
+    action: keep
+    source_url: https://github.com/Alexander-N/tla-specs
+    manifest: breadth-tasks/asyncio-lock-canceled-waiter-bug/breadth-task.yaml
+    report: breadth-tasks/asyncio-lock-canceled-waiter-bug/source-smoke.json
+    evidence: Upstream documents the canceled-waiter trace.
+  - task_id: bookkeeper-ledger-recovery
+    disposition: general_adapter_pending
+    reason_code: deadlock_option_provenance_review
+    action: prove the exact upstream -deadlock command, add the general adapter,
+      and rerun; otherwise replace
+    source_url: https://github.com/Vanlightly/bookkeeper-tlaplus
+    manifest: breadth-tasks/bookkeeper-ledger-recovery/breadth-task.yaml
+    report: breadth-tasks/bookkeeper-ledger-recovery/source-smoke.json
+    provisional: true
+  - task_id: cartesi-optimistic-batch-recovery
+    disposition: general_adapter_pending
+    reason_code: upstream_deadlock_check_disabled
+    action: apply the source-declared -deadlock option and rerun
+    source_url: https://github.com/cartesi/sequencer
+    manifest: breadth-tasks/cartesi-optimistic-batch-recovery/breadth-task.yaml
+    report: breadth-tasks/cartesi-optimistic-batch-recovery/source-smoke.json
+  - task_id: cartesi-preemptive-batch-recovery
+    disposition: general_adapter_pending
+    reason_code: upstream_deadlock_check_disabled
+    action: apply the source-declared -deadlock option and rerun
+    source_url: https://github.com/cartesi/sequencer
+    manifest: breadth-tasks/cartesi-preemptive-batch-recovery/breadth-task.yaml
+    report: breadth-tasks/cartesi-preemptive-batch-recovery/source-smoke.json
+  - task_id: byzantine-paxos-consistency-proof
+    disposition: high_resource_retry_pending
+    reason_code: exact_config_timeout_600s
+    action: retry the byte-exact configuration for 1800 seconds before deciding
+    source_url: https://github.com/tlaplus/Examples
+    manifest: breadth-tasks/byzantine-paxos-consistency-proof/breadth-task.yaml
+    report: breadth-tasks/byzantine-paxos-consistency-proof/source-smoke.json
+  - task_id: dfinity-governance-ledger
+    disposition: high_resource_retry_pending
+    reason_code: exact_config_timeout_600s
+    action: retry the byte-exact configuration for 1800 seconds before deciding
+    source_url: https://github.com/dfinity/formal-models
+    manifest: breadth-tasks/dfinity-governance-ledger/breadth-task.yaml
+    report: breadth-tasks/dfinity-governance-ledger/source-smoke.json
+  - task_id: dfinity-ii-migration
+    disposition: high_resource_retry_pending
+    reason_code: exact_config_timeout_600s
+    action: retry the byte-exact configuration for 1800 seconds before deciding
+    source_url: https://github.com/dfinity/formal-models
+    manifest: breadth-tasks/dfinity-ii-migration/breadth-task.yaml
+    report: breadth-tasks/dfinity-ii-migration/source-smoke.json
+  - task_id: ccf-raft-model-checking
+    disposition: tool_incompatible
+    reason_code: pinned_toolchain_config_unsupported
+    action: replace under the fixed TLA+ Tools 1.7.4 policy
+    source_url: https://github.com/microsoft/CCF
+    manifest: breadth-tasks/ccf-raft-model-checking/breadth-task.yaml
+    report: breadth-tasks/ccf-raft-model-checking/source-smoke.json
+  - task_id: dfinity-ckbtc
+    disposition: replace_source_defect
+    reason_code: exact_source_spec_evaluation_error
+    action: replace without repairing upstream transitions or translation
+    source_url: https://github.com/dfinity/formal-models
+    manifest: breadth-tasks/dfinity-ckbtc/breadth-task.yaml
+    report: breadth-tasks/dfinity-ckbtc/source-smoke.json
+
+  - task_id: dfinity-people-parties
+    disposition: high_resource_retry_pending
+    reason_code: exact_config_timeout_600s
+    action: retry the byte-exact configuration for 1800 seconds before deciding
+    source_url: https://github.com/dfinity/formal-models
+    manifest: breadth-tasks/dfinity-people-parties/breadth-task.yaml
+    report: breadth-tasks/dfinity-people-parties/source-smoke.json
+  - task_id: dfinity-sns-governance-ledger
+    disposition: high_resource_retry_pending
+    reason_code: exact_config_timeout_600s_with_module_mismatch
+    action: retry after resolving the exact-source config-to-module association
+    source_url: https://github.com/dfinity/formal-models
+    manifest: breadth-tasks/dfinity-sns-governance-ledger/breadth-task.yaml
+    report: breadth-tasks/dfinity-sns-governance-ledger/source-smoke.json
+    secondary_blocker: general_adapter_pending
+  - task_id: disk-paxos-hdisk-synod
+    disposition: high_resource_retry_pending
+    reason_code: exact_config_timeout_600s
+    action: retry the byte-exact configuration for 1800 seconds before deciding
+    source_url: https://github.com/tlaplus/Examples
+    manifest: breadth-tasks/disk-paxos-hdisk-synod/breadth-task.yaml
+    report: breadth-tasks/disk-paxos-hdisk-synod/source-smoke.json
+  - task_id: flexible-raft
+    disposition: high_resource_retry_pending
+    reason_code: exact_config_timeout_600s
+    action: retry the byte-exact configuration for 1800 seconds before deciding
+    source_url: https://github.com/Vanlightly/raft-tlaplus
+    manifest: breadth-tasks/flexible-raft/breadth-task.yaml
+    report: breadth-tasks/flexible-raft/source-smoke.json
+  - task_id: dfinity-subnet-splitting-v1
+    disposition: general_adapter_pending
+    reason_code: exact_dependency_missing_functions
+    action: import and mount the exact upstream Functions module, then rerun
+    source_url: https://github.com/dfinity/formal-models
+    manifest: breadth-tasks/dfinity-subnet-splitting-v1/breadth-task.yaml
+    report: breadth-tasks/dfinity-subnet-splitting-v1/source-smoke.json
+  - task_id: dfinity-subnet-splitting-v2
+    disposition: general_adapter_pending
+    reason_code: exact_dependency_missing_functions
+    action: import and mount the exact upstream Functions module, then rerun
+    source_url: https://github.com/dfinity/formal-models
+    manifest: breadth-tasks/dfinity-subnet-splitting-v2/breadth-task.yaml
+    report: breadth-tasks/dfinity-subnet-splitting-v2/source-smoke.json
+  - task_id: kafka-kraft-kip-853
+    disposition: general_adapter_pending
+    reason_code: exact_dependency_missing_types_module
+    action: import the exact upstream kraft_kip_853_types module, then rerun
+    source_url: https://github.com/Vanlightly/kafka-tlaplus
+    manifest: breadth-tasks/kafka-kraft-kip-853/breadth-task.yaml
+    report: breadth-tasks/kafka-kraft-kip-853/source-smoke.json
+  - task_id: kafka-kraft-kip-996
+    disposition: general_adapter_pending
+    reason_code: exact_dependency_missing_types_module
+    action: import the exact upstream kraft_kip_996_types module, then rerun
+    source_url: https://github.com/Vanlightly/kafka-tlaplus
+    manifest: breadth-tasks/kafka-kraft-kip-996/breadth-task.yaml
+    report: breadth-tasks/kafka-kraft-kip-996/source-smoke.json
+  - task_id: dijkstra-scholten-termination-checker
+    disposition: replace_source_defect
+    reason_code: wrong_graphs_provider_and_sany_false_success
+    action: replace this duplicate; separately fix provider precedence and SANY
+      semantic-error detection
+    source_url: https://github.com/tlaplus/Examples
+    manifest: breadth-tasks/dijkstra-scholten-termination-checker/breadth-task.yaml
+    report: breadth-tasks/dijkstra-scholten-termination-checker/source-smoke.json
+  - task_id: disruptor-mpmc-apalache
+    disposition: tool_incompatible
+    reason_code: apalache_config_not_tlc_compatible
+    action: replace under the TLC 1.7.4 scoring policy
+    source_url: https://github.com/tlaplus/Examples
+    manifest: breadth-tasks/disruptor-mpmc-apalache/breadth-task.yaml
+    report: breadth-tasks/disruptor-mpmc-apalache/source-smoke.json
+  - task_id: disruptor-spmc-apalache
+    disposition: tool_incompatible
+    reason_code: apalache_config_not_tlc_compatible
+    action: replace under the TLC 1.7.4 scoring policy
+    source_url: https://github.com/tlaplus/Examples
+    manifest: breadth-tasks/disruptor-spmc-apalache/breadth-task.yaml
+    report: breadth-tasks/disruptor-spmc-apalache/source-smoke.json
+  - task_id: etcd-raft-model-checking
+    disposition: replace_source_defect
+    reason_code: exact_source_spec_evaluation_and_config_root_errors
+    action: replace; separately fix config-to-root selection and do not guess
+      ReconfigurationLimit
+    source_url: https://github.com/etcd-io/raft
+    manifest: breadth-tasks/etcd-raft-model-checking/breadth-task.yaml
+    report: breadth-tasks/etcd-raft-model-checking/source-smoke.json
+  - task_id: ewd426-self-stabilizing-token-ring
+    disposition: tool_incompatible
+    reason_code: alias_directive_unsupported_by_pinned_tlc
+    action: replace under fixed TLA+ Tools 1.7.4; do not rewrite the exact config
+    source_url: https://github.com/tlaplus/Examples
+    manifest: breadth-tasks/ewd426-self-stabilizing-token-ring/breadth-task.yaml
+    report: breadth-tasks/ewd426-self-stabilizing-token-ring/source-smoke.json
+  - task_id: ewd840-json-trace-export
+    disposition: tool_incompatible
+    reason_code: pinned_toolchain_missing_tlcext_dependency
+    action: replace unless the pinned exact dependency is supported generally
+    source_url: https://github.com/tlaplus/Examples
+    manifest: breadth-tasks/ewd840-json-trace-export/breadth-task.yaml
+    report: breadth-tasks/ewd840-json-trace-export/source-smoke.json
+    provisional: true
+  - task_id: kafka-consumer-group-kip-848
+    disposition: replace_source_defect
+    reason_code: undocumented_invariant_counterexample
+    action: replace unless exact upstream expected-witness evidence is found
+    source_url: https://github.com/Vanlightly/kafka-tlaplus
+    manifest: breadth-tasks/kafka-consumer-group-kip-848/breadth-task.yaml
+    report: breadth-tasks/kafka-consumer-group-kip-848/source-smoke.json
+    provisional: true
+  - task_id: kafka-replication-kraft-v3-5
+    disposition: replace_source_defect
+    reason_code: configured_safety_counterexample
+    action: replace because the configuration enables the documented safety knob
+    source_url: https://github.com/Vanlightly/kafka-tlaplus
+    manifest: breadth-tasks/kafka-replication-kraft-v3-5/breadth-task.yaml
+    report: breadth-tasks/kafka-replication-kraft-v3-5/source-smoke.json
+    provisional: true
+  - task_id: kame-chunk-allocation
+    disposition: replace_source_defect
+    reason_code: documented_clean_config_counterexample
+    action: replace because upstream labels the configuration clean
+    source_url: https://github.com/northriv/KAME
+    manifest: breadth-tasks/kame-chunk-allocation/breadth-task.yaml
+    report: breadth-tasks/kame-chunk-allocation/source-smoke.json
+    provisional: true
+  - task_id: kame-thread-epoch-seqlock-reclamation
+    disposition: replace_source_defect
+    reason_code: documented_clean_config_counterexample
+    action: replace because upstream labels the configuration safe
+    source_url: https://github.com/northriv/KAME
+    manifest: breadth-tasks/kame-thread-epoch-seqlock-reclamation/breadth-task.yaml
+    report: breadth-tasks/kame-thread-epoch-seqlock-reclamation/source-smoke.json
+    provisional: true
+  - task_id: kraft-pull-raft
+    disposition: replace_source_defect
+    reason_code: undocumented_invariant_counterexample
+    action: replace with a distinct ready source unless expected-witness evidence
+      is found
+    source_url: https://github.com/Vanlightly/raft-tlaplus
+    manifest: breadth-tasks/kraft-pull-raft/breadth-task.yaml
+    report: breadth-tasks/kraft-pull-raft/source-smoke.json
+  - task_id: kraft-with-reconfiguration
+    disposition: replace_source_defect
+    reason_code: undocumented_invariant_counterexample
+    action: replace because upstream prose claims the design satisfies safety
+    source_url: https://github.com/Vanlightly/raft-tlaplus
+    manifest: breadth-tasks/kraft-with-reconfiguration/breadth-task.yaml
+    report: breadth-tasks/kraft-with-reconfiguration/source-smoke.json
+  - task_id: ewd687a-diffusing-termination
+    disposition: general_adapter_pending
+    reason_code: diagnostic_report_capture_insufficient
+    action: improve neutral error capture and classify without changing source
+    source_url: https://github.com/tlaplus/Examples
+    manifest: breadth-tasks/ewd687a-diffusing-termination/breadth-task.yaml
+    report: breadth-tasks/ewd687a-diffusing-termination/source-smoke.json
+    provisional: true
+  - task_id: kame-chunk-recycle-microscopic
+    disposition: expected_counterexample
+    reason_code: expected_upstream_safety_counterexample
+    action: keep and record the expected verdict per configuration
+    source_url: https://github.com/northriv/KAME
+    manifest: breadth-tasks/kame-chunk-recycle-microscopic/breadth-task.yaml
+    report: breadth-tasks/kame-chunk-recycle-microscopic/source-smoke.json
+
+  - task_id: lamport-clocked-mutual-exclusion
+    disposition: high_resource_retry_pending
+    reason_code: exact_config_timeout_600s
+    action: retry the byte-exact configuration for 1800 seconds before deciding
+    source_url: https://github.com/tlaplus/Examples
+    manifest: breadth-tasks/lamport-clocked-mutual-exclusion/breadth-task.yaml
+    report: breadth-tasks/lamport-clocked-mutual-exclusion/source-smoke.json
+  - task_id: lock-based-linked-list-queue
+    disposition: high_resource_retry_pending
+    reason_code: exact_config_timeout_600s
+    action: retry the byte-exact configuration for 1800 seconds before deciding
+    source_url: https://github.com/lorin/tla-prophecy
+    manifest: breadth-tasks/lock-based-linked-list-queue/breadth-task.yaml
+    report: breadth-tasks/lock-based-linked-list-queue/source-smoke.json
+  - task_id: one-communication-step-consensus
+    disposition: high_resource_retry_pending
+    reason_code: exact_config_timeout_600s
+    action: retry the byte-exact configuration for 1800 seconds before deciding
+    source_url: https://github.com/tlaplus/Examples
+    manifest: breadth-tasks/one-communication-step-consensus/breadth-task.yaml
+    report: breadth-tasks/one-communication-step-consensus/source-smoke.json
+  - task_id: peter-zeller-reliable-broadcast
+    disposition: general_adapter_pending
+    reason_code: upstream_deadlock_check_disabled
+    action: apply -deadlock as required by upstream/tla/readme.md and rerun
+    source_url: https://github.com/peterzeller/TLA-broadcast-algorithms
+    manifest: breadth-tasks/peter-zeller-reliable-broadcast/breadth-task.yaml
+    report: breadth-tasks/peter-zeller-reliable-broadcast/source-smoke.json
+  - task_id: pingcap-collapse-rollbacks
+    disposition: general_adapter_pending
+    reason_code: config_requires_same_stem_module
+    action: import exact Test wrappers, bind each config to its same-stem module,
+      and rerun
+    source_url: https://github.com/pingcap/tla-plus
+    manifest: breadth-tasks/pingcap-collapse-rollbacks/breadth-task.yaml
+    report: breadth-tasks/pingcap-collapse-rollbacks/source-smoke.json
+  - task_id: pingcap-distributed-transaction
+    disposition: general_adapter_pending
+    reason_code: config_requires_same_stem_module
+    action: import all exact Test wrappers, bind each config to its same-stem
+      module, and rerun
+    source_url: https://github.com/pingcap/tla-plus
+    manifest: breadth-tasks/pingcap-distributed-transaction/breadth-task.yaml
+    report: breadth-tasks/pingcap-distributed-transaction/source-smoke.json
+  - task_id: pingcap-percolator
+    disposition: general_adapter_pending
+    reason_code: config_requires_same_stem_module
+    action: import exact Test wrappers, bind each config to its same-stem module,
+      and rerun
+    source_url: https://github.com/pingcap/tla-plus
+    manifest: breadth-tasks/pingcap-percolator/breadth-task.yaml
+    report: breadth-tasks/pingcap-percolator/source-smoke.json
+  - task_id: poison-apple-blocking-queue
+    disposition: high_resource_retry_pending
+    reason_code: exact_config_timeout_600s
+    action: retry the byte-exact configuration for 1800 seconds before deciding
+    source_url: https://github.com/lemmy/BlockingQueue
+    manifest: breadth-tasks/poison-apple-blocking-queue/breadth-task.yaml
+    report: breadth-tasks/poison-apple-blocking-queue/source-smoke.json
+  - task_id: poison-pill-blocking-queue
+    disposition: general_adapter_pending
+    reason_code: upstream_deadlock_check_disabled
+    action: apply the source-compatible -deadlock option and rerun
+    source_url: https://github.com/lemmy/BlockingQueue
+    manifest: breadth-tasks/poison-pill-blocking-queue/breadth-task.yaml
+    report: breadth-tasks/poison-pill-blocking-queue/source-smoke.json
+  - task_id: practical-smr-multipaxos
+    disposition: high_resource_retry_pending
+    reason_code: exact_config_timeout_600s_with_small_config_pass
+    action: retry the recommended exact config for 1800 seconds; the imported
+      upstream small config already passes and remains usable for calibration
+    source_url: https://github.com/tlaplus/Examples
+    manifest: breadth-tasks/practical-smr-multipaxos/breadth-task.yaml
+    report: breadth-tasks/practical-smr-multipaxos/source-smoke.json
+  - task_id: pull-raft
+    disposition: general_adapter_pending
+    reason_code: upstream_deadlock_check_disabled
+    action: apply -deadlock as required by the upstream README and rerun
+    source_url: https://github.com/Vanlightly/raft-tlaplus
+    manifest: breadth-tasks/pull-raft/breadth-task.yaml
+    report: breadth-tasks/pull-raft/source-smoke.json
+  - task_id: pull-raft-variant-2
+    disposition: general_adapter_pending
+    reason_code: upstream_deadlock_check_disabled
+    action: apply -deadlock as required by the upstream README and rerun
+    source_url: https://github.com/Vanlightly/raft-tlaplus
+    manifest: breadth-tasks/pull-raft-variant-2/breadth-task.yaml
+    report: breadth-tasks/pull-raft-variant-2/source-smoke.json
+  - task_id: raft-and-fsync
+    disposition: general_adapter_pending
+    reason_code: upstream_deadlock_check_disabled
+    action: apply -deadlock as required by the upstream README and rerun
+    source_url: https://github.com/Vanlightly/raft-tlaplus
+    manifest: breadth-tasks/raft-and-fsync/breadth-task.yaml
+    report: breadth-tasks/raft-and-fsync/source-smoke.json
+  - task_id: raft-reconfiguration-add-remove
+    disposition: replace_source_defect
+    reason_code: upstream_config_missing_constant
+    action: replace; do not guess MaxClusterSize
+    source_url: https://github.com/Vanlightly/raft-tlaplus
+    manifest: breadth-tasks/raft-reconfiguration-add-remove/breadth-task.yaml
+    report: breadth-tasks/raft-reconfiguration-add-remove/source-smoke.json
+  - task_id: raft-reconfiguration-joint-consensus
+    disposition: general_adapter_pending
+    reason_code: upstream_deadlock_check_disabled
+    action: apply -deadlock as required by the upstream README and rerun
+    source_url: https://github.com/Vanlightly/raft-tlaplus
+    manifest: breadth-tasks/raft-reconfiguration-joint-consensus/breadth-task.yaml
+    report: breadth-tasks/raft-reconfiguration-joint-consensus/source-smoke.json
+  - task_id: ringmaster-checkpoint-coordination
+    disposition: expected_counterexample
+    reason_code: expected_upstream_counterexample
+    action: keep and record the expected failure verdict for the failure config
+    source_url: https://github.com/tlaplus/Examples
+    manifest: breadth-tasks/ringmaster-checkpoint-coordination/breadth-task.yaml
+    report: breadth-tasks/ringmaster-checkpoint-coordination/source-smoke.json
+    evidence: MCCheckpointCoordinationFailure.cfg selects the documented incorrect
+      optimization; its README says this config reproduces the error trace.
+  - task_id: safra-asynchronous-termination
+    disposition: high_resource_retry_pending
+    reason_code: exact_config_timeout_600s_with_small_config_pass
+    action: retry the large exact config for 1800 seconds; EWD998Small.cfg already
+      passes and remains usable for calibration
+    source_url: https://github.com/tlaplus/Examples
+    manifest: breadth-tasks/safra-asynchronous-termination/breadth-task.yaml
+    report: breadth-tasks/safra-asynchronous-termination/source-smoke.json
+  - task_id: sailfish-dag-consensus-checker
+    disposition: high_resource_retry_pending
+    reason_code: exact_config_timeout_600s
+    action: retry the byte-exact configuration for 1800 seconds before deciding
+    source_url: https://github.com/tlaplus/Examples
+    manifest: breadth-tasks/sailfish-dag-consensus-checker/breadth-task.yaml
+    report: breadth-tasks/sailfish-dag-consensus-checker/source-smoke.json
+
+  - task_id: snapshot-isolation-key-value-store
+    disposition: high_resource_retry_pending
+    reason_code: exact_config_timeout_600s_with_other_config_pass
+    action: retry the timed-out exact config for 1800 seconds before deciding
+    source_url: https://github.com/tlaplus/Examples
+    manifest: breadth-tasks/snapshot-isolation-key-value-store/breadth-task.yaml
+    report: breadth-tasks/snapshot-isolation-key-value-store/source-smoke.json
+  - task_id: spanning-algorithm-checker
+    disposition: replace_source_defect
+    reason_code: undocumented_upstream_invariant_counterexample
+    action: replace; configured TypeOK fails and no expected-negative provenance
+      was found
+    source_url: https://github.com/tlaplus/Examples
+    manifest: breadth-tasks/spanning-algorithm-checker/breadth-task.yaml
+    report: breadth-tasks/spanning-algorithm-checker/source-smoke.json
+  - task_id: standard-raft
+    disposition: general_adapter_pending
+    reason_code: upstream_deadlock_check_disabled
+    action: apply -deadlock as required by the upstream README and rerun
+    source_url: https://github.com/Vanlightly/raft-tlaplus
+    manifest: breadth-tasks/standard-raft/breadth-task.yaml
+    report: breadth-tasks/standard-raft/source-smoke.json
+  - task_id: unreliable-failure-detector
+    disposition: high_resource_retry_pending
+    reason_code: exact_config_timeout_600s
+    action: retry the byte-exact configuration for 1800 seconds before deciding
+    source_url: https://github.com/tlaplus/Examples
+    manifest: breadth-tasks/unreliable-failure-detector/breadth-task.yaml
+    report: breadth-tasks/unreliable-failure-detector/source-smoke.json
+  - task_id: vsr-revisited
+    disposition: replace_source_defect
+    reason_code: exact_source_spec_evaluation_error
+    action: replace; do not repair the source transition system
+    source_url: https://github.com/Vanlightly/vsr-tlaplus
+    manifest: breadth-tasks/vsr-revisited/breadth-task.yaml
+    report: breadth-tasks/vsr-revisited/source-smoke.json
+  - task_id: vsr-view-change-assume-new-view-change
+    disposition: replace_source_defect
+    reason_code: undocumented_upstream_deadlock
+    action: replace unless exact source evidence for -deadlock is found
+    source_url: https://github.com/Vanlightly/vsr-tlaplus
+    manifest: breadth-tasks/vsr-view-change-assume-new-view-change/breadth-task.yaml
+    report: breadth-tasks/vsr-view-change-assume-new-view-change/source-smoke.json
+    provisional: true
+  - task_id: vsr-view-change-incremental-resend
+    disposition: replace_source_defect
+    reason_code: undocumented_upstream_deadlock
+    action: replace unless exact source evidence for -deadlock is found
+    source_url: https://github.com/Vanlightly/vsr-tlaplus
+    manifest: breadth-tasks/vsr-view-change-incremental-resend/breadth-task.yaml
+    report: breadth-tasks/vsr-view-change-incremental-resend/source-smoke.json
+    provisional: true
