@@ -726,3 +726,10 @@ over 1,515.753 seconds and four tool calls before token-limit termination,
 without producing `Solution.tla`. Behavioral equivalence is therefore
 unassessed; the semantic sidecar correctly failed closed. See
 [`calibration/practical-smr-multipaxos-fable-seed1.md`](calibration/practical-smr-multipaxos-fable-seed1.md).
+
+The promoted PingCAP distributed-transaction task reached the other mandatory
+resource boundary. Fable 5 seed 1 ran for 2,700.058 seconds, used 60,813
+runtime-metered tokens and two tool calls, and produced no `Solution.tla`.
+It fails the wall-time and package gates; behavioral equivalence is
+unassessed. See
+[`calibration/pingcap-distributed-transaction-fable-seed1.md`](calibration/pingcap-distributed-transaction-fable-seed1.md).
