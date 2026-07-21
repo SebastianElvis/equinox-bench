@@ -1,0 +1,22 @@
+schema_version: '1.0'
+oracle_module: SqliteTx
+candidate_module: Solution
+constants:
+- Connections
+- MaxVersion
+- NoWriter
+variables:
+- mxFrame
+- txSnapshot
+- txState
+- writeLock
+config_model_values:
+  NOWRITER: NOWRITER
+  c1: c1
+  c2: c2
+  c3: c3
+  c4: c4
+  c5: c5
+init_operator: Init
+next_operator: Next
+allow_stuttering: true

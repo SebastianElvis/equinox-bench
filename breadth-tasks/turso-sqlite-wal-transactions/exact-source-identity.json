@@ -1,0 +1,231 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": false,
+    "audited_config_binding_retry": true,
+    "audited_configured_spec_alias_retry": false,
+    "audited_exact_config_semantics": false,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "audited_timeout_retry": false,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "configured_spec_alias_policy": "disabled",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_retry_policy": "disabled",
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-22",
+  "official_pass": null,
+  "probe_version": "task-local-turso-config-binding-v2",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "3827b6ccf46bd4941ffd5c1fcc1a46c672462bdebf228947ad4aec2e2fdf50c4",
+    "classification": "high_confidence_declared_surface",
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "explicit_task_ids": null,
+    "frozen_input": "breadth-tasks/turso-sqlite-wal-transactions/exact-source-identity-preflight.json",
+    "frozen_input_sha256": "991cf3e2278521a9a7c76474217f0158b205724383fac79e84458fd6f81f8de2",
+    "frozen_task_ids": [
+      "turso-sqlite-wal-transactions"
+    ],
+    "init_next_resolution_policy": "textual_root_definitions_only",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "high_confidence_declared_surface_only"
+  },
+  "summary": {
+    "by_classification": {
+      "pass": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "classification": "pass",
+      "config_binding_evidence": {
+        "assignments": [
+          {
+            "absent_from_local_source_names": true,
+            "assigned_value": "NOWRITER",
+            "config_line": 12,
+            "config_text": "NOWRITER = NOWRITER",
+            "kind": "config_only_model_value",
+            "name": "NOWRITER"
+          },
+          {
+            "absent_from_local_source_names": true,
+            "assigned_value": "c1",
+            "config_line": 7,
+            "config_text": "c1 = c1",
+            "kind": "config_only_model_value",
+            "name": "c1"
+          },
+          {
+            "absent_from_local_source_names": true,
+            "assigned_value": "c2",
+            "config_line": 8,
+            "config_text": "c2 = c2",
+            "kind": "config_only_model_value",
+            "name": "c2"
+          },
+          {
+            "absent_from_local_source_names": true,
+            "assigned_value": "c3",
+            "config_line": 9,
+            "config_text": "c3 = c3",
+            "kind": "config_only_model_value",
+            "name": "c3"
+          },
+          {
+            "absent_from_local_source_names": true,
+            "assigned_value": "c4",
+            "config_line": 10,
+            "config_text": "c4 = c4",
+            "kind": "config_only_model_value",
+            "name": "c4"
+          },
+          {
+            "absent_from_local_source_names": true,
+            "assigned_value": "c5",
+            "config_line": 11,
+            "config_text": "c5 = c5",
+            "kind": "config_only_model_value",
+            "name": "c5"
+          }
+        ],
+        "config_local_path": "upstream/tlaplus/sqlite-tx/SqliteTx.cfg",
+        "config_sha256": "748548a8dbf229fbda684b31f318206ea3b8067d1cd91dd9c4e91b8b5bffb775",
+        "direct_local_modules": [],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "SqliteTx",
+            "source_path": "breadth-tasks/turso-sqlite-wal-transactions/upstream/tlaplus/sqlite-tx/SqliteTx.tla",
+            "source_sha256": "da8e612d99010b069a971a4a5029c6cfacb97c4c98590c6db2724f546268533e"
+          }
+        ],
+        "scanned_local_modules": [
+          {
+            "module": "SqliteTx",
+            "source_path": "breadth-tasks/turso-sqlite-wal-transactions/upstream/tlaplus/sqlite-tx/SqliteTx.tla",
+            "source_sha256": "da8e612d99010b069a971a4a5029c6cfacb97c4c98590c6db2724f546268533e"
+          }
+        ],
+        "source_path": "breadth-tasks/turso-sqlite-wal-transactions/upstream/tlaplus/sqlite-tx/SqliteTx.tla",
+        "source_sha256": "da8e612d99010b069a971a4a5029c6cfacb97c4c98590c6db2724f546268533e"
+      },
+      "config_local_path": "upstream/tlaplus/sqlite-tx/SqliteTx.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {
+        "NOWRITER": "NOWRITER",
+        "c1": "c1",
+        "c2": "c2",
+        "c3": "c3",
+        "c4": "c4",
+        "c5": "c5"
+      },
+      "config_scope_substitutions": {},
+      "config_sha256": "748548a8dbf229fbda684b31f318206ea3b8067d1cd91dd9c4e91b8b5bffb775",
+      "config_upstream_path": "tlaplus/sqlite-tx/SqliteTx.cfg",
+      "configured_behavior_substitutions": {},
+      "constants": [
+        "Connections",
+        "MaxVersion",
+        "NoWriter"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 24,
+          "distinct_states": 1750336,
+          "duration_seconds": 47.69751297900001,
+          "states_generated": 18224257,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 24,
+          "distinct_states": 1750336,
+          "duration_seconds": 47.622887606000006,
+          "states_generated": 18224257,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "concurrent",
+      "error": null,
+      "exported_constant_substitutions": {},
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 40,
+        "candidate_sha256": "a8d058136f2b7e3ae78e1076edeeeb754406fc9120f37f5accde896984b981e2",
+        "from": "SqliteTx",
+        "reversible_header_only": true,
+        "source_sha256": "da8e612d99010b069a971a4a5029c6cfacb97c4c98590c6db2724f546268533e",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {},
+      "init_next_operator_evidence": {
+        "mode": "textual_root_definitions_v1",
+        "operators": {
+          "init": "Init",
+          "next": "Next"
+        },
+        "root": {
+          "module": "SqliteTx",
+          "source_path": "breadth-tasks/turso-sqlite-wal-transactions/upstream/tlaplus/sqlite-tx/SqliteTx.tla",
+          "source_sha256": "da8e612d99010b069a971a4a5029c6cfacb97c4c98590c6db2724f546268533e"
+        }
+      },
+      "manifest_path": "breadth-tasks/turso-sqlite-wal-transactions/breadth-task.yaml",
+      "module_name": "SqliteTx",
+      "module_scoped_operator_overrides": {},
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 1,
+      "package_path": "breadth-tasks/turso-sqlite-wal-transactions",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANTS\n    c1 = c1\n    c2 = c2\n    c3 = c3\n    c4 = c4\n    c5 = c5\n    NOWRITER = NOWRITER\n\n\\* Bind constants\nCONSTANTS\n    Connections = {c1, c2, c3, c4, c5}\n    MaxVersion = 7\n    NoWriter = NOWRITER\n\n\\* Invariants",
+        "constants_only_sha256": "5558a06a288f707133600435bbc3f762f51aeaa8811ed2baf4c6f8022307dc93",
+        "source_config_local_path": "upstream/tlaplus/sqlite-tx/SqliteTx.cfg",
+        "source_config_sha256": "748548a8dbf229fbda684b31f318206ea3b8067d1cd91dd9c4e91b8b5bffb775",
+        "source_config_upstream_path": "tlaplus/sqlite-tx/SqliteTx.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 8687,
+      "source_path": "breadth-tasks/turso-sqlite-wal-transactions/upstream/tlaplus/sqlite-tx/SqliteTx.tla",
+      "source_sha256": "da8e612d99010b069a971a4a5029c6cfacb97c4c98590c6db2724f546268533e",
+      "task_id": "turso-sqlite-wal-transactions",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "mxFrame",
+        "txSnapshot",
+        "txState",
+        "writeLock"
+      ]
+    }
+  ]
+}
