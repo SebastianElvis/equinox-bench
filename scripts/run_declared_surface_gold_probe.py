@@ -589,6 +589,7 @@ def select_probes(
     sany_operator_export_preflight: bool = False,
     all_parser_supported_surfaces: bool = False,
     configured_spec_alias_preflight: bool = False,
+    include_task_ids: set[str] | None = None,
     operator_export_rank_limit: int = SANY_OPERATOR_EXPORT_RANK_LIMIT,
     jar_path: Path | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
@@ -607,6 +608,7 @@ def select_probes(
     candidates = [
         record
         for record in audit["tasks"]
+        if include_task_ids is None or record["task_id"] in include_task_ids
         if not record["semantic_contract_evidence"]["present"]
         and (
             (
@@ -3384,6 +3386,7 @@ def build_report(
     operator_export_rank_limit: int = SANY_OPERATOR_EXPORT_RANK_LIMIT,
     probe_count: int = PROBE_COUNT,
     audited_timeout_retry: bool = False,
+    explicit_task_ids: Sequence[str] | None = None,
 ) -> dict[str, Any]:
     if timeout_seconds < 1 or timeout_seconds > MAX_AUDITED_TIMEOUT_RETRY_SECONDS:
         raise ValueError("timeout_seconds must be between 1 and 120")
@@ -3401,6 +3404,16 @@ def build_report(
         )
     if probe_count < 1 or probe_count > PROBE_COUNT:
         raise ValueError(f"probe_count must be between 1 and {PROBE_COUNT}")
+    if explicit_task_ids is not None:
+        requested = list(explicit_task_ids)
+        if (
+            not requested
+            or any(not isinstance(task_id, str) or not task_id for task_id in requested)
+            or len(requested) != len(set(requested))
+        ):
+            raise ValueError("explicit task IDs must be unique nonempty strings")
+        if len(requested) != probe_count:
+            raise ValueError("explicit task ID count differs from probe_count")
     retry_modes = (
         audited_nullary_self_override_retry,
         audited_nullary_model_value_override_retry,
@@ -3432,6 +3445,12 @@ def build_report(
         if exclude_reports is not None
         else ([exclude_report] if exclude_report is not None else [])
     )
+    if explicit_task_ids is not None and (
+        frozen_input is not None or requested_exclusions
+    ):
+        raise ValueError(
+            "explicit task IDs are mutually exclusive with frozen/excluded reports"
+        )
     if requested_exclusions and frozen_input is not None:
         raise ValueError("--exclude-report and --frozen-input are mutually exclusive")
     if frozen_task_ids is not None and frozen_input is None:
@@ -3459,6 +3478,9 @@ def build_report(
             all_parser_supported_surfaces=all_parser_supported_surfaces,
             configured_spec_alias_preflight=(
                 audited_configured_spec_alias_retry
+            ),
+            include_task_ids=(
+                set(explicit_task_ids) if explicit_task_ids is not None else None
             ),
             operator_export_rank_limit=operator_export_rank_limit,
         )
@@ -3589,6 +3611,9 @@ def build_report(
             [probe["task_id"] for probe in probes]
             if frozen_input is not None and frozen_task_ids is not None
             else None
+        ),
+        "explicit_task_ids": (
+            sorted(explicit_task_ids) if explicit_task_ids is not None else None
         ),
     }
     if exclude_reports is not None:
@@ -3978,6 +4003,19 @@ def validate_report(report: dict[str, Any]) -> None:
             ROOT / report["selection"]["frozen_input"],
             frozen_task_ids,
         )
+    explicit_task_ids = report["selection"].get("explicit_task_ids")
+    if explicit_task_ids is not None:
+        if (
+            not isinstance(explicit_task_ids, list)
+            or explicit_task_ids != sorted(explicit_task_ids)
+            or len(explicit_task_ids) != len(set(explicit_task_ids))
+            or set(actual_ids) != set(explicit_task_ids)
+        ):
+            raise ValueError("explicit task selection differs from report tasks")
+        if report["selection"].get("frozen_input") is not None:
+            raise ValueError("explicit task selection cannot use frozen input")
+        if report["selection"].get("excluded_task_ids"):
+            raise ValueError("explicit task selection cannot use exclusions")
     for task in report["tasks"]:
         if task.get("official_pass", "missing") is not None:
             raise ValueError(f"{task['task_id']} official_pass must be null")
@@ -4137,6 +4175,14 @@ def main() -> int:
             "count for the final eligible batch"
         ),
     )
+    parser.add_argument(
+        "--task-id",
+        action="append",
+        help=(
+            "select an exact currently eligible audited task; repeat for a batch "
+            "and set --probe-count to the same count"
+        ),
+    )
     parser.add_argument("--exclude-report", type=Path, action="append")
     parser.add_argument("--frozen-input", type=Path)
     parser.add_argument(
@@ -4237,6 +4283,8 @@ def main() -> int:
         ]
     if args.exclude_report and args.frozen_input is not None:
         parser.error("--exclude-report and --frozen-input are mutually exclusive")
+    if args.task_id and (args.exclude_report or args.frozen_input is not None):
+        parser.error("--task-id cannot be used with excluded or frozen reports")
     if args.frozen_task_id and args.frozen_input is None:
         parser.error("--frozen-task-id requires --frozen-input")
     if args.sany_operator_export_preflight and args.frozen_input is not None:
@@ -4304,6 +4352,7 @@ def main() -> int:
             operator_export_rank_limit=args.operator_export_rank_limit,
             probe_count=args.probe_count,
             audited_timeout_retry=args.audited_timeout_retry,
+            explicit_task_ids=args.task_id,
         )
     validate_report(report)
     args.output.parent.mkdir(parents=True, exist_ok=True)

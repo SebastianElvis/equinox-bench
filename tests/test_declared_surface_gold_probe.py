@@ -112,6 +112,30 @@ def test_current_selector_advances_past_promoted_frozen_batch() -> None:
     )
 
 
+def test_selector_supports_an_exact_audited_task_subset() -> None:
+    module = probe_module()
+    requested = {"dfinity-file-based-lease", "dfinity-sns-swap"}
+    probes, _ = module.select_probes(
+        count=2,
+        include_task_ids=requested,
+    )
+
+    assert {probe["task_id"] for probe in probes} == requested
+    assert [(probe["source_bytes"], probe["task_id"]) for probe in probes] == (
+        sorted((probe["source_bytes"], probe["task_id"]) for probe in probes)
+    )
+
+
+def test_selector_rejects_an_ineligible_explicit_task() -> None:
+    module = probe_module()
+    probes, _ = module.select_probes(
+        count=1,
+        include_task_ids={"auxiliary-variable-lock"},
+    )
+
+    assert probes == []
+
+
 def test_candidate_generation_is_a_reversible_header_only_rename() -> None:
     module = probe_module()
     report = json.loads(REPORT.read_text(encoding="utf-8"))
