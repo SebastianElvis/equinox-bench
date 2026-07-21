@@ -30,12 +30,12 @@ only after its bounded semantic binding also passes.
 | State | Tasks |
 |---|---:|
 | Original source-ineligible slots | 26 |
-| Completed and prompt-ready replacements | 7 |
-| Current source-ineligible slots | 19 |
+| Completed and prompt-ready replacements | 9 |
+| Current source-ineligible slots | 17 |
 | Ready candidates still awaiting import | 0 |
-| Open source searches | 19 |
+| Open source searches | 17 |
 
-The seven completed replacements are recorded by the scored slate. The first
+The nine completed replacements are recorded by the scored slate. The first
 four are:
 
 | Current slot | Replacement | Category |
@@ -47,6 +47,8 @@ four are:
 
 The next three replace CometBFT light-client gaps with Wasp Bracha reliable
 broadcast, Wasp asynchronous verifiable secret sharing, and Evolv-BFT.
+One-shot primary-backup replication and the Fortress Rollback input queue are
+the eighth and ninth replacements.
 
 TCP connection establishment remains a reserve for the coordination slot. The
 SDP candidate is preferred because it has more interacting roles, explicit
@@ -58,8 +60,8 @@ attacker behavior, NAT and firewall state, and both safety and liveness checks.
 |---|---:|
 | Byzantine agreement and broadcast | 3 |
 | Weak memory | 6 |
-| Transactions, storage, replication, and consistency | 4 |
-| Concurrent data structures | 2 |
+| Transactions, storage, replication, and consistency | 3 |
+| Concurrent data structures | 1 |
 | Election, membership, clocks, snapshots, and termination | 2 |
 | Memory reclamation | 1 |
 | Reconfiguration, topology, and coordination | 1 |

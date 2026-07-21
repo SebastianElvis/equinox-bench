@@ -12,17 +12,17 @@ policy:
   unmatched_slots_remain_open: true
   no_benchmark_authored_protocol_repair: true
 summary:
-  replacement_slots: 19
-  completed_prior_replacements: 7
+  replacement_slots: 17
+  completed_prior_replacements: 9
   assigned_for_import: 0
-  open_source_search_required: 19
+  open_source_search_required: 17
   open_by_category:
     byzantine_agreement_broadcast: 3
-    concurrent_data_structures: 2
+    concurrent_data_structures: 1
     election_membership_clocks_snapshots_termination: 2
     memory_reclamation: 1
     reconfiguration_topology_coordination: 1
-    transactions_storage_replication_consistency: 4
+    transactions_storage_replication_consistency: 3
     weak_memory: 6
 slots:
 - slot_task_id: alpha-memory-barrier
@@ -58,20 +58,6 @@ slots:
   category: weak_memory
   blocker: missing_imported_config
   blocker_manifest: breadth-tasks/alpha-memory-load-store/breadth-task.yaml
-  status: open_source_search_required
-  replacement: null
-- slot_task_id: btree-key-value-store-core
-  domain: concurrent
-  category: concurrent_data_structures
-  blocker: type_only_configured
-  blocker_manifest: breadth-tasks/btree-key-value-store-core/breadth-task.yaml
-  status: open_source_search_required
-  replacement: null
-- slot_task_id: ccf-consistency-generic
-  domain: distributed
-  category: transactions_storage_replication_consistency
-  blocker: no_property_directive
-  blocker_manifest: breadth-tasks/ccf-consistency-generic/breadth-task.yaml
   status: open_source_search_required
   replacement: null
 - slot_task_id: cometbft-light-client-supervisor
