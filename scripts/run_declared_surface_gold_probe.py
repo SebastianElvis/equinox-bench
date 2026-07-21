@@ -1035,7 +1035,7 @@ def _root_operator_definitions(source_text: str) -> dict[str, list[dict[str, Any
                 item.strip() for item in parameterized.group(2).split(",")
             ]
             if not parameters or any(
-                re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", item) is None
+                re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", item) is None
                 for item in parameters
             ):
                 raise ValueError(
@@ -1151,11 +1151,17 @@ def _root_parameterized_operator_expression(
 
 
 def _toolbox_finite_expression(expression: str) -> bool:
-    """Recognize an identifier or balanced finite set/tuple literal only."""
+    """Recognize a scalar or balanced finite set/tuple literal only."""
 
-    if re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", expression):
+    if re.fullmatch(
+        r'(?:[A-Za-z][A-Za-z0-9_]*|-?[0-9]+|"(?:\\.|[^"\\])*")',
+        expression,
+    ):
         return True
-    if not expression.startswith("{") or not expression.endswith("}"):
+    if not (
+        (expression.startswith("{") and expression.endswith("}"))
+        or (expression.startswith("<<") and expression.endswith(">>"))
+    ):
         return False
     token = re.compile(
         r'\s+|"(?:\\.|[^"\\])*"|[A-Za-z][A-Za-z0-9_]*|-?[0-9]+'
@@ -2891,6 +2897,39 @@ def infer_audited_config_bindings(
                     "declaration_text": definition["text"],
                     "nullary": True,
                     "self_assignment": True,
+                }
+            )
+            continue
+        if operator_definitions:
+            if (
+                len(operator_definitions) != 1
+                or operator_definitions[0]["arity"] != 0
+            ):
+                raise ValueError(
+                    f"{probe['task_id']}: ambiguous exported nullary "
+                    f"literal override: {name}"
+                )
+            value = assignment["value"]
+            if not _toolbox_finite_expression(value):
+                raise ValueError(
+                    f"{probe['task_id']}: exported nullary override is not "
+                    f"an exact finite expression: {name}"
+                )
+            definition = operator_definitions[0]
+            exported_operator_overrides[name] = value
+            entries.append(
+                {
+                    "kind": "exported_nullary_operator_literal_override",
+                    "name": name,
+                    "assigned_value": value,
+                    "config_line": assignment["line"],
+                    "config_text": assignment["text"],
+                    "declaration_module": definition["module"],
+                    "declaration_path": definition["source_path"],
+                    "declaration_line": definition["line"],
+                    "declaration_text": definition["text"],
+                    "nullary": True,
+                    "rhs_exact_finite_expression": True,
                 }
             )
             continue

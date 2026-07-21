@@ -218,6 +218,31 @@ CONSTANTS
     assert "Empty <- [Solution] SemanticOverride_Empty" in config
 
 
+def test_contract_accepts_literal_nullary_operator_override_value() -> None:
+    contract = ObservableSemanticContract(
+        oracle_module="Protocol",
+        variables=["state"],
+        nullary_operator_overrides={"None": '"none"'},
+    )
+
+    assert contract.nullary_operator_overrides == {"None": '"none"'}
+
+
+@pytest.mark.parametrize(
+    "value",
+    ["", " FiniteValue", "FiniteValue\nOther", "FiniteValue \\* comment"],
+)
+def test_contract_rejects_unsafe_nullary_operator_override_value(
+    value: str,
+) -> None:
+    with pytest.raises(ValueError, match="unsafe nullary operator override value"):
+        ObservableSemanticContract(
+            oracle_module="Protocol",
+            variables=["state"],
+            nullary_operator_overrides={"None": value},
+        )
+
+
 def test_module_scoped_operator_override_is_kept_exact() -> None:
     override = ModuleScopedOperatorOverride(
         module="ProtocolCore",

@@ -1,0 +1,959 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": true,
+    "audited_config_binding_retry": true,
+    "audited_configured_spec_alias_retry": false,
+    "audited_exact_config_semantics": false,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "audited_timeout_retry": false,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "configured_spec_alias_policy": "disabled",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "source_grounded_sany_operator_export_v1",
+    "sany_operator_export_preflight": true,
+    "sequential": true,
+    "timeout_retry_policy": "disabled",
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-22",
+  "official_pass": null,
+  "probe_version": "spire-two-config-binding-v5",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "734218e71be012fdc3c29699784a618800bfd6d9ad07dc255edc88849501a134",
+    "classification": null,
+    "count": 2,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "explicit_task_ids": [
+      "spanning-privilege-multivalue-safety",
+      "spire-single-value-safety"
+    ],
+    "frozen_input": null,
+    "frozen_input_sha256": null,
+    "frozen_task_ids": null,
+    "init_next_resolution_policy": "source_grounded_sany_operator_export_v1",
+    "operator_export_candidate_rank_limit": 18,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "explicit_all_parser_supported_no_contract_surfaces_v1"
+  },
+  "summary": {
+    "by_classification": {
+      "pass": 1,
+      "timeout": 1
+    },
+    "tasks": 2
+  },
+  "tasks": [
+    {
+      "classification": "pass",
+      "config_binding_evidence": {
+        "assignments": [
+          {
+            "assigned_value": "{x}",
+            "config_line": 8,
+            "config_text": "Commands = {x}",
+            "declaration_line": 26,
+            "declaration_module": "SP",
+            "declaration_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+            "declaration_text": "CONSTANTS",
+            "kind": "directly_extended_constant",
+            "name": "Commands"
+          },
+          {
+            "assigned_value": "2",
+            "config_line": 9,
+            "config_text": "Gamma = 2",
+            "declaration_line": 26,
+            "declaration_module": "SP",
+            "declaration_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+            "declaration_text": "CONSTANTS",
+            "kind": "directly_extended_constant",
+            "name": "Gamma"
+          },
+          {
+            "assigned_value": "Null",
+            "config_line": 10,
+            "config_text": "Null = Null",
+            "declaration_line": 26,
+            "declaration_module": "SP",
+            "declaration_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+            "declaration_text": "CONSTANTS",
+            "kind": "directly_extended_constant",
+            "name": "Null"
+          },
+          {
+            "assigned_value": "{i, j}",
+            "config_line": 7,
+            "config_text": "Proposers = {i, j}",
+            "declaration_line": 26,
+            "declaration_module": "SP",
+            "declaration_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+            "declaration_text": "CONSTANTS",
+            "kind": "directly_extended_constant",
+            "name": "Proposers"
+          },
+          {
+            "assigned_operator": "FiniteSlots",
+            "config_line": 5,
+            "config_text": "Slots <- FiniteSlots",
+            "kind": "exported_operator_substitution",
+            "lhs_resolution": {
+              "kind": "reachable_operator_definition",
+              "module": "SP",
+              "source_line": 46,
+              "source_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+              "source_text": "Slots == Nat        \\* override with a finite set when model checking"
+            },
+            "name": "Slots",
+            "nullary": true,
+            "single_line": true,
+            "target_expression": "1..MaxSlot",
+            "target_line": 12,
+            "target_module": "SPSafe",
+            "target_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SPSafe.tla",
+            "target_text": "FiniteSlots == 1..MaxSlot"
+          },
+          {
+            "assigned_operator": "FiniteThetas",
+            "config_line": 6,
+            "config_text": "Thetas <- FiniteThetas",
+            "kind": "exported_operator_substitution",
+            "lhs_resolution": {
+              "kind": "reachable_operator_definition",
+              "module": "SP",
+              "source_line": 47,
+              "source_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+              "source_text": "Thetas == Nat       \\* override with a finite set when model checking"
+            },
+            "name": "Thetas",
+            "nullary": true,
+            "single_line": true,
+            "target_expression": "1..MaxTheta",
+            "target_line": 15,
+            "target_module": "SPSafe",
+            "target_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SPSafe.tla",
+            "target_text": "FiniteThetas  == 1..MaxTheta"
+          },
+          {
+            "assigned_value": "committed",
+            "declaration_line": 34,
+            "declaration_module": "SP",
+            "declaration_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+            "declaration_text": "VARIABLES",
+            "kind": "directly_extended_variable",
+            "name": "committed"
+          },
+          {
+            "assigned_value": "lastChosen",
+            "declaration_line": 34,
+            "declaration_module": "SP",
+            "declaration_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+            "declaration_text": "VARIABLES",
+            "kind": "directly_extended_variable",
+            "name": "lastChosen"
+          },
+          {
+            "assigned_value": "lastProposed",
+            "declaration_line": 34,
+            "declaration_module": "SP",
+            "declaration_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+            "declaration_text": "VARIABLES",
+            "kind": "directly_extended_variable",
+            "name": "lastProposed"
+          },
+          {
+            "assigned_value": "proposals",
+            "declaration_line": 34,
+            "declaration_module": "SP",
+            "declaration_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+            "declaration_text": "VARIABLES",
+            "kind": "directly_extended_variable",
+            "name": "proposals"
+          },
+          {
+            "assigned_value": "theta",
+            "declaration_line": 34,
+            "declaration_module": "SP",
+            "declaration_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+            "declaration_text": "VARIABLES",
+            "kind": "directly_extended_variable",
+            "name": "theta"
+          }
+        ],
+        "config_local_path": "upstream/SPSafe.cfg",
+        "config_sha256": "b3a7d3592d86dec6fd6bf973cb86d87305db893d3a2debb0aac335cb3b4de2cf",
+        "direct_local_modules": [
+          {
+            "module": "SP",
+            "source_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+            "source_sha256": "f3803ee072336cbe1837d4207b305da575b6520611caa851cd327abb394a1c2b"
+          }
+        ],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "SPSafe",
+            "source_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SPSafe.tla",
+            "source_sha256": "06d526d9cc6c98d57342fa62c2bc2603da46d4979e9fdd6be3fee4d853000941"
+          },
+          {
+            "module": "SP",
+            "source_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+            "source_sha256": "f3803ee072336cbe1837d4207b305da575b6520611caa851cd327abb394a1c2b"
+          }
+        ],
+        "root_operator_environment": {
+          "external_extends": [
+            {
+              "kind": "EXTENDS",
+              "module": "Integers",
+              "owner_module": "SP",
+              "owner_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+              "owner_sha256": "f3803ee072336cbe1837d4207b305da575b6520611caa851cd327abb394a1c2b"
+            },
+            {
+              "kind": "EXTENDS",
+              "module": "FiniteSets",
+              "owner_module": "SP",
+              "owner_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+              "owner_sha256": "f3803ee072336cbe1837d4207b305da575b6520611caa851cd327abb394a1c2b"
+            }
+          ],
+          "module": "SPSafe",
+          "operators": [
+            {
+              "expression": "1..MaxSlot",
+              "name": "FiniteSlots",
+              "parameters": []
+            },
+            {
+              "expression": "1..MaxTheta",
+              "name": "FiniteThetas",
+              "parameters": []
+            }
+          ],
+          "source_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SPSafe.tla",
+          "source_sha256": "06d526d9cc6c98d57342fa62c2bc2603da46d4979e9fdd6be3fee4d853000941"
+        },
+        "scanned_local_modules": [
+          {
+            "module": "SP",
+            "source_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+            "source_sha256": "f3803ee072336cbe1837d4207b305da575b6520611caa851cd327abb394a1c2b"
+          },
+          {
+            "module": "SPSafe",
+            "source_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SPSafe.tla",
+            "source_sha256": "06d526d9cc6c98d57342fa62c2bc2603da46d4979e9fdd6be3fee4d853000941"
+          }
+        ],
+        "source_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SPSafe.tla",
+        "source_sha256": "06d526d9cc6c98d57342fa62c2bc2603da46d4979e9fdd6be3fee4d853000941"
+      },
+      "config_local_path": "upstream/SPSafe.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_extends": [
+        "FiniteSets",
+        "Integers"
+      ],
+      "config_scope_operators": {
+        "FiniteSlots": "1..MaxSlot",
+        "FiniteThetas": "1..MaxTheta"
+      },
+      "config_scope_substitutions": {},
+      "config_sha256": "b3a7d3592d86dec6fd6bf973cb86d87305db893d3a2debb0aac335cb3b4de2cf",
+      "config_upstream_path": "SPSafe.cfg",
+      "configured_behavior_substitutions": {},
+      "constants": [
+        "MaxSlot",
+        "MaxTheta",
+        "Commands",
+        "Gamma",
+        "Null",
+        "Proposers"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 19,
+          "distinct_states": 8488,
+          "duration_seconds": 2.7333836680001014,
+          "states_generated": 36342,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 19,
+          "distinct_states": 8488,
+          "duration_seconds": 2.501551917000029,
+          "states_generated": 36342,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "distributed",
+      "error": null,
+      "exported_constant_substitutions": {},
+      "exported_operator_substitutions": {
+        "Slots": "FiniteSlots",
+        "Thetas": "FiniteThetas"
+      },
+      "header_rename": {
+        "byte_start": 12,
+        "candidate_sha256": "3f840a0f9daa018ed80b95000710542888dcf42332fa4e821b112e5eb80b09c6",
+        "from": "SPSafe",
+        "reversible_header_only": true,
+        "source_sha256": "06d526d9cc6c98d57342fa62c2bc2603da46d4979e9fdd6be3fee4d853000941",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {
+        "Commands": "{x}",
+        "Gamma": "2",
+        "Null": "Null",
+        "Proposers": "{i, j}"
+      },
+      "inherited_variable_bindings": {
+        "committed": "committed",
+        "lastChosen": "lastChosen",
+        "lastProposed": "lastProposed",
+        "proposals": "proposals",
+        "theta": "theta"
+      },
+      "init_next_operator_evidence": {
+        "configuration": null,
+        "manifest": {
+          "path": "breadth-tasks/spanning-privilege-multivalue-safety/breadth-task.yaml",
+          "sha256": "9a914d34110a857bc166cefb994fc6b56c4df7eecce62c9f11f09cc9da6c32b1"
+        },
+        "mode": "source_grounded_sany_operator_export_v1",
+        "module_closure": [
+          {
+            "bytes": 25579,
+            "local_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+            "module": "SP",
+            "sha256": "f3803ee072336cbe1837d4207b305da575b6520611caa851cd327abb394a1c2b"
+          },
+          {
+            "bytes": 777,
+            "local_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SPSafe.tla",
+            "module": "SPSafe",
+            "sha256": "06d526d9cc6c98d57342fa62c2bc2603da46d4979e9fdd6be3fee4d853000941"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_alias": "ExportedInit",
+            "name": "Init",
+            "preflight_reference": "Init"
+          },
+          "next": {
+            "export_alias": "ExportedNext",
+            "name": "Next",
+            "preflight_reference": "Next"
+          }
+        },
+        "passed": true,
+        "preflight_module": {
+          "module": "SemanticOperatorExportPreflight",
+          "sha256": "c9ef7d574e07875cedb538829e3be81f0e3719a90e8281007ced3ae44304c310"
+        },
+        "result": {
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "61615dbb362d9806f4d15b48a6e48829739e818aabf015fe7f77c0942fd6eb2b",
+          "timed_out": false
+        },
+        "root": {
+          "module": "SPSafe",
+          "source_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SPSafe.tla",
+          "source_sha256": "06d526d9cc6c98d57342fa62c2bc2603da46d4979e9fdd6be3fee4d853000941"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 34,
+              "declaration_module": "SP",
+              "declaration_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+              "declaration_sha256": "f3803ee072336cbe1837d4207b305da575b6520611caa851cd327abb394a1c2b",
+              "declaration_text": "VARIABLES",
+              "export_path": [
+                {
+                  "from": "SPSafe",
+                  "kind": "EXTENDS",
+                  "to": "SP"
+                }
+              ],
+              "name": "proposals"
+            },
+            {
+              "declaration_line": 34,
+              "declaration_module": "SP",
+              "declaration_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+              "declaration_sha256": "f3803ee072336cbe1837d4207b305da575b6520611caa851cd327abb394a1c2b",
+              "declaration_text": "VARIABLES",
+              "export_path": [
+                {
+                  "from": "SPSafe",
+                  "kind": "EXTENDS",
+                  "to": "SP"
+                }
+              ],
+              "name": "committed"
+            },
+            {
+              "declaration_line": 34,
+              "declaration_module": "SP",
+              "declaration_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+              "declaration_sha256": "f3803ee072336cbe1837d4207b305da575b6520611caa851cd327abb394a1c2b",
+              "declaration_text": "VARIABLES",
+              "export_path": [
+                {
+                  "from": "SPSafe",
+                  "kind": "EXTENDS",
+                  "to": "SP"
+                }
+              ],
+              "name": "theta"
+            },
+            {
+              "declaration_line": 34,
+              "declaration_module": "SP",
+              "declaration_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+              "declaration_sha256": "f3803ee072336cbe1837d4207b305da575b6520611caa851cd327abb394a1c2b",
+              "declaration_text": "VARIABLES",
+              "export_path": [
+                {
+                  "from": "SPSafe",
+                  "kind": "EXTENDS",
+                  "to": "SP"
+                }
+              ],
+              "name": "lastProposed"
+            },
+            {
+              "declaration_line": 34,
+              "declaration_module": "SP",
+              "declaration_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+              "declaration_sha256": "f3803ee072336cbe1837d4207b305da575b6520611caa851cd327abb394a1c2b",
+              "declaration_text": "VARIABLES",
+              "export_path": [
+                {
+                  "from": "SPSafe",
+                  "kind": "EXTENDS",
+                  "to": "SP"
+                }
+              ],
+              "name": "lastChosen"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "proposals",
+            "committed",
+            "theta",
+            "lastProposed",
+            "lastChosen"
+          ]
+        },
+        "toolchain": {
+          "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+          "sany_class": "tla2sany.SANY"
+        }
+      },
+      "manifest_path": "breadth-tasks/spanning-privilege-multivalue-safety/breadth-task.yaml",
+      "module_name": "SPSafe",
+      "module_scoped_operator_overrides": {},
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 1,
+      "package_path": "breadth-tasks/spanning-privilege-multivalue-safety",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANTS\n    Slots <- FiniteSlots\n    Thetas <- FiniteThetas\n    Proposers = {i, j}\n    Commands = {x}\n    Gamma = 2\n    Null = Null\n    MaxSlot = 4\n    MaxTheta = 2",
+        "constants_only_sha256": "5a8889a68bff5c68fa657abae28f3fdc9704559ab8ce29c64d9c4426ff20b991",
+        "source_config_local_path": "upstream/SPSafe.cfg",
+        "source_config_sha256": "b3a7d3592d86dec6fd6bf973cb86d87305db893d3a2debb0aac335cb3b4de2cf",
+        "source_config_upstream_path": "SPSafe.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 777,
+      "source_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SPSafe.tla",
+      "source_sha256": "06d526d9cc6c98d57342fa62c2bc2603da46d4979e9fdd6be3fee4d853000941",
+      "surface_audit_evidence": {
+        "classification": "high_confidence_declared_surface",
+        "mode": "explicit_all_parser_supported_no_contract_surfaces_v1",
+        "parser": {
+          "issues": [],
+          "supported": true
+        },
+        "semantic_contract_present": false
+      },
+      "task_id": "spanning-privilege-multivalue-safety",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "proposals",
+        "committed",
+        "theta",
+        "lastProposed",
+        "lastChosen"
+      ]
+    },
+    {
+      "classification": "timeout",
+      "config_binding_evidence": {
+        "assignments": [
+          {
+            "assigned_value": "{a, b, c}",
+            "config_line": 46,
+            "config_text": "Consenters = {a, b, c}",
+            "declaration_line": 7,
+            "declaration_module": "Spire",
+            "declaration_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+            "declaration_text": "CONSTANTS Consenters,   \\* `Consenters' is a set of consenter nodes",
+            "kind": "directly_extended_constant",
+            "name": "Consenters"
+          },
+          {
+            "assigned_value": "\"none\"",
+            "config_line": 30,
+            "config_text": "None = \"none\"",
+            "declaration_line": 32,
+            "declaration_module": "Spire",
+            "declaration_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+            "declaration_text": "None == CHOOSE v : v \\notin Values",
+            "kind": "exported_nullary_operator_literal_override",
+            "name": "None",
+            "nullary": true,
+            "rhs_exact_finite_expression": true
+          },
+          {
+            "assigned_value": "{{a, b}, {b, c}, {a, c}}",
+            "config_line": 47,
+            "config_text": "Quorums = {{a, b}, {b, c}, {a, c}}",
+            "declaration_line": 7,
+            "declaration_module": "Spire",
+            "declaration_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+            "declaration_text": "CONSTANTS Consenters,   \\* `Consenters' is a set of consenter nodes",
+            "kind": "directly_extended_constant",
+            "name": "Quorums"
+          },
+          {
+            "assigned_operator": "FiniteRounds",
+            "config_line": 31,
+            "config_text": "Rounds <- FiniteRounds",
+            "kind": "exported_operator_substitution",
+            "lhs_resolution": {
+              "kind": "reachable_operator_definition",
+              "module": "Spire",
+              "source_line": 20,
+              "source_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+              "source_text": "Rounds == Nat           \\* override with a finite set when model checking"
+            },
+            "name": "Rounds",
+            "nullary": true,
+            "single_line": true,
+            "target_expression": "0..MaxRound",
+            "target_line": 11,
+            "target_module": "SpireSafe",
+            "target_path": "breadth-tasks/spire-single-value-safety/upstream/SpireSafe.tla",
+            "target_text": "FiniteRounds == 0..MaxRound"
+          },
+          {
+            "assigned_value": "{x, y}",
+            "config_line": 32,
+            "config_text": "Values = {x, y}",
+            "declaration_line": 7,
+            "declaration_module": "Spire",
+            "declaration_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+            "declaration_text": "CONSTANTS Consenters,   \\* `Consenters' is a set of consenter nodes",
+            "kind": "directly_extended_constant",
+            "name": "Values"
+          },
+          {
+            "assigned_value": "lastPrimed",
+            "declaration_line": 22,
+            "declaration_module": "Spire",
+            "declaration_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+            "declaration_text": "VARIABLES msgs,         \\* `msgs' comprises the history of all messages sent by proposers and consenters",
+            "kind": "directly_extended_variable",
+            "name": "lastPrimed"
+          },
+          {
+            "assigned_value": "lastRound",
+            "declaration_line": 22,
+            "declaration_module": "Spire",
+            "declaration_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+            "declaration_text": "VARIABLES msgs,         \\* `msgs' comprises the history of all messages sent by proposers and consenters",
+            "kind": "directly_extended_variable",
+            "name": "lastRound"
+          },
+          {
+            "assigned_value": "lastVal",
+            "declaration_line": 22,
+            "declaration_module": "Spire",
+            "declaration_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+            "declaration_text": "VARIABLES msgs,         \\* `msgs' comprises the history of all messages sent by proposers and consenters",
+            "kind": "directly_extended_variable",
+            "name": "lastVal"
+          },
+          {
+            "assigned_value": "msgs",
+            "declaration_line": 22,
+            "declaration_module": "Spire",
+            "declaration_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+            "declaration_text": "VARIABLES msgs,         \\* `msgs' comprises the history of all messages sent by proposers and consenters",
+            "kind": "directly_extended_variable",
+            "name": "msgs"
+          }
+        ],
+        "config_local_path": "upstream/SpireSafe.cfg",
+        "config_sha256": "844916849e4bf94b9a3fe88d9f5c76e289d3d7d14cbd9c4dfff69ff1eb1ae71b",
+        "direct_local_modules": [
+          {
+            "module": "Spire",
+            "source_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+            "source_sha256": "367eab79eaca15fd9b629dd9f404cb3e6a3f0d1abd5e722387d5f512d20ed2ef"
+          }
+        ],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "SpireSafe",
+            "source_path": "breadth-tasks/spire-single-value-safety/upstream/SpireSafe.tla",
+            "source_sha256": "4e25407ec98520aef7294466a0214deb74bde5550298f5e7c0491b73462e91ef"
+          },
+          {
+            "module": "Spire",
+            "source_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+            "source_sha256": "367eab79eaca15fd9b629dd9f404cb3e6a3f0d1abd5e722387d5f512d20ed2ef"
+          }
+        ],
+        "root_operator_environment": {
+          "external_extends": [
+            {
+              "kind": "EXTENDS",
+              "module": "FiniteSets",
+              "owner_module": "SpireSafe",
+              "owner_path": "breadth-tasks/spire-single-value-safety/upstream/SpireSafe.tla",
+              "owner_sha256": "4e25407ec98520aef7294466a0214deb74bde5550298f5e7c0491b73462e91ef"
+            },
+            {
+              "kind": "EXTENDS",
+              "module": "Randomization",
+              "owner_module": "SpireSafe",
+              "owner_path": "breadth-tasks/spire-single-value-safety/upstream/SpireSafe.tla",
+              "owner_sha256": "4e25407ec98520aef7294466a0214deb74bde5550298f5e7c0491b73462e91ef"
+            },
+            {
+              "kind": "EXTENDS",
+              "module": "Sequences",
+              "owner_module": "SpireSafe",
+              "owner_path": "breadth-tasks/spire-single-value-safety/upstream/SpireSafe.tla",
+              "owner_sha256": "4e25407ec98520aef7294466a0214deb74bde5550298f5e7c0491b73462e91ef"
+            },
+            {
+              "kind": "EXTENDS",
+              "module": "Integers",
+              "owner_module": "Spire",
+              "owner_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+              "owner_sha256": "367eab79eaca15fd9b629dd9f404cb3e6a3f0d1abd5e722387d5f512d20ed2ef"
+            }
+          ],
+          "module": "SpireSafe",
+          "operators": [
+            {
+              "expression": "0..MaxRound",
+              "name": "FiniteRounds",
+              "parameters": []
+            }
+          ],
+          "source_path": "breadth-tasks/spire-single-value-safety/upstream/SpireSafe.tla",
+          "source_sha256": "4e25407ec98520aef7294466a0214deb74bde5550298f5e7c0491b73462e91ef"
+        },
+        "scanned_local_modules": [
+          {
+            "module": "Spire",
+            "source_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+            "source_sha256": "367eab79eaca15fd9b629dd9f404cb3e6a3f0d1abd5e722387d5f512d20ed2ef"
+          },
+          {
+            "module": "SpireSafe",
+            "source_path": "breadth-tasks/spire-single-value-safety/upstream/SpireSafe.tla",
+            "source_sha256": "4e25407ec98520aef7294466a0214deb74bde5550298f5e7c0491b73462e91ef"
+          }
+        ],
+        "source_path": "breadth-tasks/spire-single-value-safety/upstream/SpireSafe.tla",
+        "source_sha256": "4e25407ec98520aef7294466a0214deb74bde5550298f5e7c0491b73462e91ef"
+      },
+      "config_local_path": "upstream/SpireSafe.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_extends": [
+        "FiniteSets",
+        "Integers",
+        "Randomization",
+        "Sequences"
+      ],
+      "config_scope_operators": {
+        "FiniteRounds": "0..MaxRound"
+      },
+      "config_scope_substitutions": {},
+      "config_sha256": "844916849e4bf94b9a3fe88d9f5c76e289d3d7d14cbd9c4dfff69ff1eb1ae71b",
+      "config_upstream_path": "SpireSafe.cfg",
+      "configured_behavior_substitutions": {},
+      "constants": [
+        "MaxRound",
+        "Consenters",
+        "Quorums",
+        "Values"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-spire-single-value-safety-_fas3le1/SemanticCandidateToOracle.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/Randomization.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/tlabench-semantic-spire-single-value-safety-_fas3le1/Solution.tla\nParsing file /tmp/tlabench-semantic-spire-single-value-safety-_fas3le1/Spire.tla\nParsing file /tmp/tlabench-semantic-spire-single-value-safety-_fas3le1/SpireSafe.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module Randomization\nSemantic processing of module Spire\nSemantic processing of module Solution\nSemantic processing of module SpireSafe\nSemantic processing of module SemanticCandidateToOracle\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 54 and seed 3994096396356546531 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 97] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-spire-single-value-safety-_fas3le1/SemanticCandidateToOracle.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/Randomization.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/tlabench-semantic-spire-single-value-safety-_fas3le1/Solution.tla\nParsing file /tmp/tlabench-semantic-spire-single-value-safety-_fas3le1/Spire.tla\nParsing file /tmp/tlabench-semantic-spire-single-value-safety-_fas3le1/SpireSafe.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module Randomization\nSemantic processing of module Spire\nSemantic processing of module Solution\nSemantic processing of module SpireSafe\nSemantic processing of module SemanticCandidateToOracle\nStarting... (2026-07-21 21:01:43)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-07-21 21:01:43.\nProgress(12) at 2026-07-21 21:01:46: 17,578 states generated (17,578 s/min), 5,607 distinct states found (5,607 ds/min), 2,986 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 60.0953393609999,
+          "states_generated": null,
+          "verdict": "timeout"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-spire-single-value-safety-_fas3le1/SemanticOracleToCandidate.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/Randomization.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/tlabench-semantic-spire-single-value-safety-_fas3le1/SpireSafe.tla\nParsing file /tmp/tlabench-semantic-spire-single-value-safety-_fas3le1/Spire.tla\nParsing file /tmp/tlabench-semantic-spire-single-value-safety-_fas3le1/Solution.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module Randomization\nSemantic processing of module Spire\nSemantic processing of module SpireSafe\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 120 and seed -2333605355408958002 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 31] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-spire-single-value-safety-_fas3le1/SemanticOracleToCandidate.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/Randomization.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/tlabench-semantic-spire-single-value-safety-_fas3le1/SpireSafe.tla\nParsing file /tmp/tlabench-semantic-spire-single-value-safety-_fas3le1/Spire.tla\nParsing file /tmp/tlabench-semantic-spire-single-value-safety-_fas3le1/Solution.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Integers\nSemantic processing of module Randomization\nSemantic processing of module Spire\nSemantic processing of module SpireSafe\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\nStarting... (2026-07-21 21:00:41)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-07-21 21:00:42.\nProgress(13) at 2026-07-21 21:00:45: 27,611 states generated (27,611 s/min), 8,265 distinct states found (8,265 ds/min), 4,352 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 60.101864610999996,
+          "states_generated": null,
+          "verdict": "timeout"
+        }
+      },
+      "docker_returncode": 2,
+      "domain": "distributed",
+      "error": null,
+      "exported_constant_substitutions": {},
+      "exported_operator_substitutions": {
+        "Rounds": "FiniteRounds"
+      },
+      "header_rename": {
+        "byte_start": 12,
+        "candidate_sha256": "85ed0324867da8e58547a13b47df92f11b55e0f915dd39a3c4d07f5309466efd",
+        "from": "SpireSafe",
+        "reversible_header_only": true,
+        "source_sha256": "4e25407ec98520aef7294466a0214deb74bde5550298f5e7c0491b73462e91ef",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {
+        "Consenters": "{a, b, c}",
+        "Quorums": "{{a, b}, {b, c}, {a, c}}",
+        "Values": "{x, y}"
+      },
+      "inherited_variable_bindings": {
+        "lastPrimed": "lastPrimed",
+        "lastRound": "lastRound",
+        "lastVal": "lastVal",
+        "msgs": "msgs"
+      },
+      "init_next_operator_evidence": {
+        "configuration": null,
+        "manifest": {
+          "path": "breadth-tasks/spire-single-value-safety/breadth-task.yaml",
+          "sha256": "7a98868f3a69ba156d38519543acabddc779a09e593a53d4f125bcfbaae47cdd"
+        },
+        "mode": "source_grounded_sany_operator_export_v1",
+        "module_closure": [
+          {
+            "bytes": 23649,
+            "local_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+            "module": "Spire",
+            "sha256": "367eab79eaca15fd9b629dd9f404cb3e6a3f0d1abd5e722387d5f512d20ed2ef"
+          },
+          {
+            "bytes": 5098,
+            "local_path": "breadth-tasks/spire-single-value-safety/upstream/SpireSafe.tla",
+            "module": "SpireSafe",
+            "sha256": "4e25407ec98520aef7294466a0214deb74bde5550298f5e7c0491b73462e91ef"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_alias": "ExportedInit",
+            "name": "Init",
+            "preflight_reference": "Init"
+          },
+          "next": {
+            "export_alias": "ExportedNext",
+            "name": "Next",
+            "preflight_reference": "Next"
+          }
+        },
+        "passed": true,
+        "preflight_module": {
+          "module": "SemanticOperatorExportPreflight",
+          "sha256": "a83958a6f00a3ad2b4c2de26a8d72cfdeb73c186ced25bb2a125297ba625b9fa"
+        },
+        "result": {
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "811aaa940ef809ed977946cfc9c1d0714a9b9b4ecccc324340e832e3f1e828ce",
+          "timed_out": false
+        },
+        "root": {
+          "module": "SpireSafe",
+          "source_path": "breadth-tasks/spire-single-value-safety/upstream/SpireSafe.tla",
+          "source_sha256": "4e25407ec98520aef7294466a0214deb74bde5550298f5e7c0491b73462e91ef"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 22,
+              "declaration_module": "Spire",
+              "declaration_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+              "declaration_sha256": "367eab79eaca15fd9b629dd9f404cb3e6a3f0d1abd5e722387d5f512d20ed2ef",
+              "declaration_text": "VARIABLES msgs,         \\* `msgs' comprises the history of all messages sent by proposers and consenters",
+              "export_path": [
+                {
+                  "from": "SpireSafe",
+                  "kind": "EXTENDS",
+                  "to": "Spire"
+                }
+              ],
+              "name": "msgs"
+            },
+            {
+              "declaration_line": 22,
+              "declaration_module": "Spire",
+              "declaration_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+              "declaration_sha256": "367eab79eaca15fd9b629dd9f404cb3e6a3f0d1abd5e722387d5f512d20ed2ef",
+              "declaration_text": "VARIABLES msgs,         \\* `msgs' comprises the history of all messages sent by proposers and consenters",
+              "export_path": [
+                {
+                  "from": "SpireSafe",
+                  "kind": "EXTENDS",
+                  "to": "Spire"
+                }
+              ],
+              "name": "lastRound"
+            },
+            {
+              "declaration_line": 22,
+              "declaration_module": "Spire",
+              "declaration_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+              "declaration_sha256": "367eab79eaca15fd9b629dd9f404cb3e6a3f0d1abd5e722387d5f512d20ed2ef",
+              "declaration_text": "VARIABLES msgs,         \\* `msgs' comprises the history of all messages sent by proposers and consenters",
+              "export_path": [
+                {
+                  "from": "SpireSafe",
+                  "kind": "EXTENDS",
+                  "to": "Spire"
+                }
+              ],
+              "name": "lastVal"
+            },
+            {
+              "declaration_line": 22,
+              "declaration_module": "Spire",
+              "declaration_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+              "declaration_sha256": "367eab79eaca15fd9b629dd9f404cb3e6a3f0d1abd5e722387d5f512d20ed2ef",
+              "declaration_text": "VARIABLES msgs,         \\* `msgs' comprises the history of all messages sent by proposers and consenters",
+              "export_path": [
+                {
+                  "from": "SpireSafe",
+                  "kind": "EXTENDS",
+                  "to": "Spire"
+                }
+              ],
+              "name": "lastPrimed"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "msgs",
+            "lastRound",
+            "lastVal",
+            "lastPrimed"
+          ]
+        },
+        "toolchain": {
+          "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+          "sany_class": "tla2sany.SANY"
+        }
+      },
+      "manifest_path": "breadth-tasks/spire-single-value-safety/breadth-task.yaml",
+      "module_name": "SpireSafe",
+      "module_scoped_operator_overrides": {},
+      "nullary_operator_overrides": {
+        "None": "\"none\""
+      },
+      "official_pass": null,
+      "operator_export_candidate_rank": 2,
+      "package_path": "breadth-tasks/spire-single-value-safety",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANTS\n    None = \"none\"\n    Rounds <- FiniteRounds\n    Values = {x, y}\n    MaxRound = 3\n\n    (*****************************************************************************)\n    (* Varying combinations of consenters and quorums. Uncomment to size the     *)\n    (* model accordingly.                                                        *)\n    (*****************************************************************************)\n\n    \\* Consenters = {a, b, c, d, e}\n    \\* Quorums = {{a, b, c}, {a, b, d}, {a, b, e}, {a, c, d}, {a, c, e}, {a, d, e}, {b, c, d}, {b, c, e}, {b, d, e}, {c, d, e}}\n\n    \\* Consenters = {a, b, c, d}\n    \\* Quorums = {{a, b, c}, {a, b, d}, {a, c, d}, {b, c, d}}\n\n    Consenters = {a, b, c}\n    Quorums = {{a, b}, {b, c}, {a, c}}\n\n    \\* Consenters = {a, b}\n    \\* Quorums = {{a, b}}\n\n    \\* Consenters = {a}\n    \\* Quorums = {{a}}",
+        "constants_only_sha256": "548c4e4f85d3dbfad07828c5707c4aad629b6640267f6f8ff12d93611a15bfbf",
+        "source_config_local_path": "upstream/SpireSafe.cfg",
+        "source_config_sha256": "844916849e4bf94b9a3fe88d9f5c76e289d3d7d14cbd9c4dfff69ff1eb1ae71b",
+        "source_config_upstream_path": "SpireSafe.cfg"
+      },
+      "selection_rank": 2,
+      "semantic_equivalence_assessed": false,
+      "semantic_pass": null,
+      "source_bytes": 5098,
+      "source_path": "breadth-tasks/spire-single-value-safety/upstream/SpireSafe.tla",
+      "source_sha256": "4e25407ec98520aef7294466a0214deb74bde5550298f5e7c0491b73462e91ef",
+      "surface_audit_evidence": {
+        "classification": "high_confidence_declared_surface",
+        "mode": "explicit_all_parser_supported_no_contract_surfaces_v1",
+        "parser": {
+          "issues": [],
+          "supported": true
+        },
+        "semantic_contract_present": false
+      },
+      "task_id": "spire-single-value-safety",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "msgs",
+        "lastRound",
+        "lastVal",
+        "lastPrimed"
+      ]
+    }
+  ]
+}

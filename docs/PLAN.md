@@ -1047,6 +1047,15 @@ the entire benchmark is finished.
   Privilege passes the standard diagnostic. The larger single-value Spire run
   passes unchanged at the 600-second tier with 697,505 generated and 116,708
   distinct states. Both remain calibration TODOs and count as one lineage.
+- [x] Extend the fail-closed config-binding adapter for upstream nullary
+  operator assignments whose exact right-hand side is a finite scalar or
+  tuple literal, and for legal operator parameters beginning with `_`. The
+  adapter now binds Spire's exact `None = "none"` assignment without changing
+  its source. The related Spanning Privilege surface passes bidirectional
+  identity with 8,488 distinct states in each direction. The larger
+  single-value Spire surface is SANY-clean in both directions but still has a
+  growing queue at the audited 120-second retry, so it remains a high-resource
+  identity TODO rather than a semantic failure.
 - [x] Replace three failing scored sources with the ready qspinlock and Spire
   packages. `linux-qspinlock` replaces the Disruptor MPMC Apalache surface;
   the two Spire safety surfaces replace the CCF and etcd Raft surfaces. The
@@ -1522,7 +1531,7 @@ required before release.
 
 Work resumes in this order after this plan revision:
 
-1. replace the 21 audited source/config or tool-incompatible tasks with
+1. replace the 12 audited source/config or tool-incompatible tasks with
    quota-compatible ready upstream sources;
 2. implement the reusable source adapters and complete the 16 high-resource
    retries without changing upstream semantics;

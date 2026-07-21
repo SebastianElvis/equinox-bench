@@ -36,6 +36,30 @@ def probe_module():
     return module
 
 
+def test_root_operator_parser_accepts_underscore_parameters() -> None:
+    definitions = probe_module()._root_operator_definitions(
+        """---- MODULE Sample ----
+AreNeutralOrMarked(slots, _rho, _theta) == TRUE
+====
+"""
+    )
+
+    assert definitions["AreNeutralOrMarked"] == [
+        {
+            "line": 2,
+            "text": "AreNeutralOrMarked(slots, _rho, _theta) == TRUE",
+            "arity": 3,
+        }
+    ]
+
+
+@pytest.mark.parametrize("expression", ['"none"', "-1", "<<1, \"v\">>"])
+def test_finite_expression_accepts_scalar_and_tuple_literals(
+    expression: str,
+) -> None:
+    assert probe_module()._toolbox_finite_expression(expression) is True
+
+
 def test_frozen_report_selection_is_unique_and_ordered() -> None:
     module = probe_module()
     report = json.loads(REPORT.read_text(encoding="utf-8"))
@@ -714,6 +738,29 @@ def test_audited_retry_accepts_unique_exported_constant_substitutions() -> None:
             "reachable_constant_declaration"
         )
         assert entries[0]["lhs_resolution"]["public_extends_closure"] is True
+
+
+def test_config_binding_accepts_inherited_nullary_literal_override() -> None:
+    module = probe_module()
+    report = json.loads(
+        (ROOT / "registry/declared-surface-spire-two-v1.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    task = next(
+        item
+        for item in report["tasks"]
+        if item["task_id"] == "spire-single-value-safety"
+    )
+    bindings, evidence = module.infer_audited_config_bindings(task)
+
+    assert bindings["nullary_operator_overrides"]["None"] == '"none"'
+    entry = next(
+        item
+        for item in evidence["assignments"]
+        if item["name"] == "None"
+    )
+    assert entry["kind"] == "exported_nullary_operator_literal_override"
 
 
 def test_audited_retry_separates_root_and_named_instance_assignments() -> None:

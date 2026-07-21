@@ -85,7 +85,7 @@ class ObservableSemanticContract(StrictModel):
         default_factory=dict
     )
     variables: list[Identifier] = Field(min_length=1)
-    nullary_operator_overrides: dict[Identifier, Identifier] = Field(
+    nullary_operator_overrides: dict[Identifier, str] = Field(
         default_factory=dict
     )
     module_scoped_operator_overrides: dict[
@@ -167,6 +167,26 @@ class ObservableSemanticContract(StrictModel):
             raise ValueError(
                 "parameterized constant arities must be positive integers: "
                 + ", ".join(invalid_arities)
+            )
+        unsafe_override_values = sorted(
+            name
+            for name, value in self.nullary_operator_overrides.items()
+            if (
+                not value
+                or value != value.strip()
+                or len(value) > 4096
+                or "\n" in value
+                or "\r" in value
+                or any(
+                    token in value
+                    for token in ("----", "====", "(*", "\\*")
+                )
+            )
+        )
+        if unsafe_override_values:
+            raise ValueError(
+                "unsafe nullary operator override value: "
+                + ", ".join(unsafe_override_values)
             )
         override_names = set(self.nullary_operator_overrides)
         module_scoped_override_names = set(
