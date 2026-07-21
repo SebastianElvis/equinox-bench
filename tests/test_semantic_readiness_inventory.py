@@ -40,8 +40,8 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     assert data["summary"] == {
         "tasks": 150,
         "by_classification": {
-            "contract_mapping_available": 73,
-            "bounded_config_available": 67,
+            "contract_mapping_available": 74,
+            "bounded_config_available": 66,
             "oracle_only": 8,
             "evidence_incomplete": 2,
         },
@@ -49,10 +49,31 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
             "missing_imported_config": 10,
             "missing_observable_interface": 104,
             "missing_finite_evaluation_dossier": 89,
-            "missing_semantic_contract": 77,
+            "missing_semantic_contract": 76,
         },
         "release_blockers": {
             "license_pending_private_calibration_only": 6,
+        },
+        "lifecycle": {
+            "source_readiness": {
+                "bounded_config_imported": 139,
+                "oracle_only": 10,
+                "runtime_verified": 1,
+            },
+            "simple_diagnostics": {"not_run": 149, "partial": 1},
+            "mechanical_binding": {
+                "absent": 76,
+                "exact": 1,
+                "present_unvalidated": 73,
+            },
+            "exact_source_identity": {
+                "exact_config_pass": 1,
+                "legacy_pass_needs_exact_config_review": 65,
+                "not_run": 84,
+            },
+            "calibration": {"not_started": 150},
+            "replacement": {"not_needed": 134, "search_required": 16},
+            "official_eligible": 0,
         },
     }
     records = {record["task_id"]: record for record in data["tasks"]}
@@ -125,6 +146,7 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         "synchronous-termination-abstraction",
         "synchronous-termination-apalache-instance",
             "teaching-concurrency-simple-regular",
+            "tcp-connection-establishment",
             "two-phase-commit-protocol",
             "voucher-transaction-lifecycle",
         "wasp-asynchronous-verifiable-secret-sharing",
@@ -144,3 +166,9 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         "source_tla_loc" not in record and "difficulty" not in record
         for record in records.values()
     )
+    tcp = records["tcp-connection-establishment"]["lifecycle"]
+    assert tcp["simple_diagnostics"]["state"] == "partial"
+    assert tcp["mechanical_binding"]["state"] == "exact"
+    assert tcp["exact_source_identity"]["state"] == "exact_config_pass"
+    assert tcp["calibration"]["state"] == "not_started"
+    assert tcp["official_score"]["eligible"] is False

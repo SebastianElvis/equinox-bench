@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
+import re
 import subprocess
 import sys
 from collections import Counter
@@ -25,6 +27,7 @@ from tla_agent_bench.breadth import (  # noqa: E402
 
 SLATE = ROOT / "registry" / "scored-slate.yaml"
 OUTPUT = ROOT / "registry" / "semantic-readiness.yaml"
+PROPERTY_AUDIT = ROOT / "registry" / "upstream-property-audit-v1.yaml"
 GENERATED_AT = "2026-07-21"
 EXPECTED_TASKS = 150
 PROVISIONAL_LICENSE = "license_pending_private_calibration_only"
@@ -46,6 +49,8 @@ BLOCKER_ORDER = (
     "missing_finite_evaluation_dossier",
     "missing_semantic_contract",
 )
+SIMPLE_REPORT = re.compile(r"^registry/simple-evaluator-.+-v[0-9]+\.json$")
+IDENTITY_REPORT = re.compile(r"^registry/declared-surface-.+\.json$")
 
 
 def _sha256_bytes(content: bytes) -> str:
@@ -80,6 +85,81 @@ def _load_yaml_bytes(content: bytes, *, label: str) -> dict[str, Any]:
     if not isinstance(payload, dict):
         raise ValueError(f"expected a YAML mapping: {label}")
     return payload
+
+
+def _load_json_bytes(content: bytes, *, label: str) -> dict[str, Any]:
+    payload = json.loads(content.decode("utf-8"))
+    if not isinstance(payload, dict):
+        raise ValueError(f"expected a JSON object: {label}")
+    return payload
+
+
+def _report_ref(path: str, content: bytes) -> dict[str, str]:
+    return {"path": path, "sha256": _sha256_bytes(content)}
+
+
+def _simple_reports(head_paths: set[str]) -> dict[str, list[dict[str, Any]]]:
+    reports: dict[str, list[dict[str, Any]]] = {}
+    for path in sorted(item for item in head_paths if SIMPLE_REPORT.fullmatch(item)):
+        content = _git_head_blob(ROOT, path)
+        payload = _load_json_bytes(content, label=path)
+        task_id = payload.get("task_id")
+        if (
+            not isinstance(task_id, str)
+            or payload.get("diagnostic_only") is not True
+            or payload.get("official_pass", "missing") is not None
+        ):
+            raise ValueError(f"invalid simple diagnostic report: {path}")
+        reports.setdefault(task_id, []).append(
+            {"payload": payload, "report": _report_ref(path, content)}
+        )
+    return reports
+
+
+def _identity_reports(head_paths: set[str]) -> dict[str, list[dict[str, Any]]]:
+    reports: dict[str, list[dict[str, Any]]] = {}
+    for path in sorted(item for item in head_paths if IDENTITY_REPORT.fullmatch(item)):
+        content = _git_head_blob(ROOT, path)
+        payload = _load_json_bytes(content, label=path)
+        if (
+            payload.get("diagnostic_only") is not True
+            or payload.get("official_pass", "missing") is not None
+        ):
+            continue
+        exact = payload.get("execution", {}).get(
+            "audited_exact_config_semantics", False
+        )
+        for task in payload.get("tasks", []):
+            if not isinstance(task, dict) or not isinstance(
+                task.get("task_id"), str
+            ):
+                continue
+            directions = task.get("directions", {})
+            passed = (
+                task.get("classification") == "pass"
+                and task.get("semantic_pass") is True
+                and task.get("semantic_equivalence_assessed") is True
+                and isinstance(directions, dict)
+                and set(directions)
+                == {
+                    "oracle_behavior_in_candidate",
+                    "candidate_behavior_in_oracle",
+                }
+                and all(
+                    isinstance(value, dict) and value.get("verdict") == "pass"
+                    for value in directions.values()
+                )
+            )
+            if not passed:
+                continue
+            reports.setdefault(task["task_id"], []).append(
+                {
+                    "task": task,
+                    "exact_config_semantics": exact is True,
+                    "report": _report_ref(path, content),
+                }
+            )
+    return reports
 
 
 def _tracked_optional_evidence(
@@ -155,6 +235,9 @@ def _next_action(classification: str) -> str:
 def _record(
     slate_record: dict[str, Any],
     head_paths: set[str],
+    simple_reports: dict[str, list[dict[str, Any]]],
+    identity_reports: dict[str, list[dict[str, Any]]],
+    property_records: dict[str, dict[str, Any]],
 ) -> dict[str, Any]:
     task_id = slate_record["task_id"]
     manifest_relative = slate_record["manifest_path"]
@@ -230,6 +313,77 @@ def _record(
     if not contract:
         blockers.append("missing_semantic_contract")
 
+    simple_candidates = simple_reports.get(task_id, [])
+    simple = simple_candidates[-1] if simple_candidates else None
+    simple_payload = simple["payload"] if simple is not None else None
+    simple_tlc = simple_payload.get("tlc", []) if simple_payload else []
+    source_smoke_pass = bool(
+        simple_payload
+        and simple_payload.get("diagnostic_passed") is True
+        and simple_payload.get("artifact_validation", {}).get("valid") is True
+        and simple_payload.get("sany", {}).get("passed") is True
+        and simple_tlc
+        and all(item.get("passed") is True for item in simple_tlc)
+    )
+    simple_state = "partial" if source_smoke_pass else (
+        "fail" if simple is not None else "not_run"
+    )
+
+    matching_identity = [
+        item
+        for item in identity_reports.get(task_id, [])
+        if item["task"].get("source_sha256") == root_item.sha256
+        and any(
+            item["task"].get("config_sha256") == config["sha256"]
+            for config in configs
+        )
+    ]
+    exact_identity = next(
+        (
+            item
+            for item in reversed(matching_identity)
+            if item["exact_config_semantics"]
+        ),
+        None,
+    )
+    legacy_identity = matching_identity[-1] if matching_identity else None
+    selected_identity = exact_identity or legacy_identity
+    identity_state = (
+        "exact_config_pass"
+        if exact_identity is not None
+        else (
+            "legacy_pass_needs_exact_config_review"
+            if legacy_identity is not None
+            else "not_run"
+        )
+    )
+    mechanical_state = (
+        "exact"
+        if exact_identity is not None and contract
+        else ("present_unvalidated" if contract else "absent")
+    )
+
+    property_record = property_records.get(task_id)
+    if property_record is None:
+        raise ValueError(f"{task_id}: missing upstream-property audit record")
+    meaningful_property = (
+        property_record.get("classification")
+        == "meaningful_property_configured"
+    )
+    replacement_required = not configs or not meaningful_property
+    official_blockers = []
+    if not source_smoke_pass:
+        official_blockers.append("source_runtime_not_verified")
+    if simple_state != "pass":
+        official_blockers.append("simple_diagnostics_incomplete")
+    if mechanical_state != "exact":
+        official_blockers.append("mechanical_binding_not_exact")
+    if identity_state != "exact_config_pass":
+        official_blockers.append("exact_source_identity_not_passed")
+    official_blockers.append("calibration_not_accepted")
+    if replacement_required:
+        official_blockers.append("replacement_required")
+
     return {
         "task_id": task_id,
         "domain": task.domain.value,
@@ -256,6 +410,89 @@ def _record(
             else []
         ),
         "next_action": _next_action(classification),
+        "lifecycle": {
+            "source_readiness": {
+                "state": (
+                    "runtime_verified"
+                    if source_smoke_pass
+                    else ("bounded_config_imported" if configs else "oracle_only")
+                ),
+                "meaningful_property": meaningful_property,
+                "runtime_report": simple["report"] if simple is not None else None,
+            },
+            "simple_diagnostics": {
+                "state": simple_state,
+                "diagnostic_only": True,
+                "gates": {
+                    "package": "pass" if source_smoke_pass else "not_run",
+                    "sany": "pass" if source_smoke_pass else "not_run",
+                    "original_tlc": "pass" if source_smoke_pass else "not_run",
+                    "required_api": "not_run",
+                    "action_reachability": "not_run",
+                    "basic_non_vacuity": (
+                        "pass"
+                        if source_smoke_pass
+                        and all(
+                            (item.get("distinct_states") or 0) > 0
+                            for item in simple_tlc
+                        )
+                        else "not_run"
+                    ),
+                },
+                "report": simple["report"] if simple is not None else None,
+            },
+            "frontier_diagnostics": {
+                "state": "not_recorded",
+                "runs": [],
+            },
+            "mechanical_binding": {
+                "state": mechanical_state,
+                "contract": optional["semantic_contract"],
+                "components": {
+                    "observable_state": "present" if contract else "missing",
+                    "init_next": "present" if contract else "missing",
+                    "constants_and_finite_config": (
+                        "present" if contract and configs else "missing"
+                    ),
+                    "configured_constraints": (
+                        "exact" if exact_identity is not None else "needs_review"
+                    ),
+                },
+            },
+            "exact_source_identity": {
+                "state": identity_state,
+                "report": (
+                    selected_identity["report"]
+                    if selected_identity is not None
+                    else None
+                ),
+                "directions": (
+                    selected_identity["task"]["directions"]
+                    if selected_identity is not None
+                    else {}
+                ),
+            },
+            "calibration": {
+                "state": "not_started",
+                "decision": None,
+                "blockers": ["missing_calibration_decision"],
+            },
+            "replacement": {
+                "state": "search_required" if replacement_required else "not_needed",
+                "reason_codes": [
+                    *(["missing_bounded_config"] if not configs else []),
+                    *(
+                        ["missing_meaningful_configured_property"]
+                        if not meaningful_property
+                        else []
+                    ),
+                ],
+            },
+            "official_score": {
+                "eligible": not official_blockers,
+                "blockers": official_blockers,
+            },
+        },
     }
 
 
@@ -276,6 +513,34 @@ def validate_inventory(data: dict[str, Any]) -> None:
     release_blockers = Counter(
         blocker for record in records for blocker in record["release_blockers"]
     )
+    lifecycle = {
+        "source_readiness": Counter(
+            record["lifecycle"]["source_readiness"]["state"]
+            for record in records
+        ),
+        "simple_diagnostics": Counter(
+            record["lifecycle"]["simple_diagnostics"]["state"]
+            for record in records
+        ),
+        "mechanical_binding": Counter(
+            record["lifecycle"]["mechanical_binding"]["state"]
+            for record in records
+        ),
+        "exact_source_identity": Counter(
+            record["lifecycle"]["exact_source_identity"]["state"]
+            for record in records
+        ),
+        "calibration": Counter(
+            record["lifecycle"]["calibration"]["state"] for record in records
+        ),
+        "replacement": Counter(
+            record["lifecycle"]["replacement"]["state"] for record in records
+        ),
+        "official_eligible": sum(
+            record["lifecycle"]["official_score"]["eligible"]
+            for record in records
+        ),
+    }
     expected_summary = {
         "tasks": len(records),
         "by_classification": {
@@ -285,6 +550,10 @@ def validate_inventory(data: dict[str, Any]) -> None:
             label: blockers[label] for label in BLOCKER_ORDER if blockers[label]
         },
         "release_blockers": dict(sorted(release_blockers.items())),
+        "lifecycle": {
+            key: dict(sorted(value.items())) if isinstance(value, Counter) else value
+            for key, value in lifecycle.items()
+        },
     }
     if data["summary"] != expected_summary:
         raise ValueError("inventory summary does not match task records")
@@ -302,9 +571,25 @@ def build_inventory(root: Path = ROOT) -> dict[str, Any]:
     slate_records = slate.get("tasks")
     if not isinstance(slate_records, list) or len(slate_records) != EXPECTED_TASKS:
         raise ValueError("scored slate does not contain exactly 150 tasks")
+    property_relative = PROPERTY_AUDIT.relative_to(root).as_posix()
+    if property_relative not in head_paths:
+        raise ValueError("upstream-property audit must be committed at HEAD")
+    property_blob = _git_head_blob(root, property_relative)
+    property_audit = _load_yaml_bytes(property_blob, label=property_relative)
+    property_records = {
+        item["task_id"]: item for item in property_audit.get("tasks", [])
+    }
+    simple_reports = _simple_reports(head_paths)
+    identity_reports = _identity_reports(head_paths)
 
     records = [
-        _record(record, head_paths)
+        _record(
+            record,
+            head_paths,
+            simple_reports,
+            identity_reports,
+            property_records,
+        )
         for record in sorted(slate_records, key=lambda item: item["task_id"])
     ]
     classes = Counter(record["classification"] for record in records)
@@ -314,14 +599,47 @@ def build_inventory(root: Path = ROOT) -> dict[str, Any]:
     release_blockers = Counter(
         blocker for record in records for blocker in record["release_blockers"]
     )
+    lifecycle = {
+        "source_readiness": Counter(
+            record["lifecycle"]["source_readiness"]["state"]
+            for record in records
+        ),
+        "simple_diagnostics": Counter(
+            record["lifecycle"]["simple_diagnostics"]["state"]
+            for record in records
+        ),
+        "mechanical_binding": Counter(
+            record["lifecycle"]["mechanical_binding"]["state"]
+            for record in records
+        ),
+        "exact_source_identity": Counter(
+            record["lifecycle"]["exact_source_identity"]["state"]
+            for record in records
+        ),
+        "calibration": Counter(
+            record["lifecycle"]["calibration"]["state"] for record in records
+        ),
+        "replacement": Counter(
+            record["lifecycle"]["replacement"]["state"] for record in records
+        ),
+        "official_eligible": sum(
+            record["lifecycle"]["official_score"]["eligible"]
+            for record in records
+        ),
+    }
     data = {
-        "schema_version": "1.0",
-        "inventory_version": "semantic-evidence-150-v1",
+        "schema_version": "2.0",
+        "inventory_version": "semantic-readiness-150-v2",
         "generated_at": GENERATED_AT,
         "source_slate": {
             "path": slate_relative,
             "sha256": _sha256_bytes(slate_blob),
             "slate_version": slate["slate_version"],
+        },
+        "property_audit": {
+            "path": property_relative,
+            "sha256": _sha256_bytes(property_blob),
+            "audit_version": property_audit["audit_version"],
         },
         "policy": {
             "basis": (
@@ -337,6 +655,12 @@ def build_inventory(root: Path = ROOT) -> dict[str, Any]:
                 "The builder reads and hashes committed files; it does not run "
                 "SANY, TLC, agents, or candidate/oracle comparisons."
             ),
+            "calibration_rule": (
+                "Artifact presence is never calibration. Exact binding requires "
+                "a committed bidirectional identity report with audited exact "
+                "config semantics; calibration acceptance requires a separate "
+                "committed decision."
+            ),
         },
         "summary": {
             "tasks": len(records),
@@ -347,6 +671,14 @@ def build_inventory(root: Path = ROOT) -> dict[str, Any]:
                 label: blockers[label] for label in BLOCKER_ORDER if blockers[label]
             },
             "release_blockers": dict(sorted(release_blockers.items())),
+            "lifecycle": {
+                key: (
+                    dict(sorted(value.items()))
+                    if isinstance(value, Counter)
+                    else value
+                )
+                for key, value in lifecycle.items()
+            },
         },
         "tasks": records,
     }

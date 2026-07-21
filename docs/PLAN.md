@@ -449,7 +449,10 @@ tool use, and package completion. It is not a correctness oracle: vacuous,
 over-permissive, or over-restrictive specifications can pass it. Therefore its
 results must never be mixed with the official semantic pass rate.
 
-Calibration is tracked per task in the generated semantic-readiness registry.
+Calibration is tracked per task in the generated
+[`semantic-readiness.yaml`](../registry/semantic-readiness.yaml) registry. State
+definitions and update rules are documented in
+[`TASK-LIFECYCLE.md`](TASK-LIFECYCLE.md).
 Its axes are independent: source readiness, simple diagnostics, frontier
 diagnostics, mechanical binding, exact-source identity validation, calibration
 decision, replacement state, and official-score eligibility. A contract file
@@ -804,9 +807,11 @@ the entire benchmark is finished.
   identity control passed both directions with 4,388 generated states, 1,182
   distinct states, and depth 14. The original package/SANY/TLC smoke check also
   passed and remains diagnostic only.
-- [ ] Replace the coarse semantic-readiness classification with independent
+- [x] Replace the coarse semantic-readiness classification with independent
   per-task lifecycle axes and hash-linked evidence. Do not infer calibration
-  from artifact presence.
+  from artifact presence. The first v2 snapshot records 74 contracts, 65
+  legacy identity passes that need exact-config review, one exact-config pass,
+  16 replacement searches, and zero officially eligible tasks.
 - [x] The only untried strictly smaller configuration among 38 exact-retry
   candidates was Safra's upstream `EWD998Small.cfg` (`N = 3` instead of 4).
   Its missing CommunityModules closure was recovered byte-for-byte; both
