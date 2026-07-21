@@ -822,6 +822,11 @@ the entire benchmark is finished.
   `A`, `B`, and substituted constant `Peers`; the same rule repaired five older
   generated interfaces. The generator remains fail closed and does not infer
   protocol semantics.
+- [x] Add a fail-closed required-API diagnostic to the simple evaluator. It
+  checks constants, variables, and action/operator name plus arity against the
+  committed observable interface. TCP passes with 3 constants, 3 variables,
+  19 actions, and 15 operators. This is a surface check only; required-action
+  reachability and semantic correctness remain unproved.
 - [x] Run TCP with Claude Code and Fable 5 seed 1 under the staged policy. The
   service connection closed after 613.658 seconds, 34,736 tokens, and two tool
   calls, before `Solution.tla` was produced. Record this as a hash-linked
@@ -1072,8 +1077,9 @@ sharing private scored lineages.
   observed action labels plus basic non-vacuity without treating them as
   semantic evidence. TCP currently exposes 20 observed action labels.
 - [ ] Finish machine-readable required-API and required-action reachability
-  checks for every source-ready task. Coverage observation alone does not prove
-  that each required action is reachable under the configured behavior.
+  checks for every source-ready task. The general required-API checker is now
+  implemented and TCP passes it. Coverage observation alone does not prove that
+  each required action is reachable under the configured behavior.
 - [x] Normalize TCP's observable interface into exact source-backed action
   signatures and required operator names so the fail-closed interface generator
   can bind its API without inferring arities.

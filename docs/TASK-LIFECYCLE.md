@@ -30,6 +30,11 @@ configuration but still lack a semantic binding.
 Simple diagnostics are always diagnostic only. They never count as semantic
 correctness or an official task pass.
 
+The `required_api` gate checks required constant and variable names plus action
+and operator arities against the task's committed observable interface. It does
+not check types, reachability, or behavior. A task remains `partial` until the
+separate required-action reachability gate is also available and passes.
+
 ### Frontier diagnostics
 
 - `not_recorded`: no committed frontier-agent report exists.

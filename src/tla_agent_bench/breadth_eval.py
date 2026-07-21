@@ -6,6 +6,8 @@ import tempfile
 from pathlib import Path, PurePosixPath
 from typing import Any, Protocol
 
+import yaml
+
 from .breadth import (
     BreadthFileRole,
     BreadthStatus,
@@ -14,6 +16,7 @@ from .breadth import (
     validate_breadth_task,
 )
 from .models import ProcessResult
+from .tla_surface import parse_signature, parse_top_level_api
 from .toolchain import TlaToolchain, sany_succeeded
 
 
@@ -119,6 +122,88 @@ def _copy_flat(
     return copied
 
 
+def _required_api_diagnostic(
+    task: BreadthTask,
+    package_root: Path,
+    module_files: list[tuple[Path, str]],
+) -> dict[str, Any]:
+    interface_path = package_root / "observable-interface.yaml"
+    if not interface_path.is_file():
+        return {
+            "available": False,
+            "passed": None,
+            "reason": "observable_interface_missing",
+        }
+    payload = yaml.safe_load(interface_path.read_text(encoding="utf-8"))
+    if not isinstance(payload, dict) or payload.get("task_id") != task.task_id:
+        raise ValueError("observable interface is not a mapping for this task")
+    interface = payload.get("interface")
+    if not isinstance(interface, dict):
+        raise ValueError("observable interface lacks interface mapping")
+
+    required_constants = set(interface.get("constants", []))
+    required_variables = set(interface.get("variables", []))
+    required_actions = {parse_signature(value) for value in interface.get("actions", [])}
+    required_operators = {
+        parse_signature(value) for value in interface.get("operators", [])
+    }
+    if any(
+        not isinstance(value, str)
+        for values in (
+            interface.get("constants", []),
+            interface.get("variables", []),
+            interface.get("actions", []),
+            interface.get("operators", []),
+        )
+        for value in values
+    ):
+        raise ValueError("observable interface entries must be strings")
+
+    observed_constants: set[str] = set()
+    observed_variables: set[str] = set()
+    observed_operators: set[tuple[str, int]] = set()
+    unsupported: list[dict[str, Any]] = []
+    for path, relative in module_files:
+        surface = parse_top_level_api(path.read_bytes())
+        issues = surface["issues"]
+        if issues and issues != ["duplicate_declaration"]:
+            unsupported.append({"file": relative, "issues": issues})
+            continue
+        observed_constants.update(surface["constants"])
+        observed_variables.update(surface["variables"])
+        observed_operators.update(surface["operators"])
+
+    missing = {
+        "constants": sorted(required_constants - observed_constants),
+        "variables": sorted(required_variables - observed_variables),
+        "actions": sorted(
+            f"{name}/{arity}" for name, arity in required_actions - observed_operators
+        ),
+        "operators": sorted(
+            f"{name}/{arity}" for name, arity in required_operators - observed_operators
+        ),
+    }
+    passed = not unsupported and not any(missing.values())
+    return {
+        "available": True,
+        "passed": passed,
+        "reason": None,
+        "required_counts": {
+            "constants": len(required_constants),
+            "variables": len(required_variables),
+            "actions": len(required_actions),
+            "operators": len(required_operators),
+        },
+        "missing": missing,
+        "unsupported_modules": unsupported,
+        "scope": "provided TLA+ module set",
+        "limitations": (
+            "This checks required names and arities only. It does not prove "
+            "reachability, types, or behavior."
+        ),
+    }
+
+
 def _imported_module_files(
     task: BreadthTask, package_root: Path
 ) -> list[tuple[Path, str]]:
@@ -182,6 +267,7 @@ def smoke_breadth_task(
         raise ValueError("requested configs must be unique")
 
     module_files = _imported_module_files(task, root)
+    required_api = _required_api_diagnostic(task, root, module_files)
     root_name = PurePosixPath(task.source.root).name
     with tempfile.TemporaryDirectory(prefix=f"tlabench-breadth-{task.task_id}-") as raw:
         work = Path(raw)
@@ -221,7 +307,11 @@ def smoke_breadth_task(
                 (work / config_name).unlink()
 
     execution_attempted = sany_ok and bool(selected_configs)
-    diagnostic_passed = sany_ok and all(run["passed"] for run in runs)
+    diagnostic_passed = (
+        sany_ok
+        and all(run["passed"] for run in runs)
+        and required_api["passed"] is not False
+    )
     return {
         "schema_version": "1.0",
         "kind": "upstream_artifact_smoke_diagnostic",
@@ -251,9 +341,10 @@ def smoke_breadth_task(
             and all((run.get("distinct_states") or 0) > 0 for run in runs),
             "action_coverage_observed": execution_attempted
             and any(bool(run.get("action_counts")) for run in runs),
-            "required_api": None,
+            "required_api": required_api["passed"],
             "required_action_reachability": None,
         },
+        "required_api": required_api,
         "limitations": [
             "This checks artifact integrity, parsing, and declared TLC configurations only.",
             "It does not test natural-language reconstruction or behavioral equivalence.",
@@ -333,6 +424,7 @@ def diagnose_breadth_candidate(
         for path in files
         if path.suffix == ".tla"
     ]
+    required_api = _required_api_diagnostic(task, task_root, module_files)
     with tempfile.TemporaryDirectory(
         prefix=f"tlabench-candidate-{task.task_id}-"
     ) as raw:
@@ -361,8 +453,10 @@ def diagnose_breadth_candidate(
             }
 
     execution_attempted = sany_ok and selected_config is not None
-    diagnostic_passed = sany_ok and (
-        tlc_summary is None or bool(tlc_summary["passed"])
+    diagnostic_passed = (
+        sany_ok
+        and (tlc_summary is None or bool(tlc_summary["passed"]))
+        and required_api["passed"] is not False
     )
     return {
         "schema_version": "1.0",
@@ -392,9 +486,10 @@ def diagnose_breadth_candidate(
             "action_coverage_observed": bool(
                 tlc_summary and tlc_summary.get("action_counts")
             ),
-            "required_api": None,
+            "required_api": required_api["passed"],
             "required_action_reachability": None,
         },
+        "required_api": required_api,
         "execution_attempted": execution_attempted,
         "diagnostic_passed": diagnostic_passed,
         "limitations": [

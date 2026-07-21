@@ -238,6 +238,88 @@ def test_candidate_diagnostic_never_claims_semantics(
     assert result["gates"]["required_api"] is None
 
 
+def test_candidate_required_api_checks_names_and_arities(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    manifest = _package(tmp_path, status="prompt_ready")
+    package = manifest.parent
+    (package / "observable-interface.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": "0.2",
+                "task_id": "sample",
+                "interface": {
+                    "constants": ["Nodes"],
+                    "variables": ["state"],
+                    "actions": ["Step(node)"],
+                    "operators": ["Init", "Next"],
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    candidate = tmp_path / "candidate"
+    candidate.mkdir()
+    (candidate / "Solution.tla").write_text(
+        """---- MODULE Solution ----
+CONSTANT Nodes
+VARIABLE state
+Init == state = 0
+Next == Step(CHOOSE node \\in Nodes : TRUE)
+Step(node) == state' = node
+====
+""",
+        encoding="utf-8",
+    )
+    toolchain = FakeToolchain(_make_pinned_jar(tmp_path, monkeypatch))
+
+    result = diagnose_breadth_candidate(manifest, candidate, toolchain)
+
+    assert result["gates"]["required_api"] is True
+    assert result["required_api"]["missing"] == {
+        "constants": [],
+        "variables": [],
+        "actions": [],
+        "operators": [],
+    }
+    assert result["diagnostic_passed"] is True
+
+
+def test_candidate_required_api_fails_closed_on_missing_action(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    manifest = _package(tmp_path, status="prompt_ready")
+    package = manifest.parent
+    (package / "observable-interface.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": "0.2",
+                "task_id": "sample",
+                "interface": {
+                    "constants": [],
+                    "variables": [],
+                    "actions": ["Step(node)"],
+                    "operators": ["Init"],
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    candidate = tmp_path / "candidate"
+    candidate.mkdir()
+    (candidate / "Solution.tla").write_text(
+        "---- MODULE Solution ----\nInit == TRUE\n====\n",
+        encoding="utf-8",
+    )
+    toolchain = FakeToolchain(_make_pinned_jar(tmp_path, monkeypatch))
+
+    result = diagnose_breadth_candidate(manifest, candidate, toolchain)
+
+    assert result["gates"]["required_api"] is False
+    assert result["required_api"]["missing"]["actions"] == ["Step/1"]
+    assert result["diagnostic_passed"] is False
+
+
 def test_candidate_rejects_symlink(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

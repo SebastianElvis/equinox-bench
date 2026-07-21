@@ -357,8 +357,11 @@ def _record(
         and simple_tlc
         and all(item.get("passed") is True for item in simple_tlc)
     )
-    simple_state = "partial" if source_smoke_pass else (
-        "fail" if simple is not None else "not_run"
+    simple_state = (
+        "fail"
+        if simple is not None
+        and (not source_smoke_pass or simple_gates.get("required_api") is False)
+        else ("partial" if source_smoke_pass else "not_run")
     )
     frontier_candidates = frontier_reports.get(task_id, [])
     frontier_runs = [
@@ -476,7 +479,15 @@ def _record(
                     "package": "pass" if source_smoke_pass else "not_run",
                     "sany": "pass" if source_smoke_pass else "not_run",
                     "original_tlc": "pass" if source_smoke_pass else "not_run",
-                    "required_api": "not_run",
+                    "required_api": (
+                        "pass"
+                        if simple_gates.get("required_api") is True
+                        else (
+                            "fail"
+                            if simple_gates.get("required_api") is False
+                            else "not_run"
+                        )
+                    ),
                     "action_coverage_observed": (
                         "pass"
                         if simple_gates.get("action_coverage_observed") is True
