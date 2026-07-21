@@ -17,45 +17,39 @@ summary:
     concurrent: 21
     distributed: 66
   by_group:
-    align_prompt_then_exact_direct_root: 12
+    align_prompt_then_exact_direct_root: 10
     blocked_missing_upstream_config: 15
-    config_binding_adapter_gap: 16
-    operator_resolution_adapter_gap: 8
-    retry_exact_configured_alias: 16
-    retry_exact_direct_root: 20
+    config_binding_adapter_gap: 17
+    operator_resolution_adapter_gap: 5
+    retry_exact_configured_alias: 18
+    retry_exact_direct_root: 22
 recommended_batches:
 - priority: 1
   name: prompt_alignment_then_exact_direct_probe
-  task_ids:
-  - dfinity-file-based-lease
-  - dfinity-sns-swap
+  task_ids: []
   reason: Untouched roots already have exact upstream Init/Next and exact upstream config bindings; align
     the NL observable API before probing.
-  count: 2
-  by_domain:
-    distributed: 2
-  by_category:
-    reconfiguration_topology_coordination: 1
-    transactions_storage_replication_consistency: 1
+  count: 0
+  by_domain: {}
+  by_category: {}
 - priority: 2
   name: operator_resolution_preflight
   task_ids:
   - disk-paxos-hdisk-synod
-  - pingcap-resolved-ts
   reason: Run the existing source-grounded SANY export preflight in source-size order; retain only uniquely
     exported Init/Next and inferred state.
-  count: 2
+  count: 1
   by_domain:
-    distributed: 2
+    distributed: 1
   by_category:
     consensus_smr: 1
-    transactions_storage_replication_consistency: 1
 - priority: 3
   name: config_binding_adapter_audit
   task_ids:
   - phantom-read-copy-update-memory-safety
   - dfinity-governance-ledger
   - ccf-abstract-consensus
+  - single-lane-bridge-coordination
   - write-through-cache-refinement
   - etcd-raft-model-checking
   - two-phase-commit-btm
@@ -71,9 +65,9 @@ recommended_batches:
   - byzantine-paxos-consistency-proof
   reason: Resolve only recurrent parser/binding defects from immutable source and config evidence; do
     not synthesize replacements.
-  count: 16
+  count: 17
   by_domain:
-    concurrent: 2
+    concurrent: 3
     distributed: 14
   by_category:
     byzantine_agreement_broadcast: 2
@@ -81,6 +75,7 @@ recommended_batches:
     consensus_smr: 3
     memory_reclamation: 1
     reconfiguration_topology_coordination: 4
+    scheduling_work_stealing_barriers: 1
     transactions_storage_replication_consistency: 5
 - priority: 4
   name: exact_large_state_retries
@@ -91,6 +86,7 @@ recommended_batches:
   - safra-asynchronous-termination
   - bosco-one-step-core
   - disruptor-mpmc
+  - dfinity-file-based-lease
   - herlihy-wing-prophecy-queue
   - ccf-consistency-generic
   - lock-based-linked-list-queue
@@ -103,13 +99,16 @@ recommended_batches:
   - ubisoft-task-scheduler
   - dfinity-ii-migration
   - dfinity-ledger-archive
+  - dfinity-sns-swap
   - bookkeeper-ledger-recovery
   - dfinity-ckbtc
   - snapshot-isolation-key-value-store
   - lamport-fast-mutual-exclusion
   - boulangerie-model-checker
+  - pingcap-resolved-ts
   - dfinity-sns-governance-ledger
   - bosco-byzantine-consensus
+  - dijkstra-mutex-four-processors
   - ringmaster-checkpoint-coordination
   - crash-fault-folklore-broadcast
   - lamport-clocked-mutual-exclusion
@@ -123,19 +122,19 @@ recommended_batches:
   - paxos-commit-protocol
   reason: Operator and config mappings are exact, but tracked probes already mostly timeout; retry only
     when a smaller upstream config is imported.
-  count: 36
+  count: 40
   by_domain:
-    concurrent: 8
-    distributed: 28
+    concurrent: 9
+    distributed: 31
   by_category:
     byzantine_agreement_broadcast: 4
     concurrent_data_structures: 4
     consensus_smr: 4
     election_membership_clocks_snapshots_termination: 7
-    mutual_exclusion_locks: 3
-    reconfiguration_topology_coordination: 2
+    mutual_exclusion_locks: 4
+    reconfiguration_topology_coordination: 3
     scheduling_work_stealing_barriers: 1
-    transactions_storage_replication_consistency: 11
+    transactions_storage_replication_consistency: 13
 tasks:
 - task_id: phantom-read-copy-update-memory-safety
   domain: concurrent
@@ -228,12 +227,16 @@ tasks:
   source_bytes: 447
   imported_config_count: 1
   textual_root_init_next: false
-  configured_spec_alias_exact: false
+  configured_spec_alias_exact: true
   config_bindings_exact: true
-  group: operator_resolution_adapter_gap
-  prior_tracked_probes: []
+  group: retry_exact_configured_alias
+  prior_tracked_probes:
+  - report: registry/declared-surface-toolbox-spec-resolved-timeout120-v1.json
+    outcome: timeout
+  - report: registry/declared-surface-toolbox-spec-resolved-two-v1.json
+    outcome: timeout
   adapter_diagnostics:
-    configured_spec_alias: configured SPECIFICATION continuation must name one identifier
+    configured_spec_alias: null
     config_bindings: null
 - task_id: dfinity-governance-ledger
   domain: distributed
@@ -306,9 +309,9 @@ tasks:
   source_bytes: 558
   imported_config_count: 1
   textual_root_init_next: false
-  configured_spec_alias_exact: false
+  configured_spec_alias_exact: true
   config_bindings_exact: true
-  group: operator_resolution_adapter_gap
+  group: retry_exact_configured_alias
   prior_tracked_probes:
   - report: registry/declared-surface-broad-empty-constant-binding-retry-v1.json
     outcome: infrastructure_error
@@ -316,8 +319,12 @@ tasks:
     outcome: timeout
   - report: registry/declared-surface-broad-empty-constant-unbound-v1.json
     outcome: infrastructure_error
+  - report: registry/declared-surface-toolbox-spec-resolved-timeout120-v1.json
+    outcome: timeout
+  - report: registry/declared-surface-toolbox-spec-resolved-two-v1.json
+    outcome: timeout
   adapter_diagnostics:
-    configured_spec_alias: configured SPECIFICATION continuation must name one identifier
+    configured_spec_alias: null
     config_bindings: null
 - task_id: ringmaster-checkpoint-coordination
   domain: distributed
@@ -378,14 +385,14 @@ tasks:
   source_bytes: 638
   imported_config_count: 1
   textual_root_init_next: false
-  configured_spec_alias_exact: false
+  configured_spec_alias_exact: true
   config_bindings_exact: false
-  group: operator_resolution_adapter_gap
+  group: config_binding_adapter_gap
   prior_tracked_probes:
   - report: registry/declared-surface-broad-bridge-unbound-v1.json
     outcome: infrastructure_error
   adapter_diagnostics:
-    configured_spec_alias: configured SPECIFICATION continuation must name one identifier
+    configured_spec_alias: null
     config_bindings: 'exported operator substitution target must be one auditable finite definition: const_1615720459299212000'
 - task_id: nonblocking-atomic-commit
   domain: distributed
@@ -667,6 +674,8 @@ tasks:
   config_bindings_exact: true
   group: retry_exact_configured_alias
   prior_tracked_probes:
+  - report: registry/declared-surface-configured-fast-paxos-timeout120-v1.json
+    outcome: timeout
   - report: registry/declared-surface-configured-spec-first10-v1.json
     outcome: timeout
   adapter_diagnostics:
@@ -683,6 +692,8 @@ tasks:
   config_bindings_exact: true
   group: retry_exact_direct_root
   prior_tracked_probes:
+  - report: registry/declared-surface-configured-disruptor-spmc-timeout120-v1.json
+    outcome: timeout
   - report: registry/declared-surface-configured-spec-first10-v1.json
     outcome: timeout
   - report: registry/declared-surface-gold-probe-smallest10-v2.json
@@ -781,13 +792,13 @@ tasks:
 - task_id: dfinity-file-based-lease
   domain: distributed
   category: reconfiguration_topology_coordination
-  surface_classification: partial_declared_surface_mentions
+  surface_classification: high_confidence_declared_surface
   source_bytes: 10252
   imported_config_count: 2
   textual_root_init_next: true
   configured_spec_alias_exact: false
   config_bindings_exact: true
-  group: align_prompt_then_exact_direct_root
+  group: retry_exact_direct_root
   prior_tracked_probes: []
   adapter_diagnostics:
     configured_spec_alias: config must contain exactly one SPECIFICATION directive
@@ -1369,13 +1380,13 @@ tasks:
 - task_id: dfinity-sns-swap
   domain: distributed
   category: transactions_storage_replication_consistency
-  surface_classification: partial_declared_surface_mentions
+  surface_classification: high_confidence_declared_surface
   source_bytes: 49232
   imported_config_count: 1
   textual_root_init_next: true
   configured_spec_alias_exact: false
   config_bindings_exact: true
-  group: align_prompt_then_exact_direct_root
+  group: retry_exact_direct_root
   prior_tracked_probes: []
   adapter_diagnostics:
     configured_spec_alias: null

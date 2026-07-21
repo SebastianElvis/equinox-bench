@@ -19,10 +19,10 @@ summary:
   parser_unsupported: 3
   semantic_contract_present: 63
   remaining_without_contract: 87
-  high_confidence_without_contract: 49
+  high_confidence_without_contract: 51
   by_classification:
-    high_confidence_declared_surface: 107
-    partial_declared_surface_mentions: 14
+    high_confidence_declared_surface: 109
+    partial_declared_surface_mentions: 12
     no_declared_surface_mentions: 11
     empty_top_level_surface: 15
     unsupported_parser_case: 3
@@ -4475,6 +4475,7 @@ tasks:
     - Is_Expired
     - Lease_Begin
     - Loop_Expiry
+    - MARK_EXPIRED_ID
     - Mark_Expired
     - Move
     - Next
@@ -4490,7 +4491,7 @@ tasks:
     - and
     - candidate
     - client
-    - constant
+    - constants
     - control
     - critical
     - dead
@@ -4511,6 +4512,7 @@ tasks:
     - through
     - variables
     mentioned_constants:
+    - MARK_EXPIRED_ID
     - PROCESSES
     mentioned_variables:
     - critical
@@ -4519,13 +4521,12 @@ tasks:
     - idx
     - pc
     - result_buffer
-    missing_constants:
-    - MARK_EXPIRED_ID
+    missing_constants: []
     missing_variables: []
     coverage:
-      mentioned: 7
+      mentioned: 8
       declared: 8
-  classification: partial_declared_surface_mentions
+  classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: false
     path: null
@@ -5151,6 +5152,7 @@ tasks:
     - are
     - buyers
     - candidate
+    - defaultInitValue
     - entry
     - exact
     - icp_balances
@@ -5192,6 +5194,7 @@ tasks:
     - PID_SNS_LEDGER_ERROR
     - SWAP_PRINCIPAL
     - USERS
+    - defaultInitValue
     mentioned_variables:
     - account
     - buyers
@@ -5209,13 +5212,12 @@ tasks:
     - sns_ledger_to_swap
     - swap_to_icp_ledger
     - swap_to_sns_ledger
-    missing_constants:
-    - defaultInitValue
+    missing_constants: []
     missing_variables: []
     coverage:
-      mentioned: 34
+      mentioned: 35
       declared: 35
-  classification: partial_declared_surface_mentions
+  classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: false
     path: null

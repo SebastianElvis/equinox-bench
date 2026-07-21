@@ -24,19 +24,17 @@ def test_next_semantic_binding_audit_is_current_and_complete() -> None:
     assert sum(report["summary"]["by_group"].values()) == 87
 
 
-def test_first_batch_has_only_unattempted_exact_upstream_surfaces() -> None:
+def test_aligned_dfinity_tasks_are_ready_for_exact_direct_probe() -> None:
     report = yaml.safe_load(REPORT.read_text(encoding="utf-8"))
     tasks = {task["task_id"]: task for task in report["tasks"]}
     first = report["recommended_batches"][0]
     assert first["name"] == "prompt_alignment_then_exact_direct_probe"
-    assert first["count"] == 2
-    assert first["task_ids"] == [
-        "dfinity-file-based-lease",
-        "dfinity-sns-swap",
-    ]
-    for task_id in first["task_ids"]:
+    assert first["count"] == 0
+    assert first["task_ids"] == []
+    for task_id in ["dfinity-file-based-lease", "dfinity-sns-swap"]:
         task = tasks[task_id]
         assert task["textual_root_init_next"] is True
         assert task["config_bindings_exact"] is True
         assert task["imported_config_count"] >= 1
         assert task["prior_tracked_probes"] == []
+        assert task["group"] == "retry_exact_direct_root"
