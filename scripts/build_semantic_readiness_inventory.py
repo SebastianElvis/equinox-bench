@@ -49,7 +49,10 @@ BLOCKER_ORDER = (
     "missing_finite_evaluation_dossier",
     "missing_semantic_contract",
 )
-SIMPLE_REPORT = re.compile(r"^registry/simple-evaluator-.+-v[0-9]+\.json$")
+SIMPLE_REPORT = re.compile(
+    r"^(?:registry/simple-evaluator-.+-v[0-9]+|"
+    r"breadth-tasks/[a-z0-9-]+/source-smoke)\.json$"
+)
 FRONTIER_REPORT = re.compile(r"^registry/frontier-diagnostic-.+-v[0-9]+\.json$")
 IDENTITY_REPORT = re.compile(r"^registry/declared-surface-.+\.json$")
 

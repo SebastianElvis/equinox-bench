@@ -40,43 +40,43 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     assert data["summary"] == {
         "tasks": 150,
         "by_classification": {
-            "contract_mapping_available": 74,
-            "bounded_config_available": 66,
+            "contract_mapping_available": 73,
+            "bounded_config_available": 67,
             "oracle_only": 8,
             "evidence_incomplete": 2,
         },
         "semantic_blockers": {
             "missing_imported_config": 10,
             "missing_observable_interface": 103,
-            "missing_finite_evaluation_dossier": 89,
-            "missing_semantic_contract": 76,
+            "missing_finite_evaluation_dossier": 90,
+            "missing_semantic_contract": 77,
         },
         "release_blockers": {
             "license_pending_private_calibration_only": 6,
         },
         "lifecycle": {
             "source_readiness": {
-                "bounded_config_imported": 132,
+                "bounded_config_imported": 129,
                 "oracle_only": 10,
-                "runtime_verified": 8,
+                "runtime_verified": 11,
             },
-            "simple_diagnostics": {"fail": 1, "not_run": 141, "partial": 8},
+            "simple_diagnostics": {"fail": 1, "not_run": 138, "partial": 11},
             "frontier_diagnostics": {
                 "agent_error": 1,
                 "not_recorded": 149,
             },
             "mechanical_binding": {
-                "absent": 76,
-                "exact": 4,
-                "present_unvalidated": 70,
+                "absent": 77,
+                "exact": 5,
+                "present_unvalidated": 68,
             },
             "exact_source_identity": {
-                "exact_config_pass": 4,
-                "legacy_pass_needs_exact_config_review": 62,
-                "not_run": 84,
+                "exact_config_pass": 5,
+                "legacy_pass_needs_exact_config_review": 60,
+                "not_run": 85,
             },
             "calibration": {"not_started": 150},
-            "replacement": {"not_needed": 134, "search_required": 16},
+            "replacement": {"not_needed": 137, "search_required": 13},
             "official_eligible": 0,
         },
     }
@@ -91,6 +91,20 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     smokers = records["cigarette-smokers-synchronization"]["lifecycle"]
     assert smokers["mechanical_binding"]["state"] == "exact"
     assert smokers["exact_source_identity"]["state"] == "exact_config_pass"
+    spanning = records["spanning-algorithm-checker"]["lifecycle"]
+    assert spanning["mechanical_binding"]["state"] == "exact"
+    assert spanning["exact_source_identity"]["state"] == "exact_config_pass"
+    for task_id in {
+        "mpmc-condition-variable-queue",
+        "client-centric-two-phase-locking",
+        "mvcc-transaction-termination",
+    }:
+        assert records[task_id]["lifecycle"]["source_readiness"]["state"] == (
+            "runtime_verified"
+        )
+        assert records[task_id]["lifecycle"]["simple_diagnostics"]["state"] == (
+            "partial"
+        )
     asyncio_bug = records["asyncio-lock-cancel-holder-bug"]["lifecycle"]
     assert asyncio_bug["simple_diagnostics"]["state"] == "fail"
     assert asyncio_bug["simple_diagnostics"]["gates"]["required_api"] == "pass"
@@ -166,7 +180,6 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         "synchronous-termination-apalache-instance",
             "teaching-concurrency-simple-regular",
             "tcp-connection-establishment",
-            "two-phase-commit-protocol",
             "voucher-transaction-lifecycle",
         "wasp-asynchronous-verifiable-secret-sharing",
         "wasp-bracha-reliable-broadcast",
