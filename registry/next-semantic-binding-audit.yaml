@@ -12,14 +12,14 @@ policy:
   non_claim: Static binding triage only; exact evidence still requires semantic identity execution and
     normal promotion checks.
 summary:
-  tasks_without_contract: 76
+  tasks_without_contract: 75
   by_domain:
     concurrent: 21
-    distributed: 55
+    distributed: 54
   by_group:
     align_prompt_then_exact_direct_root: 11
     config_binding_adapter_gap: 12
-    operator_resolution_adapter_gap: 6
+    operator_resolution_adapter_gap: 5
     retry_exact_configured_alias: 16
     retry_exact_direct_root: 31
 recommended_batches:
@@ -38,16 +38,12 @@ recommended_batches:
     persistent_recoverable_concurrency: 1
 - priority: 2
   name: operator_resolution_preflight
-  task_ids:
-  - spanning-privilege-multivalue-safety
-  - spire-single-value-safety
+  task_ids: []
   reason: Run the existing source-grounded SANY export preflight in source-size order; retain only uniquely
     exported Init/Next and inferred state.
-  count: 2
-  by_domain:
-    distributed: 2
-  by_category:
-    consensus_smr: 2
+  count: 0
+  by_domain: {}
+  by_category: {}
 - priority: 3
   name: config_binding_adapter_audit
   task_ids:
@@ -262,7 +258,7 @@ tasks:
     outcome: infrastructure_error
   adapter_diagnostics:
     configured_spec_alias: null
-    config_bindings: 'config-only model-value name exists in another local module: User_Account_Ids (breadth-tasks/dfinity-governance-ledger/upstream/tla/governance-ledger/Governance.tla)'
+    config_bindings: 'exported nullary override is not an exact finite expression: User_Account_Ids'
 - task_id: dfinity-sns-governance-ledger
   domain: distributed
   category: transactions_storage_replication_consistency
@@ -399,22 +395,6 @@ tasks:
   adapter_diagnostics:
     configured_spec_alias: null
     config_bindings: null
-- task_id: spanning-privilege-multivalue-safety
-  domain: distributed
-  category: consensus_smr
-  surface_classification: high_confidence_declared_surface
-  source_bytes: 777
-  imported_config_count: 1
-  textual_root_init_next: false
-  configured_spec_alias_exact: false
-  config_bindings_exact: false
-  group: operator_resolution_adapter_gap
-  prior_tracked_probes: []
-  adapter_diagnostics:
-    configured_spec_alias: 'unsupported parameterized root operator definition: AreNeutralOrMarked(slots,
-      _rho, _theta) =='
-    config_bindings: 'unsupported parameterized root operator definition: AreNeutralOrMarked(slots, _rho,
-      _theta) =='
 - task_id: ewd687a-diffusing-termination
   domain: distributed
   category: election_membership_clocks_snapshots_termination
@@ -499,7 +479,7 @@ tasks:
     outcome: infrastructure_error
   adapter_diagnostics:
     configured_spec_alias: configured specification must begin with canonical Init /\ [][Next]_state decomposition
-    config_bindings: 'exported operator substitution target must be one auditable finite definition: const_1645172937699128000'
+    config_bindings: 'exported operator substitution target must be one auditable finite definition: const_1645172937699126000'
 - task_id: safeatomic-atomic-visibility
   domain: concurrent
   category: persistent_recoverable_concurrency
@@ -619,12 +599,26 @@ tasks:
   imported_config_count: 1
   textual_root_init_next: false
   configured_spec_alias_exact: false
-  config_bindings_exact: false
+  config_bindings_exact: true
   group: operator_resolution_adapter_gap
-  prior_tracked_probes: []
+  prior_tracked_probes:
+  - report: registry/declared-surface-spire-two-v1.json
+    outcome: infrastructure_error
+  - report: registry/declared-surface-spire-two-v2.json
+    outcome: infrastructure_error
+  - report: registry/declared-surface-spire-two-v3.json
+    outcome: infrastructure_error
+  - report: registry/declared-surface-spire-two-v4.json
+    outcome: infrastructure_error
+  - report: registry/declared-surface-spire-two-v5.json
+    outcome: timeout
+  - report: registry/declared-surface-spire-two-v6.json
+    outcome: infrastructure_error
+  - report: registry/declared-surface-spire-two-v7.json
+    outcome: timeout
   adapter_diagnostics:
     configured_spec_alias: configured SPECIFICATION continuation must name one identifier
-    config_bindings: 'config-only model-value name exists in another local module: None (breadth-tasks/spire-single-value-safety/upstream/Spire.tla)'
+    config_bindings: null
 - task_id: asynchronous-byzantine-agreement
   domain: distributed
   category: byzantine_agreement_broadcast

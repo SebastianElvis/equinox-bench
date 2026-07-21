@@ -27,13 +27,13 @@ policy:
 summary:
   tasks: 150
   by_classification:
-    contract_mapping_available: 74
+    contract_mapping_available: 75
     bounded_config_available: 70
-    evidence_incomplete: 6
+    evidence_incomplete: 5
   semantic_blockers:
     missing_observable_interface: 98
     missing_finite_evaluation_dossier: 95
-    missing_semantic_contract: 76
+    missing_semantic_contract: 75
   release_blockers: {}
   lifecycle:
     source_readiness:
@@ -88,14 +88,14 @@ summary:
       completed: 3
       not_recorded: 144
     mechanical_binding:
-      absent: 76
-      exact: 52
+      absent: 75
+      exact: 53
       present_unvalidated: 22
     exact_source_identity:
       evaluator_infrastructure: 4
-      exact_config_pass: 52
+      exact_config_pass: 53
       legacy_pass_needs_exact_config_review: 9
-      not_run: 85
+      not_run: 84
     calibration:
       not_started: 150
     replacement:
@@ -13706,7 +13706,7 @@ tasks:
   domain: distributed
   category: consensus_smr
   manifest_path: breadth-tasks/spanning-privilege-multivalue-safety/breadth-task.yaml
-  classification: evidence_incomplete
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -13726,13 +13726,13 @@ tasks:
       present: false
       path: null
     semantic_contract: &id253
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/spanning-privilege-multivalue-safety/semantic-contract.yaml
   semantic_blockers:
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Resolve the inconsistent partial evidence set before evaluation.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
       state: runtime_verified
@@ -13776,17 +13776,31 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: absent
+      state: exact
       contract: *id253
       components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
+        configured_constraints: exact
     exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
+      state: exact_config_pass
+      report:
+        path: registry/declared-surface-spanning-privilege-exact-v1.json
+        sha256: 4fd2abebdb2809507538fa544ede101794fa4c4fbbd46ba3753c3c797b8d1e73
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 19
+          distinct_states: 8488
+          duration_seconds: 1.1797778760001165
+          states_generated: 36342
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 19
+          distinct_states: 8488
+          duration_seconds: 1.2158626259999892
+          states_generated: 36342
+          verdict: pass
       error_code: null
     calibration:
       state: not_started
@@ -13799,8 +13813,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: spanning-tree-all-topologies
   domain: distributed
