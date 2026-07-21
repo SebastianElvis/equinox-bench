@@ -1,0 +1,241 @@
+schema_version: "1.0"
+audit_version: github-audit-storage-data-v1
+generated_at: "2026-07-21"
+
+policy:
+  admission_rules: docs/SOURCE-ADMISSION.md
+  requested_slots:
+    transactions_storage_replication_consistency: 4
+    concurrent_data_structures: 2
+  runtime_limit_seconds: 120
+  workers: 2
+  memory_gib: 16
+  tool:
+    description: "TLA+ Tools 1.7.4; TLC reports 2.19 (rev 5a47802)"
+    sha256: 936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88
+  no_authored_protocol_repairs: true
+
+summary:
+  repositories_checked: 20
+  ready_lineages: 2
+  ready_by_category:
+    transactions_storage_replication_consistency: 1
+    concurrent_data_structures: 1
+  unfilled_slots:
+    transactions_storage_replication_consistency: 3
+    concurrent_data_structures: 1
+  decision: >-
+    Do not lower the admission rules to fill the remaining slots. Import the
+    two ready lineages, then continue the search.
+
+ready_lineages:
+  - id: one-shot-primary-backup-replication
+    repository: https://github.com/danwt/demo-primary-backup-replication
+    commit: 6859293ce7c1fcd2df0960323ac0cf3a86f96e1c
+    domain: distributed
+    category: transactions_storage_replication_consistency
+    license:
+      identifier: GPL-3.0-only
+      path: LICENSE
+      url: https://github.com/danwt/demo-primary-backup-replication/blob/6859293ce7c1fcd2df0960323ac0cf3a86f96e1c/LICENSE
+    root: spec.tla
+    config: spec.cfg
+    configured_properties: [Inv]
+    property_meaning: >-
+      Inv is Agreement: replicas that have accepted a value cannot disagree.
+    documentation: [README.md, "source comments in spec.tla"]
+    model_summary: >-
+      A client writes one value through a crash-stop primary to backup replicas.
+    runtime:
+      result: passed
+      generated_states: 68077
+      distinct_states: 28455
+      depth: 26
+      wall_seconds: 1
+      exit_code: 0
+    links:
+      root: https://github.com/danwt/demo-primary-backup-replication/blob/6859293ce7c1fcd2df0960323ac0cf3a86f96e1c/spec.tla
+      config: https://github.com/danwt/demo-primary-backup-replication/blob/6859293ce7c1fcd2df0960323ac0cf3a86f96e1c/spec.cfg
+      docs: https://github.com/danwt/demo-primary-backup-replication/blob/6859293ce7c1fcd2df0960323ac0cf3a86f96e1c/README.md
+    confidence: high
+
+  - id: fortress-rollback-input-queue
+    repository: https://github.com/wallstop/fortress-rollback
+    commit: 224f325bb22405c59c4826d1fb276d77b39d5429
+    domain: concurrent
+    category: concurrent_data_structures
+    license:
+      identifier: MIT OR Apache-2.0
+      path: LICENSE
+      url: https://github.com/wallstop/fortress-rollback/blob/224f325bb22405c59c4826d1fb276d77b39d5429/LICENSE
+    root: specs/tla/InputQueue.tla
+    config: specs/tla/InputQueue.cfg
+    configured_properties: [SafetyInvariant]
+    property_meaning: >-
+      SafetyInvariant checks the circular-buffer bounds, indices, ordering,
+      frame continuity, and frozen-input behavior used by rollback networking.
+    documentation:
+      - specs/tla/README.md
+      - docs/architecture.md
+      - docs/specs/spec-divergences.md
+      - "detailed source comments in specs/tla/InputQueue.tla"
+    model_summary: >-
+      A bounded circular input queue with concurrent prediction, confirmation,
+      discard, frame-delay, and peer-freeze operations.
+    runtime:
+      result: passed
+      generated_states: 1067942
+      distinct_states: 56540
+      depth: 11
+      wall_seconds: 2
+      exit_code: 0
+    provenance_note: >-
+      The checked file history names a human author. Later pull-request text
+      includes automated Cursor review summaries, but no AI co-author is named.
+    links:
+      root: https://github.com/wallstop/fortress-rollback/blob/224f325bb22405c59c4826d1fb276d77b39d5429/specs/tla/InputQueue.tla
+      config: https://github.com/wallstop/fortress-rollback/blob/224f325bb22405c59c4826d1fb276d77b39d5429/specs/tla/InputQueue.cfg
+      docs: https://github.com/wallstop/fortress-rollback/blob/224f325bb22405c59c4826d1fb276d77b39d5429/specs/tla/README.md
+      implementation_docs: https://github.com/wallstop/fortress-rollback/blob/224f325bb22405c59c4826d1fb276d77b39d5429/docs/architecture.md
+    confidence: medium
+
+rejected_candidates:
+  - repository: https://github.com/cockroachdb/cockroach
+    commit: 144a7b9cc2dfe90f3539e0e0bf4d72c41ccef1b7
+    candidate: docs/tla-plus/ParallelCommits/ParallelCommits.tla
+    category: transactions_storage_replication_consistency
+    reason_code: unbounded_or_over_budget
+    reason: >-
+      The Apache-2.0 source, config, properties, and docs are strong, but the
+      exact upstream config did not exhaust in 120 seconds. It reached at
+      least 167,575 distinct states and still had 44,325 queued states.
+    links:
+      root: https://github.com/cockroachdb/cockroach/blob/144a7b9cc2dfe90f3539e0e0bf4d72c41ccef1b7/docs/tla-plus/ParallelCommits/ParallelCommits.tla
+      config: https://github.com/cockroachdb/cockroach/blob/144a7b9cc2dfe90f3539e0e0bf4d72c41ccef1b7/docs/tla-plus/ParallelCommits/ParallelCommits.cfg
+
+  - repository: https://github.com/DistCompiler/pgo
+    commit: 401674a6901d6d306ce4ca22566880e876f2708f
+    candidate: omnilink/concurrentqueue/MCConcurrentQueue.tla
+    category: concurrent_data_structures
+    reason_code: unbounded_or_over_budget
+    reason: >-
+      The Apache-2.0 root and exact config check a size invariant and eventual
+      dequeue, but the run did not exhaust in 120 seconds. The config also
+      combines liveness with symmetry and a state constraint, which TLC warns
+      can hide liveness violations.
+    links:
+      root: https://github.com/DistCompiler/pgo/blob/401674a6901d6d306ce4ca22566880e876f2708f/omnilink/concurrentqueue/MCConcurrentQueue.tla
+      config: https://github.com/DistCompiler/pgo/blob/401674a6901d6d306ce4ca22566880e876f2708f/omnilink/concurrentqueue/MCConcurrentQueue.cfg
+
+  - repository: https://github.com/scalar-labs/scalardb
+    commit: a8aaa8ee000c4c93eb40306e4369f150c4315625
+    candidates:
+      - tla+/consensus-commit/CC.toolbox/Model_1/MC.tla
+      - tla+/consensus-commit/CoordinatorWithGroupCommit.toolbox/Model_1/CoordinatorWithGroupCommit.tla
+    category: transactions_storage_replication_consistency
+    reason_code: runtime_failure
+    reason: >-
+      The Apache-2.0 project has excellent protocol prose and configured safety
+      and liveness properties. The committed CC wrapper has no closing module
+      delimiter, and the group-commit config refers to model definitions that
+      are not visible when its protocol root is loaded. Exact upstream runs fail.
+    link: https://github.com/scalar-labs/scalardb/tree/a8aaa8ee000c4c93eb40306e4369f150c4315625/tla%2B/consensus-commit
+
+  - repository: https://github.com/lorin/lsm-tree-tla
+    commit: 57f1beb8fb8ea3818cdab2c261d5b5289e3d8465
+    candidate: lsmtree.tla
+    category: transactions_storage_replication_consistency
+    reason_code: runtime_failure
+    reason: >-
+      The MIT model has a refinement property, but the committed lsmtree.cfg
+      uses an invalid one-line ALIAS directive for the pinned tools and fails
+      before SANY/TLC can check the model. Its README also has too little prose.
+    link: https://github.com/lorin/lsm-tree-tla/tree/57f1beb8fb8ea3818cdab2c261d5b5289e3d8465
+
+  - repository: https://github.com/mongodb-labs/vldb25-dist-txns
+    commit: ba4dd9c49304be59cd55481f16083105aad1ad13
+    candidate: MultiShardTxn.tla
+    category: transactions_storage_replication_consistency
+    reason_code: missing_license
+    reason: "The repository has configs, isolation properties, and paper prose, but no license file."
+    link: https://github.com/mongodb-labs/vldb25-dist-txns/tree/ba4dd9c49304be59cd55481f16083105aad1ad13
+
+  - repository: https://github.com/mongodb-labs/conflict-free-si-specs
+    commit: fcc82d95ed5985b910aac2d351a5073bf98be9d0
+    candidate: SnapshotIsolation.tla
+    category: transactions_storage_replication_consistency
+    reason_code: missing_license
+    reason: "The repository has finite configs and isolation properties, but no license file."
+    link: https://github.com/mongodb-labs/conflict-free-si-specs/tree/fcc82d95ed5985b910aac2d351a5073bf98be9d0
+
+  - repository: https://github.com/lemmy/PageQueue
+    commit: 0cf68a6d7bf4cfd7707b06c6a660879cddbaa774
+    candidate: MC.tla
+    category: concurrent_data_structures
+    reason_code: missing_meaningful_property
+    reason: "The MIT finite wrapper sets constants but checks no invariant or temporal property."
+    link: https://github.com/lemmy/PageQueue/tree/0cf68a6d7bf4cfd7707b06c6a660879cddbaa774
+
+  - repository: https://github.com/lucformalmethodscourse/lifoqueue-tla
+    commit: 96d348b1500928603de5d8bcbcc62a8aef4a7ef2
+    candidate: Stack.tla
+    category: concurrent_data_structures
+    reason_code: missing_meaningful_property
+    reason: "The MIT config checks only TypeOK; its PROPERTIES section is empty."
+    link: https://github.com/lucformalmethodscourse/lifoqueue-tla/tree/96d348b1500928603de5d8bcbcc62a8aef4a7ef2
+
+  - repository: https://github.com/CalvinNeo/TLA
+    commit: 19f1348aea198ae31397392d0518d031558eb5be
+    candidate: msqueue.tla
+    category: concurrent_data_structures
+    reason_code: missing_meaningful_property
+    reason: "The GPL-2.0 queue config checks only TypeInvariant and has no protocol documentation."
+    link: https://github.com/CalvinNeo/TLA/tree/19f1348aea198ae31397392d0518d031558eb5be
+
+  - repository: https://github.com/deelay8/abp_deque
+    commit: d463c0e55d7c82eafccd9b1aabb938e8c6d2df12
+    candidate: sc.tla
+    category: concurrent_data_structures
+    reason_code: missing_license
+    reason: "SC and TSO configs exist, but the repository has no explicit license."
+    link: https://github.com/deelay8/abp_deque/tree/d463c0e55d7c82eafccd9b1aabb938e8c6d2df12
+
+  - repository: https://github.com/GreenSeal/LFSTACK-TLA
+    commit: e04e2e48da34b90d2d5005a40c2ec75c3d8d460b
+    candidate: stack.tla
+    category: concurrent_data_structures
+    reason_code: missing_license
+    reason: "The repository has no explicit license and no committed finite config."
+    link: https://github.com/GreenSeal/LFSTACK-TLA/tree/e04e2e48da34b90d2d5005a40c2ec75c3d8d460b
+
+  - repository: https://github.com/Saleh-Furqan/kv-cache-verification
+    commit: 2e49cea82f9b699c9c8722a39408af98f07624cd
+    candidate: kv_cache_simple.tla
+    category: transactions_storage_replication_consistency
+    reason_code: missing_license
+    reason: "The project has several configs and invariants but no explicit license."
+    link: https://github.com/Saleh-Furqan/kv-cache-verification/tree/2e49cea82f9b699c9c8722a39408af98f07624cd
+
+  - repository: https://github.com/QuangTung97/cache-client-tla
+    commit: 11bfdafcbf5e004599bd7be6662a6b2a51385de2
+    candidate: CacheClient.tla
+    category: transactions_storage_replication_consistency
+    reason_code: missing_license
+    reason: "The root and config exist, but the repository has no explicit license."
+    link: https://github.com/QuangTung97/cache-client-tla/tree/11bfdafcbf5e004599bd7be6662a6b2a51385de2
+
+  - repository: https://github.com/Lucas-Alf/ConsistentSnapshot
+    commit: 0633cae3ff8154adb4c2f808d67b43789d942465
+    candidate: ConsistentSnapshot.tla
+    category: transactions_storage_replication_consistency
+    reason_code: missing_license
+    reason: "Many Toolbox snapshots and configs exist, but the repository has no explicit license."
+    link: https://github.com/Lucas-Alf/ConsistentSnapshot/tree/0633cae3ff8154adb4c2f808d67b43789d942465
+
+  - repository: https://github.com/cosmoviola/Chain-Replication-Spec
+    commit: ed03cda6b550f7e27f8f28788adb68975cfb9949
+    candidate: upperspec.tla
+    category: transactions_storage_replication_consistency
+    reason_code: missing_finite_config
+    reason: "The repository has a protocol module and README, but no license or committed finite config."
+    link: https://github.com/cosmoviola/Chain-Replication-Spec/tree/ed03cda6b550f7e27f8f28788adb68975cfb9949
