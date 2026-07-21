@@ -95,11 +95,12 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     assert summary["tasks"] == 150
     assert summary["by_classification"] == {
         "contract_mapping_available": 74,
-        "bounded_config_available": 76,
+        "bounded_config_available": 74,
+        "evidence_incomplete": 2,
     }
     assert summary["semantic_blockers"] == {
-        "missing_observable_interface": 104,
-        "missing_finite_evaluation_dossier": 93,
+        "missing_observable_interface": 102,
+        "missing_finite_evaluation_dossier": 94,
         "missing_semantic_contract": 76,
     }
     assert summary["release_blockers"] == {}
@@ -107,7 +108,10 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     simple_summary = lifecycle_summary["simple_diagnostics"]
     assert sum(simple_summary["states"].values()) == 150
     assert sum(simple_summary["profiles"].values()) == 150
-    assert simple_summary["profiles"] == {"generous_v1": 150}
+    assert simple_summary["profiles"] == {
+        "generous_v1": 148,
+        "mismatch": 2,
+    }
     assert simple_summary["reason_codes"].get("report_missing", 0) == (
         simple_summary["profiles"].get("missing", 0)
     )
@@ -127,16 +131,16 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         "not_run": 84,
     }
     assert lifecycle_summary["source_diagnostic_disposition"] == {
-        "clean": 92,
+        "clean": 95,
         "expected_counterexample": 5,
         "general_adapter_pending": 16,
         "high_resource_retry_pending": 16,
-        "replace_source_defect": 16,
-        "tool_incompatible": 5,
+        "replace_source_defect": 15,
+        "tool_incompatible": 3,
     }
     assert lifecycle_summary["replacement"] == {
-        "not_needed": 129,
-        "search_required": 21,
+        "not_needed": 132,
+        "search_required": 18,
     }
     assert lifecycle_summary["official_eligible"] == 0
     records = {record["task_id"]: record for record in data["tasks"]}
@@ -213,7 +217,6 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
             "bounded-btree-operations",
             "cf1s-one-step-crash-consensus",
         "byzantine-paxos-consensus",
-            "ccf-raft-model-checking",
             "ccf-multi-node-consistency",
         "chang-roberts-apalache-instance",
         "chang-roberts-ring-election-checker",
@@ -239,6 +242,7 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         "kame-orphan-chain-adoption",
         "kame-separate-counts-orphan-chain",
         "kayadb-wal-crash-recovery",
+            "linux-qspinlock",
             "lamport-bakery-model-checker",
             "lock-history-prophecy-refinement",
             "multiple-consumer-single-producer-queue",

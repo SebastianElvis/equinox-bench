@@ -43,14 +43,11 @@ def test_replacement_filter_reports_audited_source_replacements() -> None:
     records = module.select_records(_registry(), needs_replacement=True)
 
     assert {record["task_id"] for record in records} == {
-        "ccf-raft-model-checking",
         "dfinity-ckbtc",
         "dfinity-subnet-splitting-v1",
         "dfinity-subnet-splitting-v2",
         "dijkstra-scholten-termination-checker",
-        "disruptor-mpmc-apalache",
         "disruptor-spmc-apalache",
-        "etcd-raft-model-checking",
         "ewd426-self-stabilizing-token-ring",
         "ewd840-json-trace-export",
         "kafka-consumer-group-kip-848",
@@ -67,7 +64,7 @@ def test_replacement_filter_reports_audited_source_replacements() -> None:
     }
     table = module.render_table(records)
     assert "task_id" in table
-    assert table.count("\n") == 23
+    assert table.count("\n") == 20
 
 
 def test_unknown_task_fails_closed() -> None:
