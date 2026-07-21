@@ -641,6 +641,81 @@ def test_constant_declaration_signatures_reject_unsupported_syntax(
         module._constant_declaration_signatures(declaration)
 
 
+def test_root_constants_accept_toolbox_unindented_continuation() -> None:
+    module = probe_module()
+    source = (
+        "---- MODULE MC ----\n"
+        "CONSTANTS \\* generated model values\n"
+        "p1, p2, Lookup(_)\n"
+        "====\n"
+    )
+    assert module._root_constant_declarations(source) == {
+        "p1": {
+            "line": 2,
+            "text": "CONSTANTS \\* generated model values",
+            "arity": 0,
+        },
+        "p2": {
+            "line": 2,
+            "text": "CONSTANTS \\* generated model values",
+            "arity": 0,
+        },
+        "Lookup": {
+            "line": 2,
+            "text": "CONSTANTS \\* generated model values",
+            "arity": 1,
+        },
+    }
+
+
+@pytest.mark.parametrize(
+    "continuation",
+    ["", "Init == TRUE", "Lookup(x)", "p1,", "VARIABLE state"],
+)
+def test_root_constants_reject_empty_or_unsupported_unindented_continuation(
+    continuation: str,
+) -> None:
+    module = probe_module()
+    source = (
+        "---- MODULE MC ----\n"
+        "CONSTANTS \\* generated model values\n"
+        f"{continuation}\n"
+        "====\n"
+    )
+    with pytest.raises(ValueError):
+        module._root_constant_declarations(source)
+
+
+def test_tracked_toolbox_constants_recover_exact_symbols() -> None:
+    module = probe_module()
+    expected = {
+        ROOT
+        / "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/"
+        "dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.tla": {
+            "p1",
+            "p2",
+            "p3",
+            "p4",
+        },
+        ROOT
+        / "breadth-tasks/dijkstra-mutual-exclusion/upstream/specifications/"
+        "dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.tla": {
+            "p1",
+            "p2",
+            "p3",
+        },
+        ROOT
+        / "breadth-tasks/ewd687a-diffusing-termination/upstream/"
+        "specifications/ewd687a/MCEWD687a.tla": {"L", "P1", "P2", "P3"},
+    }
+    for path, names in expected.items():
+        declarations = module._root_constant_declarations(
+            path.read_text(encoding="utf-8")
+        )
+        assert set(declarations) == names
+        assert all(item["arity"] == 0 for item in declarations.values())
+
+
 def test_audited_config_binding_retry_rejects_unknown_compound_value(
     tmp_path: Path,
 ) -> None:

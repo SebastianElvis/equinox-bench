@@ -1221,6 +1221,19 @@ def _root_constant_declarations(source_text: str) -> dict[str, dict[str, Any]]:
         pieces = [match.group(1)]
         start = index + 1
         index += 1
+        if not match.group(1).strip():
+            while index < len(lines) and not lines[index].strip():
+                pieces.append(lines[index])
+                index += 1
+            if index < len(lines) and not lines[index][:1].isspace():
+                # Toolbox-generated model modules put CONSTANTS on a line by
+                # itself and the declaration list on the following,
+                # unindented line.  Accept that line only when the existing
+                # conservative parser can account for every character in it.
+                # In particular, do not use the line shape to infer names.
+                _constant_declaration_signatures(lines[index])
+                pieces.append(lines[index])
+                index += 1
         while index < len(lines) and (
             not lines[index].strip() or lines[index][:1].isspace()
         ):
