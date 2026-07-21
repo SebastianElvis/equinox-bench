@@ -16,15 +16,15 @@ policy:
 summary:
   tasks: 150
   by_classification:
-    contract_mapping_available: 61
-    bounded_config_available: 74
+    contract_mapping_available: 63
+    bounded_config_available: 72
     oracle_only: 10
     evidence_incomplete: 5
   semantic_blockers:
     missing_imported_config: 15
-    missing_observable_interface: 147
+    missing_observable_interface: 118
     missing_finite_evaluation_dossier: 142
-    missing_semantic_contract: 89
+    missing_semantic_contract: 87
   release_blockers:
     license_pending_private_calibration_only: 6
 tasks:
@@ -46,8 +46,8 @@ tasks:
         local_path: breadth-tasks/abstract-thread-barrier/upstream/specifications/barriers/APBarrier.cfg
         sha256: f540df1090b1ca0986763b26a2ccffb133f15b991fa777b43b9127f4200c5a29
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/abstract-thread-barrier/observable-interface.yaml
     finite_evaluation_dossier:
       present: false
       path: null
@@ -55,7 +55,6 @@ tasks:
       present: true
       path: breadth-tasks/abstract-thread-barrier/semantic-contract.yaml
   semantic_blockers:
-  - missing_observable_interface
   - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
@@ -336,8 +335,8 @@ tasks:
         local_path: breadth-tasks/asyncio-lock-cancel-holder-bug/upstream/asyncio-lock/step1.cfg
         sha256: cdad6471cd5b0d3e29b98a64e30cc9b506f8058975f2e8ee7c02a04d73f3f510
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/asyncio-lock-cancel-holder-bug/observable-interface.yaml
     finite_evaluation_dossier:
       present: false
       path: null
@@ -345,7 +344,6 @@ tasks:
       present: true
       path: breadth-tasks/asyncio-lock-cancel-holder-bug/semantic-contract.yaml
   semantic_blockers:
-  - missing_observable_interface
   - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
@@ -468,8 +466,8 @@ tasks:
         local_path: breadth-tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.cfg
         sha256: 1fa7fbd2d3841eb52c2e787ae8cef56d734ec5b69d73382f0005bdf2e80c2c98
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/auxiliary-variable-lock/observable-interface.yaml
     finite_evaluation_dossier:
       present: false
       path: null
@@ -477,7 +475,6 @@ tasks:
       present: true
       path: breadth-tasks/auxiliary-variable-lock/semantic-contract.yaml
   semantic_blockers:
-  - missing_observable_interface
   - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
@@ -500,8 +497,8 @@ tasks:
         local_path: breadth-tasks/azure-bufferpool-singleflight-recovery/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.cfg
         sha256: 0e0cc444bd53f8dc7a52d9f244172e52148bfd6c5b3abe84dd39a28e3fadf6d6
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/azure-bufferpool-singleflight-recovery/observable-interface.yaml
     finite_evaluation_dossier:
       present: false
       path: null
@@ -509,7 +506,6 @@ tasks:
       present: true
       path: breadth-tasks/azure-bufferpool-singleflight-recovery/semantic-contract.yaml
   semantic_blockers:
-  - missing_observable_interface
   - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
@@ -532,8 +528,8 @@ tasks:
         local_path: breadth-tasks/azure-bufferpool-wake-before-release-wedge/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.cfg
         sha256: 0e0cc444bd53f8dc7a52d9f244172e52148bfd6c5b3abe84dd39a28e3fadf6d6
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/azure-bufferpool-wake-before-release-wedge/observable-interface.yaml
     finite_evaluation_dossier:
       present: false
       path: null
@@ -541,7 +537,6 @@ tasks:
       present: true
       path: breadth-tasks/azure-bufferpool-wake-before-release-wedge/semantic-contract.yaml
   semantic_blockers:
-  - missing_observable_interface
   - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
@@ -594,8 +589,8 @@ tasks:
         local_path: breadth-tasks/azure-engine-reclamation-recovery/upstream/cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.cfg
         sha256: 57fc0d7226457d930b4799fa9e763998f1a5d7731bc08f1a3deca4d32dbd7976
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/azure-engine-reclamation-recovery/observable-interface.yaml
     finite_evaluation_dossier:
       present: false
       path: null
@@ -603,7 +598,6 @@ tasks:
       present: true
       path: breadth-tasks/azure-engine-reclamation-recovery/semantic-contract.yaml
   semantic_blockers:
-  - missing_observable_interface
   - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
@@ -626,8 +620,8 @@ tasks:
         local_path: breadth-tasks/azure-fabric-completion-recovery/upstream/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.cfg
         sha256: dda9bca789a32ab5cf12f49fb8cfc5ffb458a1a166d7fda11c6500a83043a2de
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/azure-fabric-completion-recovery/observable-interface.yaml
     finite_evaluation_dossier:
       present: false
       path: null
@@ -635,7 +629,6 @@ tasks:
       present: true
       path: breadth-tasks/azure-fabric-completion-recovery/semantic-contract.yaml
   semantic_blockers:
-  - missing_observable_interface
   - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
@@ -854,8 +847,8 @@ tasks:
         local_path: breadth-tasks/btree-key-value-store-core/upstream/specifications/btree/kvstore.cfg
         sha256: 7b0120df31cb29eb12fa2a8a6f3b7e355921e58268b4d27384c1a94978e7246a
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/btree-key-value-store-core/observable-interface.yaml
     finite_evaluation_dossier:
       present: false
       path: null
@@ -863,7 +856,6 @@ tasks:
       present: true
       path: breadth-tasks/btree-key-value-store-core/semantic-contract.yaml
   semantic_blockers:
-  - missing_observable_interface
   - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
@@ -886,8 +878,8 @@ tasks:
         local_path: breadth-tasks/byzantine-paxos-consensus/upstream/specifications/byzpaxos/Consensus.cfg
         sha256: b565780a83d15ee93ae45529170484cefe56d948318b25389c68b5442fd0a34c
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/byzantine-paxos-consensus/observable-interface.yaml
     finite_evaluation_dossier:
       present: false
       path: null
@@ -895,7 +887,6 @@ tasks:
       present: true
       path: breadth-tasks/byzantine-paxos-consensus/semantic-contract.yaml
   semantic_blockers:
-  - missing_observable_interface
   - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
@@ -1145,8 +1136,8 @@ tasks:
         local_path: breadth-tasks/chameneos-concurrency-game/upstream/specifications/Chameneos/Chameneos.cfg
         sha256: fbfb1dc9697f4161719cd924c6049fe48cded01cca00d58f8b6fe928c466118c
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/chameneos-concurrency-game/observable-interface.yaml
     finite_evaluation_dossier:
       present: false
       path: null
@@ -1154,7 +1145,6 @@ tasks:
       present: true
       path: breadth-tasks/chameneos-concurrency-game/semantic-contract.yaml
   semantic_blockers:
-  - missing_observable_interface
   - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
@@ -1901,8 +1891,8 @@ tasks:
         local_path: breadth-tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.cfg
         sha256: 63ab878b931a5e20e455805d08ea5e0e8acf54429041a6b3667713fba71237c4
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/dijkstra-mutual-exclusion/observable-interface.yaml
     finite_evaluation_dossier:
       present: false
       path: null
@@ -1910,7 +1900,6 @@ tasks:
       present: true
       path: breadth-tasks/dijkstra-mutual-exclusion/semantic-contract.yaml
   semantic_blockers:
-  - missing_observable_interface
   - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
@@ -1966,8 +1955,8 @@ tasks:
         local_path: breadth-tasks/dining-philosophers/upstream/specifications/DiningPhilosophers/DiningPhilosophers.cfg
         sha256: 9a96d81b6117e554a654f0eec209f9e768527bd2b2693350ae38d8140b73a8d5
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/dining-philosophers/observable-interface.yaml
     finite_evaluation_dossier:
       present: false
       path: null
@@ -1975,7 +1964,6 @@ tasks:
       present: true
       path: breadth-tasks/dining-philosophers/semantic-contract.yaml
   semantic_blockers:
-  - missing_observable_interface
   - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
@@ -2465,8 +2453,8 @@ tasks:
         local_path: breadth-tasks/hazmat-secret-store-recovery/upstream/tla/MC_SecretStoreRecovery.cfg
         sha256: 3bc44ba9c311dd07a83457628c97eeaa7544babe9a49cefaa8d051c5ed8647d2
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/hazmat-secret-store-recovery/observable-interface.yaml
     finite_evaluation_dossier:
       present: false
       path: null
@@ -2474,7 +2462,6 @@ tasks:
       present: true
       path: breadth-tasks/hazmat-secret-store-recovery/semantic-contract.yaml
   semantic_blockers:
-  - missing_observable_interface
   - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
@@ -2668,8 +2655,8 @@ tasks:
         local_path: breadth-tasks/kame-atomic-shared-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared_selfref_mc.cfg
         sha256: 30218ebfe94333ee0b9c1791543134914e9dfeb875bc29fc142d88c4c9ddea62
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/kame-atomic-shared-orphan-chain/observable-interface.yaml
     finite_evaluation_dossier:
       present: false
       path: null
@@ -2677,7 +2664,6 @@ tasks:
       present: true
       path: breadth-tasks/kame-atomic-shared-orphan-chain/semantic-contract.yaml
   semantic_blockers:
-  - missing_observable_interface
   - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
@@ -2700,8 +2686,8 @@ tasks:
         local_path: breadth-tasks/kame-chunk-allocation/upstream/kamepoolalloc/tests/tlaplus/ChunkAlloc_microscopic_2thr_mc.cfg
         sha256: 48a81037f75059b0505e4fd3b5f93e94baa700d7b5a54b70b2bf933fbdc63f97
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/kame-chunk-allocation/observable-interface.yaml
     finite_evaluation_dossier:
       present: false
       path: null
@@ -2709,7 +2695,6 @@ tasks:
       present: true
       path: breadth-tasks/kame-chunk-allocation/semantic-contract.yaml
   semantic_blockers:
-  - missing_observable_interface
   - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
@@ -2732,8 +2717,8 @@ tasks:
         local_path: breadth-tasks/kame-chunk-claim-publication/upstream/kamepoolalloc/tests/tlaplus/ChunkClaim_postfix_mc.cfg
         sha256: 1f592bc9833f6946e65a78715835444faf027aac41444dcb0a242ecaa9fae037
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/kame-chunk-claim-publication/observable-interface.yaml
     finite_evaluation_dossier:
       present: false
       path: null
@@ -2741,7 +2726,6 @@ tasks:
       present: true
       path: breadth-tasks/kame-chunk-claim-publication/semantic-contract.yaml
   semantic_blockers:
-  - missing_observable_interface
   - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
@@ -2764,8 +2748,8 @@ tasks:
         local_path: breadth-tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic_2thr_mc.cfg
         sha256: 03244846f36ed2be13c88cd5fd3444898bd1eeeb365bd2194067fcf9c2d938a0
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/kame-chunk-recycle-microscopic/observable-interface.yaml
     finite_evaluation_dossier:
       present: false
       path: null
@@ -2773,7 +2757,6 @@ tasks:
       present: true
       path: breadth-tasks/kame-chunk-recycle-microscopic/semantic-contract.yaml
   semantic_blockers:
-  - missing_observable_interface
   - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
@@ -2796,8 +2779,8 @@ tasks:
         local_path: breadth-tasks/kame-orphan-chain-adoption/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_adopt_ownerref_mc.cfg
         sha256: 029ae7316295a2b885c40bbae138d417a6780610cb36518c0f1a19a1b2437245
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/kame-orphan-chain-adoption/observable-interface.yaml
     finite_evaluation_dossier:
       present: false
       path: null
@@ -2805,7 +2788,6 @@ tasks:
       present: true
       path: breadth-tasks/kame-orphan-chain-adoption/semantic-contract.yaml
   semantic_blockers:
-  - missing_observable_interface
   - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
@@ -2828,8 +2810,8 @@ tasks:
         local_path: breadth-tasks/kame-separate-counts-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB_mc.cfg
         sha256: 8654fac2bec74624b8dcf6988cf3b1e5837ba918c168580cf4964c185127f234
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/kame-separate-counts-orphan-chain/observable-interface.yaml
     finite_evaluation_dossier:
       present: false
       path: null
@@ -2837,7 +2819,6 @@ tasks:
       present: true
       path: breadth-tasks/kame-separate-counts-orphan-chain/semantic-contract.yaml
   semantic_blockers:
-  - missing_observable_interface
   - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
@@ -2860,8 +2841,8 @@ tasks:
         local_path: breadth-tasks/kame-thread-epoch-seqlock-reclamation/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_threadepoch_safe_mc.cfg
         sha256: ba1fbca14504c410aa8a4ccb6dee7ceeb129ce1d0d437ce46169377c885924c7
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/kame-thread-epoch-seqlock-reclamation/observable-interface.yaml
     finite_evaluation_dossier:
       present: false
       path: null
@@ -2869,7 +2850,6 @@ tasks:
       present: true
       path: breadth-tasks/kame-thread-epoch-seqlock-reclamation/semantic-contract.yaml
   semantic_blockers:
-  - missing_observable_interface
   - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
@@ -2892,8 +2872,8 @@ tasks:
         local_path: breadth-tasks/kayadb-wal-crash-recovery/upstream/spec/specs/wal/WalCrash.cfg
         sha256: 6c82db2fbb695b7f3ad81887def59d49272e9186e6652247b808955b9ffe675f
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/kayadb-wal-crash-recovery/observable-interface.yaml
     finite_evaluation_dossier:
       present: false
       path: null
@@ -2901,7 +2881,6 @@ tasks:
       present: true
       path: breadth-tasks/kayadb-wal-crash-recovery/semantic-contract.yaml
   semantic_blockers:
-  - missing_observable_interface
   - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
@@ -3153,8 +3132,8 @@ tasks:
         local_path: breadth-tasks/multiple-consumer-single-producer-queue/upstream/tla/MCSPQueue.cfg
         sha256: 0147c7ada64b2f78bf88208391b055de1371948cc4e1b9d20bb971f55213dd31
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/multiple-consumer-single-producer-queue/observable-interface.yaml
     finite_evaluation_dossier:
       present: false
       path: null
@@ -3162,7 +3141,6 @@ tasks:
       present: true
       path: breadth-tasks/multiple-consumer-single-producer-queue/semantic-contract.yaml
   semantic_blockers:
-  - missing_observable_interface
   - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
@@ -3471,7 +3449,7 @@ tasks:
   domain: distributed
   category: transactions_storage_replication_consistency
   manifest_path: breadth-tasks/pingcap-distributed-transaction/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -3497,21 +3475,19 @@ tasks:
         local_path: breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test5.cfg
         sha256: db139772ed9bb7a03246f683c06cdc7264d9564ec7a785d7df642bcec7667d8e
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/pingcap-distributed-transaction/observable-interface.yaml
     finite_evaluation_dossier:
       present: false
       path: null
     semantic_contract:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/pingcap-distributed-transaction/semantic-contract.yaml
   semantic_blockers:
-  - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
 - task_id: pingcap-percolator
   domain: distributed
   category: transactions_storage_replication_consistency
@@ -3692,7 +3668,7 @@ tasks:
   domain: distributed
   category: consensus_smr
   manifest_path: breadth-tasks/practical-smr-multipaxos/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -3715,15 +3691,14 @@ tasks:
       present: false
       path: null
     semantic_contract:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/practical-smr-multipaxos/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
 - task_id: pull-raft
   domain: distributed
   category: consensus_smr
@@ -3907,8 +3882,8 @@ tasks:
         local_path: breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.cfg
         sha256: 71c402125bae63c3ac0cf685d990282ab50f8b360f1cfdc8749ad9c1a33f636f
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/readers-writers-lock/observable-interface.yaml
     finite_evaluation_dossier:
       present: false
       path: null
@@ -3916,7 +3891,6 @@ tasks:
       present: true
       path: breadth-tasks/readers-writers-lock/semantic-contract.yaml
   semantic_blockers:
-  - missing_observable_interface
   - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
@@ -3971,8 +3945,8 @@ tasks:
         local_path: breadth-tasks/reusable-thread-barrier-core/upstream/specifications/barriers/Barrier.cfg
         sha256: 493424bad25906d0c8202fc727fec04cec8edba8e09ab89ebab06a577e54d6e1
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/reusable-thread-barrier-core/observable-interface.yaml
     finite_evaluation_dossier:
       present: false
       path: null
@@ -3980,7 +3954,6 @@ tasks:
       present: true
       path: breadth-tasks/reusable-thread-barrier-core/semantic-contract.yaml
   semantic_blockers:
-  - missing_observable_interface
   - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
@@ -4245,8 +4218,8 @@ tasks:
         local_path: breadth-tasks/spanning-tree-all-topologies/upstream/specifications/SpanningTree/SpanTreeTest4Nodes.cfg
         sha256: c60475ed3e88944ebf8e17d9b13eae3e49bf8cc8311ef4fee88938b48ad6047a
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/spanning-tree-all-topologies/observable-interface.yaml
     finite_evaluation_dossier:
       present: false
       path: null
@@ -4254,7 +4227,6 @@ tasks:
       present: true
       path: breadth-tasks/spanning-tree-all-topologies/semantic-contract.yaml
   semantic_blockers:
-  - missing_observable_interface
   - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
@@ -4374,8 +4346,8 @@ tasks:
         local_path: breadth-tasks/synchronous-termination-abstraction/upstream/specifications/ewd840/SyncTerminationDetection.cfg
         sha256: 0104252f7449f44816f49557acd98183f054642c95987f56a07ab64a95623ce7
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/synchronous-termination-abstraction/observable-interface.yaml
     finite_evaluation_dossier:
       present: false
       path: null
@@ -4383,7 +4355,6 @@ tasks:
       present: true
       path: breadth-tasks/synchronous-termination-abstraction/semantic-contract.yaml
   semantic_blockers:
-  - missing_observable_interface
   - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
@@ -4438,8 +4409,8 @@ tasks:
         local_path: breadth-tasks/teaching-concurrency-simple-regular/upstream/specifications/TeachingConcurrency/SimpleRegular.cfg
         sha256: 8520b95eddae24778e6f099010d8da0b25ab6667c32a0284b2e16e9528924960
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/teaching-concurrency-simple-regular/observable-interface.yaml
     finite_evaluation_dossier:
       present: false
       path: null
@@ -4447,7 +4418,6 @@ tasks:
       present: true
       path: breadth-tasks/teaching-concurrency-simple-regular/semantic-contract.yaml
   semantic_blockers:
-  - missing_observable_interface
   - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
@@ -4792,8 +4762,8 @@ tasks:
         local_path: breadth-tasks/yoyo-election-all-graphs/upstream/specifications/YoYo/YoYoAllGraphs.cfg
         sha256: aa756ff107520de5d40358725aaa61af5aa23d6247c9f89782f65c3537c51af0
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/yoyo-election-all-graphs/observable-interface.yaml
     finite_evaluation_dossier:
       present: false
       path: null
@@ -4801,7 +4771,6 @@ tasks:
       present: true
       path: breadth-tasks/yoyo-election-all-graphs/semantic-contract.yaml
   semantic_blockers:
-  - missing_observable_interface
   - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
