@@ -95,12 +95,12 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     assert summary["tasks"] == 150
     assert summary["by_classification"] == {
         "contract_mapping_available": 74,
-        "bounded_config_available": 74,
-        "evidence_incomplete": 2,
+        "bounded_config_available": 70,
+        "evidence_incomplete": 6,
     }
     assert summary["semantic_blockers"] == {
-        "missing_observable_interface": 102,
-        "missing_finite_evaluation_dossier": 94,
+        "missing_observable_interface": 98,
+        "missing_finite_evaluation_dossier": 95,
         "missing_semantic_contract": 76,
     }
     assert summary["release_blockers"] == {}
@@ -127,20 +127,20 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     assert lifecycle_summary["exact_source_identity"] == {
         "evaluator_infrastructure": 4,
         "exact_config_pass": 52,
-        "legacy_pass_needs_exact_config_review": 10,
-        "not_run": 84,
+        "legacy_pass_needs_exact_config_review": 9,
+        "not_run": 85,
     }
     assert lifecycle_summary["source_diagnostic_disposition"] == {
-        "clean": 95,
-        "expected_counterexample": 5,
+        "clean": 100,
+        "expected_counterexample": 6,
         "general_adapter_pending": 16,
         "high_resource_retry_pending": 16,
-        "replace_source_defect": 15,
-        "tool_incompatible": 3,
+        "replace_source_defect": 11,
+        "tool_incompatible": 1,
     }
     assert lifecycle_summary["replacement"] == {
-        "not_needed": 132,
-        "search_required": 18,
+        "not_needed": 138,
+        "search_required": 12,
     }
     assert lifecycle_summary["official_eligible"] == 0
     records = {record["task_id"]: record for record in data["tasks"]}
@@ -234,11 +234,11 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
             "evolv-bft-byzantine-core",
             "fortress-rollback-input-queue",
             "hazmat-secret-store-recovery",
-        "kame-chunk-allocation",
         "kame-atomic-shared-orphan-chain",
         "kame-chunk-recycle-microscopic",
         "kame-chunk-claim-publication",
-        "kame-thread-epoch-seqlock-reclamation",
+        "scalene-lock-queue-topology",
+        "scalene-signal-snapshot-safety",
         "kame-orphan-chain-adoption",
         "kame-separate-counts-orphan-chain",
         "kayadb-wal-crash-recovery",

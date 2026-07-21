@@ -41,7 +41,7 @@ source.
 
 All 150 selected tasks now have a pinned executable root, an upstream finite
 configuration, and a meaningful upstream property. The property audit reports
-150 of 150 statically ready. The full runtime audit now identifies 18 sources
+150 of 150 statically ready. The full runtime audit now identifies 12 sources
 that need replacement, 16 reusable evaluator adapters, 16 high-resource
 retries, and 5 documented negative-oracle verdicts. This completes the first
 source collection pass, but not source acceptance or semantic calibration: 74
@@ -995,7 +995,7 @@ the entire benchmark is finished.
 - [x] Make the lifecycle registry directly queryable with
   `scripts/task_state.py` and define every state in `docs/TASK-STATE.md`. The
   current registry has exactly 150 rows: 52 exact mechanical bindings and
-  exact-config identity passes, 18 replacement searches, 150 calibrations
+  exact-config identity passes, 12 replacement searches, 150 calibrations
   not started, and zero tasks eligible for official scoring. Evidence maturity
   is 74 contract mappings and 76 bounded configs without contracts.
 - [x] Complete a second broad GitHub search for the six weak-memory

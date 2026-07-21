@@ -46,14 +46,8 @@ def test_replacement_filter_reports_audited_source_replacements() -> None:
         "dfinity-ckbtc",
         "dfinity-subnet-splitting-v1",
         "dfinity-subnet-splitting-v2",
-        "dijkstra-scholten-termination-checker",
-        "disruptor-spmc-apalache",
         "ewd426-self-stabilizing-token-ring",
-        "ewd840-json-trace-export",
-        "kafka-consumer-group-kip-848",
         "kafka-replication-kraft-v3-5",
-        "kame-chunk-allocation",
-        "kame-thread-epoch-seqlock-reclamation",
         "kraft-pull-raft",
         "kraft-with-reconfiguration",
         "raft-reconfiguration-add-remove",
@@ -64,7 +58,7 @@ def test_replacement_filter_reports_audited_source_replacements() -> None:
     }
     table = module.render_table(records)
     assert "task_id" in table
-    assert table.count("\n") == 20
+    assert table.count("\n") == 14
 
 
 def test_unknown_task_fails_closed() -> None:
