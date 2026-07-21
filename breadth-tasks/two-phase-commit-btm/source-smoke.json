@@ -1,0 +1,77 @@
+{
+  "artifact_validation": {
+    "files_verified": 4,
+    "has_upstream_config": true,
+    "prompt_verified": true,
+    "status": "prompt_ready",
+    "task_id": "two-phase-commit-btm",
+    "valid": true
+  },
+  "diagnostic_only": true,
+  "diagnostic_passed": true,
+  "execution_attempted": true,
+  "gates": {
+    "action_coverage_observed": false,
+    "basic_non_vacuity": true,
+    "original_tlc": true,
+    "package": true,
+    "required_action_reachability": null,
+    "required_api": null,
+    "sany": true
+  },
+  "kind": "upstream_artifact_smoke_diagnostic",
+  "limitations": [
+    "This checks artifact integrity, parsing, and declared TLC configurations only.",
+    "It does not test natural-language reconstruction or behavioral equivalence.",
+    "It must not be counted as a benchmark task pass."
+  ],
+  "limits": {
+    "configs": [
+      "specifications/transaction_commit/2PCwithBTM.cfg"
+    ],
+    "max_heap_mb": 16384,
+    "sany_timeout_seconds": 60,
+    "tlc_timeout_seconds_per_config": 600,
+    "workers": 8
+  },
+  "official_pass": null,
+  "required_api": {
+    "available": false,
+    "passed": null,
+    "reason": "observable_interface_missing"
+  },
+  "sany": {
+    "action_counts": {},
+    "distinct_states": null,
+    "duration_seconds": 0.13414025027304888,
+    "exit_code": 0,
+    "passed": true,
+    "states_found": null,
+    "stderr_tail": "",
+    "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-two-phase-commit-btm-1qj7tozw/2PCwithBTM.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module 2PCwithBTM\n",
+    "timed_out": false
+  },
+  "schema_version": "1.0",
+  "semantic_score": null,
+  "task_id": "two-phase-commit-btm",
+  "task_status": "prompt_ready",
+  "tlc": [
+    {
+      "action_counts": {},
+      "config": "specifications/transaction_commit/2PCwithBTM.cfg",
+      "distinct_states": 1245,
+      "duration_seconds": 0.6397124580107629,
+      "exit_code": 0,
+      "passed": true,
+      "states_found": 5841,
+      "stderr_tail": "",
+      "stdout_tail": "152\n  line 129, col 18 to line 129, col 39 of module 2PCwithBTM: 152\n  line 131, col 21 to line 131, col 37 of module 2PCwithBTM: 0\n  line 132, col 10 to line 132, col 40 of module 2PCwithBTM: 152\n  line 133, col 10 to line 133, col 26 of module 2PCwithBTM: 152\n<BTS line 137, col 1 to line 137, col 3 of module 2PCwithBTM>: 69:913\n  line 137, col 11 to line 137, col 24 of module 2PCwithBTM: 1472\n  |line 137, col 11 to line 137, col 16 of module 2PCwithBTM: 1245\n  line 66, col 32 to line 66, col 60 of module 2PCwithBTM: 1864\n  |line 66, col 32 to line 66, col 43 of module 2PCwithBTM: 1791\n  |line 66, col 49 to line 66, col 60 of module 2PCwithBTM: 1791\n  line 67, col 32 to line 67, col 60 of module 2PCwithBTM: 6357\n  |line 67, col 32 to line 67, col 42 of module 2PCwithBTM: 5373\n  |line 67, col 48 to line 67, col 60 of module 2PCwithBTM: 5373\n  line 67, col 27 to line 67, col 28 of module 2PCwithBTM: 1791\n  line 66, col 28 to line 66, col 29 of module 2PCwithBTM: 779\n  line 138, col 30 to line 138, col 45 of module 2PCwithBTM: 1877\n  |line 138, col 30 to line 138, col 36 of module 2PCwithBTM: 1252\n  line 139, col 17 to line 139, col 47 of module 2PCwithBTM: 625\n  line 68, col 32 to line 68, col 67 of module 2PCwithBTM: 2625\n  |line 68, col 32 to line 68, col 42 of module 2PCwithBTM: 2337\n  |line 68, col 48 to line 68, col 67 of module 2PCwithBTM: 2337\n  line 69, col 16 to line 69, col 57 of module 2PCwithBTM: 1548\n  |line 69, col 17 to line 69, col 57 of module 2PCwithBTM: 1260\n  ||line 69, col 33 to line 69, col 57 of module 2PCwithBTM: 3652\n  ||line 69, col 28 to line 69, col 29 of module 2PCwithBTM: 1260\n  line 68, col 27 to line 68, col 28 of module 2PCwithBTM: 779\n  line 140, col 29 to line 140, col 44 of module 2PCwithBTM: 1452\n  |line 140, col 29 to line 140, col 35 of module 2PCwithBTM: 1164\n  line 141, col 17 to line 141, col 47 of module 2PCwithBTM: 288\n  line 142, col 11 to line 142, col 42 of module 2PCwithBTM: 913\n<BTC line 144, col 1 to line 144, col 3 of module 2PCwithBTM>: 12:81\n  line 144, col 11 to line 144, col 24 of module 2PCwithBTM: 1326\n  |line 144, col 11 to line 144, col 16 of module 2PCwithBTM: 1245\n  line 145, col 11 to line 145, col 29 of module 2PCwithBTM: 81\n  line 146, col 11 to line 146, col 42 of module 2PCwithBTM: 81\n  line 147, col 11 to line 147, col 27 of module 2PCwithBTM: 81\n<BTA line 149, col 1 to line 149, col 3 of module 2PCwithBTM>: 45:152\n  line 149, col 11 to line 149, col 24 of module 2PCwithBTM: 1397\n  |line 149, col 11 to line 149, col 16 of module 2PCwithBTM: 1245\n  line 150, col 11 to line 150, col 28 of module 2PCwithBTM: 152\n  line 151, col 11 to line 151, col 42 of module 2PCwithBTM: 152\n  line 152, col 11 to line 152, col 27 of module 2PCwithBTM: 152\n<Terminating line 157, col 1 to line 157, col 11 of module 2PCwithBTM>: 0:8\n  line 157, col 40 to line 157, col 56 of module 2PCwithBTM: 1874\n  |line 157, col 40 to line 157, col 47 of module 2PCwithBTM: 1834\n  line 157, col 31 to line 157, col 37 of module 2PCwithBTM: 1245\n  line 158, col 19 to line 158, col 32 of module 2PCwithBTM: 8\n<TypeOK line 176, col 1 to line 176, col 6 of module 2PCwithBTM>\n  line 180, col 3 to line 181, col 54 of module 2PCwithBTM: 1245\n<Consistency line 183, col 1 to line 183, col 11 of module 2PCwithBTM>\n  line 188, col 3 to line 189, col 54 of module 2PCwithBTM: 1245\n  |line 188, col 24 to line 189, col 54 of module 2PCwithBTM: 11205\n  ||line 188, col 26 to line 189, col 54 of module 2PCwithBTM: 11205\n  |||line 188, col 29 to line 188, col 52 of module 2PCwithBTM: 11205\n  |||line 189, col 29 to line 189, col 54 of module 2PCwithBTM: 3456\n  |line 188, col 19 to line 188, col 20 of module 2PCwithBTM: 1245\nEnd of statistics.\n5841 states generated, 1245 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 15.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 9 and the 95th percentile is 3).\nFinished in 00s at (2026-07-22 02:36:23)\n",
+      "timed_out": false
+    }
+  ],
+  "toolchain": {
+    "pinned": true,
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "version": "1.7.4"
+  }
+}

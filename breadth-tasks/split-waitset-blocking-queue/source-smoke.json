@@ -1,0 +1,81 @@
+{
+  "artifact_validation": {
+    "files_verified": 7,
+    "has_upstream_config": true,
+    "prompt_verified": true,
+    "status": "prompt_ready",
+    "task_id": "split-waitset-blocking-queue",
+    "valid": true
+  },
+  "diagnostic_only": true,
+  "diagnostic_passed": true,
+  "execution_attempted": true,
+  "gates": {
+    "action_coverage_observed": true,
+    "basic_non_vacuity": true,
+    "original_tlc": true,
+    "package": true,
+    "required_action_reachability": null,
+    "required_api": null,
+    "sany": true
+  },
+  "kind": "upstream_artifact_smoke_diagnostic",
+  "limitations": [
+    "This checks artifact integrity, parsing, and declared TLC configurations only.",
+    "It does not test natural-language reconstruction or behavioral equivalence.",
+    "It must not be counted as a benchmark task pass."
+  ],
+  "limits": {
+    "configs": [
+      "BlockingQueueSplit.cfg"
+    ],
+    "max_heap_mb": 16384,
+    "sany_timeout_seconds": 60,
+    "tlc_timeout_seconds_per_config": 600,
+    "workers": 8
+  },
+  "official_pass": null,
+  "required_api": {
+    "available": false,
+    "passed": null,
+    "reason": "observable_interface_missing"
+  },
+  "sany": {
+    "action_counts": {},
+    "distinct_states": null,
+    "duration_seconds": 0.11013837531208992,
+    "exit_code": 0,
+    "passed": true,
+    "states_found": null,
+    "stderr_tail": "",
+    "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-split-waitset-blocking-queue-4wf_hd_y/BlockingQueueSplit.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-split-waitset-blocking-queue-4wf_hd_y/BlockingQueue.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module BlockingQueue\nSemantic processing of module BlockingQueueSplit\n",
+    "timed_out": false
+  },
+  "schema_version": "1.0",
+  "semantic_score": null,
+  "task_id": "split-waitset-blocking-queue",
+  "task_status": "prompt_ready",
+  "tlc": [
+    {
+      "action_counts": {
+        "Get": 8448,
+        "Init": 1,
+        "Put": 3864
+      },
+      "config": "BlockingQueueSplit.cfg",
+      "distinct_states": 1600,
+      "duration_seconds": 0.653829584363848,
+      "exit_code": 0,
+      "passed": true,
+      "states_found": 12313,
+      "stderr_tail": "",
+      "stdout_tail": "ueueSplit: 1580\n  |line 35, col 10 to line 35, col 20 of module BlockingQueueSplit: 3628\n  |line 35, col 24 to line 35, col 34 of module BlockingQueueSplit: 3628\n  line 36, col 10 to line 36, col 36 of module BlockingQueueSplit: 1580\n  line 22, col 16 to line 22, col 22 of module BlockingQueueSplit: 2220\n  |line 22, col 16 to line 22, col 17 of module BlockingQueueSplit: 1580\n  |line 22, col 21 to line 22, col 22 of module BlockingQueueSplit: 1580\n  line 23, col 16 to line 23, col 27 of module BlockingQueueSplit: 640\n  line 24, col 16 to line 24, col 22 of module BlockingQueueSplit: 2520\n  |line 24, col 16 to line 24, col 17 of module BlockingQueueSplit: 1580\n  |line 24, col 21 to line 24, col 22 of module BlockingQueueSplit: 1580\n  line 25, col 29 to line 25, col 42 of module BlockingQueueSplit: 1176\n  line 25, col 25 to line 25, col 26 of module BlockingQueueSplit: 940\n  line 37, col 22 to line 37, col 29 of module BlockingQueueSplit: 1580\n  line 38, col 10 to line 38, col 27 of module BlockingQueueSplit: 1816\n  line 39, col 10 to line 39, col 34 of module BlockingQueueSplit: 5676\n  |line 39, col 10 to line 39, col 20 of module BlockingQueueSplit: 3628\n  |line 39, col 24 to line 39, col 34 of module BlockingQueueSplit: 3628\n  line 28, col 19 to line 28, col 35 of module BlockingQueueSplit: 2048\n  line 29, col 19 to line 29, col 38 of module BlockingQueueSplit: 2048\n  line 40, col 15 to line 40, col 22 of module BlockingQueueSplit: 2048\n  line 40, col 25 to line 40, col 25 of module BlockingQueueSplit: 2048\n  line 41, col 10 to line 41, col 27 of module BlockingQueueSplit: 2048\n<Get line 43, col 1 to line 43, col 6 of module BlockingQueueSplit>: 303:8448\n  line 44, col 4 to line 44, col 20 of module BlockingQueueSplit: 9240\n  |line 44, col 4 to line 44, col 4 of module BlockingQueueSplit: 4800\n  |line 44, col 13 to line 44, col 20 of module BlockingQueueSplit: 4800\n  line 45, col 10 to line 45, col 22 of module BlockingQueueSplit: 8820\n  |line 45, col 10 to line 45, col 15 of module BlockingQueueSplit: 4440\n  |line 45, col 19 to line 45, col 22 of module BlockingQueueSplit: 4440\n  line 46, col 10 to line 46, col 31 of module BlockingQueueSplit: 4380\n  line 22, col 16 to line 22, col 22 of module BlockingQueueSplit: 4764\n  |line 22, col 16 to line 22, col 17 of module BlockingQueueSplit: 4380\n  |line 22, col 21 to line 22, col 22 of module BlockingQueueSplit: 4380\n  line 23, col 16 to line 23, col 27 of module BlockingQueueSplit: 384\n  line 24, col 16 to line 24, col 22 of module BlockingQueueSplit: 8376\n  |line 24, col 16 to line 24, col 17 of module BlockingQueueSplit: 4380\n  |line 24, col 21 to line 24, col 22 of module BlockingQueueSplit: 4380\n  line 25, col 29 to line 25, col 42 of module BlockingQueueSplit: 8004\n  line 25, col 25 to line 25, col 26 of module BlockingQueueSplit: 3996\n  line 47, col 22 to line 47, col 29 of module BlockingQueueSplit: 4380\n  line 48, col 10 to line 48, col 27 of module BlockingQueueSplit: 8388\n  line 49, col 10 to line 49, col 22 of module BlockingQueueSplit: 4500\n  |line 49, col 10 to line 49, col 15 of module BlockingQueueSplit: 4440\n  |line 49, col 19 to line 49, col 22 of module BlockingQueueSplit: 4440\n  line 28, col 19 to line 28, col 35 of module BlockingQueueSplit: 60\n  line 29, col 19 to line 29, col 38 of module BlockingQueueSplit: 60\n  line 50, col 15 to line 50, col 22 of module BlockingQueueSplit: 60\n  line 50, col 25 to line 50, col 25 of module BlockingQueueSplit: 60\n  line 51, col 10 to line 51, col 27 of module BlockingQueueSplit: 60\n<TypeInv line 55, col 1 to line 55, col 7 of module BlockingQueueSplit>\n  line 55, col 12 to line 58, col 43 of module BlockingQueueSplit: 1600\nEnd of statistics.\n12313 states generated, 1600 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 16.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 12 and the 95th percentile is 4).\nFinished in 00s at (2026-07-22 02:36:14)\n",
+      "timed_out": false
+    }
+  ],
+  "toolchain": {
+    "pinned": true,
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "version": "1.7.4"
+  }
+}

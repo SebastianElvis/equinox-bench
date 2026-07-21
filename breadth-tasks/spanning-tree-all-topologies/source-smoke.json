@@ -1,0 +1,94 @@
+{
+  "artifact_validation": {
+    "files_verified": 5,
+    "has_upstream_config": true,
+    "prompt_verified": true,
+    "status": "prompt_ready",
+    "task_id": "spanning-tree-all-topologies",
+    "valid": true
+  },
+  "diagnostic_only": true,
+  "diagnostic_passed": true,
+  "execution_attempted": true,
+  "gates": {
+    "action_coverage_observed": true,
+    "basic_non_vacuity": true,
+    "original_tlc": true,
+    "package": true,
+    "required_action_reachability": null,
+    "required_api": true,
+    "sany": true
+  },
+  "kind": "upstream_artifact_smoke_diagnostic",
+  "limitations": [
+    "This checks artifact integrity, parsing, and declared TLC configurations only.",
+    "It does not test natural-language reconstruction or behavioral equivalence.",
+    "It must not be counted as a benchmark task pass."
+  ],
+  "limits": {
+    "configs": [
+      "specifications/SpanningTree/SpanTreeTest4Nodes.cfg"
+    ],
+    "max_heap_mb": 16384,
+    "sany_timeout_seconds": 60,
+    "tlc_timeout_seconds_per_config": 600,
+    "workers": 8
+  },
+  "official_pass": null,
+  "required_api": {
+    "available": true,
+    "limitations": "This checks required names and arities only. It does not prove reachability, types, or behavior.",
+    "missing": {
+      "actions": [],
+      "constants": [],
+      "operators": [],
+      "variables": []
+    },
+    "passed": true,
+    "reason": null,
+    "required_counts": {
+      "actions": 0,
+      "constants": 3,
+      "operators": 8,
+      "variables": 3
+    },
+    "scope": "provided TLA+ module set",
+    "unsupported_modules": []
+  },
+  "sany": {
+    "action_counts": {},
+    "distinct_states": null,
+    "duration_seconds": 0.10517116682603955,
+    "exit_code": 0,
+    "passed": true,
+    "states_found": null,
+    "stderr_tail": "",
+    "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-spanning-tree-all-topologies-xkktmis1/SpanTreeTest.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Randomization.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Randomization\nSemantic processing of module SpanTreeTest\n",
+    "timed_out": false
+  },
+  "schema_version": "1.0",
+  "semantic_score": null,
+  "task_id": "spanning-tree-all-topologies",
+  "task_status": "prompt_ready",
+  "tlc": [
+    {
+      "action_counts": {
+        "Init": 64
+      },
+      "config": "specifications/SpanningTree/SpanTreeTest4Nodes.cfg",
+      "distinct_states": 3984,
+      "duration_seconds": 0.782809916883707,
+      "exit_code": 0,
+      "passed": true,
+      "states_found": 21784,
+      "stderr_tail": "",
+      "stdout_tail": "f module SpanTreeTest: 15936\n<TypeOK line 23, col 1 to line 23, col 6 of module SpanTreeTest>\n  line 23, col 11 to line 25, col 73 of module SpanTreeTest: 3984\n  |line 23, col 14 to line 23, col 37 of module SpanTreeTest: 3984\n  |line 24, col 14 to line 24, col 36 of module SpanTreeTest: 3984\n  |line 25, col 14 to line 25, col 73 of module SpanTreeTest: 3984\n  ||line 25, col 31 to line 25, col 73 of module SpanTreeTest: 16776\n  ||line 25, col 23 to line 25, col 27 of module SpanTreeTest: 3984\n<Action line 58, col 14 to line 58, col 46 of module SpanTreeTest>\n  line 58, col 14 to line 58, col 46 of module SpanTreeTest: 3984\n  |line 58, col 15 to line 58, col 28 of module SpanTreeTest: 3984\n  ||line 58, col 17 to line 58, col 28 of module SpanTreeTest: 3984\n  |||line 38, col 17 to line 38, col 37 of module SpanTreeTest: 16321\n  |||line 40, col 24 to line 40, col 53 of module SpanTreeTest: 0\n  ||||line 40, col 32 to line 40, col 53 of module SpanTreeTest: 3914\n  |||line 41, col 24 to line 41, col 53 of module SpanTreeTest: 0\n  ||||line 41, col 32 to line 41, col 53 of module SpanTreeTest: 3914\n  |||line 42, col 24 to line 42, col 37 of module SpanTreeTest: 0\n  ||||line 42, col 33 to line 42, col 37 of module SpanTreeTest: 3914\n  |||line 39, col 26 to line 39, col 53 of module SpanTreeTest: 5685\n  |||line 37, col 20 to line 37, col 26 of module SpanTreeTest: 9482\n  ||||line 21, col 12 to line 21, col 43 of module SpanTreeTest: 9482:25803\n  |||||line 21, col 27 to line 21, col 42 of module SpanTreeTest: 37928\n  |||||line 21, col 19 to line 21, col 23 of module SpanTreeTest: 9482\n  ||||line 37, col 25 to line 37, col 25 of module SpanTreeTest: 37928\n  |||line 36, col 18 to line 36, col 22 of module SpanTreeTest: 3984\n  |line 58, col 34 to line 58, col 46 of module SpanTreeTest: 70\n  ||line 47, col 3 to line 56, col 36 of module SpanTreeTest: 70\n  |||line 48, col 5 to line 56, col 36 of module SpanTreeTest: 280\n  ||||line 48, col 8 to line 50, col 20 of module SpanTreeTest: 280\n  |||||line 48, col 11 to line 48, col 18 of module SpanTreeTest: 280\n  |||||line 49, col 11 to line 49, col 21 of module SpanTreeTest: 70\n  |||||line 50, col 11 to line 50, col 20 of module SpanTreeTest: 70\n  ||||line 51, col 8 to line 53, col 53 of module SpanTreeTest: 210\n  |||||line 51, col 11 to line 51, col 34 of module SpanTreeTest: 210\n  |||||line 52, col 11 to line 52, col 20 of module SpanTreeTest: 48\n  |||||line 53, col 11 to line 53, col 53 of module SpanTreeTest: 48\n  ||||||line 53, col 30 to line 53, col 53 of module SpanTreeTest: 30\n  ||||||line 53, col 20 to line 53, col 26 of module SpanTreeTest: 48\n  |||||||line 21, col 12 to line 21, col 43 of module SpanTreeTest: 48:78\n  ||||||||line 21, col 27 to line 21, col 42 of module SpanTreeTest: 192\n  ||||||||line 21, col 19 to line 21, col 23 of module SpanTreeTest: 48\n  |||||||line 53, col 25 to line 53, col 25 of module SpanTreeTest: 48\n  ||||line 54, col 8 to line 56, col 36 of module SpanTreeTest: 162\n  |||||line 54, col 11 to line 54, col 43 of module SpanTreeTest: 162\n  |||||line 55, col 11 to line 55, col 28 of module SpanTreeTest: 162\n  ||||||line 55, col 11 to line 55, col 16 of module SpanTreeTest: 162\n  ||||||line 55, col 22 to line 55, col 28 of module SpanTreeTest: 162\n  |||||||line 21, col 12 to line 21, col 43 of module SpanTreeTest: 162\n  ||||||||line 21, col 27 to line 21, col 42 of module SpanTreeTest: 648\n  ||||||||line 21, col 19 to line 21, col 23 of module SpanTreeTest: 162\n  |||||||line 55, col 27 to line 55, col 27 of module SpanTreeTest: 162\n  |||||line 56, col 11 to line 56, col 36 of module SpanTreeTest: 162\n  |||line 47, col 12 to line 47, col 16 of module SpanTreeTest: 70\nEnd of statistics.\n21784 states generated, 3984 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 4.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 14 and the 95th percentile is 6).\nFinished in 00s at (2026-07-22 02:36:12)\n",
+      "timed_out": false
+    }
+  ],
+  "toolchain": {
+    "pinned": true,
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "version": "1.7.4"
+  }
+}
