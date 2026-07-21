@@ -1,0 +1,24 @@
+schema_version: "1.0"
+task_id: scalecube-static-lease-election
+domain: distributed
+category: election_membership_clocks_snapshots_termination
+source:
+  repository: https://github.com/scalecube/scalecube-prism
+  commit: 8c78f56f1bae7b6876be7b8eb2d180306518ded9
+  root: prism-docs/spec/LeaseElection.tla
+  configs:
+    - prism-docs/spec/LeaseElection.cfg
+  documents:
+    - prism-docs/spec/README.md
+  module_search_paths: []
+  external_sources: []
+  license:
+    identifier: Apache-2.0
+    url: https://github.com/scalecube/scalecube-prism/blob/8c78f56f1bae7b6876be7b8eb2d180306518ded9/LICENSE
+    upstream_path: LICENSE
+local_files: []
+prompt_path: prompt.md
+status: inventoried
+notes: >-
+  Exact upstream static lease-election model. It is the linked base surface
+  for scalecube-self-electing-quorum, not an independent lineage.

@@ -1,0 +1,114 @@
+{
+  "artifact_validation": {
+    "files_verified": 4,
+    "has_upstream_config": true,
+    "prompt_verified": true,
+    "status": "prompt_ready",
+    "task_id": "scalecube-static-lease-election",
+    "valid": true
+  },
+  "diagnostic_only": true,
+  "diagnostic_passed": true,
+  "execution_attempted": true,
+  "gates": {
+    "action_coverage_observed": true,
+    "basic_non_vacuity": true,
+    "original_tlc": true,
+    "package": true,
+    "required_action_reachability": null,
+    "required_api": true,
+    "sany": true
+  },
+  "kind": "upstream_artifact_smoke_diagnostic",
+  "limitations": [
+    "This checks artifact integrity, parsing, and declared TLC configurations only.",
+    "It does not test natural-language reconstruction or behavioral equivalence.",
+    "It must not be counted as a benchmark task pass."
+  ],
+  "limits": {
+    "check_deadlocks": true,
+    "configs": [
+      "prism-docs/spec/LeaseElection.cfg"
+    ],
+    "max_heap_mb": 16384,
+    "sany_timeout_seconds": 60,
+    "tlc_timeout_seconds_per_config": 600,
+    "workers": 4
+  },
+  "official_pass": null,
+  "required_api": {
+    "available": true,
+    "limitations": "This checks required names and arities only. It does not prove reachability, types, or behavior.",
+    "missing": {
+      "actions": [],
+      "constants": [],
+      "operators": [],
+      "variables": []
+    },
+    "passed": true,
+    "reason": null,
+    "required_counts": {
+      "actions": 3,
+      "constants": 4,
+      "operators": 14,
+      "variables": 3
+    },
+    "scope": "provided TLA+ module set",
+    "unsupported_modules": []
+  },
+  "sany": {
+    "action_counts": {},
+    "distinct_states": null,
+    "duration_seconds": 0.22534116683527827,
+    "exit_code": 0,
+    "passed": true,
+    "states_found": null,
+    "stderr_tail": "",
+    "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-scalecube-static-lease-election-5m49gtx_/LeaseElection.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module LeaseElection\n",
+    "timed_out": false
+  },
+  "sany_entries": [
+    {
+      "action_counts": {},
+      "distinct_states": null,
+      "duration_seconds": 0.22534116683527827,
+      "entry_module": "LeaseElection.tla",
+      "exit_code": 0,
+      "passed": true,
+      "states_found": null,
+      "stderr_tail": "",
+      "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-scalecube-static-lease-election-5m49gtx_/LeaseElection.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module LeaseElection\n",
+      "timed_out": false
+    }
+  ],
+  "schema_version": "1.0",
+  "semantic_score": null,
+  "task_id": "scalecube-static-lease-election",
+  "task_status": "prompt_ready",
+  "tlc": [
+    {
+      "action_counts": {
+        "Acquire": 368846,
+        "Expire": 16512,
+        "Init": 1,
+        "Prepare": 394656
+      },
+      "attempted": true,
+      "config": "prism-docs/spec/LeaseElection.cfg",
+      "distinct_states": 12333,
+      "duration_seconds": 3.7852155826985836,
+      "entry_module": "prism-docs/spec/LeaseElection.tla",
+      "exit_code": 0,
+      "passed": true,
+      "states_found": 780015,
+      "stderr_tail": "",
+      "stdout_tail": "n: 24666\n  |||line 115, col 58 to line 115, col 81 of module LeaseElection: 24666\n  ||||line 115, col 58 to line 115, col 67 of module LeaseElection: 24666\n  |||||line 112, col 14 to line 112, col 48 of module LeaseElection: 24666\n  ||||||line 112, col 14 to line 112, col 36 of module LeaseElection: 24666\n  |||||||line 112, col 26 to line 112, col 35 of module LeaseElection: 24666\n  ||||||||line 110, col 15 to line 110, col 48 of module LeaseElection: 24666\n  |||||||||line 110, col 31 to line 110, col 46 of module LeaseElection: 33024\n  |||||||||line 110, col 23 to line 110, col 27 of module LeaseElection: 24666\n  ||||||line 112, col 41 to line 112, col 48 of module LeaseElection: 24666\n  |||||line 115, col 65 to line 115, col 66 of module LeaseElection: 20464\n  ||||line 115, col 72 to line 115, col 81 of module LeaseElection: 4328\n  |||||line 112, col 14 to line 112, col 48 of module LeaseElection: 4328\n  ||||||line 112, col 14 to line 112, col 36 of module LeaseElection: 4328\n  |||||||line 112, col 26 to line 112, col 35 of module LeaseElection: 4328\n  ||||||||line 110, col 15 to line 110, col 48 of module LeaseElection: 4328\n  |||||||||line 110, col 31 to line 110, col 46 of module LeaseElection: 9732\n  |||||||||line 110, col 23 to line 110, col 27 of module LeaseElection: 4328\n  ||||||line 112, col 41 to line 112, col 48 of module LeaseElection: 4328\n  |||||line 115, col 79 to line 115, col 80 of module LeaseElection: 4328\n  |line 115, col 34 to line 115, col 39 of module LeaseElection: 12333\n<AgreementPerEpoch line 119, col 1 to line 119, col 17 of module LeaseElection>\n  line 120, col 3 to line 122, col 18 of module LeaseElection: 12333\n  |line 121, col 5 to line 122, col 18 of module LeaseElection: 197328\n  ||line 121, col 6 to line 121, col 91 of module LeaseElection: 197328\n  |||line 121, col 6 to line 121, col 46 of module LeaseElection: 197328\n  ||||line 121, col 6 to line 121, col 34 of module LeaseElection: 197328\n  |||||line 121, col 18 to line 121, col 33 of module LeaseElection: 197328\n  ||||||line 118, col 20 to line 118, col 73 of module LeaseElection: 197328\n  |||||||line 118, col 36 to line 118, col 71 of module LeaseElection: 264192\n  ||||||||line 118, col 36 to line 118, col 51 of module LeaseElection: 264192\n  ||||||||line 118, col 56 to line 118, col 71 of module LeaseElection: 132096\n  |||||||line 118, col 28 to line 118, col 32 of module LeaseElection: 197328\n  ||||||line 121, col 28 to line 121, col 29 of module LeaseElection: 163712\n  ||||||line 121, col 32 to line 121, col 32 of module LeaseElection: 92368\n  ||||line 121, col 39 to line 121, col 46 of module LeaseElection: 197328\n  |||line 121, col 51 to line 121, col 91 of module LeaseElection: 6904\n  ||||line 121, col 51 to line 121, col 79 of module LeaseElection: 6904\n  |||||line 121, col 63 to line 121, col 78 of module LeaseElection: 6904\n  ||||||line 118, col 20 to line 118, col 73 of module LeaseElection: 6904\n  |||||||line 118, col 36 to line 118, col 71 of module LeaseElection: 15960\n  ||||||||line 118, col 36 to line 118, col 51 of module LeaseElection: 15960\n  ||||||||line 118, col 56 to line 118, col 71 of module LeaseElection: 7980\n  |||||||line 118, col 28 to line 118, col 32 of module LeaseElection: 6904\n  ||||||line 121, col 73 to line 121, col 74 of module LeaseElection: 6904\n  ||||||line 121, col 77 to line 121, col 77 of module LeaseElection: 3890\n  ||||line 121, col 84 to line 121, col 91 of module LeaseElection: 6904\n  ||line 122, col 11 to line 122, col 17 of module LeaseElection: 3452\n  |line 120, col 17 to line 120, col 22 of module LeaseElection: 12333\n  |line 120, col 31 to line 120, col 41 of module LeaseElection: 12333\nEnd of statistics.\n780015 states generated, 12333 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 12.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 31 and the 95th percentile is 3).\nFinished in 03s at (2026-07-22 05:27:17)\n",
+      "timed_out": false
+    }
+  ],
+  "toolchain": {
+    "pinned": true,
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "version": "1.7.4"
+  }
+}

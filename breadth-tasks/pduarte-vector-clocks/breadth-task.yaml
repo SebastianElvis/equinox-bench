@@ -1,0 +1,46 @@
+schema_version: '1.0'
+task_id: pduarte-vector-clocks
+domain: distributed
+category: election_membership_clocks_snapshots_termination
+source:
+  repository: https://github.com/pduarte21/tla-plus-by-example
+  commit: e95ed0ca7925fd307a3b7dc3475519e5190d0ec6
+  root: models/03-distributed-systems/vector-clocks/VectorClocks.tla
+  configs:
+  - models/03-distributed-systems/vector-clocks/VectorClocks.cfg
+  documents:
+  - models/03-distributed-systems/vector-clocks/README.md
+  module_search_paths: []
+  external_sources: []
+  tlc: null
+  license:
+    identifier: MIT
+    url: https://github.com/pduarte21/tla-plus-by-example/blob/e95ed0ca7925fd307a3b7dc3475519e5190d0ec6/LICENSE
+    upstream_path: LICENSE
+local_files:
+- source_id: primary
+  role: license
+  upstream_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: 24baf01197b3235787b6de30289d21af7b3343a0be73a854fc9e91821b663fce
+- source_id: primary
+  role: document
+  upstream_path: models/03-distributed-systems/vector-clocks/README.md
+  local_path: upstream/models/03-distributed-systems/vector-clocks/README.md
+  sha256: 5fe1a8240baf2644c17588a2202b492f25c3e1e34e03829b8d452e5c5dc91b77
+- source_id: primary
+  role: config
+  upstream_path: models/03-distributed-systems/vector-clocks/VectorClocks.cfg
+  local_path: upstream/models/03-distributed-systems/vector-clocks/VectorClocks.cfg
+  sha256: 986ddab0fa5abaacb03ff8020b0993aeec418cdb5f2d6cf7e31758731ad81e1c
+- source_id: primary
+  role: root
+  upstream_path: models/03-distributed-systems/vector-clocks/VectorClocks.tla
+  local_path: upstream/models/03-distributed-systems/vector-clocks/VectorClocks.tla
+  sha256: dc528837d59f300d4ac019e09aaa1a1b99bb6a330ca062f60944dd0281697572
+prompt_path: prompt.md
+status: prompt_ready
+notes: >-
+  Exact upstream bounded vector-clock package. The prompt and interface use
+  only the pinned source declarations and documentation. Hidden bidirectional
+  semantic calibration is not attached.

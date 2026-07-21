@@ -1211,6 +1211,14 @@ the entire benchmark is finished.
   observed action coverage, and basic non-vacuity with 1,927 generated and 727
   distinct states. Required-action reachability and semantic calibration
   remain explicit TODOs; this import is not yet in the scored slate.
+- [x] Import four exact-ready reconfiguration and clock surfaces: Scalecube
+  dynamic self-electing quorum, its linked static lease base, bounded vector
+  clocks, and refined fair-channel gossip. All four keep the exact licensed
+  root, config, documents, and checked properties. Their simple diagnostics
+  pass package, SANY, TLC, required API, observed coverage, and basic
+  non-vacuity. The largest explores 614,330 distinct states. The two Scalecube
+  surfaces count as one lineage. Required-action reachability, semantic
+  binding, and scored-slate placement remain TODOs.
 - [x] The fast-fill phase is complete: all 150 selected tasks are source-ready
   and all source-ineligible placeholders are replaced. Run the first complete
   pass@1 immediately after all exact semantic bindings are validated, and
