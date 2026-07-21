@@ -23,7 +23,8 @@ The planned release contains:
 - 30 fully public development tasks;
 - 150 private scored tasks derived exclusively from executable upstream
   TLA+/PlusCal artifacts;
-- a 60% distributed / 40% shared-memory-concurrency scored-set split;
+- an initial 60% distributed / 40% shared-memory-concurrency allocation
+  target, with a source-readiness rule that permits a different final mix;
 - at least 60 liveness/fairness tasks, 45 assumption-sensitive tasks, and 60
   multi-phase or composed-protocol tasks;
 - three independent pass@1 runs per task as the official measurement;
@@ -45,8 +46,12 @@ leaves 10 open replacement searches. The generated semantic inventories must
 be refreshed after each scored-slate change. Curators must not
 manufacture finite scopes, transition relations, or invariants to retain
 failed lineages. The immediate objective is to bind those 65 configurations,
-replace the remaining 10 slots with quota-matched ready-to-run open-source
-artifacts, and measure frontier agents continuously.
+replace the remaining 10 slots with ready-to-run open-source artifacts, and
+measure frontier agents continuously. Replacement searches first try to
+preserve the planned category and domain counts. They may use a ready source
+from another concurrent or distributed category when the planned slot has no
+qualifying source. This avoids delaying the first complete measurement for an
+allocation target.
 
 The release calibration target is deliberately demanding:
 
@@ -236,16 +241,32 @@ or probability.
 
 ### 2.6 Adaptive calibration objective
 
-Let the fixed quota vector be $q=(q_1,\ldots,q_{12})$, with the components
+Let the target allocation vector be $q=(q_1,\ldots,q_{12})$, with the components
 defined by Section 3.1, and let $T^{(k)}$ be the scored slate at calibration
-round $k$. Construction and hardening preserve
+round $k$. Construction and hardening require
 
 \[
 |T^{(k)}|=150,\qquad
-(|T^{(k)}_{\mathrm{distributed}}|,
- |T^{(k)}_{\mathrm{concurrent}}|)=(90,60),\qquad
-\operatorname{quota}(T^{(k)})=q.
+T^{(k)}=T^{(k)}_{\mathrm{distributed}}
+\mathbin{\dot\cup}T^{(k)}_{\mathrm{concurrent}}.
 \]
+
+The pair $(90,60)$ and vector $q$ are selection targets, not semantic
+admission constraints. For every task $t$, let $R(t)$ mean that its pinned
+upstream package contains an independently authored executable oracle, a
+bounded upstream configuration, and a usable correctness property. Source
+readiness has strict priority over allocation distance:
+
+\[
+\forall t\in T^{(k)}:R(t),\qquad
+T^{(k)}\in\arg\min_{|T|=150,\;\forall t\in T:R(t)}
+\|\operatorname{allocation}(T)-q\|_1.
+\]
+
+In plain terms, choose the closest feasible mix to the target, but never keep
+an unready task or invent semantics only to match a percentage. The registry
+records the final domain and category counts so every reported score can be
+stratified by the observed mix.
 
 The first complete pass@1 round is run as soon as all tasks have executable
 bounded semantic bindings; it is not delayed until every task has its final
@@ -255,11 +276,12 @@ candidate only from measured eligible pass@1: globally when
 \(\operatorname{Score}(m,T^{(k)})\ge 0.40\) for either named frontier model,
 or locally when $p_{m,j}^{(k)}$ identifies an easy stratum. Gate profiles are
 then used to diagnose why that measured stratum is easy, not to select a
-category in the absence of pass@1 evidence. Replacement is quota-preserving
-and source-grounded: a removed task is
-replaced by a harder upstream task in the same category and domain, or its
-tests/scopes are strengthened using semantics already present in the pinned
-source. Curators may not invent protocol transitions to lower a score.
+category in the absence of pass@1 evidence. Replacement is source-grounded.
+Search the same category and domain first; if no ready source exists, admit
+the best ready source from either benchmark domain and record the allocation
+change. Tests or scopes may be strengthened only using semantics already
+present in the pinned source. Curators may not invent protocol transitions to
+lower a score.
 
 This produces a closed empirical loop:
 
@@ -299,8 +321,12 @@ file counts do not count as task readiness.
 | Concurrent transactions and miscellaneous | 4 |
 | **Total** | **150** |
 
-The scored set must contain 90 distributed and 60 concurrent tasks. Difficulty
-bands are 15 anchor, 45 medium, 60 hard, and 30 expert tasks.
+The table and the 90 distributed / 60 concurrent split are initial allocation
+targets. The final scored set must contain exactly 150 source-ready tasks, all
+labelled as distributed or concurrent. It may deviate from these targets when
+a target slot has no qualifying ready upstream source. Every deviation must be
+machine-recorded and reported. Difficulty bands remain 15 anchor, 45 medium,
+60 hard, and 30 expert tasks.
 
 ### 3.2 Provenance policy
 
@@ -746,9 +772,10 @@ the entire benchmark is finished.
   all 140 unchanged tasks; the ten replacements have separate TLC evidence.
 - [x] The known replacement lower bound is 26. This includes the 15 earlier
   semantic gaps plus 11 tasks exposed by the property audit.
-- [x] The quota-preserving replacement plan is frozen for all 26 original
-  slots. Sixteen ready replacements are imported, TLC-validated, and selected;
-  10 category-specific source searches remain open.
+- [x] Replacement targets are recorded for all 26 original slots. Sixteen
+  ready replacements are imported, TLC-validated, and selected; 10 source
+  searches remain open. The search starts with the original category but may
+  use another ready concurrent or distributed source to reach 150 sooner.
 - [x] Import and validate Julia scheduler wakeup, cf1s consensus, nbacg atomic
   commit, and SDP coordination, then update the scored slate.
 - [x] All 170 retained packages have structured source-grounded NL prompts
@@ -1276,10 +1303,11 @@ required before release.
 
 Work resumes in this order after this plan revision:
 
-1. preserve the exact category quotas and 90/60 domain split while treating
-   every source-ineligible entry as an explicit replacement slot rather than
-   an immutable selection; 10 remain after sixteen validated replacements:
-   six weak-memory, three Byzantine, and one coordination source;
+1. fill the 10 explicit replacement slots from the best ready upstream
+   sources: search the original six weak-memory, three Byzantine, and one
+   coordination categories first, but accept another distributed or
+   concurrent category when it has a qualifying source and the original does
+   not;
 2. bind the 65 source-eligible bounded-config-only packages using automatic
    audited extraction and bidirectional source-oracle probes;
 3. replace the remaining known slots from ready-to-run open-source TLA+/PlusCal projects;
@@ -1290,8 +1318,9 @@ Work resumes in this order after this plan revision:
 5. run the first eligible 150-task pass@1 for each named frontier system as
    soon as all bindings are ready, before completing every deep dossier;
 6. if either measured pass@1 is at least 40%, identify the solved categories
-   from gate-level results and replace or strengthen tasks within those same
-   quotas using only upstream semantics;
+   from gate-level results and replace or strengthen tasks using only upstream
+   semantics; keep the allocation near its target when suitable ready sources
+   exist, but do not delay measurement to preserve a percentage;
 7. rerun every affected task, iterate until both named systems are below 40%,
    then complete the three-seed schedule and the deep hidden-gate, mutant,
    liveness, license, and expert audits;

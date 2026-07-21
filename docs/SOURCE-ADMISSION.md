@@ -228,3 +228,9 @@ Let each required check be a Boolean value (c_i). A task is admitted only if
 
 There is no weighted score and no exception for filling a quota. A missing
 required check means the task is not ready.
+
+Domain and category counts are selection targets, not admission checks. Search
+the target category first. If it has no ready source, a ready task from another
+distributed or concurrent category may fill the slot. Record the resulting
+mix in the scored-slate registry. Never weaken an admission check or create
+missing protocol semantics merely to preserve a percentage.
