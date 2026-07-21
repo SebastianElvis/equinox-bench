@@ -4676,6 +4676,11 @@ def validate_report(report: dict[str, Any]) -> None:
                     "candidate_next_operator_path": [next_name],
                 }
                 for key, value in expected_paths.items():
+                    if alias_retry_enabled:
+                        # The exact configured SPECIFICATION may deliberately
+                        # select a different exported behavior. The configured
+                        # alias validator below is authoritative in this mode.
+                        continue
                     if (dynamic_paths or exact_config_semantics) and task.get(key) != value:
                         raise ValueError(
                             f"{task['task_id']} configured export path drift: {key}"

@@ -153,6 +153,21 @@ def test_configured_behavior_substitution_resolves_effective_init() -> None:
     ]
 
 
+def test_exact_configured_spec_overrides_generic_exported_behavior() -> None:
+    module = _module()
+    aliases, evidence = module.infer_audited_configured_spec_aliases(
+        _probe("lamport-bakery-model-checker"),
+        include_configured_semantics=True,
+    )
+
+    assert aliases["oracle_init_operator_path"] == ["Inv"]
+    assert aliases["oracle_next_operator_path"] == ["Next"]
+    assert evidence["config"]["specification"]["name"] == "ISpec"
+    assert evidence["specification_definition"]["text"] == (
+        "ISpec == Inv /\\ [][Next]_vars"
+    )
+
+
 def test_wrapper_uses_oracle_path_but_preserves_candidate_api() -> None:
     contract = ObservableSemanticContract(
         oracle_module="step2",
