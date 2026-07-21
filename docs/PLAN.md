@@ -270,6 +270,11 @@ still requires the frozen complete evaluator and three independent runs.
 
 ## 3. Benchmark design
 
+Source candidates follow the strict rules in
+[`docs/SOURCE-ADMISSION.md`](SOURCE-ADMISSION.md). Only runtime-verified and
+admitted tasks count toward the 150-task target. Discovery records and static
+file counts do not count as task readiness.
+
 ### 3.1 Dataset allocation
 
 | Area | Private tasks |
