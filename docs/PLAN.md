@@ -29,18 +29,18 @@ The planned release contains:
 - three independent pass@1 runs per task as the official measurement;
 - pass@3 and gate-level diagnostics as secondary measurements.
 
-The breadth-construction milestone is already complete at the package level:
-the frozen scored slate contains exactly 150 upstream-derived tasks, with 90
-distributed and 60 concurrent tasks and every category quota in Section 3.1
-preserved. Current work is therefore not task-count expansion. It is the
-fast conversion of those packages into runnable semantic bindings, followed
-by immediate frontier measurement. As of 2026-07-21, 67 tasks have bounded
-semantic contracts and 68 have imported bounded configurations but still need
-a contract binding. Of the remaining 15, five now have exact finite evidence
-recovered from pinned upstream artifacts but cannot yet execute under the TLC
-path, while ten still have only the imported oracle. Thus 83 scored tasks
-remain to be bound; the five recovered dossiers improve provenance evidence
-without being misreported as runnable bindings.
+The breadth inventory contains exactly 150 upstream-derived packages, with 90
+distributed and 60 concurrent slots and every category quota in Section 3.1
+preserved. That inventory is not yet a 150-task executable benchmark. As of
+2026-07-21, 67 tasks have bounded semantic contracts and 68 more have authentic
+upstream bounded configurations that require only mechanical evaluator
+bindings. The remaining 15 packages fail the revised admission bar: five have
+partial finite evidence that cannot execute under the supported TLC path and
+ten have only an imported oracle. Those 15 are replacement slots. Curators
+must not manufacture finite scopes, transition relations, or invariants to
+retain their lineages. The immediate objective is therefore to bind the 68
+authentic configurations, replace the 15 non-ready packages with quota-matched
+ready-to-run open-source artifacts, and measure frontier agents continuously.
 
 The release calibration target is deliberately demanding:
 
@@ -408,28 +408,35 @@ Dataset work proceeds in three deliberately separated readiness levels:
 1. **Physical slate:** an upstream oracle, pinned identity, prompt, rationale,
    source reference, domain, and quota slot. This level is complete for all
    150 scored tasks.
-2. **Calibration-ready binding:** an executable finite environment and an
-   observable `Init`/`Next` contract sufficient for bounded bidirectional
-   comparison. Sixty-seven tasks have this level; 83 remain.
+2. **Calibration-ready binding:** an executable, upstream-authored finite
+   environment and an observable `Init`/`Next` contract sufficient for bounded
+   bidirectional comparison. Sixty-seven tasks have this level; 68 authentic
+   bounded configurations require mechanical bindings and 15 inventory slots
+   require replacement.
 3. **Release-complete dossier:** all configurations, traces, mutants,
    temporal checks, robustness checks, and independent review required by
    Sections 3.4 and 3.6.
 
-The immediate construction objective is Level 2 for all 150 tasks. Automatic,
-fail-closed extraction from upstream modules and checker configurations is
-preferred because it is fast and reproducible. A binding is promoted only
-after both refinement directions pass against the pinned source artifact;
-timeouts and evaluator/configuration defects remain diagnostics, never model
-failures. No benchmark-authored protocol transition relation is permitted at
-any level.
+The immediate construction objective is Level 2 for all 150 tasks. Admission
+requires an openly licensed upstream TLA+/PlusCal specification, an upstream
+finite checker configuration that terminates within the benchmark budget,
+upstream invariants or temporal properties, sufficient documentation for an
+NL prompt, a pinned dependency closure, and a reproducible clean run.
+Automatic, fail-closed extraction from upstream modules and checker
+configurations is preferred because it is fast and reproducible. A binding is
+promoted only after both refinement directions pass against the pinned source
+artifact; timeouts and evaluator/configuration defects remain diagnostics,
+never model failures. No benchmark-authored protocol transition relation,
+invariant, or arbitrary finite bound is permitted at any level.
 
-The 2026-07-21 missing-configuration audit recovered exact upstream finite
+The 2026-07-21 missing-configuration audit recovered partial upstream finite
 evidence for five of the fifteen prior oracle-only tasks. They remain below
 Level 2 because two source checkers use unbounded integer constructions, two
-depend on Apalache-specific initialization or built-ins, and the documented
-ZooKeeper scope is outside the runtime budget. The other ten have frozen
-negative source audits. No guessed binding or reduced curator-authored scope
-was substituted.
+depend on unsupported Apalache-specific initialization or built-ins, and the
+documented ZooKeeper scope is outside the runtime budget. The other ten have
+frozen negative source audits. These findings trigger replacement rather than
+curator-authored repair. A lineage may return only when a pinned upstream
+artifact satisfies the full admission bar.
 
 For the 67 calibration-ready tasks, 46 observable interfaces have been
 generated by exact prompt/signature matching and three independently authored
@@ -962,8 +969,11 @@ sharing private scored lineages.
   52 passing declared-surface, transitive-export, configured-specification,
   and audited-config tasks; 67 task-local bounded contracts are now committed
   in total.
-- [ ] Bind the remaining 83 tasks: 68 bounded-config-only tasks need contract
-  mappings and 15 oracle-only tasks need finite environments plus mappings.
+- [ ] Bind the 68 bounded-config-only tasks using exact upstream
+  configurations and generalized fail-closed adapters.
+- [ ] Replace the 15 oracle-only/evidence-incomplete slots with quota-matched,
+  licensed open-source tasks that already provide executable finite
+  configurations and upstream properties.
 - [ ] Run the full frontier pass@1 evaluation immediately after all 150 have
   calibration-ready semantic bindings.
 
@@ -1052,12 +1062,14 @@ required before release.
 
 Work resumes in this order after this plan revision:
 
-1. preserve the frozen 150-task selection, exact category quotas, and 90/60
-   domain split; do not expand task count merely to accumulate candidates;
+1. preserve the exact category quotas and 90/60 domain split while treating
+   the 15 oracle-only/evidence-incomplete entries as explicit replacement
+   slots rather than immutable selections;
 2. bind the 68 bounded-config-only packages using automatic audited extraction
    and bidirectional source-oracle probes;
-3. derive source-grounded finite environments and bindings for the 15
-   oracle-only packages without authoring protocol transitions;
+3. replace those 15 slots from ready-to-run open-source TLA+/PlusCal projects;
+   require an upstream bounded configuration, upstream properties, a pinned
+   dependency closure, and compatible redistribution terms before selection;
 4. continue Fable 5 calibration on promoted tasks and resume Sol calibration
    after the documented provider-capacity reset; exclude capacity failures;
 5. run the first eligible 150-task pass@1 for each named frontier system as
