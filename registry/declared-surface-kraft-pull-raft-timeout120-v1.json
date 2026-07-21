@@ -1,0 +1,429 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": false,
+    "audited_config_binding_retry": true,
+    "audited_configured_spec_alias_retry": false,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "audited_timeout_retry": true,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "configured_spec_alias_policy": "disabled",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_retry_policy": "frozen_sany_clean_timeout_only_max_120_seconds_v1",
+    "timeout_seconds_per_direction": 120
+  },
+  "generated_at": "2026-07-21",
+  "official_pass": null,
+  "probe_version": "declared-surface-kraft-pull-raft-timeout120-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "bf32391486d915e70f7049027e2998136e1c5265b283569b81f4bd02141659fd",
+    "classification": "high_confidence_declared_surface",
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "frozen_input": "registry/declared-surface-broad-twentythird1-v1.json",
+    "frozen_input_sha256": "ed32cfa8efa8888f8f77a4b5c222f8ed789edbdab33a79ac568a00ba05b65a74",
+    "frozen_task_ids": [
+      "kraft-pull-raft"
+    ],
+    "init_next_resolution_policy": "textual_root_definitions_only",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "high_confidence_declared_surface_only"
+  },
+  "summary": {
+    "by_classification": {
+      "timeout": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "classification": "timeout",
+      "config_binding_evidence": {
+        "assignments": [
+          {
+            "absent_from_local_source_names": true,
+            "assigned_value": "n1",
+            "config_line": 6,
+            "config_text": "n1 = n1",
+            "kind": "config_only_model_value",
+            "name": "n1"
+          },
+          {
+            "absent_from_local_source_names": true,
+            "assigned_value": "n2",
+            "config_line": 7,
+            "config_text": "n2 = n2",
+            "kind": "config_only_model_value",
+            "name": "n2"
+          },
+          {
+            "absent_from_local_source_names": true,
+            "assigned_value": "n3",
+            "config_line": 8,
+            "config_text": "n3 = n3",
+            "kind": "config_only_model_value",
+            "name": "n3"
+          },
+          {
+            "absent_from_local_source_names": true,
+            "assigned_value": "v1",
+            "config_line": 9,
+            "config_text": "v1 = v1",
+            "kind": "config_only_model_value",
+            "name": "v1"
+          }
+        ],
+        "config_local_path": "upstream/specifications/pull-raft/KRaft.cfg",
+        "config_sha256": "77de133166e45949df1edcb76d667bd0cfe445f8469ce630778565937ff3b1f4",
+        "direct_local_modules": [],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "KRaft",
+            "source_path": "breadth-tasks/kraft-pull-raft/upstream/specifications/pull-raft/KRaft.tla",
+            "source_sha256": "8d55eedc2a68a9268bde6c00a4ab114f1cfd4b4619491d799836cfab655defae"
+          }
+        ],
+        "scanned_local_modules": [
+          {
+            "module": "KRaft",
+            "source_path": "breadth-tasks/kraft-pull-raft/upstream/specifications/pull-raft/KRaft.tla",
+            "source_sha256": "8d55eedc2a68a9268bde6c00a4ab114f1cfd4b4619491d799836cfab655defae"
+          }
+        ],
+        "source_path": "breadth-tasks/kraft-pull-raft/upstream/specifications/pull-raft/KRaft.tla",
+        "source_sha256": "8d55eedc2a68a9268bde6c00a4ab114f1cfd4b4619491d799836cfab655defae"
+      },
+      "config_local_path": "upstream/specifications/pull-raft/KRaft.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {
+        "n1": "n1",
+        "n2": "n2",
+        "n3": "n3",
+        "v1": "v1"
+      },
+      "config_scope_substitutions": {},
+      "config_sha256": "77de133166e45949df1edcb76d667bd0cfe445f8469ce630778565937ff3b1f4",
+      "config_upstream_path": "specifications/pull-raft/KRaft.cfg",
+      "constants": [
+        "AnyEpoch",
+        "BeginQuorumRequest",
+        "BeginQuorumResponse",
+        "Candidate",
+        "Diverging",
+        "EndQuorumRequest",
+        "EqualEpoch",
+        "FencedLeaderEpoch",
+        "FetchRequest",
+        "FetchResponse",
+        "Follower",
+        "IllegalState",
+        "Leader",
+        "MaxElections",
+        "MaxRestarts",
+        "Nil",
+        "NotLeader",
+        "NotOk",
+        "Ok",
+        "RequestVoteRequest",
+        "RequestVoteResponse",
+        "Server",
+        "Unattached",
+        "UnknownLeader",
+        "Value",
+        "Voted"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-kraft-pull-raft-2n8xfadf/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-kraft-pull-raft-2n8xfadf/Solution.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-kraft-pull-raft-2n8xfadf/KRaft.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Solution\nSemantic processing of module KRaft\nSemantic processing of module SemanticCandidateToOracle\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 108 and seed 4146089322764135231 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 100] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-kraft-pull-raft-2n8xfadf/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-kraft-pull-raft-2n8xfadf/Solution.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-kraft-pull-raft-2n8xfadf/KRaft.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Solution\nSemantic processing of module KRaft\nSemantic processing of module SemanticCandidateToOracle\nStarting... (2026-07-21 01:48:36)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-07-21 01:48:36.\nProgress(12) at 2026-07-21 01:48:39: 70,742 states generated (70,742 s/min), 24,795 distinct states found (24,795 ds/min), 12,330 states left on queue.\nProgress(17) at 2026-07-21 01:49:39: 1,336,080 states generated (1,265,338 s/min), 417,386 distinct states found (392,591 ds/min), 167,759 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 120.02773176299979,
+          "states_generated": null,
+          "verdict": "timeout"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-kraft-pull-raft-2n8xfadf/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-kraft-pull-raft-2n8xfadf/KRaft.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-kraft-pull-raft-2n8xfadf/Solution.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module KRaft\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 70 and seed -7527812236452140019 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 32] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-kraft-pull-raft-2n8xfadf/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-kraft-pull-raft-2n8xfadf/KRaft.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-kraft-pull-raft-2n8xfadf/Solution.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module KRaft\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\nStarting... (2026-07-21 01:46:36)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-07-21 01:46:36.\nProgress(12) at 2026-07-21 01:46:39: 74,986 states generated (74,986 s/min), 25,999 distinct states found (25,999 ds/min), 12,827 states left on queue.\nProgress(17) at 2026-07-21 01:47:39: 1,329,871 states generated (1,254,885 s/min), 415,929 distinct states found (389,930 ds/min), 167,543 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 120.05459151200012,
+          "states_generated": null,
+          "verdict": "timeout"
+        }
+      },
+      "docker_returncode": 2,
+      "domain": "distributed",
+      "error": null,
+      "exported_constant_substitutions": {},
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 41,
+        "candidate_sha256": "0e80ecceea50e5406216582bb397bae3cbfc1781dd5e6eedd225a3a65f8660cf",
+        "from": "KRaft",
+        "reversible_header_only": true,
+        "source_sha256": "8d55eedc2a68a9268bde6c00a4ab114f1cfd4b4619491d799836cfab655defae",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {},
+      "init_next_operator_evidence": {
+        "manifest": {
+          "path": "breadth-tasks/kraft-pull-raft/breadth-task.yaml",
+          "sha256": "dba9b5830eedabedd43e0e2740a675c473c96b028dd6afd9a5168c14b3de41ac"
+        },
+        "mode": "source_grounded_sany_operator_export_v1",
+        "module_closure": [
+          {
+            "bytes": 41021,
+            "local_path": "breadth-tasks/kraft-pull-raft/upstream/specifications/pull-raft/KRaft.tla",
+            "module": "KRaft",
+            "sha256": "8d55eedc2a68a9268bde6c00a4ab114f1cfd4b4619491d799836cfab655defae"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_alias": "ExportedInit",
+            "name": "Init",
+            "preflight_reference": "Init"
+          },
+          "next": {
+            "export_alias": "ExportedNext",
+            "name": "Next",
+            "preflight_reference": "Next"
+          }
+        },
+        "passed": true,
+        "preflight_module": {
+          "module": "SemanticOperatorExportPreflight",
+          "sha256": "3aa5cbbf941a5e076d090680ae5b390684fd2dbd694265031e3a9ba854675673"
+        },
+        "result": {
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "2dc3345e78340e7a18b73de502dca4e50d12aa2981d93e6b62e29221729d8dd9",
+          "timed_out": false
+        },
+        "root": {
+          "module": "KRaft",
+          "source_path": "breadth-tasks/kraft-pull-raft/upstream/specifications/pull-raft/KRaft.tla",
+          "source_sha256": "8d55eedc2a68a9268bde6c00a4ab114f1cfd4b4619491d799836cfab655defae"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 100,
+              "declaration_module": "KRaft",
+              "declaration_path": "breadth-tasks/kraft-pull-raft/upstream/specifications/pull-raft/KRaft.tla",
+              "declaration_sha256": "8d55eedc2a68a9268bde6c00a4ab114f1cfd4b4619491d799836cfab655defae",
+              "declaration_text": "VARIABLE messages",
+              "export_path": [],
+              "name": "messages"
+            },
+            {
+              "declaration_line": 107,
+              "declaration_module": "KRaft",
+              "declaration_path": "breadth-tasks/kraft-pull-raft/upstream/specifications/pull-raft/KRaft.tla",
+              "declaration_sha256": "8d55eedc2a68a9268bde6c00a4ab114f1cfd4b4619491d799836cfab655defae",
+              "declaration_text": "VARIABLE acked",
+              "export_path": [],
+              "name": "acked"
+            },
+            {
+              "declaration_line": 109,
+              "declaration_module": "KRaft",
+              "declaration_path": "breadth-tasks/kraft-pull-raft/upstream/specifications/pull-raft/KRaft.tla",
+              "declaration_sha256": "8d55eedc2a68a9268bde6c00a4ab114f1cfd4b4619491d799836cfab655defae",
+              "declaration_text": "VARIABLE electionCtr, restartCtr",
+              "export_path": [],
+              "name": "electionCtr"
+            },
+            {
+              "declaration_line": 109,
+              "declaration_module": "KRaft",
+              "declaration_path": "breadth-tasks/kraft-pull-raft/upstream/specifications/pull-raft/KRaft.tla",
+              "declaration_sha256": "8d55eedc2a68a9268bde6c00a4ab114f1cfd4b4619491d799836cfab655defae",
+              "declaration_text": "VARIABLE electionCtr, restartCtr",
+              "export_path": [],
+              "name": "restartCtr"
+            },
+            {
+              "declaration_line": 115,
+              "declaration_module": "KRaft",
+              "declaration_path": "breadth-tasks/kraft-pull-raft/upstream/specifications/pull-raft/KRaft.tla",
+              "declaration_sha256": "8d55eedc2a68a9268bde6c00a4ab114f1cfd4b4619491d799836cfab655defae",
+              "declaration_text": "VARIABLE currentEpoch",
+              "export_path": [],
+              "name": "currentEpoch"
+            },
+            {
+              "declaration_line": 117,
+              "declaration_module": "KRaft",
+              "declaration_path": "breadth-tasks/kraft-pull-raft/upstream/specifications/pull-raft/KRaft.tla",
+              "declaration_sha256": "8d55eedc2a68a9268bde6c00a4ab114f1cfd4b4619491d799836cfab655defae",
+              "declaration_text": "VARIABLE state",
+              "export_path": [],
+              "name": "state"
+            },
+            {
+              "declaration_line": 119,
+              "declaration_module": "KRaft",
+              "declaration_path": "breadth-tasks/kraft-pull-raft/upstream/specifications/pull-raft/KRaft.tla",
+              "declaration_sha256": "8d55eedc2a68a9268bde6c00a4ab114f1cfd4b4619491d799836cfab655defae",
+              "declaration_text": "VARIABLE votedFor",
+              "export_path": [],
+              "name": "votedFor"
+            },
+            {
+              "declaration_line": 121,
+              "declaration_module": "KRaft",
+              "declaration_path": "breadth-tasks/kraft-pull-raft/upstream/specifications/pull-raft/KRaft.tla",
+              "declaration_sha256": "8d55eedc2a68a9268bde6c00a4ab114f1cfd4b4619491d799836cfab655defae",
+              "declaration_text": "VARIABLE leader",
+              "export_path": [],
+              "name": "leader"
+            },
+            {
+              "declaration_line": 123,
+              "declaration_module": "KRaft",
+              "declaration_path": "breadth-tasks/kraft-pull-raft/upstream/specifications/pull-raft/KRaft.tla",
+              "declaration_sha256": "8d55eedc2a68a9268bde6c00a4ab114f1cfd4b4619491d799836cfab655defae",
+              "declaration_text": "VARIABLE pendingFetch",
+              "export_path": [],
+              "name": "pendingFetch"
+            },
+            {
+              "declaration_line": 129,
+              "declaration_module": "KRaft",
+              "declaration_path": "breadth-tasks/kraft-pull-raft/upstream/specifications/pull-raft/KRaft.tla",
+              "declaration_sha256": "8d55eedc2a68a9268bde6c00a4ab114f1cfd4b4619491d799836cfab655defae",
+              "declaration_text": "VARIABLE log",
+              "export_path": [],
+              "name": "log"
+            },
+            {
+              "declaration_line": 131,
+              "declaration_module": "KRaft",
+              "declaration_path": "breadth-tasks/kraft-pull-raft/upstream/specifications/pull-raft/KRaft.tla",
+              "declaration_sha256": "8d55eedc2a68a9268bde6c00a4ab114f1cfd4b4619491d799836cfab655defae",
+              "declaration_text": "VARIABLE highWatermark",
+              "export_path": [],
+              "name": "highWatermark"
+            },
+            {
+              "declaration_line": 138,
+              "declaration_module": "KRaft",
+              "declaration_path": "breadth-tasks/kraft-pull-raft/upstream/specifications/pull-raft/KRaft.tla",
+              "declaration_sha256": "8d55eedc2a68a9268bde6c00a4ab114f1cfd4b4619491d799836cfab655defae",
+              "declaration_text": "VARIABLE votesGranted",
+              "export_path": [],
+              "name": "votesGranted"
+            },
+            {
+              "declaration_line": 144,
+              "declaration_module": "KRaft",
+              "declaration_path": "breadth-tasks/kraft-pull-raft/upstream/specifications/pull-raft/KRaft.tla",
+              "declaration_sha256": "8d55eedc2a68a9268bde6c00a4ab114f1cfd4b4619491d799836cfab655defae",
+              "declaration_text": "VARIABLE endOffset",
+              "export_path": [],
+              "name": "endOffset"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "messages",
+            "acked",
+            "electionCtr",
+            "restartCtr",
+            "currentEpoch",
+            "state",
+            "votedFor",
+            "leader",
+            "pendingFetch",
+            "log",
+            "highWatermark",
+            "votesGranted",
+            "endOffset"
+          ]
+        },
+        "toolchain": {
+          "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+          "sany_class": "tla2sany.SANY"
+        }
+      },
+      "manifest_path": "breadth-tasks/kraft-pull-raft/breadth-task.yaml",
+      "module_name": "KRaft",
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 70,
+      "package_path": "breadth-tasks/kraft-pull-raft",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANTS\n    n1 = n1\n    n2 = n2\n    n3 = n3\n    v1 = v1\n    Server = { n1, n2, n3}\n    Value = { v1 }\n    Follower = Follower\n    Candidate = Candidate\n    Leader = Leader\n    Unattached = Unattached\n    Voted = Voted\n    Nil = Nil\n    RequestVoteRequest = RequestVoteRequest\n    RequestVoteResponse = RequestVoteResponse\n    BeginQuorumRequest = BeginQuorumRequest\n    BeginQuorumResponse = BeginQuorumResponse\n    EndQuorumRequest = EndQuorumRequest\n    FetchRequest = FetchRequest\n    FetchResponse = FetchResponse\n    Ok = Ok\n    NotOk = NotOk\n    Diverging = Diverging\n    FencedLeaderEpoch = FencedLeaderEpoch\n    NotLeader = NotLeader\n    UnknownLeader = UnknownLeader\n    IllegalState = IllegalState\n    EqualEpoch = EqualEpoch\n    AnyEpoch = AnyEpoch\n    MaxElections = 2\n    MaxRestarts = 0",
+        "constants_only_sha256": "f3b1365983e8d62a95b921bd21cfa626e237a66bf61435d1e06c96c09e6e4c76",
+        "source_config_local_path": "upstream/specifications/pull-raft/KRaft.cfg",
+        "source_config_sha256": "77de133166e45949df1edcb76d667bd0cfe445f8469ce630778565937ff3b1f4",
+        "source_config_upstream_path": "specifications/pull-raft/KRaft.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": false,
+      "semantic_pass": null,
+      "source_bytes": 41021,
+      "source_path": "breadth-tasks/kraft-pull-raft/upstream/specifications/pull-raft/KRaft.tla",
+      "source_sha256": "8d55eedc2a68a9268bde6c00a4ab114f1cfd4b4619491d799836cfab655defae",
+      "task_id": "kraft-pull-raft",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "messages",
+        "acked",
+        "electionCtr",
+        "restartCtr",
+        "currentEpoch",
+        "state",
+        "votedFor",
+        "leader",
+        "pendingFetch",
+        "log",
+        "highWatermark",
+        "votesGranted",
+        "endOffset"
+      ]
+    }
+  ]
+}
