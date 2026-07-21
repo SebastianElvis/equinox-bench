@@ -9,10 +9,10 @@ policy:
   require_unique_bidirectional_exhaustive_pass: true
   invented_scope_or_runtime: false
 summary:
-  semantic_contract_tasks: 65
-  generated_dossiers: 55
+  semantic_contract_tasks: 66
+  generated_dossiers: 56
   by_status:
-    generated_exact_dossier: 55
+    generated_exact_dossier: 56
     missing_passing_gold_evidence: 9
     rejected_non_exact_evidence: 1
 tasks:
@@ -224,6 +224,11 @@ tasks:
   detail: exact committed contract, scope, artifact hashes, and bidirectional pass
   gold_reports:
   - registry/declared-surface-gold-probe-smallest10-v2.json
+- task_id: phantom-read-copy-update-memory-safety
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-phantom-rcu-pluscal-v1.json
 - task_id: pingcap-distributed-transaction
   status: generated_exact_dossier
   detail: exact committed contract, scope, artifact hashes, and bidirectional pass

@@ -45,7 +45,7 @@ def test_observable_interface_audit_is_deterministic_and_complete() -> None:
     )
     audit = yaml.safe_load(AUDIT.read_text(encoding="utf-8"))
     summary = audit["summary"]
-    assert summary["semantic_contract_tasks"] == 65
+    assert summary["semantic_contract_tasks"] == 66
     assert sum(
         summary[key]
         for key in (
@@ -53,8 +53,8 @@ def test_observable_interface_audit_is_deterministic_and_complete() -> None:
             "preexisting_interface_preserved",
             "unresolved",
         )
-    ) == 65
-    assert summary["automatic_exact"] == 44
+    ) == 66
+    assert summary["automatic_exact"] == 45
     assert summary["preexisting_interface_preserved"] == 3
     assert summary["unresolved"] == 18
     assert [item["task_id"] for item in audit["tasks"]] == sorted(
@@ -96,6 +96,22 @@ def test_generator_owned_interface_is_not_treated_as_preexisting() -> None:
     legacy = yaml.safe_dump({"schema_version": "0.1"}).encode("utf-8")
     assert module.generator_owned_interface(owned)
     assert not module.generator_owned_interface(legacy)
+
+
+def test_same_module_pluscal_redeclarations_are_the_only_tolerated_issue() -> None:
+    module = load_module()
+    assert module.interface_supported_surface(
+        {"supported": False, "issues": ["duplicate_declaration"]}
+    )
+    assert not module.interface_supported_surface(
+        {
+            "supported": False,
+            "issues": ["duplicate_declaration", "outer_module_terminator_not_found"],
+        }
+    )
+    assert not module.interface_supported_surface(
+        {"supported": False, "issues": ["constant_variable_name_overlap"]}
+    )
 
 
 def test_clarified_batch_signatures_are_unique_in_pinned_source() -> None:

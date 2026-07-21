@@ -9,8 +9,8 @@ policy:
   source_check: unique name and arity match in pinned upstream module closure
   ambiguity: fail closed without semantic inference or classification guessing
 summary:
-  semantic_contract_tasks: 65
-  automatic_exact: 44
+  semantic_contract_tasks: 66
+  automatic_exact: 45
   preexisting_interface_preserved: 3
   unresolved: 18
   unresolved_by_reason:
@@ -1150,6 +1150,55 @@ tasks:
   output_path: breadth-tasks/peterson-lock-refinement/observable-interface.yaml
   classification: unresolved
   reason: ambiguous_action_definition:cs/1
+- task_id: phantom-read-copy-update-memory-safety
+  contract_path: breadth-tasks/phantom-read-copy-update-memory-safety/semantic-contract.yaml
+  output_path: breadth-tasks/phantom-read-copy-update-memory-safety/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/phantom-read-copy-update-memory-safety/prompt.md
+  prompt_section_sha256: 3d412dcdc9a291ec621af21bd0081978ff51be78a4d6d47a408a0a57a4246698
+  contract_sha256: 8ee177b50a59274dcf578ae3d7db43dae9c695fc141f7aac9b33722545aaae13
+  module_closure:
+  - module: MCReadCopyUpdate_MemorySafety
+    path: breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla
+    upstream_path: Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla
+    sha256: b8da457105c425a0f5e698875255d0a1a79e56f4c953fa5b6a8c5b51f7fdb216
+    immutable_url: https://github.com/JoshuaRowePhantom/Phantom.Coroutines/blob/d2cb5da4abd55d360c619928fd5704bf74ca3325/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla
+  - module: ReadCopyUpdate_MemorySafety
+    path: breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla
+    upstream_path: Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla
+    sha256: 8f29c1e1b7e31b69801de50557a25e3d5f47e66eed2ddb8c301207c033419dd0
+    immutable_url: https://github.com/JoshuaRowePhantom/Phantom.Coroutines/blob/d2cb5da4abd55d360c619928fd5704bf74ca3325/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla
+  actions:
+  - SectionDestructor(self)
+  - SectionEnd(self)
+  - SectionRemoveThreadReferences(self)
+  - Terminating
+  - ThreadEnd(self)
+  - ThreadLoop(self)
+  - ThreadRefreshConvertOperationToHardReference(self)
+  - ThreadRefreshOperation(self)
+  - ThreadRefreshUpdateOperation(self)
+  - ThreadRefreshUpdateThreadLocal(self)
+  - ThreadWriteOperation(self)
+  - ThreadWriteUpdateSection(self)
+  - section(self)
+  - thread(self)
+  operators:
+  - CanRead(value)
+  - EmptyId
+  - EmptyOperation
+  - EmptyReference
+  - EmptyValue
+  - Init
+  - Next
+  - OperationId
+  - ProcSet
+  - SectionId
+  - Spec
+  - Termination
+  - ThreadId
+  - TypeOk
+  output_sha256: 8b4822f6f6ae6f3f008e5dbe09872f1f4382cac20ad5dbcf65c492007854e8a8
 - task_id: pingcap-distributed-transaction
   contract_path: breadth-tasks/pingcap-distributed-transaction/semantic-contract.yaml
   output_path: breadth-tasks/pingcap-distributed-transaction/observable-interface.yaml

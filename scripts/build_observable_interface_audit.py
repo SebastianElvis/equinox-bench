@@ -218,6 +218,22 @@ def operator_definitions(blob: bytes, module: dict[str, str]) -> list[dict[str, 
     return records
 
 
+def interface_supported_surface(surface: dict[str, Any]) -> bool:
+    """Accept SANY-valid same-module PlusCal state redeclarations only.
+
+    PlusCal source can declare algorithm-visible variables before the algorithm
+    and repeat them in its generated TLA+ translation.  The declaration parser
+    deliberately reports that fact, but it does not make source-symbol evidence
+    ambiguous: both declarations belong to the same immutable module and
+    collapse to the same state name.  Every other parser issue remains
+    fail-closed here.
+    """
+
+    return surface["supported"] or surface.get("issues") == [
+        "duplicate_declaration"
+    ]
+
+
 def module_inventory(manifest: dict[str, Any], manifest_path: str) -> list[dict[str, str]]:
     package = str(Path(manifest_path).parent)
     source = manifest["source"]
@@ -230,7 +246,7 @@ def module_inventory(manifest: dict[str, Any], manifest_path: str) -> list[dict[
         if sha256(blob) != item["sha256"]:
             raise ValueError(f"manifest_module_hash_drift:{path}")
         surface = parse_top_level_surface(blob)
-        if not surface["supported"]:
+        if not interface_supported_surface(surface):
             raise ValueError(f"unsupported_module_surface:{path}")
         records.append(
             {
