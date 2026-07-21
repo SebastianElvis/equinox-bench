@@ -742,3 +742,10 @@ candidate at initialization because it uses incompatible function domains and
 values for several observable arrays. This is a selected-task resource and
 semantic failure, not a complete-set score. See
 [`calibration/kame-thread-epoch-seqlock-fable-seed1.md`](calibration/kame-thread-epoch-seqlock-fable-seed1.md).
+
+The first Azure CoW B+tree crash-consistency run is retained as a
+pre-clarification resource diagnostic. Fable 5 used 286,713 tokens in 369.771
+seconds and produced a SANY/TLC-clean candidate. Its bounded mismatch depended
+on record-field names omitted by the prompt, so that semantic result is
+excluded and the corrected prompt requires a rerun. See
+[`calibration/azure-cow-btree-fable-seed1-pre-schema.md`](calibration/azure-cow-btree-fable-seed1-pre-schema.md).
