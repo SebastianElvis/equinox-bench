@@ -796,6 +796,11 @@ authoritative for provenance.
   `Solution.tla`. It fails the mandatory resource and package gates;
   behavioral equivalence is unassessed and this is selected-task evidence
   only.
+- [x] Practical-SMR-MultiPaxos Fable 5 seed 1 used 281,281 runtime-metered
+  tokens over 1,515.753 seconds and four tool calls, then terminated without
+  producing `Solution.tla`. It fails the mandatory resource and package
+  gates; behavioral equivalence is unassessed and this is selected-task
+  evidence only.
 - [x] CCF-multi-node-consistency Fable 5 seed 1 is retained only as a
   pre-API-alignment resource diagnostic. It used 288,598 tokens over
   1,394.584 seconds and four tool calls, exceeded the mandatory budget, and

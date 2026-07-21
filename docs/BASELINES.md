@@ -719,3 +719,10 @@ It therefore fails the mandatory resource and package gates. Behavioral
 equivalence is unassessed, and the semantic sidecar correctly failed closed on
 the missing candidate. See
 [`calibration/paxos-model-checker-fable-seed1.md`](calibration/paxos-model-checker-fable-seed1.md).
+
+The promoted practical-SMR MultiPaxos task produced the same selected-task
+resource/package outcome. Fable 5 seed 1 used 281,281 runtime-metered tokens
+over 1,515.753 seconds and four tool calls before token-limit termination,
+without producing `Solution.tla`. Behavioral equivalence is therefore
+unassessed; the semantic sidecar correctly failed closed. See
+[`calibration/practical-smr-multipaxos-fable-seed1.md`](calibration/practical-smr-multipaxos-fable-seed1.md).
