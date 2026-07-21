@@ -43,7 +43,7 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def test_audit_partitions_the_exact_blocked_set() -> None:
+def test_historical_audit_covers_the_current_blocked_set() -> None:
     source = _load(INPUT_PATH)
     blocked = {
         task["task_id"]
@@ -54,7 +54,9 @@ def test_audit_partitions_the_exact_blocked_set() -> None:
     recovered = {item["task_id"] for item in audit["recoveries"]}
     negative = {item["task_id"] for item in audit["negative_audit"]}
 
-    assert blocked == RECOVERED | NEGATIVE
+    # Replaced tasks leave the live binding queue, but remain in this frozen
+    # historical audit. Every current blocker must still have an audit result.
+    assert blocked <= RECOVERED | NEGATIVE
     assert recovered == RECOVERED
     assert negative == NEGATIVE
     assert recovered.isdisjoint(negative)
@@ -118,4 +120,3 @@ def test_negative_audit_does_not_smuggle_adjacent_semantics() -> None:
         assert not (
             ROOT / "breadth-tasks" / task_id / "finite-evaluation-dossier.yaml"
         ).exists()
-

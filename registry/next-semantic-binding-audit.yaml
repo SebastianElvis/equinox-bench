@@ -12,16 +12,16 @@ policy:
   non_claim: Static binding triage only; exact evidence still requires semantic identity execution and
     normal promotion checks.
 summary:
-  tasks_without_contract: 77
+  tasks_without_contract: 75
   by_domain:
     concurrent: 19
-    distributed: 58
+    distributed: 56
   by_group:
     align_prompt_then_exact_direct_root: 10
     blocked_missing_upstream_config: 10
     config_binding_adapter_gap: 14
     operator_resolution_adapter_gap: 6
-    retry_exact_configured_alias: 19
+    retry_exact_configured_alias: 17
     retry_exact_direct_root: 18
 recommended_batches:
 - priority: 1
@@ -93,7 +93,6 @@ recommended_batches:
   - snapshot-isolation-key-value-store
   - lamport-fast-mutual-exclusion
   - boulangerie-model-checker
-  - client-centric-two-phase-locking
   - pingcap-resolved-ts
   - dfinity-sns-governance-ledger
   - bosco-byzantine-consensus
@@ -106,15 +105,14 @@ recommended_batches:
   - ewd687a-diffusing-termination
   - ewd840-json-trace-export
   - one-communication-step-consensus
-  - mvcc-transaction-termination
   - simplified-fast-paxos
   - paxos-commit-protocol
   reason: Operator and config mappings are exact, but tracked probes already mostly timeout; retry only
     when a smaller upstream config is imported.
-  count: 37
+  count: 35
   by_domain:
     concurrent: 9
-    distributed: 28
+    distributed: 26
   by_category:
     byzantine_agreement_broadcast: 4
     concurrent_data_structures: 4
@@ -123,7 +121,7 @@ recommended_batches:
     mutual_exclusion_locks: 4
     reconfiguration_topology_coordination: 2
     scheduling_work_stealing_barriers: 1
-    transactions_storage_replication_consistency: 11
+    transactions_storage_replication_consistency: 9
 tasks:
 - task_id: snapshot-isolation-key-value-store
   domain: distributed
@@ -194,20 +192,6 @@ tasks:
     outcome: timeout
   - report: registry/declared-surface-sany-export-first10-v1.json
     outcome: infrastructure_error
-  adapter_diagnostics:
-    configured_spec_alias: null
-    config_bindings: null
-- task_id: client-centric-two-phase-locking
-  domain: distributed
-  category: transactions_storage_replication_consistency
-  surface_classification: high_confidence_declared_surface
-  source_bytes: 399
-  imported_config_count: 1
-  textual_root_init_next: false
-  configured_spec_alias_exact: true
-  config_bindings_exact: true
-  group: retry_exact_configured_alias
-  prior_tracked_probes: []
   adapter_diagnostics:
     configured_spec_alias: null
     config_bindings: null
@@ -529,20 +513,6 @@ tasks:
     outcome: timeout
   - report: registry/declared-surface-sany-export-next8-v2.json
     outcome: infrastructure_error
-  adapter_diagnostics:
-    configured_spec_alias: null
-    config_bindings: null
-- task_id: mvcc-transaction-termination
-  domain: distributed
-  category: transactions_storage_replication_consistency
-  surface_classification: empty_top_level_surface
-  source_bytes: 1593
-  imported_config_count: 1
-  textual_root_init_next: false
-  configured_spec_alias_exact: true
-  config_bindings_exact: true
-  group: retry_exact_configured_alias
-  prior_tracked_probes: []
   adapter_diagnostics:
     configured_spec_alias: null
     config_bindings: null
