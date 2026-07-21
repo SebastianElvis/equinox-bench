@@ -44,11 +44,11 @@ configuration, and a source-grounded correctness check. The property audit
 classifies all 150 as meaningful. The new cactus task uses exact embedded
 `TLC!Assert` safety checks rather than a configuration-level `INVARIANT`;
 admission requires positive line coverage from its pinned exhaustive run. The
-contract audit records 90 task contracts and 60 remaining bindings after the
-new CCF, cactus, and Turso bindings. This
+contract audit records 92 task contracts and 58 remaining bindings after the
+new CCF, cactus, Turso, Nano, and VoteProof bindings. This
 completes the first source collection pass, but not source acceptance or
-semantic calibration. Seventy-one tasks have exact bidirectional identity,
-19 have unvalidated mechanical contracts, and 60 have no contract. All 150
+semantic calibration. Seventy-three tasks have exact bidirectional identity,
+19 have unvalidated mechanical contracts, and 58 have no contract. All 150
 calibration decisions remain `not_started`, so zero tasks are eligible for
 official scoring. Curators must not manufacture
 finite scopes, transition relations, or invariants to speed up that work. The
@@ -1398,6 +1398,14 @@ the entire benchmark is finished.
   cactus, and Turso use this form. Cactus and Turso were rerun after the first
   reports lacked the exact-config attestation bit; the corrected reports keep
   the same passing state graphs and now satisfy the admission rule.
+- [x] Add two general exact-config adapters and bind Nano blockchain and
+  Byzantine Paxos VoteProof. The first adapter recovers multiline
+  parameterized operator bodies and their exact dependency closure; Nano passes
+  both directions with 3,003 distinct states at depth 7. The second accepts
+  valid TLA+ infix formals while refusing to copy them as identifier-only scope
+  helpers; VoteProof passes both directions with 6,962 distinct states at depth
+  14. Neither adapter rewrites upstream source, configuration, or protocol
+  semantics. Both tasks retain task-local exact reports.
 - [ ] Thirty public development tasks completed.
 - [ ] All 150 private scored tasks are calibration-ready and release-complete.
 - [ ] Final lineage deduplication and upstream-version accounting validated.
@@ -1687,7 +1695,7 @@ sharing private scored lineages.
   69 passing declared-surface, transitive-export, configured-specification,
   and audited-config tasks; 92 task-local bounded contracts are now committed
   in total.
-- [ ] Bind the 60 tasks without semantic contracts using exact upstream
+- [ ] Bind the 58 tasks without semantic contracts using exact upstream
   configurations and generalized fail-closed adapters.
 - [x] Replace all known source-ineligible slots with licensed open-source tasks
   that already provide executable finite configurations and meaningful

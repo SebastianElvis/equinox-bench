@@ -59,6 +59,10 @@ ROOT_NULLARY_OPERATOR = re.compile(
 ROOT_PARAMETERIZED_OPERATOR = re.compile(
     r"^([A-Za-z][A-Za-z0-9_]*)[ \t]*\(([^)\r\n]*)\)[ \t]*=="
 )
+ROOT_IDENTIFIER_FORMAL = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+ROOT_INFIX_OPERATOR_FORMAL = re.compile(
+    r"^_(?:\\[A-Za-z][A-Za-z0-9_]*|[!#$%&*+\-./:<=>?@^|~]+)_$"
+)
 MODULE_HEADER_TEXT = re.compile(
     r"^[ \t]*-{4,}[ \t]+MODULE[ \t]+"
     r"([A-Za-z][A-Za-z0-9_]*)[ \t]+-{4,}[ \t]*$"
@@ -1035,7 +1039,8 @@ def _root_operator_definitions(source_text: str) -> dict[str, list[dict[str, Any
                 item.strip() for item in parameterized.group(2).split(",")
             ]
             if not parameters or any(
-                re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", item) is None
+                ROOT_IDENTIFIER_FORMAL.fullmatch(item) is None
+                and ROOT_INFIX_OPERATOR_FORMAL.fullmatch(item) is None
                 for item in parameters
             ):
                 raise ValueError(
@@ -1239,18 +1244,29 @@ def _bound_expression_identifiers(expression: str) -> set[str]:
             expression,
         )
     }
-    return quantified.union(function_or_set, set_comprehension)
+    let_bindings = {
+        match.group(1)
+        for match in re.finditer(
+            r"\bLET\s+([A-Za-z][A-Za-z0-9_]*)\s*==",
+            expression,
+        )
+    }
+    return quantified.union(function_or_set, set_comprehension, let_bindings)
 
 
 TLA_EXPRESSION_KEYWORDS = {
+    "A",
     "BOOLEAN",
     "CASE",
     "CHOOSE",
     "DOMAIN",
+    "E",
     "ELSE",
     "EXCEPT",
     "FALSE",
     "IF",
+    "IN",
+    "INSTANCE",
     "LET",
     "OTHER",
     "SUBSET",
@@ -1260,6 +1276,55 @@ TLA_EXPRESSION_KEYWORDS = {
     "UNION",
     "in",
 }
+
+
+def _instance_module_identifiers(expression: str) -> set[str]:
+    """Return module names used by plain INSTANCE expressions."""
+
+    return {
+        match.group(1)
+        for match in re.finditer(
+            r"\bINSTANCE\s+([A-Za-z][A-Za-z0-9_]*)\b",
+            _strip_tla_comments_and_strings(expression),
+        )
+    }
+
+
+def _qualified_member_identifiers(expression: str) -> set[str]:
+    """Return record fields and instance members, which are not free names."""
+
+    return set(
+        re.findall(
+            r"(?:!|\.)\s*([A-Za-z][A-Za-z0-9_]*)\b",
+            _strip_tla_comments_and_strings(expression),
+        )
+    )
+
+
+def _root_operator_expression_environment(
+    source_text: str,
+) -> dict[str, tuple[list[str], str]]:
+    """Recover exact bodies and formals for unique root operators."""
+
+    definitions = _root_operator_definitions(source_text)
+    nullary = _root_nullary_operator_expressions(source_text)
+    environment: dict[str, tuple[list[str], str]] = {
+        name: ([], expression) for name, expression in nullary.items()
+    }
+    for name, found in definitions.items():
+        if len(found) != 1 or found[0]["arity"] == 0:
+            continue
+        try:
+            parameters, expression = _root_parameterized_operator_expression(
+                source_text, name, found[0]["arity"]
+            )
+        except ValueError:
+            # Keep the environment conservative. If a selected copied
+            # operator reaches this definition, the dependency audit below
+            # will reject it instead of guessing its body.
+            continue
+        environment[name] = (parameters, expression)
+    return environment
 
 
 def _configured_specification_evidence(config_text: str) -> dict[str, Any]:
@@ -2230,6 +2295,9 @@ def infer_audited_config_bindings(
     root_constants = _root_constant_declarations(source_text)
     definitions = _root_operator_definitions(source_text)
     root_expressions = _root_nullary_operator_expressions(source_text)
+    root_operator_environment = _root_operator_expression_environment(
+        source_text
+    )
 
     scanned_local_modules: list[dict[str, Any]] = []
     all_local_constant_declarations: dict[str, list[dict[str, Any]]] = {}
@@ -2626,18 +2694,13 @@ def infer_audited_config_bindings(
                 f"{probe['task_id']}: parameterized constant {name} arity "
                 "differs from its finite binding target"
             )
-        target_match = re.fullmatch(
-            rf"{re.escape(assignment['value'])}\s*\(([^)]*)\)\s*==\s*(.+)",
-            target["text"],
+        parameters, expression = _root_parameterized_operator_expression(
+            source_text, assignment["value"], arity
         )
-        if target_match is None:
-            raise ValueError(
-                f"{probe['task_id']}: parameterized constant {name} target "
-                "must be one single-line definition"
-            )
-        parameters = [
-            parameter.strip() for parameter in target_match.group(1).split(",")
-        ]
+        single_line = re.fullmatch(
+            rf"{re.escape(assignment['value'])}\s*\([^)]*\)\s*==\s*.+",
+            target["text"],
+        ) is not None
         if (
             len(parameters) != arity
             or len(parameters) != len(set(parameters))
@@ -2650,7 +2713,6 @@ def infer_audited_config_bindings(
                 f"{probe['task_id']}: parameterized constant {name} target "
                 "has unsupported formal parameters"
             )
-        expression = target_match.group(2).strip()
         field_labels = set(
             re.findall(r"\b([A-Za-z][A-Za-z0-9_]*)\s*\|->", expression)
         )
@@ -2659,10 +2721,12 @@ def infer_audited_config_bindings(
         )
         allowed_names = {
             *root_constants,
+            *root_operator_environment,
+            *all_local_variable_declarations,
             *parameters,
             *field_labels,
-            "TRUE",
-            "FALSE",
+            *_bound_expression_identifiers(expression),
+            *TLA_EXPRESSION_KEYWORDS,
         }
         unknown_names = sorted(referenced_names.difference(allowed_names))
         if unknown_names:
@@ -2693,7 +2757,8 @@ def infer_audited_config_bindings(
                 "target_text": target["text"],
                 "target_parameters": parameters,
                 "target_expression": expression,
-                "single_line": True,
+                "single_line": single_line,
+                "multiline_body_recovered": not single_line,
             }
         )
     pending_scope_operators = [
@@ -3155,22 +3220,46 @@ def infer_audited_config_bindings(
             )
         entries.append(entry)
 
+    imported_module_constants: dict[str, set[str]] = {}
+    if "manifest_path" in probe:
+        for item in _imported_module_inventory(probe, root=root):
+            module_text = _outer_module_text(
+                (root / item["local_path"]).read_text(encoding="utf-8")
+            )
+            imported_module_constants[item["module"]] = set(
+                _root_constant_declarations(module_text)
+            )
+
     pending_scope_operators = list(root_scope_operators)
     while pending_scope_operators:
         operator_name = pending_scope_operators.pop(0)
         expression = root_scope_operators[operator_name]
-        dependencies = sorted(
-            set(
-                re.findall(
-                    r"\b[A-Za-z][A-Za-z0-9_]*\b",
-                    _strip_tla_comments_and_strings(expression),
-                )
+        identifiers = set(
+            re.findall(
+                r"\b[A-Za-z][A-Za-z0-9_]*\b",
+                _strip_tla_comments_and_strings(expression),
             )
-            .intersection(root_expressions)
-            .difference(root_scope_operators)
         )
+        dependencies = identifiers.intersection(root_operator_environment)
+        for module_name in _instance_module_identifiers(expression):
+            if module_name not in imported_module_constants:
+                raise ValueError(
+                    f"{probe['task_id']}: copied config operator instances "
+                    f"an unpinned module: {operator_name} ({module_name})"
+                )
+            dependencies.update(
+                imported_module_constants[module_name]
+                .difference(root_constants)
+                .intersection(root_operator_environment)
+            )
+        dependencies = sorted(dependencies.difference(root_scope_operators))
         for dependency in dependencies:
-            root_scope_operators[dependency] = root_expressions[dependency]
+            parameters, dependency_expression = root_operator_environment[
+                dependency
+            ]
+            root_scope_operators[dependency] = dependency_expression
+            if parameters:
+                root_scope_parameters[dependency] = parameters
         pending_scope_operators.extend(dependencies)
     copied_constant_substitutions = {
         **config_scope_substitutions,
@@ -3209,6 +3298,8 @@ def infer_audited_config_bindings(
             *parameters,
             *_bound_expression_identifiers(expression),
             *TLA_EXPRESSION_KEYWORDS,
+            *_instance_module_identifiers(expression),
+            *_qualified_member_identifiers(expression),
             *(f"SemanticOverride_{name}" for name in exported_operator_overrides),
             *re.findall(
                 r"\b([A-Za-z][A-Za-z0-9_]*)\s*\|->", expression
@@ -3249,6 +3340,18 @@ def infer_audited_config_bindings(
                     ),
                 )
             ).intersection(root_scope_operators)
+        )
+        implicit_instance_dependencies: set[str] = set()
+        for module_name in _instance_module_identifiers(
+            root_scope_operators[name]
+        ):
+            implicit_instance_dependencies.update(
+                imported_module_constants.get(module_name, set()).intersection(
+                    root_scope_operators
+                )
+            )
+        dependencies = sorted(
+            set(dependencies).union(implicit_instance_dependencies)
         )
         for dependency in dependencies:
             add_scope_operator(dependency)

@@ -1,0 +1,28 @@
+schema_version: '1.0'
+task_id: tlaplus-nano-blockchain-small
+status: exact_source_identity_pass
+promoted: true
+semantic_contract_present: true
+source:
+  module: MCNano
+  local_path: upstream/specifications/NanoBlockchain/MCNano.tla
+  sha256: 592643677b45b85a7889c784dc97968090813e1697487e60e4858f6b15726a48
+finite_configuration:
+  local_path: upstream/specifications/NanoBlockchain/MCNanoSmall.cfg
+  sha256: b8ebca7e99b81409fa4831e4ec7304a613324f4dd969ff279002a9c2c2532198
+  init_operator_path: [Init]
+  next_operator_path: [Next]
+observable_variables: [distributedLedger, hashFunction, lastHash, received]
+identity:
+  oracle_behavior_in_candidate: pass
+  candidate_behavior_in_oracle: pass
+  semantic_equivalence_assessed: true
+  official_pass: null
+bounded_result:
+  distinct_states_per_direction: 3003
+  depth_per_direction: 7
+  evidence: exact-source-identity.json
+binding:
+  exact_multiline_parameterized_operator: true
+  exact_reachable_dependency_closure: true
+  upstream_source_or_config_rewritten: false

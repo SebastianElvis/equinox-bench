@@ -53,6 +53,57 @@ AreNeutralOrMarked(slots, _rho, _theta) == TRUE
     ]
 
 
+def test_root_operator_parser_accepts_infix_operator_formal() -> None:
+    module = probe_module()
+    source = r"""---- MODULE Sample ----
+OpToRel(_\prec_, S) == {pair \in S \X S : pair[1] \prec pair[2]}
+Init == TRUE
+====
+"""
+
+    definitions = module._root_operator_definitions(source)
+
+    assert definitions["OpToRel"] == [
+        {
+            "line": 2,
+            "text": (
+                r"OpToRel(_\prec_, S) == "
+                r"{pair \in S \X S : pair[1] \prec pair[2]}"
+            ),
+            "arity": 2,
+        }
+    ]
+    assert definitions["Init"] == [
+        {"line": 3, "text": "Init == TRUE", "arity": 0}
+    ]
+
+
+def test_infix_formal_is_not_copied_as_identifier_only_scope_helper() -> None:
+    module = probe_module()
+    source = r"""---- MODULE Sample ----
+OpToRel(_\prec_, S) == {pair \in S \X S : pair[1] \prec pair[2]}
+====
+"""
+
+    with pytest.raises(
+        ValueError, match="unsupported parameterized operator formals: OpToRel"
+    ):
+        module._root_parameterized_operator_expression(source, "OpToRel", 2)
+
+
+def test_root_operator_parser_rejects_malformed_infix_formal() -> None:
+    module = probe_module()
+    source = r"""---- MODULE Sample ----
+OpToRel(_\prec, S) == TRUE
+====
+"""
+
+    with pytest.raises(
+        ValueError, match="unsupported parameterized root operator definition"
+    ):
+        module._root_operator_definitions(source)
+
+
 @pytest.mark.parametrize("expression", ['"none"', "-1", "<<1, \"v\">>"])
 def test_finite_expression_accepts_scalar_and_tuple_literals(
     expression: str,
