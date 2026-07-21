@@ -1,0 +1,388 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": false,
+    "audited_config_binding_retry": true,
+    "audited_configured_spec_alias_retry": false,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "configured_spec_alias_policy": "disabled",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-21",
+  "official_pass": null,
+  "probe_version": "declared-surface-spanning-exported-constant-retry-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "4cae17c77067f00c7f3369b43ecef58eb7d02735cdf8e6a996b4ab4ba35d5938",
+    "classification": "high_confidence_declared_surface",
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "frozen_input": "registry/declared-surface-broad-spanning-unbound-v1.json",
+    "frozen_input_sha256": "ad96d35eb9962e18bdbb9e7abc604898e42073585d7b8591fc8a45de486e833b",
+    "frozen_task_ids": [
+      "spanning-algorithm-checker"
+    ],
+    "init_next_resolution_policy": "textual_root_definitions_only",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "high_confidence_declared_surface_only"
+  },
+  "summary": {
+    "by_classification": {
+      "pass": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "classification": "pass",
+      "config_binding_evidence": {
+        "assignments": [
+          {
+            "assigned_value": "NoPrnt",
+            "config_line": 3,
+            "config_text": "NoPrnt =  NoPrnt",
+            "declaration_line": 3,
+            "declaration_module": "spanning",
+            "declaration_path": "breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/spanning.tla",
+            "declaration_text": "CONSTANTS Proc, NoPrnt, root, nbrs",
+            "kind": "directly_extended_constant",
+            "name": "NoPrnt"
+          },
+          {
+            "assigned_value": "{1, 2, 3}",
+            "config_line": 2,
+            "config_text": "Proc = {1, 2, 3}",
+            "declaration_line": 3,
+            "declaration_module": "spanning",
+            "declaration_path": "breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/spanning.tla",
+            "declaration_text": "CONSTANTS Proc, NoPrnt, root, nbrs",
+            "kind": "directly_extended_constant",
+            "name": "Proc"
+          },
+          {
+            "assigned_operator": "Neighbors",
+            "config_line": 5,
+            "config_text": "nbrs <- Neighbors",
+            "kind": "exported_constant_substitution",
+            "lhs_resolution": {
+              "kind": "reachable_constant_declaration",
+              "module": "spanning",
+              "public_extends_closure": true,
+              "source_line": 3,
+              "source_path": "breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/spanning.tla",
+              "source_text": "CONSTANTS Proc, NoPrnt, root, nbrs"
+            },
+            "name": "nbrs",
+            "nullary": true,
+            "single_line": true,
+            "target_expression": "{<<1, 2>>, <<1, 3>>}",
+            "target_line": 3,
+            "target_module": "MC_spanning",
+            "target_path": "breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/MC_spanning.tla",
+            "target_text": "Neighbors == {<<1, 2>>, <<1, 3>>}"
+          },
+          {
+            "assigned_value": "1",
+            "config_line": 4,
+            "config_text": "root = 1",
+            "declaration_line": 3,
+            "declaration_module": "spanning",
+            "declaration_path": "breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/spanning.tla",
+            "declaration_text": "CONSTANTS Proc, NoPrnt, root, nbrs",
+            "kind": "directly_extended_constant",
+            "name": "root"
+          },
+          {
+            "assigned_value": "msg",
+            "declaration_line": 5,
+            "declaration_module": "spanning",
+            "declaration_path": "breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/spanning.tla",
+            "declaration_text": "VARIABLES prnt, rpt, msg",
+            "kind": "directly_extended_variable",
+            "name": "msg"
+          },
+          {
+            "assigned_value": "prnt",
+            "declaration_line": 5,
+            "declaration_module": "spanning",
+            "declaration_path": "breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/spanning.tla",
+            "declaration_text": "VARIABLES prnt, rpt, msg",
+            "kind": "directly_extended_variable",
+            "name": "prnt"
+          },
+          {
+            "assigned_value": "rpt",
+            "declaration_line": 5,
+            "declaration_module": "spanning",
+            "declaration_path": "breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/spanning.tla",
+            "declaration_text": "VARIABLES prnt, rpt, msg",
+            "kind": "directly_extended_variable",
+            "name": "rpt"
+          }
+        ],
+        "config_local_path": "upstream/specifications/spanning/MC_spanning.cfg",
+        "config_sha256": "a97ff67b862219417ee44f435538b2976b693bcb72c5774191a30b473905d009",
+        "direct_local_modules": [
+          {
+            "module": "spanning",
+            "source_path": "breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/spanning.tla",
+            "source_sha256": "878e917b075f6cd2bfa2a2d0083c1c66e9eb47fe2baaed41dd9a0a28fbcb2c36"
+          }
+        ],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "MC_spanning",
+            "source_path": "breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/MC_spanning.tla",
+            "source_sha256": "08e4703ccdcf45be11aaacb91971bf0bcbd69adc8e27b227e7085189df2d6bc5"
+          },
+          {
+            "module": "spanning",
+            "source_path": "breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/spanning.tla",
+            "source_sha256": "878e917b075f6cd2bfa2a2d0083c1c66e9eb47fe2baaed41dd9a0a28fbcb2c36"
+          }
+        ],
+        "root_operator_environment": {
+          "module": "MC_spanning",
+          "operators": [
+            {
+              "expression": "{<<1, 2>>, <<1, 3>>}",
+              "name": "Neighbors",
+              "parameters": []
+            }
+          ],
+          "source_path": "breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/MC_spanning.tla",
+          "source_sha256": "08e4703ccdcf45be11aaacb91971bf0bcbd69adc8e27b227e7085189df2d6bc5"
+        },
+        "scanned_local_modules": [
+          {
+            "module": "MC_spanning",
+            "source_path": "breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/MC_spanning.tla",
+            "source_sha256": "08e4703ccdcf45be11aaacb91971bf0bcbd69adc8e27b227e7085189df2d6bc5"
+          },
+          {
+            "module": "spanning",
+            "source_path": "breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/spanning.tla",
+            "source_sha256": "878e917b075f6cd2bfa2a2d0083c1c66e9eb47fe2baaed41dd9a0a28fbcb2c36"
+          }
+        ],
+        "source_path": "breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/MC_spanning.tla",
+        "source_sha256": "08e4703ccdcf45be11aaacb91971bf0bcbd69adc8e27b227e7085189df2d6bc5"
+      },
+      "config_local_path": "upstream/specifications/spanning/MC_spanning.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_operators": {
+        "Neighbors": "{<<1, 2>>, <<1, 3>>}"
+      },
+      "config_scope_substitutions": {},
+      "config_sha256": "a97ff67b862219417ee44f435538b2976b693bcb72c5774191a30b473905d009",
+      "config_upstream_path": "specifications/spanning/MC_spanning.cfg",
+      "constants": [
+        "NoPrnt",
+        "Proc",
+        "root"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 7,
+          "distinct_states": 16,
+          "duration_seconds": 0.7169847080000409,
+          "states_generated": 209,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 7,
+          "distinct_states": 16,
+          "duration_seconds": 0.6949319589999732,
+          "states_generated": 209,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "distributed",
+      "error": null,
+      "exported_constant_substitutions": {
+        "nbrs": "Neighbors"
+      },
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 12,
+        "candidate_sha256": "d69c204984f35a7b6f8f1e343119970fb8a78ec098ddeba27758ff4c4e0ad441",
+        "from": "MC_spanning",
+        "reversible_header_only": true,
+        "source_sha256": "08e4703ccdcf45be11aaacb91971bf0bcbd69adc8e27b227e7085189df2d6bc5",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {
+        "NoPrnt": "NoPrnt",
+        "Proc": "{1, 2, 3}",
+        "root": "1"
+      },
+      "inherited_variable_bindings": {
+        "msg": "msg",
+        "prnt": "prnt",
+        "rpt": "rpt"
+      },
+      "init_next_operator_evidence": {
+        "manifest": {
+          "path": "breadth-tasks/spanning-algorithm-checker/breadth-task.yaml",
+          "sha256": "032a0c91ba18292b1aa17cf4c1eac3de3720683a6dee531dcf8a85aeb0315467"
+        },
+        "mode": "source_grounded_sany_operator_export_v1",
+        "module_closure": [
+          {
+            "bytes": 109,
+            "local_path": "breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/MC_spanning.tla",
+            "module": "MC_spanning",
+            "sha256": "08e4703ccdcf45be11aaacb91971bf0bcbd69adc8e27b227e7085189df2d6bc5"
+          },
+          {
+            "bytes": 2235,
+            "local_path": "breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/spanning.tla",
+            "module": "spanning",
+            "sha256": "878e917b075f6cd2bfa2a2d0083c1c66e9eb47fe2baaed41dd9a0a28fbcb2c36"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_alias": "ExportedInit",
+            "name": "Init",
+            "preflight_reference": "Init"
+          },
+          "next": {
+            "export_alias": "ExportedNext",
+            "name": "Next",
+            "preflight_reference": "Next"
+          }
+        },
+        "passed": true,
+        "preflight_module": {
+          "module": "SemanticOperatorExportPreflight",
+          "sha256": "9e06eb79cd01ca9dd5c3887f61f81dbe7aa2d8e068cbaf5e47b4c0319f6a7fd1"
+        },
+        "result": {
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "e79689bb4dd4019c8eabda5f1ecac42ddcc6dd85e0ba943ed9f033f99d4706a1",
+          "timed_out": false
+        },
+        "root": {
+          "module": "MC_spanning",
+          "source_path": "breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/MC_spanning.tla",
+          "source_sha256": "08e4703ccdcf45be11aaacb91971bf0bcbd69adc8e27b227e7085189df2d6bc5"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 5,
+              "declaration_module": "spanning",
+              "declaration_path": "breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/spanning.tla",
+              "declaration_sha256": "878e917b075f6cd2bfa2a2d0083c1c66e9eb47fe2baaed41dd9a0a28fbcb2c36",
+              "declaration_text": "VARIABLES prnt, rpt, msg",
+              "export_path": [
+                {
+                  "from": "MC_spanning",
+                  "kind": "EXTENDS",
+                  "to": "spanning"
+                }
+              ],
+              "name": "prnt"
+            },
+            {
+              "declaration_line": 5,
+              "declaration_module": "spanning",
+              "declaration_path": "breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/spanning.tla",
+              "declaration_sha256": "878e917b075f6cd2bfa2a2d0083c1c66e9eb47fe2baaed41dd9a0a28fbcb2c36",
+              "declaration_text": "VARIABLES prnt, rpt, msg",
+              "export_path": [
+                {
+                  "from": "MC_spanning",
+                  "kind": "EXTENDS",
+                  "to": "spanning"
+                }
+              ],
+              "name": "rpt"
+            },
+            {
+              "declaration_line": 5,
+              "declaration_module": "spanning",
+              "declaration_path": "breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/spanning.tla",
+              "declaration_sha256": "878e917b075f6cd2bfa2a2d0083c1c66e9eb47fe2baaed41dd9a0a28fbcb2c36",
+              "declaration_text": "VARIABLES prnt, rpt, msg",
+              "export_path": [
+                {
+                  "from": "MC_spanning",
+                  "kind": "EXTENDS",
+                  "to": "spanning"
+                }
+              ],
+              "name": "msg"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "prnt",
+            "rpt",
+            "msg"
+          ]
+        },
+        "toolchain": {
+          "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+          "sany_class": "tla2sany.SANY"
+        }
+      },
+      "manifest_path": "breadth-tasks/spanning-algorithm-checker/breadth-task.yaml",
+      "module_name": "MC_spanning",
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 3,
+      "package_path": "breadth-tasks/spanning-algorithm-checker",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANTS\n  Proc = {1, 2, 3}\n  NoPrnt =  NoPrnt\n  root = 1\n  nbrs <- Neighbors",
+        "constants_only_sha256": "3b9e341ac7a6f9efbaa8eb494a7c3180192e4ec248766e2cc178f4c2dea826bf",
+        "source_config_local_path": "upstream/specifications/spanning/MC_spanning.cfg",
+        "source_config_sha256": "a97ff67b862219417ee44f435538b2976b693bcb72c5774191a30b473905d009",
+        "source_config_upstream_path": "specifications/spanning/MC_spanning.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 109,
+      "source_path": "breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/MC_spanning.tla",
+      "source_sha256": "08e4703ccdcf45be11aaacb91971bf0bcbd69adc8e27b227e7085189df2d6bc5",
+      "task_id": "spanning-algorithm-checker",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "prnt",
+        "rpt",
+        "msg"
+      ]
+    }
+  ]
+}
