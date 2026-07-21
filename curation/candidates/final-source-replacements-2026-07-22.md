@@ -18,7 +18,7 @@ The search applies the current source rules:
 
 ## Release-ready candidates and one private lead
 
-Four candidates can fill open slots quickly. MongoDB is a strong technical
+Five candidates can fill open slots quickly. MongoDB is a strong technical
 lead, but it is not release-ready until redistribution rights for its wrapper
 and config are clear. The distributed candidates preserve more of the original
 mix. The concurrent candidates require quota changes.
@@ -30,19 +30,20 @@ mix. The concurrent candidates require quota changes.
 | 3 | CCF single-node transaction consistency | consensus-slot quota change to storage/consistency | [commit](https://github.com/microsoft/CCF/tree/ded6766afb0dbe0604f70a1e67c5ac29a158a162/tla/consistency), [root](https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/tla/consistency/MCSingleNode.tla), [config](https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/tla/consistency/MCSingleNode.cfg), [Apache-2.0 license](https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/LICENSE) | Fresh exact run passed in 2 s: 88,557 generated states, 63,449 distinct states, depth 15. The config checks 12 non-type consistency and serializability invariants. | The slate already has CCF multi-node consistency. Treat this source as a different semantic surface in the same project, not an independent repository lineage. |
 | 4 | Turso SQLite WAL transactions | consensus-slot quota change to concurrent transactions | [commit](https://github.com/tursodatabase/turso/tree/5e17d8ea0287de98f08b3cee11afbeab78530348/tlaplus/sqlite-tx), [root](https://github.com/tursodatabase/turso/blob/5e17d8ea0287de98f08b3cee11afbeab78530348/tlaplus/sqlite-tx/SqliteTx.tla), [config](https://github.com/tursodatabase/turso/blob/5e17d8ea0287de98f08b3cee11afbeab78530348/tlaplus/sqlite-tx/SqliteTx.cfg), [MIT license](https://github.com/tursodatabase/turso/blob/5e17d8ea0287de98f08b3cee11afbeab78530348/LICENSE.md) | Existing pinned exact run passed in 29 s: 16,473,921 generated states, 1,750,336 distinct states, depth 24. It checks four transaction properties. | This changes both the domain and category of the replaced task. It is an independent, previously unselected lineage. |
 | 5 | cactus-rt real-time double buffer | topology-slot quota change to concurrent data structures | [commit](https://github.com/cactusdynamics/cactus-rt/tree/1ac871c818d4698684461e9fdbb6555c59cf549b/tla/double_buffer/original), [root](https://github.com/cactusdynamics/cactus-rt/blob/1ac871c818d4698684461e9fdbb6555c59cf549b/tla/double_buffer/original/double_buffer.tla), [config](https://github.com/cactusdynamics/cactus-rt/blob/1ac871c818d4698684461e9fdbb6555c59cf549b/tla/double_buffer/original/double_buffer.cfg), [MPL-2.0 license](https://github.com/cactusdynamics/cactus-rt/blob/1ac871c818d4698684461e9fdbb6555c59cf549b/LICENSE) | Existing pinned exact run passed in 1 s: 9,026 generated states, 4,904 distinct states, depth 48. The model contains three checked assertions about torn values and monotonic data. | This changes both the domain and category of the replaced task. It is an independent, previously unselected lineage. |
+| 6 | TLA+ Examples Nano blockchain | topology-slot quota change to storage/replication | [commit](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/NanoBlockchain), [root](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/NanoBlockchain/MCNano.tla), [config](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/NanoBlockchain/MCNanoSmall.cfg), [MIT license](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md) | Fresh unchanged run passed in under 1 s with 8 workers and 16 GiB: 6,083 generated states, 3,003 distinct states, depth 7. The exact config checks `TypeInvariant` and the protocol-specific `SafetyInvariant`. The upstream manifest records the same successful state counts. | The source describes an outdated Nano protocol and shares the TLA+ Examples project with other tasks. Count it as a new semantic surface, not a new repository lineage. File history is from January 2023. |
 
 Recommended fast allocation:
 
-1. Replace one topology defect with cactus double buffer. Use MongoDB for the
-   other only after its wrapper/config license is cleared; otherwise keep that
-   slot open.
+1. Replace the two topology defects with cactus double buffer and Nano
+   blockchain. Keep MongoDB as a private lead until its wrapper/config license
+   is cleared.
 2. Replace the three VSR defects with Byzantine Paxos vote proof, CCF
    single-node consistency, and Turso SQLite transactions.
 3. Record the quota changes. Do not count the two related-project tasks as new
    independent lineages.
 
 This allocation favors exact executable sources over the old percentage
-targets. Four sources are release-ready and already have complete exact-run
+targets. Five sources are release-ready and already have complete exact-run
 evidence. MongoDB has complete runtime evidence but remains a private lead.
 
 ## Important rejected or deferred results

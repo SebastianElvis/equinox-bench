@@ -1330,6 +1330,11 @@ the entire benchmark is finished.
   reconfiguration passes unchanged but remains a private lead because its
   wrapper/config redistribution terms need review. Import the four ready
   sources now and continue searching for one licensed fifth replacement.
+- [x] Fill the last search gap with the official TLA+ Examples Nano blockchain
+  model. Its exact small config passes unchanged with 3,003 distinct states
+  and checks the protocol-specific safety invariant. The source has an MIT
+  project license and January 2023 history. Use it instead of the unresolved
+  MongoDB license lead.
 - [ ] Thirty public development tasks completed.
 - [ ] All 150 private scored tasks are calibration-ready and release-complete.
 - [ ] Final lineage deduplication and upstream-version accounting validated.
