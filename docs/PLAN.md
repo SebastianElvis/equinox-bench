@@ -444,12 +444,15 @@ a dossier and 85 remain. Nine promoted tasks lack passing gold evidence and
 one MultiPaxos record is rejected because its frozen scope bytes do not match
 the promoted scope; neither case is silently accepted.
 
-Projected-trace extraction has fully exhausted 24 of the 37 currently
+Projected-trace extraction has fully exhausted 25 of the 39 currently
 eligible finite dossiers. Each retained basis contains 20 traces except the
 Byzantine Paxos task, whose complete graph contains only three distinct
-behaviors; no traces are padded or fabricated. Thirteen eligible dossiers
-remain above the current audited 5,000-state extraction cap; the next
-candidate has 11,425 distinct states.
+behaviors; no traces are padded or fabricated. Both SingleLaneBridge and
+Phantom RCU became eligible after the prior 37-task snapshot; the 3,605-state
+bridge now has a complete basis, while the 311,988-state Phantom RCU dossier
+remains above the cap. Fourteen eligible dossiers remain above the current
+audited 5,000-state extraction cap; the next candidate has 11,425 distinct
+states.
 
 Frontier runs occur continuously while binding proceeds, and the first
 complete 150-task pass@1 round begins immediately at Level 2 completion.
