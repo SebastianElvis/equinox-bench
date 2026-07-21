@@ -1091,6 +1091,13 @@ the entire benchmark is finished.
   18 to 12 without changing the total task count. The contract-surface audit
   has been refreshed for the new slate: 74 tasks have contracts and 76 still
   need them; artifact presence alone does not change calibration state.
+- [x] Refresh the fail-closed next-binding queue after the six replacements.
+  Of the 76 tasks without contracts, 11 need prompt/API alignment, six need
+  operator resolution, 12 need the general config-binding adapter, 16 have
+  exact configured-alias retry paths, and 31 have exact direct-root retry
+  paths. The immediate batches contain two alignment tasks and two Spire
+  operator-export checks. Large-state tasks remain separate and are retried
+  only with smaller upstream configurations.
 - [x] Complete the second transaction/storage and memory-reclamation GitHub
   search. The human-authored Succinct Atomic Swap model and the minimalstdlib
   lock-free skip-list reclamation model pass every strict source gate with

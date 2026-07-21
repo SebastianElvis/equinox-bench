@@ -29,8 +29,9 @@ def test_promoted_tasks_leave_queue_and_new_source_enters_it() -> None:
     tasks = {task["task_id"]: task for task in report["tasks"]}
     first = report["recommended_batches"][0]
     assert first["name"] == "prompt_alignment_then_exact_direct_probe"
-    assert first["count"] == 1
+    assert first["count"] == 2
     assert first["task_ids"] == [
+        "safeatomic-checksum-sidecar",
         "minimalstdlib-lockfree-skiplist-reclamation"
     ]
     for task_id in ["dfinity-file-based-lease", "dfinity-sns-swap"]:
