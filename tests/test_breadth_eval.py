@@ -12,6 +12,7 @@ from tla_agent_bench.breadth_eval import (
     smoke_breadth_task,
 )
 from tla_agent_bench.models import ProcessResult
+from tla_agent_bench.toolchain import ACTION_COVERAGE_RE
 
 
 class FakeToolchain:
@@ -19,6 +20,7 @@ class FakeToolchain:
         self.jar = jar
         self.fail_tlc = fail_tlc
         self.calls: list[tuple[str, str, int, int | None]] = []
+        self.coverage_calls: list[bool] = []
 
     def sany(self, module: str, cwd: Path, timeout: int = 60) -> ProcessResult:
         assert (cwd / module).is_file()
@@ -37,11 +39,13 @@ class FakeToolchain:
         config: str | None,
         timeout: int,
         workers: int = 1,
+        coverage: bool = False,
         **_: object,
     ) -> ProcessResult:
         assert (cwd / module).is_file()
         assert config is not None and (cwd / config).is_file()
         self.calls.append(("tlc", config, timeout, workers))
+        self.coverage_calls.append(coverage)
         return ProcessResult(
             command=["fake-tlc", module],
             exit_code=1 if self.fail_tlc else 0,
@@ -51,6 +55,19 @@ class FakeToolchain:
             distinct_states=5,
         )
 
+
+def test_action_coverage_accepts_upstream_and_candidate_modules() -> None:
+    output = "\n".join(
+        (
+            "<Send line 10, col 1 to line 12, col 8 of module Protocol>: 3:7",
+            "<Receive line 20, col 1 to line 22, col 8 of module Solution>: 4:9",
+        )
+    )
+
+    assert ACTION_COVERAGE_RE.findall(output) == [
+        ("Send", "7"),
+        ("Receive", "9"),
+    ]
 
 def _make_pinned_jar(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     jar = tmp_path / "tla2tools.jar"
@@ -160,7 +177,17 @@ def test_smoke_runs_sany_and_all_declared_configs(
     assert result["execution_attempted"] is True
     assert [call[0] for call in toolchain.calls] == ["sany", "tlc"]
     assert toolchain.calls[1][2:] == (17, 1)
+    assert toolchain.coverage_calls == [True]
     assert result["tlc"][0]["config"] == "spec/Protocol.cfg"
+    assert result["gates"] == {
+        "package": True,
+        "sany": True,
+        "original_tlc": True,
+        "basic_non_vacuity": True,
+        "action_coverage_observed": False,
+        "required_api": None,
+        "required_action_reachability": None,
+    }
 
 
 def test_smoke_without_config_is_parse_only(
@@ -206,6 +233,9 @@ def test_candidate_diagnostic_never_claims_semantics(
     assert result["official_pass"] is None
     assert result["semantic_score"] is None
     assert result["tlc"]["config"] == "Solution.cfg"
+    assert toolchain.coverage_calls == [True]
+    assert result["gates"]["basic_non_vacuity"] is True
+    assert result["gates"]["required_api"] is None
 
 
 def test_candidate_rejects_symlink(

@@ -207,6 +207,7 @@ def smoke_breadth_task(
                     config_name,
                     timeout_seconds,
                     workers=1,
+                    coverage=True,
                 )
                 runs.append(
                     {
@@ -241,6 +242,18 @@ def smoke_breadth_task(
         "tlc": runs,
         "execution_attempted": execution_attempted,
         "diagnostic_passed": diagnostic_passed,
+        "gates": {
+            "package": validation.get("valid") is True,
+            "sany": sany_ok,
+            "original_tlc": execution_attempted
+            and all(run["passed"] for run in runs),
+            "basic_non_vacuity": execution_attempted
+            and all((run.get("distinct_states") or 0) > 0 for run in runs),
+            "action_coverage_observed": execution_attempted
+            and any(bool(run.get("action_counts")) for run in runs),
+            "required_api": None,
+            "required_action_reachability": None,
+        },
         "limitations": [
             "This checks artifact integrity, parsing, and declared TLC configurations only.",
             "It does not test natural-language reconstruction or behavioral equivalence.",
@@ -340,6 +353,7 @@ def diagnose_breadth_candidate(
                 selected_config.name,
                 timeout_seconds,
                 workers=1,
+                coverage=True,
             )
             tlc_summary = {
                 "config": selected_config.relative_to(candidate_root).as_posix(),
@@ -368,6 +382,19 @@ def diagnose_breadth_candidate(
         },
         "sany": _process_summary(sany, passed=sany_ok),
         "tlc": tlc_summary,
+        "gates": {
+            "package": True,
+            "sany": sany_ok,
+            "execution": bool(tlc_summary and tlc_summary["passed"]),
+            "basic_non_vacuity": bool(
+                tlc_summary and (tlc_summary.get("distinct_states") or 0) > 0
+            ),
+            "action_coverage_observed": bool(
+                tlc_summary and tlc_summary.get("action_counts")
+            ),
+            "required_api": None,
+            "required_action_reachability": None,
+        },
         "execution_attempted": execution_attempted,
         "diagnostic_passed": diagnostic_passed,
         "limitations": [

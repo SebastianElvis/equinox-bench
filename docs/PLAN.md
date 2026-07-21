@@ -829,10 +829,10 @@ the entire benchmark is finished.
 - [x] Final 60/40 domain allocation validated by the deterministic scored-slate
   registry and regression tests.
 
-The retirement inventory is maintained in
-[`HAND-AUTHORED-ORACLE-AUDIT.md`](HAND-AUTHORED-ORACLE-AUDIT.md). The artifact
-import ledger is authoritative for breadth-pass status; the source registry is
-authoritative for provenance.
+The hand-authored reset is complete. Git history preserves the old retirement
+inventory; it is not part of the current documentation set. The artifact
+import ledger is authoritative for breadth-pass status, and the source
+registry is authoritative for provenance.
 
 ### 7.4 Frontier calibration
 
@@ -840,13 +840,8 @@ authoritative for provenance.
 - [x] Continuous early calibration is part of ingestion: newly promoted tasks
   are sampled with Fable 5 and Sol before the complete slate is ready, while
   selected-task diagnostics remain separate from benchmark-wide pass@1.
-- [x] Historical resource-attested Fable 5 seeds completed on the now-retired
-  hand-authored `scored-005`; this validates the runner but is not benchmark
-  calibration evidence.
 - [x] A post-attestation provider transport failure was excluded and rerun in
   the same seed slot.
-- [x] Historical Sol `scored-005` runs reproduced evaluator behavior; they are
-  excluded from artifact-only benchmark claims.
 - [x] First artifact-only frontier semantic smoke evaluation completed before
   the breadth pass reaches 150.
 - [x] First paired hard-task breadth pilot completed on VSR Revisited: both
@@ -972,9 +967,9 @@ authoritative for provenance.
 - [ ] Release-wide less-than-40% condition established for both named systems.
 - [ ] Anchor success confirmed at or above 10%.
 
-Current frontier evidence is documented in
-[`BASELINES.md`](BASELINES.md) and `docs/calibration/`. Only post-attestation
-runs enter the official denominator.
+The current run policy is documented in [`BASELINES.md`](BASELINES.md).
+Hash-linked run evidence is stored in `docs/calibration/`. Only
+post-attestation, semantically eligible runs enter the official denominator.
 
 ## 8. Per-task definition of done
 
@@ -1059,6 +1054,12 @@ sharing private scored lineages.
 - [x] Add artifact and candidate build/TLC diagnostics before 150 tasks.
 - [x] Run the simple evaluator immediately on source-ready tasks and publish
   its package/build results as diagnostic-only evidence.
+- [x] Enable TLC coverage in source and candidate smoke diagnostics and record
+  observed action labels plus basic non-vacuity without treating them as
+  semantic evidence. TCP currently exposes 20 observed action labels.
+- [ ] Finish machine-readable required-API and required-action reachability
+  checks for every source-ready task. Coverage observation alone does not prove
+  that each required action is reachable under the configured behavior.
 - [ ] **TODO — semantic calibration:** finish validated mechanical bindings
   for every scored task; simple-evaluator success does not complete this item.
 - [x] Complete the first artifact-only Sol/Fable semantic pilot on the retained

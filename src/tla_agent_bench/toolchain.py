@@ -11,7 +11,8 @@ from .models import ProcessResult
 GENERATED_RE = re.compile(r"(\d+) states generated")
 DISTINCT_RE = re.compile(r"(\d+) distinct states found")
 ACTION_COVERAGE_RE = re.compile(
-    r"^<([A-Za-z][A-Za-z0-9_]*)\b[^>]*of module Solution>: \d+:(\d+)$",
+    r"^<([A-Za-z][A-Za-z0-9_]*)\b[^>]*of module "
+    r"[A-Za-z][A-Za-z0-9_]*>: \d+:(\d+)$",
     re.MULTILINE,
 )
 
