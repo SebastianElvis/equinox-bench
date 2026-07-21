@@ -3,7 +3,7 @@ audit_version: contract-scaffolding-surface-150-v1
 generated_at: '2026-07-21'
 source_slate:
   path: registry/scored-slate.yaml
-  sha256: 4b07469f173f80e07fd1e1c6a1d8e7644044f5685041aad8a9e92a44ee021c4a
+  sha256: e79020ee5260ba3477260cadcf6ed4e40d4ab2d95763341915a4424de2ce63b7
   slate_version: breadth-calibration-150-v1
 policy:
   basis: Committed HEAD bytes of each imported root and structured prompt Observable
@@ -19,11 +19,11 @@ summary:
   parser_unsupported: 3
   semantic_contract_present: 74
   remaining_without_contract: 76
-  high_confidence_without_contract: 39
+  high_confidence_without_contract: 40
   by_classification:
     high_confidence_declared_surface: 106
-    partial_declared_surface_mentions: 11
-    no_declared_surface_mentions: 13
+    partial_declared_surface_mentions: 12
+    no_declared_surface_mentions: 12
     empty_top_level_surface: 17
     unsupported_parser_case: 3
 tasks:
@@ -2580,138 +2580,6 @@ tasks:
     path: breadth-tasks/ccf-multi-node-consistency/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
-- task_id: ccf-raft-model-checking
-  domain: distributed
-  category: consensus_smr
-  manifest_path: breadth-tasks/ccf-raft-model-checking/breadth-task.yaml
-  root:
-    upstream_path: tla/consensus/MCccfraft.tla
-    local_path: breadth-tasks/ccf-raft-model-checking/upstream/tla/consensus/MCccfraft.tla
-    sha256: fdd34d2cfaa56d0ab1f615833dc55bb7fb7b3fc6f9682b95d243f3d6cd40d3ed
-    module_name: MCccfraft
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - NodeOne
-    - NodeThree
-    - NodeTwo
-    variables: []
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/ccf-raft-model-checking/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - Active
-    - AdvanceCommitIndex
-    - AppendEntries
-    - AppendEntriesRequest
-    - AppendEntriesResponse
-    - AppendRetiredCommitted
-    - BecomeCandidate
-    - BecomeCandidateFromPreVoteCandidate
-    - BecomeLeader
-    - BecomePreVoteCandidate
-    - Candidate
-    - ChangeConfiguration
-    - ChangeConfigurationInt
-    - CheckQuorum
-    - ClientRequest
-    - DropIgnoredMessage
-    - DropResponseWhenNotInState
-    - DropStaleResponse
-    - Expose
-    - Fairness
-    - Follower
-    - Guarantee
-    - HandleAppendEntriesRequest
-    - HandleAppendEntriesResponse
-    - HandleRequestVoteRequest
-    - HandleRequestVoteResponse
-    - Init
-    - Leader
-    - Next
-    - NextInt
-    - Nil
-    - NodeOne
-    - NodeThree
-    - NodeTwo
-    - None
-    - Ordered
-    - OrderedNoDup
-    - PreVoteCandidate
-    - PreVoteCapable
-    - PreVoteDisabled
-    - PreVoteEnabled
-    - ProposeVoteRequest
-    - RcvAppendEntriesRequest
-    - RcvAppendEntriesResponse
-    - RcvDropIgnoredMessage
-    - RcvProposeVoteRequest
-    - RcvRequestVoteRequest
-    - RcvRequestVoteResponse
-    - RcvUpdateTerm
-    - Receive
-    - Reordered
-    - ReorderedNoDup
-    - RequestVote
-    - RequestVoteRequest
-    - RequestVoteResponse
-    - Required
-    - RetiredCommitted
-    - RetirementCompleted
-    - RetirementOrdered
-    - RetirementSigned
-    - Servers
-    - SigTermProposeVote
-    - SignCommittableMessages
-    - Spec
-    - StartTerm
-    - State
-    - Timeout
-    - TypeEntry
-    - TypeReconfiguration
-    - TypeRetired
-    - TypeSignature
-    - UpdateTerm
-    - above
-    - action
-    - and
-    - are
-    - constants
-    - every
-    - exactly
-    - i
-    - in
-    - j
-    - listed
-    - m
-    - newConfiguration
-    - operator
-    - operators
-    - property
-    - semantics
-    - signatures
-    - specified
-    - the
-    - variables
-    - whose
-    mentioned_constants:
-    - NodeOne
-    - NodeThree
-    - NodeTwo
-    mentioned_variables: []
-    missing_constants: []
-    missing_variables: []
-    coverage:
-      mentioned: 3
-      declared: 3
-  classification: high_confidence_declared_surface
-  semantic_contract_evidence:
-    present: true
-    path: breadth-tasks/ccf-raft-model-checking/semantic-contract.yaml
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
 - task_id: cf1s-one-step-crash-consensus
   domain: distributed
   category: consensus_smr
@@ -4792,116 +4660,6 @@ tasks:
     path: null
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
-- task_id: disruptor-mpmc-apalache
-  domain: concurrent
-  category: concurrent_data_structures
-  manifest_path: breadth-tasks/disruptor-mpmc-apalache/breadth-task.yaml
-  root:
-    upstream_path: specifications/Disruptor/APDisruptor_MPMC.tla
-    local_path: breadth-tasks/disruptor-mpmc-apalache/upstream/specifications/Disruptor/APDisruptor_MPMC.tla
-    sha256: 67c508197e5edeec64621f52b3625e912cce9a1110c6bb312dedc6b8669f56fc
-    module_name: APDisruptor_MPMC
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - MaxPublished
-    - 'NULL'
-    - Readers
-    - Size
-    - Writers
-    variables:
-    - claimed_sequence
-    - consumed
-    - next_sequence
-    - pc
-    - published
-    - read
-    - ringbuffer
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/disruptor-mpmc-apalache/PROMPT.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - Access
-    - Advance
-    - Auxiliary
-    - AvailablePublishedSequence
-    - BeginRead
-    - BeginWrite
-    - Constants
-    - EndRead
-    - EndWrite
-    - Fairness
-    - Init
-    - IsPublished
-    - Liveliness
-    - MaxPublished
-    - MinClaimedSequence
-    - MinReadSequence
-    - 'NULL'
-    - Names
-    - Next
-    - NoDataRaces
-    - Publish
-    - Range
-    - Readers
-    - Required
-    - Size
-    - Spec
-    - StateConstraint
-    - Transition
-    - TypeOk
-    - Variables
-    - Writers
-    - actions
-    - allowed
-    - and
-    - are
-    - claimed_sequence
-    - consumed
-    - exact
-    - f
-    - from
-    - helper
-    - next_sequence
-    - operators
-    - order
-    - parameter
-    - pc
-    - published
-    - read
-    - reader
-    - ringbuffer
-    - sequence
-    - t
-    - to
-    - writer
-    mentioned_constants:
-    - MaxPublished
-    - 'NULL'
-    - Readers
-    - Size
-    - Writers
-    mentioned_variables:
-    - claimed_sequence
-    - consumed
-    - next_sequence
-    - pc
-    - published
-    - read
-    - ringbuffer
-    missing_constants: []
-    missing_variables: []
-    coverage:
-      mentioned: 12
-      declared: 12
-  classification: high_confidence_declared_surface
-  semantic_contract_evidence:
-    present: false
-    path: null
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
 - task_id: disruptor-spmc
   domain: concurrent
   category: concurrent_data_structures
@@ -5149,105 +4907,6 @@ tasks:
       mentioned: 0
       declared: 0
   classification: empty_top_level_surface
-  semantic_contract_evidence:
-    present: false
-    path: null
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
-- task_id: etcd-raft-model-checking
-  domain: distributed
-  category: consensus_smr
-  manifest_path: breadth-tasks/etcd-raft-model-checking/breadth-task.yaml
-  root:
-    upstream_path: tla/MCetcdraft.tla
-    local_path: breadth-tasks/etcd-raft-model-checking/upstream/tla/MCetcdraft.tla
-    sha256: 3b206581c4d1e8795b543f6bec1c293ea69241183acbdec6537c0265234a72b6
-    module_name: MCetcdraft
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - MaxTermLimit
-    - ReconfigurationLimit
-    - RequestLimit
-    variables: []
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/etcd-raft-model-checking/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - AddLearner
-    - AddNewServer
-    - AdvanceCommitIndex
-    - AppendEntries
-    - AppendEntriesInRangeToPeer
-    - AppendEntriesToSelf
-    - ApplySimpleConfChange
-    - BecomeLeader
-    - Candidate
-    - ClientRequest
-    - ConfigEntry
-    - DeleteServer
-    - DropMessage
-    - DuplicateMessage
-    - Expose
-    - Follower
-    - Heartbeat
-    - Init
-    - InitServer
-    - Leader
-    - Next
-    - Nil
-    - PersistState
-    - Properties
-    - Quorum
-    - Ready
-    - Receive
-    - Replicate
-    - RequestVote
-    - Restart
-    - SendSnapshot
-    - Server
-    - Spec
-    - State
-    - Timeout
-    - Transitions
-    - ValueEntry
-    - all
-    - and
-    - c
-    - constants
-    - every
-    - four
-    - handlers
-    - i
-    - in
-    - index
-    - j
-    - listed
-    - m
-    - message
-    - named
-    - operators
-    - property
-    - range
-    - source
-    - subtype
-    - t
-    - type
-    - v
-    - variables
-    mentioned_constants: []
-    mentioned_variables: []
-    missing_constants:
-    - MaxTermLimit
-    - ReconfigurationLimit
-    - RequestLimit
-    missing_variables: []
-    coverage:
-      mentioned: 0
-      declared: 3
-  classification: no_declared_surface_mentions
   semantic_contract_evidence:
     present: false
     path: null
@@ -8062,6 +7721,148 @@ tasks:
   semantic_contract_evidence:
     present: false
     path: null
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
+- task_id: linux-qspinlock
+  domain: concurrent
+  category: mutual_exclusion_locks
+  manifest_path: breadth-tasks/linux-qspinlock/breadth-task.yaml
+  root:
+    upstream_path: qspinlock.tla
+    local_path: breadth-tasks/linux-qspinlock/upstream/qspinlock.tla
+    sha256: da1f15eb8250fd9048831b269c945d16636d7f482a68f75f35484a21c8cf6d9f
+    module_name: qspinlock
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants:
+    - CPUS
+    - MAX_NODES
+    - PENDING_LOOPS
+    - defaultInitValue
+    variables:
+    - cnt
+    - idx
+    - lock
+    - lock_
+    - lock_s
+    - lock_sp
+    - mcs_lock
+    - next
+    - node
+    - old
+    - pc
+    - prev
+    - priority
+    - priority_level
+    - qspinlock
+    - ret_trylock
+    - stack
+    - val
+    - val_
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/linux-qspinlock/prompt.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Actions
+    - Auxiliary
+    - CPUS
+    - Constants
+    - ExclInv
+    - Expose
+    - Init
+    - LOCKED_VAL
+    - Lock
+    - LockAll
+    - LockAny
+    - LockVal
+    - MAX_NODES
+    - McsNode
+    - NODE_ZERO
+    - Next
+    - Operators
+    - PENDING_LOOPS
+    - PENDING_VAL
+    - Perms
+    - ProcSet
+    - ProcessEnabled
+    - Spec
+    - THREADS
+    - They
+    - TypeInv
+    - Variables
+    - ZERO_VAL
+    - actions
+    - allowed
+    - and
+    - are
+    - behavior
+    - c
+    - change
+    - control
+    - defaultInitValue
+    - exactly
+    - i
+    - l
+    - local
+    - may
+    - mcs_lock
+    - not
+    - of
+    - p
+    - pc
+    - priority
+    - procedure
+    - projected
+    - qspinlock
+    - required
+    - ret_trylock
+    - self
+    - spin_lock
+    - spin_lock_slowpath
+    - spin_trylock
+    - spin_unlock
+    - stack
+    - symbols
+    - the
+    - these
+    - thread
+    - variables
+    mentioned_constants:
+    - CPUS
+    - MAX_NODES
+    - PENDING_LOOPS
+    - defaultInitValue
+    mentioned_variables:
+    - mcs_lock
+    - pc
+    - priority
+    - qspinlock
+    - ret_trylock
+    - stack
+    missing_constants: []
+    missing_variables:
+    - cnt
+    - idx
+    - lock
+    - lock_
+    - lock_s
+    - lock_sp
+    - next
+    - node
+    - old
+    - prev
+    - priority_level
+    - val
+    - val_
+    coverage:
+      mentioned: 10
+      declared: 23
+  classification: partial_declared_surface_mentions
+  semantic_contract_evidence:
+    present: true
+    path: breadth-tasks/linux-qspinlock/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: lock-based-linked-list-queue
@@ -12302,6 +12103,79 @@ tasks:
     path: breadth-tasks/spanning-algorithm-checker/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
+- task_id: spanning-privilege-multivalue-safety
+  domain: distributed
+  category: consensus_smr
+  manifest_path: breadth-tasks/spanning-privilege-multivalue-safety/breadth-task.yaml
+  root:
+    upstream_path: SPSafe.tla
+    local_path: breadth-tasks/spanning-privilege-multivalue-safety/upstream/SPSafe.tla
+    sha256: 06d526d9cc6c98d57342fa62c2bc2603da46d4979e9fdd6be3fee4d853000941
+    module_name: SPSafe
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants:
+    - MaxSlot
+    - MaxTheta
+    variables: []
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/spanning-privilege-multivalue-safety/prompt.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Actions
+    - Commands
+    - Consensus
+    - Constants
+    - Expose
+    - FiniteSlots
+    - FiniteThetas
+    - Gamma
+    - Init
+    - LastChosenOffsetSeparation
+    - MaxSlot
+    - MaxTheta
+    - Next
+    - 'Null'
+    - Operators
+    - PrivilegedProposerSeparation
+    - PromoteSelf
+    - ProposePrivileged
+    - Proposers
+    - Reset
+    - SingularityOfExercisedPrivilege
+    - Spec
+    - Symmetry
+    - Terminated
+    - TypeOK
+    - Variables
+    - VerifyChosenProposal
+    - WidestGapInLog
+    - committed
+    - exactly
+    - lastChosen
+    - lastProposed
+    - p
+    - proposals
+    - q
+    - s
+    - theta
+    mentioned_constants:
+    - MaxSlot
+    - MaxTheta
+    mentioned_variables: []
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 2
+      declared: 2
+  classification: high_confidence_declared_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
 - task_id: spanning-tree-all-topologies
   domain: distributed
   category: reconfiguration_topology_coordination
@@ -12436,6 +12310,71 @@ tasks:
   semantic_contract_evidence:
     present: true
     path: breadth-tasks/spanning-tree-topology/semantic-contract.yaml
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
+- task_id: spire-single-value-safety
+  domain: distributed
+  category: consensus_smr
+  manifest_path: breadth-tasks/spire-single-value-safety/breadth-task.yaml
+  root:
+    upstream_path: SpireSafe.tla
+    local_path: breadth-tasks/spire-single-value-safety/upstream/SpireSafe.tla
+    sha256: 4e25407ec98520aef7294466a0214deb74bde5550298f5e7c0491b73462e91ef
+    module_name: SpireSafe
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants:
+    - MaxRound
+    variables: []
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/spire-single-value-safety/prompt.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Actions
+    - Answer
+    - Chosen
+    - ChosenRequiresEarlierUnprimedOffers
+    - Consenters
+    - Consistency
+    - Constants
+    - Decided
+    - Expose
+    - FiniteRounds
+    - Init
+    - Inv
+    - MaxRound
+    - Next
+    - Offer
+    - Operators
+    - Quorums
+    - SingularPrimedPerRound
+    - Spec
+    - Symmetry
+    - Terminated
+    - TypeOK
+    - Values
+    - Variables
+    - c
+    - exactly
+    - lastPrimed
+    - lastRound
+    - lastVal
+    - msgs
+    - v
+    mentioned_constants:
+    - MaxRound
+    mentioned_variables: []
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 1
+      declared: 1
+  classification: high_confidence_declared_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: split-waitset-blocking-queue

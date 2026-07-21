@@ -48,12 +48,12 @@ def test_contract_scaffolding_audit_summary_and_non_claims() -> None:
         "parser_unsupported": 3,
         "semantic_contract_present": 74,
         "remaining_without_contract": 76,
-        "high_confidence_without_contract": 41,
+        "high_confidence_without_contract": 40,
         "by_classification": {
-            "high_confidence_declared_surface": 108,
-            "partial_declared_surface_mentions": 11,
+            "high_confidence_declared_surface": 106,
+            "partial_declared_surface_mentions": 12,
             "no_declared_surface_mentions": 12,
-            "empty_top_level_surface": 16,
+            "empty_top_level_surface": 17,
             "unsupported_parser_case": 3,
         },
     }
@@ -163,14 +163,17 @@ def test_known_azure_surfaces_are_complete_mentions() -> None:
     assert cow["classification"] == "high_confidence_declared_surface"
 
 
-def test_known_ccf_wrapper_surface_has_exact_prompt_mentions() -> None:
-    record = _records()["ccf-raft-model-checking"]
-    assert record["root"]["module_name"] == "MCccfraft"
-    assert record["declared_surface"] == {
-        "constants": ["NodeOne", "NodeThree", "NodeTwo"],
-        "variables": [],
-    }
-    assert record["classification"] == "high_confidence_declared_surface"
+def test_qspinlock_surface_is_tracked_after_replacement() -> None:
+    record = _records()["linux-qspinlock"]
+    assert record["root"]["module_name"] == "qspinlock"
+    assert record["declared_surface"]["constants"] == [
+        "CPUS",
+        "MAX_NODES",
+        "PENDING_LOOPS",
+        "defaultInitValue",
+    ]
+    assert record["semantic_contract_evidence"]["present"] is True
+    assert record["classification"] == "partial_declared_surface_mentions"
 
 
 def test_unsupported_cases_are_explicit_and_stable() -> None:

@@ -1024,7 +1024,9 @@ the entire benchmark is finished.
   error. Import the source-ready `linux-qspinlock` candidate with byte-identical
   upstream files, a structured source-grounded prompt, observable API,
   semantic binding, rationale, and diagnostic evidence. Block-STM remains
-  rejected because its paper conflicts with behavior in the pinned model.
+  rejected because its paper conflicts with behavior in the pinned model. The
+  contract-scaffolding registry now includes qspinlock and records its exact
+  imported declarations; bidirectional identity validation remains pending.
 - [x] Complete an additional distributed-source audit over six repositories.
   The BSD-licensed Spire repository contributes two clean unchanged safety
   surfaces in one related consensus lineage: SpireSafe finishes in 62 seconds
