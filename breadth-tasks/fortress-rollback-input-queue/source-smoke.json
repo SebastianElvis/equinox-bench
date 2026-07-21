@@ -1,0 +1,88 @@
+{
+  "artifact_validation": {
+    "files_verified": 6,
+    "has_upstream_config": true,
+    "prompt_verified": true,
+    "status": "prompt_ready",
+    "task_id": "fortress-rollback-input-queue",
+    "valid": true
+  },
+  "diagnostic_only": true,
+  "diagnostic_passed": true,
+  "execution_attempted": true,
+  "gates": {
+    "action_coverage_observed": true,
+    "basic_non_vacuity": true,
+    "original_tlc": true,
+    "package": true,
+    "required_action_reachability": null,
+    "required_api": null,
+    "sany": true
+  },
+  "kind": "upstream_artifact_smoke_diagnostic",
+  "limitations": [
+    "This checks artifact integrity, parsing, and declared TLC configurations only.",
+    "It does not test natural-language reconstruction or behavioral equivalence.",
+    "It must not be counted as a benchmark task pass."
+  ],
+  "limits": {
+    "configs": [
+      "specs/tla/InputQueue.cfg"
+    ],
+    "max_heap_mb": 16384,
+    "sany_timeout_seconds": 60,
+    "tlc_timeout_seconds_per_config": 600,
+    "workers": 8
+  },
+  "official_pass": null,
+  "required_api": {
+    "available": false,
+    "passed": null,
+    "reason": "observable_interface_missing"
+  },
+  "sany": {
+    "action_counts": {},
+    "distinct_states": null,
+    "duration_seconds": 0.1164109162054956,
+    "exit_code": 0,
+    "passed": true,
+    "states_found": null,
+    "stderr_tail": "",
+    "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-fortress-rollback-input-queue-cgmr23zx/InputQueue.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Integers.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module InputQueue\n",
+    "timed_out": false
+  },
+  "schema_version": "1.0",
+  "semantic_score": null,
+  "task_id": "fortress-rollback-input-queue",
+  "task_status": "prompt_ready",
+  "tlc": [
+    {
+      "action_counts": {
+        "AddInput": 25776,
+        "AddRemoteInput": 25776,
+        "DiscardConfirmed": 106114,
+        "Freeze": 16509,
+        "FreezeAt": 99054,
+        "GetInput": 282700,
+        "Init": 1,
+        "ResetPrediction": 41790,
+        "SetFrameDelay": 230036,
+        "SetFrozenValueAt": 240186
+      },
+      "config": "specs/tla/InputQueue.cfg",
+      "distinct_states": 56540,
+      "duration_seconds": 1.3200185829773545,
+      "exit_code": 0,
+      "passed": true,
+      "states_found": 1067942,
+      "stderr_tail": "",
+      "stdout_tail": "e 380, col 8 of module InputQueue: 99054\n  |line 380, col 14 to line 380, col 18 of module InputQueue: 99054\n  line 381, col 8 to line 381, col 21 of module InputQueue: 99054\n  line 382, col 11 to line 382, col 32 of module InputQueue: 99054\n  |line 149, col 5 to line 150, col 31 of module InputQueue: 99054\n  ||line 149, col 8 to line 149, col 21 of module InputQueue: 99054\n  ||line 150, col 8 to line 150, col 31 of module InputQueue: 82545\n  |line 382, col 31 to line 382, col 31 of module InputQueue: 99054\n  line 383, col 13 to line 384, col 31 of module InputQueue: 23522\n  line 385, col 13 to line 386, col 40 of module InputQueue: 75532\n  line 387, col 8 to line 388, col 72 of module InputQueue: 99054\n<SetFrozenValueAt line 409, col 1 to line 409, col 19 of module InputQueue>: 0:240186\n  line 410, col 8 to line 410, col 13 of module InputQueue: 240186\n  line 411, col 8 to line 411, col 18 of module InputQueue: 480372\n  |line 411, col 8 to line 411, col 8 of module InputQueue: 240186\n  |line 411, col 14 to line 411, col 18 of module InputQueue: 240186\n  line 412, col 11 to line 412, col 32 of module InputQueue: 240186\n  |line 149, col 5 to line 150, col 31 of module InputQueue: 240186\n  ||line 149, col 8 to line 149, col 21 of module InputQueue: 240186\n  ||line 150, col 8 to line 150, col 31 of module InputQueue: 200155\n  |line 412, col 31 to line 412, col 31 of module InputQueue: 240186\n  line 413, col 13 to line 414, col 31 of module InputQueue: 92974\n  line 415, col 13 to line 416, col 41 of module InputQueue: 147212\n  line 417, col 8 to line 418, col 80 of module InputQueue: 240186\n<SafetyInvariant line 492, col 1 to line 492, col 15 of module InputQueue>\n  line 493, col 5 to line 499, col 24 of module InputQueue: 56540\n  |line 493, col 8 to line 493, col 20 of module InputQueue: 56540\n  |line 494, col 8 to line 494, col 25 of module InputQueue: 56540\n  |line 495, col 8 to line 495, col 22 of module InputQueue: 56540\n  |line 496, col 8 to line 496, col 23 of module InputQueue: 56540\n  |line 497, col 8 to line 497, col 19 of module InputQueue: 56540\n  ||line 195, col 5 to line 200, col 54 of module InputQueue: 56540\n  |||line 195, col 5 to line 195, col 14 of module InputQueue: 56540\n  |||line 196, col 9 to line 200, col 54 of module InputQueue: 27530\n  ||||line 198, col 25 to line 198, col 41 of module InputQueue: 40754\n  ||||line 197, col 25 to line 197, col 37 of module InputQueue: 40754\n  ||||line 199, col 16 to line 200, col 54 of module InputQueue: 40754\n  ||||line 196, col 18 to line 196, col 32 of module InputQueue: 27530\n  |line 498, col 8 to line 498, col 29 of module InputQueue: 56540\n  ||line 478, col 5 to line 479, col 61 of module InputQueue: 56540\n  |||line 478, col 6 to line 478, col 75 of module InputQueue: 56540\n  ||||line 478, col 6 to line 478, col 39 of module InputQueue: 56540\n  |||||line 478, col 6 to line 478, col 11 of module InputQueue: 56540\n  |||||line 478, col 16 to line 478, col 39 of module InputQueue: 40031\n  ||||line 478, col 44 to line 478, col 75 of module InputQueue: 23522\n  |||line 479, col 12 to line 479, col 61 of module InputQueue: 23522\n  |line 499, col 8 to line 499, col 24 of module InputQueue: 56540\n  ||line 488, col 5 to line 489, col 69 of module InputQueue: 56540\n  |||line 488, col 8 to line 488, col 46 of module InputQueue: 56540\n  ||||line 488, col 9 to line 488, col 15 of module InputQueue: 56540\n  ||||line 488, col 22 to line 488, col 45 of module InputQueue: 16509\n  |||line 489, col 8 to line 489, col 69 of module InputQueue: 56540\n  ||||line 489, col 9 to line 489, col 32 of module InputQueue: 56540\n  ||||line 489, col 38 to line 489, col 69 of module InputQueue: 23522\nEnd of statistics.\n1067942 states generated, 56540 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 12.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 31 and the 95th percentile is 5).\nFinished in 00s at (2026-07-22 00:48:53)\n",
+      "timed_out": false
+    }
+  ],
+  "toolchain": {
+    "pinned": true,
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "version": "1.7.4"
+  }
+}

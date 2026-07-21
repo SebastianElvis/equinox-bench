@@ -759,7 +759,7 @@ the entire benchmark is finished.
 - [x] All 150 slots have a pinned source URL, commit, executable root,
   redistribution record, and short what/why rationale.
 - [ ] Run the generous simple evaluator on all 150 source-ready tasks. The
-  first 62 selected tasks have completed 8-worker, 16-GiB-heap, 10-minute
+  first 69 selected tasks have completed 8-worker, 16-GiB-heap, 10-minute
   reports; the serialized sweep continues for the remaining tasks.
 - [x] Audit diagnostic failures for the first 40 tasks. Three are documented
   upstream liveness counterexamples, two Cartesi tasks need a general
