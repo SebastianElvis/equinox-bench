@@ -48,6 +48,47 @@ def test_replacement_filter_is_empty_for_final_slate() -> None:
     assert table.count("\n") == 2
 
 
+@pytest.mark.parametrize(
+    ("task_id", "simple_state", "source_disposition"),
+    [
+        ("byzantine-paxos-vote-proof", "fail", "clean"),
+        ("cactus-double-buffer", "pass", "clean"),
+        (
+            "ccf-single-node-consistency",
+            "fail",
+            "expected_counterexample",
+        ),
+        ("tlaplus-nano-blockchain-small", "pass", "clean"),
+        ("turso-sqlite-wal-transactions", "pass", "clean"),
+    ],
+)
+def test_final_replacements_have_exact_unaccepted_bindings(
+    task_id: str,
+    simple_state: str,
+    source_disposition: str,
+) -> None:
+    module = _module()
+    record = module.select_records(_registry(), task_id=task_id)[0]
+    compact = module.compact_record(record)
+
+    assert compact == {
+        "task_id": task_id,
+        "domain": record["domain"],
+        "category": record["category"],
+        "source_readiness": record["lifecycle"]["source_readiness"]["state"],
+        "simple_diagnostics": simple_state,
+        "source_diagnostic_disposition": source_disposition,
+        "frontier_diagnostics": "not_recorded",
+        "mechanical_binding": "exact",
+        "exact_source_identity": "exact_config_pass",
+        "calibration": "not_started",
+        "replacement": "not_needed",
+        "official_eligible": False,
+        "official_blockers": record["lifecycle"]["official_score"]["blockers"],
+    }
+    assert "calibration_not_accepted" in compact["official_blockers"]
+
+
 def test_unknown_task_fails_closed() -> None:
     module = _module()
     with pytest.raises(ValueError, match="unknown scored task"):

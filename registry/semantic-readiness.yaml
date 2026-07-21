@@ -31,13 +31,13 @@ policy:
 summary:
   tasks: 150
   by_classification:
-    contract_mapping_available: 87
+    contract_mapping_available: 92
     bounded_config_available: 52
-    evidence_incomplete: 11
+    evidence_incomplete: 6
   semantic_blockers:
     missing_observable_interface: 91
     missing_finite_evaluation_dossier: 98
-    missing_semantic_contract: 63
+    missing_semantic_contract: 58
   release_blockers: {}
   lifecycle:
     source_readiness:
@@ -94,14 +94,14 @@ summary:
       completed: 4
       not_recorded: 143
     mechanical_binding:
-      absent: 63
-      exact: 68
+      absent: 58
+      exact: 73
       present_unvalidated: 19
     exact_source_identity:
       evaluator_infrastructure: 4
-      exact_config_pass: 68
+      exact_config_pass: 73
       legacy_pass_needs_exact_config_review: 9
-      not_run: 69
+      not_run: 64
     calibration:
       not_started: 150
     replacement:
@@ -2789,7 +2789,7 @@ tasks:
   domain: distributed
   category: byzantine_agreement_broadcast
   manifest_path: breadth-tasks/byzantine-paxos-vote-proof/breadth-task.yaml
-  classification: evidence_incomplete
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -2809,13 +2809,13 @@ tasks:
       present: false
       path: null
     semantic_contract: &id053
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/byzantine-paxos-vote-proof/semantic-contract.yaml
   semantic_blockers:
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Resolve the inconsistent partial evidence set before evaluation.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
       state: runtime_verified
@@ -2858,17 +2858,31 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: absent
+      state: exact
       contract: *id053
       components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
+        configured_constraints: exact
     exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
+      state: exact_config_pass
+      report:
+        path: breadth-tasks/byzantine-paxos-vote-proof/exact-source-identity.json
+        sha256: a48b7928efb3410f88886eee5e40c0015e14c310abf8af062b4e1813f1336196
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 14
+          distinct_states: 6962
+          duration_seconds: 7.580249378000076
+          states_generated: 325839
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 14
+          distinct_states: 6962
+          duration_seconds: 7.503971920000026
+          states_generated: 325839
+          verdict: pass
       error_code: null
     calibration:
       state: not_started
@@ -2881,14 +2895,12 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: cactus-double-buffer
   domain: concurrent
   category: concurrent_data_structures
   manifest_path: breadth-tasks/cactus-double-buffer/breadth-task.yaml
-  classification: evidence_incomplete
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -2908,13 +2920,13 @@ tasks:
       present: false
       path: null
     semantic_contract: &id055
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/cactus-double-buffer/semantic-contract.yaml
   semantic_blockers:
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Resolve the inconsistent partial evidence set before evaluation.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
       state: runtime_verified
@@ -2956,17 +2968,31 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: absent
+      state: exact
       contract: *id055
       components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
+        configured_constraints: exact
     exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
+      state: exact_config_pass
+      report:
+        path: breadth-tasks/cactus-double-buffer/exact-source-identity.json
+        sha256: 06cbe83ed05eccbc961f2ba52b112d0c725fba7cc1de47bf32f3681234e3d3ce
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 48
+          distinct_states: 4904
+          duration_seconds: 0.8641026249999868
+          states_generated: 13930
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 48
+          distinct_states: 4904
+          duration_seconds: 0.796233041999983
+          states_generated: 13930
+          verdict: pass
       error_code: null
     calibration:
       state: not_started
@@ -2979,8 +3005,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: cartesi-optimistic-batch-recovery
   domain: distributed
@@ -3414,7 +3438,7 @@ tasks:
   domain: distributed
   category: transactions_storage_replication_consistency
   manifest_path: breadth-tasks/ccf-single-node-consistency/breadth-task.yaml
-  classification: evidence_incomplete
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -3437,13 +3461,13 @@ tasks:
       present: false
       path: null
     semantic_contract: &id065
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/ccf-single-node-consistency/semantic-contract.yaml
   semantic_blockers:
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Resolve the inconsistent partial evidence set before evaluation.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
       state: bounded_config_imported
@@ -3489,17 +3513,31 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: absent
+      state: exact
       contract: *id065
       components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
+        configured_constraints: exact
     exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
+      state: exact_config_pass
+      report:
+        path: breadth-tasks/ccf-single-node-consistency/exact-source-identity.json
+        sha256: 99e8f2a41b4539e5871fb783e0412d3e81128a7a6e1af5270d86ee1a0b3feafb
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 15
+          distinct_states: 63449
+          duration_seconds: 2.2560399590000006
+          states_generated: 152006
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 15
+          distinct_states: 63449
+          duration_seconds: 2.3733187510000002
+          states_generated: 152006
+          verdict: pass
       error_code: null
     calibration:
       state: not_started
@@ -3512,8 +3550,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
       - expected_verdict_binding_pending
 - task_id: cf1s-one-step-crash-consensus
@@ -14825,7 +14861,7 @@ tasks:
   domain: distributed
   category: transactions_storage_replication_consistency
   manifest_path: breadth-tasks/tlaplus-nano-blockchain-small/breadth-task.yaml
-  classification: evidence_incomplete
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -14845,13 +14881,13 @@ tasks:
       present: false
       path: null
     semantic_contract: &id271
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/tlaplus-nano-blockchain-small/semantic-contract.yaml
   semantic_blockers:
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Resolve the inconsistent partial evidence set before evaluation.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
       state: runtime_verified
@@ -14893,17 +14929,31 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: absent
+      state: exact
       contract: *id271
       components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
+        configured_constraints: exact
     exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
+      state: exact_config_pass
+      report:
+        path: breadth-tasks/tlaplus-nano-blockchain-small/exact-source-identity.json
+        sha256: 556a5bf06f5818b5c92cca6a1eb04e67fe76540355e4a126bee1ac068b6f7f2b
+      directions:
+        candidate_behavior_in_oracle:
+          verdict: pass
+          states_generated: 9086
+          distinct_states: 3003
+          depth: 7
+          duration_seconds: 0.9374199170000566
+        oracle_behavior_in_candidate:
+          verdict: pass
+          states_generated: 9086
+          distinct_states: 3003
+          depth: 7
+          duration_seconds: 0.9497542500000691
       error_code: null
     calibration:
       state: not_started
@@ -14916,14 +14966,12 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: turso-sqlite-wal-transactions
   domain: concurrent
   category: concurrent_transactions_misc
   manifest_path: breadth-tasks/turso-sqlite-wal-transactions/breadth-task.yaml
-  classification: evidence_incomplete
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -14943,13 +14991,13 @@ tasks:
       present: false
       path: null
     semantic_contract: &id273
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/turso-sqlite-wal-transactions/semantic-contract.yaml
   semantic_blockers:
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Resolve the inconsistent partial evidence set before evaluation.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
       state: runtime_verified
@@ -14991,17 +15039,31 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: absent
+      state: exact
       contract: *id273
       components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
+        configured_constraints: exact
     exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
+      state: exact_config_pass
+      report:
+        path: breadth-tasks/turso-sqlite-wal-transactions/exact-source-identity.json
+        sha256: 60d84baf818f4a14d6ac698b4bb52d0520df181f39c516b0ee03e64dd1c83ebe
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 24
+          distinct_states: 1750336
+          duration_seconds: 48.03301314699996
+          states_generated: 18224257
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 24
+          distinct_states: 1750336
+          duration_seconds: 47.921003522000035
+          states_generated: 18224257
+          verdict: pass
       error_code: null
     calibration:
       state: not_started
@@ -15014,8 +15076,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: two-phase-commit-btm
   domain: distributed

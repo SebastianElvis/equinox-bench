@@ -1412,6 +1412,11 @@ the entire benchmark is finished.
   adapter gaps, five operator-resolution gaps, 15 configured-alias retries,
   and 26 direct-root retries. Thirty-six high-confidence surfaces remain
   without contracts.
+- [x] Refresh the task lifecycle from the committed task-local identity
+  reports. It records 73 exact bindings, 19 present but unvalidated contracts,
+  and 58 absent contracts. Exact identity states are 73 pass, four evaluator
+  infrastructure cases, nine legacy results needing exact-config review, and
+  64 not run. Calibration remains `not_started` for all 150 tasks.
 - [ ] Thirty public development tasks completed.
 - [ ] All 150 private scored tasks are calibration-ready and release-complete.
 - [ ] Final lineage deduplication and upstream-version accounting validated.

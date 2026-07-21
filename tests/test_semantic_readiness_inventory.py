@@ -195,14 +195,14 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     summary = data["summary"]
     assert summary["tasks"] == 150
     assert summary["by_classification"] == {
-        "contract_mapping_available": 87,
+        "contract_mapping_available": 92,
         "bounded_config_available": 52,
-        "evidence_incomplete": 11,
+        "evidence_incomplete": 6,
     }
     assert summary["semantic_blockers"] == {
         "missing_observable_interface": 91,
         "missing_finite_evaluation_dossier": 98,
-        "missing_semantic_contract": 63,
+        "missing_semantic_contract": 58,
     }
     assert summary["release_blockers"] == {}
     lifecycle_summary = summary["lifecycle"]
@@ -221,15 +221,15 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         for counts in simple_summary["gates"].values()
     )
     assert lifecycle_summary["mechanical_binding"] == {
-        "absent": 63,
-        "exact": 68,
+        "absent": 58,
+        "exact": 73,
         "present_unvalidated": 19,
     }
     assert lifecycle_summary["exact_source_identity"] == {
         "evaluator_infrastructure": 4,
-        "exact_config_pass": 68,
+        "exact_config_pass": 73,
         "legacy_pass_needs_exact_config_review": 9,
-        "not_run": 69,
+        "not_run": 64,
     }
     assert lifecycle_summary["source_diagnostic_disposition"] == {
         "clean": 111,
@@ -238,6 +238,51 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         "high_resource_retry_pending": 16,
     }
     assert lifecycle_summary["replacement"] == {"not_needed": 150}
+
+    tasks = {task["task_id"]: task for task in data["tasks"]}
+    final_replacements = {
+        "byzantine-paxos-vote-proof": (
+            "a48b7928efb3410f88886eee5e40c0015e14c310abf8af062b4e1813f1336196",
+            6962,
+        ),
+        "cactus-double-buffer": (
+            "06cbe83ed05eccbc961f2ba52b112d0c725fba7cc1de47bf32f3681234e3d3ce",
+            4904,
+        ),
+        "ccf-single-node-consistency": (
+            "99e8f2a41b4539e5871fb783e0412d3e81128a7a6e1af5270d86ee1a0b3feafb",
+            63449,
+        ),
+        "tlaplus-nano-blockchain-small": (
+            "556a5bf06f5818b5c92cca6a1eb04e67fe76540355e4a126bee1ac068b6f7f2b",
+            3003,
+        ),
+        "turso-sqlite-wal-transactions": (
+            "60d84baf818f4a14d6ac698b4bb52d0520df181f39c516b0ee03e64dd1c83ebe",
+            1750336,
+        ),
+    }
+    for task_id, (report_sha256, distinct_states) in final_replacements.items():
+        task = tasks[task_id]
+        lifecycle = task["lifecycle"]
+        assert lifecycle["mechanical_binding"]["state"] == "exact"
+        identity = lifecycle["exact_source_identity"]
+        assert identity["state"] == "exact_config_pass"
+        assert identity["report"] == {
+            "path": f"breadth-tasks/{task_id}/exact-source-identity.json",
+            "sha256": report_sha256,
+        }
+        assert {
+            direction: result["verdict"]
+            for direction, result in identity["directions"].items()
+        } == {
+            "candidate_behavior_in_oracle": "pass",
+            "oracle_behavior_in_candidate": "pass",
+        }
+        assert {
+            result["distinct_states"]
+            for result in identity["directions"].values()
+        } == {distinct_states}
     assert lifecycle_summary["official_eligible"] == 0
     records = {record["task_id"]: record for record in data["tasks"]}
     assert len(records) == 150
@@ -293,40 +338,40 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
             "source_readiness": "runtime_verified",
             "simple_diagnostics": "fail",
             "source_diagnostic_disposition": "clean",
-            "mechanical_binding": "absent",
-            "exact_source_identity": "not_run",
+            "mechanical_binding": "exact",
+            "exact_source_identity": "exact_config_pass",
             "replacement": "not_needed",
         },
         "cactus-double-buffer": {
             "source_readiness": "runtime_verified",
             "simple_diagnostics": "pass",
             "source_diagnostic_disposition": "clean",
-            "mechanical_binding": "absent",
-            "exact_source_identity": "not_run",
+            "mechanical_binding": "exact",
+            "exact_source_identity": "exact_config_pass",
             "replacement": "not_needed",
         },
         "ccf-single-node-consistency": {
             "source_readiness": "bounded_config_imported",
             "simple_diagnostics": "fail",
             "source_diagnostic_disposition": "expected_counterexample",
-            "mechanical_binding": "absent",
-            "exact_source_identity": "not_run",
+            "mechanical_binding": "exact",
+            "exact_source_identity": "exact_config_pass",
             "replacement": "not_needed",
         },
         "tlaplus-nano-blockchain-small": {
             "source_readiness": "runtime_verified",
             "simple_diagnostics": "pass",
             "source_diagnostic_disposition": "clean",
-            "mechanical_binding": "absent",
-            "exact_source_identity": "not_run",
+            "mechanical_binding": "exact",
+            "exact_source_identity": "exact_config_pass",
             "replacement": "not_needed",
         },
         "turso-sqlite-wal-transactions": {
             "source_readiness": "runtime_verified",
             "simple_diagnostics": "pass",
             "source_diagnostic_disposition": "clean",
-            "mechanical_binding": "absent",
-            "exact_source_identity": "not_run",
+            "mechanical_binding": "exact",
+            "exact_source_identity": "exact_config_pass",
             "replacement": "not_needed",
         },
     }
@@ -369,7 +414,7 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         for task_id, record in records.items()
         if record["classification"] == "contract_mapping_available"
     }
-    assert len(contract_tasks) == 87
+    assert len(contract_tasks) == 92
     assert {
         "mongodb-range-deletion-secondary-safety",
         "minimalstdlib-lockfree-skiplist-reclamation",
