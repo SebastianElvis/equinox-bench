@@ -16,15 +16,15 @@ policy:
 summary:
   tasks: 150
   by_classification:
-    contract_mapping_available: 63
-    bounded_config_available: 72
+    contract_mapping_available: 65
+    bounded_config_available: 70
     oracle_only: 10
     evidence_incomplete: 5
   semantic_blockers:
     missing_imported_config: 15
-    missing_observable_interface: 105
-    missing_finite_evaluation_dossier: 89
-    missing_semantic_contract: 87
+    missing_observable_interface: 103
+    missing_finite_evaluation_dossier: 87
+    missing_semantic_contract: 85
   release_blockers:
     license_pending_private_calibration_only: 6
 tasks:
@@ -1507,7 +1507,7 @@ tasks:
   domain: distributed
   category: reconfiguration_topology_coordination
   manifest_path: breadth-tasks/dfinity-file-based-lease/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -1524,21 +1524,18 @@ tasks:
         local_path: breadth-tasks/dfinity-file-based-lease/upstream/tla/file_based_lease/Lease_Fairness.cfg
         sha256: 989f380a21168a522a4512ec020684bb8f25decf7b646c242e03c0f832e2b7fb
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/dfinity-file-based-lease/observable-interface.yaml
     finite_evaluation_dossier:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/dfinity-file-based-lease/finite-evaluation-dossier.yaml
     semantic_contract:
-      present: false
-      path: null
-  semantic_blockers:
-  - missing_observable_interface
-  - missing_finite_evaluation_dossier
-  - missing_semantic_contract
+      present: true
+      path: breadth-tasks/dfinity-file-based-lease/semantic-contract.yaml
+  semantic_blockers: []
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
 - task_id: dfinity-governance-ledger
   domain: distributed
   category: transactions_storage_replication_consistency
@@ -1711,7 +1708,7 @@ tasks:
   domain: distributed
   category: transactions_storage_replication_consistency
   manifest_path: breadth-tasks/dfinity-sns-swap/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -1725,21 +1722,18 @@ tasks:
         local_path: breadth-tasks/dfinity-sns-swap/upstream/tla/sns-swap/Swap.cfg
         sha256: 1d3f7ef472463ef487f581e56d4ded48389912a988165349d6bf011348e658d4
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/dfinity-sns-swap/observable-interface.yaml
     finite_evaluation_dossier:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/dfinity-sns-swap/finite-evaluation-dossier.yaml
     semantic_contract:
-      present: false
-      path: null
-  semantic_blockers:
-  - missing_observable_interface
-  - missing_finite_evaluation_dossier
-  - missing_semantic_contract
+      present: true
+      path: breadth-tasks/dfinity-sns-swap/semantic-contract.yaml
+  semantic_blockers: []
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
 - task_id: dfinity-subnet-splitting-v1
   domain: distributed
   category: reconfiguration_topology_coordination
