@@ -1,0 +1,22 @@
+schema_version: '1.0'
+oracle_module: ACP_NB_TLC
+candidate_module: Solution
+constants:
+- abort
+- commit
+- 'no'
+- notsent
+- participants
+- undecided
+- waiting
+- 'yes'
+variables:
+- participant
+- coordinator
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+oracle_init_operator_path:
+- InitNB
+oracle_next_operator_path:
+- progNNB

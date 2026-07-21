@@ -1,0 +1,17 @@
+schema_version: '1.0'
+oracle_module: SchedulingAllocator
+candidate_module: Solution
+constants:
+- Clients
+- Resources
+variables:
+- alloc
+- sched
+- unsat
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+oracle_init_operator_path:
+- Init
+oracle_next_operator_path:
+- Next
