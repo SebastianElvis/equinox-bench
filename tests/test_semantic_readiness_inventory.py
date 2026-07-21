@@ -162,14 +162,10 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         "lifecycle"
     ]
     assert primary_backup["exact_source_identity"]["state"] == (
-        "evaluator_infrastructure"
+        "exact_config_pass"
     )
-    assert primary_backup["exact_source_identity"]["error_code"] == (
-        "exact_config_specification_missing_or_ambiguous"
-    )
-    assert primary_backup["mechanical_binding"]["state"] == (
-        "present_unvalidated"
-    )
+    assert primary_backup["exact_source_identity"]["error_code"] is None
+    assert primary_backup["mechanical_binding"]["state"] == "exact"
     for task_id in {
         "client-centric-two-phase-locking",
         "mvcc-transaction-termination",
