@@ -11,6 +11,7 @@ It is chosen because it adds Byzantine timestamp logic from a production project
 ## References
 
 - [Immutable upstream executable root](https://github.com/cometbft/cometbft/blob/8715446eae412602c6e5fccd96317452d2943929/spec/consensus/proposer-based-timestamp/tla/TendermintPBT.tla)
+- [Immutable upstream finite model](https://github.com/cometbft/cometbft/blob/8715446eae412602c6e5fccd96317452d2943929/spec/consensus/proposer-based-timestamp/tla/MC_PBT_3C_1F.tla)
 - [Immutable upstream documentation](https://github.com/cometbft/cometbft/blob/8715446eae412602c6e5fccd96317452d2943929/spec/README.md)
 - [Immutable upstream documentation](https://github.com/cometbft/cometbft/blob/8715446eae412602c6e5fccd96317452d2943929/spec/consensus/proposer-based-timestamp/README.md)
 - [Immutable upstream documentation](https://github.com/cometbft/cometbft/blob/8715446eae412602c6e5fccd96317452d2943929/spec/consensus/proposer-based-timestamp/tla/README.md)
@@ -22,4 +23,5 @@ The artifact importer copied the root, its locally resolved TLA+ dependency clos
 
 Package status: `prompt_ready`. The operational prompt is reconstructed from
 the pinned executable model and accompanying design documentation; imported
-upstream bytes remain unchanged. Hidden semantic tests are not yet attached.
+upstream bytes remain unchanged. The recovered wrapper fixes three correct
+processes, one faulty process, three rounds, and bounded clocks/timestamps.

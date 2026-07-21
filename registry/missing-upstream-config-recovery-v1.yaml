@@ -1,0 +1,153 @@
+schema_version: "1.0"
+audit_version: missing-upstream-config-recovery-v1
+generated_at: "2026-07-21"
+input_registry: registry/next-semantic-binding-audit.yaml
+policy:
+  upstream_only: true
+  handwritten_transition_systems: false
+  invented_constant_values: false
+  search_scope: pinned commit trees and pinned immutable archive only
+summary:
+  tasks_audited: 15
+  recovered_finite_evidence: 5
+  recovered_model_checker_modules: 4
+  recovered_documented_assignments: 1
+  no_matching_finite_evidence: 10
+  sany_clean_recovered_modules: 3
+  tlc_semantic_passes: 0
+source_snapshots:
+  cometbft_light_client:
+    repository: https://github.com/cometbft/cometbft
+    commit: 8715446eae412602c6e5fccd96317452d2943929
+    tree_sha1: 15673386250afe2e5523a05c43484f51445a7e5f
+  cometbft_pbts:
+    repository: https://github.com/cometbft/cometbft
+    commit: 8715446eae412602c6e5fccd96317452d2943929
+    tree_sha1: 3fa05cb52d1950bc069362117e640c2a7964edd9
+  zookeeper_specifications:
+    repository: https://github.com/apache/zookeeper
+    commit: 53a78e36f99602162643303ab330377fc383b41f
+    tree_sha1: 1318a85eb16d34ecbe3f71ca1568b6bf02c10de1
+  wildfire_archive:
+    repository: https://lamport.org/tla/wildfire-challenge.zip
+    sha256: d169d5b1e541741bba275f40de4b68b1adf108579f8c0a4b8b5d94116153d69a
+recoveries:
+  - task_id: cometbft-light-client-detection
+    kind: upstream_apalache_model_checker_module
+    artifact: spec/light-client/detection/LCD_MC3_3_faulty.tla
+    sha256: 39e0a2bcbe3ee94bb0717e231d95e1b36060788ba4f50ddc022eeef08bf08685
+    url: https://github.com/cometbft/cometbft/blob/8715446eae412602c6e5fccd96317452d2943929/spec/light-client/detection/LCD_MC3_3_faulty.tla
+    scope:
+      nodes: 3
+      trusted_height: 1
+      target_height: 3
+    sany: pass
+    tlc_probe:
+      outcome: infrastructure_error
+      reason: upstream Blockchain_003_draft initializes a function over Int, which TLC cannot enumerate
+  - task_id: cometbft-light-client-verification
+    kind: upstream_apalache_model_checker_module
+    artifact: spec/light-client/verification/MC4_3_correct.tla
+    sha256: 2ceff3c2304ad2572b41ad4fe0f3ba0d62833c1d50dcf4790f889f9c7583a2e8
+    url: https://github.com/cometbft/cometbft/blob/8715446eae412602c6e5fccd96317452d2943929/spec/light-client/verification/MC4_3_correct.tla
+    scope:
+      nodes: 4
+      trusted_height: 1
+      target_height: 3
+    sany: pass
+    tlc_probe:
+      outcome: infrastructure_error
+      reason: upstream Blockchain_003_draft initializes a function over Int, which TLC cannot enumerate
+  - task_id: cometbft-light-client-accountability
+    kind: upstream_apalache_model_checker_module
+    artifact: spec/light-client/accountability/MC_n4_f1.tla
+    sha256: 41f548cae4e5a640cb6ca68124b8262d7b1b2244f6d260d3e3a99d771e767892
+    url: https://github.com/cometbft/cometbft/blob/8715446eae412602c6e5fccd96317452d2943929/spec/light-client/accountability/MC_n4_f1.tla
+    scope:
+      correct_processes: 3
+      faulty_processes: 1
+      maximum_round: 2
+    sany: pass
+    tlc_probe:
+      outcome: not_attempted
+      reason: upstream execution requires Apalache --cinit=ConstInit for nondeterministic Proposer
+  - task_id: cometbft-proposer-based-timestamp
+    kind: upstream_apalache_model_checker_module
+    artifact: spec/consensus/proposer-based-timestamp/tla/MC_PBT_3C_1F.tla
+    sha256: 52ce50d9217f2b661fbe821cc27e22a2ffb3835432f941d959c01ef62bcc7634
+    url: https://github.com/cometbft/cometbft/blob/8715446eae412602c6e5fccd96317452d2943929/spec/consensus/proposer-based-timestamp/tla/MC_PBT_3C_1F.tla
+    scope:
+      correct_processes: 3
+      faulty_processes: 1
+      maximum_round: 3
+      maximum_timestamp: 7
+    sany: unsupported_apalache_builtin
+    tlc_probe:
+      outcome: not_attempted
+      reason: upstream model uses Apalache-only ApaFoldSet and --cinit=CInit
+  - task_id: zookeeper-zab
+    kind: upstream_documented_toolbox_assignment
+    artifact: zookeeper-specifications/protocol-spec/doc.md
+    sha256: 1e93b898dc063524f6250bac7c20e1c1a115bc5e031b66ba337dd6d357ef5e47
+    url: https://github.com/apache/zookeeper/blob/53a78e36f99602162643303ab330377fc383b41f/zookeeper-specifications/protocol-spec/doc.md
+    scope:
+      documented_parameters:
+        MaxTimeoutFailures: 3
+        MaxTransactionNum: 5
+        MaxEpoch: 3
+        MaxRestarts: 2
+      smallest_reported_exhaustive_model:
+        servers: 2
+        rounds: 3
+        transactions: 2
+        generated_states: 7758091583
+    sany: not_applicable
+    tlc_probe:
+      outcome: not_attempted
+      reason: no machine-readable .cfg exists and the smallest reported scope is far above the benchmark budget
+negative_audit:
+  - task_id: cometbft-light-client-supervisor
+    result: no_finite_artifact
+    reason: the pinned supervisor directory contains only prose and supervisor_001_draft.tla
+    url: https://github.com/cometbft/cometbft/tree/8715446eae412602c6e5fccd96317452d2943929/spec/light-client/supervisor
+  - task_id: cometbft-light-client-attacks
+    result: adjacent_artifact_semantic_mismatch
+    reason: MC_5_3.tla configures Isolation_001_draft, while this task and prompt target the pure LCVerificationApi_003_draft API with no Init or Next
+    url: https://github.com/cometbft/cometbft/blob/8715446eae412602c6e5fccd96317452d2943929/spec/light-client/attacks/MC_5_3.tla
+  - task_id: zookeeper-fast-leader-election
+    result: incomplete_documented_assignment
+    reason: no .cfg or wrapper exists and upstream prose does not assign NOTIFICATION and NONE
+    url: https://github.com/apache/zookeeper/tree/53a78e36f99602162643303ab330377fc383b41f/zookeeper-specifications
+  - task_id: zookeeper-system-3-7
+    result: no_finite_artifact
+    reason: no .cfg, wrapper, or complete finite constant assignment exists for ZkV3_7_0
+    url: https://github.com/apache/zookeeper/tree/53a78e36f99602162643303ab330377fc383b41f/zookeeper-specifications/system-spec
+  - task_id: alpha-memory-barrier
+    result: no_finite_artifact
+    reason: the exact archive has no .cfg, wrapper, Apalache input, or finite constant assignment
+    url: https://lamport.org/tla/wildfire-challenge.html
+  - task_id: alpha-memory-full
+    result: no_finite_artifact
+    reason: the exact archive has no .cfg, wrapper, Apalache input, or finite constant assignment
+    url: https://lamport.org/tla/wildfire-challenge.html
+  - task_id: alpha-memory-llsc
+    result: no_finite_artifact
+    reason: the exact archive has no .cfg, wrapper, Apalache input, or finite constant assignment
+    url: https://lamport.org/tla/wildfire-challenge.html
+  - task_id: alpha-memory-llsc-barrier
+    result: no_finite_artifact
+    reason: the exact archive has no .cfg, wrapper, Apalache input, or finite constant assignment
+    url: https://lamport.org/tla/wildfire-challenge.html
+  - task_id: alpha-memory-load-store
+    result: no_finite_artifact
+    reason: the exact archive has no .cfg, wrapper, Apalache input, or finite constant assignment
+    url: https://lamport.org/tla/wildfire-challenge.html
+  - task_id: wildfire-cache-coherence
+    result: no_finite_artifact
+    reason: the exact archive has no .cfg, wrapper, Apalache input, or finite constant assignment
+    url: https://lamport.org/tla/wildfire-challenge.html
+non_claims:
+  - Recovered finite evidence is not a TLC semantic contract.
+  - No source constants, state transitions, or fairness assumptions were invented.
+  - No task was promoted because no recovered artifact completed the pinned TLC semantic-equivalence gate.
+

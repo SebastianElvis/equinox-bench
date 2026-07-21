@@ -12,6 +12,8 @@ It is chosen because it contributes a production atomic-broadcast protocol from 
 
 - [Immutable upstream executable root](https://github.com/apache/zookeeper/blob/53a78e36f99602162643303ab330377fc383b41f/zookeeper-specifications/protocol-spec/Zab.tla)
 - [Immutable upstream documentation](https://github.com/apache/zookeeper/blob/53a78e36f99602162643303ab330377fc383b41f/README.md)
+- [Immutable upstream model-checking guide](https://github.com/apache/zookeeper/blob/53a78e36f99602162643303ab330377fc383b41f/zookeeper-specifications/protocol-spec/doc.md)
+- [Immutable upstream verification statistics](https://github.com/apache/zookeeper/blob/53a78e36f99602162643303ab330377fc383b41f/zookeeper-specifications/protocol-spec/verification-statistics.md)
 - [ZooKeeper protocol internals](https://zookeeper.apache.org/doc/current/zookeeperInternals.html)
 - [Pinned upstream repository](https://github.com/apache/zookeeper/tree/53a78e36f99602162643303ab330377fc383b41f)
 
@@ -21,4 +23,5 @@ The importer copied the root, its locally resolved TLA+ dependency closure, cite
 
 Package status: `prompt_ready`. The operational prompt is grounded in the
 pinned protocol model and ZooKeeper protocol documentation. Upstream supplies
-no TLC configuration for this root.
+no `.cfg`, but its guide documents the model values and a complete finite
+`Parameters` example, while its statistics report several checked scopes.

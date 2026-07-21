@@ -49,7 +49,12 @@ local_files:
   upstream_path: spec/light-client/verification/typedefs.tla
   local_path: upstream/spec/light-client/verification/typedefs.tla
   sha256: 0c7c875461bb4cb6f2f2b8ee463799385a2173ed0bd4c9fe2155f41fa70866d6
+- role: dependency
+  upstream_path: spec/light-client/verification/MC4_3_correct.tla
+  local_path: upstream/spec/light-client/verification/MC4_3_correct.tla
+  sha256: 2ceff3c2304ad2572b41ad4fe0f3ba0d62833c1d50dcf4790f889f9c7583a2e8
 prompt_path: prompt.md
 status: prompt_ready
-notes: Pinned upstream artifact import; prompt awaits a separate prose-sufficiency
-  audit.
+notes: Pinned upstream artifact import. The exact upstream MC4_3_correct
+  model-checker wrapper is registered as finite-scope evidence; no synthetic
+  constant values were added.
