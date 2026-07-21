@@ -1,0 +1,26 @@
+schema_version: '1.0'
+task_id: mongodb-range-deletion-secondary-safety
+domain: distributed
+category: transactions_storage_replication_consistency
+source:
+  repository: https://github.com/mongodb/mongo
+  commit: ddcda7a3b670c3d3b7cbc08f912723fa3d2ba7af
+  root: src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.tla
+  configs:
+    - src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.cfg
+  documents:
+    - src/mongo/tla_plus/README.md
+  module_search_paths: []
+  external_sources: []
+  license:
+    identifier: CC-BY-3.0-US
+    url: https://github.com/mongodb/mongo/blob/ddcda7a3b670c3d3b7cbc08f912723fa3d2ba7af/src/mongo/tla_plus/Sharding/TxnsCollectionIncarnation/TxnsCollectionIncarnation.tla
+    upstream_path: src/mongo/tla_plus/Sharding/TxnsCollectionIncarnation/TxnsCollectionIncarnation.tla
+local_files: []
+prompt_path: prompt.md
+status: inventoried
+notes: >-
+  Exact MongoDB secondary range-deletion model and finite configuration. The
+  imported modules have explicit file-level CC-BY-3.0-US notices. A separate
+  module with the same notice is used only as license evidence because the
+  wider repository license is different.

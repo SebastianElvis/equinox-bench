@@ -1219,6 +1219,13 @@ the entire benchmark is finished.
   non-vacuity. The largest explores 614,330 distinct states. The two Scalecube
   surfaces count as one lineage. Required-action reachability, semantic
   binding, and scored-slate placement remain TODOs.
+- [x] Import MongoDB secondary range-deletion safety and Venice LeapFrog
+  divergence detection with their exact roots, dependencies, finite configs,
+  documentation, license evidence, and source hashes. Both simple diagnostics
+  pass all currently implemented source-ready gates. MongoDB is a 39-state
+  anchor with all seven declared actions observed; Venice explores 52,917
+  distinct states with both declared actions observed. Semantic binding and
+  scored-slate placement remain TODOs.
 - [x] The fast-fill phase is complete: all 150 selected tasks are source-ready
   and all source-ineligible placeholders are replaced. Run the first complete
   pass@1 immediately after all exact semantic bindings are validated, and
