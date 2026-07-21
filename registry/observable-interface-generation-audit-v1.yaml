@@ -1,0 +1,1228 @@
+schema_version: '1.0'
+audit_version: observable-interface-generation-v1
+generated_at: '2026-07-21'
+policy:
+  inputs: committed HEAD semantic contracts, manifests, prompts, and pinned module
+    closure
+  constants_variables: copied exactly from semantic-contract.yaml
+  actions_operators: explicitly classified prompt Observable Interface symbols only
+  source_check: unique name and arity match in pinned upstream module closure
+  ambiguity: fail closed without semantic inference or classification guessing
+summary:
+  semantic_contract_tasks: 63
+  automatic_exact: 29
+  preexisting_interface_preserved: 1
+  unresolved: 33
+  unresolved_by_reason:
+    action_operator_overlap: 1
+    ambiguous_action_definition: 3
+    ambiguous_interface_label: 4
+    ambiguous_operator_definition: 3
+    missing_operator_definition: 6
+    no_explicit_action_or_operator_labels: 14
+    non_signature_code_span: 1
+    prompt_omits_contract_entrypoint: 1
+tasks:
+- task_id: abstract-thread-barrier
+  contract_path: breadth-tasks/abstract-thread-barrier/semantic-contract.yaml
+  output_path: breadth-tasks/abstract-thread-barrier/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/abstract-thread-barrier/prompt.md
+  prompt_section_sha256: d6ba565e2297617459d6aec47587ad4f9fb6e43f4aafaa042c7121cefeb8c2e5
+  contract_sha256: 090c2625dcb376f1031b1fbde28d2ce8f5ce2f412aca8ba493c912c5ad40dca9
+  module_closure:
+  - module: APBarrier
+    path: breadth-tasks/abstract-thread-barrier/upstream/specifications/barriers/APBarrier.tla
+    upstream_path: specifications/barriers/APBarrier.tla
+    sha256: 09e60969912d06bdbb88e391d821acb8e29718f78e6a15352a758ea826f4090a
+    immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/barriers/APBarrier.tla
+  - module: Barrier
+    path: breadth-tasks/abstract-thread-barrier/upstream/specifications/barriers/Barrier.tla
+    upstream_path: specifications/barriers/Barrier.tla
+    sha256: e4a28b2900e3769602e700c3d474e5ac2147a1187ce80ef2f365a029abc5c220
+    immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/barriers/Barrier.tla
+  actions:
+  - b0(self)
+  - b1
+  operators:
+  - BarrierProperty
+  - Init
+  - Next
+  - Spec
+  - TypeOK
+  output_sha256: 3c9f06899bae7150111a91189fd4188089ae3c0658ec59339672b135ade93ad2
+- task_id: aiorwlock-current-production
+  contract_path: breadth-tasks/aiorwlock-current-production/semantic-contract.yaml
+  output_path: breadth-tasks/aiorwlock-current-production/observable-interface.yaml
+  classification: unresolved
+  reason: missing_operator_definition:Init/0
+- task_id: asyncio-lock-cancel-holder-bug
+  contract_path: breadth-tasks/asyncio-lock-cancel-holder-bug/semantic-contract.yaml
+  output_path: breadth-tasks/asyncio-lock-cancel-holder-bug/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/asyncio-lock-cancel-holder-bug/prompt.md
+  prompt_section_sha256: b56fce38c57375b3f8c164febb2096006649d8932686c7bc78601556a0c94743
+  contract_sha256: 212eae7b9b1da81978343dd226caed7478b32a49c35525ad3584bcd1b4ef8ff9
+  module_closure:
+  - module: step1
+    path: breadth-tasks/asyncio-lock-cancel-holder-bug/upstream/asyncio-lock/step1.tla
+    upstream_path: asyncio-lock/step1.tla
+    sha256: ff5967ff0c9f483b439602c3a1926443aea73c5b98da0f0600165e3d0e15a999
+    immutable_url: https://github.com/Alexander-N/tla-specs/blob/e17070a97205ced3b306bfb80268517781578b7c/asyncio-lock/step1.tla
+  actions:
+  - Acquire(task)
+  - Cancel(task)
+  - Finished
+  - Release(task)
+  - WakeUp(task)
+  operators:
+  - Init
+  - Next
+  - Spec
+  output_sha256: 019ff2639af3989016ffb08620232cc456f86bb0f3f95781377313d3b9725970
+- task_id: asyncio-lock-canceled-waiter-bug
+  contract_path: breadth-tasks/asyncio-lock-canceled-waiter-bug/semantic-contract.yaml
+  output_path: breadth-tasks/asyncio-lock-canceled-waiter-bug/observable-interface.yaml
+  classification: unresolved
+  reason: ambiguous_operator_definition:Next/0
+- task_id: asyncio-lock-canceled-waiter-fix
+  contract_path: breadth-tasks/asyncio-lock-canceled-waiter-fix/semantic-contract.yaml
+  output_path: breadth-tasks/asyncio-lock-canceled-waiter-fix/observable-interface.yaml
+  classification: unresolved
+  reason: ambiguous_operator_definition:Next/0
+- task_id: auxiliary-variable-lock
+  contract_path: breadth-tasks/auxiliary-variable-lock/semantic-contract.yaml
+  output_path: breadth-tasks/auxiliary-variable-lock/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/auxiliary-variable-lock/prompt.md
+  prompt_section_sha256: 32594e8bdad00698fdf6487bf03098f55d2a9abded3d95d676b423efb270374d
+  contract_sha256: b790dc65e847ee3ebf1af340596dd63b46120b1edb84968a5917a053f451f144
+  module_closure:
+  - module: Lock
+    path: breadth-tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla
+    upstream_path: specifications/locks_auxiliary_vars/Lock.tla
+    sha256: f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f
+    immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/locks_auxiliary_vars/Lock.tla
+  actions:
+  - cs(self)
+  - l0(self)
+  - l1(self)
+  - l2(self)
+  - proc(self)
+  operators:
+  - Init
+  - LockInv
+  - Next
+  - ProcSet
+  - Spec
+  - TypeOK
+  - lockcs(i)
+  output_sha256: aba53b7ac7b6a7fd4bbfa0bbf9d81145196bff63e6a18da0071ee4f2752a091f
+- task_id: azure-bufferpool-singleflight-recovery
+  contract_path: breadth-tasks/azure-bufferpool-singleflight-recovery/semantic-contract.yaml
+  output_path: breadth-tasks/azure-bufferpool-singleflight-recovery/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/azure-bufferpool-singleflight-recovery/prompt.md
+  prompt_section_sha256: b208f7e2b9b484ec99b328bca0f53a9c915539b4c52b53a63a59aee29ad5f68c
+  contract_sha256: d8b721c9102ab6080e9542eda1f1b6b4eda149bee69f2fb7b810f21eef6c5253
+  module_closure:
+  - module: BufferpoolSingleflight
+    path: breadth-tasks/azure-bufferpool-singleflight-recovery/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
+    upstream_path: cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
+    sha256: 4544ab66c83ac38af3034dfaf8f54056c07df402c65f6a983f9cce95724eb107
+    immutable_url: https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
+  actions:
+  - BecomeLeader(t)
+  - Done
+  - DrainOrphan(k)
+  - LeaderAcquire(t)
+  - LeaderCancel(t)
+  - LeaderFault(t)
+  - LeaderOk(t)
+  - NeedPgGrab(t)
+  - ParkSub(t)
+  - ReadDone(t)
+  - ReadError(t)
+  - ReadStart(t)
+  - RecycleIdle(k)
+  - RecycleSlot(k)
+  - Start(t)
+  - TeeWrite(k)
+  operators:
+  - Fairness
+  - HoldsConsistent
+  - Init
+  - LeaderConsistency
+  - Next
+  - PageConservation
+  - SingleFlight
+  - Spec
+  - StateConstraint
+  - TeeSafety
+  - WaitQConsistent
+  - WaiterLiveness
+  output_sha256: c3fe6cc02cf659e680b6d5f1c657360316287de274bc611f9e9f68d9445a9066
+- task_id: azure-bufferpool-wake-before-release-wedge
+  contract_path: breadth-tasks/azure-bufferpool-wake-before-release-wedge/semantic-contract.yaml
+  output_path: breadth-tasks/azure-bufferpool-wake-before-release-wedge/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/azure-bufferpool-wake-before-release-wedge/prompt.md
+  prompt_section_sha256: b208f7e2b9b484ec99b328bca0f53a9c915539b4c52b53a63a59aee29ad5f68c
+  contract_sha256: b293b51391fa7f4fc111259dabc3adabc2231b26683f6f6c089f0358c4c322cb
+  module_closure:
+  - module: BufferpoolSingleflight
+    path: breadth-tasks/azure-bufferpool-wake-before-release-wedge/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
+    upstream_path: cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
+    sha256: 4544ab66c83ac38af3034dfaf8f54056c07df402c65f6a983f9cce95724eb107
+    immutable_url: https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
+  actions:
+  - BecomeLeader(t)
+  - Done
+  - DrainOrphan(k)
+  - LeaderAcquire(t)
+  - LeaderCancel(t)
+  - LeaderFault(t)
+  - LeaderOk(t)
+  - NeedPgGrab(t)
+  - ParkSub(t)
+  - ReadDone(t)
+  - ReadError(t)
+  - ReadStart(t)
+  - RecycleIdle(k)
+  - RecycleSlot(k)
+  - Start(t)
+  - TeeWrite(k)
+  operators:
+  - Fairness
+  - HoldsConsistent
+  - Init
+  - LeaderConsistency
+  - Next
+  - PageConservation
+  - SingleFlight
+  - Spec
+  - StateConstraint
+  - TeeSafety
+  - WaitQConsistent
+  - WaiterLiveness
+  output_sha256: 35f5c6c2d5dc779de72fb96b257add820c30132d16c045ebdc42904288edbe30
+- task_id: azure-cow-btree-crash-consistency
+  contract_path: breadth-tasks/azure-cow-btree-crash-consistency/semantic-contract.yaml
+  output_path: breadth-tasks/azure-cow-btree-crash-consistency/observable-interface.yaml
+  classification: preexisting_interface_preserved
+  reason: preexisting_interface_requires_separate_audit
+  existing_sha256: b5c214fa92bc7e32026d7d241871a84acd9ebe029e01a4a1d14862e1e4846b21
+- task_id: azure-engine-reclamation-recovery
+  contract_path: breadth-tasks/azure-engine-reclamation-recovery/semantic-contract.yaml
+  output_path: breadth-tasks/azure-engine-reclamation-recovery/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/azure-engine-reclamation-recovery/prompt.md
+  prompt_section_sha256: 70b99567bd0eddc67a7f5cf4da6208cff178e3f2a7008f34ee7106f6c927bc37
+  contract_sha256: 9aedb1fb754f67d7a95e74a35924669f4a6e0058c16b6d13d0664fa76bdc67db
+  module_closure:
+  - module: EngineReclamation
+    path: breadth-tasks/azure-engine-reclamation-recovery/upstream/cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.tla
+    upstream_path: cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.tla
+    sha256: 55c847ae88b1f317b4a9f0de52c6c510367a62d3370a9bb41e21f5ad00e855c4
+    immutable_url: https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.tla
+  actions:
+  - AliveRegister
+  - DrainPendingFree
+  - DropSnapshot
+  - Evict(k)
+  - Publish
+  - Rebuild
+  - Write(k)
+  - WriteFailAlloc
+  - WriteFailFree
+  operators:
+  - AliveBeforePublish
+  - CommitBeforeFree
+  - Conservation
+  - Init
+  - Next
+  - NoUseAfterFree
+  - RebuildSoundness
+  - Spec
+  - StateConstraint
+  - WriteFailIsolation
+  output_sha256: b42491001a88d1408d9fa1984cc23c5d135c086e545a1d979f286d0f242658a8
+- task_id: azure-fabric-completion-recovery
+  contract_path: breadth-tasks/azure-fabric-completion-recovery/semantic-contract.yaml
+  output_path: breadth-tasks/azure-fabric-completion-recovery/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/azure-fabric-completion-recovery/prompt.md
+  prompt_section_sha256: 1e789e5494c35d0aadd26fa30a51ef65e7a780ba79e12e3391639839d3687d5f
+  contract_sha256: e49a8e7dfe8037a7057cc6e88f3aa3e83c9c28e9f727de521257c9a80ede9736
+  module_closure:
+  - module: FabricCompletion
+    path: breadth-tasks/azure-fabric-completion-recovery/upstream/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla
+    upstream_path: cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla
+    sha256: 6aa01cc01ec2ada301fd0b259fe1274730831da6f364f8dfe63daf200db00aa6
+    immutable_url: https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla
+  actions:
+  - BeginTeardown
+  - Bringup
+  - DeliverCqeNonZc(i)
+  - DeliverFirstCqeZc(i)
+  - DeliverLate(lc)
+  - DeliverSecondCqeZc(i)
+  - FailRequest(i)
+  - FinishTeardown
+  - Issue(i, k)
+  - Reconnect
+  - Recycle(i)
+  operators:
+  - BoundedInflight
+  - EventualCompletion
+  - ExactlyOnceCompletion
+  - Fairness
+  - GenerationDetectable
+  - Init
+  - Next
+  - NoCompletionOnDown
+  - RingCorrelation
+  - SendZcBufferSafety
+  - Spec
+  - StateConstraint
+  - TypeOK
+  output_sha256: 23ea8f6e4493caf1b02c85b37b07afeb4813ac01cc2f551bc1cba562a658722a
+- task_id: bounded-blocking-queue
+  contract_path: breadth-tasks/bounded-blocking-queue/semantic-contract.yaml
+  output_path: breadth-tasks/bounded-blocking-queue/observable-interface.yaml
+  classification: unresolved
+  reason: ambiguous_interface_label:actions/helpers
+- task_id: bounded-btree-operations
+  contract_path: breadth-tasks/bounded-btree-operations/semantic-contract.yaml
+  output_path: breadth-tasks/bounded-btree-operations/observable-interface.yaml
+  classification: unresolved
+  reason: ambiguous_action_definition:GetReq/1
+- task_id: btree-key-value-store-core
+  contract_path: breadth-tasks/btree-key-value-store-core/semantic-contract.yaml
+  output_path: breadth-tasks/btree-key-value-store-core/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/btree-key-value-store-core/PROMPT.md
+  prompt_section_sha256: ea1a47916825e6bd1e40243c111ac3712344211ce5e0ccf8fc0239ec79fe9fc4
+  contract_sha256: a6281d6a0f5ff02dd5ea2cb239c429f075c56f06dc833eef5b2e1db96a1c04a9
+  module_closure:
+  - module: kvstore
+    path: breadth-tasks/btree-key-value-store-core/upstream/specifications/btree/kvstore.tla
+    upstream_path: specifications/btree/kvstore.tla
+    sha256: c1131a8591f91c110f2a739dc91d20564542ac6f201d5b76be581e485cfbb376
+    immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/btree/kvstore.tla
+  actions:
+  - DeleteReq(key)
+  - DeleteResp
+  - GetReq(key)
+  - GetResp
+  - InsertReq(key, val)
+  - InsertResp
+  - UpdateReq(key, val)
+  - UpdateResp
+  operators:
+  - Absent(key)
+  - Init
+  - Next
+  - Ops
+  - Present(key)
+  - Spec
+  - TypeOK
+  output_sha256: a41e6431e18e2a856097552b82b89860e0bb5105f7425ce2e34ab8d1515cf5ab
+- task_id: byzantine-paxos-consensus
+  contract_path: breadth-tasks/byzantine-paxos-consensus/semantic-contract.yaml
+  output_path: breadth-tasks/byzantine-paxos-consensus/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/byzantine-paxos-consensus/prompt.md
+  prompt_section_sha256: 4760f4a56cb90a3474458eff21de6672ad1bd4b2b222eb65030cfacf12c9090f
+  contract_sha256: da0d8a4cfbf0a55585520d2a1f69535635bd8125b7e2448f7a37e97c3e7badd5
+  module_closure:
+  - module: Consensus
+    path: breadth-tasks/byzantine-paxos-consensus/upstream/specifications/byzpaxos/Consensus.tla
+    upstream_path: specifications/byzpaxos/Consensus.tla
+    sha256: 5b877e93b31c982e80b1443127bc2c50c090d7f8d729d468f3b42849315205bf
+    immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/byzpaxos/Consensus.tla
+  actions: []
+  operators:
+  - Init
+  - Inv
+  - LiveSpec
+  - Next
+  - Spec
+  - Success
+  - TypeOK
+  output_sha256: b9b63d3d89085e59adadd54341f5ec2811edf7fee79d01e3c1fecc1ecca0a62d
+- task_id: ccf-multi-node-consistency
+  contract_path: breadth-tasks/ccf-multi-node-consistency/semantic-contract.yaml
+  output_path: breadth-tasks/ccf-multi-node-consistency/observable-interface.yaml
+  classification: unresolved
+  reason: missing_operator_definition:Next/0
+- task_id: ccf-raft-model-checking
+  contract_path: breadth-tasks/ccf-raft-model-checking/semantic-contract.yaml
+  output_path: breadth-tasks/ccf-raft-model-checking/observable-interface.yaml
+  classification: unresolved
+  reason: no_explicit_action_or_operator_labels
+- task_id: chameneos-concurrency-game
+  contract_path: breadth-tasks/chameneos-concurrency-game/semantic-contract.yaml
+  output_path: breadth-tasks/chameneos-concurrency-game/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/chameneos-concurrency-game/prompt.md
+  prompt_section_sha256: ba209517c6932aa673b32cd7685d5aa9035b95c4e450b74b2e5e1db918866234
+  contract_sha256: b56bdb99af400f4622248a37d74dd998db53b0e6e87bab25c66525828491e668
+  module_closure:
+  - module: Chameneos
+    path: breadth-tasks/chameneos-concurrency-game/upstream/specifications/Chameneos/Chameneos.tla
+    upstream_path: specifications/Chameneos/Chameneos.tla
+    sha256: 0e709f85c9fd764e8410fd57201b5c0900eb5bcb881168709c2376e921b29b32
+    immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/Chameneos/Chameneos.tla
+  actions:
+  - Meet(cid)
+  operators:
+  - ChameneosID
+  - Color
+  - Complement(c1, c2)
+  - Faded
+  - Init
+  - MeetingPlaceEmpty
+  - Next
+  - Spec
+  - Sum(f, S)
+  - SumMet
+  - TypeOK
+  output_sha256: 83e8a49d1d5569272127763a5c5bcdef9a34d7a4ab5236b5b653ea32545f23b3
+- task_id: chang-roberts-apalache-instance
+  contract_path: breadth-tasks/chang-roberts-apalache-instance/semantic-contract.yaml
+  output_path: breadth-tasks/chang-roberts-apalache-instance/observable-interface.yaml
+  classification: unresolved
+  reason: no_explicit_action_or_operator_labels
+- task_id: chang-roberts-ring-election-checker
+  contract_path: breadth-tasks/chang-roberts-ring-election-checker/semantic-contract.yaml
+  output_path: breadth-tasks/chang-roberts-ring-election-checker/observable-interface.yaml
+  classification: unresolved
+  reason: non_signature_code_span:<<1
+- task_id: cigarette-smokers-synchronization
+  contract_path: breadth-tasks/cigarette-smokers-synchronization/semantic-contract.yaml
+  output_path: breadth-tasks/cigarette-smokers-synchronization/observable-interface.yaml
+  classification: unresolved
+  reason: missing_operator_definition:OffersAssumption/0
+- task_id: dijkstra-mutual-exclusion
+  contract_path: breadth-tasks/dijkstra-mutual-exclusion/semantic-contract.yaml
+  output_path: breadth-tasks/dijkstra-mutual-exclusion/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/dijkstra-mutual-exclusion/prompt.md
+  prompt_section_sha256: c744a9aed12e6adee1559935dda8535cb9d3eb6fb09bc90733fb7d4b86710158
+  contract_sha256: d48590ba4248dbf49dbe7f69af42862c33fde538008dbcf0e19e5dcd6a39672b
+  module_closure:
+  - module: DijkstraMutex
+    path: breadth-tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/DijkstraMutex.tla
+    upstream_path: specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/DijkstraMutex.tla
+    sha256: b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d
+    immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/DijkstraMutex.tla
+  - module: MC
+    path: breadth-tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.tla
+    upstream_path: specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.tla
+    sha256: 592100b6baef4ec24cca79c97bdb5c7b83e7f7b7f2174b7a12a3591c69a6786c
+    immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.tla
+  actions:
+  - Li0(self)
+  - Li1(self)
+  - Li2(self)
+  - Li3a(self)
+  - Li3b(self)
+  - Li3c(self)
+  - Li3d(self)
+  - Li4a(self)
+  - Li4b(self)
+  - Li5(self)
+  - Li6(self)
+  - P(self)
+  - cs(self)
+  - ncs(self)
+  operators:
+  - DeadlockFree
+  - DeadlockFreedom
+  - Init
+  - LSpec
+  - MutualExclusion
+  - Next
+  - ProcSet
+  - Spec
+  - StarvationFree
+  output_sha256: 99fae1330ed3111310246f92190ef51db6bcfdcf6504063d757d80e9eaef7899
+- task_id: dining-philosophers
+  contract_path: breadth-tasks/dining-philosophers/semantic-contract.yaml
+  output_path: breadth-tasks/dining-philosophers/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/dining-philosophers/prompt.md
+  prompt_section_sha256: 5d13827b23380953edcb7429267a07ef089171c66579474a863d1bd4b4410552
+  contract_sha256: 193c44cabf33ef8dd3cef235cd2a86f1fbeae2714e1dc73ae0ab02a5f5502298
+  module_closure:
+  - module: DiningPhilosophers
+    path: breadth-tasks/dining-philosophers/upstream/specifications/DiningPhilosophers/DiningPhilosophers.tla
+    upstream_path: specifications/DiningPhilosophers/DiningPhilosophers.tla
+    sha256: 2290c338922895e78990171ce5a5bfe80c9470bd5c9bb1ff8f58ed1563f6d4ff
+    immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/DiningPhilosophers/DiningPhilosophers.tla
+  actions:
+  - Eat(self)
+  - Loop(self)
+  - Philosopher(self)
+  - Think(self)
+  operators:
+  - BothForksAreClean(p)
+  - CanEat(p)
+  - ExclusiveAccess
+  - Init
+  - IsHoldingBothForks(p)
+  - LeftFork(p)
+  - LeftPhilosopher(p)
+  - Next
+  - NobodyStarves
+  - ProcSet
+  - RightFork(p)
+  - RightPhilosopher(p)
+  - ShareFork(p, q)
+  - Spec
+  - TypeOK
+  output_sha256: d55a7ac11dc6c43c232b00bb3f12c4829725af0da70d3025f2d99c6c3091e923
+- task_id: distributed-spanning-tree
+  contract_path: breadth-tasks/distributed-spanning-tree/semantic-contract.yaml
+  output_path: breadth-tasks/distributed-spanning-tree/observable-interface.yaml
+  classification: unresolved
+  reason: ambiguous_interface_label:operators/actions
+- task_id: ewd426-self-stabilizing-token-ring
+  contract_path: breadth-tasks/ewd426-self-stabilizing-token-ring/semantic-contract.yaml
+  output_path: breadth-tasks/ewd426-self-stabilizing-token-ring/observable-interface.yaml
+  classification: unresolved
+  reason: ambiguous_interface_label:operators/actions
+- task_id: ewd840-apalache-instance
+  contract_path: breadth-tasks/ewd840-apalache-instance/semantic-contract.yaml
+  output_path: breadth-tasks/ewd840-apalache-instance/observable-interface.yaml
+  classification: unresolved
+  reason: no_explicit_action_or_operator_labels
+- task_id: ewd840-ring-termination
+  contract_path: breadth-tasks/ewd840-ring-termination/semantic-contract.yaml
+  output_path: breadth-tasks/ewd840-ring-termination/observable-interface.yaml
+  classification: unresolved
+  reason: ambiguous_interface_label:actions/combinators
+- task_id: hazmat-secret-store-recovery
+  contract_path: breadth-tasks/hazmat-secret-store-recovery/semantic-contract.yaml
+  output_path: breadth-tasks/hazmat-secret-store-recovery/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/hazmat-secret-store-recovery/prompt.md
+  prompt_section_sha256: 4bdb57ef9af1fa1c6f3289731ea8059ca265432a45fe7d622650bd7db0c90542
+  contract_sha256: 2ca8c573688c408626c8bd9e894c3b4ee230784ef1f3d82eabef12c110ff33f3
+  module_closure:
+  - module: MC_SecretStoreRecovery
+    path: breadth-tasks/hazmat-secret-store-recovery/upstream/tla/MC_SecretStoreRecovery.tla
+    upstream_path: tla/MC_SecretStoreRecovery.tla
+    sha256: 4d364536235dfc06b0b925a7f459fde565570369fb9bd64c494deb8814be5a4e
+    immutable_url: https://github.com/dredozubov/hazmat/blob/34e57a3e5ab3edad462a70b191c5032832c2d206/tla/MC_SecretStoreRecovery.tla
+  actions:
+  - BeginHarvest(h)
+  - BeginLaunch(h)
+  - BeginRecover
+  - Crash
+  - ExternalStoreUpdate(h, v)
+  - FinishRecover
+  - Harvest(h)
+  - MaterializeAbsent(h)
+  - MaterializeStored(h)
+  - RecoverOne(h)
+  - RemoveAgentCopy(h)
+  - Stutter
+  - ToolLogout(h)
+  - ToolRefresh(h, v)
+  - ToolRefreshKeychain(h, v)
+  operators:
+  - AgentKeychainNeverBothLive
+  - CleanRecoveredStateHasNoAgentResidue
+  - CleanRecoveredStateKeepsLatestHostOwned
+  - IdleClearsSessionBaseline
+  - Init
+  - LatestValueNeverSilentlyLost
+  - LaunchOnlyAfterRecovery
+  - Next
+  - NoCrossHarnessAgentExposure
+  - Spec
+  - TypeOK
+  output_sha256: 8a0d0912a458b679c6a0bab3acd692141a9c657884c002013b0e3abf9fc177ee
+- task_id: kame-atomic-shared-orphan-chain
+  contract_path: breadth-tasks/kame-atomic-shared-orphan-chain/semantic-contract.yaml
+  output_path: breadth-tasks/kame-atomic-shared-orphan-chain/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/kame-atomic-shared-orphan-chain/prompt.md
+  prompt_section_sha256: 0fead2f5ffa03b5bbb2c5aa920ad35e28887136901b02d29df059ce3ddfe0dcf
+  contract_sha256: bf6fb8121768a26ba505664640059e82144417b0bad7ab14d55474bf79177b94
+  module_closure:
+  - module: OrphanChain_atomicshared
+    path: breadth-tasks/kame-atomic-shared-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared.tla
+    upstream_path: kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared.tla
+    sha256: 5089dc0a67a22813f034e561c3b7750b5c8c0c812d011e45a9fe523c1e6d973d
+    immutable_url: https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared.tla
+  actions:
+  - Free(n)
+  - HeadAdvance
+  - Push(n)
+  - Release(n)
+  - Revive(n)
+  - SelfResetNext(c)
+  - SweepRelink(p)
+  operators:
+  - ChainIn(n)
+  - Fairness
+  - Hops(n, i)
+  - Init
+  - Inv_Acyclic
+  - Inv_HeadAlive
+  - Inv_LiveNeverReleased
+  - Inv_NoBadRelease
+  - Inv_NoDanglingNext
+  - Inv_ReleasedNoIncoming
+  - Liveness
+  - Next
+  - Nodes
+  - Spec
+  - SpecLive
+  - StructRefs(n)
+  - TypeOK
+  output_sha256: 51e38bef556953e14f952d10cd87bbdaa8411a93bf748c14fcefdd3b581c01eb
+- task_id: kame-chunk-allocation
+  contract_path: breadth-tasks/kame-chunk-allocation/semantic-contract.yaml
+  output_path: breadth-tasks/kame-chunk-allocation/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/kame-chunk-allocation/prompt.md
+  prompt_section_sha256: d96733a3ad3b22f7721fde49fdb1b0e0d9a276dc4616b4860c33501abfeafaa1
+  contract_sha256: 0e3991526141fa8b888e0ad0076a1ef091d08ef80218b8f6e66d3a757961306c
+  module_closure:
+  - module: ChunkAlloc_microscopic
+    path: breadth-tasks/kame-chunk-allocation/upstream/kamepoolalloc/tests/tlaplus/ChunkAlloc_microscopic.tla
+    upstream_path: kamepoolalloc/tests/tlaplus/ChunkAlloc_microscopic.tla
+    sha256: be943f79ab63ea755f7d667ef28f659a55e95fa398b0cc01cd73300c7bef687b
+    immutable_url: https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/tests/tlaplus/ChunkAlloc_microscopic.tla
+  actions:
+  - A_BumpCount(t)
+  - A_CAS(t)
+  - A_Done(t)
+  - A_PickBit(t)
+  - A_ReadFlags(t)
+  - F_CrossEnqueue(u)
+  - F_CrossEnqueueDone(u)
+  - F_FlushBit(u)
+  - F_FlushCheckRel(u)
+  - F_OwnerPush(t)
+  - F_OwnerPushDone(t)
+  - O_OwnerExit(t)
+  - O_OwnerExitCheck(t)
+  - O_OwnerRelease(t)
+  - X_Reclaim(t)
+  operators:
+  - BitsInWord
+  - Init
+  - Inv_AtMostOneReclaim
+  - Inv_BitmapAccountedFor
+  - Inv_FlagsPackedConsistency
+  - Inv_NoDoubleClaim
+  - Inv_NoUseAfterReclaim
+  - Next
+  - NumNonZeroWords(set)
+  - PCs
+  - Quiescent
+  - Slots
+  - SlotsInWord(set, w)
+  - Spec
+  - WordOf(s)
+  - Words
+  output_sha256: c4aa12da64754b8441f0cf9789d9e12ab339cf0cc9442ba863f28cd571101266
+- task_id: kame-chunk-claim-publication
+  contract_path: breadth-tasks/kame-chunk-claim-publication/semantic-contract.yaml
+  output_path: breadth-tasks/kame-chunk-claim-publication/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/kame-chunk-claim-publication/prompt.md
+  prompt_section_sha256: f1bc8008ecc32c6fe01e4bd916a9336f427f871e0aa2b5b2dea625180232f2b2
+  contract_sha256: a636e5abf8ef8b4fbc25bee7aecebe3281238eee8067acf253b1f5e9e5516af5
+  module_closure:
+  - module: ChunkClaim
+    path: breadth-tasks/kame-chunk-claim-publication/upstream/kamepoolalloc/tests/tlaplus/ChunkClaim.tla
+    upstream_path: kamepoolalloc/tests/tlaplus/ChunkClaim.tla
+    sha256: 372ea1c7a3c046524055d0ef7dd1446c099b9366534a10333810e2a27ab54982
+    immutable_url: https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/tests/tlaplus/ChunkClaim.tla
+  actions:
+  - CasPost(p)
+  - CasPre(p)
+  - GiveUp(p)
+  - ScanChoose(p)
+  - Terminating
+  - WriteBackoffPre(p)
+  operators:
+  - BackoffConsistent
+  - CUof
+  - Done
+  - FREE
+  - Init
+  - LookupBase(u)
+  - LookupResolvesOwner
+  - MaxCU
+  - NUnits
+  - Next
+  - NoOverlap
+  - Procs
+  - Range(b, cu)
+  - RangeFree(b, cu)
+  - Spec
+  - TypeOK
+  - Units
+  - ValidBase(p, b)
+  output_sha256: d5f94eb3cc8f1d5604ccdeb125499f7d70368f52faf7bb5ae5956ac17747c247
+- task_id: kame-chunk-recycle-microscopic
+  contract_path: breadth-tasks/kame-chunk-recycle-microscopic/semantic-contract.yaml
+  output_path: breadth-tasks/kame-chunk-recycle-microscopic/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/kame-chunk-recycle-microscopic/prompt.md
+  prompt_section_sha256: d90192d6a05ac4631ebfde903e3d97d4f2b7ce36f0163ced2d366e3a820df8c5
+  contract_sha256: 05fd4d8a13e1313014a32872ff43be80390231f8f9c238ebb35c5d0374a9bbc4
+  module_closure:
+  - module: ChunkRecycle_microscopic
+    path: breadth-tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla
+    upstream_path: kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla
+    sha256: 8cad8e2b618abcb3bf8a70398b3a4b3731c7c7c68ab02e625c336b879b07710f
+    immutable_url: https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla
+  actions:
+  - A_Allocate(t)
+  - D_LoadBack(t)
+  - D_LoadPal(t)
+  - D_Resolve(t)
+  - D_Start(t)
+  - R_Reclaim(t)
+  operators:
+  - ChunkBaseUnits
+  - Init
+  - Inv_BackOffPointsToBase
+  - Inv_LiveSlotImpliesClaimed
+  - Inv_NoStaleRead
+  - Next
+  - ReclaimableBase(u)
+  - SpanFree(u, span)
+  - Spec
+  - Units
+  output_sha256: 97f9fb78fae146cf1cdc6870ca4c99e1bdb6ad5be944c05a374398f75e1cb2cc
+- task_id: kame-orphan-chain-adoption
+  contract_path: breadth-tasks/kame-orphan-chain-adoption/semantic-contract.yaml
+  output_path: breadth-tasks/kame-orphan-chain-adoption/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/kame-orphan-chain-adoption/prompt.md
+  prompt_section_sha256: 08b4429f69bed5864736fe2c7874fdce770e7787b64821c769600701dfb4963e
+  contract_sha256: 61a15d10edf3ec8cd98a172ea42c066065faa8d0cdff63ab22db1c269818c2cd
+  module_closure:
+  - module: OrphanChain_adopt
+    path: breadth-tasks/kame-orphan-chain-adoption/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_adopt.tla
+    upstream_path: kamepoolalloc/tests/tlaplus/OrphanChain_adopt.tla
+    sha256: 0692d0d45db76b347e7a601a87aa900c4e1438f244e557b216a2a9b6ed2ef6fa
+    immutable_url: https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/tests/tlaplus/OrphanChain_adopt.tla
+  actions:
+  - AdoptClaim(n)
+  - AdoptDropRef(n)
+  - AdoptPop(n)
+  - Alloc(n)
+  - Free(n)
+  - HeadAdvance
+  - OwnerExitEmpty(n)
+  - OwnerExitNonEmpty(n)
+  - ScrubPin(n)
+  - ScrubUnlink(p)
+  - ScrubUnpin
+  operators:
+  - ChainIn(n)
+  - Hops(n, i)
+  - Init
+  - Inv_Acyclic
+  - Inv_NoBadOwnerFree
+  - Inv_NoBadRelease
+  - Inv_NoDanglingNext
+  - Inv_OwnedNotChained
+  - Inv_ReleasedNoRefs
+  - Next
+  - Nodes
+  - OwnerRefTerm(n, ownd)
+  - Refcnt(n)
+  - RefcntAt(n, h, nx, pr, sp, ownd)
+  - Spec
+  - TypeOK
+  output_sha256: 62e6668abcfcd9989676da1c830fb270c2592d4cecdcd1f009af235e0a95fe70
+- task_id: kame-separate-counts-orphan-chain
+  contract_path: breadth-tasks/kame-separate-counts-orphan-chain/semantic-contract.yaml
+  output_path: breadth-tasks/kame-separate-counts-orphan-chain/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/kame-separate-counts-orphan-chain/prompt.md
+  prompt_section_sha256: bd85286d79079fb8aba491f08ae553faafdd9766b6095eee9f6aa69cb04ed825
+  contract_sha256: d5798ff90cec2ba51915237b614139b4ad7d417561923a66216c3e51ea68d67c
+  module_closure:
+  - module: OrphanChain_pathB
+    path: breadth-tasks/kame-separate-counts-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla
+    upstream_path: kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla
+    sha256: 767fa5d246c4eed2839acd9db0dc01942fa28d908a78ae5f0eef454a63f1594b
+    immutable_url: https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla
+  actions:
+  - Adopt(n)
+  - Alloc(n)
+  - Free(n)
+  - HeadAdvance
+  - OwnerExitEmpty(n)
+  - OwnerExitNonEmpty(n)
+  - Release(n)
+  - SweepRelink(p)
+  operators:
+  - ChainIn(n)
+  - Fairness
+  - Hops(n, i)
+  - Init
+  - Inv_Acyclic
+  - Inv_HeadAlive
+  - Inv_NoBadRelease
+  - Inv_NoDanglingNext
+  - Inv_NonEmptyHasRef
+  - Inv_ReleasedNoRefs
+  - Liveness
+  - Next
+  - Nodes
+  - Refcnt(n)
+  - Spec
+  - SpecLive
+  - TypeOK
+  output_sha256: 0d38e822c8095a5ec0150f05136be938f96641695f079fd8a1d0ed033c765468
+- task_id: kame-thread-epoch-seqlock-reclamation
+  contract_path: breadth-tasks/kame-thread-epoch-seqlock-reclamation/semantic-contract.yaml
+  output_path: breadth-tasks/kame-thread-epoch-seqlock-reclamation/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/kame-thread-epoch-seqlock-reclamation/prompt.md
+  prompt_section_sha256: 5eec2c8e2595155be1b7bde50284a3bcd283e7ffacf1fe624503bfee5608c3c2
+  contract_sha256: 06128e0f0e88bb26c400ca431da7e20f2d2a82042093fbd38f68ee1298424e2a
+  module_closure:
+  - module: ChunkRecycle_threadepoch
+    path: breadth-tasks/kame-thread-epoch-seqlock-reclamation/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_threadepoch.tla
+    upstream_path: kamepoolalloc/tests/tlaplus/ChunkRecycle_threadepoch.tla
+    sha256: 17ac12408d2058ae80353b1776aa8b96857fabec15184483fddf851cb9a04ca6
+    immutable_url: https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/tests/tlaplus/ChunkRecycle_threadepoch.tla
+  actions:
+  - A_Allocate(t)
+  - D_LoadMeta(t)
+  - D_LoadPal(t)
+  - D_Resolve(t)
+  - D_Start(t)
+  - R_Reclaim(t)
+  operators:
+  - EpochValues
+  - Init
+  - Inv_BackOffInRange
+  - Inv_LiveSlotConsistent
+  - Inv_NoStaleRead
+  - Next
+  - NextLocal(t)
+  - ReclaimableBase(u)
+  - SpanFree(u, span)
+  - Spec
+  - Units
+  output_sha256: 1659328eb338d09e03b75baa9a90f5ce27450bc9aa7e23210ef533638dfd259a
+- task_id: kayadb-wal-crash-recovery
+  contract_path: breadth-tasks/kayadb-wal-crash-recovery/semantic-contract.yaml
+  output_path: breadth-tasks/kayadb-wal-crash-recovery/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/kayadb-wal-crash-recovery/prompt.md
+  prompt_section_sha256: e569f325d9ee3c890edcc6ed8fb7037e9b2c88e6dee5b20bcd3793580ff8335b
+  contract_sha256: 76d0f8205645c594a8ad68bc9a2459c1660c431ab7e8d84bad4caadf57d97606
+  module_closure:
+  - module: WalCrash
+    path: breadth-tasks/kayadb-wal-crash-recovery/upstream/spec/specs/wal/WalCrash.tla
+    upstream_path: spec/specs/wal/WalCrash.tla
+    sha256: b3756e867b132aaaa6665a4a98580bda885b7912b62574c66416a15b4e30c2e0
+    immutable_url: https://github.com/Tuntii/KayaDB/blob/4fcf14761e803a53223f40a36ac131dce831cb9c/spec/specs/wal/WalCrash.tla
+  actions:
+  - AppendVolatile
+  - CrashRecover
+  - FsyncAndAck
+  operators:
+  - Init
+  - Next
+  - RecoveredContainsNoFutureRecord
+  - RecoveredIsDurablePrefix
+  - Spec
+  - StableWithinLog
+  - StrictAckRecovered
+  - TypeOK
+  output_sha256: 6cef90ba5f0ea63ba7b0ae8c90a4aafe2bae75dcaa35dd6bfe1b91326a9c5752
+- task_id: lamport-bakery-model-checker
+  contract_path: breadth-tasks/lamport-bakery-model-checker/semantic-contract.yaml
+  output_path: breadth-tasks/lamport-bakery-model-checker/observable-interface.yaml
+  classification: unresolved
+  reason: missing_operator_definition:StateConstraint/0
+- task_id: lock-history-prophecy-refinement
+  contract_path: breadth-tasks/lock-history-prophecy-refinement/semantic-contract.yaml
+  output_path: breadth-tasks/lock-history-prophecy-refinement/observable-interface.yaml
+  classification: unresolved
+  reason: prompt_omits_contract_entrypoint
+- task_id: multiple-consumer-single-producer-queue
+  contract_path: breadth-tasks/multiple-consumer-single-producer-queue/semantic-contract.yaml
+  output_path: breadth-tasks/multiple-consumer-single-producer-queue/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/multiple-consumer-single-producer-queue/prompt.md
+  prompt_section_sha256: 367f158fcc7dafa7da917cb11e9aa1ddacc21106f3bf5bd7a377ee7ea9f98f48
+  contract_sha256: 83fdff5b031d5c2c6bf08569add1d93f36e05e647c9372017febd0014da46cd0
+  module_closure:
+  - module: MCSPQueue
+    path: breadth-tasks/multiple-consumer-single-producer-queue/upstream/tla/MCSPQueue.tla
+    upstream_path: tla/MCSPQueue.tla
+    sha256: 206f90b385ef65296d4b6515752cc4ef8e3d589f68c3a5734f92586db00e56f8
+    immutable_url: https://github.com/ubisoft/task-scheduler/blob/77e74e7b3e3c783d9c47955deadf158fcc183f39/tla/MCSPQueue.tla
+  actions:
+  - Pop(i)
+  - PopAny(i)
+  - PopCheckIdx(i)
+  - PopCheckValue(i)
+  - PopNextBlock(i)
+  - PopNextBlockLocked(i)
+  - PopNextBlockStart(i)
+  - PopNextBlockUnlock(i)
+  - PopStart(i)
+  - Push
+  - PushAny
+  - PushEnd
+  - PushFlushBlock
+  - PushFlushBlockDo
+  - PushFlushBlockEnd
+  - PushFlushBlockStart
+  - PushNextBlock
+  - PushNextBlockLocked
+  - PushNextBlockStart
+  - PushNextBlockUnlock
+  - PushPending
+  - PushPrepare
+  - PushStart
+  operators:
+  - BlockNew
+  - BlockSizeEx
+  - ConsumerInvariant
+  - ConsumerNew
+  - Init
+  - LockInvariant
+  - Next
+  - QueueInvariant
+  - Spec
+  - TerminalProperty
+  - TotalInvariant
+  output_sha256: bf6086d467fa644e62caf9b0cfe5f8e1a58fced1cde76d93fc551d3465e5966e
+- task_id: parallel-misra-reachability
+  contract_path: breadth-tasks/parallel-misra-reachability/semantic-contract.yaml
+  output_path: breadth-tasks/parallel-misra-reachability/observable-interface.yaml
+  classification: unresolved
+  reason: no_explicit_action_or_operator_labels
+- task_id: paxos-model-checker
+  contract_path: breadth-tasks/paxos-model-checker/semantic-contract.yaml
+  output_path: breadth-tasks/paxos-model-checker/observable-interface.yaml
+  classification: unresolved
+  reason: no_explicit_action_or_operator_labels
+- task_id: peterson-lock-refinement
+  contract_path: breadth-tasks/peterson-lock-refinement/semantic-contract.yaml
+  output_path: breadth-tasks/peterson-lock-refinement/observable-interface.yaml
+  classification: unresolved
+  reason: ambiguous_action_definition:cs/1
+- task_id: pingcap-distributed-transaction
+  contract_path: breadth-tasks/pingcap-distributed-transaction/semantic-contract.yaml
+  output_path: breadth-tasks/pingcap-distributed-transaction/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/pingcap-distributed-transaction/prompt.md
+  prompt_section_sha256: e33e5006be8ea23c576974efbbd365b6346ba668cca77fb6af626229930be31f
+  contract_sha256: fca6398045a0b63bf08aac143a51ee0bd7f467dcbaaec7e3be21774e5978cb22
+  module_closure:
+  - module: DistributedTransaction
+    path: breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla
+    upstream_path: DistributedTransaction/DistributedTransaction.tla
+    sha256: 19ce09ec5c10fff030ebdfa92bc9b049a86dc02aceddcbbf345640124a32c9ba
+    immutable_url: https://github.com/pingcap/tla-plus/blob/8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d/DistributedTransaction/DistributedTransaction.tla
+  - module: Test1
+    path: breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test1.tla
+    upstream_path: DistributedTransaction/Test1.tla
+    sha256: b20e6b4f545ad276c10bd932f561bdaafb8254411dca04147fa90b51d7cd3f49
+    immutable_url: https://github.com/pingcap/tla-plus/blob/8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d/DistributedTransaction/Test1.tla
+  - module: Test3
+    path: breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test3.tla
+    upstream_path: DistributedTransaction/Test3.tla
+    sha256: 0bd7c3ef73e864377b14939e2951cbffd6bff34b03ceaa7abea97b1e33687942
+    immutable_url: https://github.com/pingcap/tla-plus/blob/8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d/DistributedTransaction/Test3.tla
+  actions:
+  - ClientCommit(c)
+  - ClientLockKey(c)
+  - ClientPrewriteOptimistic(c)
+  - ClientPrewritePessimistic(c)
+  - ClientReadOptimistic(c)
+  - ServerCheckTxnStatus
+  - ServerCommit
+  - ServerLockKey
+  - ServerPrewriteOptimistic
+  - ServerPrewritePessimistic
+  - ServerReadKey
+  - ServerResolveCommitted
+  - ServerResolveRollbacked
+  operators:
+  - AbortConsistency
+  - CommitConsistency
+  - Init
+  - MsgTsConsistency
+  - Next
+  - OptimisticReadSnapshotIsolation
+  - PessimisticReadSnapshotIsolation
+  - Spec
+  - TypeOK
+  - UniqueCommitOrAbort
+  - UniqueLockOrWrite
+  - UniqueWrite
+  - WriteConsistency
+  output_sha256: 4b0259e6545c42907904e6c9251699f51e254194965a00c637e3f365b1f5b1d6
+- task_id: poison-pill-blocking-queue
+  contract_path: breadth-tasks/poison-pill-blocking-queue/semantic-contract.yaml
+  output_path: breadth-tasks/poison-pill-blocking-queue/observable-interface.yaml
+  classification: unresolved
+  reason: ambiguous_operator_definition:Init/0
+- task_id: practical-smr-multipaxos
+  contract_path: breadth-tasks/practical-smr-multipaxos/semantic-contract.yaml
+  output_path: breadth-tasks/practical-smr-multipaxos/observable-interface.yaml
+  classification: unresolved
+  reason: no_explicit_action_or_operator_labels
+- task_id: readers-writers-lock
+  contract_path: breadth-tasks/readers-writers-lock/semantic-contract.yaml
+  output_path: breadth-tasks/readers-writers-lock/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/readers-writers-lock/prompt.md
+  prompt_section_sha256: 3a8d399527bd0c846d4b8211a7bebcc6ff93fe04ee73427949239006b33be443
+  contract_sha256: 1c3b245d13a53f9764867b1e0dbeec49f5e330aa700e70a10ce051f7ef6bf449
+  module_closure:
+  - module: MC
+    path: breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla
+    upstream_path: specifications/ReadersWriters/MC.tla
+    sha256: ebaa5772aab4758cfc62d249dcae493c60008ced982f428764212feb14a33366
+    immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ReadersWriters/MC.tla
+  - module: ReadersWriters
+    path: breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla
+    upstream_path: specifications/ReadersWriters/ReadersWriters.tla
+    sha256: 3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d
+    immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ReadersWriters/ReadersWriters.tla
+  actions:
+  - Read(actor)
+  - ReadOrWrite
+  - Stop
+  - StopActivity(actor)
+  - TryRead(actor)
+  - TryWrite(actor)
+  - Write(actor)
+  operators:
+  - Actors
+  - Fairness
+  - Init
+  - Liveness
+  - Next
+  - Safety
+  - Spec
+  - ToSet(s)
+  - TypeOK
+  - WaitingToRead
+  - WaitingToWrite
+  - read(s)
+  - write(s)
+  output_sha256: b645824ff3101aa5c3ef0c33cbb43e299d22a76ea2a15fa9f693c9a56ea87044
+- task_id: resource-allocator-implementation
+  contract_path: breadth-tasks/resource-allocator-implementation/semantic-contract.yaml
+  output_path: breadth-tasks/resource-allocator-implementation/observable-interface.yaml
+  classification: unresolved
+  reason: ambiguous_action_definition:Allocate/2
+- task_id: reusable-thread-barrier-core
+  contract_path: breadth-tasks/reusable-thread-barrier-core/semantic-contract.yaml
+  output_path: breadth-tasks/reusable-thread-barrier-core/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/reusable-thread-barrier-core/PROMPT.md
+  prompt_section_sha256: 21388e70ae85aa93fa21aee2ae11ddcc89ece5f557865010299eae0689132016
+  contract_sha256: b32590f71b9a2124f45257173e5169c787bc918a59e4708771fb5aa37900b3d5
+  module_closure:
+  - module: Barrier
+    path: breadth-tasks/reusable-thread-barrier-core/upstream/specifications/barriers/Barrier.tla
+    upstream_path: specifications/barriers/Barrier.tla
+    sha256: e4a28b2900e3769602e700c3d474e5ac2147a1187ce80ef2f365a029abc5c220
+    immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/barriers/Barrier.tla
+  actions:
+  - b0(self)
+  - b1
+  operators:
+  - BarrierProperty
+  - Init
+  - Next
+  - ProcSet
+  - Spec
+  - TypeOK
+  output_sha256: e65ce990a12fb5ba05e0e45526eb7b5ceaa1c6831184225eb995993817bedcdc
+- task_id: spanning-algorithm-checker
+  contract_path: breadth-tasks/spanning-algorithm-checker/semantic-contract.yaml
+  output_path: breadth-tasks/spanning-algorithm-checker/observable-interface.yaml
+  classification: unresolved
+  reason: no_explicit_action_or_operator_labels
+- task_id: spanning-tree-all-topologies
+  contract_path: breadth-tasks/spanning-tree-all-topologies/semantic-contract.yaml
+  output_path: breadth-tasks/spanning-tree-all-topologies/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/spanning-tree-all-topologies/prompt.md
+  prompt_section_sha256: 12bbcee4ef89217bdf21abec31ca8731f35678e6d3c977fe3cfb73e784d7dd4b
+  contract_sha256: e36eb88d9b76d7b67433415a4115d99755a7bb8084170160c6376aef8015a60f
+  module_closure:
+  - module: SpanTreeTest
+    path: breadth-tasks/spanning-tree-all-topologies/upstream/specifications/SpanningTree/SpanTreeTest.tla
+    upstream_path: specifications/SpanningTree/SpanTreeTest.tla
+    sha256: 474ae020a81dc380a89b829366db79698eaaca6afb9cafb6579748d2838c6e5c
+    immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/SpanningTree/SpanTreeTest.tla
+  actions: []
+  operators:
+  - Init
+  - Liveness
+  - Nbrs(n)
+  - Next
+  - PostCondition
+  - Safety
+  - Spec
+  - TypeOK
+  output_sha256: 98d05db662ff793384efe1dec1b9b819a814d3ffe9e3780478cd19db2e0814f9
+- task_id: spanning-tree-topology
+  contract_path: breadth-tasks/spanning-tree-topology/semantic-contract.yaml
+  output_path: breadth-tasks/spanning-tree-topology/observable-interface.yaml
+  classification: unresolved
+  reason: no_explicit_action_or_operator_labels
+- task_id: split-waitset-blocking-queue
+  contract_path: breadth-tasks/split-waitset-blocking-queue/semantic-contract.yaml
+  output_path: breadth-tasks/split-waitset-blocking-queue/observable-interface.yaml
+  classification: unresolved
+  reason: action_operator_overlap:Get,NotifyOther,Put,Wait
+- task_id: synchronous-termination-abstraction
+  contract_path: breadth-tasks/synchronous-termination-abstraction/semantic-contract.yaml
+  output_path: breadth-tasks/synchronous-termination-abstraction/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/synchronous-termination-abstraction/PROMPT.md
+  prompt_section_sha256: 6b345af0dc7bb81b127ea1541b4002bf7d6e1bf9c90cd62f96f416b057369631
+  contract_sha256: 393afbd1c20d9bd406fdfccfc5c0856126ae7c539d1eff606694c595b0e7960d
+  module_closure:
+  - module: SyncTerminationDetection
+    path: breadth-tasks/synchronous-termination-abstraction/upstream/specifications/ewd840/SyncTerminationDetection.tla
+    upstream_path: specifications/ewd840/SyncTerminationDetection.tla
+    sha256: 3626ab87e7431a7c07cf0f92b442fdf38363e6d7a9928f2391476c54a1e4fb2e
+    immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd840/SyncTerminationDetection.tla
+  actions:
+  - DetectTermination
+  - Terminate(i)
+  - Wakeup(i, j)
+  operators:
+  - Init
+  - Liveness
+  - Next
+  - Quiescence
+  - Spec
+  - TDCorrect
+  - TypeOK
+  output_sha256: 40ba31d4b3bf1825db82a427e95cb292194294614a5426c9e02fc2f0bc0207da
+- task_id: synchronous-termination-apalache-instance
+  contract_path: breadth-tasks/synchronous-termination-apalache-instance/semantic-contract.yaml
+  output_path: breadth-tasks/synchronous-termination-apalache-instance/observable-interface.yaml
+  classification: unresolved
+  reason: no_explicit_action_or_operator_labels
+- task_id: teaching-concurrency-simple-regular
+  contract_path: breadth-tasks/teaching-concurrency-simple-regular/semantic-contract.yaml
+  output_path: breadth-tasks/teaching-concurrency-simple-regular/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/teaching-concurrency-simple-regular/prompt.md
+  prompt_section_sha256: 8b57db18bc6f888119f86d0615e54842f6c358d440951b44ac0b7bd216502441
+  contract_sha256: 837a8d77e34dfd190c45940302ae247d88c445b2437dd92838e909074b1b27cf
+  module_closure:
+  - module: SimpleRegular
+    path: breadth-tasks/teaching-concurrency-simple-regular/upstream/specifications/TeachingConcurrency/SimpleRegular.tla
+    upstream_path: specifications/TeachingConcurrency/SimpleRegular.tla
+    sha256: bf3872f04d71f7b80fcb55cecd07bf1b38fac3861fbb3452eb179c593c1bcdb5
+    immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/TeachingConcurrency/SimpleRegular.tla
+  actions:
+  - Terminating
+  - a1(self)
+  - a2(self)
+  - b(self)
+  - proc(self)
+  operators:
+  - Init
+  - Inv
+  - Next
+  - PCorrect
+  - Spec
+  - Termination
+  - TypeOK
+  output_sha256: 472f837979b7e883430ac17b5fc8c7df5744d0f25c10e25444fd74210c5a2faa
+- task_id: two-phase-commit-protocol
+  contract_path: breadth-tasks/two-phase-commit-protocol/semantic-contract.yaml
+  output_path: breadth-tasks/two-phase-commit-protocol/observable-interface.yaml
+  classification: unresolved
+  reason: missing_operator_definition:Init/0
+- task_id: voucher-transaction-lifecycle
+  contract_path: breadth-tasks/voucher-transaction-lifecycle/semantic-contract.yaml
+  output_path: breadth-tasks/voucher-transaction-lifecycle/observable-interface.yaml
+  classification: unresolved
+  reason: missing_operator_definition:Init/0
+- task_id: vsr-revisited
+  contract_path: breadth-tasks/vsr-revisited/semantic-contract.yaml
+  output_path: breadth-tasks/vsr-revisited/observable-interface.yaml
+  classification: unresolved
+  reason: no_explicit_action_or_operator_labels
+- task_id: vsr-view-change-assume-new-view-change
+  contract_path: breadth-tasks/vsr-view-change-assume-new-view-change/semantic-contract.yaml
+  output_path: breadth-tasks/vsr-view-change-assume-new-view-change/observable-interface.yaml
+  classification: unresolved
+  reason: no_explicit_action_or_operator_labels
+- task_id: vsr-view-change-incremental-resend
+  contract_path: breadth-tasks/vsr-view-change-incremental-resend/semantic-contract.yaml
+  output_path: breadth-tasks/vsr-view-change-incremental-resend/observable-interface.yaml
+  classification: unresolved
+  reason: no_explicit_action_or_operator_labels
+- task_id: yoyo-election-all-graphs
+  contract_path: breadth-tasks/yoyo-election-all-graphs/semantic-contract.yaml
+  output_path: breadth-tasks/yoyo-election-all-graphs/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/yoyo-election-all-graphs/prompt.md
+  prompt_section_sha256: 92039286356a2552c655d6ea703f087f4b1657f845fea8b4faaeb43a642f0f73
+  contract_sha256: b41d7401dfbf51312f442306d469932de86a31a13eb8b417501865177fd84096
+  module_closure:
+  - module: YoYoAllGraphs
+    path: breadth-tasks/yoyo-election-all-graphs/upstream/specifications/YoYo/YoYoAllGraphs.tla
+    upstream_path: specifications/YoYo/YoYoAllGraphs.tla
+    sha256: 20cd0e15e4644f7f320eb598ed4b769ff406e2a2598c47bb897630afa4bca3d4
+    immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/YoYo/YoYoAllGraphs.tla
+  actions:
+  - Down(n)
+  - DownOther(n)
+  - DownSource(n)
+  - Up(n)
+  - UpOther(n)
+  - UpSource(n)
+  operators:
+  - Edges
+  - FinishIffTerminated
+  - Init
+  - Liveness
+  - Messages
+  - Min(S)
+  - MoreThanOneSource
+  - NeighborInv
+  - Next
+  - Nodes
+  - Spec
+  - Termination
+  - TypeOK
+  - downMsg(s, v)
+  - kind(n)
+  - upMsg(s, r, p)
+  output_sha256: 3337491a685536bdaf56724664a08e0fa42841056b87032d3f00213ab6235476
+- task_id: yoyo-election-with-pruning
+  contract_path: breadth-tasks/yoyo-election-with-pruning/semantic-contract.yaml
+  output_path: breadth-tasks/yoyo-election-with-pruning/observable-interface.yaml
+  classification: unresolved
+  reason: no_explicit_action_or_operator_labels
+- task_id: yoyo-election-without-pruning
+  contract_path: breadth-tasks/yoyo-election-without-pruning/semantic-contract.yaml
+  output_path: breadth-tasks/yoyo-election-without-pruning/observable-interface.yaml
+  classification: unresolved
+  reason: no_explicit_action_or_operator_labels

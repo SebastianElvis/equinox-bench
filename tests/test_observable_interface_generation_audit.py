@@ -1,0 +1,70 @@
+from __future__ import annotations
+
+import importlib.util
+import subprocess
+from pathlib import Path
+
+import yaml
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / "scripts/build_observable_interface_audit.py"
+AUDIT = ROOT / "registry/observable-interface-generation-audit-v1.yaml"
+
+
+def load_module():
+    spec = importlib.util.spec_from_file_location("interface_audit", SCRIPT)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_observable_interface_audit_is_deterministic_and_complete() -> None:
+    subprocess.run(
+        [str(ROOT / ".venv/bin/python"), str(SCRIPT), "--check"],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    audit = yaml.safe_load(AUDIT.read_text(encoding="utf-8"))
+    summary = audit["summary"]
+    assert summary["semantic_contract_tasks"] == 63
+    assert sum(
+        summary[key]
+        for key in (
+            "automatic_exact",
+            "preexisting_interface_preserved",
+            "unresolved",
+        )
+    ) == 63
+    assert summary["automatic_exact"] == 29
+    assert summary["preexisting_interface_preserved"] == 1
+    assert summary["unresolved"] == 33
+    assert [item["task_id"] for item in audit["tasks"]] == sorted(
+        item["task_id"] for item in audit["tasks"]
+    )
+
+
+def test_ambiguous_prompt_labels_fail_closed() -> None:
+    module = load_module()
+    section = "\n- Operators/actions: `Init`, `Next`, `Step(i)`\n"
+    try:
+        module.prompt_symbols(section)
+    except ValueError as error:
+        assert str(error) == "ambiguous_interface_label:operators/actions"
+    else:
+        raise AssertionError("ambiguous combined label was accepted")
+
+
+def test_generated_records_pin_unique_source_name_and_arity() -> None:
+    audit = yaml.safe_load(AUDIT.read_text(encoding="utf-8"))
+    exact = [
+        item for item in audit["tasks"] if item["classification"] == "automatic_exact"
+    ]
+    for record in exact:
+        assert record["output_sha256"]
+        assert record["module_closure"]
+        assert "Init" in {value.split("(", 1)[0] for value in record["operators"]}
+        assert "Next" in {value.split("(", 1)[0] for value in record["operators"]}
