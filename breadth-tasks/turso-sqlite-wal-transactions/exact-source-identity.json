@@ -4,13 +4,13 @@
   "execution": {
     "all_parser_supported_surfaces": false,
     "audited_config_binding_retry": true,
-    "audited_configured_spec_alias_retry": false,
-    "audited_exact_config_semantics": false,
+    "audited_configured_spec_alias_retry": true,
+    "audited_exact_config_semantics": true,
     "audited_nullary_model_value_override_retry": false,
     "audited_nullary_self_override_retry": false,
     "audited_timeout_retry": false,
     "config_binding_policy": "audited_source_grounded_config_bindings_v1",
-    "configured_spec_alias_policy": "disabled",
+    "configured_spec_alias_policy": "source_grounded_configured_spec_alias_v1",
     "docker_image": "tla-agent-bench:semantic-current",
     "network": "none",
     "nullary_operator_override_policy": "disabled",
@@ -22,7 +22,7 @@
   },
   "generated_at": "2026-07-22",
   "official_pass": null,
-  "probe_version": "task-local-turso-config-binding-v2",
+  "probe_version": "task-local-turso-exact-config-v3",
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
@@ -33,12 +33,12 @@
     "exclude_report_sha256": null,
     "excluded_task_ids": [],
     "explicit_task_ids": null,
-    "frozen_input": "breadth-tasks/turso-sqlite-wal-transactions/exact-source-identity-preflight.json",
-    "frozen_input_sha256": "991cf3e2278521a9a7c76474217f0158b205724383fac79e84458fd6f81f8de2",
+    "frozen_input": "breadth-tasks/turso-sqlite-wal-transactions/exact-source-identity.json",
+    "frozen_input_sha256": "9a01398ce80bdaf941586fbc441779a26890061161423c1268908329c5e5ffb1",
     "frozen_task_ids": [
       "turso-sqlite-wal-transactions"
     ],
-    "init_next_resolution_policy": "textual_root_definitions_only",
+    "init_next_resolution_policy": "source_grounded_configured_spec_alias_v1",
     "operator_export_candidate_rank_limit": null,
     "order": [
       "source_bytes",
@@ -58,6 +58,14 @@
   },
   "tasks": [
     {
+      "candidate_action_constraints": [],
+      "candidate_init_operator_path": [
+        "Init"
+      ],
+      "candidate_next_operator_path": [
+        "Next"
+      ],
+      "candidate_state_constraints": [],
       "classification": "pass",
       "config_binding_evidence": {
         "assignments": [
@@ -145,6 +153,65 @@
       "config_sha256": "748548a8dbf229fbda684b31f318206ea3b8067d1cd91dd9c4e91b8b5bffb775",
       "config_upstream_path": "tlaplus/sqlite-tx/SqliteTx.cfg",
       "configured_behavior_substitutions": {},
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/tlaplus/sqlite-tx/SqliteTx.cfg",
+          "sha256": "748548a8dbf229fbda684b31f318206ea3b8067d1cd91dd9c4e91b8b5bffb775",
+          "specification": {
+            "directive_line": 3,
+            "line": 3,
+            "name": "Spec",
+            "name_line": 3,
+            "text": "SPECIFICATION Spec"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 8687,
+            "local_path": "breadth-tasks/turso-sqlite-wal-transactions/upstream/tlaplus/sqlite-tx/SqliteTx.tla",
+            "module": "SqliteTx",
+            "sha256": "da8e612d99010b069a971a4a5029c6cfacb97c4c98590c6db2724f546268533e"
+          }
+        ],
+        "operators": {
+          "init": {
+            "module": "SqliteTx",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 103,
+            "source_path": "breadth-tasks/turso-sqlite-wal-transactions/upstream/tlaplus/sqlite-tx/SqliteTx.tla",
+            "source_sha256": "da8e612d99010b069a971a4a5029c6cfacb97c4c98590c6db2724f546268533e",
+            "source_text": "Init =="
+          },
+          "next": {
+            "module": "SqliteTx",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 190,
+            "source_path": "breadth-tasks/turso-sqlite-wal-transactions/upstream/tlaplus/sqlite-tx/SqliteTx.tla",
+            "source_sha256": "da8e612d99010b069a971a4a5029c6cfacb97c4c98590c6db2724f546268533e",
+            "source_text": "Next =="
+          }
+        },
+        "root": {
+          "module": "SqliteTx",
+          "source_path": "breadth-tasks/turso-sqlite-wal-transactions/upstream/tlaplus/sqlite-tx/SqliteTx.tla",
+          "source_sha256": "da8e612d99010b069a971a4a5029c6cfacb97c4c98590c6db2724f546268533e"
+        },
+        "specification_definition": {
+          "body_end_line": 201,
+          "line": 200,
+          "name": "Spec",
+          "text": "Spec == Init /\\ [][Next]_vars"
+        }
+      },
       "constants": [
         "Connections",
         "MaxVersion",
@@ -154,14 +221,14 @@
         "candidate_behavior_in_oracle": {
           "depth": 24,
           "distinct_states": 1750336,
-          "duration_seconds": 47.69751297900001,
+          "duration_seconds": 48.03301314699996,
           "states_generated": 18224257,
           "verdict": "pass"
         },
         "oracle_behavior_in_candidate": {
           "depth": 24,
           "distinct_states": 1750336,
-          "duration_seconds": 47.622887606000006,
+          "duration_seconds": 47.921003522000035,
           "states_generated": 18224257,
           "verdict": "pass"
         }
@@ -199,6 +266,12 @@
       "nullary_operator_overrides": {},
       "official_pass": null,
       "operator_export_candidate_rank": 1,
+      "oracle_init_operator_path": [
+        "Init"
+      ],
+      "oracle_next_operator_path": [
+        "Next"
+      ],
       "package_path": "breadth-tasks/turso-sqlite-wal-transactions",
       "parameterized_constant_arities": {},
       "scope": {

@@ -12,7 +12,6 @@ from tla_agent_bench.io import load_model
 
 
 ROOT = Path(__file__).resolve().parents[1]
-AUDIT_PATH = ROOT / "registry/contract-scaffolding-audit.yaml"
 REPORT_PATH = (
     ROOT / "registry/declared-surface-gold-probe-smallest10.json"
 )
@@ -42,7 +41,7 @@ def records(path: Path) -> dict[str, dict]:
 
 
 def test_promoted_contracts_equal_complete_audited_source_declarations() -> None:
-    audit = records(AUDIT_PATH)
+    report = records(REPORT_PATH)
     surface = load_script("surface_audit_for_promotion", SURFACE_SCRIPT)
 
     for task_id in TASK_IDS:
@@ -51,7 +50,7 @@ def test_promoted_contracts_equal_complete_audited_source_declarations() -> None
         contract = load_model(
             package / "semantic-contract.yaml", ObservableSemanticContract
         )
-        source = (ROOT / audit[task_id]["root"]["local_path"]).read_bytes()
+        source = (ROOT / report[task_id]["source_path"]).read_bytes()
         parsed = surface.parse_top_level_surface(source)
 
         assert task.task_id == task_id
@@ -78,18 +77,18 @@ def test_promoted_scopes_are_exact_committed_probe_constant_extractions() -> Non
 
 
 def test_promoted_gold_is_an_exact_reversible_header_only_rename() -> None:
-    audit = records(AUDIT_PATH)
+    report = records(REPORT_PATH)
     probe = load_script("gold_probe_for_promotion", PROBE_SCRIPT)
 
     for task_id in TASK_IDS:
-        root = audit[task_id]["root"]
-        source = (ROOT / root["local_path"]).read_bytes()
+        root = report[task_id]
+        source = (ROOT / root["source_path"]).read_bytes()
         candidate, evidence = probe.verified_header_rename(
             source, root["module_name"]
         )
 
-        assert probe.sha256(source) == root["sha256"]
-        assert evidence["source_sha256"] == root["sha256"]
+        assert probe.sha256(source) == root["source_sha256"]
+        assert evidence["source_sha256"] == root["source_sha256"]
         assert evidence["reversible_header_only"] is True
         assert candidate != source
 

@@ -1392,6 +1392,12 @@ the entire benchmark is finished.
   depth 24; its config-only model values use the general audited adapter.
   Both task packages retain their full diagnostic-only identity reports.
   Aggregate contract and lifecycle refresh remains separate.
+- [x] Make exact identity evidence task-local and fail-closed. The lifecycle
+  builder accepts `exact-source-identity.json` only when it names its enclosing
+  task, contains one task, and declares audited exact-config semantics. CCF,
+  cactus, and Turso use this form. Cactus and Turso were rerun after the first
+  reports lacked the exact-config attestation bit; the corrected reports keep
+  the same passing state graphs and now satisfy the admission rule.
 - [ ] Thirty public development tasks completed.
 - [ ] All 150 private scored tasks are calibration-ready and release-complete.
 - [ ] Final lineage deduplication and upstream-version accounting validated.

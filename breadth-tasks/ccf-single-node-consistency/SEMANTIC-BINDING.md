@@ -24,7 +24,7 @@ TLC Tools 1.7.4 passed the complete finite comparison in both directions:
 
 The run used the network-disabled `tla-agent-bench:semantic-current` image,
 eight workers, 16 GB of memory, and a 60-second limit per direction. The
-diagnostic report is stored as `semantic-identity.json` and was generated as
+diagnostic report is stored as `exact-source-identity.json` and was generated as
 `ccf-single-node-exact-positive-v1` on 2026-07-22. The frozen report has
 SHA-256 `99e8f2a41b4539e5871fb783e0412d3e81128a7a6e1af5270d86ee1a0b3feafb`.
 This is bounded identity evidence, not an official model score and not a

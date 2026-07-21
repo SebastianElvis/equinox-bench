@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import subprocess
 from pathlib import Path
 
@@ -48,6 +49,49 @@ def test_simple_report_selection_prefers_package_local_evidence() -> None:
     }
 
     assert module._select_simple_report("sample", [current, historical]) is current
+
+
+def test_task_local_identity_report_requires_exact_matching_task(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    module = _builder_module()
+    path = "breadth-tasks/sample/exact-source-identity.json"
+    payload = {
+        "diagnostic_only": True,
+        "official_pass": None,
+        "execution": {"audited_exact_config_semantics": True},
+        "tasks": [
+            {
+                "task_id": "sample",
+                "classification": "pass",
+                "semantic_pass": True,
+                "semantic_equivalence_assessed": True,
+                "directions": {
+                    "oracle_behavior_in_candidate": {"verdict": "pass"},
+                    "candidate_behavior_in_oracle": {"verdict": "pass"},
+                },
+            }
+        ],
+    }
+    monkeypatch.setattr(
+        module,
+        "_git_head_blob",
+        lambda _root, requested: json.dumps(payload).encode()
+        if requested == path
+        else b"",
+    )
+
+    reports = module._identity_reports({path})
+    assert reports["sample"][0]["exact_config_semantics"] is True
+
+    payload["execution"]["audited_exact_config_semantics"] = False
+    with pytest.raises(ValueError, match="invalid task-local exact identity"):
+        module._identity_reports({path})
+
+    payload["execution"]["audited_exact_config_semantics"] = True
+    payload["tasks"][0]["task_id"] = "other"
+    with pytest.raises(ValueError, match="invalid task-local exact identity"):
+        module._identity_reports({path})
 
 
 def test_simple_outcome_keeps_profile_mismatch_diagnostic_only() -> None:

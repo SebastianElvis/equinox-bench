@@ -4,13 +4,13 @@
   "execution": {
     "all_parser_supported_surfaces": false,
     "audited_config_binding_retry": false,
-    "audited_configured_spec_alias_retry": false,
-    "audited_exact_config_semantics": false,
+    "audited_configured_spec_alias_retry": true,
+    "audited_exact_config_semantics": true,
     "audited_nullary_model_value_override_retry": false,
     "audited_nullary_self_override_retry": false,
     "audited_timeout_retry": false,
     "config_binding_policy": "disabled",
-    "configured_spec_alias_policy": "disabled",
+    "configured_spec_alias_policy": "source_grounded_configured_spec_alias_v1",
     "docker_image": "tla-agent-bench:semantic-current",
     "network": "none",
     "nullary_operator_override_policy": "disabled",
@@ -22,23 +22,23 @@
   },
   "generated_at": "2026-07-22",
   "official_pass": null,
-  "probe_version": "task-local-cactus-v1",
+  "probe_version": "task-local-cactus-exact-config-v2",
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
     "audit_sha256": "3827b6ccf46bd4941ffd5c1fcc1a46c672462bdebf228947ad4aec2e2fdf50c4",
-    "classification": null,
+    "classification": "high_confidence_declared_surface",
     "count": 1,
     "exclude_report": null,
     "exclude_report_sha256": null,
     "excluded_task_ids": [],
-    "explicit_task_ids": [
+    "explicit_task_ids": null,
+    "frozen_input": "breadth-tasks/cactus-double-buffer/exact-source-identity.json",
+    "frozen_input_sha256": "baa35eb2cdb66bfaca94b8e166014f7faa3a84a15fd63bc34bd31d05df32ab1f",
+    "frozen_task_ids": [
       "cactus-double-buffer"
     ],
-    "frozen_input": null,
-    "frozen_input_sha256": null,
-    "frozen_task_ids": null,
-    "init_next_resolution_policy": "textual_root_definitions_only",
+    "init_next_resolution_policy": "source_grounded_configured_spec_alias_v1",
     "operator_export_candidate_rank_limit": null,
     "order": [
       "source_bytes",
@@ -48,7 +48,7 @@
     "requires_semantic_contract_absent": true,
     "requires_verified_header_only_rename": true,
     "requires_verified_init_next": true,
-    "surface_selection_policy": "explicit_named_parser_supported_no_contract_surfaces_v1"
+    "surface_selection_policy": "high_confidence_declared_surface_only"
   },
   "summary": {
     "by_classification": {
@@ -58,10 +58,77 @@
   },
   "tasks": [
     {
+      "candidate_action_constraints": [],
+      "candidate_init_operator_path": [
+        "Init"
+      ],
+      "candidate_next_operator_path": [
+        "Next"
+      ],
+      "candidate_state_constraints": [],
       "classification": "pass",
       "config_local_path": "upstream/tla/double_buffer/original/double_buffer.cfg",
       "config_sha256": "9c7d2829e680eb15c42ee62f3c228bd436de491cef9b52f215c687a6ce63aa65",
       "config_upstream_path": "tla/double_buffer/original/double_buffer.cfg",
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/tla/double_buffer/original/double_buffer.cfg",
+          "sha256": "9c7d2829e680eb15c42ee62f3c228bd436de491cef9b52f215c687a6ce63aa65",
+          "specification": {
+            "directive_line": 1,
+            "line": 1,
+            "name": "Spec",
+            "name_line": 1,
+            "text": "SPECIFICATION Spec"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 22230,
+            "local_path": "breadth-tasks/cactus-double-buffer/upstream/tla/double_buffer/original/double_buffer.tla",
+            "module": "double_buffer",
+            "sha256": "d43b175de7fa3722b7a5476360dbd2196f1cc5e2ff0e7b36ad5d1cfb42d58e30"
+          }
+        ],
+        "operators": {
+          "init": {
+            "module": "double_buffer",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 250,
+            "source_path": "breadth-tasks/cactus-double-buffer/upstream/tla/double_buffer/original/double_buffer.tla",
+            "source_sha256": "d43b175de7fa3722b7a5476360dbd2196f1cc5e2ff0e7b36ad5d1cfb42d58e30",
+            "source_text": "Init == (* Global variables *)"
+          },
+          "next": {
+            "module": "double_buffer",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 436,
+            "source_path": "breadth-tasks/cactus-double-buffer/upstream/tla/double_buffer/original/double_buffer.tla",
+            "source_sha256": "d43b175de7fa3722b7a5476360dbd2196f1cc5e2ff0e7b36ad5d1cfb42d58e30",
+            "source_text": "Next == reader \\/ writer"
+          }
+        },
+        "root": {
+          "module": "double_buffer",
+          "source_path": "breadth-tasks/cactus-double-buffer/upstream/tla/double_buffer/original/double_buffer.tla",
+          "source_sha256": "d43b175de7fa3722b7a5476360dbd2196f1cc5e2ff0e7b36ad5d1cfb42d58e30"
+        },
+        "specification_definition": {
+          "body_end_line": 442,
+          "line": 439,
+          "name": "Spec",
+          "text": "Spec == /\\ Init /\\ [][Next]_vars"
+        }
+      },
       "constants": [
         "defaultInitValue",
         "kObjectSize",
@@ -71,14 +138,14 @@
         "candidate_behavior_in_oracle": {
           "depth": 48,
           "distinct_states": 4904,
-          "duration_seconds": 0.7880835009999885,
+          "duration_seconds": 0.8641026249999868,
           "states_generated": 13930,
           "verdict": "pass"
         },
         "oracle_behavior_in_candidate": {
           "depth": 48,
           "distinct_states": 4904,
-          "duration_seconds": 0.7889605010000196,
+          "duration_seconds": 0.796233041999983,
           "states_generated": 13930,
           "verdict": "pass"
         }
@@ -110,6 +177,12 @@
       "module_name": "double_buffer",
       "official_pass": null,
       "operator_export_candidate_rank": 1,
+      "oracle_init_operator_path": [
+        "Init"
+      ],
+      "oracle_next_operator_path": [
+        "Next"
+      ],
       "package_path": "breadth-tasks/cactus-double-buffer",
       "scope": {
         "constants_only": "CONSTANT defaultInitValue = defaultInitValue\n\\* Add statements after this line.\n\nCONSTANT kTotalIterationsCount = 3\nCONSTANT kObjectSize = 2",
@@ -124,15 +197,6 @@
       "source_bytes": 22230,
       "source_path": "breadth-tasks/cactus-double-buffer/upstream/tla/double_buffer/original/double_buffer.tla",
       "source_sha256": "d43b175de7fa3722b7a5476360dbd2196f1cc5e2ff0e7b36ad5d1cfb42d58e30",
-      "surface_audit_evidence": {
-        "classification": "high_confidence_declared_surface",
-        "mode": "explicit_named_parser_supported_no_contract_surfaces_v1",
-        "parser": {
-          "issues": [],
-          "supported": true
-        },
-        "semantic_contract_present": false
-      },
       "task_id": "cactus-double-buffer",
       "toolchain": {
         "pinned": true,

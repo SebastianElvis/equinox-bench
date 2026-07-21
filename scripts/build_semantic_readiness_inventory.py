@@ -57,7 +57,10 @@ SIMPLE_REPORT = re.compile(
     r"breadth-tasks/[a-z0-9-]+/source-smoke)\.json$"
 )
 FRONTIER_REPORT = re.compile(r"^registry/frontier-diagnostic-.+-v[0-9]+\.json$")
-IDENTITY_REPORT = re.compile(r"^registry/declared-surface-.+\.json$")
+IDENTITY_REPORT = re.compile(
+    r"^(?:registry/declared-surface-.+|"
+    r"breadth-tasks/[a-z0-9-]+/exact-source-identity)\.json$"
+)
 GENEROUS_SIMPLE_PROFILE = {
     "kind": "upstream_artifact_smoke_diagnostic",
     "toolchain_version": "1.7.4",
@@ -416,7 +419,19 @@ def _identity_reports(head_paths: set[str]) -> dict[str, list[dict[str, Any]]]:
         exact = payload.get("execution", {}).get(
             "audited_exact_config_semantics", False
         )
-        for task in payload.get("tasks", []):
+        tasks = payload.get("tasks", [])
+        task_local = path.startswith("breadth-tasks/")
+        if task_local:
+            expected_task_id = path.split("/", 2)[1]
+            if (
+                exact is not True
+                or not isinstance(tasks, list)
+                or len(tasks) != 1
+                or not isinstance(tasks[0], dict)
+                or tasks[0].get("task_id") != expected_task_id
+            ):
+                raise ValueError(f"invalid task-local exact identity report: {path}")
+        for task in tasks:
             if not isinstance(task, dict) or not isinstance(
                 task.get("task_id"), str
             ):
