@@ -174,6 +174,43 @@ def test_configured_spec_parser_rejects_nonidentifier_continuation() -> None:
             raise AssertionError("unsafe configured continuation was accepted")
 
 
+def test_toolbox_configured_spec_follows_unique_exported_alias() -> None:
+    module = _module()
+    report = yaml.safe_load(
+        (ROOT / "registry/exported-configured-spec-resolution-audit-v1.json")
+        .read_text(encoding="utf-8")
+    )
+    probe = next(
+        task
+        for task in report["tasks"]
+        if task["task_id"] == "dijkstra-mutex-four-processors"
+    )
+    aliases, evidence = module.infer_audited_configured_spec_aliases(probe)
+    assert aliases == {
+        "oracle_init_operator_path": ["Init"],
+        "oracle_next_operator_path": ["Next"],
+    }
+    definition = evidence["specification_definition"]
+    assert definition["module"] == "DijkstraMutex"
+    assert definition["configured_alias_chain"] == [
+        {
+            "from": "spec_1293897508011436000",
+            "to": "Spec",
+            "from_line": 15,
+            "to_module": "DijkstraMutex",
+            "to_source_path": (
+                "breadth-tasks/dijkstra-mutex-four-processors/upstream/"
+                "specifications/dijkstra-mutex/DijkstraMutex.toolbox/"
+                "Safety-4-processors/DijkstraMutex.tla"
+            ),
+            "to_source_sha256": (
+                "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d"
+            ),
+            "to_line": 191,
+        }
+    ]
+
+
 def test_configured_spec_and_sany_export_preflights_are_mutually_exclusive() -> None:
     module = _module()
     try:

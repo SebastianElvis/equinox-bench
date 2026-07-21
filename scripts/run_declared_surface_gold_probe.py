@@ -1141,6 +1141,56 @@ def _decompose_spec_body(body: str) -> tuple[list[str], list[str]]:
     return match.group("init").split("!"), match.group("next").split("!")
 
 
+def _resolve_configured_spec_alias_chain(
+    probe: dict[str, Any],
+    body: str,
+    definition: dict[str, Any],
+    *,
+    root: Path,
+    inventory: list[dict[str, Any]],
+) -> tuple[str, dict[str, Any]]:
+    """Follow only unique unqualified nullary aliases to a specification body."""
+
+    chain: list[dict[str, Any]] = []
+    seen = {definition["name"]}
+    while True:
+        semantic_lines = [
+            line.strip()
+            for line in body.splitlines()
+            if line.strip() and re.fullmatch(r"-{4,}", line.strip()) is None
+        ]
+        compact = re.sub(r"\s+", " ", " ".join(semantic_lines)).strip()
+        alias = re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", compact)
+        if alias is None:
+            break
+        name = alias.group(0)
+        if name in seen:
+            raise ValueError("configured specification alias cycle: " + name)
+        seen.add(name)
+        resolved_body, resolved = _exported_configured_spec_body(
+            probe,
+            name,
+            root=root,
+            inventory=inventory,
+        )
+        chain.append(
+            {
+                "from": definition["name"],
+                "to": name,
+                "from_line": definition["line"],
+                "to_module": resolved["module"],
+                "to_source_path": resolved["source_path"],
+                "to_source_sha256": resolved["source_sha256"],
+                "to_line": resolved["line"],
+            }
+        )
+        body = resolved_body
+        definition = resolved
+    if chain:
+        definition = {**definition, "configured_alias_chain": chain}
+    return body, definition
+
+
 def _resolve_operator_path(
     probe: dict[str, Any],
     path: list[str],
@@ -1280,6 +1330,13 @@ def infer_audited_configured_spec_aliases(
             root=root,
             inventory=inventory,
         )
+    body, definition = _resolve_configured_spec_alias_chain(
+        probe,
+        body,
+        definition,
+        root=root,
+        inventory=inventory,
+    )
     init_path, next_path = _decompose_spec_body(body)
     exported_definition = definition.get("mode") == EXPORTED_CONFIGURED_SPEC_MODE
     init_resolution = _resolve_operator_path(
