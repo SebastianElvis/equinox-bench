@@ -1417,6 +1417,13 @@ the entire benchmark is finished.
   and 58 absent contracts. Exact identity states are 73 pass, four evaluator
   infrastructure cases, nine legacy results needing exact-config review, and
   64 not run. Calibration remains `not_started` for all 150 tasks.
+- [x] Probe two more direct-root tasks without weakening their scopes.
+  Scalecube self-electing quorum is SANY-clean but both exact five-node
+  directions exceed 60 seconds and remains unpromoted. Bully leader election
+  exposes a general evaluator limitation: two module instances make different
+  valid `RandomSubset` Java-override choices, so pointwise initial-state
+  equality is unsound. Both failures are stored as task-local probes and
+  statuses; neither is counted as a semantic mismatch or exact binding.
 - [ ] Thirty public development tasks completed.
 - [ ] All 150 private scored tasks are calibration-ready and release-complete.
 - [ ] Final lineage deduplication and upstream-version accounting validated.

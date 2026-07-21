@@ -1,0 +1,23 @@
+schema_version: '1.0'
+task_id: scalecube-self-electing-quorum
+status: exact_config_timeout
+promoted: false
+semantic_contract_present: false
+identity:
+  oracle_behavior_in_candidate: timeout
+  candidate_behavior_in_oracle: timeout
+  semantic_equivalence_assessed: false
+  official_pass: null
+  evidence: exact-source-probe.json
+blocker:
+  stage: bounded_identity
+  kind: resource_limit
+  detail: >-
+    The exact unchanged five-node upstream configuration is SANY-clean. Both
+    behavioral directions exceed 60 seconds while the state graph is still
+    growing. No smaller scope was invented and no semantic contract was
+    promoted.
+required_next_step: >-
+  Retry the same exact upstream configuration under the audited high-resource
+  profile, or replace the task with a quota-compatible ready source if it
+  cannot finish within the benchmark evaluator limit.
