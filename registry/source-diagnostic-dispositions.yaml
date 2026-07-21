@@ -17,13 +17,13 @@ disposition_classes:
   - replace_source_defect
   - tool_incompatible
 summary:
-  non_clean_tasks: 49
-  expected_counterexample: 5
+  non_clean_tasks: 50
+  expected_counterexample: 6
   general_adapter_pending: 16
   high_resource_retry_pending: 16
   replace_source_defect: 11
   tool_incompatible: 1
-  keep_after_expected_verdict: 5
+  keep_after_expected_verdict: 6
 tasks:
   - task_id: alexander-dual-writes-vector-clock
     disposition: expected_counterexample
@@ -49,6 +49,17 @@ tasks:
     manifest: breadth-tasks/asyncio-lock-canceled-waiter-bug/breadth-task.yaml
     report: breadth-tasks/asyncio-lock-canceled-waiter-bug/source-smoke.json
     evidence: Upstream documents the canceled-waiter trace.
+  - task_id: scalene-signal-snapshot-safety
+    disposition: expected_counterexample
+    reason_code: expected_upstream_bug_config_counterexample
+    action: keep the exact fixed and bug configs; treat only the fixed config as
+      the positive oracle surface
+    source_url: https://github.com/plasma-umass/scalene
+    manifest: breadth-tasks/scalene-signal-snapshot-safety/breadth-task.yaml
+    report: breadth-tasks/scalene-signal-snapshot-safety/source-smoke.json
+    evidence: The upstream bug config intentionally violates NoIterationFault;
+      the exact fixed config passes and the separate verdict records the expected
+      five-state witness.
   - task_id: bookkeeper-ledger-recovery
     disposition: general_adapter_pending
     reason_code: deadlock_option_provenance_review
