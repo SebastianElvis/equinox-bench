@@ -1406,6 +1406,12 @@ the entire benchmark is finished.
   helpers; VoteProof passes both directions with 6,962 distinct states at depth
   14. Neither adapter rewrites upstream source, configuration, or protocol
   semantics. Both tasks retain task-local exact reports.
+- [x] Refresh the final binding queue after the five new exact tasks. The
+  selected set has 92 contracts and 58 tasks left: 45 distributed and 13
+  concurrent. The queue contains seven prompt-alignment cases, five config
+  adapter gaps, five operator-resolution gaps, 15 configured-alias retries,
+  and 26 direct-root retries. Thirty-six high-confidence surfaces remain
+  without contracts.
 - [ ] Thirty public development tasks completed.
 - [ ] All 150 private scored tasks are calibration-ready and release-complete.
 - [ ] Final lineage deduplication and upstream-version accounting validated.
