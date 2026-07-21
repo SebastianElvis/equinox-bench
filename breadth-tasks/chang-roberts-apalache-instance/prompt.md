@@ -36,10 +36,12 @@ Require per-node weak fairness as in the source `Spec`.
 
 ## Observable Interface
 
-Expose constant `N`; variables `msgs`, `pc`, `initiator`, `state`; `Init`,
-`Next`, `Spec`, `TypeOK`, `Correctness`, `Liveness`. The Apalache wrapper must
-also expose its concrete `NVal`, identity sequence, and annotated instance
-operators.
+Expose exactly:
+
+- Constants: `N`, `Id`
+- Variables: `msgs`, `pc`, `initiator`, `state`
+- Operators: `NVal`, `IdVal`, `Init`, `Next`, `Spec`, `TypeOK`,
+  `Correctness`, `Liveness`
 
 ## Deliverables
 

@@ -123,19 +123,25 @@ treated as paused.
 
 ## Observable Interface
 
-Expose constants `ReplicaCount`, `Values`, `StartViewOnTimerLimit`,
-`NoProgressChangeLimit`, `Normal`, `ViewChange`, `PrepareMsg`,
-`PrepareOkMsg`, `StartViewChangeMsg`, `DoViewChangeMsg`, `StartViewMsg`,
-`Nil`; variables `replicas`, `messages`, `rep_status`, `rep_log`,
-`rep_view_number`, `rep_op_number`, `rep_commit_number`,
-`rep_peer_op_number`, `rep_last_normal_view`, `rep_sent_dvc`, `rep_sent_sv`,
-`no_progress`, `no_progress_ctr`, `aux_svc`, `aux_client_acked`; and the
-source actions `Init`, `ReceiveClientRequest`,
-`ReceivePrepareMsg`, `ReceivePrepareOkMsg`, `ExecuteOp`, `TimerSendSVC`,
-`ReceiveHigherSVC`, `ReceiveMatchingSVC`, `SendDVC`, `ReceiveHigherDVC`,
-`ReceiveMatchingDVC`, `ValidDvc(r,m)`, `HighestLog(r)`, `SendSV`,
-`ReceiveSV`, `NoProgressChange`, `Next`, `Spec`, `LivenessSpec`, `Liveness`,
-`TestInv`, and the properties named above.
+Expose exactly:
+
+- Constants: `ReplicaCount`, `Values`, `StartViewOnTimerLimit`,
+  `NoProgressChangeLimit`, `Normal`, `ViewChange`, `PrepareMsg`,
+  `PrepareOkMsg`, `StartViewChangeMsg`, `DoViewChangeMsg`, `StartViewMsg`,
+  `Nil`
+- Variables: `replicas`, `messages`, `rep_status`, `rep_log`,
+  `rep_view_number`, `rep_op_number`, `rep_commit_number`,
+  `rep_peer_op_number`, `rep_last_normal_view`, `rep_sent_dvc`, `rep_sent_sv`,
+  `no_progress`, `no_progress_ctr`, `aux_svc`, `aux_client_acked`
+- Actions: `ReceiveClientRequest`, `ReceivePrepareMsg`, `ReceivePrepareOkMsg`,
+  `ExecuteOp`, `TimerSendSVC`, `ReceiveHigherSVC`, `ReceiveMatchingSVC`,
+  `SendDVC`, `ReceiveHigherDVC`, `ReceiveMatchingDVC`, `SendSV`, `ReceiveSV`,
+  `NoProgressChange`
+- Operators: `Init`, `ValidDvc(r, m)`, `HighestLog(r)`, `Next`, `Spec`,
+  `LivenessSpec`, `Liveness`, `TestInv`, `NoLogDivergence`,
+  `AcknowledgedWritesExistOnMajority`, `AcknowledgedWriteNotLost`,
+  `BlockedOnLastViewChange`, `AllReplicasMoveToSameView`,
+  `ConvergenceToView`, `OpEventuallyAllOrNothing`
 
 ## Deliverables
 
