@@ -718,6 +718,12 @@ the entire benchmark is finished.
 - [x] The next configured-specification batch promoted the prophecy-based lock
   history refinement after both bounded directions passed; finite operator
   gaps in other roots remain explicit source/config diagnostics.
+- [x] The only untried strictly smaller configuration among 38 exact-retry
+  candidates was Safra's upstream `EWD998Small.cfg` (`N = 3` instead of 4).
+  Its missing CommunityModules closure was recovered byte-for-byte; both
+  directions then remained SANY-clean timeouts at 60 and the maximum audited
+  120 seconds, reaching about 4.7 million distinct states with growing queues.
+  No semantic verdict or contract is claimed.
 - [x] The fast-fill/early-evaluation policy is frozen: preserve the exact
   150-task quota slate, finish the remaining 83 semantic bindings, run the
   first complete pass@1 immediately, and strengthen or replace same-category
