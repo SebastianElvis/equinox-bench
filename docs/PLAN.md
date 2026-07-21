@@ -815,8 +815,8 @@ the entire benchmark is finished.
   16 replacement searches, and zero officially eligible tasks.
 - [x] Link simple diagnostic reports into the lifecycle registry. The TCP row
   now records package, SANY, original TLC, non-vacuity, and observed coverage
-  separately while required API and required-action reachability remain
-  explicit `not_run` gates.
+  separately. Required API now passes; required-action reachability remains an
+  explicit `not_run` gate.
 - [x] Generate TCP's source-backed observable interface and make exported
   configuration constants part of the general interface rule. TCP now exposes
   `A`, `B`, and substituted constant `Peers`; the same rule repaired five older

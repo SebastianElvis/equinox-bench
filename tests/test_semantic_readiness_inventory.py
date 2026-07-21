@@ -175,6 +175,7 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     assert tcp["simple_diagnostics"]["gates"]["action_coverage_observed"] == (
         "pass"
     )
+    assert tcp["simple_diagnostics"]["gates"]["required_api"] == "pass"
     assert tcp["simple_diagnostics"]["gates"][
         "required_action_reachability"
     ] == "not_run"
