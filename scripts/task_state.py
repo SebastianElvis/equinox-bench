@@ -84,8 +84,7 @@ def render_table(records: list[dict[str, Any]]) -> str:
     rows = [compact_record(record) for record in records]
     widths = {
         column: max(
-            len(column),
-            *(len(str(row[column])) for row in rows),
+            [len(column), *(len(str(row[column])) for row in rows)]
         )
         for column in columns
     }

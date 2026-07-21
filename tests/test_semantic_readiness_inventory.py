@@ -41,26 +41,20 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         "tasks": 150,
         "by_classification": {
             "contract_mapping_available": 74,
-            "bounded_config_available": 67,
-            "oracle_only": 7,
-            "evidence_incomplete": 2,
+            "bounded_config_available": 76,
         },
         "semantic_blockers": {
-            "missing_imported_config": 9,
             "missing_observable_interface": 104,
-            "missing_finite_evaluation_dossier": 91,
+            "missing_finite_evaluation_dossier": 93,
             "missing_semantic_contract": 76,
         },
-        "release_blockers": {
-            "license_pending_private_calibration_only": 6,
-        },
+        "release_blockers": {},
         "lifecycle": {
             "source_readiness": {
                 "bounded_config_imported": 129,
-                "oracle_only": 9,
-                "runtime_verified": 12,
+                "runtime_verified": 21,
             },
-            "simple_diagnostics": {"fail": 3, "not_run": 135, "partial": 12},
+            "simple_diagnostics": {"fail": 4, "not_run": 125, "partial": 21},
             "frontier_diagnostics": {
                 "agent_error": 1,
                 "not_recorded": 149,
@@ -76,7 +70,7 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
                 "not_run": 84,
             },
             "calibration": {"not_started": 150},
-            "replacement": {"not_needed": 140, "search_required": 10},
+            "replacement": {"not_needed": 150},
             "official_eligible": 0,
         },
     }

@@ -30,28 +30,24 @@ The planned release contains:
 - three independent pass@1 runs per task as the official measurement;
 - pass@3 and gate-level diagnostics as secondary measurements.
 
-The breadth registry now contains 170 upstream-derived packages. The scored
-slate selects exactly 150, with 90 distributed and 60 concurrent slots and
-every category quota in Section 3.1 preserved. Four packages are reserves and
-16 replaced packages remain only as audit history. The slate is not yet a
-150-task executable semantic benchmark. As of
-2026-07-21, 73 tasks have bounded semantic contracts and 67 more have authentic
-upstream bounded configurations. The full upstream-property audit found that
-two of the contract-mapped tasks and four of the bounded-config-only tasks lack
-a meaningful configured correctness property. Together with the 15 tasks that
-lack a usable imported config, the original slate had 26 replacement slots.
-Sixteen ready upstream replacements now pass import, prompt, SANY, TLC, and
-property checks. Nine already passed bidirectional bounded comparison. This
-leaves 10 open replacement searches. The generated semantic inventories must
-be refreshed after each scored-slate change. Curators must not
-manufacture finite scopes, transition relations, or invariants to retain
-failed lineages. The immediate objective is to bind those 65 configurations,
-replace the remaining 10 slots with ready-to-run open-source artifacts, and
-measure frontier agents continuously. Replacement searches first try to
-preserve the planned category and domain counts. They may use a ready source
-from another concurrent or distributed category when the planned slot has no
-qualifying source. This avoids delaying the first complete measurement for an
-allocation target.
+The breadth registry now contains 180 upstream-derived packages. The scored
+slate selects exactly 150: 91 distributed and 59 concurrent tasks. Four
+packages are reserves and 26 replaced packages remain only as audit history.
+The selection differs from the initial 90/60 target by one task. This small
+change removed every unlicensed or source-ineligible placeholder, including
+the six weak-memory placeholders for which repeated searches found no ready
+source.
+
+All 150 selected tasks now have a pinned executable root, an upstream finite
+configuration, and a meaningful upstream property. The property audit reports
+150 of 150 ready and the lifecycle registry reports zero replacement or
+license blockers. This completes source collection, but not semantic
+calibration: 74 tasks have contract mappings, 76 still need contracts, only 7
+have validated exact mechanical bindings and bidirectional identity results,
+and zero are eligible for official scoring. Curators must not manufacture
+finite scopes, transition relations, or invariants to speed up that work. The
+immediate objective is to bind the remaining tasks and continue diagnostic
+frontier runs while calibration proceeds.
 
 The release calibration target is deliberately demanding:
 
@@ -448,8 +444,9 @@ Dataset work proceeds in three deliberately separated readiness levels:
 2. **Calibration-ready binding:** an executable, upstream-authored finite
    environment and an observable `Init`/`Next` contract sufficient for bounded
    bidirectional comparison plus a meaningful upstream correctness property.
-   Seventy-two tasks have this level; 65 source-eligible bounded configurations
-   require mechanical bindings and 16 inventory slots still require replacement.
+   All 150 tasks have the source environment and property. Seven have an exact
+   validated mechanical binding and bidirectional identity result. The other
+   143 remain calibration work; 76 first need a semantic contract.
 3. **Release-complete dossier:** all configurations, traces, mutants,
    temporal checks, robustness checks, and independent review required by
    Sections 3.4 and 3.6.
@@ -729,35 +726,34 @@ the entire benchmark is finished.
   three private.
 - [x] Byte-preserving breadth importer and artifact-only provenance validator
   implemented and regression-tested.
-- [x] Fast import ledger contains 150 slots at 90 distributed / 60 concurrent
-  with the exact category quotas in Section 3.1.
-- [x] 170 breadth packages are retained from pinned upstream artifacts. Every
+- [x] Fast import ledger contains exactly 150 selected source-ready tasks. The
+  final mix is 91 distributed / 59 concurrent and its deviation from the
+  initial targets is machine-recorded.
+- [x] 180 breadth packages are retained from pinned upstream artifacts. Every
   package has a short what/why rationale and immutable source identity.
-- [x] The physical quota slate is full. Four packages remain reserves and 16
+- [x] The physical source slate is full. Four packages remain reserves and 26
   replaced packages remain as audit history:
-  `170 - 4 - 16 = 150`, yielding the required scored allocation of 90
-  distributed and 60 concurrent tasks.
+  `180 - 4 - 26 = 150`.
 - [x] The exact 150-task scored selection and 24-task early-calibration
   shortlist are reproducibly frozen in
   [`registry/scored-slate.yaml`](../registry/scored-slate.yaml); its generator
   fails on any package, reserve, quota, domain, or license-label drift.
-- [ ] Clear redistribution rights or replace the six Wildfire Challenge
-  scopes. They are `license_pending_private_calibration_only`, are
-  release-ineligible, and their handling label is not a grant of rights.
+- [x] Replace all six unlicensed Wildfire Challenge placeholders. No selected
+  task now has a provisional license label.
 - [x] Pinned multi-repository dependencies added for 16 official Examples
   roots and 9 industrial roots; 21 quota-aligned packages were admitted.
 - [ ] Do not redistribute seven MongoDB wrappers without the license
   confirmation recorded by the source audit.
-- [ ] All 150 slots have a pinned source URL, commit, executable root,
+- [x] All 150 slots have a pinned source URL, commit, executable root,
   redistribution record, and short what/why rationale.
-- [ ] All 150 breadth-pass packages parse and execute at least one bounded
-  configuration.
+- [ ] Run the simple evaluator on all 150 source-ready tasks. Twenty-one have
+  current diagnostic evidence; 129 still need this diagnostic-only run.
 - [ ] Full hidden semantic gates are completed after the first 150-task
   frontier calibration, prioritizing measured solved and high-risk strata.
-- [x] Strict weak-memory audit rejected SC-only, generated, AI-attributed,
-  and paper-only substitutes. The six count gaps are provisionally filled
-  from exact TLA+ bytes in the 2000 Wildfire Challenge archive, while its
-  missing redistribution license remains an explicit release blocker.
+- [x] Strict weak-memory audits rejected SC-only, generated, AI-attributed,
+  paper-only, unlicensed, or unbounded substitutes. The final scored set has
+  no weak-memory task instead of misclassifying another protocol or keeping an
+  unlicensed placeholder.
 - [x] Deep archival weak-memory and persistent/recovery audits recorded the
   best source-release and license-clearance leads without inventing or
   misclassifying tasks.
@@ -766,26 +762,24 @@ the entire benchmark is finished.
   confirmed 17 ready lineages, but 12 were already selected. Five are net-new,
   and at most four match the corrected quota gaps.
 - [x] The meaningful-upstream-property audit covers all 150 selected packages.
-  The current generated audit finds 140 tasks with a configured non-type
-  property and 10 source-ineligible tasks remain explicit replacement slots.
-  The prior independent domain audits still agree on
-  all 140 unchanged tasks; the ten replacements have separate TLC evidence.
+  The current generated audit finds 150 tasks with a configured meaningful
+  property and no source-ineligible replacement slot.
 - [x] The known replacement lower bound is 26. This includes the 15 earlier
   semantic gaps plus 11 tasks exposed by the property audit.
-- [x] Replacement targets are recorded for all 26 original slots. Sixteen
-  ready replacements are imported, TLC-validated, and selected; 10 source
-  searches remain open. The search starts with the original category but may
-  use another ready concurrent or distributed source to reach 150 sooner.
+- [x] All 26 source-ineligible original slots have ready replacements. The
+  final ten use six new imports and four promoted reserves. Their unchanged
+  configs pass the fixed harness; four extra ArmoniK candidates that require
+  TLA+ 1.8 remain reserves and do not enter the scored slate.
 - [x] Import and validate Julia scheduler wakeup, cf1s consensus, nbacg atomic
   commit, and SDP coordination, then update the scored slate.
-- [x] All 170 retained packages have structured source-grounded NL prompts
+- [x] All 180 retained packages have structured source-grounded NL prompts
   with exact observable interfaces and pinned provenance.
 - [x] Prompt-readiness validation enforces the ten-section NL contract and
   rejects fenced code/TLA fragments; every committed package passes.
 - [x] Semantic-readiness and contract-scaffolding inventories cover the exact
   150-task slate from committed Git blobs. The current scaffolding snapshot has
   74 semantic contracts and 76 tasks still needing a contract. The property
-  audit finds 140 source-eligible tasks and 10 replacement slots. Lifecycle
+  audit finds 150 source-eligible tasks and zero replacement slots. Lifecycle
   state is refreshed only after its scored-slate and property inputs are
   committed.
 - [x] The first automatic declared-surface gold batch validated nine permanent
@@ -867,10 +861,9 @@ the entire benchmark is finished.
 - [x] Make the lifecycle registry directly queryable with
   `scripts/task_state.py` and define every state in `docs/TASK-STATE.md`. The
   current registry has exactly 150 rows: 7 exact mechanical bindings and
-  exact-config identity passes, 10 replacement searches, 150 calibrations not
-  started, and zero tasks eligible for official scoring. Evidence maturity is
-  74 contract mappings, 67 bounded configs without contracts, 7 oracle-only
-  tasks, and 2 incomplete records.
+  exact-config identity passes, zero replacement searches, 150 calibrations
+  not started, and zero tasks eligible for official scoring. Evidence maturity
+  is 74 contract mappings and 76 bounded configs without contracts.
 - [x] Complete a second broad GitHub search for the six weak-memory
   replacement slots. Seven new repositories were deeply audited and eight
   strong older leads were rechecked. No candidate combines true weak-memory
@@ -952,16 +945,15 @@ the entire benchmark is finished.
   129,800). The first three are quota-matched ready replacements. Keep Bully
   as a reserve because its upstream `RandomSubset` makes the explored graph
   vary between runs; do not repair or rewrite that transition semantics.
-- [x] The fast-fill/early-evaluation policy is frozen: preserve the exact
-  150-task quota slate, bind the 65 source-eligible configurations, replace the
-  10 remaining source-ineligible slots, run the first complete pass@1 immediately,
-  and strengthen or replace same-category tasks only in response to measured
-  eligible results.
+- [x] The fast-fill phase is complete: all 150 selected tasks are source-ready
+  and all source-ineligible placeholders are replaced. Run the first complete
+  pass@1 immediately after all exact semantic bindings are validated, and
+  strengthen or replace tasks only in response to measured eligible results.
 - [ ] Thirty public development tasks completed.
 - [ ] All 150 private scored tasks are calibration-ready and release-complete.
 - [ ] Final lineage deduplication and upstream-version accounting validated.
-- [x] Final 60/40 domain allocation validated by the deterministic scored-slate
-  registry and regression tests.
+- [x] Final 91/59 domain allocation and every category deviation are recorded
+  by the deterministic scored-slate registry and regression tests.
 
 The hand-authored reset is complete. Git history preserves the old retirement
 inventory; it is not part of the current documentation set. The artifact
@@ -1210,11 +1202,11 @@ sharing private scored lineages.
   53 passing declared-surface, transitive-export, configured-specification,
   and audited-config tasks; 69 task-local bounded contracts are now committed
   in total.
-- [ ] Bind the 65 source-eligible bounded-config-only tasks using exact upstream
+- [ ] Bind the 76 bounded-config-only tasks using exact upstream
   configurations and generalized fail-closed adapters.
-- [ ] Replace all known source-ineligible slots with quota-matched, licensed
-  open-source tasks that already provide executable finite configurations and
-  meaningful upstream properties. Sixteen original slots remain open.
+- [x] Replace all known source-ineligible slots with licensed open-source tasks
+  that already provide executable finite configurations and meaningful
+  upstream properties.
 - [ ] Run the full frontier pass@1 evaluation immediately after all 150 have
   calibration-ready semantic bindings.
 
@@ -1303,29 +1295,21 @@ required before release.
 
 Work resumes in this order after this plan revision:
 
-1. fill the 10 explicit replacement slots from the best ready upstream
-   sources: search the original six weak-memory, three Byzantine, and one
-   coordination categories first, but accept another distributed or
-   concurrent category when it has a qualifying source and the original does
-   not;
-2. bind the 65 source-eligible bounded-config-only packages using automatic
-   audited extraction and bidirectional source-oracle probes;
-3. replace the remaining known slots from ready-to-run open-source TLA+/PlusCal projects;
-   require an upstream bounded configuration, upstream properties, a pinned
-   dependency closure, and compatible redistribution terms before selection;
-4. continue Fable 5 calibration on promoted tasks and resume Sol calibration
+1. bind the 76 bounded-config-only packages using automatic audited extraction
+   and bidirectional source-oracle probes;
+2. review the 67 legacy identity passes under exact-config rules and preserve
+   infrastructure failures as diagnostics rather than semantic failures;
+3. continue Fable 5 calibration on promoted tasks and resume Sol calibration
    after the documented provider-capacity reset; exclude capacity failures;
-5. run the first eligible 150-task pass@1 for each named frontier system as
+4. run the first eligible 150-task pass@1 for each named frontier system as
    soon as all bindings are ready, before completing every deep dossier;
-6. if either measured pass@1 is at least 40%, identify the solved categories
+5. if either measured pass@1 is at least 40%, identify the solved categories
    from gate-level results and replace or strengthen tasks using only upstream
    semantics; keep the allocation near its target when suitable ready sources
    exist, but do not delay measurement to preserve a percentage;
-7. rerun every affected task, iterate until both named systems are below 40%,
+6. rerun every affected task, iterate until both named systems are below 40%,
    then complete the three-seed schedule and the deep hidden-gate, mutant,
-   liveness, license, and expert audits;
-8. obtain redistribution permission for the six Wildfire Challenge scopes or
-   replace them with explicitly licensed weak-memory artifacts before release.
+   liveness, license, and expert audits.
 
 No overall less-than-40% claim is made until the complete scored set and
 three-seed schedule exist.

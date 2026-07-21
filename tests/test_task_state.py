@@ -37,15 +37,14 @@ def test_selects_one_task_and_exposes_independent_states() -> None:
     assert compact["official_eligible"] is False
 
 
-def test_replacement_filter_returns_exact_open_slots() -> None:
+def test_replacement_filter_is_empty_after_source_fill() -> None:
     module = _module()
     records = module.select_records(_registry(), needs_replacement=True)
 
-    assert len(records) == 10
-    assert all(
-        record["lifecycle"]["replacement"]["state"] == "search_required"
-        for record in records
-    )
+    assert records == []
+    table = module.render_table(records)
+    assert "task_id" in table
+    assert table.count("\n") == 2
 
 
 def test_unknown_task_fails_closed() -> None:
