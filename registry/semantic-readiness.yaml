@@ -23,15 +23,15 @@ policy:
 summary:
   tasks: 150
   by_classification:
-    contract_mapping_available: 73
-    bounded_config_available: 67
+    contract_mapping_available: 75
+    bounded_config_available: 65
     oracle_only: 8
     evidence_incomplete: 2
   semantic_blockers:
     missing_imported_config: 10
     missing_observable_interface: 103
     missing_finite_evaluation_dossier: 90
-    missing_semantic_contract: 77
+    missing_semantic_contract: 75
   release_blockers:
     license_pending_private_calibration_only: 6
   lifecycle:
@@ -47,13 +47,13 @@ summary:
       agent_error: 1
       not_recorded: 149
     mechanical_binding:
-      absent: 77
-      exact: 5
+      absent: 75
+      exact: 7
       present_unvalidated: 68
     exact_source_identity:
-      exact_config_pass: 5
+      exact_config_pass: 7
       legacy_pass_needs_exact_config_review: 60
-      not_run: 85
+      not_run: 83
     calibration:
       not_started: 150
     replacement:
@@ -3171,7 +3171,7 @@ tasks:
   domain: distributed
   category: transactions_storage_replication_consistency
   manifest_path: breadth-tasks/client-centric-two-phase-locking/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -3191,15 +3191,14 @@ tasks:
       present: false
       path: null
     semantic_contract: &id046
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/client-centric-two-phase-locking/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
       state: runtime_verified
@@ -3223,17 +3222,31 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: absent
+      state: exact
       contract: *id046
       components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
+        configured_constraints: exact
     exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
+      state: exact_config_pass
+      report:
+        path: registry/declared-surface-new-transactions-exact-config-v1.json
+        sha256: 759452ce16fba1ad91a0d7bb42bdd41cf2743b51d383d44b2504277222f2171b
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 37
+          distinct_states: 194243
+          duration_seconds: 7.610226710999996
+          states_generated: 974137
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 37
+          distinct_states: 194243
+          duration_seconds: 6.939074961999722
+          states_generated: 974137
+          verdict: pass
     calibration:
       state: not_started
       decision: null
@@ -3246,8 +3259,6 @@ tasks:
       eligible: false
       blockers:
       - simple_diagnostics_incomplete
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: cometbft-light-client-supervisor
   domain: distributed
@@ -8078,7 +8089,7 @@ tasks:
   domain: distributed
   category: transactions_storage_replication_consistency
   manifest_path: breadth-tasks/mvcc-transaction-termination/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -8098,15 +8109,14 @@ tasks:
       present: false
       path: null
     semantic_contract: &id105
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/mvcc-transaction-termination/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
       state: runtime_verified
@@ -8130,17 +8140,31 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: absent
+      state: exact
       contract: *id105
       components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
+        configured_constraints: exact
     exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
+      state: exact_config_pass
+      report:
+        path: registry/declared-surface-new-transactions-exact-config-v1.json
+        sha256: 759452ce16fba1ad91a0d7bb42bdd41cf2743b51d383d44b2504277222f2171b
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 14
+          distinct_states: 56585
+          duration_seconds: 12.598668381000152
+          states_generated: 649006
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 14
+          distinct_states: 56585
+          duration_seconds: 14.854777006999939
+          states_generated: 649006
+          verdict: pass
     calibration:
       state: not_started
       decision: null
@@ -8153,8 +8177,6 @@ tasks:
       eligible: false
       blockers:
       - simple_diagnostics_incomplete
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: nbacg-failure-sensitive-atomic-commit
   domain: distributed

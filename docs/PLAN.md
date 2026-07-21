@@ -840,6 +840,11 @@ the entire benchmark is finished.
   from artifact presence. The first v2 snapshot records 74 contracts, 65
   legacy identity passes that need exact-config review, one exact-config pass,
   16 replacement searches, and zero officially eligible tasks.
+- [x] Make the lifecycle registry directly queryable with
+  `scripts/task_state.py` and define every state in `docs/TASK-STATE.md`. The
+  current registry has exactly 150 rows: 7 exact mechanical bindings and
+  exact-config identity passes, 13 replacement searches, 150 calibrations not
+  started, and zero tasks eligible for official scoring.
 - [x] Link simple diagnostic reports into the lifecycle registry. The TCP row
   now records package, SANY, original TLC, non-vacuity, and observed coverage
   separately. Required API now passes; required-action reachability remains an

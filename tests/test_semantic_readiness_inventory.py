@@ -40,8 +40,8 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     assert data["summary"] == {
         "tasks": 150,
         "by_classification": {
-            "contract_mapping_available": 73,
-            "bounded_config_available": 67,
+            "contract_mapping_available": 75,
+            "bounded_config_available": 65,
             "oracle_only": 8,
             "evidence_incomplete": 2,
         },
@@ -49,7 +49,7 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
             "missing_imported_config": 10,
             "missing_observable_interface": 103,
             "missing_finite_evaluation_dossier": 90,
-            "missing_semantic_contract": 77,
+            "missing_semantic_contract": 75,
         },
         "release_blockers": {
             "license_pending_private_calibration_only": 6,
@@ -66,14 +66,14 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
                 "not_recorded": 149,
             },
             "mechanical_binding": {
-                "absent": 77,
-                "exact": 5,
+                "absent": 75,
+                "exact": 7,
                 "present_unvalidated": 68,
             },
             "exact_source_identity": {
-                "exact_config_pass": 5,
+                "exact_config_pass": 7,
                 "legacy_pass_needs_exact_config_review": 60,
-                "not_run": 85,
+                "not_run": 83,
             },
             "calibration": {"not_started": 150},
             "replacement": {"not_needed": 137, "search_required": 13},
@@ -94,6 +94,15 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     spanning = records["spanning-algorithm-checker"]["lifecycle"]
     assert spanning["mechanical_binding"]["state"] == "exact"
     assert spanning["exact_source_identity"]["state"] == "exact_config_pass"
+    for task_id in {
+        "client-centric-two-phase-locking",
+        "mvcc-transaction-termination",
+    }:
+        lifecycle = records[task_id]["lifecycle"]
+        assert lifecycle["mechanical_binding"]["state"] == "exact"
+        assert lifecycle["exact_source_identity"]["state"] == (
+            "exact_config_pass"
+        )
     for task_id in {
         "mpmc-condition-variable-queue",
         "client-centric-two-phase-locking",
@@ -136,9 +145,10 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
             "ccf-multi-node-consistency",
         "chang-roberts-apalache-instance",
         "chang-roberts-ring-election-checker",
-        "chameneos-concurrency-game",
-        "cigarette-smokers-synchronization",
-        "cosmos-anomalies",
+            "chameneos-concurrency-game",
+            "cigarette-smokers-synchronization",
+            "client-centric-two-phase-locking",
+            "cosmos-anomalies",
         "dining-philosophers",
         "dfinity-file-based-lease",
         "dfinity-sns-swap",
@@ -160,6 +170,7 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
             "lamport-bakery-model-checker",
             "lock-history-prophecy-refinement",
             "multiple-consumer-single-producer-queue",
+            "mvcc-transaction-termination",
             "one-shot-primary-backup-replication",
             "parallel-misra-reachability",
             "paxos-model-checker",
