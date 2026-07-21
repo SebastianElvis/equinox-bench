@@ -825,6 +825,12 @@ authoritative for provenance.
   two tool calls, without producing `Solution.tla`. It fails the mandatory
   wall-time and package gates; behavioral equivalence is unassessed and this
   is selected-task evidence only.
+- [x] KAME-thread-epoch-seqlock-reclamation Fable 5 seed 1 produced a
+  SANY-clean candidate but used 257,705 runtime-metered tokens over 672.962
+  seconds and four tool calls, failing the mandatory token gate. Both bounded
+  refinement directions reject its incompatible initial function domains and
+  values. This is selected-task resource and semantic-failure evidence, not a
+  complete-set score.
 - [x] CCF-multi-node-consistency Fable 5 seed 1 is retained only as a
   pre-API-alignment resource diagnostic. It used 288,598 tokens over
   1,394.584 seconds and four tool calls, exceeded the mandatory budget, and
@@ -1026,7 +1032,7 @@ Work resumes in this order after this plan revision:
 
 1. preserve the frozen 150-task selection, exact category quotas, and 90/60
    domain split; do not expand task count merely to accumulate candidates;
-2. bind the 74 bounded-config-only packages using automatic audited extraction
+2. bind the 70 bounded-config-only packages using automatic audited extraction
    and bidirectional source-oracle probes;
 3. derive source-grounded finite environments and bindings for the 15
    oracle-only packages without authoring protocol transitions;

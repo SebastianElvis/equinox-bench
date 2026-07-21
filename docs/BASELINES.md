@@ -733,3 +733,12 @@ runtime-metered tokens and two tool calls, and produced no `Solution.tla`.
 It fails the wall-time and package gates; behavioral equivalence is
 unassessed. See
 [`calibration/pingcap-distributed-transaction-fable-seed1.md`](calibration/pingcap-distributed-transaction-fable-seed1.md).
+
+The KAME thread-epoch seqlock reclamation task produced a stronger negative
+calibration result. Fable 5 seed 1 produced a SANY-clean candidate but used
+257,705 runtime-metered tokens in 672.962 seconds and four tool calls, failing
+the mandatory token gate. Both bounded refinement directions also reject the
+candidate at initialization because it uses incompatible function domains and
+values for several observable arrays. This is a selected-task resource and
+semantic failure, not a complete-set score. See
+[`calibration/kame-thread-epoch-seqlock-fable-seed1.md`](calibration/kame-thread-epoch-seqlock-fable-seed1.md).
