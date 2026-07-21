@@ -3,7 +3,7 @@ audit_version: contract-scaffolding-surface-150-v1
 generated_at: '2026-07-21'
 source_slate:
   path: registry/scored-slate.yaml
-  sha256: 64278fa867551d69245796d9addbb66e90700cf73d87c3cf484005f799e634e6
+  sha256: 4b07469f173f80e07fd1e1c6a1d8e7644044f5685041aad8a9e92a44ee021c4a
   slate_version: breadth-calibration-150-v1
 policy:
   basis: Committed HEAD bytes of each imported root and structured prompt Observable
@@ -19,12 +19,12 @@ summary:
   parser_unsupported: 3
   semantic_contract_present: 74
   remaining_without_contract: 76
-  high_confidence_without_contract: 41
+  high_confidence_without_contract: 39
   by_classification:
-    high_confidence_declared_surface: 108
+    high_confidence_declared_surface: 106
     partial_declared_surface_mentions: 11
-    no_declared_surface_mentions: 12
-    empty_top_level_surface: 16
+    no_declared_surface_mentions: 13
+    empty_top_level_surface: 17
     unsupported_parser_case: 3
 tasks:
 - task_id: aiorwlock-current-production
@@ -213,456 +213,71 @@ tasks:
     path: null
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
-- task_id: alpha-memory-barrier
-  domain: concurrent
-  category: weak_memory
-  manifest_path: breadth-tasks/alpha-memory-barrier/breadth-task.yaml
+- task_id: armonik-task-processing-1
+  domain: distributed
+  category: reconfiguration_topology_coordination
+  manifest_path: breadth-tasks/armonik-task-processing-1/breadth-task.yaml
   root:
-    upstream_path: InnerAlpha.tla
-    local_path: breadth-tasks/alpha-memory-barrier/upstream/InnerAlpha.tla
-    sha256: b6530fdf447b8d8d6b29d6a45b4231de7ad75bbdae6db5551417a3b3ec6f0277
-    module_name: InnerAlpha
+    upstream_path: specs/TaskProcessing1.tla
+    local_path: breadth-tasks/armonik-task-processing-1/upstream/specs/TaskProcessing1.tla
+    sha256: 7132c2d11204dd4bd092e346552ce5bbd685bf3f2e1aeb60399e967169f3eca7
+    module_name: TaskProcessing1
   parser:
     supported: true
     issues: []
   declared_surface:
     constants:
-    - InitMem
+    - Task
     variables:
-    - beforeOrder
-    - reqSeq
+    - taskState
   observable_interface_mentions:
-    prompt_path: breadth-tasks/alpha-memory-barrier/prompt.md
+    prompt_path: breadth-tasks/armonik-task-processing-1/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
-    - Adr
-    - AllOnes
-    - Auxiliary
-    - BeforeOrderOK
-    - ChooseNewData
-    - Constants
-    - Data
-    - DataLen
-    - ExtendBefore
+    - AssignTasks
+    - DiscardTasks
+    - EventualDeallocation
+    - EventualFinalization
+    - EventualProcessing
+    - EventualQuiescence
+    - Expose
+    - Fairness
+    - FinalizeTasks
     - Init
-    - InitMem
-    - InnerSpec
-    - Interface
-    - Liveness
-    - MB
-    - Names
     - Next
-    - Proc
-    - Rd
-    - ReceiveRequest
-    - ReqSeqEntry
-    - Request
-    - RequestFromEnv
-    - Required
-    - Response
-    - ResponseToEnv
-    - SendResponse
-    - TypeInvariant
-    - Variables
-    - Wr
-    - aInt
-    - actions
-    - admitted
-    - allowed
+    - PermanentFinalization
+    - ProcessTasks
+    - RegisterTasks
+    - ReleaseTasks
+    - Spec
+    - StageTasks
+    - T
+    - TP1Assumptions
+    - Task
+    - Terminating
+    - TypeOk
+    - above
     - and
-    - are
-    - beforeOrder
-    - by
-    - constants
-    - data
-    - definitions
-    - exact
-    - idx
-    - kinds
+    - constant
+    - described
+    - lifecycle
+    - names
     - operators
-    - order
-    - parameter
-    - proc
-    - req
-    - reqSeq
-    - task
-    - this
+    - set
+    - state
+    - taskState
+    - the
+    - variable
+    - vars
     mentioned_constants:
-    - InitMem
+    - Task
     mentioned_variables:
-    - beforeOrder
-    - reqSeq
+    - taskState
     missing_constants: []
     missing_variables: []
     coverage:
-      mentioned: 3
-      declared: 3
-  classification: high_confidence_declared_surface
-  semantic_contract_evidence:
-    present: false
-    path: null
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
-- task_id: alpha-memory-full
-  domain: concurrent
-  category: weak_memory
-  manifest_path: breadth-tasks/alpha-memory-full/breadth-task.yaml
-  root:
-    upstream_path: InnerAlpha.tla
-    local_path: breadth-tasks/alpha-memory-full/upstream/InnerAlpha.tla
-    sha256: b6530fdf447b8d8d6b29d6a45b4231de7ad75bbdae6db5551417a3b3ec6f0277
-    module_name: InnerAlpha
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - InitMem
-    variables:
-    - beforeOrder
-    - reqSeq
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/alpha-memory-full/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - Adr
-    - AllOnes
-    - Auxiliary
-    - BeforeOrderOK
-    - ChooseNewData
-    - Constants
-    - Data
-    - DataLen
-    - ExtendBefore
-    - Failed
-    - Init
-    - InitMem
-    - InnerSpec
-    - Interface
-    - LL
-    - Liveness
-    - MB
-    - Names
-    - Next
-    - NotChosen
-    - Proc
-    - Rd
-    - ReceiveRequest
-    - ReqSeqEntry
-    - Request
-    - RequestFromEnv
-    - Required
-    - Response
-    - ResponseToEnv
-    - SC
-    - SendResponse
-    - TypeInvariant
-    - Variables
-    - Wr
-    - aInt
-    - actions
-    - admitted
-    - allowed
-    - and
-    - are
-    - beforeOrder
-    - by
-    - constants
-    - data
-    - definitions
-    - exact
-    - idx
-    - kinds
-    - operators
-    - order
-    - parameter
-    - proc
-    - req
-    - reqSeq
-    - task
-    - this
-    mentioned_constants:
-    - InitMem
-    mentioned_variables:
-    - beforeOrder
-    - reqSeq
-    missing_constants: []
-    missing_variables: []
-    coverage:
-      mentioned: 3
-      declared: 3
-  classification: high_confidence_declared_surface
-  semantic_contract_evidence:
-    present: false
-    path: null
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
-- task_id: alpha-memory-llsc
-  domain: concurrent
-  category: weak_memory
-  manifest_path: breadth-tasks/alpha-memory-llsc/breadth-task.yaml
-  root:
-    upstream_path: InnerAlpha.tla
-    local_path: breadth-tasks/alpha-memory-llsc/upstream/InnerAlpha.tla
-    sha256: b6530fdf447b8d8d6b29d6a45b4231de7ad75bbdae6db5551417a3b3ec6f0277
-    module_name: InnerAlpha
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - InitMem
-    variables:
-    - beforeOrder
-    - reqSeq
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/alpha-memory-llsc/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - Adr
-    - AllOnes
-    - Auxiliary
-    - BeforeOrderOK
-    - ChooseNewData
-    - Constants
-    - Data
-    - DataLen
-    - ExtendBefore
-    - Failed
-    - Init
-    - InitMem
-    - InnerSpec
-    - Interface
-    - LL
-    - Liveness
-    - Names
-    - Next
-    - NotChosen
-    - Proc
-    - ReceiveRequest
-    - ReqSeqEntry
-    - Request
-    - RequestFromEnv
-    - Required
-    - Response
-    - ResponseToEnv
-    - SC
-    - SendResponse
-    - TypeInvariant
-    - Variables
-    - aInt
-    - actions
-    - admitted
-    - allowed
-    - and
-    - are
-    - beforeOrder
-    - by
-    - constants
-    - data
-    - definitions
-    - exact
-    - idx
-    - kinds
-    - operators
-    - order
-    - parameter
-    - proc
-    - req
-    - reqSeq
-    - task
-    - this
-    mentioned_constants:
-    - InitMem
-    mentioned_variables:
-    - beforeOrder
-    - reqSeq
-    missing_constants: []
-    missing_variables: []
-    coverage:
-      mentioned: 3
-      declared: 3
-  classification: high_confidence_declared_surface
-  semantic_contract_evidence:
-    present: false
-    path: null
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
-- task_id: alpha-memory-llsc-barrier
-  domain: concurrent
-  category: weak_memory
-  manifest_path: breadth-tasks/alpha-memory-llsc-barrier/breadth-task.yaml
-  root:
-    upstream_path: InnerAlpha.tla
-    local_path: breadth-tasks/alpha-memory-llsc-barrier/upstream/InnerAlpha.tla
-    sha256: b6530fdf447b8d8d6b29d6a45b4231de7ad75bbdae6db5551417a3b3ec6f0277
-    module_name: InnerAlpha
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - InitMem
-    variables:
-    - beforeOrder
-    - reqSeq
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/alpha-memory-llsc-barrier/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - Adr
-    - AllOnes
-    - Auxiliary
-    - BeforeOrderOK
-    - ChooseNewData
-    - Constants
-    - Data
-    - DataLen
-    - ExtendBefore
-    - Failed
-    - Init
-    - InitMem
-    - InnerSpec
-    - Interface
-    - LL
-    - Liveness
-    - MB
-    - Names
-    - Next
-    - NotChosen
-    - Proc
-    - ReceiveRequest
-    - ReqSeqEntry
-    - Request
-    - RequestFromEnv
-    - Required
-    - Response
-    - ResponseToEnv
-    - SC
-    - SendResponse
-    - TypeInvariant
-    - Variables
-    - aInt
-    - actions
-    - admitted
-    - allowed
-    - and
-    - are
-    - beforeOrder
-    - by
-    - constants
-    - data
-    - definitions
-    - exact
-    - idx
-    - kinds
-    - operators
-    - order
-    - parameter
-    - proc
-    - req
-    - reqSeq
-    - task
-    - this
-    mentioned_constants:
-    - InitMem
-    mentioned_variables:
-    - beforeOrder
-    - reqSeq
-    missing_constants: []
-    missing_variables: []
-    coverage:
-      mentioned: 3
-      declared: 3
-  classification: high_confidence_declared_surface
-  semantic_contract_evidence:
-    present: false
-    path: null
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
-- task_id: alpha-memory-load-store
-  domain: concurrent
-  category: weak_memory
-  manifest_path: breadth-tasks/alpha-memory-load-store/breadth-task.yaml
-  root:
-    upstream_path: InnerAlpha.tla
-    local_path: breadth-tasks/alpha-memory-load-store/upstream/InnerAlpha.tla
-    sha256: b6530fdf447b8d8d6b29d6a45b4231de7ad75bbdae6db5551417a3b3ec6f0277
-    module_name: InnerAlpha
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - InitMem
-    variables:
-    - beforeOrder
-    - reqSeq
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/alpha-memory-load-store/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - Adr
-    - AllOnes
-    - Auxiliary
-    - BeforeOrderOK
-    - ChooseNewData
-    - Constants
-    - Data
-    - DataLen
-    - ExtendBefore
-    - Init
-    - InitMem
-    - InnerSpec
-    - Interface
-    - Liveness
-    - Names
-    - Next
-    - Proc
-    - Rd
-    - ReceiveRequest
-    - ReqSeqEntry
-    - Request
-    - RequestFromEnv
-    - Required
-    - Response
-    - ResponseToEnv
-    - SendResponse
-    - TypeInvariant
-    - Variables
-    - Wr
-    - aInt
-    - actions
-    - admitted
-    - allowed
-    - and
-    - are
-    - beforeOrder
-    - by
-    - constants
-    - data
-    - definitions
-    - exact
-    - idx
-    - kinds
-    - operators
-    - order
-    - parameter
-    - proc
-    - req
-    - reqSeq
-    - task
-    - this
-    mentioned_constants:
-    - InitMem
-    mentioned_variables:
-    - beforeOrder
-    - reqSeq
-    missing_constants: []
-    missing_variables: []
-    coverage:
-      mentioned: 3
-      declared: 3
+      mentioned: 2
+      declared: 2
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: false
@@ -2366,6 +1981,120 @@ tasks:
     path: breadth-tasks/bounded-btree-operations/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
+- task_id: bully-leader-election
+  domain: distributed
+  category: election_membership_clocks_snapshots_termination
+  manifest_path: breadth-tasks/bully-leader-election/breadth-task.yaml
+  root:
+    upstream_path: bully.tla
+    local_path: breadth-tasks/bully-leader-election/upstream/bully.tla
+    sha256: fb5c3c55f36803f1a6a8c2ad6dd7656017effdcd4edd6cbdf5721ebeebaae6f5
+    module_name: bully
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants:
+    - PeersAmount
+    variables:
+    - channels
+    - failed_leader
+    - initiator
+    - leader
+    - n
+    - others_who_failed
+    - pc
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/bully-leader-election/prompt.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - AcceptNewLeader
+    - Actions
+    - AllWorkingIDSAreCoordinatedByNewLeader
+    - BecomeLeaderOrStartElection
+    - CheckElectionTimeout
+    - CheckOkTimeout
+    - Constant
+    - Do
+    - DoesNotReceiveAnyResponse
+    - DoesNotReceiveOKResponseFromNewLeaders
+    - ElectionInitiators
+    - EventuallySolved
+    - Expose
+    - Failed
+    - FailedIDS
+    - IDS
+    - IDSBiggerThan
+    - IDSBiggerThanExceptFailedLeader
+    - IDSSmallerThan
+    - IDThatShouldBecomeNewLeader
+    - Init
+    - Initialize
+    - MessageSenders
+    - NewLeaders
+    - Next
+    - NormalExecution
+    - Operators
+    - Peer
+    - PeersAmount
+    - ProcSet
+    - Spec
+    - Terminating
+    - Termination
+    - Variables
+    - WorkingIDS
+    - You
+    - action
+    - add
+    - and
+    - auxiliary
+    - channels
+    - constant
+    - domains
+    - exact
+    - failed_leader
+    - helper
+    - initiator
+    - leader
+    - may
+    - n
+    - names
+    - not
+    - omit
+    - operators
+    - or
+    - others_who_failed
+    - pc
+    - property
+    - rename
+    - self
+    - source
+    - state
+    - the
+    - these
+    - variables
+    - vars
+    mentioned_constants:
+    - PeersAmount
+    mentioned_variables:
+    - channels
+    - failed_leader
+    - initiator
+    - leader
+    - n
+    - others_who_failed
+    - pc
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 8
+      declared: 8
+  classification: high_confidence_declared_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
 - task_id: byzantine-paxos-consensus
   domain: distributed
   category: byzantine_agreement_broadcast
@@ -3471,344 +3200,6 @@ tasks:
     path: breadth-tasks/client-centric-two-phase-locking/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
-- task_id: cometbft-light-client-supervisor
-  domain: distributed
-  category: election_membership_clocks_snapshots_termination
-  manifest_path: breadth-tasks/cometbft-light-client-supervisor/breadth-task.yaml
-  root:
-    upstream_path: spec/light-client/supervisor/supervisor_001_draft.tla
-    local_path: breadth-tasks/cometbft-light-client-supervisor/upstream/spec/light-client/supervisor/supervisor_001_draft.tla
-    sha256: e5a71b99f6d6abb4c912f4b6fcc065596f58a732b2091799714e11e1b45c2b5e
-    module_name: supervisor_001_draft
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - INITDATA
-    variables:
-    - output
-    - state
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/cometbft-light-client-supervisor/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - Expose
-    - INITDATA
-    - Init
-    - InvEnoughPeers
-    - Next
-    - NextAttackDetector
-    - NextInit
-    - NextOutput
-    - NextTerminated
-    - NextVerifyAndDetect
-    - NextVerifyToTarget
-    - and
-    - constant
-    - output
-    - state
-    - variables
-    mentioned_constants:
-    - INITDATA
-    mentioned_variables:
-    - output
-    - state
-    missing_constants: []
-    missing_variables: []
-    coverage:
-      mentioned: 3
-      declared: 3
-  classification: high_confidence_declared_surface
-  semantic_contract_evidence:
-    present: false
-    path: null
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
-- task_id: cometbft-light-client-verification
-  domain: distributed
-  category: byzantine_agreement_broadcast
-  manifest_path: breadth-tasks/cometbft-light-client-verification/breadth-task.yaml
-  root:
-    upstream_path: spec/light-client/verification/Lightclient_003_draft.tla
-    local_path: breadth-tasks/cometbft-light-client-verification/upstream/spec/light-client/verification/Lightclient_003_draft.tla
-    sha256: 0ce6d1d3f086362ed774643f1fa02c1cf43fb301db3386732fbe836a44554a84
-    module_name: Lightclient_003_draft
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - AllNodes
-    - CLOCK_DRIFT
-    - FAULTY_RATIO
-    - IS_PRIMARY_CORRECT
-    - REAL_CLOCK_DRIFT
-    - TARGET_HEIGHT
-    - TRUSTED_HEIGHT
-    - TRUSTING_PERIOD
-    variables:
-    - Faulty
-    - blockchain
-    - fetchedLightBlocks
-    - latestVerified
-    - lightBlockStatus
-    - localClock
-    - nextHeight
-    - nprobes
-    - prevCurrent
-    - prevLocalClock
-    - prevVerdict
-    - prevVerified
-    - refClock
-    - state
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/cometbft-light-client-verification/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - AdvanceClocks
-    - AllNodes
-    - Auxiliary
-    - CLOCK_DRIFT
-    - Constants
-    - CorrectnessInv
-    - FAULTY_RATIO
-    - Faulty
-    - IS_PRIMARY_CORRECT
-    - Init
-    - Names
-    - Next
-    - NoFailedBlocksOnSuccessInv
-    - PrecisionInv
-    - ProofOfChainOfTrustInv
-    - REAL_CLOCK_DRIFT
-    - Required
-    - SuccessOnCorrectPrimaryAndChainOfTrustGlobal
-    - SuccessOnCorrectPrimaryAndChainOfTrustLocal
-    - TARGET_HEIGHT
-    - TRUSTED_HEIGHT
-    - TRUSTING_PERIOD
-    - TargetHeightOnSuccessInv
-    - TypeOK
-    - Variables
-    - VerifyToTargetDone
-    - VerifyToTargetLoop
-    - actions
-    - allowed
-    - and
-    - are
-    - blockchain
-    - exact
-    - fetchedLightBlocks
-    - is
-    - latestVerified
-    - lightBlockStatus
-    - localClock
-    - nextHeight
-    - nprobes
-    - operators
-    - order
-    - parameter
-    - prevCurrent
-    - prevLocalClock
-    - prevVerdict
-    - prevVerified
-    - refClock
-    - state
-    mentioned_constants:
-    - AllNodes
-    - CLOCK_DRIFT
-    - FAULTY_RATIO
-    - IS_PRIMARY_CORRECT
-    - REAL_CLOCK_DRIFT
-    - TARGET_HEIGHT
-    - TRUSTED_HEIGHT
-    - TRUSTING_PERIOD
-    mentioned_variables:
-    - Faulty
-    - blockchain
-    - fetchedLightBlocks
-    - latestVerified
-    - lightBlockStatus
-    - localClock
-    - nextHeight
-    - nprobes
-    - prevCurrent
-    - prevLocalClock
-    - prevVerdict
-    - prevVerified
-    - refClock
-    - state
-    missing_constants: []
-    missing_variables: []
-    coverage:
-      mentioned: 22
-      declared: 22
-  classification: high_confidence_declared_surface
-  semantic_contract_evidence:
-    present: false
-    path: null
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
-- task_id: cometbft-proposer-based-timestamp
-  domain: distributed
-  category: byzantine_agreement_broadcast
-  manifest_path: breadth-tasks/cometbft-proposer-based-timestamp/breadth-task.yaml
-  root:
-    upstream_path: spec/consensus/proposer-based-timestamp/tla/TendermintPBT.tla
-    local_path: breadth-tasks/cometbft-proposer-based-timestamp/upstream/spec/consensus/proposer-based-timestamp/tla/TendermintPBT.tla
-    sha256: 4e771127a3ab1cdb9e6cfafcde69c5b0b2365624dc3ef55672740efab287e135
-    module_name: TendermintPBT
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - Corr
-    - Delay
-    - Faulty
-    - InvalidValues
-    - MaxRound
-    - MaxTimestamp
-    - MinTimestamp
-    - N
-    - N_GEN
-    - Precision
-    - PreloadAllFaultyMsgs
-    - Proposer
-    - T
-    - ValidValues
-    variables:
-    - action
-    - beginRound
-    - decision
-    - evidence
-    - localClock
-    - lockedRound
-    - lockedValue
-    - msgsPrecommit
-    - msgsPrevote
-    - msgsPropose
-    - proposalReceptionTime
-    - realTime
-    - round
-    - step
-    - validRound
-    - validValue
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/cometbft-proposer-based-timestamp/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - AdvanceRealTime
-    - AgreementOnValue
-    - Auxiliary
-    - ConsensusTimeValid
-    - ConsensusValidValue
-    - Constants
-    - Corr
-    - Delay
-    - Faulty
-    - FaultyBroadcast
-    - Init
-    - InsertProposal
-    - Inv
-    - InvalidValues
-    - MaxRound
-    - MaxTimestamp
-    - MessageProcessing
-    - MinTimestamp
-    - N
-    - N_GEN
-    - Names
-    - Next
-    - OnQuorumOfNilPrevotes
-    - OnRoundCatchup
-    - OnTimeoutPropose
-    - Precision
-    - PreloadAllFaultyMsgs
-    - Proposer
-    - ReceiveProposal
-    - Required
-    - T
-    - TimeLiveness
-    - UponProposalInPrecommitNoDecision
-    - UponProposalInPrevoteOrCommitAndPrevote
-    - UponProposalInPropose
-    - UponProposalInProposeAndPrevote
-    - UponQuorumOfPrecommitsAny
-    - UponQuorumOfPrevotesAny
-    - ValidValues
-    - Variables
-    - action
-    - actions
-    - allowed
-    - and
-    - are
-    - beginRound
-    - decision
-    - evidence
-    - exact
-    - is
-    - localClock
-    - lockedRound
-    - lockedValue
-    - msgsPrecommit
-    - msgsPrevote
-    - msgsPropose
-    - operators
-    - order
-    - p
-    - parameter
-    - proposalReceptionTime
-    - realTime
-    - round
-    - state
-    - step
-    - validRound
-    - validValue
-    mentioned_constants:
-    - Corr
-    - Delay
-    - Faulty
-    - InvalidValues
-    - MaxRound
-    - MaxTimestamp
-    - MinTimestamp
-    - N
-    - N_GEN
-    - Precision
-    - PreloadAllFaultyMsgs
-    - Proposer
-    - T
-    - ValidValues
-    mentioned_variables:
-    - action
-    - beginRound
-    - decision
-    - evidence
-    - localClock
-    - lockedRound
-    - lockedValue
-    - msgsPrecommit
-    - msgsPrevote
-    - msgsPropose
-    - proposalReceptionTime
-    - realTime
-    - round
-    - step
-    - validRound
-    - validValue
-    missing_constants: []
-    missing_variables: []
-    coverage:
-      mentioned: 30
-      declared: 30
-  classification: high_confidence_declared_surface
-  semantic_contract_evidence:
-    present: false
-    path: null
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
 - task_id: cosmos-anomalies
   domain: distributed
   category: transactions_storage_replication_consistency
@@ -3934,82 +3325,6 @@ tasks:
   semantic_contract_evidence:
     present: true
     path: breadth-tasks/cosmos-anomalies/semantic-contract.yaml
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
-- task_id: crash-fault-folklore-broadcast
-  domain: distributed
-  category: byzantine_agreement_broadcast
-  manifest_path: breadth-tasks/crash-fault-folklore-broadcast/breadth-task.yaml
-  root:
-    upstream_path: specifications/bcastFolklore/APbcastFolklore.tla
-    local_path: breadth-tasks/crash-fault-folklore-broadcast/upstream/specifications/bcastFolklore/APbcastFolklore.tla
-    sha256: d1a2ba74d6cdb1b80c3e48a1e16548dd160631eb43df71959858b6d10ecd5ad1
-    module_name: APbcastFolklore
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - F
-    - N
-    - T
-    variables:
-    - Corr
-    - nCrashed
-    - pc
-    - rcvd
-    - sent
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/crash-fault-folklore-broadcast/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - Constants
-    - Corr
-    - CorrLtl
-    - Expose
-    - F
-    - Init
-    - InitNoBcast
-    - N
-    - Next
-    - RelayLtl
-    - ReliableChan
-    - Required
-    - Spec
-    - SpecNoBcast
-    - T
-    - TypeOK
-    - Unforg
-    - UnforgLtl
-    - Variables
-    - exactly
-    - following
-    - nCrashed
-    - names
-    - operators
-    - pc
-    - rcvd
-    - sent
-    - the
-    mentioned_constants:
-    - F
-    - N
-    - T
-    mentioned_variables:
-    - Corr
-    - nCrashed
-    - pc
-    - rcvd
-    - sent
-    missing_constants: []
-    missing_variables: []
-    coverage:
-      mentioned: 8
-      declared: 8
-  classification: high_confidence_declared_surface
-  semantic_contract_evidence:
-    present: false
-    path: null
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: dfinity-ckbtc
@@ -9603,6 +8918,111 @@ tasks:
     path: null
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
+- task_id: one-shot-chain-replication
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  manifest_path: breadth-tasks/one-shot-chain-replication/breadth-task.yaml
+  root:
+    upstream_path: spec.tla
+    local_path: breadth-tasks/one-shot-chain-replication/upstream/spec.tla
+    sha256: 1f31d9ec9366c3712e09f395fe114ee5e1e5c29f3c9bc15d942012aa5345df0c
+    module_name: spec
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants: []
+    variables:
+    - action
+    - crashed
+    - fifo
+    - response
+    - retries
+    - servers
+    - value
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/one-shot-chain-replication/PROMPT.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Actions
+    - Agreement
+    - CLIENT
+    - ClientSend
+    - ClientSucceed
+    - Constants
+    - Constructors
+    - Do
+    - Expose
+    - Fail
+    - Init
+    - Inv
+    - Max
+    - Min
+    - Next
+    - NotifyFail
+    - NullInt
+    - NullStr
+    - Pred
+    - Properties
+    - ReceiveSync
+    - ReceiveUpdateHist
+    - SERVERS
+    - State
+    - Succ
+    - TARGET_VALUE
+    - Variables
+    - You
+    - _sync
+    - _updateHist
+    - a
+    - action
+    - add
+    - and
+    - auxiliary
+    - crashed
+    - exactly
+    - fifo
+    - helpers
+    - listed
+    - may
+    - names
+    - not
+    - omit
+    - operator
+    - or
+    - predicate
+    - rename
+    - response
+    - retries
+    - servers
+    - source
+    - sync
+    - tags
+    - these
+    - updateHist
+    - value
+    - variable
+    - variables
+    mentioned_constants: []
+    mentioned_variables:
+    - action
+    - crashed
+    - fifo
+    - response
+    - retries
+    - servers
+    - value
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 7
+      declared: 7
+  classification: high_confidence_declared_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
 - task_id: one-shot-primary-backup-replication
   domain: distributed
   category: transactions_storage_replication_consistency
@@ -9881,6 +9301,130 @@ tasks:
   semantic_contract_evidence:
     present: true
     path: breadth-tasks/paxos-model-checker/semantic-contract.yaml
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
+- task_id: peter-zeller-reliable-broadcast
+  domain: distributed
+  category: byzantine_agreement_broadcast
+  manifest_path: breadth-tasks/peter-zeller-reliable-broadcast/breadth-task.yaml
+  root:
+    upstream_path: tla/reliable_broadcast.tla
+    local_path: breadth-tasks/peter-zeller-reliable-broadcast/upstream/tla/reliable_broadcast.tla
+    sha256: d0a1df418f86ee70e3d92823cc11622c70b938678bcdba4b59cd909d57e04e51
+    module_name: reliable_broadcast
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants:
+    - Message
+    - Process
+    variables:
+    - available_messages
+    - beb_broadcast
+    - beb_delivered
+    - broadcast
+    - correctProcess
+    - delivered
+    - happensBefore
+    - local_delivered
+    - max_mid
+    - network_delivered
+    - network_outbox
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/peter-zeller-reliable-broadcast/PROMPT.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Agreement
+    - CausalDelivery
+    - Constants
+    - Do
+    - Expose
+    - Init
+    - Keep
+    - Message
+    - Next
+    - OutboxMessage
+    - Process
+    - RbMessage
+    - Spec
+    - State
+    - TypeInv
+    - Types
+    - UniformAgreement
+    - Validity
+    - Variables
+    - You
+    - a
+    - action
+    - actions
+    - add
+    - and
+    - auxiliary
+    - available_messages
+    - beb_broadcast
+    - beb_delivered
+    - broadcast
+    - client
+    - correctProcess
+    - correct_network
+    - delivered
+    - do_beb_broadcast
+    - do_beb_receive
+    - do_rb_broadcast
+    - do_rb_receive
+    - exactly
+    - for
+    - happensBefore
+    - helpers
+    - listed
+    - lists
+    - local_delivered
+    - max_mid
+    - may
+    - names
+    - network
+    - network_delivered
+    - network_outbox
+    - not
+    - omit
+    - operator
+    - or
+    - parameter
+    - properties
+    - rename
+    - self
+    - source
+    - state
+    - take
+    - that
+    - the
+    - these
+    - variable
+    mentioned_constants:
+    - Message
+    - Process
+    mentioned_variables:
+    - available_messages
+    - beb_broadcast
+    - beb_delivered
+    - broadcast
+    - correctProcess
+    - delivered
+    - happensBefore
+    - local_delivered
+    - max_mid
+    - network_delivered
+    - network_outbox
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 13
+      declared: 13
+  classification: high_confidence_declared_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: peterson-lock-refinement
@@ -11595,6 +11139,78 @@ tasks:
     path: breadth-tasks/resource-allocator-implementation/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
+- task_id: resource-allocator-refinement
+  domain: concurrent
+  category: scheduling_work_stealing_barriers
+  manifest_path: breadth-tasks/resource-allocator-refinement/breadth-task.yaml
+  root:
+    upstream_path: specifications/allocator/AllocatorRefinement.tla
+    local_path: breadth-tasks/resource-allocator-refinement/upstream/specifications/allocator/AllocatorRefinement.tla
+    sha256: 7c3900880a1a6235440d37818e43e9a2d818af4645b2bca1964a144adc95fb74
+    module_name: AllocatorRefinement
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants: []
+    variables: []
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/resource-allocator-refinement/PROMPT.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Actions
+    - Allocate
+    - Allocator
+    - AllocatorInvariant
+    - Clients
+    - ClientsWillObtain
+    - ClientsWillReturn
+    - Constants
+    - Drop
+    - Expose
+    - InfOftenSatisfied
+    - Init
+    - Liveness
+    - Next
+    - Operators
+    - PermSeqs
+    - PrevResources
+    - Range
+    - Request
+    - ResourceMutex
+    - Resources
+    - Return
+    - S
+    - Schedule
+    - SchedulingAllocatorAssumptions
+    - SimpleAllocator
+    - Symmetry
+    - TypeInvariant
+    - UnscheduledClients
+    - Variables
+    - alloc
+    - available
+    - c
+    - exactly
+    - f
+    - i
+    - sched
+    - seq
+    - toSchedule
+    - unsat
+    mentioned_constants: []
+    mentioned_variables: []
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 0
+      declared: 0
+  classification: empty_top_level_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
 - task_id: reusable-thread-barrier-core
   domain: concurrent
   category: scheduling_work_stealing_barriers
@@ -11722,6 +11338,178 @@ tasks:
       mentioned: 2
       declared: 2
   classification: high_confidence_declared_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
+- task_id: safeatomic-atomic-visibility
+  domain: concurrent
+  category: persistent_recoverable_concurrency
+  manifest_path: breadth-tasks/safeatomic-atomic-visibility/breadth-task.yaml
+  root:
+    upstream_path: formal/SafeAtomicSmoke.tla
+    local_path: breadth-tasks/safeatomic-atomic-visibility/upstream/formal/SafeAtomicSmoke.tla
+    sha256: f094889f3acb76d5e5793d6b3c426de569fbf5eb703a95170bfb4ab9746b3170
+    module_name: SafeAtomicSmoke
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants:
+    - New
+    - NoneVal
+    - Old
+    - Partial
+    variables:
+    - readResult
+    - success
+    - target
+    - tmp
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/safeatomic-atomic-visibility/prompt.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Crash
+    - Expose
+    - Init
+    - New
+    - Next
+    - NoPartialTarget
+    - NoneVal
+    - Old
+    - Partial
+    - Read
+    - ReadReturnsCommittedVersion
+    - ReplaceTarget
+    - Spec
+    - TypeInvariant
+    - Values
+    - WriteTmpComplete
+    - WriteTmpPartial
+    - and
+    - constants
+    - operators
+    - readResult
+    - success
+    - target
+    - tmp
+    - variables
+    mentioned_constants:
+    - New
+    - NoneVal
+    - Old
+    - Partial
+    mentioned_variables:
+    - readResult
+    - success
+    - target
+    - tmp
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 8
+      declared: 8
+  classification: high_confidence_declared_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
+- task_id: safeatomic-checksum-sidecar
+  domain: concurrent
+  category: persistent_recoverable_concurrency
+  manifest_path: breadth-tasks/safeatomic-checksum-sidecar/breadth-task.yaml
+  root:
+    upstream_path: formal/SafeAtomicChecksum.tla
+    local_path: breadth-tasks/safeatomic-checksum-sidecar/upstream/formal/SafeAtomicChecksum.tla
+    sha256: 448f34c029763e8f4236a0ae2d808462754c0ce7543865f1a3d2b137ac029183
+    module_name: SafeAtomicChecksum
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants:
+    - Corrupt
+    - Match
+    - Mismatch
+    - New
+    - NewHash
+    - NoChecksum
+    - NoRead
+    - NotChecked
+    - Old
+    - OldHash
+    - WrongHash
+    variables:
+    - checksum
+    - checksumWriteSuccess
+    - lastRead
+    - target
+    - verifiedChecksum
+    - verifiedTarget
+    - verifyResult
+    - writeSuccess
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/safeatomic-checksum-sidecar/prompt.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - ChecksumMatchImpliesHashConsistent
+    - ChecksumStates
+    - CorruptChecksum
+    - CorruptTarget
+    - CorruptionDetectedAsMismatch
+    - CrashAfterTargetBeforeChecksum
+    - Expose
+    - Init
+    - Next
+    - NoFalseMatchForWrongHash
+    - ReadStates
+    - ReadTarget
+    - Spec
+    - TargetStates
+    - TypeInvariant
+    - VerifyChecksum
+    - VerifyStates
+    - WriteChecksumNew
+    - WriteTargetNew
+    - above
+    - all
+    - and
+    - constants
+    - eight
+    - named
+    - operators
+    - twelve
+    - variables
+    - vars
+    mentioned_constants: []
+    mentioned_variables: []
+    missing_constants:
+    - Corrupt
+    - Match
+    - Mismatch
+    - New
+    - NewHash
+    - NoChecksum
+    - NoRead
+    - NotChecked
+    - Old
+    - OldHash
+    - WrongHash
+    missing_variables:
+    - checksum
+    - checksumWriteSuccess
+    - lastRead
+    - target
+    - verifiedChecksum
+    - verifiedTarget
+    - verifyResult
+    - writeSuccess
+    coverage:
+      mentioned: 0
+      declared: 19
+  classification: no_declared_surface_mentions
   semantic_contract_evidence:
     present: false
     path: null
@@ -11995,6 +11783,87 @@ tasks:
     path: null
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
+- task_id: scheduling-resource-allocator
+  domain: concurrent
+  category: scheduling_work_stealing_barriers
+  manifest_path: breadth-tasks/scheduling-resource-allocator/breadth-task.yaml
+  root:
+    upstream_path: specifications/allocator/SchedulingAllocator.tla
+    local_path: breadth-tasks/scheduling-resource-allocator/upstream/specifications/allocator/SchedulingAllocator.tla
+    sha256: 2079cbb8770147eff672f1f3fddd759064e63c0e2c31bfa6a08de57d2d3bac79
+    module_name: SchedulingAllocator
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants:
+    - Clients
+    - Resources
+    variables:
+    - alloc
+    - sched
+    - unsat
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/scheduling-resource-allocator/prompt.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Actions
+    - Allocate
+    - Allocator
+    - AllocatorInvariant
+    - Clients
+    - ClientsWillObtain
+    - ClientsWillReturn
+    - Constants
+    - Drop
+    - Expose
+    - InfOftenSatisfied
+    - Init
+    - Liveness
+    - Next
+    - Operators
+    - PermSeqs
+    - PrevResources
+    - Range
+    - Request
+    - ResourceMutex
+    - Resources
+    - Return
+    - S
+    - Schedule
+    - SchedulingAllocatorAssumptions
+    - Symmetry
+    - TypeInvariant
+    - UnscheduledClients
+    - Variables
+    - alloc
+    - available
+    - c
+    - exactly
+    - f
+    - i
+    - sched
+    - seq
+    - toSchedule
+    - unsat
+    mentioned_constants:
+    - Clients
+    - Resources
+    mentioned_variables:
+    - alloc
+    - sched
+    - unsat
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 5
+      declared: 5
+  classification: high_confidence_declared_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
 - task_id: sdp-zero-trust-access-protocol
   domain: distributed
   category: reconfiguration_topology_coordination
@@ -12096,6 +11965,72 @@ tasks:
       mentioned: 0
       declared: 0
   classification: empty_top_level_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
+- task_id: simple-resource-allocator
+  domain: concurrent
+  category: scheduling_work_stealing_barriers
+  manifest_path: breadth-tasks/simple-resource-allocator/breadth-task.yaml
+  root:
+    upstream_path: specifications/allocator/SimpleAllocator.tla
+    local_path: breadth-tasks/simple-resource-allocator/upstream/specifications/allocator/SimpleAllocator.tla
+    sha256: 39180889fb44ea7cbba47e97c2fa727a54c43f8f7ff983caf61d67eb0a2db0e3
+    module_name: SimpleAllocator
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants:
+    - Clients
+    - Resources
+    variables:
+    - alloc
+    - unsat
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/simple-resource-allocator/prompt.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Actions
+    - Allocate
+    - Clients
+    - ClientsWillObtain
+    - ClientsWillReturn
+    - Constants
+    - Expose
+    - InfOftenSatisfied
+    - Init
+    - Next
+    - Operators
+    - Request
+    - ResourceMutex
+    - Resources
+    - Return
+    - S
+    - SimpleAllocator
+    - SimpleAllocator2
+    - Symmetry
+    - TypeInvariant
+    - Variables
+    - alloc
+    - available
+    - c
+    - exactly
+    - unsat
+    mentioned_constants:
+    - Clients
+    - Resources
+    mentioned_variables:
+    - alloc
+    - unsat
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 4
+      declared: 4
+  classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: false
     path: null
@@ -14127,117 +14062,95 @@ tasks:
     path: breadth-tasks/wasp-bracha-reliable-broadcast/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
-- task_id: wildfire-cache-coherence
-  domain: concurrent
-  category: weak_memory
-  manifest_path: breadth-tasks/wildfire-cache-coherence/breadth-task.yaml
+- task_id: wasp-consensus-journal-recovery
+  domain: distributed
+  category: election_membership_clocks_snapshots_termination
+  manifest_path: breadth-tasks/wasp-consensus-journal-recovery/breadth-task.yaml
   root:
-    upstream_path: Wildfire.tla
-    local_path: breadth-tasks/wildfire-cache-coherence/upstream/Wildfire.tla
-    sha256: 735ef3f5e07f9a7c92171a4a493368ecb787663da717437fa3ca51bc6f53d4ae
-    module_name: Wildfire
+    upstream_path: packages/chain/WaspChainConsensusJournal.tla
+    local_path: breadth-tasks/wasp-consensus-journal-recovery/upstream/packages/chain/WaspChainConsensusJournal.tla
+    sha256: 48dad0148c9e388682ccf3f8abbcf00f2b85fa3456b98e6a29afbcb6bb12fc2e
+    module_name: WaspChainConsensusJournal
   parser:
     supported: true
     issues: []
   declared_surface:
     constants:
-    - AdrLS
-    - InitMem
-    - LS
-    - ProcLS
+    - AN
+    - F
+    - LogIndex
     variables:
-    - Q
-    - cache
-    - fillQ
-    - locked
-    - memDir
-    - reqQ
-    - respQ
+    - CN
+    - msgs
+    - nodes
   observable_interface_mentions:
-    prompt_path: breadth-tasks/wildfire-cache-coherence/prompt.md
+    prompt_path: breadth-tasks/wasp-consensus-journal-recovery/PROMPT.md
     manifest_path_case_mismatch: false
     identifiers:
-    - Adr
-    - AdrLS
-    - Auxiliary
-    - DataLen
-    - GSForwardMsgsToLS
+    - AN
+    - AdvanceLogIndex
+    - CN
+    - CatchUpLogIndex
+    - Constants
+    - Do
+    - Expose
+    - F
+    - FailureChanged
+    - Fairness
     - Init
-    - InitMem
-    - Interface
-    - LS
-    - LSForwardMsgsToGS
-    - LSForwardMsgsToProcs
-    - LSReceiveRequestFromGS
-    - LSReceiveRequestFromProc
-    - LSReceiveVictimFromGS
-    - LSReceiveVictimFromProc
-    - Liveness
-    - MessageInvariant
-    - MiscellaneousInvariant
-    - Names
+    - IsMaxLogIndex
+    - LogIndex
+    - Msg
+    - N
     - Next
-    - Proc
-    - ProcEvictCacheLine
-    - ProcExecuteFromCache
-    - ProcIssueDirReq
-    - ProcLS
-    - ProcReceiveFill
-    - ProcReceiveMsg
-    - ProcReceiveRequest
-    - ProcSendResponse
-    - Q
-    - RequestFromEnv
-    - Required
-    - ResponseToEnv
+    - PublishLogIndex
+    - Q1F
+    - QNF
+    - Quorum
+    - SomeNodesReachMaxLogIndex
     - Spec
-    - Topology
-    - TypeInvariant
+    - State
+    - Temporal
+    - TypeOK
     - Variables
-    - aInt
+    - You
+    - a
+    - action
     - actions
-    - adr
-    - allowed
+    - add
     - and
-    - are
-    - cache
-    - constants
-    - data
-    - definitions
-    - exact
-    - fillQ
-    - idx
-    - locked
-    - ls
-    - m
-    - memDir
+    - auxiliary
+    - exactly
+    - helpers
+    - listed
+    - may
+    - msgs
+    - names
+    - nodes
+    - not
+    - omit
+    - operator
     - operators
-    - order
-    - p
-    - parameter
-    - processor
-    - req
-    - reqQ
-    - respQ
-    - switch
+    - or
+    - rename
+    - source
+    - these
+    - type
+    - variable
+    - variables
     mentioned_constants:
-    - AdrLS
-    - InitMem
-    - LS
-    - ProcLS
+    - AN
+    - F
+    - LogIndex
     mentioned_variables:
-    - Q
-    - cache
-    - fillQ
-    - locked
-    - memDir
-    - reqQ
-    - respQ
+    - CN
+    - msgs
+    - nodes
     missing_constants: []
     missing_variables: []
     coverage:
-      mentioned: 11
-      declared: 11
+      mentioned: 6
+      declared: 6
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: false
