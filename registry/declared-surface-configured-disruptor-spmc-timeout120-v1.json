@@ -1,0 +1,267 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": false,
+    "audited_config_binding_retry": true,
+    "audited_configured_spec_alias_retry": true,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "audited_timeout_retry": true,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "configured_spec_alias_policy": "source_grounded_configured_spec_alias_v1",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "host_resource_attestation": {
+      "classification_authoritative": true,
+      "monitoring": "shared semantic-probe host lock",
+      "serialized": true
+    },
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_retry_policy": "frozen_sany_clean_timeout_only_max_120_seconds_v1",
+    "timeout_seconds_per_direction": 120
+  },
+  "generated_at": "2026-07-21",
+  "official_pass": null,
+  "probe_version": "configured-disruptor-spmc-timeout120-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "77fc6a12cfb0e6eff4176eea51013759429b0bef1eb9ffd68d78ec483e777b4c",
+    "classification": "high_confidence_declared_surface",
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "frozen_input": "registry/declared-surface-configured-spec-first10-v1.json",
+    "frozen_input_sha256": "2b9f1ed4874820093e28bb99c9dadd01c52e589edbd8960c2e5b86bf438af2bf",
+    "frozen_task_ids": [
+      "disruptor-spmc"
+    ],
+    "init_next_resolution_policy": "source_grounded_configured_spec_alias_v1",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "high_confidence_declared_surface_only"
+  },
+  "summary": {
+    "by_classification": {
+      "timeout": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "candidate_init_operator_path": [
+        "Init"
+      ],
+      "candidate_next_operator_path": [
+        "Next"
+      ],
+      "classification": "timeout",
+      "config_binding_evidence": {
+        "assignments": [],
+        "config_local_path": "upstream/specifications/Disruptor/Disruptor_SPMC.cfg",
+        "config_sha256": "54a8668fa7ca5b6aacfb5f00f0d864d366daa8b0b51366d4ef74609d7a9e754e",
+        "direct_local_modules": [],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "Disruptor_SPMC",
+            "source_path": "breadth-tasks/disruptor-spmc/upstream/specifications/Disruptor/Disruptor_SPMC.tla",
+            "source_sha256": "a739a1b027d1ffa3281f987f02beee409ee934f5e9b361daf9ebd16704b5f749"
+          }
+        ],
+        "scanned_local_modules": [
+          {
+            "module": "Disruptor_SPMC",
+            "source_path": "breadth-tasks/disruptor-spmc/upstream/specifications/Disruptor/Disruptor_SPMC.tla",
+            "source_sha256": "a739a1b027d1ffa3281f987f02beee409ee934f5e9b361daf9ebd16704b5f749"
+          },
+          {
+            "module": "RingBuffer",
+            "source_path": "breadth-tasks/disruptor-spmc/upstream/specifications/Disruptor/RingBuffer.tla",
+            "source_sha256": "f60ddf3c9bcef2c38baaf02bbdb858c2596f6ebd2c4444c6071c0afb1f165dcc"
+          }
+        ],
+        "source_path": "breadth-tasks/disruptor-spmc/upstream/specifications/Disruptor/Disruptor_SPMC.tla",
+        "source_sha256": "a739a1b027d1ffa3281f987f02beee409ee934f5e9b361daf9ebd16704b5f749"
+      },
+      "config_local_path": "upstream/specifications/Disruptor/Disruptor_SPMC.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_substitutions": {},
+      "config_sha256": "54a8668fa7ca5b6aacfb5f00f0d864d366daa8b0b51366d4ef74609d7a9e754e",
+      "config_upstream_path": "specifications/Disruptor/Disruptor_SPMC.cfg",
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/specifications/Disruptor/Disruptor_SPMC.cfg",
+          "sha256": "54a8668fa7ca5b6aacfb5f00f0d864d366daa8b0b51366d4ef74609d7a9e754e",
+          "specification": {
+            "directive_line": 1,
+            "line": 1,
+            "name": "Spec",
+            "name_line": 2,
+            "name_text": "Spec",
+            "text": "SPECIFICATION"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 6607,
+            "local_path": "breadth-tasks/disruptor-spmc/upstream/specifications/Disruptor/Disruptor_SPMC.tla",
+            "module": "Disruptor_SPMC",
+            "sha256": "a739a1b027d1ffa3281f987f02beee409ee934f5e9b361daf9ebd16704b5f749"
+          },
+          {
+            "bytes": 3762,
+            "local_path": "breadth-tasks/disruptor-spmc/upstream/specifications/Disruptor/RingBuffer.tla",
+            "module": "RingBuffer",
+            "sha256": "f60ddf3c9bcef2c38baaf02bbdb858c2596f6ebd2c4444c6071c0afb1f165dcc"
+          }
+        ],
+        "operators": {
+          "init": {
+            "module": "Disruptor_SPMC",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 123,
+            "source_path": "breadth-tasks/disruptor-spmc/upstream/specifications/Disruptor/Disruptor_SPMC.tla",
+            "source_sha256": "a739a1b027d1ffa3281f987f02beee409ee934f5e9b361daf9ebd16704b5f749",
+            "source_text": "Init =="
+          },
+          "next": {
+            "module": "Disruptor_SPMC",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 130,
+            "source_path": "breadth-tasks/disruptor-spmc/upstream/specifications/Disruptor/Disruptor_SPMC.tla",
+            "source_sha256": "a739a1b027d1ffa3281f987f02beee409ee934f5e9b361daf9ebd16704b5f749",
+            "source_text": "Next =="
+          }
+        },
+        "root": {
+          "module": "Disruptor_SPMC",
+          "source_path": "breadth-tasks/disruptor-spmc/upstream/specifications/Disruptor/Disruptor_SPMC.tla",
+          "source_sha256": "a739a1b027d1ffa3281f987f02beee409ee934f5e9b361daf9ebd16704b5f749"
+        },
+        "specification_definition": {
+          "body_end_line": 146,
+          "line": 140,
+          "name": "Spec",
+          "text": "Spec =="
+        }
+      },
+      "constants": [
+        "MaxPublished",
+        "NULL",
+        "Readers",
+        "Size",
+        "Writers"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-disruptor-spmc-yh4swqf3/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-disruptor-spmc-yh4swqf3/Solution.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-disruptor-spmc-yh4swqf3/Disruptor_SPMC.tla\nParsing file /tmp/tlabench-semantic-disruptor-spmc-yh4swqf3/RingBuffer.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module RingBuffer\nSemantic processing of module Solution\nSemantic processing of module Disruptor_SPMC\nSemantic processing of module SemanticCandidateToOracle\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 68 and seed -4930647167872635886 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 85] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-disruptor-spmc-yh4swqf3/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-disruptor-spmc-yh4swqf3/Solution.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-disruptor-spmc-yh4swqf3/Disruptor_SPMC.tla\nParsing file /tmp/tlabench-semantic-disruptor-spmc-yh4swqf3/RingBuffer.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module RingBuffer\nSemantic processing of module Solution\nSemantic processing of module Disruptor_SPMC\nSemantic processing of module SemanticCandidateToOracle\nStarting... (2026-07-21 02:43:05)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-07-21 02:43:05.\nProgress(694) at 2026-07-21 02:43:08: 390,787 states generated (390,787 s/min), 91,474 distinct states found (91,474 ds/min), 134 states left on queue.\nProgress(4678) at 2026-07-21 02:44:08: 2,674,081 states generated (2,283,294 s/min), 625,440 distinct states found (533,966 ds/min), 140 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 120.06885667900042,
+          "states_generated": null,
+          "verdict": "timeout"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-disruptor-spmc-yh4swqf3/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-disruptor-spmc-yh4swqf3/Disruptor_SPMC.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-disruptor-spmc-yh4swqf3/Solution.tla\nParsing file /tmp/tlabench-semantic-disruptor-spmc-yh4swqf3/RingBuffer.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module RingBuffer\nSemantic processing of module Disruptor_SPMC\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 111 and seed -5119109904841362620 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 27] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-disruptor-spmc-yh4swqf3/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-disruptor-spmc-yh4swqf3/Disruptor_SPMC.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-disruptor-spmc-yh4swqf3/Solution.tla\nParsing file /tmp/tlabench-semantic-disruptor-spmc-yh4swqf3/RingBuffer.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module RingBuffer\nSemantic processing of module Disruptor_SPMC\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\nStarting... (2026-07-21 02:41:05)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-07-21 02:41:05.\nProgress(712) at 2026-07-21 02:41:08: 401,378 states generated (401,378 s/min), 93,955 distinct states found (93,955 ds/min), 140 states left on queue.\nProgress(4734) at 2026-07-21 02:42:08: 2,706,057 states generated (2,304,679 s/min), 632,920 distinct states found (538,965 ds/min), 141 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 120.00367776200073,
+          "states_generated": null,
+          "verdict": "timeout"
+        }
+      },
+      "docker_returncode": 2,
+      "domain": "concurrent",
+      "error": null,
+      "exported_constant_substitutions": {},
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 37,
+        "candidate_sha256": "1f6b57989515db60d96d99678904ef4ce8f4182aba78f6ec03ccfd8ac03dc23b",
+        "from": "Disruptor_SPMC",
+        "reversible_header_only": true,
+        "source_sha256": "a739a1b027d1ffa3281f987f02beee409ee934f5e9b361daf9ebd16704b5f749",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {},
+      "init_next_operator_evidence": null,
+      "manifest_path": "breadth-tasks/disruptor-spmc/breadth-task.yaml",
+      "module_name": "Disruptor_SPMC",
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 20,
+      "oracle_init_operator_path": [
+        "Init"
+      ],
+      "oracle_next_operator_path": [
+        "Next"
+      ],
+      "package_path": "breadth-tasks/disruptor-spmc",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANTS\n    MaxPublished = 10\n    Writers = { w }\n    Readers = { r1, r2, r3 }\n    Size = 4\n    NULL = NULL",
+        "constants_only_sha256": "9e660c699784b10c6abc26279ed28cead06fdc793d079e764ce830358af2933c",
+        "source_config_local_path": "upstream/specifications/Disruptor/Disruptor_SPMC.cfg",
+        "source_config_sha256": "54a8668fa7ca5b6aacfb5f00f0d864d366daa8b0b51366d4ef74609d7a9e754e",
+        "source_config_upstream_path": "specifications/Disruptor/Disruptor_SPMC.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": false,
+      "semantic_pass": null,
+      "source_bytes": 6607,
+      "source_path": "breadth-tasks/disruptor-spmc/upstream/specifications/Disruptor/Disruptor_SPMC.tla",
+      "source_sha256": "a739a1b027d1ffa3281f987f02beee409ee934f5e9b361daf9ebd16704b5f749",
+      "task_id": "disruptor-spmc",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "consumed",
+        "pc",
+        "published",
+        "read",
+        "ringbuffer"
+      ]
+    }
+  ]
+}
