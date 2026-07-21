@@ -716,6 +716,65 @@ def test_tracked_toolbox_constants_recover_exact_symbols() -> None:
         assert all(item["arity"] == 0 for item in declarations.values())
 
 
+def test_tracked_toolbox_binding_retries_reach_next_audited_gap() -> None:
+    module = probe_module()
+    retry = json.loads(
+        (
+            ROOT
+            / "registry/declared-surface-broad-empty-constant-binding-retry-v1.json"
+        ).read_text(encoding="utf-8")
+    )
+    assert retry["summary"] == {
+        "tasks": 3,
+        "by_classification": {"infrastructure_error": 3},
+    }
+    frozen_results = {item["task_id"]: item for item in retry["tasks"]}
+    cases = {
+        (
+            "registry/declared-surface-broad-empty-constant-unbound-v1.json",
+            "dijkstra-mutex-four-processors",
+        ): "const_1293897507996435000",
+        (
+            "registry/declared-surface-broad-empty-constant2-unbound-v1.json",
+            "dijkstra-mutual-exclusion",
+        ): "const_1293897152927428000",
+        (
+            "registry/declared-surface-broad-empty-constant3-unbound-v1.json",
+            "ewd687a-diffusing-termination",
+        ): "const_1633116534008311000",
+    }
+    for (report_path, task_id), helper in cases.items():
+        frozen = frozen_results[task_id]
+        assert frozen["frozen_report"] == report_path
+        assert frozen["sany_export_preflight_passed"] is True
+        assert frozen["semantic_equivalence_assessed"] is False
+        report = json.loads((ROOT / report_path).read_text(encoding="utf-8"))
+        task = next(item for item in report["tasks"] if item["task_id"] == task_id)
+        assert module.sha256((ROOT / report_path).read_bytes()) == frozen[
+            "frozen_report_sha256"
+        ]
+        assert task["source_sha256"] == frozen["source_sha256"]
+        assert task["config_sha256"] == frozen["config_sha256"]
+        assert task["init_next_operator_evidence"]["passed"] is True
+        declarations = module._root_constant_declarations(
+            (ROOT / task["source_path"]).read_text(encoding="utf-8")
+        )
+        assert [list(item) for item in declarations.items()] != []
+        assert [
+            [name, declaration["arity"]]
+            for name, declaration in declarations.items()
+        ] == frozen["recovered_constant_signatures"]
+        with pytest.raises(
+            ValueError,
+            match=(
+                "exported operator substitution target must be one "
+                rf"single-line definition: {helper}"
+            ),
+        ):
+            module.infer_audited_config_bindings(task)
+        assert frozen["next_blocker"].endswith(helper)
+
+
 def test_audited_config_binding_retry_rejects_unknown_compound_value(
     tmp_path: Path,
 ) -> None:
