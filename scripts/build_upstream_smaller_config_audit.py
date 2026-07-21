@@ -15,6 +15,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = ROOT / "registry/upstream-smaller-config-audit-v1.json"
+SELF_RELATIVE_PATH = DEFAULT_OUTPUT.relative_to(ROOT).as_posix()
 
 # These are not invented assignments. Each target is a second configuration
 # committed beside the timed-out configuration in the same pinned artifact.
@@ -108,6 +109,13 @@ def build_audit() -> dict[str, Any]:
     report_dates: list[str] = []
     for report_path in committed_probe_reports():
         report = json.loads(report_path.read_text(encoding="utf-8"))
+        # Retry outputs pin this audit by hash. Feeding those outputs back into
+        # their own frozen input would create a content-hash cycle.
+        if (
+            report.get("selection", {}).get("frozen_input") == SELF_RELATIVE_PATH
+            or report.get("execution", {}).get("audited_timeout_retry") is True
+        ):
+            continue
         if isinstance(report.get("generated_at"), str):
             report_dates.append(report["generated_at"])
         for task in report.get("tasks", []):

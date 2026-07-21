@@ -73,6 +73,18 @@ def test_retry_subset_is_consumable_by_frozen_probe_loader() -> None:
     assert probes[1]["config_upstream_path"].endswith("MultiPaxos_MC_small.cfg")
 
 
+def test_retry_outputs_do_not_feed_back_into_their_frozen_input() -> None:
+    report = json.loads(REPORT.read_text(encoding="utf-8"))
+    timeout_reports = {
+        path
+        for item in report["ranking"]
+        for path in item["timeout_reports"]
+    }
+    assert not any("upstream-small-snapshot" in path for path in timeout_reports)
+    assert not any("upstream-small-multipaxos" in path for path in timeout_reports)
+    assert not any("timeout120" in path for path in timeout_reports)
+
+
 def test_priority_direct_tasks_do_not_claim_invented_smaller_values() -> None:
     module = load_module()
     report = module.build_audit()
