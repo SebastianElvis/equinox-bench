@@ -32,6 +32,16 @@ def test_generated_dossiers_are_deterministic() -> None:
     )
 
 
+def test_no_obsolete_generated_dossier_survives_the_exact_set() -> None:
+    module = load_module()
+    expected = {
+        path
+        for path in module.rendered_outputs()
+        if path.endswith("/finite-evaluation-dossier.yaml")
+    }
+    assert module.committed_generated_dossiers() == expected
+
+
 def test_audit_is_complete_and_fail_closed() -> None:
     audit = yaml.safe_load(AUDIT.read_text(encoding="utf-8"))
     assert audit["summary"] == {

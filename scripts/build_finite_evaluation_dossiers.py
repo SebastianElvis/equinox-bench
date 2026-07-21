@@ -375,16 +375,52 @@ def rendered_outputs() -> dict[str, bytes]:
     }
 
 
+def committed_generated_dossiers() -> set[str]:
+    generated = set()
+    for path in git_paths():
+        if not re.fullmatch(
+            r"breadth-tasks/[a-z0-9-]+/finite-evaluation-dossier\.yaml",
+            path,
+        ):
+            continue
+        try:
+            payload = yaml.safe_load(git_blob(path))
+        except yaml.YAMLError:
+            continue
+        if not isinstance(payload, dict):
+            continue
+        if payload.get("generation", {}).get("mode") == (
+            "mechanical_exact_gold_promotion_v1"
+        ):
+            generated.add(path)
+    return generated
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     outputs = rendered_outputs()
+    expected_dossiers = {
+        path
+        for path in outputs
+        if path.endswith("/finite-evaluation-dossier.yaml")
+    }
+    obsolete_dossiers = committed_generated_dossiers() - expected_dossiers
     if args.check:
-        stale = [path for path, content in outputs.items() if not (ROOT / path).is_file() or (ROOT / path).read_bytes() != content]
+        stale = [
+            path
+            for path, content in outputs.items()
+            if not (ROOT / path).is_file() or (ROOT / path).read_bytes() != content
+        ]
+        stale.extend(sorted(obsolete_dossiers))
         if stale:
             raise SystemExit("finite evaluation dossiers are stale: " + ", ".join(stale))
         return 0
+    for path in sorted(obsolete_dossiers):
+        destination = ROOT / path
+        if destination.is_file() and not destination.is_symlink():
+            destination.unlink()
     for path, content in outputs.items():
         destination = ROOT / path
         destination.parent.mkdir(parents=True, exist_ok=True)
