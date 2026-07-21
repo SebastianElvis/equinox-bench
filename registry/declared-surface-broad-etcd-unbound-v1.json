@@ -1,0 +1,929 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [
+    {
+      "operator_export_candidate_rank": 1,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 90,
+      "task_id": "phantom-read-copy-update-memory-safety"
+    },
+    {
+      "operator_export_candidate_rank": 2,
+      "reason": "excluded_by_report",
+      "source_bytes": 92,
+      "task_id": "snapshot-isolation-key-value-store"
+    },
+    {
+      "operator_export_candidate_rank": 3,
+      "reason": "excluded_by_report",
+      "source_bytes": 109,
+      "task_id": "spanning-algorithm-checker"
+    },
+    {
+      "operator_export_candidate_rank": 4,
+      "reason": "excluded_by_report",
+      "source_bytes": 243,
+      "task_id": "lamport-fast-mutual-exclusion"
+    },
+    {
+      "operator_export_candidate_rank": 5,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 270,
+      "task_id": "disk-paxos-hdisk-synod"
+    },
+    {
+      "operator_export_candidate_rank": 6,
+      "reason": "excluded_by_report",
+      "source_bytes": 287,
+      "task_id": "readers-writers-lock"
+    },
+    {
+      "operator_export_candidate_rank": 7,
+      "reason": "excluded_by_report",
+      "source_bytes": 304,
+      "task_id": "boulangerie-model-checker"
+    },
+    {
+      "operator_export_candidate_rank": 8,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 447,
+      "task_id": "pingcap-resolved-ts"
+    },
+    {
+      "operator_export_candidate_rank": 9,
+      "reason": "excluded_by_report",
+      "source_bytes": 467,
+      "task_id": "dfinity-governance-ledger"
+    },
+    {
+      "operator_export_candidate_rank": 10,
+      "reason": "excluded_by_report",
+      "source_bytes": 468,
+      "task_id": "dfinity-sns-governance-ledger"
+    },
+    {
+      "operator_export_candidate_rank": 11,
+      "reason": "excluded_by_report",
+      "source_bytes": 539,
+      "task_id": "ccf-abstract-consensus"
+    },
+    {
+      "operator_export_candidate_rank": 12,
+      "reason": "excluded_by_report",
+      "source_bytes": 546,
+      "task_id": "bosco-byzantine-consensus"
+    },
+    {
+      "operator_export_candidate_rank": 13,
+      "reason": "excluded_by_report",
+      "source_bytes": 558,
+      "task_id": "dijkstra-mutex-four-processors"
+    },
+    {
+      "operator_export_candidate_rank": 14,
+      "reason": "excluded_by_report",
+      "source_bytes": 600,
+      "task_id": "ringmaster-checkpoint-coordination"
+    },
+    {
+      "operator_export_candidate_rank": 15,
+      "reason": "excluded_by_report",
+      "source_bytes": 612,
+      "task_id": "crash-fault-folklore-broadcast"
+    },
+    {
+      "operator_export_candidate_rank": 16,
+      "reason": "excluded_by_report",
+      "source_bytes": 635,
+      "task_id": "lamport-clocked-mutual-exclusion"
+    },
+    {
+      "operator_export_candidate_rank": 17,
+      "reason": "excluded_by_report",
+      "source_bytes": 638,
+      "task_id": "single-lane-bridge-coordination"
+    },
+    {
+      "operator_export_candidate_rank": 18,
+      "reason": "excluded_by_report",
+      "source_bytes": 653,
+      "task_id": "dijkstra-mutual-exclusion"
+    },
+    {
+      "operator_export_candidate_rank": 19,
+      "reason": "excluded_by_report",
+      "source_bytes": 727,
+      "task_id": "chang-roberts-apalache-instance"
+    },
+    {
+      "operator_export_candidate_rank": 20,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 727,
+      "task_id": "nonblocking-atomic-commit"
+    },
+    {
+      "operator_export_candidate_rank": 21,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 727,
+      "task_id": "nonblocking-atomic-commit-state-model"
+    },
+    {
+      "operator_export_candidate_rank": 22,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 786,
+      "task_id": "dijkstra-scholten-termination-checker"
+    },
+    {
+      "operator_export_candidate_rank": 23,
+      "reason": "excluded_by_report",
+      "source_bytes": 786,
+      "task_id": "ewd687a-diffusing-termination"
+    },
+    {
+      "operator_export_candidate_rank": 24,
+      "reason": "excluded_by_report",
+      "source_bytes": 1034,
+      "task_id": "echo-wave-checker"
+    },
+    {
+      "operator_export_candidate_rank": 25,
+      "reason": "excluded_by_report",
+      "source_bytes": 1150,
+      "task_id": "sailfish-dag-consensus-checker"
+    },
+    {
+      "operator_export_candidate_rank": 26,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 1323,
+      "task_id": "ewd840-json-trace-export"
+    },
+    {
+      "operator_export_candidate_rank": 27,
+      "reason": "excluded_by_report",
+      "source_bytes": 1467,
+      "task_id": "disruptor-spmc-apalache"
+    },
+    {
+      "operator_export_candidate_rank": 28,
+      "reason": "excluded_by_report",
+      "source_bytes": 1493,
+      "task_id": "one-communication-step-consensus"
+    },
+    {
+      "operator_export_candidate_rank": 29,
+      "reason": "excluded_by_report",
+      "source_bytes": 1595,
+      "task_id": "disruptor-mpmc-apalache"
+    },
+    {
+      "operator_export_candidate_rank": 30,
+      "reason": "no_imported_config",
+      "source_bytes": 1704,
+      "task_id": "cometbft-light-client-supervisor"
+    },
+    {
+      "operator_export_candidate_rank": 31,
+      "reason": "excluded_by_report",
+      "source_bytes": 2322,
+      "task_id": "practical-smr-multipaxos"
+    },
+    {
+      "operator_export_candidate_rank": 32,
+      "reason": "excluded_by_report",
+      "source_bytes": 3864,
+      "task_id": "paxos-model-checker"
+    },
+    {
+      "operator_export_candidate_rank": 33,
+      "reason": "excluded_by_report",
+      "source_bytes": 4783,
+      "task_id": "asynchronous-termination-abstraction"
+    },
+    {
+      "operator_export_candidate_rank": 34,
+      "reason": "excluded_by_report",
+      "source_bytes": 4787,
+      "task_id": "write-through-cache-refinement"
+    }
+  ],
+  "execution": {
+    "all_parser_supported_surfaces": true,
+    "audited_config_binding_retry": false,
+    "audited_configured_spec_alias_retry": false,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "config_binding_policy": "disabled",
+    "configured_spec_alias_policy": "disabled",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "source_grounded_sany_operator_export_v1",
+    "sany_operator_export_preflight": true,
+    "sequential": true,
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-21",
+  "official_pass": null,
+  "probe_version": "declared-surface-broad-etcd-unbound-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "9261a8a5e36b17de7fb0cf62d77963107ba6f69dab6b953c227894bc565beb96",
+    "classification": null,
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "exclude_reports": [
+      {
+        "path": "registry/declared-surface-broad-bridge-unbound-v1.json",
+        "sha256": "d917d59374cc13aeaa18b596ada6c3d7c1005c214bb601727320eedc747752e0"
+      },
+      {
+        "path": "registry/declared-surface-broad-cache-unbound-v1.json",
+        "sha256": "ebf8d9d807908040461fe145d5d6028a4f6bac50f4c3839fd5ce3ff4c12b6bff"
+      },
+      {
+        "path": "registry/declared-surface-broad-ccf-unbound-v1.json",
+        "sha256": "adb8e998cf3c1df08d3790ad80036aec7ab84b7cab8eb540cb3b4e65f1287db4"
+      },
+      {
+        "path": "registry/declared-surface-broad-echo-unbound-v1.json",
+        "sha256": "3fc63636d1a82e9e449f5bae2eca5927379223e220a98e2e3de1ea7936a51b24"
+      },
+      {
+        "path": "registry/declared-surface-broad-empty-constant-unbound-v1.json",
+        "sha256": "2b05e9514c569368a4ba044aca7eeaca88c5fc3050e77d3a9550dbb235ec8e94"
+      },
+      {
+        "path": "registry/declared-surface-broad-empty-constant2-unbound-v1.json",
+        "sha256": "b077559aa35f0c7b32c05b350d18485093b08f6041575acc546af22653278509"
+      },
+      {
+        "path": "registry/declared-surface-broad-empty-constant3-unbound-v1.json",
+        "sha256": "8d95282b024ec9fd32b319afc543db72425fe522a70facb52c0c60506d49cee1"
+      },
+      {
+        "path": "registry/declared-surface-broad-fifth1-v1.json",
+        "sha256": "f0dd225c3492c4108f720cb7ff6422f8d2a4311f768faedc917906d731866bdd"
+      },
+      {
+        "path": "registry/declared-surface-broad-first1-v1.json",
+        "sha256": "969b5658a456406067bee1efba8b5f6ed264fb82ef764416fbdf55eaf2ad7ec5"
+      },
+      {
+        "path": "registry/declared-surface-broad-governance-unbound-v1.json",
+        "sha256": "4c870a06ce7f2e0ba160e919b6033790464f0cc26ed3e37f355ba98c1c8a2bc5"
+      },
+      {
+        "path": "registry/declared-surface-broad-multipaxos-unbound-v1.json",
+        "sha256": "2a8719a2f30b7b64698fd72a0b28f76685529817d27e78ba32ba8247039b6c83"
+      },
+      {
+        "path": "registry/declared-surface-broad-paxos-unbound-v1.json",
+        "sha256": "fe73f0aa3aef0592f96b416dbe87c32efc55175903ce324c0b067e0b7f695bd9"
+      },
+      {
+        "path": "registry/declared-surface-broad-readers-unbound-v1.json",
+        "sha256": "197ed51b473454f1f33c4927fb1e69092d6c9fdc85746b9f312b8b76ddd82cf1"
+      },
+      {
+        "path": "registry/declared-surface-broad-spanning-unbound-v1.json",
+        "sha256": "ad96d35eb9962e18bdbb9e7abc604898e42073585d7b8591fc8a45de486e833b"
+      },
+      {
+        "path": "registry/declared-surface-broad-tenth1-v1.json",
+        "sha256": "c681eee257b3db5fd2ad9e0cf3eb744c93da6e939960dd2bf5d7676e7108867c"
+      },
+      {
+        "path": "registry/declared-surface-broad-thirteenth1-v1.json",
+        "sha256": "f8df81bffe4f764a753b8b6fe5b528a353baf6094b45a42616807648b5184b78"
+      },
+      {
+        "path": "registry/declared-surface-config-binding-ckbtc-v1.json",
+        "sha256": "59ecb849603ccf3b403237b387d33f671cf24fbba5c0a2daac592fb540e0da4f"
+      },
+      {
+        "path": "registry/declared-surface-config-binding-retry-v1.json",
+        "sha256": "fe4bfbdc5b15e40c688ad9b39b69d7f10eca0d373aa21046c11acbb1e12dbc1e"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-btree-override-v1.json",
+        "sha256": "67047ca870fb6a1e78fa7631c389666c0dd70bb8a539977bccd5c3193603d121"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-btree-unbound-v1.json",
+        "sha256": "56b2f0b3dffe11ae186cd2a7dea49811e85f84def43183238d1b858fabc39452"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-collapse-alias-v1.json",
+        "sha256": "593d4931ca933d1dccfbef6c6d141daccb06daa93933140ee6aa14f371c38390"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-cosmos-alias-v1.json",
+        "sha256": "dba0c9a49225f9018e7f8cfa49b4be5288026cb1e72bf3a5b99c753937e21b16"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-eighth1-v1.json",
+        "sha256": "5b4e439151cb7a118666d0fc26a1b28bd9ba4fbae778d0769354f5a9af2da01e"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-fifth1-v1.json",
+        "sha256": "114bd5d75bd4854863b1c93a6f67950a74bd41db4078a7f0974408758cdb6ebe"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-first10-v1.json",
+        "sha256": "2b9f1ed4874820093e28bb99c9dadd01c52e589edbd8960c2e5b86bf438af2bf"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-fourth4-v1.json",
+        "sha256": "5e23c7fddd543a2b1f776bc81b1285434f5502c26800286a883c94639b553dd0"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-percolator-alias-v1.json",
+        "sha256": "b870c23f1efab473c8fbf26fb7d0cbd4e878474b3e308c99cd0fb8c0e552ed67"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-second5-v1.json",
+        "sha256": "51d2b36e807931f326564f011a880709d0c1a19825c91e744562c8b1691467d2"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-seventh1-v1.json",
+        "sha256": "4c98a7281f48631e695eb7dbc1724acb4d729a539f3688dfbc48f3254e7ce646"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-sixth1-v1.json",
+        "sha256": "caca86dbd12ec8e39fcb1c0d8f75a927a2fca40e6fad23b0866c67248b514f63"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-third4-v1.json",
+        "sha256": "57d76d4acf0ca0250e7df9c1226a379c4e81a854ffdda1668554ffd15d6bc81c"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10-v2.json",
+        "sha256": "c45d586820d3017fd5b7c8b9936894ad2a2c1d7915f49d500a22de33dcea1965"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10-v3.json",
+        "sha256": "0ba30c70ec739ccd01764c5c78fcf5041608f2107a252e08c6eeeff84c58a942"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10-v4.json",
+        "sha256": "c4378bce6fdbb36ce1b4930fb0696187e88444d729f1a54cda0f4ff6a7676a1f"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10-v5.json",
+        "sha256": "fa77413e977bd74b24b06c514ee0abda97039c3a015945f47223b6a187991e0a"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10.json",
+        "sha256": "e8cc1e767f2872f24f30590ca9bf971b1b101a1f4842ed3921a5486f0186f743"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest7-v6.json",
+        "sha256": "91dce10b5b07816aca9a3dce267bf78045580e7af7e711c300be2876d3bfbeed"
+      },
+      {
+        "path": "registry/declared-surface-ringmaster-operator-binding-retry-v1.json",
+        "sha256": "c002a0141f2d33e5560592f2a25d5e5f810ecd56069bdc65159a2bd0828bc501"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-binding-retry-v1.json",
+        "sha256": "1602cb135f1604a375f309640d3e4af08ece8da24f7b71075c34c189a0538bd8"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-binding-retry-v2.json",
+        "sha256": "3654e7cd03a3a160279dc92e5237bdf5c7db83228ffcf5712c9b14c820295df9"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-final1-v1.json",
+        "sha256": "80ec4dcf6a5f56e5f71fd20a52c7dff87b7a99da54347808440790961ba7aaf8"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-first10-v1.json",
+        "sha256": "a4bd3c63eb470156c93e530bb30c601134c8b5725b34f8e925a5aef876cfa366"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-next8-binding-retry-v1.json",
+        "sha256": "f60537f54238b9c5bb9dc33e172f7e028e2ae8e5b6db948badd1af5ce7341c8f"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-next8-binding-retry-v2.json",
+        "sha256": "b8232491e67f8c1140d9c8bed1d95f1f3dadcee6b2b6754a1840c133094160c2"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-next8-v2.json",
+        "sha256": "196d7a5baed2414f6b0077f77663b03d6734c0fc34d43d6cf5445206315c2904"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-state-retry-v1.json",
+        "sha256": "882b597935c9954abda1c9bd3108b6a91c17f64612f694e74865b40d2a77cd0b"
+      }
+    ],
+    "excluded_task_ids": [
+      "aiorwlock-current-production",
+      "asynchronous-byzantine-agreement",
+      "asynchronous-termination-abstraction",
+      "asyncio-lock-cancel-holder-bug",
+      "asyncio-lock-canceled-waiter-bug",
+      "asyncio-lock-canceled-waiter-fix",
+      "authenticated-byzantine-broadcast",
+      "auxiliary-variable-lock",
+      "azure-bufferpool-singleflight-recovery",
+      "azure-engine-reclamation-recovery",
+      "azure-fabric-completion-recovery",
+      "bookkeeper-ledger-recovery",
+      "bosco-byzantine-consensus",
+      "bosco-one-step-core",
+      "boulangerie-model-checker",
+      "bounded-blocking-queue",
+      "bounded-btree-operations",
+      "btree-key-value-store-core",
+      "byzantine-paxos-consensus",
+      "cartesi-optimistic-batch-recovery",
+      "cartesi-preemptive-batch-recovery",
+      "ccf-abstract-consensus",
+      "ccf-consistency-generic",
+      "ccf-multi-node-consistency",
+      "chameneos-concurrency-game",
+      "chang-roberts-apalache-instance",
+      "chang-roberts-ring-election-checker",
+      "cigarette-smokers-synchronization",
+      "cosmos-anomalies",
+      "crash-fault-folklore-broadcast",
+      "dfinity-ckbtc",
+      "dfinity-governance-ledger",
+      "dfinity-ii-migration",
+      "dfinity-ledger-archive",
+      "dfinity-people-parties",
+      "dfinity-sns-governance-ledger",
+      "dijkstra-mutex-four-processors",
+      "dijkstra-mutual-exclusion",
+      "dining-philosophers",
+      "disruptor-mpmc",
+      "disruptor-mpmc-apalache",
+      "disruptor-spmc",
+      "disruptor-spmc-apalache",
+      "distributed-spanning-tree",
+      "echo-wave-checker",
+      "ewd426-self-stabilizing-token-ring",
+      "ewd687a-diffusing-termination",
+      "ewd840-apalache-instance",
+      "ewd840-ring-termination",
+      "flexible-raft",
+      "hazmat-secret-store-recovery",
+      "herlihy-wing-prophecy-queue",
+      "kame-atomic-shared-orphan-chain",
+      "kame-chunk-claim-publication",
+      "kame-chunk-recycle-microscopic",
+      "kame-orphan-chain-adoption",
+      "kame-separate-counts-orphan-chain",
+      "kame-thread-epoch-seqlock-reclamation",
+      "kayadb-wal-crash-recovery",
+      "lamport-bakery-model-checker",
+      "lamport-clocked-mutual-exclusion",
+      "lamport-fast-mutual-exclusion",
+      "lock-based-linked-list-queue",
+      "lock-history-prophecy-refinement",
+      "multiple-consumer-single-producer-queue",
+      "one-communication-step-consensus",
+      "parallel-misra-reachability",
+      "paxos-commit-protocol",
+      "paxos-model-checker",
+      "peterson-lock-refinement",
+      "pingcap-collapse-rollbacks",
+      "pingcap-distributed-transaction",
+      "pingcap-percolator",
+      "poison-pill-blocking-queue",
+      "practical-smr-multipaxos",
+      "pull-raft",
+      "readers-writers-lock",
+      "resource-allocator-implementation",
+      "reusable-thread-barrier-core",
+      "ringmaster-checkpoint-coordination",
+      "safra-asynchronous-termination",
+      "sailfish-dag-consensus-checker",
+      "simplified-fast-paxos",
+      "single-lane-bridge-coordination",
+      "snapshot-isolation-key-value-store",
+      "spanning-algorithm-checker",
+      "spanning-tree-all-topologies",
+      "spanning-tree-topology",
+      "split-waitset-blocking-queue",
+      "synchronous-termination-abstraction",
+      "synchronous-termination-apalache-instance",
+      "teaching-concurrency-simple-regular",
+      "two-phase-commit-protocol",
+      "ubisoft-task-scheduler",
+      "unreliable-failure-detector",
+      "voucher-transaction-lifecycle",
+      "write-through-cache-refinement",
+      "yoyo-election-all-graphs",
+      "yoyo-election-with-pruning",
+      "yoyo-election-without-pruning"
+    ],
+    "frozen_input": null,
+    "frozen_input_sha256": null,
+    "frozen_task_ids": null,
+    "init_next_resolution_policy": "source_grounded_sany_operator_export_v1",
+    "operator_export_candidate_rank_limit": 200,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "explicit_all_parser_supported_no_contract_surfaces_v1"
+  },
+  "summary": {
+    "by_classification": {
+      "infrastructure_error": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "classification": "infrastructure_error",
+      "config_local_path": "upstream/tla/MCetcdraft.cfg",
+      "config_sha256": "5cc769549deb7acdf280a8b2600d87c88810c299f5102b15f5176f64a9ae04a9",
+      "config_upstream_path": "tla/MCetcdraft.cfg",
+      "constants": [
+        "MaxTermLimit",
+        "ReconfigurationLimit",
+        "RequestLimit"
+      ],
+      "directions": {},
+      "docker_returncode": 1,
+      "domain": "distributed",
+      "error": "{\n  \"valid\": false,\n  \"error\": \"undeclared root-level finite operator override: AppendEntriesRequest, AppendEntriesResponse, Candidate, ConfigEntry, Follower, InitServer, Leader, Nil, RequestVoteRequest, RequestVoteResponse, Server, ValueEntry, s1, s2, s3, s4, s5\"\n}\n",
+      "header_rename": {
+        "byte_start": 18,
+        "candidate_sha256": "418533bff6b100ce2e89676277c5cd7c1041c924aa5aed50ed8b87e8c842fb46",
+        "from": "MCetcdraft",
+        "reversible_header_only": true,
+        "source_sha256": "3b206581c4d1e8795b543f6bec1c293ea69241183acbdec6537c0265234a72b6",
+        "to": "Solution"
+      },
+      "init_next_operator_evidence": {
+        "manifest": {
+          "path": "breadth-tasks/etcd-raft-model-checking/breadth-task.yaml",
+          "sha256": "e826307dc54dd288adf6dce195c715b428797fcaecb61a5da43921ff52447146"
+        },
+        "mode": "source_grounded_sany_operator_export_v1",
+        "module_closure": [
+          {
+            "bytes": 8440,
+            "local_path": "breadth-tasks/etcd-raft-model-checking/upstream/external/community-modules/modules/BagsExt.tla",
+            "module": "BagsExt",
+            "sha256": "f33833f1c20ca97aee90129996180e179fd41cab4362b5a0333fcbb617b4b03c"
+          },
+          {
+            "bytes": 10499,
+            "local_path": "breadth-tasks/etcd-raft-model-checking/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "module": "FiniteSetsExt",
+            "sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
+          },
+          {
+            "bytes": 2753,
+            "local_path": "breadth-tasks/etcd-raft-model-checking/upstream/external/community-modules/modules/Folds.tla",
+            "module": "Folds",
+            "sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
+          },
+          {
+            "bytes": 11385,
+            "local_path": "breadth-tasks/etcd-raft-model-checking/upstream/external/community-modules/modules/Functions.tla",
+            "module": "Functions",
+            "sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
+          },
+          {
+            "bytes": 5438,
+            "local_path": "breadth-tasks/etcd-raft-model-checking/upstream/tla/MCetcdraft.tla",
+            "module": "MCetcdraft",
+            "sha256": "3b206581c4d1e8795b543f6bec1c293ea69241183acbdec6537c0265234a72b6"
+          },
+          {
+            "bytes": 30164,
+            "local_path": "breadth-tasks/etcd-raft-model-checking/upstream/external/community-modules/modules/SequencesExt.tla",
+            "module": "SequencesExt",
+            "sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
+          },
+          {
+            "bytes": 36581,
+            "local_path": "breadth-tasks/etcd-raft-model-checking/upstream/tla/etcdraft.tla",
+            "module": "etcdraft",
+            "sha256": "15c445684529c59a59877951c7fb7df9a40da250aaa445f056ef48f56bb27044"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_alias": "ExportedInit",
+            "name": "Init",
+            "preflight_reference": "Init"
+          },
+          "next": {
+            "export_alias": "ExportedNext",
+            "name": "Next",
+            "preflight_reference": "Next"
+          }
+        },
+        "passed": true,
+        "preflight_module": {
+          "module": "SemanticOperatorExportPreflight",
+          "sha256": "53fc1bd247f1e879c5421f183714f4b7924c883b0dc2f65127b9345457631d5b"
+        },
+        "result": {
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "40d171a28c5871f9c03c8c68e71a04e1a038472897288bff2b3042289e0a85a7",
+          "timed_out": false
+        },
+        "root": {
+          "module": "MCetcdraft",
+          "source_path": "breadth-tasks/etcd-raft-model-checking/upstream/tla/MCetcdraft.tla",
+          "source_sha256": "3b206581c4d1e8795b543f6bec1c293ea69241183acbdec6537c0265234a72b6"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 64,
+              "declaration_module": "etcdraft",
+              "declaration_path": "breadth-tasks/etcd-raft-model-checking/upstream/tla/etcdraft.tla",
+              "declaration_sha256": "15c445684529c59a59877951c7fb7df9a40da250aaa445f056ef48f56bb27044",
+              "declaration_text": "VARIABLE",
+              "export_path": [
+                {
+                  "from": "MCetcdraft",
+                  "kind": "EXTENDS",
+                  "to": "etcdraft"
+                }
+              ],
+              "name": "messages"
+            },
+            {
+              "declaration_line": 74,
+              "declaration_module": "etcdraft",
+              "declaration_path": "breadth-tasks/etcd-raft-model-checking/upstream/tla/etcdraft.tla",
+              "declaration_sha256": "15c445684529c59a59877951c7fb7df9a40da250aaa445f056ef48f56bb27044",
+              "declaration_text": "VARIABLE",
+              "export_path": [
+                {
+                  "from": "MCetcdraft",
+                  "kind": "EXTENDS",
+                  "to": "etcdraft"
+                }
+              ],
+              "name": "pendingMessages"
+            },
+            {
+              "declaration_line": 82,
+              "declaration_module": "etcdraft",
+              "declaration_path": "breadth-tasks/etcd-raft-model-checking/upstream/tla/etcdraft.tla",
+              "declaration_sha256": "15c445684529c59a59877951c7fb7df9a40da250aaa445f056ef48f56bb27044",
+              "declaration_text": "VARIABLE",
+              "export_path": [
+                {
+                  "from": "MCetcdraft",
+                  "kind": "EXTENDS",
+                  "to": "etcdraft"
+                }
+              ],
+              "name": "currentTerm"
+            },
+            {
+              "declaration_line": 86,
+              "declaration_module": "etcdraft",
+              "declaration_path": "breadth-tasks/etcd-raft-model-checking/upstream/tla/etcdraft.tla",
+              "declaration_sha256": "15c445684529c59a59877951c7fb7df9a40da250aaa445f056ef48f56bb27044",
+              "declaration_text": "VARIABLE",
+              "export_path": [
+                {
+                  "from": "MCetcdraft",
+                  "kind": "EXTENDS",
+                  "to": "etcdraft"
+                }
+              ],
+              "name": "state"
+            },
+            {
+              "declaration_line": 91,
+              "declaration_module": "etcdraft",
+              "declaration_path": "breadth-tasks/etcd-raft-model-checking/upstream/tla/etcdraft.tla",
+              "declaration_sha256": "15c445684529c59a59877951c7fb7df9a40da250aaa445f056ef48f56bb27044",
+              "declaration_text": "VARIABLE",
+              "export_path": [
+                {
+                  "from": "MCetcdraft",
+                  "kind": "EXTENDS",
+                  "to": "etcdraft"
+                }
+              ],
+              "name": "votedFor"
+            },
+            {
+              "declaration_line": 99,
+              "declaration_module": "etcdraft",
+              "declaration_path": "breadth-tasks/etcd-raft-model-checking/upstream/tla/etcdraft.tla",
+              "declaration_sha256": "15c445684529c59a59877951c7fb7df9a40da250aaa445f056ef48f56bb27044",
+              "declaration_text": "VARIABLE",
+              "export_path": [
+                {
+                  "from": "MCetcdraft",
+                  "kind": "EXTENDS",
+                  "to": "etcdraft"
+                }
+              ],
+              "name": "log"
+            },
+            {
+              "declaration_line": 103,
+              "declaration_module": "etcdraft",
+              "declaration_path": "breadth-tasks/etcd-raft-model-checking/upstream/tla/etcdraft.tla",
+              "declaration_sha256": "15c445684529c59a59877951c7fb7df9a40da250aaa445f056ef48f56bb27044",
+              "declaration_text": "VARIABLE",
+              "export_path": [
+                {
+                  "from": "MCetcdraft",
+                  "kind": "EXTENDS",
+                  "to": "etcdraft"
+                }
+              ],
+              "name": "commitIndex"
+            },
+            {
+              "declaration_line": 111,
+              "declaration_module": "etcdraft",
+              "declaration_path": "breadth-tasks/etcd-raft-model-checking/upstream/tla/etcdraft.tla",
+              "declaration_sha256": "15c445684529c59a59877951c7fb7df9a40da250aaa445f056ef48f56bb27044",
+              "declaration_text": "VARIABLE",
+              "export_path": [
+                {
+                  "from": "MCetcdraft",
+                  "kind": "EXTENDS",
+                  "to": "etcdraft"
+                }
+              ],
+              "name": "votesResponded"
+            },
+            {
+              "declaration_line": 116,
+              "declaration_module": "etcdraft",
+              "declaration_path": "breadth-tasks/etcd-raft-model-checking/upstream/tla/etcdraft.tla",
+              "declaration_sha256": "15c445684529c59a59877951c7fb7df9a40da250aaa445f056ef48f56bb27044",
+              "declaration_text": "VARIABLE",
+              "export_path": [
+                {
+                  "from": "MCetcdraft",
+                  "kind": "EXTENDS",
+                  "to": "etcdraft"
+                }
+              ],
+              "name": "votesGranted"
+            },
+            {
+              "declaration_line": 125,
+              "declaration_module": "etcdraft",
+              "declaration_path": "breadth-tasks/etcd-raft-model-checking/upstream/tla/etcdraft.tla",
+              "declaration_sha256": "15c445684529c59a59877951c7fb7df9a40da250aaa445f056ef48f56bb27044",
+              "declaration_text": "VARIABLE",
+              "export_path": [
+                {
+                  "from": "MCetcdraft",
+                  "kind": "EXTENDS",
+                  "to": "etcdraft"
+                }
+              ],
+              "name": "matchIndex"
+            },
+            {
+              "declaration_line": 128,
+              "declaration_module": "etcdraft",
+              "declaration_path": "breadth-tasks/etcd-raft-model-checking/upstream/tla/etcdraft.tla",
+              "declaration_sha256": "15c445684529c59a59877951c7fb7df9a40da250aaa445f056ef48f56bb27044",
+              "declaration_text": "VARIABLE",
+              "export_path": [
+                {
+                  "from": "MCetcdraft",
+                  "kind": "EXTENDS",
+                  "to": "etcdraft"
+                }
+              ],
+              "name": "pendingConfChangeIndex"
+            },
+            {
+              "declaration_line": 133,
+              "declaration_module": "etcdraft",
+              "declaration_path": "breadth-tasks/etcd-raft-model-checking/upstream/tla/etcdraft.tla",
+              "declaration_sha256": "15c445684529c59a59877951c7fb7df9a40da250aaa445f056ef48f56bb27044",
+              "declaration_text": "VARIABLE",
+              "export_path": [
+                {
+                  "from": "MCetcdraft",
+                  "kind": "EXTENDS",
+                  "to": "etcdraft"
+                }
+              ],
+              "name": "config"
+            },
+            {
+              "declaration_line": 135,
+              "declaration_module": "etcdraft",
+              "declaration_path": "breadth-tasks/etcd-raft-model-checking/upstream/tla/etcdraft.tla",
+              "declaration_sha256": "15c445684529c59a59877951c7fb7df9a40da250aaa445f056ef48f56bb27044",
+              "declaration_text": "VARIABLE",
+              "export_path": [
+                {
+                  "from": "MCetcdraft",
+                  "kind": "EXTENDS",
+                  "to": "etcdraft"
+                }
+              ],
+              "name": "reconfigCount"
+            },
+            {
+              "declaration_line": 140,
+              "declaration_module": "etcdraft",
+              "declaration_path": "breadth-tasks/etcd-raft-model-checking/upstream/tla/etcdraft.tla",
+              "declaration_sha256": "15c445684529c59a59877951c7fb7df9a40da250aaa445f056ef48f56bb27044",
+              "declaration_text": "VARIABLE",
+              "export_path": [
+                {
+                  "from": "MCetcdraft",
+                  "kind": "EXTENDS",
+                  "to": "etcdraft"
+                }
+              ],
+              "name": "durableState"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "messages",
+            "pendingMessages",
+            "currentTerm",
+            "state",
+            "votedFor",
+            "log",
+            "commitIndex",
+            "votesResponded",
+            "votesGranted",
+            "matchIndex",
+            "pendingConfChangeIndex",
+            "config",
+            "reconfigCount",
+            "durableState"
+          ]
+        },
+        "toolchain": {
+          "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+          "sany_class": "tla2sany.SANY"
+        }
+      },
+      "manifest_path": "breadth-tasks/etcd-raft-model-checking/breadth-task.yaml",
+      "module_name": "MCetcdraft",
+      "official_pass": null,
+      "operator_export_candidate_rank": 35,
+      "package_path": "breadth-tasks/etcd-raft-model-checking",
+      "scope": {
+        "constants_only": "CONSTANTS\n    s1 = 1\n    s2 = 2\n    s3 = 3\n    s4 = 4\n    s5 = 5\n\n    InitServer  = {s1, s2, s3}\n    Server      = {s1, s2, s3, s4}\n\n    ReconfigurationLimit    = 2\n    MaxTermLimit            = 10\n    RequestLimit            = 5\n    \n    Timeout         <- MCTimeout\n    Send            <- MCSend\n    ClientRequest   <- MCClientRequest\n    AddNewServer    <- MCAddNewServer\n    DeleteServer    <- MCDeleteServer\n    AddLearner      <- MCAddLearner\n    \n    InitServerVars  <- etcdInitServerVars\n    InitLogVars     <- etcdInitLogVars\n    InitConfigVars  <- etcdInitConfigVars\n\n    Nil = 0\n\n    ValueEntry  = \"ValueEntry\"\n    ConfigEntry = \"ConfigEntry\"\n\n    Follower    = \"Follower\"\n    Candidate   = \"Candidate\"\n    Leader      = \"Leader\"\n    RequestVoteRequest      =   \"RequestVoteRequest\"\n    RequestVoteResponse     =   \"RequestVoteResponse\"\n    AppendEntriesRequest    =   \"AppendEntriesRequest\"\n    AppendEntriesResponse   =   \"AppendEntriesResponse\"",
+        "constants_only_sha256": "ba9b19aa06f9a4712c82eb601c0f6ec1be02350416c0fa64ce47de20650ea9f6",
+        "source_config_local_path": "upstream/tla/MCetcdraft.cfg",
+        "source_config_sha256": "5cc769549deb7acdf280a8b2600d87c88810c299f5102b15f5176f64a9ae04a9",
+        "source_config_upstream_path": "tla/MCetcdraft.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": null,
+      "semantic_pass": null,
+      "source_bytes": 5438,
+      "source_path": "breadth-tasks/etcd-raft-model-checking/upstream/tla/MCetcdraft.tla",
+      "source_sha256": "3b206581c4d1e8795b543f6bec1c293ea69241183acbdec6537c0265234a72b6",
+      "surface_audit_evidence": {
+        "classification": "no_declared_surface_mentions",
+        "mode": "explicit_all_parser_supported_no_contract_surfaces_v1",
+        "parser": {
+          "issues": [],
+          "supported": true
+        },
+        "semantic_contract_present": false
+      },
+      "task_id": "etcd-raft-model-checking",
+      "toolchain": null,
+      "variables": [
+        "messages",
+        "pendingMessages",
+        "currentTerm",
+        "state",
+        "votedFor",
+        "log",
+        "commitIndex",
+        "votesResponded",
+        "votesGranted",
+        "matchIndex",
+        "pendingConfChangeIndex",
+        "config",
+        "reconfigCount",
+        "durableState"
+      ]
+    }
+  ]
+}
