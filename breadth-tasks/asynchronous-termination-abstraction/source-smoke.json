@@ -1,0 +1,83 @@
+{
+  "artifact_validation": {
+    "files_verified": 7,
+    "has_upstream_config": true,
+    "prompt_verified": true,
+    "status": "prompt_ready",
+    "task_id": "asynchronous-termination-abstraction",
+    "valid": true
+  },
+  "diagnostic_only": true,
+  "diagnostic_passed": true,
+  "execution_attempted": true,
+  "gates": {
+    "action_coverage_observed": true,
+    "basic_non_vacuity": true,
+    "original_tlc": true,
+    "package": true,
+    "required_action_reachability": null,
+    "required_api": null,
+    "sany": true
+  },
+  "kind": "upstream_artifact_smoke_diagnostic",
+  "limitations": [
+    "This checks artifact integrity, parsing, and declared TLC configurations only.",
+    "It does not test natural-language reconstruction or behavioral equivalence.",
+    "It must not be counted as a benchmark task pass."
+  ],
+  "limits": {
+    "configs": [
+      "specifications/ewd998/AsyncTerminationDetection.cfg"
+    ],
+    "max_heap_mb": 16384,
+    "sany_timeout_seconds": 60,
+    "tlc_timeout_seconds_per_config": 600,
+    "workers": 8
+  },
+  "official_pass": null,
+  "required_api": {
+    "available": false,
+    "passed": null,
+    "reason": "observable_interface_missing"
+  },
+  "sany": {
+    "action_counts": {},
+    "distinct_states": null,
+    "duration_seconds": 0.11035908292979002,
+    "exit_code": 0,
+    "passed": true,
+    "states_found": null,
+    "stderr_tail": "",
+    "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-breadth-asynchronous-termination-abstraction-iwh9alfw/AsyncTerminationDetection.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nSemantic processing of module Naturals\nSemantic processing of module AsyncTerminationDetection\n",
+    "timed_out": false
+  },
+  "schema_version": "1.0",
+  "semantic_score": null,
+  "task_id": "asynchronous-termination-abstraction",
+  "task_status": "prompt_ready",
+  "tlc": [
+    {
+      "action_counts": {
+        "DetectTermination": 5,
+        "Init": 17,
+        "RcvMsg": 12288,
+        "SendMsg": 32768,
+        "Terminate": 8196
+      },
+      "config": "specifications/ewd998/AsyncTerminationDetection.cfg",
+      "distinct_states": 4097,
+      "duration_seconds": 0.7953466246835887,
+      "exit_code": 0,
+      "passed": true,
+      "states_found": 53271,
+      "stderr_tail": "",
+      "stdout_tail": "4 to line 27, col 27 of module AsyncTerminationDetection: 16\n<Terminate line 39, col 1 to line 39, col 12 of module AsyncTerminationDetection>: 255:8196\n  line 40, col 6 to line 40, col 14 of module AsyncTerminationDetection: 8192\n  |line 40, col 6 to line 40, col 11 of module AsyncTerminationDetection: 16400\n  |line 40, col 13 to line 40, col 13 of module AsyncTerminationDetection: 16400\n  line 41, col 6 to line 41, col 43 of module AsyncTerminationDetection: 8192\n  line 42, col 6 to line 42, col 23 of module AsyncTerminationDetection: 8192\n  line 44, col 6 to line 44, col 64 of module AsyncTerminationDetection: 8196\n  |line 44, col 31 to line 44, col 64 of module AsyncTerminationDetection: 8192:16388\n  ||line 44, col 32 to line 44, col 50 of module AsyncTerminationDetection: 8192\n  ||line 44, col 53 to line 44, col 63 of module AsyncTerminationDetection: 8192\n  |||line 44, col 53 to line 44, col 62 of module AsyncTerminationDetection: 8192\n  ||||line 27, col 15 to line 27, col 59 of module AsyncTerminationDetection: 8192\n  |||||line 27, col 31 to line 27, col 59 of module AsyncTerminationDetection: 9692\n  ||||||line 27, col 31 to line 27, col 41 of module AsyncTerminationDetection: 9692\n  ||||||line 27, col 46 to line 27, col 59 of module AsyncTerminationDetection: 6016\n  |||||line 27, col 24 to line 27, col 27 of module AsyncTerminationDetection: 8192\n<SendMsg line 46, col 1 to line 46, col 12 of module AsyncTerminationDetection>: 3825:32768\n  line 47, col 6 to line 47, col 14 of module AsyncTerminationDetection: 32768\n  |line 47, col 6 to line 47, col 11 of module AsyncTerminationDetection: 65600\n  |line 47, col 13 to line 47, col 13 of module AsyncTerminationDetection: 65600\n  line 48, col 6 to line 48, col 45 of module AsyncTerminationDetection: 32768\n  line 49, col 6 to line 49, col 46 of module AsyncTerminationDetection: 32768\n<RcvMsg line 51, col 1 to line 51, col 9 of module AsyncTerminationDetection>: 0:12288\n  line 52, col 6 to line 52, col 19 of module AsyncTerminationDetection: 12288\n  |line 52, col 6 to line 52, col 15 of module AsyncTerminationDetection: 16400\n  line 53, col 6 to line 53, col 42 of module AsyncTerminationDetection: 12288\n  line 54, col 6 to line 54, col 45 of module AsyncTerminationDetection: 12288\n  line 55, col 6 to line 55, col 34 of module AsyncTerminationDetection: 12288\n<DetectTermination line 57, col 1 to line 57, col 17 of module AsyncTerminationDetection>: 0:5\n  line 27, col 31 to line 27, col 41 of module AsyncTerminationDetection: 4716\n  |line 27, col 33 to line 27, col 41 of module AsyncTerminationDetection: 4696\n  line 27, col 46 to line 27, col 59 of module AsyncTerminationDetection: 2376\n  |line 27, col 46 to line 27, col 55 of module AsyncTerminationDetection: 2356\n  line 27, col 24 to line 27, col 27 of module AsyncTerminationDetection: 4100\n  line 59, col 6 to line 59, col 32 of module AsyncTerminationDetection: 5\n  line 60, col 6 to line 60, col 34 of module AsyncTerminationDetection: 5\n<TypeOK line 22, col 1 to line 22, col 6 of module AsyncTerminationDetection>\n  line 23, col 3 to line 25, col 36 of module AsyncTerminationDetection: 12289\n<Safe line 85, col 1 to line 85, col 4 of module AsyncTerminationDetection>\n  line 85, col 9 to line 85, col 41 of module AsyncTerminationDetection: 12289\n  |line 85, col 9 to line 85, col 27 of module AsyncTerminationDetection: 12289\n  |line 85, col 32 to line 85, col 41 of module AsyncTerminationDetection: 1\n  ||line 27, col 15 to line 27, col 59 of module AsyncTerminationDetection: 1\n  |||line 27, col 31 to line 27, col 59 of module AsyncTerminationDetection: 4\n  |||line 27, col 24 to line 27, col 27 of module AsyncTerminationDetection: 1\nEnd of statistics.\n53271 states generated, 4097 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 14.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 5 and the 95th percentile is 3).\nFinished in 00s at (2026-07-21 23:17:53)\n",
+      "timed_out": false
+    }
+  ],
+  "toolchain": {
+    "pinned": true,
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "version": "1.7.4"
+  }
+}
