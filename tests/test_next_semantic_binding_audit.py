@@ -18,10 +18,10 @@ def test_next_semantic_binding_audit_is_current_and_complete() -> None:
     report = yaml.safe_load(REPORT.read_text(encoding="utf-8"))
     assert report["policy"]["upstream_only"] is True
     assert report["policy"]["handwritten_transition_systems"] is False
-    assert report["summary"]["tasks_without_contract"] == 93
+    assert report["summary"]["tasks_without_contract"] == 89
     tasks = report["tasks"]
-    assert len(tasks) == len({task["task_id"] for task in tasks}) == 93
-    assert sum(report["summary"]["by_group"].values()) == 93
+    assert len(tasks) == len({task["task_id"] for task in tasks}) == 89
+    assert sum(report["summary"]["by_group"].values()) == 89
 
 
 def test_first_batch_has_only_unattempted_exact_upstream_surfaces() -> None:
@@ -29,7 +29,7 @@ def test_first_batch_has_only_unattempted_exact_upstream_surfaces() -> None:
     tasks = {task["task_id"]: task for task in report["tasks"]}
     first = report["recommended_batches"][0]
     assert first["name"] == "prompt_alignment_then_exact_direct_probe"
-    assert first["count"] == 12
+    assert first["count"] == 9
     for task_id in first["task_ids"]:
         task = tasks[task_id]
         assert task["textual_root_init_next"] is True

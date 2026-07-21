@@ -3,7 +3,7 @@ audit_version: contract-scaffolding-surface-150-v1
 generated_at: '2026-07-21'
 source_slate:
   path: registry/scored-slate.yaml
-  sha256: 5f24805180825981a067234197151871e79b5e63368e4b89c1d5f68333e7781f
+  sha256: c713b8e888e5f83a6731e2a5b04c06b3f6eaaa0057e483ddb964182451199367
   slate_version: breadth-calibration-150-v1
 policy:
   basis: Committed HEAD bytes of each imported root and structured prompt Observable
@@ -17,8 +17,8 @@ summary:
   tasks: 150
   parser_supported: 147
   parser_unsupported: 3
-  semantic_contract_present: 57
-  remaining_without_contract: 93
+  semantic_contract_present: 61
+  remaining_without_contract: 89
   high_confidence_without_contract: 50
   by_classification:
     high_confidence_declared_surface: 105
@@ -5564,8 +5564,8 @@ tasks:
       declared: 3
   classification: no_declared_surface_mentions
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/dijkstra-mutual-exclusion/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: dijkstra-scholten-termination-checker
@@ -9719,8 +9719,8 @@ tasks:
       declared: 5
   classification: no_declared_surface_mentions
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/paxos-model-checker/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: peterson-lock-refinement
@@ -11416,8 +11416,8 @@ tasks:
       declared: 0
   classification: empty_top_level_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/readers-writers-lock/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: resource-allocator-implementation
@@ -12082,8 +12082,8 @@ tasks:
       declared: 0
   classification: empty_top_level_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/spanning-algorithm-checker/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: spanning-tree-all-topologies
