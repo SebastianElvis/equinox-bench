@@ -1,0 +1,115 @@
+{
+  "artifact_validation": {
+    "files_verified": 5,
+    "has_upstream_config": true,
+    "prompt_verified": true,
+    "status": "prompt_ready",
+    "task_id": "spire-single-value-safety",
+    "valid": true
+  },
+  "diagnostic_only": true,
+  "diagnostic_passed": true,
+  "execution_attempted": true,
+  "gates": {
+    "action_coverage_observed": true,
+    "basic_non_vacuity": true,
+    "original_tlc": true,
+    "package": true,
+    "required_action_reachability": null,
+    "required_api": true,
+    "sany": true
+  },
+  "kind": "upstream_artifact_smoke_diagnostic",
+  "limitations": [
+    "This checks artifact integrity, parsing, and declared TLC configurations only.",
+    "It does not test natural-language reconstruction or behavioral equivalence.",
+    "It must not be counted as a benchmark task pass."
+  ],
+  "limits": {
+    "check_deadlocks": true,
+    "configs": [
+      "SpireSafe.cfg"
+    ],
+    "max_heap_mb": 14336,
+    "sany_timeout_seconds": 60,
+    "tlc_timeout_seconds_per_config": 600,
+    "workers": 8
+  },
+  "official_pass": null,
+  "required_api": {
+    "available": true,
+    "limitations": "This checks required names and arities only. It does not prove reachability, types, or behavior.",
+    "missing": {
+      "actions": [],
+      "constants": [],
+      "operators": [],
+      "variables": []
+    },
+    "passed": true,
+    "reason": null,
+    "required_counts": {
+      "actions": 4,
+      "constants": 4,
+      "operators": 11,
+      "variables": 4
+    },
+    "scope": "provided TLA+ module set",
+    "unsupported_modules": []
+  },
+  "sany": {
+    "action_counts": {},
+    "distinct_states": null,
+    "duration_seconds": 0.41027920900000936,
+    "exit_code": 0,
+    "passed": true,
+    "states_found": null,
+    "stderr_tail": "",
+    "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-breadth-spire-single-value-safety-3cxpcvur/SpireSafe.tla\nParsing file /tmp/tlabench-breadth-spire-single-value-safety-3cxpcvur/Spire.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Randomization.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/Naturals.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Spire\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Randomization\nSemantic processing of module SpireSafe\n",
+    "timed_out": false
+  },
+  "sany_entries": [
+    {
+      "action_counts": {},
+      "distinct_states": null,
+      "duration_seconds": 0.41027920900000936,
+      "entry_module": "SpireSafe.tla",
+      "exit_code": 0,
+      "passed": true,
+      "states_found": null,
+      "stderr_tail": "",
+      "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-breadth-spire-single-value-safety-3cxpcvur/SpireSafe.tla\nParsing file /tmp/tlabench-breadth-spire-single-value-safety-3cxpcvur/Spire.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Randomization.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/Naturals.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Spire\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Randomization\nSemantic processing of module SpireSafe\n",
+      "timed_out": false
+    }
+  ],
+  "schema_version": "1.0",
+  "semantic_score": null,
+  "task_id": "spire-single-value-safety",
+  "task_status": "prompt_ready",
+  "tlc": [
+    {
+      "action_counts": {
+        "Answer": 240028,
+        "Decided": 50220,
+        "Init": 1,
+        "Offer": 401780,
+        "Terminated": 5476
+      },
+      "attempted": true,
+      "config": "SpireSafe.cfg",
+      "distinct_states": 116708,
+      "duration_seconds": 189.83075054300002,
+      "entry_module": "SpireSafe.tla",
+      "exit_code": 0,
+      "passed": true,
+      "states_found": 697505,
+      "stderr_tail": "",
+      "stdout_tail": "|||||||line 65, col 19 to line 65, col 28 of module Spire: 1313894\n  ||||||||||line 48, col 5 to line 48, col 52 of module Spire: 1313894\n  |||||||||||line 48, col 19 to line 48, col 51 of module Spire: 24502236\n  ||||||||||||line 48, col 19 to line 48, col 35 of module Spire: 24502236\n  ||||||||||||line 48, col 40 to line 48, col 51 of module Spire: 13198764\n  |||||||||||line 48, col 12 to line 48, col 15 of module Spire: 1313894\n  |||||||line 274, col 32 to line 274, col 32 of module Spire: 1313894\n  |||||line 273, col 14 to line 273, col 20 of module Spire: 466832\n  ||||line 286, col 35 to line 286, col 36 of module Spire: 142840\n  |||line 286, col 42 to line 286, col 51 of module Spire: 71420\n  ||||line 273, col 5 to line 277, col 42 of module Spire: 71420\n  |||||line 274, col 9 to line 277, col 42 of module Spire: 170959\n  ||||||line 275, col 13 to line 277, col 42 of module Spire: 2062452\n  |||||||line 275, col 17 to line 275, col 37 of module Spire: 2062452\n  ||||||||line 84, col 5 to line 84, col 50 of module Spire: 2062452\n  |||||||||line 84, col 6 to line 84, col 50 of module Spire: 2062452\n  ||||||||||line 84, col 24 to line 84, col 50 of module Spire: 5158812\n  ||||||||||line 84, col 20 to line 84, col 20 of module Spire: 2062452\n  ||||||||line 275, col 36 to line 275, col 36 of module Spire: 2062452\n  |||||||line 276, col 17 to line 276, col 28 of module Spire: 516954\n  ||||||||line 96, col 5 to line 96, col 29 of module Spire: 516954\n  |||||||||line 96, col 18 to line 96, col 29 of module Spire: 602884\n  |||||||||line 96, col 14 to line 96, col 14 of module Spire: 516954\n  ||||||||line 276, col 27 to line 276, col 27 of module Spire: 516954\n  |||||||line 277, col 17 to line 277, col 42 of module Spire: 85930\n  ||||||||line 277, col 30 to line 277, col 42 of module Spire: 136150\n  ||||||||line 277, col 26 to line 277, col 26 of module Spire: 85930\n  ||||||line 274, col 18 to line 274, col 33 of module Spire: 170959\n  |||||||line 65, col 5 to line 67, col 58 of module Spire: 170959:24974365\n  ||||||||line 65, col 32 to line 67, col 57 of module Spire: 24974365\n  |||||||||line 66, col 9 to line 67, col 57 of module Spire: 27663464\n  ||||||||||line 66, col 12 to line 66, col 34 of module Spire: 27663464\n  |||||||||||line 66, col 25 to line 66, col 34 of module Spire: 40160121\n  |||||||||||line 66, col 21 to line 66, col 21 of module Spire: 27663464\n  ||||||||||line 67, col 12 to line 67, col 57 of module Spire: 25118155\n  |||||||||||line 67, col 30 to line 67, col 57 of module Spire: 82199731\n  ||||||||||||line 67, col 30 to line 67, col 46 of module Spire: 82199731\n  ||||||||||||line 67, col 51 to line 67, col 57 of module Spire: 51814607\n  |||||||||||line 67, col 26 to line 67, col 26 of module Spire: 25118155\n  |||||||||line 65, col 41 to line 65, col 41 of module Spire: 24974365\n  ||||||||line 65, col 12 to line 65, col 28 of module Spire: 170959:250116230\n  |||||||||line 65, col 19 to line 65, col 28 of module Spire: 170959\n  ||||||||||line 48, col 5 to line 48, col 52 of module Spire: 170959\n  |||||||||||line 48, col 19 to line 48, col 51 of module Spire: 3185580\n  ||||||||||||line 48, col 19 to line 48, col 35 of module Spire: 3185580\n  ||||||||||||line 48, col 40 to line 48, col 51 of module Spire: 1773894\n  |||||||||||line 48, col 12 to line 48, col 15 of module Spire: 170959\n  |||||||line 274, col 32 to line 274, col 32 of module Spire: 170959\n  |||||line 273, col 14 to line 273, col 20 of module Spire: 71420\n  ||||line 286, col 49 to line 286, col 50 of module Spire: 71420\n  ||line 286, col 56 to line 286, col 62 of module Spire: 35710\n  |line 286, col 19 to line 286, col 24 of module Spire: 116708\nEnd of statistics.\n697505 states generated, 116708 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 24.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 10 and the 95th percentile is 4).\nFinished in 03min 09s at (2026-07-21 20:15:58)\n",
+      "timed_out": false
+    }
+  ],
+  "toolchain": {
+    "pinned": true,
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "version": "1.7.4"
+  }
+}

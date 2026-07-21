@@ -1,0 +1,51 @@
+schema_version: '1.0'
+task_id: spanning-privilege-multivalue-safety
+domain: distributed
+category: consensus_smr
+source:
+  repository: https://github.com/obsidiandynamics/spire-tla
+  commit: bd241558169cb70f95bb97aed620c9160b932733
+  root: SPSafe.tla
+  configs:
+  - SPSafe.cfg
+  documents:
+  - README.md
+  module_search_paths: []
+  external_sources: []
+  tlc: null
+  license:
+    identifier: BSD-3-Clause
+    url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/LICENSE
+    upstream_path: LICENSE
+local_files:
+- source_id: primary
+  role: license
+  upstream_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: ee99a03db516e95cc1d979cd7c00c8fb3539ac008923ad84e07c975c91e2d6fa
+- source_id: primary
+  role: document
+  upstream_path: README.md
+  local_path: upstream/README.md
+  sha256: 6860924ef1833ffdb6d2533a8c8d8fa87b147c9a1445941f7a519c9d13b23475
+- source_id: primary
+  role: dependency
+  upstream_path: SP.tla
+  local_path: upstream/SP.tla
+  sha256: f3803ee072336cbe1837d4207b305da575b6520611caa851cd327abb394a1c2b
+- source_id: primary
+  role: config
+  upstream_path: SPSafe.cfg
+  local_path: upstream/SPSafe.cfg
+  sha256: b3a7d3592d86dec6fd6bf973cb86d87305db893d3a2debb0aac335cb3b4de2cf
+- source_id: primary
+  role: root
+  upstream_path: SPSafe.tla
+  local_path: upstream/SPSafe.tla
+  sha256: 06d526d9cc6c98d57342fa62c2bc2603da46d4979e9fdd6be3fee4d853000941
+prompt_path: prompt.md
+status: prompt_ready
+notes: >-
+  Exact pinned Spanning Privilege multi-value consensus safety surface. The
+  prompt and observable API are grounded only in the imported source and
+  README. Hidden semantic calibration is not attached.

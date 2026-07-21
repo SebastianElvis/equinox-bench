@@ -1025,6 +1025,12 @@ the entire benchmark is finished.
   sources fail unchanged deadlock, license, dependency-closure, provenance, or
   evaluated-model authorship gates. Import the two Spire surfaces as
   quota-flexible replacements while counting them as one lineage family.
+- [x] Import both source-ready Spire safety surfaces with exact pinned BSD-
+  licensed roots, dependencies, configs, README, structured source-grounded NL
+  prompts, observable APIs, task rationales, and diagnostics. Spanning
+  Privilege passes the standard diagnostic. The larger single-value Spire run
+  passes unchanged at the 600-second tier with 697,505 generated and 116,708
+  distinct states. Both remain calibration TODOs and count as one lineage.
 - [x] Complete the second transaction/storage and memory-reclamation GitHub
   search. The human-authored Succinct Atomic Swap model and the minimalstdlib
   lock-free skip-list reclamation model pass every strict source gate with
