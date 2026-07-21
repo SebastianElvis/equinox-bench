@@ -62,7 +62,7 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
             },
             "simple_diagnostics": {"fail": 1, "not_run": 141, "partial": 8},
             "frontier_diagnostics": {
-                "infrastructure_error": 1,
+                "agent_error": 1,
                 "not_recorded": 149,
             },
             "mechanical_binding": {
@@ -191,9 +191,14 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     assert tcp["simple_diagnostics"]["gates"][
         "required_action_reachability"
     ] == "not_run"
-    assert tcp["frontier_diagnostics"]["state"] == "infrastructure_error"
+    assert tcp["frontier_diagnostics"]["state"] == "agent_error"
+    assert len(tcp["frontier_diagnostics"]["runs"]) == 2
     assert tcp["frontier_diagnostics"]["runs"][0]["model"] == "claude-fable-5"
     assert tcp["frontier_diagnostics"]["runs"][0]["tokens_used"] == 34736
+    assert tcp["frontier_diagnostics"]["runs"][1]["termination_reason"] == (
+        "token_limit"
+    )
+    assert tcp["frontier_diagnostics"]["runs"][1]["tokens_used"] == 267996
     assert tcp["mechanical_binding"]["state"] == "exact"
     assert tcp["exact_source_identity"]["state"] == "exact_config_pass"
     assert tcp["calibration"]["state"] == "not_started"
