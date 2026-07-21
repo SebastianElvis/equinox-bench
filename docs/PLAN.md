@@ -40,11 +40,12 @@ five of the contract-mapped tasks and six of the bounded-config-only tasks lack
 a meaningful configured correctness property. Together with the 15 tasks that
 lack a usable imported config, the original slate had 26 replacement slots.
 Four ready upstream replacements now pass import, prompt, SANY, TLC, and
-property checks. This leaves 63 source-eligible contract mappings, 65
-source-eligible bounded configs that require mechanical evaluator bindings,
+property checks. Two already passed bidirectional bounded comparison. This
+leaves 65 source-eligible contract mappings, 63 source-eligible bounded configs
+that require mechanical evaluator bindings,
 and 22 open replacement searches. Curators must not
 manufacture finite scopes, transition relations, or invariants to retain
-failed lineages. The immediate objective is to bind those 65 configurations,
+failed lineages. The immediate objective is to bind those 63 configurations,
 replace the remaining 22 slots with quota-matched ready-to-run open-source
 artifacts, and measure frontier agents continuously.
 
@@ -422,7 +423,7 @@ Dataset work proceeds in three deliberately separated readiness levels:
 2. **Calibration-ready binding:** an executable, upstream-authored finite
    environment and an observable `Init`/`Next` contract sufficient for bounded
    bidirectional comparison plus a meaningful upstream correctness property.
-   Sixty-three tasks have this level; 65 source-eligible bounded configurations
+   Sixty-five tasks have this level; 63 source-eligible bounded configurations
    require mechanical bindings and 22 inventory slots still require replacement.
 3. **Release-complete dossier:** all configurations, traces, mutants,
    temporal checks, robustness checks, and independent review required by
@@ -721,8 +722,9 @@ the entire benchmark is finished.
   bounded semantic contracts; 70 have an authentic upstream bounded
   configuration but no contract binding; and 13 lack a usable imported config.
   The property audit rejects four contract mappings and five bounded-config-only
-  tasks. The corrected working set is 63 source-eligible
-  contracts, 65 configurations to bind, and 22 remaining replacements after
+  tasks. After Julia and NBACG passed bidirectional bounded comparison, the
+  corrected working set is 65 source-eligible contracts, 63 configurations to
+  bind, and 22 remaining replacements after
   the first four validated substitutions.
 - [x] The first automatic declared-surface gold batch validated nine permanent
   promotion candidates bidirectionally and classified one operator-override
@@ -769,7 +771,7 @@ the entire benchmark is finished.
   120 seconds, reaching about 4.7 million distinct states with growing queues.
   No semantic verdict or contract is claimed.
 - [x] The fast-fill/early-evaluation policy is frozen: preserve the exact
-  150-task quota slate, bind the 65 source-eligible configurations, replace the
+  150-task quota slate, bind the 63 source-eligible configurations, replace the
   22 remaining source-ineligible slots, run the first complete pass@1 immediately,
   and strengthen or replace same-category tasks only in response to measured
   eligible results.
@@ -1009,7 +1011,7 @@ sharing private scored lineages.
   52 passing declared-surface, transitive-export, configured-specification,
   and audited-config tasks; 68 task-local bounded contracts are now committed
   in total.
-- [ ] Bind the 65 source-eligible bounded-config-only tasks using exact upstream
+- [ ] Bind the 63 source-eligible bounded-config-only tasks using exact upstream
   configurations and generalized fail-closed adapters.
 - [ ] Replace all known source-ineligible slots with quota-matched, licensed
   open-source tasks that already provide executable finite configurations and
@@ -1105,7 +1107,7 @@ Work resumes in this order after this plan revision:
 1. preserve the exact category quotas and 90/60 domain split while treating
    every source-ineligible entry as an explicit replacement slot rather than
    an immutable selection; 22 remain after four validated replacements;
-2. bind the 65 source-eligible bounded-config-only packages using automatic
+2. bind the 63 source-eligible bounded-config-only packages using automatic
    audited extraction and bidirectional source-oracle probes;
 3. replace the remaining known slots from ready-to-run open-source TLA+/PlusCal projects;
    require an upstream bounded configuration, upstream properties, a pinned
