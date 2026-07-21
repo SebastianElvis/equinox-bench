@@ -815,6 +815,10 @@ the entire benchmark is finished.
 - [x] Upgrade `auxiliary-variable-lock` to exact-config identity. Its unchanged
   upstream `Spec` exhausts in both directions with 33 generated states, 12
   distinct states, and depth 5.
+- [x] Allow an already SANY-audited standard `Init`/`Next` export to retain its
+  exact configured paths during exact-config validation. This general validator
+  fix promotes `cigarette-smokers-synchronization`: both directions exhaust at
+  21 generated states, 6 distinct states, and depth 2.
 - [ ] Extend the general configured-spec adapter for a source `LiveSpec` that
   composes canonical safety `Spec` with temporal obligations. The Byzantine
   Paxos exact-config retry stopped at this infrastructure gap; no semantic

@@ -4676,11 +4676,15 @@ def validate_report(report: dict[str, Any]) -> None:
                     "candidate_next_operator_path": [next_name],
                 }
                 for key, value in expected_paths.items():
-                    if dynamic_paths and task.get(key) != value:
+                    if (dynamic_paths or exact_config_semantics) and task.get(key) != value:
                         raise ValueError(
                             f"{task['task_id']} configured export path drift: {key}"
                         )
-                    if not dynamic_paths and task.get(key) is not None:
+                    if (
+                        not dynamic_paths
+                        and not exact_config_semantics
+                        and task.get(key) is not None
+                    ):
                         raise ValueError(
                             f"{task['task_id']} standard export must not set {key}"
                         )

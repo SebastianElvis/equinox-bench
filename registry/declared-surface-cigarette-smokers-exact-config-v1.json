@@ -1,0 +1,448 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": false,
+    "audited_config_binding_retry": true,
+    "audited_configured_spec_alias_retry": true,
+    "audited_exact_config_semantics": true,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "audited_timeout_retry": false,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "configured_spec_alias_policy": "source_grounded_configured_spec_alias_v1",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_retry_policy": "disabled",
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-21",
+  "official_pass": null,
+  "probe_version": "declared-surface-cigarette-smokers-exact-config-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "cc08528730af478b6a287cb5cda8341fac73366930ac23057dfedb78ed1bad26",
+    "classification": "high_confidence_declared_surface",
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "explicit_task_ids": null,
+    "frozen_input": "registry/declared-surface-sany-export-next8-binding-retry-v2.json",
+    "frozen_input_sha256": "b8232491e67f8c1140d9c8bed1d95f1f3dadcee6b2b6754a1840c133094160c2",
+    "frozen_task_ids": [
+      "cigarette-smokers-synchronization"
+    ],
+    "init_next_resolution_policy": "source_grounded_configured_spec_alias_v1",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "high_confidence_declared_surface_only"
+  },
+  "summary": {
+    "by_classification": {
+      "pass": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "candidate_action_constraints": [],
+      "candidate_init_operator_path": [
+        "Init"
+      ],
+      "candidate_next_operator_path": [
+        "Next"
+      ],
+      "candidate_state_constraints": [],
+      "classification": "pass",
+      "config_binding_evidence": {
+        "assignments": [
+          {
+            "assigned_operator": "IngredientsVal",
+            "config_line": 2,
+            "config_text": "Ingredients <- IngredientsVal",
+            "declaration_line": 7,
+            "declaration_text": "CONSTANT",
+            "kind": "root_constant_scope_operator",
+            "name": "Ingredients",
+            "rhs_exact_source_operator": true,
+            "rhs_simple_identifier": true,
+            "root_constant": true,
+            "target_expression": "{\"matches_OF_INGREDIENT\", \"paper_OF_INGREDIENT\", \"tobacco_OF_INGREDIENT\"}"
+          },
+          {
+            "assigned_operator": "OffersVal",
+            "config_line": 3,
+            "config_text": "Offers <- OffersVal",
+            "declaration_line": 7,
+            "declaration_text": "CONSTANT",
+            "kind": "root_constant_scope_operator",
+            "name": "Offers",
+            "rhs_exact_source_operator": true,
+            "rhs_simple_identifier": true,
+            "root_constant": true,
+            "target_expression": "{ IngredientsVal \\ {i} : i \\in IngredientsVal }"
+          }
+        ],
+        "config_local_path": "upstream/specifications/CigaretteSmokers/APCigaretteSmokers.cfg",
+        "config_sha256": "e2c79167e24cbfd383f4f499a7f104c31e5f18ae10b0727b51e5ae11320a9c83",
+        "direct_local_modules": [],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "APCigaretteSmokers",
+            "source_path": "breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/APCigaretteSmokers.tla",
+            "source_sha256": "80d8f65ff08a20a3e6aae6c2bf1c44f9aa5ee3d3fe6f52af0f501ea139dda9c0"
+          }
+        ],
+        "root_operator_environment": {
+          "external_extends": [
+            {
+              "kind": "EXTENDS",
+              "module": "Integers",
+              "owner_module": "APCigaretteSmokers",
+              "owner_path": "breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/APCigaretteSmokers.tla",
+              "owner_sha256": "80d8f65ff08a20a3e6aae6c2bf1c44f9aa5ee3d3fe6f52af0f501ea139dda9c0"
+            },
+            {
+              "kind": "EXTENDS",
+              "module": "FiniteSets",
+              "owner_module": "APCigaretteSmokers",
+              "owner_path": "breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/APCigaretteSmokers.tla",
+              "owner_sha256": "80d8f65ff08a20a3e6aae6c2bf1c44f9aa5ee3d3fe6f52af0f501ea139dda9c0"
+            }
+          ],
+          "module": "APCigaretteSmokers",
+          "operators": [
+            {
+              "expression": "{\"matches_OF_INGREDIENT\", \"paper_OF_INGREDIENT\", \"tobacco_OF_INGREDIENT\"}",
+              "name": "IngredientsVal",
+              "parameters": []
+            },
+            {
+              "expression": "{ IngredientsVal \\ {i} : i \\in IngredientsVal }",
+              "name": "OffersVal",
+              "parameters": []
+            }
+          ],
+          "source_path": "breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/APCigaretteSmokers.tla",
+          "source_sha256": "80d8f65ff08a20a3e6aae6c2bf1c44f9aa5ee3d3fe6f52af0f501ea139dda9c0"
+        },
+        "scanned_local_modules": [
+          {
+            "module": "APCigaretteSmokers",
+            "source_path": "breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/APCigaretteSmokers.tla",
+            "source_sha256": "80d8f65ff08a20a3e6aae6c2bf1c44f9aa5ee3d3fe6f52af0f501ea139dda9c0"
+          },
+          {
+            "module": "CigaretteSmokers",
+            "source_path": "breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/CigaretteSmokers.tla",
+            "source_sha256": "c0dc0ebf3fef3e95be8f7173197f6798f4c2ada5e99aa34fcadc9f71bececa51"
+          }
+        ],
+        "source_path": "breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/APCigaretteSmokers.tla",
+        "source_sha256": "80d8f65ff08a20a3e6aae6c2bf1c44f9aa5ee3d3fe6f52af0f501ea139dda9c0"
+      },
+      "config_local_path": "upstream/specifications/CigaretteSmokers/APCigaretteSmokers.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_extends": [
+        "FiniteSets",
+        "Integers"
+      ],
+      "config_scope_operators": {
+        "IngredientsVal": "{\"matches_OF_INGREDIENT\", \"paper_OF_INGREDIENT\", \"tobacco_OF_INGREDIENT\"}",
+        "OffersVal": "{ IngredientsVal \\ {i} : i \\in IngredientsVal }"
+      },
+      "config_scope_substitutions": {
+        "Ingredients": "IngredientsVal",
+        "Offers": "OffersVal"
+      },
+      "config_sha256": "e2c79167e24cbfd383f4f499a7f104c31e5f18ae10b0727b51e5ae11320a9c83",
+      "config_upstream_path": "specifications/CigaretteSmokers/APCigaretteSmokers.cfg",
+      "configured_behavior_substitutions": {},
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/specifications/CigaretteSmokers/APCigaretteSmokers.cfg",
+          "sha256": "e2c79167e24cbfd383f4f499a7f104c31e5f18ae10b0727b51e5ae11320a9c83",
+          "specification": {
+            "directive_line": 9,
+            "line": 9,
+            "name": "Spec",
+            "name_line": 9,
+            "text": "SPECIFICATION Spec"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 853,
+            "local_path": "breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/APCigaretteSmokers.tla",
+            "module": "APCigaretteSmokers",
+            "sha256": "80d8f65ff08a20a3e6aae6c2bf1c44f9aa5ee3d3fe6f52af0f501ea139dda9c0"
+          },
+          {
+            "bytes": 2942,
+            "local_path": "breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/CigaretteSmokers.tla",
+            "module": "CigaretteSmokers",
+            "sha256": "c0dc0ebf3fef3e95be8f7173197f6798f4c2ada5e99aa34fcadc9f71bececa51"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_path": [
+              {
+                "from": "APCigaretteSmokers",
+                "kind": "INSTANCE",
+                "to": "CigaretteSmokers"
+              }
+            ],
+            "module": "CigaretteSmokers",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 34,
+            "source_path": "breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/CigaretteSmokers.tla",
+            "source_sha256": "c0dc0ebf3fef3e95be8f7173197f6798f4c2ada5e99aa34fcadc9f71bececa51",
+            "source_text": "Init == /\\ smokers = [r \\in Ingredients |-> [smoking |-> FALSE]]"
+          },
+          "next": {
+            "export_path": [
+              {
+                "from": "APCigaretteSmokers",
+                "kind": "INSTANCE",
+                "to": "CigaretteSmokers"
+              }
+            ],
+            "module": "CigaretteSmokers",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_unqualified_export",
+            "source_line": 48,
+            "source_path": "breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/CigaretteSmokers.tla",
+            "source_sha256": "c0dc0ebf3fef3e95be8f7173197f6798f4c2ada5e99aa34fcadc9f71bececa51",
+            "source_text": "Next == startSmoking \\/ stopSmoking"
+          }
+        },
+        "root": {
+          "module": "APCigaretteSmokers",
+          "source_path": "breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/APCigaretteSmokers.tla",
+          "source_sha256": "80d8f65ff08a20a3e6aae6c2bf1c44f9aa5ee3d3fe6f52af0f501ea139dda9c0"
+        },
+        "specification_definition": {
+          "body_end_line": 50,
+          "export_path": [
+            {
+              "from": "APCigaretteSmokers",
+              "kind": "INSTANCE",
+              "to": "CigaretteSmokers"
+            }
+          ],
+          "line": 50,
+          "mode": "source_grounded_transitive_configured_spec_export_v1",
+          "module": "CigaretteSmokers",
+          "name": "Spec",
+          "resolution": "transitive_unqualified_export",
+          "source_path": "breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/CigaretteSmokers.tla",
+          "source_sha256": "c0dc0ebf3fef3e95be8f7173197f6798f4c2ada5e99aa34fcadc9f71bececa51",
+          "text": "Spec == Init /\\ [][Next]_vars"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 13,
+              "declaration_module": "APCigaretteSmokers",
+              "declaration_path": "breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/APCigaretteSmokers.tla",
+              "declaration_sha256": "80d8f65ff08a20a3e6aae6c2bf1c44f9aa5ee3d3fe6f52af0f501ea139dda9c0",
+              "declaration_text": "VARIABLE",
+              "export_path": [],
+              "name": "smokers"
+            },
+            {
+              "declaration_line": 13,
+              "declaration_module": "APCigaretteSmokers",
+              "declaration_path": "breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/APCigaretteSmokers.tla",
+              "declaration_sha256": "80d8f65ff08a20a3e6aae6c2bf1c44f9aa5ee3d3fe6f52af0f501ea139dda9c0",
+              "declaration_text": "VARIABLE",
+              "export_path": [],
+              "name": "dealer"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "smokers",
+            "dealer"
+          ]
+        }
+      },
+      "constants": [
+        "Ingredients",
+        "Offers"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 2,
+          "distinct_states": 6,
+          "duration_seconds": 0.7364282919998004,
+          "states_generated": 21,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 2,
+          "distinct_states": 6,
+          "duration_seconds": 0.8157306250000147,
+          "states_generated": 21,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "concurrent",
+      "error": null,
+      "exported_constant_substitutions": {},
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 34,
+        "candidate_sha256": "1c6a2607e7eb248e5cdba8d27b6d974ae41186a656c62ca88eb1445721fc1d48",
+        "from": "APCigaretteSmokers",
+        "reversible_header_only": true,
+        "source_sha256": "80d8f65ff08a20a3e6aae6c2bf1c44f9aa5ee3d3fe6f52af0f501ea139dda9c0",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {},
+      "init_next_operator_evidence": {
+        "manifest": {
+          "path": "breadth-tasks/cigarette-smokers-synchronization/breadth-task.yaml",
+          "sha256": "78983e67184fae7cf6f04a282bd850f4791d064e2ed38a17637ce06497f5e6b4"
+        },
+        "mode": "source_grounded_sany_operator_export_v1",
+        "module_closure": [
+          {
+            "bytes": 853,
+            "local_path": "breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/APCigaretteSmokers.tla",
+            "module": "APCigaretteSmokers",
+            "sha256": "80d8f65ff08a20a3e6aae6c2bf1c44f9aa5ee3d3fe6f52af0f501ea139dda9c0"
+          },
+          {
+            "bytes": 2942,
+            "local_path": "breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/CigaretteSmokers.tla",
+            "module": "CigaretteSmokers",
+            "sha256": "c0dc0ebf3fef3e95be8f7173197f6798f4c2ada5e99aa34fcadc9f71bececa51"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_alias": "ExportedInit",
+            "name": "Init",
+            "preflight_reference": "Init"
+          },
+          "next": {
+            "export_alias": "ExportedNext",
+            "name": "Next",
+            "preflight_reference": "Next"
+          }
+        },
+        "passed": true,
+        "preflight_module": {
+          "module": "SemanticOperatorExportPreflight",
+          "sha256": "fcbc2a6153249587a049abaa61bfcc22ac04f1e654665f2c37c2f31a7ba11816"
+        },
+        "result": {
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "72c26e6dbc77a98965f727cf8c4a1c3f17379e645e213e64e591812b044ae8da",
+          "timed_out": false
+        },
+        "root": {
+          "module": "APCigaretteSmokers",
+          "source_path": "breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/APCigaretteSmokers.tla",
+          "source_sha256": "80d8f65ff08a20a3e6aae6c2bf1c44f9aa5ee3d3fe6f52af0f501ea139dda9c0"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 13,
+              "declaration_module": "APCigaretteSmokers",
+              "declaration_path": "breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/APCigaretteSmokers.tla",
+              "declaration_sha256": "80d8f65ff08a20a3e6aae6c2bf1c44f9aa5ee3d3fe6f52af0f501ea139dda9c0",
+              "declaration_text": "VARIABLE",
+              "export_path": [],
+              "name": "smokers"
+            },
+            {
+              "declaration_line": 13,
+              "declaration_module": "APCigaretteSmokers",
+              "declaration_path": "breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/APCigaretteSmokers.tla",
+              "declaration_sha256": "80d8f65ff08a20a3e6aae6c2bf1c44f9aa5ee3d3fe6f52af0f501ea139dda9c0",
+              "declaration_text": "VARIABLE",
+              "export_path": [],
+              "name": "dealer"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "smokers",
+            "dealer"
+          ]
+        },
+        "toolchain": {
+          "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+          "sany_class": "tla2sany.SANY"
+        }
+      },
+      "manifest_path": "breadth-tasks/cigarette-smokers-synchronization/breadth-task.yaml",
+      "module_name": "APCigaretteSmokers",
+      "module_scoped_operator_overrides": {},
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 14,
+      "oracle_init_operator_path": [
+        "Init"
+      ],
+      "oracle_next_operator_path": [
+        "Next"
+      ],
+      "package_path": "breadth-tasks/cigarette-smokers-synchronization",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANTS\n  Ingredients <- IngredientsVal\n  Offers <- OffersVal",
+        "constants_only_sha256": "f7b8d5ed734bfa4b2f4555d213436e712ea102acb49dd4cc3e1e95464bda47c9",
+        "source_config_local_path": "upstream/specifications/CigaretteSmokers/APCigaretteSmokers.cfg",
+        "source_config_sha256": "e2c79167e24cbfd383f4f499a7f104c31e5f18ae10b0727b51e5ae11320a9c83",
+        "source_config_upstream_path": "specifications/CigaretteSmokers/APCigaretteSmokers.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 853,
+      "source_path": "breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/APCigaretteSmokers.tla",
+      "source_sha256": "80d8f65ff08a20a3e6aae6c2bf1c44f9aa5ee3d3fe6f52af0f501ea139dda9c0",
+      "task_id": "cigarette-smokers-synchronization",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "smokers",
+        "dealer"
+      ]
+    }
+  ]
+}
