@@ -472,13 +472,21 @@ tool use, and package completion. It is not a correctness oracle: vacuous,
 over-permissive, or over-restrictive specifications can pass it. Therefore its
 results must never be mixed with the official semantic pass rate.
 
-Construction-time source diagnostics use a generous resource profile: one
-task at a time, 8 TLC workers, a 16 GiB Java heap, and up to 10 minutes for
-each declared finite configuration. This profile prevents evaluator resource
-pressure from looking like a source defect. The diagnostic report records the
-effective limits. These limits do not replace the smaller, task-specific
-official limits. Official limits are frozen only after exact semantic binding
-and runtime calibration.
+Construction-time source diagnostics use two resource tiers. The standard
+tier runs one task at a time with 8 TLC workers, a 16 GiB Java heap, and up to
+10 minutes for each declared finite configuration. A configuration that times
+out at the standard tier is retried once with 16 TLC workers, a 32 GiB Java
+heap, and up to 30 minutes. A standard-tier timeout is therefore diagnostic
+only and cannot by itself cause task replacement. The larger retry separates
+a truly impractical finite model from a local resource shortage. Both reports
+record their effective limits.
+
+The official task configuration should still be small enough for repeated
+semantic comparison. A source configuration that cannot finish at the larger
+curation tier is not changed by hand. Curators must select another exact,
+upstream-provided bounded configuration or replace the task with a ready
+upstream source. Official per-task limits are frozen only after exact semantic
+binding and runtime calibration.
 
 Calibration is tracked per task in the generated
 [`semantic-readiness.yaml`](../registry/semantic-readiness.yaml) registry. State

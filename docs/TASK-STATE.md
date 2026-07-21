@@ -72,7 +72,10 @@ For a normal task, progress is:
 Simple diagnostics use neutral reason codes. A TLC timeout or nonzero result is
 an infrastructure/source diagnostic, not proof that the protocol is wrong.
 The current generous profile uses 8 TLC workers, a 16 GiB Java heap, and a
-10-minute timeout per declared configuration. The registry prefers the
+10-minute timeout per declared configuration. A timeout receives one
+escalation run with 16 TLC workers, a 32 GiB Java heap, and a 30-minute
+timeout. A task is not classified as impractical from the standard-tier
+timeout alone. The registry prefers the
 package-local `source-smoke.json` over older historical reports.
 
 Simple diagnostic state is never an official-score blocker. Official
