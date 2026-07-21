@@ -10,6 +10,18 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/build_observable_interface_audit.py"
 AUDIT = ROOT / "registry/observable-interface-generation-audit-v1.yaml"
+SOURCE_GROUNDED_BATCH = {
+    "bounded-blocking-queue",
+    "chang-roberts-ring-election-checker",
+    "distributed-spanning-tree",
+    "ewd426-self-stabilizing-token-ring",
+    "practical-smr-multipaxos",
+    "spanning-algorithm-checker",
+    "spanning-tree-topology",
+    "synchronous-termination-apalache-instance",
+    "yoyo-election-with-pruning",
+    "yoyo-election-without-pruning",
+}
 
 
 def load_module():
@@ -39,9 +51,9 @@ def test_observable_interface_audit_is_deterministic_and_complete() -> None:
             "unresolved",
         )
     ) == 63
-    assert summary["automatic_exact"] == 29
+    assert summary["automatic_exact"] == 39
     assert summary["preexisting_interface_preserved"] == 3
-    assert summary["unresolved"] == 31
+    assert summary["unresolved"] == 21
     assert [item["task_id"] for item in audit["tasks"]] == sorted(
         item["task_id"] for item in audit["tasks"]
     )
@@ -81,3 +93,34 @@ def test_generator_owned_interface_is_not_treated_as_preexisting() -> None:
     legacy = yaml.safe_dump({"schema_version": "0.1"}).encode("utf-8")
     assert module.generator_owned_interface(owned)
     assert not module.generator_owned_interface(legacy)
+
+
+def test_clarified_batch_signatures_are_unique_in_pinned_source() -> None:
+    module = load_module()
+    audit = yaml.safe_load(AUDIT.read_text(encoding="utf-8"))
+    records = {item["task_id"]: item for item in audit["tasks"]}
+    assert SOURCE_GROUNDED_BATCH <= records.keys()
+    for task_id in sorted(SOURCE_GROUNDED_BATCH):
+        record = records[task_id]
+        assert record["classification"] == "automatic_exact"
+        manifest_path = ROOT / "breadth-tasks" / task_id / "breadth-task.yaml"
+        manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
+        modules = module.module_inventory(
+            manifest, str(manifest_path.relative_to(ROOT))
+        )
+        definitions = [
+            definition
+            for pinned_module in modules
+            for definition in module.operator_definitions(
+                module.head_blob(pinned_module["path"]), pinned_module
+            )
+        ]
+        for signature in [*record["actions"], *record["operators"]]:
+            required = module.signature_record(signature)
+            matches = [
+                definition
+                for definition in definitions
+                if definition["name"] == required["name"]
+                and definition["arity"] == required["arity"]
+            ]
+            assert len(matches) == 1, (task_id, signature, matches)

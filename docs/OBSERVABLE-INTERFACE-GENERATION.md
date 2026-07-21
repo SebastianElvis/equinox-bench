@@ -22,11 +22,17 @@ machine-readable reason.
 
 The current committed set contains 63 tasks with semantic contracts:
 
-- 29 are automatically exact and have deterministic prospective interface
+- 39 are automatically exact and have deterministic prospective interface
   hashes;
 - three already have observable interfaces and are preserved for a separate
   provenance audit; and
-- 31 remain unresolved.
+- 21 remain unresolved.
+
+The first source-grounded clarification batch converted ten formerly
+ambiguous prompts without changing protocol semantics. Each edit only
+separated action and operator labels or replaced an open-ended surface
+description with exact names and arities already present uniquely in the
+pinned source closure.
 
 The unresolved set is intentional. Common reasons include unclassified flat
 prose, combined action/operator labels, missing exported helper definitions,
