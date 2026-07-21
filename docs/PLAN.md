@@ -44,7 +44,7 @@ configuration, and a meaningful upstream property. The property audit reports
 that need replacement, 16 reusable evaluator adapters, 16 high-resource
 retries, and 5 documented negative-oracle verdicts. This completes the first
 source collection pass, but not source acceptance or semantic calibration: 74
-tasks have contract mappings, 76 still need contracts, 48 have validated exact
+tasks have contract mappings, 76 still need contracts, 52 have validated exact
 mechanical bindings and bidirectional identity results, and zero are eligible
 for official scoring. Curators must not manufacture
 finite scopes, transition relations, or invariants to speed up that work. The
@@ -986,7 +986,7 @@ the entire benchmark is finished.
   16 replacement searches, and zero officially eligible tasks.
 - [x] Make the lifecycle registry directly queryable with
   `scripts/task_state.py` and define every state in `docs/TASK-STATE.md`. The
-  current registry has exactly 150 rows: 48 exact mechanical bindings and
+  current registry has exactly 150 rows: 52 exact mechanical bindings and
   exact-config identity passes, 21 replacement searches, 150 calibrations
   not started, and zero tasks eligible for official scoring. Evidence maturity
   is 74 contract mappings and 76 bounded configs without contracts.
