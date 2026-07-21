@@ -9,15 +9,15 @@ policy:
   source_check: unique name and arity match in pinned upstream module closure
   ambiguity: fail closed without semantic inference or classification guessing
 summary:
-  semantic_contract_tasks: 67
+  semantic_contract_tasks: 68
   automatic_exact: 46
   preexisting_interface_preserved: 3
-  unresolved: 18
+  unresolved: 19
   unresolved_by_reason:
     action_operator_overlap: 1
     ambiguous_action_definition: 3
     ambiguous_interface_label: 1
-    ambiguous_operator_definition: 3
+    ambiguous_operator_definition: 4
     missing_operator_definition: 6
     no_explicit_action_or_operator_labels: 3
     prompt_omits_contract_entrypoint: 1
@@ -468,6 +468,11 @@ tasks:
   output_path: breadth-tasks/cigarette-smokers-synchronization/observable-interface.yaml
   classification: unresolved
   reason: missing_operator_definition:OffersAssumption/0
+- task_id: cosmos-anomalies
+  contract_path: breadth-tasks/cosmos-anomalies/semantic-contract.yaml
+  output_path: breadth-tasks/cosmos-anomalies/observable-interface.yaml
+  classification: unresolved
+  reason: ambiguous_operator_definition:Init/0
 - task_id: dfinity-file-based-lease
   contract_path: breadth-tasks/dfinity-file-based-lease/semantic-contract.yaml
   output_path: breadth-tasks/dfinity-file-based-lease/observable-interface.yaml
