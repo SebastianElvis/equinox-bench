@@ -1,0 +1,43 @@
+schema_version: '1.0'
+task_id: wasp-consensus-journal-recovery
+domain: distributed
+category: election_membership_clocks_snapshots_termination
+source:
+  repository: https://github.com/iotaledger/wasp-legacy
+  commit: 856bf7f214ebd3d95c737cfdf45db9d16afd02f3
+  root: packages/chain/WaspChainConsensusJournal.tla
+  configs:
+  - packages/chain/WaspChainConsensusJournal_N4F1.cfg
+  documents:
+  - README.md
+  module_search_paths: []
+  external_sources: []
+  license:
+    identifier: Apache-2.0
+    url: https://github.com/iotaledger/wasp-legacy/blob/856bf7f214ebd3d95c737cfdf45db9d16afd02f3/LICENSE
+    upstream_path: LICENSE
+local_files:
+- source_id: primary
+  role: license
+  upstream_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: 6505dd0c52c1e1d7c9232d335d52941339003eed4102023fc280ca29f1e4f4ec
+- source_id: primary
+  role: document
+  upstream_path: README.md
+  local_path: upstream/README.md
+  sha256: fe8f5a13b77ad636d874e7c9b515d6ca7502776d93a56792e9450bc5fcc893e7
+- source_id: primary
+  role: root
+  upstream_path: packages/chain/WaspChainConsensusJournal.tla
+  local_path: upstream/packages/chain/WaspChainConsensusJournal.tla
+  sha256: 48dad0148c9e388682ccf3f8abbcf00f2b85fa3456b98e6a29afbcb6bb12fc2e
+- source_id: primary
+  role: config
+  upstream_path: packages/chain/WaspChainConsensusJournal_N4F1.cfg
+  local_path: upstream/packages/chain/WaspChainConsensusJournal_N4F1.cfg
+  sha256: 6571d8922668938e86c05f040e734e545bfacd266dc98996daf4175e7e9c3ad0
+prompt_path: PROMPT.md
+status: prompt_ready
+notes: The prompt describes exact quorum catch-up, journal advance, changing
+  correct membership, and the upstream temporal progress property.

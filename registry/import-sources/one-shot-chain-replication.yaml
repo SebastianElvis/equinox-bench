@@ -1,0 +1,24 @@
+schema_version: "1.0"
+task_id: one-shot-chain-replication
+domain: distributed
+category: transactions_storage_replication_consistency
+source:
+  repository: https://github.com/danwt/demo-chain-replication
+  commit: fafaf3581629a9675396a4d0a3bca2cb02aa3478
+  root: spec.tla
+  configs:
+    - spec.cfg
+  documents:
+    - README.md
+  module_search_paths: []
+  external_sources: []
+  license:
+    identifier: GPL-3.0-only
+    url: https://github.com/danwt/demo-chain-replication/blob/fafaf3581629a9675396a4d0a3bca2cb02aa3478/LICENSE
+    upstream_path: LICENSE
+local_files: []
+prompt_path: PROMPT.md
+status: inventoried
+notes: >-
+  One-shot crash-stop chain replication with an exact finite config and an
+  upstream safety invariant.
