@@ -1,0 +1,417 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": false,
+    "audited_config_binding_retry": true,
+    "audited_configured_spec_alias_retry": false,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "audited_timeout_retry": true,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "configured_spec_alias_policy": "disabled",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_retry_policy": "frozen_sany_clean_timeout_only_max_120_seconds_v1",
+    "timeout_seconds_per_direction": 120
+  },
+  "generated_at": "2026-07-21",
+  "official_pass": null,
+  "probe_version": "declared-surface-standard-raft-timeout120-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "42938dcf2aeaa977bad5ff95b130d3d10e350d248f468371382f3468641df7c9",
+    "classification": "high_confidence_declared_surface",
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "frozen_input": "registry/declared-surface-broad-twentysecond1-v1.json",
+    "frozen_input_sha256": "c7aa68540714e08b21c501de8b64573ddbe8e76e3bcc9ba7071217500f7d3122",
+    "frozen_task_ids": [
+      "standard-raft"
+    ],
+    "init_next_resolution_policy": "textual_root_definitions_only",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "high_confidence_declared_surface_only"
+  },
+  "summary": {
+    "by_classification": {
+      "timeout": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "classification": "timeout",
+      "config_binding_evidence": {
+        "assignments": [
+          {
+            "absent_from_local_source_names": true,
+            "assigned_value": "n1",
+            "config_line": 6,
+            "config_text": "n1 = n1",
+            "kind": "config_only_model_value",
+            "name": "n1"
+          },
+          {
+            "absent_from_local_source_names": true,
+            "assigned_value": "n2",
+            "config_line": 7,
+            "config_text": "n2 = n2",
+            "kind": "config_only_model_value",
+            "name": "n2"
+          },
+          {
+            "absent_from_local_source_names": true,
+            "assigned_value": "n3",
+            "config_line": 8,
+            "config_text": "n3 = n3",
+            "kind": "config_only_model_value",
+            "name": "n3"
+          },
+          {
+            "absent_from_local_source_names": true,
+            "assigned_value": "v1",
+            "config_line": 9,
+            "config_text": "v1 = v1",
+            "kind": "config_only_model_value",
+            "name": "v1"
+          }
+        ],
+        "config_local_path": "upstream/specifications/standard-raft/Raft.cfg",
+        "config_sha256": "06c4cfc20adaf5625e833a19887add4819cb3ffc74ebdfbae00b531013fb2470",
+        "direct_local_modules": [],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "Raft",
+            "source_path": "breadth-tasks/standard-raft/upstream/specifications/standard-raft/Raft.tla",
+            "source_sha256": "b83d08207c41fbff029eeee2603b28adc3723bf21cb47c9722ebbdcbe3386dea"
+          }
+        ],
+        "scanned_local_modules": [
+          {
+            "module": "Raft",
+            "source_path": "breadth-tasks/standard-raft/upstream/specifications/standard-raft/Raft.tla",
+            "source_sha256": "b83d08207c41fbff029eeee2603b28adc3723bf21cb47c9722ebbdcbe3386dea"
+          }
+        ],
+        "source_path": "breadth-tasks/standard-raft/upstream/specifications/standard-raft/Raft.tla",
+        "source_sha256": "b83d08207c41fbff029eeee2603b28adc3723bf21cb47c9722ebbdcbe3386dea"
+      },
+      "config_local_path": "upstream/specifications/standard-raft/Raft.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {
+        "n1": "n1",
+        "n2": "n2",
+        "n3": "n3",
+        "v1": "v1"
+      },
+      "config_scope_substitutions": {},
+      "config_sha256": "06c4cfc20adaf5625e833a19887add4819cb3ffc74ebdfbae00b531013fb2470",
+      "config_upstream_path": "specifications/standard-raft/Raft.cfg",
+      "constants": [
+        "AppendEntriesRequest",
+        "AppendEntriesResponse",
+        "Candidate",
+        "EqualTerm",
+        "Follower",
+        "Leader",
+        "LessOrEqualTerm",
+        "MaxElections",
+        "MaxRestarts",
+        "Nil",
+        "RequestVoteRequest",
+        "RequestVoteResponse",
+        "Server",
+        "Value"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-standard-raft-34t7f0nx/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-standard-raft-34t7f0nx/Solution.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-standard-raft-34t7f0nx/Raft.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Solution\nSemantic processing of module Raft\nSemantic processing of module SemanticCandidateToOracle\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 2 and seed 4324007353061579616 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 99] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-standard-raft-34t7f0nx/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-standard-raft-34t7f0nx/Solution.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-standard-raft-34t7f0nx/Raft.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Solution\nSemantic processing of module Raft\nSemantic processing of module SemanticCandidateToOracle\nStarting... (2026-07-21 01:27:58)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-07-21 01:27:58.\nProgress(14) at 2026-07-21 01:28:01: 130,251 states generated (130,251 s/min), 41,521 distinct states found (41,521 ds/min), 18,171 states left on queue.\nProgress(20) at 2026-07-21 01:29:01: 2,535,919 states generated (2,405,668 s/min), 733,980 distinct states found (692,459 ds/min), 262,316 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 120.01899647200003,
+          "states_generated": null,
+          "verdict": "timeout"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-standard-raft-34t7f0nx/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-standard-raft-34t7f0nx/Raft.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-standard-raft-34t7f0nx/Solution.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Raft\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 103 and seed 4140215747837587040 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 31] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-standard-raft-34t7f0nx/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-standard-raft-34t7f0nx/Raft.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-standard-raft-34t7f0nx/Solution.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Raft\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\nStarting... (2026-07-21 01:25:58)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-07-21 01:25:58.\nProgress(14) at 2026-07-21 01:26:01: 131,725 states generated (131,725 s/min), 41,886 distinct states found (41,886 ds/min), 18,285 states left on queue.\nProgress(20) at 2026-07-21 01:27:01: 2,591,829 states generated (2,460,104 s/min), 751,120 distinct states found (709,234 ds/min), 268,601 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 120.02533242999999,
+          "states_generated": null,
+          "verdict": "timeout"
+        }
+      },
+      "docker_returncode": 2,
+      "domain": "distributed",
+      "error": null,
+      "exported_constant_substitutions": {},
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 41,
+        "candidate_sha256": "79083f6edef4f7c57c4dc81591a6eef53b2f42d4d81886ea49cda73040615fc2",
+        "from": "Raft",
+        "reversible_header_only": true,
+        "source_sha256": "b83d08207c41fbff029eeee2603b28adc3723bf21cb47c9722ebbdcbe3386dea",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {},
+      "init_next_operator_evidence": {
+        "manifest": {
+          "path": "breadth-tasks/standard-raft/breadth-task.yaml",
+          "sha256": "4cfe276afee7433f679526da6cd3797d1151673baf401747441d9df6e33a4eca"
+        },
+        "mode": "source_grounded_sany_operator_export_v1",
+        "module_closure": [
+          {
+            "bytes": 26919,
+            "local_path": "breadth-tasks/standard-raft/upstream/specifications/standard-raft/Raft.tla",
+            "module": "Raft",
+            "sha256": "b83d08207c41fbff029eeee2603b28adc3723bf21cb47c9722ebbdcbe3386dea"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_alias": "ExportedInit",
+            "name": "Init",
+            "preflight_reference": "Init"
+          },
+          "next": {
+            "export_alias": "ExportedNext",
+            "name": "Next",
+            "preflight_reference": "Next"
+          }
+        },
+        "passed": true,
+        "preflight_module": {
+          "module": "SemanticOperatorExportPreflight",
+          "sha256": "8ba5f9c9480a27f3da5e2239272da52e4ebfb7405f3754c18cb5ca0b10cb895d"
+        },
+        "result": {
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "cd87c6df8ef43646a8e5c4b5422781a2e58d3cb1d6ca4b36a5c38170916643f9",
+          "timed_out": false
+        },
+        "root": {
+          "module": "Raft",
+          "source_path": "breadth-tasks/standard-raft/upstream/specifications/standard-raft/Raft.tla",
+          "source_sha256": "b83d08207c41fbff029eeee2603b28adc3723bf21cb47c9722ebbdcbe3386dea"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 58,
+              "declaration_module": "Raft",
+              "declaration_path": "breadth-tasks/standard-raft/upstream/specifications/standard-raft/Raft.tla",
+              "declaration_sha256": "b83d08207c41fbff029eeee2603b28adc3723bf21cb47c9722ebbdcbe3386dea",
+              "declaration_text": "VARIABLE messages",
+              "export_path": [],
+              "name": "messages"
+            },
+            {
+              "declaration_line": 65,
+              "declaration_module": "Raft",
+              "declaration_path": "breadth-tasks/standard-raft/upstream/specifications/standard-raft/Raft.tla",
+              "declaration_sha256": "b83d08207c41fbff029eeee2603b28adc3723bf21cb47c9722ebbdcbe3386dea",
+              "declaration_text": "VARIABLE acked",
+              "export_path": [],
+              "name": "acked"
+            },
+            {
+              "declaration_line": 67,
+              "declaration_module": "Raft",
+              "declaration_path": "breadth-tasks/standard-raft/upstream/specifications/standard-raft/Raft.tla",
+              "declaration_sha256": "b83d08207c41fbff029eeee2603b28adc3723bf21cb47c9722ebbdcbe3386dea",
+              "declaration_text": "VARIABLE electionCtr, restartCtr",
+              "export_path": [],
+              "name": "electionCtr"
+            },
+            {
+              "declaration_line": 67,
+              "declaration_module": "Raft",
+              "declaration_path": "breadth-tasks/standard-raft/upstream/specifications/standard-raft/Raft.tla",
+              "declaration_sha256": "b83d08207c41fbff029eeee2603b28adc3723bf21cb47c9722ebbdcbe3386dea",
+              "declaration_text": "VARIABLE electionCtr, restartCtr",
+              "export_path": [],
+              "name": "restartCtr"
+            },
+            {
+              "declaration_line": 73,
+              "declaration_module": "Raft",
+              "declaration_path": "breadth-tasks/standard-raft/upstream/specifications/standard-raft/Raft.tla",
+              "declaration_sha256": "b83d08207c41fbff029eeee2603b28adc3723bf21cb47c9722ebbdcbe3386dea",
+              "declaration_text": "VARIABLE currentTerm",
+              "export_path": [],
+              "name": "currentTerm"
+            },
+            {
+              "declaration_line": 75,
+              "declaration_module": "Raft",
+              "declaration_path": "breadth-tasks/standard-raft/upstream/specifications/standard-raft/Raft.tla",
+              "declaration_sha256": "b83d08207c41fbff029eeee2603b28adc3723bf21cb47c9722ebbdcbe3386dea",
+              "declaration_text": "VARIABLE state",
+              "export_path": [],
+              "name": "state"
+            },
+            {
+              "declaration_line": 78,
+              "declaration_module": "Raft",
+              "declaration_path": "breadth-tasks/standard-raft/upstream/specifications/standard-raft/Raft.tla",
+              "declaration_sha256": "b83d08207c41fbff029eeee2603b28adc3723bf21cb47c9722ebbdcbe3386dea",
+              "declaration_text": "VARIABLE votedFor",
+              "export_path": [],
+              "name": "votedFor"
+            },
+            {
+              "declaration_line": 84,
+              "declaration_module": "Raft",
+              "declaration_path": "breadth-tasks/standard-raft/upstream/specifications/standard-raft/Raft.tla",
+              "declaration_sha256": "b83d08207c41fbff029eeee2603b28adc3723bf21cb47c9722ebbdcbe3386dea",
+              "declaration_text": "VARIABLE log",
+              "export_path": [],
+              "name": "log"
+            },
+            {
+              "declaration_line": 86,
+              "declaration_module": "Raft",
+              "declaration_path": "breadth-tasks/standard-raft/upstream/specifications/standard-raft/Raft.tla",
+              "declaration_sha256": "b83d08207c41fbff029eeee2603b28adc3723bf21cb47c9722ebbdcbe3386dea",
+              "declaration_text": "VARIABLE commitIndex",
+              "export_path": [],
+              "name": "commitIndex"
+            },
+            {
+              "declaration_line": 93,
+              "declaration_module": "Raft",
+              "declaration_path": "breadth-tasks/standard-raft/upstream/specifications/standard-raft/Raft.tla",
+              "declaration_sha256": "b83d08207c41fbff029eeee2603b28adc3723bf21cb47c9722ebbdcbe3386dea",
+              "declaration_text": "VARIABLE votesGranted",
+              "export_path": [],
+              "name": "votesGranted"
+            },
+            {
+              "declaration_line": 99,
+              "declaration_module": "Raft",
+              "declaration_path": "breadth-tasks/standard-raft/upstream/specifications/standard-raft/Raft.tla",
+              "declaration_sha256": "b83d08207c41fbff029eeee2603b28adc3723bf21cb47c9722ebbdcbe3386dea",
+              "declaration_text": "VARIABLE nextIndex",
+              "export_path": [],
+              "name": "nextIndex"
+            },
+            {
+              "declaration_line": 102,
+              "declaration_module": "Raft",
+              "declaration_path": "breadth-tasks/standard-raft/upstream/specifications/standard-raft/Raft.tla",
+              "declaration_sha256": "b83d08207c41fbff029eeee2603b28adc3723bf21cb47c9722ebbdcbe3386dea",
+              "declaration_text": "VARIABLE matchIndex",
+              "export_path": [],
+              "name": "matchIndex"
+            },
+            {
+              "declaration_line": 106,
+              "declaration_module": "Raft",
+              "declaration_path": "breadth-tasks/standard-raft/upstream/specifications/standard-raft/Raft.tla",
+              "declaration_sha256": "b83d08207c41fbff029eeee2603b28adc3723bf21cb47c9722ebbdcbe3386dea",
+              "declaration_text": "VARIABLE pendingResponse",
+              "export_path": [],
+              "name": "pendingResponse"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "messages",
+            "acked",
+            "electionCtr",
+            "restartCtr",
+            "currentTerm",
+            "state",
+            "votedFor",
+            "log",
+            "commitIndex",
+            "votesGranted",
+            "nextIndex",
+            "matchIndex",
+            "pendingResponse"
+          ]
+        },
+        "toolchain": {
+          "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+          "sany_class": "tla2sany.SANY"
+        }
+      },
+      "manifest_path": "breadth-tasks/standard-raft/breadth-task.yaml",
+      "module_name": "Raft",
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 60,
+      "package_path": "breadth-tasks/standard-raft",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANTS\n    n1 = n1\n    n2 = n2\n    n3 = n3\n    v1 = v1\n    Server = { n1, n2, n3}\n    Value = { v1 }\n    Follower = Follower\n    Candidate = Candidate\n    Leader = Leader\n    Nil = Nil\n    RequestVoteRequest = RequestVoteRequest\n    RequestVoteResponse = RequestVoteResponse\n    AppendEntriesRequest = AppendEntriesRequest\n    AppendEntriesResponse = AppendEntriesResponse\n    EqualTerm = EqualTerm\n    LessOrEqualTerm = LessOrEqualTerm\n    MaxElections = 2\n    MaxRestarts = 0",
+        "constants_only_sha256": "0e261f9e1be314a0757dbb102696af2731af208fb65e0d0a39bf4e0f80a5417f",
+        "source_config_local_path": "upstream/specifications/standard-raft/Raft.cfg",
+        "source_config_sha256": "06c4cfc20adaf5625e833a19887add4819cb3ffc74ebdfbae00b531013fb2470",
+        "source_config_upstream_path": "specifications/standard-raft/Raft.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": false,
+      "semantic_pass": null,
+      "source_bytes": 26919,
+      "source_path": "breadth-tasks/standard-raft/upstream/specifications/standard-raft/Raft.tla",
+      "source_sha256": "b83d08207c41fbff029eeee2603b28adc3723bf21cb47c9722ebbdcbe3386dea",
+      "task_id": "standard-raft",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "messages",
+        "acked",
+        "electionCtr",
+        "restartCtr",
+        "currentTerm",
+        "state",
+        "votedFor",
+        "log",
+        "commitIndex",
+        "votesGranted",
+        "nextIndex",
+        "matchIndex",
+        "pendingResponse"
+      ]
+    }
+  ]
+}
