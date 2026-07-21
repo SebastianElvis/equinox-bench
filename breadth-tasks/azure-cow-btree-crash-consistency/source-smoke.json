@@ -15,7 +15,7 @@
     "basic_non_vacuity": true,
     "original_tlc": true,
     "package": true,
-    "required_action_reachability": null,
+    "required_action_reachability": true,
     "required_api": true,
     "sany": true
   },
@@ -35,6 +35,26 @@
     "workers": 8
   },
   "official_pass": null,
+  "required_action_reachability": {
+    "available": true,
+    "missing_actions": [],
+    "observed_counts": {
+      "Crash": 91353,
+      "Fault": 6368,
+      "FlushOne": 20908,
+      "Rebuild": 2123,
+      "Recover": 9750
+    },
+    "passed": true,
+    "reason": null,
+    "required_actions": [
+      "Crash",
+      "Fault",
+      "FlushOne",
+      "Rebuild",
+      "Recover"
+    ]
+  },
   "required_api": {
     "available": true,
     "limitations": "This checks required names and arities only. It does not prove reachability, types, or behavior.",
@@ -46,6 +66,13 @@
     },
     "passed": true,
     "reason": null,
+    "required_actions": [
+      "Crash",
+      "Fault",
+      "FlushOne",
+      "Rebuild",
+      "Recover"
+    ],
     "required_counts": {
       "actions": 5,
       "constants": 6,

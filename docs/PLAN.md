@@ -1173,6 +1173,12 @@ the entire benchmark is finished.
   Those three results are diagnostic interface/config evidence, not semantic
   failures or official scores, and must be resolved before calibration can be
   accepted.
+- [x] Apply the reachability gate mechanically to every selected task using
+  the action counts already stored by its exact TLC coverage run. Sixteen tasks
+  pass, 29 expose at least one unobserved required action, and 105 remain
+  `not_run` because an interface, successful TLC run, or declared required
+  action set is unavailable. This migration reruns no protocol and changes no
+  official score; it makes the remaining surface work measurable.
 - [x] Verify the required-API checker against all 47 automatically generated
   observable interfaces and their pinned upstream module sets. Every interface
   matches its source names and arities; this remains a static surface check.

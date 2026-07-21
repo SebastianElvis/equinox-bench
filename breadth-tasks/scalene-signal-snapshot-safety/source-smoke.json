@@ -15,7 +15,7 @@
     "basic_non_vacuity": true,
     "original_tlc": false,
     "package": true,
-    "required_action_reachability": null,
+    "required_action_reachability": false,
     "required_api": true,
     "sany": true
   },
@@ -37,6 +37,26 @@
     "workers": 8
   },
   "official_pass": null,
+  "required_action_reachability": {
+    "available": true,
+    "missing_actions": [
+      "IterStepLive"
+    ],
+    "observed_counts": {
+      "HandlerFire": 87,
+      "IterStepLive": 0,
+      "IterStepSnapshot": 75,
+      "OutputStart": 8
+    },
+    "passed": false,
+    "reason": "required_actions_not_observed",
+    "required_actions": [
+      "HandlerFire",
+      "IterStepLive",
+      "IterStepSnapshot",
+      "OutputStart"
+    ]
+  },
   "required_api": {
     "available": true,
     "limitations": "This checks required names and arities only. It does not prove reachability, types, or behavior.",
@@ -48,6 +68,12 @@
     },
     "passed": true,
     "reason": null,
+    "required_actions": [
+      "HandlerFire",
+      "IterStepLive",
+      "IterStepSnapshot",
+      "OutputStart"
+    ],
     "required_counts": {
       "actions": 4,
       "constants": 2,

@@ -15,7 +15,7 @@
     "basic_non_vacuity": true,
     "original_tlc": true,
     "package": true,
-    "required_action_reachability": null,
+    "required_action_reachability": true,
     "required_api": true,
     "sany": true
   },
@@ -35,6 +35,32 @@
     "workers": 8
   },
   "official_pass": null,
+  "required_action_reachability": {
+    "available": true,
+    "missing_actions": [],
+    "observed_counts": {
+      "Adopt": 534,
+      "Alloc": 765,
+      "Free": 1695,
+      "HeadAdvance": 666,
+      "OwnerExitEmpty": 765,
+      "OwnerExitNonEmpty": 480,
+      "Release": 1368,
+      "SweepRelink": 1026
+    },
+    "passed": true,
+    "reason": null,
+    "required_actions": [
+      "Adopt",
+      "Alloc",
+      "Free",
+      "HeadAdvance",
+      "OwnerExitEmpty",
+      "OwnerExitNonEmpty",
+      "Release",
+      "SweepRelink"
+    ]
+  },
   "required_api": {
     "available": true,
     "limitations": "This checks required names and arities only. It does not prove reachability, types, or behavior.",
@@ -46,6 +72,16 @@
     },
     "passed": true,
     "reason": null,
+    "required_actions": [
+      "Adopt",
+      "Alloc",
+      "Free",
+      "HeadAdvance",
+      "OwnerExitEmpty",
+      "OwnerExitNonEmpty",
+      "Release",
+      "SweepRelink"
+    ],
     "required_counts": {
       "actions": 8,
       "constants": 8,

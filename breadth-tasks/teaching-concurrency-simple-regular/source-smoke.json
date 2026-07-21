@@ -8,14 +8,14 @@
     "valid": true
   },
   "diagnostic_only": true,
-  "diagnostic_passed": true,
+  "diagnostic_passed": false,
   "execution_attempted": true,
   "gates": {
     "action_coverage_observed": true,
     "basic_non_vacuity": true,
     "original_tlc": true,
     "package": true,
-    "required_action_reachability": null,
+    "required_action_reachability": false,
     "required_api": true,
     "sany": true
   },
@@ -35,6 +35,28 @@
     "workers": 8
   },
   "official_pass": null,
+  "required_action_reachability": {
+    "available": true,
+    "missing_actions": [
+      "proc"
+    ],
+    "observed_counts": {
+      "Terminating": 255,
+      "a1": 383648,
+      "a2": 484840,
+      "b": 586032,
+      "proc": 0
+    },
+    "passed": false,
+    "reason": "required_actions_not_observed",
+    "required_actions": [
+      "Terminating",
+      "a1",
+      "a2",
+      "b",
+      "proc"
+    ]
+  },
   "required_api": {
     "available": true,
     "limitations": "This checks required names and arities only. It does not prove reachability, types, or behavior.",
@@ -46,6 +68,13 @@
     },
     "passed": true,
     "reason": null,
+    "required_actions": [
+      "Terminating",
+      "a1",
+      "a2",
+      "b",
+      "proc"
+    ],
     "required_counts": {
       "actions": 5,
       "constants": 1,

@@ -15,7 +15,7 @@
     "basic_non_vacuity": true,
     "original_tlc": true,
     "package": true,
-    "required_action_reachability": null,
+    "required_action_reachability": true,
     "required_api": true,
     "sany": true
   },
@@ -35,6 +35,20 @@
     "workers": 8
   },
   "official_pass": null,
+  "required_action_reachability": {
+    "available": true,
+    "missing_actions": [],
+    "observed_counts": {
+      "b0": 192,
+      "b1": 1
+    },
+    "passed": true,
+    "reason": null,
+    "required_actions": [
+      "b0",
+      "b1"
+    ]
+  },
   "required_api": {
     "available": true,
     "limitations": "This checks required names and arities only. It does not prove reachability, types, or behavior.",
@@ -46,6 +60,10 @@
     },
     "passed": true,
     "reason": null,
+    "required_actions": [
+      "b0",
+      "b1"
+    ],
     "required_counts": {
       "actions": 2,
       "constants": 1,

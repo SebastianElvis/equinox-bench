@@ -15,7 +15,7 @@
     "basic_non_vacuity": true,
     "original_tlc": true,
     "package": true,
-    "required_action_reachability": null,
+    "required_action_reachability": true,
     "required_api": true,
     "sany": true
   },
@@ -36,6 +36,30 @@
     "workers": 8
   },
   "official_pass": null,
+  "required_action_reachability": {
+    "available": true,
+    "missing_actions": [],
+    "observed_counts": {
+      "HandlerFire": 52,
+      "OutputAcquire": 21,
+      "OutputEnterCritical": 3,
+      "OutputRelease": 4,
+      "OutputStart": 24,
+      "WorkerAcquire": 93,
+      "WorkerRelease": 90
+    },
+    "passed": true,
+    "reason": null,
+    "required_actions": [
+      "HandlerFire",
+      "OutputAcquire",
+      "OutputEnterCritical",
+      "OutputRelease",
+      "OutputStart",
+      "WorkerAcquire",
+      "WorkerRelease"
+    ]
+  },
   "required_api": {
     "available": true,
     "limitations": "This checks required names and arities only. It does not prove reachability, types, or behavior.",
@@ -47,6 +71,15 @@
     },
     "passed": true,
     "reason": null,
+    "required_actions": [
+      "HandlerFire",
+      "OutputAcquire",
+      "OutputEnterCritical",
+      "OutputRelease",
+      "OutputStart",
+      "WorkerAcquire",
+      "WorkerRelease"
+    ],
     "required_counts": {
       "actions": 7,
       "constants": 2,

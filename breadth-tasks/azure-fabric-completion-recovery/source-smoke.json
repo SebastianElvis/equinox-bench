@@ -8,14 +8,14 @@
     "valid": true
   },
   "diagnostic_only": true,
-  "diagnostic_passed": true,
+  "diagnostic_passed": false,
   "execution_attempted": true,
   "gates": {
     "action_coverage_observed": true,
     "basic_non_vacuity": true,
     "original_tlc": true,
     "package": true,
-    "required_action_reachability": null,
+    "required_action_reachability": false,
     "required_api": true,
     "sany": true
   },
@@ -35,6 +35,40 @@
     "workers": 8
   },
   "official_pass": null,
+  "required_action_reachability": {
+    "available": true,
+    "missing_actions": [
+      "DeliverLate"
+    ],
+    "observed_counts": {
+      "BeginTeardown": 3627,
+      "Bringup": 3282,
+      "DeliverCqeNonZc": 1512,
+      "DeliverFirstCqeZc": 1522,
+      "DeliverLate": 0,
+      "DeliverSecondCqeZc": 1374,
+      "FailRequest": 2071,
+      "FinishTeardown": 1644,
+      "Issue": 1518,
+      "Reconnect": 1644,
+      "Recycle": 17010
+    },
+    "passed": false,
+    "reason": "required_actions_not_observed",
+    "required_actions": [
+      "BeginTeardown",
+      "Bringup",
+      "DeliverCqeNonZc",
+      "DeliverFirstCqeZc",
+      "DeliverLate",
+      "DeliverSecondCqeZc",
+      "FailRequest",
+      "FinishTeardown",
+      "Issue",
+      "Reconnect",
+      "Recycle"
+    ]
+  },
   "required_api": {
     "available": true,
     "limitations": "This checks required names and arities only. It does not prove reachability, types, or behavior.",
@@ -46,6 +80,19 @@
     },
     "passed": true,
     "reason": null,
+    "required_actions": [
+      "BeginTeardown",
+      "Bringup",
+      "DeliverCqeNonZc",
+      "DeliverFirstCqeZc",
+      "DeliverLate",
+      "DeliverSecondCqeZc",
+      "FailRequest",
+      "FinishTeardown",
+      "Issue",
+      "Reconnect",
+      "Recycle"
+    ],
     "required_counts": {
       "actions": 11,
       "constants": 3,

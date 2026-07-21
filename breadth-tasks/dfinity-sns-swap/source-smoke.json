@@ -8,14 +8,14 @@
     "valid": true
   },
   "diagnostic_only": true,
-  "diagnostic_passed": true,
+  "diagnostic_passed": false,
   "execution_attempted": true,
   "gates": {
     "action_coverage_observed": true,
     "basic_non_vacuity": true,
     "original_tlc": true,
     "package": true,
-    "required_action_reachability": null,
+    "required_action_reachability": false,
     "required_api": true,
     "sany": true
   },
@@ -35,6 +35,47 @@
     "workers": 8
   },
   "official_pass": null,
+  "required_action_reachability": {
+    "available": true,
+    "missing_actions": [
+      "Abort",
+      "Commit",
+      "Finalize",
+      "ICP_Ledger",
+      "ICP_Ledger_Error",
+      "ICP_User_Transfer",
+      "Refresh_Buyer_Token",
+      "Refund_Icp",
+      "SNS_Ledger",
+      "SNS_Ledger_Error"
+    ],
+    "observed_counts": {
+      "Abort": 0,
+      "Commit": 0,
+      "Finalize": 0,
+      "ICP_Ledger": 0,
+      "ICP_Ledger_Error": 0,
+      "ICP_User_Transfer": 0,
+      "Refresh_Buyer_Token": 0,
+      "Refund_Icp": 0,
+      "SNS_Ledger": 0,
+      "SNS_Ledger_Error": 0
+    },
+    "passed": false,
+    "reason": "required_actions_not_observed",
+    "required_actions": [
+      "Abort",
+      "Commit",
+      "Finalize",
+      "ICP_Ledger",
+      "ICP_Ledger_Error",
+      "ICP_User_Transfer",
+      "Refresh_Buyer_Token",
+      "Refund_Icp",
+      "SNS_Ledger",
+      "SNS_Ledger_Error"
+    ]
+  },
   "required_api": {
     "available": true,
     "limitations": "This checks required names and arities only. It does not prove reachability, types, or behavior.",
@@ -46,6 +87,18 @@
     },
     "passed": true,
     "reason": null,
+    "required_actions": [
+      "Abort",
+      "Commit",
+      "Finalize",
+      "ICP_Ledger",
+      "ICP_Ledger_Error",
+      "ICP_User_Transfer",
+      "Refresh_Buyer_Token",
+      "Refund_Icp",
+      "SNS_Ledger",
+      "SNS_Ledger_Error"
+    ],
     "required_counts": {
       "actions": 10,
       "constants": 19,

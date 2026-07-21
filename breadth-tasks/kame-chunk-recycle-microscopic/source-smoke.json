@@ -35,6 +35,35 @@
     "workers": 8
   },
   "official_pass": null,
+  "required_action_reachability": {
+    "available": true,
+    "missing_actions": [
+      "A_Allocate",
+      "D_LoadBack",
+      "D_LoadPal",
+      "D_Resolve",
+      "D_Start",
+      "R_Reclaim"
+    ],
+    "observed_counts": {
+      "A_Allocate": 0,
+      "D_LoadBack": 0,
+      "D_LoadPal": 0,
+      "D_Resolve": 0,
+      "D_Start": 0,
+      "R_Reclaim": 0
+    },
+    "passed": null,
+    "reason": "no_successful_tlc_run",
+    "required_actions": [
+      "A_Allocate",
+      "D_LoadBack",
+      "D_LoadPal",
+      "D_Resolve",
+      "D_Start",
+      "R_Reclaim"
+    ]
+  },
   "required_api": {
     "available": true,
     "limitations": "This checks required names and arities only. It does not prove reachability, types, or behavior.",
@@ -46,6 +75,14 @@
     },
     "passed": true,
     "reason": null,
+    "required_actions": [
+      "A_Allocate",
+      "D_LoadBack",
+      "D_LoadPal",
+      "D_Resolve",
+      "D_Start",
+      "R_Reclaim"
+    ],
     "required_counts": {
       "actions": 6,
       "constants": 6,

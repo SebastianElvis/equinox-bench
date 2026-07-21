@@ -15,7 +15,7 @@
     "basic_non_vacuity": true,
     "original_tlc": true,
     "package": true,
-    "required_action_reachability": null,
+    "required_action_reachability": true,
     "required_api": true,
     "sany": true
   },
@@ -36,6 +36,28 @@
     "workers": 8
   },
   "official_pass": null,
+  "required_action_reachability": {
+    "available": true,
+    "missing_actions": [],
+    "observed_counts": {
+      "Consensus": 4417,
+      "PromoteSelf": 6476,
+      "ProposePrivileged": 176,
+      "Reset": 2155,
+      "Terminated": 115,
+      "VerifyChosenProposal": 592
+    },
+    "passed": true,
+    "reason": null,
+    "required_actions": [
+      "Consensus",
+      "PromoteSelf",
+      "ProposePrivileged",
+      "Reset",
+      "Terminated",
+      "VerifyChosenProposal"
+    ]
+  },
   "required_api": {
     "available": true,
     "limitations": "This checks required names and arities only. It does not prove reachability, types, or behavior.",
@@ -47,6 +69,14 @@
     },
     "passed": true,
     "reason": null,
+    "required_actions": [
+      "Consensus",
+      "PromoteSelf",
+      "ProposePrivileged",
+      "Reset",
+      "Terminated",
+      "VerifyChosenProposal"
+    ],
     "required_counts": {
       "actions": 6,
       "constants": 6,

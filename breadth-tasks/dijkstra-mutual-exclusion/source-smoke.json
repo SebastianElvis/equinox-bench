@@ -8,14 +8,14 @@
     "valid": true
   },
   "diagnostic_only": true,
-  "diagnostic_passed": true,
+  "diagnostic_passed": false,
   "execution_attempted": true,
   "gates": {
     "action_coverage_observed": true,
     "basic_non_vacuity": true,
     "original_tlc": true,
     "package": true,
-    "required_action_reachability": null,
+    "required_action_reachability": false,
     "required_api": true,
     "sany": true
   },
@@ -35,6 +35,46 @@
     "workers": 8
   },
   "official_pass": null,
+  "required_action_reachability": {
+    "available": true,
+    "missing_actions": [
+      "P"
+    ],
+    "observed_counts": {
+      "Li0": 14519,
+      "Li1": 55167,
+      "Li2": 31878,
+      "Li3a": 27642,
+      "Li3b": 9834,
+      "Li3c": 6881,
+      "Li3d": 17622,
+      "Li4a": 42344,
+      "Li4b": 44892,
+      "Li5": 8011,
+      "Li6": 9849,
+      "P": 0,
+      "cs": 7416,
+      "ncs": 9785
+    },
+    "passed": false,
+    "reason": "required_actions_not_observed",
+    "required_actions": [
+      "Li0",
+      "Li1",
+      "Li2",
+      "Li3a",
+      "Li3b",
+      "Li3c",
+      "Li3d",
+      "Li4a",
+      "Li4b",
+      "Li5",
+      "Li6",
+      "P",
+      "cs",
+      "ncs"
+    ]
+  },
   "required_api": {
     "available": true,
     "limitations": "This checks required names and arities only. It does not prove reachability, types, or behavior.",
@@ -46,6 +86,22 @@
     },
     "passed": true,
     "reason": null,
+    "required_actions": [
+      "Li0",
+      "Li1",
+      "Li2",
+      "Li3a",
+      "Li3b",
+      "Li3c",
+      "Li3d",
+      "Li4a",
+      "Li4b",
+      "Li5",
+      "Li6",
+      "P",
+      "cs",
+      "ncs"
+    ],
     "required_counts": {
       "actions": 14,
       "constants": 5,

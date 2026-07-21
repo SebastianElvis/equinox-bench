@@ -8,14 +8,14 @@
     "valid": true
   },
   "diagnostic_only": true,
-  "diagnostic_passed": true,
+  "diagnostic_passed": false,
   "execution_attempted": true,
   "gates": {
     "action_coverage_observed": true,
     "basic_non_vacuity": true,
     "original_tlc": true,
     "package": true,
-    "required_action_reachability": null,
+    "required_action_reachability": false,
     "required_api": true,
     "sany": true
   },
@@ -35,6 +35,36 @@
     "workers": 8
   },
   "official_pass": null,
+  "required_action_reachability": {
+    "available": true,
+    "missing_actions": [
+      "Rebuild"
+    ],
+    "observed_counts": {
+      "AliveRegister": 266,
+      "DrainPendingFree": 146,
+      "DropSnapshot": 675,
+      "Evict": 106,
+      "Publish": 675,
+      "Rebuild": 0,
+      "Write": 560,
+      "WriteFailAlloc": 653,
+      "WriteFailFree": 636
+    },
+    "passed": false,
+    "reason": "required_actions_not_observed",
+    "required_actions": [
+      "AliveRegister",
+      "DrainPendingFree",
+      "DropSnapshot",
+      "Evict",
+      "Publish",
+      "Rebuild",
+      "Write",
+      "WriteFailAlloc",
+      "WriteFailFree"
+    ]
+  },
   "required_api": {
     "available": true,
     "limitations": "This checks required names and arities only. It does not prove reachability, types, or behavior.",
@@ -46,6 +76,17 @@
     },
     "passed": true,
     "reason": null,
+    "required_actions": [
+      "AliveRegister",
+      "DrainPendingFree",
+      "DropSnapshot",
+      "Evict",
+      "Publish",
+      "Rebuild",
+      "Write",
+      "WriteFailAlloc",
+      "WriteFailFree"
+    ],
     "required_counts": {
       "actions": 9,
       "constants": 6,

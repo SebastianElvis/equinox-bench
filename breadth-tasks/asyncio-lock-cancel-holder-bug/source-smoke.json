@@ -35,6 +35,32 @@
     "workers": 8
   },
   "official_pass": null,
+  "required_action_reachability": {
+    "available": true,
+    "missing_actions": [
+      "Acquire",
+      "Cancel",
+      "Finished",
+      "Release",
+      "WakeUp"
+    ],
+    "observed_counts": {
+      "Acquire": 0,
+      "Cancel": 0,
+      "Finished": 0,
+      "Release": 0,
+      "WakeUp": 0
+    },
+    "passed": null,
+    "reason": "no_successful_tlc_run",
+    "required_actions": [
+      "Acquire",
+      "Cancel",
+      "Finished",
+      "Release",
+      "WakeUp"
+    ]
+  },
   "required_api": {
     "available": true,
     "limitations": "This checks required names and arities only. It does not prove reachability, types, or behavior.",
@@ -46,6 +72,13 @@
     },
     "passed": true,
     "reason": null,
+    "required_actions": [
+      "Acquire",
+      "Cancel",
+      "Finished",
+      "Release",
+      "WakeUp"
+    ],
     "required_counts": {
       "actions": 5,
       "constants": 9,

@@ -39,6 +39,56 @@
     "workers": 8
   },
   "official_pass": null,
+  "required_action_reachability": {
+    "available": true,
+    "missing_actions": [
+      "ClientCommit",
+      "ClientLockKey",
+      "ClientPrewriteOptimistic",
+      "ClientPrewritePessimistic",
+      "ClientReadOptimistic",
+      "ServerCheckTxnStatus",
+      "ServerCommit",
+      "ServerLockKey",
+      "ServerPrewriteOptimistic",
+      "ServerPrewritePessimistic",
+      "ServerReadKey",
+      "ServerResolveCommitted",
+      "ServerResolveRollbacked"
+    ],
+    "observed_counts": {
+      "ClientCommit": 0,
+      "ClientLockKey": 0,
+      "ClientPrewriteOptimistic": 0,
+      "ClientPrewritePessimistic": 0,
+      "ClientReadOptimistic": 0,
+      "ServerCheckTxnStatus": 0,
+      "ServerCommit": 0,
+      "ServerLockKey": 0,
+      "ServerPrewriteOptimistic": 0,
+      "ServerPrewritePessimistic": 0,
+      "ServerReadKey": 0,
+      "ServerResolveCommitted": 0,
+      "ServerResolveRollbacked": 0
+    },
+    "passed": null,
+    "reason": "no_successful_tlc_run",
+    "required_actions": [
+      "ClientCommit",
+      "ClientLockKey",
+      "ClientPrewriteOptimistic",
+      "ClientPrewritePessimistic",
+      "ClientReadOptimistic",
+      "ServerCheckTxnStatus",
+      "ServerCommit",
+      "ServerLockKey",
+      "ServerPrewriteOptimistic",
+      "ServerPrewritePessimistic",
+      "ServerReadKey",
+      "ServerResolveCommitted",
+      "ServerResolveRollbacked"
+    ]
+  },
   "required_api": {
     "available": true,
     "limitations": "This checks required names and arities only. It does not prove reachability, types, or behavior.",
@@ -50,6 +100,21 @@
     },
     "passed": true,
     "reason": null,
+    "required_actions": [
+      "ClientCommit",
+      "ClientLockKey",
+      "ClientPrewriteOptimistic",
+      "ClientPrewritePessimistic",
+      "ClientReadOptimistic",
+      "ServerCheckTxnStatus",
+      "ServerCommit",
+      "ServerLockKey",
+      "ServerPrewriteOptimistic",
+      "ServerPrewritePessimistic",
+      "ServerReadKey",
+      "ServerResolveCommitted",
+      "ServerResolveRollbacked"
+    ],
     "required_counts": {
       "actions": 13,
       "constants": 6,

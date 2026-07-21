@@ -35,6 +35,23 @@
     "workers": 8
   },
   "official_pass": null,
+  "required_action_reachability": {
+    "available": true,
+    "missing_actions": [
+      "CreateToken",
+      "PassToken"
+    ],
+    "observed_counts": {
+      "CreateToken": 0,
+      "PassToken": 0
+    },
+    "passed": null,
+    "reason": "no_successful_tlc_run",
+    "required_actions": [
+      "CreateToken",
+      "PassToken"
+    ]
+  },
   "required_api": {
     "available": true,
     "limitations": "This checks required names and arities only. It does not prove reachability, types, or behavior.",
@@ -46,6 +63,10 @@
     },
     "passed": true,
     "reason": null,
+    "required_actions": [
+      "CreateToken",
+      "PassToken"
+    ],
     "required_counts": {
       "actions": 2,
       "constants": 2,
