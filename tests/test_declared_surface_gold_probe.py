@@ -326,7 +326,12 @@ def test_nullary_model_value_retry_composes_with_configured_spec_alias(
         "infer_audited_nullary_model_value_overrides",
         lambda item: infer_model_value(item, root=tmp_path),
     )
-    alias_evidence = {"mode": module.CONFIGURED_SPEC_ALIAS_MODE}
+    alias_evidence = {
+        "mode": module.CONFIGURED_SPEC_ALIAS_MODE,
+        "specification_definition": {
+            "mode": module.CONFIGURED_SPEC_ALIAS_MODE,
+        },
+    }
     monkeypatch.setattr(
         module,
         "infer_audited_configured_spec_aliases",

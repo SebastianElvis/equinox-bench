@@ -979,7 +979,7 @@ def _configured_specification_evidence(config_text: str) -> dict[str, Any]:
                 raise ValueError("configured SPECIFICATION has no operator name")
             continuation = stripped_lines[line_number]
             name = re.fullmatch(
-                r"\s+([A-Za-z][A-Za-z0-9_]*)\s*", continuation
+                r"\s*([A-Za-z][A-Za-z0-9_]*)\s*", continuation
             )
             if name is None:
                 raise ValueError(

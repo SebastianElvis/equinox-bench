@@ -146,6 +146,34 @@ def test_configured_spec_parser_fails_closed_on_ambiguous_shapes() -> None:
             raise AssertionError("unsafe specification decomposition was accepted")
 
 
+def test_configured_spec_parser_accepts_toolbox_unindented_continuation() -> None:
+    module = _module()
+    evidence = module._configured_specification_evidence(
+        "\\* SPECIFICATION definition\nSPECIFICATION\nRTSpec\n"
+    )
+    assert evidence == {
+        "name": "RTSpec",
+        "line": 2,
+        "text": "SPECIFICATION",
+        "directive_line": 2,
+        "name_line": 3,
+        "name_text": "RTSpec",
+    }
+
+
+def test_configured_spec_parser_rejects_nonidentifier_continuation() -> None:
+    module = _module()
+    for continuation in ("Spec!Nested", "Spec Other", "123"):
+        try:
+            module._configured_specification_evidence(
+                f"SPECIFICATION\n{continuation}\n"
+            )
+        except ValueError as error:
+            assert "continuation must name one identifier" in str(error)
+        else:
+            raise AssertionError("unsafe configured continuation was accepted")
+
+
 def test_configured_spec_and_sany_export_preflights_are_mutually_exclusive() -> None:
     module = _module()
     try:
