@@ -37,8 +37,8 @@ from Git. It records config hashes and extracts `INVARIANT(S)` and
 prefixed forms such as `PCTypeOK`, are excluded.
 
 Two independent audits reviewed the earlier distributed and concurrent halves.
-Their classifications agree with all 146 unchanged tasks in the current
-generated audit. The four replacements were separately checked by their import
+Their classifications agree with all 143 unchanged tasks in the current
+generated audit. The seven replacements were separately checked by their import
 agents and exhaustive TLC runs.
 
 Evidence:
@@ -51,19 +51,19 @@ Evidence:
 
 | Classification | Tasks |
 |---|---:|
-| Meaningful configured property | 128 |
-| Missing imported config | 13 |
+| Meaningful configured property | 131 |
+| Missing imported config | 10 |
 | Type-only configured checks | 6 |
 | Config present but no property directive | 3 |
 | Unresolved config syntax | 0 |
-| **Requires replacement or further source evidence** | **22** |
+| **Requires replacement or further source evidence** | **19** |
 
-The 22-task gap by fixed category is:
+The 19-task gap by fixed category is:
 
 | Category | Gaps |
 |---|---:|
 | Weak memory | 6 |
-| Byzantine agreement and broadcast | 6 |
+| Byzantine agreement and broadcast | 3 |
 | Transactions, storage, replication, and consistency | 4 |
 | Concurrent data structures | 2 |
 | Election, membership, clocks, snapshots, and termination | 2 |
@@ -75,9 +75,7 @@ The 22-task gap by fixed category is:
 - Weak memory: `alpha-memory-barrier`, `alpha-memory-full`,
   `alpha-memory-llsc`, `alpha-memory-llsc-barrier`,
   `alpha-memory-load-store`, and `wildfire-cache-coherence`.
-- Byzantine: `cometbft-light-client-accountability`,
-  `cometbft-light-client-attacks`, `cometbft-light-client-detection`,
-  `cometbft-light-client-verification`, and
+- Byzantine: `cometbft-light-client-verification` and
   `cometbft-proposer-based-timestamp`.
 - Election and membership: `cometbft-light-client-supervisor` and
   `zookeeper-fast-leader-election`.
@@ -100,12 +98,15 @@ The 22-task gap by fixed category is:
 ## Effect on source selection
 
 The previous 16-task replacement estimate was incomplete. The corrected audit
-found 26 slots. Four are now replaced without changing quotas:
+found 26 slots. Seven are now replaced without changing quotas:
 
 1. Julia scheduler wakeup for scheduling;
 2. cf1s for consensus;
 3. nbacg for transactions or atomic commit;
 4. either SDP or TCP for coordination and topology, after category review.
+5. Wasp Bracha reliable broadcast;
+6. Wasp asynchronous verifiable secret sharing;
+7. Evolv-BFT.
 
-The current minimum is 22 replacement tasks after these four imports. The
-six weak-memory and six Byzantine gaps remain the largest source problem.
+The current minimum is 19 replacement tasks. The six weak-memory gaps remain
+the largest source problem.

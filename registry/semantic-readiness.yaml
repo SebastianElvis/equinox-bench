@@ -3,7 +3,7 @@ inventory_version: semantic-evidence-150-v1
 generated_at: '2026-07-21'
 source_slate:
   path: registry/scored-slate.yaml
-  sha256: fd7b4e1f1466e449d6fecd4b21761fb1d28dce1420f5ad56ef8aefb45d075371
+  sha256: 208ee78c562214aae16f91fc2e29016f80f79e5780c482005c01328022c5ea66
   slate_version: breadth-calibration-150-v1
 policy:
   basis: 'Committed HEAD package evidence only: imported oracle root, imported declared
@@ -17,13 +17,13 @@ summary:
   tasks: 150
   by_classification:
     contract_mapping_available: 70
-    bounded_config_available: 67
-    oracle_only: 9
-    evidence_incomplete: 4
+    bounded_config_available: 70
+    oracle_only: 8
+    evidence_incomplete: 2
   semantic_blockers:
-    missing_imported_config: 13
+    missing_imported_config: 10
     missing_observable_interface: 102
-    missing_finite_evaluation_dossier: 85
+    missing_finite_evaluation_dossier: 87
     missing_semantic_contract: 80
   release_blockers:
     license_pending_private_calibration_only: 6
@@ -1227,95 +1227,6 @@ tasks:
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
     contract is sufficient for candidate/oracle comparison.
-- task_id: cometbft-light-client-accountability
-  domain: distributed
-  category: byzantine_agreement_broadcast
-  manifest_path: breadth-tasks/cometbft-light-client-accountability/breadth-task.yaml
-  classification: evidence_incomplete
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: spec/light-client/accountability/TendermintAcc_004_draft.tla
-      local_path: breadth-tasks/cometbft-light-client-accountability/upstream/spec/light-client/accountability/TendermintAcc_004_draft.tla
-      sha256: fe9c920b7d909584182f582b6d701d410d7ef9a9104a7d33ec6e8925284e69a3
-    imported_configs:
-      count: 0
-      files: []
-    observable_interface:
-      present: false
-      path: null
-    finite_evaluation_dossier:
-      present: true
-      path: breadth-tasks/cometbft-light-client-accountability/finite-evaluation-dossier.yaml
-    semantic_contract:
-      present: false
-      path: null
-  semantic_blockers:
-  - missing_imported_config
-  - missing_observable_interface
-  - missing_semantic_contract
-  release_blockers: []
-  next_action: Resolve the inconsistent partial evidence set before evaluation.
-- task_id: cometbft-light-client-attacks
-  domain: distributed
-  category: byzantine_agreement_broadcast
-  manifest_path: breadth-tasks/cometbft-light-client-attacks/breadth-task.yaml
-  classification: oracle_only
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: spec/light-client/attacks/LCVerificationApi_003_draft.tla
-      local_path: breadth-tasks/cometbft-light-client-attacks/upstream/spec/light-client/attacks/LCVerificationApi_003_draft.tla
-      sha256: aab73b43a81021e5b1efcfa13ab685da025d17eddbefec47f260c13765fa49c1
-    imported_configs:
-      count: 0
-      files: []
-    observable_interface:
-      present: false
-      path: null
-    finite_evaluation_dossier:
-      present: false
-      path: null
-    semantic_contract:
-      present: false
-      path: null
-  semantic_blockers:
-  - missing_imported_config
-  - missing_observable_interface
-  - missing_finite_evaluation_dossier
-  - missing_semantic_contract
-  release_blockers: []
-  next_action: Import or derive a source-grounded finite configuration without adding
-    protocol transition semantics.
-- task_id: cometbft-light-client-detection
-  domain: distributed
-  category: byzantine_agreement_broadcast
-  manifest_path: breadth-tasks/cometbft-light-client-detection/breadth-task.yaml
-  classification: evidence_incomplete
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: spec/light-client/detection/LCDetector_003_draft.tla
-      local_path: breadth-tasks/cometbft-light-client-detection/upstream/spec/light-client/detection/LCDetector_003_draft.tla
-      sha256: 8641dda1d9011c9f1bc778dd7a16eb36aeff51b804733d8466f34f0d8bc88133
-    imported_configs:
-      count: 0
-      files: []
-    observable_interface:
-      present: false
-      path: null
-    finite_evaluation_dossier:
-      present: true
-      path: breadth-tasks/cometbft-light-client-detection/finite-evaluation-dossier.yaml
-    semantic_contract:
-      present: false
-      path: null
-  semantic_blockers:
-  - missing_imported_config
-  - missing_observable_interface
-  - missing_semantic_contract
-  release_blockers: []
-  next_action: Resolve the inconsistent partial evidence set before evaluation.
 - task_id: cometbft-light-client-supervisor
   domain: distributed
   category: election_membership_clocks_snapshots_termination
@@ -2194,6 +2105,39 @@ tasks:
       - upstream_path: tla/etcdraft.cfg
         local_path: breadth-tasks/etcd-raft-model-checking/upstream/tla/etcdraft.cfg
         sha256: 0279cc6c7c100f622e30230ad56d383eb9d9bd8ac99c996fe707710106a9960e
+    observable_interface:
+      present: false
+      path: null
+    finite_evaluation_dossier:
+      present: false
+      path: null
+    semantic_contract:
+      present: false
+      path: null
+  semantic_blockers:
+  - missing_observable_interface
+  - missing_finite_evaluation_dossier
+  - missing_semantic_contract
+  release_blockers: []
+  next_action: Curate an observable interface and finite evaluation dossier before
+    attempting candidate/oracle semantic comparison.
+- task_id: evolv-bft-byzantine-core
+  domain: distributed
+  category: byzantine_agreement_broadcast
+  manifest_path: breadth-tasks/evolv-bft-byzantine-core/breadth-task.yaml
+  classification: bounded_config_available
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: tla/EvolvbftByzantine.tla
+      local_path: breadth-tasks/evolv-bft-byzantine-core/upstream/tla/EvolvbftByzantine.tla
+      sha256: 7b015f7ffb4f29fd4e26bced1586426e34640c703ba6c0b47c3e442d80feb135
+    imported_configs:
+      count: 1
+      files:
+      - upstream_path: tla/EvolvbftByzantine_mini.cfg
+        local_path: breadth-tasks/evolv-bft-byzantine-core/upstream/tla/EvolvbftByzantine_mini.cfg
+        sha256: 7f10c8e971f5de2d0286f11646d5f3e976f483a0eef8b7e4d5609c84fc30489d
     observable_interface:
       present: false
       path: null
@@ -4669,6 +4613,72 @@ tasks:
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
     contract is sufficient for candidate/oracle comparison.
+- task_id: wasp-asynchronous-verifiable-secret-sharing
+  domain: distributed
+  category: byzantine_agreement_broadcast
+  manifest_path: breadth-tasks/wasp-asynchronous-verifiable-secret-sharing/breadth-task.yaml
+  classification: bounded_config_available
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: packages/gpa/acss/WaspACSS.tla
+      local_path: breadth-tasks/wasp-asynchronous-verifiable-secret-sharing/upstream/packages/gpa/acss/WaspACSS.tla
+      sha256: 75d80353aeac885112e6999b2041b630ddd3e6e1b717a6d24e0405d295378644
+    imported_configs:
+      count: 1
+      files:
+      - upstream_path: packages/gpa/acss/WaspACSS_N4F1_DealerFair.cfg
+        local_path: breadth-tasks/wasp-asynchronous-verifiable-secret-sharing/upstream/packages/gpa/acss/WaspACSS_N4F1_DealerFair.cfg
+        sha256: afe847b41c559b8a14a7f6d33eff077b796c89e9e1b199d46c2f0501511584de
+    observable_interface:
+      present: false
+      path: null
+    finite_evaluation_dossier:
+      present: false
+      path: null
+    semantic_contract:
+      present: false
+      path: null
+  semantic_blockers:
+  - missing_observable_interface
+  - missing_finite_evaluation_dossier
+  - missing_semantic_contract
+  release_blockers: []
+  next_action: Curate an observable interface and finite evaluation dossier before
+    attempting candidate/oracle semantic comparison.
+- task_id: wasp-bracha-reliable-broadcast
+  domain: distributed
+  category: byzantine_agreement_broadcast
+  manifest_path: breadth-tasks/wasp-bracha-reliable-broadcast/breadth-task.yaml
+  classification: bounded_config_available
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: packages/gpa/rbc/bracha/BrachaRBC.tla
+      local_path: breadth-tasks/wasp-bracha-reliable-broadcast/upstream/packages/gpa/rbc/bracha/BrachaRBC.tla
+      sha256: a337b8471c6a2a133dfd503802746482e98e76acda6ce2b7d67606d855ed3eb4
+    imported_configs:
+      count: 1
+      files:
+      - upstream_path: packages/gpa/rbc/bracha/BrachaRBC_N4F1.cfg
+        local_path: breadth-tasks/wasp-bracha-reliable-broadcast/upstream/packages/gpa/rbc/bracha/BrachaRBC_N4F1.cfg
+        sha256: 0f44a2a559735a4366a7dabf9ac4d0035a207962fac516d89c2badad9648dfe8
+    observable_interface:
+      present: false
+      path: null
+    finite_evaluation_dossier:
+      present: false
+      path: null
+    semantic_contract:
+      present: false
+      path: null
+  semantic_blockers:
+  - missing_observable_interface
+  - missing_finite_evaluation_dossier
+  - missing_semantic_contract
+  release_blockers: []
+  next_action: Curate an observable interface and finite evaluation dossier before
+    attempting candidate/oracle semantic comparison.
 - task_id: wildfire-cache-coherence
   domain: concurrent
   category: weak_memory

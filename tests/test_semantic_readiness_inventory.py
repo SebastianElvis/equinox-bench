@@ -41,14 +41,14 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         "tasks": 150,
         "by_classification": {
             "contract_mapping_available": 70,
-            "bounded_config_available": 67,
-            "oracle_only": 9,
-            "evidence_incomplete": 4,
+            "bounded_config_available": 70,
+            "oracle_only": 8,
+            "evidence_incomplete": 2,
         },
         "semantic_blockers": {
-            "missing_imported_config": 13,
+            "missing_imported_config": 10,
             "missing_observable_interface": 102,
-            "missing_finite_evaluation_dossier": 85,
+            "missing_finite_evaluation_dossier": 87,
             "missing_semantic_contract": 80,
         },
         "release_blockers": {
