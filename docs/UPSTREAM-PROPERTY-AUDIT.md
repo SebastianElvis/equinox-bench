@@ -37,8 +37,8 @@ from Git. It records config hashes and extracts `INVARIANT(S)` and
 prefixed forms such as `PCTypeOK`, are excluded.
 
 Two independent audits reviewed the earlier distributed and concurrent halves.
-Their classifications agree with all 141 unchanged tasks in the current
-generated audit. The nine replacements were separately checked by their import
+Their classifications agree with all 140 unchanged tasks in the current
+generated audit. The ten replacements were separately checked by their import
 agents and exhaustive TLC runs.
 
 Evidence:
@@ -51,14 +51,14 @@ Evidence:
 
 | Classification | Tasks |
 |---|---:|
-| Meaningful configured property | 133 |
+| Meaningful configured property | 134 |
 | Missing imported config | 10 |
-| Type-only configured checks | 5 |
+| Type-only configured checks | 4 |
 | Config present but no property directive | 2 |
 | Unresolved config syntax | 0 |
-| **Requires replacement or further source evidence** | **17** |
+| **Requires replacement or further source evidence** | **16** |
 
-The 17-task gap by fixed category is:
+The 16-task gap by fixed category is:
 
 | Category | Gaps |
 |---|---:|
@@ -67,7 +67,6 @@ The 17-task gap by fixed category is:
 | Transactions, storage, replication, and consistency | 3 |
 | Concurrent data structures | 1 |
 | Election, membership, clocks, snapshots, and termination | 2 |
-| Reconfiguration, topology, and coordination | 1 |
 | Memory reclamation | 1 |
 
 ### Missing imported configs
@@ -83,7 +82,6 @@ The 17-task gap by fixed category is:
 ### Type-only configs
 
 - `crash-fault-folklore-broadcast`
-- `distributed-spanning-tree`
 - `paxos-commit-protocol`
 - `phantom-read-copy-update-memory-safety`
 - `two-phase-commit-protocol`
@@ -96,7 +94,7 @@ The 17-task gap by fixed category is:
 ## Effect on source selection
 
 The previous 16-task replacement estimate was incomplete. The corrected audit
-found 26 slots. Nine are now replaced without changing quotas:
+found 26 slots. Ten are now replaced without changing quotas:
 
 1. Julia scheduler wakeup for scheduling;
 2. cf1s for consensus;
@@ -107,6 +105,7 @@ found 26 slots. Nine are now replaced without changing quotas:
 7. Evolv-BFT.
 8. one-shot primary-backup replication;
 9. Fortress Rollback input queue.
+10. TCP connection establishment.
 
-The current minimum is 17 replacement tasks. The six weak-memory gaps remain
+The current minimum is 16 replacement tasks. The six weak-memory gaps remain
 the largest source problem.

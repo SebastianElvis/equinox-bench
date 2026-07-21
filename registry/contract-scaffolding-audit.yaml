@@ -3,7 +3,7 @@ audit_version: contract-scaffolding-surface-150-v1
 generated_at: '2026-07-21'
 source_slate:
   path: registry/scored-slate.yaml
-  sha256: b739e92383bf22b9b734fa18f26577d229695ca250889ed00b5a868fad3f5eae
+  sha256: 0cbcf8d1819b4c9a61e91c5c4ac24f1d3f8a95c6a5cdb6ffb49b5ffde6fbdf78
   slate_version: breadth-calibration-150-v1
 policy:
   basis: Committed HEAD bytes of each imported root and structured prompt Observable
@@ -17,9 +17,9 @@ summary:
   tasks: 150
   parser_supported: 147
   parser_unsupported: 3
-  semantic_contract_present: 74
-  remaining_without_contract: 76
-  high_confidence_without_contract: 43
+  semantic_contract_present: 73
+  remaining_without_contract: 77
+  high_confidence_without_contract: 44
   by_classification:
     high_confidence_declared_surface: 110
     partial_declared_surface_mentions: 11
@@ -5691,78 +5691,6 @@ tasks:
   semantic_contract_evidence:
     present: false
     path: null
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
-- task_id: distributed-spanning-tree
-  domain: distributed
-  category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/distributed-spanning-tree/breadth-task.yaml
-  root:
-    upstream_path: specifications/spanning/APspanning.tla
-    local_path: breadth-tasks/distributed-spanning-tree/upstream/specifications/spanning/APspanning.tla
-    sha256: 40fe5524348094ba798effb2c0abd80c91f089f5f6b1aa62cac8a85547888c13
-    module_name: APspanning
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - NoPrnt
-    - Proc
-    - nbrs
-    - root
-    variables:
-    - msg
-    - prnt
-    - rpt
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/distributed-spanning-tree/prompt.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - Actions
-    - CanSend
-    - Constants
-    - Expose
-    - Init
-    - Next
-    - NoPrnt
-    - OneParent
-    - Operators
-    - Parent
-    - Proc
-    - Send
-    - SntMsg
-    - Spec
-    - Termination
-    - TypeOK
-    - Update
-    - Variables
-    - exactly
-    - i
-    - j
-    - msg
-    - nbrs
-    - prnt
-    - root
-    - rpt
-    mentioned_constants:
-    - NoPrnt
-    - Proc
-    - nbrs
-    - root
-    mentioned_variables:
-    - msg
-    - prnt
-    - rpt
-    missing_constants: []
-    missing_variables: []
-    coverage:
-      mentioned: 7
-      declared: 7
-  classification: high_confidence_declared_surface
-  semantic_contract_evidence:
-    present: true
-    path: breadth-tasks/distributed-spanning-tree/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: echo-wave-checker
@@ -12720,6 +12648,106 @@ tasks:
   semantic_contract_evidence:
     present: true
     path: breadth-tasks/synchronous-termination-apalache-instance/semantic-contract.yaml
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
+- task_id: tcp-connection-establishment
+  domain: distributed
+  category: reconfiguration_topology_coordination
+  manifest_path: breadth-tasks/tcp-connection-establishment/breadth-task.yaml
+  root:
+    upstream_path: specifications/tcp/MCtcp.tla
+    local_path: breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla
+    sha256: 7b8b8167e2bd0ab8991168afd4a1c057906939ffb6166cd93ea283fe002c606e
+    module_name: MCtcp
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants:
+    - A
+    - B
+    variables: []
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/tcp-connection-establishment/prompt.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - A
+    - ACTIVE_OPEN
+    - B
+    - Behavior
+    - CLOSE_CLOSE_WAIT
+    - CLOSE_ESTABLISHED
+    - CLOSE_LISTEN
+    - CLOSE_SYN_RECEIVED
+    - CLOSE_SYN_SENT
+    - Closing
+    - Established
+    - Expose
+    - FinWait1
+    - FinWait2
+    - Helper
+    - Init
+    - Inv
+    - LastAck
+    - Listen
+    - MCInit
+    - Names
+    - Next
+    - NoRetransmission
+    - Note2
+    - Note3
+    - PASSIVE_OPEN
+    - Peers
+    - Prop
+    - Protocol
+    - Reset
+    - SEND
+    - SingleActiveOpen
+    - Spec
+    - States
+    - Symmetry
+    - SynReceived
+    - SynSent
+    - System
+    - TimeWait
+    - TypeOK
+    - User
+    - Wrapper
+    - actions
+    - added
+    - and
+    - are
+    - be
+    - connstate
+    - constant
+    - constants
+    - exact
+    - exactly
+    - following
+    - helpers
+    - may
+    - names
+    - network
+    - operators
+    - peers
+    - properties
+    - reset
+    - state
+    - tcb
+    - the
+    mentioned_constants:
+    - A
+    - B
+    mentioned_variables: []
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 2
+      declared: 2
+  classification: high_confidence_declared_surface
+  semantic_contract_evidence:
+    present: false
+    path: null
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: teaching-concurrency-simple-regular

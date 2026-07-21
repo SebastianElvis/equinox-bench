@@ -3,7 +3,7 @@ inventory_version: semantic-evidence-150-v1
 generated_at: '2026-07-21'
 source_slate:
   path: registry/scored-slate.yaml
-  sha256: b739e92383bf22b9b734fa18f26577d229695ca250889ed00b5a868fad3f5eae
+  sha256: 0cbcf8d1819b4c9a61e91c5c4ac24f1d3f8a95c6a5cdb6ffb49b5ffde6fbdf78
   slate_version: breadth-calibration-150-v1
 policy:
   basis: 'Committed HEAD package evidence only: imported oracle root, imported declared
@@ -16,15 +16,15 @@ policy:
 summary:
   tasks: 150
   by_classification:
-    contract_mapping_available: 74
-    bounded_config_available: 66
+    contract_mapping_available: 73
+    bounded_config_available: 67
     oracle_only: 8
     evidence_incomplete: 2
   semantic_blockers:
     missing_imported_config: 10
-    missing_observable_interface: 103
-    missing_finite_evaluation_dossier: 88
-    missing_semantic_contract: 76
+    missing_observable_interface: 104
+    missing_finite_evaluation_dossier: 89
+    missing_semantic_contract: 77
   release_blockers:
     license_pending_private_calibration_only: 6
 tasks:
@@ -1956,36 +1956,6 @@ tasks:
   release_blockers: []
   next_action: Curate an observable interface and finite evaluation dossier before
     attempting candidate/oracle semantic comparison.
-- task_id: distributed-spanning-tree
-  domain: distributed
-  category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/distributed-spanning-tree/breadth-task.yaml
-  classification: contract_mapping_available
-  evidence:
-    imported_oracle_root:
-      present: true
-      upstream_path: specifications/spanning/APspanning.tla
-      local_path: breadth-tasks/distributed-spanning-tree/upstream/specifications/spanning/APspanning.tla
-      sha256: 40fe5524348094ba798effb2c0abd80c91f089f5f6b1aa62cac8a85547888c13
-    imported_configs:
-      count: 1
-      files:
-      - upstream_path: specifications/spanning/APspanning.cfg
-        local_path: breadth-tasks/distributed-spanning-tree/upstream/specifications/spanning/APspanning.cfg
-        sha256: e62536c56344905f04964b168b002ec635bf980025a851e3e654c62197505285
-    observable_interface:
-      present: true
-      path: breadth-tasks/distributed-spanning-tree/observable-interface.yaml
-    finite_evaluation_dossier:
-      present: true
-      path: breadth-tasks/distributed-spanning-tree/finite-evaluation-dossier.yaml
-    semantic_contract:
-      present: true
-      path: breadth-tasks/distributed-spanning-tree/semantic-contract.yaml
-  semantic_blockers: []
-  release_blockers: []
-  next_action: Run a deterministic semantic smoke evaluation and audit whether the
-    contract is sufficient for candidate/oracle comparison.
 - task_id: echo-wave-checker
   domain: distributed
   category: election_membership_clocks_snapshots_termination
@@ -4330,6 +4300,39 @@ tasks:
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
     contract is sufficient for candidate/oracle comparison.
+- task_id: tcp-connection-establishment
+  domain: distributed
+  category: reconfiguration_topology_coordination
+  manifest_path: breadth-tasks/tcp-connection-establishment/breadth-task.yaml
+  classification: bounded_config_available
+  evidence:
+    imported_oracle_root:
+      present: true
+      upstream_path: specifications/tcp/MCtcp.tla
+      local_path: breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla
+      sha256: 7b8b8167e2bd0ab8991168afd4a1c057906939ffb6166cd93ea283fe002c606e
+    imported_configs:
+      count: 1
+      files:
+      - upstream_path: specifications/tcp/MCtcp.cfg
+        local_path: breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.cfg
+        sha256: bcff6863df5e5bb08459ce22596c03ab988dd28fea3cfd5b0be2266ea0ca6876
+    observable_interface:
+      present: false
+      path: null
+    finite_evaluation_dossier:
+      present: false
+      path: null
+    semantic_contract:
+      present: false
+      path: null
+  semantic_blockers:
+  - missing_observable_interface
+  - missing_finite_evaluation_dossier
+  - missing_semantic_contract
+  release_blockers: []
+  next_action: Curate an observable interface and finite evaluation dossier before
+    attempting candidate/oracle semantic comparison.
 - task_id: teaching-concurrency-simple-regular
   domain: concurrent
   category: concurrent_transactions_misc
