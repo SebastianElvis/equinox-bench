@@ -85,11 +85,11 @@ summary:
       not_recorded: 149
     mechanical_binding:
       absent: 76
-      exact: 25
-      present_unvalidated: 49
+      exact: 31
+      present_unvalidated: 43
     exact_source_identity:
-      exact_config_pass: 25
-      legacy_pass_needs_exact_config_review: 41
+      exact_config_pass: 31
+      legacy_pass_needs_exact_config_review: 35
       not_run: 84
     calibration:
       not_started: 150
@@ -6749,29 +6749,29 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id125
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-gold-probe-smallest10-v3.json
-        sha256: 0ba30c70ec739ccd01764c5c78fcf5041608f2107a252e08c6eeeff84c58a942
+        path: registry/declared-surface-ewd840-ring-termination-exact-config-v1.json
+        sha256: d1e6667ff4584d24b11598167f99984409d858d5e112076aeae1db2d07628231
       directions:
         candidate_behavior_in_oracle:
           depth: 9
           distinct_states: 302
-          duration_seconds: 0.6745762919999834
+          duration_seconds: 0.6888752499999953
           states_generated: 2303
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 9
           distinct_states: 302
-          duration_seconds: 0.683024875000001
+          duration_seconds: 0.6660469589999991
           states_generated: 2303
           verdict: pass
     calibration:
@@ -6785,8 +6785,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: flexible-raft
   domain: distributed
@@ -7195,29 +7193,29 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id133
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-replacements-first3-v1.json
-        sha256: 1360c5539bdd01ad13ff25232b65449e129d1822ec3992bb93968600c5f40463
+        path: registry/declared-surface-julia-scheduler-wakeup-exact-config-v1.json
+        sha256: f1979311a1873679f1f71b7908bbab52e62e3d72aad6d8ee01ced7fbcb46be28
       directions:
         candidate_behavior_in_oracle:
           depth: 18
           distinct_states: 1248
-          duration_seconds: 1.108703126
+          duration_seconds: 0.7477313750000008
           states_generated: 5494
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 18
           distinct_states: 1248
-          duration_seconds: 1.518840751
+          duration_seconds: 0.7056907920000128
           states_generated: 5494
           verdict: pass
     calibration:
@@ -7231,8 +7229,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: kafka-consumer-group-kip-848
   domain: distributed
@@ -7740,29 +7736,29 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id143
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-gold-probe-smallest10-v4.json
-        sha256: c4378bce6fdbb36ce1b4930fb0696187e88444d729f1a54cda0f4ff6a7676a1f
+        path: registry/declared-surface-kame-atomic-shared-orphan-chain-exact-config-v1.json
+        sha256: 54d8524fa3ee06008d5c4d93d16160e84dc0a07c5c72cf0d2c5cdfbd36eaed80
       directions:
         candidate_behavior_in_oracle:
           depth: 10
           distinct_states: 269
-          duration_seconds: 0.7002187080000084
+          duration_seconds: 0.7036975839999968
           states_generated: 1235
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 10
           distinct_states: 269
-          duration_seconds: 0.6890089590000059
+          duration_seconds: 0.7069842919999871
           states_generated: 1235
           verdict: pass
     calibration:
@@ -7776,8 +7772,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: kame-chunk-allocation
   domain: concurrent
@@ -14138,29 +14132,29 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id261
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-gold-probe-smallest10-v3.json
-        sha256: 0ba30c70ec739ccd01764c5c78fcf5041608f2107a252e08c6eeeff84c58a942
+        path: registry/declared-surface-spanning-tree-topology-exact-config-v1.json
+        sha256: 080030e6256e7ccc8e41135c21b18306d504867d292e6cc6a459e18b0f64aae4
       directions:
         candidate_behavior_in_oracle:
           depth: 5
           distinct_states: 1236
-          duration_seconds: 0.7639829590000318
+          duration_seconds: 0.7669872089999785
           states_generated: 11514
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 5
           distinct_states: 1236
-          duration_seconds: 0.7360430420001194
+          duration_seconds: 0.7440183750000244
           states_generated: 11514
           verdict: pass
     calibration:
@@ -14174,8 +14168,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: split-waitset-blocking-queue
   domain: concurrent
@@ -14467,29 +14459,29 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id267
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-gold-probe-smallest10.json
-        sha256: e8cc1e767f2872f24f30590ca9bf971b1b101a1f4842ed3921a5486f0186f743
+        path: registry/declared-surface-synchronous-termination-abstraction-exact-config-v1.json
+        sha256: 57e74844159a1752fff92427cbb8856e3acb5950f8a864888e6bf3fe113d76b3
       directions:
         candidate_behavior_in_oracle:
           depth: 1
           distinct_states: 129
-          duration_seconds: 0.6710109169999896
+          duration_seconds: 0.898805541999991
           states_generated: 3851
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 1
           distinct_states: 129
-          duration_seconds: 0.6990567920000217
+          duration_seconds: 0.924501958999997
           states_generated: 3851
           verdict: pass
     calibration:
@@ -14503,8 +14495,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: synchronous-termination-apalache-instance
   domain: distributed
@@ -15664,29 +15654,29 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id289
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-replacements-next5-v1.json
-        sha256: df31162b41a51427abfc2f91747c1f6ee7e0d177328f9d2b814cc6207965c9aa
+        path: registry/declared-surface-wasp-asynchronous-verifiable-secret-sharing-exact-config-v1.json
+        sha256: f4df2a89a3a9f8ea765232dfcd8d0bccf4515d1bc7ffd1308a0c77ae6d546617
       directions:
         candidate_behavior_in_oracle:
           depth: 12
           distinct_states: 298
-          duration_seconds: 1.4790624169999997
+          duration_seconds: 1.4374642509999944
           states_generated: 7887
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 12
           distinct_states: 298
-          duration_seconds: 1.4479760419999996
+          duration_seconds: 1.357090124999985
           states_generated: 7887
           verdict: pass
     calibration:
@@ -15700,8 +15690,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: wasp-bracha-reliable-broadcast
   domain: distributed
