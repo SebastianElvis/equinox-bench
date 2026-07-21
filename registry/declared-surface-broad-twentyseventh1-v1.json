@@ -1,0 +1,2342 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [
+    {
+      "operator_export_candidate_rank": 1,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 90,
+      "task_id": "phantom-read-copy-update-memory-safety"
+    },
+    {
+      "operator_export_candidate_rank": 2,
+      "reason": "excluded_by_report",
+      "source_bytes": 92,
+      "task_id": "snapshot-isolation-key-value-store"
+    },
+    {
+      "operator_export_candidate_rank": 3,
+      "reason": "excluded_by_report",
+      "source_bytes": 243,
+      "task_id": "lamport-fast-mutual-exclusion"
+    },
+    {
+      "operator_export_candidate_rank": 4,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 270,
+      "task_id": "disk-paxos-hdisk-synod"
+    },
+    {
+      "operator_export_candidate_rank": 5,
+      "reason": "excluded_by_report",
+      "source_bytes": 304,
+      "task_id": "boulangerie-model-checker"
+    },
+    {
+      "operator_export_candidate_rank": 6,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 447,
+      "task_id": "pingcap-resolved-ts"
+    },
+    {
+      "operator_export_candidate_rank": 7,
+      "reason": "excluded_by_report",
+      "source_bytes": 467,
+      "task_id": "dfinity-governance-ledger"
+    },
+    {
+      "operator_export_candidate_rank": 8,
+      "reason": "excluded_by_report",
+      "source_bytes": 468,
+      "task_id": "dfinity-sns-governance-ledger"
+    },
+    {
+      "operator_export_candidate_rank": 9,
+      "reason": "excluded_by_report",
+      "source_bytes": 539,
+      "task_id": "ccf-abstract-consensus"
+    },
+    {
+      "operator_export_candidate_rank": 10,
+      "reason": "excluded_by_report",
+      "source_bytes": 546,
+      "task_id": "bosco-byzantine-consensus"
+    },
+    {
+      "operator_export_candidate_rank": 11,
+      "reason": "excluded_by_report",
+      "source_bytes": 558,
+      "task_id": "dijkstra-mutex-four-processors"
+    },
+    {
+      "operator_export_candidate_rank": 12,
+      "reason": "excluded_by_report",
+      "source_bytes": 600,
+      "task_id": "ringmaster-checkpoint-coordination"
+    },
+    {
+      "operator_export_candidate_rank": 13,
+      "reason": "excluded_by_report",
+      "source_bytes": 612,
+      "task_id": "crash-fault-folklore-broadcast"
+    },
+    {
+      "operator_export_candidate_rank": 14,
+      "reason": "excluded_by_report",
+      "source_bytes": 635,
+      "task_id": "lamport-clocked-mutual-exclusion"
+    },
+    {
+      "operator_export_candidate_rank": 15,
+      "reason": "excluded_by_report",
+      "source_bytes": 638,
+      "task_id": "single-lane-bridge-coordination"
+    },
+    {
+      "operator_export_candidate_rank": 16,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 727,
+      "task_id": "nonblocking-atomic-commit"
+    },
+    {
+      "operator_export_candidate_rank": 17,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 727,
+      "task_id": "nonblocking-atomic-commit-state-model"
+    },
+    {
+      "operator_export_candidate_rank": 18,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 786,
+      "task_id": "dijkstra-scholten-termination-checker"
+    },
+    {
+      "operator_export_candidate_rank": 19,
+      "reason": "excluded_by_report",
+      "source_bytes": 786,
+      "task_id": "ewd687a-diffusing-termination"
+    },
+    {
+      "operator_export_candidate_rank": 20,
+      "reason": "excluded_by_report",
+      "source_bytes": 1034,
+      "task_id": "echo-wave-checker"
+    },
+    {
+      "operator_export_candidate_rank": 21,
+      "reason": "excluded_by_report",
+      "source_bytes": 1150,
+      "task_id": "sailfish-dag-consensus-checker"
+    },
+    {
+      "operator_export_candidate_rank": 22,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 1323,
+      "task_id": "ewd840-json-trace-export"
+    },
+    {
+      "operator_export_candidate_rank": 23,
+      "reason": "excluded_by_report",
+      "source_bytes": 1467,
+      "task_id": "disruptor-spmc-apalache"
+    },
+    {
+      "operator_export_candidate_rank": 24,
+      "reason": "excluded_by_report",
+      "source_bytes": 1493,
+      "task_id": "one-communication-step-consensus"
+    },
+    {
+      "operator_export_candidate_rank": 25,
+      "reason": "excluded_by_report",
+      "source_bytes": 1595,
+      "task_id": "disruptor-mpmc-apalache"
+    },
+    {
+      "operator_export_candidate_rank": 26,
+      "reason": "no_imported_config",
+      "source_bytes": 1704,
+      "task_id": "cometbft-light-client-supervisor"
+    },
+    {
+      "operator_export_candidate_rank": 27,
+      "reason": "excluded_by_report",
+      "source_bytes": 2322,
+      "task_id": "practical-smr-multipaxos"
+    },
+    {
+      "operator_export_candidate_rank": 28,
+      "reason": "excluded_by_report",
+      "source_bytes": 4783,
+      "task_id": "asynchronous-termination-abstraction"
+    },
+    {
+      "operator_export_candidate_rank": 29,
+      "reason": "excluded_by_report",
+      "source_bytes": 4787,
+      "task_id": "write-through-cache-refinement"
+    },
+    {
+      "operator_export_candidate_rank": 30,
+      "reason": "excluded_by_report",
+      "source_bytes": 5438,
+      "task_id": "etcd-raft-model-checking"
+    },
+    {
+      "operator_export_candidate_rank": 31,
+      "reason": "excluded_by_report",
+      "source_bytes": 5858,
+      "task_id": "asynchronous-byzantine-agreement"
+    },
+    {
+      "operator_export_candidate_rank": 32,
+      "reason": "excluded_by_report",
+      "source_bytes": 6143,
+      "task_id": "poison-apple-blocking-queue"
+    },
+    {
+      "operator_export_candidate_rank": 33,
+      "reason": "excluded_by_report",
+      "source_bytes": 6272,
+      "task_id": "simplified-fast-paxos"
+    },
+    {
+      "operator_export_candidate_rank": 34,
+      "reason": "excluded_by_report",
+      "source_bytes": 6607,
+      "task_id": "disruptor-spmc"
+    },
+    {
+      "operator_export_candidate_rank": 35,
+      "reason": "no_imported_config",
+      "source_bytes": 7522,
+      "task_id": "cometbft-light-client-attacks"
+    },
+    {
+      "operator_export_candidate_rank": 36,
+      "reason": "excluded_by_report",
+      "source_bytes": 8615,
+      "task_id": "safra-asynchronous-termination"
+    },
+    {
+      "operator_export_candidate_rank": 37,
+      "reason": "excluded_by_report",
+      "source_bytes": 8832,
+      "task_id": "bosco-one-step-core"
+    },
+    {
+      "operator_export_candidate_rank": 38,
+      "reason": "excluded_by_report",
+      "source_bytes": 9143,
+      "task_id": "disruptor-mpmc"
+    },
+    {
+      "operator_export_candidate_rank": 39,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 10252,
+      "task_id": "dfinity-file-based-lease"
+    },
+    {
+      "operator_export_candidate_rank": 40,
+      "reason": "excluded_by_report",
+      "source_bytes": 10374,
+      "task_id": "herlihy-wing-prophecy-queue"
+    },
+    {
+      "operator_export_candidate_rank": 41,
+      "reason": "excluded_by_report",
+      "source_bytes": 13871,
+      "task_id": "ccf-consistency-generic"
+    },
+    {
+      "operator_export_candidate_rank": 42,
+      "reason": "excluded_by_report",
+      "source_bytes": 13880,
+      "task_id": "lock-based-linked-list-queue"
+    },
+    {
+      "operator_export_candidate_rank": 43,
+      "reason": "excluded_by_report",
+      "source_bytes": 15022,
+      "task_id": "pingcap-percolator"
+    },
+    {
+      "operator_export_candidate_rank": 44,
+      "reason": "excluded_by_report",
+      "source_bytes": 15762,
+      "task_id": "cosmos-anomalies"
+    },
+    {
+      "operator_export_candidate_rank": 45,
+      "reason": "no_imported_config",
+      "source_bytes": 16001,
+      "task_id": "cometbft-light-client-detection"
+    },
+    {
+      "operator_export_candidate_rank": 46,
+      "reason": "excluded_by_report",
+      "source_bytes": 16133,
+      "task_id": "paxos-commit-protocol"
+    },
+    {
+      "operator_export_candidate_rank": 47,
+      "reason": "excluded_by_report",
+      "source_bytes": 17112,
+      "task_id": "cartesi-preemptive-batch-recovery"
+    },
+    {
+      "operator_export_candidate_rank": 48,
+      "reason": "excluded_by_report",
+      "source_bytes": 17863,
+      "task_id": "unreliable-failure-detector"
+    },
+    {
+      "operator_export_candidate_rank": 49,
+      "reason": "excluded_by_report",
+      "source_bytes": 18320,
+      "task_id": "cartesi-optimistic-batch-recovery"
+    },
+    {
+      "operator_export_candidate_rank": 50,
+      "reason": "excluded_by_report",
+      "source_bytes": 18605,
+      "task_id": "pingcap-collapse-rollbacks"
+    },
+    {
+      "operator_export_candidate_rank": 51,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 19218,
+      "task_id": "dfinity-subnet-splitting-v2"
+    },
+    {
+      "operator_export_candidate_rank": 52,
+      "reason": "excluded_by_report",
+      "source_bytes": 19636,
+      "task_id": "pingcap-raft-merge"
+    },
+    {
+      "operator_export_candidate_rank": 53,
+      "reason": "no_imported_config",
+      "source_bytes": 21059,
+      "task_id": "cometbft-light-client-verification"
+    },
+    {
+      "operator_export_candidate_rank": 54,
+      "reason": "no_imported_config",
+      "source_bytes": 22095,
+      "task_id": "cometbft-light-client-accountability"
+    },
+    {
+      "operator_export_candidate_rank": 55,
+      "reason": "excluded_by_report",
+      "source_bytes": 23040,
+      "task_id": "dfinity-people-parties"
+    },
+    {
+      "operator_export_candidate_rank": 56,
+      "reason": "excluded_by_report",
+      "source_bytes": 23393,
+      "task_id": "flexible-raft"
+    },
+    {
+      "operator_export_candidate_rank": 57,
+      "reason": "excluded_by_report",
+      "source_bytes": 25501,
+      "task_id": "raft-and-fsync"
+    },
+    {
+      "operator_export_candidate_rank": 58,
+      "reason": "excluded_by_report",
+      "source_bytes": 25616,
+      "task_id": "pull-raft"
+    },
+    {
+      "operator_export_candidate_rank": 59,
+      "reason": "excluded_by_report",
+      "source_bytes": 26733,
+      "task_id": "pull-raft-variant-2"
+    },
+    {
+      "operator_export_candidate_rank": 60,
+      "reason": "excluded_by_report",
+      "source_bytes": 26919,
+      "task_id": "standard-raft"
+    },
+    {
+      "operator_export_candidate_rank": 61,
+      "reason": "no_imported_config",
+      "source_bytes": 30106,
+      "task_id": "cometbft-proposer-based-timestamp"
+    },
+    {
+      "operator_export_candidate_rank": 62,
+      "reason": "excluded_by_report",
+      "source_bytes": 30843,
+      "task_id": "ubisoft-task-scheduler"
+    },
+    {
+      "operator_export_candidate_rank": 63,
+      "reason": "excluded_by_report",
+      "source_bytes": 33571,
+      "task_id": "dfinity-ii-migration"
+    },
+    {
+      "operator_export_candidate_rank": 64,
+      "reason": "no_imported_config",
+      "source_bytes": 34932,
+      "task_id": "zookeeper-fast-leader-election"
+    },
+    {
+      "operator_export_candidate_rank": 65,
+      "reason": "no_imported_config",
+      "source_bytes": 35857,
+      "task_id": "alpha-memory-barrier"
+    },
+    {
+      "operator_export_candidate_rank": 66,
+      "reason": "no_imported_config",
+      "source_bytes": 35857,
+      "task_id": "alpha-memory-full"
+    },
+    {
+      "operator_export_candidate_rank": 67,
+      "reason": "no_imported_config",
+      "source_bytes": 35857,
+      "task_id": "alpha-memory-llsc"
+    },
+    {
+      "operator_export_candidate_rank": 68,
+      "reason": "no_imported_config",
+      "source_bytes": 35857,
+      "task_id": "alpha-memory-llsc-barrier"
+    },
+    {
+      "operator_export_candidate_rank": 69,
+      "reason": "no_imported_config",
+      "source_bytes": 35857,
+      "task_id": "alpha-memory-load-store"
+    },
+    {
+      "operator_export_candidate_rank": 70,
+      "reason": "excluded_by_report",
+      "source_bytes": 41021,
+      "task_id": "kraft-pull-raft"
+    },
+    {
+      "operator_export_candidate_rank": 71,
+      "reason": "excluded_by_report",
+      "source_bytes": 43222,
+      "task_id": "pingcap-distributed-transaction"
+    },
+    {
+      "operator_export_candidate_rank": 72,
+      "reason": "excluded_by_report",
+      "source_bytes": 46167,
+      "task_id": "dfinity-ledger-archive"
+    },
+    {
+      "operator_export_candidate_rank": 73,
+      "reason": "excluded_by_report",
+      "source_bytes": 46969,
+      "task_id": "raft-reconfiguration-add-remove"
+    },
+    {
+      "operator_export_candidate_rank": 74,
+      "reason": "excluded_by_report",
+      "source_bytes": 48311,
+      "task_id": "authenticated-byzantine-broadcast"
+    },
+    {
+      "operator_export_candidate_rank": 75,
+      "reason": "excluded_by_report",
+      "source_bytes": 48561,
+      "task_id": "kafka-consumer-group-kip-848"
+    },
+    {
+      "operator_export_candidate_rank": 76,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 49232,
+      "task_id": "dfinity-sns-swap"
+    },
+    {
+      "operator_export_candidate_rank": 77,
+      "reason": "excluded_by_report",
+      "source_bytes": 50333,
+      "task_id": "raft-reconfiguration-joint-consensus"
+    },
+    {
+      "operator_export_candidate_rank": 78,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 50371,
+      "task_id": "dfinity-subnet-splitting-v1"
+    },
+    {
+      "operator_export_candidate_rank": 79,
+      "reason": "sany_init_next_export_not_verified",
+      "source_bytes": 53643,
+      "task_id": "kafka-kraft-kip-853"
+    },
+    {
+      "operator_export_candidate_rank": 80,
+      "reason": "excluded_by_report",
+      "source_bytes": 54021,
+      "task_id": "bookkeeper-ledger-recovery"
+    },
+    {
+      "operator_export_candidate_rank": 81,
+      "reason": "no_imported_config",
+      "source_bytes": 68541,
+      "task_id": "zookeeper-zab"
+    }
+  ],
+  "execution": {
+    "all_parser_supported_surfaces": true,
+    "audited_config_binding_retry": true,
+    "audited_configured_spec_alias_retry": false,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "configured_spec_alias_policy": "disabled",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "source_grounded_sany_operator_export_v1",
+    "sany_operator_export_preflight": true,
+    "sequential": true,
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-21",
+  "official_pass": null,
+  "probe_version": "declared-surface-broad-twentyseventh1-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "42938dcf2aeaa977bad5ff95b130d3d10e350d248f468371382f3468641df7c9",
+    "classification": null,
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "exclude_reports": [
+      {
+        "path": "registry/declared-surface-broad-bridge-unbound-v1.json",
+        "sha256": "d917d59374cc13aeaa18b596ada6c3d7c1005c214bb601727320eedc747752e0"
+      },
+      {
+        "path": "registry/declared-surface-broad-cache-unbound-v1.json",
+        "sha256": "ebf8d9d807908040461fe145d5d6028a4f6bac50f4c3839fd5ce3ff4c12b6bff"
+      },
+      {
+        "path": "registry/declared-surface-broad-ccf-unbound-v1.json",
+        "sha256": "adb8e998cf3c1df08d3790ad80036aec7ab84b7cab8eb540cb3b4e65f1287db4"
+      },
+      {
+        "path": "registry/declared-surface-broad-echo-unbound-v1.json",
+        "sha256": "3fc63636d1a82e9e449f5bae2eca5927379223e220a98e2e3de1ea7936a51b24"
+      },
+      {
+        "path": "registry/declared-surface-broad-eighteenth1-v1.json",
+        "sha256": "83874bb224ebdf5774e512d66e0f67a111193348a95166dcc437daa75d54a40a"
+      },
+      {
+        "path": "registry/declared-surface-broad-empty-constant-binding-retry-v1.json",
+        "sha256": "a55c65b2528bfdcadeb2ef3b64d1efe3e26d7b41d05b13946f2e763773713804"
+      },
+      {
+        "path": "registry/declared-surface-broad-empty-constant-retry-v2.json",
+        "sha256": "f9f0d1ecb362739c19b186146fd9a2671776592df9b2a3770e5d1e41e4460000"
+      },
+      {
+        "path": "registry/declared-surface-broad-empty-constant-unbound-v1.json",
+        "sha256": "2b05e9514c569368a4ba044aca7eeaca88c5fc3050e77d3a9550dbb235ec8e94"
+      },
+      {
+        "path": "registry/declared-surface-broad-empty-constant2-retry-v2.json",
+        "sha256": "02f3166e76f864be1d3ba66b53dfd1e1d56d3c2c2d691790bd291743c3043f86"
+      },
+      {
+        "path": "registry/declared-surface-broad-empty-constant2-unbound-v1.json",
+        "sha256": "b077559aa35f0c7b32c05b350d18485093b08f6041575acc546af22653278509"
+      },
+      {
+        "path": "registry/declared-surface-broad-empty-constant3-retry-v2.json",
+        "sha256": "cda41a4f3827d03fa06aea3584e6d70bfacf030b5e3d46cca8ee357b191aa150"
+      },
+      {
+        "path": "registry/declared-surface-broad-empty-constant3-unbound-v1.json",
+        "sha256": "8d95282b024ec9fd32b319afc543db72425fe522a70facb52c0c60506d49cee1"
+      },
+      {
+        "path": "registry/declared-surface-broad-etcd-unbound-v1.json",
+        "sha256": "39e18e25d6d7fade3269c75bfe340f32eb58a635dfa252b6e3fabffc12a040c3"
+      },
+      {
+        "path": "registry/declared-surface-broad-fifth1-v1.json",
+        "sha256": "f0dd225c3492c4108f720cb7ff6422f8d2a4311f768faedc917906d731866bdd"
+      },
+      {
+        "path": "registry/declared-surface-broad-first1-v1.json",
+        "sha256": "969b5658a456406067bee1efba8b5f6ed264fb82ef764416fbdf55eaf2ad7ec5"
+      },
+      {
+        "path": "registry/declared-surface-broad-governance-unbound-v1.json",
+        "sha256": "4c870a06ce7f2e0ba160e919b6033790464f0cc26ed3e37f355ba98c1c8a2bc5"
+      },
+      {
+        "path": "registry/declared-surface-broad-multipaxos-unbound-v1.json",
+        "sha256": "2a8719a2f30b7b64698fd72a0b28f76685529817d27e78ba32ba8247039b6c83"
+      },
+      {
+        "path": "registry/declared-surface-broad-nineteenth1-v1.json",
+        "sha256": "3bcd9d9115935fd1518868ebbb9064e3e2687d191d59ec9210a427ba45f41eae"
+      },
+      {
+        "path": "registry/declared-surface-broad-paxos-unbound-v1.json",
+        "sha256": "fe73f0aa3aef0592f96b416dbe87c32efc55175903ce324c0b067e0b7f695bd9"
+      },
+      {
+        "path": "registry/declared-surface-broad-readers-unbound-v1.json",
+        "sha256": "197ed51b473454f1f33c4927fb1e69092d6c9fdc85746b9f312b8b76ddd82cf1"
+      },
+      {
+        "path": "registry/declared-surface-broad-spanning-unbound-v1.json",
+        "sha256": "ad96d35eb9962e18bdbb9e7abc604898e42073585d7b8591fc8a45de486e833b"
+      },
+      {
+        "path": "registry/declared-surface-broad-tenth1-v1.json",
+        "sha256": "c681eee257b3db5fd2ad9e0cf3eb744c93da6e939960dd2bf5d7676e7108867c"
+      },
+      {
+        "path": "registry/declared-surface-broad-thirteenth1-v1.json",
+        "sha256": "f8df81bffe4f764a753b8b6fe5b528a353baf6094b45a42616807648b5184b78"
+      },
+      {
+        "path": "registry/declared-surface-broad-twentieth1-v1.json",
+        "sha256": "df2e96299e665844f75d5f1b8fcd6c519a1fd91edfd30562ac6bd4d76b9883a9"
+      },
+      {
+        "path": "registry/declared-surface-broad-twentyfifth1-v1.json",
+        "sha256": "7b3333e91c2c277ce784ec3d54af42f1c675df8a2998632fb03809db0f8fc6b1"
+      },
+      {
+        "path": "registry/declared-surface-broad-twentyfirst1-v1.json",
+        "sha256": "ab13ce247d6daf8fb2377d8a4186c4b9578a97b06a37098508e78da5c7b56503"
+      },
+      {
+        "path": "registry/declared-surface-broad-twentyfourth1-v1.json",
+        "sha256": "c7bfa2deb31faa867818c0ec8c105a0891e8809d0bc363b616b7bfc5acfc9d08"
+      },
+      {
+        "path": "registry/declared-surface-broad-twentysecond1-v1.json",
+        "sha256": "c7aa68540714e08b21c501de8b64573ddbe8e76e3bcc9ba7071217500f7d3122"
+      },
+      {
+        "path": "registry/declared-surface-broad-twentysixth1-v1.json",
+        "sha256": "758ba0f332310ad7d638a1fca0759239e491ccb8e074bb7cb836532e59fcffff"
+      },
+      {
+        "path": "registry/declared-surface-broad-twentythird1-v1.json",
+        "sha256": "ed32cfa8efa8888f8f77a4b5c222f8ed789edbdab33a79ac568a00ba05b65a74"
+      },
+      {
+        "path": "registry/declared-surface-config-binding-ckbtc-v1.json",
+        "sha256": "59ecb849603ccf3b403237b387d33f671cf24fbba5c0a2daac592fb540e0da4f"
+      },
+      {
+        "path": "registry/declared-surface-config-binding-retry-v1.json",
+        "sha256": "fe4bfbdc5b15e40c688ad9b39b69d7f10eca0d373aa21046c11acbb1e12dbc1e"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-btree-override-v1.json",
+        "sha256": "67047ca870fb6a1e78fa7631c389666c0dd70bb8a539977bccd5c3193603d121"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-btree-unbound-v1.json",
+        "sha256": "56b2f0b3dffe11ae186cd2a7dea49811e85f84def43183238d1b858fabc39452"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-collapse-alias-v1.json",
+        "sha256": "593d4931ca933d1dccfbef6c6d141daccb06daa93933140ee6aa14f371c38390"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-cosmos-alias-v1.json",
+        "sha256": "dba0c9a49225f9018e7f8cfa49b4be5288026cb1e72bf3a5b99c753937e21b16"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-eighth1-v1.json",
+        "sha256": "5b4e439151cb7a118666d0fc26a1b28bd9ba4fbae778d0769354f5a9af2da01e"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-fifth1-v1.json",
+        "sha256": "114bd5d75bd4854863b1c93a6f67950a74bd41db4078a7f0974408758cdb6ebe"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-first10-v1.json",
+        "sha256": "2b9f1ed4874820093e28bb99c9dadd01c52e589edbd8960c2e5b86bf438af2bf"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-fourth4-v1.json",
+        "sha256": "5e23c7fddd543a2b1f776bc81b1285434f5502c26800286a883c94639b553dd0"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-percolator-alias-v1.json",
+        "sha256": "b870c23f1efab473c8fbf26fb7d0cbd4e878474b3e308c99cd0fb8c0e552ed67"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-second5-v1.json",
+        "sha256": "51d2b36e807931f326564f011a880709d0c1a19825c91e744562c8b1691467d2"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-seventh1-v1.json",
+        "sha256": "4c98a7281f48631e695eb7dbc1724acb4d729a539f3688dfbc48f3254e7ce646"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-sixth1-v1.json",
+        "sha256": "caca86dbd12ec8e39fcb1c0d8f75a927a2fca40e6fad23b0866c67248b514f63"
+      },
+      {
+        "path": "registry/declared-surface-configured-spec-third4-v1.json",
+        "sha256": "57d76d4acf0ca0250e7df9c1226a379c4e81a854ffdda1668554ffd15d6bc81c"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10-v2.json",
+        "sha256": "c45d586820d3017fd5b7c8b9936894ad2a2c1d7915f49d500a22de33dcea1965"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10-v3.json",
+        "sha256": "0ba30c70ec739ccd01764c5c78fcf5041608f2107a252e08c6eeeff84c58a942"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10-v4.json",
+        "sha256": "c4378bce6fdbb36ce1b4930fb0696187e88444d729f1a54cda0f4ff6a7676a1f"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10-v5.json",
+        "sha256": "fa77413e977bd74b24b06c514ee0abda97039c3a015945f47223b6a187991e0a"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest10.json",
+        "sha256": "e8cc1e767f2872f24f30590ca9bf971b1b101a1f4842ed3921a5486f0186f743"
+      },
+      {
+        "path": "registry/declared-surface-gold-probe-smallest7-v6.json",
+        "sha256": "91dce10b5b07816aca9a3dce267bf78045580e7af7e711c300be2876d3bfbeed"
+      },
+      {
+        "path": "registry/declared-surface-multipaxos-exported-constant-retry-v1.json",
+        "sha256": "04afe6aeb0b1d93a6411295caff04ea846fb7175618797cbd2f2b389e3affbc2"
+      },
+      {
+        "path": "registry/declared-surface-paxos-exported-constant-retry-v1.json",
+        "sha256": "e88bbe05670d27e3a0116bf8a7689e723bf315de830e1ee4249596f21b7dcf10"
+      },
+      {
+        "path": "registry/declared-surface-readers-exported-constant-retry-v1.json",
+        "sha256": "a95b3b0315cf6aeb7ea02a23cf3d87b349803d6a19a2772870d34430cf079612"
+      },
+      {
+        "path": "registry/declared-surface-ringmaster-operator-binding-retry-v1.json",
+        "sha256": "c002a0141f2d33e5560592f2a25d5e5f810ecd56069bdc65159a2bd0828bc501"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-binding-retry-v1.json",
+        "sha256": "1602cb135f1604a375f309640d3e4af08ece8da24f7b71075c34c189a0538bd8"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-binding-retry-v2.json",
+        "sha256": "3654e7cd03a3a160279dc92e5237bdf5c7db83228ffcf5712c9b14c820295df9"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-final1-v1.json",
+        "sha256": "80ec4dcf6a5f56e5f71fd20a52c7dff87b7a99da54347808440790961ba7aaf8"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-first10-v1.json",
+        "sha256": "a4bd3c63eb470156c93e530bb30c601134c8b5725b34f8e925a5aef876cfa366"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-next8-binding-retry-v1.json",
+        "sha256": "f60537f54238b9c5bb9dc33e172f7e028e2ae8e5b6db948badd1af5ce7341c8f"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-next8-binding-retry-v2.json",
+        "sha256": "b8232491e67f8c1140d9c8bed1d95f1f3dadcee6b2b6754a1840c133094160c2"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-next8-v2.json",
+        "sha256": "196d7a5baed2414f6b0077f77663b03d6734c0fc34d43d6cf5445206315c2904"
+      },
+      {
+        "path": "registry/declared-surface-sany-export-state-retry-v1.json",
+        "sha256": "882b597935c9954abda1c9bd3108b6a91c17f64612f694e74865b40d2a77cd0b"
+      },
+      {
+        "path": "registry/declared-surface-spanning-exported-constant-retry-v1.json",
+        "sha256": "58f11440c8feb2d5b8c92378321cf13a0e2063b12c89360e4a7c95bb7f7cf01e"
+      }
+    ],
+    "excluded_task_ids": [
+      "aiorwlock-current-production",
+      "asynchronous-byzantine-agreement",
+      "asynchronous-termination-abstraction",
+      "asyncio-lock-cancel-holder-bug",
+      "asyncio-lock-canceled-waiter-bug",
+      "asyncio-lock-canceled-waiter-fix",
+      "authenticated-byzantine-broadcast",
+      "auxiliary-variable-lock",
+      "azure-bufferpool-singleflight-recovery",
+      "azure-engine-reclamation-recovery",
+      "azure-fabric-completion-recovery",
+      "bookkeeper-ledger-recovery",
+      "bosco-byzantine-consensus",
+      "bosco-one-step-core",
+      "boulangerie-model-checker",
+      "bounded-blocking-queue",
+      "bounded-btree-operations",
+      "btree-key-value-store-core",
+      "byzantine-paxos-consensus",
+      "cartesi-optimistic-batch-recovery",
+      "cartesi-preemptive-batch-recovery",
+      "ccf-abstract-consensus",
+      "ccf-consistency-generic",
+      "ccf-multi-node-consistency",
+      "chameneos-concurrency-game",
+      "chang-roberts-apalache-instance",
+      "chang-roberts-ring-election-checker",
+      "cigarette-smokers-synchronization",
+      "cosmos-anomalies",
+      "crash-fault-folklore-broadcast",
+      "dfinity-ckbtc",
+      "dfinity-governance-ledger",
+      "dfinity-ii-migration",
+      "dfinity-ledger-archive",
+      "dfinity-people-parties",
+      "dfinity-sns-governance-ledger",
+      "dijkstra-mutex-four-processors",
+      "dijkstra-mutual-exclusion",
+      "dining-philosophers",
+      "disruptor-mpmc",
+      "disruptor-mpmc-apalache",
+      "disruptor-spmc",
+      "disruptor-spmc-apalache",
+      "distributed-spanning-tree",
+      "echo-wave-checker",
+      "etcd-raft-model-checking",
+      "ewd426-self-stabilizing-token-ring",
+      "ewd687a-diffusing-termination",
+      "ewd840-apalache-instance",
+      "ewd840-ring-termination",
+      "flexible-raft",
+      "hazmat-secret-store-recovery",
+      "herlihy-wing-prophecy-queue",
+      "kafka-consumer-group-kip-848",
+      "kame-atomic-shared-orphan-chain",
+      "kame-chunk-claim-publication",
+      "kame-chunk-recycle-microscopic",
+      "kame-orphan-chain-adoption",
+      "kame-separate-counts-orphan-chain",
+      "kame-thread-epoch-seqlock-reclamation",
+      "kayadb-wal-crash-recovery",
+      "kraft-pull-raft",
+      "lamport-bakery-model-checker",
+      "lamport-clocked-mutual-exclusion",
+      "lamport-fast-mutual-exclusion",
+      "lock-based-linked-list-queue",
+      "lock-history-prophecy-refinement",
+      "multiple-consumer-single-producer-queue",
+      "one-communication-step-consensus",
+      "parallel-misra-reachability",
+      "paxos-commit-protocol",
+      "paxos-model-checker",
+      "peterson-lock-refinement",
+      "pingcap-collapse-rollbacks",
+      "pingcap-distributed-transaction",
+      "pingcap-percolator",
+      "pingcap-raft-merge",
+      "poison-apple-blocking-queue",
+      "poison-pill-blocking-queue",
+      "practical-smr-multipaxos",
+      "pull-raft",
+      "pull-raft-variant-2",
+      "raft-and-fsync",
+      "raft-reconfiguration-add-remove",
+      "raft-reconfiguration-joint-consensus",
+      "readers-writers-lock",
+      "resource-allocator-implementation",
+      "reusable-thread-barrier-core",
+      "ringmaster-checkpoint-coordination",
+      "safra-asynchronous-termination",
+      "sailfish-dag-consensus-checker",
+      "simplified-fast-paxos",
+      "single-lane-bridge-coordination",
+      "snapshot-isolation-key-value-store",
+      "spanning-algorithm-checker",
+      "spanning-tree-all-topologies",
+      "spanning-tree-topology",
+      "split-waitset-blocking-queue",
+      "standard-raft",
+      "synchronous-termination-abstraction",
+      "synchronous-termination-apalache-instance",
+      "teaching-concurrency-simple-regular",
+      "two-phase-commit-protocol",
+      "ubisoft-task-scheduler",
+      "unreliable-failure-detector",
+      "voucher-transaction-lifecycle",
+      "write-through-cache-refinement",
+      "yoyo-election-all-graphs",
+      "yoyo-election-with-pruning",
+      "yoyo-election-without-pruning"
+    ],
+    "frozen_input": null,
+    "frozen_input_sha256": null,
+    "frozen_task_ids": null,
+    "init_next_resolution_policy": "source_grounded_sany_operator_export_v1",
+    "operator_export_candidate_rank_limit": 200,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "explicit_all_parser_supported_no_contract_surfaces_v1"
+  },
+  "summary": {
+    "by_classification": {
+      "timeout": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "classification": "timeout",
+      "config_binding_evidence": {
+        "assignments": [
+          {
+            "assigned_value": "AlterPartitionRequest",
+            "config_line": 27,
+            "config_text": "AlterPartitionRequest = AlterPartitionRequest",
+            "declaration_line": 36,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "CONSTANTS RegisterBrokerRequest,",
+            "kind": "directly_extended_constant",
+            "name": "AlterPartitionRequest"
+          },
+          {
+            "assigned_value": "AlterPartitionResponse",
+            "config_line": 28,
+            "config_text": "AlterPartitionResponse = AlterPartitionResponse",
+            "declaration_line": 36,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "CONSTANTS RegisterBrokerRequest,",
+            "kind": "directly_extended_constant",
+            "name": "AlterPartitionResponse"
+          },
+          {
+            "assigned_value": "TRUE",
+            "config_line": 12,
+            "config_text": "AvoidLastReplicaStanding = TRUE",
+            "declaration_line": 13,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "CONSTANTS CleanShutdownLimit,       \\* limits the number of clean shutdowns",
+            "kind": "directly_extended_constant",
+            "name": "AvoidLastReplicaStanding"
+          },
+          {
+            "assigned_value": "3",
+            "config_line": 2,
+            "config_text": "BrokerCount = 3",
+            "declaration_line": 4,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "CONSTANTS BrokerCount,           \\* the number of brokers (if higher than RF then reassignments can happen)",
+            "kind": "directly_extended_constant",
+            "name": "BrokerCount"
+          },
+          {
+            "absent_from_local_source_names": true,
+            "assigned_value": "CONTROLLED_SHUTDOWN",
+            "config_line": 15,
+            "config_text": "CONTROLLED_SHUTDOWN = CONTROLLED_SHUTDOWN",
+            "kind": "config_only_model_value",
+            "name": "CONTROLLED_SHUTDOWN"
+          },
+          {
+            "assigned_value": "0",
+            "config_line": 7,
+            "config_text": "CleanShutdownLimit = 0",
+            "declaration_line": 13,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "CONSTANTS CleanShutdownLimit,       \\* limits the number of clean shutdowns",
+            "kind": "directly_extended_constant",
+            "name": "CleanShutdownLimit"
+          },
+          {
+            "assigned_value": "Controller",
+            "config_line": 32,
+            "config_text": "Controller = Controller",
+            "declaration_line": 50,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "CONSTANTS Controller,        \\* used to denote the destination or source of a message is the controller",
+            "kind": "directly_extended_constant",
+            "name": "Controller"
+          },
+          {
+            "assigned_value": "FENCED",
+            "config_line": 13,
+            "config_text": "FENCED = FENCED",
+            "declaration_line": 22,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "CONSTANTS FENCED,",
+            "kind": "directly_extended_constant",
+            "name": "FENCED"
+          },
+          {
+            "assigned_value": "1",
+            "config_line": 9,
+            "config_text": "FenceBrokerLimit = 1",
+            "declaration_line": 13,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "CONSTANTS CleanShutdownLimit,       \\* limits the number of clean shutdowns",
+            "kind": "directly_extended_constant",
+            "name": "FenceBrokerLimit"
+          },
+          {
+            "assigned_value": "FencedLeaderEpoch",
+            "config_line": 34,
+            "config_text": "FencedLeaderEpoch = FencedLeaderEpoch",
+            "declaration_line": 44,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "CONSTANTS IneligibleReplica,   \\* An AlterPartition error code - a proposed ISR member is invalid.",
+            "kind": "directly_extended_constant",
+            "name": "FencedLeaderEpoch"
+          },
+          {
+            "assigned_value": "FetchRequest",
+            "config_line": 29,
+            "config_text": "FetchRequest = FetchRequest",
+            "declaration_line": 36,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "CONSTANTS RegisterBrokerRequest,",
+            "kind": "directly_extended_constant",
+            "name": "FetchRequest"
+          },
+          {
+            "assigned_value": "FetchResponse",
+            "config_line": 30,
+            "config_text": "FetchResponse = FetchResponse",
+            "declaration_line": 36,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "CONSTANTS RegisterBrokerRequest,",
+            "kind": "directly_extended_constant",
+            "name": "FetchResponse"
+          },
+          {
+            "assigned_value": "Follower",
+            "config_line": 22,
+            "config_text": "Follower = Follower",
+            "declaration_line": 32,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "CONSTANTS Leader,",
+            "kind": "directly_extended_constant",
+            "name": "Follower"
+          },
+          {
+            "absent_from_local_source_names": true,
+            "assigned_value": "HeartbeatRequest",
+            "config_line": 25,
+            "config_text": "HeartbeatRequest = HeartbeatRequest",
+            "kind": "config_only_model_value",
+            "name": "HeartbeatRequest"
+          },
+          {
+            "absent_from_local_source_names": true,
+            "assigned_value": "HeartbeatResponse",
+            "config_line": 26,
+            "config_text": "HeartbeatResponse = HeartbeatResponse",
+            "kind": "config_only_model_value",
+            "name": "HeartbeatResponse"
+          },
+          {
+            "assigned_value": "IneligibleReplica",
+            "config_line": 33,
+            "config_text": "IneligibleReplica = IneligibleReplica",
+            "declaration_line": 44,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "CONSTANTS IneligibleReplica,   \\* An AlterPartition error code - a proposed ISR member is invalid.",
+            "kind": "directly_extended_constant",
+            "name": "IneligibleReplica"
+          },
+          {
+            "assigned_value": "2",
+            "config_line": 6,
+            "config_text": "InitIsrSize = 2",
+            "declaration_line": 4,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "CONSTANTS BrokerCount,           \\* the number of brokers (if higher than RF then reassignments can happen)",
+            "kind": "directly_extended_constant",
+            "name": "InitIsrSize"
+          },
+          {
+            "assigned_value": "3",
+            "config_line": 3,
+            "config_text": "InitReplicationFactor = 3",
+            "declaration_line": 4,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "CONSTANTS BrokerCount,           \\* the number of brokers (if higher than RF then reassignments can happen)",
+            "kind": "directly_extended_constant",
+            "name": "InitReplicationFactor"
+          },
+          {
+            "assigned_value": "Leader",
+            "config_line": 21,
+            "config_text": "Leader = Leader",
+            "declaration_line": 32,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "CONSTANTS Leader,",
+            "kind": "directly_extended_constant",
+            "name": "Leader"
+          },
+          {
+            "assigned_value": "0",
+            "config_line": 10,
+            "config_text": "LeaderShrinkIsrLimit = 0",
+            "declaration_line": 13,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "CONSTANTS CleanShutdownLimit,       \\* limits the number of clean shutdowns",
+            "kind": "directly_extended_constant",
+            "name": "LeaderShrinkIsrLimit"
+          },
+          {
+            "assigned_value": "2",
+            "config_line": 5,
+            "config_text": "MinISR = 2",
+            "declaration_line": 4,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "CONSTANTS BrokerCount,           \\* the number of brokers (if higher than RF then reassignments can happen)",
+            "kind": "directly_extended_constant",
+            "name": "MinISR"
+          },
+          {
+            "assigned_value": "Nil",
+            "config_line": 38,
+            "config_text": "Nil = Nil",
+            "declaration_line": 50,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "CONSTANTS Controller,        \\* used to denote the destination or source of a message is the controller",
+            "kind": "directly_extended_constant",
+            "name": "Nil"
+          },
+          {
+            "assigned_value": "NoLeader",
+            "config_line": 37,
+            "config_text": "NoLeader = NoLeader",
+            "declaration_line": 50,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "CONSTANTS Controller,        \\* used to denote the destination or source of a message is the controller",
+            "kind": "directly_extended_constant",
+            "name": "NoLeader"
+          },
+          {
+            "assigned_value": "NotLeaderOrFollower",
+            "config_line": 36,
+            "config_text": "NotLeaderOrFollower = NotLeaderOrFollower",
+            "declaration_line": 44,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "CONSTANTS IneligibleReplica,   \\* An AlterPartition error code - a proposed ISR member is invalid.",
+            "kind": "directly_extended_constant",
+            "name": "NotLeaderOrFollower"
+          },
+          {
+            "assigned_value": "OFFLINE_CLEAN",
+            "config_line": 19,
+            "config_text": "OFFLINE_CLEAN = OFFLINE_CLEAN",
+            "declaration_line": 26,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "CONSTANTS STARTING,",
+            "kind": "directly_extended_constant",
+            "name": "OFFLINE_CLEAN"
+          },
+          {
+            "assigned_value": "OFFLINE_DIRTY",
+            "config_line": 20,
+            "config_text": "OFFLINE_DIRTY = OFFLINE_DIRTY",
+            "declaration_line": 26,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "CONSTANTS STARTING,",
+            "kind": "directly_extended_constant",
+            "name": "OFFLINE_DIRTY"
+          },
+          {
+            "assigned_value": "PartitionChangeRecord",
+            "config_line": 31,
+            "config_text": "PartitionChangeRecord = PartitionChangeRecord",
+            "declaration_line": 55,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "CONSTANTS PartitionChangeRecord",
+            "kind": "directly_extended_constant",
+            "name": "PartitionChangeRecord"
+          },
+          {
+            "assigned_value": "RUNNING",
+            "config_line": 18,
+            "config_text": "RUNNING = RUNNING",
+            "declaration_line": 26,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "CONSTANTS STARTING,",
+            "kind": "directly_extended_constant",
+            "name": "RUNNING"
+          },
+          {
+            "assigned_value": "0",
+            "config_line": 11,
+            "config_text": "ReassignmentLimit = 0",
+            "declaration_line": 13,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "CONSTANTS CleanShutdownLimit,       \\* limits the number of clean shutdowns",
+            "kind": "directly_extended_constant",
+            "name": "ReassignmentLimit"
+          },
+          {
+            "assigned_value": "RegisterBrokerRequest",
+            "config_line": 23,
+            "config_text": "RegisterBrokerRequest = RegisterBrokerRequest",
+            "declaration_line": 36,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "CONSTANTS RegisterBrokerRequest,",
+            "kind": "directly_extended_constant",
+            "name": "RegisterBrokerRequest"
+          },
+          {
+            "assigned_value": "RegisterBrokerResponse",
+            "config_line": 24,
+            "config_text": "RegisterBrokerResponse = RegisterBrokerResponse",
+            "declaration_line": 36,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "CONSTANTS RegisterBrokerRequest,",
+            "kind": "directly_extended_constant",
+            "name": "RegisterBrokerResponse"
+          },
+          {
+            "absent_from_local_source_names": true,
+            "assigned_value": "SHUTDOWN_NOW",
+            "config_line": 16,
+            "config_text": "SHUTDOWN_NOW = SHUTDOWN_NOW",
+            "kind": "config_only_model_value",
+            "name": "SHUTDOWN_NOW"
+          },
+          {
+            "assigned_value": "STARTING",
+            "config_line": 17,
+            "config_text": "STARTING = STARTING",
+            "declaration_line": 26,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "CONSTANTS STARTING,",
+            "kind": "directly_extended_constant",
+            "name": "STARTING"
+          },
+          {
+            "assigned_value": "UNFENCED",
+            "config_line": 14,
+            "config_text": "UNFENCED = UNFENCED",
+            "declaration_line": 22,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "CONSTANTS FENCED,",
+            "kind": "directly_extended_constant",
+            "name": "UNFENCED"
+          },
+          {
+            "assigned_value": "1",
+            "config_line": 8,
+            "config_text": "UncleanShutdownLimit = 1",
+            "declaration_line": 13,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "CONSTANTS CleanShutdownLimit,       \\* limits the number of clean shutdowns",
+            "kind": "directly_extended_constant",
+            "name": "UncleanShutdownLimit"
+          },
+          {
+            "assigned_value": "UnknownLeaderEpoch",
+            "config_line": 35,
+            "config_text": "UnknownLeaderEpoch = UnknownLeaderEpoch",
+            "declaration_line": 44,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "CONSTANTS IneligibleReplica,   \\* An AlterPartition error code - a proposed ISR member is invalid.",
+            "kind": "directly_extended_constant",
+            "name": "UnknownLeaderEpoch"
+          },
+          {
+            "assigned_value": "{ A }",
+            "config_line": 4,
+            "config_text": "Values = { A }",
+            "declaration_line": 4,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "CONSTANTS BrokerCount,           \\* the number of brokers (if higher than RF then reassignments can happen)",
+            "kind": "directly_extended_constant",
+            "name": "Values"
+          },
+          {
+            "assigned_value": "aux_broker_epoch",
+            "declaration_line": 96,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "VARIABLES aux_broker_epoch, \\* Because we omit some metadata records, broker epochs cannot be based on metadata offsets.",
+            "kind": "directly_extended_variable",
+            "name": "aux_broker_epoch"
+          },
+          {
+            "assigned_value": "aux_ctrs",
+            "declaration_line": 96,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "VARIABLES aux_broker_epoch, \\* Because we omit some metadata records, broker epochs cannot be based on metadata offsets.",
+            "kind": "directly_extended_variable",
+            "name": "aux_ctrs"
+          },
+          {
+            "assigned_value": "aux_flo",
+            "declaration_line": 96,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "VARIABLES aux_broker_epoch, \\* Because we omit some metadata records, broker epochs cannot be based on metadata offsets.",
+            "kind": "directly_extended_variable",
+            "name": "aux_flo"
+          },
+          {
+            "assigned_value": "broker_fetchers",
+            "declaration_line": 81,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "VARIABLES broker_state,         \\* state of each broker, such as status (RUNNING, STARTING etc)",
+            "kind": "directly_extended_variable",
+            "name": "broker_fetchers"
+          },
+          {
+            "assigned_value": "broker_metadata_log",
+            "declaration_line": 81,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "VARIABLES broker_state,         \\* state of each broker, such as status (RUNNING, STARTING etc)",
+            "kind": "directly_extended_variable",
+            "name": "broker_metadata_log"
+          },
+          {
+            "assigned_value": "broker_state",
+            "declaration_line": 81,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "VARIABLES broker_state,         \\* state of each broker, such as status (RUNNING, STARTING etc)",
+            "kind": "directly_extended_variable",
+            "name": "broker_state"
+          },
+          {
+            "assigned_value": "con_broker_reg",
+            "declaration_line": 74,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "VARIABLES con_unfenced,           \\* the set of brokers which are in the state UNFENCED.",
+            "kind": "directly_extended_variable",
+            "name": "con_broker_reg"
+          },
+          {
+            "assigned_value": "con_metadata_log",
+            "declaration_line": 74,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "VARIABLES con_unfenced,           \\* the set of brokers which are in the state UNFENCED.",
+            "kind": "directly_extended_variable",
+            "name": "con_metadata_log"
+          },
+          {
+            "assigned_value": "con_partition_metadata",
+            "declaration_line": 74,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "VARIABLES con_unfenced,           \\* the set of brokers which are in the state UNFENCED.",
+            "kind": "directly_extended_variable",
+            "name": "con_partition_metadata"
+          },
+          {
+            "assigned_value": "con_unfenced",
+            "declaration_line": 74,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "VARIABLES con_unfenced,           \\* the set of brokers which are in the state UNFENCED.",
+            "kind": "directly_extended_variable",
+            "name": "con_unfenced"
+          },
+          {
+            "assigned_value": "inv_consumed",
+            "declaration_line": 102,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "VARIABLES inv_sent,      \\* The values sent and written to a leader",
+            "kind": "directly_extended_variable",
+            "name": "inv_consumed"
+          },
+          {
+            "assigned_value": "inv_neg_acked",
+            "declaration_line": 102,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "VARIABLES inv_sent,      \\* The values sent and written to a leader",
+            "kind": "directly_extended_variable",
+            "name": "inv_neg_acked"
+          },
+          {
+            "assigned_value": "inv_pos_acked",
+            "declaration_line": 102,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "VARIABLES inv_sent,      \\* The values sent and written to a leader",
+            "kind": "directly_extended_variable",
+            "name": "inv_pos_acked"
+          },
+          {
+            "assigned_value": "inv_sent",
+            "declaration_line": 102,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "VARIABLES inv_sent,      \\* The values sent and written to a leader",
+            "kind": "directly_extended_variable",
+            "name": "inv_sent"
+          },
+          {
+            "assigned_value": "inv_true_hwm",
+            "declaration_line": 102,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "VARIABLES inv_sent,      \\* The values sent and written to a leader",
+            "kind": "directly_extended_variable",
+            "name": "inv_true_hwm"
+          },
+          {
+            "assigned_value": "messages",
+            "declaration_line": 4,
+            "declaration_module": "network",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/network.tla",
+            "declaration_text": "VARIABLES messages,",
+            "kind": "directly_extended_variable",
+            "name": "messages"
+          },
+          {
+            "assigned_value": "messages_discard",
+            "declaration_line": 4,
+            "declaration_module": "network",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/network.tla",
+            "declaration_text": "VARIABLES messages,",
+            "kind": "directly_extended_variable",
+            "name": "messages_discard"
+          },
+          {
+            "assigned_value": "partition_data",
+            "declaration_line": 88,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "VARIABLES partition_status,         \\* the role (leader, follower) and replication mode.",
+            "kind": "directly_extended_variable",
+            "name": "partition_data"
+          },
+          {
+            "assigned_value": "partition_leso",
+            "declaration_line": 88,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "VARIABLES partition_status,         \\* the role (leader, follower) and replication mode.",
+            "kind": "directly_extended_variable",
+            "name": "partition_leso"
+          },
+          {
+            "assigned_value": "partition_metadata",
+            "declaration_line": 88,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "VARIABLES partition_status,         \\* the role (leader, follower) and replication mode.",
+            "kind": "directly_extended_variable",
+            "name": "partition_metadata"
+          },
+          {
+            "assigned_value": "partition_pending_ap",
+            "declaration_line": 88,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "VARIABLES partition_status,         \\* the role (leader, follower) and replication mode.",
+            "kind": "directly_extended_variable",
+            "name": "partition_pending_ap"
+          },
+          {
+            "assigned_value": "partition_replica_state",
+            "declaration_line": 88,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "VARIABLES partition_status,         \\* the role (leader, follower) and replication mode.",
+            "kind": "directly_extended_variable",
+            "name": "partition_replica_state"
+          },
+          {
+            "assigned_value": "partition_status",
+            "declaration_line": 88,
+            "declaration_module": "v3_5_types",
+            "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "declaration_text": "VARIABLES partition_status,         \\* the role (leader, follower) and replication mode.",
+            "kind": "directly_extended_variable",
+            "name": "partition_status"
+          }
+        ],
+        "config_local_path": "upstream/kafka_data_replication/kraft/v3.5/kafka_replication_v3_5.cfg",
+        "config_sha256": "c8d13b7f9ba339cd7e5a028ad90c11a9ec02b4ae66ad50be6899bc7c43c5a206",
+        "direct_local_modules": [
+          {
+            "module": "FiniteSetsExt",
+            "source_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "source_sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
+          },
+          {
+            "module": "SequencesExt",
+            "source_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/external/community-modules/modules/SequencesExt.tla",
+            "source_sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
+          },
+          {
+            "module": "network",
+            "source_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/network.tla",
+            "source_sha256": "ed4ed7f547d26f724041b039eb52b902fe07d2c7875ccf566fdefa7bf89bf13d"
+          },
+          {
+            "module": "v3_5_types",
+            "source_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "source_sha256": "4fe375ff1db9aaf7dee660ba3a639db6d9eaff0949ba6828085b1a9bc0a928c3"
+          },
+          {
+            "module": "v3_5_properties",
+            "source_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_properties.tla",
+            "source_sha256": "01e8215c1bbc0336ecae06f563c6c74a258c7e64e8e4219f9e2f4fd098da50b4"
+          },
+          {
+            "module": "v3_5_functions",
+            "source_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_functions.tla",
+            "source_sha256": "3c3eb31baae2f3188c4b587b2acb779d714490ddc2e898a3ec71048fc7b276c1"
+          },
+          {
+            "module": "Folds",
+            "source_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/external/community-modules/modules/Folds.tla",
+            "source_sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
+          },
+          {
+            "module": "Functions",
+            "source_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/external/community-modules/modules/Functions.tla",
+            "source_sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
+          }
+        ],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "kafka_replication_v3_5",
+            "source_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/kafka_replication_v3_5.tla",
+            "source_sha256": "38fb0a0b9927c0c7af9fb337312cc6c558711822e3e12f356a473bcea9f17296"
+          },
+          {
+            "module": "FiniteSetsExt",
+            "source_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "source_sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
+          },
+          {
+            "module": "SequencesExt",
+            "source_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/external/community-modules/modules/SequencesExt.tla",
+            "source_sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
+          },
+          {
+            "module": "network",
+            "source_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/network.tla",
+            "source_sha256": "ed4ed7f547d26f724041b039eb52b902fe07d2c7875ccf566fdefa7bf89bf13d"
+          },
+          {
+            "module": "v3_5_types",
+            "source_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "source_sha256": "4fe375ff1db9aaf7dee660ba3a639db6d9eaff0949ba6828085b1a9bc0a928c3"
+          },
+          {
+            "module": "v3_5_properties",
+            "source_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_properties.tla",
+            "source_sha256": "01e8215c1bbc0336ecae06f563c6c74a258c7e64e8e4219f9e2f4fd098da50b4"
+          },
+          {
+            "module": "v3_5_functions",
+            "source_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_functions.tla",
+            "source_sha256": "3c3eb31baae2f3188c4b587b2acb779d714490ddc2e898a3ec71048fc7b276c1"
+          },
+          {
+            "module": "Folds",
+            "source_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/external/community-modules/modules/Folds.tla",
+            "source_sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
+          },
+          {
+            "module": "Functions",
+            "source_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/external/community-modules/modules/Functions.tla",
+            "source_sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
+          }
+        ],
+        "scanned_local_modules": [
+          {
+            "module": "FiniteSetsExt",
+            "source_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "source_sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
+          },
+          {
+            "module": "Folds",
+            "source_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/external/community-modules/modules/Folds.tla",
+            "source_sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
+          },
+          {
+            "module": "Functions",
+            "source_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/external/community-modules/modules/Functions.tla",
+            "source_sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
+          },
+          {
+            "module": "SequencesExt",
+            "source_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/external/community-modules/modules/SequencesExt.tla",
+            "source_sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
+          },
+          {
+            "module": "kafka_replication_v3_5",
+            "source_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/kafka_replication_v3_5.tla",
+            "source_sha256": "38fb0a0b9927c0c7af9fb337312cc6c558711822e3e12f356a473bcea9f17296"
+          },
+          {
+            "module": "network",
+            "source_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/network.tla",
+            "source_sha256": "ed4ed7f547d26f724041b039eb52b902fe07d2c7875ccf566fdefa7bf89bf13d"
+          },
+          {
+            "module": "v3_5_functions",
+            "source_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_functions.tla",
+            "source_sha256": "3c3eb31baae2f3188c4b587b2acb779d714490ddc2e898a3ec71048fc7b276c1"
+          },
+          {
+            "module": "v3_5_properties",
+            "source_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_properties.tla",
+            "source_sha256": "01e8215c1bbc0336ecae06f563c6c74a258c7e64e8e4219f9e2f4fd098da50b4"
+          },
+          {
+            "module": "v3_5_types",
+            "source_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "source_sha256": "4fe375ff1db9aaf7dee660ba3a639db6d9eaff0949ba6828085b1a9bc0a928c3"
+          }
+        ],
+        "source_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/kafka_replication_v3_5.tla",
+        "source_sha256": "38fb0a0b9927c0c7af9fb337312cc6c558711822e3e12f356a473bcea9f17296"
+      },
+      "config_local_path": "upstream/kafka_data_replication/kraft/v3.5/kafka_replication_v3_5.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {
+        "CONTROLLED_SHUTDOWN": "CONTROLLED_SHUTDOWN",
+        "HeartbeatRequest": "HeartbeatRequest",
+        "HeartbeatResponse": "HeartbeatResponse",
+        "SHUTDOWN_NOW": "SHUTDOWN_NOW"
+      },
+      "config_scope_substitutions": {},
+      "config_sha256": "c8d13b7f9ba339cd7e5a028ad90c11a9ec02b4ae66ad50be6899bc7c43c5a206",
+      "config_upstream_path": "kafka_data_replication/kraft/v3.5/kafka_replication_v3_5.cfg",
+      "constants": [
+        "AlterPartitionRequest",
+        "AlterPartitionResponse",
+        "AvoidLastReplicaStanding",
+        "BrokerCount",
+        "CleanShutdownLimit",
+        "Controller",
+        "FENCED",
+        "FenceBrokerLimit",
+        "FencedLeaderEpoch",
+        "FetchRequest",
+        "FetchResponse",
+        "Follower",
+        "IneligibleReplica",
+        "InitIsrSize",
+        "InitReplicationFactor",
+        "Leader",
+        "LeaderShrinkIsrLimit",
+        "MinISR",
+        "Nil",
+        "NoLeader",
+        "NotLeaderOrFollower",
+        "OFFLINE_CLEAN",
+        "OFFLINE_DIRTY",
+        "PartitionChangeRecord",
+        "RUNNING",
+        "ReassignmentLimit",
+        "RegisterBrokerRequest",
+        "RegisterBrokerResponse",
+        "STARTING",
+        "UNFENCED",
+        "UncleanShutdownLimit",
+        "UnknownLeaderEpoch",
+        "Values"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/Solution.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/FiniteSetsExt.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/SequencesExt.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/network.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/v3_5_types.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/v3_5_properties.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/v3_5_functions.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/Folds.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/Functions.tla\nParsing file /tmp/Bags.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/kafka_replication_v3_5.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Integers\nSemantic processing of module Folds\nSemantic processing of module Functions\nSemantic processing of module FiniteSetsExt\nSemantic processing of module TLC\nSemantic processing of module Bags\nSemantic processing of module SequencesExt\nSemantic processing of module network\nSemantic processing of module v3_5_types\nSemantic processing of module v3_5_functions\nSemantic processing of module v3_5_properties\nSemantic processing of module Solution\nSemantic processing of module kafka_replication_v3_5\nSemantic processing of module SemanticCandidateToOracle\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "g file /tmp/Naturals.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/FiniteSetsExt.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/SequencesExt.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/network.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/v3_5_types.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/v3_5_properties.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/v3_5_functions.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/Folds.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/Functions.tla\nParsing file /tmp/Bags.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/kafka_replication_v3_5.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Integers\nSemantic processing of module Folds\nSemantic processing of module Functions\nSemantic processing of module FiniteSetsExt\nSemantic processing of module TLC\nSemantic processing of module Bags\nSemantic processing of module SequencesExt\nSemantic processing of module network\nSemantic processing of module v3_5_types\nSemantic processing of module v3_5_functions\nSemantic processing of module v3_5_properties\nSemantic processing of module Solution\nSemantic processing of module kafka_replication_v3_5\nSemantic processing of module SemanticCandidateToOracle\nStarting... (2026-07-21 01:11:54)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-07-21 01:11:54.\nProgress(9) at 2026-07-21 01:11:58: 60,069 states generated (60,069 s/min), 19,464 distinct states found (19,464 ds/min), 11,229 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 60.062332568999864,
+          "states_generated": null,
+          "verdict": "timeout"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/kafka_replication_v3_5.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/FiniteSetsExt.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/SequencesExt.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/network.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/v3_5_types.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/v3_5_properties.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/v3_5_functions.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/Folds.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/Functions.tla\nParsing file /tmp/Bags.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/Solution.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Integers\nSemantic processing of module Folds\nSemantic processing of module Functions\nSemantic processing of module FiniteSetsExt\nSemantic processing of module TLC\nSemantic processing of module Bags\nSemantic processing of module SequencesExt\nSemantic processing of module network\nSemantic processing of module v3_5_types\nSemantic processing of module v3_5_functions\nSemantic processing of module v3_5_properties\nSemantic processing of module kafka_replication_v3_5\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "3_5.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/FiniteSetsExt.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/SequencesExt.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/network.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/v3_5_types.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/v3_5_properties.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/v3_5_functions.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/Folds.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/Functions.tla\nParsing file /tmp/Bags.tla\nParsing file /tmp/tlabench-semantic-kafka-replication-kraft-v3-5-ecyjtnaf/Solution.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Integers\nSemantic processing of module Folds\nSemantic processing of module Functions\nSemantic processing of module FiniteSetsExt\nSemantic processing of module TLC\nSemantic processing of module Bags\nSemantic processing of module SequencesExt\nSemantic processing of module network\nSemantic processing of module v3_5_types\nSemantic processing of module v3_5_functions\nSemantic processing of module v3_5_properties\nSemantic processing of module kafka_replication_v3_5\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\nStarting... (2026-07-21 01:10:54)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-07-21 01:10:54.\nProgress(9) at 2026-07-21 01:10:57: 63,225 states generated (63,225 s/min), 20,502 distinct states found (20,502 ds/min), 11,825 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 60.06271119499979,
+          "states_generated": null,
+          "verdict": "timeout"
+        }
+      },
+      "docker_returncode": 2,
+      "domain": "distributed",
+      "error": null,
+      "exported_constant_substitutions": {},
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 34,
+        "candidate_sha256": "9528e4fa9c703b1fbeb832577603cef335d3c00bebbffd97dd007f470a5f7504",
+        "from": "kafka_replication_v3_5",
+        "reversible_header_only": true,
+        "source_sha256": "38fb0a0b9927c0c7af9fb337312cc6c558711822e3e12f356a473bcea9f17296",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {
+        "AlterPartitionRequest": "AlterPartitionRequest",
+        "AlterPartitionResponse": "AlterPartitionResponse",
+        "AvoidLastReplicaStanding": "TRUE",
+        "BrokerCount": "3",
+        "CleanShutdownLimit": "0",
+        "Controller": "Controller",
+        "FENCED": "FENCED",
+        "FenceBrokerLimit": "1",
+        "FencedLeaderEpoch": "FencedLeaderEpoch",
+        "FetchRequest": "FetchRequest",
+        "FetchResponse": "FetchResponse",
+        "Follower": "Follower",
+        "IneligibleReplica": "IneligibleReplica",
+        "InitIsrSize": "2",
+        "InitReplicationFactor": "3",
+        "Leader": "Leader",
+        "LeaderShrinkIsrLimit": "0",
+        "MinISR": "2",
+        "Nil": "Nil",
+        "NoLeader": "NoLeader",
+        "NotLeaderOrFollower": "NotLeaderOrFollower",
+        "OFFLINE_CLEAN": "OFFLINE_CLEAN",
+        "OFFLINE_DIRTY": "OFFLINE_DIRTY",
+        "PartitionChangeRecord": "PartitionChangeRecord",
+        "RUNNING": "RUNNING",
+        "ReassignmentLimit": "0",
+        "RegisterBrokerRequest": "RegisterBrokerRequest",
+        "RegisterBrokerResponse": "RegisterBrokerResponse",
+        "STARTING": "STARTING",
+        "UNFENCED": "UNFENCED",
+        "UncleanShutdownLimit": "1",
+        "UnknownLeaderEpoch": "UnknownLeaderEpoch",
+        "Values": "{ A }"
+      },
+      "inherited_variable_bindings": {
+        "aux_broker_epoch": "aux_broker_epoch",
+        "aux_ctrs": "aux_ctrs",
+        "aux_flo": "aux_flo",
+        "broker_fetchers": "broker_fetchers",
+        "broker_metadata_log": "broker_metadata_log",
+        "broker_state": "broker_state",
+        "con_broker_reg": "con_broker_reg",
+        "con_metadata_log": "con_metadata_log",
+        "con_partition_metadata": "con_partition_metadata",
+        "con_unfenced": "con_unfenced",
+        "inv_consumed": "inv_consumed",
+        "inv_neg_acked": "inv_neg_acked",
+        "inv_pos_acked": "inv_pos_acked",
+        "inv_sent": "inv_sent",
+        "inv_true_hwm": "inv_true_hwm",
+        "messages": "messages",
+        "messages_discard": "messages_discard",
+        "partition_data": "partition_data",
+        "partition_leso": "partition_leso",
+        "partition_metadata": "partition_metadata",
+        "partition_pending_ap": "partition_pending_ap",
+        "partition_replica_state": "partition_replica_state",
+        "partition_status": "partition_status"
+      },
+      "init_next_operator_evidence": {
+        "manifest": {
+          "path": "breadth-tasks/kafka-replication-kraft-v3-5/breadth-task.yaml",
+          "sha256": "12ae90557bfa58e53a5f8d77b978a45f3b144e278c1e2ffedc314fdbea9a259c"
+        },
+        "mode": "source_grounded_sany_operator_export_v1",
+        "module_closure": [
+          {
+            "bytes": 10499,
+            "local_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "module": "FiniteSetsExt",
+            "sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
+          },
+          {
+            "bytes": 2753,
+            "local_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/external/community-modules/modules/Folds.tla",
+            "module": "Folds",
+            "sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
+          },
+          {
+            "bytes": 11385,
+            "local_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/external/community-modules/modules/Functions.tla",
+            "module": "Functions",
+            "sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
+          },
+          {
+            "bytes": 30164,
+            "local_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/external/community-modules/modules/SequencesExt.tla",
+            "module": "SequencesExt",
+            "sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
+          },
+          {
+            "bytes": 71955,
+            "local_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/kafka_replication_v3_5.tla",
+            "module": "kafka_replication_v3_5",
+            "sha256": "38fb0a0b9927c0c7af9fb337312cc6c558711822e3e12f356a473bcea9f17296"
+          },
+          {
+            "bytes": 2280,
+            "local_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/network.tla",
+            "module": "network",
+            "sha256": "ed4ed7f547d26f724041b039eb52b902fe07d2c7875ccf566fdefa7bf89bf13d"
+          },
+          {
+            "bytes": 21078,
+            "local_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_functions.tla",
+            "module": "v3_5_functions",
+            "sha256": "3c3eb31baae2f3188c4b587b2acb779d714490ddc2e898a3ec71048fc7b276c1"
+          },
+          {
+            "bytes": 12881,
+            "local_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_properties.tla",
+            "module": "v3_5_properties",
+            "sha256": "01e8215c1bbc0336ecae06f563c6c74a258c7e64e8e4219f9e2f4fd098da50b4"
+          },
+          {
+            "bytes": 10392,
+            "local_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+            "module": "v3_5_types",
+            "sha256": "4fe375ff1db9aaf7dee660ba3a639db6d9eaff0949ba6828085b1a9bc0a928c3"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_alias": "ExportedInit",
+            "name": "Init",
+            "preflight_reference": "Init"
+          },
+          "next": {
+            "export_alias": "ExportedNext",
+            "name": "Next",
+            "preflight_reference": "Next"
+          }
+        },
+        "passed": true,
+        "preflight_module": {
+          "module": "SemanticOperatorExportPreflight",
+          "sha256": "ff7d21b9e5aab6d83c9d529b07c52bbbe25ba45335c0bd1d68d9bad78ffcf56d"
+        },
+        "result": {
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "b218d0c4d0f0cd85a3b9483888c11f611f6a2b8d572bb32b63f55c3183ca51d9",
+          "timed_out": false
+        },
+        "root": {
+          "module": "kafka_replication_v3_5",
+          "source_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/kafka_replication_v3_5.tla",
+          "source_sha256": "38fb0a0b9927c0c7af9fb337312cc6c558711822e3e12f356a473bcea9f17296"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 4,
+              "declaration_module": "network",
+              "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/network.tla",
+              "declaration_sha256": "ed4ed7f547d26f724041b039eb52b902fe07d2c7875ccf566fdefa7bf89bf13d",
+              "declaration_text": "VARIABLES messages,",
+              "export_path": [
+                {
+                  "from": "kafka_replication_v3_5",
+                  "kind": "EXTENDS",
+                  "to": "network"
+                }
+              ],
+              "name": "messages"
+            },
+            {
+              "declaration_line": 4,
+              "declaration_module": "network",
+              "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/network.tla",
+              "declaration_sha256": "ed4ed7f547d26f724041b039eb52b902fe07d2c7875ccf566fdefa7bf89bf13d",
+              "declaration_text": "VARIABLES messages,",
+              "export_path": [
+                {
+                  "from": "kafka_replication_v3_5",
+                  "kind": "EXTENDS",
+                  "to": "network"
+                }
+              ],
+              "name": "messages_discard"
+            },
+            {
+              "declaration_line": 74,
+              "declaration_module": "v3_5_types",
+              "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+              "declaration_sha256": "4fe375ff1db9aaf7dee660ba3a639db6d9eaff0949ba6828085b1a9bc0a928c3",
+              "declaration_text": "VARIABLES con_unfenced,           \\* the set of brokers which are in the state UNFENCED.",
+              "export_path": [
+                {
+                  "from": "kafka_replication_v3_5",
+                  "kind": "EXTENDS",
+                  "to": "v3_5_types"
+                }
+              ],
+              "name": "con_unfenced"
+            },
+            {
+              "declaration_line": 74,
+              "declaration_module": "v3_5_types",
+              "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+              "declaration_sha256": "4fe375ff1db9aaf7dee660ba3a639db6d9eaff0949ba6828085b1a9bc0a928c3",
+              "declaration_text": "VARIABLES con_unfenced,           \\* the set of brokers which are in the state UNFENCED.",
+              "export_path": [
+                {
+                  "from": "kafka_replication_v3_5",
+                  "kind": "EXTENDS",
+                  "to": "v3_5_types"
+                }
+              ],
+              "name": "con_broker_reg"
+            },
+            {
+              "declaration_line": 74,
+              "declaration_module": "v3_5_types",
+              "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+              "declaration_sha256": "4fe375ff1db9aaf7dee660ba3a639db6d9eaff0949ba6828085b1a9bc0a928c3",
+              "declaration_text": "VARIABLES con_unfenced,           \\* the set of brokers which are in the state UNFENCED.",
+              "export_path": [
+                {
+                  "from": "kafka_replication_v3_5",
+                  "kind": "EXTENDS",
+                  "to": "v3_5_types"
+                }
+              ],
+              "name": "con_partition_metadata"
+            },
+            {
+              "declaration_line": 74,
+              "declaration_module": "v3_5_types",
+              "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+              "declaration_sha256": "4fe375ff1db9aaf7dee660ba3a639db6d9eaff0949ba6828085b1a9bc0a928c3",
+              "declaration_text": "VARIABLES con_unfenced,           \\* the set of brokers which are in the state UNFENCED.",
+              "export_path": [
+                {
+                  "from": "kafka_replication_v3_5",
+                  "kind": "EXTENDS",
+                  "to": "v3_5_types"
+                }
+              ],
+              "name": "con_metadata_log"
+            },
+            {
+              "declaration_line": 81,
+              "declaration_module": "v3_5_types",
+              "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+              "declaration_sha256": "4fe375ff1db9aaf7dee660ba3a639db6d9eaff0949ba6828085b1a9bc0a928c3",
+              "declaration_text": "VARIABLES broker_state,         \\* state of each broker, such as status (RUNNING, STARTING etc)",
+              "export_path": [
+                {
+                  "from": "kafka_replication_v3_5",
+                  "kind": "EXTENDS",
+                  "to": "v3_5_types"
+                }
+              ],
+              "name": "broker_state"
+            },
+            {
+              "declaration_line": 81,
+              "declaration_module": "v3_5_types",
+              "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+              "declaration_sha256": "4fe375ff1db9aaf7dee660ba3a639db6d9eaff0949ba6828085b1a9bc0a928c3",
+              "declaration_text": "VARIABLES broker_state,         \\* state of each broker, such as status (RUNNING, STARTING etc)",
+              "export_path": [
+                {
+                  "from": "kafka_replication_v3_5",
+                  "kind": "EXTENDS",
+                  "to": "v3_5_types"
+                }
+              ],
+              "name": "broker_fetchers"
+            },
+            {
+              "declaration_line": 81,
+              "declaration_module": "v3_5_types",
+              "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+              "declaration_sha256": "4fe375ff1db9aaf7dee660ba3a639db6d9eaff0949ba6828085b1a9bc0a928c3",
+              "declaration_text": "VARIABLES broker_state,         \\* state of each broker, such as status (RUNNING, STARTING etc)",
+              "export_path": [
+                {
+                  "from": "kafka_replication_v3_5",
+                  "kind": "EXTENDS",
+                  "to": "v3_5_types"
+                }
+              ],
+              "name": "broker_metadata_log"
+            },
+            {
+              "declaration_line": 88,
+              "declaration_module": "v3_5_types",
+              "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+              "declaration_sha256": "4fe375ff1db9aaf7dee660ba3a639db6d9eaff0949ba6828085b1a9bc0a928c3",
+              "declaration_text": "VARIABLES partition_status,         \\* the role (leader, follower) and replication mode.",
+              "export_path": [
+                {
+                  "from": "kafka_replication_v3_5",
+                  "kind": "EXTENDS",
+                  "to": "v3_5_types"
+                }
+              ],
+              "name": "partition_status"
+            },
+            {
+              "declaration_line": 88,
+              "declaration_module": "v3_5_types",
+              "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+              "declaration_sha256": "4fe375ff1db9aaf7dee660ba3a639db6d9eaff0949ba6828085b1a9bc0a928c3",
+              "declaration_text": "VARIABLES partition_status,         \\* the role (leader, follower) and replication mode.",
+              "export_path": [
+                {
+                  "from": "kafka_replication_v3_5",
+                  "kind": "EXTENDS",
+                  "to": "v3_5_types"
+                }
+              ],
+              "name": "partition_metadata"
+            },
+            {
+              "declaration_line": 88,
+              "declaration_module": "v3_5_types",
+              "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+              "declaration_sha256": "4fe375ff1db9aaf7dee660ba3a639db6d9eaff0949ba6828085b1a9bc0a928c3",
+              "declaration_text": "VARIABLES partition_status,         \\* the role (leader, follower) and replication mode.",
+              "export_path": [
+                {
+                  "from": "kafka_replication_v3_5",
+                  "kind": "EXTENDS",
+                  "to": "v3_5_types"
+                }
+              ],
+              "name": "partition_data"
+            },
+            {
+              "declaration_line": 88,
+              "declaration_module": "v3_5_types",
+              "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+              "declaration_sha256": "4fe375ff1db9aaf7dee660ba3a639db6d9eaff0949ba6828085b1a9bc0a928c3",
+              "declaration_text": "VARIABLES partition_status,         \\* the role (leader, follower) and replication mode.",
+              "export_path": [
+                {
+                  "from": "kafka_replication_v3_5",
+                  "kind": "EXTENDS",
+                  "to": "v3_5_types"
+                }
+              ],
+              "name": "partition_leso"
+            },
+            {
+              "declaration_line": 88,
+              "declaration_module": "v3_5_types",
+              "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+              "declaration_sha256": "4fe375ff1db9aaf7dee660ba3a639db6d9eaff0949ba6828085b1a9bc0a928c3",
+              "declaration_text": "VARIABLES partition_status,         \\* the role (leader, follower) and replication mode.",
+              "export_path": [
+                {
+                  "from": "kafka_replication_v3_5",
+                  "kind": "EXTENDS",
+                  "to": "v3_5_types"
+                }
+              ],
+              "name": "partition_replica_state"
+            },
+            {
+              "declaration_line": 88,
+              "declaration_module": "v3_5_types",
+              "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+              "declaration_sha256": "4fe375ff1db9aaf7dee660ba3a639db6d9eaff0949ba6828085b1a9bc0a928c3",
+              "declaration_text": "VARIABLES partition_status,         \\* the role (leader, follower) and replication mode.",
+              "export_path": [
+                {
+                  "from": "kafka_replication_v3_5",
+                  "kind": "EXTENDS",
+                  "to": "v3_5_types"
+                }
+              ],
+              "name": "partition_pending_ap"
+            },
+            {
+              "declaration_line": 96,
+              "declaration_module": "v3_5_types",
+              "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+              "declaration_sha256": "4fe375ff1db9aaf7dee660ba3a639db6d9eaff0949ba6828085b1a9bc0a928c3",
+              "declaration_text": "VARIABLES aux_broker_epoch, \\* Because we omit some metadata records, broker epochs cannot be based on metadata offsets.",
+              "export_path": [
+                {
+                  "from": "kafka_replication_v3_5",
+                  "kind": "EXTENDS",
+                  "to": "v3_5_types"
+                }
+              ],
+              "name": "aux_broker_epoch"
+            },
+            {
+              "declaration_line": 96,
+              "declaration_module": "v3_5_types",
+              "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+              "declaration_sha256": "4fe375ff1db9aaf7dee660ba3a639db6d9eaff0949ba6828085b1a9bc0a928c3",
+              "declaration_text": "VARIABLES aux_broker_epoch, \\* Because we omit some metadata records, broker epochs cannot be based on metadata offsets.",
+              "export_path": [
+                {
+                  "from": "kafka_replication_v3_5",
+                  "kind": "EXTENDS",
+                  "to": "v3_5_types"
+                }
+              ],
+              "name": "aux_ctrs"
+            },
+            {
+              "declaration_line": 96,
+              "declaration_module": "v3_5_types",
+              "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+              "declaration_sha256": "4fe375ff1db9aaf7dee660ba3a639db6d9eaff0949ba6828085b1a9bc0a928c3",
+              "declaration_text": "VARIABLES aux_broker_epoch, \\* Because we omit some metadata records, broker epochs cannot be based on metadata offsets.",
+              "export_path": [
+                {
+                  "from": "kafka_replication_v3_5",
+                  "kind": "EXTENDS",
+                  "to": "v3_5_types"
+                }
+              ],
+              "name": "aux_flo"
+            },
+            {
+              "declaration_line": 102,
+              "declaration_module": "v3_5_types",
+              "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+              "declaration_sha256": "4fe375ff1db9aaf7dee660ba3a639db6d9eaff0949ba6828085b1a9bc0a928c3",
+              "declaration_text": "VARIABLES inv_sent,      \\* The values sent and written to a leader",
+              "export_path": [
+                {
+                  "from": "kafka_replication_v3_5",
+                  "kind": "EXTENDS",
+                  "to": "v3_5_types"
+                }
+              ],
+              "name": "inv_sent"
+            },
+            {
+              "declaration_line": 102,
+              "declaration_module": "v3_5_types",
+              "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+              "declaration_sha256": "4fe375ff1db9aaf7dee660ba3a639db6d9eaff0949ba6828085b1a9bc0a928c3",
+              "declaration_text": "VARIABLES inv_sent,      \\* The values sent and written to a leader",
+              "export_path": [
+                {
+                  "from": "kafka_replication_v3_5",
+                  "kind": "EXTENDS",
+                  "to": "v3_5_types"
+                }
+              ],
+              "name": "inv_pos_acked"
+            },
+            {
+              "declaration_line": 102,
+              "declaration_module": "v3_5_types",
+              "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+              "declaration_sha256": "4fe375ff1db9aaf7dee660ba3a639db6d9eaff0949ba6828085b1a9bc0a928c3",
+              "declaration_text": "VARIABLES inv_sent,      \\* The values sent and written to a leader",
+              "export_path": [
+                {
+                  "from": "kafka_replication_v3_5",
+                  "kind": "EXTENDS",
+                  "to": "v3_5_types"
+                }
+              ],
+              "name": "inv_neg_acked"
+            },
+            {
+              "declaration_line": 102,
+              "declaration_module": "v3_5_types",
+              "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+              "declaration_sha256": "4fe375ff1db9aaf7dee660ba3a639db6d9eaff0949ba6828085b1a9bc0a928c3",
+              "declaration_text": "VARIABLES inv_sent,      \\* The values sent and written to a leader",
+              "export_path": [
+                {
+                  "from": "kafka_replication_v3_5",
+                  "kind": "EXTENDS",
+                  "to": "v3_5_types"
+                }
+              ],
+              "name": "inv_true_hwm"
+            },
+            {
+              "declaration_line": 102,
+              "declaration_module": "v3_5_types",
+              "declaration_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/v3_5_types.tla",
+              "declaration_sha256": "4fe375ff1db9aaf7dee660ba3a639db6d9eaff0949ba6828085b1a9bc0a928c3",
+              "declaration_text": "VARIABLES inv_sent,      \\* The values sent and written to a leader",
+              "export_path": [
+                {
+                  "from": "kafka_replication_v3_5",
+                  "kind": "EXTENDS",
+                  "to": "v3_5_types"
+                }
+              ],
+              "name": "inv_consumed"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "messages",
+            "messages_discard",
+            "con_unfenced",
+            "con_broker_reg",
+            "con_partition_metadata",
+            "con_metadata_log",
+            "broker_state",
+            "broker_fetchers",
+            "broker_metadata_log",
+            "partition_status",
+            "partition_metadata",
+            "partition_data",
+            "partition_leso",
+            "partition_replica_state",
+            "partition_pending_ap",
+            "aux_broker_epoch",
+            "aux_ctrs",
+            "aux_flo",
+            "inv_sent",
+            "inv_pos_acked",
+            "inv_neg_acked",
+            "inv_true_hwm",
+            "inv_consumed"
+          ]
+        },
+        "toolchain": {
+          "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+          "sany_class": "tla2sany.SANY"
+        }
+      },
+      "manifest_path": "breadth-tasks/kafka-replication-kraft-v3-5/breadth-task.yaml",
+      "module_name": "kafka_replication_v3_5",
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 82,
+      "package_path": "breadth-tasks/kafka-replication-kraft-v3-5",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANTS\n    BrokerCount = 3\n    InitReplicationFactor = 3\n    Values = { A }\n    MinISR = 2\n    InitIsrSize = 2\n    CleanShutdownLimit = 0\n    UncleanShutdownLimit = 1\n    FenceBrokerLimit = 1\n    LeaderShrinkIsrLimit = 0\n    ReassignmentLimit = 0\n    AvoidLastReplicaStanding = TRUE\n    FENCED = FENCED   \n    UNFENCED = UNFENCED\n    CONTROLLED_SHUTDOWN = CONTROLLED_SHUTDOWN\n    SHUTDOWN_NOW = SHUTDOWN_NOW\n    STARTING = STARTING\n    RUNNING = RUNNING\n    OFFLINE_CLEAN = OFFLINE_CLEAN\n    OFFLINE_DIRTY = OFFLINE_DIRTY\n    Leader = Leader\n    Follower = Follower\n    RegisterBrokerRequest = RegisterBrokerRequest\n    RegisterBrokerResponse = RegisterBrokerResponse\n    HeartbeatRequest = HeartbeatRequest\n    HeartbeatResponse = HeartbeatResponse\n    AlterPartitionRequest = AlterPartitionRequest\n    AlterPartitionResponse = AlterPartitionResponse\n    FetchRequest = FetchRequest\n    FetchResponse = FetchResponse\n    PartitionChangeRecord = PartitionChangeRecord\n    Controller = Controller\n    IneligibleReplica = IneligibleReplica\n    FencedLeaderEpoch = FencedLeaderEpoch \n    UnknownLeaderEpoch = UnknownLeaderEpoch\n    NotLeaderOrFollower = NotLeaderOrFollower\n    NoLeader = NoLeader\n    Nil = Nil",
+        "constants_only_sha256": "fa5b1c2e942d96d367181f8aa74e091a36228a40b80d9d6efecd5c97986fe817",
+        "source_config_local_path": "upstream/kafka_data_replication/kraft/v3.5/kafka_replication_v3_5.cfg",
+        "source_config_sha256": "c8d13b7f9ba339cd7e5a028ad90c11a9ec02b4ae66ad50be6899bc7c43c5a206",
+        "source_config_upstream_path": "kafka_data_replication/kraft/v3.5/kafka_replication_v3_5.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": false,
+      "semantic_pass": null,
+      "source_bytes": 71955,
+      "source_path": "breadth-tasks/kafka-replication-kraft-v3-5/upstream/kafka_data_replication/kraft/v3.5/kafka_replication_v3_5.tla",
+      "source_sha256": "38fb0a0b9927c0c7af9fb337312cc6c558711822e3e12f356a473bcea9f17296",
+      "surface_audit_evidence": {
+        "classification": "empty_top_level_surface",
+        "mode": "explicit_all_parser_supported_no_contract_surfaces_v1",
+        "parser": {
+          "issues": [],
+          "supported": true
+        },
+        "semantic_contract_present": false
+      },
+      "task_id": "kafka-replication-kraft-v3-5",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "messages",
+        "messages_discard",
+        "con_unfenced",
+        "con_broker_reg",
+        "con_partition_metadata",
+        "con_metadata_log",
+        "broker_state",
+        "broker_fetchers",
+        "broker_metadata_log",
+        "partition_status",
+        "partition_metadata",
+        "partition_data",
+        "partition_leso",
+        "partition_replica_state",
+        "partition_pending_ap",
+        "aux_broker_epoch",
+        "aux_ctrs",
+        "aux_flo",
+        "inv_sent",
+        "inv_pos_acked",
+        "inv_neg_acked",
+        "inv_true_hwm",
+        "inv_consumed"
+      ]
+    }
+  ]
+}
