@@ -141,6 +141,109 @@ def test_named_instance_does_not_claim_unqualified_exports(tmp_path: Path) -> No
         )
 
 
+def test_pinned_sany_uses_exact_configured_init_next_names(tmp_path: Path) -> None:
+    module = probe_module()
+    probe = _preflight_fixture(
+        tmp_path,
+        "EXTENDS Base\nHInit == Init\nHNext == Next",
+    )
+    config = b"INIT HInit\nNEXT HNext\n"
+    config_path = tmp_path / probe["package_path"] / "upstream/Root.cfg"
+    config_path.write_bytes(config)
+    probe.update(
+        {
+            "config_local_path": "upstream/Root.cfg",
+            "config_sha256": module.sha256(config),
+        }
+    )
+
+    evidence = module.infer_sany_exported_init_next(
+        probe,
+        root=tmp_path,
+        jar_path=ROOT / "tools/tla2tools.jar",
+    )
+
+    assert evidence["passed"] is True
+    assert evidence["operators"] == {
+        "init": {
+            "name": "HInit",
+            "preflight_reference": "HInit",
+            "export_alias": "ExportedInit",
+        },
+        "next": {
+            "name": "HNext",
+            "preflight_reference": "HNext",
+            "export_alias": "ExportedNext",
+        },
+    }
+    assert evidence["configuration"] == {
+        "mode": "exact_imported_config_init_next_v1",
+        "local_path": "upstream/Root.cfg",
+        "sha256": module.sha256(config),
+        "directives": {
+            "init": {
+                "directive": "INIT",
+                "operator": "HInit",
+                "line": 1,
+                "text": "INIT HInit",
+            },
+            "next": {
+                "directive": "NEXT",
+                "operator": "HNext",
+                "line": 2,
+                "text": "NEXT HNext",
+            },
+        },
+    }
+
+
+def test_configured_operator_export_fails_closed_on_duplicate_directive(
+    tmp_path: Path,
+) -> None:
+    module = probe_module()
+    probe = _preflight_fixture(tmp_path, "EXTENDS Base")
+    config = b"INIT Init\nINIT OtherInit\nNEXT Next\n"
+    config_path = tmp_path / probe["package_path"] / "upstream/Root.cfg"
+    config_path.write_bytes(config)
+    probe.update(
+        {
+            "config_local_path": "upstream/Root.cfg",
+            "config_sha256": module.sha256(config),
+        }
+    )
+
+    with pytest.raises(ValueError, match="exactly one INIT and NEXT"):
+        module.infer_sany_exported_init_next(
+            probe,
+            root=tmp_path,
+            jar_path=ROOT / "tools/tla2tools.jar",
+        )
+
+
+def test_outer_module_text_preserves_nested_module_until_outer_end() -> None:
+    module = probe_module()
+    source = """---- MODULE Outer ----
+VARIABLE outerState
+---- MODULE Inner ----
+VARIABLE innerState
+====
+Exported == INSTANCE Inner
+====
+archival prose
+"""
+
+    outer = module._outer_module_text(source)
+
+    assert "Exported == INSTANCE Inner" in outer
+    assert "archival prose" not in outer
+    assert module._root_variable_declarations(outer) == {
+        "outerState": {
+            "line": 2,
+            "text": "VARIABLE outerState",
+        }
+    }
+
+
 def _selection_fixture(tmp_path: Path) -> Path:
     module = probe_module()
     tasks = []
@@ -215,6 +318,10 @@ def test_selector_keeps_default_fail_closed_and_bounds_preflight_to_rank_18(
             "mode": module.SANY_OPERATOR_EXPORT_MODE,
             "passed": True,
             "root": {},
+            "operators": {
+                "init": {"name": "Init"},
+                "next": {"name": "Next"},
+            },
         }
 
     monkeypatch.setattr(module, "infer_sany_exported_init_next", fake_preflight)
@@ -276,6 +383,10 @@ def test_broad_surface_selector_is_explicit_and_fail_closed(
             "mode": module.SANY_OPERATOR_EXPORT_MODE,
             "passed": True,
             "root": {},
+            "operators": {
+                "init": {"name": "Init"},
+                "next": {"name": "Next"},
+            },
         }
 
     monkeypatch.setattr(module, "infer_sany_exported_init_next", fake_preflight)

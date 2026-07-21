@@ -2670,6 +2670,33 @@ def infer_audited_config_bindings(
             config_scope["config_scope_operator_parameters"] = (
                 root_scope_parameters
             )
+        local_module_names = {
+            item["module"] for item in reachable_inventory
+        }
+        external_scope_edges: list[dict[str, Any]] = []
+        for item in reachable_inventory:
+            module_text = _outer_module_text(
+                (root / item["local_path"]).read_text(encoding="utf-8")
+            )
+            for edge in _module_export_edges(module_text):
+                if (
+                    edge["kind"] == "EXTENDS"
+                    and edge["module"] not in local_module_names
+                    and edge["module"] not in {"TLC", "Naturals"}
+                ):
+                    external_scope_edges.append(
+                        {
+                            "owner_module": item["module"],
+                            "owner_path": item["local_path"],
+                            "owner_sha256": item["sha256"],
+                            "module": edge["module"],
+                            "kind": "EXTENDS",
+                        }
+                    )
+        if external_scope_edges:
+            config_scope["config_scope_extends"] = sorted(
+                {item["module"] for item in external_scope_edges}
+            )
 
     original_variables = list(probe["variables"])
     root_variables = _root_variable_declarations(source_text)
@@ -2780,7 +2807,7 @@ def infer_audited_config_bindings(
     if config_scope_evidence is not None:
         evidence["config_operator_scope"] = config_scope_evidence
     if root_scope_operators:
-        evidence["root_operator_environment"] = {
+        root_operator_environment = {
             "module": probe["module_name"],
             "source_path": probe["source_path"],
             "source_sha256": probe["source_sha256"],
@@ -2793,6 +2820,9 @@ def infer_audited_config_bindings(
                 for name, expression in root_scope_operators.items()
             ],
         }
+        if external_scope_edges:
+            root_operator_environment["external_extends"] = external_scope_edges
+        evidence["root_operator_environment"] = root_operator_environment
     return enriched, evidence
 
 
@@ -3128,6 +3158,7 @@ def semantic_contract(probe: dict[str, Any]) -> dict[str, Any]:
         "oracle_next_operator_path",
         "candidate_init_operator_path",
         "candidate_next_operator_path",
+        "config_scope_extends",
     ):
         if probe.get(key):
             contract[key] = probe[key]

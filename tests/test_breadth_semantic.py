@@ -386,6 +386,25 @@ def test_semantic_config_preserves_separate_named_instance_assignment() -> None:
     assert "Ballot <- MCBallot" in wrapper
 
 
+def test_scope_operators_extend_source_grounded_standard_modules() -> None:
+    contract = ObservableSemanticContract(
+        oracle_module="Protocol",
+        variables=["state"],
+        config_scope_extends=["FiniteSets"],
+        config_scope_operators={"Majority": "Cardinality({1}) > 0"},
+    )
+
+    wrapper = render_refinement_wrapper(
+        module_name="Check",
+        source_module="Protocol",
+        target_module="Solution",
+        contract=contract,
+    )
+
+    assert "EXTENDS TLC, Naturals, FiniteSets" in wrapper
+    assert "Majority == Cardinality({1}) > 0" in wrapper
+
+
 def test_source_absent_config_rhs_is_declared_as_an_exact_model_value() -> None:
     contract = ObservableSemanticContract(
         oracle_module="Protocol",

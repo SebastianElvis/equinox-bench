@@ -21,9 +21,11 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 from build_contract_scaffolding_audit import parse_top_level_surface  # noqa: E402
 from run_declared_surface_gold_probe import (  # noqa: E402
+    EXPORTED_CONFIGURED_SPEC_MODE,
     NULLARY_MODEL_VALUE_OVERRIDE_RETRY_MODE,
     NULLARY_OVERRIDE_RETRY_MODE,
     SANY_OPERATOR_EXPORT_MODE,
+    _configured_init_next_exports,
     infer_audited_config_bindings,
     infer_audited_configured_spec_aliases,
     infer_audited_nullary_model_value_overrides,
@@ -442,6 +444,20 @@ def _validate_record(
         aliases, expected_alias_evidence = infer_audited_configured_spec_aliases(
             record, root=root
         )
+        if (
+            expected_alias_evidence["specification_definition"].get("mode")
+            == EXPORTED_CONFIGURED_SPEC_MODE
+        ):
+            expected_state = infer_exported_state_variables(record, root=root)
+            if record.get("variables") != expected_state["names"]:
+                raise ValueError(
+                    f"{task_id}: exported configured-spec state differs from "
+                    "audited source evidence"
+                )
+            expected_alias_evidence = {
+                **expected_alias_evidence,
+                "state_variables": expected_state,
+            }
         for key, value in aliases.items():
             if record.get(key) != value:
                 raise ValueError(
@@ -464,9 +480,30 @@ def _validate_record(
     elif record.get("oracle_init_operator_path") or record.get(
         "oracle_next_operator_path"
     ):
-        raise ValueError(
-            f"{task_id}: oracle operator paths lack configured-spec evidence"
-        )
+        configured = _configured_init_next_exports(record, root=root)
+        if (
+            not isinstance(operator_evidence, dict)
+            or operator_evidence.get("mode") != SANY_OPERATOR_EXPORT_MODE
+            or configured is None
+        ):
+            raise ValueError(
+                f"{task_id}: oracle operator paths lack source-grounded evidence"
+            )
+        init_name, next_name, config_evidence = configured
+        expected_paths = {
+            "oracle_init_operator_path": [init_name],
+            "oracle_next_operator_path": [next_name],
+            "candidate_init_operator_path": [init_name],
+            "candidate_next_operator_path": [next_name],
+        }
+        if any(record.get(key) != value for key, value in expected_paths.items()):
+            raise ValueError(
+                f"{task_id}: configured SANY operator paths differ"
+            )
+        if operator_evidence.get("configuration") != config_evidence:
+            raise ValueError(
+                f"{task_id}: configured SANY evidence differs"
+            )
     contract = ObservableSemanticContract(
         oracle_module=module_name,
         candidate_module="Solution",
@@ -481,6 +518,7 @@ def _validate_record(
             "config_model_value_substitutions", {}
         ),
         config_scope_constants=record.get("config_scope_constants", []),
+        config_scope_extends=record.get("config_scope_extends", []),
         config_scope_operators=record.get("config_scope_operators", {}),
         config_scope_operator_parameters=record.get(
             "config_scope_operator_parameters", {}
@@ -547,6 +585,10 @@ def _render_contract(contract: ObservableSemanticContract) -> bytes:
     if contract.config_scope_constants:
         payload["config_scope_constants"] = [
             str(name) for name in contract.config_scope_constants
+        ]
+    if contract.config_scope_extends:
+        payload["config_scope_extends"] = [
+            str(name) for name in contract.config_scope_extends
         ]
     if contract.config_scope_operators:
         payload["config_scope_operators"] = {

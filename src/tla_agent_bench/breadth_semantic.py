@@ -70,6 +70,7 @@ class ObservableSemanticContract(StrictModel):
         default_factory=dict
     )
     config_scope_constants: list[Identifier] = Field(default_factory=list)
+    config_scope_extends: list[Identifier] = Field(default_factory=list)
     config_scope_operators: dict[Identifier, str] = Field(default_factory=dict)
     config_scope_operator_parameters: dict[
         Identifier, list[Identifier]
@@ -103,6 +104,7 @@ class ObservableSemanticContract(StrictModel):
         for label, values in (
             ("constant", self.constants),
             ("variable", self.variables),
+            ("config scope EXTENDS module", self.config_scope_extends),
         ):
             if len(values) != len(set(values)):
                 raise ValueError(f"duplicate {label} name")
@@ -845,7 +847,12 @@ def render_refinement_wrapper(
     # interval operator (for example, ``0 .. MaxNat``).  The wrapper owns
     # these helper definitions, so it must import their standard operators
     # independently of either instantiated protocol module.
-    scope_extends = "EXTENDS TLC, Naturals\n" if scope_operators else ""
+    extended_modules = list(
+        dict.fromkeys(["TLC", "Naturals", *contract.config_scope_extends])
+    )
+    scope_extends = (
+        f"EXTENDS {', '.join(extended_modules)}\n" if scope_operators else ""
+    )
     observable = ", ".join(contract.variables)
     def operator_reference(alias: str, module: str, *, init: bool) -> str:
         if module == contract.oracle_module:

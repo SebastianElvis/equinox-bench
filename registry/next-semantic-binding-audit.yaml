@@ -34,15 +34,12 @@ recommended_batches:
   by_category: {}
 - priority: 2
   name: operator_resolution_preflight
-  task_ids:
-  - disk-paxos-hdisk-synod
+  task_ids: []
   reason: Run the existing source-grounded SANY export preflight in source-size order; retain only uniquely
     exported Init/Next and inferred state.
-  count: 1
-  by_domain:
-    distributed: 1
-  by_category:
-    consensus_smr: 1
+  count: 0
+  by_domain: {}
+  by_category: {}
 - priority: 3
   name: config_binding_adapter_audit
   task_ids:
@@ -194,12 +191,14 @@ tasks:
   imported_config_count: 1
   textual_root_init_next: false
   configured_spec_alias_exact: false
-  config_bindings_exact: false
+  config_bindings_exact: true
   group: operator_resolution_adapter_gap
-  prior_tracked_probes: []
+  prior_tracked_probes:
+  - report: registry/declared-surface-disk-paxos-hdisk-v1.json
+    outcome: timeout
   adapter_diagnostics:
     configured_spec_alias: config must contain exactly one SPECIFICATION directive
-    config_bindings: 'exported operator substitution target lacks one reachable nullary definition: BallotImpl'
+    config_bindings: null
 - task_id: boulangerie-model-checker
   domain: concurrent
   category: mutual_exclusion_locks
