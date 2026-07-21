@@ -76,5 +76,6 @@ provenance:
   - https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/tla/consistency/MCSingleNodeCommitReachability.cfg
 limitations:
 - The interface records exact source names and arities only.
-- It does not prove action reachability or behavioral equivalence.
-- Hidden bidirectional semantic calibration remains TODO.
+- The positive semantic binding uses the unchanged MCSingleNode.cfg scope.
+- MCSingleNodeCommitReachability.cfg is an expected negative control only.
+- Bounded identity does not prove unbounded behavioral equivalence.

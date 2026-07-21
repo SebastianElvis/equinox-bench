@@ -44,10 +44,11 @@ configuration, and a source-grounded correctness check. The property audit
 classifies all 150 as meaningful. The new cactus task uses exact embedded
 `TLC!Assert` safety checks rather than a configuration-level `INVARIANT`;
 admission requires positive line coverage from its pinned exhaustive run. The
-contract audit records 87 task contracts and 63 remaining bindings. This
+contract audit records 88 task contracts and 62 remaining bindings after the
+new CCF single-node binding. This
 completes the first source collection pass, but not source acceptance or
-semantic calibration. Sixty-eight tasks have exact bidirectional identity,
-19 have unvalidated mechanical contracts, and 63 have no contract. All 150
+semantic calibration. Sixty-nine tasks have exact bidirectional identity,
+19 have unvalidated mechanical contracts, and 62 have no contract. All 150
 calibration decisions remain `not_started`, so zero tasks are eligible for
 official scoring. Curators must not manufacture
 finite scopes, transition relations, or invariants to speed up that work. The
@@ -1379,6 +1380,12 @@ the entire benchmark is finished.
   `not_needed`; all 150 calibration decisions remain `not_started`; official
   eligibility remains zero. Simple diagnostics report 17 pass, 66 partial,
   and 67 fail, but these values remain diagnostic-only.
+- [x] Bind CCF single-node consistency to its exact positive upstream surface.
+  The unchanged `MCSingleNode.cfg` passes both behavioral directions with
+  152,006 generated states, 63,449 distinct states, and depth 15. The separate
+  commit-reachability config remains an expected 34-state negative control.
+  The full hash-linked identity report is stored inside the task package.
+  Aggregate contract and lifecycle refresh remains the next milestone.
 - [ ] Thirty public development tasks completed.
 - [ ] All 150 private scored tasks are calibration-ready and release-complete.
 - [ ] Final lineage deduplication and upstream-version accounting validated.
@@ -1668,7 +1675,7 @@ sharing private scored lineages.
   69 passing declared-surface, transitive-export, configured-specification,
   and audited-config tasks; 92 task-local bounded contracts are now committed
   in total.
-- [ ] Bind the 63 tasks without semantic contracts using exact upstream
+- [ ] Bind the 62 tasks without semantic contracts using exact upstream
   configurations and generalized fail-closed adapters.
 - [x] Replace all known source-ineligible slots with licensed open-source tasks
   that already provide executable finite configurations and meaningful

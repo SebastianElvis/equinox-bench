@@ -102,4 +102,6 @@ notes: >-
   The prompt and observable API use only exact source comments, declarations,
   and the two unchanged upstream finite configurations. The main correctness
   config passes; the commit-reachability config intentionally produces a
-  witness. Hidden semantic calibration remains TODO.
+  witness. The exact semantic binding uses only the main MCSingleNode.cfg
+  configuration. The commit-reachability configuration remains an expected
+  negative control and is not part of the positive semantic scope.
