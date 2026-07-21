@@ -85,11 +85,11 @@ summary:
       not_recorded: 149
     mechanical_binding:
       absent: 76
-      exact: 17
-      present_unvalidated: 57
+      exact: 25
+      present_unvalidated: 49
     exact_source_identity:
-      exact_config_pass: 17
-      legacy_pass_needs_exact_config_review: 49
+      exact_config_pass: 25
+      legacy_pass_needs_exact_config_review: 41
       not_run: 84
     calibration:
       not_started: 150
@@ -929,29 +929,29 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id017
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-configured-spec-first10-v1.json
-        sha256: 2b9f1ed4874820093e28bb99c9dadd01c52e589edbd8960c2e5b86bf438af2bf
+        path: registry/declared-surface-asyncio-lock-canceled-waiter-fix-exact-config-v1.json
+        sha256: e92c316432a15fd1149742e2808dc902877b1df4436c42aeaacc9e338adb0ba8
       directions:
         candidate_behavior_in_oracle:
           depth: 7
           distinct_states: 110
-          duration_seconds: 0.6680264170000214
+          duration_seconds: 0.7059326250000026
           states_generated: 312
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 7
           distinct_states: 110
-          duration_seconds: 0.6749938329999736
+          duration_seconds: 0.6424215840000009
           states_generated: 312
           verdict: pass
     calibration:
@@ -965,8 +965,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: authenticated-byzantine-broadcast
   domain: distributed
@@ -3918,29 +3916,29 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id073
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-cosmos-module-scope-v1.json
-        sha256: e750c6f04410cea94c974b4547edbd46cf648a33b6349d3ca22c63562e8d7048
+        path: registry/declared-surface-cosmos-anomalies-exact-config-v1.json
+        sha256: 4f531d619006e06c238bed624ace09ddce7cafe4305435601076053a660f50f5
       directions:
         candidate_behavior_in_oracle:
           depth: 10
           distinct_states: 32
-          duration_seconds: 1.0869575839999897
+          duration_seconds: 1.1248372090000007
           states_generated: 70
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 10
           distinct_states: 32
-          duration_seconds: 1.1551712509999987
+          duration_seconds: 1.186090751
           states_generated: 70
           verdict: pass
     calibration:
@@ -3954,8 +3952,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: dfinity-ckbtc
   domain: distributed
@@ -5343,29 +5339,29 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id099
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-gold-probe-smallest10-v2.json
-        sha256: c45d586820d3017fd5b7c8b9936894ad2a2c1d7915f49d500a22de33dcea1965
+        path: registry/declared-surface-dining-philosophers-exact-config-v1.json
+        sha256: 9f6c3a622c866086f69c814a8e5ba9a65fc05864ecff3ff97ce91961ce06584e
       directions:
         candidate_behavior_in_oracle:
           depth: 29
           distinct_states: 67
-          duration_seconds: 0.6590877920000366
+          duration_seconds: 0.6888621669999999
           states_generated: 403
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 29
           distinct_states: 67
-          duration_seconds: 0.6549937510000063
+          duration_seconds: 0.6378440000000012
           states_generated: 403
           verdict: pass
     calibration:
@@ -5379,8 +5375,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: disk-paxos-hdisk-synod
   domain: distributed
@@ -8524,29 +8518,29 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id157
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-gold-probe-smallest10.json
-        sha256: e8cc1e767f2872f24f30590ca9bf971b1b101a1f4842ed3921a5486f0186f743
+        path: registry/declared-surface-kayadb-wal-crash-recovery-exact-config-v1.json
+        sha256: bac5a98fbec33ca09a35d683ca3654e3abd2c96ed86ad263446acbfe7d08480e
       directions:
         candidate_behavior_in_oracle:
           depth: 7
           distinct_states: 30
-          duration_seconds: 0.6695149999999899
+          duration_seconds: 0.6473512079999999
           states_generated: 66
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 7
           distinct_states: 30
-          duration_seconds: 0.7294250000000488
+          duration_seconds: 0.6293692500000008
           states_generated: 66
           verdict: pass
     calibration:
@@ -8560,8 +8554,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: kraft-pull-raft
   domain: distributed
@@ -9276,29 +9268,29 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id171
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-configured-spec-fourth4-v1.json
-        sha256: 5e23c7fddd543a2b1f776bc81b1285434f5502c26800286a883c94639b553dd0
+        path: registry/declared-surface-lock-history-prophecy-refinement-exact-config-v1.json
+        sha256: f0f03ce9d3216a65cc3a4d907f9a84f306472ae7e1e2aaa89072526dc9b469bc
       directions:
         candidate_behavior_in_oracle:
           depth: 10
           distinct_states: 28
-          duration_seconds: 0.7194858750000037
+          duration_seconds: 0.7403274589999995
           states_generated: 69
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 10
           distinct_states: 28
-          duration_seconds: 0.7075231259999839
+          duration_seconds: 0.7000785
           states_generated: 69
           verdict: pass
     calibration:
@@ -9312,8 +9304,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: minimalstdlib-lockfree-skiplist-reclamation
   domain: concurrent
@@ -10476,29 +10466,29 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id193
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-paxos-exported-constant-retry-v1.json
-        sha256: e88bbe05670d27e3a0116bf8a7689e723bf315de830e1ee4249596f21b7dcf10
+        path: registry/declared-surface-paxos-model-checker-exact-config-v1.json
+        sha256: 580f09ff46e9b9bf7d6d76d81eeed7d4c91f4553e0e3f06589833285ddb36fb0
       directions:
         candidate_behavior_in_oracle:
           depth: 9
           distinct_states: 25
-          duration_seconds: 0.7552075000000968
+          duration_seconds: 0.7130595
           states_generated: 107
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 9
           distinct_states: 25
-          duration_seconds: 0.729942666999932
+          duration_seconds: 0.7558922080000001
           states_generated: 107
           verdict: pass
     calibration:
@@ -10512,8 +10502,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: peter-zeller-reliable-broadcast
   domain: distributed
@@ -10694,29 +10682,29 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id197
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-gold-probe-smallest10-v2.json
-        sha256: c45d586820d3017fd5b7c8b9936894ad2a2c1d7915f49d500a22de33dcea1965
+        path: registry/declared-surface-peterson-lock-refinement-exact-config-v1.json
+        sha256: a8758cdeefd7f161da5c550f2c116746baf16a8a9c4da1f114908a5f0f192c08
       directions:
         candidate_behavior_in_oracle:
           depth: 11
           distinct_states: 42
-          duration_seconds: 0.6727717920000487
+          duration_seconds: 0.7029255840000008
           states_generated: 119
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 11
           distinct_states: 42
-          duration_seconds: 0.6936953750000612
+          duration_seconds: 0.6428705419999989
           states_generated: 119
           verdict: pass
     calibration:
@@ -10730,8 +10718,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: pingcap-collapse-rollbacks
   domain: distributed
@@ -15258,29 +15244,29 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id281
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-configured-spec-first10-v1.json
-        sha256: 2b9f1ed4874820093e28bb99c9dadd01c52e589edbd8960c2e5b86bf438af2bf
+        path: registry/declared-surface-voucher-transaction-lifecycle-exact-config-v1.json
+        sha256: 4f82fd29f808501e18571f162b1a545f75fbbd42bdf7bc37a9c7453ba7108a9f
       directions:
         candidate_behavior_in_oracle:
           depth: 7
           distinct_states: 64
-          duration_seconds: 0.6479092920000085
+          duration_seconds: 0.721953457999998
           states_generated: 257
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 7
           distinct_states: 64
-          duration_seconds: 0.6545286669999086
+          duration_seconds: 0.6669223340000006
           states_generated: 257
           verdict: pass
     calibration:
@@ -15294,8 +15280,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: vsr-revisited
   domain: distributed
