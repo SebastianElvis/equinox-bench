@@ -85,11 +85,12 @@ summary:
       not_recorded: 149
     mechanical_binding:
       absent: 76
-      exact: 38
-      present_unvalidated: 36
+      exact: 44
+      present_unvalidated: 30
     exact_source_identity:
-      exact_config_pass: 38
-      legacy_pass_needs_exact_config_review: 28
+      evaluator_infrastructure: 2
+      exact_config_pass: 44
+      legacy_pass_needs_exact_config_review: 20
       not_run: 84
     calibration:
       not_started: 150
@@ -203,6 +204,7 @@ tasks:
           duration_seconds: 0.869715584000005
           states_generated: 52
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -305,6 +307,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -407,6 +410,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -508,6 +512,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -609,6 +614,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -723,6 +729,7 @@ tasks:
           duration_seconds: 0.6868694169999685
           states_generated: 1586
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -840,6 +847,7 @@ tasks:
           duration_seconds: 0.6609436250000158
           states_generated: 324
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -954,6 +962,7 @@ tasks:
           duration_seconds: 0.6424215840000009
           states_generated: 312
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -1056,6 +1065,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -1167,6 +1177,7 @@ tasks:
           duration_seconds: 0.9291135839998788
           states_generated: 33
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -1276,6 +1287,7 @@ tasks:
           duration_seconds: 1.1718001670000149
           states_generated: 41048
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -1372,6 +1384,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -1469,6 +1482,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -1580,6 +1594,7 @@ tasks:
           duration_seconds: 0.9995035419999567
           states_generated: 68978
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -1664,31 +1679,32 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id031
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-gold-probe-smallest10-v5.json
-        sha256: fa77413e977bd74b24b06c514ee0abda97039c3a015945f47223b6a187991e0a
+        path: registry/declared-surface-azure-fabric-completion-recovery-exact-config-v1.json
+        sha256: e5026daf74c869daae958adfb5bca78cd47c9d9545b3b903162b54eb667273ad
       directions:
         candidate_behavior_in_oracle:
           depth: 30
           distinct_states: 11625
-          duration_seconds: 1.0718936249999729
+          duration_seconds: 1.03801225
           states_generated: 54688
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 30
           distinct_states: 11625
-          duration_seconds: 1.034978083999988
+          duration_seconds: 1.1043657920000003
           states_generated: 54688
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -1700,8 +1716,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: bookkeeper-ledger-recovery
   domain: distributed
@@ -1794,6 +1808,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -1896,6 +1911,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -1997,6 +2013,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -2098,6 +2115,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -2209,6 +2227,7 @@ tasks:
           duration_seconds: 0.7459898749999638
           states_generated: 13913
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -2322,6 +2341,7 @@ tasks:
           duration_seconds: 35.64207547499973
           states_generated: 3194818
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -2423,6 +2443,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -2534,6 +2555,7 @@ tasks:
           duration_seconds: 0.6983334999999897
           states_generated: 8
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -2640,6 +2662,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -2745,6 +2768,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -2850,6 +2874,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -2952,6 +2977,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -3065,6 +3091,7 @@ tasks:
           duration_seconds: 54.84807140000004
           states_generated: 5442490
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -3167,6 +3194,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -3283,6 +3311,7 @@ tasks:
           duration_seconds: 101.66140463000005
           states_generated: 24495606
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -3381,6 +3410,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -3492,6 +3522,7 @@ tasks:
           duration_seconds: 0.6641674169999305
           states_generated: 364
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -3603,6 +3634,7 @@ tasks:
           duration_seconds: 0.6421146249999765
           states_generated: 364
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -3714,6 +3746,7 @@ tasks:
           duration_seconds: 0.8157306250000147
           states_generated: 21
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -3826,6 +3859,7 @@ tasks:
           duration_seconds: 6.939074961999722
           states_generated: 974137
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -3937,6 +3971,7 @@ tasks:
           duration_seconds: 1.186090751
           states_generated: 70
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -4039,6 +4074,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -4138,23 +4174,12 @@ tasks:
         constants_and_finite_config: present
         configured_constraints: needs_review
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: evaluator_infrastructure
       report:
-        path: registry/declared-surface-explicit-dfinity-two-v2.json
-        sha256: 75f4168d9c5f2a8d91209cce4d7097decfcedcf9ecdf6d624fdcd7e92aa1e5c4
-      directions:
-        candidate_behavior_in_oracle:
-          depth: 19
-          distinct_states: 49030
-          duration_seconds: 2.2720644169999957
-          states_generated: 343211
-          verdict: pass
-        oracle_behavior_in_candidate:
-          depth: 19
-          distinct_states: 49030
-          duration_seconds: 2.3881488349999813
-          states_generated: 343211
-          verdict: pass
+        path: registry/declared-surface-dfinity-file-based-lease-exact-config-v1.json
+        sha256: 7c4bd418cc268eff0ca39bc7c929f1d7055e95f2db4ffcd333b5c551e5fed609
+      directions: {}
+      error_code: exact_config_specification_missing_or_ambiguous
     calibration:
       state: not_started
       decision: null
@@ -4261,6 +4286,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -4368,6 +4394,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -4475,6 +4502,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -4586,6 +4614,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -4698,6 +4727,7 @@ tasks:
           duration_seconds: 13.307423131000007
           states_generated: 1544728
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -4810,6 +4840,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -4927,6 +4958,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -5030,6 +5062,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -5141,6 +5174,7 @@ tasks:
           duration_seconds: 2.0142709589999868
           states_generated: 373692
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -5247,6 +5281,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -5360,6 +5395,7 @@ tasks:
           duration_seconds: 0.6378440000000012
           states_generated: 403
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -5464,6 +5500,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -5569,6 +5606,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -5675,6 +5713,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -5778,6 +5817,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -5884,6 +5924,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -5987,6 +6028,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -6098,6 +6140,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -6214,6 +6257,7 @@ tasks:
           duration_seconds: 54.104121066000005
           states_generated: 1965203
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -6330,6 +6374,7 @@ tasks:
           duration_seconds: 1.1281549170000176
           states_generated: 295488
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -6436,6 +6481,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -6550,6 +6596,7 @@ tasks:
           duration_seconds: 0.663791291999928
           states_generated: 2303
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -6655,6 +6702,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -6770,6 +6818,7 @@ tasks:
           duration_seconds: 0.6660469589999991
           states_generated: 2303
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -6874,6 +6923,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -6964,31 +7014,32 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id129
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-replacements-next5-v1.json
-        sha256: df31162b41a51427abfc2f91747c1f6ee7e0d177328f9d2b814cc6207965c9aa
+        path: registry/declared-surface-fortress-rollback-input-queue-exact-config-v1.json
+        sha256: b6ae5516eaa97e63f18e7d70f162edcdd58ae97a38426823fb3c5ec9336cbd9b
       directions:
         candidate_behavior_in_oracle:
           depth: 11
           distinct_states: 56540
-          duration_seconds: 11.412047881000007
+          duration_seconds: 12.433306046999988
           states_generated: 1124482
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 11
           distinct_states: 56540
-          duration_seconds: 11.414940505000004
+          duration_seconds: 11.518987921999994
           states_generated: 1124482
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -7000,8 +7051,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: hazmat-secret-store-recovery
   domain: concurrent
@@ -7075,31 +7124,32 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id131
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-configured-spec-third4-v1.json
-        sha256: 57d76d4acf0ca0250e7df9c1226a379c4e81a854ffdda1668554ffd15d6bc81c
+        path: registry/declared-surface-hazmat-secret-store-recovery-exact-config-v1.json
+        sha256: f2334b39b99639a8ff7a5c30b9ba21363b666ff528256e4035bde081cb15eaf5
       directions:
         candidate_behavior_in_oracle:
           depth: 29
           distinct_states: 17002
-          duration_seconds: 1.2270076250001694
+          duration_seconds: 1.2555173330000002
           states_generated: 89028
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 29
           distinct_states: 17002
-          duration_seconds: 1.224747417999879
+          duration_seconds: 1.2276446250000017
           states_generated: 89028
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -7111,8 +7161,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: julia-scheduler-wakeup
   domain: concurrent
@@ -7214,6 +7262,7 @@ tasks:
           duration_seconds: 0.7056907920000128
           states_generated: 5494
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -7316,6 +7365,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -7428,6 +7478,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -7539,6 +7590,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -7644,6 +7696,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -7757,6 +7810,7 @@ tasks:
           duration_seconds: 0.7069842919999871
           states_generated: 1235
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -7856,6 +7910,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -7969,6 +8024,7 @@ tasks:
           duration_seconds: 0.6479020419999415
           states_generated: 39
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -8083,6 +8139,7 @@ tasks:
           duration_seconds: 0.8619993339999894
           states_generated: 12539
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -8195,6 +8252,7 @@ tasks:
           duration_seconds: 0.8110654170000089
           states_generated: 8357
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -8304,6 +8362,7 @@ tasks:
           duration_seconds: 0.7808598750000328
           states_generated: 9244
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -8416,6 +8475,7 @@ tasks:
           duration_seconds: 33.571120222999994
           states_generated: 5138891
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -8529,6 +8589,7 @@ tasks:
           duration_seconds: 0.6293692500000008
           states_generated: 66
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -8632,6 +8693,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -8738,6 +8800,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -8853,6 +8916,7 @@ tasks:
           duration_seconds: 11.75494300500003
           states_generated: 4063536
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -8957,6 +9021,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -9059,6 +9124,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -9165,6 +9231,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -9279,6 +9346,7 @@ tasks:
           duration_seconds: 0.7000785
           states_generated: 69
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -9390,6 +9458,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -9491,6 +9560,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -9602,6 +9672,7 @@ tasks:
           duration_seconds: 3.4103056270000707
           states_generated: 394311
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -9716,6 +9787,7 @@ tasks:
           duration_seconds: 14.854777006999939
           states_generated: 649006
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -9803,31 +9875,32 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id181
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-replacements-first3-v1.json
-        sha256: 1360c5539bdd01ad13ff25232b65449e129d1822ec3992bb93968600c5f40463
+        path: registry/declared-surface-nbacg-failure-sensitive-atomic-commit-exact-config-v1.json
+        sha256: 4d4c06d3cddb1a9c4750b42d10c2dd083cfc249745420f26f3bc9caa28f4fbee
       directions:
         candidate_behavior_in_oracle:
           depth: 16
           distinct_states: 24922
-          duration_seconds: 1.2209892090000007
+          duration_seconds: 1.159865584000002
           states_generated: 184460
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 16
           distinct_states: 24922
-          duration_seconds: 1.311811624999999
+          duration_seconds: 1.1543367499999988
           states_generated: 184460
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -9839,8 +9912,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: nonblocking-atomic-commit
   domain: distributed
@@ -9929,6 +10000,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -10035,6 +10107,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -10137,6 +10210,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -10234,23 +10308,12 @@ tasks:
         constants_and_finite_config: present
         configured_constraints: needs_review
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: evaluator_infrastructure
       report:
-        path: registry/declared-surface-replacements-next5-v1.json
-        sha256: df31162b41a51427abfc2f91747c1f6ee7e0d177328f9d2b814cc6207965c9aa
-      directions:
-        candidate_behavior_in_oracle:
-          depth: 26
-          distinct_states: 28455
-          duration_seconds: 1.8250266679999996
-          states_generated: 96532
-          verdict: pass
-        oracle_behavior_in_candidate:
-          depth: 26
-          distinct_states: 28455
-          duration_seconds: 2.01390021
-          states_generated: 96532
-          verdict: pass
+        path: registry/declared-surface-one-shot-primary-backup-replication-exact-config-v1.json
+        sha256: e5b58188b2ecb58a0c12f9e7a14f5ecc9ef276055c0369a776ef0226b46d46f5
+      directions: {}
+      error_code: exact_config_specification_missing_or_ambiguous
     calibration:
       state: not_started
       decision: null
@@ -10364,6 +10427,7 @@ tasks:
           duration_seconds: 0.7016237919999639
           states_generated: 6868
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -10477,6 +10541,7 @@ tasks:
           duration_seconds: 0.7558922080000001
           states_generated: 107
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -10579,6 +10644,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -10693,6 +10759,7 @@ tasks:
           duration_seconds: 0.6428705419999989
           states_generated: 119
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -10801,6 +10868,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -10931,6 +10999,7 @@ tasks:
           duration_seconds: 1.2011039999999866
           states_generated: 17691
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -11042,6 +11111,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -11153,6 +11223,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -11254,6 +11325,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -11360,6 +11432,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -11477,6 +11550,7 @@ tasks:
           duration_seconds: 12.39548125600004
           states_generated: 5005559
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -11598,6 +11672,7 @@ tasks:
           duration_seconds: 95.81661566800005
           states_generated: 6478046
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -11703,6 +11778,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -11808,6 +11884,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -11913,6 +11990,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -12020,6 +12098,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -12126,6 +12205,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -12238,6 +12318,7 @@ tasks:
           duration_seconds: 1.0609697090000054
           states_generated: 81201
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -12324,31 +12405,32 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id227
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-gold-probe-smallest10-v2.json
-        sha256: c45d586820d3017fd5b7c8b9936894ad2a2c1d7915f49d500a22de33dcea1965
+        path: registry/declared-surface-resource-allocator-implementation-exact-config-v1.json
+        sha256: db9eaf8e1bdbc7e6c504b997ff4f357a89cc44177a2962172856b2b9d0aa1c40
       directions:
         candidate_behavior_in_oracle:
           depth: 16
           distinct_states: 17701
-          duration_seconds: 1.556536250000022
+          duration_seconds: 1.524952833999997
           states_generated: 82115
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 16
           distinct_states: 17701
-          duration_seconds: 1.5927968339999552
+          duration_seconds: 1.538139459
           states_generated: 82115
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -12360,8 +12442,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: resource-allocator-refinement
   domain: concurrent
@@ -12450,6 +12530,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -12561,6 +12642,7 @@ tasks:
           duration_seconds: 0.6246551670000144
           states_generated: 258
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -12666,6 +12748,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -12768,6 +12851,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -12869,6 +12953,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -12978,6 +13063,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -13085,6 +13171,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -13187,6 +13274,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -13288,6 +13376,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -13389,6 +13478,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -13490,6 +13580,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -13591,6 +13682,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -13702,6 +13794,7 @@ tasks:
           duration_seconds: 1.1733389579999312
           states_generated: 23786
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -13811,6 +13904,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -13927,6 +14021,7 @@ tasks:
           duration_seconds: 0.8120283749999544
           states_generated: 209
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -14038,6 +14133,7 @@ tasks:
           duration_seconds: 0.7939014590000397
           states_generated: 25768
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -14147,6 +14243,7 @@ tasks:
           duration_seconds: 0.7440183750000244
           states_generated: 11514
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -14258,6 +14355,7 @@ tasks:
           duration_seconds: 0.7164159999999811
           states_generated: 13913
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -14360,6 +14458,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -14472,6 +14571,7 @@ tasks:
           duration_seconds: 0.924501958999997
           states_generated: 3851
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -14581,6 +14681,7 @@ tasks:
           duration_seconds: 0.675171917000057
           states_generated: 3851
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -14715,6 +14816,7 @@ tasks:
           duration_seconds: 0.838140208
           states_generated: 4388
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -14824,6 +14926,7 @@ tasks:
           duration_seconds: 5.929040085999986
           states_generated: 1732502
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -14926,6 +15029,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -15027,6 +15131,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -15133,6 +15238,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -15247,6 +15353,7 @@ tasks:
           duration_seconds: 0.6669223340000006
           states_generated: 257
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -15345,6 +15452,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -15448,6 +15556,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -15551,6 +15660,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -15667,6 +15777,7 @@ tasks:
           duration_seconds: 1.357090124999985
           states_generated: 7887
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -15779,6 +15890,7 @@ tasks:
           duration_seconds: 2.1371210840000003
           states_generated: 32236
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -15878,6 +15990,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -15979,6 +16092,7 @@ tasks:
       state: not_run
       report: null
       directions: {}
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -16065,31 +16179,32 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id297
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-gold-probe-smallest10-v3.json
-        sha256: 0ba30c70ec739ccd01764c5c78fcf5041608f2107a252e08c6eeeff84c58a942
+        path: registry/declared-surface-yoyo-election-all-graphs-exact-config-v1.json
+        sha256: 9140bb4dce5066e72b78059845ed1ce874440754c4a4e7c1d4c8a949a9df7708
       directions:
         candidate_behavior_in_oracle:
           depth: 39
           distinct_states: 26731
-          duration_seconds: 11.478060756000104
+          duration_seconds: 10.663432004
           states_generated: 75266
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 39
           distinct_states: 26731
-          duration_seconds: 11.425120004000064
+          duration_seconds: 10.770795130000003
           states_generated: 75266
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -16101,8 +16216,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: yoyo-election-with-pruning
   domain: distributed
@@ -16201,6 +16314,7 @@ tasks:
           duration_seconds: 0.7175507919999973
           states_generated: 259
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null
@@ -16310,6 +16424,7 @@ tasks:
           duration_seconds: 0.7096822089999932
           states_generated: 170
           verdict: pass
+      error_code: null
     calibration:
       state: not_started
       decision: null

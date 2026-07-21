@@ -54,7 +54,7 @@ correctness, and an exact identity pass does not imply final calibration.
 | Source diagnostic disposition | `clean`, `expected_counterexample`, `general_adapter_pending`, `high_resource_retry_pending`, `replace_source_defect`, `tool_incompatible` | Audited meaning of a non-clean source run. This remains diagnostic, but unresolved work blocks official admission. |
 | Frontier diagnostics | `not_recorded`, `completed`, `agent_error`, `infrastructure_error` | Early Codex or Claude agent runs used to measure completion and resource behavior. |
 | Mechanical binding | `absent`, `present_unvalidated`, `exact` | Whether observable state, `Init`, `Next`, constants, and the finite config are connected to the evaluator. |
-| Exact source identity | `not_run`, `legacy_pass_needs_exact_config_review`, `exact_config_pass` | Whether an unchanged source candidate passed both bounded behavioral directions under exact upstream config semantics. |
+| Exact source identity | `not_run`, `legacy_pass_needs_exact_config_review`, `evaluator_infrastructure`, `exact_config_pass` | Whether an unchanged source candidate passed both bounded behavioral directions under exact upstream config semantics, or the evaluator stopped before comparison. |
 | Calibration | `not_started`, `accepted`, `rejected` | Curator decision after all required semantic checks. No task is calibrated merely because files exist. |
 | Replacement | `not_needed`, `search_required` | Whether the current source lacks a finite config or meaningful configured property. |
 | Official score | Boolean plus blocker list | True only after every mandatory prerequisite and calibration acceptance pass. |

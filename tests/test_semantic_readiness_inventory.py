@@ -117,12 +117,13 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     )
     assert lifecycle_summary["mechanical_binding"] == {
         "absent": 76,
-        "exact": 38,
-        "present_unvalidated": 36,
+        "exact": 44,
+        "present_unvalidated": 30,
     }
     assert lifecycle_summary["exact_source_identity"] == {
-        "exact_config_pass": 38,
-        "legacy_pass_needs_exact_config_review": 28,
+        "evaluator_infrastructure": 2,
+        "exact_config_pass": 44,
+        "legacy_pass_needs_exact_config_review": 20,
         "not_run": 84,
     }
     assert lifecycle_summary["source_diagnostic_disposition"] == {
@@ -157,6 +158,18 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     )
     assert spanning["replacement"]["state"] == "search_required"
     assert "replacement_required" in spanning["official_score"]["blockers"]
+    primary_backup = records["one-shot-primary-backup-replication"][
+        "lifecycle"
+    ]
+    assert primary_backup["exact_source_identity"]["state"] == (
+        "evaluator_infrastructure"
+    )
+    assert primary_backup["exact_source_identity"]["error_code"] == (
+        "exact_config_specification_missing_or_ambiguous"
+    )
+    assert primary_backup["mechanical_binding"]["state"] == (
+        "present_unvalidated"
+    )
     for task_id in {
         "client-centric-two-phase-locking",
         "mvcc-transaction-termination",

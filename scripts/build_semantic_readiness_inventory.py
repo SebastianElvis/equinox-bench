@@ -328,11 +328,20 @@ def _identity_reports(head_paths: set[str]) -> dict[str, list[dict[str, Any]]]:
                     for value in directions.values()
                 )
             )
-            if not passed:
+            infrastructure = (
+                task.get("classification") == "evaluator_infrastructure"
+                and task.get("semantic_pass", "missing") is None
+                and task.get("semantic_equivalence_assessed") is False
+                and directions == {}
+                and isinstance(task.get("error_code"), str)
+                and task["error_code"].startswith("exact_config_")
+            )
+            if not passed and not infrastructure:
                 continue
             reports.setdefault(task["task_id"], []).append(
                 {
                     "task": task,
+                    "passed": passed,
                     "exact_config_semantics": exact is True,
                     "report": _report_ref(path, content),
                 }
@@ -538,19 +547,34 @@ def _record(
         (
             item
             for item in reversed(matching_identity)
-            if item["exact_config_semantics"]
+            if item["exact_config_semantics"] and item["passed"]
         ),
         None,
     )
-    legacy_identity = matching_identity[-1] if matching_identity else None
-    selected_identity = exact_identity or legacy_identity
+    exact_infrastructure = next(
+        (
+            item
+            for item in reversed(matching_identity)
+            if item["exact_config_semantics"] and not item["passed"]
+        ),
+        None,
+    )
+    legacy_identity = next(
+        (item for item in reversed(matching_identity) if item["passed"]),
+        None,
+    )
+    selected_identity = exact_identity or exact_infrastructure or legacy_identity
     identity_state = (
         "exact_config_pass"
         if exact_identity is not None
         else (
-            "legacy_pass_needs_exact_config_review"
-            if legacy_identity is not None
-            else "not_run"
+            "evaluator_infrastructure"
+            if exact_infrastructure is not None
+            else (
+                "legacy_pass_needs_exact_config_review"
+                if legacy_identity is not None
+                else "not_run"
+            )
         )
     )
     mechanical_state = (
@@ -687,6 +711,12 @@ def _record(
                     selected_identity["task"]["directions"]
                     if selected_identity is not None
                     else {}
+                ),
+                "error_code": (
+                    selected_identity["task"].get("error_code")
+                    if exact_infrastructure is not None
+                    and selected_identity is exact_infrastructure
+                    else None
                 ),
             },
             "calibration": {
