@@ -723,7 +723,7 @@ the entire benchmark is finished.
 - [x] Fail-closed 8-CPU/16-GiB resource attestation.
 - [x] Historical unattested baselines excluded by the summarizer.
 - [x] Evaluator image rebuilt from current HEAD and pinned locally as
-  `sha256:d1725714d63d742b3ee753b09c3259f0a28024a6d22c8fbd9803c198aba2582a`
+  `sha256:e75f372fb3d5c3ed190e84c380d956e02ba16eba977102f161bb7ab2c8e07a6d`
   on 2026-07-22. Both `tla-agent-bench:local` and
   `tla-agent-bench:semantic-current` resolve to this image.
 - [x] Artifact smoke evaluator verifies imported hashes, attests TLA+ Tools
@@ -973,6 +973,12 @@ the entire benchmark is finished.
   closure. The adapter now includes only the exact same-stem wrapper and its
   reachable protocol modules, with all hashes still checked. This removes the
   PingCAP Test4 source defect from Test1/Test3 evaluation without editing it.
+- [x] Apply the direct-`INIT`/`NEXT` and active-wrapper adapters to eight
+  legacy tasks. One-shot primary-backup, Chang--Roberts Apalache, parallel
+  Misra reachability, and PingCAP distributed transactions pass exact identity
+  in both directions. Dfinity file leases and the poison-pill queue reach the
+  60-second diagnostic limit. Bounded blocking queue and KAME chunk claim use
+  non-canonical temporal compositions and remain neutral adapter work.
 - [x] Replace the coarse semantic-readiness classification with independent
   per-task lifecycle axes and hash-linked evidence. Do not infer calibration
   from artifact presence. The first v2 snapshot records 74 contracts, 65

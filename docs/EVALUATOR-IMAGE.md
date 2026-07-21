@@ -5,16 +5,16 @@
 The current evaluator image is:
 
 ```text
-tla-agent-bench@sha256:d1725714d63d742b3ee753b09c3259f0a28024a6d22c8fbd9803c198aba2582a
+tla-agent-bench@sha256:e75f372fb3d5c3ed190e84c380d956e02ba16eba977102f161bb7ab2c8e07a6d
 ```
 
 Its Docker image ID and local repository digest are the same SHA-256 value.
 The image is tagged `tla-agent-bench:local` and
 `tla-agent-bench:semantic-current`. It was built on 2026-07-22 from source
-commit `9aaaf8c` (`Bind direct TLC INIT and NEXT configurations`).
+commit `7decbfc` (`Scope config wrappers to active TLC runs`).
 
 This pin replaces the historical local image
-`sha256:57513699e30975ae45017c8ea5046f37af9303035fb791672d26e6c887cc4444`.
+`sha256:d1725714d63d742b3ee753b09c3259f0a28024a6d22c8fbd9803c198aba2582a`.
 The current image includes the latest semantic evaluator, breadth-agent runner,
 diagnostic resource controls, and deterministic lifecycle support from HEAD.
 
@@ -34,7 +34,7 @@ capabilities, a PID limit, and explicit CPU and memory limits.
 ## Reproduction and inspection
 
 ```sh
-git checkout 9aaaf8c
+git checkout 7decbfc
 docker build -f docker/Dockerfile -t tla-agent-bench:local .
 docker tag tla-agent-bench:local tla-agent-bench:semantic-current
 docker image inspect tla-agent-bench:local --format '{{.Id}}'
@@ -43,7 +43,7 @@ docker image inspect tla-agent-bench:local --format '{{.Id}}'
 The expected inspection result is:
 
 ```text
-sha256:d1725714d63d742b3ee753b09c3259f0a28024a6d22c8fbd9803c198aba2582a
+sha256:e75f372fb3d5c3ed190e84c380d956e02ba16eba977102f161bb7ab2c8e07a6d
 ```
 
 The sandbox, agent-runner, toolchain, contract, curation, registry, result,
