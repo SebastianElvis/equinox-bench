@@ -362,14 +362,28 @@ def test_semantic_config_preserves_separate_named_instance_assignment() -> None:
         """CONSTANTS
   Ballot <- MCBallot
   Ballot <-[Voting] MCBallot
-""",
+        """,
         instantiated_modules=["Protocol", "Solution"],
-        exported_operator_substitutions={"Ballot": "MCBallot"},
+        exported_constant_substitutions={"Ballot": "MCBallot"},
     )
 
-    assert "Ballot <- [Protocol] MCBallot" in rendered
-    assert "Ballot <- [Solution] MCBallot" in rendered
+    assert "Ballot <- MCBallot\n" not in rendered
     assert "Ballot <-[Voting] MCBallot" in rendered
+
+    contract = ObservableSemanticContract(
+        oracle_module="Protocol",
+        constants=[],
+        variables=["state"],
+        config_scope_operators={"MCBallot": "0..1"},
+        exported_constant_substitutions={"Ballot": "MCBallot"},
+    )
+    wrapper = render_refinement_wrapper(
+        module_name="Check",
+        source_module="Protocol",
+        target_module="Solution",
+        contract=contract,
+    )
+    assert "Ballot <- MCBallot" in wrapper
 
 
 def test_source_absent_config_rhs_is_declared_as_an_exact_model_value() -> None:

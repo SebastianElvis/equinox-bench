@@ -86,6 +86,21 @@ def test_render_contract_preserves_exported_operator_substitutions() -> None:
     assert rendered["exported_operator_substitutions"] == {"Nat": "MCNat"}
 
 
+def test_render_contract_preserves_exported_constant_substitutions() -> None:
+    module = _module()
+    contract = module.ObservableSemanticContract(
+        oracle_module="Protocol",
+        constants=[],
+        variables=["state"],
+        config_scope_operators={"Neighbors": "{<<1, 2>>}"},
+        exported_constant_substitutions={"nbrs": "Neighbors"},
+    )
+    rendered = yaml.safe_load(module._render_contract(contract))
+    assert rendered["exported_constant_substitutions"] == {
+        "nbrs": "Neighbors"
+    }
+
+
 def test_render_contract_preserves_config_rhs_scope_and_model_values() -> None:
     module = _module()
     contract = module.ObservableSemanticContract(

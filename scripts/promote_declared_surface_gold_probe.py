@@ -491,6 +491,9 @@ def _validate_record(
         exported_operator_substitutions=record.get(
             "exported_operator_substitutions", {}
         ),
+        exported_constant_substitutions=record.get(
+            "exported_constant_substitutions", {}
+        ),
         init_operator="Init",
         next_operator="Next",
         oracle_init_operator_path=record.get(
@@ -566,6 +569,11 @@ def _render_contract(contract: ObservableSemanticContract) -> bytes:
         payload["exported_operator_substitutions"] = {
             str(name): str(target)
             for name, target in contract.exported_operator_substitutions.items()
+        }
+    if contract.exported_constant_substitutions:
+        payload["exported_constant_substitutions"] = {
+            str(name): str(target)
+            for name, target in contract.exported_constant_substitutions.items()
         }
     payload.update(
         {

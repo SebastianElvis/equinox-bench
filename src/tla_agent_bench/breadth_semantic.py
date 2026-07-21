@@ -80,6 +80,9 @@ class ObservableSemanticContract(StrictModel):
     exported_operator_substitutions: dict[Identifier, Identifier] = Field(
         default_factory=dict
     )
+    exported_constant_substitutions: dict[Identifier, Identifier] = Field(
+        default_factory=dict
+    )
     config_model_value_substitutions: dict[Identifier, Identifier] = Field(
         default_factory=dict
     )
@@ -136,6 +139,10 @@ class ObservableSemanticContract(StrictModel):
         scope_substitution_targets = set(self.config_scope_substitutions.values())
         substitution_names = set(self.exported_operator_substitutions)
         substitution_targets = set(self.exported_operator_substitutions.values())
+        constant_substitution_names = set(self.exported_constant_substitutions)
+        constant_substitution_targets = set(
+            self.exported_constant_substitutions.values()
+        )
         model_substitution_names = set(self.config_model_value_substitutions)
         model_substitution_targets = set(
             self.config_model_value_substitutions.values()
@@ -233,6 +240,33 @@ class ObservableSemanticContract(StrictModel):
                 "exported operator substitution targets must name audited "
                 "config scope operators: "
                 + ", ".join(missing_substitution_targets)
+            )
+        constant_substitution_collisions = sorted(
+            constant_substitution_names.intersection(
+                {
+                    *self.constants,
+                    *self.variables,
+                    *override_names,
+                    *scope_constant_names,
+                    *scope_operator_names,
+                    *substitution_names,
+                    *_WRAPPER_RESERVED_IDENTIFIERS,
+                }
+            )
+        )
+        if constant_substitution_collisions:
+            raise ValueError(
+                "exported constant substitutions collide with contract "
+                "identifiers: " + ", ".join(constant_substitution_collisions)
+            )
+        missing_constant_substitution_targets = sorted(
+            constant_substitution_targets.difference(scope_operator_names)
+        )
+        if missing_constant_substitution_targets:
+            raise ValueError(
+                "exported constant substitution targets must name audited "
+                "config scope operators: "
+                + ", ".join(missing_constant_substitution_targets)
             )
         undeclared_model_substitutions = sorted(
             model_substitution_names.difference(self.constants)
@@ -425,6 +459,7 @@ def render_semantic_config(
     parameterized_constant_arities: dict[str, int] | None = None,
     instantiated_modules: Sequence[str] | None = None,
     exported_operator_substitutions: dict[str, str] | None = None,
+    exported_constant_substitutions: dict[str, str] | None = None,
     config_model_value_substitutions: dict[str, str] | None = None,
     config_scope_substitutions: dict[str, str] | None = None,
 ) -> str:
@@ -432,6 +467,7 @@ def render_semantic_config(
     overrides = nullary_operator_overrides or {}
     model_values = config_model_values or {}
     substitutions = exported_operator_substitutions or {}
+    constant_substitutions = exported_constant_substitutions or {}
     model_substitutions = config_model_value_substitutions or {}
     scope_substitutions = config_scope_substitutions or {}
     validate_nullary_operator_overrides(
@@ -476,6 +512,10 @@ def render_semantic_config(
             constants,
             substitutions,
             modules=modules,
+        )
+    if constant_substitutions:
+        constants = _remove_exported_constant_substitutions(
+            constants, constant_substitutions
         )
     if model_substitutions:
         constants = _declare_config_substitution_model_values(
@@ -530,6 +570,34 @@ def _rewrite_exported_operator_substitutions(
             for module in remaining_modules
         )
     return "\n".join([rewritten, *extra_overrides])
+
+
+def _remove_exported_constant_substitutions(
+    constants_config: str,
+    substitutions: dict[str, str],
+) -> str:
+    """Remove root bindings discharged explicitly by wrapper instances."""
+
+    assignments = _simple_config_assignments(constants_config)
+    rewritten = constants_config
+    for constant_name, target_name in substitutions.items():
+        if assignments.get(constant_name, []) != [("<-", target_name)]:
+            raise ValueError(
+                "finite config must bind exported constant substitution "
+                f"{constant_name} to {target_name} exactly once with '<-'"
+            )
+        pattern = re.compile(
+            rf"^\s*(?:CONSTANTS?\s+)?{re.escape(constant_name)}\s*<-\s*"
+            rf"{re.escape(target_name)}\s*$",
+            re.IGNORECASE | re.MULTILINE,
+        )
+        rewritten, count = pattern.subn("", rewritten)
+        if count != 1:
+            raise ValueError(
+                "could not safely remove exported constant substitution "
+                f"{constant_name}"
+            )
+    return rewritten
 
 
 def _declare_config_substitution_model_values(
@@ -719,10 +787,17 @@ def _instance(
     module: str,
     contract: ObservableSemanticContract,
 ) -> str:
-    substitutions = [*contract.constants, *contract.variables]
+    identity_substitutions = [*contract.constants, *contract.variables]
+    substitutions = [
+        *(f"{name} <- {name}" for name in identity_substitutions),
+        *(
+            f"{name} <- {target}"
+            for name, target in contract.exported_constant_substitutions.items()
+        ),
+    ]
     if not substitutions:
         return f"{alias} == INSTANCE {module}"
-    rendered = ",\n        ".join(f"{name} <- {name}" for name in substitutions)
+    rendered = ",\n        ".join(substitutions)
     return f"{alias} == INSTANCE {module}\n    WITH {rendered}"
 
 
@@ -1011,6 +1086,9 @@ def evaluate_breadth_semantics(
                     ),
                     exported_operator_substitutions=(
                         contract.exported_operator_substitutions
+                    ),
+                    exported_constant_substitutions=(
+                        contract.exported_constant_substitutions
                     ),
                     config_model_value_substitutions=(
                         contract.config_model_value_substitutions

@@ -642,11 +642,11 @@ def test_audited_retry_accepts_unique_exported_constant_substitutions() -> None:
         report = json.loads((ROOT / report_path).read_text(encoding="utf-8"))
         task = next(item for item in report["tasks"] if item["task_id"] == task_id)
         bindings, evidence = module.infer_audited_config_bindings(task)
-        assert bindings["exported_operator_substitutions"] == expected
+        assert bindings["exported_constant_substitutions"] == expected
         entries = [
             item
             for item in evidence["assignments"]
-            if item["kind"] == "exported_operator_substitution"
+            if item["kind"] == "exported_constant_substitution"
         ]
         assert len(entries) == 1
         assert entries[0]["lhs_resolution"]["kind"] == (
@@ -666,11 +666,13 @@ def test_audited_retry_separates_root_and_named_instance_assignments() -> None:
         item for item in report["tasks"] if item["task_id"] == "paxos-model-checker"
     )
     bindings, evidence = module.infer_audited_config_bindings(task)
-    assert bindings["exported_operator_substitutions"] == {
+    assert bindings["exported_constant_substitutions"] == {
         "Acceptor": "MCAcceptor",
-        "Ballot": "MCBallot",
         "Quorum": "MCQuorum",
         "Value": "MCValue",
+    }
+    assert bindings["exported_operator_substitutions"] == {
+        "Ballot": "MCBallot"
     }
     assert bindings["config_scope_operators"] == {
         "MCAcceptor": "{a1} \\* {a1, a2, a3}",
@@ -779,6 +781,56 @@ def test_tracked_toolbox_constants_recover_exact_symbols() -> None:
         )
         assert set(declarations) == names
         assert all(item["arity"] == 0 for item in declarations.values())
+
+
+def test_root_expressions_accept_only_toolbox_finite_continuations() -> None:
+    module = probe_module()
+    source = (
+        "---- MODULE MC ----\n"
+        "Value ==\n"
+        "{p1, <<p1, p2>>, -1}\n"
+        "Alias ==\n"
+        "p1\n"
+        "Local ==\n"
+        "LET Hidden == p1 IN Hidden\n"
+        "Parameterized(x) == x\n"
+        "====\n"
+    )
+    assert module._root_nullary_operator_expressions(source) == {
+        "Value": "{p1, <<p1, p2>>, -1}",
+        "Alias": "p1",
+    }
+
+
+@pytest.mark.parametrize(
+    "expression",
+    [
+        "LET Hidden == p1 IN Hidden",
+        "CHOOSE x \\in Proc : TRUE",
+        "INSTANCE Other",
+        "{p1 \\cup p2}",
+        "{<<p1, p2>}",
+        "Value(x) == x",
+    ],
+)
+def test_toolbox_finite_expression_rejects_nonliteral_bodies(
+    expression: str,
+) -> None:
+    module = probe_module()
+    assert module._toolbox_finite_expression(expression) is False
+
+
+def test_root_expressions_exclude_ambiguous_nullary_definitions() -> None:
+    module = probe_module()
+    source = (
+        "---- MODULE MC ----\n"
+        "Value ==\n"
+        "{p1}\n"
+        "Value ==\n"
+        "{p2}\n"
+        "====\n"
+    )
+    assert "Value" not in module._root_nullary_operator_expressions(source)
 
 
 def test_tracked_toolbox_binding_retries_reach_next_audited_gap() -> None:

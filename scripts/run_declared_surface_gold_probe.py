@@ -881,6 +881,20 @@ def _root_nullary_operator_expressions(source_text: str) -> dict[str, str]:
             raise ValueError(f"unsupported root nullary operator body: {name}")
         pieces = [match.group(1).strip()]
         index = start + 1
+        if not pieces[0] and index < len(original):
+            continuation = original[index].strip()
+            if (
+                original[index]
+                and not original[index][:1].isspace()
+                and _toolbox_finite_expression(continuation)
+            ):
+                # Toolbox model modules put generated finite values on one
+                # unindented line after an empty nullary definition header.
+                # Admit only the deliberately small literal grammar below;
+                # definitions, LET expressions, and arbitrary TLA+ remain
+                # outside this recovery path.
+                pieces.append(continuation)
+                index += 1
         while index < len(original):
             line = original[index]
             if not line.strip():
@@ -897,6 +911,35 @@ def _root_nullary_operator_expressions(source_text: str) -> dict[str, str]:
             continue
         expressions[name] = expression
     return expressions
+
+
+def _toolbox_finite_expression(expression: str) -> bool:
+    """Recognize an identifier or balanced finite set/tuple literal only."""
+
+    if re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", expression):
+        return True
+    if not expression.startswith("{") or not expression.endswith("}"):
+        return False
+    token = re.compile(
+        r"\s+|[A-Za-z][A-Za-z0-9_]*|-?[0-9]+|<<|>>|\{|\}|,"
+    )
+    stack: list[str] = []
+    position = 0
+    while position < len(expression):
+        match = token.match(expression, position)
+        if match is None:
+            return False
+        value = match.group(0)
+        position = match.end()
+        if value in {"{", "<<"}:
+            stack.append(value)
+        elif value == "}":
+            if not stack or stack.pop() != "{":
+                return False
+        elif value == ">>":
+            if not stack or stack.pop() != "<<":
+                return False
+    return not stack
 
 
 def _configured_specification_evidence(config_text: str) -> dict[str, Any]:
@@ -1676,6 +1719,7 @@ def infer_audited_config_bindings(
     config_scope_substitutions: dict[str, str] = {}
     exported_operator_overrides: dict[str, str] = {}
     exported_operator_substitutions: dict[str, str] = {}
+    exported_constant_substitutions: dict[str, str] = {}
     config_model_value_substitutions: dict[str, str] = {}
     for name, declaration in sorted(root_constants.items()):
         arity = declaration["arity"]
@@ -1920,6 +1964,7 @@ def infer_audited_config_bindings(
                     "source_text": lhs["text"],
                     "public_extends_closure": True,
                 }
+                exported_constant_substitutions[name] = target_name
             elif not lhs_definitions:
                 external_edges = sorted(
                     {
@@ -1957,10 +2002,15 @@ def infer_audited_config_bindings(
                     f"{target_name}"
                 )
             root_scope_operators[target_name] = expression
-            exported_operator_substitutions[name] = target_name
+            if not lhs_constants:
+                exported_operator_substitutions[name] = target_name
             entries.append(
                 {
-                    "kind": "exported_operator_substitution",
+                    "kind": (
+                        "exported_constant_substitution"
+                        if lhs_constants
+                        else "exported_operator_substitution"
+                    ),
                     "name": name,
                     "assigned_operator": target_name,
                     "config_line": assignment["line"],
@@ -2218,6 +2268,9 @@ def infer_audited_config_bindings(
         enriched["exported_operator_substitutions"] = (
             exported_operator_substitutions
         )
+    enriched["exported_constant_substitutions"] = (
+        exported_constant_substitutions
+    )
     evidence = {
         "mode": CONFIG_BINDING_RETRY_MODE,
         "source_path": probe["source_path"],
@@ -2622,6 +2675,9 @@ def semantic_contract(probe: dict[str, Any]) -> dict[str, Any]:
     substitutions = probe.get("exported_operator_substitutions", {})
     if substitutions:
         contract["exported_operator_substitutions"] = substitutions
+    constant_substitutions = probe.get("exported_constant_substitutions", {})
+    if constant_substitutions:
+        contract["exported_constant_substitutions"] = constant_substitutions
     return contract
 
 
