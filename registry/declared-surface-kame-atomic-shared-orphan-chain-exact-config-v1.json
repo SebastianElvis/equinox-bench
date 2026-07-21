@@ -1,0 +1,243 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": false,
+    "audited_config_binding_retry": true,
+    "audited_configured_spec_alias_retry": true,
+    "audited_exact_config_semantics": true,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "audited_timeout_retry": false,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "configured_spec_alias_policy": "source_grounded_configured_spec_alias_v1",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_retry_policy": "disabled",
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-22",
+  "official_pass": null,
+  "probe_version": "declared-surface-kame-atomic-shared-orphan-chain-exact-config-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "9405d4fcf1f0652a3aa690d1d9e6b6ecc74be8e42e52da9d5e1935802d63ccc0",
+    "classification": "high_confidence_declared_surface",
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "explicit_task_ids": null,
+    "frozen_input": "registry/declared-surface-gold-probe-smallest10-v4.json",
+    "frozen_input_sha256": "c4378bce6fdbb36ce1b4930fb0696187e88444d729f1a54cda0f4ff6a7676a1f",
+    "frozen_task_ids": [
+      "kame-atomic-shared-orphan-chain"
+    ],
+    "init_next_resolution_policy": "source_grounded_configured_spec_alias_v1",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "high_confidence_declared_surface_only"
+  },
+  "summary": {
+    "by_classification": {
+      "pass": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "candidate_action_constraints": [],
+      "candidate_init_operator_path": [
+        "Init"
+      ],
+      "candidate_next_operator_path": [
+        "Next"
+      ],
+      "candidate_state_constraints": [],
+      "classification": "pass",
+      "config_binding_evidence": {
+        "assignments": [],
+        "config_local_path": "upstream/kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared_selfref_mc.cfg",
+        "config_sha256": "30218ebfe94333ee0b9c1791543134914e9dfeb875bc29fc142d88c4c9ddea62",
+        "direct_local_modules": [],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "OrphanChain_atomicshared",
+            "source_path": "breadth-tasks/kame-atomic-shared-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared.tla",
+            "source_sha256": "5089dc0a67a22813f034e561c3b7750b5c8c0c812d011e45a9fe523c1e6d973d"
+          }
+        ],
+        "scanned_local_modules": [
+          {
+            "module": "OrphanChain_atomicshared",
+            "source_path": "breadth-tasks/kame-atomic-shared-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared.tla",
+            "source_sha256": "5089dc0a67a22813f034e561c3b7750b5c8c0c812d011e45a9fe523c1e6d973d"
+          }
+        ],
+        "source_path": "breadth-tasks/kame-atomic-shared-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared.tla",
+        "source_sha256": "5089dc0a67a22813f034e561c3b7750b5c8c0c812d011e45a9fe523c1e6d973d"
+      },
+      "config_local_path": "upstream/kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared_selfref_mc.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_substitutions": {},
+      "config_sha256": "30218ebfe94333ee0b9c1791543134914e9dfeb875bc29fc142d88c4c9ddea62",
+      "config_upstream_path": "kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared_selfref_mc.cfg",
+      "configured_behavior_substitutions": {},
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared_selfref_mc.cfg",
+          "sha256": "30218ebfe94333ee0b9c1791543134914e9dfeb875bc29fc142d88c4c9ddea62",
+          "specification": {
+            "directive_line": 8,
+            "line": 8,
+            "name": "Spec",
+            "name_line": 8,
+            "text": "SPECIFICATION Spec"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 15495,
+            "local_path": "breadth-tasks/kame-atomic-shared-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared.tla",
+            "module": "OrphanChain_atomicshared",
+            "sha256": "5089dc0a67a22813f034e561c3b7750b5c8c0c812d011e45a9fe523c1e6d973d"
+          }
+        ],
+        "operators": {
+          "init": {
+            "module": "OrphanChain_atomicshared",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 171,
+            "source_path": "breadth-tasks/kame-atomic-shared-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared.tla",
+            "source_sha256": "5089dc0a67a22813f034e561c3b7750b5c8c0c812d011e45a9fe523c1e6d973d",
+            "source_text": "Init =="
+          },
+          "next": {
+            "module": "OrphanChain_atomicshared",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 267,
+            "source_path": "breadth-tasks/kame-atomic-shared-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared.tla",
+            "source_sha256": "5089dc0a67a22813f034e561c3b7750b5c8c0c812d011e45a9fe523c1e6d973d",
+            "source_text": "Next =="
+          }
+        },
+        "root": {
+          "module": "OrphanChain_atomicshared",
+          "source_path": "breadth-tasks/kame-atomic-shared-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared.tla",
+          "source_sha256": "5089dc0a67a22813f034e561c3b7750b5c8c0c812d011e45a9fe523c1e6d973d"
+        },
+        "specification_definition": {
+          "body_end_line": 280,
+          "line": 277,
+          "name": "Spec",
+          "text": "Spec == Init /\\ [][Next]_vars"
+        }
+      },
+      "constants": [
+        "AllowReown",
+        "MaxGen",
+        "MaxPush",
+        "N1",
+        "N2",
+        "N3",
+        "NIL",
+        "SelfRef"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 10,
+          "distinct_states": 269,
+          "duration_seconds": 0.7036975839999968,
+          "states_generated": 1235,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 10,
+          "distinct_states": 269,
+          "duration_seconds": 0.7069842919999871,
+          "states_generated": 1235,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "concurrent",
+      "error": null,
+      "exported_constant_substitutions": {},
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 685,
+        "candidate_sha256": "5b5829a2a12c10d77b91d81fae4176d498ee286128c9cfc23bafc327d2bd2a3a",
+        "from": "OrphanChain_atomicshared",
+        "reversible_header_only": true,
+        "source_sha256": "5089dc0a67a22813f034e561c3b7750b5c8c0c812d011e45a9fe523c1e6d973d",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {},
+      "manifest_path": "breadth-tasks/kame-atomic-shared-orphan-chain/breadth-task.yaml",
+      "module_name": "OrphanChain_atomicshared",
+      "module_scoped_operator_overrides": {},
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "oracle_init_operator_path": [
+        "Init"
+      ],
+      "oracle_next_operator_path": [
+        "Next"
+      ],
+      "package_path": "breadth-tasks/kame-atomic-shared-orphan-chain",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANTS\n    N1 = n1\n    N2 = n2\n    N3 = n3\n    NIL = nil\n    SelfRef = TRUE\n    AllowReown = TRUE\n    MaxGen = 1\n    MaxPush = 0",
+        "constants_only_sha256": "89e82333bd86a9cf1f4698190615165b16b4bf7ff0215c3077995a28ee8b127a",
+        "source_config_local_path": "upstream/kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared_selfref_mc.cfg",
+        "source_config_sha256": "30218ebfe94333ee0b9c1791543134914e9dfeb875bc29fc142d88c4c9ddea62",
+        "source_config_upstream_path": "kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared_selfref_mc.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 15495,
+      "source_path": "breadth-tasks/kame-atomic-shared-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared.tla",
+      "source_sha256": "5089dc0a67a22813f034e561c3b7750b5c8c0c812d011e45a9fe523c1e6d973d",
+      "task_id": "kame-atomic-shared-orphan-chain",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "bad_release",
+        "filled",
+        "gen",
+        "head",
+        "nxt",
+        "pushes",
+        "released"
+      ]
+    }
+  ]
+}
