@@ -23,7 +23,7 @@ from tla_agent_bench.io import load_model  # noqa: E402
 
 OUTPUT = ROOT / "registry" / "scored-slate.yaml"
 GENERATED_AT = "2026-07-21"
-EXPECTED_PACKAGE_COUNT = 189
+EXPECTED_PACKAGE_COUNT = 196
 EXPECTED_SCORED_COUNT = 150
 EXPECTED_PROVISIONAL_LICENSE_COUNT = 0
 HARD_PILOT_SIZE = 24
@@ -77,6 +77,13 @@ REPLACEMENTS = {
     "dijkstra-scholten-termination-checker": "serverbox-task-scheduler",
     "ewd840-json-trace-export": "scalene-lock-queue-topology",
     "kafka-consumer-group-kip-848": "scalene-signal-snapshot-safety",
+    "dfinity-ckbtc": "mongodb-range-deletion-secondary-safety",
+    "dfinity-subnet-splitting-v1": "pduarte-vector-clocks",
+    "dfinity-subnet-splitting-v2": "pduarte-refined-gossip",
+    "kafka-replication-kraft-v3-5": "zcash-pre-ai-block-synchronization",
+    "kraft-pull-raft": "venice-leapfrog-divergence-detection",
+    "kraft-with-reconfiguration": "scalecube-self-electing-quorum",
+    "raft-reconfiguration-add-remove": "scalecube-static-lease-election",
 }
 RETIRED_REPLACED_IDS = tuple(sorted(REPLACEMENTS))
 VSR_ANCHORS = (

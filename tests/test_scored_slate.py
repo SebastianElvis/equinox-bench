@@ -46,9 +46,9 @@ def test_scored_slate_freezes_exact_counts_and_reserves() -> None:
     excluded = set(builder.RESERVE_IDS) | set(builder.RETIRED_REPLACED_IDS)
     assert not set(task_ids).intersection(excluded)
     assert set(builder.REPLACEMENTS.values()).issubset(task_ids)
-    assert slate["counts"]["committed_packages"] == 189
+    assert slate["counts"]["committed_packages"] == 196
     assert slate["counts"]["reserve_tasks"] == 4
-    assert slate["counts"]["retired_replaced_tasks"] == 35
+    assert slate["counts"]["retired_replaced_tasks"] == 42
     assert slate["counts"]["provisional_license_tasks"] == 0
     assert Counter(record["domain"] for record in records) == {
         "distributed": 88,

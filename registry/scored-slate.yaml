@@ -25,11 +25,11 @@ allocation_policy:
     distributed: -2
     concurrent: 2
   category_delta:
-    consensus_smr: 0
+    consensus_smr: -1
     byzantine_agreement_broadcast: -2
-    election_membership_clocks_snapshots_termination: -2
-    transactions_storage_replication_consistency: 1
-    reconfiguration_topology_coordination: 1
+    election_membership_clocks_snapshots_termination: 0
+    transactions_storage_replication_consistency: 2
+    reconfiguration_topology_coordination: -1
     mutual_exclusion_locks: 2
     concurrent_data_structures: 1
     scheduling_work_stealing_barriers: 4
@@ -59,7 +59,10 @@ retired_replaced_task_ids:
 - cometbft-light-client-verification
 - cometbft-proposer-based-timestamp
 - crash-fault-folklore-broadcast
+- dfinity-ckbtc
 - dfinity-ledger-archive
+- dfinity-subnet-splitting-v1
+- dfinity-subnet-splitting-v2
 - dijkstra-scholten-termination-checker
 - disruptor-mpmc-apalache
 - disruptor-spmc-apalache
@@ -68,11 +71,15 @@ retired_replaced_task_ids:
 - ewd840-json-trace-export
 - herlihy-wing-prophecy-queue
 - kafka-consumer-group-kip-848
+- kafka-replication-kraft-v3-5
 - kame-chunk-allocation
 - kame-thread-epoch-seqlock-reclamation
+- kraft-pull-raft
+- kraft-with-reconfiguration
 - nonblocking-atomic-commit-state-model
 - paxos-commit-protocol
 - phantom-read-copy-update-memory-safety
+- raft-reconfiguration-add-remove
 - two-phase-commit-protocol
 - wildfire-cache-coherence
 - zookeeper-fast-leader-election
@@ -114,21 +121,28 @@ replacements:
   dijkstra-scholten-termination-checker: serverbox-task-scheduler
   ewd840-json-trace-export: scalene-lock-queue-topology
   kafka-consumer-group-kip-848: scalene-signal-snapshot-safety
+  dfinity-ckbtc: mongodb-range-deletion-secondary-safety
+  dfinity-subnet-splitting-v1: pduarte-vector-clocks
+  dfinity-subnet-splitting-v2: pduarte-refined-gossip
+  kafka-replication-kraft-v3-5: zcash-pre-ai-block-synchronization
+  kraft-pull-raft: venice-leapfrog-divergence-detection
+  kraft-with-reconfiguration: scalecube-self-electing-quorum
+  raft-reconfiguration-add-remove: scalecube-static-lease-election
 counts:
-  committed_packages: 189
+  committed_packages: 196
   scored_tasks: 150
   reserve_tasks: 4
-  retired_replaced_tasks: 35
+  retired_replaced_tasks: 42
   provisional_license_tasks: 0
   by_domain:
     concurrent: 62
     distributed: 88
   by_category:
-    consensus_smr: 20
+    consensus_smr: 19
     byzantine_agreement_broadcast: 10
-    election_membership_clocks_snapshots_termination: 18
-    transactions_storage_replication_consistency: 23
-    reconfiguration_topology_coordination: 17
+    election_membership_clocks_snapshots_termination: 20
+    transactions_storage_replication_consistency: 24
+    reconfiguration_topology_coordination: 15
     mutual_exclusion_locks: 16
     concurrent_data_structures: 15
     scheduling_work_stealing_barriers: 12
@@ -317,11 +331,6 @@ tasks:
   category: transactions_storage_replication_consistency
   manifest_path: breadth-tasks/cosmos-anomalies/breadth-task.yaml
   provisional_license: false
-- task_id: dfinity-ckbtc
-  domain: distributed
-  category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/dfinity-ckbtc/breadth-task.yaml
-  provisional_license: false
 - task_id: dfinity-file-based-lease
   domain: distributed
   category: reconfiguration_topology_coordination
@@ -351,16 +360,6 @@ tasks:
   domain: distributed
   category: transactions_storage_replication_consistency
   manifest_path: breadth-tasks/dfinity-sns-swap/breadth-task.yaml
-  provisional_license: false
-- task_id: dfinity-subnet-splitting-v1
-  domain: distributed
-  category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/dfinity-subnet-splitting-v1/breadth-task.yaml
-  provisional_license: false
-- task_id: dfinity-subnet-splitting-v2
-  domain: distributed
-  category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/dfinity-subnet-splitting-v2/breadth-task.yaml
   provisional_license: false
 - task_id: dijkstra-mutex-four-processors
   domain: concurrent
@@ -452,11 +451,6 @@ tasks:
   category: reconfiguration_topology_coordination
   manifest_path: breadth-tasks/kafka-kraft-kip-996/breadth-task.yaml
   provisional_license: false
-- task_id: kafka-replication-kraft-v3-5
-  domain: distributed
-  category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/kafka-replication-kraft-v3-5/breadth-task.yaml
-  provisional_license: false
 - task_id: kame-atomic-shared-orphan-chain
   domain: concurrent
   category: memory_reclamation
@@ -486,16 +480,6 @@ tasks:
   domain: concurrent
   category: persistent_recoverable_concurrency
   manifest_path: breadth-tasks/kayadb-wal-crash-recovery/breadth-task.yaml
-  provisional_license: false
-- task_id: kraft-pull-raft
-  domain: distributed
-  category: consensus_smr
-  manifest_path: breadth-tasks/kraft-pull-raft/breadth-task.yaml
-  provisional_license: false
-- task_id: kraft-with-reconfiguration
-  domain: distributed
-  category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/kraft-with-reconfiguration/breadth-task.yaml
   provisional_license: false
 - task_id: lamport-bakery-model-checker
   domain: concurrent
@@ -531,6 +515,11 @@ tasks:
   domain: concurrent
   category: memory_reclamation
   manifest_path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/breadth-task.yaml
+  provisional_license: false
+- task_id: mongodb-range-deletion-secondary-safety
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  manifest_path: breadth-tasks/mongodb-range-deletion-secondary-safety/breadth-task.yaml
   provisional_license: false
 - task_id: mpmc-condition-variable-queue
   domain: concurrent
@@ -581,6 +570,16 @@ tasks:
   domain: distributed
   category: consensus_smr
   manifest_path: breadth-tasks/paxos-model-checker/breadth-task.yaml
+  provisional_license: false
+- task_id: pduarte-refined-gossip
+  domain: distributed
+  category: reconfiguration_topology_coordination
+  manifest_path: breadth-tasks/pduarte-refined-gossip/breadth-task.yaml
+  provisional_license: false
+- task_id: pduarte-vector-clocks
+  domain: distributed
+  category: election_membership_clocks_snapshots_termination
+  manifest_path: breadth-tasks/pduarte-vector-clocks/breadth-task.yaml
   provisional_license: false
 - task_id: peter-zeller-reliable-broadcast
   domain: distributed
@@ -647,11 +646,6 @@ tasks:
   category: consensus_smr
   manifest_path: breadth-tasks/raft-and-fsync/breadth-task.yaml
   provisional_license: false
-- task_id: raft-reconfiguration-add-remove
-  domain: distributed
-  category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/raft-reconfiguration-add-remove/breadth-task.yaml
-  provisional_license: false
 - task_id: raft-reconfiguration-joint-consensus
   domain: distributed
   category: reconfiguration_topology_coordination
@@ -706,6 +700,16 @@ tasks:
   domain: distributed
   category: transactions_storage_replication_consistency
   manifest_path: breadth-tasks/saswap-succinct-atomic-swap/breadth-task.yaml
+  provisional_license: false
+- task_id: scalecube-self-electing-quorum
+  domain: distributed
+  category: reconfiguration_topology_coordination
+  manifest_path: breadth-tasks/scalecube-self-electing-quorum/breadth-task.yaml
+  provisional_license: false
+- task_id: scalecube-static-lease-election
+  domain: distributed
+  category: election_membership_clocks_snapshots_termination
+  manifest_path: breadth-tasks/scalecube-static-lease-election/breadth-task.yaml
   provisional_license: false
 - task_id: scalene-lock-queue-topology
   domain: concurrent
@@ -832,6 +836,11 @@ tasks:
   category: election_membership_clocks_snapshots_termination
   manifest_path: breadth-tasks/unreliable-failure-detector/breadth-task.yaml
   provisional_license: false
+- task_id: venice-leapfrog-divergence-detection
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  manifest_path: breadth-tasks/venice-leapfrog-divergence-detection/breadth-task.yaml
+  provisional_license: false
 - task_id: voucher-transaction-lifecycle
   domain: concurrent
   category: concurrent_transactions_misc
@@ -887,6 +896,11 @@ tasks:
   category: election_membership_clocks_snapshots_termination
   manifest_path: breadth-tasks/yoyo-election-without-pruning/breadth-task.yaml
   provisional_license: false
+- task_id: zcash-pre-ai-block-synchronization
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  manifest_path: breadth-tasks/zcash-pre-ai-block-synchronization/breadth-task.yaml
+  provisional_license: false
 hard_pilot:
   purpose: Deterministic early calibration shortlist; it is not a semantic readiness
     set and not a claim that source size predicts task hardness.
@@ -907,25 +921,26 @@ hard_pilot:
     prompt_list_items: 9
     prompt_headings: 11
     prompt_complexity_score: 1415
-    source_tla_loc_rank: 11
+    source_tla_loc_rank: 7
     prompt_complexity_rank: 2
-    rank_sum: 13
+    rank_sum: 9
     selection_reasons:
+    - top_8_source_tla_loc
     - top_8_prompt_complexity
   - pilot_rank: 2
-    task_id: sdp-zero-trust-access-protocol
-    source_root: specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.tla
-    root_tla_loc: 51
-    source_tla_loc: 1369
-    prompt_word_count: 791
-    prompt_list_items: 8
+    task_id: zcash-pre-ai-block-synchronization
+    source_root: p2p.tla
+    root_tla_loc: 1168
+    source_tla_loc: 1364
+    prompt_word_count: 837
+    prompt_list_items: 15
     prompt_headings: 11
-    prompt_complexity_score: 975
-    source_tla_loc_rank: 10
-    prompt_complexity_rank: 14
-    rank_sum: 24
+    prompt_complexity_score: 1105
+    source_tla_loc_rank: 6
+    prompt_complexity_rank: 9
+    rank_sum: 15
     selection_reasons:
-    - combined_rank_fill
+    - top_8_source_tla_loc
   - pilot_rank: 3
     task_id: vsr-revisited
     source_root: vsr-revisited/paper/VSR.tla
@@ -935,13 +950,27 @@ hard_pilot:
     prompt_list_items: 10
     prompt_headings: 11
     prompt_complexity_score: 1276
-    source_tla_loc_rank: 19
+    source_tla_loc_rank: 14
     prompt_complexity_rank: 5
-    rank_sum: 24
+    rank_sum: 19
     selection_reasons:
     - vsr_anchor
     - top_8_prompt_complexity
   - pilot_rank: 4
+    task_id: sdp-zero-trust-access-protocol
+    source_root: specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.tla
+    root_tla_loc: 51
+    source_tla_loc: 1369
+    prompt_word_count: 791
+    prompt_list_items: 8
+    prompt_headings: 11
+    prompt_complexity_score: 975
+    source_tla_loc_rank: 5
+    prompt_complexity_rank: 15
+    rank_sum: 20
+    selection_reasons:
+    - top_8_source_tla_loc
+  - pilot_rank: 5
     task_id: saswap-succinct-atomic-swap
     source_root: MC.tla
     root_tla_loc: 10
@@ -950,25 +979,11 @@ hard_pilot:
     prompt_list_items: 25
     prompt_headings: 12
     prompt_complexity_score: 1426
-    source_tla_loc_rank: 25
+    source_tla_loc_rank: 19
     prompt_complexity_rank: 1
-    rank_sum: 26
+    rank_sum: 20
     selection_reasons:
     - top_8_prompt_complexity
-  - pilot_rank: 5
-    task_id: kafka-replication-kraft-v3-5
-    source_root: kafka_data_replication/kraft/v3.5/kafka_replication_v3_5.tla
-    root_tla_loc: 1359
-    source_tla_loc: 2456
-    prompt_word_count: 638
-    prompt_list_items: 12
-    prompt_headings: 11
-    prompt_complexity_score: 870
-    source_tla_loc_rank: 2
-    prompt_complexity_rank: 25
-    rank_sum: 27
-    selection_reasons:
-    - top_8_source_tla_loc
   - pilot_rank: 6
     task_id: vsr-view-change-incremental-resend
     source_root: vsr-revisited/paper/analysis/01-view-changes/VR_INC_RESEND.tla
@@ -978,9 +993,9 @@ hard_pilot:
     prompt_list_items: 9
     prompt_headings: 11
     prompt_complexity_score: 1283
-    source_tla_loc_rank: 24
+    source_tla_loc_rank: 18
     prompt_complexity_rank: 4
-    rank_sum: 28
+    rank_sum: 22
     selection_reasons:
     - vsr_anchor
     - top_8_prompt_complexity
@@ -993,9 +1008,9 @@ hard_pilot:
     prompt_list_items: 9
     prompt_headings: 11
     prompt_complexity_score: 1140
-    source_tla_loc_rank: 26
+    source_tla_loc_rank: 20
     prompt_complexity_rank: 8
-    rank_sum: 34
+    rank_sum: 28
     selection_reasons:
     - vsr_anchor
     - top_8_prompt_complexity
@@ -1008,9 +1023,9 @@ hard_pilot:
     prompt_list_items: 12
     prompt_headings: 11
     prompt_complexity_score: 881
-    source_tla_loc_rank: 13
-    prompt_complexity_rank: 22
-    rank_sum: 35
+    source_tla_loc_rank: 9
+    prompt_complexity_rank: 24
+    rank_sum: 33
     selection_reasons:
     - combined_rank_fill
   - pilot_rank: 9
@@ -1022,9 +1037,9 @@ hard_pilot:
     prompt_list_items: 12
     prompt_headings: 11
     prompt_complexity_score: 1189
-    source_tla_loc_rank: 32
+    source_tla_loc_rank: 26
     prompt_complexity_rank: 7
-    rank_sum: 39
+    rank_sum: 33
     selection_reasons:
     - top_8_prompt_complexity
   - pilot_rank: 10
@@ -1036,9 +1051,9 @@ hard_pilot:
     prompt_list_items: 13
     prompt_headings: 16
     prompt_complexity_score: 1295
-    source_tla_loc_rank: 38
+    source_tla_loc_rank: 32
     prompt_complexity_rank: 3
-    rank_sum: 41
+    rank_sum: 35
     selection_reasons:
     - top_8_prompt_complexity
   - pilot_rank: 11
@@ -1050,9 +1065,9 @@ hard_pilot:
     prompt_list_items: 6
     prompt_headings: 11
     prompt_complexity_score: 951
-    source_tla_loc_rank: 27
-    prompt_complexity_rank: 15
-    rank_sum: 42
+    source_tla_loc_rank: 21
+    prompt_complexity_rank: 17
+    rank_sum: 38
     selection_reasons:
     - combined_rank_fill
   - pilot_rank: 12
@@ -1064,26 +1079,12 @@ hard_pilot:
     prompt_list_items: 10
     prompt_headings: 11
     prompt_complexity_score: 903
-    source_tla_loc_rank: 28
-    prompt_complexity_rank: 17
-    rank_sum: 45
+    source_tla_loc_rank: 22
+    prompt_complexity_rank: 19
+    rank_sum: 41
     selection_reasons:
     - combined_rank_fill
   - pilot_rank: 13
-    task_id: wasp-asynchronous-verifiable-secret-sharing
-    source_root: packages/gpa/acss/WaspACSS.tla
-    root_tla_loc: 243
-    source_tla_loc: 751
-    prompt_word_count: 812
-    prompt_list_items: 0
-    prompt_headings: 11
-    prompt_complexity_score: 900
-    source_tla_loc_rank: 29
-    prompt_complexity_rank: 18
-    rank_sum: 47
-    selection_reasons:
-    - combined_rank_fill
-  - pilot_rank: 14
     task_id: linux-qspinlock
     source_root: qspinlock.tla
     root_tla_loc: 614
@@ -1092,26 +1093,26 @@ hard_pilot:
     prompt_list_items: 9
     prompt_headings: 11
     prompt_complexity_score: 1270
-    source_tla_loc_rank: 41
+    source_tla_loc_rank: 35
     prompt_complexity_rank: 6
-    rank_sum: 47
+    rank_sum: 41
     selection_reasons:
     - top_8_prompt_complexity
-  - pilot_rank: 15
-    task_id: dfinity-ckbtc
-    source_root: tla/ckbtc/Ck_BTC.tla
-    root_tla_loc: 1420
-    source_tla_loc: 2076
-    prompt_word_count: 504
-    prompt_list_items: 12
+  - pilot_rank: 14
+    task_id: wasp-asynchronous-verifiable-secret-sharing
+    source_root: packages/gpa/acss/WaspACSS.tla
+    root_tla_loc: 243
+    source_tla_loc: 751
+    prompt_word_count: 812
+    prompt_list_items: 0
     prompt_headings: 11
-    prompt_complexity_score: 736
-    source_tla_loc_rank: 3
-    prompt_complexity_rank: 48
-    rank_sum: 51
+    prompt_complexity_score: 900
+    source_tla_loc_rank: 23
+    prompt_complexity_rank: 20
+    rank_sum: 43
     selection_reasons:
-    - top_8_source_tla_loc
-  - pilot_rank: 16
+    - combined_rank_fill
+  - pilot_rank: 15
     task_id: azure-bufferpool-singleflight-recovery
     source_root: cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
     root_tla_loc: 688
@@ -1120,12 +1121,12 @@ hard_pilot:
     prompt_list_items: 12
     prompt_headings: 11
     prompt_complexity_score: 894
-    source_tla_loc_rank: 31
-    prompt_complexity_rank: 20
-    rank_sum: 51
+    source_tla_loc_rank: 25
+    prompt_complexity_rank: 22
+    rank_sum: 47
     selection_reasons:
     - combined_rank_fill
-  - pilot_rank: 17
+  - pilot_rank: 16
     task_id: dfinity-governance-ledger
     source_root: tla/governance-ledger/Governance_TLC.tla
     root_tla_loc: 17
@@ -1134,12 +1135,12 @@ hard_pilot:
     prompt_list_items: 12
     prompt_headings: 11
     prompt_complexity_score: 736
-    source_tla_loc_rank: 7
-    prompt_complexity_rank: 49
-    rank_sum: 56
+    source_tla_loc_rank: 2
+    prompt_complexity_rank: 50
+    rank_sum: 52
     selection_reasons:
     - top_8_source_tla_loc
-  - pilot_rank: 18
+  - pilot_rank: 17
     task_id: fortress-rollback-input-queue
     source_root: specs/tla/InputQueue.tla
     root_tla_loc: 525
@@ -1148,12 +1149,12 @@ hard_pilot:
     prompt_list_items: 6
     prompt_headings: 11
     prompt_complexity_score: 983
-    source_tla_loc_rank: 52
-    prompt_complexity_rank: 13
-    rank_sum: 65
+    source_tla_loc_rank: 46
+    prompt_complexity_rank: 14
+    rank_sum: 60
     selection_reasons:
     - combined_rank_fill
-  - pilot_rank: 19
+  - pilot_rank: 18
     task_id: dfinity-sns-swap
     source_root: tla/sns-swap/Swap.tla
     root_tla_loc: 905
@@ -1162,12 +1163,54 @@ hard_pilot:
     prompt_list_items: 12
     prompt_headings: 11
     prompt_complexity_score: 703
-    source_tla_loc_rank: 8
-    prompt_complexity_rank: 60
-    rank_sum: 68
+    source_tla_loc_rank: 3
+    prompt_complexity_rank: 61
+    rank_sum: 64
     selection_reasons:
     - top_8_source_tla_loc
+  - pilot_rank: 19
+    task_id: authenticated-byzantine-broadcast
+    source_root: specifications/bcastByz/bcastByz.tla
+    root_tla_loc: 1146
+    source_tla_loc: 1146
+    prompt_word_count: 553
+    prompt_list_items: 7
+    prompt_headings: 11
+    prompt_complexity_score: 725
+    source_tla_loc_rank: 12
+    prompt_complexity_rank: 54
+    rank_sum: 66
+    selection_reasons:
+    - combined_rank_fill
   - pilot_rank: 20
+    task_id: nonblocking-atomic-commit
+    source_root: specifications/acp/ACP_NB_TLC.tla
+    root_tla_loc: 18
+    source_tla_loc: 597
+    prompt_word_count: 599
+    prompt_list_items: 11
+    prompt_headings: 11
+    prompt_complexity_score: 819
+    source_tla_loc_rank: 36
+    prompt_complexity_rank: 33
+    rank_sum: 69
+    selection_reasons:
+    - combined_rank_fill
+  - pilot_rank: 21
+    task_id: venice-leapfrog-divergence-detection
+    source_root: specs/TLA+/LeapFrog/MCleapfrog.tla
+    root_tla_loc: 17
+    source_tla_loc: 458
+    prompt_word_count: 777
+    prompt_list_items: 8
+    prompt_headings: 11
+    prompt_complexity_score: 961
+    source_tla_loc_rank: 54
+    prompt_complexity_rank: 16
+    rank_sum: 70
+    selection_reasons:
+    - combined_rank_fill
+  - pilot_rank: 22
     task_id: byzantine-paxos-consistency-proof
     source_root: specifications/byzpaxos/BPConProof.tla
     root_tla_loc: 2173
@@ -1177,63 +1220,35 @@ hard_pilot:
     prompt_headings: 11
     prompt_complexity_score: 660
     source_tla_loc_rank: 1
-    prompt_complexity_rank: 68
-    rank_sum: 69
-    selection_reasons:
-    - top_8_source_tla_loc
-  - pilot_rank: 21
-    task_id: authenticated-byzantine-broadcast
-    source_root: specifications/bcastByz/bcastByz.tla
-    root_tla_loc: 1146
-    source_tla_loc: 1146
-    prompt_word_count: 553
-    prompt_list_items: 7
-    prompt_headings: 11
-    prompt_complexity_score: 725
-    source_tla_loc_rank: 16
-    prompt_complexity_rank: 53
-    rank_sum: 69
-    selection_reasons:
-    - combined_rank_fill
-  - pilot_rank: 22
-    task_id: kraft-with-reconfiguration
-    source_root: specifications/pull-raft/KRaftWithReconfig.tla
-    root_tla_loc: 1919
-    source_tla_loc: 2008
-    prompt_word_count: 291
-    prompt_list_items: 0
-    prompt_headings: 11
-    prompt_complexity_score: 379
-    source_tla_loc_rank: 4
-    prompt_complexity_rank: 141
-    rank_sum: 145
+    prompt_complexity_rank: 70
+    rank_sum: 71
     selection_reasons:
     - top_8_source_tla_loc
   - pilot_rank: 23
-    task_id: dfinity-subnet-splitting-v2
-    source_root: tla/subnet-splitting-v2/Subnet_Splitting_v2.tla
-    root_tla_loc: 393
-    source_tla_loc: 1849
-    prompt_word_count: 290
-    prompt_list_items: 0
+    task_id: cosmos-anomalies
+    source_root: simple-model/AnomaliesCosmosDB.tla
+    root_tla_loc: 490
+    source_tla_loc: 1427
+    prompt_word_count: 445
+    prompt_list_items: 10
     prompt_headings: 11
-    prompt_complexity_score: 378
-    source_tla_loc_rank: 6
-    prompt_complexity_rank: 143
-    rank_sum: 149
+    prompt_complexity_score: 653
+    source_tla_loc_rank: 4
+    prompt_complexity_rank: 72
+    rank_sum: 76
     selection_reasons:
     - top_8_source_tla_loc
   - pilot_rank: 24
-    task_id: dfinity-subnet-splitting-v1
-    source_root: tla/subnet-splitting/Subnet_Splitting.tla
-    root_tla_loc: 1015
-    source_tla_loc: 1925
-    prompt_word_count: 267
+    task_id: kafka-kraft-kip-996
+    source_root: kraft/kip_996/kraft_kip_996.tla
+    root_tla_loc: 1340
+    source_tla_loc: 1340
+    prompt_word_count: 433
     prompt_list_items: 0
     prompt_headings: 11
-    prompt_complexity_score: 355
-    source_tla_loc_rank: 5
-    prompt_complexity_rank: 145
-    rank_sum: 150
+    prompt_complexity_score: 521
+    source_tla_loc_rank: 8
+    prompt_complexity_rank: 112
+    rank_sum: 120
     selection_reasons:
     - top_8_source_tla_loc

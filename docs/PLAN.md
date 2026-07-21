@@ -30,9 +30,9 @@ The planned release contains:
 - three independent pass@1 runs per task as the official measurement;
 - pass@3 and gate-level diagnostics as secondary measurements.
 
-The breadth registry now contains 189 upstream-derived packages. The scored
+The breadth registry now contains 196 upstream-derived packages. The scored
 slate selects exactly 150: 88 distributed and 62 concurrent tasks. Four
-packages are reserves and 35 replaced packages remain only as audit history.
+packages are reserves and 42 replaced packages remain only as audit history.
 The selection differs from the initial 90/60 target by two tasks in each
 direction. This readiness-first change removed every unlicensed or
 source-ineligible placeholder, including
@@ -1203,8 +1203,9 @@ the entire benchmark is finished.
   and Venice LeapFrog divergence detection. The two Scalecube surfaces count
   as one lineage. Direct Raft, Chatmail membership, Venice leader-follower,
   and Raft LeaseGuard sources exceeded the unchanged 600-second limit and were
-  rejected without reducing their upstream scopes. These candidates do not
-  reduce the 12 replacement slots until they are imported and validated.
+  rejected without reducing their upstream scopes. At audit time these
+  candidates did not reduce the 12 replacement slots because they were not
+  yet imported and validated.
 - [x] Import the pre-AI Zcash block-synchronization candidate with its exact
   MIT-licensed root, three dependencies, finite config, README, and source
   hashes. The simple diagnostic passes package, SANY, TLC, required API,
@@ -1226,6 +1227,13 @@ the entire benchmark is finished.
   anchor with all seven declared actions observed; Venice explores 52,917
   distinct states with both declared actions observed. Semantic binding and
   scored-slate placement remain TODOs.
+- [x] Insert all seven fresh imports into the exact 150-task scored slate.
+  They replace three invalid Dfinity configurations, Kafka replication,
+  Kraft pull-Raft, Kraft reconfiguration, and Raft add/remove reconfiguration.
+  The slate now selects 150 of 196 committed packages, retains four reserves,
+  and records 42 retired packages. The domain allocation remains 88
+  distributed and 62 concurrent tasks. Semantic lifecycle counts are refreshed
+  only after this slate revision is committed.
 - [x] The fast-fill phase is complete: all 150 selected tasks are source-ready
   and all source-ineligible placeholders are replaced. Run the first complete
   pass@1 immediately after all exact semantic bindings are validated, and
