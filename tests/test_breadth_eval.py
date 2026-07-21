@@ -169,16 +169,20 @@ def test_smoke_runs_sany_and_all_declared_configs(
     manifest = _package(tmp_path, status="prompt_ready")
     toolchain = FakeToolchain(_make_pinned_jar(tmp_path, monkeypatch))
 
-    result = smoke_breadth_task(manifest, toolchain, timeout_seconds=17)
+    result = smoke_breadth_task(
+        manifest, toolchain, timeout_seconds=17, workers=8
+    )
 
     assert result["diagnostic_passed"] is True
     assert result["official_pass"] is None
     assert result["semantic_score"] is None
     assert result["execution_attempted"] is True
     assert [call[0] for call in toolchain.calls] == ["sany", "tlc"]
-    assert toolchain.calls[1][2:] == (17, 1)
+    assert toolchain.calls[1][2:] == (17, 8)
     assert toolchain.coverage_calls == [True]
     assert result["tlc"][0]["config"] == "spec/Protocol.cfg"
+    assert result["limits"]["workers"] == 8
+    assert result["limits"]["max_heap_mb"] is None
     assert result["gates"] == {
         "package": True,
         "sany": True,

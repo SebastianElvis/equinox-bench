@@ -126,6 +126,8 @@ def _parser() -> argparse.ArgumentParser:
     smoke_breadth.add_argument(
         "--timeout-seconds", type=int, default=DEFAULT_TIMEOUT_SECONDS
     )
+    smoke_breadth.add_argument("--workers", type=int, default=1)
+    smoke_breadth.add_argument("--max-heap-gb", type=int)
     smoke_breadth.add_argument("--output", type=Path)
 
     diagnose_candidate = sub.add_parser("diagnose-breadth-candidate")
@@ -417,10 +419,11 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "smoke-breadth-task":
             result = smoke_breadth_task(
                 args.manifest,
-                pinned_toolchain(args.jar),
+                pinned_toolchain(args.jar, max_heap_gb=args.max_heap_gb),
                 package_root=args.root,
                 configs=args.config,
                 timeout_seconds=args.timeout_seconds,
+                workers=args.workers,
             )
             text = dump_json(result, args.output)
             if args.output is None:

@@ -43,7 +43,14 @@ def sany_succeeded(result: ProcessResult) -> bool:
 
 
 class TlaToolchain:
-    def __init__(self, jar: Path | None = None, java: str = "java") -> None:
+    def __init__(
+        self,
+        jar: Path | None = None,
+        java: str = "java",
+        max_heap_mb: int | None = None,
+    ) -> None:
+        if max_heap_mb is not None and max_heap_mb < 256:
+            raise ValueError("max_heap_mb must be at least 256")
         configured = jar or (Path(os.environ["TLAPLUS_JAR"]) if "TLAPLUS_JAR" in os.environ else None)
         if configured is None:
             local = Path("tools/tla2tools.jar")
@@ -54,9 +61,11 @@ class TlaToolchain:
             )
         self.jar = configured.resolve()
         self.java = java
+        self.max_heap_mb = max_heap_mb
 
     def _run(self, args: list[str], cwd: Path, timeout: int) -> ProcessResult:
-        command = [self.java, "-cp", str(self.jar), *args]
+        heap = [f"-Xmx{self.max_heap_mb}m"] if self.max_heap_mb is not None else []
+        command = [self.java, *heap, "-cp", str(self.jar), *args]
         started = time.monotonic()
         env = {
             "PATH": os.environ.get("PATH", ""),

@@ -245,6 +245,7 @@ def smoke_breadth_task(
     package_root: Path | None = None,
     configs: list[str] | None = None,
     timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
+    workers: int = 1,
 ) -> dict[str, Any]:
     """Parse and execute a byte-verified upstream artifact.
 
@@ -253,6 +254,8 @@ def smoke_breadth_task(
     """
 
     _validate_timeout(timeout_seconds)
+    if not 1 <= workers <= 8:
+        raise ValueError("workers must be between 1 and 8")
     root = (package_root or manifest_path.parent).resolve()
     task, validation = validate_breadth_task(manifest_path, package_root=root)
     attestation = _jar_attestation(toolchain)
@@ -292,7 +295,7 @@ def smoke_breadth_task(
                     work,
                     config_name,
                     timeout_seconds,
-                    workers=1,
+                    workers=workers,
                     coverage=True,
                 )
                 runs.append(
@@ -325,7 +328,8 @@ def smoke_breadth_task(
         "limits": {
             "sany_timeout_seconds": min(60, timeout_seconds),
             "tlc_timeout_seconds_per_config": timeout_seconds,
-            "workers": 1,
+            "workers": workers,
+            "max_heap_mb": getattr(toolchain, "max_heap_mb", None),
             "configs": selected_configs,
         },
         "sany": _process_summary(sany, passed=sany_ok),
@@ -500,9 +504,16 @@ def diagnose_breadth_candidate(
     }
 
 
-def pinned_toolchain(jar: Path | None = None) -> TlaToolchain:
+def pinned_toolchain(
+    jar: Path | None = None, *, max_heap_gb: int | None = None
+) -> TlaToolchain:
     """Create and attest the local toolchain before starting diagnostics."""
 
-    toolchain = TlaToolchain(jar)
+    if max_heap_gb is not None and not 1 <= max_heap_gb <= 16:
+        raise ValueError("max_heap_gb must be between 1 and 16")
+    toolchain = TlaToolchain(
+        jar,
+        max_heap_mb=None if max_heap_gb is None else max_heap_gb * 1024,
+    )
     _jar_attestation(toolchain)
     return toolchain

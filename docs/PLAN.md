@@ -471,6 +471,14 @@ tool use, and package completion. It is not a correctness oracle: vacuous,
 over-permissive, or over-restrictive specifications can pass it. Therefore its
 results must never be mixed with the official semantic pass rate.
 
+Construction-time source diagnostics use a generous resource profile: one
+task at a time, 8 TLC workers, a 16 GiB Java heap, and up to 10 minutes for
+each declared finite configuration. This profile prevents evaluator resource
+pressure from looking like a source defect. The diagnostic report records the
+effective limits. These limits do not replace the smaller, task-specific
+official limits. Official limits are frozen only after exact semantic binding
+and runtime calibration.
+
 Calibration is tracked per task in the generated
 [`semantic-readiness.yaml`](../registry/semantic-readiness.yaml) registry. State
 definitions and update rules are documented in
@@ -711,6 +719,9 @@ the entire benchmark is finished.
   execution success with semantic correctness.
 - [x] Candidate build/execution diagnostic reports `official_pass: null` and
   `semantic_score: null` until a task has authoritative conformance tests.
+- [x] Source diagnostics accept and record a generous construction profile of
+  8 TLC workers, a 16 GiB Java heap, and a 10-minute per-configuration timeout.
+  High-memory source runs are serialized to avoid cross-task memory pressure.
 - [ ] Evaluator image published to a remote immutable registry.
 - [ ] Clean-checkout end-to-end release rehearsal completed.
 
