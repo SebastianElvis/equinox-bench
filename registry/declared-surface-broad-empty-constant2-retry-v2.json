@@ -1,0 +1,419 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": false,
+    "audited_config_binding_retry": true,
+    "audited_configured_spec_alias_retry": false,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "configured_spec_alias_policy": "disabled",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-21",
+  "official_pass": null,
+  "probe_version": "declared-surface-broad-empty-constant2-retry-v2",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "4cae17c77067f00c7f3369b43ecef58eb7d02735cdf8e6a996b4ab4ba35d5938",
+    "classification": "high_confidence_declared_surface",
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "frozen_input": "registry/declared-surface-broad-empty-constant2-unbound-v1.json",
+    "frozen_input_sha256": "b077559aa35f0c7b32c05b350d18485093b08f6041575acc546af22653278509",
+    "frozen_task_ids": [
+      "dijkstra-mutual-exclusion"
+    ],
+    "init_next_resolution_policy": "textual_root_definitions_only",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "high_confidence_declared_surface_only"
+  },
+  "summary": {
+    "by_classification": {
+      "pass": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "classification": "pass",
+      "config_binding_evidence": {
+        "assignments": [
+          {
+            "assigned_operator": "const_1293897152927428000",
+            "config_line": 8,
+            "config_text": "Proc <- const_1293897152927428000",
+            "kind": "exported_constant_substitution",
+            "lhs_resolution": {
+              "kind": "reachable_constant_declaration",
+              "module": "DijkstraMutex",
+              "public_extends_closure": true,
+              "source_line": 51,
+              "source_path": "breadth-tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/DijkstraMutex.tla",
+              "source_text": "CONSTANT Proc"
+            },
+            "name": "Proc",
+            "nullary": true,
+            "single_line": false,
+            "target_expression": "{p1, p2, p3}",
+            "target_line": 10,
+            "target_module": "MC",
+            "target_path": "breadth-tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.tla",
+            "target_text": "const_1293897152927428000 =="
+          },
+          {
+            "assigned_value": "defaultInitValue",
+            "config_line": 10,
+            "config_text": "CONSTANT defaultInitValue = defaultInitValue",
+            "declaration_line": 97,
+            "declaration_module": "DijkstraMutex",
+            "declaration_path": "breadth-tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/DijkstraMutex.tla",
+            "declaration_text": "CONSTANT defaultInitValue",
+            "kind": "directly_extended_constant",
+            "name": "defaultInitValue"
+          },
+          {
+            "assigned_value": "b",
+            "declaration_line": 98,
+            "declaration_module": "DijkstraMutex",
+            "declaration_path": "breadth-tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/DijkstraMutex.tla",
+            "declaration_text": "VARIABLES b, c, k, pc, temp",
+            "kind": "directly_extended_variable",
+            "name": "b"
+          },
+          {
+            "assigned_value": "c",
+            "declaration_line": 98,
+            "declaration_module": "DijkstraMutex",
+            "declaration_path": "breadth-tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/DijkstraMutex.tla",
+            "declaration_text": "VARIABLES b, c, k, pc, temp",
+            "kind": "directly_extended_variable",
+            "name": "c"
+          },
+          {
+            "assigned_value": "k",
+            "declaration_line": 98,
+            "declaration_module": "DijkstraMutex",
+            "declaration_path": "breadth-tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/DijkstraMutex.tla",
+            "declaration_text": "VARIABLES b, c, k, pc, temp",
+            "kind": "directly_extended_variable",
+            "name": "k"
+          },
+          {
+            "assigned_value": "pc",
+            "declaration_line": 98,
+            "declaration_module": "DijkstraMutex",
+            "declaration_path": "breadth-tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/DijkstraMutex.tla",
+            "declaration_text": "VARIABLES b, c, k, pc, temp",
+            "kind": "directly_extended_variable",
+            "name": "pc"
+          },
+          {
+            "assigned_value": "temp",
+            "declaration_line": 98,
+            "declaration_module": "DijkstraMutex",
+            "declaration_path": "breadth-tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/DijkstraMutex.tla",
+            "declaration_text": "VARIABLES b, c, k, pc, temp",
+            "kind": "directly_extended_variable",
+            "name": "temp"
+          }
+        ],
+        "config_local_path": "upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.cfg",
+        "config_sha256": "63ab878b931a5e20e455805d08ea5e0e8acf54429041a6b3667713fba71237c4",
+        "direct_local_modules": [
+          {
+            "module": "DijkstraMutex",
+            "source_path": "breadth-tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/DijkstraMutex.tla",
+            "source_sha256": "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d"
+          }
+        ],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "MC",
+            "source_path": "breadth-tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.tla",
+            "source_sha256": "592100b6baef4ec24cca79c97bdb5c7b83e7f7b7f2174b7a12a3591c69a6786c"
+          },
+          {
+            "module": "DijkstraMutex",
+            "source_path": "breadth-tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/DijkstraMutex.tla",
+            "source_sha256": "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d"
+          }
+        ],
+        "root_operator_environment": {
+          "module": "MC",
+          "operators": [
+            {
+              "expression": "{p1, p2, p3}",
+              "name": "const_1293897152927428000",
+              "parameters": []
+            }
+          ],
+          "source_path": "breadth-tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.tla",
+          "source_sha256": "592100b6baef4ec24cca79c97bdb5c7b83e7f7b7f2174b7a12a3591c69a6786c"
+        },
+        "scanned_local_modules": [
+          {
+            "module": "DijkstraMutex",
+            "source_path": "breadth-tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/DijkstraMutex.tla",
+            "source_sha256": "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d"
+          },
+          {
+            "module": "MC",
+            "source_path": "breadth-tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.tla",
+            "source_sha256": "592100b6baef4ec24cca79c97bdb5c7b83e7f7b7f2174b7a12a3591c69a6786c"
+          }
+        ],
+        "source_path": "breadth-tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.tla",
+        "source_sha256": "592100b6baef4ec24cca79c97bdb5c7b83e7f7b7f2174b7a12a3591c69a6786c"
+      },
+      "config_local_path": "upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_operators": {
+        "const_1293897152927428000": "{p1, p2, p3}"
+      },
+      "config_scope_substitutions": {},
+      "config_sha256": "63ab878b931a5e20e455805d08ea5e0e8acf54429041a6b3667713fba71237c4",
+      "config_upstream_path": "specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.cfg",
+      "constants": [
+        "p1",
+        "p2",
+        "p3",
+        "defaultInitValue"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": 54,
+          "distinct_states": 90882,
+          "duration_seconds": 2.2099362930000552,
+          "states_generated": 373692,
+          "verdict": "pass"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": 54,
+          "distinct_states": 90882,
+          "duration_seconds": 2.3987647090000337,
+          "states_generated": 373692,
+          "verdict": "pass"
+        }
+      },
+      "docker_returncode": 0,
+      "domain": "concurrent",
+      "error": null,
+      "exported_constant_substitutions": {
+        "Proc": "const_1293897152927428000"
+      },
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 12,
+        "candidate_sha256": "a5acdba7d9ee4872132f5720279dfe4e4e7e60dc97836558b508abd1971cda59",
+        "from": "MC",
+        "reversible_header_only": true,
+        "source_sha256": "592100b6baef4ec24cca79c97bdb5c7b83e7f7b7f2174b7a12a3591c69a6786c",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {
+        "defaultInitValue": "defaultInitValue"
+      },
+      "inherited_variable_bindings": {
+        "b": "b",
+        "c": "c",
+        "k": "k",
+        "pc": "pc",
+        "temp": "temp"
+      },
+      "init_next_operator_evidence": {
+        "manifest": {
+          "path": "breadth-tasks/dijkstra-mutual-exclusion/breadth-task.yaml",
+          "sha256": "6dd3fd76e1541dbe09059f7b02095952569606842190a7048d7ccc30c7756d42"
+        },
+        "mode": "source_grounded_sany_operator_export_v1",
+        "module_closure": [
+          {
+            "bytes": 18106,
+            "local_path": "breadth-tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/DijkstraMutex.tla",
+            "module": "DijkstraMutex",
+            "sha256": "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d"
+          },
+          {
+            "bytes": 653,
+            "local_path": "breadth-tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.tla",
+            "module": "MC",
+            "sha256": "592100b6baef4ec24cca79c97bdb5c7b83e7f7b7f2174b7a12a3591c69a6786c"
+          }
+        ],
+        "operators": {
+          "init": {
+            "export_alias": "ExportedInit",
+            "name": "Init",
+            "preflight_reference": "Init"
+          },
+          "next": {
+            "export_alias": "ExportedNext",
+            "name": "Next",
+            "preflight_reference": "Next"
+          }
+        },
+        "passed": true,
+        "preflight_module": {
+          "module": "SemanticOperatorExportPreflight",
+          "sha256": "6f8b49e527dc3bc38ed64d9662a5ca2ade0c20ec9f369a76e93b589fe99da526"
+        },
+        "result": {
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "1cbd47b0fa0c2dd355a4455ee1f66b2f4a80c7990c652b19e5384ef3c7bfbd4d",
+          "timed_out": false
+        },
+        "root": {
+          "module": "MC",
+          "source_path": "breadth-tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.tla",
+          "source_sha256": "592100b6baef4ec24cca79c97bdb5c7b83e7f7b7f2174b7a12a3591c69a6786c"
+        },
+        "state_variables": {
+          "declarations": [
+            {
+              "declaration_line": 98,
+              "declaration_module": "DijkstraMutex",
+              "declaration_path": "breadth-tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/DijkstraMutex.tla",
+              "declaration_sha256": "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d",
+              "declaration_text": "VARIABLES b, c, k, pc, temp",
+              "export_path": [
+                {
+                  "from": "MC",
+                  "kind": "EXTENDS",
+                  "to": "DijkstraMutex"
+                }
+              ],
+              "name": "b"
+            },
+            {
+              "declaration_line": 98,
+              "declaration_module": "DijkstraMutex",
+              "declaration_path": "breadth-tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/DijkstraMutex.tla",
+              "declaration_sha256": "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d",
+              "declaration_text": "VARIABLES b, c, k, pc, temp",
+              "export_path": [
+                {
+                  "from": "MC",
+                  "kind": "EXTENDS",
+                  "to": "DijkstraMutex"
+                }
+              ],
+              "name": "c"
+            },
+            {
+              "declaration_line": 98,
+              "declaration_module": "DijkstraMutex",
+              "declaration_path": "breadth-tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/DijkstraMutex.tla",
+              "declaration_sha256": "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d",
+              "declaration_text": "VARIABLES b, c, k, pc, temp",
+              "export_path": [
+                {
+                  "from": "MC",
+                  "kind": "EXTENDS",
+                  "to": "DijkstraMutex"
+                }
+              ],
+              "name": "k"
+            },
+            {
+              "declaration_line": 98,
+              "declaration_module": "DijkstraMutex",
+              "declaration_path": "breadth-tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/DijkstraMutex.tla",
+              "declaration_sha256": "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d",
+              "declaration_text": "VARIABLES b, c, k, pc, temp",
+              "export_path": [
+                {
+                  "from": "MC",
+                  "kind": "EXTENDS",
+                  "to": "DijkstraMutex"
+                }
+              ],
+              "name": "pc"
+            },
+            {
+              "declaration_line": 98,
+              "declaration_module": "DijkstraMutex",
+              "declaration_path": "breadth-tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/DijkstraMutex.tla",
+              "declaration_sha256": "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d",
+              "declaration_text": "VARIABLES b, c, k, pc, temp",
+              "export_path": [
+                {
+                  "from": "MC",
+                  "kind": "EXTENDS",
+                  "to": "DijkstraMutex"
+                }
+              ],
+              "name": "temp"
+            }
+          ],
+          "mode": "source_dependency_closure_exported_state_v1",
+          "names": [
+            "b",
+            "c",
+            "k",
+            "pc",
+            "temp"
+          ]
+        },
+        "toolchain": {
+          "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+          "sany_class": "tla2sany.SANY"
+        }
+      },
+      "manifest_path": "breadth-tasks/dijkstra-mutual-exclusion/breadth-task.yaml",
+      "module_name": "MC",
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 18,
+      "package_path": "breadth-tasks/dijkstra-mutual-exclusion",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANTS\np1 = p1\np2 = p2\np3 = p3\n\\* MV CONSTANT definitions\nCONSTANT\nProc <- const_1293897152927428000\n\\* CONSTANT declarations\nCONSTANT defaultInitValue = defaultInitValue\n\\* SPECIFICATION definition",
+        "constants_only_sha256": "5208b690bc0ce15f9fe99d78e1dc7958a70579a981236205b06926468e7c6073",
+        "source_config_local_path": "upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.cfg",
+        "source_config_sha256": "63ab878b931a5e20e455805d08ea5e0e8acf54429041a6b3667713fba71237c4",
+        "source_config_upstream_path": "specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": true,
+      "semantic_pass": true,
+      "source_bytes": 653,
+      "source_path": "breadth-tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.tla",
+      "source_sha256": "592100b6baef4ec24cca79c97bdb5c7b83e7f7b7f2174b7a12a3591c69a6786c",
+      "task_id": "dijkstra-mutual-exclusion",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "b",
+        "c",
+        "k",
+        "pc",
+        "temp"
+      ]
+    }
+  ]
+}

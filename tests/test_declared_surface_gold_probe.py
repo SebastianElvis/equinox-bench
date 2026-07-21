@@ -881,15 +881,94 @@ def test_tracked_toolbox_binding_retries_reach_next_audited_gap() -> None:
             [name, declaration["arity"]]
             for name, declaration in declarations.items()
         ] == frozen["recovered_constant_signatures"]
-        with pytest.raises(
-            ValueError,
-            match=(
-                "exported operator substitution target must be one "
-                rf"single-line definition: {helper}"
-            ),
-        ):
-            module.infer_audited_config_bindings(task)
-        assert frozen["next_blocker"].endswith(helper)
+        assert frozen["next_blocker"] == (
+            "exported operator substitution target must be one single-line "
+            f"definition: {helper}"
+        )
+
+
+def test_tracked_toolbox_bindings_accept_exact_finite_helpers() -> None:
+    module = probe_module()
+    cases = {
+        (
+            "registry/declared-surface-broad-empty-constant-unbound-v1.json",
+            "dijkstra-mutex-four-processors",
+        ): {"Proc": "const_1293897507996435000"},
+        (
+            "registry/declared-surface-broad-empty-constant2-unbound-v1.json",
+            "dijkstra-mutual-exclusion",
+        ): {"Proc": "const_1293897152927428000"},
+        (
+            "registry/declared-surface-broad-empty-constant3-unbound-v1.json",
+            "ewd687a-diffusing-termination",
+        ): {
+            "Edges": "const_1633116534008311000",
+            "Leader": "const_1633116534008312000",
+            "Procs": "const_1633116534008310000",
+        },
+    }
+    for (report_path, task_id), expected in cases.items():
+        report = json.loads((ROOT / report_path).read_text(encoding="utf-8"))
+        task = next(item for item in report["tasks"] if item["task_id"] == task_id)
+        bindings, evidence = module.infer_audited_config_bindings(task)
+        assert bindings["exported_constant_substitutions"] == expected
+        entries = [
+            item
+            for item in evidence["assignments"]
+            if item["kind"] == "exported_constant_substitution"
+        ]
+        assert {item["name"] for item in entries} == set(expected)
+        assert all(item["single_line"] is False for item in entries)
+        assert all(
+            module._toolbox_finite_expression(item["target_expression"])
+            for item in entries
+        )
+
+
+def test_tracked_toolbox_semantic_retry_reports() -> None:
+    module = probe_module()
+    expected = {
+        "registry/declared-surface-broad-empty-constant-retry-v2.json": (
+            "dijkstra-mutex-four-processors",
+            "timeout",
+            None,
+        ),
+        "registry/declared-surface-broad-empty-constant2-retry-v2.json": (
+            "dijkstra-mutual-exclusion",
+            "pass",
+            (373692, 90882, 54),
+        ),
+        "registry/declared-surface-broad-empty-constant3-retry-v2.json": (
+            "ewd687a-diffusing-termination",
+            "timeout",
+            None,
+        ),
+    }
+    for report_path, (task_id, classification, counts) in expected.items():
+        report = json.loads((ROOT / report_path).read_text(encoding="utf-8"))
+        module.validate_report(report)
+        assert report["official_pass"] is None
+        assert report["summary"] == {
+            "tasks": 1,
+            "by_classification": {classification: 1},
+        }
+        task = report["tasks"][0]
+        assert task["task_id"] == task_id
+        assert task["classification"] == classification
+        if counts is not None:
+            assert task["semantic_pass"] is True
+            for direction in task["directions"].values():
+                assert (
+                    direction["states_generated"],
+                    direction["distinct_states"],
+                    direction["depth"],
+                ) == counts
+        else:
+            assert task["semantic_equivalence_assessed"] is False
+            assert all(
+                direction["duration_seconds"] >= 60
+                for direction in task["directions"].values()
+            )
 
 
 def test_audited_config_binding_retry_rejects_unknown_compound_value(

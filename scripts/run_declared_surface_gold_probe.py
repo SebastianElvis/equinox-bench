@@ -865,7 +865,7 @@ def _root_operator_definitions(source_text: str) -> dict[str, list[dict[str, Any
 
 
 def _root_nullary_operator_expressions(source_text: str) -> dict[str, str]:
-    """Recover exact outer-module nullary bodies with indented continuations."""
+    """Recover conservative exact bodies of unique outer nullary operators."""
 
     definitions = _root_operator_definitions(source_text)
     original = source_text.splitlines()
@@ -1916,12 +1916,21 @@ def infer_audited_config_bindings(
             target_match = re.fullmatch(
                 rf"{re.escape(target_name)}\s*==\s*(.+)", target["text"]
             )
-            if target_match is None:
+            single_line = target_match is not None
+            if target_match is not None:
+                expression = target_match.group(1).strip()
+            elif (
+                target["module"] == probe["module_name"]
+                and target["source_path"] == probe["source_path"]
+                and target_name in root_expressions
+                and _toolbox_finite_expression(root_expressions[target_name])
+            ):
+                expression = root_expressions[target_name]
+            else:
                 raise ValueError(
                     f"{probe['task_id']}: exported operator substitution target "
-                    f"must be one single-line definition: {target_name}"
+                    f"must be one auditable finite definition: {target_name}"
                 )
-            expression = target_match.group(1).strip()
             identifiers = set(
                 re.findall(r"\b[A-Za-z][A-Za-z0-9_]*\b", expression)
             )
@@ -2021,7 +2030,7 @@ def infer_audited_config_bindings(
                     "target_line": target["line"],
                     "target_text": target["text"],
                     "target_expression": expression,
-                    "single_line": True,
+                    "single_line": single_line,
                     "nullary": True,
                 }
             )
