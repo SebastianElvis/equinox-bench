@@ -17,12 +17,12 @@ disposition_classes:
   - replace_source_defect
   - tool_incompatible
 summary:
-  non_clean_tasks: 55
+  non_clean_tasks: 49
   expected_counterexample: 5
   general_adapter_pending: 16
   high_resource_retry_pending: 16
-  replace_source_defect: 15
-  tool_incompatible: 3
+  replace_source_defect: 11
+  tool_incompatible: 1
   keep_after_expected_verdict: 5
 tasks:
   - task_id: alexander-dual-writes-vector-clock
@@ -158,21 +158,6 @@ tasks:
     source_url: https://github.com/Vanlightly/kafka-tlaplus
     manifest: breadth-tasks/kafka-kraft-kip-996/breadth-task.yaml
     report: breadth-tasks/kafka-kraft-kip-996/source-smoke.json
-  - task_id: dijkstra-scholten-termination-checker
-    disposition: replace_source_defect
-    reason_code: wrong_graphs_provider_and_sany_false_success
-    action: replace this duplicate; separately fix provider precedence and SANY
-      semantic-error detection
-    source_url: https://github.com/tlaplus/Examples
-    manifest: breadth-tasks/dijkstra-scholten-termination-checker/breadth-task.yaml
-    report: breadth-tasks/dijkstra-scholten-termination-checker/source-smoke.json
-  - task_id: disruptor-spmc-apalache
-    disposition: tool_incompatible
-    reason_code: apalache_config_not_tlc_compatible
-    action: replace under the TLC 1.7.4 scoring policy
-    source_url: https://github.com/tlaplus/Examples
-    manifest: breadth-tasks/disruptor-spmc-apalache/breadth-task.yaml
-    report: breadth-tasks/disruptor-spmc-apalache/source-smoke.json
   - task_id: ewd426-self-stabilizing-token-ring
     disposition: tool_incompatible
     reason_code: alias_directive_unsupported_by_pinned_tlc
@@ -180,22 +165,6 @@ tasks:
     source_url: https://github.com/tlaplus/Examples
     manifest: breadth-tasks/ewd426-self-stabilizing-token-ring/breadth-task.yaml
     report: breadth-tasks/ewd426-self-stabilizing-token-ring/source-smoke.json
-  - task_id: ewd840-json-trace-export
-    disposition: tool_incompatible
-    reason_code: pinned_toolchain_missing_tlcext_dependency
-    action: replace unless the pinned exact dependency is supported generally
-    source_url: https://github.com/tlaplus/Examples
-    manifest: breadth-tasks/ewd840-json-trace-export/breadth-task.yaml
-    report: breadth-tasks/ewd840-json-trace-export/source-smoke.json
-    provisional: true
-  - task_id: kafka-consumer-group-kip-848
-    disposition: replace_source_defect
-    reason_code: undocumented_invariant_counterexample
-    action: replace unless exact upstream expected-witness evidence is found
-    source_url: https://github.com/Vanlightly/kafka-tlaplus
-    manifest: breadth-tasks/kafka-consumer-group-kip-848/breadth-task.yaml
-    report: breadth-tasks/kafka-consumer-group-kip-848/source-smoke.json
-    provisional: true
   - task_id: kafka-replication-kraft-v3-5
     disposition: replace_source_defect
     reason_code: configured_safety_counterexample
@@ -203,22 +172,6 @@ tasks:
     source_url: https://github.com/Vanlightly/kafka-tlaplus
     manifest: breadth-tasks/kafka-replication-kraft-v3-5/breadth-task.yaml
     report: breadth-tasks/kafka-replication-kraft-v3-5/source-smoke.json
-    provisional: true
-  - task_id: kame-chunk-allocation
-    disposition: replace_source_defect
-    reason_code: documented_clean_config_counterexample
-    action: replace because upstream labels the configuration clean
-    source_url: https://github.com/northriv/KAME
-    manifest: breadth-tasks/kame-chunk-allocation/breadth-task.yaml
-    report: breadth-tasks/kame-chunk-allocation/source-smoke.json
-    provisional: true
-  - task_id: kame-thread-epoch-seqlock-reclamation
-    disposition: replace_source_defect
-    reason_code: documented_clean_config_counterexample
-    action: replace because upstream labels the configuration safe
-    source_url: https://github.com/northriv/KAME
-    manifest: breadth-tasks/kame-thread-epoch-seqlock-reclamation/breadth-task.yaml
-    report: breadth-tasks/kame-thread-epoch-seqlock-reclamation/source-smoke.json
     provisional: true
   - task_id: kraft-pull-raft
     disposition: replace_source_defect
