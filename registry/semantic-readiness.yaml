@@ -1,5 +1,5 @@
-schema_version: '2.1'
-inventory_version: semantic-readiness-150-v3
+schema_version: '2.2'
+inventory_version: semantic-readiness-150-v4
 generated_at: '2026-07-21'
 source_slate:
   path: registry/scored-slate.yaml
@@ -9,6 +9,10 @@ property_audit:
   path: registry/upstream-property-audit-v1.yaml
   sha256: 14c7466c66e027e3baec09591956a5f46f03ea6a9fcdf867fa651785d7e82f30
   audit_version: upstream-property-audit-v1
+source_diagnostic_dispositions:
+  path: registry/source-diagnostic-dispositions.yaml
+  sha256: 8d586652f7ef489eb5fc861afa17f64205d48843cc94bf13677ffa08fa884c94
+  diagnostic_only: true
 policy:
   basis: 'Committed HEAD package evidence only: imported oracle root, imported declared
     configurations, observable interface, finite evaluation dossier, and semantic
@@ -69,21 +73,29 @@ summary:
         basic_non_vacuity:
           fail: 31
           pass: 119
+    source_diagnostic_disposition:
+      clean: 92
+      expected_counterexample: 5
+      general_adapter_pending: 18
+      high_resource_retry_pending: 16
+      replace_source_defect: 14
+      tool_incompatible: 5
     frontier_diagnostics:
       agent_error: 1
       not_recorded: 149
     mechanical_binding:
       absent: 76
-      exact: 7
-      present_unvalidated: 67
+      exact: 17
+      present_unvalidated: 57
     exact_source_identity:
-      exact_config_pass: 7
-      legacy_pass_needs_exact_config_review: 59
+      exact_config_pass: 17
+      legacy_pass_needs_exact_config_review: 49
       not_run: 84
     calibration:
       not_started: 150
     replacement:
-      not_needed: 150
+      not_needed: 131
+      search_required: 19
     official_eligible: 0
 tasks:
 - task_id: aiorwlock-current-production
@@ -156,6 +168,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id001
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -264,6 +282,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id004
+    source_diagnostic_disposition:
+      state: expected_counterexample
+      diagnostic_only: true
+      reason_code: expected_upstream_liveness_counterexample
+      action: keep
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: alexander-dual-writes-vector-clock
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -293,6 +319,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - expected_verdict_binding_pending
 - task_id: armonik-task-processing-1
   domain: distributed
   category: reconfiguration_topology_coordination
@@ -359,6 +386,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id006
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -454,6 +487,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id008
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -549,6 +588,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id010
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -641,6 +686,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id012
+    source_diagnostic_disposition:
+      state: expected_counterexample
+      diagnostic_only: true
+      reason_code: expected_upstream_liveness_counterexample
+      action: keep
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: asyncio-lock-cancel-holder-bug
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -684,6 +737,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - expected_verdict_binding_pending
 - task_id: asyncio-lock-canceled-waiter-bug
   domain: concurrent
   category: mutual_exclusion_locks
@@ -749,6 +803,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id014
+    source_diagnostic_disposition:
+      state: expected_counterexample
+      diagnostic_only: true
+      reason_code: expected_upstream_liveness_counterexample
+      action: keep
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: asyncio-lock-canceled-waiter-bug
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -792,6 +854,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - expected_verdict_binding_pending
 - task_id: asyncio-lock-canceled-waiter-fix
   domain: concurrent
   category: mutual_exclusion_locks
@@ -856,6 +919,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id016
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -968,6 +1037,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id018
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -1059,6 +1134,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id020
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -1162,6 +1243,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id022
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -1268,6 +1355,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id024
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -1359,6 +1452,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id026
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -1450,6 +1549,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id028
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -1555,6 +1660,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id030
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -1665,6 +1776,15 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id032
+    source_diagnostic_disposition:
+      state: general_adapter_pending
+      diagnostic_only: true
+      reason_code: deadlock_option_provenance_review
+      action: prove the exact upstream -deadlock command, add the general adapter,
+        and rerun; otherwise replace
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: bookkeeper-ledger-recovery
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -1694,6 +1814,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_adapter_pending
 - task_id: bosco-byzantine-consensus
   domain: distributed
   category: byzantine_agreement_broadcast
@@ -1760,6 +1881,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id034
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -1855,6 +1982,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id036
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -1950,6 +2083,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id038
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -2041,6 +2180,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id040
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -2148,6 +2293,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id042
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -2257,6 +2408,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id044
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -2348,6 +2505,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id046
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -2460,6 +2623,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: fail
       report: *id048
+    source_diagnostic_disposition:
+      state: high_resource_retry_pending
+      diagnostic_only: true
+      reason_code: exact_config_timeout_600s
+      action: retry the byte-exact configuration for 1800 seconds before deciding
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: byzantine-paxos-consistency-proof
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -2489,6 +2660,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_high_resource_retry_pending
 - task_id: cartesi-optimistic-batch-recovery
   domain: distributed
   category: transactions_storage_replication_consistency
@@ -2556,6 +2728,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id050
+    source_diagnostic_disposition:
+      state: general_adapter_pending
+      diagnostic_only: true
+      reason_code: upstream_deadlock_check_disabled
+      action: apply the source-declared -deadlock option and rerun
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: cartesi-optimistic-batch-recovery
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -2585,6 +2765,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_adapter_pending
 - task_id: cartesi-preemptive-batch-recovery
   domain: distributed
   category: transactions_storage_replication_consistency
@@ -2652,6 +2833,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id052
+    source_diagnostic_disposition:
+      state: general_adapter_pending
+      diagnostic_only: true
+      reason_code: upstream_deadlock_check_disabled
+      action: apply the source-declared -deadlock option and rerun
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: cartesi-preemptive-batch-recovery
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -2681,6 +2870,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_adapter_pending
 - task_id: ccf-abstract-consensus
   domain: distributed
   category: consensus_smr
@@ -2747,6 +2937,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id054
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -2840,6 +3036,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id056
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -2948,6 +3150,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: fail
       report: *id058
+    source_diagnostic_disposition:
+      state: tool_incompatible
+      diagnostic_only: true
+      reason_code: pinned_toolchain_config_unsupported
+      action: replace under the fixed TLA+ Tools 1.7.4 policy
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: ccf-raft-model-checking
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -2969,14 +3179,16 @@ tasks:
       blockers:
       - missing_calibration_decision
     replacement:
-      state: not_needed
-      reason_codes: []
+      state: search_required
+      reason_codes:
+      - pinned_toolchain_config_unsupported
     official_score:
       eligible: false
       blockers:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - replacement_required
 - task_id: cf1s-one-step-crash-consensus
   domain: distributed
   category: consensus_smr
@@ -3042,6 +3254,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id060
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -3148,6 +3366,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id062
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -3239,6 +3463,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id064
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -3344,33 +3574,39 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id066
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id067
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-sany-export-first10-v1.json
-        sha256: a4bd3c63eb470156c93e530bb30c601134c8b5725b34f8e925a5aef876cfa366
+        path: registry/declared-surface-chang-roberts-ring-election-checker-exact-config-v1.json
+        sha256: 06412c460ce069279b3f8549ab37d445d6e5bb6d6d120d64d88e7098243b8137
       directions:
         candidate_behavior_in_oracle:
           depth: 10
           distinct_states: 137
-          duration_seconds: 0.6640620000000013
+          duration_seconds: 0.6496069999999463
           states_generated: 364
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 10
           distinct_states: 137
-          duration_seconds: 0.6340607500000033
+          duration_seconds: 0.6421146249999765
           states_generated: 364
           verdict: pass
     calibration:
@@ -3384,8 +3620,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: cigarette-smokers-synchronization
   domain: concurrent
@@ -3451,6 +3685,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id068
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -3557,6 +3797,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id070
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -3662,6 +3908,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id072
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -3772,6 +4024,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id074
+    source_diagnostic_disposition:
+      state: replace_source_defect
+      diagnostic_only: true
+      reason_code: exact_source_spec_evaluation_error
+      action: replace without repairing upstream transitions or translation
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: dfinity-ckbtc
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -3793,14 +4053,16 @@ tasks:
       blockers:
       - missing_calibration_decision
     replacement:
-      state: not_needed
-      reason_codes: []
+      state: search_required
+      reason_codes:
+      - exact_source_spec_evaluation_error
     official_score:
       eligible: false
       blockers:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - replacement_required
 - task_id: dfinity-file-based-lease
   domain: distributed
   category: reconfiguration_topology_coordination
@@ -3866,6 +4128,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id076
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -3978,6 +4246,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: fail
       report: *id078
+    source_diagnostic_disposition:
+      state: high_resource_retry_pending
+      diagnostic_only: true
+      reason_code: exact_config_timeout_600s
+      action: retry the byte-exact configuration for 1800 seconds before deciding
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: dfinity-governance-ledger
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -4007,6 +4283,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_high_resource_retry_pending
 - task_id: dfinity-ii-migration
   domain: distributed
   category: reconfiguration_topology_coordination
@@ -4076,6 +4353,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: fail
       report: *id080
+    source_diagnostic_disposition:
+      state: high_resource_retry_pending
+      diagnostic_only: true
+      reason_code: exact_config_timeout_600s
+      action: retry the byte-exact configuration for 1800 seconds before deciding
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: dfinity-ii-migration
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -4105,6 +4390,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_high_resource_retry_pending
 - task_id: dfinity-people-parties
   domain: distributed
   category: reconfiguration_topology_coordination
@@ -4174,6 +4460,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: fail
       report: *id082
+    source_diagnostic_disposition:
+      state: high_resource_retry_pending
+      diagnostic_only: true
+      reason_code: exact_config_timeout_600s
+      action: retry the byte-exact configuration for 1800 seconds before deciding
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: dfinity-people-parties
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -4203,6 +4497,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_high_resource_retry_pending
 - task_id: dfinity-sns-governance-ledger
   domain: distributed
   category: transactions_storage_replication_consistency
@@ -4276,6 +4571,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: fail
       report: *id084
+    source_diagnostic_disposition:
+      state: high_resource_retry_pending
+      diagnostic_only: true
+      reason_code: exact_config_timeout_600s_with_module_mismatch
+      action: retry after resolving the exact-source config-to-module association
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: dfinity-sns-governance-ledger
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -4305,6 +4608,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_high_resource_retry_pending
 - task_id: dfinity-sns-swap
   domain: distributed
   category: transactions_storage_replication_consistency
@@ -4367,6 +4671,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id086
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -4486,6 +4796,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: fail
       report: *id088
+    source_diagnostic_disposition:
+      state: general_adapter_pending
+      diagnostic_only: true
+      reason_code: exact_dependency_missing_functions
+      action: import and mount the exact upstream Functions module, then rerun
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: dfinity-subnet-splitting-v1
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -4515,6 +4833,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_adapter_pending
 - task_id: dfinity-subnet-splitting-v2
   domain: distributed
   category: reconfiguration_topology_coordination
@@ -4594,6 +4913,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: fail
       report: *id090
+    source_diagnostic_disposition:
+      state: general_adapter_pending
+      diagnostic_only: true
+      reason_code: exact_dependency_missing_functions
+      action: import and mount the exact upstream Functions module, then rerun
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: dfinity-subnet-splitting-v2
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -4623,6 +4950,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_adapter_pending
 - task_id: dijkstra-mutex-four-processors
   domain: concurrent
   category: mutual_exclusion_locks
@@ -4689,6 +5017,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id092
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -4780,33 +5114,39 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id094
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id095
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-broad-empty-constant2-retry-v2.json
-        sha256: 02f3166e76f864be1d3ba66b53dfd1e1d56d3c2c2d691790bd291743c3043f86
+        path: registry/declared-surface-dijkstra-mutual-exclusion-exact-config-v1.json
+        sha256: f1e85c661ec6dc6d722e01d50dfc30f48caf1148a461b3e7ae2509cd676906ba
       directions:
         candidate_behavior_in_oracle:
           depth: 54
           distinct_states: 90882
-          duration_seconds: 2.2099362930000552
+          duration_seconds: 1.9750020419999146
           states_generated: 373692
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 54
           distinct_states: 90882
-          duration_seconds: 2.3987647090000337
+          duration_seconds: 2.0142709589999868
           states_generated: 373692
           verdict: pass
     calibration:
@@ -4820,8 +5160,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: dijkstra-scholten-termination-checker
   domain: distributed
@@ -4893,6 +5231,15 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: fail
       report: *id096
+    source_diagnostic_disposition:
+      state: replace_source_defect
+      diagnostic_only: true
+      reason_code: wrong_graphs_provider_and_sany_false_success
+      action: replace this duplicate; separately fix provider precedence and SANY
+        semantic-error detection
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: dijkstra-scholten-termination-checker
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -4914,14 +5261,16 @@ tasks:
       blockers:
       - missing_calibration_decision
     replacement:
-      state: not_needed
-      reason_codes: []
+      state: search_required
+      reason_codes:
+      - wrong_graphs_provider_and_sany_false_success
     official_score:
       eligible: false
       blockers:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - replacement_required
 - task_id: dining-philosophers
   domain: concurrent
   category: mutual_exclusion_locks
@@ -4984,6 +5333,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id098
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -5096,6 +5451,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: fail
       report: *id100
+    source_diagnostic_disposition:
+      state: high_resource_retry_pending
+      diagnostic_only: true
+      reason_code: exact_config_timeout_600s
+      action: retry the byte-exact configuration for 1800 seconds before deciding
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: disk-paxos-hdisk-synod
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -5125,6 +5488,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_high_resource_retry_pending
 - task_id: disruptor-mpmc
   domain: concurrent
   category: concurrent_data_structures
@@ -5194,6 +5558,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id102
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -5292,6 +5662,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: fail
       report: *id104
+    source_diagnostic_disposition:
+      state: tool_incompatible
+      diagnostic_only: true
+      reason_code: apalache_config_not_tlc_compatible
+      action: replace under the TLC 1.7.4 scoring policy
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: disruptor-mpmc-apalache
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -5313,14 +5691,16 @@ tasks:
       blockers:
       - missing_calibration_decision
     replacement:
-      state: not_needed
-      reason_codes: []
+      state: search_required
+      reason_codes:
+      - apalache_config_not_tlc_compatible
     official_score:
       eligible: false
       blockers:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - replacement_required
 - task_id: disruptor-spmc
   domain: concurrent
   category: concurrent_data_structures
@@ -5387,6 +5767,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id106
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -5485,6 +5871,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: fail
       report: *id108
+    source_diagnostic_disposition:
+      state: tool_incompatible
+      diagnostic_only: true
+      reason_code: apalache_config_not_tlc_compatible
+      action: replace under the TLC 1.7.4 scoring policy
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: disruptor-spmc-apalache
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -5506,14 +5900,16 @@ tasks:
       blockers:
       - missing_calibration_decision
     replacement:
-      state: not_needed
-      reason_codes: []
+      state: search_required
+      reason_codes:
+      - apalache_config_not_tlc_compatible
     official_score:
       eligible: false
       blockers:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - replacement_required
 - task_id: echo-wave-checker
   domain: distributed
   category: election_membership_clocks_snapshots_termination
@@ -5580,6 +5976,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id110
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -5683,6 +6085,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: fail
       report: *id112
+    source_diagnostic_disposition:
+      state: replace_source_defect
+      diagnostic_only: true
+      reason_code: exact_source_spec_evaluation_and_config_root_errors
+      action: replace; separately fix config-to-root selection and do not guess ReconfigurationLimit
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: etcd-raft-model-checking
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -5704,14 +6114,16 @@ tasks:
       blockers:
       - missing_calibration_decision
     replacement:
-      state: not_needed
-      reason_codes: []
+      state: search_required
+      reason_codes:
+      - exact_source_spec_evaluation_and_config_root_errors
     official_score:
       eligible: false
       blockers:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - replacement_required
 - task_id: evolv-bft-byzantine-core
   domain: distributed
   category: byzantine_agreement_broadcast
@@ -5777,6 +6189,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id114
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -5885,6 +6303,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: fail
       report: *id116
+    source_diagnostic_disposition:
+      state: tool_incompatible
+      diagnostic_only: true
+      reason_code: alias_directive_unsupported_by_pinned_tlc
+      action: replace under fixed TLA+ Tools 1.7.4; do not rewrite the exact config
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: ewd426-self-stabilizing-token-ring
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -5920,14 +6346,16 @@ tasks:
       blockers:
       - missing_calibration_decision
     replacement:
-      state: not_needed
-      reason_codes: []
+      state: search_required
+      reason_codes:
+      - alias_directive_unsupported_by_pinned_tlc
     official_score:
       eligible: false
       blockers:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - replacement_required
 - task_id: ewd687a-diffusing-termination
   domain: distributed
   category: election_membership_clocks_snapshots_termination
@@ -5995,6 +6423,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id118
+    source_diagnostic_disposition:
+      state: general_adapter_pending
+      diagnostic_only: true
+      reason_code: diagnostic_report_capture_insufficient
+      action: improve neutral error capture and classify without changing source
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: ewd687a-diffusing-termination
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -6024,6 +6460,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_adapter_pending
 - task_id: ewd840-apalache-instance
   domain: distributed
   category: election_membership_clocks_snapshots_termination
@@ -6088,33 +6525,39 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id120
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id121
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-sany-export-first10-v1.json
-        sha256: a4bd3c63eb470156c93e530bb30c601134c8b5725b34f8e925a5aef876cfa366
+        path: registry/declared-surface-ewd840-apalache-instance-exact-config-v1.json
+        sha256: cd8e687996630ceef2f5be76fcc3040a4121f8fd7fc29a9b90ff84b512607bd0
       directions:
         candidate_behavior_in_oracle:
           depth: 9
           distinct_states: 302
-          duration_seconds: 0.6677339170000209
+          duration_seconds: 0.6720059589999892
           states_generated: 2303
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 9
           distinct_states: 302
-          duration_seconds: 0.667659542000024
+          duration_seconds: 0.663791291999928
           states_generated: 2303
           verdict: pass
     calibration:
@@ -6128,8 +6571,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: ewd840-json-trace-export
   domain: distributed
@@ -6201,6 +6642,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: fail
       report: *id122
+    source_diagnostic_disposition:
+      state: tool_incompatible
+      diagnostic_only: true
+      reason_code: pinned_toolchain_missing_tlcext_dependency
+      action: replace unless the pinned exact dependency is supported generally
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: ewd840-json-trace-export
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -6222,14 +6671,16 @@ tasks:
       blockers:
       - missing_calibration_decision
     replacement:
-      state: not_needed
-      reason_codes: []
+      state: search_required
+      reason_codes:
+      - pinned_toolchain_missing_tlcext_dependency
     official_score:
       eligible: false
       blockers:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - replacement_required
 - task_id: ewd840-ring-termination
   domain: distributed
   category: election_membership_clocks_snapshots_termination
@@ -6294,6 +6745,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id124
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -6406,6 +6863,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: fail
       report: *id126
+    source_diagnostic_disposition:
+      state: high_resource_retry_pending
+      diagnostic_only: true
+      reason_code: exact_config_timeout_600s
+      action: retry the byte-exact configuration for 1800 seconds before deciding
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: flexible-raft
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -6435,6 +6900,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_high_resource_retry_pending
 - task_id: fortress-rollback-input-queue
   domain: concurrent
   category: concurrent_data_structures
@@ -6500,6 +6966,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id128
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -6605,6 +7077,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id130
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -6713,6 +7191,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id132
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -6823,6 +7307,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id134
+    source_diagnostic_disposition:
+      state: replace_source_defect
+      diagnostic_only: true
+      reason_code: undocumented_invariant_counterexample
+      action: replace unless exact upstream expected-witness evidence is found
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: kafka-consumer-group-kip-848
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -6844,14 +7336,16 @@ tasks:
       blockers:
       - missing_calibration_decision
     replacement:
-      state: not_needed
-      reason_codes: []
+      state: search_required
+      reason_codes:
+      - undocumented_invariant_counterexample
     official_score:
       eligible: false
       blockers:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - replacement_required
 - task_id: kafka-kraft-kip-853
   domain: distributed
   category: consensus_smr
@@ -6925,6 +7419,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: fail
       report: *id136
+    source_diagnostic_disposition:
+      state: general_adapter_pending
+      diagnostic_only: true
+      reason_code: exact_dependency_missing_types_module
+      action: import the exact upstream kraft_kip_853_types module, then rerun
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: kafka-kraft-kip-853
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -6954,6 +7456,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_adapter_pending
 - task_id: kafka-kraft-kip-996
   domain: distributed
   category: reconfiguration_topology_coordination
@@ -7027,6 +7530,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: fail
       report: *id138
+    source_diagnostic_disposition:
+      state: general_adapter_pending
+      diagnostic_only: true
+      reason_code: exact_dependency_missing_types_module
+      action: import the exact upstream kraft_kip_996_types module, then rerun
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: kafka-kraft-kip-996
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -7056,6 +7567,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_adapter_pending
 - task_id: kafka-replication-kraft-v3-5
   domain: distributed
   category: transactions_storage_replication_consistency
@@ -7123,6 +7635,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id140
+    source_diagnostic_disposition:
+      state: replace_source_defect
+      diagnostic_only: true
+      reason_code: configured_safety_counterexample
+      action: replace because the configuration enables the documented safety knob
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: kafka-replication-kraft-v3-5
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -7144,14 +7664,16 @@ tasks:
       blockers:
       - missing_calibration_decision
     replacement:
-      state: not_needed
-      reason_codes: []
+      state: search_required
+      reason_codes:
+      - configured_safety_counterexample
     official_score:
       eligible: false
       blockers:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - replacement_required
 - task_id: kame-atomic-shared-orphan-chain
   domain: concurrent
   category: memory_reclamation
@@ -7214,6 +7736,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id142
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -7321,6 +7849,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id144
+    source_diagnostic_disposition:
+      state: replace_source_defect
+      diagnostic_only: true
+      reason_code: documented_clean_config_counterexample
+      action: replace because upstream labels the configuration clean
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: kame-chunk-allocation
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -7342,14 +7878,16 @@ tasks:
       blockers:
       - missing_calibration_decision
     replacement:
-      state: not_needed
-      reason_codes: []
+      state: search_required
+      reason_codes:
+      - documented_clean_config_counterexample
     official_score:
       eligible: false
       blockers:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - replacement_required
 - task_id: kame-chunk-claim-publication
   domain: concurrent
   category: memory_reclamation
@@ -7412,6 +7950,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id146
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -7518,6 +8062,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id148
+    source_diagnostic_disposition:
+      state: expected_counterexample
+      diagnostic_only: true
+      reason_code: expected_upstream_safety_counterexample
+      action: keep and record the expected verdict per configuration
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: kame-chunk-recycle-microscopic
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -7561,6 +8113,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - expected_verdict_binding_pending
 - task_id: kame-orphan-chain-adoption
   domain: concurrent
   category: memory_reclamation
@@ -7623,6 +8176,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id150
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -7728,6 +8287,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id152
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -7834,6 +8399,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id154
+    source_diagnostic_disposition:
+      state: replace_source_defect
+      diagnostic_only: true
+      reason_code: documented_clean_config_counterexample
+      action: replace because upstream labels the configuration safe
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: kame-thread-epoch-seqlock-reclamation
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -7869,14 +8442,16 @@ tasks:
       blockers:
       - missing_calibration_decision
     replacement:
-      state: not_needed
-      reason_codes: []
+      state: search_required
+      reason_codes:
+      - documented_clean_config_counterexample
     official_score:
       eligible: false
       blockers:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - replacement_required
 - task_id: kayadb-wal-crash-recovery
   domain: concurrent
   category: persistent_recoverable_concurrency
@@ -7939,6 +8514,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id156
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -8049,6 +8630,15 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id158
+    source_diagnostic_disposition:
+      state: replace_source_defect
+      diagnostic_only: true
+      reason_code: undocumented_invariant_counterexample
+      action: replace with a distinct ready source unless expected-witness evidence
+        is found
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: kraft-pull-raft
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -8070,14 +8660,16 @@ tasks:
       blockers:
       - missing_calibration_decision
     replacement:
-      state: not_needed
-      reason_codes: []
+      state: search_required
+      reason_codes:
+      - undocumented_invariant_counterexample
     official_score:
       eligible: false
       blockers:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - replacement_required
 - task_id: kraft-with-reconfiguration
   domain: distributed
   category: reconfiguration_topology_coordination
@@ -8145,6 +8737,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id160
+    source_diagnostic_disposition:
+      state: replace_source_defect
+      diagnostic_only: true
+      reason_code: undocumented_invariant_counterexample
+      action: replace because upstream prose claims the design satisfies safety
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: kraft-with-reconfiguration
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -8166,14 +8766,16 @@ tasks:
       blockers:
       - missing_calibration_decision
     replacement:
-      state: not_needed
-      reason_codes: []
+      state: search_required
+      reason_codes:
+      - undocumented_invariant_counterexample
     official_score:
       eligible: false
       blockers:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - replacement_required
 - task_id: lamport-bakery-model-checker
   domain: concurrent
   category: mutual_exclusion_locks
@@ -8238,34 +8840,40 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id162
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id163
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-sany-export-binding-retry-v2.json
-        sha256: 3654e7cd03a3a160279dc92e5237bdf5c7db83228ffcf5712c9b14c820295df9
+        path: registry/declared-surface-lamport-bakery-exact-config-v1.json
+        sha256: 9d616b88609bc5bc8bf78bd9375fc9b1cc6b7756beaab695a4f832ef372eef51
       directions:
         candidate_behavior_in_oracle:
-          depth: 39
-          distinct_states: 2303
-          duration_seconds: 0.8159872509999957
-          states_generated: 12962
+          depth: 1
+          distinct_states: 655200
+          duration_seconds: 11.744838380000033
+          states_generated: 4063536
           verdict: pass
         oracle_behavior_in_candidate:
-          depth: 39
-          distinct_states: 2303
-          duration_seconds: 0.8530588329999773
-          states_generated: 12962
+          depth: 1
+          distinct_states: 655200
+          duration_seconds: 11.75494300500003
+          states_generated: 4063536
           verdict: pass
     calibration:
       state: not_started
@@ -8278,8 +8886,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: lamport-clocked-mutual-exclusion
   domain: concurrent
@@ -8350,6 +8956,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: fail
       report: *id164
+    source_diagnostic_disposition:
+      state: high_resource_retry_pending
+      diagnostic_only: true
+      reason_code: exact_config_timeout_600s
+      action: retry the byte-exact configuration for 1800 seconds before deciding
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: lamport-clocked-mutual-exclusion
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -8379,6 +8993,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_high_resource_retry_pending
 - task_id: lamport-fast-mutual-exclusion
   domain: concurrent
   category: mutual_exclusion_locks
@@ -8445,6 +9060,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id166
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -8543,6 +9164,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: fail
       report: *id168
+    source_diagnostic_disposition:
+      state: high_resource_retry_pending
+      diagnostic_only: true
+      reason_code: exact_config_timeout_600s
+      action: retry the byte-exact configuration for 1800 seconds before deciding
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: lock-based-linked-list-queue
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -8572,6 +9201,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_high_resource_retry_pending
 - task_id: lock-history-prophecy-refinement
   domain: concurrent
   category: mutual_exclusion_locks
@@ -8636,6 +9266,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id170
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -8757,6 +9393,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id172
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -8852,6 +9494,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id174
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -8943,6 +9591,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id176
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -9051,6 +9705,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id178
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -9157,6 +9817,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id180
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -9266,6 +9932,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id182
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -9364,6 +10036,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: fail
       report: *id184
+    source_diagnostic_disposition:
+      state: high_resource_retry_pending
+      diagnostic_only: true
+      reason_code: exact_config_timeout_600s
+      action: retry the byte-exact configuration for 1800 seconds before deciding
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: one-communication-step-consensus
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -9393,6 +10073,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_high_resource_retry_pending
 - task_id: one-shot-chain-replication
   domain: distributed
   category: transactions_storage_replication_consistency
@@ -9459,6 +10140,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id186
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -9553,6 +10240,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id188
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -9660,6 +10353,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id190
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -9767,6 +10466,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id192
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -9877,6 +10582,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id194
+    source_diagnostic_disposition:
+      state: general_adapter_pending
+      diagnostic_only: true
+      reason_code: upstream_deadlock_check_disabled
+      action: apply -deadlock as required by upstream/tla/readme.md and rerun
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: peter-zeller-reliable-broadcast
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -9906,6 +10619,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_adapter_pending
 - task_id: peterson-lock-refinement
   domain: concurrent
   category: mutual_exclusion_locks
@@ -9970,6 +10684,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id196
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -10085,6 +10805,15 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: fail
       report: *id198
+    source_diagnostic_disposition:
+      state: general_adapter_pending
+      diagnostic_only: true
+      reason_code: config_requires_same_stem_module
+      action: import exact Test wrappers, bind each config to its same-stem module,
+        and rerun
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: pingcap-collapse-rollbacks
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -10114,6 +10843,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_adapter_pending
 - task_id: pingcap-distributed-transaction
   domain: distributed
   category: transactions_storage_replication_consistency
@@ -10191,6 +10921,15 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: fail
       report: *id200
+    source_diagnostic_disposition:
+      state: general_adapter_pending
+      diagnostic_only: true
+      reason_code: config_requires_same_stem_module
+      action: import all exact Test wrappers, bind each config to its same-stem module,
+        and rerun
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: pingcap-distributed-transaction
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -10234,6 +10973,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_adapter_pending
 - task_id: pingcap-percolator
   domain: distributed
   category: transactions_storage_replication_consistency
@@ -10306,6 +11046,15 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: fail
       report: *id202
+    source_diagnostic_disposition:
+      state: general_adapter_pending
+      diagnostic_only: true
+      reason_code: config_requires_same_stem_module
+      action: import exact Test wrappers, bind each config to its same-stem module,
+        and rerun
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: pingcap-percolator
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -10335,6 +11084,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_adapter_pending
 - task_id: pingcap-raft-merge
   domain: distributed
   category: reconfiguration_topology_coordination
@@ -10410,6 +11160,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id204
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -10505,6 +11261,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id206
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -10603,6 +11365,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: fail
       report: *id208
+    source_diagnostic_disposition:
+      state: high_resource_retry_pending
+      diagnostic_only: true
+      reason_code: exact_config_timeout_600s
+      action: retry the byte-exact configuration for 1800 seconds before deciding
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: poison-apple-blocking-queue
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -10632,6 +11402,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_high_resource_retry_pending
 - task_id: poison-pill-blocking-queue
   domain: concurrent
   category: concurrent_data_structures
@@ -10697,6 +11468,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id210
+    source_diagnostic_disposition:
+      state: general_adapter_pending
+      diagnostic_only: true
+      reason_code: upstream_deadlock_check_disabled
+      action: apply the source-compatible -deadlock option and rerun
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: poison-pill-blocking-queue
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -10740,6 +11519,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_adapter_pending
 - task_id: practical-smr-multipaxos
   domain: distributed
   category: consensus_smr
@@ -10808,6 +11588,15 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: fail
       report: *id212
+    source_diagnostic_disposition:
+      state: high_resource_retry_pending
+      diagnostic_only: true
+      reason_code: exact_config_timeout_600s_with_small_config_pass
+      action: retry the recommended exact config for 1800 seconds; the imported upstream
+        small config already passes and remains usable for calibration
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: practical-smr-multipaxos
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -10851,6 +11640,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_high_resource_retry_pending
 - task_id: pull-raft
   domain: distributed
   category: consensus_smr
@@ -10918,6 +11708,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id214
+    source_diagnostic_disposition:
+      state: general_adapter_pending
+      diagnostic_only: true
+      reason_code: upstream_deadlock_check_disabled
+      action: apply -deadlock as required by the upstream README and rerun
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: pull-raft
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -10947,6 +11745,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_adapter_pending
 - task_id: pull-raft-variant-2
   domain: distributed
   category: consensus_smr
@@ -11014,6 +11813,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id216
+    source_diagnostic_disposition:
+      state: general_adapter_pending
+      diagnostic_only: true
+      reason_code: upstream_deadlock_check_disabled
+      action: apply -deadlock as required by the upstream README and rerun
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: pull-raft-variant-2
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -11043,6 +11850,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_adapter_pending
 - task_id: raft-and-fsync
   domain: distributed
   category: consensus_smr
@@ -11110,6 +11918,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id218
+    source_diagnostic_disposition:
+      state: general_adapter_pending
+      diagnostic_only: true
+      reason_code: upstream_deadlock_check_disabled
+      action: apply -deadlock as required by the upstream README and rerun
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: raft-and-fsync
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -11139,6 +11955,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_adapter_pending
 - task_id: raft-reconfiguration-add-remove
   domain: distributed
   category: reconfiguration_topology_coordination
@@ -11208,6 +12025,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: fail
       report: *id220
+    source_diagnostic_disposition:
+      state: replace_source_defect
+      diagnostic_only: true
+      reason_code: upstream_config_missing_constant
+      action: replace; do not guess MaxClusterSize
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: raft-reconfiguration-add-remove
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -11229,14 +12054,16 @@ tasks:
       blockers:
       - missing_calibration_decision
     replacement:
-      state: not_needed
-      reason_codes: []
+      state: search_required
+      reason_codes:
+      - upstream_config_missing_constant
     official_score:
       eligible: false
       blockers:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - replacement_required
 - task_id: raft-reconfiguration-joint-consensus
   domain: distributed
   category: reconfiguration_topology_coordination
@@ -11304,6 +12131,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id222
+    source_diagnostic_disposition:
+      state: general_adapter_pending
+      diagnostic_only: true
+      reason_code: upstream_deadlock_check_disabled
+      action: apply -deadlock as required by the upstream README and rerun
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: raft-reconfiguration-joint-consensus
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -11333,6 +12168,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_adapter_pending
 - task_id: readers-writers-lock
   domain: concurrent
   category: concurrent_transactions_misc
@@ -11395,33 +12231,39 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id224
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id225
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-readers-exported-constant-retry-v1.json
-        sha256: a95b3b0315cf6aeb7ea02a23cf3d87b349803d6a19a2772870d34430cf079612
+        path: registry/declared-surface-readers-writers-lock-exact-config-v1.json
+        sha256: 4e34648be5705e4fedffbdca6f5fe3963ca6772dc1da66c7fbc1ef153fb7e6c5
       directions:
         candidate_behavior_in_oracle:
           depth: 13
           distinct_states: 21527
-          duration_seconds: 1.190952875999983
+          duration_seconds: 1.0639498750000485
           states_generated: 81201
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 13
           distinct_states: 21527
-          duration_seconds: 1.3591728339999918
+          duration_seconds: 1.0609697090000054
           states_generated: 81201
           verdict: pass
     calibration:
@@ -11435,8 +12277,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: resource-allocator-implementation
   domain: concurrent
@@ -11502,6 +12342,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id226
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -11611,6 +12457,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id228
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -11702,33 +12554,39 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id230
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id231
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-gold-probe-smallest10.json
-        sha256: e8cc1e767f2872f24f30590ca9bf971b1b101a1f4842ed3921a5486f0186f743
+        path: registry/declared-surface-reusable-thread-barrier-core-exact-config-v1.json
+        sha256: 047b46314305c0627e418c67c4281d1fade86388a2bb40e106119519a23edbc7
       directions:
         candidate_behavior_in_oracle:
           depth: 7
           distinct_states: 64
-          duration_seconds: 0.676028083999995
+          duration_seconds: 0.6305354170000328
           states_generated: 258
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 7
           distinct_states: 64
-          duration_seconds: 0.6351515000000063
+          duration_seconds: 0.6246551670000144
           states_generated: 258
           verdict: pass
     calibration:
@@ -11742,8 +12600,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: ringmaster-checkpoint-coordination
   domain: distributed
@@ -11815,6 +12671,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id232
+    source_diagnostic_disposition:
+      state: expected_counterexample
+      diagnostic_only: true
+      reason_code: expected_upstream_counterexample
+      action: keep and record the expected failure verdict for the failure config
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: ringmaster-checkpoint-coordination
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -11844,6 +12708,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - expected_verdict_binding_pending
 - task_id: safeatomic-atomic-visibility
   domain: concurrent
   category: persistent_recoverable_concurrency
@@ -11910,6 +12775,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id234
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -12005,6 +12876,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id236
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -12105,6 +12982,15 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: fail
       report: *id238
+    source_diagnostic_disposition:
+      state: high_resource_retry_pending
+      diagnostic_only: true
+      reason_code: exact_config_timeout_600s_with_small_config_pass
+      action: retry the large exact config for 1800 seconds; EWD998Small.cfg already
+        passes and remains usable for calibration
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: safra-asynchronous-termination
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -12134,6 +13020,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_high_resource_retry_pending
 - task_id: sailfish-dag-consensus-checker
   domain: distributed
   category: consensus_smr
@@ -12203,6 +13090,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: fail
       report: *id240
+    source_diagnostic_disposition:
+      state: high_resource_retry_pending
+      diagnostic_only: true
+      reason_code: exact_config_timeout_600s
+      action: retry the byte-exact configuration for 1800 seconds before deciding
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: sailfish-dag-consensus-checker
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -12232,6 +13127,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_high_resource_retry_pending
 - task_id: saswap-succinct-atomic-swap
   domain: distributed
   category: transactions_storage_replication_consistency
@@ -12298,6 +13194,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id242
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -12393,6 +13295,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id244
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -12488,6 +13396,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id246
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -12583,6 +13497,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id248
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -12678,6 +13598,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id250
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -12769,33 +13695,39 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id252
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id253
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-single-lane-bridge-string-set-v1.json
-        sha256: 551a52f6dd2b9435f83aad0f87a8a05c4f9a55b262f642708c71dab12c39ecfb
+        path: registry/declared-surface-single-lane-bridge-coordination-exact-config-v1.json
+        sha256: 214d88ce15939cfdc6a055751266aff1a59b88f13d0a93d8509928ec8c5ed4a3
       directions:
         candidate_behavior_in_oracle:
           depth: 29
           distinct_states: 3605
-          duration_seconds: 1.132327042
+          duration_seconds: 1.1399633749999794
           states_generated: 23786
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 29
           distinct_states: 3605
-          duration_seconds: 1.2180813750000001
+          duration_seconds: 1.1733389579999312
           states_generated: 23786
           verdict: pass
     calibration:
@@ -12809,8 +13741,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: snapshot-isolation-key-value-store
   domain: distributed
@@ -12886,6 +13816,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: fail
       report: *id254
+    source_diagnostic_disposition:
+      state: high_resource_retry_pending
+      diagnostic_only: true
+      reason_code: exact_config_timeout_600s_with_other_config_pass
+      action: retry the timed-out exact config for 1800 seconds before deciding
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: snapshot-isolation-key-value-store
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -12915,6 +13853,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_high_resource_retry_pending
 - task_id: spanning-algorithm-checker
   domain: distributed
   category: reconfiguration_topology_coordination
@@ -12978,6 +13917,15 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id256
+    source_diagnostic_disposition:
+      state: replace_source_defect
+      diagnostic_only: true
+      reason_code: undocumented_upstream_invariant_counterexample
+      action: replace; configured TypeOK fails and no expected-negative provenance
+        was found
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: spanning-algorithm-checker
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -13013,12 +13961,14 @@ tasks:
       blockers:
       - missing_calibration_decision
     replacement:
-      state: not_needed
-      reason_codes: []
+      state: search_required
+      reason_codes:
+      - undocumented_upstream_invariant_counterexample
     official_score:
       eligible: false
       blockers:
       - calibration_not_accepted
+      - replacement_required
 - task_id: spanning-tree-all-topologies
   domain: distributed
   category: reconfiguration_topology_coordination
@@ -13081,6 +14031,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id258
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -13186,6 +14142,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id260
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -13293,6 +14255,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id262
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -13403,6 +14371,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id264
+    source_diagnostic_disposition:
+      state: general_adapter_pending
+      diagnostic_only: true
+      reason_code: upstream_deadlock_check_disabled
+      action: apply -deadlock as required by the upstream README and rerun
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: standard-raft
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -13432,6 +14408,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_adapter_pending
 - task_id: synchronous-termination-abstraction
   domain: distributed
   category: election_membership_clocks_snapshots_termination
@@ -13494,6 +14471,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id266
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -13599,33 +14582,39 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id268
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id269
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-sany-export-first10-v1.json
-        sha256: a4bd3c63eb470156c93e530bb30c601134c8b5725b34f8e925a5aef876cfa366
+        path: registry/declared-surface-synchronous-termination-apalache-instance-exact-config-v1.json
+        sha256: 914c7a95937f8ae4f9a1e05c576d1de78993fad32c3170a84fb498f357cb981c
       directions:
         candidate_behavior_in_oracle:
           depth: 1
           distinct_states: 129
-          duration_seconds: 0.671831042000008
+          duration_seconds: 0.6784920420000162
           states_generated: 3851
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 1
           distinct_states: 129
-          duration_seconds: 0.6679940419999753
+          duration_seconds: 0.675171917000057
           states_generated: 3851
           verdict: pass
     calibration:
@@ -13639,8 +14628,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: tcp-connection-establishment
   domain: distributed
@@ -13705,6 +14692,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id270
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: agent_error
       runs:
@@ -13832,6 +14825,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id272
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -13942,6 +14941,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id274
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -14037,6 +15042,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id276
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -14135,6 +15146,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: fail
       report: *id278
+    source_diagnostic_disposition:
+      state: high_resource_retry_pending
+      diagnostic_only: true
+      reason_code: exact_config_timeout_600s
+      action: retry the byte-exact configuration for 1800 seconds before deciding
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: unreliable-failure-detector
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -14164,6 +15183,7 @@ tasks:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - source_high_resource_retry_pending
 - task_id: voucher-transaction-lifecycle
   domain: concurrent
   category: concurrent_transactions_misc
@@ -14228,6 +15248,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id280
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -14334,6 +15360,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id282
+    source_diagnostic_disposition:
+      state: replace_source_defect
+      diagnostic_only: true
+      reason_code: exact_source_spec_evaluation_error
+      action: replace; do not repair the source transition system
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: vsr-revisited
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -14355,14 +15389,16 @@ tasks:
       blockers:
       - missing_calibration_decision
     replacement:
-      state: not_needed
-      reason_codes: []
+      state: search_required
+      reason_codes:
+      - exact_source_spec_evaluation_error
     official_score:
       eligible: false
       blockers:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - replacement_required
 - task_id: vsr-view-change-assume-new-view-change
   domain: distributed
   category: consensus_smr
@@ -14427,6 +15463,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id284
+    source_diagnostic_disposition:
+      state: replace_source_defect
+      diagnostic_only: true
+      reason_code: undocumented_upstream_deadlock
+      action: replace unless exact source evidence for -deadlock is found
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: vsr-view-change-assume-new-view-change
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -14448,14 +15492,16 @@ tasks:
       blockers:
       - missing_calibration_decision
     replacement:
-      state: not_needed
-      reason_codes: []
+      state: search_required
+      reason_codes:
+      - undocumented_upstream_deadlock
     official_score:
       eligible: false
       blockers:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - replacement_required
 - task_id: vsr-view-change-incremental-resend
   domain: distributed
   category: consensus_smr
@@ -14520,6 +15566,14 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id286
+    source_diagnostic_disposition:
+      state: replace_source_defect
+      diagnostic_only: true
+      reason_code: undocumented_upstream_deadlock
+      action: replace unless exact source evidence for -deadlock is found
+      audit:
+        path: registry/source-diagnostic-dispositions.yaml
+        task_id: vsr-view-change-incremental-resend
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -14541,14 +15595,16 @@ tasks:
       blockers:
       - missing_calibration_decision
     replacement:
-      state: not_needed
-      reason_codes: []
+      state: search_required
+      reason_codes:
+      - undocumented_upstream_deadlock
     official_score:
       eligible: false
       blockers:
       - mechanical_binding_not_exact
       - exact_source_identity_not_passed
       - calibration_not_accepted
+      - replacement_required
 - task_id: wasp-asynchronous-verifiable-secret-sharing
   domain: distributed
   category: byzantine_agreement_broadcast
@@ -14614,6 +15670,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id288
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -14722,6 +15784,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id290
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -14831,6 +15899,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id292
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -14926,6 +16000,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id294
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -15017,6 +16097,12 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id296
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
@@ -15122,33 +16208,39 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id298
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id299
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-sany-export-first10-v1.json
-        sha256: a4bd3c63eb470156c93e530bb30c601134c8b5725b34f8e925a5aef876cfa366
+        path: registry/declared-surface-yoyo-election-with-pruning-exact-config-v1.json
+        sha256: a885a1734a90fa7528b02b35542c7050c100601074f5115eb0bde94a7809b5e3
       directions:
         candidate_behavior_in_oracle:
           depth: 31
           distinct_states: 102
-          duration_seconds: 0.7274108340000112
+          duration_seconds: 0.7217169580000018
           states_generated: 259
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 31
           distinct_states: 102
-          duration_seconds: 0.741835626000011
+          duration_seconds: 0.7175507919999973
           states_generated: 259
           verdict: pass
     calibration:
@@ -15162,8 +16254,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: yoyo-election-without-pruning
   domain: distributed
@@ -15227,33 +16317,39 @@ tasks:
         required_action_reachability: not_run
         basic_non_vacuity: pass
       report: *id300
+    source_diagnostic_disposition:
+      state: clean
+      diagnostic_only: true
+      reason_code: null
+      action: null
+      audit: null
     frontier_diagnostics:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id301
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-sany-export-first10-v1.json
-        sha256: a4bd3c63eb470156c93e530bb30c601134c8b5725b34f8e925a5aef876cfa366
+        path: registry/declared-surface-yoyo-election-without-pruning-exact-config-v1.json
+        sha256: e308ecd15fc123602b1d61b8557054a2c174c76cd4b79832f3d0e1aba5e943c5
       directions:
         candidate_behavior_in_oracle:
           depth: 19
           distinct_states: 60
-          duration_seconds: 0.7098659999999768
+          duration_seconds: 0.7190839999999525
           states_generated: 170
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 19
           distinct_states: 60
-          duration_seconds: 0.7149774580000212
+          duration_seconds: 0.7096822089999932
           states_generated: 170
           verdict: pass
     calibration:
@@ -15267,6 +16363,4 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted

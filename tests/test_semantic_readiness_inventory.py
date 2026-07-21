@@ -117,13 +117,25 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     )
     assert lifecycle_summary["mechanical_binding"] == {
         "absent": 76,
-        "exact": 7,
-        "present_unvalidated": 67,
+        "exact": 17,
+        "present_unvalidated": 57,
     }
     assert lifecycle_summary["exact_source_identity"] == {
-        "exact_config_pass": 7,
-        "legacy_pass_needs_exact_config_review": 59,
+        "exact_config_pass": 17,
+        "legacy_pass_needs_exact_config_review": 49,
         "not_run": 84,
+    }
+    assert lifecycle_summary["source_diagnostic_disposition"] == {
+        "clean": 92,
+        "expected_counterexample": 5,
+        "general_adapter_pending": 18,
+        "high_resource_retry_pending": 16,
+        "replace_source_defect": 14,
+        "tool_incompatible": 5,
+    }
+    assert lifecycle_summary["replacement"] == {
+        "not_needed": 131,
+        "search_required": 19,
     }
     assert lifecycle_summary["official_eligible"] == 0
     records = {record["task_id"]: record for record in data["tasks"]}
@@ -140,6 +152,11 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     spanning = records["spanning-algorithm-checker"]["lifecycle"]
     assert spanning["mechanical_binding"]["state"] == "exact"
     assert spanning["exact_source_identity"]["state"] == "exact_config_pass"
+    assert spanning["source_diagnostic_disposition"]["state"] == (
+        "replace_source_defect"
+    )
+    assert spanning["replacement"]["state"] == "search_required"
+    assert "replacement_required" in spanning["official_score"]["blockers"]
     for task_id in {
         "client-centric-two-phase-locking",
         "mvcc-transaction-termination",

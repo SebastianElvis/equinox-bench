@@ -51,6 +51,7 @@ correctness, and an exact identity pass does not imply final calibration.
 |---|---|---|
 | Source readiness | `oracle_only`, `bounded_config_imported`, `runtime_verified` | Upstream files and source-run evidence. |
 | Simple diagnostics | `not_run`, `partial`, `pass`, `fail` | Diagnostic package, SANY, TLC, API-name, action-coverage, and non-vacuity checks. Exact required-action reachability remains incomplete. These results never count as correctness. |
+| Source diagnostic disposition | `clean`, `expected_counterexample`, `general_adapter_pending`, `high_resource_retry_pending`, `replace_source_defect`, `tool_incompatible` | Audited meaning of a non-clean source run. This remains diagnostic, but unresolved work blocks official admission. |
 | Frontier diagnostics | `not_recorded`, `completed`, `agent_error`, `infrastructure_error` | Early Codex or Claude agent runs used to measure completion and resource behavior. |
 | Mechanical binding | `absent`, `present_unvalidated`, `exact` | Whether observable state, `Init`, `Next`, constants, and the finite config are connected to the evaluator. |
 | Exact source identity | `not_run`, `legacy_pass_needs_exact_config_review`, `exact_config_pass` | Whether an unchanged source candidate passed both bounded behavioral directions under exact upstream config semantics. |
@@ -78,10 +79,14 @@ timeout. A task is not classified as impractical from the standard-tier
 timeout alone. The registry prefers the
 package-local `source-smoke.json` over older historical reports.
 
-Simple diagnostic state is never an official-score blocker. Official
-eligibility depends on exact mechanical binding, exact-source identity,
-calibration acceptance, and any task-specific semantic gates. This separation
-prevents syntax or resource diagnostics from entering the correctness score.
+Simple diagnostic state is never an official-score blocker by itself. Its
+audited source disposition may create a separate blocker: a missing general
+adapter, a pending high-resource retry, an expected-verdict binding, or a
+required source replacement. Official eligibility also depends on exact
+mechanical binding, exact-source identity, calibration acceptance, and any
+task-specific semantic gates. This separation prevents syntax or resource
+diagnostics from entering the correctness score while keeping unresolved
+source problems visible.
 
 Failures stay visible. Infrastructure failures must not be changed into
 semantic failures. Replaced task IDs leave the scored slate, while their old

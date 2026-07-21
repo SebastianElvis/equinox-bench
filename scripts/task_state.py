@@ -16,6 +16,7 @@ DEFAULT_REGISTRY = ROOT / "registry" / "semantic-readiness.yaml"
 AXES = (
     "source_readiness",
     "simple_diagnostics",
+    "source_diagnostic_disposition",
     "frontier_diagnostics",
     "mechanical_binding",
     "exact_source_identity",
@@ -75,6 +76,7 @@ def render_table(records: list[dict[str, Any]]) -> str:
         "task_id",
         "source_readiness",
         "simple_diagnostics",
+        "source_diagnostic_disposition",
         "mechanical_binding",
         "exact_source_identity",
         "calibration",

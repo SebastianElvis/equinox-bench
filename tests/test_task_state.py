@@ -31,20 +31,41 @@ def test_selects_one_task_and_exposes_independent_states() -> None:
     compact = module.compact_record(records[0])
 
     assert compact["simple_diagnostics"] == "partial"
+    assert compact["source_diagnostic_disposition"] == "clean"
     assert compact["mechanical_binding"] == "exact"
     assert compact["exact_source_identity"] == "exact_config_pass"
     assert compact["calibration"] == "not_started"
     assert compact["official_eligible"] is False
 
 
-def test_replacement_filter_is_empty_after_source_fill() -> None:
+def test_replacement_filter_reports_audited_source_replacements() -> None:
     module = _module()
     records = module.select_records(_registry(), needs_replacement=True)
 
-    assert records == []
+    assert {record["task_id"] for record in records} == {
+        "ccf-raft-model-checking",
+        "dfinity-ckbtc",
+        "dijkstra-scholten-termination-checker",
+        "disruptor-mpmc-apalache",
+        "disruptor-spmc-apalache",
+        "etcd-raft-model-checking",
+        "ewd426-self-stabilizing-token-ring",
+        "ewd840-json-trace-export",
+        "kafka-consumer-group-kip-848",
+        "kafka-replication-kraft-v3-5",
+        "kame-chunk-allocation",
+        "kame-thread-epoch-seqlock-reclamation",
+        "kraft-pull-raft",
+        "kraft-with-reconfiguration",
+        "raft-reconfiguration-add-remove",
+        "spanning-algorithm-checker",
+        "vsr-revisited",
+        "vsr-view-change-assume-new-view-change",
+        "vsr-view-change-incremental-resend",
+    }
     table = module.render_table(records)
     assert "task_id" in table
-    assert table.count("\n") == 2
+    assert table.count("\n") == 21
 
 
 def test_unknown_task_fails_closed() -> None:

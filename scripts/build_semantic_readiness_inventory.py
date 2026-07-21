@@ -29,6 +29,7 @@ from tla_agent_bench.breadth_eval import TLAPLUS_TOOLS_SHA256  # noqa: E402
 SLATE = ROOT / "registry" / "scored-slate.yaml"
 OUTPUT = ROOT / "registry" / "semantic-readiness.yaml"
 PROPERTY_AUDIT = ROOT / "registry" / "upstream-property-audit-v1.yaml"
+SOURCE_DISPOSITIONS = ROOT / "registry" / "source-diagnostic-dispositions.yaml"
 GENERATED_AT = "2026-07-21"
 EXPECTED_TASKS = 150
 PROVISIONAL_LICENSE = "license_pending_private_calibration_only"
@@ -416,6 +417,7 @@ def _record(
     frontier_reports: dict[str, list[dict[str, Any]]],
     identity_reports: dict[str, list[dict[str, Any]]],
     property_records: dict[str, dict[str, Any]],
+    source_dispositions: dict[str, dict[str, Any]],
 ) -> dict[str, Any]:
     task_id = slate_record["task_id"]
     manifest_relative = slate_record["manifest_path"]
@@ -564,7 +566,17 @@ def _record(
         property_record.get("classification")
         == "meaningful_property_configured"
     )
-    replacement_required = not configs or not meaningful_property
+    source_disposition = source_dispositions.get(task_id)
+    source_disposition_state = (
+        source_disposition["disposition"] if source_disposition else "clean"
+    )
+    replacement_from_source = source_disposition_state in {
+        "replace_source_defect",
+        "tool_incompatible",
+    }
+    replacement_required = (
+        not configs or not meaningful_property or replacement_from_source
+    )
     official_blockers = []
     if mechanical_state != "exact":
         official_blockers.append("mechanical_binding_not_exact")
@@ -573,6 +585,12 @@ def _record(
     official_blockers.append("calibration_not_accepted")
     if replacement_required:
         official_blockers.append("replacement_required")
+    if source_disposition_state == "general_adapter_pending":
+        official_blockers.append("source_adapter_pending")
+    elif source_disposition_state == "high_resource_retry_pending":
+        official_blockers.append("source_high_resource_retry_pending")
+    elif source_disposition_state == "expected_counterexample":
+        official_blockers.append("expected_verdict_binding_pending")
 
     return {
         "task_id": task_id,
@@ -618,6 +636,28 @@ def _record(
                 "gates": simple_outcome["gates"],
                 "report": simple["report"] if simple is not None else None,
             },
+            "source_diagnostic_disposition": {
+                "state": source_disposition_state,
+                "diagnostic_only": True,
+                "reason_code": (
+                    source_disposition.get("reason_code")
+                    if source_disposition
+                    else None
+                ),
+                "action": (
+                    source_disposition.get("action")
+                    if source_disposition
+                    else None
+                ),
+                "audit": (
+                    {
+                        "path": SOURCE_DISPOSITIONS.relative_to(ROOT).as_posix(),
+                        "task_id": task_id,
+                    }
+                    if source_disposition
+                    else None
+                ),
+            },
             "frontier_diagnostics": {
                 "state": frontier_state,
                 "runs": frontier_runs,
@@ -661,6 +701,11 @@ def _record(
                     *(
                         ["missing_meaningful_configured_property"]
                         if not meaningful_property
+                        else []
+                    ),
+                    *(
+                        [source_disposition["reason_code"]]
+                        if replacement_from_source
                         else []
                     ),
                 ],
@@ -714,6 +759,14 @@ def _lifecycle_summary(records: list[dict[str, Any]]) -> dict[str, Any]:
                 for name, counts in simple_gates.items()
             },
         },
+        "source_diagnostic_disposition": dict(
+            sorted(
+                Counter(
+                    record["lifecycle"]["source_diagnostic_disposition"]["state"]
+                    for record in records
+                ).items()
+            )
+        ),
         "frontier_diagnostics": dict(
             sorted(
                 Counter(
@@ -813,6 +866,21 @@ def build_inventory(root: Path = ROOT) -> dict[str, Any]:
     property_records = {
         item["task_id"]: item for item in property_audit.get("tasks", [])
     }
+    disposition_relative = SOURCE_DISPOSITIONS.relative_to(root).as_posix()
+    if disposition_relative not in head_paths:
+        raise ValueError("source diagnostic dispositions must be committed at HEAD")
+    disposition_blob = _git_head_blob(root, disposition_relative)
+    disposition_audit = _load_yaml_bytes(
+        disposition_blob, label=disposition_relative
+    )
+    disposition_items = disposition_audit.get("tasks", [])
+    if not isinstance(disposition_items, list):
+        raise ValueError("source diagnostic disposition tasks must be a list")
+    source_dispositions = {
+        item["task_id"]: item for item in disposition_items
+    }
+    if len(source_dispositions) != len(disposition_items):
+        raise ValueError("source diagnostic dispositions contain duplicate task IDs")
     simple_reports = _simple_reports(head_paths)
     frontier_reports = _frontier_reports(head_paths)
     identity_reports = _identity_reports(head_paths)
@@ -825,9 +893,22 @@ def build_inventory(root: Path = ROOT) -> dict[str, Any]:
             frontier_reports,
             identity_reports,
             property_records,
+            source_dispositions,
         )
         for record in sorted(slate_records, key=lambda item: item["task_id"])
     ]
+    non_clean_task_ids = {
+        record["task_id"]
+        for record in records
+        if record["lifecycle"]["simple_diagnostics"]["state"] == "fail"
+    }
+    if set(source_dispositions) != non_clean_task_ids:
+        missing = sorted(non_clean_task_ids - set(source_dispositions))
+        extra = sorted(set(source_dispositions) - non_clean_task_ids)
+        raise ValueError(
+            "source diagnostic disposition coverage differs from non-clean "
+            f"tasks: missing={missing}, extra={extra}"
+        )
     classes = Counter(record["classification"] for record in records)
     blockers = Counter(
         blocker for record in records for blocker in record["semantic_blockers"]
@@ -836,8 +917,8 @@ def build_inventory(root: Path = ROOT) -> dict[str, Any]:
         blocker for record in records for blocker in record["release_blockers"]
     )
     data = {
-        "schema_version": "2.1",
-        "inventory_version": "semantic-readiness-150-v3",
+        "schema_version": "2.2",
+        "inventory_version": "semantic-readiness-150-v4",
         "generated_at": GENERATED_AT,
         "source_slate": {
             "path": slate_relative,
@@ -848,6 +929,11 @@ def build_inventory(root: Path = ROOT) -> dict[str, Any]:
             "path": property_relative,
             "sha256": _sha256_bytes(property_blob),
             "audit_version": property_audit["audit_version"],
+        },
+        "source_diagnostic_dispositions": {
+            "path": disposition_relative,
+            "sha256": _sha256_bytes(disposition_blob),
+            "diagnostic_only": True,
         },
         "policy": {
             "basis": (

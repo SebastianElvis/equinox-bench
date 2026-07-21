@@ -40,11 +40,13 @@ source.
 
 All 150 selected tasks now have a pinned executable root, an upstream finite
 configuration, and a meaningful upstream property. The property audit reports
-150 of 150 ready and the lifecycle registry reports zero replacement or
-license blockers. This completes source collection, but not semantic
-calibration: 74 tasks have contract mappings, 76 still need contracts, only 7
-have validated exact mechanical bindings and bidirectional identity results,
-and zero are eligible for official scoring. Curators must not manufacture
+150 of 150 statically ready. The full runtime audit now identifies 19 sources
+that need replacement, 18 reusable evaluator adapters, 16 high-resource
+retries, and 5 documented negative-oracle verdicts. This completes the first
+source collection pass, but not source acceptance or semantic calibration: 74
+tasks have contract mappings, 76 still need contracts, 17 have validated exact
+mechanical bindings and bidirectional identity results, and zero are eligible
+for official scoring. Curators must not manufacture
 finite scopes, transition relations, or invariants to speed up that work. The
 immediate objective is to bind the remaining tasks and continue diagnostic
 frontier runs while calibration proceeds.
@@ -880,6 +882,20 @@ the entire benchmark is finished.
   singular TLC `PROPERTY` is now removed from refinement configs in the same
   way as plural `PROPERTIES`. The source properties remain unchanged in the
   imported upstream configs.
+- [x] Promote ten more exact configured bindings. Lamport Bakery now follows
+  its configured `ISpec` instead of a generic exported behavior. Chang--Roberts,
+  two EWD termination instances, both Yo-Yo election variants, readers--writers,
+  single-lane bridge, Dijkstra mutual exclusion, and the reusable barrier all
+  pass bounded identity in both directions. The lifecycle registry now records
+  17 exact bindings, 49 legacy passes needing exact-config review, and 84 tasks
+  without identity evidence.
+- [x] Audit every one of the 58 non-clean generous source diagnostics. The
+  machine-readable disposition registry records 5 expected counterexamples,
+  18 adapter cases, 16 pending 30-minute retries, 14 source/config defects, and
+  5 pinned-tool incompatibilities. Nineteen current scored sources therefore
+  require replacement. Exact identity does not override this audit: the
+  spanning-algorithm source still requires replacement because its configured
+  `TypeOK` fails.
 - [ ] Extend the general configured-spec adapter for a source `LiveSpec` that
   composes canonical safety `Spec` with temporal obligations. The Byzantine
   Paxos exact-config retry stopped at this infrastructure gap; no semantic
@@ -891,8 +907,8 @@ the entire benchmark is finished.
   16 replacement searches, and zero officially eligible tasks.
 - [x] Make the lifecycle registry directly queryable with
   `scripts/task_state.py` and define every state in `docs/TASK-STATE.md`. The
-  current registry has exactly 150 rows: 7 exact mechanical bindings and
-  exact-config identity passes, zero replacement searches, 150 calibrations
+  current registry has exactly 150 rows: 17 exact mechanical bindings and
+  exact-config identity passes, 19 replacement searches, 150 calibrations
   not started, and zero tasks eligible for official scoring. Evidence maturity
   is 74 contract mappings and 76 bounded configs without contracts.
 - [x] Complete a second broad GitHub search for the six weak-memory
@@ -1326,19 +1342,23 @@ required before release.
 
 Work resumes in this order after this plan revision:
 
-1. bind the 76 bounded-config-only packages using automatic audited extraction
+1. replace the 19 audited source/config or tool-incompatible tasks with
+   quota-compatible ready upstream sources;
+2. implement the reusable source adapters and complete the 16 high-resource
+   retries without changing upstream semantics;
+3. bind the 76 bounded-config-only packages using automatic audited extraction
    and bidirectional source-oracle probes;
-2. review the 67 legacy identity passes under exact-config rules and preserve
+4. review the 49 legacy identity passes under exact-config rules and preserve
    infrastructure failures as diagnostics rather than semantic failures;
-3. continue Fable 5 calibration on promoted tasks and resume Sol calibration
+5. continue Fable 5 calibration on promoted tasks and resume Sol calibration
    after the documented provider-capacity reset; exclude capacity failures;
-4. run the first eligible 150-task pass@1 for each named frontier system as
+6. run the first eligible 150-task pass@1 for each named frontier system as
    soon as all bindings are ready, before completing every deep dossier;
-5. if either measured pass@1 is at least 40%, identify the solved categories
+7. if either measured pass@1 is at least 40%, identify the solved categories
    from gate-level results and replace or strengthen tasks using only upstream
    semantics; keep the allocation near its target when suitable ready sources
    exist, but do not delay measurement to preserve a percentage;
-6. rerun every affected task, iterate until both named systems are below 40%,
+8. rerun every affected task, iterate until both named systems are below 40%,
    then complete the three-seed schedule and the deep hidden-gate, mutant,
    liveness, license, and expert audits.
 
