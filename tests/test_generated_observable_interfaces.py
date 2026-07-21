@@ -29,7 +29,7 @@ def test_all_automatic_interfaces_match_the_frozen_audit() -> None:
     exact = [
         item for item in audit["tasks"] if item["classification"] == "automatic_exact"
     ]
-    assert len(exact) == 42
+    assert len(exact) == 44
     for record in exact:
         path = ROOT / record["output_path"]
         assert hashlib.sha256(path.read_bytes()).hexdigest() == record["output_sha256"]

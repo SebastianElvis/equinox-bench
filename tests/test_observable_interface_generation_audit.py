@@ -45,7 +45,7 @@ def test_observable_interface_audit_is_deterministic_and_complete() -> None:
     )
     audit = yaml.safe_load(AUDIT.read_text(encoding="utf-8"))
     summary = audit["summary"]
-    assert summary["semantic_contract_tasks"] == 63
+    assert summary["semantic_contract_tasks"] == 65
     assert sum(
         summary[key]
         for key in (
@@ -53,8 +53,8 @@ def test_observable_interface_audit_is_deterministic_and_complete() -> None:
             "preexisting_interface_preserved",
             "unresolved",
         )
-    ) == 63
-    assert summary["automatic_exact"] == 42
+    ) == 65
+    assert summary["automatic_exact"] == 44
     assert summary["preexisting_interface_preserved"] == 3
     assert summary["unresolved"] == 18
     assert [item["task_id"] for item in audit["tasks"]] == sorted(

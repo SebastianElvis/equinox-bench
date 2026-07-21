@@ -9,10 +9,10 @@ policy:
   require_unique_bidirectional_exhaustive_pass: true
   invented_scope_or_runtime: false
 summary:
-  semantic_contract_tasks: 63
-  generated_dossiers: 53
+  semantic_contract_tasks: 65
+  generated_dossiers: 55
   by_status:
-    generated_exact_dossier: 53
+    generated_exact_dossier: 55
     missing_passing_gold_evidence: 9
     rejected_non_exact_evidence: 1
 tasks:
@@ -111,6 +111,16 @@ tasks:
   detail: exact committed contract, scope, artifact hashes, and bidirectional pass
   gold_reports:
   - registry/declared-surface-sany-export-next8-binding-retry-v2.json
+- task_id: dfinity-file-based-lease
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-explicit-dfinity-two-v2.json
+- task_id: dfinity-sns-swap
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - registry/declared-surface-explicit-dfinity-two-v2.json
 - task_id: dijkstra-mutual-exclusion
   status: generated_exact_dossier
   detail: exact committed contract, scope, artifact hashes, and bidirectional pass

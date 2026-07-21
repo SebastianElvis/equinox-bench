@@ -17,9 +17,9 @@ summary:
   tasks: 150
   parser_supported: 147
   parser_unsupported: 3
-  semantic_contract_present: 63
-  remaining_without_contract: 87
-  high_confidence_without_contract: 51
+  semantic_contract_present: 65
+  remaining_without_contract: 85
+  high_confidence_without_contract: 49
   by_classification:
     high_confidence_declared_surface: 109
     partial_declared_surface_mentions: 12
@@ -4468,7 +4468,13 @@ tasks:
     prompt_path: breadth-tasks/dfinity-file-based-lease/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
+    - Actions
     - Already_Exists
+    - Cant_Reach_P_Processes
+    - Check_Stale
+    - Client
+    - Constants
+    - Everyone_Eventually_Gets_Lease_Or_Dies
     - Expose
     - Fairness
     - Init
@@ -4480,37 +4486,34 @@ tasks:
     - Move
     - Next
     - Next_With_Killing_And_Idling
+    - No_Two_Files_With_Same_Id
+    - Only_One_Alive_Critical
+    - Operators
     - PROCESSES
-    - Properties
     - Release
     - Remove_File
+    - Rename_Loop
+    - Someone_Always_Eventually_Gets_Lease_Or_All_Dead
     - Spec
     - Spec_With_Fairness
-    - action
-    - all
-    - and
-    - candidate
-    - client
-    - constants
-    - control
+    - Variables
+    - Wait_For_Lock_0
+    - Wait_For_Lock_1
+    - Wait_For_Stale
+    - Wait_For_Stale_1
     - critical
     - dead
-    - entry
-    - every
+    - exactly
     - files
-    - filesystem
     - from
-    - helpers
+    - fs
+    - id
     - idx
-    - named
-    - operators
+    - n
     - pc
-    - points
     - result_buffer
     - self
-    - semantic
-    - through
-    - variables
+    - to
     mentioned_constants:
     - MARK_EXPIRED_ID
     - PROCESSES
@@ -4528,8 +4531,8 @@ tasks:
       declared: 8
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/dfinity-file-based-lease/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: dfinity-governance-ledger
@@ -5107,6 +5110,7 @@ tasks:
     identifiers:
     - ABORTED
     - Abort
+    - Actions
     - COMMITTED
     - Commit
     - Constants
@@ -5125,6 +5129,7 @@ tasks:
     - Names
     - Next
     - OPEN
+    - Operators
     - PIDS_FINALIZE
     - PIDS_REFRESH_BUYER_TOKEN
     - PIDS_REFUND_ICP
@@ -5137,23 +5142,18 @@ tasks:
     - PID_SNS_LEDGER_ERROR
     - Refresh_Buyer_Token
     - Refund_Icp
-    - Required
     - SNS_Ledger
     - SNS_Ledger_Error
     - SWAP_PRINCIPAL
     - Spec
     - Spec_Liveness
-    - The
     - USERS
     - Variables
     - account
-    - actions
     - and
     - are
     - buyers
-    - candidate
     - defaultInitValue
-    - entry
     - exact
     - icp_balances
     - icp_ledger_to_swap
@@ -5161,16 +5161,13 @@ tasks:
     - neuron_recipes
     - next_buyer
     - next_investor
-    - operators
     - order
     - parameter
     - pc
-    - points
     - refund_args
     - remaining_buyers
     - remaining_investors
     - self
-    - semantic
     - sns_balances
     - sns_ledger_to_swap
     - swap_to_icp_ledger
@@ -5219,8 +5216,8 @@ tasks:
       declared: 35
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/dfinity-sns-swap/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: dfinity-subnet-splitting-v1

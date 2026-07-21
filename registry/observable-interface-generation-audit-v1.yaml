@@ -9,8 +9,8 @@ policy:
   source_check: unique name and arity match in pinned upstream module closure
   ambiguity: fail closed without semantic inference or classification guessing
 summary:
-  semantic_contract_tasks: 63
-  automatic_exact: 42
+  semantic_contract_tasks: 65
+  automatic_exact: 44
   preexisting_interface_preserved: 3
   unresolved: 18
   unresolved_by_reason:
@@ -468,6 +468,122 @@ tasks:
   output_path: breadth-tasks/cigarette-smokers-synchronization/observable-interface.yaml
   classification: unresolved
   reason: missing_operator_definition:OffersAssumption/0
+- task_id: dfinity-file-based-lease
+  contract_path: breadth-tasks/dfinity-file-based-lease/semantic-contract.yaml
+  output_path: breadth-tasks/dfinity-file-based-lease/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/dfinity-file-based-lease/prompt.md
+  prompt_section_sha256: 4a92a2b41d586b1f1cc78b0d5aa31b097f2859891f9e7b5c113de7b2d08e1e92
+  contract_sha256: 0cc73d5e6f5099bac0c861f0c0ef4612a85c2fccb59d43e6906ed5d5e4f1485e
+  module_closure:
+  - module: Lease
+    path: breadth-tasks/dfinity-file-based-lease/upstream/tla/file_based_lease/Lease.tla
+    upstream_path: tla/file_based_lease/Lease.tla
+    sha256: 5e45be94ae27630b508101c1505a40525e6d3e1590e76f85457ef60418b2fba4
+    immutable_url: https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/file_based_lease/Lease.tla
+  - module: FiniteSetsExt
+    path: breadth-tasks/dfinity-file-based-lease/upstream/tla/ledger-archive/FiniteSetsExt.tla
+    upstream_path: tla/ledger-archive/FiniteSetsExt.tla
+    sha256: 934d904da22191cabced82cff7343013b4472f77d60e498590203800d3abdd54
+    immutable_url: https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/ledger-archive/FiniteSetsExt.tla
+  - module: Folds
+    path: breadth-tasks/dfinity-file-based-lease/upstream/tla/ledger-archive/Folds.tla
+    upstream_path: tla/ledger-archive/Folds.tla
+    sha256: 96e23360c9a51dd3fa0304e9496fc398ebee8b6b115f81fc8387e6d70af99506
+    immutable_url: https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/ledger-archive/Folds.tla
+  - module: Functions
+    path: breadth-tasks/dfinity-file-based-lease/upstream/tla/ledger-archive/Functions.tla
+    upstream_path: tla/ledger-archive/Functions.tla
+    sha256: f011ab68a14e2c7f5af19c69a7d9005a4dbb8b953653c9d10c590c28b4837c20
+    immutable_url: https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/ledger-archive/Functions.tla
+  - module: SequencesExt
+    path: breadth-tasks/dfinity-file-based-lease/upstream/tla/ledger-archive/SequencesExt.tla
+    upstream_path: tla/ledger-archive/SequencesExt.tla
+    sha256: 5fb2e7442092115dcf7c1b6414dd3de92787cd324fea1fef3bbc0d410de2d6a7
+    immutable_url: https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/ledger-archive/SequencesExt.tla
+  actions:
+  - Check_Stale(self)
+  - Lease_Begin(self)
+  - Loop_Expiry
+  - Mark_Expired
+  - Release(self)
+  - Rename_Loop(self)
+  - Wait_For_Lock_0(self)
+  - Wait_For_Lock_1(self)
+  - Wait_For_Stale(self)
+  - Wait_For_Stale_1(self)
+  operators:
+  - Already_Exists(files, n)
+  - Cant_Reach_P_Processes
+  - Client(self)
+  - Everyone_Eventually_Gets_Lease_Or_Dies
+  - Fairness
+  - Init
+  - Is_Expired(fs, idx)
+  - Move(fs, from, to)
+  - Next
+  - Next_With_Killing_And_Idling
+  - No_Two_Files_With_Same_Id
+  - Only_One_Alive_Critical
+  - Remove_File(fs, id)
+  - Someone_Always_Eventually_Gets_Lease_Or_All_Dead
+  - Spec
+  - Spec_With_Fairness
+  output_sha256: d8141c327b672b4600a4b5ffdff48a0689f80525c78cb9bf07f6ae1d073de92f
+- task_id: dfinity-sns-swap
+  contract_path: breadth-tasks/dfinity-sns-swap/semantic-contract.yaml
+  output_path: breadth-tasks/dfinity-sns-swap/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/dfinity-sns-swap/prompt.md
+  prompt_section_sha256: b4231013faefb132c4157f8e02b4465d06f2fb90681f06291c573a913464de87
+  contract_sha256: 6a630539920c532273daa3b37c3f99f14c29bcf5f79ecda3f47f7dfb52207a78
+  module_closure:
+  - module: FiniteSetsExt
+    path: breadth-tasks/dfinity-sns-swap/upstream/tla/ledger-archive/FiniteSetsExt.tla
+    upstream_path: tla/ledger-archive/FiniteSetsExt.tla
+    sha256: 934d904da22191cabced82cff7343013b4472f77d60e498590203800d3abdd54
+    immutable_url: https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/ledger-archive/FiniteSetsExt.tla
+  - module: Folds
+    path: breadth-tasks/dfinity-sns-swap/upstream/tla/ledger-archive/Folds.tla
+    upstream_path: tla/ledger-archive/Folds.tla
+    sha256: 96e23360c9a51dd3fa0304e9496fc398ebee8b6b115f81fc8387e6d70af99506
+    immutable_url: https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/ledger-archive/Folds.tla
+  - module: Functions
+    path: breadth-tasks/dfinity-sns-swap/upstream/tla/ledger-archive/Functions.tla
+    upstream_path: tla/ledger-archive/Functions.tla
+    sha256: f011ab68a14e2c7f5af19c69a7d9005a4dbb8b953653c9d10c590c28b4837c20
+    immutable_url: https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/ledger-archive/Functions.tla
+  - module: SequencesExt
+    path: breadth-tasks/dfinity-sns-swap/upstream/tla/ledger-archive/SequencesExt.tla
+    upstream_path: tla/ledger-archive/SequencesExt.tla
+    sha256: 5fb2e7442092115dcf7c1b6414dd3de92787cd324fea1fef3bbc0d410de2d6a7
+    immutable_url: https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/ledger-archive/SequencesExt.tla
+  - module: Swap
+    path: breadth-tasks/dfinity-sns-swap/upstream/tla/sns-swap/Swap.tla
+    upstream_path: tla/sns-swap/Swap.tla
+    sha256: 3b393556ce1e320585d21561e6c876dedbb9dfccacdc0bbfd45098ada5b493d8
+    immutable_url: https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/sns-swap/Swap.tla
+  actions:
+  - Abort
+  - Commit
+  - Finalize(self)
+  - ICP_Ledger
+  - ICP_Ledger_Error
+  - ICP_User_Transfer
+  - Refresh_Buyer_Token(self)
+  - Refund_Icp(self)
+  - SNS_Ledger
+  - SNS_Ledger_Error
+  operators:
+  - Fairness
+  - ICP_Liveness_Commit
+  - ICP_Liveness_Refund
+  - Init
+  - Inv_Open_Amount
+  - Next
+  - Spec
+  - Spec_Liveness
+  output_sha256: e3783f17ddeb77314c297ee14cc673621dc1ffd0ea7c8169c1bc43917b9aa326
 - task_id: dijkstra-mutual-exclusion
   contract_path: breadth-tasks/dijkstra-mutual-exclusion/semantic-contract.yaml
   output_path: breadth-tasks/dijkstra-mutual-exclusion/observable-interface.yaml

@@ -18,13 +18,13 @@ def test_next_semantic_binding_audit_is_current_and_complete() -> None:
     report = yaml.safe_load(REPORT.read_text(encoding="utf-8"))
     assert report["policy"]["upstream_only"] is True
     assert report["policy"]["handwritten_transition_systems"] is False
-    assert report["summary"]["tasks_without_contract"] == 87
+    assert report["summary"]["tasks_without_contract"] == 85
     tasks = report["tasks"]
-    assert len(tasks) == len({task["task_id"] for task in tasks}) == 87
-    assert sum(report["summary"]["by_group"].values()) == 87
+    assert len(tasks) == len({task["task_id"] for task in tasks}) == 85
+    assert sum(report["summary"]["by_group"].values()) == 85
 
 
-def test_aligned_dfinity_tasks_are_ready_for_exact_direct_probe() -> None:
+def test_promoted_dfinity_tasks_leave_the_binding_queue() -> None:
     report = yaml.safe_load(REPORT.read_text(encoding="utf-8"))
     tasks = {task["task_id"]: task for task in report["tasks"]}
     first = report["recommended_batches"][0]
@@ -32,9 +32,5 @@ def test_aligned_dfinity_tasks_are_ready_for_exact_direct_probe() -> None:
     assert first["count"] == 0
     assert first["task_ids"] == []
     for task_id in ["dfinity-file-based-lease", "dfinity-sns-swap"]:
-        task = tasks[task_id]
-        assert task["textual_root_init_next"] is True
-        assert task["config_bindings_exact"] is True
-        assert task["imported_config_count"] >= 1
-        assert task["prior_tracked_probes"] == []
-        assert task["group"] == "retry_exact_direct_root"
+        assert task_id not in tasks
+        assert (ROOT / "breadth-tasks" / task_id / "semantic-contract.yaml").is_file()
