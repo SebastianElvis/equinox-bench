@@ -151,14 +151,14 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     summary = data["summary"]
     assert summary["tasks"] == 150
     assert summary["by_classification"] == {
-        "contract_mapping_available": 87,
-        "bounded_config_available": 57,
+        "contract_mapping_available": 92,
+        "bounded_config_available": 52,
         "evidence_incomplete": 6,
     }
     assert summary["semantic_blockers"] == {
         "missing_observable_interface": 91,
         "missing_finite_evaluation_dossier": 95,
-        "missing_semantic_contract": 63,
+        "missing_semantic_contract": 58,
     }
     assert summary["release_blockers"] == {}
     lifecycle_summary = summary["lifecycle"]
@@ -177,15 +177,15 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         for counts in simple_summary["gates"].values()
     )
     assert lifecycle_summary["mechanical_binding"] == {
-        "absent": 63,
-        "exact": 64,
+        "absent": 58,
+        "exact": 69,
         "present_unvalidated": 23,
     }
     assert lifecycle_summary["exact_source_identity"] == {
         "evaluator_infrastructure": 4,
-        "exact_config_pass": 64,
+        "exact_config_pass": 69,
         "legacy_pass_needs_exact_config_review": 10,
-        "not_run": 72,
+        "not_run": 67,
     }
     assert lifecycle_summary["source_diagnostic_disposition"] == {
         "clean": 107,
@@ -258,16 +258,21 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         for task_id, record in records.items()
         if record["classification"] == "contract_mapping_available"
     }
-    assert len(contract_tasks) == 87
+    assert len(contract_tasks) == 92
     assert {
         "mongodb-range-deletion-secondary-safety",
         "minimalstdlib-lockfree-skiplist-reclamation",
         "mpmc-condition-variable-queue",
+        "nonblocking-atomic-commit",
+        "one-shot-chain-replication",
         "pduarte-refined-gossip",
         "pduarte-vector-clocks",
         "scalecube-static-lease-election",
         "safeatomic-checksum-sidecar",
         "safeatomic-atomic-visibility",
+        "resource-allocator-refinement",
+        "scheduling-resource-allocator",
+        "simple-resource-allocator",
         "venice-leapfrog-divergence-detection",
         "zcash-pre-ai-block-synchronization",
         "wasp-consensus-journal-recovery",

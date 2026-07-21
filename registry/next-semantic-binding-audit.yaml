@@ -12,16 +12,16 @@ policy:
   non_claim: Static binding triage only; exact evidence still requires semantic identity execution and
     normal promotion checks.
 summary:
-  tasks_without_contract: 63
+  tasks_without_contract: 58
   by_domain:
-    concurrent: 16
-    distributed: 47
+    concurrent: 13
+    distributed: 45
   by_group:
     align_prompt_then_exact_direct_root: 6
     config_binding_adapter_gap: 7
     operator_resolution_adapter_gap: 5
-    retry_exact_configured_alias: 17
-    retry_exact_direct_root: 28
+    retry_exact_configured_alias: 15
+    retry_exact_direct_root: 25
 recommended_batches:
 - priority: 1
   name: prompt_alignment_then_exact_direct_probe
@@ -62,12 +62,9 @@ recommended_batches:
 - priority: 4
   name: exact_large_state_retries
   task_ids:
-  - simple-resource-allocator
   - asynchronous-termination-abstraction
-  - one-shot-chain-replication
   - asynchronous-byzantine-agreement
   - disruptor-spmc
-  - scheduling-resource-allocator
   - scalecube-self-electing-quorum
   - safra-asynchronous-termination
   - bosco-one-step-core
@@ -96,23 +93,21 @@ recommended_batches:
   - boulangerie-model-checker
   - pingcap-resolved-ts
   - dfinity-governance-ledger
-  - resource-allocator-refinement
   - ccf-abstract-consensus
   - bosco-byzantine-consensus
   - dijkstra-mutex-four-processors
   - ringmaster-checkpoint-coordination
   - lamport-clocked-mutual-exclusion
-  - nonblocking-atomic-commit
   - ewd687a-diffusing-termination
   - one-communication-step-consensus
   - simplified-fast-paxos
   - unodb-olc-upsert-erase
   reason: Operator and config mappings are exact, but tracked probes already mostly timeout; retry only
     when a smaller upstream config is imported.
-  count: 45
+  count: 40
   by_domain:
-    concurrent: 15
-    distributed: 30
+    concurrent: 12
+    distributed: 28
   by_category:
     byzantine_agreement_broadcast: 4
     concurrent_data_structures: 5
@@ -121,8 +116,8 @@ recommended_batches:
     election_membership_clocks_snapshots_termination: 7
     mutual_exclusion_locks: 4
     reconfiguration_topology_coordination: 3
-    scheduling_work_stealing_barriers: 5
-    transactions_storage_replication_consistency: 11
+    scheduling_work_stealing_barriers: 2
+    transactions_storage_replication_consistency: 9
 tasks:
 - task_id: snapshot-isolation-key-value-store
   domain: distributed
@@ -188,7 +183,9 @@ tasks:
   configured_spec_alias_exact: true
   config_bindings_exact: true
   group: retry_exact_configured_alias
-  prior_tracked_probes: []
+  prior_tracked_probes:
+  - report: registry/declared-surface-alias-small3-v1.json
+    outcome: timeout
   adapter_diagnostics:
     configured_spec_alias: null
     config_bindings: null
@@ -260,20 +257,6 @@ tasks:
   adapter_diagnostics:
     configured_spec_alias: root module is absent from imported closure
     config_bindings: root module is absent from imported closure
-- task_id: resource-allocator-refinement
-  domain: concurrent
-  category: scheduling_work_stealing_barriers
-  surface_classification: empty_top_level_surface
-  source_bytes: 506
-  imported_config_count: 1
-  textual_root_init_next: false
-  configured_spec_alias_exact: true
-  config_bindings_exact: true
-  group: retry_exact_configured_alias
-  prior_tracked_probes: []
-  adapter_diagnostics:
-    configured_spec_alias: null
-    config_bindings: null
 - task_id: ccf-abstract-consensus
   domain: distributed
   category: consensus_smr
@@ -366,20 +349,6 @@ tasks:
   adapter_diagnostics:
     configured_spec_alias: null
     config_bindings: null
-- task_id: nonblocking-atomic-commit
-  domain: distributed
-  category: transactions_storage_replication_consistency
-  surface_classification: empty_top_level_surface
-  source_bytes: 727
-  imported_config_count: 1
-  textual_root_init_next: false
-  configured_spec_alias_exact: true
-  config_bindings_exact: true
-  group: retry_exact_configured_alias
-  prior_tracked_probes: []
-  adapter_diagnostics:
-    configured_spec_alias: null
-    config_bindings: null
 - task_id: ewd687a-diffusing-termination
   domain: distributed
   category: election_membership_clocks_snapshots_termination
@@ -468,20 +437,6 @@ tasks:
   adapter_diagnostics:
     configured_spec_alias: null
     config_bindings: null
-- task_id: simple-resource-allocator
-  domain: concurrent
-  category: scheduling_work_stealing_barriers
-  surface_classification: high_confidence_declared_surface
-  source_bytes: 4494
-  imported_config_count: 1
-  textual_root_init_next: true
-  configured_spec_alias_exact: false
-  config_bindings_exact: true
-  group: retry_exact_direct_root
-  prior_tracked_probes: []
-  adapter_diagnostics:
-    configured_spec_alias: null
-    config_bindings: null
 - task_id: asynchronous-termination-abstraction
   domain: distributed
   category: election_membership_clocks_snapshots_termination
@@ -499,20 +454,6 @@ tasks:
     outcome: timeout
   - report: registry/declared-surface-gold-probe-smallest10-v2.json
     outcome: timeout
-  adapter_diagnostics:
-    configured_spec_alias: null
-    config_bindings: null
-- task_id: one-shot-chain-replication
-  domain: distributed
-  category: transactions_storage_replication_consistency
-  surface_classification: high_confidence_declared_surface
-  source_bytes: 5085
-  imported_config_count: 1
-  textual_root_init_next: true
-  configured_spec_alias_exact: false
-  config_bindings_exact: true
-  group: retry_exact_direct_root
-  prior_tracked_probes: []
   adapter_diagnostics:
     configured_spec_alias: null
     config_bindings: null
@@ -648,20 +589,6 @@ tasks:
   adapter_diagnostics:
     configured_spec_alias: 'imported spec must have an outer module header: upstream/specifications/transaction_commit/2PCwithBTM.tla'
     config_bindings: source module nesting is unbalanced
-- task_id: scheduling-resource-allocator
-  domain: concurrent
-  category: scheduling_work_stealing_barriers
-  surface_classification: high_confidence_declared_surface
-  source_bytes: 7301
-  imported_config_count: 1
-  textual_root_init_next: true
-  configured_spec_alias_exact: false
-  config_bindings_exact: true
-  group: retry_exact_direct_root
-  prior_tracked_probes: []
-  adapter_diagnostics:
-    configured_spec_alias: null
-    config_bindings: null
 - task_id: scalecube-self-electing-quorum
   domain: distributed
   category: reconfiguration_topology_coordination

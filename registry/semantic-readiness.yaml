@@ -31,13 +31,13 @@ policy:
 summary:
   tasks: 150
   by_classification:
-    contract_mapping_available: 87
-    bounded_config_available: 57
+    contract_mapping_available: 92
+    bounded_config_available: 52
     evidence_incomplete: 6
   semantic_blockers:
     missing_observable_interface: 91
     missing_finite_evaluation_dossier: 95
-    missing_semantic_contract: 63
+    missing_semantic_contract: 58
   release_blockers: {}
   lifecycle:
     source_readiness:
@@ -96,14 +96,14 @@ summary:
       completed: 4
       not_recorded: 144
     mechanical_binding:
-      absent: 63
-      exact: 64
+      absent: 58
+      exact: 69
       present_unvalidated: 23
     exact_source_identity:
       evaluator_infrastructure: 4
-      exact_config_pass: 64
+      exact_config_pass: 69
       legacy_pass_needs_exact_config_review: 10
-      not_run: 72
+      not_run: 67
     calibration:
       not_started: 150
     replacement:
@@ -8670,7 +8670,7 @@ tasks:
   domain: distributed
   category: transactions_storage_replication_consistency
   manifest_path: breadth-tasks/nonblocking-atomic-commit/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -8690,15 +8690,14 @@ tasks:
       present: false
       path: null
     semantic_contract: &id159
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/nonblocking-atomic-commit/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
       state: runtime_verified
@@ -8742,17 +8741,31 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: absent
+      state: exact
       contract: *id159
       components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
+        configured_constraints: exact
     exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
+      state: exact_config_pass
+      report:
+        path: registry/declared-surface-alias-small3-v1.json
+        sha256: 0c7d907c11362d7d03debd05affb59754b9a89188fbdf0fdd5d885a36ebc84e6
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 19
+          distinct_states: 4284
+          duration_seconds: 0.8516169590000118
+          states_generated: 28272
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 19
+          distinct_states: 4284
+          duration_seconds: 0.8808627499997783
+          states_generated: 28272
+          verdict: pass
       error_code: null
     calibration:
       state: not_started
@@ -8765,8 +8778,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: one-communication-step-consensus
   domain: distributed
@@ -8880,7 +8891,7 @@ tasks:
   domain: distributed
   category: transactions_storage_replication_consistency
   manifest_path: breadth-tasks/one-shot-chain-replication/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -8900,15 +8911,14 @@ tasks:
       present: false
       path: null
     semantic_contract: &id163
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/one-shot-chain-replication/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
       state: runtime_verified
@@ -8952,17 +8962,31 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: absent
+      state: exact
       contract: *id163
       components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
+        configured_constraints: exact
     exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
+      state: exact_config_pass
+      report:
+        path: registry/declared-surface-direct-next3-exact-config-v1.json
+        sha256: ebda040410da0fd073e47dee036b8ec8c0d9447cade65ef47970ce0571288624
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 20
+          distinct_states: 36774
+          duration_seconds: 1.8832232919999115
+          states_generated: 162899
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 20
+          distinct_states: 36774
+          duration_seconds: 1.949818834000098
+          states_generated: 162899
+          verdict: pass
       error_code: null
     calibration:
       state: not_started
@@ -8975,8 +8999,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: one-shot-primary-backup-replication
   domain: distributed
@@ -11319,7 +11341,7 @@ tasks:
   domain: concurrent
   category: scheduling_work_stealing_barriers
   manifest_path: breadth-tasks/resource-allocator-refinement/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -11339,15 +11361,14 @@ tasks:
       present: false
       path: null
     semantic_contract: &id207
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/resource-allocator-refinement/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
       state: runtime_verified
@@ -11391,17 +11412,31 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: absent
+      state: exact
       contract: *id207
       components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
+        configured_constraints: exact
     exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
+      state: exact_config_pass
+      report:
+        path: registry/declared-surface-alias-small3-v1.json
+        sha256: 0c7d907c11362d7d03debd05affb59754b9a89188fbdf0fdd5d885a36ebc84e6
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 7
+          distinct_states: 1690
+          duration_seconds: 0.8055306260000634
+          states_generated: 7544
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 7
+          distinct_states: 1690
+          duration_seconds: 0.7895375840000725
+          states_generated: 7544
+          verdict: pass
       error_code: null
     calibration:
       state: not_started
@@ -11414,8 +11449,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: reusable-thread-barrier-core
   domain: concurrent
@@ -12601,7 +12634,7 @@ tasks:
   domain: concurrent
   category: scheduling_work_stealing_barriers
   manifest_path: breadth-tasks/scheduling-resource-allocator/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -12621,15 +12654,14 @@ tasks:
       present: false
       path: null
     semantic_contract: &id231
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/scheduling-resource-allocator/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
       state: runtime_verified
@@ -12673,17 +12705,31 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: absent
+      state: exact
       contract: *id231
       components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
+        configured_constraints: exact
     exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
+      state: exact_config_pass
+      report:
+        path: registry/declared-surface-direct-next3-exact-config-v1.json
+        sha256: ebda040410da0fd073e47dee036b8ec8c0d9447cade65ef47970ce0571288624
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 7
+          distinct_states: 1690
+          duration_seconds: 0.7778671260000465
+          states_generated: 7544
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 7
+          distinct_states: 1690
+          duration_seconds: 0.8040261249998366
+          states_generated: 7544
+          verdict: pass
       error_code: null
     calibration:
       state: not_started
@@ -12696,8 +12742,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: sdp-zero-trust-access-protocol
   domain: distributed
@@ -13003,7 +13047,7 @@ tasks:
   domain: concurrent
   category: scheduling_work_stealing_barriers
   manifest_path: breadth-tasks/simple-resource-allocator/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -13023,15 +13067,14 @@ tasks:
       present: false
       path: null
     semantic_contract: &id239
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/simple-resource-allocator/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
       state: runtime_verified
@@ -13075,17 +13118,31 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: absent
+      state: exact
       contract: *id239
       components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
+        configured_constraints: exact
     exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
+      state: exact_config_pass
+      report:
+        path: registry/declared-surface-direct-next3-exact-config-v1.json
+        sha256: ebda040410da0fd073e47dee036b8ec8c0d9447cade65ef47970ce0571288624
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 6
+          distinct_states: 400
+          duration_seconds: 0.7129897080001228
+          states_generated: 2033
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 6
+          distinct_states: 400
+          duration_seconds: 0.6767793749997963
+          states_generated: 2033
+          verdict: pass
       error_code: null
     calibration:
       state: not_started
@@ -13098,8 +13155,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: simplified-fast-paxos
   domain: distributed
