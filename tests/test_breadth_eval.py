@@ -194,6 +194,21 @@ def test_smoke_runs_sany_and_all_declared_configs(
     }
 
 
+def test_smoke_accepts_high_resource_retry_limits(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    manifest = _package(tmp_path, status="prompt_ready")
+    toolchain = FakeToolchain(_make_pinned_jar(tmp_path, monkeypatch))
+
+    result = smoke_breadth_task(
+        manifest, toolchain, timeout_seconds=1_800, workers=16
+    )
+
+    assert result["limits"]["tlc_timeout_seconds_per_config"] == 1_800
+    assert result["limits"]["workers"] == 16
+    assert toolchain.calls[1][2:] == (1_800, 16)
+
+
 def test_smoke_without_config_is_parse_only(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

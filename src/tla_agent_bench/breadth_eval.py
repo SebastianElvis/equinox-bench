@@ -26,6 +26,8 @@ TLAPLUS_TOOLS_SHA256 = (
 )
 DEFAULT_TIMEOUT_SECONDS = 120
 MAX_TIMEOUT_SECONDS = 600
+MAX_SOURCE_TIMEOUT_SECONDS = 1_800
+MAX_SOURCE_WORKERS = 16
 MAX_CANDIDATE_FILES = 100
 MAX_CANDIDATE_BYTES = 10 * 1024 * 1024
 OUTPUT_TAIL_CHARS = 4_000
@@ -55,6 +57,18 @@ def _validate_timeout(timeout_seconds: int) -> None:
     if not 1 <= timeout_seconds <= MAX_TIMEOUT_SECONDS:
         raise ValueError(
             f"timeout_seconds must be between 1 and {MAX_TIMEOUT_SECONDS}"
+        )
+
+
+def _validate_source_limits(timeout_seconds: int, workers: int) -> None:
+    if not 1 <= timeout_seconds <= MAX_SOURCE_TIMEOUT_SECONDS:
+        raise ValueError(
+            "source timeout_seconds must be between 1 and "
+            f"{MAX_SOURCE_TIMEOUT_SECONDS}"
+        )
+    if not 1 <= workers <= MAX_SOURCE_WORKERS:
+        raise ValueError(
+            f"source workers must be between 1 and {MAX_SOURCE_WORKERS}"
         )
 
 
@@ -253,9 +267,7 @@ def smoke_breadth_task(
     candidate and must not contribute to an official benchmark score.
     """
 
-    _validate_timeout(timeout_seconds)
-    if not 1 <= workers <= 8:
-        raise ValueError("workers must be between 1 and 8")
+    _validate_source_limits(timeout_seconds, workers)
     root = (package_root or manifest_path.parent).resolve()
     task, validation = validate_breadth_task(manifest_path, package_root=root)
     attestation = _jar_attestation(toolchain)

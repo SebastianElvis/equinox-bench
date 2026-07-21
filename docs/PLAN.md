@@ -902,6 +902,12 @@ the entire benchmark is finished.
   Official and future construction runs therefore use 60 minutes, 500,000
   tokens, and 200 tool calls. The CPU and memory limits remain 8 CPUs and
   16 GiB because the attested Docker runtime exposes 10 CPUs and about 16 GiB.
+- [x] Extend the source-smoke CLI to accept the high-resource retry profile:
+  up to 1,800 seconds and 16 TLC workers, with the existing `--max-heap-gb`
+  option used for 32 GiB. The current local Docker daemon exposes only 10 CPUs
+  and about 16 GiB, so the 16-worker/32-GiB retries remain pending execution on
+  a sufficiently provisioned runner. This is an infrastructure wait, not a
+  task failure.
 - [ ] Extend the general configured-spec adapter for a source `LiveSpec` that
   composes canonical safety `Spec` with temporal obligations. The Byzantine
   Paxos exact-config retry stopped at this infrastructure gap; no semantic
