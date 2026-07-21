@@ -17,13 +17,13 @@ summary:
   tasks: 150
   parser_supported: 147
   parser_unsupported: 3
-  semantic_contract_present: 81
-  remaining_without_contract: 69
-  high_confidence_without_contract: 42
+  semantic_contract_present: 87
+  remaining_without_contract: 63
+  high_confidence_without_contract: 39
   by_classification:
-    high_confidence_declared_surface: 112
+    high_confidence_declared_surface: 114
     partial_declared_surface_mentions: 9
-    no_declared_surface_mentions: 9
+    no_declared_surface_mentions: 7
     empty_top_level_surface: 17
     unsupported_parser_case: 3
 tasks:
@@ -6866,63 +6866,106 @@ tasks:
     prompt_path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
-    - Also
+    - ActiveOpsEventuallyFinish
+    - AdvanceAndReclaim
     - Auxiliary
+    - CanAdvanceEpoch
+    - CanReclaim
+    - Cpus
+    - EnterRead
+    - EpochBounded
+    - EpochLag
+    - EventuallyIdle
+    - ExitRead
     - Expose
-    - Keep
-    - above
-    - all
+    - FindScanAssist
+    - FindScanNoAssist
+    - FinishOp
+    - FinishOpCore
+    - FullyUnlinkedSubsetRetired
+    - GcStep
+    - Init
+    - InitRemoveScenario
+    - InsertFindMiss
+    - InsertFindReject
+    - InsertLink0Abort
+    - InsertLink0Fail
+    - InsertLink0Success
+    - InsertUpperFinish
+    - InterruptReentrancySafe
+    - Keys
+    - MaxEpoch
+    - MaxLevels
+    - MaxReadDepth
+    - MaxRetryTicks
+    - Next
+    - Ops
+    - PcStates
+    - ReclaimableNodes
+    - RemoveBottomEventuallyIdle
+    - RemoveBottomRetryContinue
+    - RemoveBottomRetryRestart
+    - RemoveBottomStolenByOther
+    - RemoveBottomSuccess
+    - RemoveFindHit
+    - RemoveFindMissOrSoftDeleted
+    - RemoveMarkGotoRetry
+    - RemoveMarkProgress
+    - RemoveNoMarkLivelock
+    - RemoveOpsEventuallyFinish
+    - RemoveThreadStep
+    - ResetRetry
+    - RetireKey
+    - Spec
+    - SpecFair
+    - SpecRemoveFair
+    - StartFind
+    - StartGc
+    - StartInsert
+    - StartRemove
+    - StateConsistency
+    - ThreadStep
+    - Threads
+    - TickRetry
+    - TombDisjointFromRetired
+    - TypeOK
     - allowed
     - and
-    - assisting
     - behavior
-    - behaviors
-    - bounds
+    - binary
     - but
+    - callerCpu
     - change
-    - checks
-    - collection
-    - components
-    - described
-    - each
-    - entry
+    - constants
+    - cpu_of
     - epoch
-    - exit
-    - expose
-    - fair
-    - find
-    - for
-    - garbage
-    - general
-    - initial
-    - insert
+    - fullyUnlinked
+    - globalEpoch
     - is
     - it
-    - liveness
+    - k
+    - level
     - must
-    - named
-    - normal
     - not
-    - only
-    - operation
-    - ordinary
-    - phases
-    - read
-    - reclamation
-    - remove
-    - safety
-    - section
-    - separate
-    - starting
+    - nullary
+    - op
+    - opKey
+    - operators
+    - pc
+    - present
+    - readerDepth
+    - readerEpoch
+    - retired
+    - retiredAt
+    - retryTick
     - state
-    - states
-    - supplied
-    - the
-    - transitions
+    - t
+    - tomb
+    - unary
+    - variables
+    - vars
     - visible
-    mentioned_constants: []
-    mentioned_variables: []
-    missing_constants:
+    mentioned_constants:
     - Cpus
     - EpochLag
     - Keys
@@ -6931,7 +6974,7 @@ tasks:
     - MaxReadDepth
     - MaxRetryTicks
     - Threads
-    missing_variables:
+    mentioned_variables:
     - fullyUnlinked
     - globalEpoch
     - level
@@ -6945,13 +6988,15 @@ tasks:
     - retiredAt
     - retryTick
     - tomb
+    missing_constants: []
+    missing_variables: []
     coverage:
-      mentioned: 0
+      mentioned: 21
       declared: 21
-  classification: no_declared_surface_mentions
+  classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: mongodb-range-deletion-secondary-safety
@@ -7105,8 +7150,8 @@ tasks:
       declared: 5
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/mpmc-condition-variable-queue/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: multiple-consumer-single-producer-queue
@@ -10016,8 +10061,8 @@ tasks:
       declared: 8
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/safeatomic-atomic-visibility/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: safeatomic-checksum-sidecar
@@ -10060,14 +10105,24 @@ tasks:
     identifiers:
     - ChecksumMatchImpliesHashConsistent
     - ChecksumStates
+    - Corrupt
     - CorruptChecksum
     - CorruptTarget
     - CorruptionDetectedAsMismatch
     - CrashAfterTargetBeforeChecksum
     - Expose
     - Init
+    - Match
+    - Mismatch
+    - New
+    - NewHash
     - Next
+    - NoChecksum
     - NoFalseMatchForWrongHash
+    - NoRead
+    - NotChecked
+    - Old
+    - OldHash
     - ReadStates
     - ReadTarget
     - Spec
@@ -10077,19 +10132,21 @@ tasks:
     - VerifyStates
     - WriteChecksumNew
     - WriteTargetNew
-    - above
-    - all
+    - WrongHash
     - and
+    - checksum
+    - checksumWriteSuccess
     - constants
-    - eight
-    - named
+    - lastRead
     - operators
-    - twelve
+    - target
     - variables
     - vars
-    mentioned_constants: []
-    mentioned_variables: []
-    missing_constants:
+    - verifiedChecksum
+    - verifiedTarget
+    - verifyResult
+    - writeSuccess
+    mentioned_constants:
     - Corrupt
     - Match
     - Mismatch
@@ -10101,7 +10158,7 @@ tasks:
     - Old
     - OldHash
     - WrongHash
-    missing_variables:
+    mentioned_variables:
     - checksum
     - checksumWriteSuccess
     - lastRead
@@ -10110,13 +10167,15 @@ tasks:
     - verifiedTarget
     - verifyResult
     - writeSuccess
+    missing_constants: []
+    missing_variables: []
     coverage:
-      mentioned: 0
+      mentioned: 19
       declared: 19
-  classification: no_declared_surface_mentions
+  classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/safeatomic-checksum-sidecar/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: safra-asynchronous-termination
@@ -13644,8 +13703,8 @@ tasks:
       declared: 6
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/wasp-consensus-journal-recovery/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: write-through-cache-refinement
@@ -13721,8 +13780,8 @@ tasks:
       declared: 0
   classification: empty_top_level_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/write-through-cache-refinement/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: yoyo-election-all-graphs

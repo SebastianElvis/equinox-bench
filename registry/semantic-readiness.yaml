@@ -11,7 +11,7 @@ property_audit:
   audit_version: upstream-property-audit-v1
 source_diagnostic_dispositions:
   path: registry/source-diagnostic-dispositions.yaml
-  sha256: 01fe115264175ccd773296f235bdd5ccbc15abf699b6e0be1fd60d54cd3d5053
+  sha256: bbea086ccb22e5388367b95b6c999049061a5de55ba6cb1ca4dcd7b8968bf141
   diagnostic_only: true
 policy:
   basis: 'Committed HEAD package evidence only: imported oracle root, imported declared
@@ -27,13 +27,13 @@ policy:
 summary:
   tasks: 150
   by_classification:
-    contract_mapping_available: 81
-    bounded_config_available: 63
+    contract_mapping_available: 87
+    bounded_config_available: 57
     evidence_incomplete: 6
   semantic_blockers:
     missing_observable_interface: 91
     missing_finite_evaluation_dossier: 95
-    missing_semantic_contract: 69
+    missing_semantic_contract: 63
   release_blockers: {}
   lifecycle:
     source_readiness:
@@ -88,18 +88,18 @@ summary:
       replace_source_defect: 4
       tool_incompatible: 1
     frontier_diagnostics:
-      agent_error: 3
-      completed: 3
+      agent_error: 2
+      completed: 4
       not_recorded: 144
     mechanical_binding:
-      absent: 69
-      exact: 58
+      absent: 63
+      exact: 64
       present_unvalidated: 23
     exact_source_identity:
       evaluator_infrastructure: 4
-      exact_config_pass: 58
+      exact_config_pass: 64
       legacy_pass_needs_exact_config_review: 10
-      not_run: 78
+      not_run: 72
     calibration:
       not_started: 150
     replacement:
@@ -3868,6 +3868,18 @@ tasks:
         report:
           path: registry/frontier-diagnostic-client-centric-two-phase-locking-claude-seed1-v2.json
           sha256: b09a7fbb2e7507d4687f33e9b947cdbf0279688f98429023be3a0f23d47e58bf
+      - agent: claude
+        model: claude-fable-5
+        seed: 1
+        status: agent_error
+        termination_reason: token_limit
+        duration_seconds: 1673.532
+        tokens_used: 2083157
+        tool_calls: 15
+        candidate_present: true
+        report:
+          path: registry/frontier-diagnostic-client-centric-two-phase-locking-claude-seed1-v3.json
+          sha256: d33178b25472836fedf3a17f3a68e09573657e9d9e0321d06211d9c1a955f51c
     mechanical_binding:
       state: exact
       contract: *id071
@@ -7934,7 +7946,7 @@ tasks:
   domain: concurrent
   category: memory_reclamation
   manifest_path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -7966,15 +7978,14 @@ tasks:
       present: false
       path: null
     semantic_contract: &id147
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
       state: runtime_verified
@@ -8018,17 +8029,31 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: absent
+      state: exact
       contract: *id147
       components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
+        configured_constraints: exact
     exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
+      state: exact_config_pass
+      report:
+        path: registry/declared-surface-minimalstdlib-skiplist-exact-config-v1.json
+        sha256: 4aa0eb0a53f4ce1f5ad9585cf4e4e60fe8426ff400a974049ba569434ba8cb64
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 55
+          distinct_states: 12487
+          duration_seconds: 0.9939282919999997
+          states_generated: 40096
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 55
+          distinct_states: 12487
+          duration_seconds: 1.0751076259999977
+          states_generated: 40096
+          verdict: pass
       error_code: null
     calibration:
       state: not_started
@@ -8041,8 +8066,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: mongodb-range-deletion-secondary-safety
   domain: distributed
@@ -8158,7 +8181,7 @@ tasks:
   domain: concurrent
   category: concurrent_data_structures
   manifest_path: breadth-tasks/mpmc-condition-variable-queue/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -8178,15 +8201,14 @@ tasks:
       present: false
       path: null
     semantic_contract: &id151
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/mpmc-condition-variable-queue/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
       state: runtime_verified
@@ -8230,17 +8252,31 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: absent
+      state: exact
       contract: *id151
       components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
+        configured_constraints: exact
     exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
+      state: exact_config_pass
+      report:
+        path: registry/declared-surface-direct-small3-v1.json
+        sha256: 5a4ba87c0562450a56c9d01571cb158dae40ae9927f3c89c4af0a0abe3c99b7d
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 6
+          distinct_states: 10
+          duration_seconds: 0.8751819589999741
+          states_generated: 41
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 6
+          distinct_states: 10
+          duration_seconds: 0.8268486670000357
+          states_generated: 41
+          verdict: pass
       error_code: null
     calibration:
       state: not_started
@@ -8253,8 +8289,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: multiple-consumer-single-producer-queue
   domain: concurrent
@@ -8438,7 +8472,7 @@ tasks:
       action: null
       audit: null
     frontier_diagnostics:
-      state: agent_error
+      state: completed
       runs:
       - agent: claude
         model: claude-fable-5
@@ -8464,6 +8498,18 @@ tasks:
         report:
           path: registry/frontier-diagnostic-mvcc-transaction-termination-claude-seed1-v2.json
           sha256: 55a1f5e4614cd6445acd2c51bdc69e64ae268338eea3eefa42c908bb0878dc89
+      - agent: claude
+        model: claude-fable-5
+        seed: 1
+        status: completed
+        termination_reason: completed
+        duration_seconds: 1527.637
+        tokens_used: 904200
+        tool_calls: 18
+        candidate_present: true
+        report:
+          path: registry/frontier-diagnostic-mvcc-transaction-termination-claude-seed1-v3.json
+          sha256: 5da58885b9b0889359d27cac2ea35a5e835f173fcd53654987ba7269cbfe902b
     mechanical_binding:
       state: exact
       contract: *id155
@@ -11589,7 +11635,7 @@ tasks:
   domain: concurrent
   category: persistent_recoverable_concurrency
   manifest_path: breadth-tasks/safeatomic-atomic-visibility/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -11609,15 +11655,14 @@ tasks:
       present: false
       path: null
     semantic_contract: &id213
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/safeatomic-atomic-visibility/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
       state: runtime_verified
@@ -11661,17 +11706,31 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: absent
+      state: exact
       contract: *id213
       components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
+        configured_constraints: exact
     exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
+      state: exact_config_pass
+      report:
+        path: registry/declared-surface-direct-small3-v1.json
+        sha256: 5a4ba87c0562450a56c9d01571cb158dae40ae9927f3c89c4af0a0abe3c99b7d
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 5
+          distinct_states: 15
+          duration_seconds: 0.8909126250000554
+          states_generated: 66
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 5
+          distinct_states: 15
+          duration_seconds: 0.8945107509999843
+          states_generated: 66
+          verdict: pass
       error_code: null
     calibration:
       state: not_started
@@ -11684,14 +11743,12 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: safeatomic-checksum-sidecar
   domain: concurrent
   category: persistent_recoverable_concurrency
   manifest_path: breadth-tasks/safeatomic-checksum-sidecar/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -11711,15 +11768,14 @@ tasks:
       present: false
       path: null
     semantic_contract: &id215
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/safeatomic-checksum-sidecar/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
       state: runtime_verified
@@ -11763,17 +11819,31 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: absent
+      state: exact
       contract: *id215
       components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
+        configured_constraints: exact
     exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
+      state: exact_config_pass
+      report:
+        path: registry/declared-surface-safeatomic-exact-config-v1.json
+        sha256: 6ad67a9599c7bd208de7eb2494dcf1787da8d8a93940db573ff82616eb4c0d82
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 9
+          distinct_states: 259
+          duration_seconds: 0.6327947920000003
+          states_generated: 1807
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 9
+          distinct_states: 259
+          duration_seconds: 0.720436334
+          states_generated: 1807
+          verdict: pass
       error_code: null
     calibration:
       state: not_started
@@ -11786,8 +11856,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: safra-asynchronous-termination
   domain: distributed
@@ -14435,6 +14503,18 @@ tasks:
       - agent: claude
         model: claude-fable-5
         seed: 1
+        status: completed
+        termination_reason: token_limit
+        duration_seconds: 1143.356
+        tokens_used: 2044376
+        tool_calls: 14
+        candidate_present: true
+        report:
+          path: registry/frontier-diagnostic-tcp-connection-establishment-claude-seed1-v3.json
+          sha256: 5f9bf4923e84be23e2ab41c55103e92068e4a104fb5f3612c01178a4f4eccf28
+      - agent: claude
+        model: claude-fable-5
+        seed: 1
         status: infrastructure_error
         termination_reason: agent_api_error
         duration_seconds: 613.658
@@ -15779,7 +15859,7 @@ tasks:
   domain: distributed
   category: election_membership_clocks_snapshots_termination
   manifest_path: breadth-tasks/wasp-consensus-journal-recovery/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -15799,15 +15879,14 @@ tasks:
       present: false
       path: null
     semantic_contract: &id291
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/wasp-consensus-journal-recovery/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
       state: runtime_verified
@@ -15851,17 +15930,31 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: absent
+      state: exact
       contract: *id291
       components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
+        configured_constraints: exact
     exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
+      state: exact_config_pass
+      report:
+        path: registry/declared-surface-direct-small3-v1.json
+        sha256: 5a4ba87c0562450a56c9d01571cb158dae40ae9927f3c89c4af0a0abe3c99b7d
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 18
+          distinct_states: 66240
+          duration_seconds: 41.90597010199997
+          states_generated: 738113
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 18
+          distinct_states: 66240
+          duration_seconds: 38.46018610100009
+          states_generated: 738113
+          verdict: pass
       error_code: null
     calibration:
       state: not_started
@@ -15874,14 +15967,12 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: write-through-cache-refinement
   domain: concurrent
   category: concurrent_data_structures
   manifest_path: breadth-tasks/write-through-cache-refinement/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -15901,15 +15992,14 @@ tasks:
       present: false
       path: null
     semantic_contract: &id293
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/write-through-cache-refinement/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
       state: runtime_verified
@@ -15953,17 +16043,31 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: absent
+      state: exact
       contract: *id293
       components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
+        configured_constraints: exact
     exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
+      state: exact_config_pass
+      report:
+        path: registry/declared-surface-write-through-cache-exact-config-v1.json
+        sha256: 276b712f3264701639413d82629a3889e00c5eb227f29611cdb694f177a59b50
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 18
+          distinct_states: 5196
+          duration_seconds: 1.9622177510000256
+          states_generated: 33366
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 18
+          distinct_states: 5196
+          duration_seconds: 2.030122125000048
+          states_generated: 33366
+          verdict: pass
       error_code: null
     calibration:
       state: not_started
@@ -15976,8 +16080,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: yoyo-election-all-graphs
   domain: distributed

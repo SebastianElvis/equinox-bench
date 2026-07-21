@@ -12,30 +12,25 @@ policy:
   non_claim: Static binding triage only; exact evidence still requires semantic identity execution and
     normal promotion checks.
 summary:
-  tasks_without_contract: 69
+  tasks_without_contract: 63
   by_domain:
-    concurrent: 21
-    distributed: 48
+    concurrent: 16
+    distributed: 47
   by_group:
-    align_prompt_then_exact_direct_root: 8
-    config_binding_adapter_gap: 9
+    align_prompt_then_exact_direct_root: 6
+    config_binding_adapter_gap: 7
     operator_resolution_adapter_gap: 5
-    retry_exact_configured_alias: 16
-    retry_exact_direct_root: 31
+    retry_exact_configured_alias: 17
+    retry_exact_direct_root: 28
 recommended_batches:
 - priority: 1
   name: prompt_alignment_then_exact_direct_probe
-  task_ids:
-  - safeatomic-checksum-sidecar
-  - minimalstdlib-lockfree-skiplist-reclamation
+  task_ids: []
   reason: Untouched roots already have exact upstream Init/Next and exact upstream config bindings; align
     the NL observable API before probing.
-  count: 2
-  by_domain:
-    concurrent: 2
-  by_category:
-    memory_reclamation: 1
-    persistent_recoverable_concurrency: 1
+  count: 0
+  by_domain: {}
+  by_category: {}
 - priority: 2
   name: operator_resolution_preflight
   task_ids: []
@@ -47,9 +42,7 @@ recommended_batches:
 - priority: 3
   name: config_binding_adapter_audit
   task_ids:
-  - dfinity-governance-ledger
-  - ccf-abstract-consensus
-  - write-through-cache-refinement
+  - disk-paxos-hdisk-synod
   - armonik-task-processing-1
   - two-phase-commit-btm
   - authenticated-byzantine-broadcast
@@ -58,22 +51,17 @@ recommended_batches:
   - byzantine-paxos-consistency-proof
   reason: Resolve only recurrent parser/binding defects from immutable source and config evidence; do
     not synthesize replacements.
-  count: 9
+  count: 7
   by_domain:
-    concurrent: 1
-    distributed: 8
+    distributed: 7
   by_category:
     byzantine_agreement_broadcast: 2
-    concurrent_data_structures: 1
     consensus_smr: 2
     reconfiguration_topology_coordination: 2
-    transactions_storage_replication_consistency: 2
+    transactions_storage_replication_consistency: 1
 - priority: 4
   name: exact_large_state_retries
   task_ids:
-  - mpmc-condition-variable-queue
-  - safeatomic-atomic-visibility
-  - wasp-consensus-journal-recovery
   - simple-resource-allocator
   - asynchronous-termination-abstraction
   - one-shot-chain-replication
@@ -104,11 +92,12 @@ recommended_batches:
   - bengal-stm-scheduler
   - snapshot-isolation-key-value-store
   - lamport-fast-mutual-exclusion
-  - disk-paxos-hdisk-synod
   - saswap-succinct-atomic-swap
   - boulangerie-model-checker
   - pingcap-resolved-ts
+  - dfinity-governance-ledger
   - resource-allocator-refinement
+  - ccf-abstract-consensus
   - bosco-byzantine-consensus
   - dijkstra-mutex-four-processors
   - ringmaster-checkpoint-coordination
@@ -120,21 +109,20 @@ recommended_batches:
   - unodb-olc-upsert-erase
   reason: Operator and config mappings are exact, but tracked probes already mostly timeout; retry only
     when a smaller upstream config is imported.
-  count: 47
+  count: 45
   by_domain:
-    concurrent: 17
+    concurrent: 15
     distributed: 30
   by_category:
     byzantine_agreement_broadcast: 4
-    concurrent_data_structures: 6
+    concurrent_data_structures: 5
     concurrent_transactions_misc: 1
     consensus_smr: 5
-    election_membership_clocks_snapshots_termination: 8
+    election_membership_clocks_snapshots_termination: 7
     mutual_exclusion_locks: 4
-    persistent_recoverable_concurrency: 1
     reconfiguration_topology_coordination: 3
     scheduling_work_stealing_barriers: 5
-    transactions_storage_replication_consistency: 10
+    transactions_storage_replication_consistency: 11
 tasks:
 - task_id: snapshot-isolation-key-value-store
   domain: distributed
@@ -182,14 +170,14 @@ tasks:
   imported_config_count: 1
   textual_root_init_next: false
   configured_spec_alias_exact: true
-  config_bindings_exact: true
-  group: retry_exact_configured_alias
+  config_bindings_exact: false
+  group: config_binding_adapter_gap
   prior_tracked_probes:
   - report: registry/declared-surface-disk-paxos-hdisk-v1.json
     outcome: timeout
   adapter_diagnostics:
     configured_spec_alias: null
-    config_bindings: null
+    config_bindings: 'copied config operator has unaudited dependency: BallotImpl (IN)'
 - task_id: saswap-succinct-atomic-swap
   domain: distributed
   category: transactions_storage_replication_consistency
@@ -248,14 +236,14 @@ tasks:
   imported_config_count: 1
   textual_root_init_next: false
   configured_spec_alias_exact: true
-  config_bindings_exact: false
-  group: config_binding_adapter_gap
+  config_bindings_exact: true
+  group: retry_exact_configured_alias
   prior_tracked_probes:
   - report: registry/declared-surface-broad-governance-unbound-v1.json
     outcome: infrastructure_error
   adapter_diagnostics:
     configured_spec_alias: null
-    config_bindings: 'exported nullary override is not an exact finite expression: User_Account_Ids'
+    config_bindings: null
 - task_id: dfinity-sns-governance-ledger
   domain: distributed
   category: transactions_storage_replication_consistency
@@ -294,14 +282,14 @@ tasks:
   imported_config_count: 1
   textual_root_init_next: false
   configured_spec_alias_exact: true
-  config_bindings_exact: false
-  group: config_binding_adapter_gap
+  config_bindings_exact: true
+  group: retry_exact_configured_alias
   prior_tracked_probes:
   - report: registry/declared-surface-broad-ccf-unbound-v1.json
     outcome: infrastructure_error
   adapter_diagnostics:
     configured_spec_alias: null
-    config_bindings: 'exported operator substitution target lacks one reachable nullary definition: MCSeq'
+    config_bindings: null
 - task_id: bosco-byzantine-consensus
   domain: distributed
   category: byzantine_agreement_broadcast
@@ -427,22 +415,7 @@ tasks:
     outcome: infrastructure_error
   adapter_diagnostics:
     configured_spec_alias: configured specification must begin with canonical Init /\ [][Next]_state decomposition
-    config_bindings: 'exported operator substitution target has unaudited dependencies: R1 (IF, X, edge,
-      in)'
-- task_id: mpmc-condition-variable-queue
-  domain: concurrent
-  category: concurrent_data_structures
-  surface_classification: high_confidence_declared_surface
-  source_bytes: 1096
-  imported_config_count: 1
-  textual_root_init_next: true
-  configured_spec_alias_exact: false
-  config_bindings_exact: true
-  group: retry_exact_direct_root
-  prior_tracked_probes: []
-  adapter_diagnostics:
-    configured_spec_alias: null
-    config_bindings: null
+    config_bindings: 'exported operator substitution target has unaudited dependencies: R1 (X)'
 - task_id: sailfish-dag-consensus-checker
   domain: distributed
   category: consensus_smr
@@ -476,21 +449,7 @@ tasks:
     outcome: infrastructure_error
   adapter_diagnostics:
     configured_spec_alias: configured specification must begin with canonical Init /\ [][Next]_state decomposition
-    config_bindings: 'exported operator substitution target must be one auditable finite definition: const_1645172937699126000'
-- task_id: safeatomic-atomic-visibility
-  domain: concurrent
-  category: persistent_recoverable_concurrency
-  surface_classification: high_confidence_declared_surface
-  source_bytes: 1257
-  imported_config_count: 1
-  textual_root_init_next: true
-  configured_spec_alias_exact: false
-  config_bindings_exact: true
-  group: retry_exact_direct_root
-  prior_tracked_probes: []
-  adapter_diagnostics:
-    configured_spec_alias: null
-    config_bindings: null
+    config_bindings: 'unsupported nullary operator expression: const_1645172937699126000'
 - task_id: one-communication-step-consensus
   domain: distributed
   category: consensus_smr
@@ -506,20 +465,6 @@ tasks:
     outcome: timeout
   - report: registry/declared-surface-sany-export-next8-v2.json
     outcome: infrastructure_error
-  adapter_diagnostics:
-    configured_spec_alias: null
-    config_bindings: null
-- task_id: wasp-consensus-journal-recovery
-  domain: distributed
-  category: election_membership_clocks_snapshots_termination
-  surface_classification: high_confidence_declared_surface
-  source_bytes: 3367
-  imported_config_count: 1
-  textual_root_init_next: true
-  configured_spec_alias_exact: false
-  config_bindings_exact: true
-  group: retry_exact_direct_root
-  prior_tracked_probes: []
   adapter_diagnostics:
     configured_spec_alias: null
     config_bindings: null
@@ -557,23 +502,6 @@ tasks:
   adapter_diagnostics:
     configured_spec_alias: null
     config_bindings: null
-- task_id: write-through-cache-refinement
-  domain: concurrent
-  category: concurrent_data_structures
-  surface_classification: empty_top_level_surface
-  source_bytes: 4787
-  imported_config_count: 1
-  textual_root_init_next: false
-  configured_spec_alias_exact: true
-  config_bindings_exact: false
-  group: config_binding_adapter_gap
-  prior_tracked_probes:
-  - report: registry/declared-surface-broad-cache-unbound-v1.json
-    outcome: infrastructure_error
-  adapter_diagnostics:
-    configured_spec_alias: null
-    config_bindings: 'exported operator substitution target has unaudited dependencies: MCInitMemInt (CHOOSE,
-      NoVal, in, p)'
 - task_id: one-shot-chain-replication
   domain: distributed
   category: transactions_storage_replication_consistency
@@ -685,7 +613,7 @@ tasks:
   prior_tracked_probes: []
   adapter_diagnostics:
     configured_spec_alias: null
-    config_bindings: 'exported operator substitution target lacks one reachable nullary definition: IsFiniteSet'
+    config_bindings: 'exported operator substitution target lacks one reachable definition: IsFiniteSet'
 - task_id: disruptor-spmc
   domain: concurrent
   category: concurrent_data_structures
@@ -730,20 +658,6 @@ tasks:
   configured_spec_alias_exact: false
   config_bindings_exact: true
   group: retry_exact_direct_root
-  prior_tracked_probes: []
-  adapter_diagnostics:
-    configured_spec_alias: null
-    config_bindings: null
-- task_id: safeatomic-checksum-sidecar
-  domain: concurrent
-  category: persistent_recoverable_concurrency
-  surface_classification: no_declared_surface_mentions
-  source_bytes: 7465
-  imported_config_count: 1
-  textual_root_init_next: true
-  configured_spec_alias_exact: false
-  config_bindings_exact: true
-  group: align_prompt_then_exact_direct_root
   prior_tracked_probes: []
   adapter_diagnostics:
     configured_spec_alias: null
@@ -1125,20 +1039,6 @@ tasks:
     outcome: timeout
   - report: registry/declared-surface-standard-raft-timeout120-v1.json
     outcome: timeout
-  adapter_diagnostics:
-    configured_spec_alias: null
-    config_bindings: null
-- task_id: minimalstdlib-lockfree-skiplist-reclamation
-  domain: concurrent
-  category: memory_reclamation
-  surface_classification: no_declared_surface_mentions
-  source_bytes: 29523
-  imported_config_count: 5
-  textual_root_init_next: true
-  configured_spec_alias_exact: false
-  config_bindings_exact: true
-  group: align_prompt_then_exact_direct_root
-  prior_tracked_probes: []
   adapter_diagnostics:
     configured_spec_alias: null
     config_bindings: null

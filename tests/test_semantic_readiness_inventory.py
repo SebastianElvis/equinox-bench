@@ -107,14 +107,14 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     summary = data["summary"]
     assert summary["tasks"] == 150
     assert summary["by_classification"] == {
-        "contract_mapping_available": 81,
-        "bounded_config_available": 63,
+        "contract_mapping_available": 87,
+        "bounded_config_available": 57,
         "evidence_incomplete": 6,
     }
     assert summary["semantic_blockers"] == {
         "missing_observable_interface": 91,
         "missing_finite_evaluation_dossier": 95,
-        "missing_semantic_contract": 69,
+        "missing_semantic_contract": 63,
     }
     assert summary["release_blockers"] == {}
     lifecycle_summary = summary["lifecycle"]
@@ -133,15 +133,15 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         for counts in simple_summary["gates"].values()
     )
     assert lifecycle_summary["mechanical_binding"] == {
-        "absent": 69,
-        "exact": 58,
+        "absent": 63,
+        "exact": 64,
         "present_unvalidated": 23,
     }
     assert lifecycle_summary["exact_source_identity"] == {
         "evaluator_infrastructure": 4,
-        "exact_config_pass": 58,
+        "exact_config_pass": 64,
         "legacy_pass_needs_exact_config_review": 10,
-        "not_run": 78,
+        "not_run": 72,
     }
     assert lifecycle_summary["source_diagnostic_disposition"] == {
         "clean": 107,
@@ -214,14 +214,20 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         for task_id, record in records.items()
         if record["classification"] == "contract_mapping_available"
     }
-    assert len(contract_tasks) == 81
+    assert len(contract_tasks) == 87
     assert {
         "mongodb-range-deletion-secondary-safety",
+        "minimalstdlib-lockfree-skiplist-reclamation",
+        "mpmc-condition-variable-queue",
         "pduarte-refined-gossip",
         "pduarte-vector-clocks",
         "scalecube-static-lease-election",
+        "safeatomic-checksum-sidecar",
+        "safeatomic-atomic-visibility",
         "venice-leapfrog-divergence-detection",
         "zcash-pre-ai-block-synchronization",
+        "wasp-consensus-journal-recovery",
+        "write-through-cache-refinement",
     } <= contract_tasks
     assert all(
         record["evidence"]["imported_oracle_root"]["present"]
@@ -241,18 +247,20 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         "required_action_reachability"
     ] == "pass"
     assert tcp["frontier_diagnostics"]["state"] == "agent_error"
-    assert len(tcp["frontier_diagnostics"]["runs"]) == 4
+    assert len(tcp["frontier_diagnostics"]["runs"]) == 5
     assert tcp["frontier_diagnostics"]["runs"][0]["model"] == "claude-fable-5"
     assert tcp["frontier_diagnostics"]["runs"][0]["tokens_used"] == 127761
     assert tcp["frontier_diagnostics"]["runs"][0]["status"] == (
         "infrastructure_error"
     )
     assert tcp["frontier_diagnostics"]["runs"][1]["tokens_used"] == 541064
-    assert tcp["frontier_diagnostics"]["runs"][2]["tokens_used"] == 34736
-    assert tcp["frontier_diagnostics"]["runs"][3]["termination_reason"] == (
+    assert tcp["frontier_diagnostics"]["runs"][2]["tokens_used"] == 2044376
+    assert tcp["frontier_diagnostics"]["runs"][2]["status"] == "completed"
+    assert tcp["frontier_diagnostics"]["runs"][3]["tokens_used"] == 34736
+    assert tcp["frontier_diagnostics"]["runs"][4]["termination_reason"] == (
         "token_limit"
     )
-    assert tcp["frontier_diagnostics"]["runs"][3]["tokens_used"] == 267996
+    assert tcp["frontier_diagnostics"]["runs"][4]["tokens_used"] == 267996
     assert tcp["mechanical_binding"]["state"] == "exact"
     assert tcp["exact_source_identity"]["state"] == "exact_config_pass"
     assert tcp["calibration"]["state"] == "not_started"
