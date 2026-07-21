@@ -2,14 +2,14 @@
 
 [`registry/scored-slate.yaml`](../registry/scored-slate.yaml) is the
 machine-readable selection of 150 scored breadth packages. It is generated
-from 160 Git-tracked `breadth-task.yaml` manifests. It excludes three
+from 162 Git-tracked `breadth-task.yaml` manifests. It excludes three
 scheduling reserves:
 
 - `resource-allocator-refinement`
 - `scheduling-resource-allocator`
 - `simple-resource-allocator`
 
-It also keeps seven source-ineligible packages only as audit history and
+It also keeps nine source-ineligible packages only as audit history and
 replaces each one with a ready upstream task:
 
 | Retired package | Scored replacement |
@@ -21,6 +21,8 @@ replaces each one with a ready upstream task:
 | `cometbft-light-client-accountability` | `evolv-bft-byzantine-core` |
 | `cometbft-light-client-attacks` | `wasp-asynchronous-verifiable-secret-sharing` |
 | `cometbft-light-client-detection` | `wasp-bracha-reliable-broadcast` |
+| `ccf-consistency-generic` | `one-shot-primary-backup-replication` |
+| `btree-key-value-store-core` | `fortress-rollback-input-queue` |
 
 Each replacement keeps the same domain and category quota. The old packages
 are not deleted because their source audits explain why they were rejected.

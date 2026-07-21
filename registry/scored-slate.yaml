@@ -9,6 +9,8 @@ reserve_task_ids:
 - simple-resource-allocator
 retired_replaced_task_ids:
 - abstract-thread-barrier
+- btree-key-value-store-core
+- ccf-consistency-generic
 - cometbft-light-client-accountability
 - cometbft-light-client-attacks
 - cometbft-light-client-detection
@@ -23,11 +25,13 @@ replacements:
   cometbft-light-client-accountability: evolv-bft-byzantine-core
   cometbft-light-client-attacks: wasp-asynchronous-verifiable-secret-sharing
   cometbft-light-client-detection: wasp-bracha-reliable-broadcast
+  ccf-consistency-generic: one-shot-primary-backup-replication
+  btree-key-value-store-core: fortress-rollback-input-queue
 counts:
-  committed_packages: 160
+  committed_packages: 162
   scored_tasks: 150
   reserve_tasks: 3
-  retired_replaced_tasks: 7
+  retired_replaced_tasks: 9
   provisional_license_tasks: 6
   by_domain:
     concurrent: 60
@@ -166,11 +170,6 @@ tasks:
   category: concurrent_data_structures
   manifest_path: breadth-tasks/bounded-btree-operations/breadth-task.yaml
   provisional_license: false
-- task_id: btree-key-value-store-core
-  domain: concurrent
-  category: concurrent_data_structures
-  manifest_path: breadth-tasks/btree-key-value-store-core/breadth-task.yaml
-  provisional_license: false
 - task_id: byzantine-paxos-consensus
   domain: distributed
   category: byzantine_agreement_broadcast
@@ -195,11 +194,6 @@ tasks:
   domain: distributed
   category: consensus_smr
   manifest_path: breadth-tasks/ccf-abstract-consensus/breadth-task.yaml
-  provisional_license: false
-- task_id: ccf-consistency-generic
-  domain: distributed
-  category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/ccf-consistency-generic/breadth-task.yaml
   provisional_license: false
 - task_id: ccf-multi-node-consistency
   domain: distributed
@@ -406,6 +400,11 @@ tasks:
   category: consensus_smr
   manifest_path: breadth-tasks/flexible-raft/breadth-task.yaml
   provisional_license: false
+- task_id: fortress-rollback-input-queue
+  domain: concurrent
+  category: concurrent_data_structures
+  manifest_path: breadth-tasks/fortress-rollback-input-queue/breadth-task.yaml
+  provisional_license: false
 - task_id: hazmat-secret-store-recovery
   domain: concurrent
   category: concurrent_transactions_misc
@@ -535,6 +534,11 @@ tasks:
   domain: distributed
   category: consensus_smr
   manifest_path: breadth-tasks/one-communication-step-consensus/breadth-task.yaml
+  provisional_license: false
+- task_id: one-shot-primary-backup-replication
+  domain: distributed
+  category: transactions_storage_replication_consistency
+  manifest_path: breadth-tasks/one-shot-primary-backup-replication/breadth-task.yaml
   provisional_license: false
 - task_id: parallel-misra-reachability
   domain: concurrent
@@ -832,8 +836,8 @@ hard_pilot:
     prompt_headings: 11
     prompt_complexity_score: 870
     source_tla_loc_rank: 3
-    prompt_complexity_rank: 16
-    rank_sum: 19
+    prompt_complexity_rank: 18
+    rank_sum: 21
     selection_reasons:
     - top_8_source_tla_loc
   - pilot_rank: 3
@@ -846,8 +850,8 @@ hard_pilot:
     prompt_headings: 11
     prompt_complexity_score: 975
     source_tla_loc_rank: 13
-    prompt_complexity_rank: 9
-    rank_sum: 22
+    prompt_complexity_rank: 11
+    rank_sum: 24
     selection_reasons:
     - combined_rank_fill
   - pilot_rank: 4
@@ -875,8 +879,8 @@ hard_pilot:
     prompt_headings: 11
     prompt_complexity_score: 881
     source_tla_loc_rank: 15
-    prompt_complexity_rank: 14
-    rank_sum: 29
+    prompt_complexity_rank: 16
+    rank_sum: 31
     selection_reasons:
     - combined_rank_fill
   - pilot_rank: 6
@@ -904,25 +908,11 @@ hard_pilot:
     prompt_headings: 11
     prompt_complexity_score: 758
     source_tla_loc_rank: 2
-    prompt_complexity_rank: 33
-    rank_sum: 35
+    prompt_complexity_rank: 35
+    rank_sum: 37
     selection_reasons:
     - top_8_source_tla_loc
   - pilot_rank: 8
-    task_id: cometbft-proposer-based-timestamp
-    source_root: spec/consensus/proposer-based-timestamp/tla/TendermintPBT.tla
-    root_tla_loc: 898
-    source_tla_loc: 1115
-    prompt_word_count: 592
-    prompt_list_items: 12
-    prompt_headings: 11
-    prompt_complexity_score: 824
-    source_tla_loc_rank: 21
-    prompt_complexity_rank: 19
-    rank_sum: 40
-    selection_reasons:
-    - combined_rank_fill
-  - pilot_rank: 9
     task_id: vsr-view-change-assume-new-view-change
     source_root: vsr-revisited/paper/analysis/01-view-changes/VR_ASSUME_NEWVIEWCHANGE.tla
     root_tla_loc: 811
@@ -937,6 +927,20 @@ hard_pilot:
     selection_reasons:
     - vsr_anchor
     - top_8_prompt_complexity
+  - pilot_rank: 9
+    task_id: cometbft-proposer-based-timestamp
+    source_root: spec/consensus/proposer-based-timestamp/tla/TendermintPBT.tla
+    root_tla_loc: 898
+    source_tla_loc: 1115
+    prompt_word_count: 592
+    prompt_list_items: 12
+    prompt_headings: 11
+    prompt_complexity_score: 824
+    source_tla_loc_rank: 21
+    prompt_complexity_rank: 21
+    rank_sum: 42
+    selection_reasons:
+    - combined_rank_fill
   - pilot_rank: 10
     task_id: dfinity-ckbtc
     source_root: tla/ckbtc/Ck_BTC.tla
@@ -947,8 +951,8 @@ hard_pilot:
     prompt_headings: 11
     prompt_complexity_score: 736
     source_tla_loc_rank: 5
-    prompt_complexity_rank: 38
-    rank_sum: 43
+    prompt_complexity_rank: 40
+    rank_sum: 45
     selection_reasons:
     - top_8_source_tla_loc
   - pilot_rank: 11
@@ -975,8 +979,8 @@ hard_pilot:
     prompt_headings: 11
     prompt_complexity_score: 951
     source_tla_loc_rank: 37
-    prompt_complexity_rank: 10
-    rank_sum: 47
+    prompt_complexity_rank: 12
+    rank_sum: 49
     selection_reasons:
     - combined_rank_fill
   - pilot_rank: 13
@@ -989,8 +993,8 @@ hard_pilot:
     prompt_headings: 11
     prompt_complexity_score: 736
     source_tla_loc_rank: 9
-    prompt_complexity_rank: 39
-    rank_sum: 48
+    prompt_complexity_rank: 41
+    rank_sum: 50
     selection_reasons:
     - combined_rank_fill
   - pilot_rank: 14
@@ -1003,8 +1007,8 @@ hard_pilot:
     prompt_headings: 11
     prompt_complexity_score: 900
     source_tla_loc_rank: 38
-    prompt_complexity_rank: 11
-    rank_sum: 49
+    prompt_complexity_rank: 13
+    rank_sum: 51
     selection_reasons:
     - combined_rank_fill
   - pilot_rank: 15
@@ -1017,8 +1021,8 @@ hard_pilot:
     prompt_headings: 11
     prompt_complexity_score: 894
     source_tla_loc_rank: 40
-    prompt_complexity_rank: 12
-    rank_sum: 52
+    prompt_complexity_rank: 14
+    rank_sum: 54
     selection_reasons:
     - combined_rank_fill
   - pilot_rank: 16
@@ -1045,8 +1049,8 @@ hard_pilot:
     prompt_headings: 11
     prompt_complexity_score: 703
     source_tla_loc_rank: 10
-    prompt_complexity_rank: 49
-    rank_sum: 59
+    prompt_complexity_rank: 51
+    rank_sum: 61
     selection_reasons:
     - combined_rank_fill
   - pilot_rank: 18
@@ -1059,8 +1063,8 @@ hard_pilot:
     prompt_headings: 11
     prompt_complexity_score: 751
     source_tla_loc_rank: 24
-    prompt_complexity_rank: 35
-    rank_sum: 59
+    prompt_complexity_rank: 37
+    rank_sum: 61
     selection_reasons:
     - combined_rank_fill
   - pilot_rank: 19
@@ -1073,22 +1077,22 @@ hard_pilot:
     prompt_headings: 11
     prompt_complexity_score: 660
     source_tla_loc_rank: 1
-    prompt_complexity_rank: 62
-    rank_sum: 63
+    prompt_complexity_rank: 63
+    rank_sum: 64
     selection_reasons:
     - top_8_source_tla_loc
   - pilot_rank: 20
-    task_id: evolv-bft-byzantine-core
-    source_root: tla/EvolvbftByzantine.tla
-    root_tla_loc: 264
-    source_tla_loc: 264
-    prompt_word_count: 776
-    prompt_list_items: 10
+    task_id: one-shot-primary-backup-replication
+    source_root: spec.tla
+    root_tla_loc: 251
+    source_tla_loc: 251
+    prompt_word_count: 838
+    prompt_list_items: 6
     prompt_headings: 11
-    prompt_complexity_score: 984
-    source_tla_loc_rank: 99
+    prompt_complexity_score: 998
+    source_tla_loc_rank: 102
     prompt_complexity_rank: 8
-    rank_sum: 107
+    rank_sum: 110
     selection_reasons:
     - top_8_prompt_complexity
   - pilot_rank: 21
@@ -1100,9 +1104,9 @@ hard_pilot:
     prompt_list_items: 7
     prompt_headings: 11
     prompt_complexity_score: 1062
-    source_tla_loc_rank: 117
+    source_tla_loc_rank: 118
     prompt_complexity_rank: 7
-    rank_sum: 124
+    rank_sum: 125
     selection_reasons:
     - top_8_prompt_complexity
   - pilot_rank: 22

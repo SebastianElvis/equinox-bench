@@ -23,7 +23,7 @@ from tla_agent_bench.io import load_model  # noqa: E402
 
 OUTPUT = ROOT / "registry" / "scored-slate.yaml"
 GENERATED_AT = "2026-07-21"
-EXPECTED_PACKAGE_COUNT = 160
+EXPECTED_PACKAGE_COUNT = 162
 EXPECTED_SCORED_COUNT = 150
 EXPECTED_PROVISIONAL_LICENSE_COUNT = 6
 HARD_PILOT_SIZE = 24
@@ -46,6 +46,8 @@ REPLACEMENTS = {
         "wasp-asynchronous-verifiable-secret-sharing"
     ),
     "cometbft-light-client-detection": "wasp-bracha-reliable-broadcast",
+    "ccf-consistency-generic": "one-shot-primary-backup-replication",
+    "btree-key-value-store-core": "fortress-rollback-input-queue",
 }
 RETIRED_REPLACED_IDS = tuple(sorted(REPLACEMENTS))
 VSR_ANCHORS = (
