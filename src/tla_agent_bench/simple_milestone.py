@@ -136,6 +136,14 @@ def _apply_gate_applicability(
         available = evidence.get("available")
         gate = gates[name]
         if available is True:
+            if (
+                name == "required_action_reachability"
+                and gate is None
+                and evidence.get("reason") == "no_required_actions_declared"
+                and evidence.get("required_actions") == []
+            ):
+                normalized[name] = "not_applicable"
+                continue
             if gate is None:
                 return normalized, f"{name}_gate_missing_while_available"
             continue

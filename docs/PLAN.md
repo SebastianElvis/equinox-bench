@@ -2372,6 +2372,9 @@ sharing private scored lineages.
 - [x] Make evaluator selection and score aggregation pluggable, with typed
   `simple` and `semantic` evaluator profiles, a separate simple-milestone
   scorer, and deterministic shard metadata.
+- [x] Treat required-action reachability as not applicable when a source API
+  explicitly declares no required actions. This avoids rerunning a model for a
+  scorer-only applicability error found during the full Codex run.
 - [ ] Run the full 150-task, seed-1 simple-evaluator benchmark for Codex with
   GPT-5.6 Sol and Claude Code with Fable 5. Count wall-time, token, and tool-call
   exhaustion as task failures; rerun provider and evaluator infrastructure

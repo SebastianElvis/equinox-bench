@@ -136,6 +136,41 @@ def test_available_conditional_gate_with_null_result_is_excluded(
     assert report.slots[0].rerun_required is True
 
 
+def test_no_declared_actions_makes_reachability_not_applicable(
+    tmp_path: Path,
+) -> None:
+    gates = {name: True for name in SIMPLE_GATES}
+    gates["required_action_reachability"] = None
+    write_run(
+        tmp_path,
+        "no-actions-seed1",
+        gates=gates,
+        gate_diagnostics={
+            "required_api": {
+                "available": True,
+                "passed": True,
+                "reason": None,
+            },
+            "required_action_reachability": {
+                "available": True,
+                "passed": None,
+                "reason": "no_required_actions_declared",
+                "required_actions": [],
+            },
+        },
+    )
+
+    report = score_simple_milestone(tmp_path)
+
+    assert report.numerator == 1
+    assert report.denominator == 1
+    assert report.slots[0].classification == "pass"
+    assert (
+        report.slots[0].gates["required_action_reachability"]
+        == "not_applicable"
+    )
+
+
 def test_missing_conditional_availability_evidence_is_excluded(
     tmp_path: Path,
 ) -> None:
