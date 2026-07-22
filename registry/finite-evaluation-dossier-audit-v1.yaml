@@ -495,9 +495,11 @@ tasks:
   status: generated_exact_dossier
   detail: exact committed contract, scope, artifact hashes, and bidirectional pass
   gold_reports:
+  - breadth-tasks/poison-pill-blocking-queue/exact-source-identity.json
   - registry/declared-surface-configured-spec-first10-v1.json
-  selected_gold_report: registry/declared-surface-configured-spec-first10-v1.json
-  selection_basis: committed_dossier_pinned_history
+  - registry/declared-surface-poison-pill-exact-config-v2.json
+  selected_gold_report: breadth-tasks/poison-pill-blocking-queue/exact-source-identity.json
+  selection_basis: committed_task_local_identity
 - task_id: practical-smr-multipaxos
   status: rejected_non_exact_evidence
   detail: 'practical-smr-multipaxos: semantic-small.cfg is not the exact promoted

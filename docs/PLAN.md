@@ -1637,6 +1637,9 @@ the entire benchmark is finished.
   identity is byte-identical to the committed report and passes the reusable
   source/config checks without changing the queue model or its finite scope.
   Dossier and lifecycle refresh remain pending.
+- [x] Rebuild the poison-pill finite dossier from the committed task-local
+  identity and refresh the global dossier audit. Only this task dossier changes;
+  it now records the exact 977,598-state result. Lifecycle refresh remains next.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,

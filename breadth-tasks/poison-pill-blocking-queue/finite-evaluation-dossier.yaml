@@ -16,9 +16,9 @@ evidence:
     path: breadth-tasks/poison-pill-blocking-queue/semantic-small.cfg
     sha256: 2a6f75d2157dfe72c1015b146e2719212619a49758f8c8961cd62434474b559f
   gold_report:
-    path: registry/declared-surface-configured-spec-first10-v1.json
-    sha256: 2b9f1ed4874820093e28bb99c9dadd01c52e589edbd8960c2e5b86bf438af2bf
-    probe_version: declared-surface-configured-spec-first10-v1
+    path: breadth-tasks/poison-pill-blocking-queue/exact-source-identity.json
+    sha256: 925ea429b3ba7d2651a9711739b2a939c360a46faeac9d8f9da8cda9e81a84c8
+    probe_version: declared-surface-poison-pill-exact-config-v2
 upstream:
   repository: https://github.com/lemmy/BlockingQueue
   commit: 68715979666344cbcc66fa621b27039f281bdd5c
@@ -71,14 +71,14 @@ execution:
       states_generated: 5005559
       distinct_states: 977598
       depth: 15
-      duration_seconds: 12.39548125600004
+      duration_seconds: 12.31898013
     candidate_behavior_in_oracle:
       verdict: pass
       exhaustive: true
       states_generated: 5005559
       distinct_states: 977598
       depth: 15
-      duration_seconds: 12.393646047000061
+      duration_seconds: 12.292869964000147
 claims:
   bounded_bidirectional_equivalence: true
   unbounded_equivalence: false
