@@ -1564,6 +1564,12 @@ registry is authoritative for provenance.
   liveness execution, robustness, and two independent reviews are still
   missing. The generator does not create protocol semantics, properties,
   finite scopes, or review decisions.
+- [x] Mechanically connect the Cactus task-local exact identity to a finite
+  evaluation dossier. The task-scoped generator reads only committed source,
+  manifest, contract, exact configuration, and bidirectional identity
+  evidence. It does not refresh or delete any other task dossier. This removes
+  an infrastructure blocker for projected-trace extraction without changing
+  Cactus semantics or its still-unaccepted calibration state.
 - [x] A post-attestation provider transport failure was excluded and rerun in
   the same seed slot.
 - [x] First artifact-only frontier semantic smoke evaluation completed before

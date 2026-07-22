@@ -67,6 +67,15 @@ def mapping(value: Any, *, label: str) -> dict[str, Any]:
 
 
 def expected_contract(record: dict[str, Any]) -> dict[str, Any]:
+    missing = [
+        name
+        for name in ("module_name", "constants", "variables")
+        if name not in record
+    ]
+    if missing:
+        raise ValueError(
+            "gold record does not bind contract fields: " + ", ".join(missing)
+        )
     payload: dict[str, Any] = {
         "schema_version": "1.0",
         "oracle_module": record["module_name"],
@@ -82,9 +91,11 @@ def expected_contract(record: dict[str, Any]) -> dict[str, Any]:
         "config_model_value_substitutions",
         "config_scope_constants",
         "config_scope_extends",
+        "config_scope_exported_operators",
         "config_scope_operators",
         "config_scope_operator_parameters",
         "config_scope_substitutions",
+        "configured_behavior_substitutions",
         "exported_operator_substitutions",
         "exported_constant_substitutions",
     )
@@ -100,6 +111,10 @@ def expected_contract(record: dict[str, Any]) -> dict[str, Any]:
         }
     )
     for key in ("oracle_init_operator_path", "oracle_next_operator_path"):
+        value = record.get(key)
+        if value:
+            payload[key] = value
+    for key in ("oracle_state_constraints", "oracle_action_constraints"):
         value = record.get(key)
         if value:
             payload[key] = value
@@ -189,6 +204,11 @@ def build_dossier(
         raise ValueError(f"{task_id}: semantic pass/equivalence evidence is incomplete")
     if record.get("official_pass", "missing") is not None:
         raise ValueError(f"{task_id}: task record official_pass must be null")
+    task_local_path = f"breadth-tasks/{task_id}/exact-source-identity.json"
+    if report_path == task_local_path and report.get("execution", {}).get(
+        "audited_exact_config_semantics"
+    ) is not True:
+        raise ValueError(f"{task_id}: task-local report lacks exact-config attestation")
 
     directions = mapping(record.get("directions"), label=f"{task_id}: directions")
     if set(directions) != set(EXPECTED_DIRECTIONS):
@@ -398,10 +418,58 @@ def committed_generated_dossiers() -> set[str]:
     return generated
 
 
+def build_task_local_dossier(task_id: str) -> tuple[str, bytes]:
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", task_id):
+        raise ValueError("task_id must be a normalized benchmark identifier")
+    paths = git_paths()
+    tracked = set(paths)
+    package = f"breadth-tasks/{task_id}"
+    contract_path = f"{package}/semantic-contract.yaml"
+    report_path = f"{package}/exact-source-identity.json"
+    for required in (contract_path, report_path):
+        if required not in tracked:
+            raise ValueError(f"{task_id}: committed input is missing: {required}")
+    report_content = git_blob(report_path)
+    report = mapping(json.loads(report_content), label=f"{task_id}: exact identity")
+    records = report.get("tasks")
+    if not isinstance(records, list) or len(records) != 1:
+        raise ValueError(f"{task_id}: task-local identity must contain one task")
+    record = mapping(records[0], label=f"{task_id}: exact identity task")
+    if record.get("task_id") != task_id:
+        raise ValueError(f"{task_id}: task-local identity names another task")
+    dossier = build_dossier(
+        task_id=task_id,
+        contract_path=contract_path,
+        report_path=report_path,
+        report=report,
+        record=record,
+        report_content=report_content,
+        tracked=tracked,
+    )
+    destination = f"{package}/finite-evaluation-dossier.yaml"
+    return destination, yaml.safe_dump(dossier, sort_keys=False).encode("utf-8")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
+    parser.add_argument(
+        "--task-id",
+        help=(
+            "build only one committed task-local exact identity dossier; "
+            "do not refresh or delete any other dossier"
+        ),
+    )
     args = parser.parse_args()
+    if args.task_id:
+        path, content = build_task_local_dossier(args.task_id)
+        destination = ROOT / path
+        if args.check:
+            if not destination.is_file() or destination.read_bytes() != content:
+                raise SystemExit(f"finite evaluation dossier is stale: {path}")
+            return 0
+        destination.write_bytes(content)
+        return 0
     outputs = rendered_outputs()
     expected_dossiers = {
         path
