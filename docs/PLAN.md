@@ -1633,6 +1633,10 @@ the entire benchmark is finished.
   depth 15 under the unchanged upstream scope. The source-grounded configured-
   specification adapter succeeds; the report remains diagnostic-only and
   null-scored. Task-local identity and dossier promotion remain follow-up work.
+- [x] Promote the poison-pill exact report into its task package. The local
+  identity is byte-identical to the committed report and passes the reusable
+  source/config checks without changing the queue model or its finite scope.
+  Dossier and lifecycle refresh remain pending.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,
