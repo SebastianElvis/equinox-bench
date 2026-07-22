@@ -85,6 +85,10 @@ WRAPPER_RESERVED_IDENTIFIERS = {
 PINNED_STANDARD_MODULE_OPERATOR_EXPORTS = {
     "FiniteSets": frozenset({"Cardinality", "IsFiniteSet"}),
 }
+PINNED_STANDARD_OPERATOR_ARITIES = {
+    ("FiniteSets", "Cardinality"): 1,
+    ("FiniteSets", "IsFiniteSet"): 1,
+}
 NULLARY_OVERRIDE_RETRY_MODE = "audited_root_nullary_self_assignment_v1"
 NULLARY_MODEL_VALUE_OVERRIDE_RETRY_MODE = (
     "audited_root_nullary_model_value_assignment_v1"
@@ -2857,10 +2861,82 @@ def infer_audited_config_bindings(
                 )
             target_definitions = all_local_operator_definitions.get(target_name, [])
             if len(target_definitions) != 1:
-                raise ValueError(
-                    f"{probe['task_id']}: exported operator substitution target "
-                    f"lacks one reachable definition: {target_name}"
+                standard_modules = reachable_standard_operator_modules.get(
+                    target_name, set()
                 )
+                if len(target_definitions) != 0 or len(standard_modules) != 1:
+                    raise ValueError(
+                        f"{probe['task_id']}: exported operator substitution "
+                        f"target lacks one reachable definition: {target_name}"
+                    )
+                standard_module = next(iter(standard_modules))
+                target_arity = PINNED_STANDARD_OPERATOR_ARITIES.get(
+                    (standard_module, target_name)
+                )
+                if target_arity is None:
+                    raise ValueError(
+                        f"{probe['task_id']}: standard operator substitution "
+                        f"target lacks a pinned arity: {target_name}"
+                    )
+                lhs_definitions = all_local_operator_definitions.get(name, [])
+                lhs_constants = all_local_constant_declarations.get(name, [])
+                lhs_variables = all_local_variable_declarations.get(name, [])
+                if (
+                    len(lhs_definitions) > 1
+                    or len(lhs_constants) > 1
+                    or lhs_variables
+                    or (lhs_definitions and lhs_constants)
+                ):
+                    raise ValueError(
+                        f"{probe['task_id']}: ambiguous exported operator LHS: "
+                        f"{name}"
+                    )
+                lhs_arities = {
+                    item["arity"]
+                    for item in [*lhs_definitions, *lhs_constants]
+                }
+                if lhs_arities and lhs_arities != {target_arity}:
+                    raise ValueError(
+                        f"{probe['task_id']}: exported operator substitution "
+                        f"arity differs: {name} <- {target_name}"
+                    )
+                if lhs_constants:
+                    raise ValueError(
+                        f"{probe['task_id']}: a standard operator cannot bind "
+                        f"exported constant {name}"
+                    )
+                if not lhs_definitions:
+                    raise ValueError(
+                        f"{probe['task_id']}: standard operator substitution "
+                        f"LHS lacks one reachable definition: {name}"
+                    )
+                lhs = lhs_definitions[0]
+                exported_operator_substitutions[name] = target_name
+                config_scope_exported_operators[target_name] = standard_module
+                entries.append(
+                    {
+                        "kind": "exported_standard_operator_substitution",
+                        "name": name,
+                        "assigned_operator": target_name,
+                        "arity": target_arity,
+                        "config_line": assignment["line"],
+                        "config_text": assignment["text"],
+                        "lhs_resolution": {
+                            "kind": "reachable_operator_definition",
+                            "module": lhs["module"],
+                            "source_path": lhs["source_path"],
+                            "source_line": lhs["line"],
+                            "source_text": lhs["text"],
+                        },
+                        "target_resolution": {
+                            "kind": "pinned_standard_extends_export",
+                            "module": standard_module,
+                            "operator": target_name,
+                            "public_extends_closure": True,
+                        },
+                    }
+                )
+                continue
             target = target_definitions[0]
             target_arity = target["arity"]
             target_source = _outer_module_text(

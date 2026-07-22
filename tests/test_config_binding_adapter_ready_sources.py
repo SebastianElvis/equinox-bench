@@ -98,6 +98,29 @@ def test_ccf_parameterized_export_has_exact_source_environment() -> None:
     assert seq["arity"] == 1
 
 
+def test_armonik_standard_finite_set_export_has_exact_extends_evidence() -> None:
+    _, _, bindings, evidence = _exact_bindings("armonik-task-processing-1")
+
+    assert bindings["exported_operator_substitutions"] == {
+        "IsDenumerableSet": "IsFiniteSet"
+    }
+    assignment = next(
+        item
+        for item in evidence["assignments"]
+        if item.get("name") == "IsDenumerableSet"
+    )
+    assert assignment["kind"] == "exported_standard_operator_substitution"
+    assert assignment["arity"] == 1
+    assert assignment["target_resolution"] == {
+        "kind": "pinned_standard_extends_export",
+        "module": "FiniteSets",
+        "operator": "IsFiniteSet",
+        "public_extends_closure": True,
+    }
+    assert bindings["config_scope_extends"] == ["FiniteSets"]
+    assert bindings["config_scope_exported_operators"] == ["IsFiniteSet"]
+
+
 def test_cache_bounded_choose_and_first_constant_header_are_preserved() -> None:
     module, probe, bindings, _ = _exact_bindings(
         "write-through-cache-refinement"

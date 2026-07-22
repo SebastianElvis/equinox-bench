@@ -371,12 +371,14 @@ class ObservableSemanticContract(StrictModel):
                 "identifiers: " + ", ".join(substitution_overlap)
             )
         missing_substitution_targets = sorted(
-            substitution_targets.difference(scope_operator_names)
+            substitution_targets.difference(
+                scope_operator_names.union(scope_exported_operator_names)
+            )
         )
         if missing_substitution_targets:
             raise ValueError(
                 "exported operator substitution targets must name audited "
-                "config scope operators: "
+                "config scope operators or exported operators: "
                 + ", ".join(missing_substitution_targets)
             )
         constant_substitution_collisions = sorted(

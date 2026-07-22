@@ -603,7 +603,7 @@ def test_source_defined_config_rhs_uses_audited_wrapper_scope_operator() -> None
 def test_exported_operator_substitutions_fail_closed() -> None:
     with pytest.raises(
         ValueError,
-        match="targets must name audited config scope operators",
+        match="targets must name audited config scope operators or exported operators",
     ):
         ObservableSemanticContract(
             oracle_module="Protocol",
@@ -625,6 +625,17 @@ def test_exported_operator_substitutions_fail_closed() -> None:
         exported_operator_substitutions={"Nat": "MCNat"},
     )
     assert contract.exported_operator_substitutions == {"Nat": "MCNat"}
+
+    standard_export_contract = ObservableSemanticContract(
+        oracle_module="Protocol",
+        variables=["state"],
+        config_scope_extends=["FiniteSets"],
+        config_scope_exported_operators=["IsFiniteSet"],
+        exported_operator_substitutions={
+            "IsDenumerableSet": "IsFiniteSet"
+        },
+    )
+    assert standard_export_contract.config_scope_extends == ["FiniteSets"]
 
     with pytest.raises(ValueError, match="exactly once with '<-'"):
         render_semantic_config(

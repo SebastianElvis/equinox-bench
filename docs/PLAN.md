@@ -730,6 +730,14 @@ the entire benchmark is finished.
 - [x] Network-disabled Docker scoring.
 - [x] Fail-closed 8-CPU/16-GiB resource attestation.
 - [x] Historical unattested baselines excluded by the summarizer.
+- [x] Extend the exact-config adapter for a pinned standard-library operator
+  exported through an upstream `EXTENDS` chain. The adapter now records the
+  exporting module and exact operator arity, and the semantic contract accepts
+  the target only when that export is part of the audited wrapper scope.
+  Armonik TaskProcessing1 exposes the first real case:
+  `IsDenumerableSet <- IsFiniteSet` through `FiniteSets`. Unit and regression
+  tests pass. A rebuilt evaluator image and exact identity rerun remain the
+  next step before this task can advance.
 - [x] Evaluator image rebuilt from current HEAD and pinned locally as
   `sha256:418dccb20b60710e83b21f637773eb83bfc55a636c292471886f701f704e9f66`
   on 2026-07-22 from committed snapshot `d5bca7f`. Both
