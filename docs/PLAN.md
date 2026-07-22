@@ -1679,6 +1679,11 @@ the entire benchmark is finished.
   configuration, and identity-candidate hashes remain unchanged, and no model
   failure or score is recorded. The general inherited-state adapter must be
   applied before retrying this task.
+- [x] Mechanically bind the Alexander dual-write/vector-clock task from its
+  pinned upstream root and exact configuration. Both behavioral directions
+  exhaust 526 generated and 201 distinct states at depth 17. No transition,
+  property, constant, or scope is added or repaired. The result remains a
+  diagnostic exact-source pass with no official score.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,
