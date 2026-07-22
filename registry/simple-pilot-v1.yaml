@@ -1,0 +1,34 @@
+schema_version: "1.0"
+pilot_id: simple-pilot-v1
+frozen_at: "2026-07-22"
+source_slate: registry/scored-slate.yaml
+selection:
+  method: sha256_rank
+  seed: simple-pilot-v1-2026-07-22
+  expression: sha256(seed + "|" + task_id)
+  order: ascending
+  sample_size: 5
+decision_rule:
+  evaluator: simple
+  run_seed: 1
+  failures_required_per_agent: 4
+  interpretation: >-
+    This pilot is complete only if each named agent fails at least four of the
+    same five tasks. It is a small simple-evaluator smoke milestone, not an
+    estimate of the full 150-task semantic pass rate.
+agents:
+  - agent: codex
+    model: gpt-5.6-sol
+  - agent: claude
+    model: claude-fable-5
+tasks:
+  - task_id: yoyo-election-all-graphs
+    rank_sha256: 0098e86e837ceb23200f2413f9e45f16968efef50ff96617152cc093bd3195d5
+  - task_id: azure-bufferpool-wake-before-release-wedge
+    rank_sha256: 039dbea9268558827ce8b767cbcf7701d06bd5492a0d5a175eabbc5281ec157c
+  - task_id: minimalstdlib-lockfree-skiplist-reclamation
+    rank_sha256: 0658e92bc673e6008310be9c6c5dcc6504a7a9284d11d31d5e8b0e5d8359697b
+  - task_id: multiple-consumer-single-producer-queue
+    rank_sha256: 07b412283d506e1ff0d65bc4b258d5d9257a454f2a32f20f59f3128fd962ad97
+  - task_id: pull-raft
+    rank_sha256: 08fdcd8b20fef96076a0e5c0b90328ce8b74f2c3914b23d72ccadd28cc3fb408

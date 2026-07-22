@@ -504,6 +504,16 @@ Fable 5 each have eligible seed-1 results for all 150 tasks and both simple
 scores are below 40%. The result is named a simple-evaluator package/build
 score. It is not behavioral correctness or the final benchmark score.
 
+#### Rapid five-task pilot milestone
+
+Before the full sweep, run the fixed sample in
+`registry/simple-pilot-v1.yaml`. The sample is frozen by ranking all 150 task
+IDs with SHA-256 under a published seed, then taking the first five. The same
+five tasks and run seed apply to both named agents. This pilot may close the
+first rudimentary milestone when each agent fails at least four tasks. Its
+result is only a five-task simple-evaluator smoke result. It does not establish
+a statistically reliable full-slate pass rate or semantic correctness.
+
 Agent execution, evaluator execution, and score aggregation use separate
 interfaces. The batch runner selects an evaluator by stable name, such as
 `simple` or `semantic`; evaluator plugins consume a candidate package and emit
@@ -2372,6 +2382,11 @@ sharing private scored lineages.
 - [x] Make evaluator selection and score aggregation pluggable, with typed
   `simple` and `semantic` evaluator profiles, a separate simple-milestone
   scorer, and deterministic shard metadata.
+- [x] Freeze the rapid five-task sample before observing any sampled-task
+  outcomes. The sample contains two distributed and three concurrent tasks.
+- [ ] Run the same five sampled tasks with Codex + GPT-5.6 Sol and Claude Code
+  + Fable 5. Close the first rudimentary milestone only if each agent fails at
+  least four tasks under the simple evaluator.
 - [x] Treat required-action reachability as not applicable when a source API
   explicitly declares no required actions. This avoids rerunning a model for a
   scorer-only applicability error found during the full Codex run.
