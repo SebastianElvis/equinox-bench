@@ -1543,6 +1543,13 @@ the entire benchmark is finished.
   use mechanically selected absent final edges. These files remain diagnostic
   evidence with `official_pass` unset; candidate replay, properties, mutants,
   robustness, and reviews are still required.
+- [x] Extract and replay exact trace evidence for the cigarette-smokers anchor.
+  The unchanged inherited source has 6 states and 12 labelled edges:
+  `startSmoking` contributes 3 and `stopSmoking` contributes 9. Both required
+  actions are reachable. The header-only exact candidate admits all 20 positive
+  traces and rejects all 20 negative traces. This small task validates the
+  trace pipeline but remains only an anchor; property, mutant, robustness, and
+  review gates are still required before calibration acceptance.
 - [ ] Thirty public development tasks completed.
 - [ ] All 150 private scored tasks are calibration-ready and release-complete.
 - [ ] Final lineage deduplication and upstream-version accounting validated.
