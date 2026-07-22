@@ -1543,6 +1543,11 @@ the entire benchmark is finished.
   use mechanically selected absent final edges. These files remain diagnostic
   evidence with `official_pass` unset; candidate replay, properties, mutants,
   robustness, and reviews are still required.
+- [x] Promote the validated ArmoniK identity into a task-local semantic
+  contract and exact finite configuration. The contract records the audited
+  `FiniteSets` export for `IsDenumerableSet <- IsFiniteSet`; it does not alter
+  the pinned upstream source, transition relation, or `Task = {t, u, v}`
+  scope. Aggregate lifecycle counts must be refreshed after this commit.
 - [x] Extract and replay exact trace evidence for the cigarette-smokers anchor.
   The unchanged inherited source has 6 states and 12 labelled edges:
   `startSmoking` contributes 3 and `stopSmoking` contributes 9. Both required

@@ -1,0 +1,20 @@
+schema_version: '1.0'
+oracle_module: TaskProcessing1
+candidate_module: Solution
+constants:
+- Task
+variables:
+- taskState
+config_scope_extends:
+- FiniteSets
+config_scope_exported_operators:
+- IsFiniteSet
+exported_operator_substitutions:
+  IsDenumerableSet: IsFiniteSet
+init_operator: Init
+next_operator: Next
+allow_stuttering: true
+oracle_init_operator_path:
+- Init
+oracle_next_operator_path:
+- Next

@@ -18,6 +18,10 @@ REPORT = (
     ROOT
     / "registry/declared-surface-write-through-cache-exact-config-v1.json"
 )
+ARMONIK_REPORT = (
+    ROOT
+    / "registry/declared-surface-armonik-task-processing-1-exact-config-v1.json"
+)
 
 
 def _probe_module():
@@ -35,8 +39,14 @@ def _exact_bindings(task_id: str):
         include_task_ids={task_id},
         configured_spec_alias_preflight=True,
     )
-    if not probes and task_id == "write-through-cache-refinement":
-        report = json.loads(REPORT.read_text(encoding="utf-8"))
+    frozen_reports = {
+        "write-through-cache-refinement": REPORT,
+        "armonik-task-processing-1": ARMONIK_REPORT,
+    }
+    if not probes and task_id in frozen_reports:
+        report = json.loads(
+            frozen_reports[task_id].read_text(encoding="utf-8")
+        )
         probes = [report["tasks"][0]]
     aliases, _ = module.infer_audited_configured_spec_aliases(
         probes[0], include_configured_semantics=True
