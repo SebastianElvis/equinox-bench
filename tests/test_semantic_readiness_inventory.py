@@ -207,14 +207,14 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     summary = data["summary"]
     assert summary["tasks"] == 150
     assert summary["by_classification"] == {
-        "contract_mapping_available": 94,
-        "bounded_config_available": 51,
+        "contract_mapping_available": 95,
+        "bounded_config_available": 50,
         "evidence_incomplete": 5,
     }
     assert summary["semantic_blockers"] == {
-        "missing_observable_interface": 90,
-        "missing_finite_evaluation_dossier": 96,
-        "missing_semantic_contract": 56,
+        "missing_observable_interface": 88,
+        "missing_finite_evaluation_dossier": 74,
+        "missing_semantic_contract": 55,
     }
     assert summary["release_blockers"] == {}
     lifecycle_summary = summary["lifecycle"]
@@ -233,8 +233,8 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         for counts in simple_summary["gates"].values()
     )
     assert lifecycle_summary["mechanical_binding"] == {
-        "absent": 56,
-        "exact": 75,
+        "absent": 55,
+        "exact": 76,
         "present_unvalidated": 19,
     }
     assert lifecycle_summary["exact_source_identity"] == {
@@ -308,11 +308,11 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     assert smokers["mechanical_binding"]["state"] == "exact"
     assert smokers["exact_source_identity"]["state"] == "exact_config_pass"
     armonik = records["armonik-task-processing-1"]["lifecycle"]
-    assert armonik["mechanical_binding"]["state"] == "absent"
+    assert armonik["mechanical_binding"]["state"] == "exact"
     assert armonik["exact_source_identity"]["state"] == "exact_config_pass"
     assert armonik["calibration"]["state"] == "not_started"
     assert armonik["official_score"]["eligible"] is False
-    assert "mechanical_binding_not_exact" in armonik["official_score"]["blockers"]
+    assert "calibration_not_accepted" in armonik["official_score"]["blockers"]
     replacement_ids = {
         "byzantine-paxos-vote-proof",
         "cactus-double-buffer",
@@ -432,7 +432,7 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         for task_id, record in records.items()
         if record["classification"] == "contract_mapping_available"
     }
-    assert len(contract_tasks) == 94
+    assert len(contract_tasks) == 95
     assert {
         "mongodb-range-deletion-secondary-safety",
         "minimalstdlib-lockfree-skiplist-reclamation",

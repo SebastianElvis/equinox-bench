@@ -15,17 +15,17 @@ policy:
     inspect transition logic, or estimate difficulty.
 summary:
   tasks: 150
-  parser_supported: 148
-  parser_unsupported: 2
-  semantic_contract_present: 94
-  remaining_without_contract: 56
+  parser_supported: 149
+  parser_unsupported: 1
+  semantic_contract_present: 95
+  remaining_without_contract: 55
   high_confidence_without_contract: 39
   by_classification:
-    high_confidence_declared_surface: 120
+    high_confidence_declared_surface: 121
     partial_declared_surface_mentions: 5
     no_declared_surface_mentions: 7
     empty_top_level_surface: 16
-    unsupported_parser_case: 2
+    unsupported_parser_case: 1
 tasks:
 - task_id: aiorwlock-current-production
   domain: concurrent
@@ -280,8 +280,8 @@ tasks:
       declared: 2
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/armonik-task-processing-1/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: asynchronous-byzantine-agreement
@@ -12967,15 +12967,19 @@ tasks:
     upstream_path: specifications/transaction_commit/2PCwithBTM.tla
     local_path: breadth-tasks/two-phase-commit-btm/upstream/specifications/transaction_commit/2PCwithBTM.tla
     sha256: ea518313d91f44080ddd8a062439e24be52c6851173952558436124f35227198
-    module_name: null
+    module_name: 2PCwithBTM
   parser:
-    supported: false
-    issues:
-    - module_terminator_before_header
-    - outer_module_header_not_found
+    supported: true
+    issues: []
   declared_surface:
-    constants: []
-    variables: []
+    constants:
+    - RM
+    - RMMAYFAIL
+    - TMMAYFAIL
+    variables:
+    - pc
+    - rmState
+    - tmState
   observable_interface_mentions:
     prompt_path: breadth-tasks/two-phase-commit-btm/prompt.md
     manifest_path_case_mismatch: true
@@ -13009,14 +13013,20 @@ tasks:
     - rmState
     - self
     - tmState
-    mentioned_constants: []
-    mentioned_variables: []
+    mentioned_constants:
+    - RM
+    - RMMAYFAIL
+    - TMMAYFAIL
+    mentioned_variables:
+    - pc
+    - rmState
+    - tmState
     missing_constants: []
     missing_variables: []
     coverage:
-      mentioned: 0
-      declared: 0
-  classification: unsupported_parser_case
+      mentioned: 6
+      declared: 6
+  classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: false
     path: null

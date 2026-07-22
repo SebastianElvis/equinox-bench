@@ -19,22 +19,22 @@ def test_next_semantic_binding_audit_is_current_and_complete() -> None:
     assert report["policy"]["upstream_only"] is True
     assert report["policy"]["handwritten_transition_systems"] is False
     assert report["summary"] == {
-        "tasks_without_contract": 56,
+        "tasks_without_contract": 55,
         "by_domain": {
             "concurrent": 11,
-            "distributed": 45,
+            "distributed": 44,
         },
         "by_group": {
             "align_prompt_then_exact_direct_root": 2,
-            "config_binding_adapter_gap": 3,
+            "config_binding_adapter_gap": 2,
             "operator_resolution_adapter_gap": 5,
             "retry_exact_configured_alias": 16,
             "retry_exact_direct_root": 30,
         },
     }
     tasks = report["tasks"]
-    assert len(tasks) == len({task["task_id"] for task in tasks}) == 56
-    assert sum(report["summary"]["by_group"].values()) == 56
+    assert len(tasks) == len({task["task_id"] for task in tasks}) == 55
+    assert sum(report["summary"]["by_group"].values()) == 55
 
 
 def test_recommended_batches_and_promoted_tasks_are_exact() -> None:
@@ -52,9 +52,8 @@ def test_recommended_batches_and_promoted_tasks_are_exact() -> None:
         ("operator_resolution_preflight", 0, []),
         (
             "config_binding_adapter_audit",
-            3,
+            2,
             [
-                "two-phase-commit-btm",
                 "kafka-kraft-kip-853",
                 "kafka-kraft-kip-996",
             ],
@@ -66,8 +65,8 @@ def test_recommended_batches_and_promoted_tasks_are_exact() -> None:
                 "asynchronous-termination-abstraction",
                 "asynchronous-byzantine-agreement",
                 "poison-apple-blocking-queue",
-                "armonik-task-processing-1",
                 "disruptor-spmc",
+                "two-phase-commit-btm",
                 "scalecube-self-electing-quorum",
                 "safra-asynchronous-termination",
                 "bosco-one-step-core",

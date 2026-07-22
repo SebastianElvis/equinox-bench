@@ -31,13 +31,13 @@ policy:
 summary:
   tasks: 150
   by_classification:
-    contract_mapping_available: 94
-    bounded_config_available: 51
+    contract_mapping_available: 95
+    bounded_config_available: 50
     evidence_incomplete: 5
   semantic_blockers:
-    missing_observable_interface: 90
-    missing_finite_evaluation_dossier: 96
-    missing_semantic_contract: 56
+    missing_observable_interface: 88
+    missing_finite_evaluation_dossier: 74
+    missing_semantic_contract: 55
   release_blockers: {}
   lifecycle:
     source_readiness:
@@ -94,8 +94,8 @@ summary:
       completed: 6
       not_recorded: 142
     mechanical_binding:
-      absent: 56
-      exact: 75
+      absent: 55
+      exact: 76
       present_unvalidated: 19
     exact_source_identity:
       evaluator_infrastructure: 4
@@ -348,7 +348,7 @@ tasks:
   domain: distributed
   category: reconfiguration_topology_coordination
   manifest_path: breadth-tasks/armonik-task-processing-1/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -362,21 +362,18 @@ tasks:
         local_path: breadth-tasks/armonik-task-processing-1/upstream/specs/TaskProcessing1.cfg
         sha256: 142fd70da447eef04a6efb7c1ceda3259a36587dfb961247040d79767f9c909a
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/armonik-task-processing-1/observable-interface.yaml
     finite_evaluation_dossier:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/armonik-task-processing-1/finite-evaluation-dossier.yaml
     semantic_contract: &id007
-      present: false
-      path: null
-  semantic_blockers:
-  - missing_observable_interface
-  - missing_finite_evaluation_dossier
-  - missing_semantic_contract
+      present: true
+      path: breadth-tasks/armonik-task-processing-1/semantic-contract.yaml
+  semantic_blockers: []
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
       state: runtime_verified
@@ -420,12 +417,12 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: absent
+      state: exact
       contract: *id007
       components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
         configured_constraints: exact
     exact_source_identity:
       state: exact_config_pass
@@ -457,7 +454,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
       - calibration_not_accepted
 - task_id: asynchronous-byzantine-agreement
   domain: distributed
@@ -2819,13 +2815,12 @@ tasks:
       present: true
       path: breadth-tasks/byzantine-paxos-vote-proof/observable-interface.yaml
     finite_evaluation_dossier:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/byzantine-paxos-vote-proof/finite-evaluation-dossier.yaml
     semantic_contract: &id053
       present: true
       path: breadth-tasks/byzantine-paxos-vote-proof/semantic-contract.yaml
-  semantic_blockers:
-  - missing_finite_evaluation_dossier
+  semantic_blockers: []
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
     contract is sufficient for candidate/oracle comparison.
@@ -3585,14 +3580,13 @@ tasks:
       present: false
       path: null
     finite_evaluation_dossier:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/cf1s-one-step-crash-consensus/finite-evaluation-dossier.yaml
     semantic_contract: &id067
       present: true
       path: breadth-tasks/cf1s-one-step-crash-consensus/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
-  - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
     contract is sufficient for candidate/oracle comparison.
@@ -4143,14 +4137,13 @@ tasks:
       present: false
       path: null
     finite_evaluation_dossier:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/client-centric-two-phase-locking/finite-evaluation-dossier.yaml
     semantic_contract: &id077
       present: true
       path: breadth-tasks/client-centric-two-phase-locking/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
-  - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
     contract is sufficient for candidate/oracle comparison.
@@ -8331,13 +8324,12 @@ tasks:
       present: true
       path: breadth-tasks/mongodb-range-deletion-secondary-safety/observable-interface.yaml
     finite_evaluation_dossier:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/mongodb-range-deletion-secondary-safety/finite-evaluation-dossier.yaml
     semantic_contract: &id153
       present: true
       path: breadth-tasks/mongodb-range-deletion-secondary-safety/semantic-contract.yaml
-  semantic_blockers:
-  - missing_finite_evaluation_dossier
+  semantic_blockers: []
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
     contract is sufficient for candidate/oracle comparison.
@@ -8441,14 +8433,13 @@ tasks:
       present: false
       path: null
     finite_evaluation_dossier:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/mpmc-condition-variable-queue/finite-evaluation-dossier.yaml
     semantic_contract: &id155
       present: true
       path: breadth-tasks/mpmc-condition-variable-queue/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
-  - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
     contract is sufficient for candidate/oracle comparison.
@@ -8664,14 +8655,13 @@ tasks:
       present: false
       path: null
     finite_evaluation_dossier:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/mvcc-transaction-termination/finite-evaluation-dossier.yaml
     semantic_contract: &id159
       present: true
       path: breadth-tasks/mvcc-transaction-termination/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
-  - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
     contract is sufficient for candidate/oracle comparison.
@@ -9195,14 +9185,13 @@ tasks:
       present: false
       path: null
     finite_evaluation_dossier:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/one-shot-chain-replication/finite-evaluation-dossier.yaml
     semantic_contract: &id167
       present: true
       path: breadth-tasks/one-shot-chain-replication/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
-  - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
     contract is sufficient for candidate/oracle comparison.
@@ -9645,13 +9634,12 @@ tasks:
       present: true
       path: breadth-tasks/pduarte-refined-gossip/observable-interface.yaml
     finite_evaluation_dossier:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/pduarte-refined-gossip/finite-evaluation-dossier.yaml
     semantic_contract: &id175
       present: true
       path: breadth-tasks/pduarte-refined-gossip/semantic-contract.yaml
-  semantic_blockers:
-  - missing_finite_evaluation_dossier
+  semantic_blockers: []
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
     contract is sufficient for candidate/oracle comparison.
@@ -9756,13 +9744,12 @@ tasks:
       present: true
       path: breadth-tasks/pduarte-vector-clocks/observable-interface.yaml
     finite_evaluation_dossier:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/pduarte-vector-clocks/finite-evaluation-dossier.yaml
     semantic_contract: &id177
       present: true
       path: breadth-tasks/pduarte-vector-clocks/semantic-contract.yaml
-  semantic_blockers:
-  - missing_finite_evaluation_dossier
+  semantic_blockers: []
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
     contract is sufficient for candidate/oracle comparison.
@@ -11645,14 +11632,13 @@ tasks:
       present: false
       path: null
     finite_evaluation_dossier:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/resource-allocator-refinement/finite-evaluation-dossier.yaml
     semantic_contract: &id211
       present: true
       path: breadth-tasks/resource-allocator-refinement/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
-  - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
     contract is sufficient for candidate/oracle comparison.
@@ -11976,14 +11962,13 @@ tasks:
       present: false
       path: null
     finite_evaluation_dossier:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/safeatomic-atomic-visibility/finite-evaluation-dossier.yaml
     semantic_contract: &id217
       present: true
       path: breadth-tasks/safeatomic-atomic-visibility/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
-  - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
     contract is sufficient for candidate/oracle comparison.
@@ -12089,14 +12074,13 @@ tasks:
       present: false
       path: null
     finite_evaluation_dossier:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/safeatomic-checksum-sidecar/finite-evaluation-dossier.yaml
     semantic_contract: &id219
       present: true
       path: breadth-tasks/safeatomic-checksum-sidecar/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
-  - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
     contract is sufficient for candidate/oracle comparison.
@@ -12621,13 +12605,12 @@ tasks:
       present: true
       path: breadth-tasks/scalecube-static-lease-election/observable-interface.yaml
     finite_evaluation_dossier:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/scalecube-static-lease-election/finite-evaluation-dossier.yaml
     semantic_contract: &id229
       present: true
       path: breadth-tasks/scalecube-static-lease-election/semantic-contract.yaml
-  semantic_blockers:
-  - missing_finite_evaluation_dossier
+  semantic_blockers: []
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
     contract is sufficient for candidate/oracle comparison.
@@ -12938,14 +12921,13 @@ tasks:
       present: false
       path: null
     finite_evaluation_dossier:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/scheduling-resource-allocator/finite-evaluation-dossier.yaml
     semantic_contract: &id235
       present: true
       path: breadth-tasks/scheduling-resource-allocator/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
-  - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
     contract is sufficient for candidate/oracle comparison.
@@ -13360,17 +13342,15 @@ tasks:
         local_path: breadth-tasks/simple-resource-allocator/upstream/specifications/allocator/SimpleAllocator.cfg
         sha256: 584308b2df46126ebb5423d58186ec149ae5048c348b6cb48f052fb3ec5305ca
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/simple-resource-allocator/observable-interface.yaml
     finite_evaluation_dossier:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/simple-resource-allocator/finite-evaluation-dossier.yaml
     semantic_contract: &id243
       present: true
       path: breadth-tasks/simple-resource-allocator/semantic-contract.yaml
-  semantic_blockers:
-  - missing_observable_interface
-  - missing_finite_evaluation_dossier
+  semantic_blockers: []
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
     contract is sufficient for candidate/oracle comparison.
@@ -14668,13 +14648,12 @@ tasks:
       present: true
       path: breadth-tasks/tcp-connection-establishment/observable-interface.yaml
     finite_evaluation_dossier:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/tcp-connection-establishment/finite-evaluation-dossier.yaml
     semantic_contract: &id267
       present: true
       path: breadth-tasks/tcp-connection-establishment/semantic-contract.yaml
-  semantic_blockers:
-  - missing_finite_evaluation_dossier
+  semantic_blockers: []
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
     contract is sufficient for candidate/oracle comparison.
@@ -15058,13 +15037,12 @@ tasks:
       present: true
       path: breadth-tasks/turso-sqlite-wal-transactions/observable-interface.yaml
     finite_evaluation_dossier:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/turso-sqlite-wal-transactions/finite-evaluation-dossier.yaml
     semantic_contract: &id273
       present: true
       path: breadth-tasks/turso-sqlite-wal-transactions/semantic-contract.yaml
-  semantic_blockers:
-  - missing_finite_evaluation_dossier
+  semantic_blockers: []
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
     contract is sufficient for candidate/oracle comparison.
@@ -15590,13 +15568,12 @@ tasks:
       present: true
       path: breadth-tasks/venice-leapfrog-divergence-detection/observable-interface.yaml
     finite_evaluation_dossier:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/venice-leapfrog-divergence-detection/finite-evaluation-dossier.yaml
     semantic_contract: &id283
       present: true
       path: breadth-tasks/venice-leapfrog-divergence-detection/semantic-contract.yaml
-  semantic_blockers:
-  - missing_finite_evaluation_dossier
+  semantic_blockers: []
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
     contract is sufficient for candidate/oracle comparison.
@@ -16038,14 +16015,13 @@ tasks:
       present: false
       path: null
     finite_evaluation_dossier:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/wasp-consensus-journal-recovery/finite-evaluation-dossier.yaml
     semantic_contract: &id291
       present: true
       path: breadth-tasks/wasp-consensus-journal-recovery/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
-  - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
     contract is sufficient for candidate/oracle comparison.
@@ -16151,14 +16127,13 @@ tasks:
       present: false
       path: null
     finite_evaluation_dossier:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/write-through-cache-refinement/finite-evaluation-dossier.yaml
     semantic_contract: &id293
       present: true
       path: breadth-tasks/write-through-cache-refinement/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
-  - missing_finite_evaluation_dossier
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
     contract is sufficient for candidate/oracle comparison.
@@ -16594,13 +16569,12 @@ tasks:
       present: true
       path: breadth-tasks/zcash-pre-ai-block-synchronization/observable-interface.yaml
     finite_evaluation_dossier:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/zcash-pre-ai-block-synchronization/finite-evaluation-dossier.yaml
     semantic_contract: &id301
       present: true
       path: breadth-tasks/zcash-pre-ai-block-synchronization/semantic-contract.yaml
-  semantic_blockers:
-  - missing_finite_evaluation_dossier
+  semantic_blockers: []
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
     contract is sufficient for candidate/oracle comparison.

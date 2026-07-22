@@ -9,8 +9,8 @@ policy:
   source_check: unique name and arity match in pinned upstream module closure
   ambiguity: fail closed without semantic inference or classification guessing
 summary:
-  semantic_contract_tasks: 107
-  automatic_exact: 49
+  semantic_contract_tasks: 108
+  automatic_exact: 50
   preexisting_interface_preserved: 19
   unresolved: 39
   unresolved_by_reason:
@@ -56,6 +56,64 @@ tasks:
   output_path: breadth-tasks/aiorwlock-current-production/observable-interface.yaml
   classification: unresolved
   reason: missing_operator_definition:Init/0
+- task_id: armonik-task-processing-1
+  contract_path: breadth-tasks/armonik-task-processing-1/semantic-contract.yaml
+  output_path: breadth-tasks/armonik-task-processing-1/observable-interface.yaml
+  classification: automatic_exact
+  prompt_path: breadth-tasks/armonik-task-processing-1/prompt.md
+  prompt_section_sha256: 1a4e7eb8ed945d4aa872aff40bf45e1bf46fed62f83f50d02c35340cbcf2f474
+  contract_sha256: decc9a3e9576809c4aa97c57832afa041a117bfd675a9b7bc0e8a230019e43f4
+  module_closure:
+  - module: DenumerableSets
+    path: breadth-tasks/armonik-task-processing-1/upstream/specs/DenumerableSets.tla
+    upstream_path: specs/DenumerableSets.tla
+    sha256: db1bcd5ee0d63189e49d99123f25c05260ce8882c71f1d65d6c51f97de76d778
+    immutable_url: https://github.com/aneoconsulting/ArmoniK.Spec/blob/167ed97711558100a6ba23ef94a7d213f2c2ad14/specs/DenumerableSets.tla
+  - module: TaskProcessing1
+    path: breadth-tasks/armonik-task-processing-1/upstream/specs/TaskProcessing1.tla
+    upstream_path: specs/TaskProcessing1.tla
+    sha256: 7132c2d11204dd4bd092e346552ce5bbd685bf3f2e1aeb60399e967169f3eca7
+    immutable_url: https://github.com/aneoconsulting/ArmoniK.Spec/blob/167ed97711558100a6ba23ef94a7d213f2c2ad14/specs/TaskProcessing1.tla
+  - module: TaskStates
+    path: breadth-tasks/armonik-task-processing-1/upstream/specs/TaskStates.tla
+    upstream_path: specs/TaskStates.tla
+    sha256: 2141daf466bd0582f7836e7c3bc652f292b22afb731c12c4ea14a16c3150dac7
+    immutable_url: https://github.com/aneoconsulting/ArmoniK.Spec/blob/167ed97711558100a6ba23ef94a7d213f2c2ad14/specs/TaskStates.tla
+  actions: []
+  operators:
+  - AssignTasks(T)
+  - AssignedTask
+  - DiscardTasks(T)
+  - EventualDeallocation
+  - EventualFinalization
+  - EventualProcessing
+  - EventualQuiescence
+  - Fairness
+  - FinalizeTasks(T)
+  - FinalizedTask
+  - Init
+  - Next
+  - PermanentFinalization
+  - ProcessTasks(T)
+  - ProcessedTask
+  - RegisterTasks(T)
+  - RegisteredTask
+  - ReleaseTasks(T)
+  - Spec
+  - StageTasks(T)
+  - StagedTask
+  - TASK_ASSIGNED
+  - TASK_FINALIZED
+  - TASK_PROCESSED
+  - TASK_REGISTERED
+  - TASK_STAGED
+  - TASK_UNKNOWN
+  - TP1Assumptions
+  - Terminating
+  - TypeOk
+  - UnknownTask
+  - vars
+  output_sha256: de3b3e0e80bd9c0e27ef16490876a31a86c9890fa93c76c047609cec23d2fcb2
 - task_id: asyncio-lock-cancel-holder-bug
   contract_path: breadth-tasks/asyncio-lock-cancel-holder-bug/semantic-contract.yaml
   output_path: breadth-tasks/asyncio-lock-cancel-holder-bug/observable-interface.yaml

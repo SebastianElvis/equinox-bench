@@ -1563,6 +1563,12 @@ the entire benchmark is finished.
   32 uniquely resolved operator signatures with pinned source lines, hashes,
   and immutable URLs. The required-API diagnostic passes without changing the
   prompt or source.
+- [x] Refresh the scored lifecycle after the ArmoniK promotion and finite-
+  dossier recovery. The scored set now has 95 contract mappings, 76 exact
+  mechanical bindings, 19 present but unvalidated bindings, and 55 absent
+  bindings. Exact identity remains 76. Missing finite dossiers fall to 74 and
+  missing observable interfaces fall to 88. Calibration acceptance and
+  official eligibility remain zero.
 - [x] Extract and replay exact trace evidence for the cigarette-smokers anchor.
   The unchanged inherited source has 6 states and 12 labelled edges:
   `startSmoking` contributes 3 and `stopSmoking` contributes 9. Both required
