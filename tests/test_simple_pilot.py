@@ -30,3 +30,28 @@ def test_simple_pilot_is_exact_hash_rank_sample() -> None:
     assert observed == expected
     assert len({task_id for _, task_id in observed}) == 5
     assert pilot["decision_rule"]["failures_required_per_agent"] == 4
+
+
+def test_recorded_codex_result_matches_frozen_sample() -> None:
+    pilot = yaml.safe_load(
+        (ROOT / "registry/simple-pilot-v1.yaml").read_text(encoding="utf-8")
+    )
+    result = yaml.safe_load(
+        (ROOT / "registry/simple-pilot-v1-codex-result.yaml").read_text(
+            encoding="utf-8"
+        )
+    )
+
+    assert result["pilot_id"] == pilot["pilot_id"]
+    assert {task["task_id"] for task in result["tasks"]} == {
+        task["task_id"] for task in pilot["tasks"]
+    }
+    assert result["summary"] == {
+        "tasks": 5,
+        "passes": 2,
+        "failures": 3,
+        "excluded": 0,
+        "pass_rate": 0.4,
+        "below_40_percent": False,
+        "pilot_decision_rule_met": False,
+    }

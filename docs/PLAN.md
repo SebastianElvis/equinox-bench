@@ -2387,6 +2387,12 @@ sharing private scored lineages.
 - [ ] Run the same five sampled tasks with Codex + GPT-5.6 Sol and Claude Code
   + Fable 5. Close the first rudimentary milestone only if each agent fails at
   least four tasks under the simple evaluator.
+- [x] Complete the five sampled Codex + GPT-5.6 Sol slots. Codex passed two and
+  failed three, for exactly 40%. The below-40% and four-failure conditions are
+  not met. All three failures missed required-action reachability; all five
+  packages passed package, SANY, TLC, action-coverage, and basic non-vacuity.
+- [ ] Rerun the five sampled Claude Code + Fable 5 slots after provider
+  capacity returns. The first calls produced zero tokens and are excluded.
 - [x] Treat required-action reachability as not applicable when a source API
   explicitly declares no required actions. This avoids rerunning a model for a
   scorer-only applicability error found during the full Codex run.
