@@ -1604,6 +1604,10 @@ the entire benchmark is finished.
   19 using the unchanged source and finite configuration. The result is a
   diagnostic pass with null official correctness; task-local identity and
   dossier promotion are the next mechanical steps.
+- [x] Promote the committed KAME recycle exact report task-locally. The identity
+  is byte-identical to its frozen report and passes the reusable source/config
+  validation. No source, transition, contract, or finite scope changed; dossier
+  and lifecycle regeneration remain pending.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,
