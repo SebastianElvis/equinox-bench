@@ -531,6 +531,11 @@ including single-call reruns. Infrastructure reruns therefore keep Sonnet 5
 but use `high` effort to shorten each server stream. Run records expose the
 effort setting. Disconnected `max`-effort attempts remain excluded.
 
+Single-call `high`-effort reruns also disconnected. The adapter therefore
+accepts an explicit `TLABENCH_CLAUDE_EFFORT` setting and records the effective
+effort in every new breadth run. The next infrastructure rerun uses `medium`
+while keeping Claude Sonnet 5 unchanged.
+
 Agent execution, evaluator execution, and score aggregation use separate
 interfaces. The batch runner selects an evaluator by stable name, such as
 `simple` or `semantic`; evaluator plugins consume a candidate package and emit

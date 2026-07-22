@@ -446,6 +446,15 @@ def _token_enforcement(agent: AgentKind) -> TokenEnforcement:
     return TokenEnforcement.PER_INVOCATION
 
 
+def _reasoning_effort(agent: AgentKind) -> str:
+    if agent == AgentKind.CODEX:
+        return "max"
+    effort = os.environ.get("TLABENCH_CLAUDE_EFFORT", "high")
+    if effort not in {"low", "medium", "high", "max"}:
+        raise ValueError("TLABENCH_CLAUDE_EFFORT must be low, medium, high, or max")
+    return effort
+
+
 def _command(agent: AgentKind, model: str, workspace: Path) -> list[str]:
     if agent == AgentKind.CODEX:
         return [
@@ -481,7 +490,7 @@ def _command(agent: AgentKind, model: str, workspace: Path) -> list[str]:
         "--model",
         model,
         "--effort",
-        "high",
+        _reasoning_effort(agent),
         "--output-format",
         "stream-json",
         "--verbose",

@@ -285,6 +285,18 @@ def test_claude_uses_high_effort_to_avoid_long_unstable_streams(
     assert command[effort_index + 1] == "high"
 
 
+def test_claude_effort_can_be_reduced_without_changing_model(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("TLABENCH_CLAUDE_EFFORT", "medium")
+    command = _command(AgentKind.CLAUDE, "sonnet", tmp_path)
+
+    effort_index = command.index("--effort")
+    model_index = command.index("--model")
+    assert command[effort_index + 1] == "medium"
+    assert command[model_index + 1] == "sonnet"
+
+
 def test_claude_uses_exact_requested_model_usage() -> None:
     tracker = _UsageTracker(AgentKind.CLAUDE, "claude-fable-5")
     tracker.consume(
