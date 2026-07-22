@@ -46,6 +46,10 @@ def trace_module_name(witness_id: str) -> str:
 
 
 def trace_model_values(witness: TraceWitness) -> list[str]:
+    def unquoted_model_values(expression: str) -> set[str]:
+        without_strings = re.sub(r'"(?:[^"\\]|\\.)*"', "", expression)
+        return set(re.findall(r"\b[A-Za-z][A-Za-z_]*\d+\b", without_strings))
+
     return sorted(
         {
             token
@@ -55,7 +59,7 @@ def trace_model_values(witness: TraceWitness) -> list[str]:
                 *step.pre.values(),
                 *step.post.values(),
             ]
-            for token in re.findall(r"\b[a-z][A-Za-z_]*\d+\b", expression)
+            for token in unquoted_model_values(expression)
         }
     )
 

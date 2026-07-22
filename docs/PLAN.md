@@ -1532,6 +1532,14 @@ the entire benchmark is finished.
   19 rejected frozen bases and their fail-closed reasons. This evidence is
   diagnostic only; candidate replay and the remaining calibration gates are
   still required, and every official pass remains null.
+- [x] Complete candidate-facing trace replay for the reusable six-thread
+  barrier. The exact header-only candidate admits all 20 positive traces and
+  rejects all 20 negative traces under the unchanged `N = 6` scope. Replay is
+  network-disabled and records the pinned image, TLA+ JAR, and every source,
+  config, identity, dossier, and trace-basis hash. The shared trace monitor now
+  ignores quoted strings when finding model-value atoms and accepts upstream
+  atoms such as `Task1`. This remains diagnostic evidence; other calibration
+  gates and reviews are pending.
 - [x] Recheck the asyncio lock-cancel-holder task under the current exact-config
   policy. The unchanged source, configured `Spec`, finite constants, state
   constraint, and action constraint pass both behavioral directions with
