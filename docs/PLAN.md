@@ -556,6 +556,13 @@ sampling without replacement from the exact 150-task slate. Keep the simple
 evaluator, run seed, generous resource limits, at-most-40% boundary, and
 provider-error exclusion policy unchanged.
 
+The owner stopped this pilot after three valid results and closed the first
+milestone regardless of the Sonnet result. Sonnet passed Bully leader election
+and one-shot primary-backup replication, and failed KAME chunk recycling. The
+observed partial result is 2/3 passes. PingCAP Resolved TS and Sailfish DAG
+consensus were canceled. This owner scope decision completes the implementation
+milestone but does not establish a Sonnet pass rate at or below 40%.
+
 Agent execution, evaluator execution, and score aggregation use separate
 interfaces. The batch runner selects an evaluator by stable name, such as
 `simple` or `semantic`; evaluator plugins consume a candidate package and emit
@@ -2440,8 +2447,10 @@ sharing private scored lineages.
   capacity returns. The first calls produced zero tokens and are excluded.
 - [x] Freeze Claude Code + Sonnet 5 as the owner-authorized substitute for the
   first rudimentary milestone before any Sonnet task verdict was observed.
-- [ ] Complete the same five sampled tasks with Claude Code + Sonnet 5 and
-  accept at most two passes out of five.
+- [x] Close the first rudimentary implementation milestone by explicit owner
+  scope decision after the fresh Sonnet sample produced three valid results.
+  Preserve the incomplete 2/3 partial result and do not claim that Sonnet met
+  the at-most-40% target.
 - [x] Keep Sonnet 5 for infrastructure reruns and change only its effort from
   `max` to `high` after single-call `max` streams also disconnected.
 - [x] Allow recorded `medium` and `low` Sonnet 5 infrastructure reruns without
