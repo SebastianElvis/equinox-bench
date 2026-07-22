@@ -28,6 +28,7 @@ from .breadth_eval import (
 from .breadth_agents import run_breadth_agent
 from .breadth_batch import (
     DEFAULT_SLATE,
+    EvaluatorName,
     REPOSITORY,
     execute_breadth_batch,
     parse_seeds,
@@ -239,6 +240,18 @@ def _parser() -> argparse.ArgumentParser:
     )
     run_breadth_batch.add_argument("--limit", type=int)
     run_breadth_batch.add_argument(
+        "--shard-count",
+        type=int,
+        default=1,
+        help="split the filtered task list into this many deterministic shards",
+    )
+    run_breadth_batch.add_argument(
+        "--shard-index",
+        type=int,
+        default=0,
+        help="zero-based deterministic shard to run",
+    )
+    run_breadth_batch.add_argument(
         "--task-id",
         action="append",
         default=[],
@@ -253,12 +266,18 @@ def _parser() -> argparse.ArgumentParser:
         default=Path("results/breadth-agents"),
     )
     run_breadth_batch.add_argument("--dry-run", action="store_true")
-    run_breadth_batch.add_argument(
+    evaluator_group = run_breadth_batch.add_mutually_exclusive_group()
+    evaluator_group.add_argument(
+        "--evaluator",
+        choices=[item.value for item in EvaluatorName],
+        default=EvaluatorName.SIMPLE.value,
+        help="post-generation evaluator profile (default: simple)",
+    )
+    evaluator_group.add_argument(
         "--semantic",
         action="store_true",
         help=(
-            "run the task semantic sidecar after candidate generation and "
-            "select only tasks with committed contract/config sidecars"
+            "backward-compatible alias for --evaluator semantic"
         ),
     )
     run_breadth_batch.add_argument(
@@ -528,7 +547,13 @@ def main(argv: list[str] | None = None) -> int:
                 seeds=parse_seeds(args.seeds),
                 limit=args.limit,
                 task_ids=args.task_id,
-                semantic=args.semantic,
+                evaluator=(
+                    EvaluatorName.SEMANTIC
+                    if args.semantic
+                    else args.evaluator
+                ),
+                shard_count=args.shard_count,
+                shard_index=args.shard_index,
             )
             payload = (
                 plan

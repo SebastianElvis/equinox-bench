@@ -462,8 +462,9 @@ Evaluation also proceeds in stages:
 
 - [x] Use the simple evaluator immediately for feedback. It checks package
   format, SANY parsing, TLC execution, required API names, observed action
-  coverage, and basic non-vacuity. Exact required-action reachability remains
-  an explicit evaluator TODO. Report all these results as diagnostics only.
+  coverage, required-action reachability, and basic non-vacuity. API and
+  required-action gates apply only when the task has a machine-readable
+  observable interface. Report all these results as diagnostics only.
 - [ ] **TODO — semantic calibration:** make every scored task eligible for
   bounded bidirectional comparison with its pinned upstream oracle. Generate
   the observable `Init`/`Next` binding mechanically where possible, verify an
@@ -2271,6 +2272,11 @@ registry is authoritative for provenance.
   account capacity; the attempt is excluded from every denominator and is not
   evidence of benchmark difficulty.
 - [ ] Full 150-task first-pass evaluation completed for both named systems.
+- [x] Separate agent supervision, evaluator selection, and score aggregation.
+  The batch interface selects `simple` or `semantic`; the simple scorer applies
+  quota and infrastructure policy without changing agent execution.
+- [x] Add deterministic four-way sharding and verify that every named model
+  plan contains 150 unique seed-1 slots split as 38, 38, 37, and 37.
 - [ ] Full three-seed schedule completed for both named frontier systems.
 - [ ] Strong open-weight, one-shot, and verifier-enabled baselines completed.
 - [ ] Release-wide less-than-40% condition established for both named systems.
@@ -2363,6 +2369,9 @@ sharing private scored lineages.
 - [x] Add artifact and candidate build/TLC diagnostics before 150 tasks.
 - [x] Run the simple evaluator immediately on source-ready tasks and publish
   its package/build results as diagnostic-only evidence.
+- [x] Make evaluator selection and score aggregation pluggable, with typed
+  `simple` and `semantic` evaluator profiles, a separate simple-milestone
+  scorer, and deterministic shard metadata.
 - [ ] Run the full 150-task, seed-1 simple-evaluator benchmark for Codex with
   GPT-5.6 Sol and Claude Code with Fable 5. Count wall-time, token, and tool-call
   exhaustion as task failures; rerun provider and evaluator infrastructure

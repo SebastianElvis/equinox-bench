@@ -13,7 +13,9 @@ from tla_agent_bench.agents import (
 )
 from tla_agent_bench.breadth_agents import BreadthAgentRunResult
 from tla_agent_bench.breadth_batch import (
+    EvaluatorName,
     REPOSITORY,
+    evaluator_profile,
     execute_breadth_batch,
     parse_seeds,
     plan_breadth_batch,
@@ -77,6 +79,7 @@ def test_simple_plan_defaults_to_all_committed_scored_tasks(
     )
 
     assert plan.committed_scored_task_count == 150
+    assert plan.evaluator is EvaluatorName.SIMPLE
     assert plan.selection_policy == "committed_scored_slate_all_tasks_diagnostic"
     # The count grows automatically as curators commit more mappings.
     assert plan.committed_contract_mapped_task_count >= 17
@@ -101,6 +104,7 @@ def test_simple_plan_selects_all_150_tasks_without_semantic_sidecars(
     assert plan.slot_count == 150
     assert len({slot.task_id for slot in plan.slots}) == 150
     assert all(not slot.semantic_requested for slot in plan.slots)
+    assert all(slot.evaluator is EvaluatorName.SIMPLE for slot in plan.slots)
 
 
 def test_semantic_plan_keeps_fail_closed_sidecar_selection(
@@ -113,9 +117,80 @@ def test_semantic_plan_keeps_fail_closed_sidecar_selection(
     )
 
     assert plan.selection_policy == "committed_scored_slate_with_semantic_contract"
+    assert plan.evaluator is EvaluatorName.SEMANTIC
     assert plan.selected_task_count == plan.committed_contract_mapped_task_count
     assert plan.selected_task_count <= plan.committed_scored_task_count
     assert all(slot.semantic_requested for slot in plan.slots)
+
+
+def test_named_evaluator_and_legacy_semantic_api_resolve_identically(
+    tmp_path: Path,
+) -> None:
+    named = plan_breadth_batch(
+        result_root=tmp_path,
+        agent=AgentKind.CODEX,
+        evaluator="semantic",
+        limit=2,
+    )
+    legacy = plan_breadth_batch(
+        result_root=tmp_path,
+        agent=AgentKind.CODEX,
+        semantic=True,
+        limit=2,
+    )
+
+    assert named.evaluator is EvaluatorName.SEMANTIC
+    assert [slot.task_id for slot in named.slots] == [
+        slot.task_id for slot in legacy.slots
+    ]
+    with pytest.raises(ValueError, match="conflicts"):
+        evaluator_profile("semantic", semantic=False)
+
+
+def test_deterministic_shards_are_disjoint_and_cover_filtered_tasks(
+    tmp_path: Path,
+) -> None:
+    whole = plan_breadth_batch(
+        result_root=tmp_path,
+        agent=AgentKind.CODEX,
+        limit=11,
+    )
+    shards = [
+        plan_breadth_batch(
+            result_root=tmp_path,
+            agent=AgentKind.CODEX,
+            limit=11,
+            shard_count=3,
+            shard_index=index,
+        )
+        for index in range(3)
+    ]
+
+    whole_ids = [slot.task_id for slot in whole.slots]
+    shard_ids = [[slot.task_id for slot in plan.slots] for plan in shards]
+    assert shard_ids == [whole_ids[0::3], whole_ids[1::3], whole_ids[2::3]]
+    assert set().union(*(set(ids) for ids in shard_ids)) == set(whole_ids)
+    assert sum(len(ids) for ids in shard_ids) == len(whole_ids)
+    assert all(plan.unsharded_selected_task_count == 11 for plan in shards)
+
+
+@pytest.mark.parametrize(
+    ("shard_count", "shard_index", "message"),
+    [(0, 0, "positive"), (2, -1, "zero-based"), (2, 2, "zero-based")],
+)
+def test_plan_rejects_invalid_shards(
+    tmp_path: Path,
+    shard_count: int,
+    shard_index: int,
+    message: str,
+) -> None:
+    with pytest.raises(ValueError, match=message):
+        plan_breadth_batch(
+            result_root=tmp_path,
+            agent=AgentKind.CODEX,
+            shard_count=shard_count,
+            shard_index=shard_index,
+        )
 
 
 def test_plan_task_filter_uses_slate_order_and_semantic_rejects_unmapped(
@@ -324,6 +399,27 @@ def test_seed_parser_and_cli_dry_run_surface() -> None:
     assert args.slate == REPOSITORY / "registry/scored-slate.yaml"
     assert args.dry_run is True
     assert args.semantic is True
+    assert args.evaluator == "simple"
+    assert args.shard_count == 1
+    assert args.shard_index == 0
     assert args.wall_time_seconds == 5_400
     assert args.token_limit == 20_000_000
     assert args.tool_call_limit == 300
+
+    named = _parser().parse_args(
+        [
+            "run-breadth-batch",
+            "--agent",
+            "codex",
+            "--evaluator",
+            "semantic",
+            "--shard-count",
+            "4",
+            "--shard-index",
+            "2",
+        ]
+    )
+    assert named.evaluator == "semantic"
+    assert named.semantic is False
+    assert named.shard_count == 4
+    assert named.shard_index == 2

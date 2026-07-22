@@ -2,8 +2,11 @@ from __future__ import annotations
 
 import json
 import subprocess
+from dataclasses import dataclass
+from enum import StrEnum
 from pathlib import Path, PurePosixPath
-from typing import Any, Callable, Literal
+from types import MappingProxyType
+from typing import Any, Callable, Literal, Mapping
 
 import yaml
 from pydantic import Field
@@ -20,6 +23,64 @@ SEMANTIC_CONTRACT = "semantic-contract.yaml"
 SEMANTIC_CONFIG = "semantic-small.cfg"
 
 
+class EvaluatorName(StrEnum):
+    """Stable names for post-generation evaluator profiles."""
+
+    SIMPLE = "simple"
+    SEMANTIC = "semantic"
+
+
+@dataclass(frozen=True)
+class EvaluatorProfile:
+    """Data needed to plan and dispatch one evaluator profile.
+
+    Agent supervision is intentionally absent. Every profile uses the same
+    agent runner; profiles only control task eligibility and post-processing.
+    """
+
+    name: EvaluatorName
+    selection_policy: Literal[
+        "committed_scored_slate_all_tasks_diagnostic",
+        "committed_scored_slate_with_semantic_contract",
+    ]
+    required_sidecars: tuple[str, ...] = ()
+    result_filename: str | None = None
+    runs_post_agent: bool = False
+
+
+EVALUATOR_PROFILES = MappingProxyType(
+    {
+        EvaluatorName.SIMPLE: EvaluatorProfile(
+            name=EvaluatorName.SIMPLE,
+            selection_policy="committed_scored_slate_all_tasks_diagnostic",
+        ),
+        EvaluatorName.SEMANTIC: EvaluatorProfile(
+            name=EvaluatorName.SEMANTIC,
+            selection_policy="committed_scored_slate_with_semantic_contract",
+            required_sidecars=(SEMANTIC_CONTRACT, SEMANTIC_CONFIG),
+            result_filename="semantic-small.json",
+            runs_post_agent=True,
+        ),
+    }
+)
+
+
+def evaluator_profile(
+    evaluator: EvaluatorName | str | None = None,
+    *,
+    semantic: bool | None = None,
+) -> EvaluatorProfile:
+    """Resolve a named profile, including the old semantic boolean API."""
+
+    requested = EvaluatorName(evaluator or EvaluatorName.SIMPLE)
+    if semantic is not None:
+        legacy = EvaluatorName.SEMANTIC if semantic else EvaluatorName.SIMPLE
+        if evaluator is not None and requested is not legacy:
+            raise ValueError("evaluator conflicts with legacy semantic setting")
+        requested = legacy
+    return EVALUATOR_PROFILES[requested]
+
+
 class BatchSlot(StrictModel):
     """One resumable agent/seed/task slot in deterministic execution order."""
 
@@ -31,6 +92,9 @@ class BatchSlot(StrictModel):
     run_id: str
     result_path: str
     terminal_run_exists: bool
+    evaluator: EvaluatorName
+    evaluator_result_exists: bool
+    # Kept in result schemas for readers written before evaluator profiles.
     semantic_requested: bool
     semantic_result_exists: bool
     official_pass: None = None
@@ -57,6 +121,11 @@ class BreadthBatchPlan(StrictModel):
     seeds: list[int]
     limit: int | None
     requested_task_ids: list[str]
+    evaluator: EvaluatorName
+    shard_count: int = Field(ge=1)
+    shard_index: int = Field(ge=0)
+    unsharded_selected_task_count: int = Field(ge=0)
+    # Kept in result schemas for readers written before evaluator profiles.
     semantic_requested: bool
     slots: list[BatchSlot]
     official_pass: None = None
@@ -66,12 +135,14 @@ class BreadthBatchPlan(StrictModel):
 class BatchSlotOutcome(StrictModel):
     task_id: str
     run_id: str
+    evaluator: EvaluatorName
     status: Literal[
         "completed",
         "skipped_terminal",
         "orchestration_error",
     ]
     run_json: str
+    evaluator_result_json: str | None = None
     semantic_json: str | None = None
     eligible_for_official_score: bool | None = None
     error: str | None = None
@@ -97,6 +168,7 @@ class BreadthBatchResult(StrictModel):
 
 AgentRunner = Callable[..., BreadthAgentRunResult]
 SemanticRunner = Callable[..., dict[str, Any]]
+EvaluatorRunner = SemanticRunner
 
 
 def parse_seeds(value: str) -> list[int]:
@@ -237,7 +309,10 @@ def plan_breadth_batch(
     seeds: list[int] | None = None,
     limit: int | None = None,
     task_ids: list[str] | None = None,
-    semantic: bool = False,
+    evaluator: EvaluatorName | str | None = None,
+    semantic: bool | None = None,
+    shard_count: int = 1,
+    shard_index: int = 0,
 ) -> BreadthBatchPlan:
     """Build a dry, resumable plan from the committed scored slate.
 
@@ -248,6 +323,13 @@ def plan_breadth_batch(
 
     if limit is not None and limit < 1:
         raise ValueError("--limit must be positive")
+    if shard_count < 1:
+        raise ValueError("--shard-count must be positive")
+    if shard_index < 0 or shard_index >= shard_count:
+        raise ValueError(
+            "--shard-index must be zero-based and less than --shard-count"
+        )
+    profile = evaluator_profile(evaluator, semantic=semantic)
     seeds = seeds or [1]
     if any(seed < 1 for seed in seeds) or len(seeds) != len(set(seeds)):
         raise ValueError("seeds must be unique positive integers")
@@ -275,8 +357,9 @@ def plan_breadth_batch(
             )
         task_dir = str(PurePosixPath(manifest).parent)
         semantic_required = [
-            f"{task_dir}/{SEMANTIC_CONTRACT}",
-            f"{task_dir}/{SEMANTIC_CONFIG}",
+            f"{task_dir}/{name}" for name in EVALUATOR_PROFILES[
+                EvaluatorName.SEMANTIC
+            ].required_sidecars
         ]
         if all(_git_has(path) for path in semantic_required):
             mapped.append(row)
@@ -284,8 +367,8 @@ def plan_breadth_batch(
     unknown = [task_id for task_id in task_ids if task_id not in known]
     if unknown:
         raise ValueError("unknown scored task ID(s): " + ", ".join(unknown))
-    eligible = mapped if semantic else slate
-    if semantic:
+    eligible = mapped if profile.required_sidecars else slate
+    if profile.required_sidecars:
         mapped_ids = {row["task_id"] for row in mapped}
         unavailable = [task_id for task_id in task_ids if task_id not in mapped_ids]
         if unavailable:
@@ -300,6 +383,12 @@ def plan_breadth_batch(
     )
     if limit is not None:
         selected = selected[:limit]
+    unsharded_selected_task_count = len(selected)
+    selected = [
+        row
+        for position, row in enumerate(selected)
+        if position % shard_count == shard_index
+    ]
 
     result_root = result_root.resolve()
     slots: list[BatchSlot] = []
@@ -308,7 +397,10 @@ def plan_breadth_batch(
             run_id = f"{row['task_id']}-{agent.value}-seed{seed}-breadth"
             destination = result_root / run_id
             run_json = destination / "run.json"
-            semantic_json = destination / "semantic-small.json"
+            evaluator_result_exists = bool(
+                profile.result_filename
+                and _terminal_semantic(destination / profile.result_filename)
+            )
             probe = BatchSlot(
                 task_id=row["task_id"],
                 manifest_path=row["manifest_path"],
@@ -318,8 +410,14 @@ def plan_breadth_batch(
                 run_id=run_id,
                 result_path=str(run_json),
                 terminal_run_exists=False,
-                semantic_requested=semantic,
-                semantic_result_exists=_terminal_semantic(semantic_json),
+                evaluator=profile.name,
+                evaluator_result_exists=evaluator_result_exists,
+                semantic_requested=profile.name is EvaluatorName.SEMANTIC,
+                semantic_result_exists=(
+                    evaluator_result_exists
+                    if profile.name is EvaluatorName.SEMANTIC
+                    else False
+                ),
             )
             terminal = _terminal_run(run_json, probe)
             slots.append(
@@ -327,11 +425,7 @@ def plan_breadth_batch(
             )
 
     return BreadthBatchPlan(
-        selection_policy=(
-            "committed_scored_slate_with_semantic_contract"
-            if semantic
-            else "committed_scored_slate_all_tasks_diagnostic"
-        ),
+        selection_policy=profile.selection_policy,
         slate_path=_safe_repository_path(slate_path, label="slate"),
         slate_version=slate_version,
         committed_scored_task_count=len(slate),
@@ -343,7 +437,11 @@ def plan_breadth_batch(
         seeds=seeds,
         limit=limit,
         requested_task_ids=task_ids,
-        semantic_requested=semantic,
+        evaluator=profile.name,
+        shard_count=shard_count,
+        shard_index=shard_index,
+        unsharded_selected_task_count=unsharded_selected_task_count,
+        semantic_requested=profile.name is EvaluatorName.SEMANTIC,
         slots=slots,
     )
 
@@ -434,14 +532,33 @@ def execute_breadth_batch(
     semantic_timeout_seconds: int = 120,
     agent_runner: AgentRunner = run_breadth_agent,
     semantic_runner: SemanticRunner = run_semantic_sidecar,
+    evaluator_runners: Mapping[EvaluatorName, EvaluatorRunner] | None = None,
 ) -> BreadthBatchResult:
-    """Execute slots sequentially without deriving any benchmark score."""
+    """Execute slots sequentially without deriving any benchmark score.
+
+    Candidate generation always uses the same supervised agent runner. The
+    selected profile may dispatch a separate post-agent evaluator runner.
+    """
 
     outcomes: list[BatchSlotOutcome] = []
     result_root = result_root.resolve()
+    profile = evaluator_profile(plan.evaluator)
+    runners: dict[EvaluatorName, EvaluatorRunner] = {
+        EvaluatorName.SEMANTIC: semantic_runner,
+    }
+    if evaluator_runners:
+        runners.update(evaluator_runners)
     for slot in plan.slots:
+        if slot.evaluator is not profile.name:
+            raise ValueError(
+                f"slot {slot.run_id} evaluator does not match batch profile"
+            )
         run_json = result_root / slot.run_id / "run.json"
-        semantic_json = result_root / slot.run_id / "semantic-small.json"
+        evaluator_json = (
+            result_root / slot.run_id / profile.result_filename
+            if profile.result_filename
+            else None
+        )
         try:
             existing = _terminal_run(run_json, slot)
             if existing is None:
@@ -462,17 +579,26 @@ def execute_breadth_batch(
                 payload = existing
                 status = "skipped_terminal"
 
-            if slot.semantic_requested and not _terminal_semantic(semantic_json):
+            if (
+                profile.runs_post_agent
+                and evaluator_json is not None
+                and not _terminal_semantic(evaluator_json)
+            ):
                 candidate = result_root / slot.run_id / "workspace/submission"
                 if not (candidate / "Solution.tla").is_file():
                     raise RuntimeError(
-                        "semantic sidecar requested but candidate "
+                        f"{profile.name.value} evaluator requested but candidate "
                         f"Solution.tla is missing: {candidate}"
                     )
-                semantic_runner(
+                runner = runners.get(profile.name)
+                if runner is None:
+                    raise RuntimeError(
+                        f"no runner registered for evaluator {profile.name.value}"
+                    )
+                runner(
                     slot=slot,
                     candidate=candidate,
-                    output=semantic_json,
+                    output=evaluator_json,
                     image=semantic_image,
                     limits=limits,
                     timeout_seconds=semantic_timeout_seconds,
@@ -481,10 +607,16 @@ def execute_breadth_batch(
                 BatchSlotOutcome(
                     task_id=slot.task_id,
                     run_id=slot.run_id,
+                    evaluator=profile.name,
                     status=status,
                     run_json=str(run_json),
+                    evaluator_result_json=(
+                        str(evaluator_json) if evaluator_json else None
+                    ),
                     semantic_json=(
-                        str(semantic_json) if slot.semantic_requested else None
+                        str(evaluator_json)
+                        if profile.name is EvaluatorName.SEMANTIC
+                        else None
                     ),
                     eligible_for_official_score=payload.get(
                         "eligible_for_official_score"
@@ -501,10 +633,16 @@ def execute_breadth_batch(
                 BatchSlotOutcome(
                     task_id=slot.task_id,
                     run_id=slot.run_id,
+                    evaluator=profile.name,
                     status="orchestration_error",
                     run_json=str(run_json),
+                    evaluator_result_json=(
+                        str(evaluator_json) if evaluator_json else None
+                    ),
                     semantic_json=(
-                        str(semantic_json) if slot.semantic_requested else None
+                        str(evaluator_json)
+                        if profile.name is EvaluatorName.SEMANTIC
+                        else None
                     ),
                     error=str(exc),
                 )
