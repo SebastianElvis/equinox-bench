@@ -1,0 +1,521 @@
+schema_version: '1.0'
+artifact_kind: calibration_evidence_dossier
+generation:
+  mode: mechanical_task_local_evidence_join_v1
+  generator: scripts/build_minimalstdlib_skiplist_calibration_evidence.py
+  creates_protocol_semantics: false
+  creates_properties_or_scopes: false
+  diagnostic_only: true
+task_id: minimalstdlib-lockfree-skiplist-reclamation
+checks:
+  pinned_source_and_license:
+    state: pass
+    evidence:
+      manifest:
+        path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/breadth-task.yaml
+        sha256: 9ce656df30101bd248a2d3b4af239af70ccff41dafd3394dc4d86a2643bf6037
+      commit: 2602e4eb394ce4644a4d50c786228a18ffe01a3b
+      verified_files:
+      - role: license
+        path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/LICENSE
+        sha256: 883e44b1aecd3acededfc713102bc63785b67949b4cc94fd4c13a55138b9c340
+      - role: root
+        path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist.tla
+        sha256: 9629dd039e3d6ef11811f6b2e4d9a2ddc1579b86f2e8da1adbfc967711ec366a
+      - role: config
+        path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist_deadlock.cfg
+        sha256: c164488e481993c48ca6e077b61431fc83c87a690df3df4b9c2a3fb26fd333f1
+      - role: config
+        path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist_interrupt_reentrancy.cfg
+        sha256: 617c41669ddb80412cbb63e1158aa0db7501966dea392c3a6b4830a3d5eec52a
+      - role: config
+        path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist_liveness.cfg
+        sha256: 509107b5a7f8037875655d1a6862d3a3c27f972c088b9a3ec36c560ca0882d2c
+      - role: config
+        path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist_remove_liveness.cfg
+        sha256: cd316cdbf793acf0a2ab8a0a309c531cfa09be8b63f5a4c58be27b9eaf1b6fbc
+      - role: config
+        path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist_remove_mark_livelock.cfg
+        sha256: c2959d62c6abd3014943344e459ccbdb0d401b15128aeaec69727ffd79fa519e
+      - role: document
+        path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/README.md
+        sha256: 283e3569b78e808136ce8d40482028623c49465540c7164393a7e6ee0218816c
+      license:
+        identifier: BSD-3-Clause
+        url: https://github.com/stephanfr/minimalstdlib/blob/2602e4eb394ce4644a4d50c786228a18ffe01a3b/LICENSE
+        upstream_path: LICENSE
+  observable_state_and_init_next_binding:
+    state: pass
+    evidence:
+      contract:
+        path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/semantic-contract.yaml
+        sha256: 59990d36c8d567fc5b8882a6232ccc933d4d692d99acf51733538767dd3f189d
+      interface:
+        path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/observable-interface.yaml
+        sha256: 439cbfc8f2f33a457f4f660ade6b252b7bf8acffdbee738b71934abd463e79d7
+      prompt:
+        path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/prompt.md
+        sha256: fcedf4d0567bf2ae9403bbd3b2e0f1e9a282be2ceaa916954797a8108b9e4f76
+      constants:
+      - Cpus
+      - EpochLag
+      - Keys
+      - MaxEpoch
+      - MaxLevels
+      - MaxReadDepth
+      - MaxRetryTicks
+      - Threads
+      variables:
+      - fullyUnlinked
+      - globalEpoch
+      - level
+      - op
+      - opKey
+      - pc
+      - present
+      - readerDepth
+      - readerEpoch
+      - retired
+      - retiredAt
+      - retryTick
+      - tomb
+      init:
+      - Init
+      next:
+      - Next
+      evidence_hashes_validated: true
+  exact_finite_binding_both_directions:
+    state: pass
+    evidence:
+      config:
+        path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/semantic-small.cfg
+        sha256: faccb0bbbcb3ac9c4db86ccde800658e00ce07ce02c85b47a75effe65c8502bd
+      identity:
+        path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/exact-source-identity.json
+        sha256: 4aa0eb0a53f4ce1f5ad9585cf4e4e60fe8426ff400a974049ba569434ba8cb64
+      finite_dossier:
+        path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/finite-evaluation-dossier.yaml
+        sha256: ade44974f055f9874aaa4afdf7f01f094e13f4b3f01bdcd1a21fb69a95fdc671
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 55
+          distinct_states: 12487
+          duration_seconds: 0.9939282919999997
+          states_generated: 40096
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 55
+          distinct_states: 12487
+          duration_seconds: 1.0751076259999977
+          states_generated: 40096
+          verdict: pass
+      derived_candidate_sha256: dc462ad085b8b465b450d5f59b223cd4d0b4b6b886dd1b6a71e2b86a8a38032f
+      bounded_only: true
+  required_action_reachability:
+    state: fail
+    reason: one_required_action_unreachable_in_every_pinned_upstream_config
+    evidence:
+      audit:
+        path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/action-reachability.json
+        sha256: 6275b893179034fc8f53cde454744ce6f3704b0342f6f6405cfd4d83c4e362a1
+      reachable_actions:
+      - FindScanAssist
+      - FindScanNoAssist
+      - GcStep
+      - InsertFindMiss
+      - InsertFindReject
+      - InsertLink0Abort
+      - InsertLink0Fail
+      - InsertLink0Success
+      - InsertUpperFinish
+      - RemoveBottomRetryContinue
+      - RemoveBottomRetryRestart
+      - RemoveBottomSuccess
+      - RemoveFindHit
+      - RemoveFindMissOrSoftDeleted
+      - RemoveMarkProgress
+      - StartFind
+      - StartGc
+      - StartInsert
+      - StartRemove
+      unreachable_in_exact_scope:
+      - RemoveBottomStolenByOther
+      - RemoveMarkGotoRetry
+      source_disjunct_count: 21
+      reachable_disjunct_count: 19
+      exact_deadlock_scope_coverage_state: pass
+      multi_config:
+        audit:
+          path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/multi-config-action-reachability.json
+          sha256: 73c09cee2b9a779fc11e4ecd0a347d0d4278f5f666bbf275f7cc340d9ca7b60c
+        pinned_config_count: 5
+        reachable_action_count: 20
+        recovered_by_other_pinned_configs:
+        - RemoveBottomStolenByOther
+        missing_in_all_pinned_configs:
+        - RemoveMarkGotoRetry
+        source_candidate_action_counts_match: true
+        all_ten_runs_exhausted: true
+        invented_scope: false
+      required_actions_missing_in_all_pinned_upstream_configs:
+      - RemoveMarkGotoRetry
+      replacement_or_upstream_fix_required: true
+  positive_and_negative_trace_discrimination:
+    state: pass
+    evidence:
+      positive_basis:
+        corpus:
+          path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/projected-trace-basis.json
+          sha256: 55f56f0203c5a1ea11f7670c32378c1b59ada1b96115484c1d5a4a4f9a9547a1
+        trace_count: 20
+        covered_actions:
+        - FindScanAssist
+        - FindScanNoAssist
+        - GcStep
+        - InsertFindMiss
+        - InsertFindReject
+        - InsertLink0Abort
+        - InsertLink0Fail
+        - InsertLink0Success
+        - InsertUpperFinish
+        - RemoveBottomRetryContinue
+        - RemoveBottomRetryRestart
+        - RemoveBottomSuccess
+        - RemoveFindHit
+        - RemoveFindMissOrSoftDeleted
+        - RemoveMarkProgress
+        - StartFind
+        - StartGc
+        - StartInsert
+        - StartRemove
+        state_count: 12487
+        edge_count: 27608
+        all_references_hash_validated: true
+      negative_basis:
+        corpus:
+          path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/negative-trace-basis.json
+          sha256: fb88469dc8f6a16472b016b37d32898cf11837e69e5f59ac40cfb67e03d075a0
+        trace_count: 20
+        distinguished_actions:
+        - FindScanAssist
+        - FindScanNoAssist
+        - GcStep
+        - InsertFindMiss
+        - InsertFindReject
+        - InsertLink0Abort
+        - InsertLink0Fail
+        - InsertLink0Success
+        - InsertUpperFinish
+        - RemoveBottomRetryContinue
+        - RemoveBottomRetryRestart
+        - RemoveBottomSuccess
+        - RemoveFindHit
+        - RemoveFindMissOrSoftDeleted
+        - RemoveMarkProgress
+        - StartFind
+        - StartGc
+        - StartInsert
+        - StartRemove
+        all_references_hash_validated: true
+      candidate_replay:
+        corpus:
+          path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/trace-corpus.yaml
+          sha256: 8b41764c4db25beee5f2321a8dd14828494a5fefb0c736062b3d0e48e7f07267
+        audit:
+          path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/trace-replay-audit.json
+          sha256: 6b2db200041c442bd7aa9e3d74c3b4b94367ccafc2a38f2eec504649ff7ab6f6
+        positive_admitted: 20
+        negative_rejected: 20
+        all_record_digests_validated: true
+  protocol_mutant_discrimination:
+    state: pass
+    evidence:
+      suite:
+        path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/source-mutant-suite.json
+        sha256: 121260a9cbda4c8de6d3381bd17673e735fa3b1eda2f2ef219d7ad27425278ed
+      retained_mutant_count: 12
+      mutation_type_counts:
+        membership_negation: 4
+        positive_decrement_delta: 1
+        positive_increment_delta: 4
+        set_union_to_difference: 1
+        strict_upper_boundary: 2
+      witness_direction_counts:
+        mutant_accepts_oracle_invalid_edge: 9
+        mutant_rejects_oracle_valid_edge: 3
+      machine_distinguishing_witnesses:
+      - mutant_id: mutant-001
+        mutation_id: strict_upper_boundary-003
+        type: strict_upper_boundary
+        direction: mutant_accepts_oracle_invalid_edge
+        action: RemoveFindHit
+        step_count: 32
+      - mutant_id: mutant-002
+        mutation_id: strict_upper_boundary-004
+        type: strict_upper_boundary
+        direction: mutant_accepts_oracle_invalid_edge
+        action: InsertLink0Fail
+        step_count: 32
+      - mutant_id: mutant-003
+        mutation_id: positive_increment_delta-001
+        type: positive_increment_delta
+        direction: mutant_accepts_oracle_invalid_edge
+        action: InsertLink0Fail
+        step_count: 19
+      - mutant_id: mutant-004
+        mutation_id: positive_increment_delta-002
+        type: positive_increment_delta
+        direction: mutant_accepts_oracle_invalid_edge
+        action: FindScanNoAssist
+        step_count: 2
+      - mutant_id: mutant-005
+        mutation_id: positive_increment_delta-004
+        type: positive_increment_delta
+        direction: mutant_accepts_oracle_invalid_edge
+        action: RemoveBottomRetryContinue
+        step_count: 37
+      - mutant_id: mutant-006
+        mutation_id: positive_increment_delta-005
+        type: positive_increment_delta
+        direction: mutant_accepts_oracle_invalid_edge
+        action: StartFind
+        step_count: 38
+      - mutant_id: mutant-007
+        mutation_id: positive_decrement_delta-001
+        type: positive_decrement_delta
+        direction: mutant_accepts_oracle_invalid_edge
+        action: InsertUpperFinish
+        step_count: 4
+      - mutant_id: mutant-008
+        mutation_id: membership_negation-001
+        type: membership_negation
+        direction: mutant_rejects_oracle_valid_edge
+        action: InsertLink0Abort
+        step_count: 41
+      - mutant_id: mutant-009
+        mutation_id: membership_negation-002
+        type: membership_negation
+        direction: mutant_rejects_oracle_valid_edge
+        action: InsertLink0Abort
+        step_count: 41
+      - mutant_id: mutant-010
+        mutation_id: membership_negation-003
+        type: membership_negation
+        direction: mutant_accepts_oracle_invalid_edge
+        action: RemoveFindMissOrSoftDeleted
+        step_count: 22
+      - mutant_id: mutant-011
+        mutation_id: membership_negation-004
+        type: membership_negation
+        direction: mutant_accepts_oracle_invalid_edge
+        action: RemoveBottomStolenByOther
+        step_count: 24
+      - mutant_id: mutant-012
+        mutation_id: set_union_to_difference-003
+        type: set_union_to_difference
+        direction: mutant_rejects_oracle_valid_edge
+        action: InsertFindReject
+        step_count: 46
+      all_references_hash_validated: true
+      unchanged_exact_finite_config: true
+      mutated_sources_persisted: false
+  hidden_safety_properties:
+    state: pass
+    evidence:
+      audit:
+        path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/candidate-property-audit.json
+        sha256: 00265b5ef17ad6627b82fb2ca4848350ffdf83349be9be38d4a6d3337e915ec0
+      invariants:
+      - FullyUnlinkedSubsetRetired
+      - InterruptReentrancySafe
+      - StateConsistency
+      - TypeOK
+      cases:
+      - case_id: deadlock
+        invariants:
+        - FullyUnlinkedSubsetRetired
+        - InterruptReentrancySafe
+        - StateConsistency
+        - TypeOK
+        distinct_states: 12487
+        coverage_count_per_invariant: 12487
+      - case_id: interrupt_reentrancy
+        invariants:
+        - FullyUnlinkedSubsetRetired
+        - InterruptReentrancySafe
+        - StateConsistency
+        - TypeOK
+        distinct_states: 1011937
+        coverage_count_per_invariant: 1011937
+      - case_id: liveness
+        invariants:
+        - FullyUnlinkedSubsetRetired
+        - InterruptReentrancySafe
+        - StateConsistency
+        - TypeOK
+        distinct_states: 469
+        coverage_count_per_invariant: 469
+      - case_id: remove_liveness
+        invariants:
+        - FullyUnlinkedSubsetRetired
+        - InterruptReentrancySafe
+        - StateConsistency
+        - TypeOK
+        distinct_states: 14
+        coverage_count_per_invariant: 14
+      - case_id: remove_mark_livelock
+        invariants:
+        - FullyUnlinkedSubsetRetired
+        - InterruptReentrancySafe
+        - StateConsistency
+        - TypeOK
+        distinct_states: 14
+        coverage_count_per_invariant: 14
+      candidate_safety_gate: pass
+  liveness_and_fairness:
+    state: pass
+    evidence:
+      audit:
+        path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/candidate-property-audit.json
+        sha256: 00265b5ef17ad6627b82fb2ca4848350ffdf83349be9be38d4a6d3337e915ec0
+      cases:
+      - candidate_verdict: pass
+        case_id: active_ops_source_fair
+        config_case_id: liveness
+        expected: pass
+        fairness: source_defined_weak_fairness_ThreadStep
+        property: ActiveOpsEventuallyFinish
+        source_verdict: pass
+        specification: SpecFair
+      - candidate_verdict: pass
+        case_id: remove_bottom_source_fair
+        config_case_id: remove_liveness
+        expected: pass
+        fairness: source_defined_weak_fairness_RemoveThreadStep
+        property: RemoveBottomEventuallyIdle
+        source_verdict: pass
+        specification: SpecRemoveFair
+      - candidate_verdict: pass
+        case_id: remove_mark_source_fair
+        config_case_id: remove_mark_livelock
+        expected: pass
+        fairness: source_defined_weak_fairness_RemoveThreadStep
+        property: RemoveNoMarkLivelock
+        source_verdict: pass
+        specification: SpecRemoveFair
+      - candidate_evidence:
+          counterexample_kind: lasso
+          exit_code: 13
+          expected_verdict_observed: true
+          temporal_property_violated: true
+        candidate_verdict: temporal_counterexample
+        case_id: active_ops_source_unfair
+        config_case_id: liveness
+        evaluator_config_selection:
+          constants_changed: false
+          derived_config_sha256: ad650cc8ff638b7ca53bcc581eebde48715ce217ad551cb1dedf11742725b133
+          finite_scope_changed: false
+          init_or_next_definition_changed: false
+          invariants_changed: false
+          is_upstream_config: false
+          only_change: SPECIFICATION_SpecFair_to_existing_source_Spec
+          property_changed: false
+          upstream_config: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist_liveness.cfg
+          upstream_config_sha256: 509107b5a7f8037875655d1a6862d3a3c27f972c088b9a3ec36c560ca0882d2c
+        expected: temporal_counterexample
+        fairness: none_source_defined_Spec
+        property: ActiveOpsEventuallyFinish
+        source_evidence:
+          counterexample_kind: lasso
+          exit_code: 13
+          expected_verdict_observed: true
+          temporal_property_violated: true
+        source_verdict: temporal_counterexample
+        specification: Spec
+      source_fairness_relation:
+        base_specification: Spec
+        fair_specification: SpecFair
+        only_added_term: '\A t \in Threads : WF_vars(ThreadStep(t))'
+        same_init_and_next_by_source_definition: true
+      candidate_liveness_fairness_gate: pass
+  multiple_upstream_configurations:
+    state: pass
+    evidence:
+      audit:
+        path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/candidate-property-audit.json
+        sha256: 00265b5ef17ad6627b82fb2ca4848350ffdf83349be9be38d4a6d3337e915ec0
+      config_count: 5
+      cases:
+      - case_id: deadlock
+        config:
+          path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist_deadlock.cfg
+          sha256: c164488e481993c48ca6e077b61431fc83c87a690df3df4b9c2a3fb26fd333f1
+        states_generated: 27609
+        distinct_states: 12487
+        depth: 55
+        source_candidate_match: true
+      - case_id: interrupt_reentrancy
+        config:
+          path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist_interrupt_reentrancy.cfg
+          sha256: 617c41669ddb80412cbb63e1158aa0db7501966dea392c3a6b4830a3d5eec52a
+        states_generated: 3535357
+        distinct_states: 1011937
+        depth: 54
+        source_candidate_match: true
+      - case_id: liveness
+        config:
+          path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist_liveness.cfg
+          sha256: 509107b5a7f8037875655d1a6862d3a3c27f972c088b9a3ec36c560ca0882d2c
+        states_generated: 789
+        distinct_states: 469
+        depth: 31
+        source_candidate_match: true
+      - case_id: remove_liveness
+        config:
+          path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist_remove_liveness.cfg
+          sha256: cd316cdbf793acf0a2ab8a0a309c531cfa09be8b63f5a4c58be27b9eaf1b6fbc
+        states_generated: 19
+        distinct_states: 14
+        depth: 11
+        source_candidate_match: true
+      - case_id: remove_mark_livelock
+        config:
+          path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist_remove_mark_livelock.cfg
+          sha256: c2959d62c6abd3014943344e459ccbdb0d401b15128aeaec69727ffd79fa519e
+        states_generated: 19
+        distinct_states: 14
+        depth: 11
+        source_candidate_match: true
+      all_source_candidate_graphs_and_coverage_match: true
+  constant_and_permutation_robustness:
+    state: partial
+    evidence:
+      audit:
+        path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/robustness-evidence.json
+        sha256: 23291cca6599a0f230f2b27a654a0205023f84c5c84948ae421ac540a9ec15fc
+      multi_config_state: pass
+      key_permutation_state: fail
+      thread_permutation_state: not_machine_checked
+      cpu_permutation_state: not_applicable
+      full_robustness_gate: false
+      remaining_gaps:
+      - The exact key swap does not preserve the source-defined reachable graph or initial-state set because Init uses CHOOSE
+        for opKey.
+      - No exact labelled graph is committed for the two-thread interrupt-reentrancy scope.
+      - The pinned configs contain no nontrivial CPU permutation.
+  independent_reviews:
+    state: missing
+    evidence:
+      expert_a_complete: false
+      expert_b_complete: false
+      adjudication_complete: false
+summary:
+  required_checks_complete: false
+  missing_or_partial_checks:
+  - required_action_reachability
+  - constant_and_permutation_robustness
+  - independent_reviews
+  independent_reviews_complete: false
+  eligible_for_accepted_calibration_decision: false
+  calibration_accepted: false
+  official_pass: null

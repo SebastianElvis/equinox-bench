@@ -1676,6 +1676,15 @@ registry is authoritative for provenance.
   membership, and set-update mistakes; seven bounded-equivalent candidates are
   rejected fail-closed. Regeneration is byte-identical, and no mutant TLA+
   source is stored.
+- [x] Join the skip-list evidence into one fail-closed task dossier and audit
+  required actions across all five unchanged upstream configurations. Source
+  and exact-candidate counts match in all ten runs. The additional configs
+  recover `RemoveBottomStolenByOther`, but `RemoveMarkGotoRetry` is never
+  reached. The required-action gate therefore fails, and the task is not
+  eligible for official scoring. The dossier also records failed key-swap
+  robustness and missing independent reviews. We do not invent a new scope or
+  repair the upstream transition; the task needs an upstream-supported config
+  or a quota-compatible replacement.
 - [x] A post-attestation provider transport failure was excluded and rerun in
   the same seed slot.
 - [x] First artifact-only frontier semantic smoke evaluation completed before
