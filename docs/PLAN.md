@@ -2031,6 +2031,11 @@ registry is authoritative for provenance.
   `registry/frontier-raw-minimalstdlib-lockfree-skiplist-reclamation-claude-seed1-v1.json`
   and
   `registry/frontier-diagnostic-minimalstdlib-lockfree-skiplist-reclamation-claude-seed1-v1.json`.
+- [x] Retry the same Fable 5 skip-list seed under the 90-minute, 20-million-
+  token, 300-call budget. The provider again ends with `ECONNRESET` after ten
+  client retries, 4,038.681 seconds, 146,993 measured tokens, and two tool
+  calls. No candidate exists. Frozen v2 evidence keeps this slot as an
+  `infrastructure_error` with `official_pass: null`; it is not a model zero.
 - [x] Harden aggregate baseline scoring against inconsistent provider-failure
   records. Any termination other than normal completion or a declared resource
   limit is forced to ineligible with `official_pass: null`, even if an input
