@@ -1507,6 +1507,13 @@ the entire benchmark is finished.
   contains 20 positive traces and 20 negative traces mechanically selected
   from absent final edges. This is diagnostic calibration evidence only;
   safety, liveness, mutants, robustness, and reviews remain required.
+- [x] Complete candidate-facing trace replay for the synchronous termination
+  abstraction. The exact header-only candidate admits all 20 positive traces
+  and rejects all 20 negative traces under the unchanged `N = 7` scope. Replay
+  is deterministic, network-disabled, and uses mechanically derived action
+  arguments. The fail-closed dossier now passes 10 of 12 machine checks. It is
+  still not accepted because fairness discrimination and an alternate finite
+  scope are unsupported by the pinned source, and two reviews are missing.
 - [ ] Thirty public development tasks completed.
 - [ ] All 150 private scored tasks are calibration-ready and release-complete.
 - [ ] Final lineage deduplication and upstream-version accounting validated.
