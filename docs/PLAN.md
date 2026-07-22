@@ -1564,6 +1564,12 @@ the entire benchmark is finished.
   traces and rejects all 20 negative traces. This small task validates the
   trace pipeline but remains only an anchor; property, mutant, robustness, and
   review gates are still required before calibration acceptance.
+- [x] Join source-authored property evidence for the cigarette-smokers anchor.
+  The checker config, direct protocol config, and exact candidate all exhaust
+  the same 6 states at depth 2 and pass `TypeOK` and `AtMostOne`. The dossier
+  passes 9 of 12 checks but remains unaccepted: the two pinned upstream configs
+  provide no mutant control, configured fairness case, temporal property, or
+  alternate scope, and two reviews are missing.
 - [ ] Thirty public development tasks completed.
 - [ ] All 150 private scored tasks are calibration-ready and release-complete.
 - [ ] Final lineage deduplication and upstream-version accounting validated.
