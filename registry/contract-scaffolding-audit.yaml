@@ -19,10 +19,10 @@ summary:
   parser_unsupported: 2
   semantic_contract_present: 94
   remaining_without_contract: 56
-  high_confidence_without_contract: 35
+  high_confidence_without_contract: 39
   by_classification:
-    high_confidence_declared_surface: 116
-    partial_declared_surface_mentions: 9
+    high_confidence_declared_surface: 120
+    partial_declared_surface_mentions: 5
     no_declared_surface_mentions: 7
     empty_top_level_surface: 16
     unsupported_parser_case: 2
@@ -8928,46 +8928,78 @@ tasks:
     manifest_path_case_mismatch: false
     identifiers:
     - AdvanceCommitIndex
+    - Also
     - AppendEntries
-    - Apply
+    - AppendEntriesMessageInvariant
+    - AppendEntriesReply
+    - AppendEntriesRequest
+    - ApplyIndexInvariant
+    - ApplyLog
+    - ApplyMergeLog
+    - ApplyMergeLogStep1
+    - ApplyMergeLogStep2
+    - ApplyNormalLog
+    - ApplyPreMergeLog
+    - ApplyRollbackLog
     - ClientRequest
     - Expose
+    - HandleAppendEntriesReply
+    - HandleAppendEntriesRequest
     - Init
     - InternalRequest
+    - LeaderA
+    - LeaderB
+    - LogInvariant
+    - LogMerge
+    - LogNormal
+    - LogPreMerge
+    - LogRollback
+    - MaxClientRequests
+    - MergeLogInvariant
     - Next
+    - OneLeaderInvariant
     - PerformRollbackRequest
-    - Properties
     - ProposeMergeRequest
+    - QuorumSize
+    - RaftMergeInvariant
+    - Receive
+    - Region
+    - RegionA
+    - RegionApplyInvariant
+    - RegionB
+    - RegionMerging
+    - RegionNormal
+    - RegionTombStone
+    - SimpliedRaftInvariant
     - Spec
+    - Store
+    - TypeInvariant
+    - WillPerformRollback
     - actions
-    - all
     - and
-    - append
-    - candidate
     - client_requests_index
-    - constant
-    - entry
-    - every
-    - handlers
+    - constants
+    - exact
+    - expose
     - i
     - j
     - log
+    - m
     - messages
-    - operator
-    - points
+    - operators
+    - original
+    - property
     - r
     - raft
     - region
-    - semantic
+    - signatures
     - source
+    - the
+    - their
+    - these
     - variables
-    mentioned_constants: []
-    mentioned_variables:
-    - client_requests_index
-    - messages
-    - raft
-    - region
-    missing_constants:
+    - with
+    mentioned_constants:
     - AppendEntriesReply
     - AppendEntriesRequest
     - LeaderA
@@ -8986,11 +9018,17 @@ tasks:
     - RegionTombStone
     - Store
     - WillPerformRollback
+    mentioned_variables:
+    - client_requests_index
+    - messages
+    - raft
+    - region
+    missing_constants: []
     missing_variables: []
     coverage:
-      mentioned: 4
+      mentioned: 22
       declared: 22
-  classification: partial_declared_surface_mentions
+  classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: false
     path: null
@@ -9107,22 +9145,34 @@ tasks:
     - Candidate
     - Constants
     - Consumers
+    - Get
+    - GlobalTermination
     - Init
     - Initialization
     - Next
+    - NoDeadlock
+    - Poison
     - Preserve
     - Producers
+    - Property
+    - Put
+    - Queue
+    - QueueEmpty
     - SPECIFICATION
     - SSpec
     - Spec
+    - Terminates
+    - TypeInv
     - Upstream
     - Variables
+    - actions
     - allowed
     - and
     - are
     - buffer
     - checker
     - cons
+    - d
     - entry
     - exactly
     - helper
@@ -9134,25 +9184,26 @@ tasks:
     - semantic
     - specification
     - state
+    - t
     - this
     - transition
     - waitSet
     mentioned_constants:
     - BufCapacity
     - Consumers
+    - Poison
     - Producers
     mentioned_variables:
     - buffer
     - cons
     - prod
     - waitSet
-    missing_constants:
-    - Poison
+    missing_constants: []
     missing_variables: []
     coverage:
-      mentioned: 7
+      mentioned: 8
       declared: 8
-  classification: partial_declared_surface_mentions
+  classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: false
     path: null
@@ -9512,50 +9563,104 @@ tasks:
     identifiers:
     - AcceptPullEntriesRequest
     - BecomeLeader
+    - Candidate
     - ClientRequest
+    - CommittedEntriesReachMajority
+    - CompareEntries
+    - Discard
+    - DropMessage
+    - Duplicate
+    - DuplicateMessage
+    - EqualTerm
     - Expose
+    - Follower
+    - HandleFailPullEntriesResponse
+    - HandleRequestVoteRequest
+    - HandleRequestVoteResponse
+    - HandleSuccessPullEntriesResponse
     - Init
+    - InitAuxVars
+    - InitCandidateVars
+    - InitLeaderVars
+    - InitLogVars
+    - InitServerVars
+    - LastCommonEntry
+    - LastTerm
+    - Leader
+    - LeaderHasAllAckedValues
+    - LeaderNotifyRequest
     - LearnOfLeader
+    - LessOrEqualTerm
+    - Max
+    - MaxElections
+    - MaxRestarts
+    - Min
+    - MinCommitIndex
+    - NeedsTruncation
+    - NewCommitIndex
     - Next
-    - Properties
+    - Nil
+    - NoLogDivergence
+    - PullEntriesRequest
+    - PullEntriesResponse
+    - Quorum
+    - ReceivableMessage
     - RejectPullEntriesRequest
+    - Reply
     - RequestVote
+    - RequestVoteRequest
+    - RequestVoteResponse
     - Restart
+    - Send
+    - SendMultiple
     - SendPullEntriesRequest
+    - Server
     - Spec
+    - TestInv
+    - TruncateLog
     - UpdateTerm
+    - ValidPullPosition
+    - Value
+    - acked
     - actions
-    - all
     - and
-    - candidate
+    - commitIndex
     - constants
-    - drop
-    - duplicate
-    - entry
-    - failure
-    - handlers
+    - currentTerm
+    - electionCtr
     - i
-    - including
+    - iMatchIndex
+    - index1
+    - index2
     - j
+    - lastIndex
+    - lastTerm
     - leader
+    - log
+    - m
     - matchIndex
+    - messages
+    - msgs
+    - mtype
     - operators
-    - points
-    - require
+    - request
     - response
-    - semantic
+    - restartCtr
+    - s
+    - s1
+    - s2
     - source
-    - success
+    - state
+    - term1
+    - term2
+    - term_match
     - v
     - variables
-    - vote
+    - votedFor
+    - votesGranted
     - votesLastEntry
-    mentioned_constants: []
-    mentioned_variables:
-    - leader
-    - matchIndex
-    - votesLastEntry
-    missing_constants:
+    - xlog
+    mentioned_constants:
     - Candidate
     - EqualTerm
     - Follower
@@ -9571,21 +9676,26 @@ tasks:
     - RequestVoteResponse
     - Server
     - Value
-    missing_variables:
+    mentioned_variables:
     - acked
     - commitIndex
     - currentTerm
     - electionCtr
+    - leader
     - log
+    - matchIndex
     - messages
     - restartCtr
     - state
     - votedFor
     - votesGranted
+    - votesLastEntry
+    missing_constants: []
+    missing_variables: []
     coverage:
-      mentioned: 3
+      mentioned: 28
       declared: 28
-  classification: partial_declared_surface_mentions
+  classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: false
     path: null
@@ -9640,66 +9750,99 @@ tasks:
     prompt_path: breadth-tasks/raft-and-fsync/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
+    - AcceptAppendEntriesRequest
     - AdvanceCommitIndex
     - AdvanceFsyncIndex
     - AppendEntries
+    - AppendEntriesRequest
+    - AppendEntriesResponse
     - BecomeLeader
+    - CanAppend
+    - Candidate
     - ClientRequest
+    - CommittedEntriesReachMajority
+    - Discard
+    - DropMessage
+    - Duplicate
+    - DuplicateMessage
+    - EqualTerm
     - Expose
+    - Follower
+    - FollowerFsyncBeforeReply
+    - HandleAppendEntriesResponse
+    - HandleRequestVoteRequest
+    - HandleRequestVoteResponse
     - Init
+    - InitAuxVars
+    - InitCandidateVars
+    - InitLeaderVars
+    - InitLogVars
+    - InitServerVars
+    - LastTerm
+    - Leader
+    - LeaderFsyncBeforeAppendEntries
+    - LeaderFsyncBeforeIncludeInQuorum
+    - LeaderHasAllAckedValues
+    - LessOrEqualTerm
+    - LogOk
+    - Max
+    - MaxElections
+    - MaxRestarts
+    - Min
+    - MinCommitIndex
+    - NeedsTruncation
     - Next
-    - Properties
+    - Nil
+    - NoLogDivergence
+    - Quorum
+    - ReceivableMessage
+    - RejectAppendEntriesRequest
+    - Reply
     - RequestVote
+    - RequestVoteRequest
+    - RequestVoteResponse
     - Restart
+    - Send
+    - Server
     - Spec
+    - TestInv
     - Timeout
+    - TruncateLog
+    - UpdateTerm
+    - Value
     - acked
     - actions
-    - all
     - and
-    - candidate
     - commitIndex
-    - constant
+    - constants
     - currentTerm
-    - drop
-    - duplicate
     - electionCtr
-    - entry
-    - every
     - fsyncIndex
-    - handlers
     - i
+    - index
     - j
     - log
+    - m
     - matchIndex
     - messages
+    - mtype
     - nextIndex
     - operators
-    - points
+    - request
+    - response
     - restartCtr
-    - semantic
+    - s
+    - s1
+    - s2
     - source
     - state
+    - term_match
     - v
     - variables
     - votedFor
     - votesGranted
-    mentioned_constants: []
-    mentioned_variables:
-    - acked
-    - commitIndex
-    - currentTerm
-    - electionCtr
-    - fsyncIndex
-    - log
-    - matchIndex
-    - messages
-    - nextIndex
-    - restartCtr
-    - state
-    - votedFor
-    - votesGranted
-    missing_constants:
+    - xlog
+    mentioned_constants:
     - AppendEntriesRequest
     - AppendEntriesResponse
     - Candidate
@@ -9717,11 +9860,26 @@ tasks:
     - RequestVoteResponse
     - Server
     - Value
+    mentioned_variables:
+    - acked
+    - commitIndex
+    - currentTerm
+    - electionCtr
+    - fsyncIndex
+    - log
+    - matchIndex
+    - messages
+    - nextIndex
+    - restartCtr
+    - state
+    - votedFor
+    - votesGranted
+    missing_constants: []
     missing_variables: []
     coverage:
-      mentioned: 13
+      mentioned: 30
       declared: 30
-  classification: partial_declared_surface_mentions
+  classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: false
     path: null
@@ -9790,58 +9948,90 @@ tasks:
     prompt_path: breadth-tasks/raft-reconfiguration-joint-consensus/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
+    - AcceptAppendEntriesRequest
+    - AdvanceCommitIndex
+    - AppendEntries
     - AppendNewConfigToLog
     - AppendOldNewConfigToLog
+    - BecomeLeader
+    - ClientRequest
+    - DropMessage
+    - DuplicateMessage
     - Expose
+    - HandleAppendEntriesResponse
+    - HandleRequestVoteRequest
+    - HandleRequestVoteResponse
+    - HandleSnapshotRequest
+    - HandleSnapshotResponse
     - Init
     - IsValidReconfiguration
     - LivenessSpec
     - Next
-    - Properties
-    - ReconfigType
+    - RejectAppendEntriesRequest
+    - RequestVote
     - Require
+    - ResetWithSameIdentity
+    - Restart
     - SendSnapshot
     - Spec
     - The
-    - actions
+    - UpdateTerm
+    - above
+    - acked
     - all
     - and
-    - append
     - are
     - candidate
-    - client
-    - commit
+    - commitIndex
     - config
     - constant
-    - drop
-    - duplicate
-    - election
+    - currentTerm
+    - electionCtr
     - entry
     - every
     - exact
-    - handlers
     - i
-    - including
     - j
+    - log
+    - m
+    - matchIndex
+    - messages
+    - named
     - names
-    - network
+    - nextIndex
     - operators
+    - pendingResponse
     - points
-    - protocol
+    - property
     - reconfigCtr
-    - reset
-    - restart
+    - restartCtr
     - semantic
-    - snapshot
     - source
-    - standard
+    - state
     - these
-    - variable
-    mentioned_constants:
-    - ReconfigType
+    - v
+    - valueCtr
+    - variables
+    - votedFor
+    - votesGranted
+    mentioned_constants: []
     mentioned_variables:
+    - acked
+    - commitIndex
     - config
+    - currentTerm
+    - electionCtr
+    - log
+    - matchIndex
+    - messages
+    - nextIndex
+    - pendingResponse
     - reconfigCtr
+    - restartCtr
+    - state
+    - valueCtr
+    - votedFor
+    - votesGranted
     missing_constants:
     - AppendCommand
     - AppendEntriesRequest
@@ -9863,6 +10053,7 @@ tasks:
     - NotMember
     - Ok
     - OldNewConfigCommand
+    - ReconfigType
     - RequestVoteRequest
     - RequestVoteResponse
     - Server
@@ -9870,23 +10061,9 @@ tasks:
     - SnapshotResponse
     - StaleTerm
     - Value
-    missing_variables:
-    - acked
-    - commitIndex
-    - currentTerm
-    - electionCtr
-    - log
-    - matchIndex
-    - messages
-    - nextIndex
-    - pendingResponse
-    - restartCtr
-    - state
-    - valueCtr
-    - votedFor
-    - votesGranted
+    missing_variables: []
     coverage:
-      mentioned: 3
+      mentioned: 16
       declared: 44
   classification: partial_declared_surface_mentions
   semantic_contract_evidence:
@@ -12147,6 +12324,7 @@ tasks:
     prompt_path: breadth-tasks/standard-raft/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
+    - AcceptAppendEntriesRequest
     - AdvanceCommitIndex
     - AppendEntries
     - BecomeLeader
@@ -12154,11 +12332,15 @@ tasks:
     - DropMessage
     - DuplicateMessage
     - Expose
+    - HandleAppendEntriesResponse
+    - HandleRequestVoteRequest
+    - HandleRequestVoteResponse
     - Init
     - LivenessSpec
     - Next
     - NoStuttering
     - Quorum
+    - RejectAppendEntriesRequest
     - RequestVote
     - Restart
     - Spec
@@ -12174,14 +12356,11 @@ tasks:
     - electionCtr
     - entry
     - every
-    - four
-    - handlers
     - i
     - j
     - log
     - m
     - matchIndex
-    - message
     - messages
     - named
     - nextIndex

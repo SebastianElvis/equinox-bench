@@ -8957,6 +8957,18 @@ tasks:
     frontier_diagnostics:
       state: completed
       runs:
+      - agent: claude
+        model: claude-fable-5
+        seed: 1
+        status: completed
+        termination_reason: token_limit
+        duration_seconds: 1296.541
+        tokens_used: 5074857
+        tool_calls: 37
+        candidate_present: true
+        report:
+          path: registry/frontier-diagnostic-nonblocking-atomic-commit-claude-seed1-v1.json
+          sha256: f5adf3661b44ac036fb99443567b35ae3a14370946ac7240d40273057e2329ca
       - agent: codex
         model: gpt-5.6-sol
         seed: 1

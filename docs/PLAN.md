@@ -1486,6 +1486,12 @@ the entire benchmark is finished.
   timeouts in both directions. Their prompts now enumerate the pinned source
   API and only the invariants enabled by each exact configuration. Both remain
   unpromoted with explicit timeout status and regression coverage.
+- [x] Refresh the derived contract and lifecycle registries from committed
+  evidence. Exact prompt alignment raises high-confidence declared surfaces
+  from 35 to 39, while the binding total correctly remains 75 exact, 19
+  present-unvalidated, and 56 absent. The lifecycle also links the new Fable 5
+  resource-limit diagnostic. Calibration remains `not_started` for all 150
+  tasks.
 - [ ] Thirty public development tasks completed.
 - [ ] All 150 private scored tasks are calibration-ready and release-complete.
 - [ ] Final lineage deduplication and upstream-version accounting validated.
