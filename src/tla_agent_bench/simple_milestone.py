@@ -144,6 +144,25 @@ def _apply_gate_applicability(
             ):
                 normalized[name] = "not_applicable"
                 continue
+            if (
+                name == "required_action_reachability"
+                and gate is None
+                and (
+                    (
+                        evidence.get("reason") == "required_api_failed"
+                        and gates["required_api"] is False
+                    )
+                    or (
+                        evidence.get("reason") == "no_successful_tlc_run"
+                        and gates["execution"] is False
+                    )
+                )
+            ):
+                # Reachability depends on a usable API and a successful TLC
+                # run. A failed prerequisite makes the submission fail; it is
+                # not evaluator infrastructure and must stay in the score.
+                normalized[name] = "not_applicable"
+                continue
             if gate is None:
                 return normalized, f"{name}_gate_missing_while_available"
             continue

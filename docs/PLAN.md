@@ -531,10 +531,13 @@ including single-call reruns. Infrastructure reruns therefore keep Sonnet 5
 but use `high` effort to shorten each server stream. Run records expose the
 effort setting. Disconnected `max`-effort attempts remain excluded.
 
-Single-call `high`-effort reruns also disconnected. The adapter therefore
-accepts an explicit `TLABENCH_CLAUDE_EFFORT` setting and records the effective
-effort in every new breadth run. The next infrastructure rerun uses `medium`
-while keeping Claude Sonnet 5 unchanged.
+Single-call `high`- and `medium`-effort reruns also disconnected. The adapter
+therefore accepts an explicit `TLABENCH_CLAUDE_EFFORT` setting and records the
+effective effort in every new breadth run. Infrastructure reruns now use
+`low` while keeping Claude Sonnet 5 unchanged. Provider-error runs are
+excluded. One low-effort Azure run completed normally and failed TLC; it is a
+valid simple-evaluator failure. Anthropic reported degraded Claude API and
+Claude Code service while the other low-effort runs disconnected.
 
 Agent execution, evaluator execution, and score aggregation use separate
 interfaces. The batch runner selects an evaluator by stable name, such as
@@ -2424,6 +2427,8 @@ sharing private scored lineages.
   accept at most two passes out of five.
 - [x] Keep Sonnet 5 for infrastructure reruns and change only its effort from
   `max` to `high` after single-call `max` streams also disconnected.
+- [x] Allow recorded `medium` and `low` Sonnet 5 infrastructure reruns without
+  changing the model, task, seed, evaluator, or resource limits.
 - [x] Freeze a deterministic five-task extension after the Codex v1 result was
   exactly 40%. The combined ten-task result is below 40% only with at most
   three passes. The extension uses SHA ranks six through ten from the same
@@ -2433,6 +2438,10 @@ sharing private scored lineages.
 - [x] Treat required-action reachability as not applicable when a source API
   explicitly declares no required actions. This avoids rerunning a model for a
   scorer-only applicability error found during the full Codex run.
+- [x] Treat required-action reachability as not applicable after its required
+  API or successful-TLC prerequisite fails. The failed prerequisite keeps the
+  slot in the denominator as a model failure; it is not evaluator
+  infrastructure.
 - [ ] Run the full 150-task, seed-1 simple-evaluator benchmark for Codex with
   GPT-5.6 Sol and Claude Code with Fable 5. Count wall-time, token, and tool-call
   exhaustion as task failures; rerun provider and evaluator infrastructure

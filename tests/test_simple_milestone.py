@@ -171,6 +171,78 @@ def test_no_declared_actions_makes_reachability_not_applicable(
     )
 
 
+def test_failed_execution_keeps_slot_as_failure_when_reachability_cannot_run(
+    tmp_path: Path,
+) -> None:
+    gates = {name: True for name in SIMPLE_GATES}
+    gates["execution"] = False
+    gates["required_action_reachability"] = None
+    write_run(
+        tmp_path,
+        "execution-failed-seed1",
+        gates=gates,
+        gate_diagnostics={
+            "required_api": {
+                "available": True,
+                "passed": True,
+                "reason": None,
+            },
+            "required_action_reachability": {
+                "available": True,
+                "passed": None,
+                "reason": "no_successful_tlc_run",
+            },
+        },
+    )
+
+    report = score_simple_milestone(tmp_path)
+
+    assert report.denominator == 1
+    assert report.failed_slots == 1
+    assert report.slots[0].classification == "fail"
+    assert report.slots[0].reason_code == "one_or_more_simple_gates_failed"
+    assert (
+        report.slots[0].gates["required_action_reachability"]
+        == "not_applicable"
+    )
+
+
+def test_failed_required_api_keeps_slot_as_failure_when_reachability_cannot_run(
+    tmp_path: Path,
+) -> None:
+    gates = {name: True for name in SIMPLE_GATES}
+    gates["required_api"] = False
+    gates["required_action_reachability"] = None
+    write_run(
+        tmp_path,
+        "api-failed-seed1",
+        gates=gates,
+        gate_diagnostics={
+            "required_api": {
+                "available": True,
+                "passed": False,
+                "reason": None,
+            },
+            "required_action_reachability": {
+                "available": True,
+                "passed": None,
+                "reason": "required_api_failed",
+            },
+        },
+    )
+
+    report = score_simple_milestone(tmp_path)
+
+    assert report.denominator == 1
+    assert report.failed_slots == 1
+    assert report.slots[0].classification == "fail"
+    assert report.slots[0].reason_code == "one_or_more_simple_gates_failed"
+    assert (
+        report.slots[0].gates["required_action_reachability"]
+        == "not_applicable"
+    )
+
+
 def test_missing_conditional_availability_evidence_is_excluded(
     tmp_path: Path,
 ) -> None:
