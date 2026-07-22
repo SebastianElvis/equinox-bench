@@ -1593,6 +1593,12 @@ the entire benchmark is finished.
   rise to 78, present-but-unvalidated bindings fall to 17, and legacy identity
   reviews fall to seven. The 55 absent bindings, zero accepted calibrations,
   and zero officially eligible tasks are unchanged.
+- [x] Review Byzantine Paxos consensus under exact-config rules and preserve the
+  result as evaluator infrastructure. Its configured temporal behavior is not
+  in the evaluator's supported canonical `Init /\ [][Next]_vars` form, so no
+  behavioral direction is claimed and no semantic failure is recorded. A
+  general temporal-composition adapter or a quota-matched replacement is
+  required; the upstream formula is not rewritten by hand.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,
