@@ -1669,6 +1669,13 @@ registry is authoritative for provenance.
   rejects 20 of 20 machine-derived negative traces with no timeout. This
   completes candidate-facing trace discrimination without adding behavior or
   hiding auxiliary state assumptions.
+- [x] Build 12 source-derived skip-list protocol mutants under the unchanged
+  exact configuration. Every retained mutant exhausts twice and has a reachable
+  machine distinguishing edge. Nine accept an oracle-invalid edge and three
+  reject an oracle-valid edge. The suite covers boundary, increment, decrement,
+  membership, and set-update mistakes; seven bounded-equivalent candidates are
+  rejected fail-closed. Regeneration is byte-identical, and no mutant TLA+
+  source is stored.
 - [x] A post-attestation provider transport failure was excluded and rerun in
   the same seed slot.
 - [x] First artifact-only frontier semantic smoke evaluation completed before
