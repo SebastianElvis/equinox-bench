@@ -1720,6 +1720,11 @@ the entire benchmark is finished.
   directly from its committed exact report. Both files match the promoter's
   dry-run plan byte-for-byte. They add only the mechanical observable binding
   and exact constants needed for task-local identity promotion.
+- [x] Promote the Alexander exact pass into its task package and build its first
+  finite evaluation dossier. The local identity is byte-identical to the
+  committed report and records the same 201-state graph in both directions.
+  Official correctness remains unset until the remaining calibration gates and
+  reviews are complete.
 - [x] Recheck Practical SMR MultiPaxos after the inherited-state and source-
   closure fixes. Both exact directions now pass with 6,478,046 generated and
   2,062,561 distinct states at depth 28 in about 94--96 seconds. The result is

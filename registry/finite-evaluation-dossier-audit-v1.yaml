@@ -12,13 +12,13 @@ policy:
   preserve_task_evidence_when_only_runtime_metadata_differs: true
   invented_scope_or_runtime: false
 summary:
-  semantic_contract_tasks: 108
-  generated_dossiers: 82
+  semantic_contract_tasks: 109
+  generated_dossiers: 83
   by_status:
-    ambiguous_passing_gold_evidence: 8
-    generated_exact_dossier: 82
+    ambiguous_passing_gold_evidence: 9
+    generated_exact_dossier: 83
     missing_passing_gold_evidence: 12
-    rejected_non_exact_evidence: 6
+    rejected_non_exact_evidence: 5
 tasks:
 - task_id: abstract-thread-barrier
   status: missing_passing_gold_evidence
@@ -31,6 +31,14 @@ tasks:
   - registry/declared-surface-configured-spec-first10-v1.json
   selected_gold_report: registry/declared-surface-configured-spec-first10-v1.json
   selection_basis: committed_dossier_pinned_history
+- task_id: alexander-dual-writes-vector-clock
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
+  gold_reports:
+  - breadth-tasks/alexander-dual-writes-vector-clock/exact-source-identity.json
+  - registry/declared-surface-alexander-dual-writes-vector-clock-exact-config-v1.json
+  selected_gold_report: breadth-tasks/alexander-dual-writes-vector-clock/exact-source-identity.json
+  selection_basis: committed_task_local_identity
 - task_id: armonik-task-processing-1
   status: generated_exact_dossier
   detail: exact committed contract, scope, artifact hashes, and bidirectional pass
@@ -505,13 +513,11 @@ tasks:
   selected_gold_report: breadth-tasks/poison-pill-blocking-queue/exact-source-identity.json
   selection_basis: committed_task_local_identity
 - task_id: practical-smr-multipaxos
-  status: rejected_non_exact_evidence
-  detail: 'practical-smr-multipaxos: semantic-small.cfg is not the exact promoted
-    scope'
+  status: ambiguous_passing_gold_evidence
+  detail: 2 committed passing gold records
   gold_reports:
+  - registry/declared-surface-practical-smr-multipaxos-exact-config-v2.json
   - registry/declared-surface-upstream-small-multipaxos-timeout120-v1.json
-  selected_gold_report: registry/declared-surface-upstream-small-multipaxos-timeout120-v1.json
-  selection_basis: unique_committed_registry_report
 - task_id: readers-writers-lock
   status: generated_exact_dossier
   detail: exact committed contract, scope, artifact hashes, and bidirectional pass
