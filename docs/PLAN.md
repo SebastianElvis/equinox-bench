@@ -1727,6 +1727,11 @@ the entire benchmark is finished.
   its unchanged upstream configuration, and an existing two-way exact pass of
   311,988 distinct states in about 13 seconds. Mutual exclusion moves from 16
   to 15 tasks and memory reclamation from 6 to 7, closer to the target mix.
+- [x] Recheck selected Phantom RCU under strict exact-configuration semantics.
+  Both directions pass with 1,369,630 generated and 311,988 distinct states at
+  depth 56 in about 12.7--12.8 seconds. The unchanged upstream scope is two
+  sections, two operations, and two threads. The report remains null-scored
+  until task-local promotion and full calibration.
 - [x] Mechanically bind the Alexander dual-write/vector-clock task from its
   pinned upstream root and exact configuration. Both behavioral directions
   exhaust 526 generated and 201 distinct states at depth 17. No transition,
