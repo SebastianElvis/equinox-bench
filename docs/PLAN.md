@@ -1712,6 +1712,16 @@ registry is authoritative for provenance.
   termination edges, and 568 wakeup edges. Twenty positive and twenty negative
   traces cover and distinguish all three actions. No transition, property, or
   finite scope was added.
+- [x] Bind synchronous-termination safety, configured liveness, and participant
+  permutation robustness to the exact candidate. Source and candidate each
+  exhaust 3,722 generated and 129 distinct states. `TypeOK`, `TDCorrect`,
+  `Quiescence`, and `Liveness` pass under the source-defined weak fairness of
+  `DetectTermination`. Six participant-swap generators preserve all states,
+  all initial states, and all 1,025 labelled edges, which covers every
+  permutation of seven participants. Fairness discrimination remains
+  unsupported because the upstream source defines no unfair behavior spec or
+  designated unfair case. No derived unfair config was invented, so this
+  report alone cannot make the task calibration-eligible.
 - [x] A post-attestation provider transport failure was excluded and rerun in
   the same seed slot.
 - [x] First artifact-only frontier semantic smoke evaluation completed before
