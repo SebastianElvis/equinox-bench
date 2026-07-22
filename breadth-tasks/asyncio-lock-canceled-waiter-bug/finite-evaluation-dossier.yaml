@@ -16,9 +16,9 @@ evidence:
     path: breadth-tasks/asyncio-lock-canceled-waiter-bug/semantic-small.cfg
     sha256: e8cce94b0cda4283df7f12ca11f8653c330b04fd821b09646bbda551e0ffda74
   gold_report:
-    path: registry/declared-surface-configured-spec-first10-v1.json
-    sha256: 2b9f1ed4874820093e28bb99c9dadd01c52e589edbd8960c2e5b86bf438af2bf
-    probe_version: declared-surface-configured-spec-first10-v1
+    path: breadth-tasks/asyncio-lock-canceled-waiter-bug/exact-source-identity.json
+    sha256: 575b19af41a46e5d9ddfcc154bd365123f59c914a5c1537c00eafab1d8aa4fe4
+    probe_version: declared-surface-asyncio-lock-canceled-waiter-exact-config-v1
 upstream:
   repository: https://github.com/Alexander-N/tla-specs
   commit: e17070a97205ced3b306bfb80268517781578b7c
@@ -65,14 +65,14 @@ execution:
       states_generated: 324
       distinct_states: 116
       depth: 7
-      duration_seconds: 0.6609436250000158
+      duration_seconds: 0.6580991250000352
     candidate_behavior_in_oracle:
       verdict: pass
       exhaustive: true
       states_generated: 324
       distinct_states: 116
       depth: 7
-      duration_seconds: 0.6660202510000204
+      duration_seconds: 0.6529186249999839
 claims:
   bounded_bidirectional_equivalence: true
   unbounded_equivalence: false

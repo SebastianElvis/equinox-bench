@@ -1585,6 +1585,10 @@ the entire benchmark is finished.
   the reusable committed-report validator. The copied identity is byte-exact;
   the source, contract, configuration, and protocol behavior are unchanged.
   Its finite dossier and lifecycle state remain the next derived updates.
+- [x] Rebuild the fixed asyncio task's finite dossier from its committed local
+  identity and refresh the global dossier audit. Only this task dossier changes;
+  it now records the exact 116-state run and local identity hash. Lifecycle
+  regeneration remains pending.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,
