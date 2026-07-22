@@ -1543,6 +1543,11 @@ the entire benchmark is finished.
   exact configured semantics, current source/config hashes, and null official
   claims. The task-local identity is byte-identical to the frozen report. Its
   finite dossier and lifecycle registry still need the new identity reference.
+- [x] Rebuild the asyncio finite dossier from the committed task-local identity.
+  Its gold evidence now points to the exact-config report in the task package,
+  and the recorded source/candidate counts match the new frozen run. The global
+  dossier audit is deterministic and no other task dossier changed. Lifecycle
+  regeneration remains the next derived-state step.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,

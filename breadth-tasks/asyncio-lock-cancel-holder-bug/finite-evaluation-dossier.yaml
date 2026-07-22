@@ -16,9 +16,9 @@ evidence:
     path: breadth-tasks/asyncio-lock-cancel-holder-bug/semantic-small.cfg
     sha256: e8cce94b0cda4283df7f12ca11f8653c330b04fd821b09646bbda551e0ffda74
   gold_report:
-    path: registry/declared-surface-gold-probe-smallest10.json
-    sha256: e8cc1e767f2872f24f30590ca9bf971b1b101a1f4842ed3921a5486f0186f743
-    probe_version: declared-surface-smallest10-v1
+    path: breadth-tasks/asyncio-lock-cancel-holder-bug/exact-source-identity.json
+    sha256: 76b9c42bdaafe89debb625bf0da9351e4d4a3c5edbb0cd21c487dee7b25d31f1
+    probe_version: declared-surface-asyncio-lock-cancel-holder-exact-config-v1
 upstream:
   repository: https://github.com/Alexander-N/tla-specs
   commit: e17070a97205ced3b306bfb80268517781578b7c
@@ -49,7 +49,7 @@ finite_scope:
     \    running = running\n    acquired = acquired\n    waiting = waiting\n    canceled\
     \ = canceled\n    done = done\n    wakeup = wakeup"
 execution:
-  docker_image: '943168975290'
+  docker_image: tla-agent-bench:semantic-current
   network: none
   sequential: true
   reported_limits:
@@ -61,14 +61,14 @@ execution:
       states_generated: 1586
       distinct_states: 295
       depth: 8
-      duration_seconds: 0.6868694169999685
+      duration_seconds: 0.6587857920000033
     candidate_behavior_in_oracle:
       verdict: pass
       exhaustive: true
       states_generated: 1586
       distinct_states: 295
       depth: 8
-      duration_seconds: 0.680055708999987
+      duration_seconds: 0.6470840420000741
 claims:
   bounded_bidirectional_equivalence: true
   unbounded_equivalence: false

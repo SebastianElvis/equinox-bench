@@ -42,9 +42,11 @@ tasks:
   status: generated_exact_dossier
   detail: exact committed contract, scope, artifact hashes, and bidirectional pass
   gold_reports:
+  - breadth-tasks/asyncio-lock-cancel-holder-bug/exact-source-identity.json
+  - registry/declared-surface-asyncio-lock-cancel-holder-exact-config-v1.json
   - registry/declared-surface-gold-probe-smallest10.json
-  selected_gold_report: registry/declared-surface-gold-probe-smallest10.json
-  selection_basis: committed_dossier_pinned_history
+  selected_gold_report: breadth-tasks/asyncio-lock-cancel-holder-bug/exact-source-identity.json
+  selection_basis: committed_task_local_identity
 - task_id: asyncio-lock-canceled-waiter-bug
   status: generated_exact_dossier
   detail: exact committed contract, scope, artifact hashes, and bidirectional pass
