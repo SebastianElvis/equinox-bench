@@ -731,8 +731,8 @@ the entire benchmark is finished.
 - [x] Fail-closed 8-CPU/16-GiB resource attestation.
 - [x] Historical unattested baselines excluded by the summarizer.
 - [x] Evaluator image rebuilt from current HEAD and pinned locally as
-  `sha256:29a044c7a5f1cfae6b25e7d010333e0da2ea525eec4d391c53a5afe6531367af`
-  on 2026-07-22 from committed snapshot `9c00729`. Both
+  `sha256:418dccb20b60710e83b21f637773eb83bfc55a636c292471886f701f704e9f66`
+  on 2026-07-22 from committed snapshot `d5bca7f`. Both
   `tla-agent-bench:local` and
   `tla-agent-bench:semantic-current` resolve to this image.
 - [x] Artifact smoke evaluator verifies imported hashes, attests TLA+ Tools
@@ -1935,9 +1935,9 @@ sharing private scored lineages.
   `HEAD`, requires two distinct reviewers and all eleven checks for acceptance,
   and removes `calibration_not_accepted` only for a valid accepted decision.
 - [x] Rebuild the semantic evaluator from clean committed `HEAD` after the
-  config-adapter changes. The local content pin is
-  `sha256:05940031580ef2166ae44126ef5ea97e51fe4e058323f9be9ac29655e6d4b1ae`
-  from commit `6b9fe06`; uncommitted workspace files were excluded with
+  auxiliary-state adapter changes. The local content pin is
+  `sha256:418dccb20b60710e83b21f637773eb83bfc55a636c292471886f701f704e9f66`
+  from commit `d5bca7f`; uncommitted workspace files were excluded with
   `git archive`.
 - [x] Complete the first artifact-only Sol/Fable semantic pilot on the retained
   fully scored upstream-derived tasks.
