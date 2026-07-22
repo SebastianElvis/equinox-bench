@@ -1745,6 +1745,10 @@ the entire benchmark is finished.
   through the pinned module closure, preserves the exact finite configuration,
   and reproduces the same 2,062,561-state graph in both directions. This v3
   report is now eligible for task-local identity promotion, not official score.
+- [x] Restore the Practical SMR task-local finite configuration to the exact
+  bytes recorded by v3. The only change is the upstream trailing space after
+  `CONSTANTS`; its resulting SHA-256 matches the mechanically extracted scope.
+  No constant, value, transition, property, or scope changes.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,
