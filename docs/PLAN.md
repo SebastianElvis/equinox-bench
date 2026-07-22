@@ -1580,6 +1580,14 @@ the entire benchmark is finished.
   32 uniquely resolved operator signatures with pinned source lines, hashes,
   and immutable URLs. The required-API diagnostic passes without changing the
   prompt or source.
+- [x] Bind the Byzantine Paxos vote-proof exact candidate to every property in
+  its unchanged upstream configuration. Source and header-only candidate both
+  exhaust 318,877 generated and 6,962 distinct states at depth 14, pass
+  `TypeOK`, `VInv1`--`VInv4`, and `Refines`, and have identical projected
+  state/action graphs. The task remains unaccepted: direct named-action
+  reachability, candidate trace replay, source-grounded negative controls,
+  robustness, and two independent reviews are still pending. No transition,
+  property, constant, or finite scope was added.
 - [x] Refresh the scored lifecycle after the ArmoniK promotion and finite-
   dossier recovery. The scored set now has 95 contract mappings, 76 exact
   mechanical bindings, 19 present but unvalidated bindings, and 55 absent
