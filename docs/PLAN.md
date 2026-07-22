@@ -1662,6 +1662,11 @@ the entire benchmark is finished.
   certify them, so no behavioral comparison or semantic verdict is recorded.
   The general module-closure adapter is active work; no local declaration is
   added to the upstream model.
+- [x] Recheck CF1S one-step crash consensus under current exact-configuration
+  rules. Both behavioral directions exhaust 24,495,606 generated and 2,057,174
+  distinct states at depth 25 under the unchanged source and finite scope. The
+  result is diagnostic-only and remains null-scored. Task-local identity and
+  dossier promotion are the next mechanical steps.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,
