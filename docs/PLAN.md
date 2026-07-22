@@ -1667,6 +1667,11 @@ the entire benchmark is finished.
   distinct states at depth 25 under the unchanged source and finite scope. The
   result is diagnostic-only and remains null-scored. Task-local identity and
   dossier promotion are the next mechanical steps.
+- [x] Promote the CF1S exact result into its task package and rebuild its finite
+  evaluation dossier. The task-local identity is byte-identical to the
+  committed strict report, and the dossier pins the same 2,057,174-state graph
+  in both directions. This changes no protocol transition or finite scope and
+  does not make the task officially eligible.
 - [x] Review Practical SMR MultiPaxos under current exact-configuration rules
   and stop at evaluator infrastructure. Its model-checking root inherits the
   required observable variables from `MultiPaxos.tla`; the root-local surface

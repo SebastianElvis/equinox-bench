@@ -165,9 +165,11 @@ tasks:
   status: generated_exact_dossier
   detail: exact committed contract, scope, artifact hashes, and bidirectional pass
   gold_reports:
+  - breadth-tasks/cf1s-one-step-crash-consensus/exact-source-identity.json
+  - registry/declared-surface-cf1s-one-step-crash-consensus-exact-config-v2.json
   - registry/declared-surface-cf1s-timeout120-v1.json
-  selected_gold_report: registry/declared-surface-cf1s-timeout120-v1.json
-  selection_basis: committed_dossier_pinned_history
+  selected_gold_report: breadth-tasks/cf1s-one-step-crash-consensus/exact-source-identity.json
+  selection_basis: committed_task_local_identity
 - task_id: chameneos-concurrency-game
   status: missing_passing_gold_evidence
   detail: no committed passing bidirectional gold record
