@@ -1550,6 +1550,13 @@ the entire benchmark is finished.
   `FiniteSets` export for `IsDenumerableSet <- IsFiniteSet`; it does not alter
   the pinned upstream source, transition relation, or `Task = {t, u, v}`
   scope. Aggregate lifecycle counts must be refreshed after this commit.
+- [x] Complete the first joined ArmoniK calibration dossier. The exact
+  header-only candidate passes all 40 trace replays. Source and candidate both
+  exhaust 216 states and 1,122 labelled edges; `TypeOk` and all five configured
+  temporal properties pass, and all six task-name permutations preserve the
+  graph. The dossier passes 9 of 12 checks but remains unaccepted because the
+  pinned package has no designated mutant, unfair control, or alternate finite
+  scope, and two reviews are missing.
 - [x] Extract and replay exact trace evidence for the cigarette-smokers anchor.
   The unchanged inherited source has 6 states and 12 labelled edges:
   `startSmoking` contributes 3 and `stopSmoking` contributes 9. Both required
