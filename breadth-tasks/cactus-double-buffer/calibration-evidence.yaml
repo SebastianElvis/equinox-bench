@@ -175,13 +175,86 @@ checks:
         positive_admitted: 20
         negative_rejected: 20
   protocol_mutant_discrimination:
-    state: missing
+    state: pass
     evidence:
-      retained_mutants: []
-      machine_distinguishing_witnesses: []
-    reason: no source-derived mutant suite with machine distinguishing witnesses is bound
+      suite:
+        path: breadth-tasks/cactus-double-buffer/source-mutant-suite.json
+        sha256: 449061ef31a7d4b1004784f0eef80f31f09252babe41ad108f4562d1d39cab36
+      retained_mutant_count: 12
+      mutation_type_counts:
+        boolean_literal_flip: 7
+        increment_delta: 3
+        strict_boundary: 2
+      witness_direction_counts:
+        mutant_accepts_oracle_invalid_edge: 11
+        mutant_rejects_oracle_valid_edge: 1
+      machine_distinguishing_witnesses:
+      - mutant_id: mutant-001
+        mutation_id: boolean_literal_flip-002
+        direction: mutant_accepts_oracle_invalid_edge
+        action: ReaderReadDataLoop
+        step_count: 20
+      - mutant_id: mutant-002
+        mutation_id: strict_boundary-001
+        direction: mutant_accepts_oracle_invalid_edge
+        action: WriterLoadIdx
+        step_count: 31
+      - mutant_id: mutant-003
+        mutation_id: increment_delta-001
+        direction: mutant_accepts_oracle_invalid_edge
+        action: ReaderOuterLoop
+        step_count: 37
+      - mutant_id: mutant-004
+        mutation_id: boolean_literal_flip-007
+        direction: mutant_accepts_oracle_invalid_edge
+        action: ReaderCASPrep
+        step_count: 23
+      - mutant_id: mutant-005
+        mutation_id: boolean_literal_flip-008
+        direction: mutant_accepts_oracle_invalid_edge
+        action: ReaderReadDataLoop
+        step_count: 32
+      - mutant_id: mutant-006
+        mutation_id: boolean_literal_flip-009
+        direction: mutant_accepts_oracle_invalid_edge
+        action: ReaderReadDataLoop
+        step_count: 32
+      - mutant_id: mutant-007
+        mutation_id: boolean_literal_flip-010
+        direction: mutant_rejects_oracle_valid_edge
+        action: ReaderCASPrep
+        step_count: 23
+      - mutant_id: mutant-008
+        mutation_id: strict_boundary-003
+        direction: mutant_accepts_oracle_invalid_edge
+        action: Terminating
+        step_count: 38
+      - mutant_id: mutant-009
+        mutation_id: increment_delta-003
+        direction: mutant_accepts_oracle_invalid_edge
+        action: ReaderCASPrep
+        step_count: 21
+      - mutant_id: mutant-010
+        mutation_id: increment_delta-004
+        direction: mutant_accepts_oracle_invalid_edge
+        action: ReaderReadDataLoop
+        step_count: 25
+      - mutant_id: mutant-011
+        mutation_id: boolean_literal_flip-012
+        direction: mutant_accepts_oracle_invalid_edge
+        action: WriterOuterLoop
+        step_count: 35
+      - mutant_id: mutant-012
+        mutation_id: boolean_literal_flip-013
+        direction: mutant_accepts_oracle_invalid_edge
+        action: ReaderReadDataLoop
+        step_count: 25
+      all_references_hash_validated: true
+      exact_graph_binding_validated: true
+      unchanged_exact_finite_config: true
+      mutated_sources_persisted: false
   hidden_safety_properties:
-    state: partial
+    state: pass
     evidence:
       audit:
         path: registry/upstream-property-audit-v1.yaml
@@ -204,8 +277,31 @@ checks:
         predicate: '\/ ~hReaderGotNewData \/ \A i \in 1..kObjectSize: r_local_data[i] > hReaderMaximumData'
       assertions_without_reachability_evidence: []
       upstream_assertion_check: pass
-      candidate_evaluator_binding: null
-    reason: all upstream assertions are reached, but no candidate-facing hidden-safety binding is validated
+      candidate_evaluator_binding:
+        audit:
+          path: breadth-tasks/cactus-double-buffer/candidate-safety-audit.json
+          sha256: 1ee53fd83fca270871fb32d471bb10869000b5b7f501a1aa4e724d91ac438712
+        derived_exact_candidate_sha256: 1338a10c905c80c183711e9cd24ac4820a3b64b4180439317ebde370eca44516
+        graph:
+          states_generated: 9026
+          distinct_states: 4904
+          depth: 48
+        assertions:
+        - coverage_count: 1256
+          line: 344
+          module: Solution
+          predicate: DataIsNotTorn(g_slots[FlipIndex(r_current.idx)])
+        - coverage_count: 628
+          line: 359
+          module: Solution
+          predicate: DataIsNotTorn(r_local_data)
+        - coverage_count: 628
+          line: 361
+          module: Solution
+          predicate: '\/ ~hReaderGotNewData \/ \A i \in 1..kObjectSize: r_local_data[i] > hReaderMaximumData'
+        all_input_hashes_validated: true
+        upstream_source_and_config_validated: true
+        header_only_candidate_validated: true
   liveness_and_fairness_when_applicable:
     state: pass
     evidence:
@@ -274,8 +370,6 @@ checks:
 summary:
   required_checks_complete: false
   missing_or_partial_checks:
-  - protocol_mutant_discrimination
-  - hidden_safety_properties
   - constant_and_permutation_robustness
   independent_reviews_complete: false
   eligible_for_accepted_calibration_decision: false

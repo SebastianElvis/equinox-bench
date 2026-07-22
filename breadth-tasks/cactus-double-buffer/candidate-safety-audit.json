@@ -1,0 +1,80 @@
+{
+  "artifact_kind": "exact_identity_candidate_upstream_assertion_safety_audit",
+  "assertions": [
+    {
+      "coverage_count": 1256,
+      "line": 344,
+      "module": "Solution",
+      "predicate": "DataIsNotTorn(g_slots[FlipIndex(r_current.idx)])"
+    },
+    {
+      "coverage_count": 628,
+      "line": 359,
+      "module": "Solution",
+      "predicate": "DataIsNotTorn(r_local_data)"
+    },
+    {
+      "coverage_count": 628,
+      "line": 361,
+      "module": "Solution",
+      "predicate": "\\/ ~hReaderGotNewData \\/ \\A i \\in 1..kObjectSize: r_local_data[i] > hReaderMaximumData"
+    }
+  ],
+  "claims": {
+    "calibration_acceptance": null,
+    "official_pass": null
+  },
+  "execution": {
+    "complete_exhaustive_search": true,
+    "depth": 48,
+    "distinct_states": 4904,
+    "docker_image": "tla-agent-bench:semantic-current",
+    "docker_image_id": "sha256:05940031580ef2166ae44126ef5ea97e51fe4e058323f9be9ac29655e6d4b1ae",
+    "max_heap_gib": 12,
+    "network": "none",
+    "states_generated": 9026,
+    "timeout_seconds": 600,
+    "toolchain": {
+      "pinned": true,
+      "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+      "version": "1.7.4"
+    },
+    "workers": 1
+  },
+  "generation": {
+    "candidate_change": "module_header_double_buffer_to_Solution_only",
+    "config_bytes_modified": false,
+    "constants_or_scope_added": false,
+    "generator": "scripts/run_cactus_candidate_safety_audit.py",
+    "protocol_semantics_added": false,
+    "safety_predicates_added": false
+  },
+  "inputs": {
+    "candidate_sha256": "1338a10c905c80c183711e9cd24ac4820a3b64b4180439317ebde370eca44516",
+    "config": {
+      "path": "breadth-tasks/cactus-double-buffer/upstream/tla/double_buffer/original/double_buffer.cfg",
+      "sha256": "9c7d2829e680eb15c42ee62f3c228bd436de491cef9b52f215c687a6ce63aa65"
+    },
+    "exact_source_identity": {
+      "path": "breadth-tasks/cactus-double-buffer/exact-source-identity.json",
+      "sha256": "06cbe83ed05eccbc961f2ba52b112d0c725fba7cc1de47bf32f3681234e3d3ce"
+    },
+    "source": {
+      "path": "breadth-tasks/cactus-double-buffer/upstream/tla/double_buffer/original/double_buffer.tla",
+      "sha256": "d43b175de7fa3722b7a5476360dbd2196f1cc5e2ff0e7b36ad5d1cfb42d58e30"
+    },
+    "upstream_assertion_coverage": {
+      "path": "breadth-tasks/cactus-double-buffer/upstream-assertion-coverage.json",
+      "sha256": "cb980fe01922c282fb029c0f73793a0fcf89e0dbee342e045fc1e8e3d0e157d1"
+    }
+  },
+  "result": {
+    "all_pinned_upstream_assertions_exercised": true,
+    "all_pinned_upstream_assertions_preserved": true,
+    "graph_matches_unchanged_upstream": true,
+    "no_assertion_violation_in_complete_graph": true,
+    "passed": true
+  },
+  "schema_version": "1.0",
+  "task_id": "cactus-double-buffer"
+}

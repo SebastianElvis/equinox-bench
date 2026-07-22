@@ -49,17 +49,26 @@ def test_cactus_dossier_passes_only_mechanically_proven_checks() -> None:
         "constants_substitutions_and_constraints",
         "exact_identity_both_directions",
         "required_action_reachability",
+        "positive_and_negative_trace_discrimination",
+        "protocol_mutant_discrimination",
+        "hidden_safety_properties",
+        "liveness_and_fairness_when_applicable",
     }
-    assert checks["hidden_safety_properties"]["state"] == "partial"
+    assert checks["hidden_safety_properties"]["state"] == "pass"
     assert checks["hidden_safety_properties"]["evidence"]["upstream_assertion_check"] == "pass"
-    assert checks["hidden_safety_properties"]["evidence"]["candidate_evaluator_binding"] is None
+    assert checks["hidden_safety_properties"]["evidence"]["candidate_evaluator_binding"][
+        "header_only_candidate_validated"
+    ] is True
     assert len(checks["hidden_safety_properties"]["evidence"]["reachable_assertions"]) == 3
     assert len(
         checks["hidden_safety_properties"]["evidence"][
             "assertions_without_reachability_evidence"
         ]
     ) == 0
-    assert checks["liveness_and_fairness_when_applicable"]["state"] == "missing"
+    assert checks["protocol_mutant_discrimination"]["evidence"][
+        "retained_mutant_count"
+    ] == 12
+    assert checks["liveness_and_fairness_when_applicable"]["state"] == "pass"
     assert dossier["summary"]["required_checks_complete"] is False
     assert dossier["summary"]["independent_reviews_complete"] is False
     assert dossier["summary"]["eligible_for_accepted_calibration_decision"] is False

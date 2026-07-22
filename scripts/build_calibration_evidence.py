@@ -9,6 +9,7 @@ package and in the upstream-property audit.
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import hashlib
 import json
 import re
@@ -28,6 +29,11 @@ REQUIRED_DIRECTIONS = {
 
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def projected_id(state: dict[str, str]) -> str:
+    encoded = json.dumps(state, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return "s-" + hashlib.sha256(encoded).hexdigest()[:20]
 
 
 def load_yaml(path: Path) -> dict[str, Any]:
@@ -248,6 +254,427 @@ def validate_negative_trace_basis(
     }
 
 
+def validate_source_mutant_suite(
+    task_id: str,
+    path: Path,
+    config_path: Path,
+    contract_path: Path,
+) -> tuple[bool, dict[str, Any]]:
+    """Validate a source-derived mutant suite without trusting its summary."""
+    suite = load_json(path)
+    provenance = suite.get("provenance", {})
+    finite_scope = suite.get("finite_scope", {})
+    generation = suite.get("generation", {})
+    claims = suite.get("claims", {})
+    limits = suite.get("limits", {})
+    mutants = suite.get("mutants", [])
+
+    exact_path_value = provenance.get("exact_projected_graph_path")
+    source_path_value = provenance.get("source_path")
+    generator_path_value = provenance.get("generator_path")
+    referenced_paths: dict[str, Path | None] = {}
+    for name, value in (
+        ("exact_projected_graph", exact_path_value),
+        ("source", source_path_value),
+        ("generator", generator_path_value),
+        ("finite_config", finite_scope.get("config_path")),
+    ):
+        local = (ROOT / value).resolve() if isinstance(value, str) else None
+        if local is not None and ROOT.resolve() not in (local, *local.parents):
+            local = None
+        referenced_paths[name] = local
+
+    exact_path = referenced_paths["exact_projected_graph"]
+    exact_payload: dict[str, Any] = {}
+    exact_graph: dict[str, Any] = {}
+    if exact_path is not None and exact_path.is_file():
+        exact_payload = load_json(exact_path)
+        exact_graph = exact_payload.get("projected_graph", {})
+    exact_edges = {
+        (item.get("from_state_id"), item.get("action"), item.get("to_state_id"))
+        for item in exact_graph.get("edges", [])
+    }
+    exact_initials = set(exact_graph.get("initial_state_ids", []))
+
+    references_ok = (
+        exact_path is not None
+        and exact_path.is_file()
+        and sha256(exact_path) == provenance.get("exact_projected_graph_sha256")
+        and referenced_paths["source"] is not None
+        and referenced_paths["source"].is_file()
+        and sha256(referenced_paths["source"]) == provenance.get("source_sha256")
+        and referenced_paths["generator"] is not None
+        and referenced_paths["generator"].is_file()
+        and referenced_paths["finite_config"] == config_path.resolve()
+        and config_path.is_file()
+        and sha256(config_path) == finite_scope.get("config_sha256")
+        and contract_path.is_file()
+        and sha256(contract_path) == provenance.get("semantic_contract_sha256")
+    )
+    exact_provenance = exact_payload.get("provenance", {})
+    exact_source_modules = exact_provenance.get("source_modules", [])
+    exact_graph_binding_ok = (
+        exact_payload.get("task_id") == task_id
+        and exact_payload.get("diagnostic_only") is True
+        and exact_payload.get("official_pass", "missing") is None
+        and exact_payload.get("claims", {}).get(
+            "machine_extracted_from_exhausted_oracle_graph"
+        )
+        is True
+        and exact_payload.get("exhaustion", {}).get("states_left_on_queue") == 0
+        and exact_provenance.get("semantic_small_config", {}).get("path")
+        == finite_scope.get("config_path")
+        and exact_provenance.get("semantic_small_config", {}).get("sha256")
+        == finite_scope.get("config_sha256")
+        and exact_provenance.get("semantic_contract", {}).get("sha256")
+        == provenance.get("semantic_contract_sha256")
+        and isinstance(exact_source_modules, list)
+        and len(exact_source_modules) == 1
+        and exact_source_modules[0].get("role") == "root"
+        and exact_source_modules[0].get("path") == provenance.get("source_path")
+        and exact_source_modules[0].get("sha256") == provenance.get("source_sha256")
+    )
+
+    mutation_types: Counter[str] = Counter()
+    directions: Counter[str] = Counter()
+    witness_records: list[dict[str, Any]] = []
+    mutant_ids: set[str] = set()
+    mutation_ids: set[str] = set()
+    mutant_hashes: set[str] = set()
+    witnesses_ok = isinstance(mutants, list) and len(mutants) == 12
+    for index, mutant in enumerate(mutants, start=1):
+        if not isinstance(mutant, dict):
+            witnesses_ok = False
+            break
+        mutation = mutant.get("mutation", {})
+        execution = mutant.get("execution", {})
+        witness = mutant.get("distinguishing_witness", {})
+        difference = witness.get("designated_difference", {})
+        trace = witness.get("trace", {})
+        steps = trace.get("steps", [])
+        mutant_id = mutant.get("mutant_id")
+        mutation_id = mutation.get("mutation_id")
+        mutated_hash = mutation.get("mutated_source_sha256")
+        direction = witness.get("direction")
+        step_index = difference.get("step_index")
+        expected_presence = {
+            "mutant_accepts_oracle_invalid_edge": (False, True),
+            "mutant_rejects_oracle_valid_edge": (True, False),
+        }.get(direction)
+        edge = (
+            difference.get("from_state_id"),
+            difference.get("action"),
+            difference.get("to_state_id"),
+        )
+        continuity_ok = (
+            isinstance(steps, list)
+            and bool(steps)
+            and trace.get("initial_state_id") == steps[0].get("from_state_id")
+            and all(
+                left.get("to_state_id") == right.get("from_state_id")
+                for left, right in zip(steps, steps[1:])
+            )
+            and all(
+                isinstance(step.get("post"), dict)
+                and projected_id(step["post"]) == step.get("to_state_id")
+                for step in steps
+            )
+        )
+        designated_ok = (
+            isinstance(step_index, int)
+            and 0 <= step_index < len(steps)
+            and edge
+            == (
+                steps[step_index].get("from_state_id"),
+                steps[step_index].get("action"),
+                steps[step_index].get("to_state_id"),
+            )
+            and difference.get("kind") == "edge"
+            and expected_presence is not None
+            and (
+                difference.get("present_in_exact"),
+                difference.get("present_in_mutant"),
+            )
+            == expected_presence
+            and difference.get("present_in_exact") == (edge in exact_edges)
+            and (
+                direction != "mutant_rejects_oracle_valid_edge"
+                or (
+                    trace.get("initial_state_id") in exact_initials
+                    and all(
+                        (step.get("from_state_id"), step.get("action"), step.get("to_state_id"))
+                        in exact_edges
+                        for step in steps
+                    )
+                )
+            )
+        )
+        record_ok = (
+            set(mutant) == {"mutant_id", "mutation", "execution", "distinguishing_witness"}
+            and set(mutation)
+            == {
+                "mutation_id",
+                "type",
+                "source_line",
+                "occurrence",
+                "original_token",
+                "replacement_token",
+                "mutated_source_sha256",
+            }
+            and mutant_id == f"mutant-{index:03d}"
+            and isinstance(mutation_id, str)
+            and mutation_id not in mutation_ids
+            and isinstance(mutated_hash, str)
+            and bool(re.fullmatch(r"[0-9a-f]{64}", mutated_hash))
+            and mutated_hash not in mutant_hashes
+            and mutation.get("type")
+            in {"boolean_literal_flip", "strict_boundary", "increment_delta"}
+            and isinstance(mutation.get("source_line"), int)
+            and mutation["source_line"] > 0
+            and isinstance(execution.get("states_generated"), int)
+            and isinstance(execution.get("distinct_states"), int)
+            and isinstance(execution.get("search_depth"), int)
+            and execution["states_generated"] >= execution["distinct_states"] > 0
+            and execution["search_depth"] > 0
+            and continuity_ok
+            and designated_ok
+        )
+        if not record_ok:
+            witnesses_ok = False
+            break
+        mutant_ids.add(mutant_id)
+        mutation_ids.add(mutation_id)
+        mutant_hashes.add(mutated_hash)
+        mutation_types[mutation["type"]] += 1
+        directions[direction] += 1
+        witness_records.append(
+            {
+                "mutant_id": mutant_id,
+                "mutation_id": mutation_id,
+                "direction": direction,
+                "action": difference.get("action"),
+                "step_count": len(steps),
+            }
+        )
+
+    package = ROOT / "breadth-tasks" / task_id
+    persisted_tla_hashes = {
+        sha256(candidate) for candidate in package.rglob("*.tla") if candidate.is_file()
+    }
+    no_persisted_mutants = (
+        generation.get("mutated_sources_persisted") is False
+        and not (mutant_hashes & persisted_tla_hashes)
+        and not any(
+            candidate.suffix.lower() == ".tla" and "mutant" in candidate.name.lower()
+            for candidate in package.rglob("*")
+            if candidate.is_file()
+        )
+    )
+    passed = (
+        suite.get("schema_version") == "1.0"
+        and suite.get("artifact_kind") == "source_derived_projected_mutant_suite"
+        and suite.get("task_id") == task_id
+        and suite.get("diagnostic_only") is True
+        and suite.get("official_pass", "missing") is None
+        and generation.get("method")
+        == "deterministic_single_token_mutation_of_pinned_translated_tla"
+        and generation.get("requested_retained_mutants") == 12
+        and generation.get("retained_mutants") == 12
+        and generation.get("invented_protocol_transitions") is False
+        and generation.get("invented_finite_scope") is False
+        and finite_scope.get("unchanged_from_exact_graph") is True
+        and limits.get("fail_closed") is True
+        and claims.get("all_retained_mutants_exhausted") is True
+        and claims.get("all_retained_mutants_non_equivalent_in_bounded_projection") is True
+        and claims.get("every_designated_difference_machine_checked") is True
+        and claims.get("unbounded_non_equivalence") is False
+        and claims.get("official_benchmark_pass", "missing") is None
+        and provenance.get("tla_tools_version") == "1.7.4"
+        and provenance.get("tla_tools_sha256")
+        == "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88"
+        and references_ok
+        and exact_graph_binding_ok
+        and witnesses_ok
+        and len(mutant_ids) == 12
+        and no_persisted_mutants
+    )
+    return passed, {
+        "suite": evidence_ref(path),
+        "retained_mutant_count": len(mutants) if isinstance(mutants, list) else 0,
+        "mutation_type_counts": dict(sorted(mutation_types.items())),
+        "witness_direction_counts": dict(sorted(directions.items())),
+        "machine_distinguishing_witnesses": witness_records,
+        "all_references_hash_validated": references_ok,
+        "exact_graph_binding_validated": exact_graph_binding_ok,
+        "unchanged_exact_finite_config": finite_scope.get("unchanged_from_exact_graph") is True,
+        "mutated_sources_persisted": not no_persisted_mutants,
+    }
+
+
+def validate_candidate_safety_audit(
+    task_id: str,
+    path: Path,
+    identity_path: Path,
+    upstream_coverage_path: Path,
+) -> tuple[bool, dict[str, Any]]:
+    audit = load_json(path)
+    identity = load_json(identity_path)
+    upstream = load_json(upstream_coverage_path)
+    inputs = audit.get("inputs", {})
+    generation = audit.get("generation", {})
+    execution = audit.get("execution", {})
+    toolchain = execution.get("toolchain", {})
+    claims = audit.get("claims", {})
+    result = audit.get("result", {})
+
+    input_paths: dict[str, Path | None] = {}
+    references_ok = True
+    for name in ("source", "config", "exact_source_identity", "upstream_assertion_coverage"):
+        ref = inputs.get(name, {})
+        value = ref.get("path")
+        local = (ROOT / value).resolve() if isinstance(value, str) else None
+        if local is None or ROOT.resolve() not in (local, *local.parents) or not local.is_file():
+            references_ok = False
+            local = None
+        elif sha256(local) != ref.get("sha256"):
+            references_ok = False
+        input_paths[name] = local
+    references_ok = (
+        references_ok
+        and input_paths["exact_source_identity"] == identity_path.resolve()
+        and input_paths["upstream_assertion_coverage"] == upstream_coverage_path.resolve()
+    )
+
+    records = identity.get("tasks", [])
+    record = records[0] if isinstance(records, list) and len(records) == 1 else {}
+    source_path = input_paths.get("source")
+    candidate_hash: str | None = None
+    if source_path is not None:
+        source_bytes = source_path.read_bytes()
+        candidate_bytes, replacements = re.subn(
+            rb"(?m)^(-+ MODULE )double_buffer( -+)$",
+            rb"\1Solution\2",
+            source_bytes,
+            count=1,
+        )
+        if replacements == 1:
+            candidate_hash = hashlib.sha256(candidate_bytes).hexdigest()
+    rename = record.get("header_rename", {}) if isinstance(record, dict) else {}
+    candidate_identity_ok = (
+        record.get("task_id") == task_id
+        and record.get("classification") == "pass"
+        and record.get("semantic_pass") is True
+        and rename.get("from") == "double_buffer"
+        and rename.get("to") == "Solution"
+        and rename.get("reversible_header_only") is True
+        and rename.get("source_sha256") == inputs.get("source", {}).get("sha256")
+        and record.get("source_sha256") == inputs.get("source", {}).get("sha256")
+        and record.get("config_sha256") == inputs.get("config", {}).get("sha256")
+        and candidate_hash is not None
+        and candidate_hash == rename.get("candidate_sha256") == inputs.get("candidate_sha256")
+    )
+
+    upstream_execution = upstream.get("execution", {})
+    upstream_binding_ok = (
+        upstream.get("task_id") == task_id
+        and upstream.get("source", {}).get("path") == inputs.get("source", {}).get("path")
+        and upstream.get("source", {}).get("sha256") == inputs.get("source", {}).get("sha256")
+        and upstream.get("config", {}).get("path") == inputs.get("config", {}).get("path")
+        and upstream.get("config", {}).get("sha256") == inputs.get("config", {}).get("sha256")
+    )
+    expected_graph = {"states_generated": 9026, "distinct_states": 4904, "depth": 48}
+    observed_graph = {key: execution.get(key) for key in expected_graph}
+    graph_ok = (
+        observed_graph == expected_graph
+        and {key: upstream_execution.get(key) for key in expected_graph} == expected_graph
+        and execution.get("complete_exhaustive_search") is True
+        and upstream_execution.get("complete_exhaustive_search") is True
+    )
+    upstream_assertions = upstream.get("assertions", [])
+    candidate_assertions = audit.get("assertions", [])
+    assertions_ok = (
+        isinstance(upstream_assertions, list)
+        and isinstance(candidate_assertions, list)
+        and len(upstream_assertions) == len(candidate_assertions) == 3
+        and all(
+            candidate
+            == {
+                "module": "Solution",
+                "line": source.get("line"),
+                "predicate": source.get("predicate"),
+                "coverage_count": source.get("coverage_count"),
+            }
+            and isinstance(candidate.get("coverage_count"), int)
+            and candidate["coverage_count"] > 0
+            for source, candidate in zip(upstream_assertions, candidate_assertions, strict=True)
+        )
+    )
+    generator_value = generation.get("generator")
+    generator_path = (
+        (ROOT / generator_value).resolve() if isinstance(generator_value, str) else None
+    )
+    generation_ok = (
+        generator_path is not None
+        and ROOT.resolve() in (generator_path, *generator_path.parents)
+        and generator_path.is_file()
+        and generation
+        == {
+            "candidate_change": "module_header_double_buffer_to_Solution_only",
+            "config_bytes_modified": False,
+            "constants_or_scope_added": False,
+            "generator": "scripts/run_cactus_candidate_safety_audit.py",
+            "protocol_semantics_added": False,
+            "safety_predicates_added": False,
+        }
+    )
+    execution_ok = (
+        execution.get("network") == "none"
+        and execution.get("workers") == 1
+        and execution.get("max_heap_gib") == 12
+        and execution.get("timeout_seconds") == 600
+        and execution.get("docker_image_id") == upstream_execution.get("docker_image_id")
+        and execution.get("docker_image") == upstream_execution.get("docker_image")
+        and toolchain
+        == {
+            "pinned": True,
+            "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+            "version": "1.7.4",
+        }
+        and toolchain == upstream_execution.get("toolchain")
+    )
+    passed = (
+        audit.get("schema_version") == "1.0"
+        and audit.get("artifact_kind")
+        == "exact_identity_candidate_upstream_assertion_safety_audit"
+        and audit.get("task_id") == task_id
+        and references_ok
+        and upstream_binding_ok
+        and candidate_identity_ok
+        and generation_ok
+        and execution_ok
+        and graph_ok
+        and assertions_ok
+        and result
+        == {
+            "all_pinned_upstream_assertions_exercised": True,
+            "all_pinned_upstream_assertions_preserved": True,
+            "graph_matches_unchanged_upstream": True,
+            "no_assertion_violation_in_complete_graph": True,
+            "passed": True,
+        }
+        and claims == {"calibration_acceptance": None, "official_pass": None}
+    )
+    return passed, {
+        "audit": evidence_ref(path),
+        "derived_exact_candidate_sha256": candidate_hash,
+        "graph": observed_graph,
+        "assertions": candidate_assertions,
+        "all_input_hashes_validated": references_ok,
+        "upstream_source_and_config_validated": upstream_binding_ok,
+        "header_only_candidate_validated": candidate_identity_ok,
+    }
+
+
 def check(state: str, evidence: Any, reason: str | None = None) -> dict[str, Any]:
     result: dict[str, Any] = {"state": state, "evidence": evidence}
     if reason is not None:
@@ -298,12 +725,14 @@ def build(task_id: str) -> dict[str, Any]:
         "identity": package / "exact-source-identity.json",
         "smoke": package / "source-smoke.json",
         "assertion_coverage": package / "upstream-assertion-coverage.json",
+        "candidate_safety": package / "candidate-safety-audit.json",
         "positive_traces": package / "projected-trace-basis.json",
         "negative_traces": package / "negative-trace-basis.json",
         "liveness_audit": package / "liveness-fairness-audit.json",
         "robustness": package / "robustness-evidence.json",
         "trace_corpus": package / "trace-corpus.yaml",
         "trace_replay": package / "trace-replay-audit.json",
+        "source_mutants": package / "source-mutant-suite.json",
         "property_audit": ROOT / "registry" / "upstream-property-audit-v1.yaml",
     }
     missing_files = [name for name, path in paths.items() if not path.is_file()]
@@ -427,6 +856,18 @@ def build(task_id: str) -> dict[str, Any]:
         and trace_replay.get("execution", {}).get("tla_tools_sha256")
         == "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88"
     )
+    mutant_suite_ok, mutant_suite_evidence = validate_source_mutant_suite(
+        task_id,
+        paths["source_mutants"],
+        paths["config"],
+        paths["contract"],
+    )
+    candidate_safety_ok, candidate_safety_evidence = validate_candidate_safety_audit(
+        task_id,
+        paths["candidate_safety"],
+        paths["identity"],
+        paths["assertion_coverage"],
+    )
 
     assertions = properties.get("embedded_assertions", {})
     audited_assertions = assertions.get("reachable", []) + assertions.get("rejected", [])
@@ -457,6 +898,9 @@ def build(task_id: str) -> dict[str, Any]:
     elif rejected_assertions:
         safety_state = "partial"
         safety_reason = "not every upstream embedded safety assertion has reachability evidence"
+    elif assertion_evidence_ok and candidate_safety_ok:
+        safety_state = "pass"
+        safety_reason = None
     else:
         safety_state = "partial"
         safety_reason = (
@@ -616,9 +1060,13 @@ def build(task_id: str) -> dict[str, Any]:
             ),
         ),
         "protocol_mutant_discrimination": check(
-            "missing",
-            {"retained_mutants": [], "machine_distinguishing_witnesses": []},
-            "no source-derived mutant suite with machine distinguishing witnesses is bound",
+            "pass" if mutant_suite_ok else "missing",
+            mutant_suite_evidence,
+            (
+                None
+                if mutant_suite_ok
+                else "the source-derived mutant suite failed exact, provenance, or witness validation"
+            ),
         ),
         "hidden_safety_properties": check(
             safety_state,
@@ -630,7 +1078,7 @@ def build(task_id: str) -> dict[str, Any]:
                 "upstream_assertion_check": (
                     "pass" if assertion_evidence_ok else "incomplete"
                 ),
-                "candidate_evaluator_binding": None,
+                "candidate_evaluator_binding": candidate_safety_evidence,
             },
             safety_reason,
         ),

@@ -1603,6 +1603,23 @@ registry is authoritative for provenance.
   forms 2,452 swapped state pairs with no fixed state. The full robustness gate
   remains `partial`: the pinned upstream import contains no alternate finite
   configuration, and no replacement scope is invented.
+- [x] Build and bind 12 source-derived Cactus protocol mutants. Every mutant
+  changes one token in the pinned translated TLA+ source and uses the unchanged
+  exact finite configuration. TLC exhausts every retained mutant. Machine-
+  checked edge witnesses prove that 11 mutants accept an oracle-invalid edge
+  and one rejects an oracle-valid edge. The suite contains seven Boolean
+  flips, three increment changes, and two strict-boundary changes. Mutated
+  source files are not stored. This completes the Cactus mutant gate, but does
+  not by itself make the task eligible for accepted calibration.
+- [x] Bind the three upstream Cactus safety assertions to the exact candidate.
+  The candidate changes only the module header from `double_buffer` to
+  `Solution`; its digest matches the exact-identity record. The unchanged
+  upstream configuration again exhausts 9,026 generated and 4,904 distinct
+  states at depth 48. All three source assertions keep the same predicate,
+  line, and positive coverage count. This completes the candidate-facing
+  hidden-safety gate without adding a predicate, transition, constant, or
+  finite scope. Full robustness and two independent reviews still block task
+  acceptance.
 - [x] A post-attestation provider transport failure was excluded and rerun in
   the same seed slot.
 - [x] First artifact-only frontier semantic smoke evaluation completed before
