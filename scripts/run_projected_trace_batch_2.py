@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import extract_projected_trace_basis as extractor  # noqa: E402
+from validate_historical_projected_trace_batch import validate_historical_report  # noqa: E402
 
 
 BATCH_VERSION = "projected-trace-smallest10-batch2-v1"
@@ -348,47 +349,13 @@ def run_batch() -> dict[str, Any]:
 
 
 def validate_report(report: dict[str, Any]) -> None:
-    candidates = audit_candidates()
-    selected = selection(candidates)
-    if report.get("selected_task_ids") != selected:
-        raise ValueError("batch selection drift")
-    if report.get("summary", {}).get("audited_tasks") != len(candidates):
-        raise ValueError("batch audit count drift")
-    if report.get("ranking") != ranked_audit(candidates, selected):
-        raise ValueError("batch ranking or input evidence drift")
-    if report.get("cumulative_audit") != cumulative_audit(
-        candidates, report.get("results", [])
-    ):
-        raise ValueError("cumulative audit drift")
-    for label, path in (
-        ("batch_runner", ROOT / "scripts/run_projected_trace_batch_2.py"),
-        ("extractor", ROOT / "scripts/extract_projected_trace_basis.py"),
-        ("projection_library", ROOT / "src/tla_agent_bench/projected_trace_basis.py"),
-    ):
-        if report.get("inputs", {}).get(label, {}).get("sha256") != sha256(
-            path.read_bytes()
-        ):
-            raise ValueError(f"batch input hash drift: {label}")
-    results = report.get("results")
-    if not isinstance(results, list) or [item.get("task_id") for item in results] != selected:
-        raise ValueError("batch results do not match selection")
-    for result in results:
-        path = result.get("evidence_path")
-        if result.get("status") == "extracted":
-            if not isinstance(path, str):
-                raise ValueError("extracted result lacks evidence path")
-            content = (ROOT / path).read_bytes()
-            if sha256(content) != result.get("evidence_sha256"):
-                raise ValueError(f"trace evidence hash drift: {path}")
-            payload = json.loads(content)
-            if payload.get("official_pass", "missing") is not None:
-                raise ValueError(f"trace evidence claims official pass: {path}")
-            if len(payload.get("positive_traces", [])) != result.get(
-                "positive_traces"
-            ):
-                raise ValueError(f"trace count drift: {path}")
-        elif path is not None:
-            raise ValueError("failed-closed result must not retain evidence")
+    validate_historical_report(
+        report,
+        root=ROOT,
+        report_path=DEFAULT_REPORT,
+        batch_version=BATCH_VERSION,
+        runner_path="scripts/run_projected_trace_batch_2.py",
+    )
 
 
 def refresh_report(report: dict[str, Any]) -> dict[str, Any]:
@@ -446,12 +413,9 @@ def main() -> int:
         validate_report(report)
         return 0
     if args.refresh_report:
-        report = refresh_report(json.loads(output.read_text(encoding="utf-8")))
-        output.write_text(
-            json.dumps(report, indent=2, sort_keys=True) + "\n",
-            encoding="utf-8",
-        )
-        return 0
+        raise SystemExit("historical batch registries are immutable; create a new batch version")
+    if output.resolve() == DEFAULT_REPORT.resolve() and output.exists():
+        raise SystemExit("refusing to overwrite an immutable historical batch registry")
     report = run_batch()
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")

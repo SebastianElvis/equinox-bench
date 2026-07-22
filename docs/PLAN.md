@@ -1516,6 +1516,13 @@ the entire benchmark is finished.
   refresh raises generated exact dossiers from 58 to 82 across 108 contract
   packages, adds 22, and removes none; 8 remain ambiguous, 12 lack evidence,
   and 6 are rejected as non-exact.
+- [x] Make all five earlier projected-trace batch registries immutable
+  historical snapshots. Their validators no longer recompute selection from
+  today's larger task inventory or compare historical tool hashes with current
+  source files. They still verify the committed registry bytes, frozen
+  selection and ranking, result reconciliation, exact trace-evidence hashes,
+  exhausted-graph metadata, and cumulative batch composition. Refresh and
+  overwrite operations now fail closed and require a new batch version.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,
