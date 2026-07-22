@@ -1679,6 +1679,12 @@ the entire benchmark is finished.
   configuration, and identity-candidate hashes remain unchanged, and no model
   failure or score is recorded. The general inherited-state adapter must be
   applied before retrying this task.
+- [x] Add a general fail-closed inherited-state adapter. Semantic evaluation
+  now collects variables only from pinned modules reachable from the selected
+  root through `EXTENDS` or `INSTANCE`, and rejects missing modules, ambiguous
+  module names, and duplicate variable owners. Generic tests and the real CCF
+  header-only identity regression pass. A temporary unchanged-source CCF run
+  then passes both directions with 1,546,226 distinct states at depth 15.
 - [x] Mechanically bind the Alexander dual-write/vector-clock task from its
   pinned upstream root and exact configuration. Both behavioral directions
   exhaust 526 generated and 201 distinct states at depth 17. No transition,

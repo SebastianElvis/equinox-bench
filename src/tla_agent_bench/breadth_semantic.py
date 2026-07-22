@@ -7,7 +7,12 @@ from typing import Any, Literal, Sequence
 
 from pydantic import Field, StrictInt, model_validator
 
-from .breadth import BreadthStatus, StrictModel, validate_breadth_task
+from .breadth import (
+    BreadthStatus,
+    StrictModel,
+    _module_references,
+    validate_breadth_task,
+)
 from .breadth_eval import (
     DEFAULT_TIMEOUT_SECONDS,
     _Toolchain,
@@ -1286,23 +1291,84 @@ def render_refinement_wrapper(
     )
 
 
-def _module_state_variables(path: Path, required: Sequence[str]) -> list[str]:
-    surface = parse_top_level_api(path.read_bytes())
-    issues = surface.get("issues", [])
-    if issues and issues != ["duplicate_declaration"]:
-        raise ValueError(
-            f"cannot safely read state variables from {path.name}: "
-            + ", ".join(issues)
+def _module_state_variables(
+    path: Path,
+    required: Sequence[str],
+    *,
+    available_modules: Sequence[Path] = (),
+) -> list[str]:
+    """Return the complete source-reachable state-variable declaration set.
+
+    A root module can inherit variables from modules reached through EXTENDS or
+    INSTANCE.  This resolver follows only declarations in the supplied pinned
+    module set.  It rejects missing or ambiguous module names and variable
+    declarations instead of guessing.  SANY and TLC remain authoritative for
+    whether the resulting wrapper is a valid TLA+ instantiation.
+    """
+
+    root = path.resolve()
+    paths = list(
+        dict.fromkeys([root, *(item.resolve() for item in available_modules)])
+    )
+    surfaces: dict[Path, dict[str, Any]] = {}
+    modules_by_name: dict[str, list[Path]] = {}
+    for module_path in paths:
+        if not module_path.is_file() or module_path.is_symlink():
+            raise ValueError("state-variable module closure contains an unsafe file")
+        surface = parse_top_level_api(module_path.read_bytes())
+        module_name = surface.get("module_name")
+        if not isinstance(module_name, str):
+            raise ValueError(f"cannot resolve module name from {module_path.name}")
+        surfaces[module_path] = surface
+        modules_by_name.setdefault(module_name, []).append(module_path)
+
+    declarations: dict[str, set[Path]] = {}
+    reached: set[Path] = set()
+    pending = [root]
+    while pending:
+        module_path = pending.pop()
+        if module_path in reached:
+            continue
+        reached.add(module_path)
+        issues = surfaces[module_path].get("issues", [])
+        if issues and issues != ["duplicate_declaration"]:
+            raise ValueError(
+                f"cannot safely read state variables from {module_path.name}: "
+                + ", ".join(issues)
+            )
+        for variable in surfaces[module_path].get("variables", []):
+            declarations.setdefault(variable, set()).add(module_path)
+        references = sorted(
+            _module_references(module_path.read_text(encoding="utf-8"))
         )
-    variables = sorted(surface.get("variables", []))
+        for name in references:
+            matches = modules_by_name.get(name, [])
+            if not matches:
+                raise ValueError(
+                    f"module {module_path.name} references unavailable module {name}"
+                )
+            if len(matches) != 1:
+                rendered = ", ".join(sorted(str(item) for item in matches))
+                raise ValueError(f"ambiguous reachable module {name}: {rendered}")
+            pending.append(matches[0])
+
+    ambiguous_variables = sorted(
+        name for name, owners in declarations.items() if len(owners) != 1
+    )
+    if ambiguous_variables:
+        raise ValueError(
+            "ambiguous reachable state-variable declarations: "
+            + ", ".join(ambiguous_variables)
+        )
+    variables = sorted(declarations)
     missing = sorted(set(required).difference(variables))
     if missing:
         raise ValueError(
-            f"module {path.name} omits observable variables: "
+            f"module {path.name} closure omits observable variables: "
             + ", ".join(missing)
         )
     if not variables:
-        raise ValueError(f"module {path.name} has no state variables")
+        raise ValueError(f"module {path.name} closure has no state variables")
     return variables
 
 
@@ -1617,21 +1683,25 @@ def evaluate_breadth_semantics(
     ]
     if len(oracle_matches) != 1:
         raise ValueError("oracle module must resolve to exactly one source file")
-    oracle_variables = _module_state_variables(
-        oracle_matches[0], contract.variables
-    )
-    candidate_variables = _module_state_variables(
-        expected_solution, contract.variables
-    )
-    auxiliary_projection = (
-        set(oracle_variables) != set(contract.variables)
-        or set(candidate_variables) != set(contract.variables)
-    )
     candidate_modules = [
         (path, path.relative_to(candidate_root).as_posix())
         for path in candidate_files
         if path.suffix == ".tla"
     ]
+    imported_paths = [path for path, _ in module_files]
+    candidate_paths = [path for path, _ in candidate_modules]
+    oracle_variables = _module_state_variables(
+        oracle_matches[0], contract.variables, available_modules=imported_paths
+    )
+    candidate_variables = _module_state_variables(
+        expected_solution,
+        contract.variables,
+        available_modules=[*candidate_paths, *imported_paths],
+    )
+    auxiliary_projection = (
+        set(oracle_variables) != set(contract.variables)
+        or set(candidate_variables) != set(contract.variables)
+    )
     directions = (
         (
             "oracle_behavior_in_candidate",

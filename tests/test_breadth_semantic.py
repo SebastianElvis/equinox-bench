@@ -10,6 +10,7 @@ from tla_agent_bench.breadth_semantic import (
     ModuleScopedOperatorOverride,
     ObservableSemanticContract,
     _classify_tlc,
+    _module_state_variables,
     evaluate_breadth_semantics,
     extract_constant_config,
     render_graph_config,
@@ -55,6 +56,69 @@ CONSTRAINT Bounded
     assert "SPECIFICATION Spec" in rendered
     assert "INVARIANT SemanticAgreement" in rendered
     assert "CONSTRAINT SemanticStateConstraint" in rendered
+
+
+def _write_module(path: Path, name: str, body: str) -> Path:
+    path.write_text(f"---- MODULE {name} ----\n{body}\n====\n", encoding="utf-8")
+    return path
+
+
+def test_state_variables_include_transitive_extends_and_plain_instance(
+    tmp_path: Path,
+) -> None:
+    history = _write_module(
+        tmp_path / "History.tla", "History", "VARIABLE history"
+    )
+    ledger = _write_module(
+        tmp_path / "Ledger.tla", "Ledger", "INSTANCE History\nVARIABLE ledger, auxiliary"
+    )
+    root = _write_module(tmp_path / "Root.tla", "Root", "EXTENDS Ledger")
+
+    assert _module_state_variables(
+        root,
+        ["history", "ledger"],
+        available_modules=[history, ledger],
+    ) == ["auxiliary", "history", "ledger"]
+
+
+def test_state_variable_closure_rejects_ambiguous_reachable_module(
+    tmp_path: Path,
+) -> None:
+    first = tmp_path / "first"
+    second = tmp_path / "second"
+    first.mkdir()
+    second.mkdir()
+    dep1 = _write_module(first / "Dep.tla", "Dep", "VARIABLE state")
+    dep2 = _write_module(second / "Dep.tla", "Dep", "VARIABLE state")
+    root = _write_module(tmp_path / "Root.tla", "Root", "EXTENDS Dep")
+
+    with pytest.raises(ValueError, match="ambiguous reachable module Dep"):
+        _module_state_variables(root, ["state"], available_modules=[dep1, dep2])
+
+
+def test_state_variable_closure_ignores_unreachable_declarations(
+    tmp_path: Path,
+) -> None:
+    dep = _write_module(tmp_path / "Dep.tla", "Dep", "VARIABLE state")
+    unused = _write_module(
+        tmp_path / "Unused.tla", "Unused", "VARIABLE malformed("
+    )
+    root = _write_module(tmp_path / "Root.tla", "Root", "EXTENDS Dep")
+
+    assert _module_state_variables(
+        root, ["state"], available_modules=[dep, unused]
+    ) == ["state"]
+
+
+def test_state_variable_closure_rejects_ambiguous_declaration_owners(
+    tmp_path: Path,
+) -> None:
+    left = _write_module(tmp_path / "Left.tla", "Left", "VARIABLE state")
+    right = _write_module(tmp_path / "Right.tla", "Right", "VARIABLE state")
+    root = _write_module(tmp_path / "Root.tla", "Root", "EXTENDS Left, Right")
+
+    with pytest.raises(ValueError, match="ambiguous.*state-variable.*state"):
+        _module_state_variables(root, ["state"], available_modules=[left, right])
 
 
 def test_wrapper_checks_initial_and_step_inclusion_without_text_similarity() -> None:
