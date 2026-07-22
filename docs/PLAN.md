@@ -1711,6 +1711,11 @@ the entire benchmark is finished.
   resolved, but both directions reach the unchanged 60-second limit while TLC
   is still exploring. This is a neutral timeout with no semantic or official
   verdict; the allowed 120-second infrastructure retry is running.
+- [x] Finish the audited 120-second Dijkstra retry. Both directions remain in
+  breadth-first exploration after more than 3.3 million distinct states and
+  time out cleanly, so no semantic verdict is assigned. Under the dataset
+  selection rule, this slot now needs a quota-matched ready upstream source;
+  we do not invent a smaller scope or extend the oracle limit.
 - [x] Mechanically bind the Alexander dual-write/vector-clock task from its
   pinned upstream root and exact configuration. Both behavioral directions
   exhaust 526 generated and 201 distinct states at depth 17. No transition,
