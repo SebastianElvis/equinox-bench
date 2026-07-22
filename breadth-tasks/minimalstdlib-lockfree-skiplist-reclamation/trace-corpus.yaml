@@ -1,0 +1,5795 @@
+schema_version: '1.0'
+task_id: minimalstdlib-lockfree-skiplist-reclamation
+witnesses:
+- witness_id: positive-001
+  kind: positive
+  description: Machine-extracted exact projected path with source action arguments.
+  steps:
+  - action: StartInsert
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertFindMiss
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertLink0Success
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertUpperFinish
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{1}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: StartRemove
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{1}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: RemoveFindHit
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_mark">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: RemoveMarkProgress
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_mark">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{1}'
+  - action: RemoveBottomRetryContinue
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{1}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<1>>
+      tomb: '{1}'
+  - action: RemoveBottomRetryContinue
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<1>>
+      tomb: '{1}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<2>>
+      tomb: '{1}'
+  - action: RemoveBottomRetryRestart
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<2>>
+      tomb: '{1}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{1}'
+  - action: RemoveFindMissOrSoftDeleted
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{1}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{1}'
+  - action: StartFind
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{1}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"find">>
+      opKey: <<1>>
+      pc: <<"find_scan">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{1}'
+  - action: FindScanAssist
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"find">>
+      opKey: <<1>>
+      pc: <<"find_scan">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{1}'
+    post:
+      fullyUnlinked: '{1}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{1}'
+      retiredAt: <<1, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:4d65901f6c4bdb75e7ecc434eaec19bcbc770b232d1b9327a6846bd5b068ffad
+- witness_id: positive-002
+  kind: positive
+  description: Machine-extracted exact projected path with source action arguments.
+  steps:
+  - action: StartFind
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"find">>
+      opKey: <<1>>
+      pc: <<"find_scan">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: FindScanNoAssist
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"find">>
+      opKey: <<1>>
+      pc: <<"find_scan">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:1726dc4775dfab54f1a0c8032c8341161c383774e44c7650cc80f3b5f8fcbb2a
+- witness_id: positive-003
+  kind: positive
+  description: Machine-extracted exact projected path with source action arguments.
+  steps:
+  - action: StartGc
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"gc">>
+      opKey: <<1>>
+      pc: <<"gc_scan">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: GcStep
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"gc">>
+      opKey: <<1>>
+      pc: <<"gc_scan">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '2'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:259f2e893646df817e1552c8aa27b4a87dcfa2997a8a36dd575e9c26a6480e5d
+- witness_id: positive-004
+  kind: positive
+  description: Machine-extracted exact projected path with source action arguments.
+  steps:
+  - action: StartInsert
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertFindMiss
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:371acdaab9b206869cfb1a1c9b0b8b19df848fd0cdf20f0909fe360fbc5f0db0
+- witness_id: positive-005
+  kind: positive
+  description: Machine-extracted exact projected path with source action arguments.
+  steps:
+  - action: StartInsert
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertFindMiss
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertLink0Success
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertUpperFinish
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{1}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: StartInsert
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{1}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertFindReject
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{1}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:9ec8b02cce6562f1b6b55ddaf1e16cb89f943985e2f58226508bdddb972d3534
+- witness_id: positive-006
+  kind: positive
+  description: Machine-extracted exact projected path with source action arguments.
+  steps:
+  - action: StartInsert
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertFindMiss
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertLink0Fail
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<1>>
+      tomb: '{}'
+  - action: InsertFindMiss
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<1>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<1>>
+      tomb: '{}'
+  - action: InsertLink0Fail
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<1>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<2>>
+      tomb: '{}'
+  - action: InsertFindMiss
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<2>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<2>>
+      tomb: '{}'
+  - action: InsertLink0Abort
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<2>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:3443e84db88975cd818ba4630dcef663b5ba65084fb996334d7ee8bf1ab5256e
+- witness_id: positive-007
+  kind: positive
+  description: Machine-extracted exact projected path with source action arguments.
+  steps:
+  - action: StartInsert
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertFindMiss
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertLink0Fail
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<1>>
+      tomb: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:2e308547f23f3644957803f9fe4929dde6255f011c9b2b5e1b5b224da90324c1
+- witness_id: positive-008
+  kind: positive
+  description: Machine-extracted exact projected path with source action arguments.
+  steps:
+  - action: StartInsert
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertFindMiss
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertLink0Success
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:7f663573e2875b90f2e35d090112a847c233b93b31975cbffcabb4229477f5f0
+- witness_id: positive-009
+  kind: positive
+  description: Machine-extracted exact projected path with source action arguments.
+  steps:
+  - action: StartInsert
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertFindMiss
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertLink0Success
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertUpperFinish
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{1}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:b7f265e066186b994978dcf782567d3c731a1a06b8ff014a2aad0884b809365f
+- witness_id: positive-010
+  kind: positive
+  description: Machine-extracted exact projected path with source action arguments.
+  steps:
+  - action: StartInsert
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertFindMiss
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertLink0Success
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertUpperFinish
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{1}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: StartRemove
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{1}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: RemoveFindHit
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_mark">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: RemoveMarkProgress
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_mark">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{1}'
+  - action: RemoveBottomRetryContinue
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{1}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<1>>
+      tomb: '{1}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:edd41e07654e5337be4915602a925181ee7b6a4fb5460d5a0aa8cbc07731157a
+- witness_id: positive-011
+  kind: positive
+  description: Machine-extracted exact projected path with source action arguments.
+  steps:
+  - action: StartInsert
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertFindMiss
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertLink0Success
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertUpperFinish
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{1}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: StartRemove
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{1}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: RemoveFindHit
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_mark">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: RemoveMarkProgress
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_mark">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{1}'
+  - action: RemoveBottomRetryContinue
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{1}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<1>>
+      tomb: '{1}'
+  - action: RemoveBottomRetryContinue
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<1>>
+      tomb: '{1}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<2>>
+      tomb: '{1}'
+  - action: RemoveBottomRetryRestart
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<2>>
+      tomb: '{1}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{1}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ac9e773909d066cdb1f48ec941b558dc285d480941de7fc5bf5675a6fe62964e
+- witness_id: positive-012
+  kind: positive
+  description: Machine-extracted exact projected path with source action arguments.
+  steps:
+  - action: StartInsert
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertFindMiss
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertLink0Success
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertUpperFinish
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{1}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: StartRemove
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{1}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: RemoveFindHit
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_mark">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: RemoveMarkProgress
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_mark">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{1}'
+  - action: RemoveBottomSuccess
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{1}'
+    post:
+      fullyUnlinked: '{1}'
+      globalEpoch: '2'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{1}'
+      retiredAt: <<1, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:246ceff5fb75546349eeb860f3dd53795d12e542e7d47c2b8654c0602bcfb1d6
+- witness_id: positive-013
+  kind: positive
+  description: Machine-extracted exact projected path with source action arguments.
+  steps:
+  - action: StartInsert
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertFindMiss
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertLink0Success
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertUpperFinish
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{1}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: StartRemove
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{1}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: RemoveFindHit
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_mark">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:38277c91cd604e8247490a955c7065b796999996ea9eadf65c5ad9fdb892af2a
+- witness_id: positive-014
+  kind: positive
+  description: Machine-extracted exact projected path with source action arguments.
+  steps:
+  - action: StartRemove
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: RemoveFindMissOrSoftDeleted
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:6ee78274db3b0333cb444df585cd574325c60a7ce4691999b631c92e654fb0bd
+- witness_id: positive-015
+  kind: positive
+  description: Machine-extracted exact projected path with source action arguments.
+  steps:
+  - action: StartInsert
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertFindMiss
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertLink0Success
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertUpperFinish
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{1}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: StartRemove
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{1}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: RemoveFindHit
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_mark">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: RemoveMarkProgress
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_mark">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{1}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:c052a03e4e7256c4354d80a32b2f53acb18ed72a1e31aa6f3b8fe827b5f241b3
+- witness_id: positive-016
+  kind: positive
+  description: Machine-extracted exact projected path with source action arguments.
+  steps:
+  - action: StartFind
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"find">>
+      opKey: <<1>>
+      pc: <<"find_scan">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:529b43146d202f6f9ed62c387b850ffc298e3ac77e09838cdfa2058c392a1b7f
+- witness_id: positive-017
+  kind: positive
+  description: Machine-extracted exact projected path with source action arguments.
+  steps:
+  - action: StartGc
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"gc">>
+      opKey: <<1>>
+      pc: <<"gc_scan">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:559ba53639f925b378046746f639e7de0878744da3ab2ab6ad566cb511816d80
+- witness_id: positive-018
+  kind: positive
+  description: Machine-extracted exact projected path with source action arguments.
+  steps:
+  - action: StartInsert
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:452e2e9fc854a53f1bb27f9ceb0506dbbcd5d7f896115634df84453ead405691
+- witness_id: positive-019
+  kind: positive
+  description: Machine-extracted exact projected path with source action arguments.
+  steps:
+  - action: StartRemove
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:adb953ddb2e3ee6d3be2a15a2b5f8a23cb1bef96865cef416ca04f0a7f94b78f
+- witness_id: positive-020
+  kind: positive
+  description: Machine-extracted exact projected path with source action arguments.
+  steps:
+  - action: StartFind
+    arguments:
+    - '1'
+    - '2'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"find">>
+      opKey: <<2>>
+      pc: <<"find_scan">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:6ae1a24826d91b827732853e12214f525de0c6c4f80ce4e45f4a04d4b75b5dd6
+- witness_id: negative-001
+  kind: negative
+  description: Machine-derived exact prefix with an absent final projected transition.
+  steps:
+  - action: StartInsert
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertFindMiss
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertLink0Success
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertUpperFinish
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{1}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: StartRemove
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{1}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: RemoveFindHit
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_mark">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: RemoveMarkProgress
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_mark">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{1}'
+  - action: RemoveBottomRetryContinue
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{1}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<1>>
+      tomb: '{1}'
+  - action: RemoveBottomRetryContinue
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<1>>
+      tomb: '{1}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<2>>
+      tomb: '{1}'
+  - action: RemoveBottomRetryRestart
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<2>>
+      tomb: '{1}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{1}'
+  - action: RemoveFindMissOrSoftDeleted
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{1}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{1}'
+  - action: StartFind
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{1}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"find">>
+      opKey: <<1>>
+      pc: <<"find_scan">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{1}'
+  - action: FindScanAssist
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"find">>
+      opKey: <<1>>
+      pc: <<"find_scan">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{1}'
+    post:
+      fullyUnlinked: '{1}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{1}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{1}'
+      retiredAt: <<1, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:f6743430794d7889730c894e72286a590cb2867c587f9160f1b2d66a3566281f
+- witness_id: negative-002
+  kind: negative
+  description: Machine-derived exact prefix with an absent final projected transition.
+  steps:
+  - action: StartFind
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"find">>
+      opKey: <<1>>
+      pc: <<"find_scan">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: FindScanNoAssist
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"find">>
+      opKey: <<1>>
+      pc: <<"find_scan">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<2>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:40aeaca11af7a91e4fad1b35ca916380b0c7ef074eff862fa63ecb5874818eda
+- witness_id: negative-003
+  kind: negative
+  description: Machine-derived exact prefix with an absent final projected transition.
+  steps:
+  - action: StartGc
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"gc">>
+      opKey: <<1>>
+      pc: <<"gc_scan">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: GcStep
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"gc">>
+      opKey: <<1>>
+      pc: <<"gc_scan">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '2'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<2>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:1422a69ef35815acf3aa4858cf3d89d65ea4c1e3c44de2530992d44733704dba
+- witness_id: negative-004
+  kind: negative
+  description: Machine-derived exact prefix with an absent final projected transition.
+  steps:
+  - action: StartInsert
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertFindMiss
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:606fb343e5adb37766d93b359b25d36627c43f6fa61ac8e389d30ec2cacabd22
+- witness_id: negative-005
+  kind: negative
+  description: Machine-derived exact prefix with an absent final projected transition.
+  steps:
+  - action: StartInsert
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertFindMiss
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertLink0Success
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertUpperFinish
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{1}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: StartInsert
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{1}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertFindReject
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<2>>
+      pc: <<"idle">>
+      present: '{1}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:8030feb292723ab2ea828d99e029201db8b5cf0197b9421daa77abc262355050
+- witness_id: negative-006
+  kind: negative
+  description: Machine-derived exact prefix with an absent final projected transition.
+  steps:
+  - action: StartInsert
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertFindMiss
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertLink0Fail
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<1>>
+      tomb: '{}'
+  - action: InsertFindMiss
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<1>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<1>>
+      tomb: '{}'
+  - action: InsertLink0Fail
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<1>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<2>>
+      tomb: '{}'
+  - action: InsertFindMiss
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<2>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<2>>
+      tomb: '{}'
+  - action: InsertLink0Abort
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<2>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<2>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:9163b038816a249d9256e841079fa9a1971917b4642c18436fc679d05fc10313
+- witness_id: negative-007
+  kind: negative
+  description: Machine-derived exact prefix with an absent final projected transition.
+  steps:
+  - action: StartInsert
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertFindMiss
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertLink0Fail
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<2>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<1>>
+      tomb: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:7161514dce856711c703d43305727a67546beb1121c52e7e62eb88f31b020d74
+- witness_id: negative-008
+  kind: negative
+  description: Machine-derived exact prefix with an absent final projected transition.
+  steps:
+  - action: StartInsert
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertFindMiss
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertLink0Success
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{2}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:2f536cf2da627b17911d3d4ed8db5723179f48ff32ab2896512cd6e231d48d4c
+- witness_id: negative-009
+  kind: negative
+  description: Machine-derived exact prefix with an absent final projected transition.
+  steps:
+  - action: StartInsert
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertFindMiss
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertLink0Success
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertUpperFinish
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<2>>
+      pc: <<"idle">>
+      present: '{1}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:dd560702f4bf50bf709f7e3b4fe5075ea06955e164487bbab837913ce76c47ac
+- witness_id: negative-010
+  kind: negative
+  description: Machine-derived exact prefix with an absent final projected transition.
+  steps:
+  - action: StartInsert
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertFindMiss
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertLink0Success
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertUpperFinish
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{1}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: StartRemove
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{1}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: RemoveFindHit
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_mark">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: RemoveMarkProgress
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_mark">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{1}'
+  - action: RemoveBottomRetryContinue
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{1}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<2>>
+      tomb: '{1}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:83133b6310c98e2935c1a9a068d8c15882a51350182f4808e57e130e3248e6d1
+- witness_id: negative-011
+  kind: negative
+  description: Machine-derived exact prefix with an absent final projected transition.
+  steps:
+  - action: StartInsert
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertFindMiss
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertLink0Success
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertUpperFinish
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{1}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: StartRemove
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{1}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: RemoveFindHit
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_mark">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: RemoveMarkProgress
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_mark">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{1}'
+  - action: RemoveBottomRetryContinue
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{1}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<1>>
+      tomb: '{1}'
+  - action: RemoveBottomRetryContinue
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<1>>
+      tomb: '{1}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<2>>
+      tomb: '{1}'
+  - action: RemoveBottomRetryRestart
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<2>>
+      tomb: '{1}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{2}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{1}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:0d97cb19099bf6935ae149b0a03badc09315a0a5f6ce1a96ec1c622309a79a22
+- witness_id: negative-012
+  kind: negative
+  description: Machine-derived exact prefix with an absent final projected transition.
+  steps:
+  - action: StartInsert
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertFindMiss
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertLink0Success
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertUpperFinish
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{1}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: StartRemove
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{1}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: RemoveFindHit
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_mark">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: RemoveMarkProgress
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_mark">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{1}'
+  - action: RemoveBottomSuccess
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{1}'
+    post:
+      fullyUnlinked: '{1}'
+      globalEpoch: '2'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{1}'
+      retiredAt: <<1, 0>>
+      retryTick: <<0>>
+      tomb: '{2}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:8c8ca00e3cb0f83fbf3d20138e1c4d64158454e3f3327041800d652623495295
+- witness_id: negative-013
+  kind: negative
+  description: Machine-derived exact prefix with an absent final projected transition.
+  steps:
+  - action: StartInsert
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertFindMiss
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertLink0Success
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertUpperFinish
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{1}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: StartRemove
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{1}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: RemoveFindHit
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_mark">>
+      present: '{1, 2}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:b734b973b372784d21d46ee403a5041a29bff31542accd0d42cd83977f3e35eb
+- witness_id: negative-014
+  kind: negative
+  description: Machine-derived exact prefix with an absent final projected transition.
+  steps:
+  - action: StartRemove
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: RemoveFindMissOrSoftDeleted
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<2>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:ae20e8da600febbc9f7a06d4b3539a41850c76efbfe720c6f9181aab16567bb2
+- witness_id: negative-015
+  kind: negative
+  description: Machine-derived exact prefix with an absent final projected transition.
+  steps:
+  - action: StartInsert
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertFindMiss
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_find">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertLink0Success
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: InsertUpperFinish
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link_upper">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{1}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: StartRemove
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{1}'
+      readerDepth: <<0>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: RemoveFindHit
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_mark">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  - action: RemoveMarkProgress
+    arguments:
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_mark">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_bottom">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<2>>
+      tomb: '{1}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:2a4fc62cb62285528c5b739108a7c42ae1e86f314f2e0a46fddaa755472a5580
+- witness_id: negative-016
+  kind: negative
+  description: Machine-derived exact prefix with an absent final projected transition.
+  steps:
+  - action: StartFind
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"find">>
+      opKey: <<1>>
+      pc: <<"find_scan">>
+      present: '{1, 2}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:bef38321465b6bbb349585cae9a0ec70cad2569d12fba24e4053f54bf5ff4875
+- witness_id: negative-017
+  kind: negative
+  description: Machine-derived exact prefix with an absent final projected transition.
+  steps:
+  - action: StartGc
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"gc">>
+      opKey: <<1>>
+      pc: <<"gc_scan">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:6d76c96a458a1e2ef2e83280a4e3f94cde6d16429dd06fae5d2494e8c248d996
+- witness_id: negative-018
+  kind: negative
+  description: Machine-derived exact prefix with an absent final projected transition.
+  steps:
+  - action: StartInsert
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"insert">>
+      opKey: <<1>>
+      pc: <<"insert_link0">>
+      present: '{}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:4bd386f0e33a440b2f2860c7c4a3bed15ddd5eecebc9ead1f383dfd09da87873
+- witness_id: negative-019
+  kind: negative
+  description: Machine-derived exact prefix with an absent final projected transition.
+  steps:
+  - action: StartRemove
+    arguments:
+    - '1'
+    - '1'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<1>>
+      op: <<"remove">>
+      opKey: <<1>>
+      pc: <<"remove_find">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:39803204953f9a1d80cfa130f7ca26ae646da82be96f3a5aea82e169e92e0575
+- witness_id: negative-020
+  kind: negative
+  description: Machine-derived exact prefix with an absent final projected transition.
+  steps:
+  - action: StartFind
+    arguments:
+    - '1'
+    - '2'
+    pre:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"none">>
+      opKey: <<1>>
+      pc: <<"idle">>
+      present: '{}'
+      readerDepth: <<0>>
+      readerEpoch: <<0>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+    post:
+      fullyUnlinked: '{}'
+      globalEpoch: '1'
+      level: <<0>>
+      op: <<"find">>
+      opKey: <<2>>
+      pc: <<"find_scan">>
+      present: '{1}'
+      readerDepth: <<1>>
+      readerEpoch: <<1>>
+      retired: '{}'
+      retiredAt: <<0, 0>>
+      retryTick: <<0>>
+      tomb: '{}'
+  config: small
+  machine_validated: true
+  audit_result_digest: sha256:6199c1d9b6a0e894f9175f2f1185cc43ba2552ec88b15f732bf06b172934cbc7

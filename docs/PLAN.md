@@ -1662,6 +1662,13 @@ registry is authoritative for provenance.
   no committed labelled graph; and every CPU scope is a singleton. These are
   recorded as source-evidence limits rather than repaired with a new config or
   new initialization rule.
+- [x] Connect all 40 skip-list projected traces to the exact candidate. The
+  replay adapter uses all 13 observable variables as pre- and post-state
+  constraints, the exact upstream action signatures, the unchanged finite
+  scope, and the pinned toolchain. It admits 20 of 20 positive traces and
+  rejects 20 of 20 machine-derived negative traces with no timeout. This
+  completes candidate-facing trace discrimination without adding behavior or
+  hiding auxiliary state assumptions.
 - [x] A post-attestation provider transport failure was excluded and rerun in
   the same seed slot.
 - [x] First artifact-only frontier semantic smoke evaluation completed before
