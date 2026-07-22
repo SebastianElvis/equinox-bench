@@ -57,10 +57,13 @@ inactive.
 
 ## Observable Interface
 
-- Constants: `Producers`, `Consumers`, `BufCapacity`
+- Constants: `Producers`, `Consumers`, `BufCapacity`, `Poison`
 - Variables: `prod`, `cons`, `buffer`, `waitSet`
+- Queue actions: `Put(t, d)`, `Get(t)`
 - Candidate semantic entry points: `Init`, `Next`
 - Initialization/transition/specification operators: `Init`, `Next`, `Spec`, `SSpec`
+- Property operators: `TypeInv`, `NoDeadlock`, `QueueEmpty`,
+  `GlobalTermination`, `Terminates`
 - Upstream checker entry points: `SPECIFICATION SSpec`
 
 Preserve this legacy observable API exactly. Auxiliary state and helper

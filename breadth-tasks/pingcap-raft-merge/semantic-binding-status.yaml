@@ -1,0 +1,33 @@
+schema_version: '1.0'
+task_id: pingcap-raft-merge
+status: exact_config_timeout
+promoted: false
+semantic_contract_present: false
+source:
+  module: RaftMerge
+  local_path: upstream/RaftMerge/RaftMerge.tla
+  sha256: f9627721c8ab91b57d28e6b2454aa4cbdba91d79704e234298dc877289b3553b
+finite_configuration:
+  local_path: upstream/RaftMerge/Test1.cfg
+  sha256: cc2bbe051efb681fe46c30398dd995bb85e74473e7b460292257a9af47cca794
+  init_operator_path: [Init]
+  next_operator_path: [Next]
+observable_variables: [client_requests_index, messages, raft, region]
+identity:
+  oracle_behavior_in_candidate: timeout
+  candidate_behavior_in_oracle: timeout
+  semantic_equivalence_assessed: false
+  official_pass: null
+  timeout_seconds_per_direction: 60
+  evidence: exact-source-probe.json
+blocker:
+  stage: bounded_identity
+  kind: resource_limit
+  detail: >-
+    The unchanged upstream Test1 configuration is SANY-clean in both
+    directions. Both directions exceeded 60 seconds while the state graph was
+    still growing. No smaller scope was invented and no semantic contract was
+    promoted.
+required_next_step: >-
+  Retry the same exact Test1 configuration under the audited 120-second limit,
+  or replace the task with a quota-matched ready source.

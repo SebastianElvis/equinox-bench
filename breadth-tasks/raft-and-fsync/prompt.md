@@ -44,20 +44,36 @@ their fsync index. No Byzantine behavior occurs.
 
 ## Properties
 
-Require `NoLogDivergence`, `LeaderHasAllAckedValues`,
-`CommittedEntriesReachMajority`, and `TestInv`; hidden tests vary both fsync
-policy constants.
+The source defines `NoLogDivergence`, `LeaderHasAllAckedValues`,
+`CommittedEntriesReachMajority`, and `TestInv`. The unchanged upstream finite
+configuration checks `NoLogDivergence` and `LeaderHasAllAckedValues`.
 
 ## Observable Interface
 
-Expose every source constant; variables `messages`, `acked`, `electionCtr`,
-`restartCtr`, `currentTerm`, `state`, `votedFor`, `log`, `commitIndex`,
-`fsyncIndex`, `votesGranted`, `nextIndex`, `matchIndex`; candidate semantic
-entry points `Init`, `Next`; and
-`Restart(i)`, `Timeout(i)`, `RequestVote(i,j)`, `AppendEntries(i,j)`,
-`BecomeLeader(i)`, `ClientRequest(i,v)`, `AdvanceCommitIndex(i)`,
-`AdvanceFsyncIndex(i)`, all source handlers, duplicate/drop actions,
-`Spec`, and all Properties operators.
+Expose constants `Server`, `Value`, `Follower`, `Candidate`, `Leader`, `Nil`,
+`RequestVoteRequest`, `RequestVoteResponse`, `AppendEntriesRequest`,
+`AppendEntriesResponse`, `EqualTerm`, `LessOrEqualTerm`, `MaxElections`,
+`MaxRestarts`, `LeaderFsyncBeforeAppendEntries`,
+`LeaderFsyncBeforeIncludeInQuorum`, and `FollowerFsyncBeforeReply`.
+
+Expose variables `messages`, `acked`, `electionCtr`, `restartCtr`,
+`currentTerm`, `state`, `votedFor`, `log`, `commitIndex`, `fsyncIndex`,
+`votesGranted`, `nextIndex`, and `matchIndex`.
+
+Expose source operators and actions `Quorum`, `LastTerm(xlog)`, `Send(m)`,
+`Duplicate(m)`, `Discard(m)`, `Reply(response,request)`,
+`ReceivableMessage(m,mtype,term_match)`, `Min(s)`, `Max(s)`,
+`InitServerVars`, `InitCandidateVars`, `InitLeaderVars`, `InitLogVars`,
+`InitAuxVars`, `Init`, `Restart(i)`, `Timeout(i)`, `RequestVote(i,j)`,
+`AppendEntries(i,j)`, `BecomeLeader(i)`, `ClientRequest(i,v)`,
+`AdvanceCommitIndex(i)`, `AdvanceFsyncIndex(i)`, `UpdateTerm`,
+`HandleRequestVoteRequest`, `HandleRequestVoteResponse`, `LogOk(i,m)`,
+`RejectAppendEntriesRequest`, `CanAppend(m,i)`,
+`NeedsTruncation(m,i,index)`, `TruncateLog(m,i)`,
+`AcceptAppendEntriesRequest`, `HandleAppendEntriesResponse`,
+`DuplicateMessage(m)`, `DropMessage(m)`, `Next`, `Spec`,
+`MinCommitIndex(s1,s2)`, `NoLogDivergence`, `TestInv`,
+`LeaderHasAllAckedValues`, and `CommittedEntriesReachMajority`.
 
 ## Deliverables
 

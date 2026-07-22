@@ -51,13 +51,27 @@ their conjunction `RaftMergeInvariant`.
 
 ## Observable Interface
 
-Expose every source constant; variables `client_requests_index`, `messages`,
-`raft`, `region`; candidate semantic entry points `Init`, `Next`; and
-`AppendEntries(i,j,r)`,
-`AdvanceCommitIndex(i,r)`, append handlers, `ClientRequest(i,r,log)`,
-`InternalRequest(i,r,log)`, `ProposeMergeRequest(i)`,
-`PerformRollbackRequest(i)`, all `Apply*` actions, `Spec`, and every
-Properties operator.
+Expose these exact source constants: `Store`, `Region`, `RegionA`, `RegionB`,
+`LeaderA`, `LeaderB`, `WillPerformRollback`, `QuorumSize`,
+`MaxClientRequests`, `AppendEntriesRequest`, `AppendEntriesReply`,
+`LogNormal`, `LogPreMerge`, `LogMerge`, `LogRollback`, `RegionNormal`,
+`RegionTombStone`, and `RegionMerging`.
+
+Expose the exact source variables `client_requests_index`, `messages`, `raft`,
+and `region`. Expose `Init`, `Next`, `Spec`, and these source actions with their
+original signatures: `AppendEntries(i, j, r)`, `AdvanceCommitIndex(i, r)`,
+`HandleAppendEntriesRequest(i, j, r, m)`,
+`HandleAppendEntriesReply(i, j, r, m)`, `Receive(m)`,
+`ClientRequest(i, r, log)`, `InternalRequest(i, r, log)`,
+`ProposeMergeRequest(i)`, `PerformRollbackRequest(i)`,
+`ApplyPreMergeLog(i)`, `ApplyMergeLogStep1(i)`, `ApplyMergeLogStep2(i)`,
+`ApplyMergeLog(i)`, `ApplyRollbackLog(i)`, `ApplyNormalLog(i, r)`, and
+`ApplyLog(i)`.
+
+Also expose the source property operators `TypeInvariant`,
+`OneLeaderInvariant`, `AppendEntriesMessageInvariant`, `LogInvariant`,
+`ApplyIndexInvariant`, `SimpliedRaftInvariant`, `RegionApplyInvariant`,
+`MergeLogInvariant`, and `RaftMergeInvariant`.
 
 ## Deliverables
 

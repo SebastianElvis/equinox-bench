@@ -1,0 +1,42 @@
+schema_version: '1.0'
+task_id: raft-and-fsync
+status: exact_config_timeout
+promoted: false
+semantic_contract_present: false
+source:
+  module: RaftFsync
+  local_path: upstream/specifications/raft-and-fsync/RaftFsync.tla
+  sha256: 46b9181bac69d0ef83dc1df07449b9473e085033bc4ba6393fc08eb6521773de
+finite_configuration:
+  local_path: upstream/specifications/raft-and-fsync/RaftFsync.cfg
+  sha256: 9bacf923ac153549973445dc4df8cbc3604bc37d14d11021db5cd9b2c3b8d6c4
+  init_operator_path: [Init]
+  next_operator_path: [Next]
+observable_variables:
+  [acked, commitIndex, currentTerm, electionCtr, fsyncIndex, log, matchIndex,
+   messages, nextIndex, restartCtr, state, votedFor, votesGranted]
+identity:
+  oracle_behavior_in_candidate: timeout
+  candidate_behavior_in_oracle: timeout
+  semantic_equivalence_assessed: false
+  official_pass: null
+  timeout_seconds_per_direction: 60
+  evidence: exact-source-probe.json
+  prior_timeout_seconds_per_direction: 120
+  prior_evidence: ../../registry/declared-surface-raft-fsync-timeout120-v1.json
+binding:
+  kind: exact_direct_init_next
+  config_only_model_values: [n1, n2, n3, v1]
+  exact_upstream_config_unchanged: true
+  upstream_source_or_config_rewritten: false
+blocker:
+  stage: bounded_identity
+  kind: resource_limit
+  detail: >-
+    Both directions are SANY-clean under the unchanged upstream configuration.
+    The current exact-config run exceeded 60 seconds in both directions, and
+    the prior audited run exceeded 120 seconds in both directions. No smaller
+    scope was invented and no semantic artifacts were promoted.
+required_next_step: >-
+  Retry the same exact upstream configuration under a larger audited evaluator
+  limit, or replace the task with a ready source.

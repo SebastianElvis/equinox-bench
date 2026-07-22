@@ -61,9 +61,10 @@ Expose all source constants; variables `messages`, `acked`, `electionCtr`,
 entry points `Init`, `Next`; and `Quorum`, `Restart(i)`, `RequestVote(i)`,
 `AppendEntries(i,j)`,
 `BecomeLeader(i)`, `ClientRequest(i,v)`, `AdvanceCommitIndex(i)`,
-`UpdateTerm`, all four message handlers, `DuplicateMessage(m)`,
-`DropMessage(m)`, `NoStuttering`, `Spec`, `LivenessSpec`, and every
-property named above.
+`UpdateTerm`, `HandleRequestVoteRequest`, `HandleRequestVoteResponse`,
+`RejectAppendEntriesRequest`, `AcceptAppendEntriesRequest`,
+`HandleAppendEntriesResponse`, `DuplicateMessage(m)`, `DropMessage(m)`,
+`NoStuttering`, `Spec`, `LivenessSpec`, and every property named above.
 
 ## Deliverables
 
@@ -71,5 +72,5 @@ Write executable `Solution.tla` in direct TLA+ or PlusCal.
 
 ## Provenance
 
-Grounded in the pinned [standard replication model](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/standard-raft/Raft.tla)
-and its [source notes](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/standard-raft/README.md).
+Grounded in the pinned [standard replication model](https://github.com/Vanlightly/raft-tlaplus/blob/69ad9d6092f1ff32536726e4dd945e306bc1b73d/specifications/standard-raft/Raft.tla)
+and its [source notes](https://github.com/Vanlightly/raft-tlaplus/blob/69ad9d6092f1ff32536726e4dd945e306bc1b73d/specifications/standard-raft/README.md).

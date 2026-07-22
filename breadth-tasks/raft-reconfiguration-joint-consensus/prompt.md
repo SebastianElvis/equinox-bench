@@ -51,12 +51,19 @@ the two stages. Also require `ReconfigurationCompletes`,
 
 ## Observable Interface
 
-Expose every source constant and variable, including `ReconfigType`,
-`config`, and `reconfigCtr`. Require `Init`, restart/reset actions, standard
-election/client/append/commit actions, `IsValidReconfiguration`,
+Expose every source constant. Expose variables `messages`, `acked`,
+`electionCtr`, `restartCtr`, `reconfigCtr`, `valueCtr`, `config`,
+`currentTerm`, `state`, `votedFor`, `log`, `commitIndex`, `votesGranted`,
+`nextIndex`, `matchIndex`, and `pendingResponse`. Require `Init`, `Restart(i)`,
+`ResetWithSameIdentity(i)`, `UpdateTerm`, `RequestVote(i)`,
+`HandleRequestVoteRequest`, `HandleRequestVoteResponse`, `BecomeLeader(i)`,
+`ClientRequest(i,v)`, `AppendEntries(i,j)`, `RejectAppendEntriesRequest`,
+`AcceptAppendEntriesRequest`, `HandleAppendEntriesResponse`,
+`AdvanceCommitIndex(i)`, `IsValidReconfiguration`,
 `AppendOldNewConfigToLog(i)`, `AppendNewConfigToLog(i)`,
-`SendSnapshot(i,j)`, all protocol/snapshot handlers, network duplicate/drop
-actions, `Next`, `Spec`, `LivenessSpec`, and all Properties operators.
+`SendSnapshot(i,j)`, `HandleSnapshotRequest`, `HandleSnapshotResponse`,
+`DuplicateMessage(m)`, `DropMessage(m)`, `Next`, `Spec`, `LivenessSpec`, and
+all property operators named above.
 
 The candidate semantic entry points are `Init`, `Next`; these names are exact.
 
@@ -67,5 +74,5 @@ two-stage joint-quorum transition.
 
 ## Provenance
 
-Grounded in the pinned [joint-consensus model](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/standard-raft/RaftWithReconfigJointConsensus.tla)
-and its [source analysis](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/standard-raft/README.md).
+Grounded in the pinned [joint-consensus model](https://github.com/Vanlightly/raft-tlaplus/blob/69ad9d6092f1ff32536726e4dd945e306bc1b73d/specifications/standard-raft/RaftWithReconfigJointConsensus.tla)
+and its [source analysis](https://github.com/Vanlightly/raft-tlaplus/blob/69ad9d6092f1ff32536726e4dd945e306bc1b73d/specifications/standard-raft/README.md).

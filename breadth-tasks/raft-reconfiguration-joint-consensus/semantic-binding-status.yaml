@@ -1,0 +1,53 @@
+schema_version: '1.0'
+task_id: raft-reconfiguration-joint-consensus
+status: exact_config_timeout
+promoted: false
+semantic_contract_present: false
+source:
+  module: RaftWithReconfigJointConsensus
+  local_path: upstream/specifications/standard-raft/RaftWithReconfigJointConsensus.tla
+  sha256: b5ffa63408944165b65f2b2a84e0f155ffd56e7dd321d5c5c24a1d90a0270add
+finite_configuration:
+  local_path: upstream/specifications/standard-raft/RaftWithReconfigJointConsensus.cfg
+  sha256: 69b318f12ff1406e18d9057870f1bee4046a7da05a2e4ab10dc5ad7d9acdb872
+  init_operator_path: [Init]
+  next_operator_path: [Next]
+observable_variables:
+  - acked
+  - commitIndex
+  - config
+  - currentTerm
+  - electionCtr
+  - log
+  - matchIndex
+  - messages
+  - nextIndex
+  - pendingResponse
+  - reconfigCtr
+  - restartCtr
+  - state
+  - valueCtr
+  - votedFor
+  - votesGranted
+identity:
+  oracle_behavior_in_candidate: timeout
+  candidate_behavior_in_oracle: timeout
+  semantic_equivalence_assessed: false
+  official_pass: null
+  timeout_seconds_per_direction: 120
+  evidence: exact-source-probe.json
+  first_timeout_evidence: exact-source-probe-60s.json
+binding:
+  kind: exact_direct_init_next
+  exact_upstream_config_unchanged: true
+  upstream_source_or_config_rewritten: false
+blocker:
+  stage: bounded_identity
+  kind: resource_limit
+  detail: >-
+    Both directions are SANY-clean under the unchanged upstream configuration.
+    Both exceeded 120 seconds while the state graph was still growing. No
+    smaller scope was invented and no semantic contract was promoted.
+required_next_step: >-
+  Retry the same upstream configuration under a larger audited evaluator
+  limit, or replace the task with a quota-matched ready source.

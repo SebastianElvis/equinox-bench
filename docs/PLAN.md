@@ -1471,6 +1471,21 @@ the entire benchmark is finished.
   alignments, four config-adapter gaps, five operator-resolution gaps, 16
   configured-alias retries, and 25 direct-root retries. Calibration remains
   `not_started` for all 150 tasks.
+- [x] Probe four more unchanged upstream configurations and keep every timeout
+  fail-closed. Poison-apple blocking queue exceeds 120 seconds in both
+  directions after finding more than 6.4 million distinct states. PingCAP Raft
+  merge and standard Raft exceed 60 seconds in both directions. Joint-consensus
+  Raft exceeds both the first 60-second probe and the audited 120-second retry,
+  reaching about 480 thousand distinct states while still growing. All eight
+  directions are SANY-clean. Each task now has a task-local probe, explicit
+  timeout status, exact prompt API, pinned source links, and regression tests.
+  None has a promoted contract or contributes to semantic correctness.
+- [x] Audit the configured-Spec bindings for Raft-fsync and pull-Raft variant
+  2. Both exact directions are SANY-clean and exceed 60 seconds under their
+  unchanged configurations; earlier audited evidence also records 120-second
+  timeouts in both directions. Their prompts now enumerate the pinned source
+  API and only the invariants enabled by each exact configuration. Both remain
+  unpromoted with explicit timeout status and regression coverage.
 - [ ] Thirty public development tasks completed.
 - [ ] All 150 private scored tasks are calibration-ready and release-complete.
 - [ ] Final lineage deduplication and upstream-version accounting validated.

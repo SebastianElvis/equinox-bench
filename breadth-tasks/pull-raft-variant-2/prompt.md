@@ -41,19 +41,37 @@ Messages may be lost/duplicated and servers restart. No Byzantine behavior.
 
 ## Properties
 
-Require committed-prefix `NoLogDivergence`, majority replication, and
-`LeaderHasAllAckedValues`; `TestInv` combines source safety checks.
+The source defines committed-prefix `NoLogDivergence`,
+`CommittedEntriesReachMajority`, `LeaderHasAllAckedValues`, and `TestInv`.
+The unchanged upstream finite configuration checks `NoLogDivergence` and
+`LeaderHasAllAckedValues`.
 
 ## Observable Interface
 
-Expose all source constants and variables, including `leader`,
-`votesLastEntry`, and `matchIndex`; require candidate semantic entry points
-`Init`, `Next`; `Restart(i)`,
-`UpdateTerm`, `RequestVote(i)`, vote handlers, `BecomeLeader(i)`,
-`ClientRequest(i,v)`, `LearnOfLeader`, `SendPullEntriesRequest(i,j)`,
-`RejectPullEntriesRequest`, `AcceptPullEntriesRequest`, success/failure
-response handlers, duplicate/drop actions, `Spec`, and all Properties
-operators.
+Expose constants `Server`, `Value`, `Follower`, `Candidate`, `Leader`, `Nil`,
+`RequestVoteRequest`, `RequestVoteResponse`, `PullEntriesRequest`,
+`PullEntriesResponse`, `LeaderNotifyRequest`, `EqualTerm`, `LessOrEqualTerm`,
+`MaxElections`, and `MaxRestarts`.
+
+Expose variables `messages`, `acked`, `electionCtr`, `restartCtr`,
+`currentTerm`, `state`, `leader`, `votedFor`, `log`, `commitIndex`,
+`votesGranted`, `votesLastEntry`, and `matchIndex`.
+
+Expose source operators and actions `Quorum`, `LastTerm(xlog)`, `Send(m)`,
+`SendMultiple(msgs)`, `Duplicate(m)`, `Discard(m)`,
+`Reply(response,request)`, `ReceivableMessage(m,mtype,term_match)`, `Min(s)`,
+`Max(s)`, `NeedsTruncation(i,m)`, `TruncateLog(i,m)`,
+`ValidPullPosition(i,m)`, `CompareEntries(index1,term1,index2,term2)`,
+`LastCommonEntry(i,lastIndex,lastTerm)`, `InitServerVars`,
+`InitCandidateVars`, `InitLeaderVars`, `InitLogVars`, `InitAuxVars`, `Init`,
+`Restart(i)`, `UpdateTerm`, `RequestVote(i)`, `HandleRequestVoteRequest`,
+`HandleRequestVoteResponse`, `BecomeLeader(i)`, `ClientRequest(i,v)`,
+`LearnOfLeader`, `SendPullEntriesRequest(i,j)`, `RejectPullEntriesRequest`,
+`NewCommitIndex(i,iMatchIndex)`, `AcceptPullEntriesRequest`,
+`HandleSuccessPullEntriesResponse`, `HandleFailPullEntriesResponse`,
+`DuplicateMessage(m)`, `DropMessage(m)`, `Next`, `Spec`,
+`MinCommitIndex(s1,s2)`, `NoLogDivergence`, `TestInv`,
+`LeaderHasAllAckedValues`, and `CommittedEntriesReachMajority`.
 
 ## Deliverables
 

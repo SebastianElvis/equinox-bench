@@ -1,0 +1,49 @@
+schema_version: '1.0'
+task_id: standard-raft
+status: exact_config_timeout
+promoted: false
+semantic_contract_present: false
+source:
+  module: Raft
+  local_path: upstream/specifications/standard-raft/Raft.tla
+  sha256: b83d08207c41fbff029eeee2603b28adc3723bf21cb47c9722ebbdcbe3386dea
+finite_configuration:
+  local_path: upstream/specifications/standard-raft/Raft.cfg
+  sha256: 06c4cfc20adaf5625e833a19887add4819cb3ffc74ebdfbae00b531013fb2470
+  init_operator_path: [Init]
+  next_operator_path: [Next]
+observable_variables:
+  - messages
+  - acked
+  - electionCtr
+  - restartCtr
+  - currentTerm
+  - state
+  - votedFor
+  - log
+  - commitIndex
+  - votesGranted
+  - nextIndex
+  - matchIndex
+  - pendingResponse
+identity:
+  oracle_behavior_in_candidate: timeout
+  candidate_behavior_in_oracle: timeout
+  semantic_equivalence_assessed: false
+  official_pass: null
+  timeout_seconds_per_direction: 60
+  evidence: exact-source-probe.json
+binding:
+  kind: exact_direct_init_next
+  exact_upstream_config_unchanged: true
+  upstream_source_or_config_rewritten: false
+blocker:
+  stage: bounded_identity
+  kind: resource_limit
+  detail: >-
+    Both directions are SANY-clean under the unchanged upstream configuration.
+    Both exceeded 60 seconds while the state graph was still growing. No
+    smaller scope was invented and no semantic contract was promoted.
+required_next_step: >-
+  Retry the same upstream configuration under a larger audited evaluator
+  limit, or replace the task with a quota-matched ready source.
