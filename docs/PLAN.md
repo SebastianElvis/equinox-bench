@@ -44,11 +44,11 @@ configuration, and a source-grounded correctness check. The property audit
 classifies all 150 as meaningful. The new cactus task uses exact embedded
 `TLC!Assert` safety checks rather than a configuration-level `INVARIANT`;
 admission requires positive line coverage from its pinned exhaustive run. The
-contract audit records 94 task contracts and 56 remaining bindings after the
-five final replacements and two scheduler bindings. This
+contract audit records 95 task contracts and 55 remaining bindings after the
+five final replacements, two scheduler bindings, and the ArmoniK promotion. This
 completes the first source collection pass, but not source acceptance or
-semantic calibration. Seventy-five tasks have exact bidirectional identity,
-19 have unvalidated mechanical contracts, and 56 have no contract. All 150
+semantic calibration. Seventy-six tasks have exact bidirectional identity,
+19 have unvalidated mechanical contracts, and 55 have no contract. All 150
 calibration decisions remain `not_started`, so zero tasks are eligible for
 official scoring. Curators must not manufacture
 finite scopes, transition relations, or invariants to speed up that work. The
@@ -450,9 +450,10 @@ Dataset work proceeds in three deliberately separated readiness levels:
 2. **Calibration-ready binding:** an executable, upstream-authored finite
    environment and an observable `Init`/`Next` contract sufficient for bounded
    bidirectional comparison plus a meaningful upstream correctness property.
-   All 150 tasks have the source environment and property. Seven have an exact
-   validated mechanical binding and bidirectional identity result. The other
-   143 remain calibration work; 76 first need a semantic contract.
+   All 150 tasks have the source environment and property. Seventy-six have an
+   exact validated mechanical binding and bidirectional identity result. The
+   other 74 remain binding work; 55 first need a semantic contract. All 150
+   still require a release acceptance decision.
 3. **Release-complete dossier:** all configurations, traces, mutants,
    temporal checks, robustness checks, and independent review required by
    Sections 3.4 and 3.6.
@@ -1794,6 +1795,16 @@ registry is authoritative for provenance.
   a resource failure. It remains diagnostic-only because the source task is
   not calibration-eligible. Full evidence is in
   `docs/calibration/minimalstdlib-lockfree-skiplist-sol-seed1-20m.md`.
+- [x] Run the matching generous-resource Fable 5 seed-1 skip-list pilot. The
+  provider connection reset after all ten client retries, 3,869.643 seconds,
+  162,570 measured tokens, and three tool calls. No candidate was produced.
+  The frozen diagnostic classifies this as `infrastructure_error` with
+  `official_pass: null`; it is excluded and must be rerun in the same seed
+  slot. This is provider evidence, not a model or task failure. The hash-linked
+  records are
+  `registry/frontier-raw-minimalstdlib-lockfree-skiplist-reclamation-claude-seed1-v1.json`
+  and
+  `registry/frontier-diagnostic-minimalstdlib-lockfree-skiplist-reclamation-claude-seed1-v1.json`.
 - [x] Promote `synchronous-termination-abstraction` into task-local exact
   evidence. Its identity record is byte-identical to the frozen passing report.
   A fresh unchanged `N = 7` run exhausts 3,722 generated and 129 distinct

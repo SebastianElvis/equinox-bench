@@ -1,0 +1,50 @@
+{
+  "agent": "claude",
+  "budget_compliant": true,
+  "candidate_present": false,
+  "diagnostic_only": true,
+  "duration_seconds": 3869.643,
+  "failure": {
+    "code": "provider_api_error",
+    "message": "The provider connection closed before a candidate was produced.",
+    "stage": "agent_generation"
+  },
+  "kind": "frontier_agent_diagnostic",
+  "limits": {
+    "cpus": 8,
+    "memory_gb": 16,
+    "token_limit": 20000000,
+    "tool_call_limit": 300,
+    "wall_time_seconds": 5400
+  },
+  "model": "claude-fable-5",
+  "official_pass": null,
+  "raw_artifacts": {
+    "candidate_sha256": null,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trajectory_sha256": "521f2553cbd343eee867a6f988412ea00cf50ffdd1a7042d1f462058749bd7d1"
+  },
+  "raw_run": {
+    "path": "registry/frontier-raw-minimalstdlib-lockfree-skiplist-reclamation-claude-seed1-v1.json",
+    "sha256": "833063bfbd22d135d6f19110943acf75f0afa1a534c784ac71ab734da823f0c3"
+  },
+  "resources": {
+    "effective_cpus": 10,
+    "effective_memory_bytes": 17250099200,
+    "error": null,
+    "requested_cpus": 8,
+    "requested_memory_bytes": 17179869184,
+    "sufficient": true
+  },
+  "run_id": "minimalstdlib-lockfree-skiplist-reclamation-claude-seed1-breadth",
+  "schema_version": "1.0",
+  "seed": 1,
+  "semantic_equivalence_assessed": false,
+  "semantic_score": null,
+  "status": "infrastructure_error",
+  "task_id": "minimalstdlib-lockfree-skiplist-reclamation",
+  "termination_reason": "agent_error",
+  "tokens_used": 162570,
+  "tool_calls": 3,
+  "usage_verified": true
+}
