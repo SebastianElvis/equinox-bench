@@ -1716,6 +1716,10 @@ the entire benchmark is finished.
   exhaust 526 generated and 201 distinct states at depth 17. No transition,
   property, constant, or scope is added or repaired. The result remains a
   diagnostic exact-source pass with no official score.
+- [x] Generate the Alexander task's semantic contract and finite configuration
+  directly from its committed exact report. Both files match the promoter's
+  dry-run plan byte-for-byte. They add only the mechanical observable binding
+  and exact constants needed for task-local identity promotion.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,
