@@ -51,6 +51,7 @@ class _Toolchain(Protocol):
         simulation_traces: int | None = None,
         simulation_depth: int | None = None,
         check_deadlocks: bool = True,
+        dump_graph: str | None = None,
     ) -> ProcessResult: ...
 
 

@@ -8,10 +8,13 @@ from pathlib import Path
 import pytest
 
 from tla_agent_bench.projected_trace_basis import (
+    RawEdge,
+    RawGraph,
     enumerate_positive_traces,
     parse_dot_graph,
     project_graph,
 )
+from tla_agent_bench.trace_inclusion import observable_trace_inclusion
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -71,6 +74,152 @@ def test_parser_and_projection_fail_closed() -> None:
     raw = parse_dot_graph(DOT)
     with pytest.raises(ValueError, match="omits observable variables"):
         project_graph(raw, ["missing"])
+
+
+def _graph(
+    states: dict[str, tuple[str, str]],
+    initial: tuple[str, ...],
+    edges: list[tuple[str, str, str]],
+) -> RawGraph:
+    return RawGraph(
+        states={
+            state_id: {"obs": observable, "aux": auxiliary}
+            for state_id, (observable, auxiliary) in states.items()
+        },
+        initial=initial,
+        edges=tuple(RawEdge(source, target, action) for source, target, action in edges),
+    )
+
+
+def test_trace_inclusion_epsilon_closes_multiple_hidden_target_steps() -> None:
+    source = _graph(
+        {"s0": ("0", "s0"), "s1": ("1", "s1")},
+        ("s0",),
+        [("s0", "s1", "Visible")],
+    )
+    target = _graph(
+        {
+            "t0": ("0", "t0"),
+            "t1": ("0", "t1"),
+            "t2": ("0", "t2"),
+            "t3": ("1", "t3"),
+        },
+        ("t0",),
+        [
+            ("t0", "t1", "Hidden1"),
+            ("t1", "t2", "Hidden2"),
+            ("t2", "t3", "Visible"),
+        ],
+    )
+    assert observable_trace_inclusion(
+        source, target, ["obs"], allow_stuttering=True
+    )["included"] is True
+    strict = observable_trace_inclusion(
+        source, target, ["obs"], allow_stuttering=False
+    )
+    assert strict["included"] is False
+    assert strict["witness_depth"] == 1
+
+
+def test_trace_inclusion_treats_source_hidden_steps_as_epsilon() -> None:
+    source = _graph(
+        {
+            "s0": ("0", "s0"),
+            "s1": ("0", "s1"),
+            "s2": ("1", "s2"),
+        },
+        ("s0",),
+        [("s0", "s1", "Hidden"), ("s1", "s2", "Visible")],
+    )
+    target = _graph(
+        {"t0": ("0", "t0"), "t1": ("1", "t1")},
+        ("t0",),
+        [("t0", "t1", "Visible")],
+    )
+    result = observable_trace_inclusion(
+        source, target, ["obs"], allow_stuttering=True
+    )
+    assert result["included"] is True
+
+
+def test_trace_inclusion_preserves_hidden_state_correlation() -> None:
+    source = _graph(
+        {
+            "s0": ("0", "s0"),
+            "s1": ("1", "s1"),
+            "s2": ("2", "s2"),
+        },
+        ("s0",),
+        [("s0", "s1", "First"), ("s1", "s2", "Second")],
+    )
+    target = _graph(
+        {
+            "t0": ("0", "branch-a"),
+            "t1": ("1", "dead"),
+            "u1": ("1", "branch-b"),
+            "u2": ("2", "done"),
+        },
+        ("t0", "u1"),
+        [("t0", "t1", "First"), ("u1", "u2", "Second")],
+    )
+    result = observable_trace_inclusion(
+        source, target, ["obs"], allow_stuttering=True
+    )
+    assert result["included"] is False
+    assert result["witness_depth"] == 2
+
+
+def test_trace_inclusion_keeps_all_nondeterministic_auxiliary_branches() -> None:
+    source = _graph(
+        {
+            "s0": ("0", "s0"),
+            "s1": ("1", "s1"),
+            "s2": ("2", "s2"),
+        },
+        ("s0",),
+        [("s0", "s1", "First"), ("s1", "s2", "Second")],
+    )
+    target = _graph(
+        {
+            "t0": ("0", "start"),
+            "a": ("1", "dead"),
+            "b": ("1", "live"),
+            "c": ("2", "done"),
+        },
+        ("t0",),
+        [
+            ("t0", "a", "FirstA"),
+            ("t0", "b", "FirstB"),
+            ("b", "b", "HiddenCycle"),
+            ("b", "c", "Second"),
+        ],
+    )
+    assert observable_trace_inclusion(
+        source, target, ["obs"], allow_stuttering=True
+    )["included"] is True
+
+
+def test_trace_inclusion_fails_closed_on_product_cap() -> None:
+    source = _graph(
+        {"s0": ("0", "s0"), "s1": ("1", "s1")},
+        ("s0",),
+        [("s0", "s1", "Visible")],
+    )
+    target = _graph(
+        {"t0": ("0", "t0"), "t1": ("1", "t1")},
+        ("t0",),
+        [("t0", "t1", "Visible")],
+    )
+    result = observable_trace_inclusion(
+        source,
+        target,
+        ["obs"],
+        allow_stuttering=True,
+        max_product_states=1,
+    )
+    assert result["included"] is None
+    assert result["complete"] is False
+    assert result["resource_limit"] == "max_product_states"
 
 
 def test_single_variable_tlc_state_form_is_supported() -> None:

@@ -20,7 +20,13 @@ from .breadth_eval import (
 )
 from .io import load_model
 from .models import Identifier, ProcessResult, StateIdentifier
+from .projected_trace_basis import (
+    RawGraph,
+    parse_dot_graph,
+)
+from .tla_surface import parse_top_level_api
 from .toolchain import sany_succeeded
+from .trace_inclusion import observable_trace_inclusion
 
 
 _CFG_DIRECTIVE = re.compile(
@@ -1053,8 +1059,13 @@ def _instance(
     alias: str,
     module: str,
     contract: ObservableSemanticContract,
+    *,
+    state_variables: Sequence[str] | None = None,
 ) -> str:
-    identity_substitutions = [*contract.constants, *contract.variables]
+    identity_substitutions = [
+        *contract.constants,
+        *(state_variables if state_variables is not None else contract.variables),
+    ]
     substitutions = [
         *(f"{name} <- {name}" for name in identity_substitutions),
         *(
@@ -1273,6 +1284,244 @@ def render_refinement_wrapper(
     )
 
 
+def _module_state_variables(path: Path, required: Sequence[str]) -> list[str]:
+    surface = parse_top_level_api(path.read_bytes())
+    issues = surface.get("issues", [])
+    if issues and issues != ["duplicate_declaration"]:
+        raise ValueError(
+            f"cannot safely read state variables from {path.name}: "
+            + ", ".join(issues)
+        )
+    variables = sorted(surface.get("variables", []))
+    missing = sorted(set(required).difference(variables))
+    if missing:
+        raise ValueError(
+            f"module {path.name} omits observable variables: "
+            + ", ".join(missing)
+        )
+    if not variables:
+        raise ValueError(f"module {path.name} has no state variables")
+    return variables
+
+
+def render_graph_wrapper(
+    *,
+    module_name: str,
+    protocol_module: str,
+    state_variables: Sequence[str],
+    contract: ObservableSemanticContract,
+    state_constraint: str | None,
+) -> str:
+    """Render one full-state graph wrapper for observable trace comparison."""
+
+    wrapper_constants = [
+        *contract.constants,
+        *contract.config_scope_constants,
+        *contract.config_model_value_substitutions.values(),
+        *(
+            _operator_override_binding(name)
+            for name in contract.nullary_operator_overrides
+        ),
+    ]
+    rendered_constants = []
+    for name in wrapper_constants:
+        arity = contract.parameterized_constant_arities.get(name)
+        rendered_constants.append(
+            f"{name}({', '.join('_' for _ in range(arity))})"
+            if arity is not None
+            else name
+        )
+    constants = (
+        f"CONSTANTS {', '.join(rendered_constants)}\n"
+        if rendered_constants
+        else ""
+    )
+    rendered_scope_operators = []
+    for name, expression in contract.config_scope_operators.items():
+        parameters = contract.config_scope_operator_parameters.get(name, [])
+        signature = f"{name}({', '.join(parameters)})" if parameters else name
+        rendered_scope_operators.append(f"{signature} == {expression}\n")
+    scope_operators = "".join(rendered_scope_operators)
+    extended_modules = list(
+        dict.fromkeys(["TLC", "Naturals", *contract.config_scope_extends])
+    )
+    scope_extends = (
+        f"EXTENDS {', '.join(extended_modules)}\n"
+        if scope_operators or contract.config_scope_exported_operators
+        else ""
+    )
+    if protocol_module == contract.oracle_module:
+        init_path = contract.oracle_init_operator_path
+        next_path = contract.oracle_next_operator_path
+        state_constraints = contract.oracle_state_constraints
+        action_constraints = contract.oracle_action_constraints
+    elif protocol_module == contract.candidate_module:
+        init_path = contract.candidate_init_operator_path
+        next_path = contract.candidate_next_operator_path
+        state_constraints = contract.candidate_state_constraints
+        action_constraints = contract.candidate_action_constraints
+    else:
+        raise ValueError("graph wrapper module is not named by the contract")
+    init_ref = "!".join(["Model", *(init_path or [contract.init_operator])])
+    next_ref = "!".join(["Model", *(next_path or [contract.next_operator])])
+    init_terms = [init_ref, *(f"Model!{name}" for name in state_constraints)]
+    next_terms = [
+        next_ref,
+        *(f"Model!{name}" for name in action_constraints),
+        *(f"(Model!{name})'" for name in state_constraints),
+    ]
+    init = init_terms[0] if len(init_terms) == 1 else " /\\ ".join(init_terms)
+    next_action = (
+        next_terms[0] if len(next_terms) == 1 else " /\\ ".join(next_terms)
+    )
+    constraint = ""
+    if contract.shared_scope_module is not None:
+        constraint = (
+            f"\nINSTANCE {contract.shared_scope_module}\n"
+            f"    WITH "
+            + ",\n        ".join(
+                f"{name} <- {name}"
+                for name in [*contract.constants, *contract.variables]
+            )
+            + f"\n\nSemanticStateConstraint == "
+            f"{contract.shared_scope_state_constraint}\n"
+        )
+    elif state_constraint is not None:
+        constraint = f"\nSemanticStateConstraint == Model!{state_constraint}\n"
+    all_variables = ", ".join(state_variables)
+    return (
+        f"---- MODULE {module_name} ----\n"
+        f"{scope_extends}{constants}"
+        f"VARIABLES {all_variables}\n\n"
+        f"{scope_operators}"
+        f"graphVars == <<{all_variables}>>\n\n"
+        f"{_instance('Model', protocol_module, contract, state_variables=state_variables)}\n\n"
+        f"GraphInit == {init}\n\n"
+        f"GraphNext == {next_action}\n"
+        f"{constraint}"
+        f"====\n"
+    )
+
+
+def render_graph_config(
+    finite_config: str,
+    *,
+    contract: ObservableSemanticContract,
+    protocol_module: str,
+    state_constraint: str | None,
+) -> str:
+    base = render_semantic_config(
+        finite_config,
+        state_constraint=(
+            contract.shared_scope_state_constraint or state_constraint
+        ),
+        nullary_operator_overrides=contract.nullary_operator_overrides,
+        module_scoped_operator_overrides=contract.module_scoped_operator_overrides,
+        config_model_values=contract.config_model_values,
+        declared_constants=contract.constants,
+        parameterized_constant_arities=contract.parameterized_constant_arities,
+        instantiated_modules=(protocol_module,),
+        exported_operator_substitutions=contract.exported_operator_substitutions,
+        exported_constant_substitutions=contract.exported_constant_substitutions,
+        config_model_value_substitutions=contract.config_model_value_substitutions,
+        config_scope_substitutions=contract.config_scope_substitutions,
+        configured_behavior_substitutions=contract.configured_behavior_substitutions,
+    )
+    lines = base.splitlines()
+    if lines.count("SPECIFICATION Spec") != 1 or lines.count(
+        "INVARIANT SemanticAgreement"
+    ) != 1:
+        raise ValueError("semantic config template changed unexpectedly")
+    lines = [
+        line
+        for line in lines
+        if line not in {"SPECIFICATION Spec", "INVARIANT SemanticAgreement"}
+    ]
+    while lines and not lines[-1].strip():
+        lines.pop()
+    lines.extend(["", "INIT GraphInit", "NEXT GraphNext", "CHECK_DEADLOCK FALSE"])
+    return "\n".join(lines) + "\n"
+
+
+def _extract_full_graph(
+    *,
+    toolchain: _Toolchain,
+    work: Path,
+    module_name: str,
+    protocol_module: str,
+    state_variables: Sequence[str],
+    contract: ObservableSemanticContract,
+    finite_config: str,
+    state_constraint: str | None,
+    timeout_seconds: int,
+) -> tuple[RawGraph | None, dict[str, Any]]:
+    wrapper = work / f"{module_name}.tla"
+    config = work / f"{module_name}.cfg"
+    graph_name = f"{module_name}.dot"
+    wrapper.write_text(
+        render_graph_wrapper(
+            module_name=module_name,
+            protocol_module=protocol_module,
+            state_variables=state_variables,
+            contract=contract,
+            state_constraint=state_constraint,
+        ),
+        encoding="utf-8",
+    )
+    config.write_text(
+        render_graph_config(
+            finite_config,
+            contract=contract,
+            protocol_module=protocol_module,
+            state_constraint=state_constraint,
+        ),
+        encoding="utf-8",
+    )
+    sany = toolchain.sany(wrapper.name, work, timeout=min(60, timeout_seconds))
+    sany_ok = sany_succeeded(sany)
+    summary: dict[str, Any] = {
+        "sany": _process_summary(sany, passed=sany_ok),
+        "tlc": None,
+        "verdict": "infrastructure_error",
+    }
+    if not sany_ok:
+        return None, summary
+    tlc = toolchain.tlc(
+        wrapper.name,
+        work,
+        config.name,
+        timeout_seconds,
+        workers=1,
+        check_deadlocks=False,
+        dump_graph=graph_name,
+    )
+    tlc_ok = tlc.exit_code == 0 and not tlc.timed_out
+    summary["tlc"] = _process_summary(tlc, passed=tlc_ok)
+    if not tlc_ok:
+        summary["verdict"] = "timeout" if tlc.timed_out else "infrastructure_error"
+        return None, summary
+    graph_path = work / graph_name
+    if not graph_path.is_file() or graph_path.stat().st_size > 512 * 1024 * 1024:
+        summary["verdict"] = "infrastructure_error"
+        return None, summary
+    try:
+        graph = parse_dot_graph(graph_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, ValueError):
+        summary["verdict"] = "infrastructure_error"
+        return None, summary
+    if tlc.distinct_states is not None and len(graph.states) != tlc.distinct_states:
+        summary["verdict"] = "infrastructure_error"
+        return None, summary
+    summary["verdict"] = "pass"
+    summary["graph"] = {
+        "states": len(graph.states),
+        "initial_states": len(graph.initial),
+        "edges": len(graph.edges),
+        "state_variables": list(state_variables),
+    }
+    return graph, summary
+
+
 def _classify_tlc(
     result: ProcessResult,
 ) -> Literal["pass", "semantic_mismatch", "timeout", "infrastructure_error"]:
@@ -1359,6 +1608,23 @@ def evaluate_breadth_semantics(
         )
 
     module_files = _imported_module_files(task, root)
+    oracle_matches = [
+        path
+        for path, relative in module_files
+        if PurePosixPath(relative).name == f"{contract.oracle_module}.tla"
+    ]
+    if len(oracle_matches) != 1:
+        raise ValueError("oracle module must resolve to exactly one source file")
+    oracle_variables = _module_state_variables(
+        oracle_matches[0], contract.variables
+    )
+    candidate_variables = _module_state_variables(
+        expected_solution, contract.variables
+    )
+    auxiliary_projection = (
+        set(oracle_variables) != set(contract.variables)
+        or set(candidate_variables) != set(contract.variables)
+    )
     candidate_modules = [
         (path, path.relative_to(candidate_root).as_posix())
         for path in candidate_files
@@ -1411,81 +1677,148 @@ def evaluate_breadth_semantics(
                 f"oracle module is not present in imported files: {oracle_filename}"
             )
 
-        for gate_name, wrapper_name, source, target, constraint in directions:
-            wrapper_file = work / f"{wrapper_name}.tla"
-            wrapper_file.write_text(
-                render_refinement_wrapper(
-                    module_name=wrapper_name,
-                    source_module=source,
-                    target_module=target,
-                    contract=contract,
-                    source_state_constraint=constraint,
+        if auxiliary_projection:
+            oracle_graph, oracle_graph_result = _extract_full_graph(
+                toolchain=toolchain,
+                work=work,
+                module_name="SemanticOracleGraph",
+                protocol_module=contract.oracle_module,
+                state_variables=oracle_variables,
+                contract=contract,
+                finite_config=finite_config,
+                state_constraint=contract.oracle_state_constraint,
+                timeout_seconds=timeout_seconds,
+            )
+            candidate_graph, candidate_graph_result = _extract_full_graph(
+                toolchain=toolchain,
+                work=work,
+                module_name="SemanticCandidateGraph",
+                protocol_module=contract.candidate_module,
+                state_variables=candidate_variables,
+                contract=contract,
+                finite_config=finite_config,
+                state_constraint=contract.candidate_state_constraint,
+                timeout_seconds=timeout_seconds,
+            )
+            graph_pairs = (
+                (
+                    "oracle_behavior_in_candidate",
+                    oracle_graph,
+                    candidate_graph,
+                    oracle_graph_result,
+                    candidate_graph_result,
                 ),
-                encoding="utf-8",
-            )
-            cfg_name = f"{wrapper_name}.cfg"
-            (work / cfg_name).write_text(
-                render_semantic_config(
-                    finite_config,
-                    state_constraint=(
-                        contract.shared_scope_state_constraint or constraint
-                    ),
-                    nullary_operator_overrides=(
-                        contract.nullary_operator_overrides
-                    ),
-                    module_scoped_operator_overrides=(
-                        contract.module_scoped_operator_overrides
-                    ),
-                    config_model_values=contract.config_model_values,
-                    declared_constants=contract.constants,
-                    parameterized_constant_arities=(
-                        contract.parameterized_constant_arities
-                    ),
-                    instantiated_modules=(
-                        contract.oracle_module,
-                        contract.candidate_module,
-                    ),
-                    exported_operator_substitutions=(
-                        contract.exported_operator_substitutions
-                    ),
-                    exported_constant_substitutions=(
-                        contract.exported_constant_substitutions
-                    ),
-                    config_model_value_substitutions=(
-                        contract.config_model_value_substitutions
-                    ),
-                    config_scope_substitutions=(
-                        contract.config_scope_substitutions
-                    ),
-                    configured_behavior_substitutions=(
-                        contract.configured_behavior_substitutions
-                    ),
+                (
+                    "candidate_behavior_in_oracle",
+                    candidate_graph,
+                    oracle_graph,
+                    candidate_graph_result,
+                    oracle_graph_result,
                 ),
-                encoding="utf-8",
             )
-            sany = toolchain.sany(
-                wrapper_file.name, work, timeout=min(60, timeout_seconds)
-            )
-            sany_ok = sany_succeeded(sany)
-            gate: dict[str, Any] = {
-                "sany": _process_summary(sany, passed=sany_ok),
-                "tlc": None,
-                "verdict": "infrastructure_error",
-                "passed": False,
-            }
-            if sany_ok:
-                tlc = toolchain.tlc(
-                    wrapper_file.name,
-                    work,
-                    cfg_name,
-                    timeout_seconds,
-                    workers=1,
-                    check_deadlocks=False,
+            for gate_name, source_graph, target_graph, source_result, target_result in graph_pairs:
+                gate: dict[str, Any] = {
+                    "method": "finite_observable_trace_language_inclusion",
+                    "source_graph": source_result,
+                    "target_graph": target_result,
+                    "verdict": "infrastructure_error",
+                    "passed": False,
+                }
+                if source_graph is not None and target_graph is not None:
+                    inclusion = observable_trace_inclusion(
+                        source_graph,
+                        target_graph,
+                        contract.variables,
+                        allow_stuttering=contract.allow_stuttering,
+                    )
+                    gate["trace_inclusion"] = inclusion
+                    if inclusion.get("complete") is not True:
+                        gate["verdict"] = "infrastructure_error"
+                        gate["passed"] = False
+                    else:
+                        gate["verdict"] = (
+                            "pass"
+                            if inclusion["included"]
+                            else "semantic_mismatch"
+                        )
+                        gate["passed"] = inclusion["included"]
+                gates[gate_name] = gate
+        else:
+            for gate_name, wrapper_name, source, target, constraint in directions:
+                wrapper_file = work / f"{wrapper_name}.tla"
+                wrapper_file.write_text(
+                    render_refinement_wrapper(
+                        module_name=wrapper_name,
+                        source_module=source,
+                        target_module=target,
+                        contract=contract,
+                        source_state_constraint=constraint,
+                    ),
+                    encoding="utf-8",
                 )
-                gate["tlc"] = _gate_summary(tlc)
-                gate["verdict"] = gate["tlc"]["verdict"]
-                gate["passed"] = gate["verdict"] == "pass"
-            gates[gate_name] = gate
+                cfg_name = f"{wrapper_name}.cfg"
+                (work / cfg_name).write_text(
+                    render_semantic_config(
+                        finite_config,
+                        state_constraint=(
+                            contract.shared_scope_state_constraint or constraint
+                        ),
+                        nullary_operator_overrides=(
+                            contract.nullary_operator_overrides
+                        ),
+                        module_scoped_operator_overrides=(
+                            contract.module_scoped_operator_overrides
+                        ),
+                        config_model_values=contract.config_model_values,
+                        declared_constants=contract.constants,
+                        parameterized_constant_arities=(
+                            contract.parameterized_constant_arities
+                        ),
+                        instantiated_modules=(
+                            contract.oracle_module,
+                            contract.candidate_module,
+                        ),
+                        exported_operator_substitutions=(
+                            contract.exported_operator_substitutions
+                        ),
+                        exported_constant_substitutions=(
+                            contract.exported_constant_substitutions
+                        ),
+                        config_model_value_substitutions=(
+                            contract.config_model_value_substitutions
+                        ),
+                        config_scope_substitutions=(
+                            contract.config_scope_substitutions
+                        ),
+                        configured_behavior_substitutions=(
+                            contract.configured_behavior_substitutions
+                        ),
+                    ),
+                    encoding="utf-8",
+                )
+                sany = toolchain.sany(
+                    wrapper_file.name, work, timeout=min(60, timeout_seconds)
+                )
+                sany_ok = sany_succeeded(sany)
+                gate = {
+                    "sany": _process_summary(sany, passed=sany_ok),
+                    "tlc": None,
+                    "verdict": "infrastructure_error",
+                    "passed": False,
+                }
+                if sany_ok:
+                    tlc = toolchain.tlc(
+                        wrapper_file.name,
+                        work,
+                        cfg_name,
+                        timeout_seconds,
+                        workers=1,
+                        check_deadlocks=False,
+                    )
+                    gate["tlc"] = _gate_summary(tlc)
+                    gate["verdict"] = gate["tlc"]["verdict"]
+                    gate["passed"] = gate["verdict"] == "pass"
+                gates[gate_name] = gate
 
     semantic_pass = all(gate["passed"] for gate in gates.values())
     semantic_comparison_succeeded = all(
@@ -1502,9 +1835,19 @@ def evaluate_breadth_semantics(
         "contract": contract.model_dump(mode="json"),
         "toolchain": attestation,
         "finite_config": config_file.relative_to(root).as_posix(),
+        "comparison_method": (
+            "finite_observable_trace_language_inclusion"
+            if auxiliary_projection
+            else "shared_complete_state_monitor"
+        ),
+        "state_variables": {
+            "oracle": oracle_variables,
+            "candidate": candidate_variables,
+            "observable": contract.variables,
+        },
         "gates": gates,
         "limitations": [
-            "The declared variables must be the complete state vector of both modules; existential projection over auxiliary state is not implemented.",
+            "Auxiliary state is supported by finite full-graph exhaustion and exact powerset trace inclusion over the declared observable projection.",
             "The verdict covers only finite, exhaustive safety behavior under the supplied TLC constants and optional source state constraints.",
             "Safety predicates, liveness, fairness sensitivity, action coverage, mutants, robustness, and additional configurations remain separate gates.",
             "A semantic pass from this prototype is necessary evidence, not an official benchmark pass.",

@@ -12,6 +12,8 @@ from tla_agent_bench.breadth_semantic import (
     _classify_tlc,
     evaluate_breadth_semantics,
     extract_constant_config,
+    render_graph_config,
+    render_graph_wrapper,
     render_refinement_wrapper,
     render_semantic_config,
     validate_nullary_operator_overrides,
@@ -74,6 +76,38 @@ def test_wrapper_checks_initial_and_step_inclusion_without_text_similarity() -> 
     assert "SemanticStateConstraint == Source!Bounded" in wrapper
     assert "Node <- Node" in wrapper
     assert "messages <- messages" in wrapper
+
+
+def test_graph_wrapper_binds_auxiliary_state_without_sharing_it() -> None:
+    contract = ObservableSemanticContract(
+        oracle_module="Protocol",
+        candidate_module="Solution",
+        constants=["Node"],
+        variables=["state"],
+    )
+    wrapper = render_graph_wrapper(
+        module_name="SemanticCandidateGraph",
+        protocol_module="Solution",
+        state_variables=["history", "state"],
+        contract=contract,
+        state_constraint=None,
+    )
+    config = render_graph_config(
+        "CONSTANT Node = n1\nSPECIFICATION CandidateSpec\n",
+        contract=contract,
+        protocol_module="Solution",
+        state_constraint=None,
+    )
+    assert "VARIABLES history, state" in wrapper
+    assert "Model == INSTANCE Solution" in wrapper
+    assert "history <- history" in wrapper
+    assert "state <- state" in wrapper
+    assert "GraphInit == Model!Init" in wrapper
+    assert "GraphNext == Model!Next" in wrapper
+    assert "SPECIFICATION" not in config
+    assert "INVARIANT SemanticAgreement" not in config
+    assert "INIT GraphInit" in config
+    assert "NEXT GraphNext" in config
 
 
 def test_wrapper_preserves_parameterized_constant_signatures() -> None:

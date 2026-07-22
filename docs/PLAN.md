@@ -1685,6 +1685,16 @@ registry is authoritative for provenance.
   robustness and missing independent reviews. We do not invent a new scope or
   repair the upstream transition; the task needs an upstream-supported config
   or a quota-compatible replacement.
+- [x] Add exact bounded comparison for legal candidate auxiliary state. The
+  evaluator now exhausts source and candidate full-state graphs separately and
+  checks weak observable trace inclusion in both directions with a powerset of
+  possible hidden target states. Observable-stable transitions receive full
+  epsilon closure, so several auxiliary-only steps can precede a visible step
+  without losing hidden-state correlation. Graph timeouts, truncation, and
+  product-state caps stay infrastructure failures. Unit tests cover multi-step
+  hidden transitions, hidden-state correlation, nondeterministic branches,
+  strict non-stuttering mode, epsilon cycles, and fail-closed resource caps.
+  Liveness, fairness, and required action names remain separate gates.
 - [x] A post-attestation provider transport failure was excluded and rerun in
   the same seed slot.
 - [x] First artifact-only frontier semantic smoke evaluation completed before

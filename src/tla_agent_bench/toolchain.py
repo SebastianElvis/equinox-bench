@@ -130,12 +130,21 @@ class TlaToolchain:
         simulation_traces: int | None = None,
         simulation_depth: int | None = None,
         check_deadlocks: bool = True,
+        dump_graph: str | None = None,
     ) -> ProcessResult:
         args = ["tlc2.TLC", "-cleanup", "-workers", str(workers)]
         if not check_deadlocks:
             args.append("-deadlock")
         if coverage:
             args.extend(["-coverage", "1"])
+        if dump_graph is not None:
+            if (
+                not dump_graph
+                or Path(dump_graph).name != dump_graph
+                or not dump_graph.endswith(".dot")
+            ):
+                raise ValueError("dump_graph must be a local .dot filename")
+            args.extend(["-dump", "dot,actionlabels,snapshot", dump_graph])
         if config:
             args.extend(["-config", config])
         if simulation_seed is not None:
