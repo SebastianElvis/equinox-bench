@@ -10,13 +10,14 @@ def load_agent_runs(root: Path) -> list[dict[str, Any]]:
     runs: list[dict[str, Any]] = []
     for path in sorted(root.rglob("run.json")):
         payload = json.loads(path.read_text(encoding="utf-8"))
+        reason = payload.get("termination_reason")
+        limit_termination = reason in {
+            "wall_time",
+            "wall_time_limit",
+            "token_limit",
+            "tool_call_limit",
+        }
         if "official_pass" not in payload:
-            reason = payload.get("termination_reason")
-            limit_termination = reason in {
-                "wall_time_limit",
-                "token_limit",
-                "tool_call_limit",
-            }
             normal_eligible = (
                 payload.get("exit_code") == 0
                 and payload.get("agent_completed")
@@ -33,13 +34,16 @@ def load_agent_runs(root: Path) -> list[dict[str, Any]]:
                 and isinstance(payload.get("score"), dict)
                 and payload["score"].get("passed")
             )
+        if reason != "completed" and not limit_termination:
+            payload["eligible_for_official_score"] = False
+            payload["official_pass"] = None
         docker_resources = payload.get("docker_resources")
         if (
             not isinstance(docker_resources, dict)
             or not docker_resources.get("sufficient", False)
         ):
             payload["eligible_for_official_score"] = False
-            payload["official_pass"] = False
+            payload["official_pass"] = None
         payload["_path"] = str(path)
         runs.append(payload)
     return runs

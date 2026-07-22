@@ -1805,6 +1805,12 @@ registry is authoritative for provenance.
   `registry/frontier-raw-minimalstdlib-lockfree-skiplist-reclamation-claude-seed1-v1.json`
   and
   `registry/frontier-diagnostic-minimalstdlib-lockfree-skiplist-reclamation-claude-seed1-v1.json`.
+- [x] Harden aggregate baseline scoring against inconsistent provider-failure
+  records. Any termination other than normal completion or a declared resource
+  limit is forced to ineligible with `official_pass: null`, even if an input
+  record incorrectly claims a pass. Missing Docker resource attestation also
+  fails closed without creating a scored zero. Regression tests cover the
+  exact Fable `ECONNRESET` form and a deliberately inconsistent run record.
 - [x] Promote `synchronous-termination-abstraction` into task-local exact
   evidence. Its identity record is byte-identical to the frozen passing report.
   A fresh unchanged `N = 7` run exhausts 3,722 generated and 129 distinct
