@@ -555,9 +555,11 @@ tasks:
   status: generated_exact_dossier
   detail: exact committed contract, scope, artifact hashes, and bidirectional pass
   gold_reports:
+  - breadth-tasks/scalecube-static-lease-election/exact-source-identity.json
+  - registry/declared-surface-scalecube-static-lease-exact-config-v1.json
   - registry/declared-surface-scalecube-v1.json
-  selected_gold_report: registry/declared-surface-scalecube-v1.json
-  selection_basis: committed_dossier_pinned_history
+  selected_gold_report: breadth-tasks/scalecube-static-lease-election/exact-source-identity.json
+  selection_basis: committed_task_local_identity
 - task_id: scalene-lock-queue-topology
   status: missing_passing_gold_evidence
   detail: no committed passing bidirectional gold record

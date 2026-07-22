@@ -1625,6 +1625,9 @@ the entire benchmark is finished.
   byte-identical local identity passes the reusable source/config checks and
   changes no protocol semantics or finite scope. Dossier and lifecycle refresh
   remain pending.
+- [x] Rebuild the ScaleCube finite dossier from its committed local identity and
+  refresh the global dossier audit. Only this task dossier changes and now
+  records the exact 12,333-state evidence. Lifecycle refresh remains next.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,

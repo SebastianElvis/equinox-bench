@@ -16,9 +16,9 @@ evidence:
     path: breadth-tasks/scalecube-static-lease-election/semantic-small.cfg
     sha256: bc5a38a4e4f018bcb2860771ef80d0b839490162d22cfe0240400d16276bcd10
   gold_report:
-    path: registry/declared-surface-scalecube-v1.json
-    sha256: 421380d3460a54d054e72c583cee0a721e1349df4550ede70b27ca94f79b5313
-    probe_version: scalecube-exact-config-v1
+    path: breadth-tasks/scalecube-static-lease-election/exact-source-identity.json
+    sha256: e8811534f95fe58dc8005d5a9a8c3c2c04ad26d6d8fdfc8eb0d72de28c830f99
+    probe_version: declared-surface-scalecube-static-lease-exact-config-v1
 upstream:
   repository: https://github.com/scalecube/scalecube-prism
   commit: 8c78f56f1bae7b6876be7b8eb2d180306518ded9
@@ -59,14 +59,14 @@ execution:
       states_generated: 792348
       distinct_states: 12333
       depth: 10
-      duration_seconds: 15.155100549
+      duration_seconds: 14.93310567399999
     candidate_behavior_in_oracle:
       verdict: pass
       exhaustive: true
       states_generated: 792348
       distinct_states: 12333
       depth: 10
-      duration_seconds: 15.022430548000003
+      duration_seconds: 15.012064339999824
 claims:
   bounded_bidirectional_equivalence: true
   unbounded_equivalence: false
