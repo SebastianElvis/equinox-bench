@@ -563,6 +563,14 @@ observed partial result is 2/3 passes. PingCAP Resolved TS and Sailfish DAG
 consensus were canceled. This owner scope decision completes the implementation
 milestone but does not establish a Sonnet pass rate at or below 40%.
 
+#### Post-milestone legacy cleanup
+
+After freezing the milestone result, remove old planning snapshots, superseded
+calibration notes and tests, the retired three-task exported-spec probe, and
+the duplicate Reaper research workspace. Keep `docs/related-work/` as the
+single paper archive. Preserve active task packages, registries, evaluator
+code, and unrelated local work.
+
 Agent execution, evaluator execution, and score aggregation use separate
 interfaces. The batch runner selects an evaluator by stable name, such as
 `simple` or `semantic`; evaluator plugins consume a candidate package and emit
@@ -2451,6 +2459,8 @@ sharing private scored lineages.
   scope decision after the fresh Sonnet sample produced three valid results.
   Preserve the incomplete 2/3 partial result and do not claim that Sonnet met
   the at-most-40% target.
+- [x] Remove superseded planning snapshots, calibration notes, probe artifacts,
+  and duplicate Reaper papers in a separate post-milestone cleanup commit.
 - [x] Keep Sonnet 5 for infrastructure reruns and change only its effort from
   `max` to `high` after single-call `max` streams also disconnected.
 - [x] Allow recorded `medium` and `low` Sonnet 5 infrastructure reruns without
