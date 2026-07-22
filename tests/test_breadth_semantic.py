@@ -32,6 +32,20 @@ def _contract() -> ObservableSemanticContract:
     )
 
 
+def test_contract_accepts_numeric_prefix_tla_module_name() -> None:
+    contract = ObservableSemanticContract(
+        oracle_module="2PCwithBTM",
+        variables=["state"],
+    )
+
+    assert contract.oracle_module == "2PCwithBTM"
+
+
+def test_contract_rejects_pure_numeric_module_name() -> None:
+    with pytest.raises(ValueError):
+        ObservableSemanticContract(oracle_module="123", variables=["state"])
+
+
 def test_extract_constant_config_drops_oracle_verdict_directives() -> None:
     original = """\
 CONSTANTS

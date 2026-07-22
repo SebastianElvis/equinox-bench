@@ -1685,6 +1685,10 @@ the entire benchmark is finished.
   module names, and duplicate variable owners. Generic tests and the real CCF
   header-only identity regression pass. A temporary unchanged-source CCF run
   then passes both directions with 1,546,226 distinct states at depth 15.
+- [x] Support valid TLA+ module names with a numeric prefix, such as the pinned
+  upstream `2PCwithBTM`, while continuing to reject purely numeric names and
+  keeping operator, constant, and action identifiers under their narrower
+  grammar. Header-only identity generation remains reversible and tested.
 - [x] Mechanically bind the Alexander dual-write/vector-clock task from its
   pinned upstream root and exact configuration. Both behavioral directions
   exhaust 526 generated and 201 distinct states at depth 17. No transition,

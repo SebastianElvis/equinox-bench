@@ -24,7 +24,7 @@ from .breadth_eval import (
     _validate_timeout,
 )
 from .io import load_model
-from .models import Identifier, ProcessResult, StateIdentifier
+from .models import Identifier, ModuleIdentifier, ProcessResult, StateIdentifier
 from .projected_trace_basis import (
     RawGraph,
     parse_dot_graph,
@@ -66,7 +66,7 @@ def _operator_override_binding(operator_name: str) -> str:
 class ModuleScopedOperatorOverride(StrictModel):
     """One exact TLC ``Op = [Module] expression`` finite override."""
 
-    module: Identifier
+    module: ModuleIdentifier
     expression: str
 
     @model_validator(mode="after")
@@ -89,8 +89,8 @@ class ObservableSemanticContract(StrictModel):
     """Identity projection contract for the first semantic breadth prototype."""
 
     schema_version: Literal["1.0"] = "1.0"
-    oracle_module: Identifier
-    candidate_module: Identifier = "Solution"
+    oracle_module: ModuleIdentifier
+    candidate_module: ModuleIdentifier = "Solution"
     constants: list[Identifier] = Field(default_factory=list)
     parameterized_constant_arities: dict[Identifier, StrictInt] = Field(
         default_factory=dict
@@ -141,7 +141,7 @@ class ObservableSemanticContract(StrictModel):
     candidate_action_constraints: list[Identifier] = Field(default_factory=list)
     oracle_state_constraint: Identifier | None = None
     candidate_state_constraint: Identifier | None = None
-    shared_scope_module: Identifier | None = None
+    shared_scope_module: ModuleIdentifier | None = None
     shared_scope_state_constraint: Identifier | None = None
     allow_stuttering: bool = True
 

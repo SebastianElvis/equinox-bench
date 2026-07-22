@@ -40,7 +40,7 @@ PROBE_COUNT = 10
 TIMEOUT_SECONDS = 60
 MAX_AUDITED_TIMEOUT_RETRY_SECONDS = 120
 MODULE_HEADER = re.compile(
-    rb"(?m)^(\s*-{4,}\s*MODULE\s+)([A-Za-z][A-Za-z0-9_]*)(\s*-{4,}\s*)$"
+    rb"(?m)^(\s*-{4,}\s*MODULE\s+)([A-Za-z0-9_]+)(\s*-{4,}\s*)$"
 )
 OPERATOR = re.compile(
     rb"(?m)^[ \t]*(Init|Next)[ \t]*(?:\\([^\\r\\n]*\\))?[ \t]*=="
@@ -65,7 +65,7 @@ ROOT_INFIX_OPERATOR_FORMAL = re.compile(
 )
 MODULE_HEADER_TEXT = re.compile(
     r"^[ \t]*-{4,}[ \t]+MODULE[ \t]+"
-    r"([A-Za-z][A-Za-z0-9_]*)[ \t]+-{4,}[ \t]*$"
+    r"([A-Za-z0-9_]+)[ \t]+-{4,}[ \t]*$"
 )
 MODULE_END_TEXT = re.compile(r"^[ \t]*={4,}[ \t]*$")
 WRAPPER_RESERVED_IDENTIFIERS = {

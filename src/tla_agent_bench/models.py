@@ -15,6 +15,17 @@ from pydantic import (
 
 
 Identifier = Annotated[str, Field(pattern=r"^[A-Za-z][A-Za-z0-9_]*$")]
+# TLA+ accepts module names with a numeric prefix when the name is not purely
+# numeric (for example, the pinned upstream module ``2PCwithBTM``). Keep this
+# grammar separate from operator and constant identifiers.
+ModuleIdentifier = Annotated[
+    str,
+    Field(
+        pattern=(
+            r"^(?:[A-Za-z][A-Za-z0-9_]*|[0-9]+[A-Za-z_][A-Za-z0-9_]*)$"
+        )
+    ),
+]
 # PlusCal-generated TLA+ state names may start with digits when the remaining
 # name is nonnumeric (for example, ``2avSent`` in the pinned Byzantine Paxos
 # source).  Keep this wider grammar limited to state-variable fields.

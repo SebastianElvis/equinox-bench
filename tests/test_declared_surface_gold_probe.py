@@ -242,6 +242,17 @@ def test_candidate_generation_is_a_reversible_header_only_rename() -> None:
         )
 
 
+def test_numeric_prefix_module_header_is_exactly_supported() -> None:
+    module = probe_module()
+    source = b"---- MODULE 2PCwithBTM ----\nInit == TRUE\nNext == FALSE\n====\n"
+
+    candidate, evidence = module.verified_header_rename(source, "2PCwithBTM")
+
+    assert candidate == b"---- MODULE Solution ----\nInit == TRUE\nNext == FALSE\n====\n"
+    assert evidence["reversible_header_only"] is True
+    assert module._outer_module_text(source.decode()) == source.decode()
+
+
 def test_finite_configs_retain_only_imported_constant_blocks() -> None:
     module = probe_module()
     report = json.loads(REPORT.read_text(encoding="utf-8"))
