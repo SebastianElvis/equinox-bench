@@ -1536,8 +1536,13 @@ the entire benchmark is finished.
   policy. The unchanged source, configured `Spec`, finite constants, state
   constraint, and action constraint pass both behavioral directions with
   1,586 generated states, 295 distinct states, and depth 8. The frozen report
-  is diagnostic and keeps `official_pass: null`; task-local identity promotion
-  is the next mechanical step.
+  is diagnostic and keeps `official_pass: null`.
+- [x] Promote the committed asyncio exact-config report into the task package
+  without replacing its existing contract or finite configuration. A reusable
+  fail-closed promoter now requires a committed single-task bidirectional pass,
+  exact configured semantics, current source/config hashes, and null official
+  claims. The task-local identity is byte-identical to the frozen report. Its
+  finite dossier and lifecycle registry still need the new identity reference.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,
