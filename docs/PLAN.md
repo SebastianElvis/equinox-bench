@@ -1621,6 +1621,10 @@ the entire benchmark is finished.
   792,348 generated states, 12,333 distinct states, and depth 10. The result is
   diagnostic-only and null-scored; local identity and dossier promotion remain
   mechanical follow-up work.
+- [x] Promote the committed ScaleCube exact report into the task package. The
+  byte-identical local identity passes the reusable source/config checks and
+  changes no protocol semantics or finite scope. Dossier and lifecycle refresh
+  remain pending.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,
