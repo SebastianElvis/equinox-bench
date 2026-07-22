@@ -539,6 +539,14 @@ excluded. One low-effort Azure run completed normally and failed TLC; it is a
 valid simple-evaluator failure. Anthropic reported degraded Claude API and
 Claude Code service while the other low-effort runs disconnected.
 
+The current Sonnet 5 progress record is
+`registry/simple-pilot-v1-claude-sonnet-progress.yaml`. Pull-Raft failed its
+token limit and Azure failed TLC execution, giving two valid failures. Three
+fixed tasks remain unresolved because their attempts ended in provider API
+errors. Two failures are not enough for the at-most-40% early decision; one
+more distinct valid failure is required. Retry after the official Claude API
+and Claude Code status returns from degraded performance.
+
 Agent execution, evaluator execution, and score aggregation use separate
 interfaces. The batch runner selects an evaluator by stable name, such as
 `simple` or `semantic`; evaluator plugins consume a candidate package and emit

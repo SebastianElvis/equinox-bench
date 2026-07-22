@@ -1,0 +1,53 @@
+schema_version: "1.0"
+pilot_id: simple-pilot-v1
+agent: claude-code
+model_alias: sonnet
+resolved_model: claude-sonnet-5
+run_seed: 1
+evaluator: simple
+diagnostic_only: true
+behavioral_equivalence_assessed: false
+status: blocked_by_provider_degradation
+summary:
+  fixed_tasks: 5
+  valid_failures: 2
+  valid_passes: 0
+  unresolved_tasks: 3
+  pass_rate: null
+  at_or_below_40_percent_proven: false
+  failures_needed_for_early_decision: 3
+valid_results:
+  - task_id: pull-raft
+    verdict: fail
+    reason: token_limit_without_passing_submission
+    reasoning_effort: max
+    duration_seconds: 3106.572
+    tokens_used: 20147457
+    tool_calls: 119
+    run_sha256: f87278c59e5377a0db022335d571d35e6a1b7fb7390abb1d7fd56b48d9839660
+  - task_id: azure-bufferpool-wake-before-release-wedge
+    verdict: fail
+    reason: tlc_execution_failed
+    reasoning_effort: low
+    duration_seconds: 470.895
+    tokens_used: 3111245
+    tool_calls: 45
+    run_sha256: b02c1260629352443e7137df966e5f14f9416ae5a85c479187452cc5d1942a40
+excluded_attempts:
+  reason: provider_api_error
+  policy: Provider errors do not enter the score denominator.
+  affected_tasks:
+    - azure-bufferpool-wake-before-release-wedge
+    - minimalstdlib-lockfree-skiplist-reclamation
+    - multiple-consumer-single-producer-queue
+    - yoyo-election-all-graphs
+provider_status:
+  checked_at: "2026-07-22T16:50:00+08:00"
+  url: https://status.claude.com/
+  claude_api: degraded_performance
+  claude_code: degraded_performance
+next_action: Retry one unresolved fixed task with Sonnet 5 after service recovery.
+limitations:
+  - This progress record is not a completed five-task score.
+  - Two failures do not prove that the final pass rate is at most 40%.
+  - The evaluator checks package and execution gates, not protocol behavior.
