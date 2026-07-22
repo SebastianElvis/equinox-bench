@@ -1722,6 +1722,14 @@ registry is authoritative for provenance.
   unsupported because the upstream source defines no unfair behavior spec or
   designated unfair case. No derived unfair config was invented, so this
   report alone cannot make the task calibration-eligible.
+- [x] Build 12 source-derived synchronous-termination mutants under the
+  unchanged `N = 7` configuration. Every retained one-token mutant has a
+  reachable labelled-edge witness: nine admit an oracle-invalid edge and three
+  reject an oracle-valid edge. Nine exhaust the full upstream configuration,
+  two expose an invariant counterexample, and one exposes a temporal
+  counterexample. Eight unsupported or bounded-equivalent candidates are
+  rejected fail-closed. Mutated source files are not stored, and the suite does
+  not add protocol behavior or a finite scope.
 - [x] A post-attestation provider transport failure was excluded and rerun in
   the same seed slot.
 - [x] First artifact-only frontier semantic smoke evaluation completed before
