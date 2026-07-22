@@ -55,3 +55,28 @@ def test_recorded_codex_result_matches_frozen_sample() -> None:
         "below_40_percent": False,
         "pilot_decision_rule_met": False,
     }
+
+
+def test_simple_pilot_v2_uses_the_next_five_hash_ranks() -> None:
+    pilot = yaml.safe_load(
+        (ROOT / "registry/simple-pilot-v2.yaml").read_text(encoding="utf-8")
+    )
+    slate = yaml.safe_load(
+        (ROOT / pilot["source_slate"]).read_text(encoding="utf-8")
+    )
+    seed = pilot["selection"]["seed"]
+    ranked = sorted(
+        (
+            hashlib.sha256(f"{seed}|{task['task_id']}".encode()).hexdigest(),
+            task["task_id"],
+        )
+        for task in slate["tasks"]
+    )
+    observed = [
+        (task["rank_sha256"], task["task_id"])
+        for task in pilot["extension_tasks"]
+    ]
+
+    assert observed == ranked[5:10]
+    assert pilot["selection"]["sample_size"] == 10
+    assert pilot["decision_rule"]["maximum_passes_for_below_40_percent"] == 3

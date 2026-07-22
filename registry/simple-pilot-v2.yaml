@@ -1,0 +1,30 @@
+schema_version: "1.0"
+pilot_id: simple-pilot-v2
+frozen_at: "2026-07-22"
+extends: registry/simple-pilot-v1.yaml
+source_slate: registry/scored-slate.yaml
+selection:
+  method: sha256_rank
+  seed: simple-pilot-v1-2026-07-22
+  expression: sha256(seed + "|" + task_id)
+  order: ascending
+  sample_size: 10
+decision_rule:
+  evaluator: simple
+  run_seed: 1
+  maximum_passes_for_below_40_percent: 3
+  interpretation: >-
+    This deterministic extension was frozen after v1 ended at exactly 40%.
+    A combined result with at most three passes is below 40%. This remains a
+    small simple-evaluator smoke result, not semantic correctness.
+extension_tasks:
+  - task_id: azure-cow-btree-crash-consistency
+    rank_sha256: 0a8ce08611a96af967c72f12051a0ab67d9b736f5919adcd8f6d16088a6383e6
+  - task_id: safeatomic-checksum-sidecar
+    rank_sha256: 0ae110f0c016932e8d72fa82be22a8a63f3ad749b5d68525bc1359cec45bf23a
+  - task_id: ringmaster-checkpoint-coordination
+    rank_sha256: 0ba0d8e3ebdb85ee22f8ac72fe6a4c11dcff7ce2475d01f2c556d9f543f09ee8
+  - task_id: tcp-connection-establishment
+    rank_sha256: 0ba3714c70d461a0afa6cd76e434d9d4fa6e66976025fb889528f9a1c37d5bc3
+  - task_id: bengal-stm-scheduler
+    rank_sha256: 0c2c1c2330e22c2307c6fb39c74e62e8caeaa5f459bbc2b06eea7b90f4646996

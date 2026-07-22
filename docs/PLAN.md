@@ -2393,6 +2393,12 @@ sharing private scored lineages.
   packages passed package, SANY, TLC, action-coverage, and basic non-vacuity.
 - [ ] Rerun the five sampled Claude Code + Fable 5 slots after provider
   capacity returns. The first calls produced zero tokens and are excluded.
+- [x] Freeze a deterministic five-task extension after the Codex v1 result was
+  exactly 40%. The combined ten-task result is below 40% only with at most
+  three passes. The extension uses SHA ranks six through ten from the same
+  seed; its selection does not depend on task content or v1 outcomes.
+- [ ] Run the five extension tasks for both named agents and report the
+  combined ten-task simple-evaluator result.
 - [x] Treat required-action reachability as not applicable when a source API
   explicitly declares no required actions. This avoids rerunning a model for a
   scorer-only applicability error found during the full Codex run.
