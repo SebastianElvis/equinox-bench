@@ -12,6 +12,7 @@ from .models import Identifier, StrictModel
 class TraceStep(StrictModel):
     action: Identifier
     arguments: list[str] = Field(default_factory=list)
+    pre: dict[Identifier, str] = Field(default_factory=dict)
     post: dict[Identifier, str] = Field(default_factory=dict)
 
 
@@ -49,7 +50,11 @@ def trace_model_values(witness: TraceWitness) -> list[str]:
         {
             token
             for step in witness.steps
-            for expression in [*step.arguments, *step.post.values()]
+            for expression in [
+                *step.arguments,
+                *step.pre.values(),
+                *step.post.values(),
+            ]
             for token in re.findall(r"\b[a-z][A-Za-z_]*\d+\b", expression)
         }
     )
@@ -96,6 +101,7 @@ def generate_trace_monitor(
         call = f"{step.action}({arguments})" if step.arguments else step.action
         clauses = [
             f"/\\ monitor = {index}",
+            *[f"/\\ {name} = {expression}" for name, expression in step.pre.items()],
             f"/\\ {call}",
             *[f"/\\ {name}' = {expression}" for name, expression in step.post.items()],
             f"/\\ monitor' = {index + 1}",

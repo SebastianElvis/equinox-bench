@@ -1584,6 +1584,12 @@ registry is authoritative for provenance.
   `partial` until the candidate-facing replay adapter is validated. The
   separate requirement for at least 12 source-derived protocol mutants and
   machine distinguishing witnesses also remains missing.
+- [x] Validate the candidate-facing Cactus trace replay adapter. Trace steps
+  now constrain both the exact observable pre-state and post-state, preventing
+  an invalid step from matching a different source state. The reversible
+  header-only exact source candidate admits all 20 positive traces and rejects
+  all 20 negative traces with zero timeouts. The trace-discrimination gate is
+  now complete for Cactus; this is still not a calibration decision.
 - [x] Validate Cactus liveness through the candidate-facing module boundary.
   The exact source identity candidate satisfies source-defined `Termination`
   under the original `WF_vars(reader)` and `WF_vars(writer)` assumptions.

@@ -124,7 +124,7 @@ checks:
         WriterOuterLoop: 1088
         WriterWriteDataLoop: 2046
   positive_and_negative_trace_discrimination:
-    state: partial
+    state: pass
     evidence:
       positive_trace_corpus:
         corpus:
@@ -165,8 +165,15 @@ checks:
         - WriterOuterLoop
         - WriterWriteDataLoop
         all_references_hash_validated: true
-      candidate_replay_binding: null
-    reason: both trace corpora validate, but the candidate-facing replay adapter has not been validated
+      candidate_replay_binding:
+        corpus:
+          path: breadth-tasks/cactus-double-buffer/trace-corpus.yaml
+          sha256: 3fa0b2aa60b11c43d93e86b8ab711b0828b3abc0b62d2823d95f424debc93bb9
+        audit:
+          path: breadth-tasks/cactus-double-buffer/trace-replay-audit.json
+          sha256: ec0f647bd5c1ccbcc3cc40c487e6fe87e6a754ec145b6e25037c20bebb50fe70
+        positive_admitted: 20
+        negative_rejected: 20
   protocol_mutant_discrimination:
     state: missing
     evidence:
@@ -267,7 +274,6 @@ checks:
 summary:
   required_checks_complete: false
   missing_or_partial_checks:
-  - positive_and_negative_trace_discrimination
   - protocol_mutant_discrimination
   - hidden_safety_properties
   - constant_and_permutation_robustness

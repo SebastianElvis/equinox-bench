@@ -302,6 +302,8 @@ def build(task_id: str) -> dict[str, Any]:
         "negative_traces": package / "negative-trace-basis.json",
         "liveness_audit": package / "liveness-fairness-audit.json",
         "robustness": package / "robustness-evidence.json",
+        "trace_corpus": package / "trace-corpus.yaml",
+        "trace_replay": package / "trace-replay-audit.json",
         "property_audit": ROOT / "registry" / "upstream-property-audit-v1.yaml",
     }
     missing_files = [name for name, path in paths.items() if not path.is_file()]
@@ -386,6 +388,44 @@ def build(task_id: str) -> dict[str, Any]:
         paths["negative_traces"],
         paths["positive_traces"],
         required_actions,
+    )
+    trace_corpus = load_yaml(paths["trace_corpus"])
+    trace_replay = load_json(paths["trace_replay"])
+    witnesses = trace_corpus.get("witnesses", [])
+    replay_records = trace_replay.get("records", {})
+    replay_inputs = trace_replay.get("inputs", {})
+    trace_replay_ok = (
+        trace_corpus.get("task_id") == task_id
+        and trace_replay.get("task_id") == task_id
+        and len(witnesses) == 40
+        and sum(item.get("kind") == "positive" for item in witnesses) == 20
+        and sum(item.get("kind") == "negative" for item in witnesses) == 20
+        and len(replay_records) == 40
+        and all(
+            item.get("machine_validated") is True
+            and item.get("audit_result_digest")
+            == replay_records.get(item.get("witness_id"), {}).get("result_digest")
+            and replay_records.get(item.get("witness_id"), {}).get("validated") is True
+            for item in witnesses
+        )
+        and trace_replay.get("summary")
+        == {
+            "failed": [],
+            "negative": 20,
+            "positive": 20,
+            "traces": 40,
+            "validated": 40,
+        }
+        and replay_inputs.get("source_sha256") == record.get("source_sha256")
+        and replay_inputs.get("semantic_small_config_sha256") == sha256(paths["config"])
+        and replay_inputs.get("exact_source_identity_sha256") == sha256(paths["identity"])
+        and replay_inputs.get("positive_trace_basis_sha256")
+        == sha256(paths["positive_traces"])
+        and replay_inputs.get("negative_trace_basis_sha256")
+        == sha256(paths["negative_traces"])
+        and trace_replay.get("execution", {}).get("network") == "none"
+        and trace_replay.get("execution", {}).get("tla_tools_sha256")
+        == "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88"
     )
 
     assertions = properties.get("embedded_assertions", {})
@@ -552,19 +592,27 @@ def build(task_id: str) -> dict[str, Any]:
             None if action_ok else "one or more required source actions were not observed",
         ),
         "positive_and_negative_trace_discrimination": check(
-            "partial" if positive_trace_ok and negative_trace_ok else (
+            "pass" if positive_trace_ok and negative_trace_ok and trace_replay_ok else (
                 "partial" if positive_trace_ok or negative_trace_ok else "missing"
             ),
             {
                 "positive_trace_corpus": positive_trace_evidence,
                 "negative_trace_corpus": negative_trace_evidence,
-                "candidate_replay_binding": None,
+                "candidate_replay_binding": {
+                    "corpus": evidence_ref(paths["trace_corpus"]),
+                    "audit": evidence_ref(paths["trace_replay"]),
+                    "positive_admitted": trace_replay.get("summary", {}).get("positive")
+                    if trace_replay_ok
+                    else None,
+                    "negative_rejected": trace_replay.get("summary", {}).get("negative")
+                    if trace_replay_ok
+                    else None,
+                },
             },
             (
-                "both trace corpora validate, but the candidate-facing replay adapter "
-                "has not been validated"
-                if positive_trace_ok and negative_trace_ok
-                else "both exact positive and machine-derived negative trace corpora must validate"
+                None
+                if positive_trace_ok and negative_trace_ok and trace_replay_ok
+                else "both trace corpora and the exact candidate-facing replay must validate"
             ),
         ),
         "protocol_mutant_discrimination": check(
