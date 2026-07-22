@@ -1650,6 +1650,12 @@ the entire benchmark is finished.
   validator only accepts root-local declarations. No direction is compared and
   no semantic failure is claimed. This needs a general inherited-variable
   adapter or a source replacement, not a hand-written protocol repair.
+- [x] Probe Bully leader election as a no-contract binding candidate and stop
+  fail-closed. The upstream `Randomization` operator makes two header-identical
+  module instances choose different initial failed-peer sets inside the same
+  comparison wrapper, so exact source identity is not assessable. The report is
+  evaluator infrastructure, not a semantic mismatch or model score. Replace
+  this slot unless a general sound adapter can preserve the upstream behavior.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,
