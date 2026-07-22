@@ -1581,6 +1581,10 @@ the entire benchmark is finished.
   116 distinct states at depth 7 under the unchanged upstream configuration.
   The diagnostic exact pass is frozen with `official_pass: null`; task-local
   identity and dossier promotion remain mechanical follow-up work.
+- [x] Promote the fixed asyncio canceled-waiter exact report task-locally with
+  the reusable committed-report validator. The copied identity is byte-exact;
+  the source, contract, configuration, and protocol behavior are unchanged.
+  Its finite dossier and lifecycle state remain the next derived updates.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,
