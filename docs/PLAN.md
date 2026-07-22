@@ -739,8 +739,8 @@ the entire benchmark is finished.
   tests pass. A rebuilt evaluator image and exact identity rerun remain the
   next step before this task can advance.
 - [x] Evaluator image rebuilt from current HEAD and pinned locally as
-  `sha256:418dccb20b60710e83b21f637773eb83bfc55a636c292471886f701f704e9f66`
-  on 2026-07-22 from committed snapshot `d5bca7f`. Both
+  `sha256:2667fa12d449ebca0c926184920f705e5f8f6f4c51f7387e1c30dc179e34fc27`
+  on 2026-07-22 from committed snapshot `7ca1c85`. Both
   `tla-agent-bench:local` and
   `tla-agent-bench:semantic-current` resolve to this image.
 - [x] Artifact smoke evaluator verifies imported hashes, attests TLA+ Tools
@@ -1978,10 +1978,15 @@ sharing private scored lineages.
   `HEAD`, requires two distinct reviewers and all eleven checks for acceptance,
   and removes `calibration_not_accepted` only for a valid accepted decision.
 - [x] Rebuild the semantic evaluator from clean committed `HEAD` after the
-  auxiliary-state adapter changes. The local content pin is
-  `sha256:418dccb20b60710e83b21f637773eb83bfc55a636c292471886f701f704e9f66`
-  from commit `d5bca7f`; uncommitted workspace files were excluded with
+  standard-library binding adapter changes. The local content pin is
+  `sha256:2667fa12d449ebca0c926184920f705e5f8f6f4c51f7387e1c30dc179e34fc27`
+  from commit `7ca1c85`; uncommitted workspace files were excluded with
   `git archive`.
+- [x] Validate the exact Armonik TaskProcessing1 source identity through the
+  new standard-library binding adapter. Both directions pass with the unchanged
+  upstream `Task = {t, u, v}` scope: 1,339 generated states, 216 distinct
+  states, and depth 6 per direction. The task remains outside official scoring
+  until its other calibration gates and two reviews are complete.
 - [x] Complete the first artifact-only Sol/Fable semantic pilot on the retained
   fully scored upstream-derived tasks.
 - [x] Add deterministic, network-disabled automatic gold probing and promote

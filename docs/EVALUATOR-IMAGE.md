@@ -5,17 +5,17 @@
 The current evaluator image is:
 
 ```text
-tla-agent-bench@sha256:418dccb20b60710e83b21f637773eb83bfc55a636c292471886f701f704e9f66
+tla-agent-bench@sha256:2667fa12d449ebca0c926184920f705e5f8f6f4c51f7387e1c30dc179e34fc27
 ```
 
 Its Docker image ID and local repository digest are the same SHA-256 value.
 The image is tagged `tla-agent-bench:local` and
 `tla-agent-bench:semantic-current`. It was built on 2026-07-22 from source
-commit `d5bca7f` (`Support auxiliary state in semantic comparison`). The build context
+commit `7ca1c85` (`Support standard operator config bindings`). The build context
 was created with `git archive`, so uncommitted workspace files were excluded.
 
 This pin replaces local image
-`sha256:05940031580ef2166ae44126ef5ea97e51fe4e058323f9be9ac29655e6d4b1ae`.
+`sha256:418dccb20b60710e83b21f637773eb83bfc55a636c292471886f701f704e9f66`.
 The current image includes bounded weak trace comparison for legal auxiliary
 state, the breadth-agent runner, diagnostic resource controls, and deterministic
 lifecycle support from committed HEAD.
@@ -36,7 +36,7 @@ capabilities, a PID limit, and explicit CPU and memory limits.
 ## Reproduction and inspection
 
 ```sh
-git checkout d5bca7f
+git checkout 7ca1c85
 docker build -f docker/Dockerfile -t tla-agent-bench:local .
 docker tag tla-agent-bench:local tla-agent-bench:semantic-current
 docker image inspect tla-agent-bench:local --format '{{.Id}}'
@@ -45,7 +45,7 @@ docker image inspect tla-agent-bench:local --format '{{.Id}}'
 The expected inspection result is:
 
 ```text
-sha256:418dccb20b60710e83b21f637773eb83bfc55a636c292471886f701f704e9f66
+sha256:2667fa12d449ebca0c926184920f705e5f8f6f4c51f7387e1c30dc179e34fc27
 ```
 
 Focused config-binding, semantic-engine, promotion, frontier-freezing, and
