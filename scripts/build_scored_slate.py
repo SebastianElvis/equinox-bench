@@ -54,8 +54,8 @@ REPLACEMENTS = {
     "dfinity-ledger-archive": "mvcc-transaction-termination",
     "two-phase-commit-protocol": "client-centric-two-phase-locking",
     "paxos-commit-protocol": "saswap-succinct-atomic-swap",
-    "phantom-read-copy-update-memory-safety": (
-        "minimalstdlib-lockfree-skiplist-reclamation"
+    "dijkstra-mutex-four-processors": (
+        "phantom-read-copy-update-memory-safety"
     ),
     "zookeeper-fast-leader-election": "alexander-dual-writes-vector-clock",
     "alpha-memory-load-store": "safeatomic-atomic-visibility",

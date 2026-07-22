@@ -30,10 +30,10 @@ allocation_policy:
     election_membership_clocks_snapshots_termination: 0
     transactions_storage_replication_consistency: 4
     reconfiguration_topology_coordination: -3
-    mutual_exclusion_locks: 2
+    mutual_exclusion_locks: 1
     concurrent_data_structures: 2
     scheduling_work_stealing_barriers: 4
-    memory_reclamation: -2
+    memory_reclamation: -1
     persistent_recoverable_concurrency: 2
     weak_memory: -6
     concurrent_transactions_misc: 2
@@ -63,6 +63,7 @@ retired_replaced_task_ids:
 - dfinity-ledger-archive
 - dfinity-subnet-splitting-v1
 - dfinity-subnet-splitting-v2
+- dijkstra-mutex-four-processors
 - dijkstra-scholten-termination-checker
 - disruptor-mpmc-apalache
 - disruptor-spmc-apalache
@@ -79,7 +80,6 @@ retired_replaced_task_ids:
 - kraft-with-reconfiguration
 - nonblocking-atomic-commit-state-model
 - paxos-commit-protocol
-- phantom-read-copy-update-memory-safety
 - raft-reconfiguration-add-remove
 - spanning-algorithm-checker
 - two-phase-commit-protocol
@@ -105,7 +105,7 @@ replacements:
   dfinity-ledger-archive: mvcc-transaction-termination
   two-phase-commit-protocol: client-centric-two-phase-locking
   paxos-commit-protocol: saswap-succinct-atomic-swap
-  phantom-read-copy-update-memory-safety: minimalstdlib-lockfree-skiplist-reclamation
+  dijkstra-mutex-four-processors: phantom-read-copy-update-memory-safety
   zookeeper-fast-leader-election: alexander-dual-writes-vector-clock
   alpha-memory-load-store: safeatomic-atomic-visibility
   alpha-memory-barrier: safeatomic-checksum-sidecar
@@ -153,10 +153,10 @@ counts:
     election_membership_clocks_snapshots_termination: 20
     transactions_storage_replication_consistency: 26
     reconfiguration_topology_coordination: 13
-    mutual_exclusion_locks: 16
+    mutual_exclusion_locks: 15
     concurrent_data_structures: 16
     scheduling_work_stealing_barriers: 12
-    memory_reclamation: 6
+    memory_reclamation: 7
     persistent_recoverable_concurrency: 8
     weak_memory: 0
     concurrent_transactions_misc: 6
@@ -386,11 +386,6 @@ tasks:
   category: transactions_storage_replication_consistency
   manifest_path: breadth-tasks/dfinity-sns-swap/breadth-task.yaml
   provisional_license: false
-- task_id: dijkstra-mutex-four-processors
-  domain: concurrent
-  category: mutual_exclusion_locks
-  manifest_path: breadth-tasks/dijkstra-mutex-four-processors/breadth-task.yaml
-  provisional_license: false
 - task_id: dijkstra-mutual-exclusion
   domain: concurrent
   category: mutual_exclusion_locks
@@ -610,6 +605,11 @@ tasks:
   domain: concurrent
   category: mutual_exclusion_locks
   manifest_path: breadth-tasks/peterson-lock-refinement/breadth-task.yaml
+  provisional_license: false
+- task_id: phantom-read-copy-update-memory-safety
+  domain: concurrent
+  category: memory_reclamation
+  manifest_path: breadth-tasks/phantom-read-copy-update-memory-safety/breadth-task.yaml
   provisional_license: false
 - task_id: pingcap-collapse-rollbacks
   domain: distributed
@@ -1118,8 +1118,8 @@ hard_pilot:
     prompt_headings: 11
     prompt_complexity_score: 736
     source_tla_loc_rank: 2
-    prompt_complexity_rank: 50
-    rank_sum: 52
+    prompt_complexity_rank: 51
+    rank_sum: 53
     selection_reasons:
     - top_8_source_tla_loc
   - pilot_rank: 15
@@ -1161,8 +1161,8 @@ hard_pilot:
     prompt_headings: 11
     prompt_complexity_score: 703
     source_tla_loc_rank: 4
-    prompt_complexity_rank: 61
-    rank_sum: 65
+    prompt_complexity_rank: 62
+    rank_sum: 66
     selection_reasons:
     - top_8_source_tla_loc
   - pilot_rank: 18
@@ -1175,8 +1175,8 @@ hard_pilot:
     prompt_headings: 11
     prompt_complexity_score: 688
     source_tla_loc_rank: 3
-    prompt_complexity_rank: 64
-    rank_sum: 67
+    prompt_complexity_rank: 65
+    rank_sum: 68
     selection_reasons:
     - source_ready_anchor
     - top_8_source_tla_loc
@@ -1190,8 +1190,8 @@ hard_pilot:
     prompt_headings: 11
     prompt_complexity_score: 725
     source_tla_loc_rank: 13
-    prompt_complexity_rank: 54
-    rank_sum: 67
+    prompt_complexity_rank: 55
+    rank_sum: 68
     selection_reasons:
     - combined_rank_fill
   - pilot_rank: 20
@@ -1218,8 +1218,8 @@ hard_pilot:
     prompt_headings: 11
     prompt_complexity_score: 660
     source_tla_loc_rank: 1
-    prompt_complexity_rank: 71
-    rank_sum: 72
+    prompt_complexity_rank: 72
+    rank_sum: 73
     selection_reasons:
     - top_8_source_tla_loc
   - pilot_rank: 22

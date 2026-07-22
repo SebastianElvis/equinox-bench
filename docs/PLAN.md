@@ -1716,6 +1716,12 @@ the entire benchmark is finished.
   time out cleanly, so no semantic verdict is assigned. Under the dataset
   selection rule, this slot now needs a quota-matched ready upstream source;
   we do not invent a smaller scope or extend the oracle limit.
+- [x] Replace the timed-out four-process Dijkstra slot with the ready upstream
+  Phantom RCU memory-safety task. The scored slate remains exactly 150 tasks
+  and 64 concurrent tasks. The replacement uses an MIT-licensed pinned source,
+  its unchanged upstream configuration, and an existing two-way exact pass of
+  311,988 distinct states in about 13 seconds. Mutual exclusion moves from 16
+  to 15 tasks and memory reclamation from 6 to 7, closer to the target mix.
 - [x] Mechanically bind the Alexander dual-write/vector-clock task from its
   pinned upstream root and exact configuration. Both behavioral directions
   exhaust 526 generated and 201 distinct states at depth 17. No transition,
