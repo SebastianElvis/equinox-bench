@@ -245,11 +245,25 @@ checks:
         verdict: temporal_counterexample
         counterexample_kind: lasso
   constant_and_permutation_robustness:
-    state: missing
+    state: partial
     evidence:
+      robustness_audit:
+        path: breadth-tasks/cactus-double-buffer/robustness-evidence.json
+        sha256: 9320660529014b67ef0067e2f431ba067843fe1d2099e7394ac2bdd92f0a0652
       validated_alternate_source_configs: []
-      validated_permutations: []
-    reason: no additional upstream finite configurations or permutation checks are bound
+      validated_permutations:
+      - buffer_slot_1_2_action_preserving_graph_automorphism
+      proof:
+        action_count: 12
+        edge_count: 9024
+        fixed_state_count: 0
+        initial_state_count: 2
+        state_count: 4904
+        state_map_sha256: 867ca8779dfdc2f9491bfd4c1cdc84486ec06ba34257600be7e0bc580177f862
+        swapped_state_pair_count: 2452
+        transformed_edge_set_sha256: 0d9590a2160c3db21bf9806e9e6d6b285540d7eb9b7ba70b58ba1cf0bef4f9a4
+    reason: the exact slot permutation is validated, but no alternate upstream constant assignment or
+      finite configuration is available
 summary:
   required_checks_complete: false
   missing_or_partial_checks:

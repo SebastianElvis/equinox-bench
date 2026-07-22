@@ -1591,6 +1591,12 @@ registry is authoritative for provenance.
   retaining only writer fairness produces the expected temporal lasso in all
   three cases. The transition relation and finite scope are unchanged. This
   completes the task's four required fairness/lasso cases.
+- [x] Prove Cactus buffer-slot permutation robustness on the exact graph. The
+  slot swap `1 <-> 2` is an involutive, action-preserving automorphism over all
+  4,904 states, 9,024 labelled edges, 12 actions, and both initial states. It
+  forms 2,452 swapped state pairs with no fixed state. The full robustness gate
+  remains `partial`: the pinned upstream import contains no alternate finite
+  configuration, and no replacement scope is invented.
 - [x] A post-attestation provider transport failure was excluded and rerun in
   the same seed slot.
 - [x] First artifact-only frontier semantic smoke evaluation completed before

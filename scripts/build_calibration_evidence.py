@@ -301,6 +301,7 @@ def build(task_id: str) -> dict[str, Any]:
         "positive_traces": package / "projected-trace-basis.json",
         "negative_traces": package / "negative-trace-basis.json",
         "liveness_audit": package / "liveness-fairness-audit.json",
+        "robustness": package / "robustness-evidence.json",
         "property_audit": ROOT / "registry" / "upstream-property-audit-v1.yaml",
     }
     missing_files = [name for name, path in paths.items() if not path.is_file()]
@@ -479,6 +480,34 @@ def build(task_id: str) -> dict[str, Any]:
         )
         == 3
     )
+    robustness = load_json(paths["robustness"])
+    robustness_refs_ok = True
+    for ref in robustness.get("provenance", {}).values():
+        relative = ref.get("path")
+        expected_hash = ref.get("sha256")
+        local = ROOT / relative if isinstance(relative, str) else None
+        if (
+            local is None
+            or not local.is_file()
+            or not isinstance(expected_hash, str)
+            or sha256(local) != expected_hash
+        ):
+            robustness_refs_ok = False
+            break
+    permutation_ok = (
+        robustness.get("task_id") == task_id
+        and robustness.get("diagnostic_only") is True
+        and robustness.get("official_pass", "missing") is None
+        and robustness_refs_ok
+        and robustness.get("claims", {}).get(
+            "bounded_slot_permutation_automorphism"
+        )
+        is True
+        and robustness.get("claims", {}).get("full_robustness_gate") is False
+        and set(robustness.get("checks", {}).values()) == {"pass"}
+        and robustness.get("proof", {}).get("state_count") == 4904
+        and robustness.get("proof", {}).get("edge_count") == 9024
+    )
     checks = {
         "pinned_source_and_license": check(
             "pass" if pinned_ok else "missing",
@@ -587,9 +616,23 @@ def build(task_id: str) -> dict[str, Any]:
             ),
         ),
         "constant_and_permutation_robustness": check(
-            "missing",
-            {"validated_alternate_source_configs": [], "validated_permutations": []},
-            "no additional upstream finite configurations or permutation checks are bound",
+            "partial" if permutation_ok else "missing",
+            {
+                "robustness_audit": evidence_ref(paths["robustness"]),
+                "validated_alternate_source_configs": [],
+                "validated_permutations": (
+                    ["buffer_slot_1_2_action_preserving_graph_automorphism"]
+                    if permutation_ok
+                    else []
+                ),
+                "proof": robustness.get("proof", {}),
+            },
+            (
+                "the exact slot permutation is validated, but no alternate upstream "
+                "constant assignment or finite configuration is available"
+                if permutation_ok
+                else "no bounded robustness evidence is validated"
+            ),
         ),
     }
     missing = [name for name, value in checks.items() if value["state"] not in {"pass", "not_applicable"}]
