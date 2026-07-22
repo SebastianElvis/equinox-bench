@@ -1704,6 +1704,14 @@ registry is authoritative for provenance.
   a resource failure. It remains diagnostic-only because the source task is
   not calibration-eligible. Full evidence is in
   `docs/calibration/minimalstdlib-lockfree-skiplist-sol-seed1-20m.md`.
+- [x] Promote `synchronous-termination-abstraction` into task-local exact
+  evidence. Its identity record is byte-identical to the frozen passing report.
+  A fresh unchanged `N = 7` run exhausts 3,722 generated and 129 distinct
+  states at depth 1. The labelled graph has 1,025 edges and all 129 states are
+  initial. All three required actions are reachable: 2 detection edges, 455
+  termination edges, and 568 wakeup edges. Twenty positive and twenty negative
+  traces cover and distinguish all three actions. No transition, property, or
+  finite scope was added.
 - [x] A post-attestation provider transport failure was excluded and rerun in
   the same seed slot.
 - [x] First artifact-only frontier semantic smoke evaluation completed before
