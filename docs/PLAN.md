@@ -1753,6 +1753,10 @@ the entire benchmark is finished.
 - [x] Normalize the Practical SMR sidecar with the single final newline required
   by the dossier format. The semantic content remains byte-for-byte the strict
   report's extracted scope; this resolves only the package serialization gate.
+- [x] Promote Practical SMR MultiPaxos v3 into its task package and build its
+  finite evaluation dossier. The identity is byte-identical to the committed
+  strict report and records both 2,062,561-state directions. Official
+  correctness remains unset; the global dossier audit refresh is separate.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,
