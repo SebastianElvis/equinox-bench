@@ -16,9 +16,9 @@ evidence:
     path: breadth-tasks/phantom-read-copy-update-memory-safety/semantic-small.cfg
     sha256: 86e9651da1f78cd880e3d3dcd79c9320ad737391d0505ea5d487f2b674562445
   gold_report:
-    path: registry/declared-surface-phantom-rcu-pluscal-v1.json
-    sha256: 4c0eeefa986cdaca0a59ecfaeb5b3b879eaaac1a275f2ca912065e41166c243c
-    probe_version: declared-surface-phantom-rcu-pluscal-v1
+    path: breadth-tasks/phantom-read-copy-update-memory-safety/exact-source-identity.json
+    sha256: 447e1d917e265203b84c83813bbe2553dfda3a55c52d9c370d8f75e21fc6a35f
+    probe_version: declared-surface-phantom-rcu-pluscal-v2
 upstream:
   repository: https://github.com/JoshuaRowePhantom/Phantom.Coroutines
   commit: d2cb5da4abd55d360c619928fd5704bf74ca3325
@@ -74,14 +74,14 @@ execution:
       states_generated: 1369630
       distinct_states: 311988
       depth: 56
-      duration_seconds: 12.673668214000031
+      duration_seconds: 12.74303584
     candidate_behavior_in_oracle:
       verdict: pass
       exhaustive: true
       states_generated: 1369630
       distinct_states: 311988
       depth: 56
-      duration_seconds: 12.981026131000021
+      duration_seconds: 12.811965963999999
 claims:
   bounded_bidirectional_equivalence: true
   unbounded_equivalence: false

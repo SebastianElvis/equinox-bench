@@ -1732,6 +1732,10 @@ the entire benchmark is finished.
   depth 56 in about 12.7--12.8 seconds. The unchanged upstream scope is two
   sections, two operations, and two threads. The report remains null-scored
   until task-local promotion and full calibration.
+- [x] Promote Phantom RCU v2 into its selected task package and rebuild its
+  finite evaluation dossier. The identity is byte-identical to the committed
+  strict report, and the dossier pins both 311,988-state directions. Official
+  correctness remains unset pending the remaining semantic gates and reviews.
 - [x] Mechanically bind the Alexander dual-write/vector-clock task from its
   pinned upstream root and exact configuration. Both behavioral directions
   exhaust 526 generated and 201 distinct states at depth 17. No transition,
