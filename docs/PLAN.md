@@ -514,6 +514,12 @@ first rudimentary milestone when each agent fails at least four tasks. Its
 result is only a five-task simple-evaluator smoke result. It does not establish
 a statistically reliable full-slate pass rate or semantic correctness.
 
+After the Codex outcome was known, the benchmark owner accepted two passes out
+of five for this first rudimentary milestone. The registry preserves both the
+original frozen four-failure rule and this post-result acceptance override.
+This changes the milestone boundary to at most 40%; it does not change the
+reported 2/5 result or justify a claim strictly below 40%.
+
 Agent execution, evaluator execution, and score aggregation use separate
 interfaces. The batch runner selects an evaluator by stable name, such as
 `simple` or `semantic`; evaluator plugins consume a candidate package and emit
@@ -2391,14 +2397,17 @@ sharing private scored lineages.
   failed three, for exactly 40%. The below-40% and four-failure conditions are
   not met. All three failures missed required-action reachability; all five
   packages passed package, SANY, TLC, action-coverage, and basic non-vacuity.
+- [x] Record the owner's post-result decision that the exact 2/5 Codex result
+  is acceptable for the first rudimentary milestone. Keep it distinct from a
+  strict below-40% claim.
 - [ ] Rerun the five sampled Claude Code + Fable 5 slots after provider
   capacity returns. The first calls produced zero tokens and are excluded.
 - [x] Freeze a deterministic five-task extension after the Codex v1 result was
   exactly 40%. The combined ten-task result is below 40% only with at most
   three passes. The extension uses SHA ranks six through ten from the same
   seed; its selection does not depend on task content or v1 outcomes.
-- [ ] Run the five extension tasks for both named agents and report the
-  combined ten-task simple-evaluator result.
+- [x] Cancel the five-task extension before any extension result became terminal
+  after the owner accepted the 2/5 Codex result. No extension outcome is used.
 - [x] Treat required-action reachability as not applicable when a source API
   explicitly declares no required actions. This avoids rerunning a model for a
   scorer-only applicability error found during the full Codex run.

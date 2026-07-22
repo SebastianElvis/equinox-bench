@@ -16,6 +16,14 @@ decision_rule:
     This pilot is complete only if each named agent fails at least four of the
     same five tasks. It is a small simple-evaluator smoke milestone, not an
     estimate of the full 150-task semantic pass rate.
+accepted_override:
+  recorded_after_codex_result: true
+  maximum_passes_per_agent: 2
+  maximum_pass_rate: 0.4
+  note: >-
+    After the Codex result was known, the benchmark owner explicitly accepted
+    two passes out of five for this rudimentary milestone. The original frozen
+    four-failure rule remains above for audit history.
 agents:
   - agent: codex
     model: gpt-5.6-sol

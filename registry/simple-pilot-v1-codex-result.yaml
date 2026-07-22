@@ -13,7 +13,9 @@ summary:
   excluded: 0
   pass_rate: 0.4
   below_40_percent: false
+  at_or_below_40_percent: true
   pilot_decision_rule_met: false
+  accepted_by_owner_override: true
 score_artifact:
   path: results/simple-pilot-v1-codex-score.json
   sha256: 769306d12b222f0507a51b12b268d9f2db5ec06c17c06ba2534a7ed2d1547a08
@@ -56,3 +58,4 @@ limitations:
   - This is a five-task simple-evaluator package/build result.
   - It does not measure behavioral correctness.
   - The sample is too small for a reliable full-slate pass-rate estimate.
+  - The acceptance of exactly 40% was recorded after this result was known.

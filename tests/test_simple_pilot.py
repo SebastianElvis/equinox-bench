@@ -30,6 +30,7 @@ def test_simple_pilot_is_exact_hash_rank_sample() -> None:
     assert observed == expected
     assert len({task_id for _, task_id in observed}) == 5
     assert pilot["decision_rule"]["failures_required_per_agent"] == 4
+    assert pilot["accepted_override"]["maximum_passes_per_agent"] == 2
 
 
 def test_recorded_codex_result_matches_frozen_sample() -> None:
@@ -53,7 +54,9 @@ def test_recorded_codex_result_matches_frozen_sample() -> None:
         "excluded": 0,
         "pass_rate": 0.4,
         "below_40_percent": False,
+        "at_or_below_40_percent": True,
         "pilot_decision_rule_met": False,
+        "accepted_by_owner_override": True,
     }
 
 
