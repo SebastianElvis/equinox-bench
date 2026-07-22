@@ -169,8 +169,10 @@ def source_actions() -> list[dict[str, Any]]:
         records.append({"name": name, "parameters": ["T"], "line": definitions[name][1]})
     require("Terminating" in nullary, "source Terminating definition is absent")
     records.append({"name": "Terminating", "parameters": [], "line": nullary["Terminating"]})
-    body_names = set(re.findall(r"\b(" + "|".join(expected) + r")\s*(?:\(|$)", match.group(1), re.MULTILINE))
-    require(body_names == set(expected), "source Next action inventory differs")
+    body_names = re.findall(
+        r"(?m)^\s*\\/\s+([A-Za-z][A-Za-z0-9_]*)\s*(?:\(|$)", match.group(1)
+    )
+    require(body_names == expected, "source Next action inventory or order differs")
     return records
 
 
