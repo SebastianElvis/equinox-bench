@@ -87,6 +87,7 @@ CALIBRATION_CHECKS = (
     "exact_identity_both_directions",
     "required_action_reachability",
     "positive_and_negative_trace_discrimination",
+    "protocol_mutant_discrimination",
     "hidden_safety_properties",
     "liveness_and_fairness_when_applicable",
     "constant_and_permutation_robustness",

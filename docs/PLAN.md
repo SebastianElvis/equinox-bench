@@ -1500,6 +1500,19 @@ the entire benchmark is finished.
   present-unvalidated, and 56 absent. The lifecycle also links the new Fable 5
   resource-limit diagnostic. Calibration remains `not_started` for all 150
   tasks.
+- [x] Refresh observable interfaces and lifecycle state after the ArmoniK,
+  KAME, and synchronous-termination evidence milestones. The interface audit
+  now covers 107 contract-bearing packages: 49 automatic exact, 19 preserved,
+  and 39 unresolved. Exact identity passes increase from 75 to 76. Mechanical
+  bindings remain 75 exact, 19 present but unvalidated, and 56 absent;
+  calibration remains `not_started` for all 150 and official eligibility
+  remains zero. The calibration policy builder now requires protocol-mutant
+  discrimination, matching the frozen decision schema.
+- [ ] Fix task-local exact-report precedence in the global finite-dossier
+  generator. A blind refresh currently treats duplicate historical passing
+  reports as ambiguous and would remove valid task-local dossiers. Do not
+  regenerate that global output until the general precedence rule and its
+  regression tests pass.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,

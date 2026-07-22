@@ -19,22 +19,22 @@ def test_next_semantic_binding_audit_is_current_and_complete() -> None:
     assert report["policy"]["upstream_only"] is True
     assert report["policy"]["handwritten_transition_systems"] is False
     assert report["summary"] == {
-        "tasks_without_contract": 58,
+        "tasks_without_contract": 56,
         "by_domain": {
-            "concurrent": 13,
+            "concurrent": 11,
             "distributed": 45,
         },
         "by_group": {
-            "align_prompt_then_exact_direct_root": 7,
-            "config_binding_adapter_gap": 5,
+            "align_prompt_then_exact_direct_root": 2,
+            "config_binding_adapter_gap": 3,
             "operator_resolution_adapter_gap": 5,
-            "retry_exact_configured_alias": 15,
-            "retry_exact_direct_root": 26,
+            "retry_exact_configured_alias": 16,
+            "retry_exact_direct_root": 30,
         },
     }
     tasks = report["tasks"]
-    assert len(tasks) == len({task["task_id"] for task in tasks}) == 58
-    assert sum(report["summary"]["by_group"].values()) == 58
+    assert len(tasks) == len({task["task_id"] for task in tasks}) == 56
+    assert sum(report["summary"]["by_group"].values()) == 56
 
 
 def test_recommended_batches_and_promoted_tasks_are_exact() -> None:
@@ -46,16 +46,14 @@ def test_recommended_batches_and_promoted_tasks_are_exact() -> None:
     ] == [
         (
             "prompt_alignment_then_exact_direct_probe",
-            1,
-            ["byzantine-paxos-consistency-proof"],
+            0,
+            [],
         ),
         ("operator_resolution_preflight", 0, []),
         (
             "config_binding_adapter_audit",
-            5,
+            3,
             [
-                "disk-paxos-hdisk-synod",
-                "armonik-task-processing-1",
                 "two-phase-commit-btm",
                 "kafka-kraft-kip-853",
                 "kafka-kraft-kip-996",
@@ -63,10 +61,12 @@ def test_recommended_batches_and_promoted_tasks_are_exact() -> None:
         ),
         (
             "exact_large_state_retries",
-            41,
+            46,
             [
                 "asynchronous-termination-abstraction",
                 "asynchronous-byzantine-agreement",
+                "poison-apple-blocking-queue",
+                "armonik-task-processing-1",
                 "disruptor-spmc",
                 "scalecube-self-electing-quorum",
                 "safra-asynchronous-termination",
@@ -82,17 +82,20 @@ def test_recommended_batches_and_promoted_tasks_are_exact() -> None:
                 "unreliable-failure-detector",
                 "cartesi-optimistic-batch-recovery",
                 "pingcap-collapse-rollbacks",
+                "pingcap-raft-merge",
                 "dfinity-people-parties",
                 "flexible-raft",
+                "raft-and-fsync",
                 "pull-raft",
-                "serverbox-task-scheduler",
-                "ubisoft-task-scheduler",
+                "pull-raft-variant-2",
                 "dfinity-ii-migration",
                 "authenticated-byzantine-broadcast",
                 "bookkeeper-ledger-recovery",
                 "bengal-stm-scheduler",
+                "byzantine-paxos-consistency-proof",
                 "snapshot-isolation-key-value-store",
                 "lamport-fast-mutual-exclusion",
+                "disk-paxos-hdisk-synod",
                 "saswap-succinct-atomic-swap",
                 "boulangerie-model-checker",
                 "pingcap-resolved-ts",

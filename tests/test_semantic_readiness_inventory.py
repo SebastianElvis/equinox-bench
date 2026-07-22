@@ -37,6 +37,18 @@ def test_semantic_readiness_inventory_is_exact_deterministic_output() -> None:
     )
 
 
+def test_calibration_policy_requires_protocol_mutant_discrimination() -> None:
+    module = _builder_module()
+    decisions = yaml.safe_load(
+        (ROOT / "registry" / "calibration-decisions.yaml").read_text(
+            encoding="utf-8"
+        )
+    )
+
+    assert "protocol_mutant_discrimination" in module.CALIBRATION_CHECKS
+    assert decisions["required_checks"] == list(module.CALIBRATION_CHECKS)
+
+
 def test_simple_report_selection_prefers_package_local_evidence() -> None:
     module = _builder_module()
     historical = {
@@ -200,8 +212,8 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         "evidence_incomplete": 5,
     }
     assert summary["semantic_blockers"] == {
-        "missing_observable_interface": 91,
-        "missing_finite_evaluation_dossier": 98,
+        "missing_observable_interface": 90,
+        "missing_finite_evaluation_dossier": 96,
         "missing_semantic_contract": 56,
     }
     assert summary["release_blockers"] == {}
@@ -227,9 +239,9 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     }
     assert lifecycle_summary["exact_source_identity"] == {
         "evaluator_infrastructure": 4,
-        "exact_config_pass": 75,
+        "exact_config_pass": 76,
         "legacy_pass_needs_exact_config_review": 9,
-        "not_run": 62,
+        "not_run": 61,
     }
     assert lifecycle_summary["source_diagnostic_disposition"] == {
         "clean": 111,
@@ -295,6 +307,12 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     smokers = records["cigarette-smokers-synchronization"]["lifecycle"]
     assert smokers["mechanical_binding"]["state"] == "exact"
     assert smokers["exact_source_identity"]["state"] == "exact_config_pass"
+    armonik = records["armonik-task-processing-1"]["lifecycle"]
+    assert armonik["mechanical_binding"]["state"] == "absent"
+    assert armonik["exact_source_identity"]["state"] == "exact_config_pass"
+    assert armonik["calibration"]["state"] == "not_started"
+    assert armonik["official_score"]["eligible"] is False
+    assert "mechanical_binding_not_exact" in armonik["official_score"]["blockers"]
     replacement_ids = {
         "byzantine-paxos-vote-proof",
         "cactus-double-buffer",

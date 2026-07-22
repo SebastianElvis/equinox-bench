@@ -17,11 +17,11 @@ summary:
     concurrent: 11
     distributed: 45
   by_group:
-    align_prompt_then_exact_direct_root: 6
-    config_binding_adapter_gap: 4
+    align_prompt_then_exact_direct_root: 2
+    config_binding_adapter_gap: 3
     operator_resolution_adapter_gap: 5
     retry_exact_configured_alias: 16
-    retry_exact_direct_root: 25
+    retry_exact_direct_root: 30
 recommended_batches:
 - priority: 1
   name: prompt_alignment_then_exact_direct_probe
@@ -42,24 +42,25 @@ recommended_batches:
 - priority: 3
   name: config_binding_adapter_audit
   task_ids:
-  - armonik-task-processing-1
   - two-phase-commit-btm
   - kafka-kraft-kip-853
   - kafka-kraft-kip-996
   reason: Resolve only recurrent parser/binding defects from immutable source and config evidence; do
     not synthesize replacements.
-  count: 4
+  count: 3
   by_domain:
-    distributed: 4
+    distributed: 3
   by_category:
     consensus_smr: 1
-    reconfiguration_topology_coordination: 2
+    reconfiguration_topology_coordination: 1
     transactions_storage_replication_consistency: 1
 - priority: 4
   name: exact_large_state_retries
   task_ids:
   - asynchronous-termination-abstraction
   - asynchronous-byzantine-agreement
+  - poison-apple-blocking-queue
+  - armonik-task-processing-1
   - disruptor-spmc
   - scalecube-self-electing-quorum
   - safra-asynchronous-termination
@@ -75,9 +76,12 @@ recommended_batches:
   - unreliable-failure-detector
   - cartesi-optimistic-batch-recovery
   - pingcap-collapse-rollbacks
+  - pingcap-raft-merge
   - dfinity-people-parties
   - flexible-raft
+  - raft-and-fsync
   - pull-raft
+  - pull-raft-variant-2
   - dfinity-ii-migration
   - authenticated-byzantine-broadcast
   - bookkeeper-ledger-recovery
@@ -101,18 +105,18 @@ recommended_batches:
   - unodb-olc-upsert-erase
   reason: Operator and config mappings are exact, but tracked probes already mostly timeout; retry only
     when a smaller upstream config is imported.
-  count: 41
+  count: 46
   by_domain:
-    concurrent: 10
-    distributed: 31
+    concurrent: 11
+    distributed: 35
   by_category:
     byzantine_agreement_broadcast: 6
-    concurrent_data_structures: 5
+    concurrent_data_structures: 6
     concurrent_transactions_misc: 1
-    consensus_smr: 6
+    consensus_smr: 8
     election_membership_clocks_snapshots_termination: 7
     mutual_exclusion_locks: 4
-    reconfiguration_topology_coordination: 3
+    reconfiguration_topology_coordination: 5
     transactions_storage_replication_consistency: 9
 tasks:
 - task_id: snapshot-isolation-key-value-store
@@ -504,13 +508,13 @@ tasks:
 - task_id: poison-apple-blocking-queue
   domain: concurrent
   category: concurrent_data_structures
-  surface_classification: partial_declared_surface_mentions
+  surface_classification: high_confidence_declared_surface
   source_bytes: 6143
   imported_config_count: 1
   textual_root_init_next: true
   configured_spec_alias_exact: false
   config_bindings_exact: true
-  group: align_prompt_then_exact_direct_root
+  group: retry_exact_direct_root
   prior_tracked_probes:
   - report: registry/declared-surface-broad-eighteenth1-v1.json
     outcome: timeout
@@ -545,12 +549,14 @@ tasks:
   imported_config_count: 1
   textual_root_init_next: true
   configured_spec_alias_exact: false
-  config_bindings_exact: false
-  group: config_binding_adapter_gap
-  prior_tracked_probes: []
+  config_bindings_exact: true
+  group: retry_exact_direct_root
+  prior_tracked_probes:
+  - report: registry/declared-surface-armonik-task-processing-1-exact-config-v1.json
+    outcome: pass
   adapter_diagnostics:
     configured_spec_alias: null
-    config_bindings: 'exported operator substitution target lacks one reachable definition: IsFiniteSet'
+    config_bindings: null
 - task_id: disruptor-spmc
   domain: concurrent
   category: concurrent_data_structures
@@ -850,13 +856,13 @@ tasks:
 - task_id: pingcap-raft-merge
   domain: distributed
   category: reconfiguration_topology_coordination
-  surface_classification: partial_declared_surface_mentions
+  surface_classification: high_confidence_declared_surface
   source_bytes: 19636
   imported_config_count: 4
   textual_root_init_next: true
   configured_spec_alias_exact: false
   config_bindings_exact: true
-  group: align_prompt_then_exact_direct_root
+  group: retry_exact_direct_root
   prior_tracked_probes:
   - report: registry/declared-surface-broad-nineteenth1-v1.json
     outcome: timeout
@@ -898,13 +904,13 @@ tasks:
 - task_id: raft-and-fsync
   domain: distributed
   category: consensus_smr
-  surface_classification: partial_declared_surface_mentions
+  surface_classification: high_confidence_declared_surface
   source_bytes: 25501
   imported_config_count: 1
   textual_root_init_next: true
   configured_spec_alias_exact: false
   config_bindings_exact: true
-  group: align_prompt_then_exact_direct_root
+  group: retry_exact_direct_root
   prior_tracked_probes:
   - report: registry/declared-surface-broad-twentieth1-v1.json
     outcome: timeout
@@ -932,13 +938,13 @@ tasks:
 - task_id: pull-raft-variant-2
   domain: distributed
   category: consensus_smr
-  surface_classification: partial_declared_surface_mentions
+  surface_classification: high_confidence_declared_surface
   source_bytes: 26733
   imported_config_count: 1
   textual_root_init_next: true
   configured_spec_alias_exact: false
   config_bindings_exact: true
-  group: align_prompt_then_exact_direct_root
+  group: retry_exact_direct_root
   prior_tracked_probes:
   - report: registry/declared-surface-broad-twentyfirst1-v1.json
     outcome: timeout

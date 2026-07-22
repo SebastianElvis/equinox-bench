@@ -15,7 +15,7 @@ source_diagnostic_dispositions:
   diagnostic_only: true
 calibration_decisions:
   path: registry/calibration-decisions.yaml
-  sha256: d61870ddb9294cb5dc60e5f232e50b397d0c89536e585ea6c5e8ba8547f168d8
+  sha256: 7aafc9f582c28ba26dac625c86ee6185cd0df8d15ffd66b1cc2de31f969a42e7
   accepted_requires_all_checks: true
 policy:
   basis: 'Committed HEAD package evidence only: imported oracle root, imported declared
@@ -35,8 +35,8 @@ summary:
     bounded_config_available: 51
     evidence_incomplete: 5
   semantic_blockers:
-    missing_observable_interface: 91
-    missing_finite_evaluation_dossier: 98
+    missing_observable_interface: 90
+    missing_finite_evaluation_dossier: 96
     missing_semantic_contract: 56
   release_blockers: {}
   lifecycle:
@@ -91,17 +91,17 @@ summary:
       high_resource_retry_pending: 16
     frontier_diagnostics:
       agent_error: 2
-      completed: 5
-      not_recorded: 143
+      completed: 6
+      not_recorded: 142
     mechanical_binding:
       absent: 56
       exact: 75
       present_unvalidated: 19
     exact_source_identity:
       evaluator_infrastructure: 4
-      exact_config_pass: 75
+      exact_config_pass: 76
       legacy_pass_needs_exact_config_review: 9
-      not_run: 62
+      not_run: 61
     calibration:
       not_started: 150
     replacement:
@@ -426,11 +426,25 @@ tasks:
         observable_state: missing
         init_next: missing
         constants_and_finite_config: missing
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
+      state: exact_config_pass
+      report:
+        path: registry/declared-surface-armonik-task-processing-1-exact-config-v1.json
+        sha256: 45e96737c938de3321378dbfa2cec7f058d13ff9fb88cf23360e71982389363c
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 6
+          distinct_states: 216
+          duration_seconds: 0.6924260010000012
+          states_generated: 1339
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 6
+          distinct_states: 216
+          duration_seconds: 0.702266542000018
+          states_generated: 1339
+          verdict: pass
       error_code: null
     calibration:
       state: not_started
@@ -444,7 +458,6 @@ tasks:
       eligible: false
       blockers:
       - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: asynchronous-byzantine-agreement
   domain: distributed
@@ -2917,13 +2930,12 @@ tasks:
       present: true
       path: breadth-tasks/cactus-double-buffer/observable-interface.yaml
     finite_evaluation_dossier:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/cactus-double-buffer/finite-evaluation-dossier.yaml
     semantic_contract: &id055
       present: true
       path: breadth-tasks/cactus-double-buffer/semantic-contract.yaml
-  semantic_blockers:
-  - missing_finite_evaluation_dossier
+  semantic_blockers: []
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
     contract is sufficient for candidate/oracle comparison.
@@ -8193,17 +8205,15 @@ tasks:
         local_path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist_remove_mark_livelock.cfg
         sha256: c2959d62c6abd3014943344e459ccbdb0d401b15128aeaec69727ffd79fa519e
     observable_interface:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/observable-interface.yaml
     finite_evaluation_dossier:
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/finite-evaluation-dossier.yaml
     semantic_contract: &id151
       present: true
       path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/semantic-contract.yaml
-  semantic_blockers:
-  - missing_observable_interface
-  - missing_finite_evaluation_dossier
+  semantic_blockers: []
   release_blockers: []
   next_action: Run a deterministic semantic smoke evaluation and audit whether the
     contract is sufficient for candidate/oracle comparison.
@@ -8247,8 +8257,20 @@ tasks:
       action: null
       audit: null
     frontier_diagnostics:
-      state: not_recorded
-      runs: []
+      state: completed
+      runs:
+      - agent: codex
+        model: gpt-5.6-sol
+        seed: 1
+        status: completed
+        termination_reason: completed
+        duration_seconds: 1050.051
+        tokens_used: 3726960
+        tool_calls: 29
+        candidate_present: true
+        report:
+          path: registry/frontier-diagnostic-minimalstdlib-lockfree-skiplist-reclamation-codex-seed1-v1.json
+          sha256: 97cab4b0e869e65b517fa3a6f4fbb4e45de038c437de8c36f8aafd7d70516d36
     mechanical_binding:
       state: exact
       contract: *id151
@@ -8969,6 +8991,18 @@ tasks:
         report:
           path: registry/frontier-diagnostic-nonblocking-atomic-commit-claude-seed1-v1.json
           sha256: f5adf3661b44ac036fb99443567b35ae3a14370946ac7240d40273057e2329ca
+      - agent: claude
+        model: claude-fable-5
+        seed: 1
+        status: completed
+        termination_reason: completed
+        duration_seconds: 1566.26
+        tokens_used: 2874246
+        tool_calls: 44
+        candidate_present: true
+        report:
+          path: registry/frontier-diagnostic-nonblocking-atomic-commit-claude-seed1-v2.json
+          sha256: f20f63ed8b804f67c209c27bda224f58facc88e67c2138c770702475bd76834b
       - agent: codex
         model: gpt-5.6-sol
         seed: 1
