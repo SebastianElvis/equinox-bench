@@ -16,9 +16,9 @@ evidence:
     path: breadth-tasks/kame-chunk-recycle-microscopic/semantic-small.cfg
     sha256: c22c0359ad3f1a364fd4870245e21951b40b621470a91a0be641603829814d28
   gold_report:
-    path: registry/declared-surface-gold-probe-smallest10-v5.json
-    sha256: fa77413e977bd74b24b06c514ee0abda97039c3a015945f47223b6a187991e0a
-    probe_version: declared-surface-smallest10-v5
+    path: breadth-tasks/kame-chunk-recycle-microscopic/exact-source-identity.json
+    sha256: cca5d45799de0af98fc0010ae8b216f564771fd1aea43de3a52254329ae30171
+    probe_version: declared-surface-kame-chunk-recycle-exact-config-v1
 upstream:
   repository: https://github.com/northriv/KAME
   commit: 0cd6abf5a65baa5d99267e6cb7b268e0a120dccc
@@ -71,14 +71,14 @@ execution:
       states_generated: 12539
       distinct_states: 3922
       depth: 19
-      duration_seconds: 0.8619993339999894
+      duration_seconds: 0.8405707510000866
     candidate_behavior_in_oracle:
       verdict: pass
       exhaustive: true
       states_generated: 12539
       distinct_states: 3922
       depth: 19
-      duration_seconds: 0.8174892499999942
+      duration_seconds: 0.8101497919999474
 claims:
   bounded_bidirectional_equivalence: true
   unbounded_equivalence: false

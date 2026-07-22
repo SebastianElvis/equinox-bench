@@ -1608,6 +1608,9 @@ the entire benchmark is finished.
   is byte-identical to its frozen report and passes the reusable source/config
   validation. No source, transition, contract, or finite scope changed; dossier
   and lifecycle regeneration remain pending.
+- [x] Rebuild the KAME recycle finite dossier from the committed local identity
+  and refresh the global dossier audit. Only this task dossier changes; its
+  exact 3,922-state evidence is now task-local. Lifecycle refresh remains next.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,
