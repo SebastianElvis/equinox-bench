@@ -13,7 +13,8 @@ DECLARATION_ITEM = re.compile(
     r"^([A-Za-z_][A-Za-z0-9_]*)(?:\s*\(([^()]*)\))?$"
 )
 DEFINITION = re.compile(
-    r"^([A-Za-z][A-Za-z0-9_]*)[ \t]*(?:\((.*?)\))?[ \t]*=="
+    r"^(?:ASSUMPTION[ \t]+)?([A-Za-z][A-Za-z0-9_]*)"
+    r"[ \t]*(?:\((.*?)\))?[ \t]*=="
 )
 SIGNATURE = re.compile(r"^([A-Za-z][A-Za-z0-9_]*)(?:\((.*)\))?$")
 

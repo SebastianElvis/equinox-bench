@@ -19,6 +19,7 @@ OUTPUT = PACKAGE / "calibration-evidence.yaml"
 SCRIPT = Path(__file__).resolve()
 MANIFEST = PACKAGE / "breadth-task.yaml"
 CONTRACT = PACKAGE / "semantic-contract.yaml"
+INTERFACE = PACKAGE / "observable-interface.yaml"
 CONFIG = PACKAGE / "semantic-small.cfg"
 IDENTITY = ROOT / "registry/declared-surface-armonik-task-processing-1-exact-config-v1.json"
 ACTION = PACKAGE / "action-reachability.json"
@@ -61,6 +62,7 @@ def header(value: dict[str, Any], label: str) -> None:
 def build() -> dict[str, Any]:
     manifest = load_yaml(MANIFEST)
     contract = load_yaml(CONTRACT)
+    interface = load_yaml(INTERFACE)
     identity_report = load_json(IDENTITY)
     action = load_json(ACTION)
     positive = load_json(POSITIVE)
@@ -86,6 +88,13 @@ def build() -> dict[str, Any]:
         "oracle_init_operator_path": ["Init"], "oracle_next_operator_path": ["Next"],
     }:
         raise ValueError("promoted semantic contract differs")
+    if (interface.get("task_id") != TASK_ID
+            or interface.get("generation") != "fail_closed_prompt_surface_v1"
+            or interface.get("interface", {}).get("constants") != ["Task"]
+            or interface.get("interface", {}).get("variables") != ["taskState"]
+            or interface.get("interface", {}).get("actions") != []
+            or len(interface.get("interface", {}).get("operators", [])) != 32):
+        raise ValueError("task-local observable interface differs")
     config_text = CONFIG.read_text(encoding="utf-8")
     if config_text != "CONSTANTS\n    Task = {t, u, v}\n    IsDenumerableSet <- IsFiniteSet\n":
         raise ValueError("promoted finite config differs")
@@ -145,7 +154,8 @@ def build() -> dict[str, Any]:
         "exact_finite_config": {"state": "pass", "evidence": {
             "config": ref(CONFIG), "scope": config_text.rstrip()}},
         "observable_state_binding": {"state": "pass", "evidence": {
-            "contract": ref(CONTRACT), "constants": ["Task"], "variables": ["taskState"]}},
+            "contract": ref(CONTRACT), "interface": ref(INTERFACE),
+            "constants": ["Task"], "variables": ["taskState"]}},
         "init_next_binding": {"state": "pass", "evidence": {
             "contract": ref(CONTRACT), "init": ["Init"], "next": ["Next"]}},
         "constants_substitutions_and_constraints": {"state": "pass", "evidence": {

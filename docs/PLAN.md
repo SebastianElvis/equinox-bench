@@ -1557,6 +1557,12 @@ the entire benchmark is finished.
   graph. The dossier passes 9 of 12 checks but remains unaccepted because the
   pinned package has no designated mutant, unfair control, or alternate finite
   scope, and two reviews are missing.
+- [x] Generate ArmoniK's task-local observable interface from its exact combined
+  `Expose` sentence and two explicit prompt-local cross-references. The general
+  fail-closed parser now recognizes named `ASSUMPTION` definitions and records
+  32 uniquely resolved operator signatures with pinned source lines, hashes,
+  and immutable URLs. The required-API diagnostic passes without changing the
+  prompt or source.
 - [x] Extract and replay exact trace evidence for the cigarette-smokers anchor.
   The unchanged inherited source has 6 states and 12 labelled edges:
   `startSmoking` contributes 3 and `stopSmoking` contributes 9. Both required

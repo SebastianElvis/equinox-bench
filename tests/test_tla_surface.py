@@ -6,6 +6,7 @@ def test_parse_top_level_api_ignores_comments_strings_and_nested_modules() -> No
         b'''---- MODULE Solution ----
 CONSTANTS Nodes, Nil
 VARIABLES state, messages
+ASSUMPTION ModelAssumption == Nodes /= {}
 \\* Fake(x) == TRUE
 Text == "AlsoFake(y) == TRUE"
 Init == state = Nil
@@ -23,6 +24,7 @@ Next == \\E node \\in Nodes : Step(node, Nil)
     assert surface["variables"] == ["messages", "state"]
     assert surface["operators"] == [
         ("Init", 0),
+        ("ModelAssumption", 0),
         ("Next", 0),
         ("Step", 2),
         ("Text", 0),

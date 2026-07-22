@@ -28,7 +28,8 @@ OUTPUT = ROOT / "registry/observable-interface-generation-audit-v1.yaml"
 GENERATED_AT = "2026-07-21"
 SIGNATURE = re.compile(r"^([A-Za-z][A-Za-z0-9_]*)(?:\((.*)\))?$")
 DEFINITION = re.compile(
-    r"(?ms)^([A-Za-z][A-Za-z0-9_]*)[ \t]*(?:\((.*?)\))?[ \t]*=="
+    r"(?ms)^(?:ASSUMPTION[ \t]+)?([A-Za-z][A-Za-z0-9_]*)"
+    r"[ \t]*(?:\((.*?)\))?[ \t]*=="
 )
 HEADING = re.compile(r"(?m)^##[ \t]+(.+?)[ \t]*$")
 BULLET = re.compile(
@@ -38,6 +39,18 @@ CODE = re.compile(r"`([^`]+)`", re.DOTALL)
 EXPLICIT_OPERATOR_SENTENCE = re.compile(
     r"(?ms)^Expose (?:nullary|unary|binary) operators "
     r"(.*?)(?=^Expose (?:nullary|unary|binary) operators |^Auxiliary state|\Z)"
+)
+COMBINED_EXPOSE_SENTENCE = re.compile(
+    r"(?ms)^Expose constant `[^`]+`; variable `[^`]+`; operators "
+    r"(.*?); and[ \t\r\n]+the lifecycle-state[ \t\r\n]+and[ \t\r\n]+"
+    r"state-set names described above\."
+)
+LIFECYCLE_STATE_SENTENCE = re.compile(
+    r"(?ms)^The lifecycle states used at this refinement level are (.*?)\."
+)
+STATE_SET_SENTENCE = re.compile(
+    r"(?ms)^Use the exact variable `[^`]+`\..*?Expose the tuple "
+    r"(.*?)[ \t\r\n]+and[ \t\r\n]+the state sets (.*?)\."
 )
 
 ACTION_LABELS = {
@@ -178,6 +191,14 @@ def prompt_symbols(section: str) -> tuple[list[dict[str, Any]], list[dict[str, A
             raise ValueError(f"recognized_label_without_signatures:{label}")
         destination.extend(signature_record(value) for value in values)
     if not saw_recognized:
+        matches = list(COMBINED_EXPOSE_SENTENCE.finditer(section))
+        if len(matches) > 1:
+            raise ValueError("combined_expose_sentence_not_unique")
+        values = split_signatures(matches[0].group(1)) if matches else []
+        if values:
+            saw_recognized = True
+            operators.extend(signature_record(value) for value in values)
+    if not saw_recognized:
         matches = list(EXPLICIT_OPERATOR_SENTENCE.finditer(section))
         values = [
             value
@@ -207,6 +228,25 @@ def prompt_symbols(section: str) -> tuple[list[dict[str, Any]], list[dict[str, A
         [unique_actions[key] for key in sorted(unique_actions)],
         [unique_operators[key] for key in sorted(unique_operators)],
     )
+
+
+def cross_referenced_prompt_operators(
+    prompt: str, section: str
+) -> list[dict[str, Any]]:
+    """Resolve one exact prompt-local cross-reference without semantic inference."""
+    if not COMBINED_EXPOSE_SENTENCE.search(section):
+        return []
+    state_matches = list(LIFECYCLE_STATE_SENTENCE.finditer(prompt))
+    set_matches = list(STATE_SET_SENTENCE.finditer(prompt))
+    if len(state_matches) != 1 or len(set_matches) != 1:
+        raise ValueError("described_lifecycle_names_not_unique")
+    values = [
+        *split_signatures(state_matches[0].group(1)),
+        *split_signatures(set_matches[0].group(1)),
+        *split_signatures(set_matches[0].group(2)),
+    ]
+    records = {item["signature"]: item for item in map(signature_record, values)}
+    return [records[key] for key in sorted(records)]
 
 
 def operator_definitions(blob: bytes, module: dict[str, str]) -> list[dict[str, Any]]:
@@ -396,6 +436,13 @@ def task_record(
                 return record, None
         section, section_sha = observable_section(prompt_blob.decode("utf-8"))
         actions, operators = prompt_symbols(section)
+        referenced = cross_referenced_prompt_operators(
+            prompt_blob.decode("utf-8"), section
+        )
+        operators = {
+            item["signature"]: item for item in [*operators, *referenced]
+        }
+        operators = [operators[key] for key in sorted(operators)]
         modules = module_inventory(manifest, manifest_path)
         definitions = [
             definition

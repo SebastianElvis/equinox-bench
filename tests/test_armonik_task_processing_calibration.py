@@ -5,6 +5,8 @@ from pathlib import Path
 import yaml
 
 from tla_agent_bench.traces import TraceCorpus
+from tla_agent_bench.breadth import BreadthFileRole, BreadthTask
+from tla_agent_bench.breadth_eval import _required_api_diagnostic
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,6 +42,35 @@ def test_armonik_trace_corpus_is_fresh_and_machine_validated() -> None:
         "AssignTasks", "DiscardTasks", "FinalizeTasks", "ProcessTasks", "RegisterTasks",
         "ReleaseTasks", "StageTasks", "Terminating",
     }
+
+
+def test_armonik_observable_interface_matches_exact_prompt_and_source() -> None:
+    generator = load_script(
+        "scripts/build_observable_interface_audit.py", "armonik_interface_test"
+    )
+    path, content = generator.build_task_local_interface("armonik-task-processing-1")
+    assert path == "breadth-tasks/armonik-task-processing-1/observable-interface.yaml"
+    assert (ROOT / path).read_bytes() == content
+    interface = yaml.safe_load(content)
+    assert interface["generation"] == "fail_closed_prompt_surface_v1"
+    assert interface["interface"]["constants"] == ["Task"]
+    assert interface["interface"]["variables"] == ["taskState"]
+    assert interface["interface"]["actions"] == []
+    assert len(interface["interface"]["operators"]) == 32
+    assert all(item["immutable_url"].startswith("https://github.com/")
+               for item in interface["symbol_evidence"])
+
+    task = BreadthTask.model_validate(
+        yaml.safe_load((PACKAGE / "breadth-task.yaml").read_text(encoding="utf-8"))
+    )
+    modules = [
+        (PACKAGE / item.local_path, item.upstream_path)
+        for item in task.local_files
+        if item.role in {BreadthFileRole.ROOT, BreadthFileRole.DEPENDENCY,
+                         BreadthFileRole.EXTERNAL_DEPENDENCY}
+        and item.local_path.endswith(".tla")
+    ]
+    assert _required_api_diagnostic(task, PACKAGE, modules)["passed"] is True
 
 
 def test_armonik_replay_validates_all_expected_verdicts() -> None:
