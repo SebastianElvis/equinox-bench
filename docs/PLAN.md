@@ -1616,6 +1616,11 @@ the entire benchmark is finished.
   current-policy legacy reviews fall to five, and evaluator-infrastructure
   identities rise to five. Absent bindings remain 55; no calibration or
   official-score claim is made.
+- [x] Recheck ScaleCube static-lease election under current exact-config rules.
+  The unchanged source and finite configuration pass both directions with
+  792,348 generated states, 12,333 distinct states, and depth 10. The result is
+  diagnostic-only and null-scored; local identity and dossier promotion remain
+  mechanical follow-up work.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,
