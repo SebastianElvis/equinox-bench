@@ -16,9 +16,9 @@ evidence:
     path: breadth-tasks/ccf-multi-node-consistency/semantic-small.cfg
     sha256: 89b80da7160dd7d4d59a892126cf44875898b2059c8a53eba69e0147f874937a
   gold_report:
-    path: registry/declared-surface-configured-spec-first10-v1.json
-    sha256: 2b9f1ed4874820093e28bb99c9dadd01c52e589edbd8960c2e5b86bf438af2bf
-    probe_version: declared-surface-configured-spec-first10-v1
+    path: breadth-tasks/ccf-multi-node-consistency/exact-source-identity.json
+    sha256: ad636fc8e28c791f90f0cc8a5a575e1496e7eba993436f701f0fa0a8f33314c3
+    probe_version: declared-surface-ccf-multi-node-exact-config-v2
 upstream:
   repository: https://github.com/microsoft/CCF
   commit: ded6766afb0dbe0604f70a1e67c5ac29a158a162
@@ -90,7 +90,7 @@ finite_scope:
     \ = T_TxStatusReceived\n\n    CommittedStatus = S_CommittedStatus\n    InvalidStatus\
     \ = S_InvalidStatus"
 execution:
-  docker_image: tla-agent-bench:semantic-current
+  docker_image: sha256:63ec3d7da86974f6637a55bc2d79dc583123bb11b20437b6ee5ddad221b7b03e
   network: none
   sequential: true
   reported_limits:
@@ -102,14 +102,14 @@ execution:
       states_generated: 5442490
       distinct_states: 1546226
       depth: 15
-      duration_seconds: 54.84807140000004
+      duration_seconds: 54.228249774999995
     candidate_behavior_in_oracle:
       verdict: pass
       exhaustive: true
       states_generated: 5442490
       distinct_states: 1546226
       depth: 15
-      duration_seconds: 55.145842525000035
+      duration_seconds: 55.22734298400002
 claims:
   bounded_bidirectional_equivalence: true
   unbounded_equivalence: false

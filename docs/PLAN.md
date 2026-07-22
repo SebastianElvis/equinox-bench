@@ -1702,6 +1702,10 @@ the entire benchmark is finished.
   1,546,226 distinct states at depth 15 in about 54--55 seconds. The prior
   infrastructure result is resolved; the new report remains diagnostic-only
   and null-scored until full calibration.
+- [x] Promote the CCF exact pass into its task package and rebuild its finite
+  evaluation dossier. The task-local identity is byte-identical to the strict
+  committed report and pins the same graph in both directions. No upstream
+  source or finite scope changes, and official correctness remains unset.
 - [x] Mechanically bind the Alexander dual-write/vector-clock task from its
   pinned upstream root and exact configuration. Both behavioral directions
   exhaust 526 generated and 201 distinct states at depth 17. No transition,
