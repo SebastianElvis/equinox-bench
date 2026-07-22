@@ -1556,6 +1556,15 @@ registry is authoritative for provenance.
   8 CPUs, and 16 GiB unchanged. Run both frontier systems under this profile
   before freezing the official schedule. Token use remains a secondary
   efficiency metric and simple evaluation remains diagnostic only.
+- [x] Complete the 20-million-token Fable 5 rerun on nonblocking atomic commit.
+  The agent finishes normally in 1,566.26 seconds using 2,874,246 measured
+  tokens and 44 tool calls, far below every generation limit. Its candidate is
+  SANY-clean. Exact bounded comparison accepts all upstream behavior in the
+  candidate, but rejects candidate behavior after a four-step witness because
+  the candidate permits an extra coordinator-abort transition. This is a real
+  completed-agent semantic failure, not a resource failure. It remains an
+  early diagnostic and contributes no official score. Full evidence is in
+  `docs/calibration/nonblocking-atomic-commit-fable-seed1-20m.md`.
 - [x] Build the first fail-closed calibration evidence dossier for Cactus
   double buffer. An unchanged upstream TLC run exhausts 4,904 distinct states
   at depth 48 and reaches all three upstream assertions. Seven mechanical
