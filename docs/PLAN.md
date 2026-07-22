@@ -1620,6 +1620,14 @@ registry is authoritative for provenance.
   hidden-safety gate without adding a predicate, transition, constant, or
   finite scope. Full robustness and two independent reviews still block task
   acceptance.
+- [x] Promote `minimalstdlib-lockfree-skiplist-reclamation` into task-local
+  semantic packaging. Its local identity file is byte-identical to the frozen
+  passing registry report. The observable interface and finite dossier are
+  generated mechanically from the unchanged pinned source and exact upstream
+  configuration. Both identity directions exhaust 40,096 generated and 12,487
+  distinct states at depth 55. The five upstream configurations remain
+  unchanged. Action traces, mutants, candidate-facing safety and liveness,
+  robustness, and independent reviews remain explicit calibration TODOs.
 - [x] A post-attestation provider transport failure was excluded and rerun in
   the same seed slot.
 - [x] First artifact-only frontier semantic smoke evaluation completed before

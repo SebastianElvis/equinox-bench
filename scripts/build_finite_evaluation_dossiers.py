@@ -418,6 +418,19 @@ def committed_generated_dossiers() -> set[str]:
     return generated
 
 
+def matching_committed_identity_reports(
+    task_id: str,
+    report_content: bytes,
+    paths: list[str],
+) -> list[str]:
+    """Return committed passing reports that are byte-identical to a promoted copy."""
+    return [
+        path
+        for path, _report, _record, content in passing_records(paths).get(task_id, [])
+        if content == report_content
+    ]
+
+
 def build_task_local_dossier(task_id: str) -> tuple[str, bytes]:
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", task_id):
         raise ValueError("task_id must be a normalized benchmark identifier")
@@ -426,10 +439,22 @@ def build_task_local_dossier(task_id: str) -> tuple[str, bytes]:
     package = f"breadth-tasks/{task_id}"
     contract_path = f"{package}/semantic-contract.yaml"
     report_path = f"{package}/exact-source-identity.json"
-    for required in (contract_path, report_path):
-        if required not in tracked:
-            raise ValueError(f"{task_id}: committed input is missing: {required}")
-    report_content = git_blob(report_path)
+    if contract_path not in tracked:
+        raise ValueError(f"{task_id}: committed input is missing: {contract_path}")
+    try:
+        report_content = git_blob(report_path)
+    except subprocess.CalledProcessError:
+        destination = ROOT / report_path
+        if not destination.is_file() or destination.is_symlink():
+            raise ValueError(f"{task_id}: task-local identity is missing: {report_path}")
+        report_content = destination.read_bytes()
+        matches = matching_committed_identity_reports(task_id, report_content, paths)
+        if len(matches) != 1:
+            raise ValueError(
+                f"{task_id}: uncommitted task-local identity must be byte-identical "
+                "to one committed passing registry report"
+            )
+        tracked.add(report_path)
     report = mapping(json.loads(report_content), label=f"{task_id}: exact identity")
     records = report.get("tasks")
     if not isinstance(records, list) or len(records) != 1:

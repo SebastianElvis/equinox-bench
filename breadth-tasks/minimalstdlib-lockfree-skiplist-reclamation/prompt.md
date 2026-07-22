@@ -127,7 +127,7 @@ idle. The remove-only checks require bottom removal and all remove operations
 to finish, and reject an execution that remains forever in the remove-mark
 phase.
 
-## Observable interface
+## Observable Interface
 
 Expose constants `Keys`, `Threads`, `Cpus`, `MaxLevels`, `MaxRetryTicks`,
 `MaxEpoch`, `EpochLag`, and `MaxReadDepth`. Expose variables `present`, `tomb`,

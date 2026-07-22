@@ -35,6 +35,10 @@ BULLET = re.compile(
     r"(?ms)^-[ \t]+([^:\n]+):[ \t]*(.*?)(?=^-[ \t]+[^:\n]+:|\Z)"
 )
 CODE = re.compile(r"`([^`]+)`", re.DOTALL)
+EXPLICIT_OPERATOR_SENTENCE = re.compile(
+    r"(?ms)^Expose (?:nullary|unary|binary) operators "
+    r"(.*?)(?=^Expose (?:nullary|unary|binary) operators |^Auxiliary state|\Z)"
+)
 
 ACTION_LABELS = {
     "action",
@@ -173,6 +177,16 @@ def prompt_symbols(section: str) -> tuple[list[dict[str, Any]], list[dict[str, A
         if not values:
             raise ValueError(f"recognized_label_without_signatures:{label}")
         destination.extend(signature_record(value) for value in values)
+    if not saw_recognized:
+        matches = list(EXPLICIT_OPERATOR_SENTENCE.finditer(section))
+        values = [
+            value
+            for match in matches
+            for value in split_signatures(match.group(1))
+        ]
+        if values:
+            saw_recognized = True
+            operators.extend(signature_record(value) for value in values)
     if not saw_recognized:
         raise ValueError("no_explicit_action_or_operator_labels")
     for kind, records in (("action", actions), ("operator", operators)):
@@ -341,7 +355,12 @@ def generator_owned_interface(blob: bytes) -> bool:
     )
 
 
-def task_record(task_id: str, paths: set[str]) -> tuple[dict[str, Any], bytes | None]:
+def task_record(
+    task_id: str,
+    paths: set[str],
+    *,
+    prompt_blob_override: bytes | None = None,
+) -> tuple[dict[str, Any], bytes | None]:
     package = f"breadth-tasks/{task_id}"
     contract_path = f"{package}/semantic-contract.yaml"
     manifest_path = f"{package}/breadth-task.yaml"
@@ -359,7 +378,11 @@ def task_record(task_id: str, paths: set[str]) -> tuple[dict[str, Any], bytes | 
         prompt_path = resolve_head_path(
             f"{package}/{manifest['prompt_path']}", paths
         )
-        prompt_blob = head_blob(prompt_path)
+        prompt_blob = (
+            prompt_blob_override
+            if prompt_blob_override is not None
+            else head_blob(prompt_path)
+        )
         if existing_path in paths:
             existing_blob = head_blob(existing_path)
             if not generator_owned_interface(existing_blob):
@@ -458,6 +481,40 @@ def task_record(task_id: str, paths: set[str]) -> tuple[dict[str, Any], bytes | 
         return record, None
 
 
+def build_task_local_interface(task_id: str) -> tuple[str, bytes]:
+    """Build one interface while allowing only a heading-case worktree edit."""
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", task_id):
+        raise ValueError("task_id must be a normalized benchmark identifier")
+    paths = head_paths()
+    package = f"breadth-tasks/{task_id}"
+    manifest_path = f"{package}/breadth-task.yaml"
+    contract_path = f"{package}/semantic-contract.yaml"
+    for required in (manifest_path, contract_path):
+        if required not in paths:
+            raise ValueError(f"{task_id}: committed input is missing: {required}")
+    manifest = yaml.safe_load(head_blob(manifest_path).decode("utf-8"))
+    prompt_path = resolve_head_path(f"{package}/{manifest['prompt_path']}", paths)
+    committed_prompt = head_blob(prompt_path)
+    worktree_prompt = (ROOT / prompt_path).read_bytes()
+    normalized_prompt = committed_prompt.replace(
+        b"## Observable interface\n", b"## Observable Interface\n"
+    )
+    if worktree_prompt not in (committed_prompt, normalized_prompt):
+        raise ValueError(
+            f"{task_id}: task-local mode permits only Observable Interface heading case normalization"
+        )
+    record, content = task_record(
+        task_id,
+        paths,
+        prompt_blob_override=worktree_prompt,
+    )
+    if record.get("classification") != "automatic_exact" or content is None:
+        raise ValueError(
+            f"{task_id}: interface generation failed closed: {record.get('reason')}"
+        )
+    return f"{package}/observable-interface.yaml", content
+
+
 def build() -> tuple[dict[str, Any], dict[str, bytes]]:
     paths = head_paths()
     task_ids = sorted(
@@ -508,10 +565,25 @@ def render_audit(audit: dict[str, Any]) -> bytes:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument(
+        "--task-id",
+        help="build only one task-local interface without refreshing the global audit",
+    )
     parser.add_argument("--write-interfaces", action="store_true")
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--check-interfaces", action="store_true")
     args = parser.parse_args(argv)
+    if args.task_id:
+        if args.output != OUTPUT or args.write_interfaces or args.check_interfaces:
+            raise SystemExit("--task-id cannot be combined with global output options")
+        path, content = build_task_local_interface(args.task_id)
+        destination = ROOT / path
+        if args.check:
+            if not destination.is_file() or destination.read_bytes() != content:
+                raise SystemExit(f"observable interface is stale: {path}")
+            return 0
+        destination.write_bytes(content)
+        return 0
     audit, outputs = build()
     output = args.output if args.output.is_absolute() else ROOT / args.output
     rendered = render_audit(audit)
