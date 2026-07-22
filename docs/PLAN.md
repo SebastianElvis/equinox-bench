@@ -1656,6 +1656,12 @@ the entire benchmark is finished.
   comparison wrapper, so exact source identity is not assessable. The report is
   evaluator infrastructure, not a semantic mismatch or model score. Replace
   this slot unless a general sound adapter can preserve the upstream behavior.
+- [x] Probe the four-processor Dijkstra mutex wrapper and stop at the same
+  inherited-variable infrastructure boundary as CCF. Root `MC.tla` inherits
+  `b`, `c`, `k`, `pc`, and `temp`; the current text-only root check cannot
+  certify them, so no behavioral comparison or semantic verdict is recorded.
+  The general module-closure adapter is active work; no local declaration is
+  added to the upstream model.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,
