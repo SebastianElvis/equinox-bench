@@ -1697,6 +1697,11 @@ the entire benchmark is finished.
 - [x] Rebuild the network-disabled evaluator from committed source after the
   inherited-state, numeric-module, and source-closure fixes. Both local tags
   now resolve to image digest `sha256:63ec3d7da86974f6637a55bc2d79dc583123bb11b20437b6ee5ddad221b7b03e`.
+- [x] Recheck CCF multi-node consistency on the rebuilt evaluator. Both exact
+  behavioral directions now pass, each exhausting 5,442,490 generated and
+  1,546,226 distinct states at depth 15 in about 54--55 seconds. The prior
+  infrastructure result is resolved; the new report remains diagnostic-only
+  and null-scored until full calibration.
 - [x] Mechanically bind the Alexander dual-write/vector-clock task from its
   pinned upstream root and exact configuration. Both behavioral directions
   exhaust 526 generated and 201 distinct states at depth 17. No transition,
