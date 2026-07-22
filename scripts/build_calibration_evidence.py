@@ -152,6 +152,102 @@ def validate_positive_trace_basis(
     }
 
 
+def validate_negative_trace_basis(
+    task_id: str,
+    path: Path,
+    positive_path: Path,
+    required_actions: list[str],
+) -> tuple[bool, dict[str, Any]]:
+    negative = load_json(path)
+    positive = load_json(positive_path)
+    graph = positive.get("projected_graph", {})
+    states = {item["state_id"]: item["values"] for item in graph.get("states", [])}
+    initials = set(graph.get("initial_state_ids", []))
+    edges = {
+        (item["from_state_id"], item["action"], item["to_state_id"])
+        for item in graph.get("edges", [])
+    }
+    traces = negative.get("negative_traces", [])
+    covered: set[str] = set()
+    valid = len(traces) >= 20
+    for trace in traces:
+        steps = trace.get("steps", [])
+        rejection = trace.get("expected_rejection", {})
+        invalid_index = rejection.get("step_index")
+        if (
+            not steps
+            or invalid_index != len(steps) - 1
+            or trace.get("initial_state_id") not in initials
+            or steps[0].get("from_state_id") != trace.get("initial_state_id")
+        ):
+            valid = False
+            break
+        previous = trace["initial_state_id"]
+        for index, step in enumerate(steps):
+            edge = (
+                step.get("from_state_id"),
+                step.get("action"),
+                step.get("to_state_id"),
+            )
+            if (
+                step.get("from_state_id") != previous
+                or step.get("post") != states.get(step.get("to_state_id"))
+                or (index < invalid_index and edge not in edges)
+                or (index == invalid_index and edge in edges)
+            ):
+                valid = False
+                break
+            previous = step["to_state_id"]
+        if not valid:
+            break
+        invalid = steps[invalid_index]
+        if (
+            rejection.get("source_state_id") != invalid["from_state_id"]
+            or rejection.get("action") != invalid["action"]
+            or rejection.get("invalid_target_state_id") != invalid["to_state_id"]
+        ):
+            valid = False
+            break
+        covered.add(invalid["action"])
+
+    provenance_ok = True
+    for ref in negative.get("provenance", {}).values():
+        relative = ref.get("path")
+        expected_hash = ref.get("sha256")
+        local = ROOT / relative if isinstance(relative, str) else None
+        if (
+            local is None
+            or not local.is_file()
+            or not isinstance(expected_hash, str)
+            or sha256(local) != expected_hash
+        ):
+            provenance_ok = False
+            break
+    coverage = negative.get("coverage", {})
+    passed = (
+        negative.get("task_id") == task_id
+        and negative.get("diagnostic_only") is True
+        and negative.get("official_pass", "missing") is None
+        and negative.get("claims", {}).get("each_prefix_is_an_exact_graph_path")
+        is True
+        and negative.get("claims", {}).get(
+            "each_designated_step_is_absent_from_exact_graph"
+        )
+        is True
+        and valid
+        and provenance_ok
+        and covered == set(required_actions)
+        and coverage.get("all_projected_actions_distinguished") is True
+        and set(coverage.get("actions", [])) == covered
+    )
+    return passed, {
+        "corpus": evidence_ref(path),
+        "trace_count": len(traces),
+        "distinguished_actions": sorted(covered),
+        "all_references_hash_validated": provenance_ok,
+    }
+
+
 def check(state: str, evidence: Any, reason: str | None = None) -> dict[str, Any]:
     result: dict[str, Any] = {"state": state, "evidence": evidence}
     if reason is not None:
@@ -203,6 +299,7 @@ def build(task_id: str) -> dict[str, Any]:
         "smoke": package / "source-smoke.json",
         "assertion_coverage": package / "upstream-assertion-coverage.json",
         "positive_traces": package / "projected-trace-basis.json",
+        "negative_traces": package / "negative-trace-basis.json",
         "property_audit": ROOT / "registry" / "upstream-property-audit-v1.yaml",
     }
     missing_files = [name for name, path in paths.items() if not path.is_file()]
@@ -279,6 +376,12 @@ def build(task_id: str) -> dict[str, Any]:
     )
     positive_trace_ok, positive_trace_evidence = validate_positive_trace_basis(
         task_id,
+        paths["positive_traces"],
+        required_actions,
+    )
+    negative_trace_ok, negative_trace_evidence = validate_negative_trace_basis(
+        task_id,
+        paths["negative_traces"],
         paths["positive_traces"],
         required_actions,
     )
@@ -379,17 +482,25 @@ def build(task_id: str) -> dict[str, Any]:
             None if action_ok else "one or more required source actions were not observed",
         ),
         "positive_and_negative_trace_discrimination": check(
-            "partial" if positive_trace_ok else "missing",
+            "partial" if positive_trace_ok and negative_trace_ok else (
+                "partial" if positive_trace_ok or negative_trace_ok else "missing"
+            ),
             {
                 "positive_trace_corpus": positive_trace_evidence,
-                "negative_trace_corpus": None,
+                "negative_trace_corpus": negative_trace_evidence,
+                "candidate_replay_binding": None,
             },
             (
-                "the exact positive trace corpus covers every source action, but no "
-                "machine-derived negative distinguishing corpus is bound"
-                if positive_trace_ok
-                else "the positive trace corpus failed validation and no negative corpus is bound"
+                "both trace corpora validate, but the candidate-facing replay adapter "
+                "has not been validated"
+                if positive_trace_ok and negative_trace_ok
+                else "both exact positive and machine-derived negative trace corpora must validate"
             ),
+        ),
+        "protocol_mutant_discrimination": check(
+            "missing",
+            {"retained_mutants": [], "machine_distinguishing_witnesses": []},
+            "no source-derived mutant suite with machine distinguishing witnesses is bound",
         ),
         "hidden_safety_properties": check(
             safety_state,

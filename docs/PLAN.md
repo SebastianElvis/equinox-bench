@@ -1575,8 +1575,15 @@ registry is authoritative for provenance.
   actions; the longest selected witness has depth 42. Every step is checked
   against the exact projected graph, every provenance hash is validated, and
   the projection is the complete source state rather than a lossy auxiliary
-  projection. The combined discrimination gate remains `partial` because a
-  machine-derived negative distinguishing corpus is still missing.
+  projection.
+- [x] Derive 20 Cactus near-miss negative traces mechanically from the exact
+  graph. Every prefix is a valid source path and each designated last step
+  targets the nearest projected state for which the same source/action edge is
+  absent. The corpus distinguishes all 12 source actions without changing the
+  protocol or finite scope. The combined discrimination gate remains
+  `partial` until the candidate-facing replay adapter is validated. The
+  separate requirement for at least 12 source-derived protocol mutants and
+  machine distinguishing witnesses also remains missing.
 - [x] A post-attestation provider transport failure was excluded and rerun in
   the same seed slot.
 - [x] First artifact-only frontier semantic smoke evaluation completed before

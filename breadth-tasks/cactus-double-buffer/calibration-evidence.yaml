@@ -146,9 +146,33 @@ checks:
         - WriterWriteDataLoop
         full_state_projection: true
         all_references_hash_validated: true
-      negative_trace_corpus: null
-    reason: the exact positive trace corpus covers every source action, but no machine-derived negative
-      distinguishing corpus is bound
+      negative_trace_corpus:
+        corpus:
+          path: breadth-tasks/cactus-double-buffer/negative-trace-basis.json
+          sha256: 719bd6921385938073c72dbbf0f2caba18fdace327476fc6d2e23a9b0cecc33a
+        trace_count: 20
+        distinguished_actions:
+        - ReaderAfterReadData
+        - ReaderCAS
+        - ReaderCASPrep
+        - ReaderCheckNewData
+        - ReaderLoadIndex
+        - ReaderOuterLoop
+        - ReaderReadDataLoop
+        - Terminating
+        - WriterAfterWriteData
+        - WriterLoadIdx
+        - WriterOuterLoop
+        - WriterWriteDataLoop
+        all_references_hash_validated: true
+      candidate_replay_binding: null
+    reason: both trace corpora validate, but the candidate-facing replay adapter has not been validated
+  protocol_mutant_discrimination:
+    state: missing
+    evidence:
+      retained_mutants: []
+      machine_distinguishing_witnesses: []
+    reason: no source-derived mutant suite with machine distinguishing witnesses is bound
   hidden_safety_properties:
     state: partial
     evidence:
@@ -196,6 +220,7 @@ summary:
   required_checks_complete: false
   missing_or_partial_checks:
   - positive_and_negative_trace_discrimination
+  - protocol_mutant_discrimination
   - hidden_safety_properties
   - liveness_and_fairness_when_applicable
   - constant_and_permutation_robustness
