@@ -1645,6 +1645,15 @@ registry is authoritative for provenance.
   exact scope and remain explicit coverage gaps; no wider impossibility claim
   is made. A shared negative-trace metadata alias bug was also fixed, and the
   dependent Cactus replay evidence was regenerated and revalidated.
+- [x] Bind skip-list safety and liveness to the exact identity candidate. The
+  candidate and source exhaust identical graphs for all five unchanged
+  upstream configurations; the largest has 1,011,937 distinct states. All four
+  configured invariants are exercised and pass. Three upstream fair liveness
+  cases pass. A fourth fairness-only case selects the existing source `Spec`
+  instead of `SpecFair`, keeps the exact constants, invariants, property, Init,
+  and Next, and produces matching temporal lassos for source and candidate.
+  This completes the candidate safety and liveness/fairness gates without
+  adding protocol behavior, predicates, constants, or scopes.
 - [x] A post-attestation provider transport failure was excluded and rerun in
   the same seed slot.
 - [x] First artifact-only frontier semantic smoke evaluation completed before
