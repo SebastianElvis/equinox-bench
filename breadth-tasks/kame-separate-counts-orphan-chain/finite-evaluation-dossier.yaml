@@ -16,9 +16,9 @@ evidence:
     path: breadth-tasks/kame-separate-counts-orphan-chain/semantic-small.cfg
     sha256: 8fc5e81e50626798da6479ac81b8515d3748b23a4695edba3075e07991b6d86a
   gold_report:
-    path: registry/declared-surface-gold-probe-smallest10-v3.json
-    sha256: 0ba30c70ec739ccd01764c5c78fcf5041608f2107a252e08c6eeeff84c58a942
-    probe_version: declared-surface-smallest10-v3
+    path: breadth-tasks/kame-separate-counts-orphan-chain/exact-source-identity.json
+    sha256: b49578acdcfe9435e24ee1029677501dd21dc31f996b5b3cad2bb47d2000c27e
+    probe_version: declared-surface-kame-separate-counts-orphan-chain-exact-config-v1
 upstream:
   repository: https://github.com/northriv/KAME
   commit: 0cd6abf5a65baa5d99267e6cb7b268e0a120dccc
@@ -56,9 +56,8 @@ upstream:
 finite_scope:
   config_text_sha256: 8fc5e81e50626798da6479ac81b8515d3748b23a4695edba3075e07991b6d86a
   source_config_sha256: 8654fac2bec74624b8dcf6988cf3b1e5837ba918c168580cf4964c185127f234
-  constants_only: "CONSTANTS\n    N1 = n1\n    N2 = n2\n    N3 = n3\n    NIL = nil\n\
-    \    AllowReown = TRUE\n    AllowLiveRemoval = FALSE\n    MaxGen = 1\n    MaxPush\
-    \ = 3"
+  constants_only: "CONSTANTS\n    N1 = n1\n    N2 = n2\n    N3 = n3\n    NIL = nil\n    AllowReown = TRUE\n    AllowLiveRemoval\
+    \ = FALSE\n    MaxGen = 1\n    MaxPush = 3"
 execution:
   docker_image: tla-agent-bench:semantic-current
   network: none

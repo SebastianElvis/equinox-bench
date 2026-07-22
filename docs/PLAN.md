@@ -1500,6 +1500,13 @@ the entire benchmark is finished.
   present-unvalidated, and 56 absent. The lifecycle also links the new Fable 5
   resource-limit diagnostic. Calibration remains `not_started` for all 150
   tasks.
+- [x] Promote the KAME separate-counts orphan-chain exact identity and extract
+  its first bounded semantic evidence without changing the upstream model or
+  scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,
+  and depth 14. All eight source `Next` actions are reachable. The package now
+  contains 20 positive traces and 20 negative traces mechanically selected
+  from absent final edges. This is diagnostic calibration evidence only;
+  safety, liveness, mutants, robustness, and reviews remain required.
 - [ ] Thirty public development tasks completed.
 - [ ] All 150 private scored tasks are calibration-ready and release-complete.
 - [ ] Final lineage deduplication and upstream-version accounting validated.
