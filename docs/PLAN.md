@@ -1584,6 +1584,13 @@ registry is authoritative for provenance.
   `partial` until the candidate-facing replay adapter is validated. The
   separate requirement for at least 12 source-derived protocol mutants and
   machine distinguishing witnesses also remains missing.
+- [x] Validate Cactus liveness through the candidate-facing module boundary.
+  The exact source identity candidate satisfies source-defined `Termination`
+  under the original `WF_vars(reader)` and `WF_vars(writer)` assumptions.
+  Removing both fairness assumptions, retaining only reader fairness, or
+  retaining only writer fairness produces the expected temporal lasso in all
+  three cases. The transition relation and finite scope are unchanged. This
+  completes the task's four required fairness/lasso cases.
 - [x] A post-attestation provider transport failure was excluded and rerun in
   the same seed slot.
 - [x] First artifact-only frontier semantic smoke evaluation completed before

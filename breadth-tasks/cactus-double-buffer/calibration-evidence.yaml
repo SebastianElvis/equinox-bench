@@ -200,7 +200,7 @@ checks:
       candidate_evaluator_binding: null
     reason: all upstream assertions are reached, but no candidate-facing hidden-safety binding is validated
   liveness_and_fairness_when_applicable:
-    state: missing
+    state: pass
     evidence:
       fairness_expressions:
       - WF_vars(reader)
@@ -208,8 +208,42 @@ checks:
       liveness_operators:
       - Termination
       configured_liveness_properties: []
-    reason: the source has fairness or liveness syntax, but no candidate-facing hidden liveness execution
-      has been validated
+      candidate_fairness_audit:
+        path: breadth-tasks/cactus-double-buffer/liveness-fairness-audit.json
+        sha256: 055dfedbd37ccdf13f98b704330226c191780a9e0f9bb976c1371c21d70f1bb2
+      cases:
+      - case_id: fair
+        specification: Spec
+        fairness:
+          reader: true
+          writer: true
+        expected: pass
+        verdict: pass
+        counterexample_kind: null
+      - case_id: no-fairness
+        specification: NoFairSpec
+        fairness:
+          reader: false
+          writer: false
+        expected: temporal_counterexample
+        verdict: temporal_counterexample
+        counterexample_kind: lasso
+      - case_id: reader-only
+        specification: ReaderFairSpec
+        fairness:
+          reader: true
+          writer: false
+        expected: temporal_counterexample
+        verdict: temporal_counterexample
+        counterexample_kind: lasso
+      - case_id: writer-only
+        specification: WriterFairSpec
+        fairness:
+          reader: false
+          writer: true
+        expected: temporal_counterexample
+        verdict: temporal_counterexample
+        counterexample_kind: lasso
   constant_and_permutation_robustness:
     state: missing
     evidence:
@@ -222,7 +256,6 @@ summary:
   - positive_and_negative_trace_discrimination
   - protocol_mutant_discrimination
   - hidden_safety_properties
-  - liveness_and_fairness_when_applicable
   - constant_and_permutation_robustness
   independent_reviews_complete: false
   eligible_for_accepted_calibration_decision: false

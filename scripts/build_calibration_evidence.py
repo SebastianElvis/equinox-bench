@@ -300,6 +300,7 @@ def build(task_id: str) -> dict[str, Any]:
         "assertion_coverage": package / "upstream-assertion-coverage.json",
         "positive_traces": package / "projected-trace-basis.json",
         "negative_traces": package / "negative-trace-basis.json",
+        "liveness_audit": package / "liveness-fairness-audit.json",
         "property_audit": ROOT / "registry" / "upstream-property-audit-v1.yaml",
     }
     missing_files = [name for name, path in paths.items() if not path.is_file()]
@@ -438,6 +439,46 @@ def build(task_id: str) -> dict[str, Any]:
         if item.get("kind") == "property"
     ]
     liveness_applicable = bool(fairness or liveness_operators)
+    liveness_audit = load_json(paths["liveness_audit"])
+    liveness_refs_ok = True
+    for name, ref in liveness_audit.get("provenance", {}).items():
+        if name == "toolchain":
+            continue
+        relative = ref.get("path")
+        expected_hash = ref.get("sha256")
+        local = ROOT / relative if isinstance(relative, str) else None
+        if (
+            local is None
+            or not local.is_file()
+            or not isinstance(expected_hash, str)
+            or sha256(local) != expected_hash
+        ):
+            liveness_refs_ok = False
+            break
+    liveness_cases = liveness_audit.get("cases", [])
+    liveness_audit_ok = (
+        liveness_audit.get("task_id") == task_id
+        and liveness_audit.get("diagnostic_only") is True
+        and liveness_audit.get("official_pass", "missing") is None
+        and liveness_refs_ok
+        and liveness_audit.get("provenance", {}).get("toolchain", {}).get(
+            "tla_tools_sha256"
+        )
+        == "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88"
+        and liveness_audit.get("policy", {}).get("transition_relation_changed")
+        is False
+        and liveness_audit.get("policy", {}).get("finite_scope_changed") is False
+        and liveness_audit.get("policy", {}).get("fairness_variants_only") is True
+        and len(liveness_cases) == 4
+        and all(item.get("passed") is True for item in liveness_cases)
+        and sum(item.get("verdict") == "pass" for item in liveness_cases) == 1
+        and sum(
+            item.get("verdict") == "temporal_counterexample"
+            and item.get("counterexample_kind") == "lasso"
+            for item in liveness_cases
+        )
+        == 3
+    )
     checks = {
         "pinned_source_and_license": check(
             "pass" if pinned_ok else "missing",
@@ -517,15 +558,32 @@ def build(task_id: str) -> dict[str, Any]:
             safety_reason,
         ),
         "liveness_and_fairness_when_applicable": check(
-            "missing" if liveness_applicable else "not_applicable",
+            "pass" if liveness_applicable and liveness_audit_ok else (
+                "missing" if liveness_applicable else "not_applicable"
+            ),
             {
                 "fairness_expressions": fairness,
                 "liveness_operators": liveness_operators,
                 "configured_liveness_properties": configured_properties,
+                "candidate_fairness_audit": evidence_ref(paths["liveness_audit"]),
+                "cases": [
+                    {
+                        key: item.get(key)
+                        for key in (
+                            "case_id",
+                            "specification",
+                            "fairness",
+                            "expected",
+                            "verdict",
+                            "counterexample_kind",
+                        )
+                    }
+                    for item in liveness_cases
+                ],
             },
-            None if not liveness_applicable else (
-                "the source has fairness or liveness syntax, but no candidate-facing "
-                "hidden liveness execution has been validated"
+            None if not liveness_applicable or liveness_audit_ok else (
+                "the source has liveness syntax, but its candidate-facing fairness "
+                "audit is incomplete"
             ),
         ),
         "constant_and_permutation_robustness": check(
