@@ -66,7 +66,7 @@ def _write_terminal(result_root: Path, result: BreadthAgentRunResult) -> Path:
     return path
 
 
-def test_plan_defaults_to_committed_contract_mapped_scored_tasks(
+def test_simple_plan_defaults_to_all_committed_scored_tasks(
     tmp_path: Path,
 ) -> None:
     plan = plan_breadth_batch(
@@ -77,6 +77,7 @@ def test_plan_defaults_to_committed_contract_mapped_scored_tasks(
     )
 
     assert plan.committed_scored_task_count == 150
+    assert plan.selection_policy == "committed_scored_slate_all_tasks_diagnostic"
     # The count grows automatically as curators commit more mappings.
     assert plan.committed_contract_mapped_task_count >= 17
     assert plan.selected_task_count == 2
@@ -87,7 +88,37 @@ def test_plan_defaults_to_committed_contract_mapped_scored_tasks(
     assert all(slot.official_pass is None for slot in plan.slots)
 
 
-def test_plan_task_filter_uses_slate_order_and_rejects_unmapped(
+def test_simple_plan_selects_all_150_tasks_without_semantic_sidecars(
+    tmp_path: Path,
+) -> None:
+    plan = plan_breadth_batch(
+        result_root=tmp_path,
+        agent=AgentKind.CODEX,
+    )
+
+    assert plan.committed_scored_task_count == 150
+    assert plan.selected_task_count == 150
+    assert plan.slot_count == 150
+    assert len({slot.task_id for slot in plan.slots}) == 150
+    assert all(not slot.semantic_requested for slot in plan.slots)
+
+
+def test_semantic_plan_keeps_fail_closed_sidecar_selection(
+    tmp_path: Path,
+) -> None:
+    plan = plan_breadth_batch(
+        result_root=tmp_path,
+        agent=AgentKind.CODEX,
+        semantic=True,
+    )
+
+    assert plan.selection_policy == "committed_scored_slate_with_semantic_contract"
+    assert plan.selected_task_count == plan.committed_contract_mapped_task_count
+    assert plan.selected_task_count <= plan.committed_scored_task_count
+    assert all(slot.semantic_requested for slot in plan.slots)
+
+
+def test_plan_task_filter_uses_slate_order_and_semantic_rejects_unmapped(
     tmp_path: Path,
 ) -> None:
     plan = plan_breadth_batch(
@@ -103,11 +134,19 @@ def test_plan_task_filter_uses_slate_order_and_rejects_unmapped(
         "auxiliary-variable-lock",
     ]
 
-    with pytest.raises(ValueError, match="lack committed semantic contracts"):
+    simple = plan_breadth_batch(
+        result_root=tmp_path,
+        agent=AgentKind.CLAUDE,
+        task_ids=["standard-raft"],
+    )
+    assert [slot.task_id for slot in simple.slots] == ["standard-raft"]
+
+    with pytest.raises(ValueError, match="lack committed semantic contract/config"):
         plan_breadth_batch(
             result_root=tmp_path,
             agent=AgentKind.CLAUDE,
             task_ids=["standard-raft"],
+            semantic=True,
         )
 
 

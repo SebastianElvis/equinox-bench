@@ -45,6 +45,7 @@ from .registry import validate_allocation_registry
 from .results import summarize_jsonl
 from .sandbox import redact_result, score_in_docker
 from .scoring import score_task
+from .simple_milestone import score_simple_milestone
 from .toolchain import TlaToolchain, ToolchainUnavailable
 from .validation import ValidationFailure, validate_submission, validate_task_package
 
@@ -241,7 +242,10 @@ def _parser() -> argparse.ArgumentParser:
         "--task-id",
         action="append",
         default=[],
-        help="select one committed contract-mapped scored task; repeat as needed",
+        help=(
+            "select one committed scored task; repeat as needed; --semantic "
+            "requires committed contract/config sidecars"
+        ),
     )
     run_breadth_batch.add_argument(
         "--results",
@@ -252,7 +256,10 @@ def _parser() -> argparse.ArgumentParser:
     run_breadth_batch.add_argument(
         "--semantic",
         action="store_true",
-        help="run the task semantic sidecar after candidate generation",
+        help=(
+            "run the task semantic sidecar after candidate generation and "
+            "select only tasks with committed contract/config sidecars"
+        ),
     )
     run_breadth_batch.add_argument(
         "--wall-time-seconds",
@@ -316,6 +323,18 @@ def _parser() -> argparse.ArgumentParser:
 
     summarize_agents = sub.add_parser("summarize-agent-runs")
     summarize_agents.add_argument("results", type=Path)
+
+    score_simple = sub.add_parser("score-simple-milestone")
+    score_simple.add_argument("results", type=Path)
+    score_simple.add_argument(
+        "--batch",
+        action="append",
+        type=Path,
+        default=[],
+        help="authoritative breadth batch execution; repeat for multiple batches",
+    )
+    score_simple.add_argument("--threshold", type=float, default=0.4)
+    score_simple.add_argument("--output", type=Path)
 
     audit_traces = sub.add_parser("audit-traces")
     audit_traces.add_argument("task", type=Path)
@@ -559,6 +578,16 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "summarize-agent-runs":
             print(json.dumps(summarize_agent_runs(args.results), indent=2, sort_keys=True))
             return 0
+        if args.command == "score-simple-milestone":
+            result = score_simple_milestone(
+                args.results,
+                batch_paths=args.batch,
+                threshold=args.threshold,
+            )
+            text = dump_json(result, args.output)
+            if args.output is None:
+                print(text, end="")
+            return 0 if result.under_40_percent is True else 2
         if args.command == "audit-traces":
             audit = audit_trace_corpus(
                 args.task,

@@ -42,8 +42,9 @@ class BreadthBatchPlan(StrictModel):
     kind: Literal["breadth_agent_batch_plan"] = "breadth_agent_batch_plan"
     diagnostic_only: bool = True
     selection_policy: Literal[
-        "committed_scored_slate_with_semantic_contract"
-    ] = "committed_scored_slate_with_semantic_contract"
+        "committed_scored_slate_all_tasks_diagnostic",
+        "committed_scored_slate_with_semantic_contract",
+    ]
     execution_order: Literal["sequential"] = "sequential"
     slate_path: str
     slate_version: str
@@ -238,7 +239,12 @@ def plan_breadth_batch(
     task_ids: list[str] | None = None,
     semantic: bool = False,
 ) -> BreadthBatchPlan:
-    """Build a dry, resumable plan from committed contract-mapped tasks."""
+    """Build a dry, resumable plan from the committed scored slate.
+
+    Simple diagnostic runs include every scored task. Semantic runs remain
+    fail-closed and include only tasks with committed contract and config
+    sidecars.
+    """
 
     if limit is not None and limit < 1:
         raise ValueError("--limit must be positive")
@@ -263,29 +269,34 @@ def plan_breadth_batch(
         if task_id in known:
             raise ValueError(f"duplicate slate task_id: {task_id}")
         known[task_id] = row
+        if not _git_has(manifest):
+            raise ValueError(
+                f"scored task manifest is not committed: {manifest}"
+            )
         task_dir = str(PurePosixPath(manifest).parent)
-        required = [
-            manifest,
+        semantic_required = [
             f"{task_dir}/{SEMANTIC_CONTRACT}",
             f"{task_dir}/{SEMANTIC_CONFIG}",
         ]
-        if all(_git_has(path) for path in required):
+        if all(_git_has(path) for path in semantic_required):
             mapped.append(row)
 
     unknown = [task_id for task_id in task_ids if task_id not in known]
     if unknown:
         raise ValueError("unknown scored task ID(s): " + ", ".join(unknown))
-    mapped_ids = {row["task_id"] for row in mapped}
-    unavailable = [task_id for task_id in task_ids if task_id not in mapped_ids]
-    if unavailable:
-        raise ValueError(
-            "task ID(s) lack committed semantic contracts: "
-            + ", ".join(unavailable)
-        )
+    eligible = mapped if semantic else slate
+    if semantic:
+        mapped_ids = {row["task_id"] for row in mapped}
+        unavailable = [task_id for task_id in task_ids if task_id not in mapped_ids]
+        if unavailable:
+            raise ValueError(
+                "task ID(s) lack committed semantic contract/config sidecars: "
+                + ", ".join(unavailable)
+            )
     selected = (
-        [row for row in mapped if row["task_id"] in set(task_ids)]
+        [row for row in eligible if row["task_id"] in set(task_ids)]
         if task_ids
-        else mapped
+        else eligible
     )
     if limit is not None:
         selected = selected[:limit]
@@ -316,6 +327,11 @@ def plan_breadth_batch(
             )
 
     return BreadthBatchPlan(
+        selection_policy=(
+            "committed_scored_slate_with_semantic_contract"
+            if semantic
+            else "committed_scored_slate_all_tasks_diagnostic"
+        ),
         slate_path=_safe_repository_path(slate_path, label="slate"),
         slate_version=slate_version,
         committed_scored_task_count=len(slate),
