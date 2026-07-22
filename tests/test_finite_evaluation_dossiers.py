@@ -81,7 +81,7 @@ def test_audit_is_complete_and_fail_closed() -> None:
         "committed_dossier_pinned_history"
     )
     assert records["armonik-task-processing-1"]["selection_basis"] == (
-        "unique_committed_registry_report"
+        "committed_dossier_pinned_history"
     )
 
 
