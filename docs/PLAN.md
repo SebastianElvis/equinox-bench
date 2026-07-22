@@ -1628,6 +1628,11 @@ the entire benchmark is finished.
 - [x] Rebuild the ScaleCube finite dossier from its committed local identity and
   refresh the global dossier audit. Only this task dossier changes and now
   records the exact 12,333-state evidence. Lifecycle refresh remains next.
+- [x] Recheck poison-pill blocking queue under current exact-config semantics.
+  Both directions exhaust 5,005,559 generated and 977,598 distinct states at
+  depth 15 under the unchanged upstream scope. The source-grounded configured-
+  specification adapter succeeds; the report remains diagnostic-only and
+  null-scored. Task-local identity and dossier promotion remain follow-up work.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,
