@@ -31,6 +31,14 @@ def test_simple_pilot_is_exact_hash_rank_sample() -> None:
     assert len({task_id for _, task_id in observed}) == 5
     assert pilot["decision_rule"]["failures_required_per_agent"] == 4
     assert pilot["accepted_override"]["maximum_passes_per_agent"] == 2
+    assert pilot["substitute_agent"] == {
+        "authorized_after_fable_capacity_failure": True,
+        "agent": "claude",
+        "requested_model_alias": "sonnet",
+        "resolved_model": "claude-sonnet-5",
+        "acceptance_boundary": "at_or_below_40_percent",
+        "note": pilot["substitute_agent"]["note"],
+    }
 
 
 def test_recorded_codex_result_matches_frozen_sample() -> None:

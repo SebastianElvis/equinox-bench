@@ -520,6 +520,12 @@ original frozen four-failure rule and this post-result acceptance override.
 This changes the milestone boundary to at most 40%; it does not change the
 reported 2/5 result or justify a claim strictly below 40%.
 
+Fable 5 returned only zero-token provider-capacity errors. The benchmark owner
+therefore authorized Claude Code with the strongest available non-Fable model
+for this first milestone. The local alias `sonnet` resolved to
+`claude-sonnet-5` before any substitute-model verdict was observed. Fable
+remains a future rerun and is not represented by the substitute score.
+
 Agent execution, evaluator execution, and score aggregation use separate
 interfaces. The batch runner selects an evaluator by stable name, such as
 `simple` or `semantic`; evaluator plugins consume a candidate package and emit
@@ -2402,6 +2408,10 @@ sharing private scored lineages.
   strict below-40% claim.
 - [ ] Rerun the five sampled Claude Code + Fable 5 slots after provider
   capacity returns. The first calls produced zero tokens and are excluded.
+- [x] Freeze Claude Code + Sonnet 5 as the owner-authorized substitute for the
+  first rudimentary milestone before any Sonnet task verdict was observed.
+- [ ] Complete the same five sampled tasks with Claude Code + Sonnet 5 and
+  accept at most two passes out of five.
 - [x] Freeze a deterministic five-task extension after the Codex v1 result was
   exactly 40%. The combined ten-task result is below 40% only with at most
   three passes. The extension uses SHA ranks six through ten from the same

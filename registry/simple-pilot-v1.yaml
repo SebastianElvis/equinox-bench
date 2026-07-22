@@ -29,6 +29,15 @@ agents:
     model: gpt-5.6-sol
   - agent: claude
     model: claude-fable-5
+substitute_agent:
+  authorized_after_fable_capacity_failure: true
+  agent: claude
+  requested_model_alias: sonnet
+  resolved_model: claude-sonnet-5
+  acceptance_boundary: at_or_below_40_percent
+  note: >-
+    The benchmark owner authorized a non-Fable model for the first rudimentary
+    milestone. Fable's zero-token provider-capacity attempts remain excluded.
 tasks:
   - task_id: yoyo-election-all-graphs
     rank_sha256: 0098e86e837ceb23200f2413f9e45f16968efef50ff96617152cc093bd3195d5
