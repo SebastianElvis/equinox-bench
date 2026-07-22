@@ -1706,6 +1706,11 @@ the entire benchmark is finished.
   evaluation dossier. The task-local identity is byte-identical to the strict
   committed report and pins the same graph in both directions. No upstream
   source or finite scope changes, and official correctness remains unset.
+- [x] Retry Dijkstra four-process mutex after the inherited-state fix. SANY now
+  accepts both generated wrappers, proving the earlier adapter blocker is
+  resolved, but both directions reach the unchanged 60-second limit while TLC
+  is still exploring. This is a neutral timeout with no semantic or official
+  verdict; the allowed 120-second infrastructure retry is running.
 - [x] Mechanically bind the Alexander dual-write/vector-clock task from its
   pinned upstream root and exact configuration. Both behavioral directions
   exhaust 526 generated and 201 distinct states at depth 17. No transition,
