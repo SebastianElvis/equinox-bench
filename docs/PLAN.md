@@ -1576,6 +1576,11 @@ the entire benchmark is finished.
   current task-local identity, dossier, source closure, trace bases, image, and
   TLA+ JAR hashes. Mutants, source properties, robustness, and reviews remain
   separate pending gates; official correctness stays null.
+- [x] Recheck the fixed asyncio canceled-waiter task under the current
+  exact-config policy. Both behavioral directions exhaust 324 generated and
+  116 distinct states at depth 7 under the unchanged upstream configuration.
+  The diagnostic exact pass is frozen with `official_pass: null`; task-local
+  identity and dossier promotion remain mechanical follow-up work.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,
