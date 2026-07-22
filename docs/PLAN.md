@@ -547,6 +547,15 @@ errors. Two failures are not enough for the at-most-40% early decision; one
 more distinct valid failure is required. Retry after the official Claude API
 and Claude Code status returns from degraded performance.
 
+#### Fresh random Sonnet 5 pilot
+
+At the benchmark owner's request, run a fresh five-task Sonnet 5 pilot instead
+of completing the first sample. Freeze the selection in
+`registry/simple-pilot-v2-sonnet.yaml` before any result. Use deterministic
+sampling without replacement from the exact 150-task slate. Keep the simple
+evaluator, run seed, generous resource limits, at-most-40% boundary, and
+provider-error exclusion policy unchanged.
+
 Agent execution, evaluator execution, and score aggregation use separate
 interfaces. The batch runner selects an evaluator by stable name, such as
 `simple` or `semantic`; evaluator plugins consume a candidate package and emit
