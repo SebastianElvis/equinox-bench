@@ -13,10 +13,10 @@ policy:
   invented_scope_or_runtime: false
 summary:
   semantic_contract_tasks: 109
-  generated_dossiers: 83
+  generated_dossiers: 84
   by_status:
-    ambiguous_passing_gold_evidence: 9
-    generated_exact_dossier: 83
+    ambiguous_passing_gold_evidence: 8
+    generated_exact_dossier: 84
     missing_passing_gold_evidence: 12
     rejected_non_exact_evidence: 5
 tasks:
@@ -513,11 +513,15 @@ tasks:
   selected_gold_report: breadth-tasks/poison-pill-blocking-queue/exact-source-identity.json
   selection_basis: committed_task_local_identity
 - task_id: practical-smr-multipaxos
-  status: ambiguous_passing_gold_evidence
-  detail: 2 committed passing gold records
+  status: generated_exact_dossier
+  detail: exact committed contract, scope, artifact hashes, and bidirectional pass
   gold_reports:
+  - breadth-tasks/practical-smr-multipaxos/exact-source-identity.json
   - registry/declared-surface-practical-smr-multipaxos-exact-config-v2.json
+  - registry/declared-surface-practical-smr-multipaxos-exact-config-v3.json
   - registry/declared-surface-upstream-small-multipaxos-timeout120-v1.json
+  selected_gold_report: breadth-tasks/practical-smr-multipaxos/exact-source-identity.json
+  selection_basis: committed_task_local_identity
 - task_id: readers-writers-lock
   status: generated_exact_dossier
   detail: exact committed contract, scope, artifact hashes, and bidirectional pass

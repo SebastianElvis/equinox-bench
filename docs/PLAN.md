@@ -1757,6 +1757,9 @@ the entire benchmark is finished.
   finite evaluation dossier. The identity is byte-identical to the committed
   strict report and records both 2,062,561-state directions. Official
   correctness remains unset; the global dossier audit refresh is separate.
+- [x] Refresh the global finite-dossier audit after the Practical SMR promotion.
+  The audit now selects the committed task-local v3 identity and dossier rather
+  than treating multiple historical reports as ambiguous.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,
