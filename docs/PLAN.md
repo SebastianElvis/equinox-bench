@@ -1599,6 +1599,11 @@ the entire benchmark is finished.
   behavioral direction is claimed and no semantic failure is recorded. A
   general temporal-composition adapter or a quota-matched replacement is
   required; the upstream formula is not rewritten by hand.
+- [x] Recheck KAME microscopic chunk recycling under current exact-config rules.
+  Both directions exhaust 12,539 generated and 3,922 distinct states at depth
+  19 using the unchanged source and finite configuration. The result is a
+  diagnostic pass with null official correctness; task-local identity and
+  dossier promotion are the next mechanical steps.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,
