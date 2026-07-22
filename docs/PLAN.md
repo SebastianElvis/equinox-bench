@@ -1667,6 +1667,13 @@ the entire benchmark is finished.
   distinct states at depth 25 under the unchanged source and finite scope. The
   result is diagnostic-only and remains null-scored. Task-local identity and
   dossier promotion are the next mechanical steps.
+- [x] Review Practical SMR MultiPaxos under current exact-configuration rules
+  and stop at evaluator infrastructure. Its model-checking root inherits the
+  required observable variables from `MultiPaxos.tla`; the root-local surface
+  check rejects them before either behavioral direction runs. Source, finite
+  configuration, and identity-candidate hashes remain unchanged, and no model
+  failure or score is recorded. The general inherited-state adapter must be
+  applied before retrying this task.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,
