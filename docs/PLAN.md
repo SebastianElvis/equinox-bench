@@ -1532,6 +1532,12 @@ the entire benchmark is finished.
   19 rejected frozen bases and their fail-closed reasons. This evidence is
   diagnostic only; candidate replay and the remaining calibration gates are
   still required, and every official pass remains null.
+- [x] Recheck the asyncio lock-cancel-holder task under the current exact-config
+  policy. The unchanged source, configured `Spec`, finite constants, state
+  constraint, and action constraint pass both behavioral directions with
+  1,586 generated states, 295 distinct states, and depth 8. The frozen report
+  is diagnostic and keeps `official_pass: null`; task-local identity promotion
+  is the next mechanical step.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,
