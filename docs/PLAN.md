@@ -1736,6 +1736,9 @@ the entire benchmark is finished.
   finite evaluation dossier. The identity is byte-identical to the committed
   strict report, and the dossier pins both 311,988-state directions. Official
   correctness remains unset pending the remaining semantic gates and reviews.
+- [x] Refresh the global finite-dossier audit after Phantom RCU promotion. The
+  audit now resolves the selected replacement through its committed task-local
+  identity and no longer relies on the older registry-level report.
 - [x] Mechanically bind the Alexander dual-write/vector-clock task from its
   pinned upstream root and exact configuration. Both behavioral directions
   exhaust 526 generated and 201 distinct states at depth 17. No transition,

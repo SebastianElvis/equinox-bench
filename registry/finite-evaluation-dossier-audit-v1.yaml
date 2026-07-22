@@ -492,9 +492,11 @@ tasks:
   status: generated_exact_dossier
   detail: exact committed contract, scope, artifact hashes, and bidirectional pass
   gold_reports:
+  - breadth-tasks/phantom-read-copy-update-memory-safety/exact-source-identity.json
   - registry/declared-surface-phantom-rcu-pluscal-v1.json
-  selected_gold_report: registry/declared-surface-phantom-rcu-pluscal-v1.json
-  selection_basis: committed_dossier_pinned_history
+  - registry/declared-surface-phantom-rcu-pluscal-v2.json
+  selected_gold_report: breadth-tasks/phantom-read-copy-update-memory-safety/exact-source-identity.json
+  selection_basis: committed_task_local_identity
 - task_id: pingcap-distributed-transaction
   status: generated_exact_dossier
   detail: exact committed contract, scope, artifact hashes, and bidirectional pass
