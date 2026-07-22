@@ -49,6 +49,7 @@ class BreadthAgentRunResult(StrictModel):
     task_id: str
     agent: AgentKind
     model: str
+    reasoning_effort: str = "max"
     run_seed: int
     started_at: str
     finished_at: str
@@ -335,6 +336,7 @@ def run_breadth_agent(
         task_id=task.task_id,
         agent=agent,
         model=model,
+        reasoning_effort="high" if agent == AgentKind.CLAUDE else "max",
         run_seed=run_seed,
         started_at=started_wall.isoformat(),
         finished_at=finished_wall.isoformat(),

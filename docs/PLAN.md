@@ -526,6 +526,11 @@ for this first milestone. The local alias `sonnet` resolved to
 `claude-sonnet-5` before any substitute-model verdict was observed. Fable
 remains a future rerun and is not represented by the substitute score.
 
+Sonnet 5 `max`-effort streams repeatedly disconnected after substantial work,
+including single-call reruns. Infrastructure reruns therefore keep Sonnet 5
+but use `high` effort to shorten each server stream. Run records expose the
+effort setting. Disconnected `max`-effort attempts remain excluded.
+
 Agent execution, evaluator execution, and score aggregation use separate
 interfaces. The batch runner selects an evaluator by stable name, such as
 `simple` or `semantic`; evaluator plugins consume a candidate package and emit
@@ -2412,6 +2417,8 @@ sharing private scored lineages.
   first rudimentary milestone before any Sonnet task verdict was observed.
 - [ ] Complete the same five sampled tasks with Claude Code + Sonnet 5 and
   accept at most two passes out of five.
+- [x] Keep Sonnet 5 for infrastructure reruns and change only its effort from
+  `max` to `high` after single-call `max` streams also disconnected.
 - [x] Freeze a deterministic five-task extension after the Codex v1 result was
   exactly 40%. The combined ten-task result is below 40% only with at most
   three passes. The extension uses SHA ranks six through ten from the same

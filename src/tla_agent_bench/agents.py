@@ -481,7 +481,7 @@ def _command(agent: AgentKind, model: str, workspace: Path) -> list[str]:
         "--model",
         model,
         "--effort",
-        "max",
+        "high",
         "--output-format",
         "stream-json",
         "--verbose",

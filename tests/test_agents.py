@@ -276,6 +276,15 @@ def test_codex_uses_external_sandbox_mode(tmp_path: Path) -> None:
     assert "--sandbox" not in command
 
 
+def test_claude_uses_high_effort_to_avoid_long_unstable_streams(
+    tmp_path: Path,
+) -> None:
+    command = _command(AgentKind.CLAUDE, "sonnet", tmp_path)
+
+    effort_index = command.index("--effort")
+    assert command[effort_index + 1] == "high"
+
+
 def test_claude_uses_exact_requested_model_usage() -> None:
     tracker = _UsageTracker(AgentKind.CLAUDE, "claude-fable-5")
     tracker.consume(
