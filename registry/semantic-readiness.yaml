@@ -95,12 +95,12 @@ summary:
       not_recorded: 142
     mechanical_binding:
       absent: 55
-      exact: 79
-      present_unvalidated: 16
+      exact: 81
+      present_unvalidated: 14
     exact_source_identity:
       evaluator_infrastructure: 5
-      exact_config_pass: 79
-      legacy_pass_needs_exact_config_review: 5
+      exact_config_pass: 81
+      legacy_pass_needs_exact_config_review: 3
       not_run: 61
     calibration:
       not_started: 150
@@ -10796,29 +10796,29 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id195
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-configured-spec-first10-v1.json
-        sha256: 2b9f1ed4874820093e28bb99c9dadd01c52e589edbd8960c2e5b86bf438af2bf
+        path: registry/declared-surface-poison-pill-exact-config-v2.json
+        sha256: 925ea429b3ba7d2651a9711739b2a939c360a46faeac9d8f9da8cda9e81a84c8
       directions:
         candidate_behavior_in_oracle:
           depth: 15
           distinct_states: 977598
-          duration_seconds: 12.393646047000061
+          duration_seconds: 12.292869964000147
           states_generated: 5005559
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 15
           distinct_states: 977598
-          duration_seconds: 12.39548125600004
+          duration_seconds: 12.31898013
           states_generated: 5005559
           verdict: pass
       error_code: null
@@ -10833,8 +10833,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
       - source_adapter_pending
 - task_id: practical-smr-multipaxos
@@ -12649,29 +12647,29 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id229
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-scalecube-v1.json
-        sha256: 421380d3460a54d054e72c583cee0a721e1349df4550ede70b27ca94f79b5313
+        path: registry/declared-surface-scalecube-static-lease-exact-config-v1.json
+        sha256: e8811534f95fe58dc8005d5a9a8c3c2c04ad26d6d8fdfc8eb0d72de28c830f99
       directions:
         candidate_behavior_in_oracle:
           depth: 10
           distinct_states: 12333
-          duration_seconds: 15.022430548000003
+          duration_seconds: 15.012064339999824
           states_generated: 792348
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 10
           distinct_states: 12333
-          duration_seconds: 15.155100549
+          duration_seconds: 14.93310567399999
           states_generated: 792348
           verdict: pass
       error_code: null
@@ -12686,8 +12684,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: scalene-lock-queue-topology
   domain: concurrent
