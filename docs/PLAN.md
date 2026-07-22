@@ -1734,6 +1734,11 @@ the entire benchmark is finished.
   closure fixes. Both exact directions now pass with 6,478,046 generated and
   2,062,561 distinct states at depth 28 in about 94--96 seconds. The result is
   diagnostic-only and remains null-scored pending full calibration.
+- [x] Repeat Practical SMR MultiPaxos with strict configured-spec preservation.
+  The evaluator mechanically resolves upstream `Spec` to `Init` and `Next`
+  through the pinned module closure, preserves the exact finite configuration,
+  and reproduces the same 2,062,561-state graph in both directions. This v3
+  report is now eligible for task-local identity promotion, not official score.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,
