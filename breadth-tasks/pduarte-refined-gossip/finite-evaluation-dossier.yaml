@@ -1,0 +1,72 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  generator: scripts/build_finite_evaluation_dossiers.py
+  no_new_execution: true
+task_id: pduarte-refined-gossip
+evidence:
+  manifest:
+    path: breadth-tasks/pduarte-refined-gossip/breadth-task.yaml
+    sha256: 2f52c111cf070beb198dec9322c333940515fd7982cb827b298268e6e381348b
+  semantic_contract:
+    path: breadth-tasks/pduarte-refined-gossip/semantic-contract.yaml
+    sha256: 03d3b81f69ca4c3bce742143be308ca3190fa3b6050bb1707f96e2a325f73ce2
+  semantic_small_config:
+    path: breadth-tasks/pduarte-refined-gossip/semantic-small.cfg
+    sha256: e5dd09ebaa2e233b3b43f4cdb63ba7686e12eefa1e16df7e5dfa4af5e0a3f17e
+  gold_report:
+    path: registry/declared-surface-pduarte-exact-config-v1.json
+    sha256: 3636095e14176897e90e2fb09ddc487363fbbab6cb575293b436cfb9792139ef
+    probe_version: pduarte-exact-config-v1
+upstream:
+  repository: https://github.com/pduarte21/tla-plus-by-example
+  commit: e95ed0ca7925fd307a3b7dc3475519e5190d0ec6
+  root: models/03-distributed-systems/gossip-protocol/model-2-refined-gossip/RefinedGossip.tla
+  selected_config: models/03-distributed-systems/gossip-protocol/model-2-refined-gossip/RefinedGossip.cfg
+  artifact_files:
+  - role: license
+    path: breadth-tasks/pduarte-refined-gossip/upstream/LICENSE
+    upstream_path: LICENSE
+    sha256: 24baf01197b3235787b6de30289d21af7b3343a0be73a854fc9e91821b663fce
+  - role: document
+    path: breadth-tasks/pduarte-refined-gossip/upstream/models/03-distributed-systems/gossip-protocol/README.md
+    upstream_path: models/03-distributed-systems/gossip-protocol/README.md
+    sha256: 96a69cf06ffd8827c063816a60d896eb0acce3a81b7e3d9cfc922ccf27be63b5
+  - role: config
+    path: breadth-tasks/pduarte-refined-gossip/upstream/models/03-distributed-systems/gossip-protocol/model-2-refined-gossip/RefinedGossip.cfg
+    upstream_path: models/03-distributed-systems/gossip-protocol/model-2-refined-gossip/RefinedGossip.cfg
+    sha256: 49c9db507ff3d2c7466f353c30370a5187373b303d6153285a3c9795e6711339
+  - role: root
+    path: breadth-tasks/pduarte-refined-gossip/upstream/models/03-distributed-systems/gossip-protocol/model-2-refined-gossip/RefinedGossip.tla
+    upstream_path: models/03-distributed-systems/gossip-protocol/model-2-refined-gossip/RefinedGossip.tla
+    sha256: 7e7e5d0e0c8d8e34a6bc09a7a5087ce6030a1c7c4a10e4b2ded4ecd59ff64630
+finite_scope:
+  config_text_sha256: e5dd09ebaa2e233b3b43f4cdb63ba7686e12eefa1e16df7e5dfa4af5e0a3f17e
+  source_config_sha256: 49c9db507ff3d2c7466f353c30370a5187373b303d6153285a3c9795e6711339
+  constants_only: "CONSTANTS \n    Proc = {1,2,3}\n    Data = {A,B}"
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 68933
+      distinct_states: 10108
+      depth: 13
+      duration_seconds: 0.9799574580000012
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 68933
+      distinct_states: 10108
+      depth: 13
+      duration_seconds: 1.0482322919999945
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

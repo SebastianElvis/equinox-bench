@@ -1,0 +1,73 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  generator: scripts/build_finite_evaluation_dossiers.py
+  no_new_execution: true
+task_id: wasp-consensus-journal-recovery
+evidence:
+  manifest:
+    path: breadth-tasks/wasp-consensus-journal-recovery/breadth-task.yaml
+    sha256: b41e5ae034feafd166ed3299586dfb0415c179bfefccb6d48d15e8f3a42ce17c
+  semantic_contract:
+    path: breadth-tasks/wasp-consensus-journal-recovery/semantic-contract.yaml
+    sha256: 4d5c5ac7f00ea1b58bc3de4fe721536168104c6d58574e217209dbb40a880011
+  semantic_small_config:
+    path: breadth-tasks/wasp-consensus-journal-recovery/semantic-small.cfg
+    sha256: 203d296c7fde7fd4b790e79a6403df9644f76eb1a43feac0d9fbf4dd907aaaf3
+  gold_report:
+    path: registry/declared-surface-direct-small3-v1.json
+    sha256: 5a4ba87c0562450a56c9d01571cb158dae40ae9927f3c89c4af0a0abe3c99b7d
+    probe_version: direct-small3-v1
+upstream:
+  repository: https://github.com/iotaledger/wasp-legacy
+  commit: 856bf7f214ebd3d95c737cfdf45db9d16afd02f3
+  root: packages/chain/WaspChainConsensusJournal.tla
+  selected_config: packages/chain/WaspChainConsensusJournal_N4F1.cfg
+  artifact_files:
+  - role: license
+    path: breadth-tasks/wasp-consensus-journal-recovery/upstream/LICENSE
+    upstream_path: LICENSE
+    sha256: 6505dd0c52c1e1d7c9232d335d52941339003eed4102023fc280ca29f1e4f4ec
+  - role: document
+    path: breadth-tasks/wasp-consensus-journal-recovery/upstream/README.md
+    upstream_path: README.md
+    sha256: fe8f5a13b77ad636d874e7c9b515d6ca7502776d93a56792e9450bc5fcc893e7
+  - role: root
+    path: breadth-tasks/wasp-consensus-journal-recovery/upstream/packages/chain/WaspChainConsensusJournal.tla
+    upstream_path: packages/chain/WaspChainConsensusJournal.tla
+    sha256: 48dad0148c9e388682ccf3f8abbcf00f2b85fa3456b98e6a29afbcb6bb12fc2e
+  - role: config
+    path: breadth-tasks/wasp-consensus-journal-recovery/upstream/packages/chain/WaspChainConsensusJournal_N4F1.cfg
+    upstream_path: packages/chain/WaspChainConsensusJournal_N4F1.cfg
+    sha256: 6571d8922668938e86c05f040e734e545bfacd266dc98996daf4175e7e9c3ad0
+finite_scope:
+  config_text_sha256: 203d296c7fde7fd4b790e79a6403df9644f76eb1a43feac0d9fbf4dd907aaaf3
+  source_config_sha256: 6571d8922668938e86c05f040e734e545bfacd266dc98996daf4175e7e9c3ad0
+  constants_only: "CONSTANTS\n    LogIndex = {0, 1, 2}\n    AN = {n_1, n_2, n_3, n_4}\n\
+    \    F = 1"
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 738113
+      distinct_states: 66240
+      depth: 18
+      duration_seconds: 38.46018610100009
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 738113
+      distinct_states: 66240
+      depth: 18
+      duration_seconds: 41.90597010199997
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

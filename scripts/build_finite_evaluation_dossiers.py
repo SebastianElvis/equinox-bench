@@ -21,6 +21,7 @@ EXPECTED_DIRECTIONS = (
     "oracle_behavior_in_candidate",
     "candidate_behavior_in_oracle",
 )
+Candidate = tuple[str, dict[str, Any], dict[str, Any], bytes]
 
 
 def sha256(content: bytes) -> str:
@@ -121,6 +122,18 @@ def expected_contract(record: dict[str, Any]) -> dict[str, Any]:
     return payload
 
 
+def canonical_contract(value: dict[str, Any]) -> dict[str, Any]:
+    """Normalize only redundant spellings of root Init and Next paths."""
+    result = dict(value)
+    for key, default_path in (
+        ("oracle_init_operator_path", ["Init"]),
+        ("oracle_next_operator_path", ["Next"]),
+    ):
+        if result.get(key) == default_path:
+            result.pop(key)
+    return result
+
+
 def validate_direction(task_id: str, name: str, value: Any) -> dict[str, Any]:
     direction = mapping(value, label=f"{task_id}: {name}")
     if direction.get("verdict") != "pass":
@@ -142,8 +155,8 @@ def validate_direction(task_id: str, name: str, value: Any) -> dict[str, Any]:
     }
 
 
-def passing_records(paths: list[str]) -> dict[str, list[tuple[str, dict[str, Any], dict[str, Any], bytes]]]:
-    records: dict[str, list[tuple[str, dict[str, Any], dict[str, Any], bytes]]] = {}
+def passing_records(paths: list[str]) -> dict[str, list[Candidate]]:
+    records: dict[str, list[Candidate]] = {}
     for path in paths:
         if not path.startswith("registry/") or not path.endswith(".json"):
             continue
@@ -163,6 +176,121 @@ def passing_records(paths: list[str]) -> dict[str, list[tuple[str, dict[str, Any
             if isinstance(task_id, str):
                 records.setdefault(task_id, []).append((path, report, value, content))
     return records
+
+
+def task_local_identity_candidate(
+    task_id: str, paths: set[str]
+) -> Candidate | None:
+    """Load the one committed task-local identity without using history as fallback."""
+    path = f"breadth-tasks/{task_id}/exact-source-identity.json"
+    if path not in paths:
+        return None
+    content = git_blob(path)
+    try:
+        report = mapping(json.loads(content), label=f"{task_id}: task-local identity")
+    except json.JSONDecodeError as error:
+        raise ValueError(f"{task_id}: task-local identity is not valid JSON") from error
+    records = report.get("tasks")
+    if not isinstance(records, list) or len(records) != 1:
+        raise ValueError(f"{task_id}: task-local identity must contain one task")
+    record = mapping(records[0], label=f"{task_id}: task-local identity task")
+    if record.get("task_id") != task_id:
+        raise ValueError(f"{task_id}: task-local identity names another task")
+    return path, report, record, content
+
+
+def existing_dossier_candidate(
+    task_id: str,
+    candidates: list[Candidate],
+    paths: set[str],
+) -> Candidate | None:
+    """Resolve history only through an exact report pinned by a committed dossier."""
+    path = f"breadth-tasks/{task_id}/finite-evaluation-dossier.yaml"
+    if path not in paths:
+        return None
+    try:
+        dossier = mapping(yaml.safe_load(git_blob(path)), label=f"{task_id}: dossier")
+    except yaml.YAMLError as error:
+        raise ValueError(f"{task_id}: committed dossier is not valid YAML") from error
+    if dossier.get("task_id") != task_id or dossier.get("generation", {}).get(
+        "mode"
+    ) != "mechanical_exact_gold_promotion_v1":
+        return None
+    evidence = mapping(dossier.get("evidence"), label=f"{task_id}: dossier evidence")
+    gold = mapping(
+        evidence.get("gold_report"), label=f"{task_id}: dossier gold report"
+    )
+    report_path = normalized_path(
+        gold.get("path"), label=f"{task_id}: dossier gold report path"
+    )
+    report_sha256 = gold.get("sha256")
+    if not isinstance(report_sha256, str):
+        raise ValueError(f"{task_id}: dossier gold report hash is missing")
+    matches = [
+        candidate
+        for candidate in candidates
+        if candidate[0] == report_path and sha256(candidate[3]) == report_sha256
+    ]
+    if len(matches) != 1:
+        raise ValueError(
+            f"{task_id}: dossier does not pin one valid historical gold report"
+        )
+    return matches[0]
+
+
+def select_gold_candidate(
+    task_id: str,
+    historical_candidates: list[Candidate],
+    paths: set[str],
+) -> tuple[Candidate | None, str | None, list[str]]:
+    """Select exact evidence by explicit provenance, never by arbitrary order."""
+    local = task_local_identity_candidate(task_id, paths)
+    available = [candidate[0] for candidate in historical_candidates]
+    if local is not None:
+        return local, "committed_task_local_identity", [local[0], *available]
+    pinned = existing_dossier_candidate(task_id, historical_candidates, paths)
+    if pinned is not None:
+        return pinned, "committed_dossier_pinned_history", available
+    if len(historical_candidates) == 1:
+        return (
+            historical_candidates[0],
+            "unique_committed_registry_report",
+            available,
+        )
+    return None, None, available
+
+
+def preserved_existing_dossier(
+    task_id: str,
+    selected: Candidate,
+    generated: dict[str, Any],
+    paths: set[str],
+) -> bytes | None:
+    """Keep task-local evidence bytes when only runtime metadata differs."""
+    path = f"breadth-tasks/{task_id}/finite-evaluation-dossier.yaml"
+    if path not in paths:
+        return None
+    content = git_blob(path)
+    try:
+        existing = mapping(yaml.safe_load(content), label=f"{task_id}: dossier")
+    except yaml.YAMLError as error:
+        raise ValueError(f"{task_id}: committed dossier is not valid YAML") from error
+    report_path, _report, _record, report_content = selected
+    gold = existing.get("evidence", {}).get("gold_report", {})
+    if gold.get("path") != report_path or gold.get("sha256") != sha256(report_content):
+        return None
+
+    def semantic_copy(value: dict[str, Any]) -> dict[str, Any]:
+        copied = json.loads(json.dumps(value))
+        execution = copied.get("execution", {})
+        execution.pop("docker_image", None)
+        for direction in execution.get("directions", {}).values():
+            direction.pop("duration_seconds", None)
+        return copied
+
+    if semantic_copy(existing) != semantic_copy(generated):
+        return None
+    return content
 
 
 def validate_artifact_file(
@@ -198,6 +326,8 @@ def build_dossier(
     report_content: bytes,
     tracked: set[str],
 ) -> dict[str, Any]:
+    if record.get("task_id") != task_id or record.get("classification") != "pass":
+        raise ValueError(f"{task_id}: report does not contain a passing matching task")
     if report.get("diagnostic_only") is not True or report.get("official_pass", "missing") is not None:
         raise ValueError(f"{task_id}: report is not frozen diagnostic evidence")
     if record.get("semantic_pass") is not True or record.get("semantic_equivalence_assessed") is not True:
@@ -229,7 +359,7 @@ def build_dossier(
         raise ValueError(f"{task_id}: manifest identity differs")
     contract_content = git_blob(contract_path)
     contract = mapping(yaml.safe_load(contract_content), label=f"{task_id}: contract")
-    if contract != expected_contract(record):
+    if canonical_contract(contract) != canonical_contract(expected_contract(record)):
         raise ValueError(f"{task_id}: committed contract differs from gold evidence")
 
     scope = mapping(record.get("scope"), label=f"{task_id}: scope")
@@ -334,15 +464,29 @@ def build() -> tuple[dict[str, Any], dict[str, bytes]]:
     counts: dict[str, int] = {}
     for contract_path in contracts:
         task_id = contract_path.split("/")[1]
-        candidates = evidence.get(task_id, [])
-        if not candidates:
+        historical_candidates = evidence.get(task_id, [])
+        available_reports: list[str] = []
+        selected: Candidate | None = None
+        selection_basis: str | None = None
+        selection_error: ValueError | None = None
+        try:
+            selected, selection_basis, available_reports = select_gold_candidate(
+                task_id, historical_candidates, tracked
+            )
+        except ValueError as error:
+            selection_error = error
+
+        if selection_error is not None:
+            status = "rejected_non_exact_evidence"
+            detail = str(selection_error)
+        elif selected is None and not historical_candidates:
             status = "missing_passing_gold_evidence"
             detail = "no committed passing bidirectional gold record"
-        elif len(candidates) != 1:
+        elif selected is None:
             status = "ambiguous_passing_gold_evidence"
-            detail = f"{len(candidates)} committed passing gold records"
+            detail = f"{len(historical_candidates)} committed passing gold records"
         else:
-            report_path, report, record, report_content = candidates[0]
+            report_path, report, record, report_content = selected
             try:
                 dossier = build_dossier(
                     task_id=task_id,
@@ -360,11 +504,19 @@ def build() -> tuple[dict[str, Any], dict[str, bytes]]:
                 status = "generated_exact_dossier"
                 detail = "exact committed contract, scope, artifact hashes, and bidirectional pass"
                 dossier_path = f"breadth-tasks/{task_id}/finite-evaluation-dossier.yaml"
-                dossiers[dossier_path] = yaml.safe_dump(dossier, sort_keys=False).encode("utf-8")
+                preserved = preserved_existing_dossier(
+                    task_id, selected, dossier, tracked
+                )
+                dossiers[dossier_path] = preserved or yaml.safe_dump(
+                    dossier, sort_keys=False
+                ).encode("utf-8")
         counts[status] = counts.get(status, 0) + 1
         item = {"task_id": task_id, "status": status, "detail": detail}
-        if candidates:
-            item["gold_reports"] = [candidate[0] for candidate in candidates]
+        if available_reports:
+            item["gold_reports"] = list(dict.fromkeys(available_reports))
+        if selected is not None:
+            item["selected_gold_report"] = selected[0]
+            item["selection_basis"] = selection_basis
         tasks.append(item)
 
     audit = {
@@ -377,6 +529,9 @@ def build() -> tuple[dict[str, Any], dict[str, bytes]]:
             "require_exact_promoted_scope_bytes": True,
             "require_immutable_manifest_hashes": True,
             "require_unique_bidirectional_exhaustive_pass": True,
+            "prefer_committed_task_local_identity": True,
+            "historical_fallback_requires_committed_dossier_pin": True,
+            "preserve_task_evidence_when_only_runtime_metadata_differs": True,
             "invented_scope_or_runtime": False,
         },
         "summary": {

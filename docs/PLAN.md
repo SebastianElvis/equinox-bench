@@ -1508,11 +1508,13 @@ the entire benchmark is finished.
   calibration remains `not_started` for all 150 and official eligibility
   remains zero. The calibration policy builder now requires protocol-mutant
   discrimination, matching the frozen decision schema.
-- [ ] Fix task-local exact-report precedence in the global finite-dossier
-  generator. A blind refresh currently treats duplicate historical passing
-  reports as ambiguous and would remove valid task-local dossiers. Do not
-  regenerate that global output until the general precedence rule and its
-  regression tests pass.
+- [x] Fix task-local exact-report precedence in the global finite-dossier
+  generator. Selection now prefers a valid committed task-local identity,
+  then an exact path-and-hash report already pinned by a committed dossier,
+  then one unique registry pass. Ambiguous history remains fail-closed. The
+  refresh raises generated exact dossiers from 58 to 82 across 108 contract
+  packages, adds 22, and removes none; 8 remain ambiguous, 12 lack evidence,
+  and 6 are rejected as non-exact.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,
