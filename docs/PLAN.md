@@ -47,8 +47,8 @@ admission requires positive line coverage from its pinned exhaustive run. The
 contract audit records 95 task contracts and 55 remaining bindings after the
 five final replacements, two scheduler bindings, and the ArmoniK promotion. This
 completes the first source collection pass, but not source acceptance or
-semantic calibration. Seventy-seven tasks have exact bidirectional identity,
-18 have unvalidated mechanical contracts, and 55 have no contract. All 150
+semantic calibration. Seventy-eight tasks have exact bidirectional identity,
+17 have unvalidated mechanical contracts, and 55 have no contract. All 150
 calibration decisions remain `not_started`, so zero tasks are eligible for
 official scoring. Curators must not manufacture
 finite scopes, transition relations, or invariants to speed up that work. The
@@ -450,9 +450,9 @@ Dataset work proceeds in three deliberately separated readiness levels:
 2. **Calibration-ready binding:** an executable, upstream-authored finite
    environment and an observable `Init`/`Next` contract sufficient for bounded
    bidirectional comparison plus a meaningful upstream correctness property.
-   All 150 tasks have the source environment and property. Seventy-seven have an
+   All 150 tasks have the source environment and property. Seventy-eight have an
    exact validated mechanical binding and bidirectional identity result. The
-   other 73 remain binding work; 55 first need a semantic contract. All 150
+   other 72 remain binding work; 55 first need a semantic contract. All 150
    still require a release acceptance decision.
 3. **Release-complete dossier:** all configurations, traces, mutants,
    temporal checks, robustness checks, and independent review required by
@@ -1589,6 +1589,10 @@ the entire benchmark is finished.
   identity and refresh the global dossier audit. Only this task dossier changes;
   it now records the exact 116-state run and local identity hash. Lifecycle
   regeneration remains pending.
+- [x] Refresh lifecycle state after the fixed asyncio promotion. Exact bindings
+  rise to 78, present-but-unvalidated bindings fall to 17, and legacy identity
+  reviews fall to seven. The 55 absent bindings, zero accepted calibrations,
+  and zero officially eligible tasks are unchanged.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,

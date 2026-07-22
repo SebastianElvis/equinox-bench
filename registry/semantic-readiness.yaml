@@ -95,12 +95,12 @@ summary:
       not_recorded: 142
     mechanical_binding:
       absent: 55
-      exact: 77
-      present_unvalidated: 18
+      exact: 78
+      present_unvalidated: 17
     exact_source_identity:
       evaluator_infrastructure: 4
-      exact_config_pass: 77
-      legacy_pass_needs_exact_config_review: 8
+      exact_config_pass: 78
+      legacy_pass_needs_exact_config_review: 7
       not_run: 61
     calibration:
       not_started: 150
@@ -850,29 +850,29 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id015
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-configured-spec-first10-v1.json
-        sha256: 2b9f1ed4874820093e28bb99c9dadd01c52e589edbd8960c2e5b86bf438af2bf
+        path: registry/declared-surface-asyncio-lock-canceled-waiter-exact-config-v1.json
+        sha256: 575b19af41a46e5d9ddfcc154bd365123f59c914a5c1537c00eafab1d8aa4fe4
       directions:
         candidate_behavior_in_oracle:
           depth: 7
           distinct_states: 116
-          duration_seconds: 0.6660202510000204
+          duration_seconds: 0.6529186249999839
           states_generated: 324
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 7
           distinct_states: 116
-          duration_seconds: 0.6609436250000158
+          duration_seconds: 0.6580991250000352
           states_generated: 324
           verdict: pass
       error_code: null
@@ -887,8 +887,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
       - expected_verdict_binding_pending
 - task_id: asyncio-lock-canceled-waiter-fix
