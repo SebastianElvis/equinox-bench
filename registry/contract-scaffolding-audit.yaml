@@ -3,7 +3,7 @@ audit_version: contract-scaffolding-surface-150-v1
 generated_at: '2026-07-21'
 source_slate:
   path: registry/scored-slate.yaml
-  sha256: 741dea470772710adbebb52d57cbd8ce4067b553637c298ca7facb76d8a8c8b4
+  sha256: eb535a9fec7a3e431213c03482d1c114781ba91daad5cf87178e16798e65b0a9
   slate_version: breadth-calibration-150-v1
 policy:
   basis: Committed HEAD bytes of each imported root and structured prompt Observable
@@ -17,14 +17,14 @@ summary:
   tasks: 150
   parser_supported: 149
   parser_unsupported: 1
-  semantic_contract_present: 95
-  remaining_without_contract: 55
-  high_confidence_without_contract: 39
+  semantic_contract_present: 97
+  remaining_without_contract: 53
+  high_confidence_without_contract: 38
   by_classification:
     high_confidence_declared_surface: 121
     partial_declared_surface_mentions: 5
-    no_declared_surface_mentions: 7
-    empty_top_level_surface: 16
+    no_declared_surface_mentions: 6
+    empty_top_level_surface: 17
     unsupported_parser_case: 1
 tasks:
 - task_id: aiorwlock-current-production
@@ -209,8 +209,8 @@ tasks:
       declared: 16
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/alexander-dual-writes-vector-clock/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: armonik-task-processing-1
@@ -4310,91 +4310,6 @@ tasks:
   semantic_contract_evidence:
     present: true
     path: breadth-tasks/dfinity-sns-swap/semantic-contract.yaml
-  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
-    contract, configuration, or difficulty assessment.
-- task_id: dijkstra-mutex-four-processors
-  domain: concurrent
-  category: mutual_exclusion_locks
-  manifest_path: breadth-tasks/dijkstra-mutex-four-processors/breadth-task.yaml
-  root:
-    upstream_path: specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.tla
-    local_path: breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.tla
-    sha256: ed5b3aaaf9ffacc4f2821d646472f35e73faf5fed2148a31c468787a558046c4
-    module_name: MC
-  parser:
-    supported: true
-    issues: []
-  declared_surface:
-    constants:
-    - p1
-    - p2
-    - p3
-    - p4
-    variables: []
-  observable_interface_mentions:
-    prompt_path: breadth-tasks/dijkstra-mutex-four-processors/PROMPT.md
-    manifest_path_case_mismatch: false
-    identifiers:
-    - Auxiliary
-    - Constants
-    - DeadlockFree
-    - DeadlockFreedom
-    - Init
-    - LSpec
-    - Li0
-    - Li1
-    - Li2
-    - Li3a
-    - Li3b
-    - Li3c
-    - Li3d
-    - Li4a
-    - Li4b
-    - Li5
-    - Li6
-    - MutualExclusion
-    - Names
-    - Next
-    - P
-    - Proc
-    - ProcSet
-    - Required
-    - Spec
-    - StarvationFree
-    - Variables
-    - actions
-    - allowed
-    - and
-    - are
-    - b
-    - c
-    - cs
-    - defaultInitValue
-    - exact
-    - helper
-    - k
-    - ncs
-    - operators
-    - order
-    - parameter
-    - pc
-    - self
-    - temp
-    mentioned_constants: []
-    mentioned_variables: []
-    missing_constants:
-    - p1
-    - p2
-    - p3
-    - p4
-    missing_variables: []
-    coverage:
-      mentioned: 0
-      declared: 4
-  classification: no_declared_surface_mentions
-  semantic_contract_evidence:
-    present: false
-    path: null
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: dijkstra-mutual-exclusion
@@ -8574,6 +8489,82 @@ tasks:
   semantic_contract_evidence:
     present: true
     path: breadth-tasks/peterson-lock-refinement/semantic-contract.yaml
+  non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
+    contract, configuration, or difficulty assessment.
+- task_id: phantom-read-copy-update-memory-safety
+  domain: concurrent
+  category: memory_reclamation
+  manifest_path: breadth-tasks/phantom-read-copy-update-memory-safety/breadth-task.yaml
+  root:
+    upstream_path: Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla
+    local_path: breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla
+    sha256: b8da457105c425a0f5e698875255d0a1a79e56f4c953fa5b6a8c5b51f7fdb216
+    module_name: MCReadCopyUpdate_MemorySafety
+  parser:
+    supported: true
+    issues: []
+  declared_surface:
+    constants: []
+    variables: []
+  observable_interface_mentions:
+    prompt_path: breadth-tasks/phantom-read-copy-update-memory-safety/prompt.md
+    manifest_path_case_mismatch: false
+    identifiers:
+    - Actions
+    - CanRead
+    - Constants
+    - EmptyId
+    - EmptyOperation
+    - EmptyReference
+    - EmptyValue
+    - Expose
+    - Init
+    - Next
+    - OperationCount
+    - OperationId
+    - Operations
+    - Operators
+    - ProcSet
+    - SectionCount
+    - SectionDestructor
+    - SectionEnd
+    - SectionId
+    - SectionRemoveThreadReferences
+    - Sections
+    - Spec
+    - Terminating
+    - Termination
+    - ThreadCount
+    - ThreadEnd
+    - ThreadId
+    - ThreadLoop
+    - ThreadOperationId
+    - ThreadRefreshConvertOperationToHardReference
+    - ThreadRefreshOperation
+    - ThreadRefreshUpdateOperation
+    - ThreadRefreshUpdateThreadLocal
+    - ThreadWriteOperation
+    - ThreadWriteUpdateSection
+    - Threads
+    - TypeOk
+    - Variables
+    - exactly
+    - pc
+    - section
+    - self
+    - thread
+    - value
+    mentioned_constants: []
+    mentioned_variables: []
+    missing_constants: []
+    missing_variables: []
+    coverage:
+      mentioned: 0
+      declared: 0
+  classification: empty_top_level_surface
+  semantic_contract_evidence:
+    present: true
+    path: breadth-tasks/phantom-read-copy-update-memory-safety/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: pingcap-collapse-rollbacks

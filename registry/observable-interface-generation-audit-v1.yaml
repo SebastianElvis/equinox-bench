@@ -9,17 +9,17 @@ policy:
   source_check: unique name and arity match in pinned upstream module closure
   ambiguity: fail closed without semantic inference or classification guessing
 summary:
-  semantic_contract_tasks: 108
+  semantic_contract_tasks: 109
   automatic_exact: 50
   preexisting_interface_preserved: 19
-  unresolved: 39
+  unresolved: 40
   unresolved_by_reason:
     action_operator_overlap: 1
     ambiguous_action_definition: 4
     ambiguous_interface_label: 7
     ambiguous_operator_definition: 4
     missing_operator_definition: 7
-    no_explicit_action_or_operator_labels: 10
+    no_explicit_action_or_operator_labels: 11
     observable_interface_heading_not_unique: 3
     prompt_omits_contract_entrypoint: 3
 tasks:
@@ -56,6 +56,11 @@ tasks:
   output_path: breadth-tasks/aiorwlock-current-production/observable-interface.yaml
   classification: unresolved
   reason: missing_operator_definition:Init/0
+- task_id: alexander-dual-writes-vector-clock
+  contract_path: breadth-tasks/alexander-dual-writes-vector-clock/semantic-contract.yaml
+  output_path: breadth-tasks/alexander-dual-writes-vector-clock/observable-interface.yaml
+  classification: unresolved
+  reason: no_explicit_action_or_operator_labels
 - task_id: armonik-task-processing-1
   contract_path: breadth-tasks/armonik-task-processing-1/semantic-contract.yaml
   output_path: breadth-tasks/armonik-task-processing-1/observable-interface.yaml

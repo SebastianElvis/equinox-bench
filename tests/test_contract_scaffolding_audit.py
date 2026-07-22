@@ -46,14 +46,14 @@ def test_contract_scaffolding_audit_summary_and_non_claims() -> None:
         "tasks": 150,
         "parser_supported": 149,
         "parser_unsupported": 1,
-        "semantic_contract_present": 95,
-        "remaining_without_contract": 55,
-        "high_confidence_without_contract": 39,
+        "semantic_contract_present": 97,
+        "remaining_without_contract": 53,
+        "high_confidence_without_contract": 38,
         "by_classification": {
             "high_confidence_declared_surface": 121,
             "partial_declared_surface_mentions": 5,
-            "no_declared_surface_mentions": 7,
-            "empty_top_level_surface": 16,
+            "no_declared_surface_mentions": 6,
+            "empty_top_level_surface": 17,
             "unsupported_parser_case": 1,
         },
     }
@@ -170,3 +170,15 @@ VARIABLES x,
         "constants": ["A", "Op", "_Limit"],
         "variables": ["x", "y"],
     }
+
+
+def test_numeric_prefix_module_name_is_supported() -> None:
+    module = _builder_module()
+
+    parsed = module.parse_top_level_surface(
+        b"---- MODULE 2PCwithBTM ----\nVARIABLE state\n====\n"
+    )
+
+    assert parsed["supported"] is True
+    assert parsed["module_name"] == "2PCwithBTM"
+    assert parsed["variables"] == ["state"]

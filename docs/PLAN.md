@@ -1689,6 +1689,10 @@ the entire benchmark is finished.
   upstream `2PCwithBTM`, while continuing to reject purely numeric names and
   keeping operator, constant, and action identifiers under their narrower
   grammar. Header-only identity generation remains reversible and tested.
+- [x] Apply the same numeric-prefix grammar to the contract-scaffolding parser
+  and refresh its scored-slate audit. It now supports 149 of 150 selected roots,
+  records 97 contract mappings, and leaves 53 tasks without contracts. The one
+  unsupported root remains explicit rather than guessed.
 - [x] Keep the full source closure when an exact configuration has no same-stem
   TLA+ wrapper. Sibling-wrapper filtering now activates only when the selected
   configuration really has such a wrapper. The Practical SMR MultiPaxos

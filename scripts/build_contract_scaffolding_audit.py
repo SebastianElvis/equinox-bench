@@ -33,7 +33,7 @@ CLASS_ORDER = (
     "unsupported_parser_case",
 )
 MODULE_HEADER = re.compile(
-    r"^\s*-{4,}\s*MODULE\s+([A-Za-z][A-Za-z0-9_]*)\s*-{4,}\s*$"
+    r"^\s*-{4,}\s*MODULE\s+([A-Za-z0-9_]+)\s*-{4,}\s*$"
 )
 MODULE_END = re.compile(r"^\s*={4,}\s*$")
 DECLARATION = re.compile(r"^\s*(CONSTANTS?|VARIABLES?)\b(.*)$")
