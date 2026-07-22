@@ -41,14 +41,14 @@ source.
 
 All 150 selected tasks now have a pinned executable root, an upstream finite
 configuration, and a source-grounded correctness check. The property audit
-classifies all 150 as meaningful. The new cactus task uses exact embedded
+classifies 149 as meaningful and one as type-only. The new cactus task uses exact embedded
 `TLC!Assert` safety checks rather than a configuration-level `INVARIANT`;
 admission requires positive line coverage from its pinned exhaustive run. The
-contract audit records 95 task contracts and 55 remaining bindings after the
-five final replacements, two scheduler bindings, and the ArmoniK promotion. This
+contract audit records 97 task contracts and 53 remaining bindings after the
+latest source-ready replacement and mechanical promotions. This
 completes the first source collection pass, but not source acceptance or
-semantic calibration. Eighty-one tasks have exact bidirectional identity,
-14 have unvalidated mechanical contracts, and 55 have no contract. All 150
+semantic calibration. Eighty-six tasks have exact bidirectional identity,
+11 have unvalidated mechanical contracts, and 53 have no contract. All 150
 calibration decisions remain `not_started`, so zero tasks are eligible for
 official scoring. Curators must not manufacture
 finite scopes, transition relations, or invariants to speed up that work. The
@@ -450,9 +450,9 @@ Dataset work proceeds in three deliberately separated readiness levels:
 2. **Calibration-ready binding:** an executable, upstream-authored finite
    environment and an observable `Init`/`Next` contract sufficient for bounded
    bidirectional comparison plus a meaningful upstream correctness property.
-   All 150 tasks have the source environment and property. Eighty-one have an
+   All 150 tasks have the source environment and property. Eighty-six have an
    exact validated mechanical binding and bidirectional identity result. The
-   other 69 remain binding work; 55 first need a semantic contract. All 150
+   other 64 remain binding work; 53 first need a semantic contract. All 150
    still require a release acceptance decision.
 3. **Release-complete dossier:** all configurations, traces, mutants,
    temporal checks, robustness checks, and independent review required by
@@ -478,6 +478,36 @@ The simple evaluator gives fast information about task clarity, syntax,
 tool use, and package completion. It is not a correctness oracle: vacuous,
 over-permissive, or over-restrictive specifications can pass it. Therefore its
 results must never be mixed with the official semantic pass rate.
+
+#### Simple-evaluator benchmark milestone
+
+The fixed 150-task slate and simple evaluator form an earlier, rudimentary
+benchmark milestone. `SimplePass(t, S)` is one exactly when package creation,
+SANY, the candidate TLC configuration, and basic non-vacuity pass. Required API
+and action checks must also pass when the task has machine-readable
+declarations. Each result records which optional gates were applicable.
+
+Normal agent completion without a passing submission is a failure. Reaching
+the wall-time, token, or tool-call quota without a passing submission is also a
+failure. Provider API outages and evaluator infrastructure failures are
+excluded and rerun in the same task and seed slot. After reruns, the denominator
+must contain all 150 selected tasks:
+
+\[
+\operatorname{SimpleScore}(m)=
+\frac{1}{150}\sum_{t\in T}\operatorname{SimplePass}(t,S_{m,t,1}).
+\]
+
+This milestone is complete when Codex with GPT-5.6 Sol and Claude Code with
+Fable 5 each have eligible seed-1 results for all 150 tasks and both simple
+scores are below 40%. The result is named a simple-evaluator package/build
+score. It is not behavioral correctness or the final benchmark score.
+
+Agent execution, evaluator execution, and score aggregation use separate
+interfaces. The batch runner selects an evaluator by stable name, such as
+`simple` or `semantic`; evaluator plugins consume a candidate package and emit
+typed gate results; scorer plugins consume those results and the termination
+record. Adding another evaluator must not require changing agent supervision.
 
 Construction-time source diagnostics use two resource tiers. The standard
 tier runs one task at a time with 8 TLC workers, a 16 GiB Java heap, and up to
@@ -2333,6 +2363,11 @@ sharing private scored lineages.
 - [x] Add artifact and candidate build/TLC diagnostics before 150 tasks.
 - [x] Run the simple evaluator immediately on source-ready tasks and publish
   its package/build results as diagnostic-only evidence.
+- [ ] Run the full 150-task, seed-1 simple-evaluator benchmark for Codex with
+  GPT-5.6 Sol and Claude Code with Fable 5. Count wall-time, token, and tool-call
+  exhaustion as task failures; rerun provider and evaluator infrastructure
+  exclusions; publish both simple pass rates and verify whether each is below
+  40%.
 - [x] Enable TLC coverage in source and candidate smoke diagnostics and record
   observed action labels plus basic non-vacuity without treating them as
   semantic evidence. TCP currently exposes 20 observed action labels.
