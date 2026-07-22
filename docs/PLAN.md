@@ -1520,6 +1520,15 @@ the entire benchmark is finished.
   contains 20 positive traces and 20 negative traces mechanically selected
   from absent final edges. This is diagnostic calibration evidence only;
   safety, liveness, mutants, robustness, and reviews remain required.
+- [x] Extend KAME separate-counts with candidate replay and source-authored
+  property controls. The exact candidate admits 20 of 20 positive traces and
+  rejects 20 of 20 negative traces. The unchanged safety and liveness configs
+  both exhaust 1,944 states; the upstream live-removal control produces its
+  expected `Inv_NoBadRelease` counterexample. All six abstract-node
+  permutations preserve the graph counts. The dossier passes 9 of 12 checks
+  and remains unaccepted: only one of 12 required source-grounded mutants is
+  available, no upstream unfair control or alternate scope exists, and both
+  reviews are missing.
 - [x] Complete candidate-facing trace replay for the synchronous termination
   abstraction. The exact header-only candidate admits all 20 positive traces
   and rejects all 20 negative traces under the unchanged `N = 7` scope. Replay
