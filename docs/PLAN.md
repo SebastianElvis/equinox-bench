@@ -1540,6 +1540,14 @@ the entire benchmark is finished.
   ignores quoted strings when finding model-value atoms and accepts upstream
   atoms such as `Task1`. This remains diagnostic evidence; other calibration
   gates and reviews are pending.
+- [x] Complete exact candidate-facing trace replay for KayaDB WAL crash
+  recovery. A reusable nullary-action adapter derives its 40 witnesses only
+  from the committed exact graph and fails closed on parameterized actions.
+  The header-only candidate admits all 20 positive traces and rejects all 20
+  negative traces with no timeout under the unchanged finite scope. Replay
+  uses the current pinned image, 8 CPUs, 16 GiB, and the pinned TLA+ JAR.
+  Properties, mutants, robustness, and reviews remain pending, so official
+  correctness is null.
 - [x] Recheck the asyncio lock-cancel-holder task under the current exact-config
   policy. The unchanged source, configured `Spec`, finite constants, state
   constraint, and action constraint pass both behavioral directions with
