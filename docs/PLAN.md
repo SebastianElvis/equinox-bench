@@ -1654,6 +1654,14 @@ registry is authoritative for provenance.
   and Next, and produces matching temporal lassos for source and candidate.
   This completes the candidate safety and liveness/fairness gates without
   adding protocol behavior, predicates, constants, or scopes.
+- [x] Audit skip-list robustness across every unchanged upstream configuration
+  and available permutation. The exact candidate passes all five upstream
+  scopes, from 14 to 1,011,937 distinct states. Full robustness remains
+  incomplete: the exact key swap is not a graph automorphism because upstream
+  `Init` uses `CHOOSE` for the initial operation key; the two-thread scope has
+  no committed labelled graph; and every CPU scope is a singleton. These are
+  recorded as source-evidence limits rather than repaired with a new config or
+  new initialization rule.
 - [x] A post-attestation provider transport failure was excluded and rerun in
   the same seed slot.
 - [x] First artifact-only frontier semantic smoke evaluation completed before
