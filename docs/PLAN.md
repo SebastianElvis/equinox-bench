@@ -1743,6 +1743,10 @@ the entire benchmark is finished.
 - [x] Refresh the global finite-dossier audit after Phantom RCU promotion. The
   audit now resolves the selected replacement through its committed task-local
   identity and no longer relies on the older registry-level report.
+- [x] Refresh the upstream-property audit for the final replacement slate. Of
+  150 selected tasks, 149 configure a meaningful safety or temporal property.
+  Phantom RCU configures only `TypeOk`, so it remains the one explicit manual-
+  review case even though its complete finite behavioral identity passes.
 - [x] Mechanically bind the Alexander dual-write/vector-clock task from its
   pinned upstream root and exact configuration. Both behavioral directions
   exhaust 526 generated and 201 distinct states at depth 17. No transition,

@@ -15,10 +15,12 @@ policy:
 summary:
   tasks: 150
   by_classification:
-    meaningful_property_configured: 150
+    meaningful_property_configured: 149
+    type_only_configured: 1
   by_domain:
     concurrent:
-      meaningful_property_configured: 64
+      meaningful_property_configured: 63
+      type_only_configured: 1
     distributed:
       meaningful_property_configured: 86
   by_category:
@@ -34,8 +36,9 @@ summary:
       meaningful_property_configured: 20
     memory_reclamation:
       meaningful_property_configured: 6
+      type_only_configured: 1
     mutual_exclusion_locks:
-      meaningful_property_configured: 16
+      meaningful_property_configured: 15
     persistent_recoverable_concurrency:
       meaningful_property_configured: 8
     reconfiguration_topology_coordination:
@@ -44,8 +47,9 @@ summary:
       meaningful_property_configured: 12
     transactions_storage_replication_consistency:
       meaningful_property_configured: 26
-  tasks_requiring_manual_or_replacement_review: 0
-  review_task_ids: []
+  tasks_requiring_manual_or_replacement_review: 1
+  review_task_ids:
+  - phantom-read-copy-update-memory-safety
 tasks:
 - task_id: aiorwlock-current-production
   domain: concurrent
@@ -1357,25 +1361,6 @@ tasks:
       name: ICP_Liveness_Commit
     parse_errors: []
   reason: At least one configured invariant or temporal property is not type-only.
-- task_id: dijkstra-mutex-four-processors
-  domain: concurrent
-  category: mutual_exclusion_locks
-  manifest_path: breadth-tasks/dijkstra-mutex-four-processors/breadth-task.yaml
-  classification: meaningful_property_configured
-  meaningful_property_names:
-  - inv_1293897508027437000
-  type_only_property_names: []
-  missing_config_paths: []
-  parse_errors: []
-  configs:
-  - upstream_path: specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.cfg
-    local_path: breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.cfg
-    sha256: 79ddb5aa21a423288c73c129cbb8a4b74e6582f462e959a9a2927a0a43adb788
-    configured:
-    - kind: invariant
-      name: inv_1293897508027437000
-    parse_errors: []
-  reason: At least one configured invariant or temporal property is not type-only.
 - task_id: dijkstra-mutual-exclusion
   domain: concurrent
   category: mutual_exclusion_locks
@@ -2673,6 +2658,40 @@ tasks:
       name: LSpec
     parse_errors: []
   reason: At least one configured invariant or temporal property is not type-only.
+- task_id: phantom-read-copy-update-memory-safety
+  domain: concurrent
+  category: memory_reclamation
+  manifest_path: breadth-tasks/phantom-read-copy-update-memory-safety/breadth-task.yaml
+  classification: type_only_configured
+  meaningful_property_names: []
+  type_only_property_names:
+  - TypeOk
+  missing_config_paths: []
+  parse_errors: []
+  configs:
+  - upstream_path: Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.cfg
+    local_path: breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.cfg
+    sha256: d4244e8112aa70ec3c48b7fe5a698e3c48aaeff57cb95eb1c7b3bd3a14928909
+    configured:
+    - kind: invariant
+      name: TypeOk
+    parse_errors: []
+  - upstream_path: Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.cfg
+    local_path: breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.cfg
+    sha256: 28455baefb4814af1d7feb2cf7c8738fa0a5df6ce158a6ee41233e8566752ed1
+    configured:
+    - kind: invariant
+      name: TypeOk
+    parse_errors: []
+  reason: Every configured invariant or temporal property is type-only.
+  embedded_assertions:
+    report_path: breadth-tasks/phantom-read-copy-update-memory-safety/source-smoke.json
+    report_sha256: null
+    reachable: []
+    rejected: []
+    errors:
+    - 'missing or invalid committed source diagnostic: Command ''[''git'', ''show'', ''HEAD:breadth-tasks/phantom-read-copy-update-memory-safety/source-smoke.json'']''
+      returned non-zero exit status 128.'
 - task_id: pingcap-collapse-rollbacks
   domain: distributed
   category: transactions_storage_replication_consistency
