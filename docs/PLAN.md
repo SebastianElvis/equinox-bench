@@ -1570,6 +1570,13 @@ registry is authoritative for provenance.
   evidence. It does not refresh or delete any other task dossier. This removes
   an infrastructure blocker for projected-trace extraction without changing
   Cactus semantics or its still-unaccepted calibration state.
+- [x] Extract the Cactus positive trace corpus from the exhausted 4,904-state
+  upstream graph. Twenty deterministic traces cover all 12 reachable source
+  actions; the longest selected witness has depth 42. Every step is checked
+  against the exact projected graph, every provenance hash is validated, and
+  the projection is the complete source state rather than a lossy auxiliary
+  projection. The combined discrimination gate remains `partial` because a
+  machine-derived negative distinguishing corpus is still missing.
 - [x] A post-attestation provider transport failure was excluded and rerun in
   the same seed slot.
 - [x] First artifact-only frontier semantic smoke evaluation completed before

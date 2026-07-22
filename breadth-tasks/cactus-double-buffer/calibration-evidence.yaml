@@ -124,11 +124,31 @@ checks:
         WriterOuterLoop: 1088
         WriterWriteDataLoop: 2046
   positive_and_negative_trace_discrimination:
-    state: missing
+    state: partial
     evidence:
-      positive_trace_corpus: null
+      positive_trace_corpus:
+        corpus:
+          path: breadth-tasks/cactus-double-buffer/projected-trace-basis.json
+          sha256: b40f2840251cd7437ae45286935bc86ef4e407505bb3e7a516cf933fb107215b
+        trace_count: 20
+        covered_actions:
+        - ReaderAfterReadData
+        - ReaderCAS
+        - ReaderCASPrep
+        - ReaderCheckNewData
+        - ReaderLoadIndex
+        - ReaderOuterLoop
+        - ReaderReadDataLoop
+        - Terminating
+        - WriterAfterWriteData
+        - WriterLoadIdx
+        - WriterOuterLoop
+        - WriterWriteDataLoop
+        full_state_projection: true
+        all_references_hash_validated: true
       negative_trace_corpus: null
-    reason: no source-grounded positive and negative trace corpus is bound
+    reason: the exact positive trace corpus covers every source action, but no machine-derived negative
+      distinguishing corpus is bound
   hidden_safety_properties:
     state: partial
     evidence:

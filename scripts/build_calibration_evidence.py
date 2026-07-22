@@ -51,6 +51,107 @@ def evidence_ref(path: Path) -> dict[str, str]:
     }
 
 
+def validate_positive_trace_basis(
+    task_id: str,
+    path: Path,
+    required_actions: list[str],
+) -> tuple[bool, dict[str, Any]]:
+    basis = load_json(path)
+    graph = basis.get("projected_graph", {})
+    states = graph.get("states", [])
+    edges = graph.get("edges", [])
+    initials = set(graph.get("initial_state_ids", []))
+    actions = set(graph.get("actions", []))
+    traces = basis.get("positive_traces", [])
+    coverage = basis.get("positive_trace_coverage", {})
+    values = {item.get("state_id"): item.get("values") for item in states}
+    edge_set = {
+        (item.get("from_state_id"), item.get("action"), item.get("to_state_id"))
+        for item in edges
+    }
+    valid_traces = True
+    seen: set[str] = set()
+    covered: set[str] = set()
+    for trace in traces:
+        steps = trace.get("steps", [])
+        signature = json.dumps(steps, sort_keys=True, separators=(",", ":"))
+        if (
+            not steps
+            or signature in seen
+            or trace.get("initial_state_id") not in initials
+            or steps[0].get("from_state_id") != trace.get("initial_state_id")
+        ):
+            valid_traces = False
+            break
+        seen.add(signature)
+        previous = trace.get("initial_state_id")
+        for step in steps:
+            edge = (
+                step.get("from_state_id"),
+                step.get("action"),
+                step.get("to_state_id"),
+            )
+            if (
+                step.get("from_state_id") != previous
+                or edge not in edge_set
+                or step.get("post") != values.get(step.get("to_state_id"))
+            ):
+                valid_traces = False
+                break
+            covered.add(step["action"])
+            previous = step["to_state_id"]
+        if not valid_traces:
+            break
+
+    provenance_ok = True
+    provenance = basis.get("provenance", {})
+    refs = [
+        provenance.get("extractor", {}),
+        provenance.get("trace_selection", {}),
+        provenance.get("manifest", {}),
+        provenance.get("semantic_contract", {}),
+        provenance.get("semantic_small_config", {}),
+        provenance.get("finite_evaluation_dossier", {}),
+        *provenance.get("source_modules", []),
+    ]
+    for ref in refs:
+        relative = ref.get("path")
+        expected_hash = ref.get("sha256")
+        local = ROOT / relative if isinstance(relative, str) else None
+        if (
+            local is None
+            or not local.is_file()
+            or not isinstance(expected_hash, str)
+            or sha256(local) != expected_hash
+        ):
+            provenance_ok = False
+            break
+
+    passed = (
+        basis.get("task_id") == task_id
+        and basis.get("diagnostic_only") is True
+        and basis.get("official_pass", "missing") is None
+        and basis.get("claims", {}).get("machine_extracted_from_exhausted_oracle_graph")
+        is True
+        and basis.get("claims", {}).get("machine_selected_action_coverage") is True
+        and basis.get("trace_shortfall") == 0
+        and len(traces) >= 20
+        and valid_traces
+        and provenance_ok
+        and actions == set(required_actions) == covered
+        and coverage.get("all_projected_actions_covered") is True
+        and set(coverage.get("actions", [])) == covered
+    )
+    return passed, {
+        "corpus": evidence_ref(path),
+        "trace_count": len(traces),
+        "covered_actions": sorted(covered),
+        "full_state_projection": len(states)
+        == basis.get("exhaustion", {}).get("distinct_raw_states"),
+        "all_references_hash_validated": provenance_ok,
+    }
+
+
 def check(state: str, evidence: Any, reason: str | None = None) -> dict[str, Any]:
     result: dict[str, Any] = {"state": state, "evidence": evidence}
     if reason is not None:
@@ -101,6 +202,7 @@ def build(task_id: str) -> dict[str, Any]:
         "identity": package / "exact-source-identity.json",
         "smoke": package / "source-smoke.json",
         "assertion_coverage": package / "upstream-assertion-coverage.json",
+        "positive_traces": package / "projected-trace-basis.json",
         "property_audit": ROOT / "registry" / "upstream-property-audit-v1.yaml",
     }
     missing_files = [name for name, path in paths.items() if not path.is_file()]
@@ -174,6 +276,11 @@ def build(task_id: str) -> dict[str, Any]:
         reachability.get("passed") is True
         and set(reachability.get("required_actions", [])) == set(required_actions)
         and all(observed_counts.get(name, 0) > 0 for name in required_actions)
+    )
+    positive_trace_ok, positive_trace_evidence = validate_positive_trace_basis(
+        task_id,
+        paths["positive_traces"],
+        required_actions,
     )
 
     assertions = properties.get("embedded_assertions", {})
@@ -272,9 +379,17 @@ def build(task_id: str) -> dict[str, Any]:
             None if action_ok else "one or more required source actions were not observed",
         ),
         "positive_and_negative_trace_discrimination": check(
-            "missing",
-            {"positive_trace_corpus": None, "negative_trace_corpus": None},
-            "no source-grounded positive and negative trace corpus is bound",
+            "partial" if positive_trace_ok else "missing",
+            {
+                "positive_trace_corpus": positive_trace_evidence,
+                "negative_trace_corpus": None,
+            },
+            (
+                "the exact positive trace corpus covers every source action, but no "
+                "machine-derived negative distinguishing corpus is bound"
+                if positive_trace_ok
+                else "the positive trace corpus failed validation and no negative corpus is bound"
+            ),
         ),
         "hidden_safety_properties": check(
             safety_state,
