@@ -207,14 +207,14 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     summary = data["summary"]
     assert summary["tasks"] == 150
     assert summary["by_classification"] == {
-        "contract_mapping_available": 95,
-        "bounded_config_available": 50,
+        "contract_mapping_available": 97,
+        "bounded_config_available": 48,
         "evidence_incomplete": 5,
     }
     assert summary["semantic_blockers"] == {
-        "missing_observable_interface": 88,
-        "missing_finite_evaluation_dossier": 74,
-        "missing_semantic_contract": 55,
+        "missing_observable_interface": 87,
+        "missing_finite_evaluation_dossier": 71,
+        "missing_semantic_contract": 53,
     }
     assert summary["release_blockers"] == {}
     lifecycle_summary = summary["lifecycle"]
@@ -222,8 +222,9 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
     assert sum(simple_summary["states"].values()) == 150
     assert sum(simple_summary["profiles"].values()) == 150
     assert simple_summary["profiles"] == {
-        "generous_v1": 148,
+        "generous_v1": 147,
         "mismatch": 2,
+        "missing": 1,
     }
     assert simple_summary["reason_codes"].get("report_missing", 0) == (
         simple_summary["profiles"].get("missing", 0)
@@ -233,15 +234,14 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         for counts in simple_summary["gates"].values()
     )
     assert lifecycle_summary["mechanical_binding"] == {
-        "absent": 55,
-        "exact": 81,
-        "present_unvalidated": 14,
+        "absent": 53,
+        "exact": 86,
+        "present_unvalidated": 11,
     }
     assert lifecycle_summary["exact_source_identity"] == {
         "evaluator_infrastructure": 5,
-        "exact_config_pass": 81,
-        "legacy_pass_needs_exact_config_review": 3,
-        "not_run": 61,
+        "exact_config_pass": 86,
+        "not_run": 59,
     }
     assert lifecycle_summary["source_diagnostic_disposition"] == {
         "clean": 111,
@@ -249,7 +249,10 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         "general_adapter_pending": 16,
         "high_resource_retry_pending": 16,
     }
-    assert lifecycle_summary["replacement"] == {"not_needed": 150}
+    assert lifecycle_summary["replacement"] == {
+        "not_needed": 149,
+        "search_required": 1,
+    }
 
     tasks = {task["task_id"]: task for task in data["tasks"]}
     final_replacements = {
@@ -432,7 +435,7 @@ def test_semantic_readiness_inventory_records_only_committed_evidence() -> None:
         for task_id, record in records.items()
         if record["classification"] == "contract_mapping_available"
     }
-    assert len(contract_tasks) == 95
+    assert len(contract_tasks) == 97
     assert {
         "mongodb-range-deletion-secondary-safety",
         "minimalstdlib-lockfree-skiplist-reclamation",
