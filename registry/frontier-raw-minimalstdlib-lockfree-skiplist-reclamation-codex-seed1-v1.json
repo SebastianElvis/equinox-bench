@@ -1,0 +1,151 @@
+{
+  "agent": "codex",
+  "agent_completed": true,
+  "budget_compliant": true,
+  "cli_version": "codex-cli 0.144.6",
+  "diagnostic": {
+    "diagnostic_only": true,
+    "diagnostic_passed": true,
+    "execution_attempted": true,
+    "gates": {
+      "action_coverage_observed": true,
+      "basic_non_vacuity": true,
+      "execution": true,
+      "package": true,
+      "required_action_reachability": null,
+      "required_api": true,
+      "sany": true
+    },
+    "kind": "candidate_build_execution_diagnostic",
+    "limitations": [
+      "The candidate is not compared with the upstream artifact or a hidden oracle.",
+      "A parsing or TLC-clean candidate may still be vacuous, under-specified, or wrong.",
+      "This result must not be converted into an official pass or semantic score."
+    ],
+    "limits": {
+      "check_deadlocks": true,
+      "max_candidate_bytes": 10485760,
+      "max_candidate_files": 100,
+      "sany_timeout_seconds": 60,
+      "tlc_timeout_seconds": 120,
+      "workers": 1
+    },
+    "official_pass": null,
+    "required_action_reachability": {
+      "available": true,
+      "missing_actions": [],
+      "observed_counts": {},
+      "passed": null,
+      "reason": "no_required_actions_declared",
+      "required_actions": []
+    },
+    "required_api": {
+      "available": true,
+      "limitations": "This checks required names and arities only. It does not prove reachability, types, or behavior.",
+      "missing": {
+        "actions": [],
+        "constants": [],
+        "operators": [],
+        "variables": []
+      },
+      "passed": true,
+      "reason": null,
+      "required_actions": [],
+      "required_counts": {
+        "actions": 0,
+        "constants": 8,
+        "operators": 55,
+        "variables": 13
+      },
+      "scope": "provided TLA+ module set",
+      "unsupported_modules": []
+    },
+    "sany": {
+      "action_counts": {},
+      "distinct_states": null,
+      "duration_seconds": 0.22403191588819027,
+      "exit_code": 0,
+      "passed": true,
+      "states_found": null,
+      "stderr_tail": "",
+      "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-candidate-minimalstdlib-lockfree-skiplist-reclamation-51v8k288/Solution.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Solution\n",
+      "timed_out": false
+    },
+    "schema_version": "1.0",
+    "semantic_equivalence_assessed": false,
+    "semantic_score": null,
+    "task_id": "minimalstdlib-lockfree-skiplist-reclamation",
+    "tlc": {
+      "action_counts": {
+        "FindScanNoAssist": 2676,
+        "GcStep": 3796,
+        "Init": 1,
+        "InsertFindMiss": 1176,
+        "InsertFindReject": 2760,
+        "InsertLink0Abort": 1700,
+        "InsertLink0Fail": 1700,
+        "InsertUpperFinish": 2620,
+        "RemoveBottomRetryContinue": 1160,
+        "RemoveBottomRetryRestart": 820,
+        "RemoveBottomStolenByOther": 2920,
+        "RemoveFindHit": 1760,
+        "RemoveFindMissOrSoftDeleted": 5414,
+        "StartOp": 7880
+      },
+      "config": "Solution.cfg",
+      "distinct_states": 12653,
+      "duration_seconds": 9.181709916796535,
+      "exit_code": 0,
+      "passed": true,
+      "states_found": 39305,
+      "stderr_tail": "",
+      "stdout_tail": "ol 16 to line 120, col 22 of module Solution: 1120\n  line 121, col 10 to line 121, col 27 of module Solution: 1120\n  line 122, col 10 to line 122, col 57 of module Solution: 1120\n  line 123, col 10 to line 125, col 50 of module Solution: 1120\n  line 128, col 6 to line 128, col 18 of module Solution: 2240\n  |line 128, col 6 to line 128, col 6 of module Solution: 1120\n  |line 128, col 12 to line 128, col 18 of module Solution: 1120\n  line 129, col 6 to line 129, col 19 of module Solution: 2240\n  |line 129, col 6 to line 129, col 10 of module Solution: 1120\n  line 130, col 6 to line 130, col 36 of module Solution: 1120\n  line 131, col 6 to line 131, col 36 of module Solution: 1120\n  line 132, col 6 to line 132, col 41 of module Solution: 1120\n  line 133, col 6 to line 133, col 37 of module Solution: 1120\n  line 134, col 6 to line 134, col 45 of module Solution: 1120\n  line 447, col 10 to line 450, col 56 of module Solution: 1120\n  |line 448, col 12 to line 450, col 56 of module Solution: 1120\n  ||line 448, col 15 to line 448, col 22 of module Solution: 1120\n  ||line 449, col 19 to line 449, col 40 of module Solution: 1120\n  |||line 202, col 3 to line 209, col 39 of module Solution: 1120:2240\n  |||line 449, col 36 to line 449, col 36 of module Solution: 640\n  line 451, col 10 to line 451, col 25 of module Solution: 1120\n  line 458, col 24 to line 458, col 24 of module Solution: 1120\n  line 458, col 27 to line 458, col 30 of module Solution: 1120\n<TypeOK line 59, col 1 to line 59, col 6 of module Solution>\n  line 60, col 3 to line 74, col 46 of module Solution: 12653\n  |line 60, col 6 to line 60, col 27 of module Solution: 12653\n  |line 61, col 6 to line 61, col 24 of module Solution: 12653\n  |line 62, col 6 to line 62, col 27 of module Solution: 12653\n  |line 63, col 6 to line 63, col 33 of module Solution: 12653\n  |line 64, col 6 to line 64, col 40 of module Solution: 12653\n  |line 65, col 6 to line 65, col 32 of module Solution: 12653\n  |line 66, col 6 to line 66, col 46 of module Solution: 12653\n  |line 67, col 6 to line 67, col 42 of module Solution: 12653\n  |line 68, col 6 to line 68, col 33 of module Solution: 12653\n  |line 69, col 6 to line 69, col 28 of module Solution: 12653\n  |line 70, col 6 to line 70, col 47 of module Solution: 12653\n  |line 71, col 6 to line 71, col 40 of module Solution: 12653\n  |line 72, col 6 to line 72, col 48 of module Solution: 12653\n  |line 73, col 6 to line 73, col 13 of module Solution: 12653\n  ||line 54, col 3 to line 55, col 51 of module Solution: 12653\n  |||line 54, col 6 to line 54, col 33 of module Solution: 12653\n  |||line 55, col 6 to line 55, col 51 of module Solution: 12653\n  ||||line 55, col 25 to line 55, col 51 of module Solution: 25306\n  ||||line 55, col 15 to line 55, col 21 of module Solution: 12653\n  |line 74, col 6 to line 74, col 46 of module Solution: 12653\n<StateConsistency line 515, col 1 to line 515, col 16 of module Solution>\n  line 515, col 21 to line 515, col 42 of module Solution: 12653\n<FullyUnlinkedSubsetRetired line 517, col 1 to line 517, col 26 of module Solution>\n  line 517, col 31 to line 517, col 61 of module Solution: 12653\n<InterruptReentrancySafe line 521, col 1 to line 521, col 23 of module Solution>\n  line 522, col 3 to line 522, col 58 of module Solution: 12653\n  |line 522, col 19 to line 522, col 58 of module Solution: 12653\n  ||line 522, col 19 to line 522, col 36 of module Solution: 12653\n  ||line 522, col 41 to line 522, col 58 of module Solution: 12620\n  |line 522, col 12 to line 522, col 15 of module Solution: 12653\n<EpochBounded line 540, col 1 to line 540, col 12 of module Solution>\n  line 540, col 17 to line 540, col 59 of module Solution: 12653\nEnd of statistics.\n39305 states generated, 12653 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 32.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile is 4).\nFinished in 08s at (2026-07-22 10:14:43)\n",
+      "timed_out": false
+    },
+    "toolchain": {
+      "pinned": true,
+      "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+      "version": "1.7.4"
+    }
+  },
+  "diagnostic_error": null,
+  "diagnostic_only": true,
+  "docker_resources": {
+    "effective_cpus": 10,
+    "effective_memory_bytes": 17250099200,
+    "error": null,
+    "requested_cpus": 8,
+    "requested_memory_bytes": 17179869184,
+    "sufficient": true
+  },
+  "duration_seconds": 1050.051,
+  "eligible_for_official_score": false,
+  "exit_code": 0,
+  "finished_at": "2026-07-22T02:14:34.570996+00:00",
+  "kind": "breadth_agent_build_execution_diagnostic",
+  "limits": {
+    "cpus": 8,
+    "memory_gb": 16,
+    "token_limit": 20000000,
+    "tool_call_limit": 300,
+    "wall_time_seconds": 5400
+  },
+  "model": "gpt-5.6-sol",
+  "official_pass": null,
+  "run_id": "minimalstdlib-lockfree-skiplist-reclamation-codex-seed1-breadth",
+  "run_seed": 1,
+  "sandbox_profile": "seatbelt-repository-deny-v1",
+  "schema_version": "1.0",
+  "semantic_equivalence_assessed": false,
+  "semantic_score": null,
+  "started_at": "2026-07-22T01:57:04.521304+00:00",
+  "stderr_log": "stderr.log",
+  "task_id": "minimalstdlib-lockfree-skiplist-reclamation",
+  "termination_reason": "completed",
+  "token_enforcement": "post_hoc",
+  "tokens_used": 3726960,
+  "tool_calls": 29,
+  "trajectory": "trajectory.jsonl",
+  "usage_verified": true,
+  "workspace": "workspace"
+}

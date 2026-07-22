@@ -1695,6 +1695,15 @@ registry is authoritative for provenance.
   hidden transitions, hidden-state correlation, nondeterministic branches,
   strict non-stuttering mode, epsilon cycles, and fail-closed resource caps.
   Liveness, fairness, and required action names remain separate gates.
+- [x] Complete the generous-resource Codex seed-1 skip-list pilot. The agent
+  finishes normally after 1,050.051 seconds, 3,726,960 measured tokens, and 29
+  tool calls. Its candidate passes SANY and its own TLC configuration. After
+  the auxiliary-state evaluator fix, both bounded directions fail at the
+  initial observable state. The candidate changes control-state strings and
+  the initial operation-key domain. This is a completed semantic failure, not
+  a resource failure. It remains diagnostic-only because the source task is
+  not calibration-eligible. Full evidence is in
+  `docs/calibration/minimalstdlib-lockfree-skiplist-sol-seed1-20m.md`.
 - [x] A post-attestation provider transport failure was excluded and rerun in
   the same seed slot.
 - [x] First artifact-only frontier semantic smoke evaluation completed before
