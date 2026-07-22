@@ -1,0 +1,711 @@
+{
+  "artifact_kind": "bounded_projected_negative_trace_basis",
+  "claims": {
+    "each_designated_step_is_absent_from_exact_graph": true,
+    "each_prefix_is_an_exact_graph_path": true,
+    "official_benchmark_pass": null,
+    "unbounded_completeness": false
+  },
+  "coverage": {
+    "action_count": 5,
+    "actions": [
+      "Acquire",
+      "Cancel",
+      "Finished",
+      "Release",
+      "WakeUp"
+    ],
+    "all_projected_actions_distinguished": true,
+    "trace_count": 20
+  },
+  "derivation": {
+    "changes_protocol_semantics": false,
+    "invented_finite_scope": false,
+    "method": "nearest_absent_target_for_final_exact_transition",
+    "requires_full_state_projection": true
+  },
+  "diagnostic_only": true,
+  "negative_traces": [
+    {
+      "expected_rejection": {
+        "action": "Acquire",
+        "invalid_target_state_id": "s-04ef3342c1bacd4060c3",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-eea7965b09c6950f29dc",
+        "step_index": 0,
+        "valid_target_state_id": "s-4a00fcf060a46d6f844f"
+      },
+      "initial_state_id": "s-eea7965b09c6950f29dc",
+      "steps": [
+        {
+          "action": "Acquire",
+          "from_state_id": "s-eea7965b09c6950f29dc",
+          "post": {
+            "lockState": "locked",
+            "taskStates": "(Task1 :> done @@ Task2 :> canceled @@ Task3 :> running)",
+            "waiters": "<<>>"
+          },
+          "to_state_id": "s-04ef3342c1bacd4060c3"
+        }
+      ],
+      "trace_id": "negative-001"
+    },
+    {
+      "expected_rejection": {
+        "action": "Cancel",
+        "invalid_target_state_id": "s-003527e29499f6485ccd",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-eea7965b09c6950f29dc",
+        "step_index": 0,
+        "valid_target_state_id": "s-5771ed47a0a3da81e551"
+      },
+      "initial_state_id": "s-eea7965b09c6950f29dc",
+      "steps": [
+        {
+          "action": "Cancel",
+          "from_state_id": "s-eea7965b09c6950f29dc",
+          "post": {
+            "lockState": "unlocked",
+            "taskStates": "(Task1 :> running @@ Task2 :> canceled @@ Task3 :> done)",
+            "waiters": "<<>>"
+          },
+          "to_state_id": "s-003527e29499f6485ccd"
+        }
+      ],
+      "trace_id": "negative-002"
+    },
+    {
+      "expected_rejection": {
+        "action": "Finished",
+        "invalid_target_state_id": "s-003527e29499f6485ccd",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-4450f3f63331b32d606e",
+        "step_index": 3,
+        "valid_target_state_id": "s-4450f3f63331b32d606e"
+      },
+      "initial_state_id": "s-eea7965b09c6950f29dc",
+      "steps": [
+        {
+          "action": "Cancel",
+          "from_state_id": "s-eea7965b09c6950f29dc",
+          "post": {
+            "lockState": "unlocked",
+            "taskStates": "(Task1 :> running @@ Task2 :> running @@ Task3 :> canceled)",
+            "waiters": "<<>>"
+          },
+          "to_state_id": "s-07c3460c8348024e01b3"
+        },
+        {
+          "action": "Cancel",
+          "from_state_id": "s-07c3460c8348024e01b3",
+          "post": {
+            "lockState": "unlocked",
+            "taskStates": "(Task1 :> canceled @@ Task2 :> running @@ Task3 :> canceled)",
+            "waiters": "<<>>"
+          },
+          "to_state_id": "s-1b5b7d0a36f0aafd0538"
+        },
+        {
+          "action": "Cancel",
+          "from_state_id": "s-1b5b7d0a36f0aafd0538",
+          "post": {
+            "lockState": "unlocked",
+            "taskStates": "(Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> canceled)",
+            "waiters": "<<>>"
+          },
+          "to_state_id": "s-4450f3f63331b32d606e"
+        },
+        {
+          "action": "Finished",
+          "from_state_id": "s-4450f3f63331b32d606e",
+          "post": {
+            "lockState": "unlocked",
+            "taskStates": "(Task1 :> running @@ Task2 :> canceled @@ Task3 :> done)",
+            "waiters": "<<>>"
+          },
+          "to_state_id": "s-003527e29499f6485ccd"
+        }
+      ],
+      "trace_id": "negative-003"
+    },
+    {
+      "expected_rejection": {
+        "action": "Release",
+        "invalid_target_state_id": "s-003527e29499f6485ccd",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-4a00fcf060a46d6f844f",
+        "step_index": 1,
+        "valid_target_state_id": "s-46c66d9677f77c70dfa5"
+      },
+      "initial_state_id": "s-eea7965b09c6950f29dc",
+      "steps": [
+        {
+          "action": "Acquire",
+          "from_state_id": "s-eea7965b09c6950f29dc",
+          "post": {
+            "lockState": "locked",
+            "taskStates": "(Task1 :> acquired @@ Task2 :> running @@ Task3 :> running)",
+            "waiters": "<<>>"
+          },
+          "to_state_id": "s-4a00fcf060a46d6f844f"
+        },
+        {
+          "action": "Release",
+          "from_state_id": "s-4a00fcf060a46d6f844f",
+          "post": {
+            "lockState": "unlocked",
+            "taskStates": "(Task1 :> running @@ Task2 :> canceled @@ Task3 :> done)",
+            "waiters": "<<>>"
+          },
+          "to_state_id": "s-003527e29499f6485ccd"
+        }
+      ],
+      "trace_id": "negative-004"
+    },
+    {
+      "expected_rejection": {
+        "action": "WakeUp",
+        "invalid_target_state_id": "s-04ef3342c1bacd4060c3",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-6b31934507024f2a9da7",
+        "step_index": 3,
+        "valid_target_state_id": "s-aa197185f23157af012f"
+      },
+      "initial_state_id": "s-eea7965b09c6950f29dc",
+      "steps": [
+        {
+          "action": "Acquire",
+          "from_state_id": "s-eea7965b09c6950f29dc",
+          "post": {
+            "lockState": "locked",
+            "taskStates": "(Task1 :> acquired @@ Task2 :> running @@ Task3 :> running)",
+            "waiters": "<<>>"
+          },
+          "to_state_id": "s-4a00fcf060a46d6f844f"
+        },
+        {
+          "action": "Acquire",
+          "from_state_id": "s-4a00fcf060a46d6f844f",
+          "post": {
+            "lockState": "locked",
+            "taskStates": "(Task1 :> acquired @@ Task2 :> running @@ Task3 :> waiting)",
+            "waiters": "<<Task3>>"
+          },
+          "to_state_id": "s-25cbd3878b9241438446"
+        },
+        {
+          "action": "Release",
+          "from_state_id": "s-25cbd3878b9241438446",
+          "post": {
+            "lockState": "unlocked",
+            "taskStates": "(Task1 :> done @@ Task2 :> running @@ Task3 :> wakeup)",
+            "waiters": "<<Task3>>"
+          },
+          "to_state_id": "s-6b31934507024f2a9da7"
+        },
+        {
+          "action": "WakeUp",
+          "from_state_id": "s-6b31934507024f2a9da7",
+          "post": {
+            "lockState": "locked",
+            "taskStates": "(Task1 :> done @@ Task2 :> canceled @@ Task3 :> running)",
+            "waiters": "<<>>"
+          },
+          "to_state_id": "s-04ef3342c1bacd4060c3"
+        }
+      ],
+      "trace_id": "negative-005"
+    },
+    {
+      "expected_rejection": {
+        "action": "Acquire",
+        "invalid_target_state_id": "s-04ef3342c1bacd4060c3",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-eea7965b09c6950f29dc",
+        "step_index": 0,
+        "valid_target_state_id": "s-a40d81f5cefc469b74b9"
+      },
+      "initial_state_id": "s-eea7965b09c6950f29dc",
+      "steps": [
+        {
+          "action": "Acquire",
+          "from_state_id": "s-eea7965b09c6950f29dc",
+          "post": {
+            "lockState": "locked",
+            "taskStates": "(Task1 :> done @@ Task2 :> canceled @@ Task3 :> running)",
+            "waiters": "<<>>"
+          },
+          "to_state_id": "s-04ef3342c1bacd4060c3"
+        }
+      ],
+      "trace_id": "negative-006"
+    },
+    {
+      "expected_rejection": {
+        "action": "Acquire",
+        "invalid_target_state_id": "s-04ef3342c1bacd4060c3",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-eea7965b09c6950f29dc",
+        "step_index": 0,
+        "valid_target_state_id": "s-37fa08a83ed2c9169386"
+      },
+      "initial_state_id": "s-eea7965b09c6950f29dc",
+      "steps": [
+        {
+          "action": "Acquire",
+          "from_state_id": "s-eea7965b09c6950f29dc",
+          "post": {
+            "lockState": "locked",
+            "taskStates": "(Task1 :> done @@ Task2 :> canceled @@ Task3 :> running)",
+            "waiters": "<<>>"
+          },
+          "to_state_id": "s-04ef3342c1bacd4060c3"
+        }
+      ],
+      "trace_id": "negative-007"
+    },
+    {
+      "expected_rejection": {
+        "action": "Cancel",
+        "invalid_target_state_id": "s-003527e29499f6485ccd",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-eea7965b09c6950f29dc",
+        "step_index": 0,
+        "valid_target_state_id": "s-56959e6af1766738f27e"
+      },
+      "initial_state_id": "s-eea7965b09c6950f29dc",
+      "steps": [
+        {
+          "action": "Cancel",
+          "from_state_id": "s-eea7965b09c6950f29dc",
+          "post": {
+            "lockState": "unlocked",
+            "taskStates": "(Task1 :> running @@ Task2 :> canceled @@ Task3 :> done)",
+            "waiters": "<<>>"
+          },
+          "to_state_id": "s-003527e29499f6485ccd"
+        }
+      ],
+      "trace_id": "negative-008"
+    },
+    {
+      "expected_rejection": {
+        "action": "Cancel",
+        "invalid_target_state_id": "s-003527e29499f6485ccd",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-eea7965b09c6950f29dc",
+        "step_index": 0,
+        "valid_target_state_id": "s-07c3460c8348024e01b3"
+      },
+      "initial_state_id": "s-eea7965b09c6950f29dc",
+      "steps": [
+        {
+          "action": "Cancel",
+          "from_state_id": "s-eea7965b09c6950f29dc",
+          "post": {
+            "lockState": "unlocked",
+            "taskStates": "(Task1 :> running @@ Task2 :> canceled @@ Task3 :> done)",
+            "waiters": "<<>>"
+          },
+          "to_state_id": "s-003527e29499f6485ccd"
+        }
+      ],
+      "trace_id": "negative-009"
+    },
+    {
+      "expected_rejection": {
+        "action": "Acquire",
+        "invalid_target_state_id": "s-06638be027756a37436b",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-a40d81f5cefc469b74b9",
+        "step_index": 1,
+        "valid_target_state_id": "s-5b7b3b7b6f9e4fbfab1b"
+      },
+      "initial_state_id": "s-eea7965b09c6950f29dc",
+      "steps": [
+        {
+          "action": "Acquire",
+          "from_state_id": "s-eea7965b09c6950f29dc",
+          "post": {
+            "lockState": "locked",
+            "taskStates": "(Task1 :> running @@ Task2 :> acquired @@ Task3 :> running)",
+            "waiters": "<<>>"
+          },
+          "to_state_id": "s-a40d81f5cefc469b74b9"
+        },
+        {
+          "action": "Acquire",
+          "from_state_id": "s-a40d81f5cefc469b74b9",
+          "post": {
+            "lockState": "locked",
+            "taskStates": "(Task1 :> canceled @@ Task2 :> running @@ Task3 :> waiting)",
+            "waiters": "<<Task3>>"
+          },
+          "to_state_id": "s-06638be027756a37436b"
+        }
+      ],
+      "trace_id": "negative-010"
+    },
+    {
+      "expected_rejection": {
+        "action": "Acquire",
+        "invalid_target_state_id": "s-0508d765eebc65d92f33",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-a40d81f5cefc469b74b9",
+        "step_index": 1,
+        "valid_target_state_id": "s-523e526b6ad57b148f96"
+      },
+      "initial_state_id": "s-eea7965b09c6950f29dc",
+      "steps": [
+        {
+          "action": "Acquire",
+          "from_state_id": "s-eea7965b09c6950f29dc",
+          "post": {
+            "lockState": "locked",
+            "taskStates": "(Task1 :> running @@ Task2 :> acquired @@ Task3 :> running)",
+            "waiters": "<<>>"
+          },
+          "to_state_id": "s-a40d81f5cefc469b74b9"
+        },
+        {
+          "action": "Acquire",
+          "from_state_id": "s-a40d81f5cefc469b74b9",
+          "post": {
+            "lockState": "locked",
+            "taskStates": "(Task1 :> canceled @@ Task2 :> canceled @@ Task3 :> done)",
+            "waiters": "<<Task1>>"
+          },
+          "to_state_id": "s-0508d765eebc65d92f33"
+        }
+      ],
+      "trace_id": "negative-011"
+    },
+    {
+      "expected_rejection": {
+        "action": "Cancel",
+        "invalid_target_state_id": "s-04ef3342c1bacd4060c3",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-a40d81f5cefc469b74b9",
+        "step_index": 1,
+        "valid_target_state_id": "s-73911822191338d2f765"
+      },
+      "initial_state_id": "s-eea7965b09c6950f29dc",
+      "steps": [
+        {
+          "action": "Acquire",
+          "from_state_id": "s-eea7965b09c6950f29dc",
+          "post": {
+            "lockState": "locked",
+            "taskStates": "(Task1 :> running @@ Task2 :> acquired @@ Task3 :> running)",
+            "waiters": "<<>>"
+          },
+          "to_state_id": "s-a40d81f5cefc469b74b9"
+        },
+        {
+          "action": "Cancel",
+          "from_state_id": "s-a40d81f5cefc469b74b9",
+          "post": {
+            "lockState": "locked",
+            "taskStates": "(Task1 :> done @@ Task2 :> canceled @@ Task3 :> running)",
+            "waiters": "<<>>"
+          },
+          "to_state_id": "s-04ef3342c1bacd4060c3"
+        }
+      ],
+      "trace_id": "negative-012"
+    },
+    {
+      "expected_rejection": {
+        "action": "Cancel",
+        "invalid_target_state_id": "s-04ef3342c1bacd4060c3",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-a40d81f5cefc469b74b9",
+        "step_index": 1,
+        "valid_target_state_id": "s-34a712f4a0d9e9d6c3c1"
+      },
+      "initial_state_id": "s-eea7965b09c6950f29dc",
+      "steps": [
+        {
+          "action": "Acquire",
+          "from_state_id": "s-eea7965b09c6950f29dc",
+          "post": {
+            "lockState": "locked",
+            "taskStates": "(Task1 :> running @@ Task2 :> acquired @@ Task3 :> running)",
+            "waiters": "<<>>"
+          },
+          "to_state_id": "s-a40d81f5cefc469b74b9"
+        },
+        {
+          "action": "Cancel",
+          "from_state_id": "s-a40d81f5cefc469b74b9",
+          "post": {
+            "lockState": "locked",
+            "taskStates": "(Task1 :> done @@ Task2 :> canceled @@ Task3 :> running)",
+            "waiters": "<<>>"
+          },
+          "to_state_id": "s-04ef3342c1bacd4060c3"
+        }
+      ],
+      "trace_id": "negative-013"
+    },
+    {
+      "expected_rejection": {
+        "action": "Cancel",
+        "invalid_target_state_id": "s-04ef3342c1bacd4060c3",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-a40d81f5cefc469b74b9",
+        "step_index": 1,
+        "valid_target_state_id": "s-18a6a6782c3a92af8736"
+      },
+      "initial_state_id": "s-eea7965b09c6950f29dc",
+      "steps": [
+        {
+          "action": "Acquire",
+          "from_state_id": "s-eea7965b09c6950f29dc",
+          "post": {
+            "lockState": "locked",
+            "taskStates": "(Task1 :> running @@ Task2 :> acquired @@ Task3 :> running)",
+            "waiters": "<<>>"
+          },
+          "to_state_id": "s-a40d81f5cefc469b74b9"
+        },
+        {
+          "action": "Cancel",
+          "from_state_id": "s-a40d81f5cefc469b74b9",
+          "post": {
+            "lockState": "locked",
+            "taskStates": "(Task1 :> done @@ Task2 :> canceled @@ Task3 :> running)",
+            "waiters": "<<>>"
+          },
+          "to_state_id": "s-04ef3342c1bacd4060c3"
+        }
+      ],
+      "trace_id": "negative-014"
+    },
+    {
+      "expected_rejection": {
+        "action": "Release",
+        "invalid_target_state_id": "s-003527e29499f6485ccd",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-a40d81f5cefc469b74b9",
+        "step_index": 1,
+        "valid_target_state_id": "s-d5f9d6d5166df2c52cec"
+      },
+      "initial_state_id": "s-eea7965b09c6950f29dc",
+      "steps": [
+        {
+          "action": "Acquire",
+          "from_state_id": "s-eea7965b09c6950f29dc",
+          "post": {
+            "lockState": "locked",
+            "taskStates": "(Task1 :> running @@ Task2 :> acquired @@ Task3 :> running)",
+            "waiters": "<<>>"
+          },
+          "to_state_id": "s-a40d81f5cefc469b74b9"
+        },
+        {
+          "action": "Release",
+          "from_state_id": "s-a40d81f5cefc469b74b9",
+          "post": {
+            "lockState": "unlocked",
+            "taskStates": "(Task1 :> running @@ Task2 :> canceled @@ Task3 :> done)",
+            "waiters": "<<>>"
+          },
+          "to_state_id": "s-003527e29499f6485ccd"
+        }
+      ],
+      "trace_id": "negative-015"
+    },
+    {
+      "expected_rejection": {
+        "action": "Acquire",
+        "invalid_target_state_id": "s-0819f602a7abaa084e54",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-4a00fcf060a46d6f844f",
+        "step_index": 1,
+        "valid_target_state_id": "s-75f4bb7298bc2362ddd0"
+      },
+      "initial_state_id": "s-eea7965b09c6950f29dc",
+      "steps": [
+        {
+          "action": "Acquire",
+          "from_state_id": "s-eea7965b09c6950f29dc",
+          "post": {
+            "lockState": "locked",
+            "taskStates": "(Task1 :> acquired @@ Task2 :> running @@ Task3 :> running)",
+            "waiters": "<<>>"
+          },
+          "to_state_id": "s-4a00fcf060a46d6f844f"
+        },
+        {
+          "action": "Acquire",
+          "from_state_id": "s-4a00fcf060a46d6f844f",
+          "post": {
+            "lockState": "locked",
+            "taskStates": "(Task1 :> done @@ Task2 :> waiting @@ Task3 :> acquired)",
+            "waiters": "<<Task2>>"
+          },
+          "to_state_id": "s-0819f602a7abaa084e54"
+        }
+      ],
+      "trace_id": "negative-016"
+    },
+    {
+      "expected_rejection": {
+        "action": "Acquire",
+        "invalid_target_state_id": "s-06638be027756a37436b",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-4a00fcf060a46d6f844f",
+        "step_index": 1,
+        "valid_target_state_id": "s-25cbd3878b9241438446"
+      },
+      "initial_state_id": "s-eea7965b09c6950f29dc",
+      "steps": [
+        {
+          "action": "Acquire",
+          "from_state_id": "s-eea7965b09c6950f29dc",
+          "post": {
+            "lockState": "locked",
+            "taskStates": "(Task1 :> acquired @@ Task2 :> running @@ Task3 :> running)",
+            "waiters": "<<>>"
+          },
+          "to_state_id": "s-4a00fcf060a46d6f844f"
+        },
+        {
+          "action": "Acquire",
+          "from_state_id": "s-4a00fcf060a46d6f844f",
+          "post": {
+            "lockState": "locked",
+            "taskStates": "(Task1 :> canceled @@ Task2 :> running @@ Task3 :> waiting)",
+            "waiters": "<<Task3>>"
+          },
+          "to_state_id": "s-06638be027756a37436b"
+        }
+      ],
+      "trace_id": "negative-017"
+    },
+    {
+      "expected_rejection": {
+        "action": "Cancel",
+        "invalid_target_state_id": "s-04ef3342c1bacd4060c3",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-4a00fcf060a46d6f844f",
+        "step_index": 1,
+        "valid_target_state_id": "s-5fcf2780524cae9b542f"
+      },
+      "initial_state_id": "s-eea7965b09c6950f29dc",
+      "steps": [
+        {
+          "action": "Acquire",
+          "from_state_id": "s-eea7965b09c6950f29dc",
+          "post": {
+            "lockState": "locked",
+            "taskStates": "(Task1 :> acquired @@ Task2 :> running @@ Task3 :> running)",
+            "waiters": "<<>>"
+          },
+          "to_state_id": "s-4a00fcf060a46d6f844f"
+        },
+        {
+          "action": "Cancel",
+          "from_state_id": "s-4a00fcf060a46d6f844f",
+          "post": {
+            "lockState": "locked",
+            "taskStates": "(Task1 :> done @@ Task2 :> canceled @@ Task3 :> running)",
+            "waiters": "<<>>"
+          },
+          "to_state_id": "s-04ef3342c1bacd4060c3"
+        }
+      ],
+      "trace_id": "negative-018"
+    },
+    {
+      "expected_rejection": {
+        "action": "Cancel",
+        "invalid_target_state_id": "s-04ef3342c1bacd4060c3",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-4a00fcf060a46d6f844f",
+        "step_index": 1,
+        "valid_target_state_id": "s-a9ea6230b4b4cc8239d8"
+      },
+      "initial_state_id": "s-eea7965b09c6950f29dc",
+      "steps": [
+        {
+          "action": "Acquire",
+          "from_state_id": "s-eea7965b09c6950f29dc",
+          "post": {
+            "lockState": "locked",
+            "taskStates": "(Task1 :> acquired @@ Task2 :> running @@ Task3 :> running)",
+            "waiters": "<<>>"
+          },
+          "to_state_id": "s-4a00fcf060a46d6f844f"
+        },
+        {
+          "action": "Cancel",
+          "from_state_id": "s-4a00fcf060a46d6f844f",
+          "post": {
+            "lockState": "locked",
+            "taskStates": "(Task1 :> done @@ Task2 :> canceled @@ Task3 :> running)",
+            "waiters": "<<>>"
+          },
+          "to_state_id": "s-04ef3342c1bacd4060c3"
+        }
+      ],
+      "trace_id": "negative-019"
+    },
+    {
+      "expected_rejection": {
+        "action": "Cancel",
+        "invalid_target_state_id": "s-04ef3342c1bacd4060c3",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-4a00fcf060a46d6f844f",
+        "step_index": 1,
+        "valid_target_state_id": "s-b097de2f026fe607f237"
+      },
+      "initial_state_id": "s-eea7965b09c6950f29dc",
+      "steps": [
+        {
+          "action": "Acquire",
+          "from_state_id": "s-eea7965b09c6950f29dc",
+          "post": {
+            "lockState": "locked",
+            "taskStates": "(Task1 :> acquired @@ Task2 :> running @@ Task3 :> running)",
+            "waiters": "<<>>"
+          },
+          "to_state_id": "s-4a00fcf060a46d6f844f"
+        },
+        {
+          "action": "Cancel",
+          "from_state_id": "s-4a00fcf060a46d6f844f",
+          "post": {
+            "lockState": "locked",
+            "taskStates": "(Task1 :> done @@ Task2 :> canceled @@ Task3 :> running)",
+            "waiters": "<<>>"
+          },
+          "to_state_id": "s-04ef3342c1bacd4060c3"
+        }
+      ],
+      "trace_id": "negative-020"
+    }
+  ],
+  "official_pass": null,
+  "provenance": {
+    "frozen_trace_basis": {
+      "path": "trace-bases/asyncio-lock-cancel-holder-bug-small-v1.json",
+      "sha256": "aa8e878c32cbdef813a114622e67a836dcb2b74b60edd31eaa832d007c9536c9"
+    },
+    "generator": {
+      "path": "scripts/derive_negative_projected_traces.py",
+      "sha256": "5bf12474befe7ff9a50c24fa5e4bc2b973285f54cb7d130fd38d0af228c68b9b"
+    },
+    "positive_trace_basis": {
+      "path": "breadth-tasks/asyncio-lock-cancel-holder-bug/projected-trace-basis.json",
+      "sha256": "40ecdd393fa1c2ad59e938c82d27b996b21520cc5c47766a20a19cca4b0bf47d"
+    },
+    "task_local_promotion": {
+      "path": "scripts/promote_frozen_trace_basis_batch.py",
+      "sha256": "eac5bb58bda53ccc7dc9d5b6c379ed758a14b75498b0f13f8e17ba36468bd307"
+    }
+  },
+  "schema_version": "1.0",
+  "task_id": "asyncio-lock-cancel-holder-bug"
+}

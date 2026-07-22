@@ -1523,6 +1523,15 @@ the entire benchmark is finished.
   selection and ranking, result reconciliation, exact trace-evidence hashes,
   exhausted-graph metadata, and cumulative batch composition. Refresh and
   overwrite operations now fail closed and require a new batch version.
+- [x] Promote six safe frozen exact graphs into task-local trace evidence:
+  asyncio lock cancellation, B-tree key/value operations, KAME chunk recycle,
+  KAME orphan-chain adoption, KayaDB WAL recovery, and a reusable thread
+  barrier. Each package now has the unchanged exhausted graph, 20
+  action-covering positive traces, 20 machine-derived negative traces, and
+  source-linked required-action reachability. The batch registry records all
+  19 rejected frozen bases and their fail-closed reasons. This evidence is
+  diagnostic only; candidate replay and the remaining calibration gates are
+  still required, and every official pass remains null.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,

@@ -1,0 +1,333 @@
+{
+  "artifact_kind": "task_local_trace_promotion_batch",
+  "batch_id": "task-local-trace-promotion-batch-v1",
+  "claims": {
+    "calibration_acceptance": null,
+    "official_pass": null
+  },
+  "diagnostic_only": true,
+  "eligibility": {
+    "requires_committed_frozen_basis": true,
+    "requires_current_hash_provenance": true,
+    "requires_exact_prompt_action_labels": true,
+    "requires_exhausted_exact_full_state_projection": true,
+    "requires_exhaustive_bidirectional_source_identity": true,
+    "requires_reachable_edge_for_every_required_action": true
+  },
+  "eligible_tasks": [
+    {
+      "edge_count": 1049,
+      "frozen_trace_basis": {
+        "path": "trace-bases/asyncio-lock-cancel-holder-bug-small-v1.json",
+        "sha256": "aa8e878c32cbdef813a114622e67a836dcb2b74b60edd31eaa832d007c9536c9"
+      },
+      "outputs": [
+        {
+          "path": "breadth-tasks/asyncio-lock-cancel-holder-bug/action-reachability.json",
+          "sha256": "95c69fd93ec30e7b4214848bb1e6ae4b39e83a1d983eef62e93ae8ea2f97765f"
+        },
+        {
+          "path": "breadth-tasks/asyncio-lock-cancel-holder-bug/negative-trace-basis.json",
+          "sha256": "0d5e6cea55d40509896be9ced9edadf9674a4065aab28693107fc9508bba00a5"
+        },
+        {
+          "path": "breadth-tasks/asyncio-lock-cancel-holder-bug/projected-trace-basis.json",
+          "sha256": "40ecdd393fa1c2ad59e938c82d27b996b21520cc5c47766a20a19cca4b0bf47d"
+        }
+      ],
+      "required_actions": [
+        "Acquire",
+        "Cancel",
+        "Finished",
+        "Release",
+        "WakeUp"
+      ],
+      "state_count": 295,
+      "task_id": "asyncio-lock-cancel-holder-bug"
+    },
+    {
+      "edge_count": 28584,
+      "frozen_trace_basis": {
+        "path": "trace-bases/btree-key-value-store-core-small-v1.json",
+        "sha256": "abefdc2303f2c572ff1f04b28495a7f744a2a4995a2a7d791a5ad62c11bd54d3"
+      },
+      "outputs": [
+        {
+          "path": "breadth-tasks/btree-key-value-store-core/action-reachability.json",
+          "sha256": "37a1957e21ebd9df6e12bb7709a6dc663aa056af2eec69ee3aa22c56188f2c01"
+        },
+        {
+          "path": "breadth-tasks/btree-key-value-store-core/negative-trace-basis.json",
+          "sha256": "f880b37b003ebe583101ef9b1402e6b4275609e2197a30138c06ec74eddcc893"
+        },
+        {
+          "path": "breadth-tasks/btree-key-value-store-core/projected-trace-basis.json",
+          "sha256": "56386b2d4fc04a9cfcb4a19c9988e1328ecb68e041e0742c06b496dfe4a1b6d2"
+        }
+      ],
+      "required_actions": [
+        "DeleteReq",
+        "DeleteResp",
+        "GetReq",
+        "GetResp",
+        "InsertReq",
+        "InsertResp",
+        "UpdateReq",
+        "UpdateResp"
+      ],
+      "state_count": 2641,
+      "task_id": "btree-key-value-store-core"
+    },
+    {
+      "edge_count": 8523,
+      "frozen_trace_basis": {
+        "path": "trace-bases/kame-chunk-recycle-microscopic-small-v1.json",
+        "sha256": "4e33e09fe109e9c399b371ab2aea44a9a9c84c41a4415909cfba06a1e39d7a1f"
+      },
+      "outputs": [
+        {
+          "path": "breadth-tasks/kame-chunk-recycle-microscopic/action-reachability.json",
+          "sha256": "d73a75ddeede77624a94c83785695cc2af00e9f3c16394e2968e522b9694afd6"
+        },
+        {
+          "path": "breadth-tasks/kame-chunk-recycle-microscopic/negative-trace-basis.json",
+          "sha256": "40ce6b18446427889bc221843d427de06ac1cf941a19b105ed7370d028786df9"
+        },
+        {
+          "path": "breadth-tasks/kame-chunk-recycle-microscopic/projected-trace-basis.json",
+          "sha256": "f19a3aca638be4025d18f09ed356581a705f97fc30a3bf6804ad8ddbeced05cf"
+        }
+      ],
+      "required_actions": [
+        "A_Allocate",
+        "D_LoadBack",
+        "D_LoadPal",
+        "D_Resolve",
+        "D_Start",
+        "R_Reclaim"
+      ],
+      "state_count": 3922,
+      "task_id": "kame-chunk-recycle-microscopic"
+    },
+    {
+      "edge_count": 6641,
+      "frozen_trace_basis": {
+        "path": "trace-bases/kame-orphan-chain-adoption-small-v1.json",
+        "sha256": "8876c20f67e9935f8738997a4b31c0dc69484d1d3bdfd6485d21e825a179ead2"
+      },
+      "outputs": [
+        {
+          "path": "breadth-tasks/kame-orphan-chain-adoption/action-reachability.json",
+          "sha256": "cd205690368bd8bfd0d5fad947b2cc46a7006b23968a33583bb0c79ada9d98aa"
+        },
+        {
+          "path": "breadth-tasks/kame-orphan-chain-adoption/negative-trace-basis.json",
+          "sha256": "ecfcc78f2c437fc1286825e9b850323a2b1bc0fb94bd04328b60ebcb30937c12"
+        },
+        {
+          "path": "breadth-tasks/kame-orphan-chain-adoption/projected-trace-basis.json",
+          "sha256": "eba5d8159f6fbd8380f757d5e7d0d40b2ff2dd636e8f343510ec9adf41f52970"
+        }
+      ],
+      "required_actions": [
+        "AdoptClaim",
+        "AdoptDropRef",
+        "AdoptPop",
+        "Alloc",
+        "Free",
+        "HeadAdvance",
+        "OwnerExitEmpty",
+        "OwnerExitNonEmpty",
+        "ScrubPin",
+        "ScrubUnlink",
+        "ScrubUnpin"
+      ],
+      "state_count": 1715,
+      "task_id": "kame-orphan-chain-adoption"
+    },
+    {
+      "edge_count": 35,
+      "frozen_trace_basis": {
+        "path": "trace-bases/kayadb-wal-crash-recovery-small-v1.json",
+        "sha256": "3fa9a94d7d1a3b0e19641e4ffb5b181578eddbf89c97d1740c211c7e9d28680d"
+      },
+      "outputs": [
+        {
+          "path": "breadth-tasks/kayadb-wal-crash-recovery/action-reachability.json",
+          "sha256": "da89afbb56c665e86f95bbcdf3305e3cba14c609bfe68045448d15c01fc15bf7"
+        },
+        {
+          "path": "breadth-tasks/kayadb-wal-crash-recovery/negative-trace-basis.json",
+          "sha256": "e4ff4e03eb99cea8052f1040fae0830a310b3ed256f8e3ef79d9bf537bb96c17"
+        },
+        {
+          "path": "breadth-tasks/kayadb-wal-crash-recovery/projected-trace-basis.json",
+          "sha256": "341283e142f82401dbba489354ce0d367c1f49a66f13b97e20bad96c01d11126"
+        }
+      ],
+      "required_actions": [
+        "AppendVolatile",
+        "CrashRecover",
+        "FsyncAndAck"
+      ],
+      "state_count": 30,
+      "task_id": "kayadb-wal-crash-recovery"
+    },
+    {
+      "edge_count": 193,
+      "frozen_trace_basis": {
+        "path": "trace-bases/reusable-thread-barrier-core-small-v1.json",
+        "sha256": "450d1f1f4ab467fc8bcda8fb65338a27b7f27762686c9a556d73c2a155cfd83e"
+      },
+      "outputs": [
+        {
+          "path": "breadth-tasks/reusable-thread-barrier-core/action-reachability.json",
+          "sha256": "93efeaf8ecf66954507754705ef54cef3ad1e9d1acdc8f783fb91bd6b610210d"
+        },
+        {
+          "path": "breadth-tasks/reusable-thread-barrier-core/negative-trace-basis.json",
+          "sha256": "e221485095d15faeed244fb715f8aae996c15bf5cd9506855d7be988fe002b8e"
+        },
+        {
+          "path": "breadth-tasks/reusable-thread-barrier-core/projected-trace-basis.json",
+          "sha256": "945b76f773ec2883d95b69f2eb710d7c295f32255ea72fe9f0fd2088ff92b567"
+        }
+      ],
+      "required_actions": [
+        "b0",
+        "b1"
+      ],
+      "state_count": 64,
+      "task_id": "reusable-thread-barrier-core"
+    }
+  ],
+  "excluded_tasks": [
+    {
+      "detail": "missing=['proc']; extra=[]",
+      "reason": "required_action_mismatch",
+      "task_id": "auxiliary-variable-lock"
+    },
+    {
+      "detail": "missing=['NotifyOther', 'Wait']; extra=[]",
+      "reason": "required_action_mismatch",
+      "task_id": "bounded-blocking-queue"
+    },
+    {
+      "detail": "prompt-required action inventory is absent",
+      "reason": "missing_required_action_labels",
+      "task_id": "byzantine-paxos-consensus"
+    },
+    {
+      "detail": "prompt-required action inventory is absent",
+      "reason": "missing_required_action_labels",
+      "task_id": "chang-roberts-apalache-instance"
+    },
+    {
+      "detail": "prompt-required action inventory is absent",
+      "reason": "missing_required_action_labels",
+      "task_id": "chang-roberts-ring-election-checker"
+    },
+    {
+      "detail": "missing=['Philosopher']; extra=[]",
+      "reason": "required_action_mismatch",
+      "task_id": "dining-philosophers"
+    },
+    {
+      "detail": "graph labels only the aggregate Next operator",
+      "reason": "generic_next_labels",
+      "task_id": "distributed-spanning-tree"
+    },
+    {
+      "detail": "missing=['Push']; extra=[]",
+      "reason": "required_action_mismatch",
+      "task_id": "kame-atomic-shared-orphan-chain"
+    },
+    {
+      "detail": "missing=['CasPre', 'Terminating', 'WriteBackoffPre']; extra=[]",
+      "reason": "required_action_mismatch",
+      "task_id": "kame-chunk-claim-publication"
+    },
+    {
+      "detail": "task already has audited task-local trace evidence",
+      "reason": "already_promoted",
+      "task_id": "kame-separate-counts-orphan-chain"
+    },
+    {
+      "detail": "frozen.provenance.finite_evaluation_dossier hash differs: breadth-tasks/pingcap-distributed-transaction/finite-evaluation-dossier.yaml",
+      "reason": "stale_provenance",
+      "task_id": "pingcap-distributed-transaction"
+    },
+    {
+      "detail": "missing=['ChangeLocation']; extra=[]",
+      "reason": "required_action_mismatch",
+      "task_id": "single-lane-bridge-coordination"
+    },
+    {
+      "detail": "graph labels only the aggregate Next operator",
+      "reason": "generic_next_labels",
+      "task_id": "spanning-algorithm-checker"
+    },
+    {
+      "detail": "prompt-required action inventory is absent",
+      "reason": "missing_required_action_labels",
+      "task_id": "spanning-tree-all-topologies"
+    },
+    {
+      "detail": "prompt-required action inventory is absent",
+      "reason": "missing_required_action_labels",
+      "task_id": "spanning-tree-topology"
+    },
+    {
+      "detail": "task already has audited task-local trace evidence",
+      "reason": "already_promoted",
+      "task_id": "synchronous-termination-abstraction"
+    },
+    {
+      "detail": "prompt-required action inventory is absent",
+      "reason": "missing_required_action_labels",
+      "task_id": "synchronous-termination-apalache-instance"
+    },
+    {
+      "detail": "graph labels only the aggregate Next operator",
+      "reason": "generic_next_labels",
+      "task_id": "yoyo-election-with-pruning"
+    },
+    {
+      "detail": "graph labels only the aggregate Next operator",
+      "reason": "generic_next_labels",
+      "task_id": "yoyo-election-without-pruning"
+    }
+  ],
+  "generation": {
+    "changes_finite_scope": false,
+    "changes_protocol_semantics": false,
+    "generator": {
+      "path": "scripts/promote_frozen_trace_basis_batch.py",
+      "sha256": "eac5bb58bda53ccc7dc9d5b6c379ed758a14b75498b0f13f8e17ba36468bd307"
+    },
+    "negative_deriver": {
+      "path": "scripts/derive_negative_projected_traces.py",
+      "sha256": "5bf12474befe7ff9a50c24fa5e4bc2b973285f54cb7d130fd38d0af228c68b9b"
+    },
+    "no_new_execution": true,
+    "selector": {
+      "path": "scripts/select_action_covering_projected_traces.py",
+      "sha256": "ac3c2c47af40301249a0b14087e7c731790591ac2f81436331aff5c4beb1fc15"
+    }
+  },
+  "official_pass": null,
+  "schema_version": "1.0",
+  "summary": {
+    "eligible_count": 6,
+    "excluded_count": 19,
+    "exclusion_reason_counts": {
+      "already_promoted": 2,
+      "generic_next_labels": 4,
+      "missing_required_action_labels": 6,
+      "required_action_mismatch": 6,
+      "stale_provenance": 1
+    },
+    "frozen_basis_count": 25,
+    "task_output_count": 18
+  }
+}
