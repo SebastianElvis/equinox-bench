@@ -286,5 +286,5 @@ def test_seed_parser_and_cli_dry_run_surface() -> None:
     assert args.dry_run is True
     assert args.semantic is True
     assert args.wall_time_seconds == 5_400
-    assert args.token_limit == 5_000_000
+    assert args.token_limit == 20_000_000
     assert args.tool_call_limit == 300

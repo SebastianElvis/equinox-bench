@@ -39,7 +39,7 @@ DEFAULT_MODELS = {
 }
 
 OFFICIAL_WALL_TIME_SECONDS = 5_400
-OFFICIAL_TOKEN_LIMIT = 5_000_000
+OFFICIAL_TOKEN_LIMIT = 20_000_000
 OFFICIAL_TOOL_CALL_LIMIT = 300
 OFFICIAL_CPUS = 8
 OFFICIAL_MEMORY_GB = 16
@@ -418,7 +418,7 @@ helper filenames listed in auxiliary_files when needed):
 
 For PlusCal, set mode to "pluscal". Do not copy task metadata into this file.
 
-Budgets: 90 minutes, 5,000,000 total tokens, 300 tool calls, 8 CPUs, 16 GB RAM.
+Budgets: 90 minutes, 20,000,000 total tokens, 300 tool calls, 8 CPUs, 16 GB RAM.
 
 --- protocol description ---
 

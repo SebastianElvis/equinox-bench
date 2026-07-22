@@ -1,0 +1,55 @@
+{
+  "agent": "claude",
+  "bounded_semantic_diagnostic": {
+    "directions": {
+      "candidate_behavior_in_oracle": "semantic_mismatch",
+      "oracle_behavior_in_candidate": "pass"
+    },
+    "official_pass": null,
+    "path": "registry/frontier-semantic-nonblocking-atomic-commit-claude-seed1-v1.json",
+    "semantic_pass": false,
+    "sha256": "f34666f2cb66492e3d1c8e8cee5d350cdc3290b05f9ed595d4358e63ada9fe49"
+  },
+  "budget_compliant": false,
+  "candidate_present": true,
+  "diagnostic_only": true,
+  "duration_seconds": 1296.541,
+  "kind": "frontier_agent_diagnostic",
+  "limits": {
+    "cpus": 8,
+    "memory_gb": 16,
+    "token_limit": 5000000,
+    "tool_call_limit": 300,
+    "wall_time_seconds": 5400
+  },
+  "model": "claude-fable-5",
+  "official_pass": null,
+  "raw_artifacts": {
+    "candidate_sha256": "0cd1bf84774eb4c1121d94a7b3ec4472d8c0579db4182a288727d977c45da958",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trajectory_sha256": "38f48d709946440c2d9ba4d81caf6e8ebb7f3496b78d1e06c324fe8e59a5fbd6"
+  },
+  "raw_run": {
+    "path": "registry/frontier-raw-nonblocking-atomic-commit-claude-seed1-v1.json",
+    "sha256": "d6fe2dfbf9f31067de86faa6ce088915dbce7203497b20ce22566541ee22ba13"
+  },
+  "resources": {
+    "effective_cpus": 10,
+    "effective_memory_bytes": 17250099200,
+    "error": null,
+    "requested_cpus": 8,
+    "requested_memory_bytes": 17179869184,
+    "sufficient": true
+  },
+  "run_id": "nonblocking-atomic-commit-claude-seed1-breadth",
+  "schema_version": "1.0",
+  "seed": 1,
+  "semantic_equivalence_assessed": true,
+  "semantic_score": null,
+  "status": "completed",
+  "task_id": "nonblocking-atomic-commit",
+  "termination_reason": "token_limit",
+  "tokens_used": 5074857,
+  "tool_calls": 37,
+  "usage_verified": false
+}

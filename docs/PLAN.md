@@ -612,7 +612,7 @@ weak-memory/non-weak-memory.
 Official runs use:
 
 - 90 minutes wall time;
-- 5,000,000 measured tokens;
+- 20,000,000 measured tokens as a safety ceiling;
 - 300 tool calls;
 - 8 CPUs and 16 GiB RAM;
 - local TLA+ documentation, SANY, TLC, and PlusCal translator;
@@ -625,7 +625,11 @@ the Docker daemon exposes fewer than 8 CPUs or 16 GiB.
 
 Claude usage is enforced between invocations. Codex usage is authoritative at
 its terminal event and is therefore enforced post hoc. Runs that exceed either
-accounting limit remain eligible failures.
+accounting limit remain eligible failures after the official schedule is
+frozen. During construction, a frontier system reaching the token ceiling
+before the wall-time or tool-call limits is evidence that the resource profile
+needs review, not evidence that the task is semantically hard. Token use is
+always reported as an efficiency measure.
 
 Official baseline systems:
 
@@ -1516,6 +1520,21 @@ registry is authoritative for provenance.
   completed semantic diagnostic and remains outside official scoring. Full
   evidence is in
   `docs/calibration/nonblocking-atomic-commit-sol-seed1-5m.md`.
+- [x] Run Fable 5 seed 1 on nonblocking atomic commit under the five-million-
+  token profile. The runner stops the agent after 1,296.541 seconds, 5,074,857
+  measured tokens, and 37 tool calls. This occurs far before the 90-minute and
+  300-call limits. The partial candidate is SANY-clean, its simple TLC check
+  reaches the separate 120-second evaluator limit, and bounded comparison
+  finds a candidate-to-oracle mismatch. Because generation is interrupted,
+  this is a resource-limit diagnostic rather than a completed-agent result.
+  Full evidence is in
+  `docs/calibration/nonblocking-atomic-commit-fable-seed1-5m.md`.
+- [x] Raise the generation token safety ceiling to 20,000,000 measured tokens.
+  The five-million-token Fable run shows that the old ceiling can stop an
+  actively working agent after only 21.6 minutes. Keep 90 minutes, 300 calls,
+  8 CPUs, and 16 GiB unchanged. Run both frontier systems under this profile
+  before freezing the official schedule. Token use remains a secondary
+  efficiency metric and simple evaluation remains diagnostic only.
 - [x] Build the first fail-closed calibration evidence dossier for Cactus
   double buffer. An unchanged upstream TLC run exhausts 4,904 distinct states
   at depth 48 and reaches all three upstream assertions. Seven mechanical

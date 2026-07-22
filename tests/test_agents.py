@@ -32,7 +32,7 @@ def test_official_agent_defaults_are_generous() -> None:
     limits = AgentLimits()
 
     assert limits.wall_time_seconds == 5_400
-    assert limits.token_limit == 5_000_000
+    assert limits.token_limit == 20_000_000
     assert limits.tool_call_limit == 300
     assert limits.cpus == 8
     assert limits.memory_gb == 16
