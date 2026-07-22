@@ -1644,6 +1644,12 @@ the entire benchmark is finished.
   bindings rise to 81, present-but-unvalidated bindings fall to 14, and only
   three legacy identity passes still need current-policy review. The five
   evaluator-infrastructure cases and 55 absent bindings are unchanged.
+- [x] Review CCF multi-node consistency under current exact-config rules and
+  stop at evaluator infrastructure. The selected root inherits observable
+  variables `history` and `ledgerBranches`, but the current candidate-surface
+  validator only accepts root-local declarations. No direction is compared and
+  no semantic failure is claimed. This needs a general inherited-variable
+  adapter or a source replacement, not a hand-written protocol repair.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,
