@@ -44,17 +44,17 @@ def test_contract_scaffolding_audit_summary_and_non_claims() -> None:
     data = yaml.safe_load(REGISTRY.read_text(encoding="utf-8"))
     assert data["summary"] == {
         "tasks": 150,
-        "parser_supported": 147,
-        "parser_unsupported": 3,
-        "semantic_contract_present": 92,
-        "remaining_without_contract": 58,
-        "high_confidence_without_contract": 36,
+        "parser_supported": 148,
+        "parser_unsupported": 2,
+        "semantic_contract_present": 94,
+        "remaining_without_contract": 56,
+        "high_confidence_without_contract": 35,
         "by_classification": {
-            "high_confidence_declared_surface": 115,
+            "high_confidence_declared_surface": 116,
             "partial_declared_surface_mentions": 9,
             "no_declared_surface_mentions": 7,
             "empty_top_level_surface": 16,
-            "unsupported_parser_case": 3,
+            "unsupported_parser_case": 2,
         },
     }
     assert len(data["tasks"]) == 150
@@ -147,9 +147,6 @@ def test_unsupported_cases_are_explicit_and_stable() -> None:
         if not record["parser"]["supported"]
     }
     assert unsupported == {
-        "byzantine-paxos-consistency-proof": [
-            "unsupported_declaration_syntax"
-        ],
         "kafka-kraft-kip-996": ["outer_module_terminator_not_found"],
         "two-phase-commit-btm": [
             "module_terminator_before_header",

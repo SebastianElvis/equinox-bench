@@ -12,28 +12,25 @@ policy:
   non_claim: Static binding triage only; exact evidence still requires semantic identity execution and
     normal promotion checks.
 summary:
-  tasks_without_contract: 58
+  tasks_without_contract: 56
   by_domain:
-    concurrent: 13
+    concurrent: 11
     distributed: 45
   by_group:
-    align_prompt_then_exact_direct_root: 7
-    config_binding_adapter_gap: 5
+    align_prompt_then_exact_direct_root: 6
+    config_binding_adapter_gap: 4
     operator_resolution_adapter_gap: 5
-    retry_exact_configured_alias: 15
-    retry_exact_direct_root: 26
+    retry_exact_configured_alias: 16
+    retry_exact_direct_root: 25
 recommended_batches:
 - priority: 1
   name: prompt_alignment_then_exact_direct_probe
-  task_ids:
-  - byzantine-paxos-consistency-proof
+  task_ids: []
   reason: Untouched roots already have exact upstream Init/Next and exact upstream config bindings; align
     the NL observable API before probing.
-  count: 1
-  by_domain:
-    distributed: 1
-  by_category:
-    byzantine_agreement_broadcast: 1
+  count: 0
+  by_domain: {}
+  by_category: {}
 - priority: 2
   name: operator_resolution_preflight
   task_ids: []
@@ -45,18 +42,17 @@ recommended_batches:
 - priority: 3
   name: config_binding_adapter_audit
   task_ids:
-  - disk-paxos-hdisk-synod
   - armonik-task-processing-1
   - two-phase-commit-btm
   - kafka-kraft-kip-853
   - kafka-kraft-kip-996
   reason: Resolve only recurrent parser/binding defects from immutable source and config evidence; do
     not synthesize replacements.
-  count: 5
+  count: 4
   by_domain:
-    distributed: 5
+    distributed: 4
   by_category:
-    consensus_smr: 2
+    consensus_smr: 1
     reconfiguration_topology_coordination: 2
     transactions_storage_replication_consistency: 1
 - priority: 4
@@ -82,14 +78,14 @@ recommended_batches:
   - dfinity-people-parties
   - flexible-raft
   - pull-raft
-  - serverbox-task-scheduler
-  - ubisoft-task-scheduler
   - dfinity-ii-migration
   - authenticated-byzantine-broadcast
   - bookkeeper-ledger-recovery
   - bengal-stm-scheduler
+  - byzantine-paxos-consistency-proof
   - snapshot-isolation-key-value-store
   - lamport-fast-mutual-exclusion
+  - disk-paxos-hdisk-synod
   - saswap-succinct-atomic-swap
   - boulangerie-model-checker
   - pingcap-resolved-ts
@@ -107,17 +103,16 @@ recommended_batches:
     when a smaller upstream config is imported.
   count: 41
   by_domain:
-    concurrent: 12
-    distributed: 29
+    concurrent: 10
+    distributed: 31
   by_category:
-    byzantine_agreement_broadcast: 5
+    byzantine_agreement_broadcast: 6
     concurrent_data_structures: 5
     concurrent_transactions_misc: 1
-    consensus_smr: 5
+    consensus_smr: 6
     election_membership_clocks_snapshots_termination: 7
     mutual_exclusion_locks: 4
     reconfiguration_topology_coordination: 3
-    scheduling_work_stealing_barriers: 2
     transactions_storage_replication_consistency: 9
 tasks:
 - task_id: snapshot-isolation-key-value-store
@@ -166,14 +161,14 @@ tasks:
   imported_config_count: 1
   textual_root_init_next: false
   configured_spec_alias_exact: true
-  config_bindings_exact: false
-  group: config_binding_adapter_gap
+  config_bindings_exact: true
+  group: retry_exact_configured_alias
   prior_tracked_probes:
   - report: registry/declared-surface-disk-paxos-hdisk-v1.json
     outcome: timeout
   adapter_diagnostics:
     configured_spec_alias: null
-    config_bindings: 'copied config operator has unaudited dependency: IsMajorityImpl (Cardinality)'
+    config_bindings: null
 - task_id: saswap-succinct-atomic-swap
   domain: distributed
   category: transactions_storage_replication_consistency
@@ -970,38 +965,6 @@ tasks:
   adapter_diagnostics:
     configured_spec_alias: null
     config_bindings: null
-- task_id: serverbox-task-scheduler
-  domain: concurrent
-  category: scheduling_work_stealing_barriers
-  surface_classification: high_confidence_declared_surface
-  source_bytes: 30505
-  imported_config_count: 1
-  textual_root_init_next: true
-  configured_spec_alias_exact: false
-  config_bindings_exact: true
-  group: retry_exact_direct_root
-  prior_tracked_probes: []
-  adapter_diagnostics:
-    configured_spec_alias: null
-    config_bindings: null
-- task_id: ubisoft-task-scheduler
-  domain: concurrent
-  category: scheduling_work_stealing_barriers
-  surface_classification: high_confidence_declared_surface
-  source_bytes: 30843
-  imported_config_count: 1
-  textual_root_init_next: true
-  configured_spec_alias_exact: false
-  config_bindings_exact: true
-  group: retry_exact_direct_root
-  prior_tracked_probes:
-  - report: registry/declared-surface-configured-spec-sixth1-v1.json
-    outcome: timeout
-  - report: registry/declared-surface-gold-probe-smallest10-v5.json
-    outcome: infrastructure_error
-  adapter_diagnostics:
-    configured_spec_alias: null
-    config_bindings: null
 - task_id: dfinity-ii-migration
   domain: distributed
   category: reconfiguration_topology_coordination
@@ -1115,14 +1078,16 @@ tasks:
 - task_id: byzantine-paxos-consistency-proof
   domain: distributed
   category: byzantine_agreement_broadcast
-  surface_classification: unsupported_parser_case
+  surface_classification: high_confidence_declared_surface
   source_bytes: 103996
   imported_config_count: 1
   textual_root_init_next: true
   configured_spec_alias_exact: false
   config_bindings_exact: true
-  group: align_prompt_then_exact_direct_root
-  prior_tracked_probes: []
+  group: retry_exact_direct_root
+  prior_tracked_probes:
+  - report: registry/declared-surface-byzantine-paxos-exact-config-v1.json
+    outcome: timeout
   adapter_diagnostics:
     configured_spec_alias: null
     config_bindings: null

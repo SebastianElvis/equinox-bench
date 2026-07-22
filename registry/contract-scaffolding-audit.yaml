@@ -15,17 +15,17 @@ policy:
     inspect transition logic, or estimate difficulty.
 summary:
   tasks: 150
-  parser_supported: 147
-  parser_unsupported: 3
-  semantic_contract_present: 92
-  remaining_without_contract: 58
-  high_confidence_without_contract: 36
+  parser_supported: 148
+  parser_unsupported: 2
+  semantic_contract_present: 94
+  remaining_without_contract: 56
+  high_confidence_without_contract: 35
   by_classification:
-    high_confidence_declared_surface: 115
+    high_confidence_declared_surface: 116
     partial_declared_surface_mentions: 9
     no_declared_surface_mentions: 7
     empty_top_level_surface: 16
-    unsupported_parser_case: 3
+    unsupported_parser_case: 2
 tasks:
 - task_id: aiorwlock-current-production
   domain: concurrent
@@ -2341,9 +2341,8 @@ tasks:
     sha256: daa731dcadf12a892415131881d82d5b23e56c53097e90b986a24b1408a2e3c6
     module_name: BPConProof
   parser:
-    supported: false
-    issues:
-    - unsupported_declaration_syntax
+    supported: true
+    issues: []
   declared_surface:
     constants:
     - Acceptor
@@ -2352,6 +2351,7 @@ tasks:
     - Value
     - WeakQuorum
     variables:
+    - 2avSent
     - bmsgs
     - knowsSent
     - maxBal
@@ -2361,6 +2361,7 @@ tasks:
     prompt_path: breadth-tasks/byzantine-paxos-consistency-proof/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
+    - 2avSent
     - AbstractSpec
     - Acceptor
     - ByzQuorum
@@ -2407,6 +2408,7 @@ tasks:
     - Value
     - WeakQuorum
     mentioned_variables:
+    - 2avSent
     - bmsgs
     - knowsSent
     - maxBal
@@ -2415,9 +2417,9 @@ tasks:
     missing_constants: []
     missing_variables: []
     coverage:
-      mentioned: 10
-      declared: 10
-  classification: unsupported_parser_case
+      mentioned: 11
+      declared: 11
+  classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: false
     path: null
@@ -11447,8 +11449,8 @@ tasks:
       declared: 16
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/serverbox-task-scheduler/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: simple-resource-allocator
@@ -12990,8 +12992,8 @@ tasks:
       declared: 16
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
-    present: false
-    path: null
+    present: true
+    path: breadth-tasks/ubisoft-task-scheduler/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: unodb-olc-upsert-erase

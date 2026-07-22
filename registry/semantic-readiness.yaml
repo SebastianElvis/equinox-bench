@@ -31,13 +31,13 @@ policy:
 summary:
   tasks: 150
   by_classification:
-    contract_mapping_available: 92
-    bounded_config_available: 52
-    evidence_incomplete: 6
+    contract_mapping_available: 94
+    bounded_config_available: 51
+    evidence_incomplete: 5
   semantic_blockers:
     missing_observable_interface: 91
     missing_finite_evaluation_dossier: 98
-    missing_semantic_contract: 58
+    missing_semantic_contract: 56
   release_blockers: {}
   lifecycle:
     source_readiness:
@@ -90,18 +90,18 @@ summary:
       general_adapter_pending: 16
       high_resource_retry_pending: 16
     frontier_diagnostics:
-      agent_error: 3
-      completed: 4
+      agent_error: 2
+      completed: 5
       not_recorded: 143
     mechanical_binding:
-      absent: 58
-      exact: 73
+      absent: 56
+      exact: 75
       present_unvalidated: 19
     exact_source_identity:
       evaluator_infrastructure: 4
-      exact_config_pass: 73
+      exact_config_pass: 75
       legacy_pass_needs_exact_config_review: 9
-      not_run: 64
+      not_run: 62
     calibration:
       not_started: 150
     replacement:
@@ -8955,7 +8955,7 @@ tasks:
       action: null
       audit: null
     frontier_diagnostics:
-      state: agent_error
+      state: completed
       runs:
       - agent: codex
         model: gpt-5.6-sol
@@ -8969,6 +8969,18 @@ tasks:
         report:
           path: registry/frontier-diagnostic-nonblocking-atomic-commit-codex-seed1-v1.json
           sha256: ec73e693995f1ec92b4698f4218473b02761ecdd0103d27f85b157d6f8aeddbe
+      - agent: codex
+        model: gpt-5.6-sol
+        seed: 1
+        status: completed
+        termination_reason: completed
+        duration_seconds: 892.445
+        tokens_used: 2585482
+        tool_calls: 22
+        candidate_present: true
+        report:
+          path: registry/frontier-diagnostic-nonblocking-atomic-commit-codex-seed1-v2.json
+          sha256: 7747be9d225d00b1da4ec1600800faa3bdb4dbd3ec52bda54297ba869fb4f0d7
     mechanical_binding:
       state: exact
       contract: *id163
@@ -13177,7 +13189,7 @@ tasks:
   domain: concurrent
   category: scheduling_work_stealing_barriers
   manifest_path: breadth-tasks/serverbox-task-scheduler/breadth-task.yaml
-  classification: evidence_incomplete
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -13197,13 +13209,13 @@ tasks:
       present: false
       path: null
     semantic_contract: &id241
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/serverbox-task-scheduler/semantic-contract.yaml
   semantic_blockers:
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Resolve the inconsistent partial evidence set before evaluation.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
       state: runtime_verified
@@ -13246,17 +13258,31 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: absent
+      state: exact
       contract: *id241
       components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
+        configured_constraints: exact
     exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
+      state: exact_config_pass
+      report:
+        path: breadth-tasks/serverbox-task-scheduler/exact-source-identity.json
+        sha256: 8e82068b7f575618151dd46ecb897799deb6e158c843e2deecf293b49e1cd024
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 59
+          distinct_states: 2240171
+          duration_seconds: 94.59080246000008
+          states_generated: 12758674
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 59
+          distinct_states: 2240171
+          duration_seconds: 90.93005412499997
+          states_generated: 12758674
+          verdict: pass
       error_code: null
     calibration:
       state: not_started
@@ -13269,8 +13295,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: simple-resource-allocator
   domain: concurrent
@@ -15184,7 +15208,7 @@ tasks:
   domain: concurrent
   category: scheduling_work_stealing_barriers
   manifest_path: breadth-tasks/ubisoft-task-scheduler/breadth-task.yaml
-  classification: bounded_config_available
+  classification: contract_mapping_available
   evidence:
     imported_oracle_root:
       present: true
@@ -15204,15 +15228,14 @@ tasks:
       present: false
       path: null
     semantic_contract: &id277
-      present: false
-      path: null
+      present: true
+      path: breadth-tasks/ubisoft-task-scheduler/semantic-contract.yaml
   semantic_blockers:
   - missing_observable_interface
   - missing_finite_evaluation_dossier
-  - missing_semantic_contract
   release_blockers: []
-  next_action: Curate an observable interface and finite evaluation dossier before
-    attempting candidate/oracle semantic comparison.
+  next_action: Run a deterministic semantic smoke evaluation and audit whether the
+    contract is sufficient for candidate/oracle comparison.
   lifecycle:
     source_readiness:
       state: runtime_verified
@@ -15256,17 +15279,31 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: absent
+      state: exact
       contract: *id277
       components:
-        observable_state: missing
-        init_next: missing
-        constants_and_finite_config: missing
-        configured_constraints: needs_review
+        observable_state: present
+        init_next: present
+        constants_and_finite_config: present
+        configured_constraints: exact
     exact_source_identity:
-      state: not_run
-      report: null
-      directions: {}
+      state: exact_config_pass
+      report:
+        path: breadth-tasks/ubisoft-task-scheduler/exact-source-identity.json
+        sha256: 22f96a7f51dd21bc39bbc68aa050206be6c4ac9e357f1c9117d4c52ad9f23b3f
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 46
+          distinct_states: 1761885
+          duration_seconds: 73.87707349200014
+          states_generated: 10057294
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 46
+          distinct_states: 1761885
+          duration_seconds: 73.59109190799995
+          states_generated: 10057294
+          verdict: pass
       error_code: null
     calibration:
       state: not_started
@@ -15279,8 +15316,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
 - task_id: unodb-olc-upsert-erase
   domain: concurrent

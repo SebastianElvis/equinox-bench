@@ -1458,6 +1458,15 @@ the entire benchmark is finished.
   pass, four evaluator-infrastructure cases, nine legacy results needing
   exact-config review, and 63 not run. Calibration remains `not_started` for
   all 150 tasks.
+- [x] Refresh the lifecycle again after Ubisoft and the two Paxos adapters.
+  The scored slate now has 94 contracts and 56 missing contracts: 45
+  distributed and 11 concurrent. It has 75 exact bindings, 19 present but
+  unvalidated bindings, and 56 absent bindings. Exact identity states are 75
+  pass, four evaluator-infrastructure cases, nine legacy results needing
+  exact-config review, and 62 not run. The next queue contains six prompt
+  alignments, four config-adapter gaps, five operator-resolution gaps, 16
+  configured-alias retries, and 25 direct-root retries. Calibration remains
+  `not_started` for all 150 tasks.
 - [ ] Thirty public development tasks completed.
 - [ ] All 150 private scored tasks are calibration-ready and release-complete.
 - [ ] Final lineage deduplication and upstream-version accounting validated.
@@ -1858,23 +1867,26 @@ required before release.
 
 Work resumes in this order after this plan revision:
 
-1. replace the 5 audited source/config or tool-incompatible tasks with
-   quota-compatible ready upstream sources;
-2. implement the reusable source adapters and complete the 16 high-resource
-   retries without changing upstream semantics;
-3. bind the 58 packages without contracts using automatic audited extraction
-   and bidirectional source-oracle probes;
-4. review the 10 legacy identity passes under exact-config rules and preserve
+1. bind the 56 packages without contracts using automatic audited extraction,
+   exact upstream configurations, and bidirectional source-oracle probes;
+2. replace unchanged-config timeout or infrastructure cases with quota-matched
+   ready upstream sources when a general evaluator adapter cannot resolve them;
+3. review the nine legacy identity passes under exact-config rules and preserve
    infrastructure failures as diagnostics rather than semantic failures;
-5. continue Fable 5 calibration on promoted tasks and resume Sol calibration
-   after the documented provider-capacity reset; exclude capacity failures;
-6. run the first eligible 150-task pass@1 for each named frontier system as
-   soon as all bindings are ready, before completing every deep dossier;
-7. if either measured pass@1 is at least 40%, identify the solved categories
+4. extend the Cactus calibration pipeline to every exact-bound task, adding
+   machine-audited trace discrimination, candidate-facing hidden safety,
+   applicable liveness/fairness, and robustness without inventing semantics;
+5. obtain two independent reviews and accepted calibration decisions for all
+   150 tasks, with every evidence path and hash validated from committed HEAD;
+6. continue paired Fable 5 and Sol diagnostics during construction, but keep
+   these results outside official pass rates;
+7. only after all 150 tasks have exact bindings and accepted calibration,
+   run the official three-seed pass@1 schedule for both frontier systems;
+8. if either measured pass@1 is at least 40%, identify the solved categories
    from gate-level results and replace or strengthen tasks using only upstream
    semantics; keep the allocation near its target when suitable ready sources
    exist, but do not delay measurement to preserve a percentage;
-8. rerun every affected task, iterate until both named systems are below 40%,
+9. rerun every affected task, iterate until both named systems are below 40%,
    then complete the three-seed schedule and the deep hidden-gate, mutant,
    liveness, license, and expert audits.
 
