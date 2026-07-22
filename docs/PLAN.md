@@ -47,8 +47,8 @@ admission requires positive line coverage from its pinned exhaustive run. The
 contract audit records 95 task contracts and 55 remaining bindings after the
 five final replacements, two scheduler bindings, and the ArmoniK promotion. This
 completes the first source collection pass, but not source acceptance or
-semantic calibration. Seventy-eight tasks have exact bidirectional identity,
-17 have unvalidated mechanical contracts, and 55 have no contract. All 150
+semantic calibration. Seventy-nine tasks have exact bidirectional identity,
+16 have unvalidated mechanical contracts, and 55 have no contract. All 150
 calibration decisions remain `not_started`, so zero tasks are eligible for
 official scoring. Curators must not manufacture
 finite scopes, transition relations, or invariants to speed up that work. The
@@ -450,9 +450,9 @@ Dataset work proceeds in three deliberately separated readiness levels:
 2. **Calibration-ready binding:** an executable, upstream-authored finite
    environment and an observable `Init`/`Next` contract sufficient for bounded
    bidirectional comparison plus a meaningful upstream correctness property.
-   All 150 tasks have the source environment and property. Seventy-eight have an
+   All 150 tasks have the source environment and property. Seventy-nine have an
    exact validated mechanical binding and bidirectional identity result. The
-   other 72 remain binding work; 55 first need a semantic contract. All 150
+   other 71 remain binding work; 55 first need a semantic contract. All 150
    still require a release acceptance decision.
 3. **Release-complete dossier:** all configurations, traces, mutants,
    temporal checks, robustness checks, and independent review required by
@@ -1611,6 +1611,11 @@ the entire benchmark is finished.
 - [x] Rebuild the KAME recycle finite dossier from the committed local identity
   and refresh the global dossier audit. Only this task dossier changes; its
   exact 3,922-state evidence is now task-local. Lifecycle refresh remains next.
+- [x] Refresh lifecycle state after the KAME pass and Byzantine adapter stop.
+  Exact bindings rise to 79, present-but-unvalidated bindings fall to 16,
+  current-policy legacy reviews fall to five, and evaluator-infrastructure
+  identities rise to five. Absent bindings remain 55; no calibration or
+  official-score claim is made.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,

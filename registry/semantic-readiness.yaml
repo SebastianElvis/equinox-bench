@@ -95,12 +95,12 @@ summary:
       not_recorded: 142
     mechanical_binding:
       absent: 55
-      exact: 78
-      present_unvalidated: 17
+      exact: 79
+      present_unvalidated: 16
     exact_source_identity:
-      evaluator_infrastructure: 4
-      exact_config_pass: 78
-      legacy_pass_needs_exact_config_review: 7
+      evaluator_infrastructure: 5
+      exact_config_pass: 79
+      legacy_pass_needs_exact_config_review: 5
       not_run: 61
     calibration:
       not_started: 150
@@ -2650,24 +2650,12 @@ tasks:
         constants_and_finite_config: present
         configured_constraints: needs_review
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: evaluator_infrastructure
       report:
-        path: registry/declared-surface-gold-probe-smallest10-v3.json
-        sha256: 0ba30c70ec739ccd01764c5c78fcf5041608f2107a252e08c6eeeff84c58a942
-      directions:
-        candidate_behavior_in_oracle:
-          depth: 2
-          distinct_states: 4
-          duration_seconds: 0.6668736669998907
-          states_generated: 8
-          verdict: pass
-        oracle_behavior_in_candidate:
-          depth: 2
-          distinct_states: 4
-          duration_seconds: 0.6983334999999897
-          states_generated: 8
-          verdict: pass
-      error_code: null
+        path: registry/declared-surface-byzantine-paxos-consensus-exact-config-v1.json
+        sha256: db1ddd1fedec0bb0f0ac0d6314922253a36e02426cb6a15f3c3febb0252d5a28
+      directions: {}
+      error_code: exact_config_temporal_composition_unsupported
     calibration:
       state: not_started
       decision: null
@@ -7155,29 +7143,29 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id131
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-gold-probe-smallest10-v5.json
-        sha256: fa77413e977bd74b24b06c514ee0abda97039c3a015945f47223b6a187991e0a
+        path: registry/declared-surface-kame-chunk-recycle-exact-config-v1.json
+        sha256: cca5d45799de0af98fc0010ae8b216f564771fd1aea43de3a52254329ae30171
       directions:
         candidate_behavior_in_oracle:
           depth: 19
           distinct_states: 3922
-          duration_seconds: 0.8174892499999942
+          duration_seconds: 0.8101497919999474
           states_generated: 12539
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 19
           distinct_states: 3922
-          duration_seconds: 0.8619993339999894
+          duration_seconds: 0.8405707510000866
           states_generated: 12539
           verdict: pass
       error_code: null
@@ -7192,8 +7180,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
       - expected_verdict_binding_pending
 - task_id: kame-orphan-chain-adoption
