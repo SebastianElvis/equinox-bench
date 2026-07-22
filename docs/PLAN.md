@@ -1561,6 +1561,13 @@ the entire benchmark is finished.
   absent bindings. Exact-config identity passes rise to 77 and legacy passes
   needing current-policy review fall to eight. Calibration acceptance and
   official eligibility remain zero.
+- [x] Replay all asyncio lock-cancel-holder trace evidence against its newly
+  promoted exact candidate. The unchanged header-only candidate admits 20 of
+  20 positive traces and rejects 20 of 20 negative traces under the pinned
+  finite configuration. All 40 records are machine validated and bind the
+  current task-local identity, dossier, source closure, trace bases, image, and
+  TLA+ JAR hashes. Mutants, source properties, robustness, and reviews remain
+  separate pending gates; official correctness stays null.
 - [x] Promote the KAME separate-counts orphan-chain exact identity and extract
   its first bounded semantic evidence without changing the upstream model or
   scope. The unchanged graph has 1,944 distinct states, 7,299 labelled edges,
