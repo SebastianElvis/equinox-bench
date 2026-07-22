@@ -1694,6 +1694,11 @@ the entire benchmark is finished.
   configuration really has such a wrapper. The Practical SMR MultiPaxos
   package is the regression case, so its inherited root is no longer silently
   removed from the source inventory.
+- [x] Preserve source-reachable dependencies even when they share the stem of a
+  different configuration. The probe driver now follows the active wrapper's
+  pinned `EXTENDS` and `INSTANCE` closure before filtering unrelated sibling
+  wrappers. Phantom RCU is the regression case; missing and ambiguous module
+  resolution still fails closed.
 - [x] Rebuild the network-disabled evaluator from committed source after the
   inherited-state, numeric-module, and source-closure fixes. Both local tags
   now resolve to image digest `sha256:63ec3d7da86974f6637a55bc2d79dc583123bb11b20437b6ee5ddad221b7b03e`.

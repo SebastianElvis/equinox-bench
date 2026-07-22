@@ -201,6 +201,60 @@ def _imported_module_inventory(
         and item.get("local_path") == active_config_entry
         for item in manifest.get("local_files", [])
     )
+    source_reachable_paths: set[str] = {active_config_entry}
+    if active_config_entry_exists:
+        candidates: dict[str, list[dict[str, Any]]] = {}
+        by_path: dict[str, dict[str, Any]] = {}
+        for item in manifest.get("local_files", []):
+            local_path = item.get("local_path")
+            if (
+                item.get("role") not in module_roles
+                or not isinstance(local_path, str)
+                or not local_path.endswith(".tla")
+            ):
+                continue
+            path = package / local_path
+            if not path.is_file() or path.is_symlink():
+                continue
+            headers = list(MODULE_HEADER.finditer(path.read_bytes()))
+            if not headers:
+                continue
+            module_name = headers[0].group(2).decode("ascii")
+            candidates.setdefault(module_name, []).append(item)
+            by_path[local_path] = item
+        queue = [by_path[active_config_entry]]
+        seen_modules: set[str] = set()
+        while queue:
+            item = queue.pop(0)
+            local_path = item["local_path"]
+            path = package / local_path
+            content = path.read_bytes()
+            module_name = list(MODULE_HEADER.finditer(content))[0].group(2).decode(
+                "ascii"
+            )
+            if module_name in seen_modules:
+                continue
+            seen_modules.add(module_name)
+            text = _outer_module_text(content.decode("utf-8"))
+            references = {
+                edge["module"] for edge in _module_export_edges(text)
+            }
+            references.update(
+                re.findall(
+                    r"\bINSTANCE\s+([A-Za-z][A-Za-z0-9_]*)\b",
+                    _strip_tla_comments_and_strings(text),
+                )
+            )
+            for dependency in sorted(references):
+                matches = candidates.get(dependency, [])
+                if len(matches) > 1:
+                    raise ValueError(
+                        f"{probe['task_id']}: ambiguous reachable module: "
+                        f"{dependency}"
+                    )
+                if matches:
+                    source_reachable_paths.add(matches[0]["local_path"])
+                    queue.append(matches[0])
     for item in manifest.get("local_files", []):
         if item.get("role") not in module_roles or not str(
             item.get("local_path", "")
@@ -215,12 +269,8 @@ def _imported_module_inventory(
         if (
             active_config_entry_exists
             and local_path in config_entry_paths
-            and local_path != active_config_entry
+            and local_path not in source_reachable_paths
         ):
-            # Some upstream packages ship one wrapper module per config. Only
-            # the exact same-stem wrapper is part of this TLC run. Unrelated
-            # wrappers must not create module collisions or make a broken
-            # sibling config affect the active source/config pair.
             continue
         path = package / local_path
         if path.is_symlink() or not path.is_file():

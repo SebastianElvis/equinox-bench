@@ -518,6 +518,22 @@ def test_config_without_same_stem_module_keeps_the_full_source_closure() -> None
     }
 
 
+def test_active_config_keeps_reachable_module_with_another_config_stem() -> None:
+    module = probe_module()
+    report = json.loads(
+        (
+            ROOT / "registry/declared-surface-phantom-rcu-pluscal-v1.json"
+        ).read_text(encoding="utf-8")
+    )
+
+    inventory = module._imported_module_inventory(report["tasks"][0])
+
+    assert {item["module"] for item in inventory} == {
+        "MCReadCopyUpdate_MemorySafety",
+        "ReadCopyUpdate_MemorySafety",
+    }
+
+
 def test_audited_config_binding_retry_classifies_v6_failures() -> None:
     module = probe_module()
     report = json.loads(
