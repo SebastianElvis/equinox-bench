@@ -119,7 +119,10 @@ class RequiredAction(StrictModel):
 class ObservableInterface(StrictModel):
     type_definitions: dict[Identifier, str] = Field(default_factory=dict)
     variables: list[ObservableVariable]
-    actions: list[RequiredAction]
+    # An intake-stage task (see EARLY_CURATOR_STATUSES) may not have a
+    # curated action list yet. Full curation must still add one before the
+    # task reaches "draft".
+    actions: list[RequiredAction] = Field(default_factory=list)
     required_operators: list[Identifier] = Field(
         default_factory=lambda: ["Init", "Next", "Spec", "TypeOK", "Safety"]
     )
@@ -238,6 +241,18 @@ class ArtifactProvenance(StrictModel):
         return self
 
 
+# A task moves through one maturity ladder. The early statuses cover the
+# intake pass: pin a source, import it, smoke-test it, write a prompt. A
+# task only needs full public/private curation (three configurations,
+# mutants, hidden traces) once it reaches "draft" or later.
+EARLY_CURATOR_STATUSES = frozenset(
+    {"inventoried", "imported", "smoke_validated", "prompt_ready"}
+)
+CURATOR_STATUSES = EARLY_CURATOR_STATUSES | frozenset(
+    {"planned", "draft", "audited", "released"}
+)
+
+
 class TaskSpec(StrictModel):
     schema_version: str = "1.0"
     task_id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]*$")
@@ -249,21 +264,27 @@ class TaskSpec(StrictModel):
     provenance: Provenance
     constants: dict[str, Any] = Field(default_factory=dict)
     observable: ObservableInterface
-    configurations: list[ModelConfiguration] = Field(min_length=3)
+    configurations: list[ModelConfiguration] = Field(min_length=1)
     allowed_modules: list[str] = Field(default_factory=list)
     has_liveness: bool = False
     has_fault_model: bool = False
     multiphase: bool = False
-    curator_status: str = Field(pattern=r"^(planned|draft|audited|released)$")
+    curator_status: str = Field(
+        pattern=r"^(inventoried|imported|smoke_validated|prompt_ready|planned|draft|audited|released)$"
+    )
 
     @model_validator(mode="after")
     def validate_configs_and_liveness(self) -> "TaskSpec":
         ids = [x.id for x in self.configurations]
         if len(ids) != len(set(ids)):
             raise ValueError("configuration IDs must be unique")
-        kinds = {x.kind for x in self.configurations}
-        if not {"small", "medium", "edge"}.issubset(kinds):
-            raise ValueError("small, medium, and edge configurations are required")
+        if self.curator_status not in EARLY_CURATOR_STATUSES:
+            kinds = {x.kind for x in self.configurations}
+            if not {"small", "medium", "edge"}.issubset(kinds):
+                raise ValueError(
+                    "small, medium, and edge configurations are required "
+                    "once a task leaves the early intake statuses"
+                )
         required = set(self.observable.required_operators)
         if self.has_liveness and "Liveness" not in required:
             raise ValueError("liveness tasks must require a Liveness operator")
