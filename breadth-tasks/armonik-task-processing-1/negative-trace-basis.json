@@ -1,0 +1,630 @@
+{
+  "artifact_kind": "bounded_projected_negative_trace_basis",
+  "claims": {
+    "each_designated_step_is_absent_from_exact_graph": true,
+    "each_prefix_is_an_exact_graph_path": true,
+    "official_benchmark_pass": null,
+    "unbounded_completeness": false
+  },
+  "coverage": {
+    "action_count": 8,
+    "actions": [
+      "AssignTasks",
+      "DiscardTasks",
+      "FinalizeTasks",
+      "ProcessTasks",
+      "RegisterTasks",
+      "ReleaseTasks",
+      "StageTasks",
+      "Terminating"
+    ],
+    "all_projected_actions_distinguished": true,
+    "trace_count": 20
+  },
+  "derivation": {
+    "changes_protocol_semantics": false,
+    "invented_finite_scope": false,
+    "method": "nearest_absent_target_for_final_exact_transition",
+    "requires_full_state_projection": true
+  },
+  "diagnostic_only": true,
+  "negative_traces": [
+    {
+      "expected_rejection": {
+        "action": "AssignTasks",
+        "invalid_target_state_id": "s-00bae9b190442d8ef61b",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-c2f02f90ae68742384c2",
+        "step_index": 2,
+        "valid_target_state_id": "s-6554fd3b78f6d929775e"
+      },
+      "initial_state_id": "s-bd70a88295def24d9de3",
+      "steps": [
+        {
+          "action": "RegisterTasks",
+          "from_state_id": "s-bd70a88295def24d9de3",
+          "post": {
+            "taskState": "(t :> \"TASK_REGISTERED\" @@ u :> \"TASK_REGISTERED\" @@ v :> \"TASK_REGISTERED\")"
+          },
+          "to_state_id": "s-085c32446636994340c5"
+        },
+        {
+          "action": "StageTasks",
+          "from_state_id": "s-085c32446636994340c5",
+          "post": {
+            "taskState": "(t :> \"TASK_REGISTERED\" @@ u :> \"TASK_REGISTERED\" @@ v :> \"TASK_STAGED\")"
+          },
+          "to_state_id": "s-c2f02f90ae68742384c2"
+        },
+        {
+          "action": "AssignTasks",
+          "from_state_id": "s-c2f02f90ae68742384c2",
+          "post": {
+            "taskState": "(t :> \"TASK_ASSIGNED\" @@ u :> \"TASK_ASSIGNED\" @@ v :> \"TASK_FINALIZED\")"
+          },
+          "to_state_id": "s-00bae9b190442d8ef61b"
+        }
+      ],
+      "trace_id": "negative-001"
+    },
+    {
+      "expected_rejection": {
+        "action": "DiscardTasks",
+        "invalid_target_state_id": "s-00bae9b190442d8ef61b",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-085c32446636994340c5",
+        "step_index": 1,
+        "valid_target_state_id": "s-195dfc664cf994de216e"
+      },
+      "initial_state_id": "s-bd70a88295def24d9de3",
+      "steps": [
+        {
+          "action": "RegisterTasks",
+          "from_state_id": "s-bd70a88295def24d9de3",
+          "post": {
+            "taskState": "(t :> \"TASK_REGISTERED\" @@ u :> \"TASK_REGISTERED\" @@ v :> \"TASK_REGISTERED\")"
+          },
+          "to_state_id": "s-085c32446636994340c5"
+        },
+        {
+          "action": "DiscardTasks",
+          "from_state_id": "s-085c32446636994340c5",
+          "post": {
+            "taskState": "(t :> \"TASK_ASSIGNED\" @@ u :> \"TASK_ASSIGNED\" @@ v :> \"TASK_FINALIZED\")"
+          },
+          "to_state_id": "s-00bae9b190442d8ef61b"
+        }
+      ],
+      "trace_id": "negative-002"
+    },
+    {
+      "expected_rejection": {
+        "action": "FinalizeTasks",
+        "invalid_target_state_id": "s-00bae9b190442d8ef61b",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-195dfc664cf994de216e",
+        "step_index": 2,
+        "valid_target_state_id": "s-f0da7486ff901ccb4247"
+      },
+      "initial_state_id": "s-bd70a88295def24d9de3",
+      "steps": [
+        {
+          "action": "RegisterTasks",
+          "from_state_id": "s-bd70a88295def24d9de3",
+          "post": {
+            "taskState": "(t :> \"TASK_REGISTERED\" @@ u :> \"TASK_REGISTERED\" @@ v :> \"TASK_REGISTERED\")"
+          },
+          "to_state_id": "s-085c32446636994340c5"
+        },
+        {
+          "action": "DiscardTasks",
+          "from_state_id": "s-085c32446636994340c5",
+          "post": {
+            "taskState": "(t :> \"TASK_PROCESSED\" @@ u :> \"TASK_PROCESSED\" @@ v :> \"TASK_PROCESSED\")"
+          },
+          "to_state_id": "s-195dfc664cf994de216e"
+        },
+        {
+          "action": "FinalizeTasks",
+          "from_state_id": "s-195dfc664cf994de216e",
+          "post": {
+            "taskState": "(t :> \"TASK_ASSIGNED\" @@ u :> \"TASK_ASSIGNED\" @@ v :> \"TASK_FINALIZED\")"
+          },
+          "to_state_id": "s-00bae9b190442d8ef61b"
+        }
+      ],
+      "trace_id": "negative-003"
+    },
+    {
+      "expected_rejection": {
+        "action": "ProcessTasks",
+        "invalid_target_state_id": "s-00bae9b190442d8ef61b",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-6554fd3b78f6d929775e",
+        "step_index": 3,
+        "valid_target_state_id": "s-5c577c461e4340cad325"
+      },
+      "initial_state_id": "s-bd70a88295def24d9de3",
+      "steps": [
+        {
+          "action": "RegisterTasks",
+          "from_state_id": "s-bd70a88295def24d9de3",
+          "post": {
+            "taskState": "(t :> \"TASK_REGISTERED\" @@ u :> \"TASK_REGISTERED\" @@ v :> \"TASK_REGISTERED\")"
+          },
+          "to_state_id": "s-085c32446636994340c5"
+        },
+        {
+          "action": "StageTasks",
+          "from_state_id": "s-085c32446636994340c5",
+          "post": {
+            "taskState": "(t :> \"TASK_REGISTERED\" @@ u :> \"TASK_REGISTERED\" @@ v :> \"TASK_STAGED\")"
+          },
+          "to_state_id": "s-c2f02f90ae68742384c2"
+        },
+        {
+          "action": "AssignTasks",
+          "from_state_id": "s-c2f02f90ae68742384c2",
+          "post": {
+            "taskState": "(t :> \"TASK_REGISTERED\" @@ u :> \"TASK_REGISTERED\" @@ v :> \"TASK_ASSIGNED\")"
+          },
+          "to_state_id": "s-6554fd3b78f6d929775e"
+        },
+        {
+          "action": "ProcessTasks",
+          "from_state_id": "s-6554fd3b78f6d929775e",
+          "post": {
+            "taskState": "(t :> \"TASK_ASSIGNED\" @@ u :> \"TASK_ASSIGNED\" @@ v :> \"TASK_FINALIZED\")"
+          },
+          "to_state_id": "s-00bae9b190442d8ef61b"
+        }
+      ],
+      "trace_id": "negative-004"
+    },
+    {
+      "expected_rejection": {
+        "action": "RegisterTasks",
+        "invalid_target_state_id": "s-00bae9b190442d8ef61b",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-bd70a88295def24d9de3",
+        "step_index": 0,
+        "valid_target_state_id": "s-085c32446636994340c5"
+      },
+      "initial_state_id": "s-bd70a88295def24d9de3",
+      "steps": [
+        {
+          "action": "RegisterTasks",
+          "from_state_id": "s-bd70a88295def24d9de3",
+          "post": {
+            "taskState": "(t :> \"TASK_ASSIGNED\" @@ u :> \"TASK_ASSIGNED\" @@ v :> \"TASK_FINALIZED\")"
+          },
+          "to_state_id": "s-00bae9b190442d8ef61b"
+        }
+      ],
+      "trace_id": "negative-005"
+    },
+    {
+      "expected_rejection": {
+        "action": "ReleaseTasks",
+        "invalid_target_state_id": "s-00bae9b190442d8ef61b",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-6554fd3b78f6d929775e",
+        "step_index": 3,
+        "valid_target_state_id": "s-c2f02f90ae68742384c2"
+      },
+      "initial_state_id": "s-bd70a88295def24d9de3",
+      "steps": [
+        {
+          "action": "RegisterTasks",
+          "from_state_id": "s-bd70a88295def24d9de3",
+          "post": {
+            "taskState": "(t :> \"TASK_REGISTERED\" @@ u :> \"TASK_REGISTERED\" @@ v :> \"TASK_REGISTERED\")"
+          },
+          "to_state_id": "s-085c32446636994340c5"
+        },
+        {
+          "action": "StageTasks",
+          "from_state_id": "s-085c32446636994340c5",
+          "post": {
+            "taskState": "(t :> \"TASK_REGISTERED\" @@ u :> \"TASK_REGISTERED\" @@ v :> \"TASK_STAGED\")"
+          },
+          "to_state_id": "s-c2f02f90ae68742384c2"
+        },
+        {
+          "action": "AssignTasks",
+          "from_state_id": "s-c2f02f90ae68742384c2",
+          "post": {
+            "taskState": "(t :> \"TASK_REGISTERED\" @@ u :> \"TASK_REGISTERED\" @@ v :> \"TASK_ASSIGNED\")"
+          },
+          "to_state_id": "s-6554fd3b78f6d929775e"
+        },
+        {
+          "action": "ReleaseTasks",
+          "from_state_id": "s-6554fd3b78f6d929775e",
+          "post": {
+            "taskState": "(t :> \"TASK_ASSIGNED\" @@ u :> \"TASK_ASSIGNED\" @@ v :> \"TASK_FINALIZED\")"
+          },
+          "to_state_id": "s-00bae9b190442d8ef61b"
+        }
+      ],
+      "trace_id": "negative-006"
+    },
+    {
+      "expected_rejection": {
+        "action": "StageTasks",
+        "invalid_target_state_id": "s-00bae9b190442d8ef61b",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-085c32446636994340c5",
+        "step_index": 1,
+        "valid_target_state_id": "s-c2f02f90ae68742384c2"
+      },
+      "initial_state_id": "s-bd70a88295def24d9de3",
+      "steps": [
+        {
+          "action": "RegisterTasks",
+          "from_state_id": "s-bd70a88295def24d9de3",
+          "post": {
+            "taskState": "(t :> \"TASK_REGISTERED\" @@ u :> \"TASK_REGISTERED\" @@ v :> \"TASK_REGISTERED\")"
+          },
+          "to_state_id": "s-085c32446636994340c5"
+        },
+        {
+          "action": "StageTasks",
+          "from_state_id": "s-085c32446636994340c5",
+          "post": {
+            "taskState": "(t :> \"TASK_ASSIGNED\" @@ u :> \"TASK_ASSIGNED\" @@ v :> \"TASK_FINALIZED\")"
+          },
+          "to_state_id": "s-00bae9b190442d8ef61b"
+        }
+      ],
+      "trace_id": "negative-007"
+    },
+    {
+      "expected_rejection": {
+        "action": "Terminating",
+        "invalid_target_state_id": "s-00bae9b190442d8ef61b",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-bd70a88295def24d9de3",
+        "step_index": 0,
+        "valid_target_state_id": "s-bd70a88295def24d9de3"
+      },
+      "initial_state_id": "s-bd70a88295def24d9de3",
+      "steps": [
+        {
+          "action": "Terminating",
+          "from_state_id": "s-bd70a88295def24d9de3",
+          "post": {
+            "taskState": "(t :> \"TASK_ASSIGNED\" @@ u :> \"TASK_ASSIGNED\" @@ v :> \"TASK_FINALIZED\")"
+          },
+          "to_state_id": "s-00bae9b190442d8ef61b"
+        }
+      ],
+      "trace_id": "negative-008"
+    },
+    {
+      "expected_rejection": {
+        "action": "RegisterTasks",
+        "invalid_target_state_id": "s-00bae9b190442d8ef61b",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-bd70a88295def24d9de3",
+        "step_index": 0,
+        "valid_target_state_id": "s-15baf1938177ae9177ad"
+      },
+      "initial_state_id": "s-bd70a88295def24d9de3",
+      "steps": [
+        {
+          "action": "RegisterTasks",
+          "from_state_id": "s-bd70a88295def24d9de3",
+          "post": {
+            "taskState": "(t :> \"TASK_ASSIGNED\" @@ u :> \"TASK_ASSIGNED\" @@ v :> \"TASK_FINALIZED\")"
+          },
+          "to_state_id": "s-00bae9b190442d8ef61b"
+        }
+      ],
+      "trace_id": "negative-009"
+    },
+    {
+      "expected_rejection": {
+        "action": "RegisterTasks",
+        "invalid_target_state_id": "s-00bae9b190442d8ef61b",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-bd70a88295def24d9de3",
+        "step_index": 0,
+        "valid_target_state_id": "s-bf976a8a78cc022d004e"
+      },
+      "initial_state_id": "s-bd70a88295def24d9de3",
+      "steps": [
+        {
+          "action": "RegisterTasks",
+          "from_state_id": "s-bd70a88295def24d9de3",
+          "post": {
+            "taskState": "(t :> \"TASK_ASSIGNED\" @@ u :> \"TASK_ASSIGNED\" @@ v :> \"TASK_FINALIZED\")"
+          },
+          "to_state_id": "s-00bae9b190442d8ef61b"
+        }
+      ],
+      "trace_id": "negative-010"
+    },
+    {
+      "expected_rejection": {
+        "action": "RegisterTasks",
+        "invalid_target_state_id": "s-00bae9b190442d8ef61b",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-bd70a88295def24d9de3",
+        "step_index": 0,
+        "valid_target_state_id": "s-2ce14f3e1fba115f385f"
+      },
+      "initial_state_id": "s-bd70a88295def24d9de3",
+      "steps": [
+        {
+          "action": "RegisterTasks",
+          "from_state_id": "s-bd70a88295def24d9de3",
+          "post": {
+            "taskState": "(t :> \"TASK_ASSIGNED\" @@ u :> \"TASK_ASSIGNED\" @@ v :> \"TASK_FINALIZED\")"
+          },
+          "to_state_id": "s-00bae9b190442d8ef61b"
+        }
+      ],
+      "trace_id": "negative-011"
+    },
+    {
+      "expected_rejection": {
+        "action": "RegisterTasks",
+        "invalid_target_state_id": "s-00bae9b190442d8ef61b",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-bd70a88295def24d9de3",
+        "step_index": 0,
+        "valid_target_state_id": "s-60c2eabc13a0d1398a69"
+      },
+      "initial_state_id": "s-bd70a88295def24d9de3",
+      "steps": [
+        {
+          "action": "RegisterTasks",
+          "from_state_id": "s-bd70a88295def24d9de3",
+          "post": {
+            "taskState": "(t :> \"TASK_ASSIGNED\" @@ u :> \"TASK_ASSIGNED\" @@ v :> \"TASK_FINALIZED\")"
+          },
+          "to_state_id": "s-00bae9b190442d8ef61b"
+        }
+      ],
+      "trace_id": "negative-012"
+    },
+    {
+      "expected_rejection": {
+        "action": "RegisterTasks",
+        "invalid_target_state_id": "s-00bae9b190442d8ef61b",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-bd70a88295def24d9de3",
+        "step_index": 0,
+        "valid_target_state_id": "s-91d7e3ffbb5d388f6243"
+      },
+      "initial_state_id": "s-bd70a88295def24d9de3",
+      "steps": [
+        {
+          "action": "RegisterTasks",
+          "from_state_id": "s-bd70a88295def24d9de3",
+          "post": {
+            "taskState": "(t :> \"TASK_ASSIGNED\" @@ u :> \"TASK_ASSIGNED\" @@ v :> \"TASK_FINALIZED\")"
+          },
+          "to_state_id": "s-00bae9b190442d8ef61b"
+        }
+      ],
+      "trace_id": "negative-013"
+    },
+    {
+      "expected_rejection": {
+        "action": "RegisterTasks",
+        "invalid_target_state_id": "s-00bae9b190442d8ef61b",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-bd70a88295def24d9de3",
+        "step_index": 0,
+        "valid_target_state_id": "s-77bd7ce33c48de37c890"
+      },
+      "initial_state_id": "s-bd70a88295def24d9de3",
+      "steps": [
+        {
+          "action": "RegisterTasks",
+          "from_state_id": "s-bd70a88295def24d9de3",
+          "post": {
+            "taskState": "(t :> \"TASK_ASSIGNED\" @@ u :> \"TASK_ASSIGNED\" @@ v :> \"TASK_FINALIZED\")"
+          },
+          "to_state_id": "s-00bae9b190442d8ef61b"
+        }
+      ],
+      "trace_id": "negative-014"
+    },
+    {
+      "expected_rejection": {
+        "action": "DiscardTasks",
+        "invalid_target_state_id": "s-00bae9b190442d8ef61b",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-085c32446636994340c5",
+        "step_index": 1,
+        "valid_target_state_id": "s-ef3c80e643e560a880df"
+      },
+      "initial_state_id": "s-bd70a88295def24d9de3",
+      "steps": [
+        {
+          "action": "RegisterTasks",
+          "from_state_id": "s-bd70a88295def24d9de3",
+          "post": {
+            "taskState": "(t :> \"TASK_REGISTERED\" @@ u :> \"TASK_REGISTERED\" @@ v :> \"TASK_REGISTERED\")"
+          },
+          "to_state_id": "s-085c32446636994340c5"
+        },
+        {
+          "action": "DiscardTasks",
+          "from_state_id": "s-085c32446636994340c5",
+          "post": {
+            "taskState": "(t :> \"TASK_ASSIGNED\" @@ u :> \"TASK_ASSIGNED\" @@ v :> \"TASK_FINALIZED\")"
+          },
+          "to_state_id": "s-00bae9b190442d8ef61b"
+        }
+      ],
+      "trace_id": "negative-015"
+    },
+    {
+      "expected_rejection": {
+        "action": "DiscardTasks",
+        "invalid_target_state_id": "s-00bae9b190442d8ef61b",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-085c32446636994340c5",
+        "step_index": 1,
+        "valid_target_state_id": "s-a4e23b04c731d759ec9e"
+      },
+      "initial_state_id": "s-bd70a88295def24d9de3",
+      "steps": [
+        {
+          "action": "RegisterTasks",
+          "from_state_id": "s-bd70a88295def24d9de3",
+          "post": {
+            "taskState": "(t :> \"TASK_REGISTERED\" @@ u :> \"TASK_REGISTERED\" @@ v :> \"TASK_REGISTERED\")"
+          },
+          "to_state_id": "s-085c32446636994340c5"
+        },
+        {
+          "action": "DiscardTasks",
+          "from_state_id": "s-085c32446636994340c5",
+          "post": {
+            "taskState": "(t :> \"TASK_ASSIGNED\" @@ u :> \"TASK_ASSIGNED\" @@ v :> \"TASK_FINALIZED\")"
+          },
+          "to_state_id": "s-00bae9b190442d8ef61b"
+        }
+      ],
+      "trace_id": "negative-016"
+    },
+    {
+      "expected_rejection": {
+        "action": "DiscardTasks",
+        "invalid_target_state_id": "s-00bae9b190442d8ef61b",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-085c32446636994340c5",
+        "step_index": 1,
+        "valid_target_state_id": "s-cc78973f0ac1a8521abc"
+      },
+      "initial_state_id": "s-bd70a88295def24d9de3",
+      "steps": [
+        {
+          "action": "RegisterTasks",
+          "from_state_id": "s-bd70a88295def24d9de3",
+          "post": {
+            "taskState": "(t :> \"TASK_REGISTERED\" @@ u :> \"TASK_REGISTERED\" @@ v :> \"TASK_REGISTERED\")"
+          },
+          "to_state_id": "s-085c32446636994340c5"
+        },
+        {
+          "action": "DiscardTasks",
+          "from_state_id": "s-085c32446636994340c5",
+          "post": {
+            "taskState": "(t :> \"TASK_ASSIGNED\" @@ u :> \"TASK_ASSIGNED\" @@ v :> \"TASK_FINALIZED\")"
+          },
+          "to_state_id": "s-00bae9b190442d8ef61b"
+        }
+      ],
+      "trace_id": "negative-017"
+    },
+    {
+      "expected_rejection": {
+        "action": "DiscardTasks",
+        "invalid_target_state_id": "s-00bae9b190442d8ef61b",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-085c32446636994340c5",
+        "step_index": 1,
+        "valid_target_state_id": "s-3d5a626519ad6c8510cd"
+      },
+      "initial_state_id": "s-bd70a88295def24d9de3",
+      "steps": [
+        {
+          "action": "RegisterTasks",
+          "from_state_id": "s-bd70a88295def24d9de3",
+          "post": {
+            "taskState": "(t :> \"TASK_REGISTERED\" @@ u :> \"TASK_REGISTERED\" @@ v :> \"TASK_REGISTERED\")"
+          },
+          "to_state_id": "s-085c32446636994340c5"
+        },
+        {
+          "action": "DiscardTasks",
+          "from_state_id": "s-085c32446636994340c5",
+          "post": {
+            "taskState": "(t :> \"TASK_ASSIGNED\" @@ u :> \"TASK_ASSIGNED\" @@ v :> \"TASK_FINALIZED\")"
+          },
+          "to_state_id": "s-00bae9b190442d8ef61b"
+        }
+      ],
+      "trace_id": "negative-018"
+    },
+    {
+      "expected_rejection": {
+        "action": "DiscardTasks",
+        "invalid_target_state_id": "s-00bae9b190442d8ef61b",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-085c32446636994340c5",
+        "step_index": 1,
+        "valid_target_state_id": "s-5c577c461e4340cad325"
+      },
+      "initial_state_id": "s-bd70a88295def24d9de3",
+      "steps": [
+        {
+          "action": "RegisterTasks",
+          "from_state_id": "s-bd70a88295def24d9de3",
+          "post": {
+            "taskState": "(t :> \"TASK_REGISTERED\" @@ u :> \"TASK_REGISTERED\" @@ v :> \"TASK_REGISTERED\")"
+          },
+          "to_state_id": "s-085c32446636994340c5"
+        },
+        {
+          "action": "DiscardTasks",
+          "from_state_id": "s-085c32446636994340c5",
+          "post": {
+            "taskState": "(t :> \"TASK_ASSIGNED\" @@ u :> \"TASK_ASSIGNED\" @@ v :> \"TASK_FINALIZED\")"
+          },
+          "to_state_id": "s-00bae9b190442d8ef61b"
+        }
+      ],
+      "trace_id": "negative-019"
+    },
+    {
+      "expected_rejection": {
+        "action": "DiscardTasks",
+        "invalid_target_state_id": "s-00bae9b190442d8ef61b",
+        "reason": "projected_transition_absent_from_exhausted_exact_graph",
+        "source_state_id": "s-085c32446636994340c5",
+        "step_index": 1,
+        "valid_target_state_id": "s-ee86f012a2c42f725303"
+      },
+      "initial_state_id": "s-bd70a88295def24d9de3",
+      "steps": [
+        {
+          "action": "RegisterTasks",
+          "from_state_id": "s-bd70a88295def24d9de3",
+          "post": {
+            "taskState": "(t :> \"TASK_REGISTERED\" @@ u :> \"TASK_REGISTERED\" @@ v :> \"TASK_REGISTERED\")"
+          },
+          "to_state_id": "s-085c32446636994340c5"
+        },
+        {
+          "action": "DiscardTasks",
+          "from_state_id": "s-085c32446636994340c5",
+          "post": {
+            "taskState": "(t :> \"TASK_ASSIGNED\" @@ u :> \"TASK_ASSIGNED\" @@ v :> \"TASK_FINALIZED\")"
+          },
+          "to_state_id": "s-00bae9b190442d8ef61b"
+        }
+      ],
+      "trace_id": "negative-020"
+    }
+  ],
+  "official_pass": null,
+  "provenance": {
+    "generator": {
+      "path": "scripts/derive_negative_projected_traces.py",
+      "sha256": "5bf12474befe7ff9a50c24fa5e4bc2b973285f54cb7d130fd38d0af228c68b9b"
+    },
+    "positive_trace_basis": {
+      "path": "breadth-tasks/armonik-task-processing-1/projected-trace-basis.json",
+      "sha256": "855bdf23f53b8c9167e4dd8a7b6f2dffa0fcd6850bfe57ecee4004bcd89aa5c3"
+    }
+  },
+  "schema_version": "1.0",
+  "task_id": "armonik-task-processing-1"
+}

@@ -1514,6 +1514,13 @@ the entire benchmark is finished.
   arguments. The fail-closed dossier now passes 10 of 12 machine checks. It is
   still not accepted because fairness discrimination and an alternate finite
   scope are unsupported by the pinned source, and two reviews are missing.
+- [x] Extract the first exact ArmoniK TaskProcessing1 trace evidence from the
+  unchanged upstream source and configuration. Its full-state graph has 216
+  states and 1,122 labelled edges at depth 6. All eight source actions are
+  reachable. Twenty positive traces cover every action, and 20 negative traces
+  use mechanically selected absent final edges. These files remain diagnostic
+  evidence with `official_pass` unset; candidate replay, properties, mutants,
+  robustness, and reviews are still required.
 - [ ] Thirty public development tasks completed.
 - [ ] All 150 private scored tasks are calibration-ready and release-complete.
 - [ ] Final lineage deduplication and upstream-version accounting validated.
