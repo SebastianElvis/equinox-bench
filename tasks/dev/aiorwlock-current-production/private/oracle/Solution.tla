@@ -70,6 +70,11 @@ LockInv ==
 -----------------------------------------------------------------------------
 
 THEOREM Spec => [](TypeOK /\ LockInv)
+-----------------------------------------------------------------------------
+
+\* Mechanical alias for the benchmark's canonical entry-point name.
+\* This adds a name; it does not change any transition above.
+Init == LockInit
 
 =============================================================================
 

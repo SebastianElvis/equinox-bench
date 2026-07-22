@@ -28,7 +28,10 @@ once, or let a release drop the wrong count.
 The oracle follows `spec/aiorwlock.tla` in the `aio-libs/aiorwlock`
 repository at pinned commit `62c1978c406fba5517b26f1b12d346b7579104c4`,
 Apache-2.0 license. The frozen oracle keeps the source spelling `RAquire`
-and `WAquire`, and keeps the source invariant name `TypeOK`. This task
+and `WAquire`, and keeps the source invariant name `TypeOK`. The source
+names its init predicate `LockInit`, not `Init`. The frozen oracle adds one
+line, `Init == LockInit`, so the scorer can find the benchmark's canonical
+entry-point name. This adds a name; it changes no transition. This task
 entered the benchmark through the intake pipeline described in
 `docs/ARTIFACT-FIRST-DATASET.md`: the importer pinned the source commit,
 copied the executable root and its dependency closure byte for byte, and
