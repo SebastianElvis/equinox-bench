@@ -95,12 +95,12 @@ summary:
       not_recorded: 142
     mechanical_binding:
       absent: 55
-      exact: 76
-      present_unvalidated: 19
+      exact: 77
+      present_unvalidated: 18
     exact_source_identity:
       evaluator_infrastructure: 4
-      exact_config_pass: 76
-      legacy_pass_needs_exact_config_review: 9
+      exact_config_pass: 77
+      legacy_pass_needs_exact_config_review: 8
       not_run: 61
     calibration:
       not_started: 150
@@ -734,29 +734,29 @@ tasks:
       state: not_recorded
       runs: []
     mechanical_binding:
-      state: present_unvalidated
+      state: exact
       contract: *id013
       components:
         observable_state: present
         init_next: present
         constants_and_finite_config: present
-        configured_constraints: needs_review
+        configured_constraints: exact
     exact_source_identity:
-      state: legacy_pass_needs_exact_config_review
+      state: exact_config_pass
       report:
-        path: registry/declared-surface-gold-probe-smallest10.json
-        sha256: e8cc1e767f2872f24f30590ca9bf971b1b101a1f4842ed3921a5486f0186f743
+        path: registry/declared-surface-asyncio-lock-cancel-holder-exact-config-v1.json
+        sha256: 76b9c42bdaafe89debb625bf0da9351e4d4a3c5edbb0cd21c487dee7b25d31f1
       directions:
         candidate_behavior_in_oracle:
           depth: 8
           distinct_states: 295
-          duration_seconds: 0.680055708999987
+          duration_seconds: 0.6470840420000741
           states_generated: 1586
           verdict: pass
         oracle_behavior_in_candidate:
           depth: 8
           distinct_states: 295
-          duration_seconds: 0.6868694169999685
+          duration_seconds: 0.6587857920000033
           states_generated: 1586
           verdict: pass
       error_code: null
@@ -771,8 +771,6 @@ tasks:
     official_score:
       eligible: false
       blockers:
-      - mechanical_binding_not_exact
-      - exact_source_identity_not_passed
       - calibration_not_accepted
       - expected_verdict_binding_pending
 - task_id: asyncio-lock-canceled-waiter-bug
@@ -8252,6 +8250,18 @@ tasks:
     frontier_diagnostics:
       state: completed
       runs:
+      - agent: claude
+        model: claude-fable-5
+        seed: 1
+        status: infrastructure_error
+        termination_reason: agent_error
+        duration_seconds: 3869.643
+        tokens_used: 162570
+        tool_calls: 3
+        candidate_present: false
+        report:
+          path: registry/frontier-diagnostic-minimalstdlib-lockfree-skiplist-reclamation-claude-seed1-v1.json
+          sha256: 39443db661203379a7bed70aef960979648ac1662007eaad0531c6ef213d55f5
       - agent: codex
         model: gpt-5.6-sol
         seed: 1
