@@ -1689,6 +1689,11 @@ the entire benchmark is finished.
   upstream `2PCwithBTM`, while continuing to reject purely numeric names and
   keeping operator, constant, and action identifiers under their narrower
   grammar. Header-only identity generation remains reversible and tested.
+- [x] Keep the full source closure when an exact configuration has no same-stem
+  TLA+ wrapper. Sibling-wrapper filtering now activates only when the selected
+  configuration really has such a wrapper. The Practical SMR MultiPaxos
+  package is the regression case, so its inherited root is no longer silently
+  removed from the source inventory.
 - [x] Mechanically bind the Alexander dual-write/vector-clock task from its
   pinned upstream root and exact configuration. Both behavioral directions
   exhaust 526 generated and 201 distinct states at depth 17. No transition,

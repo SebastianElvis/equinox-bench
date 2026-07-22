@@ -196,6 +196,11 @@ def _imported_module_inventory(
     active_config_entry = Path(probe["config_local_path"]).with_suffix(
         ".tla"
     ).as_posix()
+    active_config_entry_exists = any(
+        item.get("role") in module_roles
+        and item.get("local_path") == active_config_entry
+        for item in manifest.get("local_files", [])
+    )
     for item in manifest.get("local_files", []):
         if item.get("role") not in module_roles or not str(
             item.get("local_path", "")
@@ -208,7 +213,8 @@ def _imported_module_inventory(
                 f"{probe['task_id']}: imported spec lacks path/hash evidence"
             )
         if (
-            local_path in config_entry_paths
+            active_config_entry_exists
+            and local_path in config_entry_paths
             and local_path != active_config_entry
         ):
             # Some upstream packages ship one wrapper module per config. Only

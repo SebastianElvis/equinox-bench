@@ -501,6 +501,23 @@ def test_nullary_model_value_retry_composes_with_configured_spec_alias(
     )
 
 
+def test_config_without_same_stem_module_keeps_the_full_source_closure() -> None:
+    module = probe_module()
+    report = json.loads(
+        (
+            ROOT
+            / "registry/declared-surface-practical-smr-multipaxos-exact-config-v1.json"
+        ).read_text(encoding="utf-8")
+    )
+
+    inventory = module._imported_module_inventory(report["tasks"][0])
+
+    assert {item["module"] for item in inventory} == {
+        "MultiPaxos",
+        "MultiPaxos_MC",
+    }
+
+
 def test_audited_config_binding_retry_classifies_v6_failures() -> None:
     module = probe_module()
     report = json.loads(
