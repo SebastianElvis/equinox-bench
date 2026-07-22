@@ -66,7 +66,7 @@ def test_generous_skiplist_sol_run_is_hash_linked_and_diagnostic_only() -> None:
 def test_skiplist_sol_report_names_the_pinned_auxiliary_aware_image() -> None:
     report = (
         ROOT
-        / "docs/calibration/minimalstdlib-lockfree-skiplist-sol-seed1-20m.md"
+        / "docs/archive/calibration/minimalstdlib-lockfree-skiplist-sol-seed1-20m.md"
     ).read_text(encoding="utf-8")
     assert "3,726,960 measured tokens" in report
     assert "semantic mismatch" in report

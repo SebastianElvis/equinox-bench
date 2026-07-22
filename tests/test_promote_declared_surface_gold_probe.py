@@ -469,7 +469,7 @@ def test_execute_writes_exact_contract_scope_and_evidence_stubs(
     assert (second / "semantic-small.cfg").read_bytes() == b""
     stub = (
         tmp_path
-        / "docs/calibration/pass-one-bounded-semantic-gold.md"
+        / "docs/archive/calibration/pass-one-bounded-semantic-gold.md"
     ).read_text(encoding="utf-8")
     assert summary["report_sha256"] in stub
     assert "Official pass: `null`" in stub

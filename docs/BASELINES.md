@@ -72,7 +72,7 @@ submission that passed all ten semantic gates after 1,298,048 verified tokens;
 Fable 5 used 279,546 runtime-metered tokens and produced no valid package.
 Consequently the task is an anchor/easy-semantic item for Sol, not evidence
 that the benchmark is already difficult. See the full
-[seed-1 artifact calibration record](calibration/artifact-priority-resource-pool-seed1.md).
+[seed-1 artifact calibration record](archive/calibration/artifact-priority-resource-pool-seed1.md).
 
 | Task | Agent/model | Seed | Tokens | Semantic gates | Official outcome |
 |---|---|---:|---:|---|---|
@@ -85,7 +85,7 @@ The matched seed-2 sequence-ring multicast pilot produced valid packages from
 both agents. Sol passed all ten gates after 1,242,210 verified tokens. Fable 5
 used 293,594 runtime-metered tokens and passed nine gates, but admitted three
 of 21 forbidden traces. Both officially failed the token limit. See the
-[sequence-ring calibration record](calibration/artifact-sequence-ring-multicast-seed2.md).
+[sequence-ring calibration record](archive/calibration/artifact-sequence-ring-multicast-seed2.md).
 
 | Task | Agent/model | Seed | Tokens | Semantic gates | Official outcome |
 |---|---|---:|---:|---|---|
@@ -106,7 +106,7 @@ correctly retains `official_pass: null`.
 | VSR Revisited | Codex 0.142.5 / GPT-5.6 Sol | 1 | 2,700.287 s / usage unavailable after kill | wall limit; API mismatch; TLC failure |
 | VSR Revisited | Claude Code 2.1.214 / Fable 5 | 1 | 1,664.641 s / 289,603 runtime-metered | token limit; API mismatch; missing configuration |
 
-See the full [VSR seed-1 calibration record](calibration/vsr-revisited-seed1.md).
+See the full [VSR seed-1 calibration record](archive/calibration/vsr-revisited-seed1.md).
 This one-task result demonstrates resource and interface difficulty only; it
 does not estimate the complete-set score or establish semantic hardness.
 
@@ -124,7 +124,7 @@ must be rerun and is not counted as a task failure.
 
 Across the two current hard breadth tasks, Fable's observed mandatory-package
 success is 0/2. This selected two-task diagnostic is not a benchmark score.
-See the full [Azure seed-1 calibration record](calibration/azure-bufferpool-wedge-seed1.md).
+See the full [Azure seed-1 calibration record](archive/calibration/azure-bufferpool-wedge-seed1.md).
 
 On the third hard breadth pilot, CCF Raft, Fable 5 reached 298,095
 runtime-metered tokens in 1,800.475 seconds and produced only a SANY-valid
@@ -139,7 +139,7 @@ behavioral equivalence and every official prototype score remain null.
 
 Fable's observed mandatory-package success is now 0/3 across the selected
 hard breadth pilots. This is not a 150-task score. See the full
-[CCF seed-1 calibration record](calibration/ccf-raft-seed1.md).
+[CCF seed-1 calibration record](archive/calibration/ccf-raft-seed1.md).
 
 On KAME chunk allocation, Fable 5 reached 282,376 runtime-metered tokens in
 530.167 seconds and produced no submission file. It fails the planned token
@@ -152,7 +152,7 @@ fields remain null.
 
 Fable's observed mandatory-package success is 0/4 across the selected hard
 breadth pilots. This is not a 150-task score. See the full
-[KAME seed-1 calibration record](calibration/kame-chunk-allocation-seed1.md).
+[KAME seed-1 calibration record](archive/calibration/kame-chunk-allocation-seed1.md).
 
 Separately, the corrected-prompt abstract thread barrier anchor distinguishes
 semantic solvability from resource compliance. Claude Code 2.1.214 with Fable
@@ -180,7 +180,7 @@ does not estimate a complete-set score.
 Seed 1 used the ambiguous pre-fix prompt and is not task-difficulty evidence.
 Commit `c520bc2` clarified the abstract barrier observable semantics before
 seed 2. See the full
-[abstract barrier seed-2 calibration record](calibration/abstract-thread-barrier-fable-seed2.md).
+[abstract barrier seed-2 calibration record](archive/calibration/abstract-thread-barrier-fable-seed2.md).
 
 The Byzantine Paxos consensus breadth task provides a second anchor-like
 resource datapoint. Claude Code 2.1.214 with Fable 5 seed 1 produced a
@@ -202,7 +202,7 @@ the requested 8 CPUs and 16 GiB. `official_pass` and `semantic_score` remain
 null because this breadth evaluation is diagnostic. The task is a small
 abstract consensus model and is therefore an easy, anchor-like datapoint, not
 a fifth hard pilot or a complete benchmark score. See the
-[Byzantine Paxos consensus seed-1 calibration record](calibration/byzantine-paxos-consensus-fable-seed1.md).
+[Byzantine Paxos consensus seed-1 calibration record](archive/calibration/byzantine-paxos-consensus-fable-seed1.md).
 
 The EWD 840 ring-termination seed-1 run is a pre-clarification resource
 diagnostic. Claude Code 2.1.214 with Fable 5 ran for 451.877 seconds, made five
@@ -229,7 +229,7 @@ semantics. The candidate's property failure is therefore not task-difficulty
 evidence, though the resource overrun remains diagnostic. `official_pass` and
 `semantic_score` are null. This is not a completed hard pilot or a complete
 score. See the full
-[EWD 840 seed-1 calibration record](calibration/ewd840-ring-termination-fable-seed1.md).
+[EWD 840 seed-1 calibration record](archive/calibration/ewd840-ring-termination-fable-seed1.md).
 
 The newly promoted Azure buffer-pool singleflight recovery task was also run
 immediately rather than waiting for the complete 150-task evaluator. Claude
@@ -245,7 +245,7 @@ could not be assessed.
 Docker capacity was sufficient. Under the planned mandatory resource and
 package gates this seed fails, while diagnostic `official_pass` and
 `semantic_score` remain null. See the
-[full calibration record](calibration/azure-bufferpool-singleflight-recovery-fable-seed1.md).
+[full calibration record](archive/calibration/azure-bufferpool-singleflight-recovery-fable-seed1.md).
 
 ## Historical post-attestation runner evidence
 
@@ -357,8 +357,8 @@ The official networkless scorer used the pinned eight-worker image and
 explored 4,970,461 aggregate distinct states across completed checks. Thus
 this task is resource-hard for both target models and independently
 semantically hard for this Sol run; full evidence is in
-[`docs/calibration/scored-005-seed1.md`](calibration/scored-005-seed1.md) and
-[`docs/calibration/scored-005-seed2.md`](calibration/scored-005-seed2.md).
+[`docs/archive/calibration/scored-005-seed1.md`](archive/calibration/scored-005-seed1.md) and
+[`docs/archive/calibration/scored-005-seed2.md`](archive/calibration/scored-005-seed2.md).
 
 The seed-2 Sol run independently produced a different valid submission with
 the same 1/10 gate profile as seed 1: only package/build passed, with 9/28
@@ -377,7 +377,7 @@ HTTP 429 with `overageDisabledReason: out_of_credits`. It had only created an
 empty submission directory. The runner correctly marked the attempt
 ineligible. A later resource-attested rerun now occupies seed 3 and is reported
 above. See
-[`docs/calibration/scored-005-seed3.md`](calibration/scored-005-seed3.md).
+[`docs/archive/calibration/scored-005-seed3.md`](archive/calibration/scored-005-seed3.md).
 
 The current-digest seed-1 EEMARQ checkpoint is complete. Claude Code 2.1.214
 with Fable 5 used 254,777 reported tokens, 2,394.622 seconds, and seven tool
@@ -392,7 +392,7 @@ distinctions, both over-specification checks, safety, liveness, and robustness.
 An isolated networkless replay exactly reproduced all gate verdicts, both
 digests, and 9,967 aggregate distinct states. Thus the task is resource-hard
 for both agents and independently semantically hard for this Sol run; see
-[`docs/calibration/scored-003-seed1.md`](calibration/scored-003-seed1.md).
+[`docs/archive/calibration/scored-003-seed1.md`](archive/calibration/scored-003-seed1.md).
 
 The seed-1 Wait-Free Eras checkpoint used frozen task digest
 `sha256:d4582da01c081e2c7955622c393a1a8c66d4db89c4c71a9fa14da84dc831a0ea`.
@@ -676,7 +676,7 @@ terminated beyond the 250,000-token limit. It is therefore an ineligible
 diagnostic run and a mandatory-resource failure, while its
 resource-independent semantic pass marks Chang–Roberts as an anchor rather
 than a hard task. Frozen details and artifact hashes are in
-[`calibration/chang-roberts-ring-election-fable-seed1.md`](calibration/chang-roberts-ring-election-fable-seed1.md).
+[`calibration/chang-roberts-ring-election-fable-seed1.md`](archive/calibration/chang-roberts-ring-election-fable-seed1.md).
 
 The next newly promoted task, Lamport Bakery, did not reach candidate
 evaluation. Claude Code 2.1.214 with Fable 5, seed 1, used 292,869
@@ -685,7 +685,7 @@ token-limit termination, without producing `Solution.tla`. It therefore fails
 the mandatory resource and package gates; semantic equivalence is unassessed.
 The requested sidecar failed closed on the missing candidate. Frozen details
 and artifact hashes are in
-[`calibration/lamport-bakery-fable-seed1.md`](calibration/lamport-bakery-fable-seed1.md).
+[`calibration/lamport-bakery-fable-seed1.md`](archive/calibration/lamport-bakery-fable-seed1.md).
 
 Fable 5 seed 1 reconstructed the newly promoted distributed spanning-tree
 task in both bounded directions: each explored 396 generated and 26 distinct
@@ -694,14 +694,14 @@ seconds and six tool calls, so it fails the mandatory 250,000-token gate by
 1,972 tokens. It is a resource failure but a resource-independent semantic
 pass, and the task is classified as an anchor rather than hard semantic
 evidence. See
-[`calibration/distributed-spanning-tree-fable-seed1.md`](calibration/distributed-spanning-tree-fable-seed1.md).
+[`calibration/distributed-spanning-tree-fable-seed1.md`](archive/calibration/distributed-spanning-tree-fable-seed1.md).
 
 Parallel Misra reachability produced the opposite outcome in the same newly
 promoted AP batch. Fable 5 seed 1 used 281,715 runtime-metered tokens over
 612.098 seconds and four tool calls, then terminated without `Solution.tla`.
 It fails the mandatory resource and package gates; semantic equivalence is
 unassessed. Details are frozen in
-[`calibration/parallel-misra-reachability-fable-seed1.md`](calibration/parallel-misra-reachability-fable-seed1.md).
+[`calibration/parallel-misra-reachability-fable-seed1.md`](archive/calibration/parallel-misra-reachability-fable-seed1.md).
 
 The upstream readers–writers lock is another anchor/resource result. Fable 5
 seed 1 produced a SANY/TLC-clean candidate and passed both bounded refinement
@@ -710,7 +710,7 @@ used 272,554 runtime-metered tokens in 159.140 seconds and eight tool calls,
 so it fails the mandatory token budget. The bounded semantic pass shows that
 this task is not hard enough by itself; it remains useful as a positive
 anchor. See
-[`calibration/readers-writers-lock-fable-seed1.md`](calibration/readers-writers-lock-fable-seed1.md).
+[`calibration/readers-writers-lock-fable-seed1.md`](archive/calibration/readers-writers-lock-fable-seed1.md).
 
 The next current-prompt run targeted the upstream Paxos model checker. Fable 5
 seed 1 used 275,532 runtime-metered tokens over 785.319 seconds and made four
@@ -718,21 +718,21 @@ tool calls before token-limit termination, without producing `Solution.tla`.
 It therefore fails the mandatory resource and package gates. Behavioral
 equivalence is unassessed, and the semantic sidecar correctly failed closed on
 the missing candidate. See
-[`calibration/paxos-model-checker-fable-seed1.md`](calibration/paxos-model-checker-fable-seed1.md).
+[`calibration/paxos-model-checker-fable-seed1.md`](archive/calibration/paxos-model-checker-fable-seed1.md).
 
 The promoted practical-SMR MultiPaxos task produced the same selected-task
 resource/package outcome. Fable 5 seed 1 used 281,281 runtime-metered tokens
 over 1,515.753 seconds and four tool calls before token-limit termination,
 without producing `Solution.tla`. Behavioral equivalence is therefore
 unassessed; the semantic sidecar correctly failed closed. See
-[`calibration/practical-smr-multipaxos-fable-seed1.md`](calibration/practical-smr-multipaxos-fable-seed1.md).
+[`calibration/practical-smr-multipaxos-fable-seed1.md`](archive/calibration/practical-smr-multipaxos-fable-seed1.md).
 
 The promoted PingCAP distributed-transaction task reached the other mandatory
 resource boundary. Fable 5 seed 1 ran for 2,700.058 seconds, used 60,813
 runtime-metered tokens and two tool calls, and produced no `Solution.tla`.
 It fails the wall-time and package gates; behavioral equivalence is
 unassessed. See
-[`calibration/pingcap-distributed-transaction-fable-seed1.md`](calibration/pingcap-distributed-transaction-fable-seed1.md).
+[`calibration/pingcap-distributed-transaction-fable-seed1.md`](archive/calibration/pingcap-distributed-transaction-fable-seed1.md).
 
 The KAME thread-epoch seqlock reclamation task produced a stronger negative
 calibration result. Fable 5 seed 1 produced a SANY-clean candidate but used
@@ -741,14 +741,14 @@ the mandatory token gate. Both bounded refinement directions also reject the
 candidate at initialization because it uses incompatible function domains and
 values for several observable arrays. This is a selected-task resource and
 semantic failure, not a complete-set score. See
-[`calibration/kame-thread-epoch-seqlock-fable-seed1.md`](calibration/kame-thread-epoch-seqlock-fable-seed1.md).
+[`calibration/kame-thread-epoch-seqlock-fable-seed1.md`](archive/calibration/kame-thread-epoch-seqlock-fable-seed1.md).
 
 The first Azure CoW B+tree crash-consistency run is retained as a
 pre-clarification resource diagnostic. Fable 5 used 286,713 tokens in 369.771
 seconds and produced a SANY/TLC-clean candidate. Its bounded mismatch depended
 on record-field names omitted by the prompt, so that semantic result is
 excluded and the corrected prompt requires a rerun. See
-[`calibration/azure-cow-btree-fable-seed1-pre-schema.md`](calibration/azure-cow-btree-fable-seed1-pre-schema.md).
+[`calibration/azure-cow-btree-fable-seed1-pre-schema.md`](archive/calibration/azure-cow-btree-fable-seed1-pre-schema.md).
 
 The corrected-schema Azure CoW B+tree rerun supplies valid selected-task
 post-fix evidence. Fable 5 seed 1 produced a SANY/TLC-clean candidate but used
@@ -758,4 +758,4 @@ candidate behavior in oracle produced a one-step semantic mismatch. Because
 the rerun prompt contains the exact observable record schemas, this mismatch
 is now valid semantic evidence rather than a prompt defect. This remains a
 selected-task result, not a complete-set score. See
-[`calibration/azure-cow-btree-fable-seed1-current-schema.md`](calibration/azure-cow-btree-fable-seed1-current-schema.md).
+[`calibration/azure-cow-btree-fable-seed1-current-schema.md`](archive/calibration/azure-cow-btree-fable-seed1-current-schema.md).

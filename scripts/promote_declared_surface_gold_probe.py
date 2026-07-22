@@ -851,6 +851,7 @@ def plan_promotions(
                     "calibration_stub",
                     root
                     / "docs"
+                    / "archive"
                     / "calibration"
                     / f"{task_id}-bounded-semantic-gold.md",
                     _render_calibration_stub(
