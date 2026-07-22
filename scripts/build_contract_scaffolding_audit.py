@@ -38,10 +38,14 @@ MODULE_HEADER = re.compile(
 MODULE_END = re.compile(r"^\s*={4,}\s*$")
 DECLARATION = re.compile(r"^\s*(CONSTANTS?|VARIABLES?)\b(.*)$")
 DECLARATION_ITEM = re.compile(
-    r"^([A-Za-z_][A-Za-z0-9_]*)(?:\s*\(([^()]*)\))?$"
+    r"^((?:[A-Za-z_][A-Za-z0-9_]*|[0-9]+[A-Za-z_][A-Za-z0-9_]*))"
+    r"(?:\s*\(([^()]*)\))?$"
 )
 HEADING = re.compile(r"(?m)^##\s+(.+?)\s*$")
-IDENTIFIER = re.compile(r"(?<![A-Za-z0-9_])[A-Za-z_][A-Za-z0-9_]*")
+IDENTIFIER = re.compile(
+    r"(?<![A-Za-z0-9_])"
+    r"(?:[A-Za-z_][A-Za-z0-9_]*|[0-9]+[A-Za-z_][A-Za-z0-9_]*)"
+)
 
 
 def _git_head_paths() -> set[str]:

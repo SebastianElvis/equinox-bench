@@ -19,7 +19,7 @@ from .breadth_eval import (
     _validate_timeout,
 )
 from .io import load_model
-from .models import Identifier, ProcessResult
+from .models import Identifier, ProcessResult, StateIdentifier
 from .toolchain import sany_succeeded
 
 
@@ -84,7 +84,7 @@ class ObservableSemanticContract(StrictModel):
     parameterized_constant_arities: dict[Identifier, StrictInt] = Field(
         default_factory=dict
     )
-    variables: list[Identifier] = Field(min_length=1)
+    variables: list[StateIdentifier] = Field(min_length=1)
     nullary_operator_overrides: dict[Identifier, str] = Field(
         default_factory=dict
     )

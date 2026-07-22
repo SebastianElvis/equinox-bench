@@ -1,0 +1,37 @@
+schema_version: '1.0'
+task_id: byzantine-paxos-consistency-proof
+status: exact_config_timeout
+promoted: false
+semantic_contract_present: false
+source:
+  module: BPConProof
+  local_path: upstream/specifications/byzpaxos/BPConProof.tla
+  sha256: daa731dcadf12a892415131881d82d5b23e56c53097e90b986a24b1408a2e3c6
+finite_configuration:
+  local_path: upstream/specifications/byzpaxos/BPConProof.cfg
+  sha256: 8a3af0fba0f0ed0d96827717e0edacf7ad9bedc23b9f7aebf82f3c2bb5434e9a
+  init_operator_path: [Init]
+  next_operator_path: [Next]
+observable_variables: [2avSent, bmsgs, knowsSent, maxBal, maxVBal, maxVVal]
+identity:
+  oracle_behavior_in_candidate: timeout
+  candidate_behavior_in_oracle: timeout
+  semantic_equivalence_assessed: false
+  official_pass: null
+  timeout_seconds_per_direction: 120
+  evidence: exact-source-probe.json
+blocker:
+  stage: bounded_identity
+  kind: resource_limit
+  detail: >-
+    The unchanged upstream configuration is SANY-clean in both behavioral
+    directions. Both directions exceeded 120 seconds while the state graph
+    was still growing. No smaller scope was invented and no semantic contract
+    was promoted.
+adapter_resolution:
+  outer_module_boundary: first balanced module terminator
+  numeric_leading_state_identifier: 2avSent
+  upstream_source_or_config_rewritten: false
+required_next_step: >-
+  Retry the same exact upstream configuration under a larger audited evaluator
+  limit, or replace the task with a quota-matched ready source.

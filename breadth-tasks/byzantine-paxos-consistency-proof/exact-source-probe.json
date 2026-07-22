@@ -1,0 +1,447 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": false,
+    "audited_config_binding_retry": true,
+    "audited_configured_spec_alias_retry": true,
+    "audited_exact_config_semantics": true,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "audited_timeout_retry": true,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "configured_spec_alias_policy": "source_grounded_configured_spec_alias_v1",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_retry_policy": "frozen_sany_clean_timeout_only_max_120_seconds_v1",
+    "timeout_seconds_per_direction": 120
+  },
+  "generated_at": "2026-07-22",
+  "official_pass": null,
+  "probe_version": "exact-source-identity-byzantine-paxos-v2",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "c503679da37e71bfdc77cd258ec83fef8b505d8e222729bb23fcbf75dcd46001",
+    "classification": "high_confidence_declared_surface",
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "explicit_task_ids": null,
+    "frozen_input": "registry/declared-surface-byzantine-paxos-exact-config-v1.json",
+    "frozen_input_sha256": "b802a1039ef42e6fae2d3eaac4ec96bf53ebc95ab89781847ecee8efff3c4b68",
+    "frozen_task_ids": [
+      "byzantine-paxos-consistency-proof"
+    ],
+    "init_next_resolution_policy": "source_grounded_configured_spec_alias_v1",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "high_confidence_declared_surface_only"
+  },
+  "summary": {
+    "by_classification": {
+      "timeout": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "candidate_action_constraints": [],
+      "candidate_init_operator_path": [
+        "Init"
+      ],
+      "candidate_next_operator_path": [
+        "Next"
+      ],
+      "candidate_state_constraints": [],
+      "classification": "timeout",
+      "config_binding_evidence": {
+        "assignments": [
+          {
+            "assigned_value": "{0, 1, 2}",
+            "config_line": 7,
+            "config_text": "Ballot = {0, 1, 2}",
+            "declaration_line": 26,
+            "declaration_module": "BPConProof",
+            "declaration_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/specifications/byzpaxos/BPConProof.tla",
+            "declaration_text": "Ballot == Nat",
+            "kind": "exported_nullary_operator_literal_override",
+            "name": "Ballot",
+            "nullary": true,
+            "rhs_exact_finite_expression": true
+          },
+          {
+            "assigned_value": "None",
+            "config_line": 8,
+            "config_text": "None = None",
+            "declaration_line": 32,
+            "declaration_module": "BPConProof",
+            "declaration_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/specifications/byzpaxos/BPConProof.tla",
+            "declaration_text": "None == CHOOSE v : v \\notin Value",
+            "kind": "exported_nullary_operator_override",
+            "name": "None",
+            "nullary": true,
+            "self_assignment": true
+          }
+        ],
+        "config_local_path": "upstream/specifications/byzpaxos/BPConProof.cfg",
+        "config_sha256": "8a3af0fba0f0ed0d96827717e0edacf7ad9bedc23b9f7aebf82f3c2bb5434e9a",
+        "direct_local_modules": [
+          {
+            "module": "FiniteSetTheorems",
+            "source_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/external/tlapm-library/library/FiniteSetTheorems.tla",
+            "source_sha256": "484bf0f9ab6a69ef45f7282f7f92dcf1e6ae139e44117b0d5a4427635818e773"
+          },
+          {
+            "module": "TLAPS",
+            "source_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/external/tlapm-library/library/TLAPS.tla",
+            "source_sha256": "5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563"
+          },
+          {
+            "module": "Functions",
+            "source_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/external/community-modules/modules/Functions.tla",
+            "source_sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
+          },
+          {
+            "module": "WellFoundedInduction",
+            "source_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/external/tlapm-library/library/WellFoundedInduction.tla",
+            "source_sha256": "6f2f274c2e987d1edcf004d8e37b053f1f82b912e66d6a51bae0af8012ddcbec"
+          },
+          {
+            "module": "Folds",
+            "source_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/external/community-modules/modules/Folds.tla",
+            "source_sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
+          },
+          {
+            "module": "NaturalsInduction",
+            "source_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/external/tlapm-library/library/NaturalsInduction.tla",
+            "source_sha256": "08f52420cdaaf11292ed366782b5ce5b596bb7cbe789526a1cfd8806dbf98624"
+          }
+        ],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "BPConProof",
+            "source_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/specifications/byzpaxos/BPConProof.tla",
+            "source_sha256": "daa731dcadf12a892415131881d82d5b23e56c53097e90b986a24b1408a2e3c6"
+          },
+          {
+            "module": "FiniteSetTheorems",
+            "source_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/external/tlapm-library/library/FiniteSetTheorems.tla",
+            "source_sha256": "484bf0f9ab6a69ef45f7282f7f92dcf1e6ae139e44117b0d5a4427635818e773"
+          },
+          {
+            "module": "TLAPS",
+            "source_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/external/tlapm-library/library/TLAPS.tla",
+            "source_sha256": "5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563"
+          },
+          {
+            "module": "Functions",
+            "source_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/external/community-modules/modules/Functions.tla",
+            "source_sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
+          },
+          {
+            "module": "WellFoundedInduction",
+            "source_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/external/tlapm-library/library/WellFoundedInduction.tla",
+            "source_sha256": "6f2f274c2e987d1edcf004d8e37b053f1f82b912e66d6a51bae0af8012ddcbec"
+          },
+          {
+            "module": "Folds",
+            "source_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/external/community-modules/modules/Folds.tla",
+            "source_sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
+          },
+          {
+            "module": "NaturalsInduction",
+            "source_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/external/tlapm-library/library/NaturalsInduction.tla",
+            "source_sha256": "08f52420cdaaf11292ed366782b5ce5b596bb7cbe789526a1cfd8806dbf98624"
+          }
+        ],
+        "scanned_local_modules": [
+          {
+            "module": "Folds",
+            "source_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/external/community-modules/modules/Folds.tla",
+            "source_sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
+          },
+          {
+            "module": "Functions",
+            "source_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/external/community-modules/modules/Functions.tla",
+            "source_sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
+          },
+          {
+            "module": "FiniteSetTheorems",
+            "source_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/external/tlapm-library/library/FiniteSetTheorems.tla",
+            "source_sha256": "484bf0f9ab6a69ef45f7282f7f92dcf1e6ae139e44117b0d5a4427635818e773"
+          },
+          {
+            "module": "NaturalsInduction",
+            "source_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/external/tlapm-library/library/NaturalsInduction.tla",
+            "source_sha256": "08f52420cdaaf11292ed366782b5ce5b596bb7cbe789526a1cfd8806dbf98624"
+          },
+          {
+            "module": "TLAPS",
+            "source_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/external/tlapm-library/library/TLAPS.tla",
+            "source_sha256": "5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563"
+          },
+          {
+            "module": "WellFoundedInduction",
+            "source_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/external/tlapm-library/library/WellFoundedInduction.tla",
+            "source_sha256": "6f2f274c2e987d1edcf004d8e37b053f1f82b912e66d6a51bae0af8012ddcbec"
+          },
+          {
+            "module": "BPConProof",
+            "source_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/specifications/byzpaxos/BPConProof.tla",
+            "source_sha256": "daa731dcadf12a892415131881d82d5b23e56c53097e90b986a24b1408a2e3c6"
+          },
+          {
+            "module": "Consensus",
+            "source_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/specifications/byzpaxos/Consensus.tla",
+            "source_sha256": "5b877e93b31c982e80b1443127bc2c50c090d7f8d729d468f3b42849315205bf"
+          },
+          {
+            "module": "PConProof",
+            "source_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/specifications/byzpaxos/PConProof.tla",
+            "source_sha256": "c78bd085b8e5ec696034d8a259d6d00df1576cf6c553c2c0d89a78d3198fe659"
+          },
+          {
+            "module": "VoteProof",
+            "source_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/specifications/byzpaxos/VoteProof.tla",
+            "source_sha256": "89f9ca0345801ed0834542c1332bc2b6bb3feb9a95da40d750793e8948d696da"
+          }
+        ],
+        "source_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/specifications/byzpaxos/BPConProof.tla",
+        "source_sha256": "daa731dcadf12a892415131881d82d5b23e56c53097e90b986a24b1408a2e3c6"
+      },
+      "config_local_path": "upstream/specifications/byzpaxos/BPConProof.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_substitutions": {},
+      "config_sha256": "8a3af0fba0f0ed0d96827717e0edacf7ad9bedc23b9f7aebf82f3c2bb5434e9a",
+      "config_upstream_path": "specifications/byzpaxos/BPConProof.cfg",
+      "configured_behavior_substitutions": {},
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/specifications/byzpaxos/BPConProof.cfg",
+          "sha256": "8a3af0fba0f0ed0d96827717e0edacf7ad9bedc23b9f7aebf82f3c2bb5434e9a",
+          "specification": {
+            "directive_line": 10,
+            "line": 10,
+            "name": "Spec",
+            "name_line": 10,
+            "text": "SPECIFICATION Spec"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 103996,
+            "local_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/specifications/byzpaxos/BPConProof.tla",
+            "module": "BPConProof",
+            "sha256": "daa731dcadf12a892415131881d82d5b23e56c53097e90b986a24b1408a2e3c6"
+          },
+          {
+            "bytes": 11141,
+            "local_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/specifications/byzpaxos/Consensus.tla",
+            "module": "Consensus",
+            "sha256": "5b877e93b31c982e80b1443127bc2c50c090d7f8d729d468f3b42849315205bf"
+          },
+          {
+            "bytes": 19668,
+            "local_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/external/tlapm-library/library/FiniteSetTheorems.tla",
+            "module": "FiniteSetTheorems",
+            "sha256": "484bf0f9ab6a69ef45f7282f7f92dcf1e6ae139e44117b0d5a4427635818e773"
+          },
+          {
+            "bytes": 2753,
+            "local_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/external/community-modules/modules/Folds.tla",
+            "module": "Folds",
+            "sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
+          },
+          {
+            "bytes": 11385,
+            "local_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/external/community-modules/modules/Functions.tla",
+            "module": "Functions",
+            "sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
+          },
+          {
+            "bytes": 8950,
+            "local_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/external/tlapm-library/library/NaturalsInduction.tla",
+            "module": "NaturalsInduction",
+            "sha256": "08f52420cdaaf11292ed366782b5ce5b596bb7cbe789526a1cfd8806dbf98624"
+          },
+          {
+            "bytes": 35296,
+            "local_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/specifications/byzpaxos/PConProof.tla",
+            "module": "PConProof",
+            "sha256": "c78bd085b8e5ec696034d8a259d6d00df1576cf6c553c2c0d89a78d3198fe659"
+          },
+          {
+            "bytes": 24588,
+            "local_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/external/tlapm-library/library/TLAPS.tla",
+            "module": "TLAPS",
+            "sha256": "5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563"
+          },
+          {
+            "bytes": 68485,
+            "local_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/specifications/byzpaxos/VoteProof.tla",
+            "module": "VoteProof",
+            "sha256": "89f9ca0345801ed0834542c1332bc2b6bb3feb9a95da40d750793e8948d696da"
+          },
+          {
+            "bytes": 16058,
+            "local_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/external/tlapm-library/library/WellFoundedInduction.tla",
+            "module": "WellFoundedInduction",
+            "sha256": "6f2f274c2e987d1edcf004d8e37b053f1f82b912e66d6a51bae0af8012ddcbec"
+          }
+        ],
+        "operators": {
+          "init": {
+            "module": "BPConProof",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 455,
+            "source_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/specifications/byzpaxos/BPConProof.tla",
+            "source_sha256": "daa731dcadf12a892415131881d82d5b23e56c53097e90b986a24b1408a2e3c6",
+            "source_text": "Init == (* Global variables *)"
+          },
+          "next": {
+            "module": "BPConProof",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 506,
+            "source_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/specifications/byzpaxos/BPConProof.tla",
+            "source_sha256": "daa731dcadf12a892415131881d82d5b23e56c53097e90b986a24b1408a2e3c6",
+            "source_text": "Next == (\\E self \\in Acceptor: acceptor(self))"
+          }
+        },
+        "root": {
+          "module": "BPConProof",
+          "source_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/specifications/byzpaxos/BPConProof.tla",
+          "source_sha256": "daa731dcadf12a892415131881d82d5b23e56c53097e90b986a24b1408a2e3c6"
+        },
+        "specification_definition": {
+          "body_end_line": 517,
+          "line": 510,
+          "name": "Spec",
+          "text": "Spec == Init /\\ [][Next]_vars"
+        }
+      },
+      "constants": [
+        "Acceptor",
+        "ByzQuorum",
+        "FakeAcceptor",
+        "Value",
+        "WeakQuorum"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": " /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/Solution.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/FiniteSetTheorems.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/TLAPS.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/Functions.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/WellFoundedInduction.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/Folds.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/NaturalsInduction.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/BPConProof.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/PConProof.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/VoteProof.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/Consensus.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Folds\nSemantic processing of module Functions\nSemantic processing of module NaturalsInduction\nSemantic processing of module WellFoundedInduction\nSemantic processing of module FiniteSetTheorems\nSemantic processing of module TLAPS\nSemantic processing of module TLC\nSemantic processing of module Consensus\nSemantic processing of module VoteProof\nSemantic processing of module PConProof\nSemantic processing of module Solution\nSemantic processing of module BPConProof\nSemantic processing of module SemanticCandidateToOracle\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": " file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/Functions.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/WellFoundedInduction.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/Folds.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/NaturalsInduction.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/BPConProof.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/PConProof.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/VoteProof.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/Consensus.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Folds\nSemantic processing of module Functions\nSemantic processing of module NaturalsInduction\nSemantic processing of module WellFoundedInduction\nSemantic processing of module FiniteSetTheorems\nSemantic processing of module TLAPS\nSemantic processing of module TLC\nSemantic processing of module Consensus\nSemantic processing of module VoteProof\nSemantic processing of module PConProof\nSemantic processing of module Solution\nSemantic processing of module BPConProof\nSemantic processing of module SemanticCandidateToOracle\nStarting... (2026-07-21 23:47:26)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-07-21 23:47:26.\nProgress(3) at 2026-07-21 23:47:29: 9,264 states generated (9,264 s/min), 9,204 distinct states found (9,204 ds/min), 9,200 states left on queue.\nProgress(3) at 2026-07-21 23:48:29: 178,546 states generated (169,282 s/min), 174,611 distinct states found (165,407 ds/min), 174,534 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 120.05707009699972,
+          "states_generated": null,
+          "verdict": "timeout"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": " /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/BPConProof.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/FiniteSetTheorems.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/TLAPS.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/Functions.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/WellFoundedInduction.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/Folds.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/NaturalsInduction.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/Solution.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/PConProof.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/VoteProof.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/Consensus.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Folds\nSemantic processing of module Functions\nSemantic processing of module NaturalsInduction\nSemantic processing of module WellFoundedInduction\nSemantic processing of module FiniteSetTheorems\nSemantic processing of module TLAPS\nSemantic processing of module TLC\nSemantic processing of module Consensus\nSemantic processing of module VoteProof\nSemantic processing of module PConProof\nSemantic processing of module BPConProof\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "ng file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/Functions.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/WellFoundedInduction.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/Folds.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/NaturalsInduction.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/Solution.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/PConProof.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/VoteProof.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/tlabench-semantic-byzantine-paxos-consistency-proof-649b0uo7/Consensus.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Folds\nSemantic processing of module Functions\nSemantic processing of module NaturalsInduction\nSemantic processing of module WellFoundedInduction\nSemantic processing of module FiniteSetTheorems\nSemantic processing of module TLAPS\nSemantic processing of module TLC\nSemantic processing of module Consensus\nSemantic processing of module VoteProof\nSemantic processing of module PConProof\nSemantic processing of module BPConProof\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\nStarting... (2026-07-21 23:45:25)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-07-21 23:45:26.\nProgress(3) at 2026-07-21 23:45:29: 9,912 states generated (9,912 s/min), 9,834 distinct states found (9,834 ds/min), 9,830 states left on queue.\nProgress(3) at 2026-07-21 23:46:29: 184,626 states generated (174,714 s/min), 180,510 distinct states found (170,676 ds/min), 180,431 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 120.06878472099993,
+          "states_generated": null,
+          "verdict": "timeout"
+        }
+      },
+      "docker_returncode": 2,
+      "domain": "distributed",
+      "error": null,
+      "exported_constant_substitutions": {},
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 36,
+        "candidate_sha256": "71ce1fdc6b5c639b641a69640f678768606bf679b88120213705c0d2b752e3e8",
+        "from": "BPConProof",
+        "reversible_header_only": true,
+        "source_sha256": "daa731dcadf12a892415131881d82d5b23e56c53097e90b986a24b1408a2e3c6",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {},
+      "init_next_operator_evidence": null,
+      "manifest_path": "breadth-tasks/byzantine-paxos-consistency-proof/breadth-task.yaml",
+      "module_name": "BPConProof",
+      "module_scoped_operator_overrides": {},
+      "nullary_operator_overrides": {
+        "Ballot": "{0, 1, 2}",
+        "None": "None"
+      },
+      "official_pass": null,
+      "operator_export_candidate_rank": 1,
+      "oracle_init_operator_path": [
+        "Init"
+      ],
+      "oracle_next_operator_path": [
+        "Next"
+      ],
+      "package_path": "breadth-tasks/byzantine-paxos-consistency-proof",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANTS\n  Value = {v1, v2}\n  Acceptor = {a1, a2, a3}\n  FakeAcceptor = {fa1}\n  ByzQuorum = {{a1, a2, fa1}, {a1, a3, fa1}, {a2, a3, fa1}, {a1, a2, a3}}\n  WeakQuorum = {{a1, fa1}, {a2, fa1}, {a3, fa1}, {a1, a2}, {a1, a3}, {a2, a3}}\n  Ballot = {0, 1, 2}\n  None = None",
+        "constants_only_sha256": "cc3452e189d40c4c8a72e0c79392fd8eacc680dcb5686a05d15e2e9a82678bcd",
+        "source_config_local_path": "upstream/specifications/byzpaxos/BPConProof.cfg",
+        "source_config_sha256": "8a3af0fba0f0ed0d96827717e0edacf7ad9bedc23b9f7aebf82f3c2bb5434e9a",
+        "source_config_upstream_path": "specifications/byzpaxos/BPConProof.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": false,
+      "semantic_pass": null,
+      "source_bytes": 103996,
+      "source_path": "breadth-tasks/byzantine-paxos-consistency-proof/upstream/specifications/byzpaxos/BPConProof.tla",
+      "source_sha256": "daa731dcadf12a892415131881d82d5b23e56c53097e90b986a24b1408a2e3c6",
+      "task_id": "byzantine-paxos-consistency-proof",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "2avSent",
+        "bmsgs",
+        "knowsSent",
+        "maxBal",
+        "maxVBal",
+        "maxVVal"
+      ]
+    }
+  ]
+}

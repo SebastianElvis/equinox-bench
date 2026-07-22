@@ -44,11 +44,11 @@ configuration, and a source-grounded correctness check. The property audit
 classifies all 150 as meaningful. The new cactus task uses exact embedded
 `TLC!Assert` safety checks rather than a configuration-level `INVARIANT`;
 admission requires positive line coverage from its pinned exhaustive run. The
-contract audit records 92 task contracts and 58 remaining bindings after the
-new CCF, cactus, Turso, Nano, and VoteProof bindings. This
+contract audit records 94 task contracts and 56 remaining bindings after the
+five final replacements and two scheduler bindings. This
 completes the first source collection pass, but not source acceptance or
-semantic calibration. Seventy-three tasks have exact bidirectional identity,
-19 have unvalidated mechanical contracts, and 58 have no contract. All 150
+semantic calibration. Seventy-five tasks have exact bidirectional identity,
+19 have unvalidated mechanical contracts, and 56 have no contract. All 150
 calibration decisions remain `not_started`, so zero tasks are eligible for
 official scoring. Curators must not manufacture
 finite scopes, transition relations, or invariants to speed up that work. The
@@ -1433,11 +1433,31 @@ the entire benchmark is finished.
   states. The task-local evidence is stored as diagnostic probes with explicit
   `exact_config_timeout` status. Neither task has been promoted or counted as
   an exact binding.
+- [x] Add narrow source adapters for two pinned Paxos artifacts and keep both
+  outcomes fail-closed. The parser now stops at the first balanced outer-module
+  terminator, preserves a valid PlusCal-generated numeric-leading state name,
+  and resolves `Cardinality` only through an exact reachable `EXTENDS
+  FiniteSets` edge. Byzantine Paxos consistency proof and Disk Paxos both pass
+  SANY in both directions but exceed the unchanged 120-second finite-evaluator
+  limit. They retain diagnostic probes and explicit timeout statuses, with no
+  promoted contract, configuration, or interface.
 - [x] Bind the Serverbox task scheduler with its unchanged upstream finite
   configuration. Both exact behavioral directions finish with 2,240,171
   distinct states at depth 59, in 90.93 and 94.59 seconds. The prompt,
   semantic contract, constants, observable state, `Init`, and `Next` match the
   pinned upstream model. This is an exact binding, not a calibration decision.
+- [x] Bind the related Ubisoft task scheduler independently rather than
+  inferring equivalence from its lineage. Both exact directions finish with
+  1,761,885 distinct states at depth 46, in 73.59 and 73.88 seconds. Its
+  contract and finite configuration match its own pinned upstream files. This
+  is also an exact binding and remains a calibration TODO.
+- [x] Refresh the contract queue and task lifecycle after the Serverbox
+  promotion. The scored slate now has 93 contracts and 57 missing contracts:
+  45 distributed and 12 concurrent. It has 74 exact bindings, 19 present but
+  unvalidated bindings, and 57 absent bindings. Exact identity states are 74
+  pass, four evaluator-infrastructure cases, nine legacy results needing
+  exact-config review, and 63 not run. Calibration remains `not_started` for
+  all 150 tasks.
 - [ ] Thirty public development tasks completed.
 - [ ] All 150 private scored tasks are calibration-ready and release-complete.
 - [ ] Final lineage deduplication and upstream-version accounting validated.
@@ -1476,7 +1496,25 @@ registry is authoritative for provenance.
   limits. Keep those limits and the 8-CPU/16-GiB sandbox unchanged. Retest both
   frontier systems before freezing the official schedule; if token exhaustion
   remains a common first-order failure, revise the ceiling again before any
-  official run begins.
+  official run.
+- [x] Rerun nonblocking atomic commit with Sol seed 1 under the five-million-
+  token profile. The agent completes in 892.445 seconds with 2,585,482 tokens
+  and 22 tool calls. Its candidate is SANY/TLC-clean and reaches all observed
+  candidate actions. After correcting the evaluator's candidate-side operator
+  binding from generic `Init`/`Next` to the prompt-required `InitNB`/`progNNB`,
+  both semantic directions are assessed and both reject the candidate at the
+  initial state because it changes observable record field names. This is a
+  completed semantic diagnostic and remains outside official scoring. Full
+  evidence is in
+  `docs/calibration/nonblocking-atomic-commit-sol-seed1-5m.md`.
+- [x] Build the first fail-closed calibration evidence dossier for Cactus
+  double buffer. An unchanged upstream TLC run exhausts 4,904 distinct states
+  at depth 48 and reaches all three upstream assertions. Seven mechanical
+  checks have exact evidence. The task remains unaccepted because positive and
+  negative trace discrimination, candidate-facing hidden safety, hidden
+  liveness execution, robustness, and two independent reviews are still
+  missing. The generator does not create protocol semantics, properties,
+  finite scopes, or review decisions.
 - [x] A post-attestation provider transport failure was excluded and rerun in
   the same seed slot.
 - [x] First artifact-only frontier semantic smoke evaluation completed before

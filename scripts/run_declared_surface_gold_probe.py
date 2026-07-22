@@ -78,6 +78,13 @@ WRAPPER_RESERVED_IDENTIFIERS = {
     "observableVars",
     "semanticViolation",
 }
+# These operators are provided by the standard modules bundled with the
+# pinned TLA+ Tools runtime.  The binding adapter still requires a matching
+# EXTENDS edge in the exact pinned source dependency closure before it may use
+# one of these exports.
+PINNED_STANDARD_MODULE_OPERATOR_EXPORTS = {
+    "FiniteSets": frozenset({"Cardinality", "IsFiniteSet"}),
+}
 NULLARY_OVERRIDE_RETRY_MODE = "audited_root_nullary_self_assignment_v1"
 NULLARY_MODEL_VALUE_OVERRIDE_RETRY_MODE = (
     "audited_root_nullary_model_value_assignment_v1"
@@ -1010,6 +1017,10 @@ def _root_operator_definitions(source_text: str) -> dict[str, list[dict[str, Any
     than guessing about their scope.
     """
 
+    # SANY stops at the first balanced outer-module terminator.  Some old,
+    # pinned upstream files retain archival text after it, including another
+    # separator.  Apply the same boundary without changing any module bytes.
+    source_text = _outer_module_text(source_text)
     stripped = _strip_tla_comments_and_strings(source_text)
     original_lines = source_text.splitlines()
     definitions: dict[str, list[dict[str, Any]]] = {}
@@ -2023,6 +2034,7 @@ def _constant_declaration_signatures(
 def _root_constant_declarations(source_text: str) -> dict[str, dict[str, Any]]:
     """Return conservative outer-module constant declaration evidence."""
 
+    source_text = _outer_module_text(source_text)
     stripped = _strip_tla_comments_and_strings(source_text)
     original = source_text.splitlines()
     lines = stripped.splitlines()
@@ -2082,6 +2094,7 @@ def _root_constant_declarations(source_text: str) -> dict[str, dict[str, Any]]:
 def _root_variable_declarations(source_text: str) -> dict[str, dict[str, Any]]:
     """Return conservative outer-module variable declaration evidence."""
 
+    source_text = _outer_module_text(source_text)
     stripped = _strip_tla_comments_and_strings(source_text)
     original = source_text.splitlines()
     lines = stripped.splitlines()
@@ -2111,7 +2124,12 @@ def _root_variable_declarations(source_text: str) -> dict[str, dict[str, Any]]:
             pieces.append(lines[index])
             index += 1
         declaration_text = "\n".join(pieces)
-        names = re.findall(r"\b([A-Za-z][A-Za-z0-9_]*)\b", declaration_text)
+        names = re.findall(
+            r"(?<![A-Za-z0-9_])"
+            r"((?:[A-Za-z_][A-Za-z0-9_]*|[0-9]+[A-Za-z_][A-Za-z0-9_]*))"
+            r"(?![A-Za-z0-9_])",
+            declaration_text,
+        )
         for name in names:
             if name in declarations:
                 declarations[name].setdefault("duplicate_lines", []).append(start)
@@ -2126,6 +2144,7 @@ def _root_variable_declarations(source_text: str) -> dict[str, dict[str, Any]]:
 
 
 def _direct_extended_modules(source_text: str) -> list[str]:
+    source_text = _outer_module_text(source_text)
     stripped = _strip_tla_comments_and_strings(source_text)
     depth = 0
     modules: list[str] = []
@@ -2517,6 +2536,28 @@ def infer_audited_config_bindings(
     exported_constant_substitutions: dict[str, str] = {}
     config_model_value_substitutions: dict[str, str] = {}
     inherited_parameterized: set[str] = set()
+    reachable_standard_operator_modules: dict[str, set[str]] = {}
+    reachable_local_modules = {
+        item["module"] for item in reachable_module_evidence
+    }
+    for item in reachable_module_evidence:
+        module_text = _outer_module_text(
+            (root / item["source_path"]).read_text(encoding="utf-8")
+        )
+        for edge in _module_export_edges(module_text):
+            module_name = edge["module"]
+            if (
+                edge["kind"] != "EXTENDS"
+                or module_name in reachable_local_modules
+                or module_name not in PINNED_STANDARD_MODULE_OPERATOR_EXPORTS
+            ):
+                continue
+            for operator_name in PINNED_STANDARD_MODULE_OPERATOR_EXPORTS[
+                module_name
+            ]:
+                reachable_standard_operator_modules.setdefault(
+                    operator_name, set()
+                ).add(module_name)
     for name, declarations in sorted(local_module_constants.items()):
         if name in root_constants:
             continue
@@ -2727,6 +2768,7 @@ def infer_audited_config_bindings(
             *field_labels,
             *_bound_expression_identifiers(expression),
             *TLA_EXPRESSION_KEYWORDS,
+            *reachable_standard_operator_modules,
         }
         unknown_names = sorted(referenced_names.difference(allowed_names))
         if unknown_names:
@@ -3308,6 +3350,12 @@ def infer_audited_config_bindings(
         for dependency_name in sorted(identifiers - local_names):
             definitions = all_local_operator_definitions.get(dependency_name, [])
             if len(definitions) != 1:
+                standard_modules = reachable_standard_operator_modules.get(
+                    dependency_name, set()
+                )
+                if len(standard_modules) == 1:
+                    additional_scope_extends.update(standard_modules)
+                    continue
                 raise ValueError(
                     f"{probe['task_id']}: copied config operator has "
                     f"unaudited dependency: {operator_name} ({dependency_name})"

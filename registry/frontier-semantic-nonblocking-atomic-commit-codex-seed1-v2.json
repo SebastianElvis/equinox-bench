@@ -1,0 +1,133 @@
+{
+  "contract": {
+    "allow_stuttering": true,
+    "candidate_action_constraints": [],
+    "candidate_init_operator_path": [
+      "InitNB"
+    ],
+    "candidate_module": "Solution",
+    "candidate_next_operator_path": [
+      "progNNB"
+    ],
+    "candidate_state_constraint": null,
+    "candidate_state_constraints": [],
+    "config_model_value_substitutions": {},
+    "config_model_values": {},
+    "config_scope_constants": [],
+    "config_scope_exported_operators": [],
+    "config_scope_extends": [],
+    "config_scope_operator_parameters": {},
+    "config_scope_operators": {},
+    "config_scope_substitutions": {},
+    "configured_behavior_substitutions": {},
+    "constants": [
+      "abort",
+      "commit",
+      "no",
+      "notsent",
+      "participants",
+      "undecided",
+      "waiting",
+      "yes"
+    ],
+    "exported_constant_substitutions": {},
+    "exported_operator_substitutions": {},
+    "init_operator": "Init",
+    "module_scoped_operator_overrides": {},
+    "next_operator": "Next",
+    "nullary_operator_overrides": {},
+    "oracle_action_constraints": [],
+    "oracle_init_operator_path": [
+      "InitNB"
+    ],
+    "oracle_module": "ACP_NB_TLC",
+    "oracle_next_operator_path": [
+      "progNNB"
+    ],
+    "oracle_state_constraint": null,
+    "oracle_state_constraints": [],
+    "parameterized_constant_arities": {},
+    "schema_version": "1.0",
+    "shared_scope_module": null,
+    "shared_scope_state_constraint": null,
+    "variables": [
+      "participant",
+      "coordinator"
+    ]
+  },
+  "diagnostic_only": true,
+  "finite_config": "semantic-small.cfg",
+  "gates": {
+    "candidate_behavior_in_oracle": {
+      "passed": false,
+      "sany": {
+        "action_counts": {},
+        "distinct_states": null,
+        "duration_seconds": 0.14742158260196447,
+        "exit_code": 0,
+        "passed": true,
+        "states_found": null,
+        "stderr_tail": "",
+        "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-semantic-nonblocking-atomic-commit-fskmknst/SemanticCandidateToOracle.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-semantic-nonblocking-atomic-commit-fskmknst/Solution.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-semantic-nonblocking-atomic-commit-fskmknst/ACP_NB_TLC.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-semantic-nonblocking-atomic-commit-fskmknst/ACP_NB.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-semantic-nonblocking-atomic-commit-fskmknst/ACP_SB.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Solution\nSemantic processing of module ACP_SB\nSemantic processing of module ACP_NB\nSemantic processing of module TLC\nSemantic processing of module ACP_NB_TLC\nSemantic processing of module SemanticCandidateToOracle\n",
+        "timed_out": false
+      },
+      "tlc": {
+        "action_counts": {},
+        "distinct_states": null,
+        "duration_seconds": 0.5827552923001349,
+        "exit_code": 12,
+        "passed": false,
+        "states_found": null,
+        "stderr_tail": "",
+        "stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 63 and seed -196494975243156351 with 1 worker on 10 cores with 6144MB heap and 64MB offheap memory [pid: 29505] (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-semantic-nonblocking-atomic-commit-fskmknst/SemanticCandidateToOracle.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-semantic-nonblocking-atomic-commit-fskmknst/Solution.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-semantic-nonblocking-atomic-commit-fskmknst/ACP_NB_TLC.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-semantic-nonblocking-atomic-commit-fskmknst/ACP_NB.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-semantic-nonblocking-atomic-commit-fskmknst/ACP_SB.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module Solution\nSemantic processing of module ACP_SB\nSemantic processing of module ACP_NB\nSemantic processing of module TLC\nSemantic processing of module ACP_NB_TLC\nSemantic processing of module SemanticCandidateToOracle\nStarting... (2026-07-22 07:43:44)\nComputing initial states...\nError: Invariant SemanticAgreement is violated by the initial state:\n/\\ coordinator = [vote |-> (p0 :> waiting @@ p1 :> waiting), alive |-> TRUE, faulty |-> FALSE, decision |-> undecided, decision_sent |-> (p0 :> notsent @@ p1 :> notsent), vote_req |-> (p0 :> FALSE @@ p1 :> FALSE)]\n/\\ participant = (p0 :> [vote |-> yes, alive |-> TRUE, faulty |-> FALSE, decision |-> undecided, vote_sent |-> FALSE, decision_sent |-> (p0 :> notsent @@ p1 :> notsent)] @@ p1 :> [vote |-> yes, alive |-> TRUE, faulty |-> FALSE, decision |-> undecided, vote_sent |-> FALSE, decision_sent |-> (p0 :> notsent @@ p1 :> notsent)])\n/\\ semanticViolation = TRUE\n\nFinished in 00s at (2026-07-22 07:43:44)\n",
+        "timed_out": false,
+        "verdict": "semantic_mismatch"
+      },
+      "verdict": "semantic_mismatch"
+    },
+    "oracle_behavior_in_candidate": {
+      "passed": false,
+      "sany": {
+        "action_counts": {},
+        "distinct_states": null,
+        "duration_seconds": 0.21375545905902982,
+        "exit_code": 0,
+        "passed": true,
+        "states_found": null,
+        "stderr_tail": "",
+        "stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-semantic-nonblocking-atomic-commit-fskmknst/SemanticOracleToCandidate.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-semantic-nonblocking-atomic-commit-fskmknst/ACP_NB_TLC.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-semantic-nonblocking-atomic-commit-fskmknst/ACP_NB.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-semantic-nonblocking-atomic-commit-fskmknst/ACP_SB.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-semantic-nonblocking-atomic-commit-fskmknst/Solution.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nSemantic processing of module ACP_SB\nSemantic processing of module ACP_NB\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module ACP_NB_TLC\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\n",
+        "timed_out": false
+      },
+      "tlc": {
+        "action_counts": {},
+        "distinct_states": null,
+        "duration_seconds": 0.6167689589783549,
+        "exit_code": 12,
+        "passed": false,
+        "states_found": null,
+        "stderr_tail": "",
+        "stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 25 and seed -9171153301052030488 with 1 worker on 10 cores with 6144MB heap and 64MB offheap memory [pid: 29503] (Mac OS X 26.5.1 aarch64, Homebrew 26.0.1 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-semantic-nonblocking-atomic-commit-fskmknst/SemanticOracleToCandidate.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-semantic-nonblocking-atomic-commit-fskmknst/ACP_NB_TLC.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-semantic-nonblocking-atomic-commit-fskmknst/ACP_NB.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/TLC.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-semantic-nonblocking-atomic-commit-fskmknst/ACP_SB.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/tlabench-semantic-nonblocking-atomic-commit-fskmknst/Solution.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/FiniteSets.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Naturals.tla\nParsing file /private/var/folders/h6/057mqt7d1x774w9zbmnrt3qc0000gn/T/Sequences.tla\nSemantic processing of module ACP_SB\nSemantic processing of module ACP_NB\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module ACP_NB_TLC\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\nStarting... (2026-07-22 07:43:44)\nComputing initial states...\nError: Invariant SemanticAgreement is violated by the initial state:\n/\\ coordinator = [ decision |-> undecided,\n  vote |-> (p0 :> waiting @@ p1 :> waiting),\n  alive |-> TRUE,\n  faulty |-> FALSE,\n  broadcast |-> (p0 :> notsent @@ p1 :> notsent),\n  request |-> (p0 :> FALSE @@ p1 :> FALSE) ]\n/\\ participant = ( p0 :>\n      [ decision |-> undecided,\n        vote |-> yes,\n        alive |-> TRUE,\n        faulty |-> FALSE,\n        voteSent |-> FALSE,\n        forward |-> (p0 :> notsent @@ p1 :> notsent) ] @@\n  p1 :>\n      [ decision |-> undecided,\n        vote |-> yes,\n        alive |-> TRUE,\n        faulty |-> FALSE,\n        voteSent |-> FALSE,\n        forward |-> (p0 :> notsent @@ p1 :> notsent) ] )\n/\\ semanticViolation = TRUE\n\nFinished in 00s at (2026-07-22 07:43:44)\n",
+        "timed_out": false,
+        "verdict": "semantic_mismatch"
+      },
+      "verdict": "semantic_mismatch"
+    }
+  },
+  "kind": "bounded_bidirectional_semantic_refinement_prototype",
+  "limitations": [
+    "The declared variables must be the complete state vector of both modules; existential projection over auxiliary state is not implemented.",
+    "The verdict covers only finite, exhaustive safety behavior under the supplied TLC constants and optional source state constraints.",
+    "Safety predicates, liveness, fairness sensitivity, action coverage, mutants, robustness, and additional configurations remain separate gates.",
+    "A semantic pass from this prototype is necessary evidence, not an official benchmark pass."
+  ],
+  "official_pass": null,
+  "schema_version": "1.0",
+  "semantic_equivalence_assessed": true,
+  "semantic_pass": false,
+  "task_id": "nonblocking-atomic-commit",
+  "toolchain": {
+    "pinned": true,
+    "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "version": "1.7.4"
+  }
+}

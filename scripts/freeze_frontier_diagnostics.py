@@ -54,6 +54,7 @@ def build_diagnostic(
     raw_run_sha256: str,
     semantic: dict[str, Any] | None,
     semantic_path: Path | None,
+    semantic_evidence_path: str | None = None,
     trajectory_path: Path,
     stderr_path: Path,
     candidate_path: Path,
@@ -121,6 +122,8 @@ def build_diagnostic(
                 if isinstance(gate, dict)
             },
         }
+        if semantic_evidence_path is not None:
+            result["bounded_semantic_diagnostic"]["path"] = semantic_evidence_path
     if status != "completed":
         if provider_error:
             failure_stage = "agent_generation"
@@ -154,25 +157,41 @@ def build_diagnostic(
     return result
 
 
-def freeze_run(run_root: Path, registry: Path, version: str) -> tuple[Path, Path]:
+def freeze_run(
+    run_root: Path, registry: Path, version: str
+) -> tuple[Path, Path, Path | None]:
     run_path = run_root / "run.json"
     run = _read_json(run_path)
     stem = f"{run['task_id']}-{run['agent']}-seed{run['run_seed']}-{version}"
     raw_output = registry / f"frontier-raw-{stem}.json"
     diagnostic_output = registry / f"frontier-diagnostic-{stem}.json"
-    for output in (raw_output, diagnostic_output):
+    semantic_source = run_root / "semantic-small.json"
+    semantic_output = (
+        registry / f"frontier-semantic-{stem}.json"
+        if semantic_source.is_file()
+        else None
+    )
+    for output in (raw_output, diagnostic_output, semantic_output):
+        if output is None:
+            continue
         if output.exists():
             raise FileExistsError(f"refusing to replace frozen evidence: {output}")
 
     shutil.copyfile(run_path, raw_output)
-    semantic_path = run_root / "semantic-small.json"
-    semantic = _read_json(semantic_path) if semantic_path.is_file() else None
+    if semantic_output is not None:
+        shutil.copyfile(semantic_source, semantic_output)
+    semantic = _read_json(semantic_source) if semantic_output is not None else None
     diagnostic = build_diagnostic(
         run,
         raw_run_path=raw_output.relative_to(ROOT).as_posix(),
         raw_run_sha256=_sha256(raw_output),
         semantic=semantic,
-        semantic_path=semantic_path if semantic is not None else None,
+        semantic_path=semantic_output,
+        semantic_evidence_path=(
+            semantic_output.relative_to(ROOT).as_posix()
+            if semantic_output is not None
+            else None
+        ),
         trajectory_path=run_root / "trajectory.jsonl",
         stderr_path=run_root / "stderr.log",
         candidate_path=run_root / "workspace/submission/Solution.tla",
@@ -181,7 +200,7 @@ def freeze_run(run_root: Path, registry: Path, version: str) -> tuple[Path, Path
         json.dumps(diagnostic, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
-    return raw_output, diagnostic_output
+    return raw_output, diagnostic_output, semantic_output
 
 
 def main() -> int:
@@ -196,9 +215,11 @@ def main() -> int:
     if not run_roots:
         parser.error("no run.json files found")
     for run_root in run_roots:
-        raw, diagnostic = freeze_run(run_root, args.registry, args.version)
+        raw, diagnostic, semantic = freeze_run(run_root, args.registry, args.version)
         print(f"wrote {raw.relative_to(ROOT)}")
         print(f"wrote {diagnostic.relative_to(ROOT)}")
+        if semantic is not None:
+            print(f"wrote {semantic.relative_to(ROOT)}")
     return 0
 
 

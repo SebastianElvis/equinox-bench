@@ -15,6 +15,17 @@ from pydantic import (
 
 
 Identifier = Annotated[str, Field(pattern=r"^[A-Za-z][A-Za-z0-9_]*$")]
+# PlusCal-generated TLA+ state names may start with digits when the remaining
+# name is nonnumeric (for example, ``2avSent`` in the pinned Byzantine Paxos
+# source).  Keep this wider grammar limited to state-variable fields.
+StateIdentifier = Annotated[
+    str,
+    Field(
+        pattern=(
+            r"^(?:[A-Za-z][A-Za-z0-9_]*|[0-9]+[A-Za-z_][A-Za-z0-9_]*)$"
+        )
+    ),
+]
 Digest = Annotated[str, Field(pattern=r"^sha256:[0-9a-f]{64}$")]
 
 
@@ -83,7 +94,7 @@ def _safe_relative_path(value: str) -> str:
 
 
 class ObservableVariable(StrictModel):
-    name: Identifier
+    name: StateIdentifier
     tla_type: str = Field(min_length=1)
     description: str = Field(min_length=1)
 
