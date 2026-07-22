@@ -1637,6 +1637,14 @@ registry is authoritative for provenance.
   distinct states at depth 55. The five upstream configurations remain
   unchanged. Action traces, mutants, candidate-facing safety and liveness,
   robustness, and independent reviews remain explicit calibration TODOs.
+- [x] Extract the exact skip-list action graph and trace bases. The unchanged
+  upstream scope exhausts 12,487 distinct states and 27,608 labelled edges at
+  depth 55. Twenty positive traces cover all 19 reachable direct `ThreadStep`
+  disjuncts, and twenty machine-derived negative traces distinguish all 19.
+  `RemoveBottomStolenByOther` and `RemoveMarkGotoRetry` are unreachable in this
+  exact scope and remain explicit coverage gaps; no wider impossibility claim
+  is made. A shared negative-trace metadata alias bug was also fixed, and the
+  dependent Cactus replay evidence was regenerated and revalidated.
 - [x] A post-attestation provider transport failure was excluded and rerun in
   the same seed slot.
 - [x] First artifact-only frontier semantic smoke evaluation completed before

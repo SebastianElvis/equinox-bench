@@ -44,7 +44,8 @@ def derive(positive_path: Path) -> dict[str, Any]:
         valid = steps[-1]
         source = valid["from_state_id"]
         action = valid["action"]
-        valid_values = values[valid["to_state_id"]]
+        valid_target = valid["to_state_id"]
+        valid_values = values[valid_target]
         candidates = []
         for state_id, state_values in values.items():
             if (source, action, state_id) in edge_set:
@@ -71,7 +72,7 @@ def derive(positive_path: Path) -> dict[str, Any]:
                     "source_state_id": source,
                     "action": action,
                     "invalid_target_state_id": invalid_target,
-                    "valid_target_state_id": valid["to_state_id"],
+                    "valid_target_state_id": valid_target,
                 },
             }
         )

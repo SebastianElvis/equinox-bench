@@ -28,9 +28,21 @@ def test_cactus_negative_traces_have_exact_prefix_and_one_absent_step() -> None:
     assert negative["coverage"]["all_projected_actions_distinguished"] is True
 
     distinguished = set()
-    for trace in negative["negative_traces"]:
+    positive_by_id = {
+        trace["trace_id"]: trace for trace in positive["positive_traces"]
+    }
+    for index, trace in enumerate(negative["negative_traces"], start=1):
+        original = positive_by_id[f"positive-{index:03d}"]
         rejection = trace["expected_rejection"]
         assert rejection["step_index"] == len(trace["steps"]) - 1
+        assert trace["steps"][:-1] == original["steps"][:-1]
+        original_last = original["steps"][-1]
+        changed = trace["steps"][-1]
+        assert rejection["source_state_id"] == original_last["from_state_id"]
+        assert rejection["action"] == original_last["action"]
+        assert rejection["valid_target_state_id"] == original_last["to_state_id"]
+        assert rejection["invalid_target_state_id"] == changed["to_state_id"]
+        assert rejection["valid_target_state_id"] != rejection["invalid_target_state_id"]
         previous = trace["initial_state_id"]
         for index, step in enumerate(trace["steps"]):
             edge = (step["from_state_id"], step["action"], step["to_state_id"])
