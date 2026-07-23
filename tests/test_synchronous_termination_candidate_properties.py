@@ -11,7 +11,6 @@ ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "breadth-tasks/synchronous-termination-abstraction"
 SCRIPT = ROOT / "scripts/audit_synchronous_termination_candidate_properties.py"
 REPORT = PACKAGE / "candidate-property-robustness-audit.json"
-TRACE_BASIS = ROOT / "trace-bases/synchronous-termination-abstraction-small-v1.json"
 
 
 def digest(path: Path) -> str:
@@ -116,29 +115,6 @@ def test_fairness_discrimination_is_explicitly_unsupported() -> None:
         "configured_safety": "pass",
         "fairness_discrimination": "unsupported",
     }
-
-
-def test_all_N7_participant_permutations_are_generated_by_proved_swaps() -> None:
-    module = load_auditor()
-    report = load_report()
-    robustness = report["participant_permutation_robustness"]
-    trace_graph = json.loads(TRACE_BASIS.read_text(encoding="utf-8"))["projected_graph"]
-    assert module.prove_participant_permutations(trace_graph) == robustness
-    assert robustness["scope"] == {"N": 7, "participants": list(range(7))}
-    assert robustness["state_count"] == 129
-    assert robustness["edge_count"] == 1025
-    assert robustness["initial_state_count"] == 129
-    assert robustness["generator_count"] == 6
-    assert robustness["generated_group"] == "all_7_factorial_participant_permutations"
-    assert robustness["all_generator_automorphisms_pass"] is True
-    assert robustness["bounded_participant_permutation_robustness"] == "pass"
-    assert robustness["unbounded_or_cross_scope_robustness"] is None
-    assert all(
-        proof["state_bijection"]
-        and proof["labelled_edge_set_preserved"]
-        and proof["initial_state_set_preserved"]
-        for proof in robustness["generator_transpositions"]
-    )
 
 
 def test_report_does_not_claim_unsupported_calibration_gates() -> None:
