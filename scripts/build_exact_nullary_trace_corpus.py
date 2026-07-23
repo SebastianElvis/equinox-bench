@@ -166,9 +166,13 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--task-id", required=True)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--without-audit", action="store_true")
     args = parser.parse_args()
     task_paths = paths(args.task_id)
-    content = rendered(args.task_id, include_audit=task_paths["audit"].is_file())
+    content = rendered(
+        args.task_id,
+        include_audit=task_paths["audit"].is_file() and not args.without_audit,
+    )
     if args.check:
         if not task_paths["output"].is_file() or task_paths["output"].read_bytes() != content:
             raise SystemExit(f"stale exact nullary trace corpus: {task_paths['output'].relative_to(ROOT)}")
