@@ -7,7 +7,7 @@ from pathlib import Path
 
 import yaml
 
-from tla_agent_bench.breadth_semantic import ObservableSemanticContract
+from tla_agent_bench.task_semantic import ObservableSemanticContract
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -52,7 +52,7 @@ def test_transaction_identity_report_uses_exact_source_configs() -> None:
 
 def test_promoted_transaction_contracts_are_valid() -> None:
     for task_id in TASK_IDS:
-        path = ROOT / "breadth-tasks" / task_id / "semantic-contract.yaml"
+        path = ROOT / "tasks" / task_id / "semantic-contract.yaml"
         contract = ObservableSemanticContract.model_validate(
             yaml.safe_load(path.read_text(encoding="utf-8"))
         )
@@ -63,7 +63,7 @@ def test_promoted_transaction_contracts_are_valid() -> None:
 def test_mvcc_semantic_config_drops_source_property_directive() -> None:
     config = (
         ROOT
-        / "breadth-tasks/mvcc-transaction-termination/semantic-small.cfg"
+        / "tasks/mvcc-transaction-termination/semantic-small.cfg"
     ).read_text(encoding="utf-8")
 
     active_property = re.compile(r"(?m)^\s*PROPERT(?:Y|IES)\b")

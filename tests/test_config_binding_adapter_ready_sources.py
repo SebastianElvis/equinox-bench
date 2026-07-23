@@ -6,7 +6,7 @@ from pathlib import Path
 
 import yaml
 
-from tla_agent_bench.breadth_semantic import (
+from tla_agent_bench.task_semantic import (
     ObservableSemanticContract,
     render_semantic_config,
 )
@@ -196,7 +196,7 @@ def test_cache_exact_identity_report_passes_both_directions() -> None:
         yaml.safe_load(
             (
                 ROOT
-                / "breadth-tasks/write-through-cache-refinement/semantic-contract.yaml"
+                / "tasks/write-through-cache-refinement/semantic-contract.yaml"
             ).read_text(encoding="utf-8")
         )
     )

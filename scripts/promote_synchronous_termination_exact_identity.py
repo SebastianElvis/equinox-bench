@@ -14,11 +14,11 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 TASK_ID = "synchronous-termination-abstraction"
-PACKAGE = ROOT / "breadth-tasks" / TASK_ID
+PACKAGE = ROOT / "tasks" / TASK_ID
 FROZEN = ROOT / "registry/declared-surface-synchronous-termination-abstraction-exact-config-v1.json"
 IDENTITY = PACKAGE / "exact-source-identity.json"
 DOSSIER = PACKAGE / "finite-evaluation-dossier.yaml"
-FROZEN_SHA256 = "57e74844159a1752fff92427cbb8856e3acb5950f8a864888e6bf3fe113d76b3"
+FROZEN_SHA256 = "55be1df8674f9e27bdae144465c0206442ccd3e8c68e9a0d3cca4fbbc7226abd"
 
 
 def sha256(content: bytes) -> str:

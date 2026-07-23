@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_private_inspect_delivery_uses_opaque_id_and_interface() -> None:
-    task = ROOT / "tasks/private/ring-credit-termination"
+    task = ROOT / "tasks/ring-credit-termination"
     interface = _inspect_public_interface(task)
     delivery_id = _inspect_delivery_id(task)
 

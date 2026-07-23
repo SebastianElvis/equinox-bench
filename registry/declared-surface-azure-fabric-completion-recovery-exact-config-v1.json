@@ -26,7 +26,7 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "9405d4fcf1f0652a3aa690d1d9e6b6ecc74be8e42e52da9d5e1935802d63ccc0",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": "high_confidence_declared_surface",
     "count": 1,
     "exclude_report": null,
@@ -34,7 +34,7 @@
     "excluded_task_ids": [],
     "explicit_task_ids": null,
     "frozen_input": "registry/declared-surface-gold-probe-smallest10-v5.json",
-    "frozen_input_sha256": "fa77413e977bd74b24b06c514ee0abda97039c3a015945f47223b6a187991e0a",
+    "frozen_input_sha256": "58d202598b819d4d330bcaf497d9906807d332d998418c712739f91d10839ce0",
     "frozen_task_ids": [
       "azure-fabric-completion-recovery"
     ],
@@ -78,18 +78,18 @@
         "reachable_extends_modules": [
           {
             "module": "FabricCompletion",
-            "source_path": "breadth-tasks/azure-fabric-completion-recovery/upstream/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla",
+            "source_path": "tasks/azure-fabric-completion-recovery/upstream/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla",
             "source_sha256": "6aa01cc01ec2ada301fd0b259fe1274730831da6f364f8dfe63daf200db00aa6"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "FabricCompletion",
-            "source_path": "breadth-tasks/azure-fabric-completion-recovery/upstream/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla",
+            "source_path": "tasks/azure-fabric-completion-recovery/upstream/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla",
             "source_sha256": "6aa01cc01ec2ada301fd0b259fe1274730831da6f364f8dfe63daf200db00aa6"
           }
         ],
-        "source_path": "breadth-tasks/azure-fabric-completion-recovery/upstream/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla",
+        "source_path": "tasks/azure-fabric-completion-recovery/upstream/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla",
         "source_sha256": "6aa01cc01ec2ada301fd0b259fe1274730831da6f364f8dfe63daf200db00aa6"
       },
       "config_local_path": "upstream/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.cfg",
@@ -126,7 +126,7 @@
                 ],
                 "resolution": "reachable_unqualified_export",
                 "source_line": 531,
-                "source_path": "breadth-tasks/azure-fabric-completion-recovery/upstream/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla",
+                "source_path": "tasks/azure-fabric-completion-recovery/upstream/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla",
                 "source_sha256": "6aa01cc01ec2ada301fd0b259fe1274730831da6f364f8dfe63daf200db00aa6",
                 "source_text": "StateConstraint =="
               },
@@ -138,7 +138,7 @@
         "module_closure": [
           {
             "bytes": 28097,
-            "local_path": "breadth-tasks/azure-fabric-completion-recovery/upstream/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla",
+            "local_path": "tasks/azure-fabric-completion-recovery/upstream/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla",
             "module": "FabricCompletion",
             "sha256": "6aa01cc01ec2ada301fd0b259fe1274730831da6f364f8dfe63daf200db00aa6"
           }
@@ -152,7 +152,7 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 138,
-            "source_path": "breadth-tasks/azure-fabric-completion-recovery/upstream/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla",
+            "source_path": "tasks/azure-fabric-completion-recovery/upstream/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla",
             "source_sha256": "6aa01cc01ec2ada301fd0b259fe1274730831da6f364f8dfe63daf200db00aa6",
             "source_text": "Init =="
           },
@@ -164,14 +164,14 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 351,
-            "source_path": "breadth-tasks/azure-fabric-completion-recovery/upstream/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla",
+            "source_path": "tasks/azure-fabric-completion-recovery/upstream/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla",
             "source_sha256": "6aa01cc01ec2ada301fd0b259fe1274730831da6f364f8dfe63daf200db00aa6",
             "source_text": "Next =="
           }
         },
         "root": {
           "module": "FabricCompletion",
-          "source_path": "breadth-tasks/azure-fabric-completion-recovery/upstream/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla",
+          "source_path": "tasks/azure-fabric-completion-recovery/upstream/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla",
           "source_sha256": "6aa01cc01ec2ada301fd0b259fe1274730831da6f364f8dfe63daf200db00aa6"
         },
         "specification_definition": {
@@ -217,7 +217,7 @@
       },
       "inherited_constant_bindings": {},
       "inherited_variable_bindings": {},
-      "manifest_path": "breadth-tasks/azure-fabric-completion-recovery/breadth-task.yaml",
+      "manifest_path": "tasks/azure-fabric-completion-recovery/task.yaml",
       "module_name": "FabricCompletion",
       "module_scoped_operator_overrides": {},
       "nullary_operator_overrides": {},
@@ -231,7 +231,7 @@
       "oracle_state_constraints": [
         "StateConstraint"
       ],
-      "package_path": "breadth-tasks/azure-fabric-completion-recovery",
+      "package_path": "tasks/azure-fabric-completion-recovery",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n  Ids         = {r1, r2, r3}\n  MaxInflight = 2\n  MaxOps      = 3",
@@ -244,7 +244,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 28097,
-      "source_path": "breadth-tasks/azure-fabric-completion-recovery/upstream/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla",
+      "source_path": "tasks/azure-fabric-completion-recovery/upstream/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla",
       "source_sha256": "6aa01cc01ec2ada301fd0b259fe1274730831da6f364f8dfe63daf200db00aa6",
       "task_id": "azure-fabric-completion-recovery",
       "toolchain": {

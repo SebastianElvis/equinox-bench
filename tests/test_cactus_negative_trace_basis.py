@@ -6,8 +6,8 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-POSITIVE = ROOT / "breadth-tasks/cactus-double-buffer/projected-trace-basis.json"
-NEGATIVE = ROOT / "breadth-tasks/cactus-double-buffer/negative-trace-basis.json"
+POSITIVE = ROOT / "tasks/cactus-double-buffer/projected-trace-basis.json"
+NEGATIVE = ROOT / "tasks/cactus-double-buffer/negative-trace-basis.json"
 
 
 def test_cactus_negative_traces_have_exact_prefix_and_one_absent_step() -> None:

@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TASK_ID = "byzantine-paxos-vote-proof"
-PACKAGE = ROOT / "breadth-tasks" / TASK_ID
+PACKAGE = ROOT / "tasks" / TASK_ID
 SCRIPT = ROOT / "scripts" / "audit_byzantine_paxos_voteproof_properties.py"
 AUDIT = PACKAGE / "candidate-property-robustness-audit.json"
 

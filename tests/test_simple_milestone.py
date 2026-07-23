@@ -351,7 +351,7 @@ def test_normal_completion_without_submission_is_failure(tmp_path: Path) -> None
 
 def test_batch_orchestration_error_is_an_excluded_slot(tmp_path: Path) -> None:
     batch = {
-        "kind": "breadth_agent_batch_execution",
+        "kind": "task_agent_batch_execution",
         "outcomes": [
             {
                 "task_id": "x",

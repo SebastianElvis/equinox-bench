@@ -26,7 +26,7 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "9405d4fcf1f0652a3aa690d1d9e6b6ecc74be8e42e52da9d5e1935802d63ccc0",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": "high_confidence_declared_surface",
     "count": 1,
     "exclude_report": null,
@@ -34,7 +34,7 @@
     "excluded_task_ids": [],
     "explicit_task_ids": null,
     "frozen_input": "registry/declared-surface-configured-spec-first10-v1.json",
-    "frozen_input_sha256": "2b9f1ed4874820093e28bb99c9dadd01c52e589edbd8960c2e5b86bf438af2bf",
+    "frozen_input_sha256": "0ea9192274c1c7d48aece7225f7d16561dff8390b88c232e04b115138a60bb88",
     "frozen_task_ids": [
       "voucher-transaction-lifecycle"
     ],
@@ -76,18 +76,18 @@
         "reachable_extends_modules": [
           {
             "module": "VoucherLifeCycle",
-            "source_path": "breadth-tasks/voucher-transaction-lifecycle/upstream/specifications/byihive/VoucherLifeCycle.tla",
+            "source_path": "tasks/voucher-transaction-lifecycle/upstream/specifications/byihive/VoucherLifeCycle.tla",
             "source_sha256": "6eadee511ab80cc35f389104c8b558677ba5572ce621422a0f0ffdebdc72505f"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "VoucherLifeCycle",
-            "source_path": "breadth-tasks/voucher-transaction-lifecycle/upstream/specifications/byihive/VoucherLifeCycle.tla",
+            "source_path": "tasks/voucher-transaction-lifecycle/upstream/specifications/byihive/VoucherLifeCycle.tla",
             "source_sha256": "6eadee511ab80cc35f389104c8b558677ba5572ce621422a0f0ffdebdc72505f"
           }
         ],
-        "source_path": "breadth-tasks/voucher-transaction-lifecycle/upstream/specifications/byihive/VoucherLifeCycle.tla",
+        "source_path": "tasks/voucher-transaction-lifecycle/upstream/specifications/byihive/VoucherLifeCycle.tla",
         "source_sha256": "6eadee511ab80cc35f389104c8b558677ba5572ce621422a0f0ffdebdc72505f"
       },
       "config_local_path": "upstream/specifications/byihive/VoucherLifeCycle.cfg",
@@ -113,7 +113,7 @@
         "module_closure": [
           {
             "bytes": 5739,
-            "local_path": "breadth-tasks/voucher-transaction-lifecycle/upstream/specifications/byihive/VoucherLifeCycle.tla",
+            "local_path": "tasks/voucher-transaction-lifecycle/upstream/specifications/byihive/VoucherLifeCycle.tla",
             "module": "VoucherLifeCycle",
             "sha256": "6eadee511ab80cc35f389104c8b558677ba5572ce621422a0f0ffdebdc72505f"
           }
@@ -127,7 +127,7 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 37,
-            "source_path": "breadth-tasks/voucher-transaction-lifecycle/upstream/specifications/byihive/VoucherLifeCycle.tla",
+            "source_path": "tasks/voucher-transaction-lifecycle/upstream/specifications/byihive/VoucherLifeCycle.tla",
             "source_sha256": "6eadee511ab80cc35f389104c8b558677ba5572ce621422a0f0ffdebdc72505f",
             "source_text": "VInit =="
           },
@@ -139,14 +139,14 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 71,
-            "source_path": "breadth-tasks/voucher-transaction-lifecycle/upstream/specifications/byihive/VoucherLifeCycle.tla",
+            "source_path": "tasks/voucher-transaction-lifecycle/upstream/specifications/byihive/VoucherLifeCycle.tla",
             "source_sha256": "6eadee511ab80cc35f389104c8b558677ba5572ce621422a0f0ffdebdc72505f",
             "source_text": "VNext == \\E v \\in V : Issue(v) \\/ Redeem(v) \\/ Transfer(v) \\/ Cancel(v)"
           }
         },
         "root": {
           "module": "VoucherLifeCycle",
-          "source_path": "breadth-tasks/voucher-transaction-lifecycle/upstream/specifications/byihive/VoucherLifeCycle.tla",
+          "source_path": "tasks/voucher-transaction-lifecycle/upstream/specifications/byihive/VoucherLifeCycle.tla",
           "source_sha256": "6eadee511ab80cc35f389104c8b558677ba5572ce621422a0f0ffdebdc72505f"
         },
         "specification_definition": {
@@ -191,7 +191,7 @@
       "inherited_constant_bindings": {},
       "inherited_variable_bindings": {},
       "init_next_operator_evidence": null,
-      "manifest_path": "breadth-tasks/voucher-transaction-lifecycle/breadth-task.yaml",
+      "manifest_path": "tasks/voucher-transaction-lifecycle/task.yaml",
       "module_name": "VoucherLifeCycle",
       "module_scoped_operator_overrides": {},
       "nullary_operator_overrides": {},
@@ -203,7 +203,7 @@
       "oracle_next_operator_path": [
         "VNext"
       ],
-      "package_path": "breadth-tasks/voucher-transaction-lifecycle",
+      "package_path": "tasks/voucher-transaction-lifecycle",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANT V = {v1, v2, v3}",
@@ -216,7 +216,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 5739,
-      "source_path": "breadth-tasks/voucher-transaction-lifecycle/upstream/specifications/byihive/VoucherLifeCycle.tla",
+      "source_path": "tasks/voucher-transaction-lifecycle/upstream/specifications/byihive/VoucherLifeCycle.tla",
       "source_sha256": "6eadee511ab80cc35f389104c8b558677ba5572ce621422a0f0ffdebdc72505f",
       "task_id": "voucher-transaction-lifecycle",
       "toolchain": {

@@ -1,0 +1,1932 @@
+from __future__ import annotations
+
+import re
+import tempfile
+from pathlib import Path, PurePosixPath
+from typing import Any, Literal, Sequence
+
+from pydantic import Field, StrictInt, model_validator
+
+from .intake import (
+    PROMPT_READY_STATUSES,
+    _module_references,
+    validate_intake_task,
+)
+from .task_eval import (
+    DEFAULT_TIMEOUT_SECONDS,
+    _Toolchain,
+    _candidate_files,
+    _copy_flat,
+    _imported_module_files,
+    _jar_attestation,
+    _process_summary,
+    _validate_timeout,
+)
+from .io import load_model
+from .models import (
+    Identifier,
+    ModuleIdentifier,
+    ProcessResult,
+    StateIdentifier,
+    StrictModel,
+)
+from .projected_trace_basis import (
+    RawGraph,
+    parse_dot_graph,
+)
+from .tla_surface import parse_top_level_api
+from .toolchain import sany_succeeded
+from .trace_inclusion import observable_trace_inclusion
+
+
+_CFG_DIRECTIVE = re.compile(
+    r"^(CONSTANTS?|SPECIFICATION|INIT|NEXT|INVARIANTS?|PROPERT(?:Y|IES)|"
+    r"CONSTRAINTS?|ACTION_CONSTRAINTS?|VIEW|SYMMETRY|ALIAS|CHECK_DEADLOCK)\b",
+    re.IGNORECASE,
+)
+_CFG_ASSIGNMENT = re.compile(r"^[A-Za-z][A-Za-z0-9_]*\s*(?:=|<-)")
+_SIMPLE_CFG_ASSIGNMENT = re.compile(
+    r"^([A-Za-z][A-Za-z0-9_]*)\s*(=|<-)\s*(.*?)\s*$"
+)
+_SEMANTIC_VIOLATION = re.compile(
+    r"Invariant\s+SemanticAgreement\s+is\s+violated", re.IGNORECASE
+)
+_WRAPPER_RESERVED_IDENTIFIERS = {
+    "Source",
+    "Target",
+    "Spec",
+    "SemanticAgreement",
+    "SemanticStateConstraint",
+    "allVars",
+    "observableVars",
+    "semanticViolation",
+}
+_OPERATOR_OVERRIDE_BINDING_PREFIX = "SemanticOverride_"
+
+
+def _operator_override_binding(operator_name: str) -> str:
+    return f"{_OPERATOR_OVERRIDE_BINDING_PREFIX}{operator_name}"
+
+
+class ModuleScopedOperatorOverride(StrictModel):
+    """One exact TLC ``Op = [Module] expression`` finite override."""
+
+    module: ModuleIdentifier
+    expression: str
+
+    @model_validator(mode="after")
+    def safe_single_line_expression(self) -> "ModuleScopedOperatorOverride":
+        if (
+            not self.expression
+            or self.expression != self.expression.strip()
+            or "\n" in self.expression
+            or "\r" in self.expression
+            or any(
+                token in self.expression
+                for token in ("----", "====", "(*", "\\*")
+            )
+        ):
+            raise ValueError("unsafe module-scoped operator override expression")
+        return self
+
+
+class ObservableSemanticContract(StrictModel):
+    """Identity projection contract for finite task semantic comparison."""
+
+    schema_version: Literal["1.0"] = "1.0"
+    oracle_module: ModuleIdentifier
+    candidate_module: ModuleIdentifier = "Solution"
+    constants: list[Identifier] = Field(default_factory=list)
+    parameterized_constant_arities: dict[Identifier, StrictInt] = Field(
+        default_factory=dict
+    )
+    variables: list[StateIdentifier] = Field(min_length=1)
+    nullary_operator_overrides: dict[Identifier, str] = Field(
+        default_factory=dict
+    )
+    module_scoped_operator_overrides: dict[
+        Identifier, ModuleScopedOperatorOverride
+    ] = Field(default_factory=dict)
+    config_model_values: dict[Identifier, Identifier] = Field(
+        default_factory=dict
+    )
+    config_scope_constants: list[Identifier] = Field(default_factory=list)
+    config_scope_extends: list[Identifier] = Field(default_factory=list)
+    config_scope_exported_operators: list[Identifier] = Field(
+        default_factory=list
+    )
+    config_scope_operators: dict[Identifier, str] = Field(default_factory=dict)
+    config_scope_operator_parameters: dict[
+        Identifier, list[Identifier]
+    ] = Field(default_factory=dict)
+    config_scope_substitutions: dict[Identifier, Identifier] = Field(
+        default_factory=dict
+    )
+    configured_behavior_substitutions: dict[Identifier, Identifier] = Field(
+        default_factory=dict
+    )
+    exported_operator_substitutions: dict[Identifier, Identifier] = Field(
+        default_factory=dict
+    )
+    exported_constant_substitutions: dict[Identifier, Identifier] = Field(
+        default_factory=dict
+    )
+    config_model_value_substitutions: dict[Identifier, Identifier] = Field(
+        default_factory=dict
+    )
+    init_operator: Identifier = "Init"
+    next_operator: Identifier = "Next"
+    oracle_init_operator_path: list[Identifier] = Field(default_factory=list)
+    oracle_next_operator_path: list[Identifier] = Field(default_factory=list)
+    oracle_state_constraints: list[Identifier] = Field(default_factory=list)
+    oracle_action_constraints: list[Identifier] = Field(default_factory=list)
+    candidate_init_operator_path: list[Identifier] = Field(default_factory=list)
+    candidate_next_operator_path: list[Identifier] = Field(default_factory=list)
+    candidate_state_constraints: list[Identifier] = Field(default_factory=list)
+    candidate_action_constraints: list[Identifier] = Field(default_factory=list)
+    oracle_state_constraint: Identifier | None = None
+    candidate_state_constraint: Identifier | None = None
+    shared_scope_module: ModuleIdentifier | None = None
+    shared_scope_state_constraint: Identifier | None = None
+    allow_stuttering: bool = True
+
+    @model_validator(mode="after")
+    def unique_and_disjoint_names(self) -> "ObservableSemanticContract":
+        for label, values in (
+            ("constant", self.constants),
+            ("variable", self.variables),
+            ("config scope EXTENDS module", self.config_scope_extends),
+            (
+                "config scope exported operator",
+                self.config_scope_exported_operators,
+            ),
+            ("oracle state constraint", self.oracle_state_constraints),
+            ("oracle action constraint", self.oracle_action_constraints),
+            ("candidate state constraint", self.candidate_state_constraints),
+            ("candidate action constraint", self.candidate_action_constraints),
+        ):
+            if len(values) != len(set(values)):
+                raise ValueError(f"duplicate {label} name")
+        overlap = sorted(set(self.constants).intersection(self.variables))
+        if overlap:
+            raise ValueError(
+                "constants and variables must be disjoint: " + ", ".join(overlap)
+            )
+        parameterized_names = set(self.parameterized_constant_arities)
+        undeclared_parameterized = sorted(
+            parameterized_names.difference(self.constants)
+        )
+        if undeclared_parameterized:
+            raise ValueError(
+                "parameterized constant signatures must name declared constants: "
+                + ", ".join(undeclared_parameterized)
+            )
+        invalid_arities = sorted(
+            name
+            for name, arity in self.parameterized_constant_arities.items()
+            if isinstance(arity, bool) or not isinstance(arity, int) or arity < 1
+        )
+        if invalid_arities:
+            raise ValueError(
+                "parameterized constant arities must be positive integers: "
+                + ", ".join(invalid_arities)
+            )
+        unsafe_override_values = sorted(
+            name
+            for name, value in self.nullary_operator_overrides.items()
+            if (
+                not value
+                or value != value.strip()
+                or len(value) > 4096
+                or "\n" in value
+                or "\r" in value
+                or any(
+                    token in value
+                    for token in ("----", "====", "(*", "\\*")
+                )
+            )
+        )
+        if unsafe_override_values:
+            raise ValueError(
+                "unsafe nullary operator override value: "
+                + ", ".join(unsafe_override_values)
+            )
+        override_names = set(self.nullary_operator_overrides)
+        module_scoped_override_names = set(
+            self.module_scoped_operator_overrides
+        )
+        config_model_value_names = set(self.config_model_values)
+        scope_constant_names = set(self.config_scope_constants)
+        scope_exported_operator_names = set(
+            self.config_scope_exported_operators
+        )
+        scope_operator_names = set(self.config_scope_operators)
+        scope_parameter_names = set(self.config_scope_operator_parameters)
+        scope_substitution_names = set(self.config_scope_substitutions)
+        scope_substitution_targets = set(self.config_scope_substitutions.values())
+        behavior_substitution_names = set(
+            self.configured_behavior_substitutions
+        )
+        behavior_substitution_targets = set(
+            self.configured_behavior_substitutions.values()
+        )
+        substitution_names = set(self.exported_operator_substitutions)
+        substitution_targets = set(self.exported_operator_substitutions.values())
+        constant_substitution_names = set(self.exported_constant_substitutions)
+        constant_substitution_targets = set(
+            self.exported_constant_substitutions.values()
+        )
+        model_substitution_names = set(self.config_model_value_substitutions)
+        model_substitution_targets = set(
+            self.config_model_value_substitutions.values()
+        )
+        if len(self.config_scope_constants) != len(scope_constant_names):
+            raise ValueError("duplicate config scope constant name")
+        scope_overlap = sorted(
+            scope_constant_names.intersection(
+                [*self.constants, *self.variables, *override_names]
+            )
+        )
+        if scope_overlap:
+            raise ValueError(
+                "config scope constants must be disjoint from constants, "
+                "variables, and nullary overrides: " + ", ".join(scope_overlap)
+            )
+        unknown_parameterized_scope = sorted(
+            scope_parameter_names.difference(scope_operator_names)
+        )
+        if unknown_parameterized_scope:
+            raise ValueError(
+                "config scope operator parameters must name declared scope "
+                "operators: " + ", ".join(unknown_parameterized_scope)
+            )
+        undeclared_scope_substitutions = sorted(
+            scope_substitution_names.difference(self.constants)
+        )
+        if undeclared_scope_substitutions:
+            raise ValueError(
+                "config scope substitutions must bind declared constants: "
+                + ", ".join(undeclared_scope_substitutions)
+            )
+        missing_scope_substitution_targets = sorted(
+            scope_substitution_targets.difference(
+                scope_operator_names.union(scope_exported_operator_names)
+            )
+        )
+        if missing_scope_substitution_targets:
+            raise ValueError(
+                "config scope substitution targets must name audited scope "
+                "operators: " + ", ".join(missing_scope_substitution_targets)
+            )
+        if scope_exported_operator_names and not self.config_scope_extends:
+            raise ValueError(
+                "config scope exported operators require an audited EXTENDS "
+                "module"
+            )
+        exported_scope_overlap = sorted(
+            scope_exported_operator_names.intersection(
+                {
+                    *self.constants,
+                    *self.variables,
+                    *override_names,
+                    *scope_constant_names,
+                    *scope_operator_names,
+                    *_WRAPPER_RESERVED_IDENTIFIERS,
+                }
+            )
+        )
+        if exported_scope_overlap:
+            raise ValueError(
+                "config scope exported operators collide with contract "
+                "identifiers: " + ", ".join(exported_scope_overlap)
+            )
+        unsupported_behavior_substitutions = sorted(
+            behavior_substitution_names.difference(
+                {self.init_operator, self.next_operator}
+            )
+        )
+        if unsupported_behavior_substitutions:
+            raise ValueError(
+                "configured behavior substitutions must bind only Init or "
+                "Next: " + ", ".join(unsupported_behavior_substitutions)
+            )
+        if len(behavior_substitution_targets) != len(
+            self.configured_behavior_substitutions
+        ):
+            raise ValueError(
+                "configured behavior substitution targets must be unique"
+            )
+        expected_behavior_paths = {
+            self.init_operator: self.oracle_init_operator_path,
+            self.next_operator: self.oracle_next_operator_path,
+        }
+        mismatched_behavior_paths = sorted(
+            name
+            for name, target in self.configured_behavior_substitutions.items()
+            if expected_behavior_paths[name] != [target]
+        )
+        if mismatched_behavior_paths:
+            raise ValueError(
+                "configured behavior substitutions must match effective "
+                "oracle operator paths: "
+                + ", ".join(mismatched_behavior_paths)
+            )
+        for name, parameters in self.config_scope_operator_parameters.items():
+            if not parameters or len(parameters) != len(set(parameters)):
+                raise ValueError(
+                    f"config scope operator {name} must have nonempty unique "
+                    "parameters"
+                )
+        nullary_scope_names = scope_operator_names.difference(
+            scope_parameter_names
+        )
+        if (scope_constant_names or nullary_scope_names) and (
+            scope_constant_names != config_model_value_names
+        ):
+            raise ValueError(
+                "config scope constants must exactly match audited config "
+                "model-value declarations"
+            )
+        operator_overlap = sorted(
+            scope_operator_names.intersection(
+                {
+                    *self.constants,
+                    *self.variables,
+                    *override_names,
+                    *scope_constant_names,
+                    *_WRAPPER_RESERVED_IDENTIFIERS,
+                }
+            )
+        )
+        if operator_overlap:
+            raise ValueError(
+                "config scope operators collide with contract identifiers: "
+                + ", ".join(operator_overlap)
+            )
+        substitution_overlap = sorted(
+            substitution_names.intersection(
+                {
+                    *self.constants,
+                    *self.variables,
+                    *override_names,
+                    *scope_constant_names,
+                    *scope_operator_names,
+                    *_WRAPPER_RESERVED_IDENTIFIERS,
+                }
+            )
+        )
+        if substitution_overlap:
+            raise ValueError(
+                "exported operator substitutions collide with contract "
+                "identifiers: " + ", ".join(substitution_overlap)
+            )
+        missing_substitution_targets = sorted(
+            substitution_targets.difference(
+                scope_operator_names.union(scope_exported_operator_names)
+            )
+        )
+        if missing_substitution_targets:
+            raise ValueError(
+                "exported operator substitution targets must name audited "
+                "config scope operators or exported operators: "
+                + ", ".join(missing_substitution_targets)
+            )
+        constant_substitution_collisions = sorted(
+            constant_substitution_names.intersection(
+                {
+                    *self.constants,
+                    *self.variables,
+                    *override_names,
+                    *scope_constant_names,
+                    *scope_operator_names,
+                    *substitution_names,
+                    *_WRAPPER_RESERVED_IDENTIFIERS,
+                }
+            )
+        )
+        if constant_substitution_collisions:
+            raise ValueError(
+                "exported constant substitutions collide with contract "
+                "identifiers: " + ", ".join(constant_substitution_collisions)
+            )
+        missing_constant_substitution_targets = sorted(
+            constant_substitution_targets.difference(scope_operator_names)
+        )
+        if missing_constant_substitution_targets:
+            raise ValueError(
+                "exported constant substitution targets must name audited "
+                "config scope operators: "
+                + ", ".join(missing_constant_substitution_targets)
+            )
+        undeclared_model_substitutions = sorted(
+            model_substitution_names.difference(self.constants)
+        )
+        if undeclared_model_substitutions:
+            raise ValueError(
+                "config model-value substitutions must bind declared constants: "
+                + ", ".join(undeclared_model_substitutions)
+            )
+        model_substitution_collisions = sorted(
+            model_substitution_targets.intersection(
+                {
+                    *self.constants,
+                    *self.variables,
+                    *override_names,
+                    *config_model_value_names,
+                    *scope_constant_names,
+                    *scope_operator_names,
+                    *substitution_names,
+                    *substitution_targets,
+                    *_WRAPPER_RESERVED_IDENTIFIERS,
+                }
+            )
+        )
+        if model_substitution_collisions:
+            raise ValueError(
+                "config model-value substitution targets collide with contract "
+                "identifiers: " + ", ".join(model_substitution_collisions)
+            )
+        if len(model_substitution_targets) != len(
+            self.config_model_value_substitutions
+        ):
+            raise ValueError(
+                "config model-value substitution targets must be unique"
+            )
+        for name, expression in self.config_scope_operators.items():
+            if (
+                not expression.strip()
+                or expression != expression.strip()
+                or "\n" in expression
+                or "\r" in expression
+                or any(token in expression for token in ("----", "====", "(*", "\\*"))
+            ):
+                raise ValueError(
+                    f"unsafe config scope operator expression for {name}"
+                )
+        declaration_overlap = sorted(
+            override_names.intersection([*self.constants, *self.variables])
+        )
+        if declaration_overlap:
+            raise ValueError(
+                "nullary operator overrides must be disjoint from constants "
+                "and variables: " + ", ".join(declaration_overlap)
+            )
+        module_scoped_overlap = sorted(
+            module_scoped_override_names.intersection(
+                [
+                    *self.constants,
+                    *self.variables,
+                    *override_names,
+                    *config_model_value_names,
+                    *scope_constant_names,
+                    *scope_operator_names,
+                    *substitution_names,
+                    *constant_substitution_names,
+                    *_WRAPPER_RESERVED_IDENTIFIERS,
+                ]
+            )
+        )
+        if module_scoped_overlap:
+            raise ValueError(
+                "module-scoped operator overrides must be disjoint from "
+                "contract and generated identifiers: "
+                + ", ".join(module_scoped_overlap)
+            )
+        config_declaration_overlap = sorted(
+            config_model_value_names.intersection(
+                [*self.constants, *self.variables, *override_names]
+            )
+        )
+        if config_declaration_overlap:
+            raise ValueError(
+                "config model-value declarations must be disjoint from "
+                "constants, variables, and nullary overrides: "
+                + ", ".join(config_declaration_overlap)
+            )
+        unsafe_names = {
+            self.init_operator,
+            self.next_operator,
+            self.oracle_module,
+            self.candidate_module,
+            *(
+                [self.oracle_state_constraint]
+                if self.oracle_state_constraint is not None
+                else []
+            ),
+            *(
+                [self.candidate_state_constraint]
+                if self.candidate_state_constraint is not None
+                else []
+            ),
+            *self.oracle_state_constraints,
+            *self.oracle_action_constraints,
+            *self.candidate_state_constraints,
+            *self.candidate_action_constraints,
+            *(
+                [self.shared_scope_module]
+                if self.shared_scope_module is not None
+                else []
+            ),
+            *(
+                [self.shared_scope_state_constraint]
+                if self.shared_scope_state_constraint is not None
+                else []
+            ),
+        }
+        for label, path in (
+            ("oracle init", self.oracle_init_operator_path),
+            ("oracle next", self.oracle_next_operator_path),
+            ("candidate init", self.candidate_init_operator_path),
+            ("candidate next", self.candidate_next_operator_path),
+        ):
+            if path and (len(path) > 2 or len(path) != len(set(path))):
+                raise ValueError(
+                    f"{label} operator path must contain one or two unique "
+                    "identifiers"
+                )
+        unsafe_overrides = sorted(
+            override_names.intersection(
+                _WRAPPER_RESERVED_IDENTIFIERS.union(unsafe_names)
+            )
+        )
+        if unsafe_overrides:
+            raise ValueError(
+                "unsafe or reserved nullary operator override: "
+                + ", ".join(unsafe_overrides)
+            )
+        unsafe_scoped_overrides = sorted(
+            module_scoped_override_names.intersection(
+                _WRAPPER_RESERVED_IDENTIFIERS.union(unsafe_names)
+            )
+        )
+        if unsafe_scoped_overrides:
+            raise ValueError(
+                "unsafe or reserved module-scoped operator override: "
+                + ", ".join(unsafe_scoped_overrides)
+            )
+        unsafe_substitutions = sorted(
+            substitution_names.intersection(
+                _WRAPPER_RESERVED_IDENTIFIERS.union(unsafe_names)
+            )
+        )
+        if unsafe_substitutions:
+            raise ValueError(
+                "unsafe or reserved exported operator substitution: "
+                + ", ".join(unsafe_substitutions)
+            )
+        unsafe_config_values = sorted(
+            config_model_value_names.intersection(
+                _WRAPPER_RESERVED_IDENTIFIERS.union(unsafe_names)
+            )
+        )
+        if unsafe_config_values:
+            raise ValueError(
+                "unsafe or reserved config model-value declaration: "
+                + ", ".join(unsafe_config_values)
+            )
+        generated_bindings = {
+            _operator_override_binding(name) for name in override_names
+        }
+        binding_collisions = sorted(
+            generated_bindings.intersection(
+                {
+                    *self.constants,
+                    *self.variables,
+                    *override_names,
+                    *config_model_value_names,
+                    *scope_operator_names,
+                    *model_substitution_targets,
+                    *_WRAPPER_RESERVED_IDENTIFIERS,
+                }
+            )
+        )
+        if binding_collisions:
+            raise ValueError(
+                "generated nullary operator override binding collides with "
+                "a contract identifier: " + ", ".join(binding_collisions)
+            )
+        if (self.shared_scope_module is None) != (
+            self.shared_scope_state_constraint is None
+        ):
+            raise ValueError(
+                "shared_scope_module and shared_scope_state_constraint "
+                "must be declared together"
+            )
+        return self
+
+
+def extract_constant_config(finite_config: str) -> str:
+    """Retain only TLC CONSTANT/CONSTANTS blocks from an existing finite cfg."""
+
+    retained: list[str] = []
+    collecting = False
+    for line in finite_config.splitlines():
+        stripped = line.strip()
+        # A CONSTANTS block may contain assignments named Init, Next, or
+        # another config directive. Distinguish `Init <- ModelInit` from an
+        # `INIT Init` section by the assignment token, not by indentation.
+        match = _CFG_DIRECTIVE.match(stripped)
+        assignment = collecting and _CFG_ASSIGNMENT.match(stripped)
+        if match and not assignment:
+            collecting = match.group(1).upper() in {"CONSTANT", "CONSTANTS"}
+        if collecting:
+            retained.append(line)
+    return "\n".join(retained).strip()
+
+
+def render_semantic_config(
+    finite_config: str,
+    *,
+    state_constraint: str | None = None,
+    nullary_operator_overrides: dict[str, str] | None = None,
+    module_scoped_operator_overrides: dict[
+        str, ModuleScopedOperatorOverride
+    ]
+    | None = None,
+    config_model_values: dict[str, str] | None = None,
+    declared_constants: Sequence[str] | None = None,
+    parameterized_constant_arities: dict[str, int] | None = None,
+    instantiated_modules: Sequence[str] | None = None,
+    exported_operator_substitutions: dict[str, str] | None = None,
+    exported_constant_substitutions: dict[str, str] | None = None,
+    config_model_value_substitutions: dict[str, str] | None = None,
+    config_scope_substitutions: dict[str, str] | None = None,
+    configured_behavior_substitutions: dict[str, str] | None = None,
+) -> str:
+    constants = extract_constant_config(finite_config)
+    overrides = nullary_operator_overrides or {}
+    scoped_overrides = module_scoped_operator_overrides or {}
+    model_values = config_model_values or {}
+    substitutions = exported_operator_substitutions or {}
+    constant_substitutions = exported_constant_substitutions or {}
+    model_substitutions = config_model_value_substitutions or {}
+    scope_substitutions = config_scope_substitutions or {}
+    behavior_substitutions = configured_behavior_substitutions or {}
+    if behavior_substitutions:
+        constants = _remove_configured_behavior_substitutions(
+            constants, behavior_substitutions
+        )
+    validate_nullary_operator_overrides(
+        constants,
+        overrides,
+        module_scoped_operator_overrides=scoped_overrides,
+        config_model_values=model_values,
+        declared_constants=declared_constants,
+        parameterized_constant_arities=parameterized_constant_arities,
+    )
+    if overrides:
+        constants = _rewrite_nullary_operator_assignments(constants, overrides)
+        if instantiated_modules is None:
+            raise ValueError(
+                "instantiated_modules are required for nullary operator overrides"
+            )
+        modules = list(instantiated_modules)
+        if len(modules) != len(set(modules)) or not modules:
+            raise ValueError(
+                "instantiated_modules for nullary operator overrides must "
+                "be nonempty and unique"
+            )
+        module_overrides = [
+            f"  {operator_name} <- [{module}] "
+            f"{_operator_override_binding(operator_name)}"
+            for module in modules
+            for operator_name in overrides
+        ]
+        constants = "\n".join([constants, *module_overrides])
+    if substitutions:
+        if instantiated_modules is None:
+            raise ValueError(
+                "instantiated_modules are required for exported operator "
+                "substitutions"
+            )
+        modules = list(instantiated_modules)
+        if len(modules) != len(set(modules)) or not modules:
+            raise ValueError(
+                "instantiated_modules for exported operator substitutions "
+                "must be nonempty and unique"
+            )
+        constants = _rewrite_exported_operator_substitutions(
+            constants,
+            substitutions,
+            modules=modules,
+        )
+    if constant_substitutions:
+        constants = _remove_exported_constant_substitutions(
+            constants, constant_substitutions
+        )
+    if model_substitutions:
+        constants = _declare_config_substitution_model_values(
+            constants,
+            model_substitutions,
+        )
+    if scope_substitutions:
+        _validate_config_scope_substitutions(constants, scope_substitutions)
+    sections = [constants] if constants else []
+    sections.extend(["SPECIFICATION Spec", "INVARIANT SemanticAgreement"])
+    if state_constraint is not None:
+        sections.append("CONSTRAINT SemanticStateConstraint")
+    return "\n\n".join(sections) + "\n"
+
+
+def _remove_configured_behavior_substitutions(
+    constants_config: str,
+    substitutions: dict[str, str],
+) -> str:
+    """Remove behavior overrides represented by effective oracle paths."""
+
+    assignments = _simple_config_assignments(constants_config)
+    rewritten = constants_config
+    for operator_name, target_name in substitutions.items():
+        if operator_name not in {"Init", "Next"}:
+            raise ValueError(
+                "configured behavior substitutions may bind only Init or Next"
+            )
+        if assignments.get(operator_name, []) != [("<-", target_name)]:
+            raise ValueError(
+                "finite config must bind configured behavior substitution "
+                f"{operator_name} to {target_name} exactly once with '<-'"
+            )
+        pattern = re.compile(
+            rf"^\s*(?:CONSTANTS?\s+)?{re.escape(operator_name)}\s*<-\s*"
+            rf"{re.escape(target_name)}\s*$",
+            re.IGNORECASE | re.MULTILINE,
+        )
+        rewritten, count = pattern.subn("", rewritten)
+        if count != 1:
+            raise ValueError(
+                "could not safely remove configured behavior substitution "
+                f"{operator_name}"
+            )
+    return rewritten
+
+
+def _rewrite_exported_operator_substitutions(
+    constants_config: str,
+    substitutions: dict[str, str],
+    *,
+    modules: Sequence[str],
+) -> str:
+    """Qualify audited config overrides for every instantiated module."""
+
+    assignments = _simple_config_assignments(constants_config)
+    rewritten = constants_config
+    extra_overrides: list[str] = []
+    for operator_name, target_name in substitutions.items():
+        occurrences = assignments.get(operator_name, [])
+        if occurrences != [("<-", target_name)]:
+            raise ValueError(
+                "finite config must bind exported operator substitution "
+                f"{operator_name} to {target_name} exactly once with '<-'"
+            )
+        pattern = re.compile(
+            rf"^(?P<prefix>\s*(?:CONSTANTS?\s+)?)"
+            rf"{re.escape(operator_name)}\s*<-\s*"
+            rf"{re.escape(target_name)}\s*$",
+            re.IGNORECASE | re.MULTILINE,
+        )
+        first_module, *remaining_modules = modules
+        rewritten, count = pattern.subn(
+            rf"\g<prefix>{operator_name} <- [{first_module}] {target_name}",
+            rewritten,
+        )
+        if count != 1:
+            raise ValueError(
+                "could not safely rewrite exported operator substitution "
+                f"{operator_name}"
+            )
+        extra_overrides.extend(
+            f"  {operator_name} <- [{module}] {target_name}"
+            for module in remaining_modules
+        )
+    return "\n".join([rewritten, *extra_overrides])
+
+
+def _remove_exported_constant_substitutions(
+    constants_config: str,
+    substitutions: dict[str, str],
+) -> str:
+    """Remove root bindings discharged explicitly by wrapper instances."""
+
+    assignments = _simple_config_assignments(constants_config)
+    rewritten = constants_config
+    for constant_name, target_name in substitutions.items():
+        if assignments.get(constant_name, []) != [("<-", target_name)]:
+            raise ValueError(
+                "finite config must bind exported constant substitution "
+                f"{constant_name} to {target_name} exactly once with '<-'"
+            )
+        pattern = re.compile(
+            rf"^(?P<indent>\s*)(?:(?P<directive>CONSTANTS?)\s+)?"
+            rf"{re.escape(constant_name)}\s*<-\s*{re.escape(target_name)}\s*$",
+            re.IGNORECASE | re.MULTILINE,
+        )
+        rewritten, count = pattern.subn(
+            lambda match: (
+                f"{match.group('indent')}{match.group('directive')}"
+                if match.group("directive")
+                else ""
+            ),
+            rewritten,
+        )
+        if count != 1:
+            raise ValueError(
+                "could not safely remove exported constant substitution "
+                f"{constant_name}"
+            )
+    return rewritten
+
+
+def _declare_config_substitution_model_values(
+    constants_config: str,
+    substitutions: dict[str, str],
+) -> str:
+    """Declare identifier-only RHS model values used by root constants."""
+
+    assignments = _simple_config_assignments(constants_config)
+    targets = list(substitutions.values())
+    if len(targets) != len(set(targets)):
+        raise ValueError(
+            "config model-value substitution targets must be unique"
+        )
+    for constant_name, target in substitutions.items():
+        if assignments.get(constant_name, []) != [("<-", target)]:
+            raise ValueError(
+                "finite config must bind config model-value substitution "
+                f"{constant_name} to {target} exactly once with '<-'"
+            )
+        if target in assignments:
+            raise ValueError(
+                "config model-value substitution target already has a finite "
+                f"assignment: {target}"
+            )
+    declarations = [f"  {target} = {target}" for target in targets]
+    return "\n".join([constants_config, *declarations])
+
+
+def _validate_config_scope_substitutions(
+    constants_config: str,
+    substitutions: dict[str, str],
+) -> None:
+    """Require exact identifier-only cfg bindings for copied scope operators."""
+
+    assignments = _simple_config_assignments(constants_config)
+    for constant_name, target in substitutions.items():
+        if assignments.get(constant_name, []) != [("<-", target)]:
+            raise ValueError(
+                "finite config must bind config scope substitution "
+                f"{constant_name} to {target} exactly once with '<-'"
+            )
+
+
+def _rewrite_nullary_operator_assignments(
+    constants_config: str,
+    overrides: dict[str, str],
+) -> str:
+    """Rename audited config LHS names to collision-free wrapper constants."""
+
+    rewritten = constants_config
+    for operator_name in overrides:
+        pattern = re.compile(
+            rf"^(\s*(?:CONSTANTS?\s+)?)"
+            rf"{re.escape(operator_name)}(\s*=)",
+            re.IGNORECASE | re.MULTILINE,
+        )
+        rewritten, count = pattern.subn(
+            rf"\1{_operator_override_binding(operator_name)}\2",
+            rewritten,
+        )
+        if count != 1:
+            raise ValueError(
+                f"could not safely rewrite nullary operator override "
+                f"{operator_name}"
+            )
+    return rewritten
+
+
+def _simple_config_assignments(
+    constants_config: str,
+) -> dict[str, list[tuple[str, str]]]:
+    """Parse unqualified assignments from a TLC constants block."""
+
+    assignments: dict[str, list[tuple[str, str]]] = {}
+    lines = constants_config.splitlines()
+    line_index = 0
+    while line_index < len(lines):
+        raw_line = lines[line_index]
+        line = raw_line.strip()
+        directive = re.match(r"^CONSTANTS?\b(.*)$", line, re.IGNORECASE)
+        if directive is not None:
+            line = directive.group(1).strip()
+            if not line:
+                line_index += 1
+                continue
+        if re.fullmatch(
+            r"[A-Za-z][A-Za-z0-9_]*\s*<-\s*"
+            r"\[[A-Za-z][A-Za-z0-9_]*\]\s*"
+            r"[A-Za-z][A-Za-z0-9_]*",
+            line,
+        ):
+            line_index += 1
+            continue
+        match = _SIMPLE_CFG_ASSIGNMENT.fullmatch(line)
+        if match is None:
+            line_index += 1
+            continue
+        name, operator, value = match.groups()
+        if value in {"{", "<<"}:
+            pieces = [value]
+            balance = 1
+            closing = "}" if value == "{" else ">>"
+            opening = value
+            continuation_index = line_index + 1
+            while continuation_index < len(lines) and balance > 0:
+                continuation = lines[continuation_index]
+                uncommented = continuation.partition("\\*")[0].strip()
+                if uncommented:
+                    pieces.append(uncommented)
+                    balance += uncommented.count(opening)
+                    balance -= uncommented.count(closing)
+                continuation_index += 1
+            if balance == 0:
+                value = " ".join(pieces)
+                line_index = continuation_index - 1
+        assignments.setdefault(name, []).append((operator, value))
+        line_index += 1
+    return assignments
+
+
+def validate_nullary_operator_overrides(
+    constants_config: str,
+    overrides: dict[str, str],
+    *,
+    module_scoped_operator_overrides: dict[
+        str, ModuleScopedOperatorOverride
+    ]
+    | None = None,
+    config_model_values: dict[str, str] | None = None,
+    declared_constants: Sequence[str] | None = None,
+    parameterized_constant_arities: dict[str, int] | None = None,
+) -> None:
+    """Validate audited operator overrides and config-only model values."""
+
+    assignments = _simple_config_assignments(constants_config)
+    model_values = config_model_values or {}
+    scoped_overrides = module_scoped_operator_overrides or {}
+    parameterized_constants = parameterized_constant_arities or {}
+    if declared_constants is not None:
+        allowed_equals = set(declared_constants).union(
+            overrides, scoped_overrides, model_values
+        )
+        undeclared = sorted(
+            name
+            for name, values in assignments.items()
+            if any(operator == "=" for operator, _ in values)
+            and name not in allowed_equals
+        )
+        if undeclared:
+            raise ValueError(
+                "undeclared root-level finite operator override: "
+                + ", ".join(undeclared)
+            )
+    for constant_name in parameterized_constants:
+        constant_assignments = assignments.get(constant_name, [])
+        if len(constant_assignments) != 1:
+            raise ValueError(
+                "finite config must bind parameterized constant "
+                f"{constant_name} exactly once"
+            )
+        assignment_operator, assigned_operator = constant_assignments[0]
+        if assignment_operator != "<-":
+            raise ValueError(
+                f"parameterized constant {constant_name} must use an "
+                "operator '<-' binding"
+            )
+        if re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", assigned_operator) is None:
+            raise ValueError(
+                f"parameterized constant {constant_name} must bind to a "
+                "simple operator identifier"
+            )
+    for declaration_name, expected_value in model_values.items():
+        declaration_assignments = assignments.get(declaration_name, [])
+        if len(declaration_assignments) != 1:
+            raise ValueError(
+                "finite config must assign config model-value declaration "
+                f"{declaration_name} exactly once"
+            )
+        assignment_operator, actual_value = declaration_assignments[0]
+        if assignment_operator != "=":
+            raise ValueError(
+                f"config model-value declaration {declaration_name} must "
+                "use '='"
+            )
+        if actual_value != expected_value:
+            raise ValueError(
+                f"config model-value declaration {declaration_name} must "
+                f"equal {expected_value}, got {actual_value}"
+            )
+    for operator_name, override in scoped_overrides.items():
+        operator_assignments = assignments.get(operator_name, [])
+        if len(operator_assignments) != 1:
+            raise ValueError(
+                "finite config must assign module-scoped operator override "
+                f"{operator_name} exactly once"
+            )
+        assignment_operator, actual_value = operator_assignments[0]
+        if assignment_operator != "=":
+            raise ValueError(
+                f"module-scoped operator override {operator_name} must use '='"
+            )
+        expected_value = f"[{override.module}]{override.expression}"
+        if actual_value != expected_value:
+            raise ValueError(
+                f"module-scoped operator override {operator_name} must equal "
+                f"{expected_value}, got {actual_value}"
+            )
+    for operator_name, expected_value in overrides.items():
+        operator_assignments = assignments.get(operator_name, [])
+        if not operator_assignments:
+            raise ValueError(
+                f"finite config is missing nullary operator override "
+                f"{operator_name}"
+            )
+        if len(operator_assignments) != 1:
+            raise ValueError(
+                f"finite config must assign nullary operator override "
+                f"{operator_name} exactly once"
+            )
+        assignment_operator, actual_value = operator_assignments[0]
+        if assignment_operator != "=":
+            raise ValueError(
+                f"nullary operator override {operator_name} must use a "
+                "model-value '=' assignment"
+            )
+        if actual_value != expected_value:
+            raise ValueError(
+                f"nullary operator override {operator_name} must equal "
+                f"{expected_value}, got {actual_value}"
+            )
+
+
+def _instance(
+    alias: str,
+    module: str,
+    contract: ObservableSemanticContract,
+    *,
+    state_variables: Sequence[str] | None = None,
+) -> str:
+    identity_substitutions = [
+        *contract.constants,
+        *(state_variables if state_variables is not None else contract.variables),
+    ]
+    substitutions = [
+        *(f"{name} <- {name}" for name in identity_substitutions),
+        *(
+            f"{name} <- {target}"
+            for name, target in contract.exported_constant_substitutions.items()
+        ),
+    ]
+    if not substitutions:
+        return f"{alias} == INSTANCE {module}"
+    rendered = ",\n        ".join(substitutions)
+    return f"{alias} == INSTANCE {module}\n    WITH {rendered}"
+
+
+def render_refinement_wrapper(
+    *,
+    module_name: str,
+    source_module: str,
+    target_module: str,
+    contract: ObservableSemanticContract,
+    source_state_constraint: str | None = None,
+) -> str:
+    """Generate an exhaustive source-to-target action-inclusion checker."""
+
+    wrapper_constants = [
+        *contract.constants,
+        *contract.config_scope_constants,
+        *contract.config_model_value_substitutions.values(),
+        *(
+            _operator_override_binding(name)
+            for name in contract.nullary_operator_overrides
+        ),
+    ]
+    rendered_wrapper_constants = []
+    for name in wrapper_constants:
+        arity = contract.parameterized_constant_arities.get(name)
+        rendered_wrapper_constants.append(
+            f"{name}({', '.join('_' for _ in range(arity))})"
+            if arity is not None
+            else name
+        )
+    constants = (
+        f"CONSTANTS {', '.join(rendered_wrapper_constants)}\n"
+        if wrapper_constants
+        else ""
+    )
+    variables = ", ".join([*contract.variables, "semanticViolation"])
+    rendered_scope_operators = []
+    for name, expression in contract.config_scope_operators.items():
+        parameters = contract.config_scope_operator_parameters.get(name, [])
+        signature = f"{name}({', '.join(parameters)})" if parameters else name
+        rendered_scope_operators.append(f"{signature} == {expression}\n")
+    scope_operators = "".join(rendered_scope_operators)
+    scope_separator = "\n" if scope_operators else ""
+    # Source-grounded finite scope expressions commonly use the Naturals
+    # interval operator (for example, ``0 .. MaxNat``).  The wrapper owns
+    # these helper definitions, so it must import their standard operators
+    # independently of either instantiated protocol module.
+    extended_modules = list(
+        dict.fromkeys(["TLC", "Naturals", *contract.config_scope_extends])
+    )
+    has_scope_exports = bool(contract.config_scope_exported_operators)
+    scope_extends = (
+        f"EXTENDS {', '.join(extended_modules)}\n"
+        if scope_operators or has_scope_exports
+        else ""
+    )
+    observable = ", ".join(contract.variables)
+    def operator_reference(alias: str, module: str, *, init: bool) -> str:
+        if module == contract.oracle_module:
+            configured = (
+                contract.oracle_init_operator_path
+                if init
+                else contract.oracle_next_operator_path
+            )
+        else:
+            configured = (
+                contract.candidate_init_operator_path
+                if init
+                else contract.candidate_next_operator_path
+            )
+        path = configured or [
+            contract.init_operator if init else contract.next_operator
+        ]
+        return "!".join([alias, *map(str, path)])
+
+    source_init = operator_reference("Source", source_module, init=True)
+    target_init = operator_reference("Target", target_module, init=True)
+    source_next = operator_reference("Source", source_module, init=False)
+    target_next = operator_reference("Target", target_module, init=False)
+
+    def module_constraints(
+        alias: str,
+        module: str,
+        oracle_names: Sequence[str],
+        candidate_names: Sequence[str],
+        *,
+        primed: bool = False,
+    ) -> list[str]:
+        if module == contract.oracle_module:
+            names = oracle_names
+        elif module == contract.candidate_module:
+            names = candidate_names
+        else:
+            return []
+        return [
+            f"({alias}!{name})'" if primed else f"{alias}!{name}"
+            for name in names
+        ]
+
+    def conjunction(terms: Sequence[str]) -> str:
+        if len(terms) == 1:
+            return terms[0]
+        return "(" + " /\\ ".join(terms) + ")"
+
+    source_init = conjunction(
+        [
+            source_init,
+            *module_constraints(
+                "Source",
+                source_module,
+                contract.oracle_state_constraints,
+                contract.candidate_state_constraints,
+            ),
+        ]
+    )
+    target_init = conjunction(
+        [
+            target_init,
+            *module_constraints(
+                "Target",
+                target_module,
+                contract.oracle_state_constraints,
+                contract.candidate_state_constraints,
+            ),
+        ]
+    )
+    if contract.allow_stuttering:
+        source_next = f"({source_next} \\/ UNCHANGED observableVars)"
+        target_next = f"({target_next} \\/ UNCHANGED observableVars)"
+    source_next = conjunction(
+        [
+            source_next,
+            *module_constraints(
+                "Source",
+                source_module,
+                contract.oracle_action_constraints,
+                contract.candidate_action_constraints,
+            ),
+            *module_constraints(
+                "Source",
+                source_module,
+                contract.oracle_state_constraints,
+                contract.candidate_state_constraints,
+                primed=True,
+            ),
+        ]
+    )
+    target_next = conjunction(
+        [
+            target_next,
+            *module_constraints(
+                "Target",
+                target_module,
+                contract.oracle_action_constraints,
+                contract.candidate_action_constraints,
+            ),
+            *module_constraints(
+                "Target",
+                target_module,
+                contract.oracle_state_constraints,
+                contract.candidate_state_constraints,
+                primed=True,
+            ),
+        ]
+    )
+    constraint = ""
+    if contract.shared_scope_module is not None:
+        constraint = (
+            f"\nINSTANCE {contract.shared_scope_module}\n"
+            f"    WITH "
+            + ",\n        ".join(
+                f"{name} <- {name}"
+                for name in [
+                    *contract.constants,
+                    *contract.variables,
+                ]
+            )
+            + "\n\n"
+            f"SemanticStateConstraint == "
+            f"{contract.shared_scope_state_constraint}\n"
+        )
+    elif source_state_constraint is not None:
+        constraint = f"\nSemanticStateConstraint == Source!{source_state_constraint}\n"
+    return (
+        f"---- MODULE {module_name} ----\n"
+        f"{scope_extends}"
+        f"{constants}"
+        f"VARIABLES {variables}\n\n"
+        f"{scope_operators}"
+        f"{scope_separator}"
+        f"observableVars == <<{observable}>>\n"
+        f"allVars == <<{observable}, semanticViolation>>\n\n"
+        f"{_instance('Source', source_module, contract)}\n\n"
+        f"{_instance('Target', target_module, contract)}\n\n"
+        f"Init ==\n"
+        f"    /\\ {source_init}\n"
+        f"    /\\ semanticViolation = ~{target_init}\n\n"
+        f"Next ==\n"
+        f"    /\\ {source_next}\n"
+        f"    /\\ semanticViolation' = "
+        f"(semanticViolation \\/ ~{target_next})\n\n"
+        f"Spec == Init /\\ [][Next]_allVars\n\n"
+        f"SemanticAgreement == ~semanticViolation\n"
+        f"{constraint}"
+        f"====\n"
+    )
+
+
+def _module_state_variables(
+    path: Path,
+    required: Sequence[str],
+    *,
+    available_modules: Sequence[Path] = (),
+) -> list[str]:
+    """Return the complete source-reachable state-variable declaration set.
+
+    A root module can inherit variables from modules reached through EXTENDS or
+    INSTANCE.  This resolver follows only declarations in the supplied pinned
+    module set.  It rejects missing or ambiguous module names and variable
+    declarations instead of guessing.  SANY and TLC remain authoritative for
+    whether the resulting wrapper is a valid TLA+ instantiation.
+    """
+
+    root = path.resolve()
+    paths = list(
+        dict.fromkeys([root, *(item.resolve() for item in available_modules)])
+    )
+    surfaces: dict[Path, dict[str, Any]] = {}
+    modules_by_name: dict[str, list[Path]] = {}
+    for module_path in paths:
+        if not module_path.is_file() or module_path.is_symlink():
+            raise ValueError("state-variable module closure contains an unsafe file")
+        surface = parse_top_level_api(module_path.read_bytes())
+        module_name = surface.get("module_name")
+        if not isinstance(module_name, str):
+            raise ValueError(f"cannot resolve module name from {module_path.name}")
+        surfaces[module_path] = surface
+        modules_by_name.setdefault(module_name, []).append(module_path)
+
+    declarations: dict[str, set[Path]] = {}
+    reached: set[Path] = set()
+    pending = [root]
+    while pending:
+        module_path = pending.pop()
+        if module_path in reached:
+            continue
+        reached.add(module_path)
+        issues = surfaces[module_path].get("issues", [])
+        if issues and issues != ["duplicate_declaration"]:
+            raise ValueError(
+                f"cannot safely read state variables from {module_path.name}: "
+                + ", ".join(issues)
+            )
+        for variable in surfaces[module_path].get("variables", []):
+            declarations.setdefault(variable, set()).add(module_path)
+        references = sorted(
+            _module_references(module_path.read_text(encoding="utf-8"))
+        )
+        for name in references:
+            matches = modules_by_name.get(name, [])
+            if not matches:
+                raise ValueError(
+                    f"module {module_path.name} references unavailable module {name}"
+                )
+            if len(matches) != 1:
+                rendered = ", ".join(sorted(str(item) for item in matches))
+                raise ValueError(f"ambiguous reachable module {name}: {rendered}")
+            pending.append(matches[0])
+
+    ambiguous_variables = sorted(
+        name for name, owners in declarations.items() if len(owners) != 1
+    )
+    if ambiguous_variables:
+        raise ValueError(
+            "ambiguous reachable state-variable declarations: "
+            + ", ".join(ambiguous_variables)
+        )
+    variables = sorted(declarations)
+    missing = sorted(set(required).difference(variables))
+    if missing:
+        raise ValueError(
+            f"module {path.name} closure omits observable variables: "
+            + ", ".join(missing)
+        )
+    if not variables:
+        raise ValueError(f"module {path.name} closure has no state variables")
+    return variables
+
+
+def render_graph_wrapper(
+    *,
+    module_name: str,
+    protocol_module: str,
+    state_variables: Sequence[str],
+    contract: ObservableSemanticContract,
+    state_constraint: str | None,
+) -> str:
+    """Render one full-state graph wrapper for observable trace comparison."""
+
+    wrapper_constants = [
+        *contract.constants,
+        *contract.config_scope_constants,
+        *contract.config_model_value_substitutions.values(),
+        *(
+            _operator_override_binding(name)
+            for name in contract.nullary_operator_overrides
+        ),
+    ]
+    rendered_constants = []
+    for name in wrapper_constants:
+        arity = contract.parameterized_constant_arities.get(name)
+        rendered_constants.append(
+            f"{name}({', '.join('_' for _ in range(arity))})"
+            if arity is not None
+            else name
+        )
+    constants = (
+        f"CONSTANTS {', '.join(rendered_constants)}\n"
+        if rendered_constants
+        else ""
+    )
+    rendered_scope_operators = []
+    for name, expression in contract.config_scope_operators.items():
+        parameters = contract.config_scope_operator_parameters.get(name, [])
+        signature = f"{name}({', '.join(parameters)})" if parameters else name
+        rendered_scope_operators.append(f"{signature} == {expression}\n")
+    scope_operators = "".join(rendered_scope_operators)
+    extended_modules = list(
+        dict.fromkeys(["TLC", "Naturals", *contract.config_scope_extends])
+    )
+    scope_extends = (
+        f"EXTENDS {', '.join(extended_modules)}\n"
+        if scope_operators or contract.config_scope_exported_operators
+        else ""
+    )
+    if protocol_module == contract.oracle_module:
+        init_path = contract.oracle_init_operator_path
+        next_path = contract.oracle_next_operator_path
+        state_constraints = contract.oracle_state_constraints
+        action_constraints = contract.oracle_action_constraints
+    elif protocol_module == contract.candidate_module:
+        init_path = contract.candidate_init_operator_path
+        next_path = contract.candidate_next_operator_path
+        state_constraints = contract.candidate_state_constraints
+        action_constraints = contract.candidate_action_constraints
+    else:
+        raise ValueError("graph wrapper module is not named by the contract")
+    init_ref = "!".join(["Model", *(init_path or [contract.init_operator])])
+    next_ref = "!".join(["Model", *(next_path or [contract.next_operator])])
+    init_terms = [init_ref, *(f"Model!{name}" for name in state_constraints)]
+    next_terms = [
+        next_ref,
+        *(f"Model!{name}" for name in action_constraints),
+        *(f"(Model!{name})'" for name in state_constraints),
+    ]
+    init = init_terms[0] if len(init_terms) == 1 else " /\\ ".join(init_terms)
+    next_action = (
+        next_terms[0] if len(next_terms) == 1 else " /\\ ".join(next_terms)
+    )
+    constraint = ""
+    if contract.shared_scope_module is not None:
+        constraint = (
+            f"\nINSTANCE {contract.shared_scope_module}\n"
+            f"    WITH "
+            + ",\n        ".join(
+                f"{name} <- {name}"
+                for name in [*contract.constants, *contract.variables]
+            )
+            + f"\n\nSemanticStateConstraint == "
+            f"{contract.shared_scope_state_constraint}\n"
+        )
+    elif state_constraint is not None:
+        constraint = f"\nSemanticStateConstraint == Model!{state_constraint}\n"
+    all_variables = ", ".join(state_variables)
+    return (
+        f"---- MODULE {module_name} ----\n"
+        f"{scope_extends}{constants}"
+        f"VARIABLES {all_variables}\n\n"
+        f"{scope_operators}"
+        f"graphVars == <<{all_variables}>>\n\n"
+        f"{_instance('Model', protocol_module, contract, state_variables=state_variables)}\n\n"
+        f"GraphInit == {init}\n\n"
+        f"GraphNext == {next_action}\n"
+        f"{constraint}"
+        f"====\n"
+    )
+
+
+def render_graph_config(
+    finite_config: str,
+    *,
+    contract: ObservableSemanticContract,
+    protocol_module: str,
+    state_constraint: str | None,
+) -> str:
+    base = render_semantic_config(
+        finite_config,
+        state_constraint=(
+            contract.shared_scope_state_constraint or state_constraint
+        ),
+        nullary_operator_overrides=contract.nullary_operator_overrides,
+        module_scoped_operator_overrides=contract.module_scoped_operator_overrides,
+        config_model_values=contract.config_model_values,
+        declared_constants=contract.constants,
+        parameterized_constant_arities=contract.parameterized_constant_arities,
+        instantiated_modules=(protocol_module,),
+        exported_operator_substitutions=contract.exported_operator_substitutions,
+        exported_constant_substitutions=contract.exported_constant_substitutions,
+        config_model_value_substitutions=contract.config_model_value_substitutions,
+        config_scope_substitutions=contract.config_scope_substitutions,
+        configured_behavior_substitutions=contract.configured_behavior_substitutions,
+    )
+    lines = base.splitlines()
+    if lines.count("SPECIFICATION Spec") != 1 or lines.count(
+        "INVARIANT SemanticAgreement"
+    ) != 1:
+        raise ValueError("semantic config template changed unexpectedly")
+    lines = [
+        line
+        for line in lines
+        if line not in {"SPECIFICATION Spec", "INVARIANT SemanticAgreement"}
+    ]
+    while lines and not lines[-1].strip():
+        lines.pop()
+    lines.extend(["", "INIT GraphInit", "NEXT GraphNext", "CHECK_DEADLOCK FALSE"])
+    return "\n".join(lines) + "\n"
+
+
+def _extract_full_graph(
+    *,
+    toolchain: _Toolchain,
+    work: Path,
+    module_name: str,
+    protocol_module: str,
+    state_variables: Sequence[str],
+    contract: ObservableSemanticContract,
+    finite_config: str,
+    state_constraint: str | None,
+    timeout_seconds: int,
+) -> tuple[RawGraph | None, dict[str, Any]]:
+    wrapper = work / f"{module_name}.tla"
+    config = work / f"{module_name}.cfg"
+    graph_name = f"{module_name}.dot"
+    wrapper.write_text(
+        render_graph_wrapper(
+            module_name=module_name,
+            protocol_module=protocol_module,
+            state_variables=state_variables,
+            contract=contract,
+            state_constraint=state_constraint,
+        ),
+        encoding="utf-8",
+    )
+    config.write_text(
+        render_graph_config(
+            finite_config,
+            contract=contract,
+            protocol_module=protocol_module,
+            state_constraint=state_constraint,
+        ),
+        encoding="utf-8",
+    )
+    sany = toolchain.sany(wrapper.name, work, timeout=min(60, timeout_seconds))
+    sany_ok = sany_succeeded(sany)
+    summary: dict[str, Any] = {
+        "sany": _process_summary(sany, passed=sany_ok),
+        "tlc": None,
+        "verdict": "infrastructure_error",
+    }
+    if not sany_ok:
+        return None, summary
+    tlc = toolchain.tlc(
+        wrapper.name,
+        work,
+        config.name,
+        timeout_seconds,
+        workers=1,
+        check_deadlocks=False,
+        dump_graph=graph_name,
+    )
+    tlc_ok = tlc.exit_code == 0 and not tlc.timed_out
+    summary["tlc"] = _process_summary(tlc, passed=tlc_ok)
+    if not tlc_ok:
+        summary["verdict"] = "timeout" if tlc.timed_out else "infrastructure_error"
+        return None, summary
+    graph_path = work / graph_name
+    if not graph_path.is_file() or graph_path.stat().st_size > 512 * 1024 * 1024:
+        summary["verdict"] = "infrastructure_error"
+        return None, summary
+    try:
+        graph = parse_dot_graph(graph_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, ValueError):
+        summary["verdict"] = "infrastructure_error"
+        return None, summary
+    if tlc.distinct_states is not None and len(graph.states) != tlc.distinct_states:
+        summary["verdict"] = "infrastructure_error"
+        return None, summary
+    summary["verdict"] = "pass"
+    summary["graph"] = {
+        "states": len(graph.states),
+        "initial_states": len(graph.initial),
+        "edges": len(graph.edges),
+        "state_variables": list(state_variables),
+    }
+    return graph, summary
+
+
+def _classify_tlc(
+    result: ProcessResult,
+) -> Literal["pass", "semantic_mismatch", "timeout", "infrastructure_error"]:
+    if result.timed_out:
+        return "timeout"
+    if result.exit_code == 0:
+        return "pass"
+    output = result.stdout + "\n" + result.stderr
+    if _SEMANTIC_VIOLATION.search(output):
+        return "semantic_mismatch"
+    return "infrastructure_error"
+
+
+def _gate_summary(result: ProcessResult) -> dict[str, Any]:
+    verdict = _classify_tlc(result)
+    return {
+        "verdict": verdict,
+        **_process_summary(result, passed=verdict == "pass"),
+    }
+
+
+def _safe_package_file(path: Path, root: Path, *, label: str) -> Path:
+    candidate = path if path.is_absolute() else root / path
+    if candidate.is_symlink():
+        raise ValueError(f"{label} must be a regular, non-symlink file")
+    resolved = candidate.resolve()
+    try:
+        resolved.relative_to(root)
+    except ValueError as exc:
+        raise ValueError(f"{label} must be inside the task package") from exc
+    if not resolved.is_file():
+        raise ValueError(f"{label} must be a regular, non-symlink file")
+    return resolved
+
+
+def evaluate_task_semantics(
+    manifest_path: Path,
+    candidate_root: Path,
+    contract_path: Path,
+    finite_config_path: Path,
+    toolchain: _Toolchain,
+    *,
+    package_root: Path | None = None,
+    timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
+) -> dict[str, Any]:
+    """Compare finite oracle and candidate behavior in both directions.
+
+    This prototype establishes equality of the complete contract state vector
+    under a finite TLC configuration. It intentionally does not issue an
+    official benchmark verdict.
+    """
+
+    _validate_timeout(timeout_seconds)
+    root = (package_root or manifest_path.parent).resolve()
+    task, _ = validate_intake_task(manifest_path, package_root=root)
+    if task.curator_status not in PROMPT_READY_STATUSES or task.rejected:
+        raise ValueError(
+            "semantic comparison requires a non-rejected prompt-ready task"
+        )
+    attestation = _jar_attestation(toolchain)
+    contract_file = _safe_package_file(contract_path, root, label="contract")
+    config_file = _safe_package_file(finite_config_path, root, label="finite config")
+    contract = load_model(contract_file, ObservableSemanticContract)
+    scope_file: Path | None = None
+    if contract.shared_scope_module is not None:
+        scope_file = _safe_package_file(
+            contract_file.parent / f"{contract.shared_scope_module}.tla",
+            root,
+            label="shared scope module",
+        )
+
+    candidate_root = candidate_root.resolve()
+    candidate_files = _candidate_files(candidate_root)
+    expected_solution = candidate_root / f"{contract.candidate_module}.tla"
+    solutions = [
+        path
+        for path in candidate_files
+        if path.name == f"{contract.candidate_module}.tla"
+    ]
+    if len(solutions) != 1 or solutions[0] != expected_solution:
+        raise ValueError(
+            f"candidate must contain exactly one top-level "
+            f"{contract.candidate_module}.tla"
+        )
+
+    module_files = _imported_module_files(task, root)
+    oracle_matches = [
+        path
+        for path, relative in module_files
+        if PurePosixPath(relative).name == f"{contract.oracle_module}.tla"
+    ]
+    if len(oracle_matches) != 1:
+        raise ValueError("oracle module must resolve to exactly one source file")
+    candidate_modules = [
+        (path, path.relative_to(candidate_root).as_posix())
+        for path in candidate_files
+        if path.suffix == ".tla"
+    ]
+    imported_paths = [path for path, _ in module_files]
+    candidate_paths = [path for path, _ in candidate_modules]
+    oracle_variables = _module_state_variables(
+        oracle_matches[0], contract.variables, available_modules=imported_paths
+    )
+    candidate_variables = _module_state_variables(
+        expected_solution,
+        contract.variables,
+        available_modules=[*candidate_paths, *imported_paths],
+    )
+    auxiliary_projection = (
+        set(oracle_variables) != set(contract.variables)
+        or set(candidate_variables) != set(contract.variables)
+    )
+    directions = (
+        (
+            "oracle_behavior_in_candidate",
+            "SemanticOracleToCandidate",
+            contract.oracle_module,
+            contract.candidate_module,
+            contract.oracle_state_constraint,
+        ),
+        (
+            "candidate_behavior_in_oracle",
+            "SemanticCandidateToOracle",
+            contract.candidate_module,
+            contract.oracle_module,
+            contract.candidate_state_constraint,
+        ),
+    )
+    gates: dict[str, dict[str, Any]] = {}
+    finite_config = config_file.read_text(encoding="utf-8")
+
+    with tempfile.TemporaryDirectory(
+        prefix=f"tlabench-semantic-{task.task_id}-"
+    ) as raw:
+        work = Path(raw)
+        copied = _copy_flat(module_files, work)
+        candidate_names = {
+            PurePosixPath(relative).name for _, relative in candidate_modules
+        }
+        collisions = sorted(set(copied).intersection(candidate_names))
+        if collisions:
+            raise ValueError(
+                "candidate module collides with imported oracle module: "
+                + ", ".join(collisions)
+            )
+        _copy_flat(candidate_modules, work)
+        if scope_file is not None:
+            if scope_file.name in copied or scope_file.name in candidate_names:
+                raise ValueError(
+                    "shared scope module collides with an imported or candidate "
+                    f"module: {scope_file.name}"
+                )
+            _copy_flat([(scope_file, scope_file.name)], work)
+        oracle_filename = f"{contract.oracle_module}.tla"
+        if oracle_filename not in copied:
+            raise ValueError(
+                f"oracle module is not present in imported files: {oracle_filename}"
+            )
+
+        if auxiliary_projection:
+            oracle_graph, oracle_graph_result = _extract_full_graph(
+                toolchain=toolchain,
+                work=work,
+                module_name="SemanticOracleGraph",
+                protocol_module=contract.oracle_module,
+                state_variables=oracle_variables,
+                contract=contract,
+                finite_config=finite_config,
+                state_constraint=contract.oracle_state_constraint,
+                timeout_seconds=timeout_seconds,
+            )
+            candidate_graph, candidate_graph_result = _extract_full_graph(
+                toolchain=toolchain,
+                work=work,
+                module_name="SemanticCandidateGraph",
+                protocol_module=contract.candidate_module,
+                state_variables=candidate_variables,
+                contract=contract,
+                finite_config=finite_config,
+                state_constraint=contract.candidate_state_constraint,
+                timeout_seconds=timeout_seconds,
+            )
+            graph_pairs = (
+                (
+                    "oracle_behavior_in_candidate",
+                    oracle_graph,
+                    candidate_graph,
+                    oracle_graph_result,
+                    candidate_graph_result,
+                ),
+                (
+                    "candidate_behavior_in_oracle",
+                    candidate_graph,
+                    oracle_graph,
+                    candidate_graph_result,
+                    oracle_graph_result,
+                ),
+            )
+            for gate_name, source_graph, target_graph, source_result, target_result in graph_pairs:
+                gate: dict[str, Any] = {
+                    "method": "finite_observable_trace_language_inclusion",
+                    "source_graph": source_result,
+                    "target_graph": target_result,
+                    "verdict": "infrastructure_error",
+                    "passed": False,
+                }
+                if source_graph is not None and target_graph is not None:
+                    inclusion = observable_trace_inclusion(
+                        source_graph,
+                        target_graph,
+                        contract.variables,
+                        allow_stuttering=contract.allow_stuttering,
+                    )
+                    gate["trace_inclusion"] = inclusion
+                    if inclusion.get("complete") is not True:
+                        gate["verdict"] = "infrastructure_error"
+                        gate["passed"] = False
+                    else:
+                        gate["verdict"] = (
+                            "pass"
+                            if inclusion["included"]
+                            else "semantic_mismatch"
+                        )
+                        gate["passed"] = inclusion["included"]
+                gates[gate_name] = gate
+        else:
+            for gate_name, wrapper_name, source, target, constraint in directions:
+                wrapper_file = work / f"{wrapper_name}.tla"
+                wrapper_file.write_text(
+                    render_refinement_wrapper(
+                        module_name=wrapper_name,
+                        source_module=source,
+                        target_module=target,
+                        contract=contract,
+                        source_state_constraint=constraint,
+                    ),
+                    encoding="utf-8",
+                )
+                cfg_name = f"{wrapper_name}.cfg"
+                (work / cfg_name).write_text(
+                    render_semantic_config(
+                        finite_config,
+                        state_constraint=(
+                            contract.shared_scope_state_constraint or constraint
+                        ),
+                        nullary_operator_overrides=(
+                            contract.nullary_operator_overrides
+                        ),
+                        module_scoped_operator_overrides=(
+                            contract.module_scoped_operator_overrides
+                        ),
+                        config_model_values=contract.config_model_values,
+                        declared_constants=contract.constants,
+                        parameterized_constant_arities=(
+                            contract.parameterized_constant_arities
+                        ),
+                        instantiated_modules=(
+                            contract.oracle_module,
+                            contract.candidate_module,
+                        ),
+                        exported_operator_substitutions=(
+                            contract.exported_operator_substitutions
+                        ),
+                        exported_constant_substitutions=(
+                            contract.exported_constant_substitutions
+                        ),
+                        config_model_value_substitutions=(
+                            contract.config_model_value_substitutions
+                        ),
+                        config_scope_substitutions=(
+                            contract.config_scope_substitutions
+                        ),
+                        configured_behavior_substitutions=(
+                            contract.configured_behavior_substitutions
+                        ),
+                    ),
+                    encoding="utf-8",
+                )
+                sany = toolchain.sany(
+                    wrapper_file.name, work, timeout=min(60, timeout_seconds)
+                )
+                sany_ok = sany_succeeded(sany)
+                gate = {
+                    "sany": _process_summary(sany, passed=sany_ok),
+                    "tlc": None,
+                    "verdict": "infrastructure_error",
+                    "passed": False,
+                }
+                if sany_ok:
+                    tlc = toolchain.tlc(
+                        wrapper_file.name,
+                        work,
+                        cfg_name,
+                        timeout_seconds,
+                        workers=1,
+                        check_deadlocks=False,
+                    )
+                    gate["tlc"] = _gate_summary(tlc)
+                    gate["verdict"] = gate["tlc"]["verdict"]
+                    gate["passed"] = gate["verdict"] == "pass"
+                gates[gate_name] = gate
+
+    semantic_pass = all(gate["passed"] for gate in gates.values())
+    semantic_comparison_succeeded = all(
+        gate["verdict"] in {"pass", "semantic_mismatch"} for gate in gates.values()
+    )
+    return {
+        "schema_version": "1.0",
+        "kind": "bounded_bidirectional_semantic_refinement_prototype",
+        "diagnostic_only": True,
+        "official_pass": None,
+        "semantic_pass": semantic_pass if semantic_comparison_succeeded else None,
+        "semantic_equivalence_assessed": semantic_comparison_succeeded,
+        "task_id": task.task_id,
+        "contract": contract.model_dump(mode="json"),
+        "toolchain": attestation,
+        "finite_config": config_file.relative_to(root).as_posix(),
+        "comparison_method": (
+            "finite_observable_trace_language_inclusion"
+            if auxiliary_projection
+            else "shared_complete_state_monitor"
+        ),
+        "state_variables": {
+            "oracle": oracle_variables,
+            "candidate": candidate_variables,
+            "observable": contract.variables,
+        },
+        "gates": gates,
+        "limitations": [
+            "Auxiliary state is supported by finite full-graph exhaustion and exact powerset trace inclusion over the declared observable projection.",
+            "The verdict covers only finite, exhaustive safety behavior under the supplied TLC constants and optional source state constraints.",
+            "Safety predicates, liveness, fairness sensitivity, action coverage, mutants, robustness, and additional configurations remain separate gates.",
+            "A semantic pass from this prototype is necessary evidence, not an official benchmark pass.",
+        ],
+    }

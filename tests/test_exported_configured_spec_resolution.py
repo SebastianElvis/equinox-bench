@@ -17,13 +17,16 @@ RESOLVED = {
     "snapshot-isolation-key-value-store",
     "lamport-fast-mutual-exclusion",
     "boulangerie-model-checker",
+    "pingcap-resolved-ts",
     "dfinity-governance-ledger",
     "dfinity-sns-governance-ledger",
     "ccf-abstract-consensus",
     "bosco-byzantine-consensus",
+    "dijkstra-mutex-four-processors",
     "ringmaster-checkpoint-coordination",
     "crash-fault-folklore-broadcast",
     "lamport-clocked-mutual-exclusion",
+    "single-lane-bridge-coordination",
     "nonblocking-atomic-commit",
     "nonblocking-atomic-commit-state-model",
     "dijkstra-scholten-termination-checker",
@@ -44,32 +47,30 @@ def _module():
 
 
 def _probe(task_id: str) -> dict[str, object]:
-    audit = yaml.safe_load(
-        (ROOT / "registry/contract-scaffolding-audit.yaml").read_text()
+    audit = json.loads(
+        (
+            ROOT / "registry/exported-configured-spec-resolution-audit-v1.json"
+        ).read_text()
     )
     record = next(item for item in audit["tasks"] if item["task_id"] == task_id)
-    manifest_path = ROOT / record["manifest_path"]
-    manifest = yaml.safe_load(manifest_path.read_text())
-    config = next(
-        item for item in manifest["local_files"] if item.get("role") == "config"
-    )
     return {
         "task_id": task_id,
         "manifest_path": record["manifest_path"],
-        "package_path": manifest_path.parent.relative_to(ROOT).as_posix(),
-        "source_path": record["root"]["local_path"],
-        "source_sha256": record["root"]["sha256"],
-        "module_name": record["root"]["module_name"],
-        "constants": record["declared_surface"]["constants"],
-        "variables": record["declared_surface"]["variables"],
-        "config_local_path": config["local_path"],
-        "config_sha256": config["sha256"],
+        "package_path": record["package_path"],
+        "source_path": record["source_path"],
+        "source_sha256": record["source_sha256"],
+        "module_name": record["module_name"],
+        "constants": record["constants"],
+        "variables": record["variables"],
+        "config_local_path": record["config_local_path"],
+        "config_sha256": record["config_sha256"],
     }
 
 
 def test_resolves_the_exact_recurrent_exported_spec_family() -> None:
     module = _module()
     next_overrides = {
+        "pingcap-resolved-ts": "RTNext",
         "nonblocking-atomic-commit": "progNNB",
         "nonblocking-atomic-commit-state-model": "progN",
     }
@@ -80,7 +81,7 @@ def test_resolves_the_exact_recurrent_exported_spec_family() -> None:
         definition = evidence["specification_definition"]
         assert definition["mode"] == module.EXPORTED_CONFIGURED_SPEC_MODE
         assert definition["resolution"] == "transitive_unqualified_export"
-        assert definition["source_path"].startswith("breadth-tasks/")
+        assert definition["source_path"].startswith("tasks/")
         assert len(definition["source_sha256"]) == 64
         assert definition["export_path"]
         assert aliases["oracle_init_operator_path"]
@@ -192,7 +193,7 @@ def _synthetic_probe(
         }
     )
     manifest = {"local_files": files}
-    manifest_path = package / "breadth-task.yaml"
+    manifest_path = package / "task.yaml"
     manifest_path.write_text(yaml.safe_dump(manifest), encoding="utf-8")
     return (
         {

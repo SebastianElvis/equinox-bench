@@ -21,7 +21,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from tla_agent_bench.breadth_eval import (  # noqa: E402
+from tla_agent_bench.task_eval import (  # noqa: E402
     TLAPLUS_TOOLS_SHA256,
     TLAPLUS_TOOLS_VERSION,
 )
@@ -36,7 +36,7 @@ from tla_agent_bench.traces import (  # noqa: E402
 
 
 TASK_ID = "cactus-double-buffer"
-PACKAGE = ROOT / "breadth-tasks" / TASK_ID
+PACKAGE = ROOT / "tasks" / TASK_ID
 CORPUS = PACKAGE / "trace-corpus.yaml"
 AUDIT = PACKAGE / "trace-replay-audit.json"
 SOURCE = PACKAGE / "upstream/tla/double_buffer/original/double_buffer.tla"

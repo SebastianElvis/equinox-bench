@@ -6,8 +6,8 @@ from pathlib import Path
 
 import yaml
 
-from tla_agent_bench.breadth import validate_breadth_task
-from tla_agent_bench.breadth_semantic import ObservableSemanticContract
+from tla_agent_bench.intake import validate_intake_task
+from tla_agent_bench.task_semantic import ObservableSemanticContract
 from tla_agent_bench.io import load_model
 
 
@@ -45,8 +45,8 @@ def test_promoted_contracts_equal_complete_audited_source_declarations() -> None
     surface = load_script("surface_audit_for_promotion", SURFACE_SCRIPT)
 
     for task_id in TASK_IDS:
-        package = ROOT / "breadth-tasks" / task_id
-        task, validation = validate_breadth_task(package / "breadth-task.yaml")
+        package = ROOT / "tasks" / task_id
+        task, validation = validate_intake_task(package / "task.yaml")
         contract = load_model(
             package / "semantic-contract.yaml", ObservableSemanticContract
         )
@@ -67,7 +67,7 @@ def test_promoted_scopes_are_exact_committed_probe_constant_extractions() -> Non
     report = records(REPORT_PATH)
 
     for task_id in TASK_IDS:
-        package = ROOT / "breadth-tasks" / task_id
+        package = ROOT / "tasks" / task_id
         scope = (package / "semantic-small.cfg").read_text(encoding="utf-8")
 
         assert scope.strip() == report[task_id]["scope"]["constants_only"]

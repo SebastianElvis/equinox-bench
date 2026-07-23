@@ -1,0 +1,102 @@
+schema_version: '1.0'
+task_id: aiorwlock-current-production
+prompt_version: '1.0'
+split: dev
+domain: concurrent
+category: mutual_exclusion_locks
+difficulty: medium
+provenance:
+  source_id: aiorwlock
+  lineage: aiorwlock-reader-writer-lock
+  license: Apache-2.0
+  oracle_kind: artifact
+constants:
+  Task: nonempty finite set of task identifiers
+observable:
+  variables:
+  - name: RState
+    tla_type: Nat
+    description: Count of active read holds.
+  - name: WState
+    tla_type: 0..2
+    description: Count of active write holds. At most one task can hold write, and
+      one more can hold a downgraded write-then-read hold, so the count stays at or
+      below two.
+  - name: Lock
+    tla_type: '[Task -> {"Waiting","Read","Write","WriteRead","Finished"}]'
+    description: Per-task lock state.
+  actions:
+  - name: RAquire
+    parameters:
+    - t
+    description: Task t takes a read hold. This works when no task holds write, or
+      when t already holds write and adds a read hold.
+  - name: WAquire
+    parameters:
+    - t
+    description: Task t takes a write hold. This works only when no task holds read
+      or write.
+  - name: RRelease
+    parameters:
+    - t
+    description: Task t releases a read hold. A plain read hold finishes; a combined
+      write-then-read hold falls back to write.
+  - name: WRelease
+    parameters:
+    - t
+    description: Task t releases a write hold. A plain write hold finishes; a combined
+      write-then-read hold falls back to read.
+  - name: Finished
+    parameters: []
+    description: A stuttering step. It is enabled only when every task has finished.
+  required_operators:
+  - Init
+  - Next
+  - Spec
+  - TypeOK
+configurations:
+- id: small
+  config: public/small.cfg
+  kind: small
+  timeout_seconds: 60
+  max_states: 100000
+allowed_modules:
+- Naturals
+- Sequences
+- Integers
+- FiniteSets
+has_liveness: false
+has_fault_model: false
+multiphase: false
+curator_status: prompt_ready
+source:
+  repository: https://github.com/aio-libs/aiorwlock
+  commit: 62c1978c406fba5517b26f1b12d346b7579104c4
+  root: spec/aiorwlock.tla
+  configs:
+  - spec/aiorwlock.cfg
+  documents:
+  - README.rst
+  module_search_paths: []
+  license:
+    identifier: Apache-2.0
+    url: https://github.com/aio-libs/aiorwlock/blob/62c1978c406fba5517b26f1b12d346b7579104c4/LICENSE
+    upstream_path: LICENSE
+local_files:
+- role: license
+  upstream_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: fa99ee9d7727194a9f8994c67d1948dc42e8e00ab809fd4a47acfae119d11403
+- role: document
+  upstream_path: README.rst
+  local_path: upstream/README.rst
+  sha256: 096fc26b2d066e4b2e56b047c3c58c7231a0a0b8133baa53ae713c4bad047763
+- role: config
+  upstream_path: spec/aiorwlock.cfg
+  local_path: upstream/spec/aiorwlock.cfg
+  sha256: 648a758f3e5959e10b1694c5cec73d9de9d973baadbf97ef68d89d626e585633
+- role: root
+  upstream_path: spec/aiorwlock.tla
+  local_path: upstream/spec/aiorwlock.tla
+  sha256: 2f0e22ca1fae9428bee8395fae743844ee759938bc26332de64b2d776d942b83
+prompt_path: prompt.md

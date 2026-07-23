@@ -25,14 +25,14 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "bf32391486d915e70f7049027e2998136e1c5265b283569b81f4bd02141659fd",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": "high_confidence_declared_surface",
     "count": 1,
     "exclude_report": null,
     "exclude_report_sha256": null,
     "excluded_task_ids": [],
     "frozen_input": "registry/upstream-smaller-config-audit-v2.json",
-    "frozen_input_sha256": "4bdb3be5e71b301bf90e57bc3a0cec104b479287fe1ce4865e581bd8f81a0569",
+    "frozen_input_sha256": "72b1900785691707ae8dc21c33a98469faafd721919ec976adff825a353514a9",
     "frozen_task_ids": [
       "disruptor-mpmc"
     ],
@@ -72,23 +72,23 @@
         "reachable_extends_modules": [
           {
             "module": "Disruptor_MPMC",
-            "source_path": "breadth-tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
+            "source_path": "tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
             "source_sha256": "ebff2fba4a7abb11d299e1375f5e76aa937e30a862e89a1c655909ec236f4941"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "Disruptor_MPMC",
-            "source_path": "breadth-tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
+            "source_path": "tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
             "source_sha256": "ebff2fba4a7abb11d299e1375f5e76aa937e30a862e89a1c655909ec236f4941"
           },
           {
             "module": "RingBuffer",
-            "source_path": "breadth-tasks/disruptor-mpmc/upstream/specifications/Disruptor/RingBuffer.tla",
+            "source_path": "tasks/disruptor-mpmc/upstream/specifications/Disruptor/RingBuffer.tla",
             "source_sha256": "f60ddf3c9bcef2c38baaf02bbdb858c2596f6ebd2c4444c6071c0afb1f165dcc"
           }
         ],
-        "source_path": "breadth-tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
+        "source_path": "tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
         "source_sha256": "ebff2fba4a7abb11d299e1375f5e76aa937e30a862e89a1c655909ec236f4941"
       },
       "config_local_path": "upstream/specifications/Disruptor/Disruptor_MPMC_liveliness.cfg",
@@ -114,13 +114,13 @@
         "module_closure": [
           {
             "bytes": 9143,
-            "local_path": "breadth-tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
+            "local_path": "tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
             "module": "Disruptor_MPMC",
             "sha256": "ebff2fba4a7abb11d299e1375f5e76aa937e30a862e89a1c655909ec236f4941"
           },
           {
             "bytes": 3762,
-            "local_path": "breadth-tasks/disruptor-mpmc/upstream/specifications/Disruptor/RingBuffer.tla",
+            "local_path": "tasks/disruptor-mpmc/upstream/specifications/Disruptor/RingBuffer.tla",
             "module": "RingBuffer",
             "sha256": "f60ddf3c9bcef2c38baaf02bbdb858c2596f6ebd2c4444c6071c0afb1f165dcc"
           }
@@ -134,7 +134,7 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 169,
-            "source_path": "breadth-tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
+            "source_path": "tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
             "source_sha256": "ebff2fba4a7abb11d299e1375f5e76aa937e30a862e89a1c655909ec236f4941",
             "source_text": "Init =="
           },
@@ -146,14 +146,14 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 178,
-            "source_path": "breadth-tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
+            "source_path": "tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
             "source_sha256": "ebff2fba4a7abb11d299e1375f5e76aa937e30a862e89a1c655909ec236f4941",
             "source_text": "Next =="
           }
         },
         "root": {
           "module": "Disruptor_MPMC",
-          "source_path": "breadth-tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
+          "source_path": "tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
           "source_sha256": "ebff2fba4a7abb11d299e1375f5e76aa937e30a862e89a1c655909ec236f4941"
         },
         "specification_definition": {
@@ -217,7 +217,7 @@
       },
       "inherited_constant_bindings": {},
       "inherited_variable_bindings": {},
-      "manifest_path": "breadth-tasks/disruptor-mpmc/breadth-task.yaml",
+      "manifest_path": "tasks/disruptor-mpmc/task.yaml",
       "module_name": "Disruptor_MPMC",
       "nullary_operator_overrides": {},
       "official_pass": null,
@@ -228,7 +228,7 @@
       "oracle_next_operator_path": [
         "Next"
       ],
-      "package_path": "breadth-tasks/disruptor-mpmc",
+      "package_path": "tasks/disruptor-mpmc",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n    MaxPublished = 10\n    Writers = { w1, w2 }\n    Readers = { r1, r2 }\n    Size = 4\n    NULL = NULL",
@@ -241,7 +241,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 9143,
-      "source_path": "breadth-tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
+      "source_path": "tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
       "source_sha256": "ebff2fba4a7abb11d299e1375f5e76aa937e30a862e89a1c655909ec236f4941",
       "task_id": "disruptor-mpmc",
       "toolchain": {

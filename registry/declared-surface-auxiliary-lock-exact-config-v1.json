@@ -26,7 +26,7 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "cc08528730af478b6a287cb5cda8341fac73366930ac23057dfedb78ed1bad26",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": "high_confidence_declared_surface",
     "count": 1,
     "exclude_report": null,
@@ -34,7 +34,7 @@
     "excluded_task_ids": [],
     "explicit_task_ids": null,
     "frozen_input": "registry/declared-surface-gold-probe-smallest10.json",
-    "frozen_input_sha256": "e8cc1e767f2872f24f30590ca9bf971b1b101a1f4842ed3921a5486f0186f743",
+    "frozen_input_sha256": "1efb3ba3f5d48da80c35691d29dfddec794e07ba23f87323e94ebe71389e3088",
     "frozen_task_ids": [
       "auxiliary-variable-lock"
     ],
@@ -74,7 +74,7 @@
         "direct_local_modules": [
           {
             "module": "TLAPS",
-            "source_path": "breadth-tasks/auxiliary-variable-lock/upstream/external/tlapm-library/library/TLAPS.tla",
+            "source_path": "tasks/auxiliary-variable-lock/upstream/external/tlapm-library/library/TLAPS.tla",
             "source_sha256": "5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563"
           }
         ],
@@ -82,28 +82,28 @@
         "reachable_extends_modules": [
           {
             "module": "Lock",
-            "source_path": "breadth-tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla",
+            "source_path": "tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla",
             "source_sha256": "f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f"
           },
           {
             "module": "TLAPS",
-            "source_path": "breadth-tasks/auxiliary-variable-lock/upstream/external/tlapm-library/library/TLAPS.tla",
+            "source_path": "tasks/auxiliary-variable-lock/upstream/external/tlapm-library/library/TLAPS.tla",
             "source_sha256": "5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "TLAPS",
-            "source_path": "breadth-tasks/auxiliary-variable-lock/upstream/external/tlapm-library/library/TLAPS.tla",
+            "source_path": "tasks/auxiliary-variable-lock/upstream/external/tlapm-library/library/TLAPS.tla",
             "source_sha256": "5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563"
           },
           {
             "module": "Lock",
-            "source_path": "breadth-tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla",
+            "source_path": "tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla",
             "source_sha256": "f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f"
           }
         ],
-        "source_path": "breadth-tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla",
+        "source_path": "tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla",
         "source_sha256": "f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f"
       },
       "config_local_path": "upstream/specifications/locks_auxiliary_vars/Lock.cfg",
@@ -129,13 +129,13 @@
         "module_closure": [
           {
             "bytes": 3158,
-            "local_path": "breadth-tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla",
+            "local_path": "tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla",
             "module": "Lock",
             "sha256": "f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f"
           },
           {
             "bytes": 24588,
-            "local_path": "breadth-tasks/auxiliary-variable-lock/upstream/external/tlapm-library/library/TLAPS.tla",
+            "local_path": "tasks/auxiliary-variable-lock/upstream/external/tlapm-library/library/TLAPS.tla",
             "module": "TLAPS",
             "sha256": "5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563"
           }
@@ -149,7 +149,7 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 40,
-            "source_path": "breadth-tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla",
+            "source_path": "tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla",
             "source_sha256": "f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f",
             "source_text": "Init == (* Global variables *)"
           },
@@ -161,14 +161,14 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 65,
-            "source_path": "breadth-tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla",
+            "source_path": "tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla",
             "source_sha256": "f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f",
             "source_text": "Next == (\\E self \\in 1..2: proc(self))"
           }
         },
         "root": {
           "module": "Lock",
-          "source_path": "breadth-tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla",
+          "source_path": "tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla",
           "source_sha256": "f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f"
         },
         "specification_definition": {
@@ -210,7 +210,7 @@
       },
       "inherited_constant_bindings": {},
       "inherited_variable_bindings": {},
-      "manifest_path": "breadth-tasks/auxiliary-variable-lock/breadth-task.yaml",
+      "manifest_path": "tasks/auxiliary-variable-lock/task.yaml",
       "module_name": "Lock",
       "module_scoped_operator_overrides": {},
       "nullary_operator_overrides": {},
@@ -221,7 +221,7 @@
       "oracle_next_operator_path": [
         "Next"
       ],
-      "package_path": "breadth-tasks/auxiliary-variable-lock",
+      "package_path": "tasks/auxiliary-variable-lock",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "",
@@ -234,7 +234,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 3158,
-      "source_path": "breadth-tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla",
+      "source_path": "tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla",
       "source_sha256": "f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f",
       "task_id": "auxiliary-variable-lock",
       "toolchain": {

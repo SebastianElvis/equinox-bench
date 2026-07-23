@@ -25,7 +25,7 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "8c68088b6a7730a148b438d020dc1d03ba4e213f42dde395f8d80c1e59425a79",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": "high_confidence_declared_surface",
     "count": 2,
     "exclude_report": null,
@@ -101,15 +101,15 @@
         },
         "root": {
           "module": "Lease",
-          "source_path": "breadth-tasks/dfinity-file-based-lease/upstream/tla/file_based_lease/Lease.tla",
+          "source_path": "tasks/dfinity-file-based-lease/upstream/tla/file_based_lease/Lease.tla",
           "source_sha256": "5e45be94ae27630b508101c1505a40525e6d3e1590e76f85457ef60418b2fba4"
         }
       },
-      "manifest_path": "breadth-tasks/dfinity-file-based-lease/breadth-task.yaml",
+      "manifest_path": "tasks/dfinity-file-based-lease/task.yaml",
       "module_name": "Lease",
       "official_pass": null,
       "operator_export_candidate_rank": 1,
-      "package_path": "breadth-tasks/dfinity-file-based-lease",
+      "package_path": "tasks/dfinity-file-based-lease",
       "scope": {
         "constants_only": "CONSTANTS\n    PROCESSES = {P1, P2, P3, P4, P5, P6}\n    MARK_EXPIRED_ID = MARK_EXPIRED_ID",
         "constants_only_sha256": "36a4d992e47eb31fc413c3f82b493fefb4274ee165fc06a2e8b03bd3a1c2ece5",
@@ -121,7 +121,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 10252,
-      "source_path": "breadth-tasks/dfinity-file-based-lease/upstream/tla/file_based_lease/Lease.tla",
+      "source_path": "tasks/dfinity-file-based-lease/upstream/tla/file_based_lease/Lease.tla",
       "source_sha256": "5e45be94ae27630b508101c1505a40525e6d3e1590e76f85457ef60418b2fba4",
       "task_id": "dfinity-file-based-lease",
       "toolchain": {
@@ -199,15 +199,15 @@
         },
         "root": {
           "module": "Swap",
-          "source_path": "breadth-tasks/dfinity-sns-swap/upstream/tla/sns-swap/Swap.tla",
+          "source_path": "tasks/dfinity-sns-swap/upstream/tla/sns-swap/Swap.tla",
           "source_sha256": "3b393556ce1e320585d21561e6c876dedbb9dfccacdc0bbfd45098ada5b493d8"
         }
       },
-      "manifest_path": "breadth-tasks/dfinity-sns-swap/breadth-task.yaml",
+      "manifest_path": "tasks/dfinity-sns-swap/task.yaml",
       "module_name": "Swap",
       "official_pass": null,
       "operator_export_candidate_rank": 2,
-      "package_path": "breadth-tasks/dfinity-sns-swap",
+      "package_path": "tasks/dfinity-sns-swap",
       "scope": {
         "constants_only": "CONSTANT defaultInitValue = defaultInitValue\n\\* Add statements after this line.\n\nCONSTANT \n    USERS = { u1, u2 }\n    MAX_REFUND_AMOUNT = 1\n    INITIAL_PER_USER_BALANCE = 2\n    OPEN = OPEN\n    ABORTED = ABORTED\n    COMMITTED = COMMITTED\n    SWAP_PRINCIPAL = SWAP_PRINCIPAL\n    GOVERNANCE_PRINCIPAL = GOVERNANCE_PRINCIPAL\n\n    PIDS_REFRESH_BUYER_TOKEN = { PID_REFRESH_BUYER_TOKEN_1 }\n    PIDS_FINALIZE = { PID_FINALIZE_1, PID_FINALIZE_2 }\n    PIDS_REFUND_ICP = { PID_REFUND_ICP_1 }\n    PID_ICP_LEDGER = PID_ICP_LEDGER\n    PID_SNS_LEDGER = PID_SNS_LEDGER\n    PID_COMMIT = PID_COMMIT\n    PID_ABORT = PID_ABORT\n    PID_ICP_USER_TRANSFER = PID_ICP_USER_TRANSFER\n    PID_ICP_LEDGER_ERROR = PID_ICP_LEDGER_ERROR\n    PID_SNS_LEDGER_ERROR = PID_SNS_LEDGER_ERROR",
         "constants_only_sha256": "5ac7209436975f343d4d5ecae162619a5bfe398c91e535114bc23718b0782415",
@@ -219,7 +219,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 49232,
-      "source_path": "breadth-tasks/dfinity-sns-swap/upstream/tla/sns-swap/Swap.tla",
+      "source_path": "tasks/dfinity-sns-swap/upstream/tla/sns-swap/Swap.tla",
       "source_sha256": "3b393556ce1e320585d21561e6c876dedbb9dfccacdc0bbfd45098ada5b493d8",
       "task_id": "dfinity-sns-swap",
       "toolchain": {

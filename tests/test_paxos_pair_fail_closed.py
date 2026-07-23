@@ -36,7 +36,7 @@ def _sha256(path: Path) -> str:
 
 def test_exact_paxos_probes_timeout_and_fail_closed() -> None:
     for task_id, expected in EXPECTED.items():
-        task = ROOT / "breadth-tasks" / task_id
+        task = ROOT / "tasks" / task_id
         report = json.loads(
             (task / "exact-source-probe.json").read_text(encoding="utf-8")
         )

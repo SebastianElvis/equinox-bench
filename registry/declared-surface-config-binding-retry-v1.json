@@ -19,14 +19,14 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "9fe342f55ff67aff061c45f0ea0026cb974e9a6b5ad5e873c283f0c2dd80540c",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": "high_confidence_declared_surface",
     "count": 3,
     "exclude_report": null,
     "exclude_report_sha256": null,
     "excluded_task_ids": [],
     "frozen_input": "registry/declared-surface-gold-probe-smallest7-v6.json",
-    "frozen_input_sha256": "91dce10b5b07816aca9a3dce267bf78045580e7af7e711c300be2876d3bfbeed",
+    "frozen_input_sha256": "edc179b1ac3bec9e41887c5438be087c7773ed14f42577534b8260a1dc81e9b1",
     "frozen_task_ids": [
       "pingcap-distributed-transaction",
       "bookkeeper-ledger-recovery",
@@ -62,7 +62,7 @@
             "config_text": "c1 = c1",
             "declaration_line": 5,
             "declaration_module": "Test1",
-            "declaration_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test1.tla",
+            "declaration_path": "tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test1.tla",
             "declaration_text": "CONSTANT c1, c2, c3",
             "kind": "config_scope_model_value",
             "name": "c1"
@@ -74,7 +74,7 @@
             "config_text": "c2 = c2",
             "declaration_line": 5,
             "declaration_module": "Test1",
-            "declaration_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test1.tla",
+            "declaration_path": "tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test1.tla",
             "declaration_text": "CONSTANT c1, c2, c3",
             "kind": "config_scope_model_value",
             "name": "c2"
@@ -86,7 +86,7 @@
             "config_text": "c3 = c3",
             "declaration_line": 5,
             "declaration_module": "Test1",
-            "declaration_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test1.tla",
+            "declaration_path": "tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test1.tla",
             "declaration_text": "CONSTANT c1, c2, c3",
             "kind": "config_scope_model_value",
             "name": "c3"
@@ -98,7 +98,7 @@
             "config_text": "k1 = k1",
             "declaration_line": 4,
             "declaration_module": "Test1",
-            "declaration_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test1.tla",
+            "declaration_path": "tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test1.tla",
             "declaration_text": "CONSTANT k1, k2",
             "kind": "config_scope_model_value",
             "name": "k1"
@@ -110,7 +110,7 @@
             "config_text": "k2 = k2",
             "declaration_line": 4,
             "declaration_module": "Test1",
-            "declaration_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test1.tla",
+            "declaration_path": "tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test1.tla",
             "declaration_text": "CONSTANT k1, k2",
             "kind": "config_scope_model_value",
             "name": "k2"
@@ -186,7 +186,7 @@
               "source_text": "PessimisticClient == {c1, c2}"
             }
           ],
-          "source_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test1.tla",
+          "source_path": "tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test1.tla",
           "source_sha256": "b20e6b4f545ad276c10bd932f561bdaafb8254411dca04147fa90b51d7cd3f49",
           "stateless": true
         },
@@ -196,26 +196,19 @@
         "scanned_local_modules": [
           {
             "module": "DistributedTransaction",
-            "source_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla",
+            "source_path": "tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla",
             "source_sha256": "19ce09ec5c10fff030ebdfa92bc9b049a86dc02aceddcbbf345640124a32c9ba"
           },
           {
             "module": "Test1",
-            "source_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test1.tla",
+            "source_path": "tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test1.tla",
             "source_sha256": "b20e6b4f545ad276c10bd932f561bdaafb8254411dca04147fa90b51d7cd3f49"
           }
         ],
-        "source_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla",
+        "source_path": "tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla",
         "source_sha256": "19ce09ec5c10fff030ebdfa92bc9b049a86dc02aceddcbbf345640124a32c9ba"
       },
       "config_local_path": "upstream/DistributedTransaction/Test1.cfg",
-      "config_model_values": {
-        "c1": "c1",
-        "c2": "c2",
-        "c3": "c3",
-        "k1": "k1",
-        "k2": "k2"
-      },
       "config_model_value_substitutions": {
         "CLIENT_PRIMARY": "ClientPrimary",
         "CLIENT_READ_KEY": "ClientReadKeys",
@@ -223,6 +216,13 @@
         "KEY": "Keys",
         "OPTIMISTIC_CLIENT": "OptimistiicClient",
         "PESSIMISTIC_CLIENT": "PessimisticClient"
+      },
+      "config_model_values": {
+        "c1": "c1",
+        "c2": "c2",
+        "c3": "c3",
+        "k1": "k1",
+        "k2": "k2"
       },
       "config_scope_constants": [
         "c1",
@@ -294,10 +294,10 @@
       },
       "inherited_constant_bindings": {},
       "inherited_variable_bindings": {},
-      "manifest_path": "breadth-tasks/pingcap-distributed-transaction/breadth-task.yaml",
+      "manifest_path": "tasks/pingcap-distributed-transaction/task.yaml",
       "module_name": "DistributedTransaction",
       "official_pass": null,
-      "package_path": "breadth-tasks/pingcap-distributed-transaction",
+      "package_path": "tasks/pingcap-distributed-transaction",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANT\n  k1 = k1\n  k2 = k2\n  c1 = c1\n  c2 = c2\n  c3 = c3\n\nCONSTANT\n  KEY <- Keys\n  OPTIMISTIC_CLIENT <- OptimistiicClient\n  PESSIMISTIC_CLIENT <- PessimisticClient\n  CLIENT_READ_KEY <- ClientReadKeys\n  CLIENT_WRITE_KEY <- ClientWriteKeys\n  CLIENT_PRIMARY <- ClientPrimary",
@@ -310,7 +310,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 43222,
-      "source_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla",
+      "source_path": "tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla",
       "source_sha256": "19ce09ec5c10fff030ebdfa92bc9b049a86dc02aceddcbbf345640124a32c9ba",
       "task_id": "pingcap-distributed-transaction",
       "toolchain": {
@@ -341,7 +341,7 @@
             "config_text": "AddEntryRequestMessage = AddEntryRequestMessage",
             "declaration_line": 4,
             "declaration_module": "MessagePassing",
-            "declaration_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
+            "declaration_path": "tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
             "declaration_text": "CONSTANTS AddEntryRequestMessage,",
             "kind": "directly_extended_constant",
             "name": "AddEntryRequestMessage"
@@ -352,7 +352,7 @@
             "config_text": "AddEntryResponseMessage = AddEntryResponseMessage",
             "declaration_line": 4,
             "declaration_module": "MessagePassing",
-            "declaration_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
+            "declaration_path": "tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
             "declaration_text": "CONSTANTS AddEntryRequestMessage,",
             "kind": "directly_extended_constant",
             "name": "AddEntryResponseMessage"
@@ -363,7 +363,7 @@
             "config_text": "FenceRequestMessage = FenceRequestMessage",
             "declaration_line": 4,
             "declaration_module": "MessagePassing",
-            "declaration_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
+            "declaration_path": "tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
             "declaration_text": "CONSTANTS AddEntryRequestMessage,",
             "kind": "directly_extended_constant",
             "name": "FenceRequestMessage"
@@ -374,7 +374,7 @@
             "config_text": "FenceResponseMessage = FenceResponseMessage",
             "declaration_line": 4,
             "declaration_module": "MessagePassing",
-            "declaration_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
+            "declaration_path": "tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
             "declaration_text": "CONSTANTS AddEntryRequestMessage,",
             "kind": "directly_extended_constant",
             "name": "FenceResponseMessage"
@@ -385,7 +385,7 @@
             "config_text": "ReadRequestMessage = ReadRequestMessage",
             "declaration_line": 4,
             "declaration_module": "MessagePassing",
-            "declaration_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
+            "declaration_path": "tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
             "declaration_text": "CONSTANTS AddEntryRequestMessage,",
             "kind": "directly_extended_constant",
             "name": "ReadRequestMessage"
@@ -396,7 +396,7 @@
             "config_text": "ReadResponseMessage = ReadResponseMessage",
             "declaration_line": 4,
             "declaration_module": "MessagePassing",
-            "declaration_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
+            "declaration_path": "tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
             "declaration_text": "CONSTANTS AddEntryRequestMessage,",
             "kind": "directly_extended_constant",
             "name": "ReadResponseMessage"
@@ -405,7 +405,7 @@
             "assigned_value": "messages",
             "declaration_line": 11,
             "declaration_module": "MessagePassing",
-            "declaration_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
+            "declaration_path": "tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
             "declaration_text": "VARIABLES messages",
             "kind": "directly_extended_variable",
             "name": "messages"
@@ -416,17 +416,17 @@
         "direct_local_modules": [
           {
             "module": "MessagePassing",
-            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
+            "source_path": "tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
             "source_sha256": "640d7f5eba85b3f4afd952024f307679f87776fed31ea51b0eaa6e76f728e3cb"
           },
           {
             "module": "FiniteSetsExt",
-            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "source_path": "tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/FiniteSetsExt.tla",
             "source_sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
           },
           {
             "module": "SequencesExt",
-            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/SequencesExt.tla",
+            "source_path": "tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/SequencesExt.tla",
             "source_sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
           }
         ],
@@ -434,36 +434,36 @@
         "scanned_local_modules": [
           {
             "module": "BookKeeperProtocol",
-            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/BookKeeperProtocol.tla",
+            "source_path": "tasks/bookkeeper-ledger-recovery/upstream/BookKeeperProtocol.tla",
             "source_sha256": "c0576516d5e92977d103cfaec9d21b4c72ee578c34408930c2b576c7abdbe8db"
           },
           {
             "module": "MessagePassing",
-            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
+            "source_path": "tasks/bookkeeper-ledger-recovery/upstream/MessagePassing.tla",
             "source_sha256": "640d7f5eba85b3f4afd952024f307679f87776fed31ea51b0eaa6e76f728e3cb"
           },
           {
             "module": "FiniteSetsExt",
-            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "source_path": "tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/FiniteSetsExt.tla",
             "source_sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
           },
           {
             "module": "Folds",
-            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/Folds.tla",
+            "source_path": "tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/Folds.tla",
             "source_sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
           },
           {
             "module": "Functions",
-            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/Functions.tla",
+            "source_path": "tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/Functions.tla",
             "source_sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
           },
           {
             "module": "SequencesExt",
-            "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/SequencesExt.tla",
+            "source_path": "tasks/bookkeeper-ledger-recovery/upstream/external/community-modules/modules/SequencesExt.tla",
             "source_sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
           }
         ],
-        "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/BookKeeperProtocol.tla",
+        "source_path": "tasks/bookkeeper-ledger-recovery/upstream/BookKeeperProtocol.tla",
         "source_sha256": "c0576516d5e92977d103cfaec9d21b4c72ee578c34408930c2b576c7abdbe8db"
       },
       "config_local_path": "upstream/BookKeeperProtocol.cfg",
@@ -548,10 +548,10 @@
       "inherited_variable_bindings": {
         "messages": "messages"
       },
-      "manifest_path": "breadth-tasks/bookkeeper-ledger-recovery/breadth-task.yaml",
+      "manifest_path": "tasks/bookkeeper-ledger-recovery/task.yaml",
       "module_name": "BookKeeperProtocol",
       "official_pass": null,
-      "package_path": "breadth-tasks/bookkeeper-ledger-recovery",
+      "package_path": "tasks/bookkeeper-ledger-recovery",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n    Bookies = {b1, b2, b3, b4}\n    Clients = {c1, c2}\n    WriteQuorum = 3\n    AckQuorum = 2\n    SendLimit = 1\n    InflightLimit = 1\n\nCONSTANTS\n    AddEntryRequestMessage = AddEntryRequestMessage\n    AddEntryResponseMessage = AddEntryResponseMessage\n    FenceRequestMessage = FenceRequestMessage\n    FenceResponseMessage = FenceResponseMessage\n    ReadRequestMessage = ReadRequestMessage\n    ReadResponseMessage = ReadResponseMessage\n    STATUS_OPEN = STATUS_OPEN\n    STATUS_CLOSED = STATUS_CLOSED\n    STATUS_IN_RECOVERY = STATUS_IN_RECOVERY\n    CLIENT_WITHDRAWN = CLIENT_WITHDRAWN\n    RECOVERY_ABORTED = RECOVERY_ABORTED\n    NeedMoreResponses = NeedMoreResponses\n    Nil = Nil\n    NoSuchEntry = NoSuchEntry\n    Unknown = Unknown\n    OK = OK",
@@ -564,7 +564,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 54021,
-      "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/BookKeeperProtocol.tla",
+      "source_path": "tasks/bookkeeper-ledger-recovery/upstream/BookKeeperProtocol.tla",
       "source_sha256": "c0576516d5e92977d103cfaec9d21b4c72ee578c34408930c2b576c7abdbe8db",
       "task_id": "bookkeeper-ledger-recovery",
       "toolchain": {
@@ -627,22 +627,22 @@
         "direct_local_modules": [
           {
             "module": "FiniteSetsExt",
-            "source_path": "breadth-tasks/dfinity-ckbtc/upstream/tla/ledger-archive/FiniteSetsExt.tla",
+            "source_path": "tasks/dfinity-ckbtc/upstream/tla/ledger-archive/FiniteSetsExt.tla",
             "source_sha256": "934d904da22191cabced82cff7343013b4472f77d60e498590203800d3abdd54"
           },
           {
             "module": "SequencesExt",
-            "source_path": "breadth-tasks/dfinity-ckbtc/upstream/tla/ledger-archive/SequencesExt.tla",
+            "source_path": "tasks/dfinity-ckbtc/upstream/tla/ledger-archive/SequencesExt.tla",
             "source_sha256": "5fb2e7442092115dcf7c1b6414dd3de92787cd324fea1fef3bbc0d410de2d6a7"
           },
           {
             "module": "Functions",
-            "source_path": "breadth-tasks/dfinity-ckbtc/upstream/tla/ledger-archive/Functions.tla",
+            "source_path": "tasks/dfinity-ckbtc/upstream/tla/ledger-archive/Functions.tla",
             "source_sha256": "f011ab68a14e2c7f5af19c69a7d9005a4dbb8b953653c9d10c590c28b4837c20"
           },
           {
             "module": "TLA_Hash",
-            "source_path": "breadth-tasks/dfinity-ckbtc/upstream/tla/ckbtc/TLA_Hash.tla",
+            "source_path": "tasks/dfinity-ckbtc/upstream/tla/ckbtc/TLA_Hash.tla",
             "source_sha256": "a60fba2b73a68435eb9cce63e401c3156457c657572876015c89916743827b55"
           }
         ],
@@ -658,42 +658,42 @@
               ]
             }
           ],
-          "source_path": "breadth-tasks/dfinity-ckbtc/upstream/tla/ckbtc/Ck_BTC.tla",
+          "source_path": "tasks/dfinity-ckbtc/upstream/tla/ckbtc/Ck_BTC.tla",
           "source_sha256": "e006f4208406d4b61fec5fe6396ca6e15b76184a9e4c659dc3fd4e7e75736791"
         },
         "scanned_local_modules": [
           {
             "module": "Ck_BTC",
-            "source_path": "breadth-tasks/dfinity-ckbtc/upstream/tla/ckbtc/Ck_BTC.tla",
+            "source_path": "tasks/dfinity-ckbtc/upstream/tla/ckbtc/Ck_BTC.tla",
             "source_sha256": "e006f4208406d4b61fec5fe6396ca6e15b76184a9e4c659dc3fd4e7e75736791"
           },
           {
             "module": "TLA_Hash",
-            "source_path": "breadth-tasks/dfinity-ckbtc/upstream/tla/ckbtc/TLA_Hash.tla",
+            "source_path": "tasks/dfinity-ckbtc/upstream/tla/ckbtc/TLA_Hash.tla",
             "source_sha256": "a60fba2b73a68435eb9cce63e401c3156457c657572876015c89916743827b55"
           },
           {
             "module": "FiniteSetsExt",
-            "source_path": "breadth-tasks/dfinity-ckbtc/upstream/tla/ledger-archive/FiniteSetsExt.tla",
+            "source_path": "tasks/dfinity-ckbtc/upstream/tla/ledger-archive/FiniteSetsExt.tla",
             "source_sha256": "934d904da22191cabced82cff7343013b4472f77d60e498590203800d3abdd54"
           },
           {
             "module": "Folds",
-            "source_path": "breadth-tasks/dfinity-ckbtc/upstream/tla/ledger-archive/Folds.tla",
+            "source_path": "tasks/dfinity-ckbtc/upstream/tla/ledger-archive/Folds.tla",
             "source_sha256": "96e23360c9a51dd3fa0304e9496fc398ebee8b6b115f81fc8387e6d70af99506"
           },
           {
             "module": "Functions",
-            "source_path": "breadth-tasks/dfinity-ckbtc/upstream/tla/ledger-archive/Functions.tla",
+            "source_path": "tasks/dfinity-ckbtc/upstream/tla/ledger-archive/Functions.tla",
             "source_sha256": "f011ab68a14e2c7f5af19c69a7d9005a4dbb8b953653c9d10c590c28b4837c20"
           },
           {
             "module": "SequencesExt",
-            "source_path": "breadth-tasks/dfinity-ckbtc/upstream/tla/ledger-archive/SequencesExt.tla",
+            "source_path": "tasks/dfinity-ckbtc/upstream/tla/ledger-archive/SequencesExt.tla",
             "source_sha256": "5fb2e7442092115dcf7c1b6414dd3de92787cd324fea1fef3bbc0d410de2d6a7"
           }
         ],
-        "source_path": "breadth-tasks/dfinity-ckbtc/upstream/tla/ckbtc/Ck_BTC.tla",
+        "source_path": "tasks/dfinity-ckbtc/upstream/tla/ckbtc/Ck_BTC.tla",
         "source_sha256": "e006f4208406d4b61fec5fe6396ca6e15b76184a9e4c659dc3fd4e7e75736791"
       },
       "config_local_path": "upstream/tla/ckbtc/Ck_BTC.cfg",
@@ -774,10 +774,10 @@
       },
       "inherited_constant_bindings": {},
       "inherited_variable_bindings": {},
-      "manifest_path": "breadth-tasks/dfinity-ckbtc/breadth-task.yaml",
+      "manifest_path": "tasks/dfinity-ckbtc/task.yaml",
       "module_name": "Ck_BTC",
       "official_pass": null,
-      "package_path": "breadth-tasks/dfinity-ckbtc",
+      "package_path": "tasks/dfinity-ckbtc",
       "parameterized_constant_arities": {
         "BTC_TO_WITHDRAWAL": 1
       },
@@ -792,7 +792,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 84468,
-      "source_path": "breadth-tasks/dfinity-ckbtc/upstream/tla/ckbtc/Ck_BTC.tla",
+      "source_path": "tasks/dfinity-ckbtc/upstream/tla/ckbtc/Ck_BTC.tla",
       "source_sha256": "e006f4208406d4b61fec5fe6396ca6e15b76184a9e4c659dc3fd4e7e75736791",
       "task_id": "dfinity-ckbtc",
       "toolchain": {

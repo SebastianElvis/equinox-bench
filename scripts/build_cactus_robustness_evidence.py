@@ -13,9 +13,9 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 TASK_ID = "cactus-double-buffer"
-PACKAGE = ROOT / "breadth-tasks" / TASK_ID
+PACKAGE = ROOT / "tasks" / TASK_ID
 BASIS = PACKAGE / "projected-trace-basis.json"
-MANIFEST = PACKAGE / "breadth-task.yaml"
+MANIFEST = PACKAGE / "task.yaml"
 SOURCE_MODULE = PACKAGE / "upstream/tla/double_buffer/original/double_buffer.tla"
 SOURCE_CONFIG = PACKAGE / "upstream/tla/double_buffer/original/double_buffer.cfg"
 OUTPUT = PACKAGE / "robustness-evidence.json"

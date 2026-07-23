@@ -6,7 +6,7 @@ from pathlib import Path
 import jsonschema
 import yaml
 
-from tla_agent_bench.breadth import validate_breadth_task
+from tla_agent_bench.intake import validate_intake_task
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -74,8 +74,8 @@ def test_historical_audit_covers_the_current_blocked_set() -> None:
 def test_recovered_dossiers_and_manifests_are_hash_closed() -> None:
     schema = _load(SCHEMA_PATH)
     for task_id in sorted(RECOVERED):
-        package = ROOT / "breadth-tasks" / task_id
-        _, validation = validate_breadth_task(package / "breadth-task.yaml")
+        package = ROOT / "tasks" / task_id
+        _, validation = validate_intake_task(package / "task.yaml")
         assert validation["valid"] is True
 
         dossier = _load(package / "finite-evaluation-dossier.yaml")
@@ -92,7 +92,7 @@ def test_recovered_artifacts_are_exactly_linked_and_not_promoted() -> None:
     for item in audit["recoveries"]:
         assert item["url"].startswith("https://")
         assert len(item["sha256"]) == 64
-        package = ROOT / "breadth-tasks" / item["task_id"]
+        package = ROOT / "tasks" / item["task_id"]
         assert not (package / "semantic-contract.yaml").exists()
 
     by_id = {item["task_id"]: item for item in audit["recoveries"]}
@@ -114,9 +114,9 @@ def test_negative_audit_does_not_smuggle_adjacent_semantics() -> None:
 
     for task_id in sorted(NEGATIVE):
         manifest = _load(
-            ROOT / "breadth-tasks" / task_id / "breadth-task.yaml"
+            ROOT / "tasks" / task_id / "task.yaml"
         )
         assert manifest["source"]["configs"] == []
         assert not (
-            ROOT / "breadth-tasks" / task_id / "finite-evaluation-dossier.yaml"
+            ROOT / "tasks" / task_id / "finite-evaluation-dossier.yaml"
         ).exists()

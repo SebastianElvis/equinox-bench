@@ -1,0 +1,84 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  generator: scripts/build_finite_evaluation_dossiers.py
+  no_new_execution: true
+task_id: lamport-bakery-model-checker
+evidence:
+  manifest:
+    path: tasks/lamport-bakery-model-checker/task.yaml
+    sha256: 5280ed852d87483225d554c7e53ecf2433bd74389ea21870dd7e0ead8656bf0c
+  semantic_contract:
+    path: tasks/lamport-bakery-model-checker/semantic-contract.yaml
+    sha256: 2661adce3c3919b719e3b89b7b562e9b6ddb01239a650d9a94780b8efa10ed98
+  semantic_small_config:
+    path: tasks/lamport-bakery-model-checker/semantic-small.cfg
+    sha256: de2f29f183554a38e619d0d0136b46ab65c4d4e892ab1cf4fbc413557b8d6f27
+  gold_report:
+    path: registry/declared-surface-sany-export-binding-retry-v2.json
+    sha256: c111563911c0cbea6475a746829875cb3e260888dc607c2316693c6837484eed
+    probe_version: declared-surface-sany-export-binding-retry-v2
+upstream:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/Bakery-Boulangerie/MCBakery.tla
+  selected_config: specifications/Bakery-Boulangerie/MCBakery.cfg
+  artifact_files:
+  - role: license
+    path: tasks/lamport-bakery-model-checker/upstream/LICENSE.md
+    upstream_path: LICENSE.md
+    sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+  - role: dependency
+    path: tasks/lamport-bakery-model-checker/upstream/specifications/Bakery-Boulangerie/Bakery.tla
+    upstream_path: specifications/Bakery-Boulangerie/Bakery.tla
+    sha256: 3b2a3f370e5f0fde8660b3ef09932d579c9bd2ccd249a5ce2304007bf24da8d5
+  - role: config
+    path: tasks/lamport-bakery-model-checker/upstream/specifications/Bakery-Boulangerie/MCBakery.cfg
+    upstream_path: specifications/Bakery-Boulangerie/MCBakery.cfg
+    sha256: 27204f5e0a0a6dc62748f1148d7aa65ed0a8d7e1cb0bf9daf59beee57246c8f5
+  - role: root
+    path: tasks/lamport-bakery-model-checker/upstream/specifications/Bakery-Boulangerie/MCBakery.tla
+    upstream_path: specifications/Bakery-Boulangerie/MCBakery.tla
+    sha256: e30e4fc5558357406b890b3249eda6ec0ec7d5e191b1469adc3774990c1fbe25
+  - role: document
+    path: tasks/lamport-bakery-model-checker/upstream/specifications/Bakery-Boulangerie/README.md
+    upstream_path: specifications/Bakery-Boulangerie/README.md
+    sha256: 0385ee1bb8d712b63a75ae1b0786fec5248a5ce3c7e10f725628b8cd01117e29
+  - role: external_license
+    path: tasks/lamport-bakery-model-checker/upstream/external/tlapm-library/LICENSE
+    upstream_path: LICENSE
+    sha256: a6e4dd639b035596eed1764b6f6f33a610f1d449f5cb632138b9fde65d5e8826
+  - role: external_dependency
+    path: tasks/lamport-bakery-model-checker/upstream/external/tlapm-library/library/TLAPS.tla
+    upstream_path: library/TLAPS.tla
+    sha256: 5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563
+finite_scope:
+  config_text_sha256: de2f29f183554a38e619d0d0136b46ab65c4d4e892ab1cf4fbc413557b8d6f27
+  source_config_sha256: 27204f5e0a0a6dc62748f1148d7aa65ed0a8d7e1cb0bf9daf59beee57246c8f5
+  constants_only: "CONSTANT\n  N = 2\n  MaxNat = 2\n  Nat <- NatOverride"
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 12962
+      distinct_states: 2303
+      depth: 39
+      duration_seconds: 0.8530588329999773
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 12962
+      distinct_states: 2303
+      depth: 39
+      duration_seconds: 0.8159872509999957
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

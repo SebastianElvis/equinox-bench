@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from tla_agent_bench.breadth_semantic import (
+from tla_agent_bench.task_semantic import (
     ObservableSemanticContract,
     extract_constant_config,
 )
@@ -73,7 +73,7 @@ def test_promoted_contract_is_the_complete_declared_source_surface(
     task_id: str,
 ) -> None:
     expected = TASKS[task_id]
-    package = ROOT / "breadth-tasks" / task_id
+    package = ROOT / "tasks" / task_id
     contract = load_model(
         package / "semantic-contract.yaml", ObservableSemanticContract
     )
@@ -103,7 +103,7 @@ def test_promoted_scope_is_exactly_the_committed_probe_extraction(
     task_id: str,
 ) -> None:
     expected = TASKS[task_id]
-    package = ROOT / "breadth-tasks" / task_id
+    package = ROOT / "tasks" / task_id
     report = {
         record["task_id"]: record for record in _committed_report()["tasks"]
     }[task_id]
@@ -119,7 +119,7 @@ def test_promoted_gold_is_the_committed_reversible_header_rename_only(
     task_id: str,
 ) -> None:
     expected = TASKS[task_id]
-    package = ROOT / "breadth-tasks" / task_id
+    package = ROOT / "tasks" / task_id
     report = {
         record["task_id"]: record for record in _committed_report()["tasks"]
     }[task_id]

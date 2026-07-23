@@ -1,0 +1,94 @@
+schema_version: '1.0'
+task_id: kafka-consumer-group-kip-848
+prompt_version: '1.0'
+split: unassigned
+domain: distributed
+category: election_membership_clocks_snapshots_termination
+provenance:
+  source_id: upstream-artifact
+  lineage: kafka-consumer-group-kip-848
+  license: MIT
+  oracle_kind: artifact
+source:
+  repository: https://github.com/Vanlightly/kafka-tlaplus
+  commit: 823615e8a0962d0160c11d9affb2576c56b7c054
+  root: groupprotocol/consumer_group_protocol_kip_848_v2.tla
+  configs:
+  - groupprotocol/consumer_group_protocol_kip_848_v2.cfg
+  documents:
+  - README.md
+  module_search_paths: []
+  external_sources:
+  - source_id: community-modules
+    repository: https://github.com/tlaplus/CommunityModules
+    commit: c2f2c77b1a399e56875d52afd92f4ffd1acb43f2
+    modules:
+    - modules/FiniteSetsExt.tla
+    - modules/Folds.tla
+    - modules/Functions.tla
+    - modules/SequencesExt.tla
+    license:
+      identifier: MIT
+      url: https://github.com/tlaplus/CommunityModules/blob/c2f2c77b1a399e56875d52afd92f4ffd1acb43f2/LICENSE
+      upstream_path: LICENSE
+  license:
+    identifier: MIT
+    url: https://github.com/Vanlightly/kafka-tlaplus/blob/823615e8a0962d0160c11d9affb2576c56b7c054/LICENSE
+    upstream_path: LICENSE
+local_files:
+- source_id: community-modules
+  role: external_license
+  upstream_path: LICENSE
+  local_path: upstream/external/community-modules/LICENSE
+  sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
+- source_id: community-modules
+  role: external_dependency
+  upstream_path: modules/FiniteSetsExt.tla
+  local_path: upstream/external/community-modules/modules/FiniteSetsExt.tla
+  sha256: dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9
+- source_id: community-modules
+  role: external_dependency
+  upstream_path: modules/Folds.tla
+  local_path: upstream/external/community-modules/modules/Folds.tla
+  sha256: aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da
+- source_id: community-modules
+  role: external_dependency
+  upstream_path: modules/Functions.tla
+  local_path: upstream/external/community-modules/modules/Functions.tla
+  sha256: b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063
+- source_id: community-modules
+  role: external_dependency
+  upstream_path: modules/SequencesExt.tla
+  local_path: upstream/external/community-modules/modules/SequencesExt.tla
+  sha256: 19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48
+- source_id: primary
+  role: license
+  upstream_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: b19eed37047d46b1e3316a9985809dbd4de86a06fc1dc6f8a9ab8d67057db0a7
+- source_id: primary
+  role: document
+  upstream_path: README.md
+  local_path: upstream/README.md
+  sha256: 6706555799317a25474cc13ce632a3643c8711cd1a9dc73adfa5824cf08c0229
+- source_id: primary
+  role: config
+  upstream_path: groupprotocol/consumer_group_protocol_kip_848_v2.cfg
+  local_path: upstream/groupprotocol/consumer_group_protocol_kip_848_v2.cfg
+  sha256: 5839f6ff3cccb65b609edf00c06b001ba8e5474ace1f5214fdfa417945b853e2
+- source_id: primary
+  role: root
+  upstream_path: groupprotocol/consumer_group_protocol_kip_848_v2.tla
+  local_path: upstream/groupprotocol/consumer_group_protocol_kip_848_v2.tla
+  sha256: d3a25bf417c4ffddddeea9927c36f62f238effd868c4c4820ef9e9ddaae0007a
+- source_id: primary
+  role: dependency
+  upstream_path: groupprotocol/network.tla
+  local_path: upstream/groupprotocol/network.tla
+  sha256: 7a368de0ea7d472f63898549a09221269bc5176af724567071957c3d552a1f2e
+prompt_path: prompt.md
+curator_status: prompt_ready
+rejected: false
+notes: SANY succeeded after complete multiline dependency discovery; the primary upstream
+  configuration exited on an upstream checked-property violation, so the package remains
+  imported pending audit.

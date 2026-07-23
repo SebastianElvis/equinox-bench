@@ -9,7 +9,7 @@ especially the "Architecture-level changes" section.
 
 ## Type of change
 
-- [ ] Task package (new/updated `breadth-tasks/<task>/...`)
+- [ ] Task package (new/updated `tasks/<task>/...`)
 - [ ] Curation / import / registry tooling (`scripts/`, `src/tla_agent_bench/curation.py`, etc.)
 - [ ] Evaluator / sandbox (`docker/`, evaluator runners, TLC/SANY integration)
 - [ ] Scoring / calibration / task-state
@@ -38,15 +38,15 @@ If Yes, answer:
 
 ## Checks run
 
-<!-- List the exact commands you ran, e.g. `uv run pytest tests/test_breadth.py`, `uv run pytest`,
-`uv run tlabench validate-breadth-task ...`. Call out any expensive check
+<!-- List the exact commands you ran, e.g. `uv run pytest tests/test_intake.py`, `uv run pytest`,
+`uv run tlabench validate-task ...`. Call out any expensive check
 (TLC model-checking, calibration, Docker sandbox runs) you intentionally did
 not run, and why. -->
 
 ## Checklist
 
 - [ ] No invented protocol transitions, invariants, repairs, or finite bounds.
-- [ ] `breadth-tasks/<task>/upstream/` (if touched) remains byte-for-byte imported, with pinned revision/hash/license updated through the supported workflow.
+- [ ] `tasks/<task>/upstream/` (if touched) remains byte-for-byte imported, with pinned revision/hash/license updated through the supported workflow.
 - [ ] Generated registries (if their inputs changed) were rebuilt via their documented builder script, not hand-edited.
 - [ ] JSON schemas regenerated (`uv run ./scripts/export-schemas`) if Pydantic models changed.
 - [ ] No private evaluator paths, hidden module names, credentials, or local machine details leaked into public output.

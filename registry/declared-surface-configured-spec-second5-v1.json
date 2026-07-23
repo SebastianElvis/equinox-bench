@@ -112,11 +112,11 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "027c60f99ac26aed2e047dff8d3e3d4edc471b12654462f7c4c0920612016b22",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": "high_confidence_declared_surface",
     "count": 5,
     "exclude_report": "registry/declared-surface-configured-spec-first10-v1.json",
-    "exclude_report_sha256": "2b9f1ed4874820093e28bb99c9dadd01c52e589edbd8960c2e5b86bf438af2bf",
+    "exclude_report_sha256": "0ea9192274c1c7d48aece7225f7d16561dff8390b88c232e04b115138a60bb88",
     "excluded_task_ids": [
       "aiorwlock-current-production",
       "asynchronous-byzantine-agreement",
@@ -169,23 +169,23 @@
         "reachable_extends_modules": [
           {
             "module": "EWD998",
-            "source_path": "breadth-tasks/safra-asynchronous-termination/upstream/specifications/ewd998/EWD998.tla",
+            "source_path": "tasks/safra-asynchronous-termination/upstream/specifications/ewd998/EWD998.tla",
             "source_sha256": "b51ba3587e0d1b88a38cc15cd667b7a50ccb72e7f5f79f7260c97e473f9392e8"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "AsyncTerminationDetection",
-            "source_path": "breadth-tasks/safra-asynchronous-termination/upstream/specifications/ewd998/AsyncTerminationDetection.tla",
+            "source_path": "tasks/safra-asynchronous-termination/upstream/specifications/ewd998/AsyncTerminationDetection.tla",
             "source_sha256": "c1b15be68a73c6e5f69c5c09f2736870182a9b0765ad9860452240119911b030"
           },
           {
             "module": "EWD998",
-            "source_path": "breadth-tasks/safra-asynchronous-termination/upstream/specifications/ewd998/EWD998.tla",
+            "source_path": "tasks/safra-asynchronous-termination/upstream/specifications/ewd998/EWD998.tla",
             "source_sha256": "b51ba3587e0d1b88a38cc15cd667b7a50ccb72e7f5f79f7260c97e473f9392e8"
           }
         ],
-        "source_path": "breadth-tasks/safra-asynchronous-termination/upstream/specifications/ewd998/EWD998.tla",
+        "source_path": "tasks/safra-asynchronous-termination/upstream/specifications/ewd998/EWD998.tla",
         "source_sha256": "b51ba3587e0d1b88a38cc15cd667b7a50ccb72e7f5f79f7260c97e473f9392e8"
       },
       "config_local_path": "upstream/specifications/ewd998/EWD998.cfg",
@@ -211,13 +211,13 @@
         "module_closure": [
           {
             "bytes": 4783,
-            "local_path": "breadth-tasks/safra-asynchronous-termination/upstream/specifications/ewd998/AsyncTerminationDetection.tla",
+            "local_path": "tasks/safra-asynchronous-termination/upstream/specifications/ewd998/AsyncTerminationDetection.tla",
             "module": "AsyncTerminationDetection",
             "sha256": "c1b15be68a73c6e5f69c5c09f2736870182a9b0765ad9860452240119911b030"
           },
           {
             "bytes": 8615,
-            "local_path": "breadth-tasks/safra-asynchronous-termination/upstream/specifications/ewd998/EWD998.tla",
+            "local_path": "tasks/safra-asynchronous-termination/upstream/specifications/ewd998/EWD998.tla",
             "module": "EWD998",
             "sha256": "b51ba3587e0d1b88a38cc15cd667b7a50ccb72e7f5f79f7260c97e473f9392e8"
           }
@@ -231,7 +231,7 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 41,
-            "source_path": "breadth-tasks/safra-asynchronous-termination/upstream/specifications/ewd998/EWD998.tla",
+            "source_path": "tasks/safra-asynchronous-termination/upstream/specifications/ewd998/EWD998.tla",
             "source_sha256": "b51ba3587e0d1b88a38cc15cd667b7a50ccb72e7f5f79f7260c97e473f9392e8",
             "source_text": "Init =="
           },
@@ -243,14 +243,14 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 110,
-            "source_path": "breadth-tasks/safra-asynchronous-termination/upstream/specifications/ewd998/EWD998.tla",
+            "source_path": "tasks/safra-asynchronous-termination/upstream/specifications/ewd998/EWD998.tla",
             "source_sha256": "b51ba3587e0d1b88a38cc15cd667b7a50ccb72e7f5f79f7260c97e473f9392e8",
             "source_text": "Next =="
           }
         },
         "root": {
           "module": "EWD998",
-          "source_path": "breadth-tasks/safra-asynchronous-termination/upstream/specifications/ewd998/EWD998.tla",
+          "source_path": "tasks/safra-asynchronous-termination/upstream/specifications/ewd998/EWD998.tla",
           "source_sha256": "b51ba3587e0d1b88a38cc15cd667b7a50ccb72e7f5f79f7260c97e473f9392e8"
         },
         "specification_definition": {
@@ -310,7 +310,7 @@
       "inherited_constant_bindings": {},
       "inherited_variable_bindings": {},
       "init_next_operator_evidence": null,
-      "manifest_path": "breadth-tasks/safra-asynchronous-termination/breadth-task.yaml",
+      "manifest_path": "tasks/safra-asynchronous-termination/task.yaml",
       "module_name": "EWD998",
       "nullary_operator_overrides": {},
       "official_pass": null,
@@ -321,7 +321,7 @@
       "oracle_next_operator_path": [
         "Next"
       ],
-      "package_path": "breadth-tasks/safra-asynchronous-termination",
+      "package_path": "tasks/safra-asynchronous-termination",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n    N = 4",
@@ -334,7 +334,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 8615,
-      "source_path": "breadth-tasks/safra-asynchronous-termination/upstream/specifications/ewd998/EWD998.tla",
+      "source_path": "tasks/safra-asynchronous-termination/upstream/specifications/ewd998/EWD998.tla",
       "source_sha256": "b51ba3587e0d1b88a38cc15cd667b7a50ccb72e7f5f79f7260c97e473f9392e8",
       "task_id": "safra-asynchronous-termination",
       "toolchain": {
@@ -367,18 +367,18 @@
         "reachable_extends_modules": [
           {
             "module": "bosco",
-            "source_path": "breadth-tasks/bosco-one-step-core/upstream/specifications/bosco/bosco.tla",
+            "source_path": "tasks/bosco-one-step-core/upstream/specifications/bosco/bosco.tla",
             "source_sha256": "a2b9f8564b658992f036dadaeb5acdc8ba8b79ba1262400ca3217721796f7fd8"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "bosco",
-            "source_path": "breadth-tasks/bosco-one-step-core/upstream/specifications/bosco/bosco.tla",
+            "source_path": "tasks/bosco-one-step-core/upstream/specifications/bosco/bosco.tla",
             "source_sha256": "a2b9f8564b658992f036dadaeb5acdc8ba8b79ba1262400ca3217721796f7fd8"
           }
         ],
-        "source_path": "breadth-tasks/bosco-one-step-core/upstream/specifications/bosco/bosco.tla",
+        "source_path": "tasks/bosco-one-step-core/upstream/specifications/bosco/bosco.tla",
         "source_sha256": "a2b9f8564b658992f036dadaeb5acdc8ba8b79ba1262400ca3217721796f7fd8"
       },
       "config_local_path": "upstream/specifications/bosco/bosco.cfg",
@@ -403,7 +403,7 @@
         "module_closure": [
           {
             "bytes": 8832,
-            "local_path": "breadth-tasks/bosco-one-step-core/upstream/specifications/bosco/bosco.tla",
+            "local_path": "tasks/bosco-one-step-core/upstream/specifications/bosco/bosco.tla",
             "module": "bosco",
             "sha256": "a2b9f8564b658992f036dadaeb5acdc8ba8b79ba1262400ca3217721796f7fd8"
           }
@@ -417,7 +417,7 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 183,
-            "source_path": "breadth-tasks/bosco-one-step-core/upstream/specifications/bosco/bosco.tla",
+            "source_path": "tasks/bosco-one-step-core/upstream/specifications/bosco/bosco.tla",
             "source_sha256": "a2b9f8564b658992f036dadaeb5acdc8ba8b79ba1262400ca3217721796f7fd8",
             "source_text": "Init =="
           },
@@ -429,14 +429,14 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 188,
-            "source_path": "breadth-tasks/bosco-one-step-core/upstream/specifications/bosco/bosco.tla",
+            "source_path": "tasks/bosco-one-step-core/upstream/specifications/bosco/bosco.tla",
             "source_sha256": "a2b9f8564b658992f036dadaeb5acdc8ba8b79ba1262400ca3217721796f7fd8",
             "source_text": "Next ==  (\\E self \\in Corr: Step(self))"
           }
         },
         "root": {
           "module": "bosco",
-          "source_path": "breadth-tasks/bosco-one-step-core/upstream/specifications/bosco/bosco.tla",
+          "source_path": "tasks/bosco-one-step-core/upstream/specifications/bosco/bosco.tla",
           "source_sha256": "a2b9f8564b658992f036dadaeb5acdc8ba8b79ba1262400ca3217721796f7fd8"
         },
         "specification_definition": {
@@ -498,7 +498,7 @@
       "inherited_constant_bindings": {},
       "inherited_variable_bindings": {},
       "init_next_operator_evidence": null,
-      "manifest_path": "breadth-tasks/bosco-one-step-core/breadth-task.yaml",
+      "manifest_path": "tasks/bosco-one-step-core/task.yaml",
       "module_name": "bosco",
       "nullary_operator_overrides": {},
       "official_pass": null,
@@ -509,7 +509,7 @@
       "oracle_next_operator_path": [
         "Next"
       ],
-      "package_path": "breadth-tasks/bosco-one-step-core",
+      "package_path": "tasks/bosco-one-step-core",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n  N = 4\n  T = 1\n  F = 1",
@@ -522,7 +522,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 8832,
-      "source_path": "breadth-tasks/bosco-one-step-core/upstream/specifications/bosco/bosco.tla",
+      "source_path": "tasks/bosco-one-step-core/upstream/specifications/bosco/bosco.tla",
       "source_sha256": "a2b9f8564b658992f036dadaeb5acdc8ba8b79ba1262400ca3217721796f7fd8",
       "task_id": "bosco-one-step-core",
       "toolchain": {
@@ -553,23 +553,23 @@
         "reachable_extends_modules": [
           {
             "module": "Disruptor_MPMC",
-            "source_path": "breadth-tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
+            "source_path": "tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
             "source_sha256": "ebff2fba4a7abb11d299e1375f5e76aa937e30a862e89a1c655909ec236f4941"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "Disruptor_MPMC",
-            "source_path": "breadth-tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
+            "source_path": "tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
             "source_sha256": "ebff2fba4a7abb11d299e1375f5e76aa937e30a862e89a1c655909ec236f4941"
           },
           {
             "module": "RingBuffer",
-            "source_path": "breadth-tasks/disruptor-mpmc/upstream/specifications/Disruptor/RingBuffer.tla",
+            "source_path": "tasks/disruptor-mpmc/upstream/specifications/Disruptor/RingBuffer.tla",
             "source_sha256": "f60ddf3c9bcef2c38baaf02bbdb858c2596f6ebd2c4444c6071c0afb1f165dcc"
           }
         ],
-        "source_path": "breadth-tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
+        "source_path": "tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
         "source_sha256": "ebff2fba4a7abb11d299e1375f5e76aa937e30a862e89a1c655909ec236f4941"
       },
       "config_local_path": "upstream/specifications/Disruptor/Disruptor_MPMC.cfg",
@@ -595,13 +595,13 @@
         "module_closure": [
           {
             "bytes": 9143,
-            "local_path": "breadth-tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
+            "local_path": "tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
             "module": "Disruptor_MPMC",
             "sha256": "ebff2fba4a7abb11d299e1375f5e76aa937e30a862e89a1c655909ec236f4941"
           },
           {
             "bytes": 3762,
-            "local_path": "breadth-tasks/disruptor-mpmc/upstream/specifications/Disruptor/RingBuffer.tla",
+            "local_path": "tasks/disruptor-mpmc/upstream/specifications/Disruptor/RingBuffer.tla",
             "module": "RingBuffer",
             "sha256": "f60ddf3c9bcef2c38baaf02bbdb858c2596f6ebd2c4444c6071c0afb1f165dcc"
           }
@@ -615,7 +615,7 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 169,
-            "source_path": "breadth-tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
+            "source_path": "tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
             "source_sha256": "ebff2fba4a7abb11d299e1375f5e76aa937e30a862e89a1c655909ec236f4941",
             "source_text": "Init =="
           },
@@ -627,14 +627,14 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 178,
-            "source_path": "breadth-tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
+            "source_path": "tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
             "source_sha256": "ebff2fba4a7abb11d299e1375f5e76aa937e30a862e89a1c655909ec236f4941",
             "source_text": "Next =="
           }
         },
         "root": {
           "module": "Disruptor_MPMC",
-          "source_path": "breadth-tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
+          "source_path": "tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
           "source_sha256": "ebff2fba4a7abb11d299e1375f5e76aa937e30a862e89a1c655909ec236f4941"
         },
         "specification_definition": {
@@ -698,7 +698,7 @@
       "inherited_constant_bindings": {},
       "inherited_variable_bindings": {},
       "init_next_operator_evidence": null,
-      "manifest_path": "breadth-tasks/disruptor-mpmc/breadth-task.yaml",
+      "manifest_path": "tasks/disruptor-mpmc/task.yaml",
       "module_name": "Disruptor_MPMC",
       "nullary_operator_overrides": {},
       "official_pass": null,
@@ -709,7 +709,7 @@
       "oracle_next_operator_path": [
         "Next"
       ],
-      "package_path": "breadth-tasks/disruptor-mpmc",
+      "package_path": "tasks/disruptor-mpmc",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n    MaxPublished = 10\n    Writers = { w1, w2 }\n    Readers = { r1, r2, r3 }\n    Size = 4\n    NULL = NULL",
@@ -722,7 +722,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 9143,
-      "source_path": "breadth-tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
+      "source_path": "tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla",
       "source_sha256": "ebff2fba4a7abb11d299e1375f5e76aa937e30a862e89a1c655909ec236f4941",
       "task_id": "disruptor-mpmc",
       "toolchain": {
@@ -757,23 +757,23 @@
         "reachable_extends_modules": [
           {
             "module": "TwoPhase",
-            "source_path": "breadth-tasks/two-phase-commit-protocol/upstream/specifications/transaction_commit/TwoPhase.tla",
+            "source_path": "tasks/two-phase-commit-protocol/upstream/specifications/transaction_commit/TwoPhase.tla",
             "source_sha256": "e6e72ed0097cca55e80b97af33c3bc54792a504bcbdf639d6d9c666f49c17817"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "TCommit",
-            "source_path": "breadth-tasks/two-phase-commit-protocol/upstream/specifications/transaction_commit/TCommit.tla",
+            "source_path": "tasks/two-phase-commit-protocol/upstream/specifications/transaction_commit/TCommit.tla",
             "source_sha256": "98974d8c5ee007f4f62188737c20c7dcdb05af099cc53a59c8b8651331fd925d"
           },
           {
             "module": "TwoPhase",
-            "source_path": "breadth-tasks/two-phase-commit-protocol/upstream/specifications/transaction_commit/TwoPhase.tla",
+            "source_path": "tasks/two-phase-commit-protocol/upstream/specifications/transaction_commit/TwoPhase.tla",
             "source_sha256": "e6e72ed0097cca55e80b97af33c3bc54792a504bcbdf639d6d9c666f49c17817"
           }
         ],
-        "source_path": "breadth-tasks/two-phase-commit-protocol/upstream/specifications/transaction_commit/TwoPhase.tla",
+        "source_path": "tasks/two-phase-commit-protocol/upstream/specifications/transaction_commit/TwoPhase.tla",
         "source_sha256": "e6e72ed0097cca55e80b97af33c3bc54792a504bcbdf639d6d9c666f49c17817"
       },
       "config_local_path": "upstream/specifications/transaction_commit/TwoPhase.cfg",
@@ -798,13 +798,13 @@
         "module_closure": [
           {
             "bytes": 4122,
-            "local_path": "breadth-tasks/two-phase-commit-protocol/upstream/specifications/transaction_commit/TCommit.tla",
+            "local_path": "tasks/two-phase-commit-protocol/upstream/specifications/transaction_commit/TCommit.tla",
             "module": "TCommit",
             "sha256": "98974d8c5ee007f4f62188737c20c7dcdb05af099cc53a59c8b8651331fd925d"
           },
           {
             "bytes": 10127,
-            "local_path": "breadth-tasks/two-phase-commit-protocol/upstream/specifications/transaction_commit/TwoPhase.tla",
+            "local_path": "tasks/two-phase-commit-protocol/upstream/specifications/transaction_commit/TwoPhase.tla",
             "module": "TwoPhase",
             "sha256": "e6e72ed0097cca55e80b97af33c3bc54792a504bcbdf639d6d9c666f49c17817"
           }
@@ -818,7 +818,7 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 62,
-            "source_path": "breadth-tasks/two-phase-commit-protocol/upstream/specifications/transaction_commit/TwoPhase.tla",
+            "source_path": "tasks/two-phase-commit-protocol/upstream/specifications/transaction_commit/TwoPhase.tla",
             "source_sha256": "e6e72ed0097cca55e80b97af33c3bc54792a504bcbdf639d6d9c666f49c17817",
             "source_text": "TPInit =="
           },
@@ -830,14 +830,14 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 138,
-            "source_path": "breadth-tasks/two-phase-commit-protocol/upstream/specifications/transaction_commit/TwoPhase.tla",
+            "source_path": "tasks/two-phase-commit-protocol/upstream/specifications/transaction_commit/TwoPhase.tla",
             "source_sha256": "e6e72ed0097cca55e80b97af33c3bc54792a504bcbdf639d6d9c666f49c17817",
             "source_text": "TPNext =="
           }
         },
         "root": {
           "module": "TwoPhase",
-          "source_path": "breadth-tasks/two-phase-commit-protocol/upstream/specifications/transaction_commit/TwoPhase.tla",
+          "source_path": "tasks/two-phase-commit-protocol/upstream/specifications/transaction_commit/TwoPhase.tla",
           "source_sha256": "e6e72ed0097cca55e80b97af33c3bc54792a504bcbdf639d6d9c666f49c17817"
         },
         "specification_definition": {
@@ -881,7 +881,7 @@
       "inherited_constant_bindings": {},
       "inherited_variable_bindings": {},
       "init_next_operator_evidence": null,
-      "manifest_path": "breadth-tasks/two-phase-commit-protocol/breadth-task.yaml",
+      "manifest_path": "tasks/two-phase-commit-protocol/task.yaml",
       "module_name": "TwoPhase",
       "nullary_operator_overrides": {},
       "official_pass": null,
@@ -892,7 +892,7 @@
       "oracle_next_operator_path": [
         "TPNext"
       ],
-      "package_path": "breadth-tasks/two-phase-commit-protocol",
+      "package_path": "tasks/two-phase-commit-protocol",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANT RM = {r1, r2, r3}",
@@ -905,7 +905,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 10127,
-      "source_path": "breadth-tasks/two-phase-commit-protocol/upstream/specifications/transaction_commit/TwoPhase.tla",
+      "source_path": "tasks/two-phase-commit-protocol/upstream/specifications/transaction_commit/TwoPhase.tla",
       "source_sha256": "e6e72ed0097cca55e80b97af33c3bc54792a504bcbdf639d6d9c666f49c17817",
       "task_id": "two-phase-commit-protocol",
       "toolchain": {
@@ -936,7 +936,7 @@
             "config_text": "null = null",
             "declaration_line": 12,
             "declaration_module": "HWQueueProphecy",
-            "declaration_path": "breadth-tasks/herlihy-wing-prophecy-queue/upstream/HWQueueProphecy.tla",
+            "declaration_path": "tasks/herlihy-wing-prophecy-queue/upstream/HWQueueProphecy.tla",
             "declaration_text": "null == CHOOSE x : x \\notin Values",
             "kind": "exported_nullary_operator_override",
             "name": "null",
@@ -951,18 +951,18 @@
         "reachable_extends_modules": [
           {
             "module": "HWQueueProphecy",
-            "source_path": "breadth-tasks/herlihy-wing-prophecy-queue/upstream/HWQueueProphecy.tla",
+            "source_path": "tasks/herlihy-wing-prophecy-queue/upstream/HWQueueProphecy.tla",
             "source_sha256": "411787074ac2e35ee7c21fd04d80cbc730d9eff686190d98f1d2a4b85a2e9d90"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "HWQueueProphecy",
-            "source_path": "breadth-tasks/herlihy-wing-prophecy-queue/upstream/HWQueueProphecy.tla",
+            "source_path": "tasks/herlihy-wing-prophecy-queue/upstream/HWQueueProphecy.tla",
             "source_sha256": "411787074ac2e35ee7c21fd04d80cbc730d9eff686190d98f1d2a4b85a2e9d90"
           }
         ],
-        "source_path": "breadth-tasks/herlihy-wing-prophecy-queue/upstream/HWQueueProphecy.tla",
+        "source_path": "tasks/herlihy-wing-prophecy-queue/upstream/HWQueueProphecy.tla",
         "source_sha256": "411787074ac2e35ee7c21fd04d80cbc730d9eff686190d98f1d2a4b85a2e9d90"
       },
       "config_local_path": "upstream/HWQueueProphecy.cfg",
@@ -987,7 +987,7 @@
         "module_closure": [
           {
             "bytes": 10374,
-            "local_path": "breadth-tasks/herlihy-wing-prophecy-queue/upstream/HWQueueProphecy.tla",
+            "local_path": "tasks/herlihy-wing-prophecy-queue/upstream/HWQueueProphecy.tla",
             "module": "HWQueueProphecy",
             "sha256": "411787074ac2e35ee7c21fd04d80cbc730d9eff686190d98f1d2a4b85a2e9d90"
           }
@@ -1001,7 +1001,7 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 108,
-            "source_path": "breadth-tasks/herlihy-wing-prophecy-queue/upstream/HWQueueProphecy.tla",
+            "source_path": "tasks/herlihy-wing-prophecy-queue/upstream/HWQueueProphecy.tla",
             "source_sha256": "411787074ac2e35ee7c21fd04d80cbc730d9eff686190d98f1d2a4b85a2e9d90",
             "source_text": "Init == (* Global variables *)"
           },
@@ -1013,14 +1013,14 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 256,
-            "source_path": "breadth-tasks/herlihy-wing-prophecy-queue/upstream/HWQueueProphecy.tla",
+            "source_path": "tasks/herlihy-wing-prophecy-queue/upstream/HWQueueProphecy.tla",
             "source_sha256": "411787074ac2e35ee7c21fd04d80cbc730d9eff686190d98f1d2a4b85a2e9d90",
             "source_text": "Next == (\\E self \\in ProcSet: Enq(self) \\/ Deq(self))"
           }
         },
         "root": {
           "module": "HWQueueProphecy",
-          "source_path": "breadth-tasks/herlihy-wing-prophecy-queue/upstream/HWQueueProphecy.tla",
+          "source_path": "tasks/herlihy-wing-prophecy-queue/upstream/HWQueueProphecy.tla",
           "source_sha256": "411787074ac2e35ee7c21fd04d80cbc730d9eff686190d98f1d2a4b85a2e9d90"
         },
         "specification_definition": {
@@ -1084,7 +1084,7 @@
       "inherited_constant_bindings": {},
       "inherited_variable_bindings": {},
       "init_next_operator_evidence": null,
-      "manifest_path": "breadth-tasks/herlihy-wing-prophecy-queue/breadth-task.yaml",
+      "manifest_path": "tasks/herlihy-wing-prophecy-queue/task.yaml",
       "module_name": "HWQueueProphecy",
       "nullary_operator_overrides": {
         "null": "null"
@@ -1097,7 +1097,7 @@
       "oracle_next_operator_path": [
         "Next"
       ],
-      "package_path": "breadth-tasks/herlihy-wing-prophecy-queue",
+      "package_path": "tasks/herlihy-wing-prophecy-queue",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANT defaultInitValue = defaultInitValue\n\\* Add statements after this line.\nCONSTANTS \n    defaultInitValue = defaultInitValue\n    null = null\n    Nmax = 5\n    Values = {A,B,C}\n    Producers = {p1, p2, p3}\n    Consumers = {c1, c2, c3}",
@@ -1110,7 +1110,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 10374,
-      "source_path": "breadth-tasks/herlihy-wing-prophecy-queue/upstream/HWQueueProphecy.tla",
+      "source_path": "tasks/herlihy-wing-prophecy-queue/upstream/HWQueueProphecy.tla",
       "source_sha256": "411787074ac2e35ee7c21fd04d80cbc730d9eff686190d98f1d2a4b85a2e9d90",
       "task_id": "herlihy-wing-prophecy-queue",
       "toolchain": {

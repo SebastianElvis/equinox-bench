@@ -5,7 +5,7 @@ from pathlib import Path
 
 import yaml
 
-from tla_agent_bench.breadth_semantic import (
+from tla_agent_bench.task_semantic import (
     ObservableSemanticContract,
     render_refinement_wrapper,
     render_semantic_config,
@@ -340,7 +340,7 @@ def test_toolbox_configured_spec_follows_unique_exported_alias() -> None:
             "from_line": 15,
             "to_module": "DijkstraMutex",
             "to_source_path": (
-                "breadth-tasks/dijkstra-mutex-four-processors/upstream/"
+                "tasks/dijkstra-mutex-four-processors/upstream/"
                 "specifications/dijkstra-mutex/DijkstraMutex.toolbox/"
                 "Safety-4-processors/DijkstraMutex.tla"
             ),

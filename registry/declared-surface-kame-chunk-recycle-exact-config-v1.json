@@ -26,7 +26,7 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "1b9f30b03ab350b60d12cc11c13dc03521140347651b699a8cdb91401ff3e37c",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": "high_confidence_declared_surface",
     "count": 1,
     "exclude_report": null,
@@ -34,7 +34,7 @@
     "excluded_task_ids": [],
     "explicit_task_ids": null,
     "frozen_input": "registry/declared-surface-gold-probe-smallest10-v5.json",
-    "frozen_input_sha256": "fa77413e977bd74b24b06c514ee0abda97039c3a015945f47223b6a187991e0a",
+    "frozen_input_sha256": "58d202598b819d4d330bcaf497d9906807d332d998418c712739f91d10839ce0",
     "frozen_task_ids": [
       "kame-chunk-recycle-microscopic"
     ],
@@ -76,18 +76,18 @@
         "reachable_extends_modules": [
           {
             "module": "ChunkRecycle_microscopic",
-            "source_path": "breadth-tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla",
+            "source_path": "tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla",
             "source_sha256": "8cad8e2b618abcb3bf8a70398b3a4b3731c7c7c68ab02e625c336b879b07710f"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "ChunkRecycle_microscopic",
-            "source_path": "breadth-tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla",
+            "source_path": "tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla",
             "source_sha256": "8cad8e2b618abcb3bf8a70398b3a4b3731c7c7c68ab02e625c336b879b07710f"
           }
         ],
-        "source_path": "breadth-tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla",
+        "source_path": "tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla",
         "source_sha256": "8cad8e2b618abcb3bf8a70398b3a4b3731c7c7c68ab02e625c336b879b07710f"
       },
       "config_local_path": "upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic_2thr_mc.cfg",
@@ -113,7 +113,7 @@
         "module_closure": [
           {
             "bytes": 22778,
-            "local_path": "breadth-tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla",
+            "local_path": "tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla",
             "module": "ChunkRecycle_microscopic",
             "sha256": "8cad8e2b618abcb3bf8a70398b3a4b3731c7c7c68ab02e625c336b879b07710f"
           }
@@ -127,7 +127,7 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 221,
-            "source_path": "breadth-tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla",
+            "source_path": "tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla",
             "source_sha256": "8cad8e2b618abcb3bf8a70398b3a4b3731c7c7c68ab02e625c336b879b07710f",
             "source_text": "Init =="
           },
@@ -139,14 +139,14 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 426,
-            "source_path": "breadth-tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla",
+            "source_path": "tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla",
             "source_sha256": "8cad8e2b618abcb3bf8a70398b3a4b3731c7c7c68ab02e625c336b879b07710f",
             "source_text": "Next =="
           }
         },
         "root": {
           "module": "ChunkRecycle_microscopic",
-          "source_path": "breadth-tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla",
+          "source_path": "tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla",
           "source_sha256": "8cad8e2b618abcb3bf8a70398b3a4b3731c7c7c68ab02e625c336b879b07710f"
         },
         "specification_definition": {
@@ -195,7 +195,7 @@
       },
       "inherited_constant_bindings": {},
       "inherited_variable_bindings": {},
-      "manifest_path": "breadth-tasks/kame-chunk-recycle-microscopic/breadth-task.yaml",
+      "manifest_path": "tasks/kame-chunk-recycle-microscopic/task.yaml",
       "module_name": "ChunkRecycle_microscopic",
       "module_scoped_operator_overrides": {},
       "nullary_operator_overrides": {},
@@ -206,7 +206,7 @@
       "oracle_next_operator_path": [
         "Next"
       ],
-      "package_path": "breadth-tasks/kame-chunk-recycle-microscopic",
+      "package_path": "tasks/kame-chunk-recycle-microscopic",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n    Threads = {1, 2}\n    NumUnits = 2\n    MaxGen = 3\n    FreeBeforeLookup = TRUE\n    SinglePayout = FALSE\n    Null = Null",
@@ -219,7 +219,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 22778,
-      "source_path": "breadth-tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla",
+      "source_path": "tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla",
       "source_sha256": "8cad8e2b618abcb3bf8a70398b3a4b3731c7c7c68ab02e625c336b879b07710f",
       "task_id": "kame-chunk-recycle-microscopic",
       "toolchain": {

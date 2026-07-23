@@ -1,0 +1,50 @@
+schema_version: '1.0'
+task_id: distributed-spanning-tree
+prompt_version: '1.0'
+split: unassigned
+domain: distributed
+category: reconfiguration_topology_coordination
+provenance:
+  source_id: upstream-artifact
+  lineage: distributed-spanning-tree
+  license: MIT
+  oracle_kind: artifact
+source:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/spanning/APspanning.tla
+  configs:
+  - specifications/spanning/APspanning.cfg
+  documents:
+  - specifications/spanning/README.md
+  module_search_paths: []
+  license:
+    identifier: MIT
+    url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
+    upstream_path: LICENSE.md
+local_files:
+- role: license
+  upstream_path: LICENSE.md
+  local_path: upstream/LICENSE.md
+  sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+- role: config
+  upstream_path: specifications/spanning/APspanning.cfg
+  local_path: upstream/specifications/spanning/APspanning.cfg
+  sha256: e62536c56344905f04964b168b002ec635bf980025a851e3e654c62197505285
+- role: root
+  upstream_path: specifications/spanning/APspanning.tla
+  local_path: upstream/specifications/spanning/APspanning.tla
+  sha256: 40fe5524348094ba798effb2c0abd80c91f089f5f6b1aa62cac8a85547888c13
+- role: document
+  upstream_path: specifications/spanning/README.md
+  local_path: upstream/specifications/spanning/README.md
+  sha256: c9b30752bbd95c0350739d3b47ef05db871cc52b951751ba5c3a6a6d0de641b8
+- role: dependency
+  upstream_path: specifications/spanning/spanning.tla
+  local_path: upstream/specifications/spanning/spanning.tla
+  sha256: 878e917b075f6cd2bfa2a2d0083c1c66e9eb47fe2baaed41dd9a0a28fbcb2c36
+prompt_path: prompt.md
+curator_status: prompt_ready
+rejected: false
+notes: Breadth-pass candidate imported byte-for-byte from the pinned TLA+ Examples
+  corpus; hidden semantic tests are not yet attached.

@@ -30,14 +30,14 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "77fc6a12cfb0e6eff4176eea51013759429b0bef1eb9ffd68d78ec483e777b4c",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": "high_confidence_declared_surface",
     "count": 1,
     "exclude_report": null,
     "exclude_report_sha256": null,
     "excluded_task_ids": [],
     "frozen_input": "registry/declared-surface-configured-spec-first10-v1.json",
-    "frozen_input_sha256": "2b9f1ed4874820093e28bb99c9dadd01c52e589edbd8960c2e5b86bf438af2bf",
+    "frozen_input_sha256": "0ea9192274c1c7d48aece7225f7d16561dff8390b88c232e04b115138a60bb88",
     "frozen_task_ids": [
       "simplified-fast-paxos"
     ],
@@ -76,7 +76,7 @@
             "config_text": "Ballots = {0, 1, 2, 3, 4}",
             "declaration_line": 8,
             "declaration_module": "Paxos",
-            "declaration_path": "breadth-tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/Paxos.tla",
+            "declaration_path": "tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/Paxos.tla",
             "declaration_text": "CONSTANTS any, none, Replicas, Values, Ballots, Quorums",
             "kind": "directly_extended_constant",
             "name": "Ballots"
@@ -87,7 +87,7 @@
             "config_text": "Quorums = {{r1, r2, r3}, {r1, r2, r4}, {r1, r3, r4}, {r2, r3, r4}}",
             "declaration_line": 8,
             "declaration_module": "Paxos",
-            "declaration_path": "breadth-tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/Paxos.tla",
+            "declaration_path": "tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/Paxos.tla",
             "declaration_text": "CONSTANTS any, none, Replicas, Values, Ballots, Quorums",
             "kind": "directly_extended_constant",
             "name": "Quorums"
@@ -98,7 +98,7 @@
             "config_text": "Replicas = {r1, r2, r3, r4}",
             "declaration_line": 8,
             "declaration_module": "Paxos",
-            "declaration_path": "breadth-tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/Paxos.tla",
+            "declaration_path": "tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/Paxos.tla",
             "declaration_text": "CONSTANTS any, none, Replicas, Values, Ballots, Quorums",
             "kind": "directly_extended_constant",
             "name": "Replicas"
@@ -109,7 +109,7 @@
             "config_text": "Values = {v1, v2, v3}",
             "declaration_line": 8,
             "declaration_module": "Paxos",
-            "declaration_path": "breadth-tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/Paxos.tla",
+            "declaration_path": "tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/Paxos.tla",
             "declaration_text": "CONSTANTS any, none, Replicas, Values, Ballots, Quorums",
             "kind": "directly_extended_constant",
             "name": "Values"
@@ -120,7 +120,7 @@
             "config_text": "any = any",
             "declaration_line": 8,
             "declaration_module": "Paxos",
-            "declaration_path": "breadth-tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/Paxos.tla",
+            "declaration_path": "tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/Paxos.tla",
             "declaration_text": "CONSTANTS any, none, Replicas, Values, Ballots, Quorums",
             "kind": "directly_extended_constant",
             "name": "any"
@@ -131,7 +131,7 @@
             "config_text": "none = none",
             "declaration_line": 8,
             "declaration_module": "Paxos",
-            "declaration_path": "breadth-tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/Paxos.tla",
+            "declaration_path": "tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/Paxos.tla",
             "declaration_text": "CONSTANTS any, none, Replicas, Values, Ballots, Quorums",
             "kind": "directly_extended_constant",
             "name": "none"
@@ -196,7 +196,7 @@
             "assigned_value": "decision",
             "declaration_line": 11,
             "declaration_module": "Paxos",
-            "declaration_path": "breadth-tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/Paxos.tla",
+            "declaration_path": "tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/Paxos.tla",
             "declaration_text": "VARIABLES decision \\* Decided value of an acceptor.",
             "kind": "directly_extended_variable",
             "name": "decision"
@@ -205,7 +205,7 @@
             "assigned_value": "maxBallot",
             "declaration_line": 12,
             "declaration_module": "Paxos",
-            "declaration_path": "breadth-tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/Paxos.tla",
+            "declaration_path": "tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/Paxos.tla",
             "declaration_text": "VARIABLES maxBallot \\* Maximum ballot an acceptor has seen.",
             "kind": "directly_extended_variable",
             "name": "maxBallot"
@@ -214,7 +214,7 @@
             "assigned_value": "maxVBallot",
             "declaration_line": 13,
             "declaration_module": "Paxos",
-            "declaration_path": "breadth-tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/Paxos.tla",
+            "declaration_path": "tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/Paxos.tla",
             "declaration_text": "VARIABLES maxVBallot \\* Maximum ballot an acceptor has accepted.",
             "kind": "directly_extended_variable",
             "name": "maxVBallot"
@@ -223,7 +223,7 @@
             "assigned_value": "maxValue",
             "declaration_line": 14,
             "declaration_module": "Paxos",
-            "declaration_path": "breadth-tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/Paxos.tla",
+            "declaration_path": "tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/Paxos.tla",
             "declaration_text": "VARIABLES maxValue \\* Maximum value an acceptor has accepted.",
             "kind": "directly_extended_variable",
             "name": "maxValue"
@@ -232,7 +232,7 @@
             "assigned_value": "messages",
             "declaration_line": 10,
             "declaration_module": "Paxos",
-            "declaration_path": "breadth-tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/Paxos.tla",
+            "declaration_path": "tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/Paxos.tla",
             "declaration_text": "VARIABLES messages \\* Set of all messages sent.",
             "kind": "directly_extended_variable",
             "name": "messages"
@@ -243,7 +243,7 @@
         "direct_local_modules": [
           {
             "module": "Paxos",
-            "source_path": "breadth-tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/Paxos.tla",
+            "source_path": "tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/Paxos.tla",
             "source_sha256": "1f2a6d31e00be1839081c9f170f84acbe852fe07bb1669a0dcae1af5dfc9f6a9"
           }
         ],
@@ -251,28 +251,28 @@
         "reachable_extends_modules": [
           {
             "module": "FastPaxos",
-            "source_path": "breadth-tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/FastPaxos.tla",
+            "source_path": "tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/FastPaxos.tla",
             "source_sha256": "a02b8b22a53640ad5184b0c6cc7484f2aeb5ce5f91c1b05c4753bf4909446687"
           },
           {
             "module": "Paxos",
-            "source_path": "breadth-tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/Paxos.tla",
+            "source_path": "tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/Paxos.tla",
             "source_sha256": "1f2a6d31e00be1839081c9f170f84acbe852fe07bb1669a0dcae1af5dfc9f6a9"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "FastPaxos",
-            "source_path": "breadth-tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/FastPaxos.tla",
+            "source_path": "tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/FastPaxos.tla",
             "source_sha256": "a02b8b22a53640ad5184b0c6cc7484f2aeb5ce5f91c1b05c4753bf4909446687"
           },
           {
             "module": "Paxos",
-            "source_path": "breadth-tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/Paxos.tla",
+            "source_path": "tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/Paxos.tla",
             "source_sha256": "1f2a6d31e00be1839081c9f170f84acbe852fe07bb1669a0dcae1af5dfc9f6a9"
           }
         ],
-        "source_path": "breadth-tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/FastPaxos.tla",
+        "source_path": "tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/FastPaxos.tla",
         "source_sha256": "a02b8b22a53640ad5184b0c6cc7484f2aeb5ce5f91c1b05c4753bf4909446687"
       },
       "config_local_path": "upstream/specifications/SimplifiedFastPaxos/FastPaxos.cfg",
@@ -305,13 +305,13 @@
         "module_closure": [
           {
             "bytes": 6272,
-            "local_path": "breadth-tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/FastPaxos.tla",
+            "local_path": "tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/FastPaxos.tla",
             "module": "FastPaxos",
             "sha256": "a02b8b22a53640ad5184b0c6cc7484f2aeb5ce5f91c1b05c4753bf4909446687"
           },
           {
             "bytes": 10260,
-            "local_path": "breadth-tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/Paxos.tla",
+            "local_path": "tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/Paxos.tla",
             "module": "Paxos",
             "sha256": "1f2a6d31e00be1839081c9f170f84acbe852fe07bb1669a0dcae1af5dfc9f6a9"
           }
@@ -325,7 +325,7 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 139,
-            "source_path": "breadth-tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/FastPaxos.tla",
+            "source_path": "tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/FastPaxos.tla",
             "source_sha256": "a02b8b22a53640ad5184b0c6cc7484f2aeb5ce5f91c1b05c4753bf4909446687",
             "source_text": "FastInit == /\\ PaxosInit"
           },
@@ -337,14 +337,14 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 142,
-            "source_path": "breadth-tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/FastPaxos.tla",
+            "source_path": "tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/FastPaxos.tla",
             "source_sha256": "a02b8b22a53640ad5184b0c6cc7484f2aeb5ce5f91c1b05c4753bf4909446687",
             "source_text": "FastNext == \\/ FastAny"
           }
         },
         "root": {
           "module": "FastPaxos",
-          "source_path": "breadth-tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/FastPaxos.tla",
+          "source_path": "tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/FastPaxos.tla",
           "source_sha256": "a02b8b22a53640ad5184b0c6cc7484f2aeb5ce5f91c1b05c4753bf4909446687"
         },
         "specification_definition": {
@@ -425,7 +425,7 @@
         "messages": "messages"
       },
       "init_next_operator_evidence": null,
-      "manifest_path": "breadth-tasks/simplified-fast-paxos/breadth-task.yaml",
+      "manifest_path": "tasks/simplified-fast-paxos/task.yaml",
       "module_name": "FastPaxos",
       "nullary_operator_overrides": {},
       "official_pass": null,
@@ -436,7 +436,7 @@
       "oracle_next_operator_path": [
         "FastNext"
       ],
-      "package_path": "breadth-tasks/simplified-fast-paxos",
+      "package_path": "tasks/simplified-fast-paxos",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n    any = any\n    none = none\n    r1 = r1\n    r2 = r2\n    r3 = r3\n    r4 = r4\n    Replicas = {r1, r2, r3, r4}\n    v1 = v1\n    v2 = v2\n    v3 = v3\n    Values = {v1, v2, v3}\n    Ballots = {0, 1, 2, 3, 4}\n    FastBallots = {1, 3}\n    Quorums = {{r1, r2, r3}, {r1, r2, r4}, {r1, r3, r4}, {r2, r3, r4}}\n    FastQuorums = {{r1, r2, r3}, {r1, r2, r4}, {r1, r3, r4}, {r2, r3, r4}}",
@@ -449,7 +449,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 6272,
-      "source_path": "breadth-tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/FastPaxos.tla",
+      "source_path": "tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/FastPaxos.tla",
       "source_sha256": "a02b8b22a53640ad5184b0c6cc7484f2aeb5ce5f91c1b05c4753bf4909446687",
       "task_id": "simplified-fast-paxos",
       "toolchain": {

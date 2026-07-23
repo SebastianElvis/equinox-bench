@@ -7,12 +7,12 @@ from pathlib import Path
 
 import yaml
 
-from tla_agent_bench.breadth_semantic import ObservableSemanticContract
+from tla_agent_bench.task_semantic import ObservableSemanticContract
 
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/run_declared_surface_gold_probe.py"
-TASK = ROOT / "breadth-tasks/tlaplus-nano-blockchain-small"
+TASK = ROOT / "tasks/tlaplus-nano-blockchain-small"
 
 
 def _probe_module():
@@ -33,7 +33,7 @@ def _nano_probe(module):
     probe = {
         "task_id": "tlaplus-nano-blockchain-small",
         "package_path": TASK.relative_to(ROOT).as_posix(),
-        "manifest_path": (TASK / "breadth-task.yaml").relative_to(ROOT).as_posix(),
+        "manifest_path": (TASK / "task.yaml").relative_to(ROOT).as_posix(),
         "source_path": source.relative_to(ROOT).as_posix(),
         "source_sha256": _sha256(source),
         "config_local_path": "upstream/specifications/NanoBlockchain/MCNanoSmall.cfg",

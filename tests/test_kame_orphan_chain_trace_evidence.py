@@ -10,7 +10,7 @@ import yaml
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "breadth-tasks/kame-separate-counts-orphan-chain"
+PACKAGE = ROOT / "tasks/kame-separate-counts-orphan-chain"
 FROZEN = ROOT / "registry/declared-surface-kame-separate-counts-orphan-chain-exact-config-v1.json"
 
 
@@ -34,7 +34,7 @@ def test_exact_identity_is_frozen_and_dossier_is_task_local() -> None:
     assert (PACKAGE / "finite-evaluation-dossier.yaml").read_bytes() == promoter.dossier_bytes()
     dossier = yaml.safe_load((PACKAGE / "finite-evaluation-dossier.yaml").read_text(encoding="utf-8"))
     assert dossier["evidence"]["gold_report"] == {
-        "path": "breadth-tasks/kame-separate-counts-orphan-chain/exact-source-identity.json",
+        "path": "tasks/kame-separate-counts-orphan-chain/exact-source-identity.json",
         "sha256": promoter.FROZEN_SHA256,
         "probe_version": "declared-surface-kame-separate-counts-orphan-chain-exact-config-v1",
     }

@@ -182,13 +182,11 @@
       "type": "integer"
     },
     "minimum_mutants": {
-      "default": 12,
       "minimum": 0,
       "title": "Minimum Mutants",
       "type": "integer"
     },
     "negative_trace_count": {
-      "default": 20,
       "minimum": 0,
       "title": "Negative Trace Count",
       "type": "integer"
@@ -207,7 +205,6 @@
       "title": "Oracle Digest"
     },
     "positive_trace_count": {
-      "default": 20,
       "minimum": 0,
       "title": "Positive Trace Count",
       "type": "integer"
@@ -224,7 +221,10 @@
   },
   "required": [
     "task_id",
-    "checks"
+    "checks",
+    "minimum_mutants",
+    "positive_trace_count",
+    "negative_trace_count"
   ],
   "title": "PrivateTaskSpec",
   "type": "object"

@@ -17,18 +17,18 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from tla_agent_bench.breadth_eval import TLAPLUS_TOOLS_SHA256, TLAPLUS_TOOLS_VERSION  # noqa: E402
+from tla_agent_bench.task_eval import TLAPLUS_TOOLS_SHA256, TLAPLUS_TOOLS_VERSION  # noqa: E402
 from tla_agent_bench.host_lock import exclusive_host_probe_lock  # noqa: E402
 from tla_agent_bench.projected_trace_basis import parse_dot_graph, project_graph  # noqa: E402
 from tla_agent_bench.toolchain import ACTION_COVERAGE_RE  # noqa: E402
 
 
 TASK_ID = "synchronous-termination-abstraction"
-PACKAGE = ROOT / "breadth-tasks" / TASK_ID
+PACKAGE = ROOT / "tasks" / TASK_ID
 UPSTREAM = PACKAGE / "upstream/specifications/ewd840"
 SOURCE = UPSTREAM / "SyncTerminationDetection.tla"
 CONFIG = UPSTREAM / "SyncTerminationDetection.cfg"
-MANIFEST = PACKAGE / "breadth-task.yaml"
+MANIFEST = PACKAGE / "task.yaml"
 CONTRACT = PACKAGE / "semantic-contract.yaml"
 IDENTITY = ROOT / "registry/declared-surface-synchronous-termination-abstraction-exact-config-v1.json"
 OUTPUT = PACKAGE / "candidate-property-robustness-audit.json"

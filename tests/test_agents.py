@@ -235,7 +235,7 @@ def test_run_agent_preflight_precedes_result_directory_and_paid_cli(
 
     with pytest.raises(DockerResourcePreflightError):
         run_agent(
-            ROOT / "tasks/private/ring-credit-termination",
+            ROOT / "tasks/ring-credit-termination",
             result_root,
             agent=AgentKind.CODEX,
             tool_jar=ROOT / "tools/tla2tools.jar",
@@ -359,7 +359,7 @@ def test_claude_live_usage_sums_model_invocations() -> None:
 
 
 def test_private_agent_workspace_excludes_provenance_and_title(tmp_path: Path) -> None:
-    task = ROOT / "tasks/private/ring-credit-termination"
+    task = ROOT / "tasks/ring-credit-termination"
     _copy_public_task(task, tmp_path, ROOT / "tools/tla2tools.jar")
     interface_text = (tmp_path / "task/interface.yaml").read_text()
     interface = yaml.safe_load(interface_text)

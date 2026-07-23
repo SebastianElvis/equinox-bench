@@ -22,7 +22,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 TASK_ID = "minimalstdlib-lockfree-skiplist-reclamation"
-PACKAGE = ROOT / "breadth-tasks" / TASK_ID
+PACKAGE = ROOT / "tasks" / TASK_ID
 OUTPUT = PACKAGE / "calibration-evidence.yaml"
 GENERATOR = "scripts/build_minimalstdlib_skiplist_calibration_evidence.py"
 TOOLS_VERSION = "1.7.4"
@@ -102,7 +102,7 @@ def exact_candidate(source: Path, identity_task: dict[str, Any]) -> bytes:
 
 
 def validate_manifest() -> tuple[dict[str, Any], dict[str, Any]]:
-    path = PACKAGE / "breadth-task.yaml"
+    path = PACKAGE / "task.yaml"
     manifest = load_yaml(path)
     require(manifest.get("task_id") == TASK_ID and manifest.get("domain") == "concurrent",
             "manifest task identity differs")

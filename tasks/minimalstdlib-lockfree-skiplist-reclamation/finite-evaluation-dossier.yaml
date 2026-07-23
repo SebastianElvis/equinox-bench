@@ -1,0 +1,90 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  generator: scripts/build_finite_evaluation_dossiers.py
+  no_new_execution: true
+task_id: minimalstdlib-lockfree-skiplist-reclamation
+evidence:
+  manifest:
+    path: tasks/minimalstdlib-lockfree-skiplist-reclamation/task.yaml
+    sha256: 8b9d6396025aa88ca076d5c624aeced9b93c27a1b5e2e9ef52ff4d85a3205bcb
+  semantic_contract:
+    path: tasks/minimalstdlib-lockfree-skiplist-reclamation/semantic-contract.yaml
+    sha256: 59990d36c8d567fc5b8882a6232ccc933d4d692d99acf51733538767dd3f189d
+  semantic_small_config:
+    path: tasks/minimalstdlib-lockfree-skiplist-reclamation/semantic-small.cfg
+    sha256: faccb0bbbcb3ac9c4db86ccde800658e00ce07ce02c85b47a75effe65c8502bd
+  gold_report:
+    path: tasks/minimalstdlib-lockfree-skiplist-reclamation/exact-source-identity.json
+    sha256: 9d2ffe9a414228f77242f68bd615bfa8ce121f670583e1dd11ad7dd14b011fd4
+    probe_version: minimalstdlib-skiplist-exact-config-v1
+upstream:
+  repository: https://github.com/stephanfr/minimalstdlib
+  commit: 2602e4eb394ce4644a4d50c786228a18ffe01a3b
+  root: tlaplus/lockfree_skiplist/LockfreeSkiplist.tla
+  selected_config: tlaplus/lockfree_skiplist/LockfreeSkiplist_deadlock.cfg
+  artifact_files:
+  - role: license
+    path: tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/LICENSE
+    upstream_path: LICENSE
+    sha256: 883e44b1aecd3acededfc713102bc63785b67949b4cc94fd4c13a55138b9c340
+  - role: root
+    path: tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist.tla
+    upstream_path: tlaplus/lockfree_skiplist/LockfreeSkiplist.tla
+    sha256: 9629dd039e3d6ef11811f6b2e4d9a2ddc1579b86f2e8da1adbfc967711ec366a
+  - role: config
+    path: tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist_deadlock.cfg
+    upstream_path: tlaplus/lockfree_skiplist/LockfreeSkiplist_deadlock.cfg
+    sha256: c164488e481993c48ca6e077b61431fc83c87a690df3df4b9c2a3fb26fd333f1
+  - role: config
+    path: tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist_interrupt_reentrancy.cfg
+    upstream_path: tlaplus/lockfree_skiplist/LockfreeSkiplist_interrupt_reentrancy.cfg
+    sha256: 617c41669ddb80412cbb63e1158aa0db7501966dea392c3a6b4830a3d5eec52a
+  - role: config
+    path: tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist_liveness.cfg
+    upstream_path: tlaplus/lockfree_skiplist/LockfreeSkiplist_liveness.cfg
+    sha256: 509107b5a7f8037875655d1a6862d3a3c27f972c088b9a3ec36c560ca0882d2c
+  - role: config
+    path: tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist_remove_liveness.cfg
+    upstream_path: tlaplus/lockfree_skiplist/LockfreeSkiplist_remove_liveness.cfg
+    sha256: cd316cdbf793acf0a2ab8a0a309c531cfa09be8b63f5a4c58be27b9eaf1b6fbc
+  - role: config
+    path: tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist_remove_mark_livelock.cfg
+    upstream_path: tlaplus/lockfree_skiplist/LockfreeSkiplist_remove_mark_livelock.cfg
+    sha256: c2959d62c6abd3014943344e459ccbdb0d401b15128aeaec69727ffd79fa519e
+  - role: document
+    path: tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/README.md
+    upstream_path: tlaplus/lockfree_skiplist/README.md
+    sha256: 283e3569b78e808136ce8d40482028623c49465540c7164393a7e6ee0218816c
+finite_scope:
+  config_text_sha256: faccb0bbbcb3ac9c4db86ccde800658e00ce07ce02c85b47a75effe65c8502bd
+  source_config_sha256: c164488e481993c48ca6e077b61431fc83c87a690df3df4b9c2a3fb26fd333f1
+  constants_only: "CONSTANTS\n    Keys = {1, 2}\n    Threads = {1}\n    Cpus = {1}\n\
+    \    MaxLevels = 1\n    MaxRetryTicks = 2\n    MaxEpoch = 4\n    EpochLag = 2\n\
+    \    MaxReadDepth = 2"
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 40096
+      distinct_states: 12487
+      depth: 55
+      duration_seconds: 1.0751076259999977
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 40096
+      distinct_states: 12487
+      depth: 55
+      duration_seconds: 0.9939282919999997
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

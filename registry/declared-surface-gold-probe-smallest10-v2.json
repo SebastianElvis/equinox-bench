@@ -149,11 +149,11 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "81a1a5d5321569952e1823f7f379bb773271d5d55d2ae09e2dd8125caa1295f0",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": "high_confidence_declared_surface",
     "count": 10,
     "exclude_report": "registry/declared-surface-gold-probe-smallest10.json",
-    "exclude_report_sha256": "e8cc1e767f2872f24f30590ca9bf971b1b101a1f4842ed3921a5486f0186f743",
+    "exclude_report_sha256": "1efb3ba3f5d48da80c35691d29dfddec794e07ba23f87323e94ebe71389e3088",
     "excluded_task_ids": [
       "asyncio-lock-cancel-holder-bug",
       "auxiliary-variable-lock",
@@ -237,10 +237,10 @@
         "source_sha256": "c1b15be68a73c6e5f69c5c09f2736870182a9b0765ad9860452240119911b030",
         "to": "Solution"
       },
-      "manifest_path": "breadth-tasks/asynchronous-termination-abstraction/breadth-task.yaml",
+      "manifest_path": "tasks/asynchronous-termination-abstraction/task.yaml",
       "module_name": "AsyncTerminationDetection",
       "official_pass": null,
-      "package_path": "breadth-tasks/asynchronous-termination-abstraction",
+      "package_path": "tasks/asynchronous-termination-abstraction",
       "scope": {
         "constants_only": "CONSTANT\n  N = 4",
         "constants_only_sha256": "970ec96977ca16aec34050727302096661cc72d1e11b4888734f18f11c6b7e7c",
@@ -252,7 +252,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 4783,
-      "source_path": "breadth-tasks/asynchronous-termination-abstraction/upstream/specifications/ewd998/AsyncTerminationDetection.tla",
+      "source_path": "tasks/asynchronous-termination-abstraction/upstream/specifications/ewd998/AsyncTerminationDetection.tla",
       "source_sha256": "c1b15be68a73c6e5f69c5c09f2736870182a9b0765ad9860452240119911b030",
       "task_id": "asynchronous-termination-abstraction",
       "toolchain": {
@@ -303,10 +303,10 @@
         "source_sha256": "f69a5717596f1989cd5a5b933005f3ea6cccadada4e45438a8cf4500ee68935a",
         "to": "Solution"
       },
-      "manifest_path": "breadth-tasks/bounded-blocking-queue/breadth-task.yaml",
+      "manifest_path": "tasks/bounded-blocking-queue/task.yaml",
       "module_name": "BlockingQueue",
       "official_pass": null,
-      "package_path": "breadth-tasks/bounded-blocking-queue",
+      "package_path": "tasks/bounded-blocking-queue",
       "scope": {
         "constants_only": "CONSTANTS\n    BufCapacity = 3\n    Producers = {p1,p2,p3,p4}\n    Consumers = {c1,c2,c3}",
         "constants_only_sha256": "9392211721ce278fc8e5c7a3f262e335c86ab32214510678cf97b1caf88b9cf9",
@@ -318,7 +318,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 5088,
-      "source_path": "breadth-tasks/bounded-blocking-queue/upstream/BlockingQueue.tla",
+      "source_path": "tasks/bounded-blocking-queue/upstream/BlockingQueue.tla",
       "source_sha256": "f69a5717596f1989cd5a5b933005f3ea6cccadada4e45438a8cf4500ee68935a",
       "task_id": "bounded-blocking-queue",
       "toolchain": {
@@ -384,10 +384,10 @@
         "source_sha256": "8d58bba250c826ed5655364210152c873b52f9837c5592d1a688020abe4eab6c",
         "to": "Solution"
       },
-      "manifest_path": "breadth-tasks/asynchronous-byzantine-agreement/breadth-task.yaml",
+      "manifest_path": "tasks/asynchronous-byzantine-agreement/task.yaml",
       "module_name": "aba_asyn_byz",
       "official_pass": null,
-      "package_path": "breadth-tasks/asynchronous-byzantine-agreement",
+      "package_path": "tasks/asynchronous-byzantine-agreement",
       "scope": {
         "constants_only": "CONSTANTS\n  N = 4\n  T = 1\n  F = 1",
         "constants_only_sha256": "af8ab333affe88ffda1685f30f4c77f99f48a89888a56022d19f441498c00371",
@@ -399,7 +399,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 5858,
-      "source_path": "breadth-tasks/asynchronous-byzantine-agreement/upstream/specifications/aba-asyn-byz/aba_asyn_byz.tla",
+      "source_path": "tasks/asynchronous-byzantine-agreement/upstream/specifications/aba-asyn-byz/aba_asyn_byz.tla",
       "source_sha256": "8d58bba250c826ed5655364210152c873b52f9837c5592d1a688020abe4eab6c",
       "task_id": "asynchronous-byzantine-agreement",
       "toolchain": {
@@ -449,10 +449,10 @@
         "source_sha256": "0cad3a0a34bdf495606aa0b3a27d58d2a6568b4d1a4fe4bdc4b45d723a90cba7",
         "to": "Solution"
       },
-      "manifest_path": "breadth-tasks/peterson-lock-refinement/breadth-task.yaml",
+      "manifest_path": "tasks/peterson-lock-refinement/task.yaml",
       "module_name": "Peterson",
       "official_pass": null,
-      "package_path": "breadth-tasks/peterson-lock-refinement",
+      "package_path": "tasks/peterson-lock-refinement",
       "scope": {
         "constants_only": "",
         "constants_only_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -464,7 +464,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 6038,
-      "source_path": "breadth-tasks/peterson-lock-refinement/upstream/specifications/locks_auxiliary_vars/Peterson.tla",
+      "source_path": "tasks/peterson-lock-refinement/upstream/specifications/locks_auxiliary_vars/Peterson.tla",
       "source_sha256": "0cad3a0a34bdf495606aa0b3a27d58d2a6568b4d1a4fe4bdc4b45d723a90cba7",
       "task_id": "peterson-lock-refinement",
       "toolchain": {
@@ -531,10 +531,10 @@
         "source_sha256": "4bb60a1dd82683329cb79ad5eec634c542c7959dc93e9632d8fe8b2e5d80c219",
         "to": "Solution"
       },
-      "manifest_path": "breadth-tasks/poison-pill-blocking-queue/breadth-task.yaml",
+      "manifest_path": "tasks/poison-pill-blocking-queue/task.yaml",
       "module_name": "BlockingQueuePoisonPill",
       "official_pass": null,
-      "package_path": "breadth-tasks/poison-pill-blocking-queue",
+      "package_path": "tasks/poison-pill-blocking-queue",
       "scope": {
         "constants_only": "CONSTANTS\n    BufCapacity = 7\n    Producers = {p1,p2,p3}\n    Consumers = {c1,c2,c3}\n    Poison = Poison",
         "constants_only_sha256": "8deeceb73597e037e00265c8c791627e23b94fb53414a22b78bb53d233746f8b",
@@ -546,7 +546,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 6053,
-      "source_path": "breadth-tasks/poison-pill-blocking-queue/upstream/BlockingQueuePoisonPill.tla",
+      "source_path": "tasks/poison-pill-blocking-queue/upstream/BlockingQueuePoisonPill.tla",
       "source_sha256": "4bb60a1dd82683329cb79ad5eec634c542c7959dc93e9632d8fe8b2e5d80c219",
       "task_id": "poison-pill-blocking-queue",
       "toolchain": {
@@ -619,10 +619,10 @@
         "source_sha256": "a739a1b027d1ffa3281f987f02beee409ee934f5e9b361daf9ebd16704b5f749",
         "to": "Solution"
       },
-      "manifest_path": "breadth-tasks/disruptor-spmc/breadth-task.yaml",
+      "manifest_path": "tasks/disruptor-spmc/task.yaml",
       "module_name": "Disruptor_SPMC",
       "official_pass": null,
-      "package_path": "breadth-tasks/disruptor-spmc",
+      "package_path": "tasks/disruptor-spmc",
       "scope": {
         "constants_only": "CONSTANTS\n    MaxPublished = 10\n    Writers = { w }\n    Readers = { r1, r2, r3 }\n    Size = 4\n    NULL = NULL",
         "constants_only_sha256": "9e660c699784b10c6abc26279ed28cead06fdc793d079e764ce830358af2933c",
@@ -634,7 +634,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 6607,
-      "source_path": "breadth-tasks/disruptor-spmc/upstream/specifications/Disruptor/Disruptor_SPMC.tla",
+      "source_path": "tasks/disruptor-spmc/upstream/specifications/Disruptor/Disruptor_SPMC.tla",
       "source_sha256": "a739a1b027d1ffa3281f987f02beee409ee934f5e9b361daf9ebd16704b5f749",
       "task_id": "disruptor-spmc",
       "toolchain": {
@@ -685,10 +685,10 @@
         "source_sha256": "2290c338922895e78990171ce5a5bfe80c9470bd5c9bb1ff8f58ed1563f6d4ff",
         "to": "Solution"
       },
-      "manifest_path": "breadth-tasks/dining-philosophers/breadth-task.yaml",
+      "manifest_path": "tasks/dining-philosophers/task.yaml",
       "module_name": "DiningPhilosophers",
       "official_pass": null,
-      "package_path": "breadth-tasks/dining-philosophers",
+      "package_path": "tasks/dining-philosophers",
       "scope": {
         "constants_only": "CONSTANT\n    NP = 5",
         "constants_only_sha256": "a6f8cc7635e1e79b1bc2c1835fbc7d2b95887b2ca4d43a4db6273541a6a3860d",
@@ -700,7 +700,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 7827,
-      "source_path": "breadth-tasks/dining-philosophers/upstream/specifications/DiningPhilosophers/DiningPhilosophers.tla",
+      "source_path": "tasks/dining-philosophers/upstream/specifications/DiningPhilosophers/DiningPhilosophers.tla",
       "source_sha256": "2290c338922895e78990171ce5a5bfe80c9470bd5c9bb1ff8f58ed1563f6d4ff",
       "task_id": "dining-philosophers",
       "toolchain": {
@@ -750,10 +750,10 @@
         "source_sha256": "209c8953785972a12c699370fc39085ad732ec534bd7ed5b573a48a6ea3ba72e",
         "to": "Solution"
       },
-      "manifest_path": "breadth-tasks/resource-allocator-implementation/breadth-task.yaml",
+      "manifest_path": "tasks/resource-allocator-implementation/task.yaml",
       "module_name": "AllocatorImplementation",
       "official_pass": null,
-      "package_path": "breadth-tasks/resource-allocator-implementation",
+      "package_path": "tasks/resource-allocator-implementation",
       "scope": {
         "constants_only": "CONSTANT\n  Clients = {c1,c2,c3}\n  Resources = {r1,r2}",
         "constants_only_sha256": "04c9ad78e5f5a065280c9ea2b5c1abbf9a634a91b9be35c9d0b237f59bf2f358",
@@ -765,7 +765,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 8394,
-      "source_path": "breadth-tasks/resource-allocator-implementation/upstream/specifications/allocator/AllocatorImplementation.tla",
+      "source_path": "tasks/resource-allocator-implementation/upstream/specifications/allocator/AllocatorImplementation.tla",
       "source_sha256": "209c8953785972a12c699370fc39085ad732ec534bd7ed5b573a48a6ea3ba72e",
       "task_id": "resource-allocator-implementation",
       "toolchain": {
@@ -833,10 +833,10 @@
         "source_sha256": "b51ba3587e0d1b88a38cc15cd667b7a50ccb72e7f5f79f7260c97e473f9392e8",
         "to": "Solution"
       },
-      "manifest_path": "breadth-tasks/safra-asynchronous-termination/breadth-task.yaml",
+      "manifest_path": "tasks/safra-asynchronous-termination/task.yaml",
       "module_name": "EWD998",
       "official_pass": null,
-      "package_path": "breadth-tasks/safra-asynchronous-termination",
+      "package_path": "tasks/safra-asynchronous-termination",
       "scope": {
         "constants_only": "CONSTANTS\n    N = 4",
         "constants_only_sha256": "43be4ff282546dccf5f15354c80a6099f0af168e5dd9246b80524fa1caf36ce2",
@@ -848,7 +848,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 8615,
-      "source_path": "breadth-tasks/safra-asynchronous-termination/upstream/specifications/ewd998/EWD998.tla",
+      "source_path": "tasks/safra-asynchronous-termination/upstream/specifications/ewd998/EWD998.tla",
       "source_sha256": "b51ba3587e0d1b88a38cc15cd667b7a50ccb72e7f5f79f7260c97e473f9392e8",
       "task_id": "safra-asynchronous-termination",
       "toolchain": {
@@ -917,10 +917,10 @@
         "source_sha256": "a2b9f8564b658992f036dadaeb5acdc8ba8b79ba1262400ca3217721796f7fd8",
         "to": "Solution"
       },
-      "manifest_path": "breadth-tasks/bosco-one-step-core/breadth-task.yaml",
+      "manifest_path": "tasks/bosco-one-step-core/task.yaml",
       "module_name": "bosco",
       "official_pass": null,
-      "package_path": "breadth-tasks/bosco-one-step-core",
+      "package_path": "tasks/bosco-one-step-core",
       "scope": {
         "constants_only": "CONSTANTS\n  N = 4\n  T = 1\n  F = 1",
         "constants_only_sha256": "af8ab333affe88ffda1685f30f4c77f99f48a89888a56022d19f441498c00371",
@@ -932,7 +932,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 8832,
-      "source_path": "breadth-tasks/bosco-one-step-core/upstream/specifications/bosco/bosco.tla",
+      "source_path": "tasks/bosco-one-step-core/upstream/specifications/bosco/bosco.tla",
       "source_sha256": "a2b9f8564b658992f036dadaeb5acdc8ba8b79ba1262400ca3217721796f7fd8",
       "task_id": "bosco-one-step-core",
       "toolchain": {

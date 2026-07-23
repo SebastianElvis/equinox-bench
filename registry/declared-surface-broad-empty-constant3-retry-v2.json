@@ -23,14 +23,14 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "4cae17c77067f00c7f3369b43ecef58eb7d02735cdf8e6a996b4ab4ba35d5938",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": "high_confidence_declared_surface",
     "count": 1,
     "exclude_report": null,
     "exclude_report_sha256": null,
     "excluded_task_ids": [],
     "frozen_input": "registry/declared-surface-broad-empty-constant3-unbound-v1.json",
-    "frozen_input_sha256": "8d95282b024ec9fd32b319afc543db72425fe522a70facb52c0c60506d49cee1",
+    "frozen_input_sha256": "a1ec22a036948541dbca0ff2e814abc5ed4bc54412c7076d3882a32207ae03f6",
     "frozen_task_ids": [
       "ewd687a-diffusing-termination"
     ],
@@ -67,7 +67,7 @@
               "module": "EWD687a",
               "public_extends_closure": true,
               "source_line": 102,
-              "source_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
+              "source_path": "tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
               "source_text": "CONSTANTS Procs, Leader, Edges"
             },
             "name": "Edges",
@@ -76,7 +76,7 @@
             "target_expression": "{<<L, P1>>, <<P1, P2>>, <<P1, P2>>, <<P2, P1>>, <<P2,P3>>}",
             "target_line": 15,
             "target_module": "MCEWD687a",
-            "target_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/MCEWD687a.tla",
+            "target_path": "tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/MCEWD687a.tla",
             "target_text": "const_1633116534008311000 =="
           },
           {
@@ -89,7 +89,7 @@
               "module": "EWD687a",
               "public_extends_closure": true,
               "source_line": 102,
-              "source_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
+              "source_path": "tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
               "source_text": "CONSTANTS Procs, Leader, Edges"
             },
             "name": "Leader",
@@ -98,7 +98,7 @@
             "target_expression": "L",
             "target_line": 20,
             "target_module": "MCEWD687a",
-            "target_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/MCEWD687a.tla",
+            "target_path": "tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/MCEWD687a.tla",
             "target_text": "const_1633116534008312000 =="
           },
           {
@@ -111,7 +111,7 @@
               "module": "EWD687a",
               "public_extends_closure": true,
               "source_line": 102,
-              "source_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
+              "source_path": "tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
               "source_text": "CONSTANTS Procs, Leader, Edges"
             },
             "name": "Procs",
@@ -120,14 +120,14 @@
             "target_expression": "{L, P1, P2, P3}",
             "target_line": 10,
             "target_module": "MCEWD687a",
-            "target_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/MCEWD687a.tla",
+            "target_path": "tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/MCEWD687a.tla",
             "target_text": "const_1633116534008310000 =="
           },
           {
             "assigned_value": "acks",
             "declaration_line": 153,
             "declaration_module": "EWD687a",
-            "declaration_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
+            "declaration_path": "tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "acks"
@@ -136,7 +136,7 @@
             "assigned_value": "active",
             "declaration_line": 153,
             "declaration_module": "EWD687a",
-            "declaration_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
+            "declaration_path": "tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "active"
@@ -145,7 +145,7 @@
             "assigned_value": "msgs",
             "declaration_line": 153,
             "declaration_module": "EWD687a",
-            "declaration_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
+            "declaration_path": "tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "msgs"
@@ -154,7 +154,7 @@
             "assigned_value": "rcvdUnacked",
             "declaration_line": 153,
             "declaration_module": "EWD687a",
-            "declaration_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
+            "declaration_path": "tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "rcvdUnacked"
@@ -163,7 +163,7 @@
             "assigned_value": "sentUnacked",
             "declaration_line": 153,
             "declaration_module": "EWD687a",
-            "declaration_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
+            "declaration_path": "tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "sentUnacked"
@@ -172,7 +172,7 @@
             "assigned_value": "upEdge",
             "declaration_line": 153,
             "declaration_module": "EWD687a",
-            "declaration_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
+            "declaration_path": "tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "upEdge"
@@ -183,7 +183,7 @@
         "direct_local_modules": [
           {
             "module": "EWD687a",
-            "source_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
+            "source_path": "tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
             "source_sha256": "9a5e07de75e8c2c4df6a52a2548b7643f102d9b5c7e1ad0faa07b631247feb57"
           }
         ],
@@ -191,12 +191,12 @@
         "reachable_extends_modules": [
           {
             "module": "MCEWD687a",
-            "source_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/MCEWD687a.tla",
+            "source_path": "tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/MCEWD687a.tla",
             "source_sha256": "d042d17c49b3acdcaf3edba594df436b7962b077601a20f13a4af5f41522b2c7"
           },
           {
             "module": "EWD687a",
-            "source_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
+            "source_path": "tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
             "source_sha256": "9a5e07de75e8c2c4df6a52a2548b7643f102d9b5c7e1ad0faa07b631247feb57"
           }
         ],
@@ -219,52 +219,52 @@
               "parameters": []
             }
           ],
-          "source_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/MCEWD687a.tla",
+          "source_path": "tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/MCEWD687a.tla",
           "source_sha256": "d042d17c49b3acdcaf3edba594df436b7962b077601a20f13a4af5f41522b2c7"
         },
         "scanned_local_modules": [
           {
             "module": "FiniteSetsExt",
-            "source_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "source_path": "tasks/ewd687a-diffusing-termination/upstream/external/community-modules/modules/FiniteSetsExt.tla",
             "source_sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
           },
           {
             "module": "Folds",
-            "source_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/external/community-modules/modules/Folds.tla",
+            "source_path": "tasks/ewd687a-diffusing-termination/upstream/external/community-modules/modules/Folds.tla",
             "source_sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
           },
           {
             "module": "Functions",
-            "source_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/external/community-modules/modules/Functions.tla",
+            "source_path": "tasks/ewd687a-diffusing-termination/upstream/external/community-modules/modules/Functions.tla",
             "source_sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
           },
           {
             "module": "Graphs",
-            "source_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/external/community-modules/modules/Graphs.tla",
+            "source_path": "tasks/ewd687a-diffusing-termination/upstream/external/community-modules/modules/Graphs.tla",
             "source_sha256": "df8e76bd5841dec1e578c68f7b41e65c88e30b2670b188c6f09bd1b534eba135"
           },
           {
             "module": "Relation",
-            "source_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/external/community-modules/modules/Relation.tla",
+            "source_path": "tasks/ewd687a-diffusing-termination/upstream/external/community-modules/modules/Relation.tla",
             "source_sha256": "89807adef4e91e63d1cb54bc91199063ec50c39106aa27373cf49e475dd828af"
           },
           {
             "module": "SequencesExt",
-            "source_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/external/community-modules/modules/SequencesExt.tla",
+            "source_path": "tasks/ewd687a-diffusing-termination/upstream/external/community-modules/modules/SequencesExt.tla",
             "source_sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
           },
           {
             "module": "EWD687a",
-            "source_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
+            "source_path": "tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
             "source_sha256": "9a5e07de75e8c2c4df6a52a2548b7643f102d9b5c7e1ad0faa07b631247feb57"
           },
           {
             "module": "MCEWD687a",
-            "source_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/MCEWD687a.tla",
+            "source_path": "tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/MCEWD687a.tla",
             "source_sha256": "d042d17c49b3acdcaf3edba594df436b7962b077601a20f13a4af5f41522b2c7"
           }
         ],
-        "source_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/MCEWD687a.tla",
+        "source_path": "tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/MCEWD687a.tla",
         "source_sha256": "d042d17c49b3acdcaf3edba594df436b7962b077601a20f13a4af5f41522b2c7"
       },
       "config_local_path": "upstream/specifications/ewd687a/MCEWD687a.cfg",
@@ -344,56 +344,56 @@
       },
       "init_next_operator_evidence": {
         "manifest": {
-          "path": "breadth-tasks/ewd687a-diffusing-termination/breadth-task.yaml",
-          "sha256": "62635634c4703c09de51425a79d2765fd053ec8eae228e605b08ad523767fae3"
+          "path": "tasks/ewd687a-diffusing-termination/task.yaml",
+          "sha256": "25127facc31deb65fa23a90c5529a2286d90b08a711e83633b32fec3fefa124f"
         },
         "mode": "source_grounded_sany_operator_export_v1",
         "module_closure": [
           {
             "bytes": 30616,
-            "local_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
+            "local_path": "tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
             "module": "EWD687a",
             "sha256": "9a5e07de75e8c2c4df6a52a2548b7643f102d9b5c7e1ad0faa07b631247feb57"
           },
           {
             "bytes": 10499,
-            "local_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "local_path": "tasks/ewd687a-diffusing-termination/upstream/external/community-modules/modules/FiniteSetsExt.tla",
             "module": "FiniteSetsExt",
             "sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
           },
           {
             "bytes": 2753,
-            "local_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/external/community-modules/modules/Folds.tla",
+            "local_path": "tasks/ewd687a-diffusing-termination/upstream/external/community-modules/modules/Folds.tla",
             "module": "Folds",
             "sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
           },
           {
             "bytes": 11385,
-            "local_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/external/community-modules/modules/Functions.tla",
+            "local_path": "tasks/ewd687a-diffusing-termination/upstream/external/community-modules/modules/Functions.tla",
             "module": "Functions",
             "sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
           },
           {
             "bytes": 14634,
-            "local_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/external/community-modules/modules/Graphs.tla",
+            "local_path": "tasks/ewd687a-diffusing-termination/upstream/external/community-modules/modules/Graphs.tla",
             "module": "Graphs",
             "sha256": "df8e76bd5841dec1e578c68f7b41e65c88e30b2670b188c6f09bd1b534eba135"
           },
           {
             "bytes": 786,
-            "local_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/MCEWD687a.tla",
+            "local_path": "tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/MCEWD687a.tla",
             "module": "MCEWD687a",
             "sha256": "d042d17c49b3acdcaf3edba594df436b7962b077601a20f13a4af5f41522b2c7"
           },
           {
             "bytes": 13843,
-            "local_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/external/community-modules/modules/Relation.tla",
+            "local_path": "tasks/ewd687a-diffusing-termination/upstream/external/community-modules/modules/Relation.tla",
             "module": "Relation",
             "sha256": "89807adef4e91e63d1cb54bc91199063ec50c39106aa27373cf49e475dd828af"
           },
           {
             "bytes": 30164,
-            "local_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/external/community-modules/modules/SequencesExt.tla",
+            "local_path": "tasks/ewd687a-diffusing-termination/upstream/external/community-modules/modules/SequencesExt.tla",
             "module": "SequencesExt",
             "sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
           }
@@ -423,7 +423,7 @@
         },
         "root": {
           "module": "MCEWD687a",
-          "source_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/MCEWD687a.tla",
+          "source_path": "tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/MCEWD687a.tla",
           "source_sha256": "d042d17c49b3acdcaf3edba594df436b7962b077601a20f13a4af5f41522b2c7"
         },
         "state_variables": {
@@ -431,7 +431,7 @@
             {
               "declaration_line": 153,
               "declaration_module": "EWD687a",
-              "declaration_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
+              "declaration_path": "tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
               "declaration_sha256": "9a5e07de75e8c2c4df6a52a2548b7643f102d9b5c7e1ad0faa07b631247feb57",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -446,7 +446,7 @@
             {
               "declaration_line": 153,
               "declaration_module": "EWD687a",
-              "declaration_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
+              "declaration_path": "tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
               "declaration_sha256": "9a5e07de75e8c2c4df6a52a2548b7643f102d9b5c7e1ad0faa07b631247feb57",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -461,7 +461,7 @@
             {
               "declaration_line": 153,
               "declaration_module": "EWD687a",
-              "declaration_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
+              "declaration_path": "tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
               "declaration_sha256": "9a5e07de75e8c2c4df6a52a2548b7643f102d9b5c7e1ad0faa07b631247feb57",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -476,7 +476,7 @@
             {
               "declaration_line": 153,
               "declaration_module": "EWD687a",
-              "declaration_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
+              "declaration_path": "tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
               "declaration_sha256": "9a5e07de75e8c2c4df6a52a2548b7643f102d9b5c7e1ad0faa07b631247feb57",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -491,7 +491,7 @@
             {
               "declaration_line": 153,
               "declaration_module": "EWD687a",
-              "declaration_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
+              "declaration_path": "tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
               "declaration_sha256": "9a5e07de75e8c2c4df6a52a2548b7643f102d9b5c7e1ad0faa07b631247feb57",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -506,7 +506,7 @@
             {
               "declaration_line": 153,
               "declaration_module": "EWD687a",
-              "declaration_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
+              "declaration_path": "tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/EWD687a.tla",
               "declaration_sha256": "9a5e07de75e8c2c4df6a52a2548b7643f102d9b5c7e1ad0faa07b631247feb57",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -534,12 +534,12 @@
           "sany_class": "tla2sany.SANY"
         }
       },
-      "manifest_path": "breadth-tasks/ewd687a-diffusing-termination/breadth-task.yaml",
+      "manifest_path": "tasks/ewd687a-diffusing-termination/task.yaml",
       "module_name": "MCEWD687a",
       "nullary_operator_overrides": {},
       "official_pass": null,
       "operator_export_candidate_rank": 23,
-      "package_path": "breadth-tasks/ewd687a-diffusing-termination",
+      "package_path": "tasks/ewd687a-diffusing-termination",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n    L = L\n    P1 = P1\n    P2 = P2\n    P3 = P3\n\\* MV CONSTANT definitions\n\nCONSTANT\n    Procs <- const_1633116534008310000\n\\* CONSTANT definitions\n\nCONSTANT\n    Edges <- const_1633116534008311000\n\\* CONSTANT definitions\n\nCONSTANT\n    Leader <- const_1633116534008312000\n\n\\* CONSTRAINT definition",
@@ -552,7 +552,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 786,
-      "source_path": "breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/MCEWD687a.tla",
+      "source_path": "tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/MCEWD687a.tla",
       "source_sha256": "d042d17c49b3acdcaf3edba594df436b7962b077601a20f13a4af5f41522b2c7",
       "task_id": "ewd687a-diffusing-termination",
       "toolchain": {

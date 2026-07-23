@@ -14,7 +14,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 TASK_ID = "kame-separate-counts-orphan-chain"
-PACKAGE = ROOT / "breadth-tasks" / TASK_ID
+PACKAGE = ROOT / "tasks" / TASK_ID
 OUTPUT = PACKAGE / "calibration-evidence.yaml"
 GENERATOR = ROOT / "scripts/build_kame_orphan_chain_calibration_evidence.py"
 FILES = {

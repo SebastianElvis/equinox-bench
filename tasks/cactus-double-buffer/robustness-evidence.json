@@ -1,0 +1,69 @@
+{
+  "artifact_kind": "bounded_robustness_evidence",
+  "checks": {
+    "action_labels_preserved": "pass",
+    "initial_state_set_preserved": "pass",
+    "labelled_edge_set_preserved": "pass",
+    "state_bijection": "pass",
+    "transformation_involution": "pass"
+  },
+  "claims": {
+    "alternate_constant_or_configuration_robustness": false,
+    "bounded_slot_permutation_automorphism": true,
+    "full_robustness_gate": false,
+    "official_benchmark_pass": null,
+    "unbounded_robustness": false
+  },
+  "configuration_robustness": {
+    "alternate_upstream_config_exists_in_pinned_import": false,
+    "full_constant_and_configuration_gate_complete": false,
+    "imported_upstream_configs": [
+      "upstream/tla/double_buffer/original/double_buffer.cfg"
+    ],
+    "reason": "The pinned imported upstream source provides only the selected configuration. The slot automorphism is useful bounded robustness evidence, but it does not validate an alternate upstream constant assignment or finite configuration.",
+    "state": "incomplete"
+  },
+  "diagnostic_only": true,
+  "method": {
+    "changes_source_or_scope": false,
+    "fail_closed": true,
+    "kind": "exact_action_preserving_graph_automorphism",
+    "transformation": "rename buffer slots 1 and 2 everywhere in the projected state",
+    "uses_only_committed_exact_projected_graph": true
+  },
+  "official_pass": null,
+  "proof": {
+    "action_count": 12,
+    "edge_count": 9024,
+    "fixed_state_count": 0,
+    "initial_state_count": 2,
+    "state_count": 4904,
+    "state_map_sha256": "867ca8779dfdc2f9491bfd4c1cdc84486ec06ba34257600be7e0bc580177f862",
+    "swapped_state_pair_count": 2452,
+    "transformed_edge_set_sha256": "0d9590a2160c3db21bf9806e9e6d6b285540d7eb9b7ba70b58ba1cf0bef4f9a4"
+  },
+  "provenance": {
+    "generator": {
+      "path": "scripts/build_cactus_robustness_evidence.py",
+      "sha256": "82f5545c69b77df942cc2fcf853f5ba1d931be047c4967368363f69651e4cab5"
+    },
+    "manifest": {
+      "path": "tasks/cactus-double-buffer/task.yaml",
+      "sha256": "9e0876039df64bbfa8a7175e637159fee766e31256e2de721d4a916d7e9c202c"
+    },
+    "projected_trace_basis": {
+      "path": "tasks/cactus-double-buffer/projected-trace-basis.json",
+      "sha256": "1b08fe2bf890053a819cc0ed2d15ccadd12de25ae3686e111c4347166ca9a835"
+    },
+    "selected_source_config": {
+      "path": "tasks/cactus-double-buffer/upstream/tla/double_buffer/original/double_buffer.cfg",
+      "sha256": "9c7d2829e680eb15c42ee62f3c228bd436de491cef9b52f215c687a6ce63aa65"
+    },
+    "source_module": {
+      "path": "tasks/cactus-double-buffer/upstream/tla/double_buffer/original/double_buffer.tla",
+      "sha256": "d43b175de7fa3722b7a5476360dbd2196f1cc5e2ff0e7b36ad5d1cfb42d58e30"
+    }
+  },
+  "schema_version": "1.0",
+  "task_id": "cactus-double-buffer"
+}

@@ -1,0 +1,77 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  generator: scripts/build_finite_evaluation_dossiers.py
+  no_new_execution: true
+task_id: distributed-spanning-tree
+evidence:
+  manifest:
+    path: tasks/distributed-spanning-tree/task.yaml
+    sha256: 35025e11c9a47f8b5b4d32bfdfb23916f7b47c9ec314f6ce6f4fa7181820b632
+  semantic_contract:
+    path: tasks/distributed-spanning-tree/semantic-contract.yaml
+    sha256: 404f0a356f46d8455e4723d0233429e13dddd01fe40f694c4ee0ac0e2a453684
+  semantic_small_config:
+    path: tasks/distributed-spanning-tree/semantic-small.cfg
+    sha256: d2debce7a51b2e7b6bd7fb46816f8fbe7ae154ef662961c016a744e7aec7f978
+  gold_report:
+    path: registry/declared-surface-sany-export-next8-binding-retry-v2.json
+    sha256: b69cf5c6a7dfc4c4a7ba1c45fa734be2dcc882237fe88431cd64c30cf9c105fd
+    probe_version: declared-surface-sany-export-next8-binding-retry-v2
+upstream:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/spanning/APspanning.tla
+  selected_config: specifications/spanning/APspanning.cfg
+  artifact_files:
+  - role: license
+    path: tasks/distributed-spanning-tree/upstream/LICENSE.md
+    upstream_path: LICENSE.md
+    sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+  - role: config
+    path: tasks/distributed-spanning-tree/upstream/specifications/spanning/APspanning.cfg
+    upstream_path: specifications/spanning/APspanning.cfg
+    sha256: e62536c56344905f04964b168b002ec635bf980025a851e3e654c62197505285
+  - role: root
+    path: tasks/distributed-spanning-tree/upstream/specifications/spanning/APspanning.tla
+    upstream_path: specifications/spanning/APspanning.tla
+    sha256: 40fe5524348094ba798effb2c0abd80c91f089f5f6b1aa62cac8a85547888c13
+  - role: document
+    path: tasks/distributed-spanning-tree/upstream/specifications/spanning/README.md
+    upstream_path: specifications/spanning/README.md
+    sha256: c9b30752bbd95c0350739d3b47ef05db871cc52b951751ba5c3a6a6d0de641b8
+  - role: dependency
+    path: tasks/distributed-spanning-tree/upstream/specifications/spanning/spanning.tla
+    upstream_path: specifications/spanning/spanning.tla
+    sha256: 878e917b075f6cd2bfa2a2d0083c1c66e9eb47fe2baaed41dd9a0a28fbcb2c36
+finite_scope:
+  config_text_sha256: d2debce7a51b2e7b6bd7fb46816f8fbe7ae154ef662961c016a744e7aec7f978
+  source_config_sha256: e62536c56344905f04964b168b002ec635bf980025a851e3e654c62197505285
+  constants_only: "CONSTANTS\n  Proc <- ProcVal\n  NoPrnt <- NoPrntVal\n  root <-\
+    \ rootVal\n  nbrs <- nbrsVal"
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 396
+      distinct_states: 26
+      depth: 9
+      duration_seconds: 0.6549911669999346
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 396
+      distinct_states: 26
+      depth: 9
+      duration_seconds: 0.6635705419998885
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

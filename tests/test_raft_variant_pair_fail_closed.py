@@ -41,7 +41,7 @@ def _sha256(path: Path) -> str:
 
 def test_raft_variant_pair_preserves_exact_config_and_fails_closed() -> None:
     for task_id, expected in EXPECTED.items():
-        task = ROOT / "breadth-tasks" / task_id
+        task = ROOT / "tasks" / task_id
         report = json.loads(
             (task / "exact-source-probe.json").read_text(encoding="utf-8")
         )
@@ -76,7 +76,7 @@ def test_raft_variant_pair_preserves_exact_config_and_fails_closed() -> None:
 
 def test_raft_variant_pair_prompt_api_comes_from_pinned_source() -> None:
     for task_id, expected in EXPECTED.items():
-        task = ROOT / "breadth-tasks" / task_id
+        task = ROOT / "tasks" / task_id
         prompt = (task / "prompt.md").read_text(encoding="utf-8")
         source = (task / expected["source"]).read_text(encoding="utf-8")
 

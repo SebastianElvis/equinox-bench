@@ -94,68 +94,68 @@ candidate_catalog:
 
 local_near_candidates:
   - candidate_id: ccf-single-node-consistency
-    package: breadth-tasks/ccf-single-node-consistency
+    package: tasks/ccf-single-node-consistency
     source_url: https://github.com/microsoft/CCF
     category: transactions_storage_replication_consistency
     strengths: two exact configs and twelve meaningful consistency invariants
     blockers: [generous_v1_smoke_not_run, ccf_consistency_lineage_already_selected]
   - candidate_id: byzantine-paxos-vote-proof
-    package: breadth-tasks/byzantine-paxos-vote-proof
+    package: tasks/byzantine-paxos-vote-proof
     source_url: https://github.com/tlaplus/Examples
     category: byzantine_agreement_broadcast
     strengths: exact config; four safety invariants; refinement property
     blockers: [generous_v1_smoke_not_run, prompt_not_ready,
       byzantine_paxos_lineage_already_selected]
   - candidate_id: barriers-refinement-stack
-    package: breadth-tasks/barriers-refinement-stack
+    package: tasks/barriers-refinement-stack
     source_url: https://github.com/tlaplus/Examples
     category: scheduling_work_stealing_barriers
     strengths: exact config; four invariants; refinement property
     blockers: [generous_v1_smoke_not_run, barrier_lineage_already_selected]
   - candidate_id: csp-stack-pool-reclamation
-    package: breadth-tasks/csp-stack-pool-reclamation
+    package: tasks/csp-stack-pool-reclamation
     source_url: https://github.com/marcelocantos/csp
     category: memory_reclamation
     strengths: exact config and four non-type reclamation invariants
     blockers: [generous_v1_smoke_not_run, ai_coauthor_contamination]
     evidence: registry/import-sources/csp-stack-pool-reclamation.yaml
   - candidate_id: teaching-concurrency-simple
-    package: breadth-tasks/teaching-concurrency-simple
+    package: tasks/teaching-concurrency-simple
     source_url: https://github.com/tlaplus/Examples
     category: concurrent_transactions_misc
     strengths: exact config and correctness invariants
     blockers: [generous_v1_smoke_not_run, teaching_concurrency_lineage_already_selected]
   - candidate_id: armonik-object-processing-family
     packages:
-      - breadth-tasks/armonik-object-processing-1
-      - breadth-tasks/armonik-object-processing-2
-      - breadth-tasks/armonik-object-processing-3
-      - breadth-tasks/armonik-session-processing-1
+      - tasks/armonik-object-processing-1
+      - tasks/armonik-object-processing-2
+      - tasks/armonik-object-processing-3
+      - tasks/armonik-session-processing-1
     source_url: https://github.com/aneoconsulting/ArmoniK.Spec
     category: reconfiguration_topology_coordination
     strengths: exact configs and meaningful safety and liveness properties
     blockers: [pinned_tla_1_7_4_tool_incompatible]
   - candidate_id: zookeeper-family
     packages:
-      - breadth-tasks/zookeeper-fast-leader-election
-      - breadth-tasks/zookeeper-system-3-7
-      - breadth-tasks/zookeeper-zab
+      - tasks/zookeeper-fast-leader-election
+      - tasks/zookeeper-system-3-7
+      - tasks/zookeeper-zab
     source_url: https://github.com/apache/zookeeper
     strengths: mature production source and Apache-2.0 license
     blockers: [no_upstream_finite_config, no_clean_runtime_evidence]
   - candidate_id: type_only_local_packages
     packages:
-      - breadth-tasks/abstract-thread-barrier
-      - breadth-tasks/btree-key-value-store-core
-      - breadth-tasks/crash-fault-folklore-broadcast
-      - breadth-tasks/distributed-spanning-tree
-      - breadth-tasks/phantom-read-copy-update-memory-safety
+      - tasks/abstract-thread-barrier
+      - tasks/btree-key-value-store-core
+      - tasks/crash-fault-folklore-broadcast
+      - tasks/distributed-spanning-tree
+      - tasks/phantom-read-copy-update-memory-safety
     blockers: [no_meaningful_configured_property_beyond_type]
   - candidate_id: no_property_local_packages
     packages:
-      - breadth-tasks/ccf-consistency-generic
-      - breadth-tasks/dfinity-ledger-archive
-      - breadth-tasks/herlihy-wing-prophecy-queue
+      - tasks/ccf-consistency-generic
+      - tasks/dfinity-ledger-archive
+      - tasks/herlihy-wing-prophecy-queue
     blockers: [no_configured_correctness_property]
 
 slots:

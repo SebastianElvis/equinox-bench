@@ -24,7 +24,7 @@ digraph TLAAgentBench {
     src -> pin -> pinned -> derive;
   }
 
-  taskpkg [label="📄  Task Package\nbreadth-tasks/<task>/\nprompt · contract · config · oracle",
+  taskpkg [label="📄  Task Package\ntasks/<task>/\nprompt · contract · config · oracle",
            shape=note, style=filled, fillcolor="#fef9c3", color="#374151", fontname="Helvetica-Bold"];
   derive -> taskpkg [ltail=cluster_curation, label="  produces", fontcolor="#374151"];
 

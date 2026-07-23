@@ -32,7 +32,7 @@ from run_declared_surface_gold_probe import (  # noqa: E402
     infer_audited_nullary_self_overrides,
     infer_exported_state_variables,
 )
-from tla_agent_bench.breadth_semantic import (  # noqa: E402
+from tla_agent_bench.task_semantic import (  # noqa: E402
     ObservableSemanticContract,
     extract_constant_config,
 )
@@ -180,7 +180,7 @@ def _verify_manifest_metadata(
         label=f"{task_id}: manifest_path",
     )
     manifest_path = _inside(root, manifest_relative, label="manifest")
-    expected_manifest = package / "breadth-task.yaml"
+    expected_manifest = package / "task.yaml"
     if manifest_path != expected_manifest:
         raise ValueError(f"{task_id}: manifest_path does not match package_path")
     manifest_bytes = _read_regular(
@@ -247,8 +247,8 @@ def _validate_record(
         record.get("package_path"),
         label=f"{task_id}: package_path",
     )
-    if package_relative != PurePosixPath("breadth-tasks") / task_id:
-        raise ValueError(f"{task_id}: package_path must be breadth-tasks/task-id")
+    if package_relative != PurePosixPath("tasks") / task_id:
+        raise ValueError(f"{task_id}: package_path must be tasks/task-id")
     package = _inside(root, package_relative, label=f"{task_id}: package")
     if package.is_symlink() or not package.is_dir():
         raise ValueError(f"{task_id}: package must be a regular directory")

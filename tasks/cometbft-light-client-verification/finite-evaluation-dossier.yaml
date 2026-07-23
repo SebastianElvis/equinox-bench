@@ -1,0 +1,64 @@
+schema_version: '0.1'
+artifact_kind: finite_evaluation_dossier
+task_id: cometbft-light-client-verification
+evidence_files:
+- role: manifest
+  path: tasks/cometbft-light-client-verification/task.yaml
+  sha256: 366edc5b222bf15341f0e3c9385cd73e724ef0cc8ce1870362cdc3ae1b145f12
+- role: prompt
+  path: tasks/cometbft-light-client-verification/prompt.md
+  sha256: 031dbbb5e27f51b1d180ffb724c078a190f68d1971278f15b4048bbbb9abd40c
+- role: root
+  path: tasks/cometbft-light-client-verification/upstream/spec/light-client/verification/Lightclient_003_draft.tla
+  sha256: 0ce6d1d3f086362ed774643f1fa02c1cf43fb301db3386732fbe836a44554a84
+- role: config
+  path: tasks/cometbft-light-client-verification/upstream/spec/light-client/verification/MC4_3_correct.tla
+  sha256: 2ceff3c2304ad2572b41ad4fe0f3ba0d62833c1d50dcf4790f889f9c7583a2e8
+evaluation:
+  configs:
+  - path: spec/light-client/verification/MC4_3_correct.tla
+    sha256: 2ceff3c2304ad2572b41ad4fe0f3ba0d62833c1d50dcf4790f889f9c7583a2e8
+    entrypoint:
+      init: Init
+      next: Next
+      checker: Apalache
+    constants:
+      AllNodes:
+      - n1
+      - n2
+      - n3
+      - n4
+      TRUSTED_HEIGHT: 1
+      TARGET_HEIGHT: 3
+      TRUSTING_PERIOD: 1400
+      CLOCK_DRIFT: 10
+      REAL_CLOCK_DRIFT: 3
+      IS_PRIMARY_CORRECT: true
+      FAULTY_RATIO:
+      - 1
+      - 3
+    invariants: []
+    properties: []
+    constraints: []
+    postconditions: []
+  expected_invariants: []
+  expected_properties: []
+  scope_evidence:
+    status: fixed_by_upstream_model_checker_module
+    model_checker_module: MC4_3_correct.tla
+    node_count: 4
+    trusted_height: 1
+    target_height: 3
+    note: All values are literal definitions in the pinned upstream wrapper.
+  runtime_evidence:
+    status: not_reported
+    details: The selected upstream files do not report a runtime for this exact wrapper.
+    sources_checked:
+    - tasks/cometbft-light-client-verification/upstream/spec/light-client/verification/MC4_3_correct.tla
+provenance:
+- label: Pinned CometBFT verification model-checker wrapper
+  url: https://github.com/cometbft/cometbft/blob/8715446eae412602c6e5fccd96317452d2943929/spec/light-client/verification/MC4_3_correct.tla
+  commit: 8715446eae412602c6e5fccd96317452d2943929
+limitations:
+- The wrapper is an Apalache model module rather than a TLC .cfg file.
+- No runtime or semantic-equivalence claim is made by this dossier.

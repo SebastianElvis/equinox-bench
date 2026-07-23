@@ -13,7 +13,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 TASK_ID = "minimalstdlib-lockfree-skiplist-reclamation"
-PACKAGE = ROOT / "breadth-tasks" / TASK_ID
+PACKAGE = ROOT / "tasks" / TASK_ID
 SOURCE = PACKAGE / "upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist.tla"
 CONFIG = PACKAGE / "semantic-small.cfg"
 DOSSIER = PACKAGE / "finite-evaluation-dossier.yaml"

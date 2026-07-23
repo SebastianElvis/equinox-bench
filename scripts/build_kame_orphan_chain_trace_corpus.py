@@ -21,7 +21,7 @@ from tla_agent_bench.traces import TraceCorpus  # noqa: E402
 
 
 TASK_ID = "kame-separate-counts-orphan-chain"
-PACKAGE = ROOT / "breadth-tasks" / TASK_ID
+PACKAGE = ROOT / "tasks" / TASK_ID
 POSITIVE = PACKAGE / "projected-trace-basis.json"
 NEGATIVE = PACKAGE / "negative-trace-basis.json"
 AUDIT = PACKAGE / "trace-replay-audit.json"
@@ -262,8 +262,9 @@ def rendered(*, include_audit: bool) -> bytes:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--without-audit", action="store_true")
     args = parser.parse_args()
-    content = rendered(include_audit=AUDIT.is_file())
+    content = rendered(include_audit=AUDIT.is_file() and not args.without_audit)
     if args.check:
         if not OUTPUT.is_file() or OUTPUT.read_bytes() != content:
             raise SystemExit(f"stale KAME trace corpus: {OUTPUT.relative_to(ROOT)}")

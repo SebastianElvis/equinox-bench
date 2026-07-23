@@ -3,8 +3,8 @@ audit_version: contract-scaffolding-surface-150-v1
 generated_at: '2026-07-21'
 source_slate:
   path: registry/scored-slate.yaml
-  sha256: eb535a9fec7a3e431213c03482d1c114781ba91daad5cf87178e16798e65b0a9
-  slate_version: breadth-calibration-150-v1
+  sha256: d5d47aad761cddeed696733e1dd45878a73f1d8ca015ac16a96d5dd0141eb564
+  slate_version: intake-calibration-150-v1
 policy:
   basis: Committed HEAD bytes of each imported root and structured prompt Observable
     Interface section.
@@ -30,10 +30,10 @@ tasks:
 - task_id: aiorwlock-current-production
   domain: concurrent
   category: mutual_exclusion_locks
-  manifest_path: breadth-tasks/aiorwlock-current-production/breadth-task.yaml
+  manifest_path: tasks/aiorwlock-current-production/task.yaml
   root:
     upstream_path: spec/aiorwlock.tla
-    local_path: breadth-tasks/aiorwlock-current-production/upstream/spec/aiorwlock.tla
+    local_path: tasks/aiorwlock-current-production/upstream/spec/aiorwlock.tla
     sha256: 2f0e22ca1fae9428bee8395fae743844ee759938bc26332de64b2d776d942b83
     module_name: aiorwlock
   parser:
@@ -47,7 +47,7 @@ tasks:
     - RState
     - WState
   observable_interface_mentions:
-    prompt_path: breadth-tasks/aiorwlock-current-production/prompt.md
+    prompt_path: tasks/aiorwlock-current-production/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -97,16 +97,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/aiorwlock-current-production/semantic-contract.yaml
+    path: tasks/aiorwlock-current-production/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: alexander-dual-writes-vector-clock
   domain: distributed
   category: election_membership_clocks_snapshots_termination
-  manifest_path: breadth-tasks/alexander-dual-writes-vector-clock/breadth-task.yaml
+  manifest_path: tasks/alexander-dual-writes-vector-clock/task.yaml
   root:
     upstream_path: dual-writes/vector_clock/dual_writes_vector_clock.tla
-    local_path: breadth-tasks/alexander-dual-writes-vector-clock/upstream/dual-writes/vector_clock/dual_writes_vector_clock.tla
+    local_path: tasks/alexander-dual-writes-vector-clock/upstream/dual-writes/vector_clock/dual_writes_vector_clock.tla
     sha256: 422590be20ba0013e2af5dcc315b1ce85c1298be4acf267869f23ed5abf254a8
     module_name: dual_writes_vector_clock
   parser:
@@ -132,7 +132,7 @@ tasks:
     - receivedMessage_
     - value
   observable_interface_mentions:
-    prompt_path: breadth-tasks/alexander-dual-writes-vector-clock/PROMPT.md
+    prompt_path: tasks/alexander-dual-writes-vector-clock/PROMPT.md
     manifest_path_case_mismatch: false
     identifiers:
     - Ack
@@ -210,16 +210,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/alexander-dual-writes-vector-clock/semantic-contract.yaml
+    path: tasks/alexander-dual-writes-vector-clock/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: armonik-task-processing-1
   domain: distributed
   category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/armonik-task-processing-1/breadth-task.yaml
+  manifest_path: tasks/armonik-task-processing-1/task.yaml
   root:
     upstream_path: specs/TaskProcessing1.tla
-    local_path: breadth-tasks/armonik-task-processing-1/upstream/specs/TaskProcessing1.tla
+    local_path: tasks/armonik-task-processing-1/upstream/specs/TaskProcessing1.tla
     sha256: 7132c2d11204dd4bd092e346552ce5bbd685bf3f2e1aeb60399e967169f3eca7
     module_name: TaskProcessing1
   parser:
@@ -231,7 +231,7 @@ tasks:
     variables:
     - taskState
   observable_interface_mentions:
-    prompt_path: breadth-tasks/armonik-task-processing-1/prompt.md
+    prompt_path: tasks/armonik-task-processing-1/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - AssignTasks
@@ -281,16 +281,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/armonik-task-processing-1/semantic-contract.yaml
+    path: tasks/armonik-task-processing-1/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: asynchronous-byzantine-agreement
   domain: distributed
   category: byzantine_agreement_broadcast
-  manifest_path: breadth-tasks/asynchronous-byzantine-agreement/breadth-task.yaml
+  manifest_path: tasks/asynchronous-byzantine-agreement/task.yaml
   root:
     upstream_path: specifications/aba-asyn-byz/aba_asyn_byz.tla
-    local_path: breadth-tasks/asynchronous-byzantine-agreement/upstream/specifications/aba-asyn-byz/aba_asyn_byz.tla
+    local_path: tasks/asynchronous-byzantine-agreement/upstream/specifications/aba-asyn-byz/aba_asyn_byz.tla
     sha256: 8d58bba250c826ed5655364210152c873b52f9837c5592d1a688020abe4eab6c
     module_name: aba_asyn_byz
   parser:
@@ -309,7 +309,7 @@ tasks:
     - nSntR
     - pc
   observable_interface_mentions:
-    prompt_path: breadth-tasks/asynchronous-byzantine-agreement/prompt.md
+    prompt_path: tasks/asynchronous-byzantine-agreement/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Agreement_Ltl
@@ -379,10 +379,10 @@ tasks:
 - task_id: asynchronous-termination-abstraction
   domain: distributed
   category: election_membership_clocks_snapshots_termination
-  manifest_path: breadth-tasks/asynchronous-termination-abstraction/breadth-task.yaml
+  manifest_path: tasks/asynchronous-termination-abstraction/task.yaml
   root:
     upstream_path: specifications/ewd998/AsyncTerminationDetection.tla
-    local_path: breadth-tasks/asynchronous-termination-abstraction/upstream/specifications/ewd998/AsyncTerminationDetection.tla
+    local_path: tasks/asynchronous-termination-abstraction/upstream/specifications/ewd998/AsyncTerminationDetection.tla
     sha256: c1b15be68a73c6e5f69c5c09f2736870182a9b0765ad9860452240119911b030
     module_name: AsyncTerminationDetection
   parser:
@@ -396,7 +396,7 @@ tasks:
     - pending
     - terminationDetected
   observable_interface_mentions:
-    prompt_path: breadth-tasks/asynchronous-termination-abstraction/prompt.md
+    prompt_path: tasks/asynchronous-termination-abstraction/prompt.md
     manifest_path_case_mismatch: true
     identifiers:
     - DetectTermination
@@ -442,10 +442,10 @@ tasks:
 - task_id: asyncio-lock-cancel-holder-bug
   domain: concurrent
   category: mutual_exclusion_locks
-  manifest_path: breadth-tasks/asyncio-lock-cancel-holder-bug/breadth-task.yaml
+  manifest_path: tasks/asyncio-lock-cancel-holder-bug/task.yaml
   root:
     upstream_path: asyncio-lock/step1.tla
-    local_path: breadth-tasks/asyncio-lock-cancel-holder-bug/upstream/asyncio-lock/step1.tla
+    local_path: tasks/asyncio-lock-cancel-holder-bug/upstream/asyncio-lock/step1.tla
     sha256: ff5967ff0c9f483b439602c3a1926443aea73c5b98da0f0600165e3d0e15a999
     module_name: step1
   parser:
@@ -467,7 +467,7 @@ tasks:
     - taskStates
     - waiters
   observable_interface_mentions:
-    prompt_path: breadth-tasks/asyncio-lock-cancel-holder-bug/prompt.md
+    prompt_path: tasks/asyncio-lock-cancel-holder-bug/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Acquire
@@ -521,16 +521,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/asyncio-lock-cancel-holder-bug/semantic-contract.yaml
+    path: tasks/asyncio-lock-cancel-holder-bug/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: asyncio-lock-canceled-waiter-bug
   domain: concurrent
   category: mutual_exclusion_locks
-  manifest_path: breadth-tasks/asyncio-lock-canceled-waiter-bug/breadth-task.yaml
+  manifest_path: tasks/asyncio-lock-canceled-waiter-bug/task.yaml
   root:
     upstream_path: asyncio-lock/step2.tla
-    local_path: breadth-tasks/asyncio-lock-canceled-waiter-bug/upstream/asyncio-lock/step2.tla
+    local_path: tasks/asyncio-lock-canceled-waiter-bug/upstream/asyncio-lock/step2.tla
     sha256: fa8dc5258229554f81d5cbd69775810b61bb34d4cd0adc3007648aecf3235148
     module_name: step2
   parser:
@@ -552,7 +552,7 @@ tasks:
     - taskStates
     - waiters
   observable_interface_mentions:
-    prompt_path: breadth-tasks/asyncio-lock-canceled-waiter-bug/prompt.md
+    prompt_path: tasks/asyncio-lock-canceled-waiter-bug/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Candidate
@@ -603,16 +603,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/asyncio-lock-canceled-waiter-bug/semantic-contract.yaml
+    path: tasks/asyncio-lock-canceled-waiter-bug/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: asyncio-lock-canceled-waiter-fix
   domain: concurrent
   category: mutual_exclusion_locks
-  manifest_path: breadth-tasks/asyncio-lock-canceled-waiter-fix/breadth-task.yaml
+  manifest_path: tasks/asyncio-lock-canceled-waiter-fix/task.yaml
   root:
     upstream_path: asyncio-lock/step3.tla
-    local_path: breadth-tasks/asyncio-lock-canceled-waiter-fix/upstream/asyncio-lock/step3.tla
+    local_path: tasks/asyncio-lock-canceled-waiter-fix/upstream/asyncio-lock/step3.tla
     sha256: 90d6c4a5c3a837e62c31bdc0a5ed64177ba3a53ab811b2843352a51d174317e4
     module_name: step3
   parser:
@@ -634,7 +634,7 @@ tasks:
     - taskStates
     - waiters
   observable_interface_mentions:
-    prompt_path: breadth-tasks/asyncio-lock-canceled-waiter-fix/prompt.md
+    prompt_path: tasks/asyncio-lock-canceled-waiter-fix/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Candidate
@@ -685,16 +685,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/asyncio-lock-canceled-waiter-fix/semantic-contract.yaml
+    path: tasks/asyncio-lock-canceled-waiter-fix/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: authenticated-byzantine-broadcast
   domain: distributed
   category: byzantine_agreement_broadcast
-  manifest_path: breadth-tasks/authenticated-byzantine-broadcast/breadth-task.yaml
+  manifest_path: tasks/authenticated-byzantine-broadcast/task.yaml
   root:
     upstream_path: specifications/bcastByz/bcastByz.tla
-    local_path: breadth-tasks/authenticated-byzantine-broadcast/upstream/specifications/bcastByz/bcastByz.tla
+    local_path: tasks/authenticated-byzantine-broadcast/upstream/specifications/bcastByz/bcastByz.tla
     sha256: c0238947351cce5debb0543f11cde2b0ed7e84fb7b3339651cd0750e639e6a7d
     module_name: bcastByz
   parser:
@@ -712,7 +712,7 @@ tasks:
     - rcvd
     - sent
   observable_interface_mentions:
-    prompt_path: breadth-tasks/authenticated-byzantine-broadcast/prompt.md
+    prompt_path: tasks/authenticated-byzantine-broadcast/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Constants
@@ -767,10 +767,10 @@ tasks:
 - task_id: auxiliary-variable-lock
   domain: concurrent
   category: mutual_exclusion_locks
-  manifest_path: breadth-tasks/auxiliary-variable-lock/breadth-task.yaml
+  manifest_path: tasks/auxiliary-variable-lock/task.yaml
   root:
     upstream_path: specifications/locks_auxiliary_vars/Lock.tla
-    local_path: breadth-tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla
+    local_path: tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla
     sha256: f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f
     module_name: Lock
   parser:
@@ -782,7 +782,7 @@ tasks:
     - lock
     - pc
   observable_interface_mentions:
-    prompt_path: breadth-tasks/auxiliary-variable-lock/prompt.md
+    prompt_path: tasks/auxiliary-variable-lock/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -818,16 +818,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/auxiliary-variable-lock/semantic-contract.yaml
+    path: tasks/auxiliary-variable-lock/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: azure-bufferpool-singleflight-recovery
   domain: concurrent
   category: persistent_recoverable_concurrency
-  manifest_path: breadth-tasks/azure-bufferpool-singleflight-recovery/breadth-task.yaml
+  manifest_path: tasks/azure-bufferpool-singleflight-recovery/task.yaml
   root:
     upstream_path: cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
-    local_path: breadth-tasks/azure-bufferpool-singleflight-recovery/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
+    local_path: tasks/azure-bufferpool-singleflight-recovery/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
     sha256: 4544ab66c83ac38af3034dfaf8f54056c07df402c65f6a983f9cce95724eb107
     module_name: BufferpoolSingleflight
   parser:
@@ -857,7 +857,7 @@ tasks:
     - tkey
     - waitQ
   observable_interface_mentions:
-    prompt_path: breadth-tasks/azure-bufferpool-singleflight-recovery/prompt.md
+    prompt_path: tasks/azure-bufferpool-singleflight-recovery/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -946,16 +946,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/azure-bufferpool-singleflight-recovery/semantic-contract.yaml
+    path: tasks/azure-bufferpool-singleflight-recovery/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: azure-bufferpool-wake-before-release-wedge
   domain: concurrent
   category: persistent_recoverable_concurrency
-  manifest_path: breadth-tasks/azure-bufferpool-wake-before-release-wedge/breadth-task.yaml
+  manifest_path: tasks/azure-bufferpool-wake-before-release-wedge/task.yaml
   root:
     upstream_path: cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
-    local_path: breadth-tasks/azure-bufferpool-wake-before-release-wedge/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
+    local_path: tasks/azure-bufferpool-wake-before-release-wedge/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
     sha256: 4544ab66c83ac38af3034dfaf8f54056c07df402c65f6a983f9cce95724eb107
     module_name: BufferpoolSingleflight
   parser:
@@ -985,7 +985,7 @@ tasks:
     - tkey
     - waitQ
   observable_interface_mentions:
-    prompt_path: breadth-tasks/azure-bufferpool-wake-before-release-wedge/prompt.md
+    prompt_path: tasks/azure-bufferpool-wake-before-release-wedge/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -1074,16 +1074,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/azure-bufferpool-wake-before-release-wedge/semantic-contract.yaml
+    path: tasks/azure-bufferpool-wake-before-release-wedge/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: azure-cow-btree-crash-consistency
   domain: concurrent
   category: persistent_recoverable_concurrency
-  manifest_path: breadth-tasks/azure-cow-btree-crash-consistency/breadth-task.yaml
+  manifest_path: tasks/azure-cow-btree-crash-consistency/task.yaml
   root:
     upstream_path: cmd/unbounded-storage/models/copy-on-write/CowBtreeCrash.tla
-    local_path: breadth-tasks/azure-cow-btree-crash-consistency/upstream/cmd/unbounded-storage/models/copy-on-write/CowBtreeCrash.tla
+    local_path: tasks/azure-cow-btree-crash-consistency/upstream/cmd/unbounded-storage/models/copy-on-write/CowBtreeCrash.tla
     sha256: 180ad3c920b21cccbc102ece26ae303dbb2593988d70abfe2d796c67db71d7ac
     module_name: CowBtreeCrash
   parser:
@@ -1104,7 +1104,7 @@ tasks:
     - next_txn
     - truth
   observable_interface_mentions:
-    prompt_path: breadth-tasks/azure-cow-btree-crash-consistency/prompt.md
+    prompt_path: tasks/azure-cow-btree-crash-consistency/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -1158,16 +1158,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/azure-cow-btree-crash-consistency/semantic-contract.yaml
+    path: tasks/azure-cow-btree-crash-consistency/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: azure-engine-reclamation-recovery
   domain: concurrent
   category: persistent_recoverable_concurrency
-  manifest_path: breadth-tasks/azure-engine-reclamation-recovery/breadth-task.yaml
+  manifest_path: tasks/azure-engine-reclamation-recovery/task.yaml
   root:
     upstream_path: cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.tla
-    local_path: breadth-tasks/azure-engine-reclamation-recovery/upstream/cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.tla
+    local_path: tasks/azure-engine-reclamation-recovery/upstream/cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.tla
     sha256: 55c847ae88b1f317b4a9f0de52c6c510367a62d3370a9bb41e21f5ad00e855c4
     module_name: EngineReclamation
   parser:
@@ -1192,7 +1192,7 @@ tasks:
     - snapshots
     - wfAlloc
   observable_interface_mentions:
-    prompt_path: breadth-tasks/azure-engine-reclamation-recovery/prompt.md
+    prompt_path: tasks/azure-engine-reclamation-recovery/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -1261,16 +1261,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/azure-engine-reclamation-recovery/semantic-contract.yaml
+    path: tasks/azure-engine-reclamation-recovery/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: azure-fabric-completion-recovery
   domain: concurrent
   category: persistent_recoverable_concurrency
-  manifest_path: breadth-tasks/azure-fabric-completion-recovery/breadth-task.yaml
+  manifest_path: tasks/azure-fabric-completion-recovery/task.yaml
   root:
     upstream_path: cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla
-    local_path: breadth-tasks/azure-fabric-completion-recovery/upstream/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla
+    local_path: tasks/azure-fabric-completion-recovery/upstream/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla
     sha256: 6aa01cc01ec2ada301fd0b259fe1274730831da6f364f8dfe63daf200db00aa6
     module_name: FabricCompletion
   parser:
@@ -1294,7 +1294,7 @@ tasks:
     - ringInflight
     - status
   observable_interface_mentions:
-    prompt_path: breadth-tasks/azure-fabric-completion-recovery/prompt.md
+    prompt_path: tasks/azure-fabric-completion-recovery/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -1368,16 +1368,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/azure-fabric-completion-recovery/semantic-contract.yaml
+    path: tasks/azure-fabric-completion-recovery/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: bengal-stm-scheduler
   domain: concurrent
   category: concurrent_transactions_misc
-  manifest_path: breadth-tasks/bengal-stm-scheduler/breadth-task.yaml
+  manifest_path: tasks/bengal-stm-scheduler/task.yaml
   root:
     upstream_path: specs/scheduler/Scheduler.tla
-    local_path: breadth-tasks/bengal-stm-scheduler/upstream/specs/scheduler/Scheduler.tla
+    local_path: tasks/bengal-stm-scheduler/upstream/specs/scheduler/Scheduler.tla
     sha256: 72daed53344c0ffd2e209f0173d6dc31a20dcd9f73b3eaad5ea67f0bb95e4d6c
     module_name: Scheduler
   parser:
@@ -1420,7 +1420,7 @@ tasks:
     - unsubs
     - version
   observable_interface_mentions:
-    prompt_path: breadth-tasks/bengal-stm-scheduler/prompt.md
+    prompt_path: tasks/bengal-stm-scheduler/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - AbortsEnabled
@@ -1558,10 +1558,10 @@ tasks:
 - task_id: bookkeeper-ledger-recovery
   domain: distributed
   category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/bookkeeper-ledger-recovery/breadth-task.yaml
+  manifest_path: tasks/bookkeeper-ledger-recovery/task.yaml
   root:
     upstream_path: BookKeeperProtocol.tla
-    local_path: breadth-tasks/bookkeeper-ledger-recovery/upstream/BookKeeperProtocol.tla
+    local_path: tasks/bookkeeper-ledger-recovery/upstream/BookKeeperProtocol.tla
     sha256: c0576516d5e92977d103cfaec9d21b4c72ee578c34408930c2b576c7abdbe8db
     module_name: BookKeeperProtocol
   parser:
@@ -1595,7 +1595,7 @@ tasks:
     - meta_status
     - meta_version
   observable_interface_mentions:
-    prompt_path: breadth-tasks/bookkeeper-ledger-recovery/prompt.md
+    prompt_path: tasks/bookkeeper-ledger-recovery/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - AckQuorum
@@ -1700,10 +1700,10 @@ tasks:
 - task_id: bosco-byzantine-consensus
   domain: distributed
   category: byzantine_agreement_broadcast
-  manifest_path: breadth-tasks/bosco-byzantine-consensus/breadth-task.yaml
+  manifest_path: tasks/bosco-byzantine-consensus/task.yaml
   root:
     upstream_path: specifications/bosco/APbosco.tla
-    local_path: breadth-tasks/bosco-byzantine-consensus/upstream/specifications/bosco/APbosco.tla
+    local_path: tasks/bosco-byzantine-consensus/upstream/specifications/bosco/APbosco.tla
     sha256: be3a14daab5b7c0402aa7acf50f0841c073382ce69bb3b3138a2d626e73db47c
     module_name: APbosco
   parser:
@@ -1719,7 +1719,7 @@ tasks:
     - rcvd
     - sent
   observable_interface_mentions:
-    prompt_path: breadth-tasks/bosco-byzantine-consensus/prompt.md
+    prompt_path: tasks/bosco-byzantine-consensus/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Auxiliary
@@ -1786,10 +1786,10 @@ tasks:
 - task_id: bosco-one-step-core
   domain: distributed
   category: byzantine_agreement_broadcast
-  manifest_path: breadth-tasks/bosco-one-step-core/breadth-task.yaml
+  manifest_path: tasks/bosco-one-step-core/task.yaml
   root:
     upstream_path: specifications/bosco/bosco.tla
-    local_path: breadth-tasks/bosco-one-step-core/upstream/specifications/bosco/bosco.tla
+    local_path: tasks/bosco-one-step-core/upstream/specifications/bosco/bosco.tla
     sha256: a2b9f8564b658992f036dadaeb5acdc8ba8b79ba1262400ca3217721796f7fd8
     module_name: bosco
   parser:
@@ -1805,7 +1805,7 @@ tasks:
     - rcvd
     - sent
   observable_interface_mentions:
-    prompt_path: breadth-tasks/bosco-one-step-core/prompt.md
+    prompt_path: tasks/bosco-one-step-core/prompt.md
     manifest_path_case_mismatch: true
     identifiers:
     - Constants
@@ -1867,10 +1867,10 @@ tasks:
 - task_id: boulangerie-model-checker
   domain: concurrent
   category: mutual_exclusion_locks
-  manifest_path: breadth-tasks/boulangerie-model-checker/breadth-task.yaml
+  manifest_path: tasks/boulangerie-model-checker/task.yaml
   root:
     upstream_path: specifications/Bakery-Boulangerie/MCBoulanger.tla
-    local_path: breadth-tasks/boulangerie-model-checker/upstream/specifications/Bakery-Boulangerie/MCBoulanger.tla
+    local_path: tasks/boulangerie-model-checker/upstream/specifications/Bakery-Boulangerie/MCBoulanger.tla
     sha256: e1a52928940ae952cd25a3888cecb962f615237d5e81e4c164c9bfd64f82f3fa
     module_name: MCBoulanger
   parser:
@@ -1881,7 +1881,7 @@ tasks:
     - MaxNat
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/boulangerie-model-checker/prompt.md
+    prompt_path: tasks/boulangerie-model-checker/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -1944,10 +1944,10 @@ tasks:
 - task_id: bounded-blocking-queue
   domain: concurrent
   category: concurrent_data_structures
-  manifest_path: breadth-tasks/bounded-blocking-queue/breadth-task.yaml
+  manifest_path: tasks/bounded-blocking-queue/task.yaml
   root:
     upstream_path: BlockingQueue.tla
-    local_path: breadth-tasks/bounded-blocking-queue/upstream/BlockingQueue.tla
+    local_path: tasks/bounded-blocking-queue/upstream/BlockingQueue.tla
     sha256: f69a5717596f1989cd5a5b933005f3ea6cccadada4e45438a8cf4500ee68935a
     module_name: BlockingQueue
   parser:
@@ -1962,7 +1962,7 @@ tasks:
     - buffer
     - waitSet
   observable_interface_mentions:
-    prompt_path: breadth-tasks/bounded-blocking-queue/prompt.md
+    prompt_path: tasks/bounded-blocking-queue/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - API
@@ -2019,16 +2019,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/bounded-blocking-queue/semantic-contract.yaml
+    path: tasks/bounded-blocking-queue/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: bounded-btree-operations
   domain: concurrent
   category: concurrent_data_structures
-  manifest_path: breadth-tasks/bounded-btree-operations/breadth-task.yaml
+  manifest_path: tasks/bounded-btree-operations/task.yaml
   root:
     upstream_path: specifications/btree/btree.tla
-    local_path: breadth-tasks/bounded-btree-operations/upstream/specifications/btree/btree.tla
+    local_path: tasks/bounded-btree-operations/upstream/specifications/btree/btree.tla
     sha256: 6f415db52020da4b0f876c7037961f47cd4e40ef1b66322f3807d7bfee1168b3
     module_name: btree
   parser:
@@ -2064,7 +2064,7 @@ tasks:
     - toSplit
     - valOf
   observable_interface_mentions:
-    prompt_path: breadth-tasks/bounded-btree-operations/prompt.md
+    prompt_path: tasks/bounded-btree-operations/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - ADD_TO_LEAF
@@ -2162,16 +2162,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/bounded-btree-operations/semantic-contract.yaml
+    path: tasks/bounded-btree-operations/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: bully-leader-election
   domain: distributed
   category: election_membership_clocks_snapshots_termination
-  manifest_path: breadth-tasks/bully-leader-election/breadth-task.yaml
+  manifest_path: tasks/bully-leader-election/task.yaml
   root:
     upstream_path: bully.tla
-    local_path: breadth-tasks/bully-leader-election/upstream/bully.tla
+    local_path: tasks/bully-leader-election/upstream/bully.tla
     sha256: fb5c3c55f36803f1a6a8c2ad6dd7656017effdcd4edd6cbdf5721ebeebaae6f5
     module_name: bully
   parser:
@@ -2189,7 +2189,7 @@ tasks:
     - others_who_failed
     - pc
   observable_interface_mentions:
-    prompt_path: breadth-tasks/bully-leader-election/prompt.md
+    prompt_path: tasks/bully-leader-election/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - AcceptNewLeader
@@ -2282,10 +2282,10 @@ tasks:
 - task_id: byzantine-paxos-consensus
   domain: distributed
   category: byzantine_agreement_broadcast
-  manifest_path: breadth-tasks/byzantine-paxos-consensus/breadth-task.yaml
+  manifest_path: tasks/byzantine-paxos-consensus/task.yaml
   root:
     upstream_path: specifications/byzpaxos/Consensus.tla
-    local_path: breadth-tasks/byzantine-paxos-consensus/upstream/specifications/byzpaxos/Consensus.tla
+    local_path: tasks/byzantine-paxos-consensus/upstream/specifications/byzpaxos/Consensus.tla
     sha256: 5b877e93b31c982e80b1443127bc2c50c090d7f8d729d468f3b42849315205bf
     module_name: Consensus
   parser:
@@ -2297,7 +2297,7 @@ tasks:
     variables:
     - chosen
   observable_interface_mentions:
-    prompt_path: breadth-tasks/byzantine-paxos-consensus/prompt.md
+    prompt_path: tasks/byzantine-paxos-consensus/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Constants
@@ -2328,16 +2328,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/byzantine-paxos-consensus/semantic-contract.yaml
+    path: tasks/byzantine-paxos-consensus/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: byzantine-paxos-consistency-proof
   domain: distributed
   category: byzantine_agreement_broadcast
-  manifest_path: breadth-tasks/byzantine-paxos-consistency-proof/breadth-task.yaml
+  manifest_path: tasks/byzantine-paxos-consistency-proof/task.yaml
   root:
     upstream_path: specifications/byzpaxos/BPConProof.tla
-    local_path: breadth-tasks/byzantine-paxos-consistency-proof/upstream/specifications/byzpaxos/BPConProof.tla
+    local_path: tasks/byzantine-paxos-consistency-proof/upstream/specifications/byzpaxos/BPConProof.tla
     sha256: daa731dcadf12a892415131881d82d5b23e56c53097e90b986a24b1408a2e3c6
     module_name: BPConProof
   parser:
@@ -2358,7 +2358,7 @@ tasks:
     - maxVBal
     - maxVVal
   observable_interface_mentions:
-    prompt_path: breadth-tasks/byzantine-paxos-consistency-proof/prompt.md
+    prompt_path: tasks/byzantine-paxos-consistency-proof/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - 2avSent
@@ -2428,10 +2428,10 @@ tasks:
 - task_id: byzantine-paxos-vote-proof
   domain: distributed
   category: byzantine_agreement_broadcast
-  manifest_path: breadth-tasks/byzantine-paxos-vote-proof/breadth-task.yaml
+  manifest_path: tasks/byzantine-paxos-vote-proof/task.yaml
   root:
     upstream_path: specifications/byzpaxos/VoteProof.tla
-    local_path: breadth-tasks/byzantine-paxos-vote-proof/upstream/specifications/byzpaxos/VoteProof.tla
+    local_path: tasks/byzantine-paxos-vote-proof/upstream/specifications/byzpaxos/VoteProof.tla
     sha256: 89f9ca0345801ed0834542c1332bc2b6bb3feb9a95da40d750793e8948d696da
     module_name: VoteProof
   parser:
@@ -2446,7 +2446,7 @@ tasks:
     - maxBal
     - votes
   observable_interface_mentions:
-    prompt_path: breadth-tasks/byzantine-paxos-vote-proof/prompt.md
+    prompt_path: tasks/byzantine-paxos-vote-proof/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Acceptor
@@ -2515,16 +2515,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/byzantine-paxos-vote-proof/semantic-contract.yaml
+    path: tasks/byzantine-paxos-vote-proof/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: cactus-double-buffer
   domain: concurrent
   category: concurrent_data_structures
-  manifest_path: breadth-tasks/cactus-double-buffer/breadth-task.yaml
+  manifest_path: tasks/cactus-double-buffer/task.yaml
   root:
     upstream_path: tla/double_buffer/original/double_buffer.tla
-    local_path: breadth-tasks/cactus-double-buffer/upstream/tla/double_buffer/original/double_buffer.tla
+    local_path: tasks/cactus-double-buffer/upstream/tla/double_buffer/original/double_buffer.tla
     sha256: d43b175de7fa3722b7a5476360dbd2196f1cc5e2ff0e7b36ad5d1cfb42d58e30
     module_name: double_buffer
   parser:
@@ -2552,7 +2552,7 @@ tasks:
     - w_data_write_i
     - w_idx
   observable_interface_mentions:
-    prompt_path: breadth-tasks/cactus-double-buffer/prompt.md
+    prompt_path: tasks/cactus-double-buffer/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Constants
@@ -2657,16 +2657,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/cactus-double-buffer/semantic-contract.yaml
+    path: tasks/cactus-double-buffer/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: cartesi-optimistic-batch-recovery
   domain: distributed
   category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/cartesi-optimistic-batch-recovery/breadth-task.yaml
+  manifest_path: tasks/cartesi-optimistic-batch-recovery/task.yaml
   root:
     upstream_path: docs/recovery/history/optimistic.tla
-    local_path: breadth-tasks/cartesi-optimistic-batch-recovery/upstream/docs/recovery/history/optimistic.tla
+    local_path: tasks/cartesi-optimistic-batch-recovery/upstream/docs/recovery/history/optimistic.tla
     sha256: 57b59fd434155053a62df56a4c95a327793fbbcf8cb69cdc72d135154c5836dd
     module_name: optimistic
   parser:
@@ -2689,7 +2689,7 @@ tasks:
     - walletNonce
     - zombies
   observable_interface_mentions:
-    prompt_path: breadth-tasks/cartesi-optimistic-batch-recovery/prompt.md
+    prompt_path: tasks/cartesi-optimistic-batch-recovery/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - AdvanceSafeBlock
@@ -2761,10 +2761,10 @@ tasks:
 - task_id: cartesi-preemptive-batch-recovery
   domain: distributed
   category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/cartesi-preemptive-batch-recovery/breadth-task.yaml
+  manifest_path: tasks/cartesi-preemptive-batch-recovery/task.yaml
   root:
     upstream_path: docs/recovery/preemptive.tla
-    local_path: breadth-tasks/cartesi-preemptive-batch-recovery/upstream/docs/recovery/preemptive.tla
+    local_path: tasks/cartesi-preemptive-batch-recovery/upstream/docs/recovery/preemptive.tla
     sha256: f3975f48d85388aa1ce7e790c8ec16d725b835af45958059414e770bb8371ec5
     module_name: preemptive
   parser:
@@ -2788,7 +2788,7 @@ tasks:
     - spine
     - walletNonce
   observable_interface_mentions:
-    prompt_path: breadth-tasks/cartesi-preemptive-batch-recovery/prompt.md
+    prompt_path: tasks/cartesi-preemptive-batch-recovery/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - AdvanceSafeBlock
@@ -2865,10 +2865,10 @@ tasks:
 - task_id: ccf-abstract-consensus
   domain: distributed
   category: consensus_smr
-  manifest_path: breadth-tasks/ccf-abstract-consensus/breadth-task.yaml
+  manifest_path: tasks/ccf-abstract-consensus/task.yaml
   root:
     upstream_path: tla/consensus/MCabs.tla
-    local_path: breadth-tasks/ccf-abstract-consensus/upstream/tla/consensus/MCabs.tla
+    local_path: tasks/ccf-abstract-consensus/upstream/tla/consensus/MCabs.tla
     sha256: 51b98a25b4919c26b9b0bccf96ff558b0630b09ae10dac60eae6f2f5e2b5e963
     module_name: MCabs
   parser:
@@ -2881,7 +2881,7 @@ tasks:
     - NodeTwo
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/ccf-abstract-consensus/prompt.md
+    prompt_path: tasks/ccf-abstract-consensus/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - AbsSpec
@@ -2928,10 +2928,10 @@ tasks:
 - task_id: ccf-multi-node-consistency
   domain: distributed
   category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/ccf-multi-node-consistency/breadth-task.yaml
+  manifest_path: tasks/ccf-multi-node-consistency/task.yaml
   root:
     upstream_path: tla/consistency/MCMultiNode.tla
-    local_path: breadth-tasks/ccf-multi-node-consistency/upstream/tla/consistency/MCMultiNode.tla
+    local_path: tasks/ccf-multi-node-consistency/upstream/tla/consistency/MCMultiNode.tla
     sha256: f1cdaab64e7283f907c01e566e76ebb724116f1e9361a1a827b2bbf9cf4d5f80
     module_name: MCMultiNode
   parser:
@@ -2942,7 +2942,7 @@ tasks:
     - ViewLimit
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/ccf-multi-node-consistency/prompt.md
+    prompt_path: tasks/ccf-multi-node-consistency/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - AppendOtherTxnAction
@@ -2998,16 +2998,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/ccf-multi-node-consistency/semantic-contract.yaml
+    path: tasks/ccf-multi-node-consistency/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: ccf-single-node-consistency
   domain: distributed
   category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/ccf-single-node-consistency/breadth-task.yaml
+  manifest_path: tasks/ccf-single-node-consistency/task.yaml
   root:
     upstream_path: tla/consistency/MCSingleNode.tla
-    local_path: breadth-tasks/ccf-single-node-consistency/upstream/tla/consistency/MCSingleNode.tla
+    local_path: tasks/ccf-single-node-consistency/upstream/tla/consistency/MCSingleNode.tla
     sha256: 98ed10e9bfd079d09e5a5445edd5797f804c2441295ca35536500b05591e1942
     module_name: MCSingleNode
   parser:
@@ -3018,7 +3018,7 @@ tasks:
     - HistoryLimit
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/ccf-single-node-consistency/prompt.md
+    prompt_path: tasks/ccf-single-node-consistency/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - AllCommittedObservedInv
@@ -3075,16 +3075,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/ccf-single-node-consistency/semantic-contract.yaml
+    path: tasks/ccf-single-node-consistency/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: cf1s-one-step-crash-consensus
   domain: distributed
   category: consensus_smr
-  manifest_path: breadth-tasks/cf1s-one-step-crash-consensus/breadth-task.yaml
+  manifest_path: tasks/cf1s-one-step-crash-consensus/task.yaml
   root:
     upstream_path: specifications/cf1s-folklore/cf1s_folklore.tla
-    local_path: breadth-tasks/cf1s-one-step-crash-consensus/upstream/specifications/cf1s-folklore/cf1s_folklore.tla
+    local_path: tasks/cf1s-one-step-crash-consensus/upstream/specifications/cf1s-folklore/cf1s_folklore.tla
     sha256: 50dec6842e4af32c020bf0d72dd2c7b11cc89b574218aa206c23c04ad3d1e7e2
     module_name: cf1s_folklore
   parser:
@@ -3105,7 +3105,7 @@ tasks:
     - nSnt1F
     - pc
   observable_interface_mentions:
-    prompt_path: breadth-tasks/cf1s-one-step-crash-consensus/PROMPT.md
+    prompt_path: tasks/cf1s-one-step-crash-consensus/PROMPT.md
     manifest_path_case_mismatch: false
     identifiers:
     - Decide
@@ -3162,16 +3162,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/cf1s-one-step-crash-consensus/semantic-contract.yaml
+    path: tasks/cf1s-one-step-crash-consensus/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: chameneos-concurrency-game
   domain: concurrent
   category: scheduling_work_stealing_barriers
-  manifest_path: breadth-tasks/chameneos-concurrency-game/breadth-task.yaml
+  manifest_path: tasks/chameneos-concurrency-game/task.yaml
   root:
     upstream_path: specifications/Chameneos/Chameneos.tla
-    local_path: breadth-tasks/chameneos-concurrency-game/upstream/specifications/Chameneos/Chameneos.tla
+    local_path: tasks/chameneos-concurrency-game/upstream/specifications/Chameneos/Chameneos.tla
     sha256: 0e709f85c9fd764e8410fd57201b5c0900eb5bcb881168709c2376e921b29b32
     module_name: Chameneos
   parser:
@@ -3186,7 +3186,7 @@ tasks:
     - meetingPlace
     - numMeetings
   observable_interface_mentions:
-    prompt_path: breadth-tasks/chameneos-concurrency-game/prompt.md
+    prompt_path: tasks/chameneos-concurrency-game/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Action
@@ -3232,16 +3232,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/chameneos-concurrency-game/semantic-contract.yaml
+    path: tasks/chameneos-concurrency-game/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: chang-roberts-apalache-instance
   domain: distributed
   category: election_membership_clocks_snapshots_termination
-  manifest_path: breadth-tasks/chang-roberts-apalache-instance/breadth-task.yaml
+  manifest_path: tasks/chang-roberts-apalache-instance/task.yaml
   root:
     upstream_path: specifications/chang_roberts/APChangRoberts.tla
-    local_path: breadth-tasks/chang-roberts-apalache-instance/upstream/specifications/chang_roberts/APChangRoberts.tla
+    local_path: tasks/chang-roberts-apalache-instance/upstream/specifications/chang_roberts/APChangRoberts.tla
     sha256: cc5e6adf949b003f353eeb4b8e5ea6499b99bc477fd7dc799c045b9e83221366
     module_name: APChangRoberts
   parser:
@@ -3257,7 +3257,7 @@ tasks:
     - pc
     - state
   observable_interface_mentions:
-    prompt_path: breadth-tasks/chang-roberts-apalache-instance/prompt.md
+    prompt_path: tasks/chang-roberts-apalache-instance/prompt.md
     manifest_path_case_mismatch: true
     identifiers:
     - Constants
@@ -3295,16 +3295,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/chang-roberts-apalache-instance/semantic-contract.yaml
+    path: tasks/chang-roberts-apalache-instance/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: chang-roberts-ring-election-checker
   domain: distributed
   category: election_membership_clocks_snapshots_termination
-  manifest_path: breadth-tasks/chang-roberts-ring-election-checker/breadth-task.yaml
+  manifest_path: tasks/chang-roberts-ring-election-checker/task.yaml
   root:
     upstream_path: specifications/chang_roberts/MCChangRoberts.tla
-    local_path: breadth-tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/MCChangRoberts.tla
+    local_path: tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/MCChangRoberts.tla
     sha256: 5005fd1f2e674a146399044de17c89c268c79b2bcc1f08297f878f2adad96614
     module_name: MCChangRoberts
   parser:
@@ -3319,7 +3319,7 @@ tasks:
     - pc
     - state
   observable_interface_mentions:
-    prompt_path: breadth-tasks/chang-roberts-ring-election-checker/PROMPT.md
+    prompt_path: tasks/chang-roberts-ring-election-checker/PROMPT.md
     manifest_path_case_mismatch: false
     identifiers:
     - Constant
@@ -3376,16 +3376,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/chang-roberts-ring-election-checker/semantic-contract.yaml
+    path: tasks/chang-roberts-ring-election-checker/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: cigarette-smokers-synchronization
   domain: concurrent
   category: scheduling_work_stealing_barriers
-  manifest_path: breadth-tasks/cigarette-smokers-synchronization/breadth-task.yaml
+  manifest_path: tasks/cigarette-smokers-synchronization/task.yaml
   root:
     upstream_path: specifications/CigaretteSmokers/APCigaretteSmokers.tla
-    local_path: breadth-tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/APCigaretteSmokers.tla
+    local_path: tasks/cigarette-smokers-synchronization/upstream/specifications/CigaretteSmokers/APCigaretteSmokers.tla
     sha256: 80d8f65ff08a20a3e6aae6c2bf1c44f9aa5ee3d3fe6f52af0f501ea139dda9c0
     module_name: APCigaretteSmokers
   parser:
@@ -3399,7 +3399,7 @@ tasks:
     - dealer
     - smokers
   observable_interface_mentions:
-    prompt_path: breadth-tasks/cigarette-smokers-synchronization/prompt.md
+    prompt_path: tasks/cigarette-smokers-synchronization/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -3441,16 +3441,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/cigarette-smokers-synchronization/semantic-contract.yaml
+    path: tasks/cigarette-smokers-synchronization/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: client-centric-two-phase-locking
   domain: distributed
   category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/client-centric-two-phase-locking/breadth-task.yaml
+  manifest_path: tasks/client-centric-two-phase-locking/task.yaml
   root:
     upstream_path: ClientCentric2PL_MC.tla
-    local_path: breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL_MC.tla
+    local_path: tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL_MC.tla
     sha256: deaaca08127e56716df819acb92f415c205339d268e385957c24a4bb04de794d
     module_name: ClientCentric2PL_MC
   parser:
@@ -3467,7 +3467,7 @@ tasks:
     - t4
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/client-centric-two-phase-locking/prompt.md
+    prompt_path: tasks/client-centric-two-phase-locking/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - ABORT
@@ -3563,16 +3563,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/client-centric-two-phase-locking/semantic-contract.yaml
+    path: tasks/client-centric-two-phase-locking/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: cosmos-anomalies
   domain: distributed
   category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/cosmos-anomalies/breadth-task.yaml
+  manifest_path: tasks/cosmos-anomalies/task.yaml
   root:
     upstream_path: simple-model/AnomaliesCosmosDB.tla
-    local_path: breadth-tasks/cosmos-anomalies/upstream/simple-model/AnomaliesCosmosDB.tla
+    local_path: tasks/cosmos-anomalies/upstream/simple-model/AnomaliesCosmosDB.tla
     sha256: a713e4fef7e8047e4adf99b02f716410886adde0ff87eeb0de4d80953c567a43
     module_name: AnomaliesCosmosDB
   parser:
@@ -3608,7 +3608,7 @@ tasks:
     - traceIdx
     - writeHistory
   observable_interface_mentions:
-    prompt_path: breadth-tasks/cosmos-anomalies/prompt.md
+    prompt_path: tasks/cosmos-anomalies/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - AnomalyTrace
@@ -3690,16 +3690,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/cosmos-anomalies/semantic-contract.yaml
+    path: tasks/cosmos-anomalies/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: dfinity-file-based-lease
   domain: distributed
   category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/dfinity-file-based-lease/breadth-task.yaml
+  manifest_path: tasks/dfinity-file-based-lease/task.yaml
   root:
     upstream_path: tla/file_based_lease/Lease.tla
-    local_path: breadth-tasks/dfinity-file-based-lease/upstream/tla/file_based_lease/Lease.tla
+    local_path: tasks/dfinity-file-based-lease/upstream/tla/file_based_lease/Lease.tla
     sha256: 5e45be94ae27630b508101c1505a40525e6d3e1590e76f85457ef60418b2fba4
     module_name: Lease
   parser:
@@ -3717,7 +3717,7 @@ tasks:
     - pc
     - result_buffer
   observable_interface_mentions:
-    prompt_path: breadth-tasks/dfinity-file-based-lease/prompt.md
+    prompt_path: tasks/dfinity-file-based-lease/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -3784,16 +3784,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/dfinity-file-based-lease/semantic-contract.yaml
+    path: tasks/dfinity-file-based-lease/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: dfinity-governance-ledger
   domain: distributed
   category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/dfinity-governance-ledger/breadth-task.yaml
+  manifest_path: tasks/dfinity-governance-ledger/task.yaml
   root:
     upstream_path: tla/governance-ledger/Governance_TLC.tla
-    local_path: breadth-tasks/dfinity-governance-ledger/upstream/tla/governance-ledger/Governance_TLC.tla
+    local_path: tasks/dfinity-governance-ledger/upstream/tla/governance-ledger/Governance_TLC.tla
     sha256: e23713a6b3ae555834c151828839dacd9f7b6a23f2f8653d5e06cfa6cb404207
     module_name: Governance_TLC
   parser:
@@ -3803,7 +3803,7 @@ tasks:
     constants: []
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/dfinity-governance-ledger/prompt.md
+    prompt_path: tasks/dfinity-governance-ledger/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Account_Ids
@@ -3898,10 +3898,10 @@ tasks:
 - task_id: dfinity-ii-migration
   domain: distributed
   category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/dfinity-ii-migration/breadth-task.yaml
+  manifest_path: tasks/dfinity-ii-migration/task.yaml
   root:
     upstream_path: tla/ii-migration/II_Migration.tla
-    local_path: breadth-tasks/dfinity-ii-migration/upstream/tla/ii-migration/II_Migration.tla
+    local_path: tasks/dfinity-ii-migration/upstream/tla/ii-migration/II_Migration.tla
     sha256: 0cba1cee2a19b29a9b20adb68b37f8eb9b56f5b06f21f34b7bd777dbcbe026df
     module_name: II_Migration
   parser:
@@ -3918,7 +3918,7 @@ tasks:
     - stream
     - subnet
   observable_interface_mentions:
-    prompt_path: breadth-tasks/dfinity-ii-migration/prompt.md
+    prompt_path: tasks/dfinity-ii-migration/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Expose
@@ -3978,10 +3978,10 @@ tasks:
 - task_id: dfinity-people-parties
   domain: distributed
   category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/dfinity-people-parties/breadth-task.yaml
+  manifest_path: tasks/dfinity-people-parties/task.yaml
   root:
     upstream_path: tla/people-parties/Connections.tla
-    local_path: breadth-tasks/dfinity-people-parties/upstream/tla/people-parties/Connections.tla
+    local_path: tasks/dfinity-people-parties/upstream/tla/people-parties/Connections.tla
     sha256: 4ee3787fd2ef7441574adb4820d7f59770d5dd3bde6967ce5fcc889af1affd33
     module_name: Connections
   parser:
@@ -3994,7 +3994,7 @@ tasks:
     - network
     - participant
   observable_interface_mentions:
-    prompt_path: breadth-tasks/dfinity-people-parties/prompt.md
+    prompt_path: tasks/dfinity-people-parties/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Expose
@@ -4049,10 +4049,10 @@ tasks:
 - task_id: dfinity-sns-governance-ledger
   domain: distributed
   category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/dfinity-sns-governance-ledger/breadth-task.yaml
+  manifest_path: tasks/dfinity-sns-governance-ledger/task.yaml
   root:
     upstream_path: tla/sns-governance-ledger/Governance_TLC.tla
-    local_path: breadth-tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance_TLC.tla
+    local_path: tasks/dfinity-sns-governance-ledger/upstream/tla/sns-governance-ledger/Governance_TLC.tla
     sha256: 97d04824acdb80110175a403bafa17ab5524727d8c725abb30c2608641d20ba0
     module_name: Governance_TLC
   parser:
@@ -4062,7 +4062,7 @@ tasks:
     constants: []
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/dfinity-sns-governance-ledger/prompt.md
+    prompt_path: tasks/dfinity-sns-governance-ledger/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Account_Ids
@@ -4149,10 +4149,10 @@ tasks:
 - task_id: dfinity-sns-swap
   domain: distributed
   category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/dfinity-sns-swap/breadth-task.yaml
+  manifest_path: tasks/dfinity-sns-swap/task.yaml
   root:
     upstream_path: tla/sns-swap/Swap.tla
-    local_path: breadth-tasks/dfinity-sns-swap/upstream/tla/sns-swap/Swap.tla
+    local_path: tasks/dfinity-sns-swap/upstream/tla/sns-swap/Swap.tla
     sha256: 3b393556ce1e320585d21561e6c876dedbb9dfccacdc0bbfd45098ada5b493d8
     module_name: Swap
   parser:
@@ -4197,7 +4197,7 @@ tasks:
     - swap_to_icp_ledger
     - swap_to_sns_ledger
   observable_interface_mentions:
-    prompt_path: breadth-tasks/dfinity-sns-swap/prompt.md
+    prompt_path: tasks/dfinity-sns-swap/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - ABORTED
@@ -4309,16 +4309,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/dfinity-sns-swap/semantic-contract.yaml
+    path: tasks/dfinity-sns-swap/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: dijkstra-mutual-exclusion
   domain: concurrent
   category: mutual_exclusion_locks
-  manifest_path: breadth-tasks/dijkstra-mutual-exclusion/breadth-task.yaml
+  manifest_path: tasks/dijkstra-mutual-exclusion/task.yaml
   root:
     upstream_path: specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.tla
-    local_path: breadth-tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.tla
+    local_path: tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.tla
     sha256: 592100b6baef4ec24cca79c97bdb5c7b83e7f7b7f2174b7a12a3591c69a6786c
     module_name: MC
   parser:
@@ -4331,7 +4331,7 @@ tasks:
     - p3
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/dijkstra-mutual-exclusion/prompt.md
+    prompt_path: tasks/dijkstra-mutual-exclusion/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Auxiliary
@@ -4392,16 +4392,16 @@ tasks:
   classification: no_declared_surface_mentions
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/dijkstra-mutual-exclusion/semantic-contract.yaml
+    path: tasks/dijkstra-mutual-exclusion/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: dining-philosophers
   domain: concurrent
   category: mutual_exclusion_locks
-  manifest_path: breadth-tasks/dining-philosophers/breadth-task.yaml
+  manifest_path: tasks/dining-philosophers/task.yaml
   root:
     upstream_path: specifications/DiningPhilosophers/DiningPhilosophers.tla
-    local_path: breadth-tasks/dining-philosophers/upstream/specifications/DiningPhilosophers/DiningPhilosophers.tla
+    local_path: tasks/dining-philosophers/upstream/specifications/DiningPhilosophers/DiningPhilosophers.tla
     sha256: 2290c338922895e78990171ce5a5bfe80c9470bd5c9bb1ff8f58ed1563f6d4ff
     module_name: DiningPhilosophers
   parser:
@@ -4415,7 +4415,7 @@ tasks:
     - hungry
     - pc
   observable_interface_mentions:
-    prompt_path: breadth-tasks/dining-philosophers/prompt.md
+    prompt_path: tasks/dining-philosophers/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -4464,16 +4464,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/dining-philosophers/semantic-contract.yaml
+    path: tasks/dining-philosophers/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: disk-paxos-hdisk-synod
   domain: distributed
   category: consensus_smr
-  manifest_path: breadth-tasks/disk-paxos-hdisk-synod/breadth-task.yaml
+  manifest_path: tasks/disk-paxos-hdisk-synod/task.yaml
   root:
     upstream_path: specifications/diskpaxos/MC_HDiskSynod.tla
-    local_path: breadth-tasks/disk-paxos-hdisk-synod/upstream/specifications/diskpaxos/MC_HDiskSynod.tla
+    local_path: tasks/disk-paxos-hdisk-synod/upstream/specifications/diskpaxos/MC_HDiskSynod.tla
     sha256: f70a04902aaa20b175daddeead891e2f687128b8fe43b30cee3049bbb46af041
     module_name: MC_HDiskSynod
   parser:
@@ -4484,7 +4484,7 @@ tasks:
     - BallotCountPerProcess
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/disk-paxos-hdisk-synod/prompt.md
+    prompt_path: tasks/disk-paxos-hdisk-synod/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Ballot
@@ -4555,10 +4555,10 @@ tasks:
 - task_id: disruptor-mpmc
   domain: concurrent
   category: concurrent_data_structures
-  manifest_path: breadth-tasks/disruptor-mpmc/breadth-task.yaml
+  manifest_path: tasks/disruptor-mpmc/task.yaml
   root:
     upstream_path: specifications/Disruptor/Disruptor_MPMC.tla
-    local_path: breadth-tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla
+    local_path: tasks/disruptor-mpmc/upstream/specifications/Disruptor/Disruptor_MPMC.tla
     sha256: ebff2fba4a7abb11d299e1375f5e76aa937e30a862e89a1c655909ec236f4941
     module_name: Disruptor_MPMC
   parser:
@@ -4580,7 +4580,7 @@ tasks:
     - read
     - ringbuffer
   observable_interface_mentions:
-    prompt_path: breadth-tasks/disruptor-mpmc/prompt.md
+    prompt_path: tasks/disruptor-mpmc/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -4646,10 +4646,10 @@ tasks:
 - task_id: disruptor-spmc
   domain: concurrent
   category: concurrent_data_structures
-  manifest_path: breadth-tasks/disruptor-spmc/breadth-task.yaml
+  manifest_path: tasks/disruptor-spmc/task.yaml
   root:
     upstream_path: specifications/Disruptor/Disruptor_SPMC.tla
-    local_path: breadth-tasks/disruptor-spmc/upstream/specifications/Disruptor/Disruptor_SPMC.tla
+    local_path: tasks/disruptor-spmc/upstream/specifications/Disruptor/Disruptor_SPMC.tla
     sha256: a739a1b027d1ffa3281f987f02beee409ee934f5e9b361daf9ebd16704b5f749
     module_name: Disruptor_SPMC
   parser:
@@ -4669,7 +4669,7 @@ tasks:
     - read
     - ringbuffer
   observable_interface_mentions:
-    prompt_path: breadth-tasks/disruptor-spmc/prompt.md
+    prompt_path: tasks/disruptor-spmc/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -4728,10 +4728,10 @@ tasks:
 - task_id: echo-wave-checker
   domain: distributed
   category: election_membership_clocks_snapshots_termination
-  manifest_path: breadth-tasks/echo-wave-checker/breadth-task.yaml
+  manifest_path: tasks/echo-wave-checker/task.yaml
   root:
     upstream_path: specifications/echo/MCEcho.tla
-    local_path: breadth-tasks/echo-wave-checker/upstream/specifications/echo/MCEcho.tla
+    local_path: tasks/echo-wave-checker/upstream/specifications/echo/MCEcho.tla
     sha256: 505c7e02bec386dd24cd1b0f33e16cbc1b7fe02edda7dd63689ad4172d01c2ac
     module_name: MCEcho
   parser:
@@ -4741,7 +4741,7 @@ tasks:
     constants: []
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/echo-wave-checker/prompt.md
+    prompt_path: tasks/echo-wave-checker/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - AncestorProperties
@@ -4799,10 +4799,10 @@ tasks:
 - task_id: evolv-bft-byzantine-core
   domain: distributed
   category: byzantine_agreement_broadcast
-  manifest_path: breadth-tasks/evolv-bft-byzantine-core/breadth-task.yaml
+  manifest_path: tasks/evolv-bft-byzantine-core/task.yaml
   root:
     upstream_path: tla/EvolvbftByzantine.tla
-    local_path: breadth-tasks/evolv-bft-byzantine-core/upstream/tla/EvolvbftByzantine.tla
+    local_path: tasks/evolv-bft-byzantine-core/upstream/tla/EvolvbftByzantine.tla
     sha256: 7b015f7ffb4f29fd4e26bced1586426e34640c703ba6c0b47c3e442d80feb135
     module_name: EvolvbftByzantine
   parser:
@@ -4824,7 +4824,7 @@ tasks:
     - view
     - votes
   observable_interface_mentions:
-    prompt_path: breadth-tasks/evolv-bft-byzantine-core/prompt.md
+    prompt_path: tasks/evolv-bft-byzantine-core/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - AdvanceAfterQC
@@ -4909,16 +4909,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/evolv-bft-byzantine-core/semantic-contract.yaml
+    path: tasks/evolv-bft-byzantine-core/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: ewd687a-diffusing-termination
   domain: distributed
   category: election_membership_clocks_snapshots_termination
-  manifest_path: breadth-tasks/ewd687a-diffusing-termination/breadth-task.yaml
+  manifest_path: tasks/ewd687a-diffusing-termination/task.yaml
   root:
     upstream_path: specifications/ewd687a/MCEWD687a.tla
-    local_path: breadth-tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/MCEWD687a.tla
+    local_path: tasks/ewd687a-diffusing-termination/upstream/specifications/ewd687a/MCEWD687a.tla
     sha256: d042d17c49b3acdcaf3edba594df436b7962b077601a20f13a4af5f41522b2c7
     module_name: MCEWD687a
   parser:
@@ -4932,7 +4932,7 @@ tasks:
     - P3
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/ewd687a-diffusing-termination/prompt.md
+    prompt_path: tasks/ewd687a-diffusing-termination/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Auxiliary
@@ -4998,10 +4998,10 @@ tasks:
 - task_id: ewd840-apalache-instance
   domain: distributed
   category: election_membership_clocks_snapshots_termination
-  manifest_path: breadth-tasks/ewd840-apalache-instance/breadth-task.yaml
+  manifest_path: tasks/ewd840-apalache-instance/task.yaml
   root:
     upstream_path: specifications/ewd840/APEWD840.tla
-    local_path: breadth-tasks/ewd840-apalache-instance/upstream/specifications/ewd840/APEWD840.tla
+    local_path: tasks/ewd840-apalache-instance/upstream/specifications/ewd840/APEWD840.tla
     sha256: 821ef5e07819ebf6d923c99112a3a5b75ebc6cb36f7b8e1f1be51ea09e29e90b
     module_name: APEWD840
   parser:
@@ -5016,7 +5016,7 @@ tasks:
     - tcolor
     - tpos
   observable_interface_mentions:
-    prompt_path: breadth-tasks/ewd840-apalache-instance/prompt.md
+    prompt_path: tasks/ewd840-apalache-instance/prompt.md
     manifest_path_case_mismatch: true
     identifiers:
     - Apalache
@@ -5059,16 +5059,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/ewd840-apalache-instance/semantic-contract.yaml
+    path: tasks/ewd840-apalache-instance/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: ewd840-ring-termination
   domain: distributed
   category: election_membership_clocks_snapshots_termination
-  manifest_path: breadth-tasks/ewd840-ring-termination/breadth-task.yaml
+  manifest_path: tasks/ewd840-ring-termination/task.yaml
   root:
     upstream_path: specifications/ewd840/EWD840.tla
-    local_path: breadth-tasks/ewd840-ring-termination/upstream/specifications/ewd840/EWD840.tla
+    local_path: tasks/ewd840-ring-termination/upstream/specifications/ewd840/EWD840.tla
     sha256: 4a42e8a67c7ecb8425c6e370a5d3b180ad697751128d7b331e778afbcd29b747
     module_name: EWD840
   parser:
@@ -5083,7 +5083,7 @@ tasks:
     - tcolor
     - tpos
   observable_interface_mentions:
-    prompt_path: breadth-tasks/ewd840-ring-termination/PROMPT.md
+    prompt_path: tasks/ewd840-ring-termination/PROMPT.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -5133,16 +5133,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/ewd840-ring-termination/semantic-contract.yaml
+    path: tasks/ewd840-ring-termination/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: flexible-raft
   domain: distributed
   category: consensus_smr
-  manifest_path: breadth-tasks/flexible-raft/breadth-task.yaml
+  manifest_path: tasks/flexible-raft/task.yaml
   root:
     upstream_path: specifications/flexible-raft/FlexibleRaft.tla
-    local_path: breadth-tasks/flexible-raft/upstream/specifications/flexible-raft/FlexibleRaft.tla
+    local_path: tasks/flexible-raft/upstream/specifications/flexible-raft/FlexibleRaft.tla
     sha256: f5baad3195455e39965e4e80b7e75a586b2c2c9a464125c46b5cb639e5c786b3
     module_name: FlexibleRaft
   parser:
@@ -5180,7 +5180,7 @@ tasks:
     - votedFor
     - votesGranted
   observable_interface_mentions:
-    prompt_path: breadth-tasks/flexible-raft/prompt.md
+    prompt_path: tasks/flexible-raft/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - AcceptAppendEntriesRequest
@@ -5286,10 +5286,10 @@ tasks:
 - task_id: fortress-rollback-input-queue
   domain: concurrent
   category: concurrent_data_structures
-  manifest_path: breadth-tasks/fortress-rollback-input-queue/breadth-task.yaml
+  manifest_path: tasks/fortress-rollback-input-queue/task.yaml
   root:
     upstream_path: specs/tla/InputQueue.tla
-    local_path: breadth-tasks/fortress-rollback-input-queue/upstream/specs/tla/InputQueue.tla
+    local_path: tasks/fortress-rollback-input-queue/upstream/specs/tla/InputQueue.tla
     sha256: c31cd28c08707e2d657361baa48ee6163d8ec9fcb66ec21a4ee4600cc6485507
     module_name: InputQueue
   parser:
@@ -5313,7 +5313,7 @@ tasks:
     - length
     - tail
   observable_interface_mentions:
-    prompt_path: breadth-tasks/fortress-rollback-input-queue/PROMPT.md
+    prompt_path: tasks/fortress-rollback-input-queue/PROMPT.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -5424,16 +5424,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/fortress-rollback-input-queue/semantic-contract.yaml
+    path: tasks/fortress-rollback-input-queue/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: hazmat-secret-store-recovery
   domain: concurrent
   category: concurrent_transactions_misc
-  manifest_path: breadth-tasks/hazmat-secret-store-recovery/breadth-task.yaml
+  manifest_path: tasks/hazmat-secret-store-recovery/task.yaml
   root:
     upstream_path: tla/MC_SecretStoreRecovery.tla
-    local_path: breadth-tasks/hazmat-secret-store-recovery/upstream/tla/MC_SecretStoreRecovery.tla
+    local_path: tasks/hazmat-secret-store-recovery/upstream/tla/MC_SecretStoreRecovery.tla
     sha256: 4d364536235dfc06b0b925a7f459fde565570369fb9bd64c494deb8814be5a4e
     module_name: MC_SecretStoreRecovery
   parser:
@@ -5456,7 +5456,7 @@ tasks:
     - phase
     - recovered
   observable_interface_mentions:
-    prompt_path: breadth-tasks/hazmat-secret-store-recovery/prompt.md
+    prompt_path: tasks/hazmat-secret-store-recovery/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -5529,16 +5529,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/hazmat-secret-store-recovery/semantic-contract.yaml
+    path: tasks/hazmat-secret-store-recovery/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: julia-scheduler-wakeup
   domain: concurrent
   category: scheduling_work_stealing_barriers
-  manifest_path: breadth-tasks/julia-scheduler-wakeup/breadth-task.yaml
+  manifest_path: tasks/julia-scheduler-wakeup/task.yaml
   root:
     upstream_path: doc/src/devdocs/scheduler-wakeup/MCFixed.tla
-    local_path: breadth-tasks/julia-scheduler-wakeup/upstream/doc/src/devdocs/scheduler-wakeup/MCFixed.tla
+    local_path: tasks/julia-scheduler-wakeup/upstream/doc/src/devdocs/scheduler-wakeup/MCFixed.tla
     sha256: 2fbc197b19ed43df87e61eea91738273c52f05b3f62d14adb680c8f654b50648
     module_name: MCFixed
   parser:
@@ -5553,7 +5553,7 @@ tasks:
     - queue
     - st
   observable_interface_mentions:
-    prompt_path: breadth-tasks/julia-scheduler-wakeup/PROMPT.md
+    prompt_path: tasks/julia-scheduler-wakeup/PROMPT.md
     manifest_path_case_mismatch: false
     identifiers:
     - Blocked
@@ -5649,16 +5649,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/julia-scheduler-wakeup/semantic-contract.yaml
+    path: tasks/julia-scheduler-wakeup/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: kafka-kraft-kip-853
   domain: distributed
   category: consensus_smr
-  manifest_path: breadth-tasks/kafka-kraft-kip-853/breadth-task.yaml
+  manifest_path: tasks/kafka-kraft-kip-853/task.yaml
   root:
     upstream_path: kraft/kip_853/kraft_kip_853.tla
-    local_path: breadth-tasks/kafka-kraft-kip-853/upstream/kraft/kip_853/kraft_kip_853.tla
+    local_path: tasks/kafka-kraft-kip-853/upstream/kraft/kip_853/kraft_kip_853.tla
     sha256: 0ce89f7e9d8c4a1bce2e0dadc381ae0cc9574706137bf31051de0f40012b92cd
     module_name: kraft_kip_853
   parser:
@@ -5668,7 +5668,7 @@ tasks:
     constants: []
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/kafka-kraft-kip-853/prompt.md
+    prompt_path: tasks/kafka-kraft-kip-853/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - AcceptAddVoterRequest
@@ -5732,10 +5732,10 @@ tasks:
 - task_id: kafka-kraft-kip-996
   domain: distributed
   category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/kafka-kraft-kip-996/breadth-task.yaml
+  manifest_path: tasks/kafka-kraft-kip-996/task.yaml
   root:
     upstream_path: kraft/kip_996/kraft_kip_996.tla
-    local_path: breadth-tasks/kafka-kraft-kip-996/upstream/kraft/kip_996/kraft_kip_996.tla
+    local_path: tasks/kafka-kraft-kip-996/upstream/kraft/kip_996/kraft_kip_996.tla
     sha256: 87f9c5d5849195a7f4308f8181b2281a9e5d72dbe689d0a0a1b0b72838eb4a4d
     module_name: kraft_kip_996
   parser:
@@ -5746,7 +5746,7 @@ tasks:
     constants: []
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/kafka-kraft-kip-996/prompt.md
+    prompt_path: tasks/kafka-kraft-kip-996/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - BecomeLeader
@@ -5812,10 +5812,10 @@ tasks:
 - task_id: kame-atomic-shared-orphan-chain
   domain: concurrent
   category: memory_reclamation
-  manifest_path: breadth-tasks/kame-atomic-shared-orphan-chain/breadth-task.yaml
+  manifest_path: tasks/kame-atomic-shared-orphan-chain/task.yaml
   root:
     upstream_path: kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared.tla
-    local_path: breadth-tasks/kame-atomic-shared-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared.tla
+    local_path: tasks/kame-atomic-shared-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared.tla
     sha256: 5089dc0a67a22813f034e561c3b7750b5c8c0c812d011e45a9fe523c1e6d973d
     module_name: OrphanChain_atomicshared
   parser:
@@ -5840,7 +5840,7 @@ tasks:
     - pushes
     - released
   observable_interface_mentions:
-    prompt_path: breadth-tasks/kame-atomic-shared-orphan-chain/prompt.md
+    prompt_path: tasks/kame-atomic-shared-orphan-chain/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -5917,16 +5917,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/kame-atomic-shared-orphan-chain/semantic-contract.yaml
+    path: tasks/kame-atomic-shared-orphan-chain/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: kame-chunk-claim-publication
   domain: concurrent
   category: memory_reclamation
-  manifest_path: breadth-tasks/kame-chunk-claim-publication/breadth-task.yaml
+  manifest_path: tasks/kame-chunk-claim-publication/task.yaml
   root:
     upstream_path: kamepoolalloc/tests/tlaplus/ChunkClaim.tla
-    local_path: breadth-tasks/kame-chunk-claim-publication/upstream/kamepoolalloc/tests/tlaplus/ChunkClaim.tla
+    local_path: tasks/kame-chunk-claim-publication/upstream/kamepoolalloc/tests/tlaplus/ChunkClaim.tla
     sha256: 372ea1c7a3c046524055d0ef7dd1446c099b9366534a10333810e2a27ab54982
     module_name: ChunkClaim
   parser:
@@ -5941,7 +5941,7 @@ tasks:
     - myBase
     - phase
   observable_interface_mentions:
-    prompt_path: breadth-tasks/kame-chunk-claim-publication/prompt.md
+    prompt_path: tasks/kame-chunk-claim-publication/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -5998,16 +5998,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/kame-chunk-claim-publication/semantic-contract.yaml
+    path: tasks/kame-chunk-claim-publication/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: kame-chunk-recycle-microscopic
   domain: concurrent
   category: memory_reclamation
-  manifest_path: breadth-tasks/kame-chunk-recycle-microscopic/breadth-task.yaml
+  manifest_path: tasks/kame-chunk-recycle-microscopic/task.yaml
   root:
     upstream_path: kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla
-    local_path: breadth-tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla
+    local_path: tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla
     sha256: 8cad8e2b618abcb3bf8a70398b3a4b3731c7c7c68ab02e625c336b879b07710f
     module_name: ChunkRecycle_microscopic
   parser:
@@ -6037,7 +6037,7 @@ tasks:
     - ready
     - staleRead
   observable_interface_mentions:
-    prompt_path: breadth-tasks/kame-chunk-recycle-microscopic/prompt.md
+    prompt_path: tasks/kame-chunk-recycle-microscopic/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - A_Allocate
@@ -6115,16 +6115,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/kame-chunk-recycle-microscopic/semantic-contract.yaml
+    path: tasks/kame-chunk-recycle-microscopic/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: kame-orphan-chain-adoption
   domain: concurrent
   category: memory_reclamation
-  manifest_path: breadth-tasks/kame-orphan-chain-adoption/breadth-task.yaml
+  manifest_path: tasks/kame-orphan-chain-adoption/task.yaml
   root:
     upstream_path: kamepoolalloc/tests/tlaplus/OrphanChain_adopt.tla
-    local_path: breadth-tasks/kame-orphan-chain-adoption/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_adopt.tla
+    local_path: tasks/kame-orphan-chain-adoption/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_adopt.tla
     sha256: 0692d0d45db76b347e7a601a87aa900c4e1438f244e557b216a2a9b6ed2ef6fa
     module_name: OrphanChain_adopt
   parser:
@@ -6151,7 +6151,7 @@ tasks:
     - released
     - scrub_pin
   observable_interface_mentions:
-    prompt_path: breadth-tasks/kame-orphan-chain-adoption/prompt.md
+    prompt_path: tasks/kame-orphan-chain-adoption/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -6239,16 +6239,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/kame-orphan-chain-adoption/semantic-contract.yaml
+    path: tasks/kame-orphan-chain-adoption/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: kame-separate-counts-orphan-chain
   domain: concurrent
   category: memory_reclamation
-  manifest_path: breadth-tasks/kame-separate-counts-orphan-chain/breadth-task.yaml
+  manifest_path: tasks/kame-separate-counts-orphan-chain/task.yaml
   root:
     upstream_path: kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla
-    local_path: breadth-tasks/kame-separate-counts-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla
+    local_path: tasks/kame-separate-counts-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla
     sha256: 767fa5d246c4eed2839acd9db0dc01942fa28d908a78ae5f0eef454a63f1594b
     module_name: OrphanChain_pathB
   parser:
@@ -6274,7 +6274,7 @@ tasks:
     - pushes
     - released
   observable_interface_mentions:
-    prompt_path: breadth-tasks/kame-separate-counts-orphan-chain/prompt.md
+    prompt_path: tasks/kame-separate-counts-orphan-chain/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -6353,16 +6353,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/kame-separate-counts-orphan-chain/semantic-contract.yaml
+    path: tasks/kame-separate-counts-orphan-chain/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: kayadb-wal-crash-recovery
   domain: concurrent
   category: persistent_recoverable_concurrency
-  manifest_path: breadth-tasks/kayadb-wal-crash-recovery/breadth-task.yaml
+  manifest_path: tasks/kayadb-wal-crash-recovery/task.yaml
   root:
     upstream_path: spec/specs/wal/WalCrash.tla
-    local_path: breadth-tasks/kayadb-wal-crash-recovery/upstream/spec/specs/wal/WalCrash.tla
+    local_path: tasks/kayadb-wal-crash-recovery/upstream/spec/specs/wal/WalCrash.tla
     sha256: b3756e867b132aaaa6665a4a98580bda885b7912b62574c66416a15b4e30c2e0
     module_name: WalCrash
   parser:
@@ -6378,7 +6378,7 @@ tasks:
     - recovered
     - stableLen
   observable_interface_mentions:
-    prompt_path: breadth-tasks/kayadb-wal-crash-recovery/prompt.md
+    prompt_path: tasks/kayadb-wal-crash-recovery/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -6420,16 +6420,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/kayadb-wal-crash-recovery/semantic-contract.yaml
+    path: tasks/kayadb-wal-crash-recovery/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: lamport-bakery-model-checker
   domain: concurrent
   category: mutual_exclusion_locks
-  manifest_path: breadth-tasks/lamport-bakery-model-checker/breadth-task.yaml
+  manifest_path: tasks/lamport-bakery-model-checker/task.yaml
   root:
     upstream_path: specifications/Bakery-Boulangerie/MCBakery.tla
-    local_path: breadth-tasks/lamport-bakery-model-checker/upstream/specifications/Bakery-Boulangerie/MCBakery.tla
+    local_path: tasks/lamport-bakery-model-checker/upstream/specifications/Bakery-Boulangerie/MCBakery.tla
     sha256: e30e4fc5558357406b890b3249eda6ec0ec7d5e191b1469adc3774990c1fbe25
     module_name: MCBakery
   parser:
@@ -6440,7 +6440,7 @@ tasks:
     - MaxNat
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/lamport-bakery-model-checker/prompt.md
+    prompt_path: tasks/lamport-bakery-model-checker/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -6496,16 +6496,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/lamport-bakery-model-checker/semantic-contract.yaml
+    path: tasks/lamport-bakery-model-checker/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: lamport-clocked-mutual-exclusion
   domain: concurrent
   category: mutual_exclusion_locks
-  manifest_path: breadth-tasks/lamport-clocked-mutual-exclusion/breadth-task.yaml
+  manifest_path: tasks/lamport-clocked-mutual-exclusion/task.yaml
   root:
     upstream_path: specifications/lamport_mutex/APLamportMutex.tla
-    local_path: breadth-tasks/lamport-clocked-mutual-exclusion/upstream/specifications/lamport_mutex/APLamportMutex.tla
+    local_path: tasks/lamport-clocked-mutual-exclusion/upstream/specifications/lamport_mutex/APLamportMutex.tla
     sha256: 4d894d361a203b91900400e0db5e9a2886ee690389311bd6944b7688194233e4
     module_name: APLamportMutex
   parser:
@@ -6522,7 +6522,7 @@ tasks:
     - network
     - req
   observable_interface_mentions:
-    prompt_path: breadth-tasks/lamport-clocked-mutual-exclusion/prompt.md
+    prompt_path: tasks/lamport-clocked-mutual-exclusion/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - AckMessage
@@ -6589,10 +6589,10 @@ tasks:
 - task_id: lamport-fast-mutual-exclusion
   domain: concurrent
   category: mutual_exclusion_locks
-  manifest_path: breadth-tasks/lamport-fast-mutual-exclusion/breadth-task.yaml
+  manifest_path: tasks/lamport-fast-mutual-exclusion/task.yaml
   root:
     upstream_path: specifications/lamport_mutex/MCLamportMutex.tla
-    local_path: breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla
+    local_path: tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla
     sha256: 2ebf6f863f504f76cfcb4a3bc8228aae1c5a896e7f2f8d046f8ab763656ccca8
     module_name: MCLamportMutex
   parser:
@@ -6603,7 +6603,7 @@ tasks:
     - MaxNat
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/lamport-fast-mutual-exclusion/prompt.md
+    prompt_path: tasks/lamport-fast-mutual-exclusion/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - AckMessage
@@ -6664,10 +6664,10 @@ tasks:
 - task_id: linux-qspinlock
   domain: concurrent
   category: mutual_exclusion_locks
-  manifest_path: breadth-tasks/linux-qspinlock/breadth-task.yaml
+  manifest_path: tasks/linux-qspinlock/task.yaml
   root:
     upstream_path: qspinlock.tla
-    local_path: breadth-tasks/linux-qspinlock/upstream/qspinlock.tla
+    local_path: tasks/linux-qspinlock/upstream/qspinlock.tla
     sha256: da1f15eb8250fd9048831b269c945d16636d7f482a68f75f35484a21c8cf6d9f
     module_name: qspinlock
   parser:
@@ -6700,7 +6700,7 @@ tasks:
     - val
     - val_
   observable_interface_mentions:
-    prompt_path: breadth-tasks/linux-qspinlock/prompt.md
+    prompt_path: tasks/linux-qspinlock/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -6800,16 +6800,16 @@ tasks:
   classification: partial_declared_surface_mentions
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/linux-qspinlock/semantic-contract.yaml
+    path: tasks/linux-qspinlock/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: lock-based-linked-list-queue
   domain: concurrent
   category: concurrent_data_structures
-  manifest_path: breadth-tasks/lock-based-linked-list-queue/breadth-task.yaml
+  manifest_path: tasks/lock-based-linked-list-queue/task.yaml
   root:
     upstream_path: LLLQueue.tla
-    local_path: breadth-tasks/lock-based-linked-list-queue/upstream/LLLQueue.tla
+    local_path: tasks/lock-based-linked-list-queue/upstream/LLLQueue.tla
     sha256: a8e3991a1ca2d0ee8fa0b8133a5decbe06e347f7ffc5679cb641bd12f1bd03bd
     module_name: LLLQueue
   parser:
@@ -6841,7 +6841,7 @@ tasks:
     - val
     - vals
   observable_interface_mentions:
-    prompt_path: breadth-tasks/lock-based-linked-list-queue/prompt.md
+    prompt_path: tasks/lock-based-linked-list-queue/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -6937,10 +6937,10 @@ tasks:
 - task_id: lock-history-prophecy-refinement
   domain: concurrent
   category: mutual_exclusion_locks
-  manifest_path: breadth-tasks/lock-history-prophecy-refinement/breadth-task.yaml
+  manifest_path: tasks/lock-history-prophecy-refinement/task.yaml
   root:
     upstream_path: specifications/locks_auxiliary_vars/LockHS.tla
-    local_path: breadth-tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/LockHS.tla
+    local_path: tasks/lock-history-prophecy-refinement/upstream/specifications/locks_auxiliary_vars/LockHS.tla
     sha256: a34543670fc7fb46332624aa46ab6f350b67de5f0ffb59ec0b1c50cfe3500d10
     module_name: LockHS
   parser:
@@ -6952,7 +6952,7 @@ tasks:
     - h_turn
     - s
   observable_interface_mentions:
-    prompt_path: breadth-tasks/lock-history-prophecy-refinement/prompt.md
+    prompt_path: tasks/lock-history-prophecy-refinement/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - A
@@ -6995,16 +6995,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/lock-history-prophecy-refinement/semantic-contract.yaml
+    path: tasks/lock-history-prophecy-refinement/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: minimalstdlib-lockfree-skiplist-reclamation
   domain: concurrent
   category: memory_reclamation
-  manifest_path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/breadth-task.yaml
+  manifest_path: tasks/minimalstdlib-lockfree-skiplist-reclamation/task.yaml
   root:
     upstream_path: tlaplus/lockfree_skiplist/LockfreeSkiplist.tla
-    local_path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist.tla
+    local_path: tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist.tla
     sha256: 9629dd039e3d6ef11811f6b2e4d9a2ddc1579b86f2e8da1adbfc967711ec366a
     module_name: LockfreeSkiplist
   parser:
@@ -7035,7 +7035,7 @@ tasks:
     - retryTick
     - tomb
   observable_interface_mentions:
-    prompt_path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/prompt.md
+    prompt_path: tasks/minimalstdlib-lockfree-skiplist-reclamation/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - ActiveOpsEventuallyFinish
@@ -7168,16 +7168,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/semantic-contract.yaml
+    path: tasks/minimalstdlib-lockfree-skiplist-reclamation/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: mongodb-range-deletion-secondary-safety
   domain: distributed
   category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/mongodb-range-deletion-secondary-safety/breadth-task.yaml
+  manifest_path: tasks/mongodb-range-deletion-secondary-safety/task.yaml
   root:
     upstream_path: src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.tla
-    local_path: breadth-tasks/mongodb-range-deletion-secondary-safety/upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.tla
+    local_path: tasks/mongodb-range-deletion-secondary-safety/upstream/src/mongo/tla_plus/Sharding/RangeDeletionsSecondaryNodes/MCRangeDeletionsSecondaryNodes.tla
     sha256: 9a7aab6ab61a4d2ed334e962c40799dbaa016386ec1915935f95fe9fc63e88f4
     module_name: MCRangeDeletionsSecondaryNodes
   parser:
@@ -7187,7 +7187,7 @@ tasks:
     constants: []
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/mongodb-range-deletion-secondary-safety/prompt.md
+    prompt_path: tasks/mongodb-range-deletion-secondary-safety/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -7243,16 +7243,16 @@ tasks:
   classification: empty_top_level_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/mongodb-range-deletion-secondary-safety/semantic-contract.yaml
+    path: tasks/mongodb-range-deletion-secondary-safety/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: mpmc-condition-variable-queue
   domain: concurrent
   category: concurrent_data_structures
-  manifest_path: breadth-tasks/mpmc-condition-variable-queue/breadth-task.yaml
+  manifest_path: tasks/mpmc-condition-variable-queue/task.yaml
   root:
     upstream_path: tlaplus/09-mpmc-queue-v2-solution/queue.tla
-    local_path: breadth-tasks/mpmc-condition-variable-queue/upstream/tlaplus/09-mpmc-queue-v2-solution/queue.tla
+    local_path: tasks/mpmc-condition-variable-queue/upstream/tlaplus/09-mpmc-queue-v2-solution/queue.tla
     sha256: d71debcba2ad4557e154b5d7b9fa5a364cec6506a944b70b2e17564278eec334
     module_name: queue
   parser:
@@ -7267,7 +7267,7 @@ tasks:
     - buffer
     - wait_set
   observable_interface_mentions:
-    prompt_path: breadth-tasks/mpmc-condition-variable-queue/prompt.md
+    prompt_path: tasks/mpmc-condition-variable-queue/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -7323,16 +7323,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/mpmc-condition-variable-queue/semantic-contract.yaml
+    path: tasks/mpmc-condition-variable-queue/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: multiple-consumer-single-producer-queue
   domain: concurrent
   category: concurrent_data_structures
-  manifest_path: breadth-tasks/multiple-consumer-single-producer-queue/breadth-task.yaml
+  manifest_path: tasks/multiple-consumer-single-producer-queue/task.yaml
   root:
     upstream_path: tla/MCSPQueue.tla
-    local_path: breadth-tasks/multiple-consumer-single-producer-queue/upstream/tla/MCSPQueue.tla
+    local_path: tasks/multiple-consumer-single-producer-queue/upstream/tla/MCSPQueue.tla
     sha256: 206f90b385ef65296d4b6515752cc4ef8e3d589f68c3a5734f92586db00e56f8
     module_name: MCSPQueue
   parser:
@@ -7355,7 +7355,7 @@ tasks:
     - RecvCount
     - SentCount
   observable_interface_mentions:
-    prompt_path: breadth-tasks/multiple-consumer-single-producer-queue/prompt.md
+    prompt_path: tasks/multiple-consumer-single-producer-queue/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -7435,16 +7435,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/multiple-consumer-single-producer-queue/semantic-contract.yaml
+    path: tasks/multiple-consumer-single-producer-queue/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: mvcc-transaction-termination
   domain: distributed
   category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/mvcc-transaction-termination/breadth-task.yaml
+  manifest_path: tasks/mvcc-transaction-termination/task.yaml
   root:
     upstream_path: MCMVCC.tla
-    local_path: breadth-tasks/mvcc-transaction-termination/upstream/MCMVCC.tla
+    local_path: tasks/mvcc-transaction-termination/upstream/MCMVCC.tla
     sha256: d37a84e128b7e6757d4ca7923cfcbdaa6f10d730a489f9178917c1c1cb7f04e3
     module_name: MCMVCC
   parser:
@@ -7454,7 +7454,7 @@ tasks:
     constants: []
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/mvcc-transaction-termination/prompt.md
+    prompt_path: tasks/mvcc-transaction-termination/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Abort
@@ -7547,16 +7547,16 @@ tasks:
   classification: empty_top_level_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/mvcc-transaction-termination/semantic-contract.yaml
+    path: tasks/mvcc-transaction-termination/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: nbacg-failure-sensitive-atomic-commit
   domain: distributed
   category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/nbacg-failure-sensitive-atomic-commit/breadth-task.yaml
+  manifest_path: tasks/nbacg-failure-sensitive-atomic-commit/task.yaml
   root:
     upstream_path: specifications/nbacg_guer01/nbacg_guer01.tla
-    local_path: breadth-tasks/nbacg-failure-sensitive-atomic-commit/upstream/specifications/nbacg_guer01/nbacg_guer01.tla
+    local_path: tasks/nbacg-failure-sensitive-atomic-commit/upstream/specifications/nbacg_guer01/nbacg_guer01.tla
     sha256: 01beedb7aa321e51e626d11fd71298113c56995173569a9814be599f5943703d
     module_name: nbacg_guer01
   parser:
@@ -7575,7 +7575,7 @@ tasks:
     - pc
     - someFail
   observable_interface_mentions:
-    prompt_path: breadth-tasks/nbacg-failure-sensitive-atomic-commit/PROMPT.md
+    prompt_path: tasks/nbacg-failure-sensitive-atomic-commit/PROMPT.md
     manifest_path_case_mismatch: false
     identifiers:
     - AbortNoYes
@@ -7634,16 +7634,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/nbacg-failure-sensitive-atomic-commit/semantic-contract.yaml
+    path: tasks/nbacg-failure-sensitive-atomic-commit/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: nonblocking-atomic-commit
   domain: distributed
   category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/nonblocking-atomic-commit/breadth-task.yaml
+  manifest_path: tasks/nonblocking-atomic-commit/task.yaml
   root:
     upstream_path: specifications/acp/ACP_NB_TLC.tla
-    local_path: breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB_TLC.tla
+    local_path: tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB_TLC.tla
     sha256: f6b1fa054abc998a6601064d7339bdaeb9ce2f3825410ea068227db7122ecc43
     module_name: ACP_NB_TLC
   parser:
@@ -7653,7 +7653,7 @@ tasks:
     constants: []
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/nonblocking-atomic-commit/prompt.md
+    prompt_path: tasks/nonblocking-atomic-commit/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - AC1
@@ -7695,16 +7695,16 @@ tasks:
   classification: empty_top_level_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/nonblocking-atomic-commit/semantic-contract.yaml
+    path: tasks/nonblocking-atomic-commit/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: one-communication-step-consensus
   domain: distributed
   category: consensus_smr
-  manifest_path: breadth-tasks/one-communication-step-consensus/breadth-task.yaml
+  manifest_path: tasks/one-communication-step-consensus/task.yaml
   root:
     upstream_path: specifications/c1cs/APc1cs.tla
-    local_path: breadth-tasks/one-communication-step-consensus/upstream/specifications/c1cs/APc1cs.tla
+    local_path: tasks/one-communication-step-consensus/upstream/specifications/c1cs/APc1cs.tla
     sha256: d09488e62cdf94f7313e62e521cea9d7b62150cd4ce457659d3435dbc6e90270
     module_name: APc1cs
   parser:
@@ -7724,7 +7724,7 @@ tasks:
     - rcvdMsg
     - v
   observable_interface_mentions:
-    prompt_path: breadth-tasks/one-communication-step-consensus/prompt.md
+    prompt_path: tasks/one-communication-step-consensus/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Agreement
@@ -7780,10 +7780,10 @@ tasks:
 - task_id: one-shot-chain-replication
   domain: distributed
   category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/one-shot-chain-replication/breadth-task.yaml
+  manifest_path: tasks/one-shot-chain-replication/task.yaml
   root:
     upstream_path: spec.tla
-    local_path: breadth-tasks/one-shot-chain-replication/upstream/spec.tla
+    local_path: tasks/one-shot-chain-replication/upstream/spec.tla
     sha256: 1f31d9ec9366c3712e09f395fe114ee5e1e5c29f3c9bc15d942012aa5345df0c
     module_name: spec
   parser:
@@ -7800,7 +7800,7 @@ tasks:
     - servers
     - value
   observable_interface_mentions:
-    prompt_path: breadth-tasks/one-shot-chain-replication/PROMPT.md
+    prompt_path: tasks/one-shot-chain-replication/PROMPT.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -7879,16 +7879,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/one-shot-chain-replication/semantic-contract.yaml
+    path: tasks/one-shot-chain-replication/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: one-shot-primary-backup-replication
   domain: distributed
   category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/one-shot-primary-backup-replication/breadth-task.yaml
+  manifest_path: tasks/one-shot-primary-backup-replication/task.yaml
   root:
     upstream_path: spec.tla
-    local_path: breadth-tasks/one-shot-primary-backup-replication/upstream/spec.tla
+    local_path: tasks/one-shot-primary-backup-replication/upstream/spec.tla
     sha256: fd6ea2633d27bc1201a5420ec9f049c7fc8034019f47a99bb09671bf664c95d3
     module_name: spec
   parser:
@@ -7906,7 +7906,7 @@ tasks:
     - servers
     - value
   observable_interface_mentions:
-    prompt_path: breadth-tasks/one-shot-primary-backup-replication/PROMPT.md
+    prompt_path: tasks/one-shot-primary-backup-replication/PROMPT.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -7990,16 +7990,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/one-shot-primary-backup-replication/semantic-contract.yaml
+    path: tasks/one-shot-primary-backup-replication/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: parallel-misra-reachability
   domain: concurrent
   category: scheduling_work_stealing_barriers
-  manifest_path: breadth-tasks/parallel-misra-reachability/breadth-task.yaml
+  manifest_path: tasks/parallel-misra-reachability/task.yaml
   root:
     upstream_path: specifications/MisraReachability/APParReach.tla
-    local_path: breadth-tasks/parallel-misra-reachability/upstream/specifications/MisraReachability/APParReach.tla
+    local_path: tasks/parallel-misra-reachability/upstream/specifications/MisraReachability/APParReach.tla
     sha256: 332a28d6cce37977f41f0738da3037683a45b33225f364f4575c9354730c0caa
     module_name: APParReach
   parser:
@@ -8018,7 +8018,7 @@ tasks:
     - u
     - vroot
   observable_interface_mentions:
-    prompt_path: breadth-tasks/parallel-misra-reachability/prompt.md
+    prompt_path: tasks/parallel-misra-reachability/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Apalache
@@ -8075,16 +8075,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/parallel-misra-reachability/semantic-contract.yaml
+    path: tasks/parallel-misra-reachability/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: paxos-model-checker
   domain: distributed
   category: consensus_smr
-  manifest_path: breadth-tasks/paxos-model-checker/breadth-task.yaml
+  manifest_path: tasks/paxos-model-checker/task.yaml
   root:
     upstream_path: specifications/Paxos/MCPaxos.tla
-    local_path: breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/MCPaxos.tla
+    local_path: tasks/paxos-model-checker/upstream/specifications/Paxos/MCPaxos.tla
     sha256: 4bfd984ceba025ea50abeda3a54ea74acb7dbba3380c44afba87a9130cade3ee
     module_name: MCPaxos
   parser:
@@ -8099,7 +8099,7 @@ tasks:
     - v2
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/paxos-model-checker/prompt.md
+    prompt_path: tasks/paxos-model-checker/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Acceptor
@@ -8159,16 +8159,16 @@ tasks:
   classification: no_declared_surface_mentions
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/paxos-model-checker/semantic-contract.yaml
+    path: tasks/paxos-model-checker/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: pduarte-refined-gossip
   domain: distributed
   category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/pduarte-refined-gossip/breadth-task.yaml
+  manifest_path: tasks/pduarte-refined-gossip/task.yaml
   root:
     upstream_path: models/03-distributed-systems/gossip-protocol/model-2-refined-gossip/RefinedGossip.tla
-    local_path: breadth-tasks/pduarte-refined-gossip/upstream/models/03-distributed-systems/gossip-protocol/model-2-refined-gossip/RefinedGossip.tla
+    local_path: tasks/pduarte-refined-gossip/upstream/models/03-distributed-systems/gossip-protocol/model-2-refined-gossip/RefinedGossip.tla
     sha256: 7e7e5d0e0c8d8e34a6bc09a7a5087ce6030a1c7c4a10e4b2ded4ecd59ff64630
     module_name: RefinedGossip
   parser:
@@ -8182,7 +8182,7 @@ tasks:
     - knowledge
     - network
   observable_interface_mentions:
-    prompt_path: breadth-tasks/pduarte-refined-gossip/prompt.md
+    prompt_path: tasks/pduarte-refined-gossip/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -8219,16 +8219,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/pduarte-refined-gossip/semantic-contract.yaml
+    path: tasks/pduarte-refined-gossip/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: pduarte-vector-clocks
   domain: distributed
   category: election_membership_clocks_snapshots_termination
-  manifest_path: breadth-tasks/pduarte-vector-clocks/breadth-task.yaml
+  manifest_path: tasks/pduarte-vector-clocks/task.yaml
   root:
     upstream_path: models/03-distributed-systems/vector-clocks/VectorClocks.tla
-    local_path: breadth-tasks/pduarte-vector-clocks/upstream/models/03-distributed-systems/vector-clocks/VectorClocks.tla
+    local_path: tasks/pduarte-vector-clocks/upstream/models/03-distributed-systems/vector-clocks/VectorClocks.tla
     sha256: dc528837d59f300d4ac019e09aaa1a1b99bb6a330ca062f60944dd0281697572
     module_name: VectorClocks
   parser:
@@ -8244,7 +8244,7 @@ tasks:
     - vc
     - vc_prev
   observable_interface_mentions:
-    prompt_path: breadth-tasks/pduarte-vector-clocks/prompt.md
+    prompt_path: tasks/pduarte-vector-clocks/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -8296,16 +8296,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/pduarte-vector-clocks/semantic-contract.yaml
+    path: tasks/pduarte-vector-clocks/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: peter-zeller-reliable-broadcast
   domain: distributed
   category: byzantine_agreement_broadcast
-  manifest_path: breadth-tasks/peter-zeller-reliable-broadcast/breadth-task.yaml
+  manifest_path: tasks/peter-zeller-reliable-broadcast/task.yaml
   root:
     upstream_path: tla/reliable_broadcast.tla
-    local_path: breadth-tasks/peter-zeller-reliable-broadcast/upstream/tla/reliable_broadcast.tla
+    local_path: tasks/peter-zeller-reliable-broadcast/upstream/tla/reliable_broadcast.tla
     sha256: d0a1df418f86ee70e3d92823cc11622c70b938678bcdba4b59cd909d57e04e51
     module_name: reliable_broadcast
   parser:
@@ -8328,7 +8328,7 @@ tasks:
     - network_delivered
     - network_outbox
   observable_interface_mentions:
-    prompt_path: breadth-tasks/peter-zeller-reliable-broadcast/PROMPT.md
+    prompt_path: tasks/peter-zeller-reliable-broadcast/PROMPT.md
     manifest_path_case_mismatch: false
     identifiers:
     - Agreement
@@ -8426,10 +8426,10 @@ tasks:
 - task_id: peterson-lock-refinement
   domain: concurrent
   category: mutual_exclusion_locks
-  manifest_path: breadth-tasks/peterson-lock-refinement/breadth-task.yaml
+  manifest_path: tasks/peterson-lock-refinement/task.yaml
   root:
     upstream_path: specifications/locks_auxiliary_vars/Peterson.tla
-    local_path: breadth-tasks/peterson-lock-refinement/upstream/specifications/locks_auxiliary_vars/Peterson.tla
+    local_path: tasks/peterson-lock-refinement/upstream/specifications/locks_auxiliary_vars/Peterson.tla
     sha256: 0cad3a0a34bdf495606aa0b3a27d58d2a6568b4d1a4fe4bdc4b45d723a90cba7
     module_name: Peterson
   parser:
@@ -8442,7 +8442,7 @@ tasks:
     - pc
     - turn
   observable_interface_mentions:
-    prompt_path: breadth-tasks/peterson-lock-refinement/prompt.md
+    prompt_path: tasks/peterson-lock-refinement/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -8488,16 +8488,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/peterson-lock-refinement/semantic-contract.yaml
+    path: tasks/peterson-lock-refinement/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: phantom-read-copy-update-memory-safety
   domain: concurrent
   category: memory_reclamation
-  manifest_path: breadth-tasks/phantom-read-copy-update-memory-safety/breadth-task.yaml
+  manifest_path: tasks/phantom-read-copy-update-memory-safety/task.yaml
   root:
     upstream_path: Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla
-    local_path: breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla
+    local_path: tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla
     sha256: b8da457105c425a0f5e698875255d0a1a79e56f4c953fa5b6a8c5b51f7fdb216
     module_name: MCReadCopyUpdate_MemorySafety
   parser:
@@ -8507,7 +8507,7 @@ tasks:
     constants: []
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/phantom-read-copy-update-memory-safety/prompt.md
+    prompt_path: tasks/phantom-read-copy-update-memory-safety/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -8564,16 +8564,16 @@ tasks:
   classification: empty_top_level_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/phantom-read-copy-update-memory-safety/semantic-contract.yaml
+    path: tasks/phantom-read-copy-update-memory-safety/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: pingcap-collapse-rollbacks
   domain: distributed
   category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/pingcap-collapse-rollbacks/breadth-task.yaml
+  manifest_path: tasks/pingcap-collapse-rollbacks/task.yaml
   root:
     upstream_path: CollapseRollbacks/CollapseRollbacks.tla
-    local_path: breadth-tasks/pingcap-collapse-rollbacks/upstream/CollapseRollbacks/CollapseRollbacks.tla
+    local_path: tasks/pingcap-collapse-rollbacks/upstream/CollapseRollbacks/CollapseRollbacks.tla
     sha256: 22e517abe23f054b5755ec05336f33fbe88e0c09241282535da7666600e0b3b6
     module_name: CollapseRollbacks
   parser:
@@ -8595,7 +8595,7 @@ tasks:
     - key_write
     - next_ts
   observable_interface_mentions:
-    prompt_path: breadth-tasks/pingcap-collapse-rollbacks/prompt.md
+    prompt_path: tasks/pingcap-collapse-rollbacks/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Abort
@@ -8667,10 +8667,10 @@ tasks:
 - task_id: pingcap-distributed-transaction
   domain: distributed
   category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/pingcap-distributed-transaction/breadth-task.yaml
+  manifest_path: tasks/pingcap-distributed-transaction/task.yaml
   root:
     upstream_path: DistributedTransaction/DistributedTransaction.tla
-    local_path: breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla
+    local_path: tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla
     sha256: 19ce09ec5c10fff030ebdfa92bc9b049a86dc02aceddcbbf345640124a32c9ba
     module_name: DistributedTransaction
   parser:
@@ -8696,7 +8696,7 @@ tasks:
     - req_msgs
     - resp_msgs
   observable_interface_mentions:
-    prompt_path: breadth-tasks/pingcap-distributed-transaction/prompt.md
+    prompt_path: tasks/pingcap-distributed-transaction/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - AbortConsistency
@@ -8779,16 +8779,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/pingcap-distributed-transaction/semantic-contract.yaml
+    path: tasks/pingcap-distributed-transaction/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: pingcap-percolator
   domain: distributed
   category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/pingcap-percolator/breadth-task.yaml
+  manifest_path: tasks/pingcap-percolator/task.yaml
   root:
     upstream_path: Percolator/Percolator.tla
-    local_path: breadth-tasks/pingcap-percolator/upstream/Percolator/Percolator.tla
+    local_path: tasks/pingcap-percolator/upstream/Percolator/Percolator.tla
     sha256: a7f3d8327966c5b1cb715cc80b06392f750757f28c97d9bc61e6a30fb600a114
     module_name: Percolator
   parser:
@@ -8810,7 +8810,7 @@ tasks:
     - key_write
     - next_ts
   observable_interface_mentions:
-    prompt_path: breadth-tasks/pingcap-percolator/prompt.md
+    prompt_path: tasks/pingcap-percolator/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Abort
@@ -8880,10 +8880,10 @@ tasks:
 - task_id: pingcap-raft-merge
   domain: distributed
   category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/pingcap-raft-merge/breadth-task.yaml
+  manifest_path: tasks/pingcap-raft-merge/task.yaml
   root:
     upstream_path: RaftMerge/RaftMerge.tla
-    local_path: breadth-tasks/pingcap-raft-merge/upstream/RaftMerge/RaftMerge.tla
+    local_path: tasks/pingcap-raft-merge/upstream/RaftMerge/RaftMerge.tla
     sha256: f9627721c8ab91b57d28e6b2454aa4cbdba91d79704e234298dc877289b3553b
     module_name: RaftMerge
   parser:
@@ -8915,7 +8915,7 @@ tasks:
     - raft
     - region
   observable_interface_mentions:
-    prompt_path: breadth-tasks/pingcap-raft-merge/prompt.md
+    prompt_path: tasks/pingcap-raft-merge/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - AdvanceCommitIndex
@@ -9028,10 +9028,10 @@ tasks:
 - task_id: pingcap-resolved-ts
   domain: distributed
   category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/pingcap-resolved-ts/breadth-task.yaml
+  manifest_path: tasks/pingcap-resolved-ts/task.yaml
   root:
     upstream_path: ResolvedTS/MC.tla
-    local_path: breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/MC.tla
+    local_path: tasks/pingcap-resolved-ts/upstream/ResolvedTS/MC.tla
     sha256: dba4e20d92e6d6d50de2d5cf8a85bb2d08770cd3b0119a06c271b9629360547c
     module_name: MC
   parser:
@@ -9043,7 +9043,7 @@ tasks:
     - k2
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/pingcap-resolved-ts/prompt.md
+    prompt_path: tasks/pingcap-resolved-ts/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Apply
@@ -9106,10 +9106,10 @@ tasks:
 - task_id: poison-apple-blocking-queue
   domain: concurrent
   category: concurrent_data_structures
-  manifest_path: breadth-tasks/poison-apple-blocking-queue/breadth-task.yaml
+  manifest_path: tasks/poison-apple-blocking-queue/task.yaml
   root:
     upstream_path: BlockingQueuePoisonApple.tla
-    local_path: breadth-tasks/poison-apple-blocking-queue/upstream/BlockingQueuePoisonApple.tla
+    local_path: tasks/poison-apple-blocking-queue/upstream/BlockingQueuePoisonApple.tla
     sha256: 1695bd49adcc3414ed7f1c5feb23eed29c36d8cca1ee106fb75d7d59c7ccea09
     module_name: BlockingQueuePoisonApple
   parser:
@@ -9127,7 +9127,7 @@ tasks:
     - prod
     - waitSet
   observable_interface_mentions:
-    prompt_path: breadth-tasks/poison-apple-blocking-queue/prompt.md
+    prompt_path: tasks/poison-apple-blocking-queue/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - API
@@ -9203,10 +9203,10 @@ tasks:
 - task_id: poison-pill-blocking-queue
   domain: concurrent
   category: concurrent_data_structures
-  manifest_path: breadth-tasks/poison-pill-blocking-queue/breadth-task.yaml
+  manifest_path: tasks/poison-pill-blocking-queue/task.yaml
   root:
     upstream_path: BlockingQueuePoisonPill.tla
-    local_path: breadth-tasks/poison-pill-blocking-queue/upstream/BlockingQueuePoisonPill.tla
+    local_path: tasks/poison-pill-blocking-queue/upstream/BlockingQueuePoisonPill.tla
     sha256: 4bb60a1dd82683329cb79ad5eec634c542c7959dc93e9632d8fe8b2e5d80c219
     module_name: BlockingQueuePoisonPill
   parser:
@@ -9226,7 +9226,7 @@ tasks:
     - prod
     - waitSet
   observable_interface_mentions:
-    prompt_path: breadth-tasks/poison-pill-blocking-queue/prompt.md
+    prompt_path: tasks/poison-pill-blocking-queue/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - API
@@ -9288,16 +9288,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/poison-pill-blocking-queue/semantic-contract.yaml
+    path: tasks/poison-pill-blocking-queue/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: practical-smr-multipaxos
   domain: distributed
   category: consensus_smr
-  manifest_path: breadth-tasks/practical-smr-multipaxos/breadth-task.yaml
+  manifest_path: tasks/practical-smr-multipaxos/task.yaml
   root:
     upstream_path: specifications/MultiPaxos-SMR/MultiPaxos_MC.tla
-    local_path: breadth-tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos_MC.tla
+    local_path: tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos_MC.tla
     sha256: de29fa4029bb0f678ce5b325faa273397a18b91f867d72cf20f3b6dd9925beee
     module_name: MultiPaxos_MC
   parser:
@@ -9307,7 +9307,7 @@ tasks:
     constants: []
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/practical-smr-multipaxos/prompt.md
+    prompt_path: tasks/practical-smr-multipaxos/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - AckPosOfCmd
@@ -9353,16 +9353,16 @@ tasks:
   classification: empty_top_level_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/practical-smr-multipaxos/semantic-contract.yaml
+    path: tasks/practical-smr-multipaxos/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: pull-raft
   domain: distributed
   category: consensus_smr
-  manifest_path: breadth-tasks/pull-raft/breadth-task.yaml
+  manifest_path: tasks/pull-raft/task.yaml
   root:
     upstream_path: specifications/pull-raft/PullRaft.tla
-    local_path: breadth-tasks/pull-raft/upstream/specifications/pull-raft/PullRaft.tla
+    local_path: tasks/pull-raft/upstream/specifications/pull-raft/PullRaft.tla
     sha256: f8d9c09f1bedc563e38eff5aa238496ab96cbd56ecc7dced58c387ab7d21aad9
     module_name: PullRaft
   parser:
@@ -9398,7 +9398,7 @@ tasks:
     - state
     - votesGranted
   observable_interface_mentions:
-    prompt_path: breadth-tasks/pull-raft/prompt.md
+    prompt_path: tasks/pull-raft/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - AcceptPullEntriesRequest
@@ -9508,10 +9508,10 @@ tasks:
 - task_id: pull-raft-variant-2
   domain: distributed
   category: consensus_smr
-  manifest_path: breadth-tasks/pull-raft-variant-2/breadth-task.yaml
+  manifest_path: tasks/pull-raft-variant-2/task.yaml
   root:
     upstream_path: specifications/pull-raft/PullRaftVariant2.tla
-    local_path: breadth-tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla
+    local_path: tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla
     sha256: 9e0e5bfb3fe884645122997ce5fabc722649b8e0085e58707af22aa37b08c884
     module_name: PullRaftVariant2
   parser:
@@ -9549,7 +9549,7 @@ tasks:
     - votesGranted
     - votesLastEntry
   observable_interface_mentions:
-    prompt_path: breadth-tasks/pull-raft-variant-2/prompt.md
+    prompt_path: tasks/pull-raft-variant-2/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - AcceptPullEntriesRequest
@@ -9695,10 +9695,10 @@ tasks:
 - task_id: raft-and-fsync
   domain: distributed
   category: consensus_smr
-  manifest_path: breadth-tasks/raft-and-fsync/breadth-task.yaml
+  manifest_path: tasks/raft-and-fsync/task.yaml
   root:
     upstream_path: specifications/raft-and-fsync/RaftFsync.tla
-    local_path: breadth-tasks/raft-and-fsync/upstream/specifications/raft-and-fsync/RaftFsync.tla
+    local_path: tasks/raft-and-fsync/upstream/specifications/raft-and-fsync/RaftFsync.tla
     sha256: 46b9181bac69d0ef83dc1df07449b9473e085033bc4ba6393fc08eb6521773de
     module_name: RaftFsync
   parser:
@@ -9738,7 +9738,7 @@ tasks:
     - votedFor
     - votesGranted
   observable_interface_mentions:
-    prompt_path: breadth-tasks/raft-and-fsync/prompt.md
+    prompt_path: tasks/raft-and-fsync/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - AcceptAppendEntriesRequest
@@ -9879,10 +9879,10 @@ tasks:
 - task_id: raft-reconfiguration-joint-consensus
   domain: distributed
   category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/raft-reconfiguration-joint-consensus/breadth-task.yaml
+  manifest_path: tasks/raft-reconfiguration-joint-consensus/task.yaml
   root:
     upstream_path: specifications/standard-raft/RaftWithReconfigJointConsensus.tla
-    local_path: breadth-tasks/raft-reconfiguration-joint-consensus/upstream/specifications/standard-raft/RaftWithReconfigJointConsensus.tla
+    local_path: tasks/raft-reconfiguration-joint-consensus/upstream/specifications/standard-raft/RaftWithReconfigJointConsensus.tla
     sha256: b5ffa63408944165b65f2b2a84e0f155ffd56e7dd321d5c5c24a1d90a0270add
     module_name: RaftWithReconfigJointConsensus
   parser:
@@ -9936,7 +9936,7 @@ tasks:
     - votedFor
     - votesGranted
   observable_interface_mentions:
-    prompt_path: breadth-tasks/raft-reconfiguration-joint-consensus/prompt.md
+    prompt_path: tasks/raft-reconfiguration-joint-consensus/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - AcceptAppendEntriesRequest
@@ -10065,10 +10065,10 @@ tasks:
 - task_id: readers-writers-lock
   domain: concurrent
   category: concurrent_transactions_misc
-  manifest_path: breadth-tasks/readers-writers-lock/breadth-task.yaml
+  manifest_path: tasks/readers-writers-lock/task.yaml
   root:
     upstream_path: specifications/ReadersWriters/MC.tla
-    local_path: breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla
+    local_path: tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla
     sha256: ebaa5772aab4758cfc62d249dcae493c60008ced982f428764212feb14a33366
     module_name: MC
   parser:
@@ -10078,7 +10078,7 @@ tasks:
     constants: []
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/readers-writers-lock/prompt.md
+    prompt_path: tasks/readers-writers-lock/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -10123,16 +10123,16 @@ tasks:
   classification: empty_top_level_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/readers-writers-lock/semantic-contract.yaml
+    path: tasks/readers-writers-lock/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: resource-allocator-implementation
   domain: concurrent
   category: scheduling_work_stealing_barriers
-  manifest_path: breadth-tasks/resource-allocator-implementation/breadth-task.yaml
+  manifest_path: tasks/resource-allocator-implementation/task.yaml
   root:
     upstream_path: specifications/allocator/AllocatorImplementation.tla
-    local_path: breadth-tasks/resource-allocator-implementation/upstream/specifications/allocator/AllocatorImplementation.tla
+    local_path: tasks/resource-allocator-implementation/upstream/specifications/allocator/AllocatorImplementation.tla
     sha256: 209c8953785972a12c699370fc39085ad732ec534bd7ed5b573a48a6ea3ba72e
     module_name: AllocatorImplementation
   parser:
@@ -10150,7 +10150,7 @@ tasks:
     - sched
     - unsat
   observable_interface_mentions:
-    prompt_path: breadth-tasks/resource-allocator-implementation/prompt.md
+    prompt_path: tasks/resource-allocator-implementation/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -10210,16 +10210,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/resource-allocator-implementation/semantic-contract.yaml
+    path: tasks/resource-allocator-implementation/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: resource-allocator-refinement
   domain: concurrent
   category: scheduling_work_stealing_barriers
-  manifest_path: breadth-tasks/resource-allocator-refinement/breadth-task.yaml
+  manifest_path: tasks/resource-allocator-refinement/task.yaml
   root:
     upstream_path: specifications/allocator/AllocatorRefinement.tla
-    local_path: breadth-tasks/resource-allocator-refinement/upstream/specifications/allocator/AllocatorRefinement.tla
+    local_path: tasks/resource-allocator-refinement/upstream/specifications/allocator/AllocatorRefinement.tla
     sha256: 7c3900880a1a6235440d37818e43e9a2d818af4645b2bca1964a144adc95fb74
     module_name: AllocatorRefinement
   parser:
@@ -10229,7 +10229,7 @@ tasks:
     constants: []
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/resource-allocator-refinement/PROMPT.md
+    prompt_path: tasks/resource-allocator-refinement/PROMPT.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -10282,16 +10282,16 @@ tasks:
   classification: empty_top_level_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/resource-allocator-refinement/semantic-contract.yaml
+    path: tasks/resource-allocator-refinement/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: reusable-thread-barrier-core
   domain: concurrent
   category: scheduling_work_stealing_barriers
-  manifest_path: breadth-tasks/reusable-thread-barrier-core/breadth-task.yaml
+  manifest_path: tasks/reusable-thread-barrier-core/task.yaml
   root:
     upstream_path: specifications/barriers/Barrier.tla
-    local_path: breadth-tasks/reusable-thread-barrier-core/upstream/specifications/barriers/Barrier.tla
+    local_path: tasks/reusable-thread-barrier-core/upstream/specifications/barriers/Barrier.tla
     sha256: e4a28b2900e3769602e700c3d474e5ac2147a1187ce80ef2f365a029abc5c220
     module_name: Barrier
   parser:
@@ -10303,7 +10303,7 @@ tasks:
     variables:
     - pc
   observable_interface_mentions:
-    prompt_path: breadth-tasks/reusable-thread-barrier-core/PROMPT.md
+    prompt_path: tasks/reusable-thread-barrier-core/PROMPT.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -10335,16 +10335,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/reusable-thread-barrier-core/semantic-contract.yaml
+    path: tasks/reusable-thread-barrier-core/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: ringmaster-checkpoint-coordination
   domain: distributed
   category: election_membership_clocks_snapshots_termination
-  manifest_path: breadth-tasks/ringmaster-checkpoint-coordination/breadth-task.yaml
+  manifest_path: tasks/ringmaster-checkpoint-coordination/task.yaml
   root:
     upstream_path: specifications/CheckpointCoordination/MCCheckpointCoordination.tla
-    local_path: breadth-tasks/ringmaster-checkpoint-coordination/upstream/specifications/CheckpointCoordination/MCCheckpointCoordination.tla
+    local_path: tasks/ringmaster-checkpoint-coordination/upstream/specifications/CheckpointCoordination/MCCheckpointCoordination.tla
     sha256: b8ec0a17e4a3558e11635b4958872d2d3d02847ffe79a0a592fbc61fb6b10d4c
     module_name: MCCheckpointCoordination
   parser:
@@ -10356,7 +10356,7 @@ tasks:
     - MaxNat
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/ringmaster-checkpoint-coordination/prompt.md
+    prompt_path: tasks/ringmaster-checkpoint-coordination/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - CanTakeCheckpoint
@@ -10420,10 +10420,10 @@ tasks:
 - task_id: safeatomic-atomic-visibility
   domain: concurrent
   category: persistent_recoverable_concurrency
-  manifest_path: breadth-tasks/safeatomic-atomic-visibility/breadth-task.yaml
+  manifest_path: tasks/safeatomic-atomic-visibility/task.yaml
   root:
     upstream_path: formal/SafeAtomicSmoke.tla
-    local_path: breadth-tasks/safeatomic-atomic-visibility/upstream/formal/SafeAtomicSmoke.tla
+    local_path: tasks/safeatomic-atomic-visibility/upstream/formal/SafeAtomicSmoke.tla
     sha256: f094889f3acb76d5e5793d6b3c426de569fbf5eb703a95170bfb4ab9746b3170
     module_name: SafeAtomicSmoke
   parser:
@@ -10441,7 +10441,7 @@ tasks:
     - target
     - tmp
   observable_interface_mentions:
-    prompt_path: breadth-tasks/safeatomic-atomic-visibility/prompt.md
+    prompt_path: tasks/safeatomic-atomic-visibility/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Crash
@@ -10487,16 +10487,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/safeatomic-atomic-visibility/semantic-contract.yaml
+    path: tasks/safeatomic-atomic-visibility/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: safeatomic-checksum-sidecar
   domain: concurrent
   category: persistent_recoverable_concurrency
-  manifest_path: breadth-tasks/safeatomic-checksum-sidecar/breadth-task.yaml
+  manifest_path: tasks/safeatomic-checksum-sidecar/task.yaml
   root:
     upstream_path: formal/SafeAtomicChecksum.tla
-    local_path: breadth-tasks/safeatomic-checksum-sidecar/upstream/formal/SafeAtomicChecksum.tla
+    local_path: tasks/safeatomic-checksum-sidecar/upstream/formal/SafeAtomicChecksum.tla
     sha256: 448f34c029763e8f4236a0ae2d808462754c0ce7543865f1a3d2b137ac029183
     module_name: SafeAtomicChecksum
   parser:
@@ -10525,7 +10525,7 @@ tasks:
     - verifyResult
     - writeSuccess
   observable_interface_mentions:
-    prompt_path: breadth-tasks/safeatomic-checksum-sidecar/prompt.md
+    prompt_path: tasks/safeatomic-checksum-sidecar/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - ChecksumMatchImpliesHashConsistent
@@ -10600,16 +10600,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/safeatomic-checksum-sidecar/semantic-contract.yaml
+    path: tasks/safeatomic-checksum-sidecar/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: safra-asynchronous-termination
   domain: distributed
   category: election_membership_clocks_snapshots_termination
-  manifest_path: breadth-tasks/safra-asynchronous-termination/breadth-task.yaml
+  manifest_path: tasks/safra-asynchronous-termination/task.yaml
   root:
     upstream_path: specifications/ewd998/EWD998.tla
-    local_path: breadth-tasks/safra-asynchronous-termination/upstream/specifications/ewd998/EWD998.tla
+    local_path: tasks/safra-asynchronous-termination/upstream/specifications/ewd998/EWD998.tla
     sha256: b51ba3587e0d1b88a38cc15cd667b7a50ccb72e7f5f79f7260c97e473f9392e8
     module_name: EWD998
   parser:
@@ -10625,7 +10625,7 @@ tasks:
     - pending
     - token
   observable_interface_mentions:
-    prompt_path: breadth-tasks/safra-asynchronous-termination/PROMPT.md
+    prompt_path: tasks/safra-asynchronous-termination/PROMPT.md
     manifest_path_case_mismatch: false
     identifiers:
     - Auxiliary
@@ -10702,10 +10702,10 @@ tasks:
 - task_id: sailfish-dag-consensus-checker
   domain: distributed
   category: consensus_smr
-  manifest_path: breadth-tasks/sailfish-dag-consensus-checker/breadth-task.yaml
+  manifest_path: tasks/sailfish-dag-consensus-checker/task.yaml
   root:
     upstream_path: specifications/dag-consensus/TLCSailfish2.tla
-    local_path: breadth-tasks/sailfish-dag-consensus-checker/upstream/specifications/dag-consensus/TLCSailfish2.tla
+    local_path: tasks/sailfish-dag-consensus-checker/upstream/specifications/dag-consensus/TLCSailfish2.tla
     sha256: 1ecaedb6ea3cf1c42e3039651fe367b0861a418d255560bd1cffd248c77531f3
     module_name: TLCSailfish2
   parser:
@@ -10723,7 +10723,7 @@ tasks:
     - round
     - vs
   observable_interface_mentions:
-    prompt_path: breadth-tasks/sailfish-dag-consensus-checker/prompt.md
+    prompt_path: tasks/sailfish-dag-consensus-checker/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Agreement
@@ -10788,10 +10788,10 @@ tasks:
 - task_id: saswap-succinct-atomic-swap
   domain: distributed
   category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/saswap-succinct-atomic-swap/breadth-task.yaml
+  manifest_path: tasks/saswap-succinct-atomic-swap/task.yaml
   root:
     upstream_path: MC.tla
-    local_path: breadth-tasks/saswap-succinct-atomic-swap/upstream/MC.tla
+    local_path: tasks/saswap-succinct-atomic-swap/upstream/MC.tla
     sha256: 9cce1fa91fc6d093e51380233be4e578ad67afd65736ec37b95743986d2a2328
     module_name: MC
   parser:
@@ -10801,7 +10801,7 @@ tasks:
     constants: []
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/saswap-succinct-atomic-swap/prompt.md
+    prompt_path: tasks/saswap-succinct-atomic-swap/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Alice
@@ -10874,10 +10874,10 @@ tasks:
 - task_id: scalecube-self-electing-quorum
   domain: distributed
   category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/scalecube-self-electing-quorum/breadth-task.yaml
+  manifest_path: tasks/scalecube-self-electing-quorum/task.yaml
   root:
     upstream_path: prism-docs/spec/SelfElectingQuorum.tla
-    local_path: breadth-tasks/scalecube-self-electing-quorum/upstream/prism-docs/spec/SelfElectingQuorum.tla
+    local_path: tasks/scalecube-self-electing-quorum/upstream/prism-docs/spec/SelfElectingQuorum.tla
     sha256: e2c4bcee90e69a0fe739cea5e93f26b9152f9b8ba8708650f4651eac040f4149
     module_name: SelfElectingQuorum
   parser:
@@ -10899,7 +10899,7 @@ tasks:
     - prevConfig
     - valid
   observable_interface_mentions:
-    prompt_path: breadth-tasks/scalecube-self-electing-quorum/prompt.md
+    prompt_path: tasks/scalecube-self-electing-quorum/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Accept
@@ -10969,10 +10969,10 @@ tasks:
 - task_id: scalecube-static-lease-election
   domain: distributed
   category: election_membership_clocks_snapshots_termination
-  manifest_path: breadth-tasks/scalecube-static-lease-election/breadth-task.yaml
+  manifest_path: tasks/scalecube-static-lease-election/task.yaml
   root:
     upstream_path: prism-docs/spec/LeaseElection.tla
-    local_path: breadth-tasks/scalecube-static-lease-election/upstream/prism-docs/spec/LeaseElection.tla
+    local_path: tasks/scalecube-static-lease-election/upstream/prism-docs/spec/LeaseElection.tla
     sha256: adb66b9290cae9bac97d9303e0d9b115f557f69b42cb93494efa983bbd000a85
     module_name: LeaseElection
   parser:
@@ -10989,7 +10989,7 @@ tasks:
     - promised
     - valid
   observable_interface_mentions:
-    prompt_path: breadth-tasks/scalecube-static-lease-election/prompt.md
+    prompt_path: tasks/scalecube-static-lease-election/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Accept
@@ -11043,16 +11043,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/scalecube-static-lease-election/semantic-contract.yaml
+    path: tasks/scalecube-static-lease-election/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: scalene-lock-queue-topology
   domain: concurrent
   category: mutual_exclusion_locks
-  manifest_path: breadth-tasks/scalene-lock-queue-topology/breadth-task.yaml
+  manifest_path: tasks/scalene-lock-queue-topology/task.yaml
   root:
     upstream_path: formal/tla/Deadlock.tla
-    local_path: breadth-tasks/scalene-lock-queue-topology/upstream/formal/tla/Deadlock.tla
+    local_path: tasks/scalene-lock-queue-topology/upstream/formal/tla/Deadlock.tla
     sha256: 1f735b57b1ad1f238eb2d31c6652174c35e2671612f72f8264ff70e8c12473a2
     module_name: Deadlock
   parser:
@@ -11069,7 +11069,7 @@ tasks:
     - owner
     - wstate
   observable_interface_mentions:
-    prompt_path: breadth-tasks/scalene-lock-queue-topology/prompt.md
+    prompt_path: tasks/scalene-lock-queue-topology/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -11142,16 +11142,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/scalene-lock-queue-topology/semantic-contract.yaml
+    path: tasks/scalene-lock-queue-topology/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: scalene-signal-snapshot-safety
   domain: concurrent
   category: concurrent_data_structures
-  manifest_path: breadth-tasks/scalene-signal-snapshot-safety/breadth-task.yaml
+  manifest_path: tasks/scalene-signal-snapshot-safety/task.yaml
   root:
     upstream_path: formal/tla/SignalSafety.tla
-    local_path: breadth-tasks/scalene-signal-snapshot-safety/upstream/formal/tla/SignalSafety.tla
+    local_path: tasks/scalene-signal-snapshot-safety/upstream/formal/tla/SignalSafety.tla
     sha256: 9e179925ebc727a5f66051907ca6ae63517db207ddcaa924a7066ff47e1ac1dc
     module_name: SignalSafety
   parser:
@@ -11167,7 +11167,7 @@ tasks:
     - snap
     - visited
   observable_interface_mentions:
-    prompt_path: breadth-tasks/scalene-signal-snapshot-safety/prompt.md
+    prompt_path: tasks/scalene-signal-snapshot-safety/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -11233,16 +11233,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/scalene-signal-snapshot-safety/semantic-contract.yaml
+    path: tasks/scalene-signal-snapshot-safety/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: scheduling-resource-allocator
   domain: concurrent
   category: scheduling_work_stealing_barriers
-  manifest_path: breadth-tasks/scheduling-resource-allocator/breadth-task.yaml
+  manifest_path: tasks/scheduling-resource-allocator/task.yaml
   root:
     upstream_path: specifications/allocator/SchedulingAllocator.tla
-    local_path: breadth-tasks/scheduling-resource-allocator/upstream/specifications/allocator/SchedulingAllocator.tla
+    local_path: tasks/scheduling-resource-allocator/upstream/specifications/allocator/SchedulingAllocator.tla
     sha256: 2079cbb8770147eff672f1f3fddd759064e63c0e2c31bfa6a08de57d2d3bac79
     module_name: SchedulingAllocator
   parser:
@@ -11257,7 +11257,7 @@ tasks:
     - sched
     - unsat
   observable_interface_mentions:
-    prompt_path: breadth-tasks/scheduling-resource-allocator/prompt.md
+    prompt_path: tasks/scheduling-resource-allocator/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -11314,16 +11314,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/scheduling-resource-allocator/semantic-contract.yaml
+    path: tasks/scheduling-resource-allocator/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: sdp-zero-trust-access-protocol
   domain: distributed
   category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/sdp-zero-trust-access-protocol/breadth-task.yaml
+  manifest_path: tasks/sdp-zero-trust-access-protocol/task.yaml
   root:
     upstream_path: specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.tla
-    local_path: breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.tla
+    local_path: tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.tla
     sha256: 298d32e25f4a63bd1d631ae531dfd58638a44df69c3cfcb0b9601973022efe79
     module_name: MC
   parser:
@@ -11333,7 +11333,7 @@ tasks:
     constants: []
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/sdp-zero-trust-access-protocol/prompt.md
+    prompt_path: tasks/sdp-zero-trust-access-protocol/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Account
@@ -11426,10 +11426,10 @@ tasks:
 - task_id: serverbox-mcsp-queue
   domain: concurrent
   category: concurrent_data_structures
-  manifest_path: breadth-tasks/serverbox-mcsp-queue/breadth-task.yaml
+  manifest_path: tasks/serverbox-mcsp-queue/task.yaml
   root:
     upstream_path: MCSPQueue.tla
-    local_path: breadth-tasks/serverbox-mcsp-queue/upstream/MCSPQueue.tla
+    local_path: tasks/serverbox-mcsp-queue/upstream/MCSPQueue.tla
     sha256: 206f90b385ef65296d4b6515752cc4ef8e3d589f68c3a5734f92586db00e56f8
     module_name: MCSPQueue
   parser:
@@ -11452,7 +11452,7 @@ tasks:
     - RecvCount
     - SentCount
   observable_interface_mentions:
-    prompt_path: breadth-tasks/serverbox-mcsp-queue/prompt.md
+    prompt_path: tasks/serverbox-mcsp-queue/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -11521,10 +11521,10 @@ tasks:
 - task_id: serverbox-task-scheduler
   domain: concurrent
   category: scheduling_work_stealing_barriers
-  manifest_path: breadth-tasks/serverbox-task-scheduler/breadth-task.yaml
+  manifest_path: tasks/serverbox-task-scheduler/task.yaml
   root:
     upstream_path: TaskScheduler.tla
-    local_path: breadth-tasks/serverbox-task-scheduler/upstream/TaskScheduler.tla
+    local_path: tasks/serverbox-task-scheduler/upstream/TaskScheduler.tla
     sha256: f93f464791ba64607a56cd79829fd32d1e0f7403be7b934d36095091634bf76f
     module_name: TaskScheduler
   parser:
@@ -11550,7 +11550,7 @@ tasks:
     - WaitingQueue
     - WorkerThreads
   observable_interface_mentions:
-    prompt_path: breadth-tasks/serverbox-task-scheduler/prompt.md
+    prompt_path: tasks/serverbox-task-scheduler/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -11618,16 +11618,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/serverbox-task-scheduler/semantic-contract.yaml
+    path: tasks/serverbox-task-scheduler/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: simple-resource-allocator
   domain: concurrent
   category: scheduling_work_stealing_barriers
-  manifest_path: breadth-tasks/simple-resource-allocator/breadth-task.yaml
+  manifest_path: tasks/simple-resource-allocator/task.yaml
   root:
     upstream_path: specifications/allocator/SimpleAllocator.tla
-    local_path: breadth-tasks/simple-resource-allocator/upstream/specifications/allocator/SimpleAllocator.tla
+    local_path: tasks/simple-resource-allocator/upstream/specifications/allocator/SimpleAllocator.tla
     sha256: 39180889fb44ea7cbba47e97c2fa727a54c43f8f7ff983caf61d67eb0a2db0e3
     module_name: SimpleAllocator
   parser:
@@ -11641,7 +11641,7 @@ tasks:
     - alloc
     - unsat
   observable_interface_mentions:
-    prompt_path: breadth-tasks/simple-resource-allocator/prompt.md
+    prompt_path: tasks/simple-resource-allocator/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -11684,16 +11684,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/simple-resource-allocator/semantic-contract.yaml
+    path: tasks/simple-resource-allocator/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: simplified-fast-paxos
   domain: distributed
   category: consensus_smr
-  manifest_path: breadth-tasks/simplified-fast-paxos/breadth-task.yaml
+  manifest_path: tasks/simplified-fast-paxos/task.yaml
   root:
     upstream_path: specifications/SimplifiedFastPaxos/FastPaxos.tla
-    local_path: breadth-tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/FastPaxos.tla
+    local_path: tasks/simplified-fast-paxos/upstream/specifications/SimplifiedFastPaxos/FastPaxos.tla
     sha256: a02b8b22a53640ad5184b0c6cc7484f2aeb5ce5f91c1b05c4753bf4909446687
     module_name: FastPaxos
   parser:
@@ -11706,7 +11706,7 @@ tasks:
     variables:
     - cValue
   observable_interface_mentions:
-    prompt_path: breadth-tasks/simplified-fast-paxos/prompt.md
+    prompt_path: tasks/simplified-fast-paxos/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Ballots
@@ -11757,10 +11757,10 @@ tasks:
 - task_id: single-lane-bridge-coordination
   domain: concurrent
   category: scheduling_work_stealing_barriers
-  manifest_path: breadth-tasks/single-lane-bridge-coordination/breadth-task.yaml
+  manifest_path: tasks/single-lane-bridge-coordination/task.yaml
   root:
     upstream_path: specifications/SingleLaneBridge/MC.tla
-    local_path: breadth-tasks/single-lane-bridge-coordination/upstream/specifications/SingleLaneBridge/MC.tla
+    local_path: tasks/single-lane-bridge-coordination/upstream/specifications/SingleLaneBridge/MC.tla
     sha256: ffde8f33fd0c4fdf75e6e719637837397f3607550981e40516b5a56e2b70c75e
     module_name: MC
   parser:
@@ -11770,7 +11770,7 @@ tasks:
     constants: []
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/single-lane-bridge-coordination/prompt.md
+    prompt_path: tasks/single-lane-bridge-coordination/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -11822,16 +11822,16 @@ tasks:
   classification: empty_top_level_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/single-lane-bridge-coordination/semantic-contract.yaml
+    path: tasks/single-lane-bridge-coordination/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: snapshot-isolation-key-value-store
   domain: distributed
   category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/snapshot-isolation-key-value-store/breadth-task.yaml
+  manifest_path: tasks/snapshot-isolation-key-value-store/task.yaml
   root:
     upstream_path: specifications/KeyValueStore/MCKVS.tla
-    local_path: breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla
+    local_path: tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla
     sha256: 4d66a40abeb29558b473770b736dc1bd16c841d9ac847b4644b36cd47d8c8962
     module_name: MCKVS
   parser:
@@ -11841,7 +11841,7 @@ tasks:
     constants: []
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/snapshot-isolation-key-value-store/prompt.md
+    prompt_path: tasks/snapshot-isolation-key-value-store/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Add
@@ -11898,10 +11898,10 @@ tasks:
 - task_id: spanning-privilege-multivalue-safety
   domain: distributed
   category: consensus_smr
-  manifest_path: breadth-tasks/spanning-privilege-multivalue-safety/breadth-task.yaml
+  manifest_path: tasks/spanning-privilege-multivalue-safety/task.yaml
   root:
     upstream_path: SPSafe.tla
-    local_path: breadth-tasks/spanning-privilege-multivalue-safety/upstream/SPSafe.tla
+    local_path: tasks/spanning-privilege-multivalue-safety/upstream/SPSafe.tla
     sha256: 06d526d9cc6c98d57342fa62c2bc2603da46d4979e9fdd6be3fee4d853000941
     module_name: SPSafe
   parser:
@@ -11913,7 +11913,7 @@ tasks:
     - MaxTheta
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/spanning-privilege-multivalue-safety/prompt.md
+    prompt_path: tasks/spanning-privilege-multivalue-safety/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -11965,16 +11965,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/spanning-privilege-multivalue-safety/semantic-contract.yaml
+    path: tasks/spanning-privilege-multivalue-safety/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: spanning-tree-all-topologies
   domain: distributed
   category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/spanning-tree-all-topologies/breadth-task.yaml
+  manifest_path: tasks/spanning-tree-all-topologies/task.yaml
   root:
     upstream_path: specifications/SpanningTree/SpanTreeTest.tla
-    local_path: breadth-tasks/spanning-tree-all-topologies/upstream/specifications/SpanningTree/SpanTreeTest.tla
+    local_path: tasks/spanning-tree-all-topologies/upstream/specifications/SpanningTree/SpanTreeTest.tla
     sha256: 474ae020a81dc380a89b829366db79698eaaca6afb9cafb6579748d2838c6e5c
     module_name: SpanTreeTest
   parser:
@@ -11990,7 +11990,7 @@ tasks:
     - dist
     - mom
   observable_interface_mentions:
-    prompt_path: breadth-tasks/spanning-tree-all-topologies/prompt.md
+    prompt_path: tasks/spanning-tree-all-topologies/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Auxiliary
@@ -12037,16 +12037,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/spanning-tree-all-topologies/semantic-contract.yaml
+    path: tasks/spanning-tree-all-topologies/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: spanning-tree-topology
   domain: distributed
   category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/spanning-tree-topology/breadth-task.yaml
+  manifest_path: tasks/spanning-tree-topology/task.yaml
   root:
     upstream_path: specifications/SpanningTree/SpanTree.tla
-    local_path: breadth-tasks/spanning-tree-topology/upstream/specifications/SpanningTree/SpanTree.tla
+    local_path: tasks/spanning-tree-topology/upstream/specifications/SpanningTree/SpanTree.tla
     sha256: 528cbe07f16d42e73aac18ff0bdf679c6adc5498f8bac92772a87ae5ea7a9456
     module_name: SpanTree
   parser:
@@ -12062,7 +12062,7 @@ tasks:
     - dist
     - mom
   observable_interface_mentions:
-    prompt_path: breadth-tasks/spanning-tree-topology/prompt.md
+    prompt_path: tasks/spanning-tree-topology/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Constants
@@ -12101,16 +12101,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/spanning-tree-topology/semantic-contract.yaml
+    path: tasks/spanning-tree-topology/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: spire-single-value-safety
   domain: distributed
   category: consensus_smr
-  manifest_path: breadth-tasks/spire-single-value-safety/breadth-task.yaml
+  manifest_path: tasks/spire-single-value-safety/task.yaml
   root:
     upstream_path: SpireSafe.tla
-    local_path: breadth-tasks/spire-single-value-safety/upstream/SpireSafe.tla
+    local_path: tasks/spire-single-value-safety/upstream/SpireSafe.tla
     sha256: 4e25407ec98520aef7294466a0214deb74bde5550298f5e7c0491b73462e91ef
     module_name: SpireSafe
   parser:
@@ -12121,7 +12121,7 @@ tasks:
     - MaxRound
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/spire-single-value-safety/prompt.md
+    prompt_path: tasks/spire-single-value-safety/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -12172,10 +12172,10 @@ tasks:
 - task_id: split-waitset-blocking-queue
   domain: concurrent
   category: concurrent_data_structures
-  manifest_path: breadth-tasks/split-waitset-blocking-queue/breadth-task.yaml
+  manifest_path: tasks/split-waitset-blocking-queue/task.yaml
   root:
     upstream_path: BlockingQueueSplit.tla
-    local_path: breadth-tasks/split-waitset-blocking-queue/upstream/BlockingQueueSplit.tla
+    local_path: tasks/split-waitset-blocking-queue/upstream/BlockingQueueSplit.tla
     sha256: 4ba5cd6e0dafcb9b532567b6216e9e1ad672bb95176c6a8754c6e66258d5e256
     module_name: BlockingQueueSplit
   parser:
@@ -12191,7 +12191,7 @@ tasks:
     - waitSetC
     - waitSetP
   observable_interface_mentions:
-    prompt_path: breadth-tasks/split-waitset-blocking-queue/prompt.md
+    prompt_path: tasks/split-waitset-blocking-queue/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - A
@@ -12266,16 +12266,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/split-waitset-blocking-queue/semantic-contract.yaml
+    path: tasks/split-waitset-blocking-queue/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: standard-raft
   domain: distributed
   category: consensus_smr
-  manifest_path: breadth-tasks/standard-raft/breadth-task.yaml
+  manifest_path: tasks/standard-raft/task.yaml
   root:
     upstream_path: specifications/standard-raft/Raft.tla
-    local_path: breadth-tasks/standard-raft/upstream/specifications/standard-raft/Raft.tla
+    local_path: tasks/standard-raft/upstream/specifications/standard-raft/Raft.tla
     sha256: b83d08207c41fbff029eeee2603b28adc3723bf21cb47c9722ebbdcbe3386dea
     module_name: Raft
   parser:
@@ -12312,7 +12312,7 @@ tasks:
     - votedFor
     - votesGranted
   observable_interface_mentions:
-    prompt_path: breadth-tasks/standard-raft/prompt.md
+    prompt_path: tasks/standard-raft/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - AcceptAppendEntriesRequest
@@ -12409,10 +12409,10 @@ tasks:
 - task_id: synchronous-termination-abstraction
   domain: distributed
   category: election_membership_clocks_snapshots_termination
-  manifest_path: breadth-tasks/synchronous-termination-abstraction/breadth-task.yaml
+  manifest_path: tasks/synchronous-termination-abstraction/task.yaml
   root:
     upstream_path: specifications/ewd840/SyncTerminationDetection.tla
-    local_path: breadth-tasks/synchronous-termination-abstraction/upstream/specifications/ewd840/SyncTerminationDetection.tla
+    local_path: tasks/synchronous-termination-abstraction/upstream/specifications/ewd840/SyncTerminationDetection.tla
     sha256: 3626ab87e7431a7c07cf0f92b442fdf38363e6d7a9928f2391476c54a1e4fb2e
     module_name: SyncTerminationDetection
   parser:
@@ -12425,7 +12425,7 @@ tasks:
     - active
     - terminationDetected
   observable_interface_mentions:
-    prompt_path: breadth-tasks/synchronous-termination-abstraction/PROMPT.md
+    prompt_path: tasks/synchronous-termination-abstraction/PROMPT.md
     manifest_path_case_mismatch: false
     identifiers:
     - Constant
@@ -12468,16 +12468,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/synchronous-termination-abstraction/semantic-contract.yaml
+    path: tasks/synchronous-termination-abstraction/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: synchronous-termination-apalache-instance
   domain: distributed
   category: election_membership_clocks_snapshots_termination
-  manifest_path: breadth-tasks/synchronous-termination-apalache-instance/breadth-task.yaml
+  manifest_path: tasks/synchronous-termination-apalache-instance/task.yaml
   root:
     upstream_path: specifications/ewd840/APSyncTerminationDetection.tla
-    local_path: breadth-tasks/synchronous-termination-apalache-instance/upstream/specifications/ewd840/APSyncTerminationDetection.tla
+    local_path: tasks/synchronous-termination-apalache-instance/upstream/specifications/ewd840/APSyncTerminationDetection.tla
     sha256: 08cee0501a38644345ca7d61ec7e7b7b20c445d3c6251a94834c2818890f24ae
     module_name: APSyncTerminationDetection
   parser:
@@ -12490,7 +12490,7 @@ tasks:
     - active
     - terminationDetected
   observable_interface_mentions:
-    prompt_path: breadth-tasks/synchronous-termination-apalache-instance/prompt.md
+    prompt_path: tasks/synchronous-termination-apalache-instance/prompt.md
     manifest_path_case_mismatch: true
     identifiers:
     - Apalache
@@ -12542,16 +12542,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/synchronous-termination-apalache-instance/semantic-contract.yaml
+    path: tasks/synchronous-termination-apalache-instance/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: tcp-connection-establishment
   domain: distributed
   category: reconfiguration_topology_coordination
-  manifest_path: breadth-tasks/tcp-connection-establishment/breadth-task.yaml
+  manifest_path: tasks/tcp-connection-establishment/task.yaml
   root:
     upstream_path: specifications/tcp/MCtcp.tla
-    local_path: breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla
+    local_path: tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla
     sha256: 7b8b8167e2bd0ab8991168afd4a1c057906939ffb6166cd93ea283fe002c606e
     module_name: MCtcp
   parser:
@@ -12563,7 +12563,7 @@ tasks:
     - B
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/tcp-connection-establishment/prompt.md
+    prompt_path: tasks/tcp-connection-establishment/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - A
@@ -12639,16 +12639,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/tcp-connection-establishment/semantic-contract.yaml
+    path: tasks/tcp-connection-establishment/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: teaching-concurrency-simple-regular
   domain: concurrent
   category: concurrent_transactions_misc
-  manifest_path: breadth-tasks/teaching-concurrency-simple-regular/breadth-task.yaml
+  manifest_path: tasks/teaching-concurrency-simple-regular/task.yaml
   root:
     upstream_path: specifications/TeachingConcurrency/SimpleRegular.tla
-    local_path: breadth-tasks/teaching-concurrency-simple-regular/upstream/specifications/TeachingConcurrency/SimpleRegular.tla
+    local_path: tasks/teaching-concurrency-simple-regular/upstream/specifications/TeachingConcurrency/SimpleRegular.tla
     sha256: bf3872f04d71f7b80fcb55cecd07bf1b38fac3861fbb3452eb179c593c1bcdb5
     module_name: SimpleRegular
   parser:
@@ -12662,7 +12662,7 @@ tasks:
     - x
     - y
   observable_interface_mentions:
-    prompt_path: breadth-tasks/teaching-concurrency-simple-regular/prompt.md
+    prompt_path: tasks/teaching-concurrency-simple-regular/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Auxiliary
@@ -12713,16 +12713,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/teaching-concurrency-simple-regular/semantic-contract.yaml
+    path: tasks/teaching-concurrency-simple-regular/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: tlaplus-nano-blockchain-small
   domain: distributed
   category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/tlaplus-nano-blockchain-small/breadth-task.yaml
+  manifest_path: tasks/tlaplus-nano-blockchain-small/task.yaml
   root:
     upstream_path: specifications/NanoBlockchain/MCNano.tla
-    local_path: breadth-tasks/tlaplus-nano-blockchain-small/upstream/specifications/NanoBlockchain/MCNano.tla
+    local_path: tasks/tlaplus-nano-blockchain-small/upstream/specifications/NanoBlockchain/MCNano.tla
     sha256: 592643677b45b85a7889c784dc97968090813e1697487e60e4858f6b15726a48
     module_name: MCNano
   parser:
@@ -12744,7 +12744,7 @@ tasks:
     - lastHash
     - received
   observable_interface_mentions:
-    prompt_path: breadth-tasks/tlaplus-nano-blockchain-small/prompt.md
+    prompt_path: tasks/tlaplus-nano-blockchain-small/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - CalculateHash
@@ -12846,16 +12846,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/tlaplus-nano-blockchain-small/semantic-contract.yaml
+    path: tasks/tlaplus-nano-blockchain-small/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: turso-sqlite-wal-transactions
   domain: concurrent
   category: concurrent_transactions_misc
-  manifest_path: breadth-tasks/turso-sqlite-wal-transactions/breadth-task.yaml
+  manifest_path: tasks/turso-sqlite-wal-transactions/task.yaml
   root:
     upstream_path: tlaplus/sqlite-tx/SqliteTx.tla
-    local_path: breadth-tasks/turso-sqlite-wal-transactions/upstream/tlaplus/sqlite-tx/SqliteTx.tla
+    local_path: tasks/turso-sqlite-wal-transactions/upstream/tlaplus/sqlite-tx/SqliteTx.tla
     sha256: da8e612d99010b069a971a4a5029c6cfacb97c4c98590c6db2724f546268533e
     module_name: SqliteTx
   parser:
@@ -12872,7 +12872,7 @@ tasks:
     - txState
     - writeLock
   observable_interface_mentions:
-    prompt_path: breadth-tasks/turso-sqlite-wal-transactions/prompt.md
+    prompt_path: tasks/turso-sqlite-wal-transactions/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -12947,16 +12947,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/turso-sqlite-wal-transactions/semantic-contract.yaml
+    path: tasks/turso-sqlite-wal-transactions/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: two-phase-commit-btm
   domain: distributed
   category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/two-phase-commit-btm/breadth-task.yaml
+  manifest_path: tasks/two-phase-commit-btm/task.yaml
   root:
     upstream_path: specifications/transaction_commit/2PCwithBTM.tla
-    local_path: breadth-tasks/two-phase-commit-btm/upstream/specifications/transaction_commit/2PCwithBTM.tla
+    local_path: tasks/two-phase-commit-btm/upstream/specifications/transaction_commit/2PCwithBTM.tla
     sha256: ea518313d91f44080ddd8a062439e24be52c6851173952558436124f35227198
     module_name: 2PCwithBTM
   parser:
@@ -12972,7 +12972,7 @@ tasks:
     - rmState
     - tmState
   observable_interface_mentions:
-    prompt_path: breadth-tasks/two-phase-commit-btm/prompt.md
+    prompt_path: tasks/two-phase-commit-btm/prompt.md
     manifest_path_case_mismatch: true
     identifiers:
     - BTManager
@@ -13026,10 +13026,10 @@ tasks:
 - task_id: ubisoft-task-scheduler
   domain: concurrent
   category: scheduling_work_stealing_barriers
-  manifest_path: breadth-tasks/ubisoft-task-scheduler/breadth-task.yaml
+  manifest_path: tasks/ubisoft-task-scheduler/task.yaml
   root:
     upstream_path: tla/TaskScheduler.tla
-    local_path: breadth-tasks/ubisoft-task-scheduler/upstream/tla/TaskScheduler.tla
+    local_path: tasks/ubisoft-task-scheduler/upstream/tla/TaskScheduler.tla
     sha256: be8a61139cb2ad3f99b1dbc379fa0deedc42c9da1e300dbb20e117bc2946cc63
     module_name: TaskScheduler
   parser:
@@ -13055,7 +13055,7 @@ tasks:
     - WaitingQueue
     - WorkerThreads
   observable_interface_mentions:
-    prompt_path: breadth-tasks/ubisoft-task-scheduler/prompt.md
+    prompt_path: tasks/ubisoft-task-scheduler/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - ArrAppend
@@ -13173,16 +13173,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/ubisoft-task-scheduler/semantic-contract.yaml
+    path: tasks/ubisoft-task-scheduler/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: unodb-olc-upsert-erase
   domain: concurrent
   category: concurrent_data_structures
-  manifest_path: breadth-tasks/unodb-olc-upsert-erase/breadth-task.yaml
+  manifest_path: tasks/unodb-olc-upsert-erase/task.yaml
   root:
     upstream_path: spec/tla/OLCUpsertErase.tla
-    local_path: breadth-tasks/unodb-olc-upsert-erase/upstream/spec/tla/OLCUpsertErase.tla
+    local_path: tasks/unodb-olc-upsert-erase/upstream/spec/tla/OLCUpsertErase.tla
     sha256: fd4fbad1b7570d9a14080e05767bc811e5d71f62bde473d8e912d61ebcfb475a
     module_name: OLCUpsertErase
   parser:
@@ -13201,7 +13201,7 @@ tasks:
     - w_new_val
     - wpc
   observable_interface_mentions:
-    prompt_path: breadth-tasks/unodb-olc-upsert-erase/prompt.md
+    prompt_path: tasks/unodb-olc-upsert-erase/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -13272,10 +13272,10 @@ tasks:
 - task_id: unreliable-failure-detector
   domain: distributed
   category: election_membership_clocks_snapshots_termination
-  manifest_path: breadth-tasks/unreliable-failure-detector/breadth-task.yaml
+  manifest_path: tasks/unreliable-failure-detector/task.yaml
   root:
     upstream_path: specifications/detector_chan96/EnvironmentController.tla
-    local_path: breadth-tasks/unreliable-failure-detector/upstream/specifications/detector_chan96/EnvironmentController.tla
+    local_path: tasks/unreliable-failure-detector/upstream/specifications/detector_chan96/EnvironmentController.tla
     sha256: 27d4468fd8dae883b066b2e9aba0b3bae1402260e373362ed7b79935c0480372
     module_name: EnvironmentController
   parser:
@@ -13303,7 +13303,7 @@ tasks:
     - procPause
     - suspected
   observable_interface_mentions:
-    prompt_path: breadth-tasks/unreliable-failure-detector/prompt.md
+    prompt_path: tasks/unreliable-failure-detector/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Auxiliary
@@ -13392,10 +13392,10 @@ tasks:
 - task_id: venice-leapfrog-divergence-detection
   domain: distributed
   category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/venice-leapfrog-divergence-detection/breadth-task.yaml
+  manifest_path: tasks/venice-leapfrog-divergence-detection/task.yaml
   root:
     upstream_path: specs/TLA+/LeapFrog/MCleapfrog.tla
-    local_path: breadth-tasks/venice-leapfrog-divergence-detection/upstream/specs/TLA+/LeapFrog/MCleapfrog.tla
+    local_path: tasks/venice-leapfrog-divergence-detection/upstream/specs/TLA+/LeapFrog/MCleapfrog.tla
     sha256: a72d028c64d962957a9618a0bd9a6809657df5ede360490c63b5c2cba597f9e6
     module_name: MCleapfrog
   parser:
@@ -13405,7 +13405,7 @@ tasks:
     constants: []
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/venice-leapfrog-divergence-detection/prompt.md
+    prompt_path: tasks/venice-leapfrog-divergence-detection/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -13479,16 +13479,16 @@ tasks:
   classification: empty_top_level_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/venice-leapfrog-divergence-detection/semantic-contract.yaml
+    path: tasks/venice-leapfrog-divergence-detection/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: voucher-transaction-lifecycle
   domain: concurrent
   category: concurrent_transactions_misc
-  manifest_path: breadth-tasks/voucher-transaction-lifecycle/breadth-task.yaml
+  manifest_path: tasks/voucher-transaction-lifecycle/task.yaml
   root:
     upstream_path: specifications/byihive/VoucherLifeCycle.tla
-    local_path: breadth-tasks/voucher-transaction-lifecycle/upstream/specifications/byihive/VoucherLifeCycle.tla
+    local_path: tasks/voucher-transaction-lifecycle/upstream/specifications/byihive/VoucherLifeCycle.tla
     sha256: 6eadee511ab80cc35f389104c8b558677ba5572ce621422a0f0ffdebdc72505f
     module_name: VoucherLifeCycle
   parser:
@@ -13501,7 +13501,7 @@ tasks:
     - vState
     - vlcState
   observable_interface_mentions:
-    prompt_path: breadth-tasks/voucher-transaction-lifecycle/prompt.md
+    prompt_path: tasks/voucher-transaction-lifecycle/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Auxiliary
@@ -13552,16 +13552,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/voucher-transaction-lifecycle/semantic-contract.yaml
+    path: tasks/voucher-transaction-lifecycle/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: wasp-asynchronous-verifiable-secret-sharing
   domain: distributed
   category: byzantine_agreement_broadcast
-  manifest_path: breadth-tasks/wasp-asynchronous-verifiable-secret-sharing/breadth-task.yaml
+  manifest_path: tasks/wasp-asynchronous-verifiable-secret-sharing/task.yaml
   root:
     upstream_path: packages/gpa/acss/WaspACSS.tla
-    local_path: breadth-tasks/wasp-asynchronous-verifiable-secret-sharing/upstream/packages/gpa/acss/WaspACSS.tla
+    local_path: tasks/wasp-asynchronous-verifiable-secret-sharing/upstream/packages/gpa/acss/WaspACSS.tla
     sha256: 75d80353aeac885112e6999b2041b630ddd3e6e1b717a6d24e0405d295378644
     module_name: WaspACSS
   parser:
@@ -13575,7 +13575,7 @@ tasks:
     variables:
     - msgs
   observable_interface_mentions:
-    prompt_path: breadth-tasks/wasp-asynchronous-verifiable-secret-sharing/PROMPT.md
+    prompt_path: tasks/wasp-asynchronous-verifiable-secret-sharing/PROMPT.md
     manifest_path_case_mismatch: false
     identifiers:
     - AllFairNodesOutput
@@ -13629,16 +13629,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/wasp-asynchronous-verifiable-secret-sharing/semantic-contract.yaml
+    path: tasks/wasp-asynchronous-verifiable-secret-sharing/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: wasp-bracha-reliable-broadcast
   domain: distributed
   category: byzantine_agreement_broadcast
-  manifest_path: breadth-tasks/wasp-bracha-reliable-broadcast/breadth-task.yaml
+  manifest_path: tasks/wasp-bracha-reliable-broadcast/task.yaml
   root:
     upstream_path: packages/gpa/rbc/bracha/BrachaRBC.tla
-    local_path: breadth-tasks/wasp-bracha-reliable-broadcast/upstream/packages/gpa/rbc/bracha/BrachaRBC.tla
+    local_path: tasks/wasp-bracha-reliable-broadcast/upstream/packages/gpa/rbc/bracha/BrachaRBC.tla
     sha256: a337b8471c6a2a133dfd503802746482e98e76acda6ce2b7d67606d855ed3eb4
     module_name: BrachaRBC
   parser:
@@ -13656,7 +13656,7 @@ tasks:
     - output
     - predicate
   observable_interface_mentions:
-    prompt_path: breadth-tasks/wasp-bracha-reliable-broadcast/PROMPT.md
+    prompt_path: tasks/wasp-bracha-reliable-broadcast/PROMPT.md
     manifest_path_case_mismatch: false
     identifiers:
     - AN
@@ -13723,16 +13723,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/wasp-bracha-reliable-broadcast/semantic-contract.yaml
+    path: tasks/wasp-bracha-reliable-broadcast/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: wasp-consensus-journal-recovery
   domain: distributed
   category: election_membership_clocks_snapshots_termination
-  manifest_path: breadth-tasks/wasp-consensus-journal-recovery/breadth-task.yaml
+  manifest_path: tasks/wasp-consensus-journal-recovery/task.yaml
   root:
     upstream_path: packages/chain/WaspChainConsensusJournal.tla
-    local_path: breadth-tasks/wasp-consensus-journal-recovery/upstream/packages/chain/WaspChainConsensusJournal.tla
+    local_path: tasks/wasp-consensus-journal-recovery/upstream/packages/chain/WaspChainConsensusJournal.tla
     sha256: 48dad0148c9e388682ccf3f8abbcf00f2b85fa3456b98e6a29afbcb6bb12fc2e
     module_name: WaspChainConsensusJournal
   parser:
@@ -13748,7 +13748,7 @@ tasks:
     - msgs
     - nodes
   observable_interface_mentions:
-    prompt_path: breadth-tasks/wasp-consensus-journal-recovery/PROMPT.md
+    prompt_path: tasks/wasp-consensus-journal-recovery/PROMPT.md
     manifest_path_case_mismatch: false
     identifiers:
     - AN
@@ -13818,16 +13818,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/wasp-consensus-journal-recovery/semantic-contract.yaml
+    path: tasks/wasp-consensus-journal-recovery/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: write-through-cache-refinement
   domain: concurrent
   category: concurrent_data_structures
-  manifest_path: breadth-tasks/write-through-cache-refinement/breadth-task.yaml
+  manifest_path: tasks/write-through-cache-refinement/task.yaml
   root:
     upstream_path: specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.tla
-    local_path: breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.tla
+    local_path: tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.tla
     sha256: e17b34c769b096b638fa472198b9e52490145dd02ef3eff66b8fa00b0c734019
     module_name: MCWriteThroughCache
   parser:
@@ -13837,7 +13837,7 @@ tasks:
     constants: []
     variables: []
   observable_interface_mentions:
-    prompt_path: breadth-tasks/write-through-cache-refinement/prompt.md
+    prompt_path: tasks/write-through-cache-refinement/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Adr
@@ -13895,16 +13895,16 @@ tasks:
   classification: empty_top_level_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/write-through-cache-refinement/semantic-contract.yaml
+    path: tasks/write-through-cache-refinement/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: yoyo-election-all-graphs
   domain: distributed
   category: election_membership_clocks_snapshots_termination
-  manifest_path: breadth-tasks/yoyo-election-all-graphs/breadth-task.yaml
+  manifest_path: tasks/yoyo-election-all-graphs/task.yaml
   root:
     upstream_path: specifications/YoYo/YoYoAllGraphs.tla
-    local_path: breadth-tasks/yoyo-election-all-graphs/upstream/specifications/YoYo/YoYoAllGraphs.tla
+    local_path: tasks/yoyo-election-all-graphs/upstream/specifications/YoYo/YoYoAllGraphs.tla
     sha256: 20cd0e15e4644f7f320eb598ed4b769ff406e2a2598c47bb897630afa4bca3d4
     module_name: YoYoAllGraphs
   parser:
@@ -13920,7 +13920,7 @@ tasks:
     - outgoing
     - phase
   observable_interface_mentions:
-    prompt_path: breadth-tasks/yoyo-election-all-graphs/prompt.md
+    prompt_path: tasks/yoyo-election-all-graphs/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -13990,16 +13990,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/yoyo-election-all-graphs/semantic-contract.yaml
+    path: tasks/yoyo-election-all-graphs/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: yoyo-election-with-pruning
   domain: distributed
   category: election_membership_clocks_snapshots_termination
-  manifest_path: breadth-tasks/yoyo-election-with-pruning/breadth-task.yaml
+  manifest_path: tasks/yoyo-election-with-pruning/task.yaml
   root:
     upstream_path: specifications/YoYo/MCYoYoPruning.tla
-    local_path: breadth-tasks/yoyo-election-with-pruning/upstream/specifications/YoYo/MCYoYoPruning.tla
+    local_path: tasks/yoyo-election-with-pruning/upstream/specifications/YoYo/MCYoYoPruning.tla
     sha256: f34a24d781f9a0580f2377678e38b2084e13d29f5acc3066b97b579097ffe85e
     module_name: MCYoYoPruning
   parser:
@@ -14014,7 +14014,7 @@ tasks:
     - outgoing
     - phase
   observable_interface_mentions:
-    prompt_path: breadth-tasks/yoyo-election-with-pruning/prompt.md
+    prompt_path: tasks/yoyo-election-with-pruning/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -14077,16 +14077,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/yoyo-election-with-pruning/semantic-contract.yaml
+    path: tasks/yoyo-election-with-pruning/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: yoyo-election-without-pruning
   domain: distributed
   category: election_membership_clocks_snapshots_termination
-  manifest_path: breadth-tasks/yoyo-election-without-pruning/breadth-task.yaml
+  manifest_path: tasks/yoyo-election-without-pruning/task.yaml
   root:
     upstream_path: specifications/YoYo/MCYoYoNoPruning.tla
-    local_path: breadth-tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/MCYoYoNoPruning.tla
+    local_path: tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/MCYoYoNoPruning.tla
     sha256: fe7df0862a86e31dc9d5dd783fd88ac442c8b5bd7e07550741c85fadda857a38
     module_name: MCYoYoNoPruning
   parser:
@@ -14100,7 +14100,7 @@ tasks:
     - outgoing
     - phase
   observable_interface_mentions:
-    prompt_path: breadth-tasks/yoyo-election-without-pruning/prompt.md
+    prompt_path: tasks/yoyo-election-without-pruning/prompt.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -14159,16 +14159,16 @@ tasks:
   classification: high_confidence_declared_surface
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/yoyo-election-without-pruning/semantic-contract.yaml
+    path: tasks/yoyo-election-without-pruning/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.
 - task_id: zcash-pre-ai-block-synchronization
   domain: distributed
   category: transactions_storage_replication_consistency
-  manifest_path: breadth-tasks/zcash-pre-ai-block-synchronization/breadth-task.yaml
+  manifest_path: tasks/zcash-pre-ai-block-synchronization/task.yaml
   root:
     upstream_path: p2p.tla
-    local_path: breadth-tasks/zcash-pre-ai-block-synchronization/upstream/p2p.tla
+    local_path: tasks/zcash-pre-ai-block-synchronization/upstream/p2p.tla
     sha256: 2144c09df4ca55018550267ff830b72b1068674e91b24466707cf9ae1f87d0a7
     module_name: p2p
   parser:
@@ -14213,7 +14213,7 @@ tasks:
     - start_height
     - the_network
   observable_interface_mentions:
-    prompt_path: breadth-tasks/zcash-pre-ai-block-synchronization/PROMPT.md
+    prompt_path: tasks/zcash-pre-ai-block-synchronization/PROMPT.md
     manifest_path_case_mismatch: false
     identifiers:
     - Actions
@@ -14328,6 +14328,6 @@ tasks:
   classification: partial_declared_surface_mentions
   semantic_contract_evidence:
     present: true
-    path: breadth-tasks/zcash-pre-ai-block-synchronization/semantic-contract.yaml
+    path: tasks/zcash-pre-ai-block-synchronization/semantic-contract.yaml
   non_claim: Syntactic declaration-mention comparison only; this record is not a semantic
     contract, configuration, or difficulty assessment.

@@ -1,5 +1,24 @@
 {
   "$defs": {
+    "Category": {
+      "description": "Closed taxonomy matching the benchmark's predeclared 150-task quotas.",
+      "enum": [
+        "consensus_smr",
+        "byzantine_agreement_broadcast",
+        "election_membership_clocks_snapshots_termination",
+        "transactions_storage_replication_consistency",
+        "reconfiguration_topology_coordination",
+        "mutual_exclusion_locks",
+        "concurrent_data_structures",
+        "scheduling_work_stealing_barriers",
+        "memory_reclamation",
+        "persistent_recoverable_concurrency",
+        "weak_memory",
+        "concurrent_transactions_misc"
+      ],
+      "title": "Category",
+      "type": "string"
+    },
     "Difficulty": {
       "enum": [
         "anchor",
@@ -100,8 +119,7 @@
         }
       },
       "required": [
-        "variables",
-        "actions"
+        "variables"
       ],
       "title": "ObservableInterface",
       "type": "object"
@@ -115,7 +133,7 @@
           "type": "string"
         },
         "name": {
-          "pattern": "^[A-Za-z][A-Za-z0-9_]*$",
+          "pattern": "^(?:[A-Za-z][A-Za-z0-9_]*|[0-9]+[A-Za-z_][A-Za-z0-9_]*)$",
           "title": "Name",
           "type": "string"
         },
@@ -147,21 +165,9 @@
           "type": "string"
         },
         "oracle_kind": {
-          "pattern": "^(artifact|new_oracle|semantic_variant)$",
+          "const": "artifact",
           "title": "Oracle Kind",
           "type": "string"
-        },
-        "semantic_variant_of": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Semantic Variant Of"
         },
         "source_id": {
           "minLength": 1,
@@ -210,10 +216,251 @@
     "Split": {
       "enum": [
         "dev",
-        "private"
+        "private",
+        "unassigned"
       ],
       "title": "Split",
       "type": "string"
+    },
+    "UpstreamExternalSource": {
+      "additionalProperties": false,
+      "description": "An immutable, separately licensed TLA+ module dependency.",
+      "properties": {
+        "commit": {
+          "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$",
+          "title": "Commit",
+          "type": "string"
+        },
+        "license": {
+          "$ref": "#/$defs/UpstreamLicense"
+        },
+        "modules": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Modules",
+          "type": "array"
+        },
+        "repository": {
+          "format": "uri",
+          "minLength": 1,
+          "title": "Repository",
+          "type": "string"
+        },
+        "source_id": {
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "title": "Source Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "repository",
+        "commit",
+        "modules",
+        "license"
+      ],
+      "title": "UpstreamExternalSource",
+      "type": "object"
+    },
+    "UpstreamFileRole": {
+      "enum": [
+        "root",
+        "dependency",
+        "config",
+        "document",
+        "license",
+        "external_dependency",
+        "external_license"
+      ],
+      "title": "UpstreamFileRole",
+      "type": "string"
+    },
+    "UpstreamLicense": {
+      "additionalProperties": false,
+      "properties": {
+        "identifier": {
+          "minLength": 1,
+          "title": "Identifier",
+          "type": "string"
+        },
+        "upstream_path": {
+          "title": "Upstream Path",
+          "type": "string"
+        },
+        "url": {
+          "format": "uri",
+          "minLength": 1,
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "identifier",
+        "url",
+        "upstream_path"
+      ],
+      "title": "UpstreamLicense",
+      "type": "object"
+    },
+    "UpstreamLocalFile": {
+      "additionalProperties": false,
+      "properties": {
+        "local_path": {
+          "title": "Local Path",
+          "type": "string"
+        },
+        "role": {
+          "$ref": "#/$defs/UpstreamFileRole"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "source_id": {
+          "default": "primary",
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "upstream_path": {
+          "title": "Upstream Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "upstream_path",
+        "local_path",
+        "sha256"
+      ],
+      "title": "UpstreamLocalFile",
+      "type": "object"
+    },
+    "UpstreamSource": {
+      "additionalProperties": false,
+      "properties": {
+        "commit": {
+          "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$",
+          "title": "Commit",
+          "type": "string"
+        },
+        "configs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Configs",
+          "type": "array"
+        },
+        "documents": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Documents",
+          "type": "array"
+        },
+        "external_sources": {
+          "items": {
+            "$ref": "#/$defs/UpstreamExternalSource"
+          },
+          "title": "External Sources",
+          "type": "array"
+        },
+        "license": {
+          "$ref": "#/$defs/UpstreamLicense"
+        },
+        "module_search_paths": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Module Search Paths",
+          "type": "array"
+        },
+        "repository": {
+          "format": "uri",
+          "minLength": 1,
+          "title": "Repository",
+          "type": "string"
+        },
+        "root": {
+          "title": "Root",
+          "type": "string"
+        },
+        "tlc": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UpstreamTlcOptions"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "repository",
+        "commit",
+        "root",
+        "documents",
+        "license"
+      ],
+      "title": "UpstreamSource",
+      "type": "object"
+    },
+    "UpstreamSourceLineEvidence": {
+      "additionalProperties": false,
+      "description": "A line range in an immutable upstream document.",
+      "properties": {
+        "line_end": {
+          "minimum": 1,
+          "title": "Line End",
+          "type": "integer"
+        },
+        "line_start": {
+          "minimum": 1,
+          "title": "Line Start",
+          "type": "integer"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "line_start",
+        "line_end"
+      ],
+      "title": "UpstreamSourceLineEvidence",
+      "type": "object"
+    },
+    "UpstreamTlcOptions": {
+      "additionalProperties": false,
+      "description": "Source-declared TLC options with auditable upstream evidence.",
+      "properties": {
+        "check_deadlocks": {
+          "default": true,
+          "title": "Check Deadlocks",
+          "type": "boolean"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UpstreamSourceLineEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "UpstreamTlcOptions",
+      "type": "object"
     }
   },
   "additionalProperties": false,
@@ -226,15 +473,12 @@
       "type": "array"
     },
     "category": {
-      "minLength": 1,
-      "title": "Category",
-      "type": "string"
+      "$ref": "#/$defs/Category"
     },
     "configurations": {
       "items": {
         "$ref": "#/$defs/ModelConfiguration"
       },
-      "minItems": 3,
       "title": "Configurations",
       "type": "array"
     },
@@ -244,12 +488,20 @@
       "type": "object"
     },
     "curator_status": {
-      "pattern": "^(planned|draft|audited|released)$",
+      "pattern": "^(inventoried|imported|smoke_validated|prompt_ready|planned|draft|audited|released)$",
       "title": "Curator Status",
       "type": "string"
     },
     "difficulty": {
-      "$ref": "#/$defs/Difficulty"
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Difficulty"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "domain": {
       "$ref": "#/$defs/Domain"
@@ -264,13 +516,38 @@
       "title": "Has Liveness",
       "type": "boolean"
     },
+    "local_files": {
+      "items": {
+        "$ref": "#/$defs/UpstreamLocalFile"
+      },
+      "title": "Local Files",
+      "type": "array"
+    },
     "multiphase": {
       "default": false,
       "title": "Multiphase",
       "type": "boolean"
     },
+    "notes": {
+      "default": "",
+      "title": "Notes",
+      "type": "string"
+    },
     "observable": {
-      "$ref": "#/$defs/ObservableInterface"
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ObservableInterface"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "prompt_path": {
+      "default": "prompt.md",
+      "title": "Prompt Path",
+      "type": "string"
     },
     "prompt_version": {
       "minLength": 1,
@@ -280,10 +557,38 @@
     "provenance": {
       "$ref": "#/$defs/Provenance"
     },
+    "rejected": {
+      "default": false,
+      "title": "Rejected",
+      "type": "boolean"
+    },
+    "rejection_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rejection Reason"
+    },
     "schema_version": {
       "default": "1.0",
       "title": "Schema Version",
       "type": "string"
+    },
+    "source": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/UpstreamSource"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "split": {
       "$ref": "#/$defs/Split"
@@ -300,10 +605,7 @@
     "split",
     "domain",
     "category",
-    "difficulty",
     "provenance",
-    "observable",
-    "configurations",
     "curator_status"
   ],
   "title": "TaskSpec",

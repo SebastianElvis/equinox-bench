@@ -1,0 +1,168 @@
+schema_version: '0.2'
+artifact_kind: observable_interface
+generation: fail_closed_prompt_surface_v1
+task_id: spanning-algorithm-checker
+evidence_files:
+- role: manifest
+  path: tasks/spanning-algorithm-checker/task.yaml
+  sha256: da9101568e5bbd0150fba07a7f1ac628a22f6a24e1105d0cfff65cad98bd3d7f
+- role: prompt
+  path: tasks/spanning-algorithm-checker/prompt.md
+  sha256: a841f45600f9e58a21f2feb0c197f5017adb5b2ed3bf1bfeee6c67223f008bbe
+- role: observable_interface_section
+  path: tasks/spanning-algorithm-checker/prompt.md
+  sha256: eeae5a3d31d327086ec1c90583c2d361434d67be317db8f86f49c86de300ff60
+- role: semantic_contract
+  path: tasks/spanning-algorithm-checker/semantic-contract.yaml
+  sha256: 21c64d1ce219b8665b24b51faaeb02598672c10f003147c56385a567b5e231dd
+- role: module
+  path: tasks/spanning-algorithm-checker/upstream/specifications/spanning/MC_spanning.tla
+  sha256: 08e4703ccdcf45be11aaacb91971bf0bcbd69adc8e27b227e7085189df2d6bc5
+- role: module
+  path: tasks/spanning-algorithm-checker/upstream/specifications/spanning/spanning.tla
+  sha256: 878e917b075f6cd2bfa2a2d0083c1c66e9eb47fe2baaed41dd9a0a28fbcb2c36
+interface:
+  constants:
+  - NoPrnt
+  - Proc
+  - root
+  - nbrs
+  variables:
+  - prnt
+  - rpt
+  - msg
+  actions:
+  - Parent(i)
+  - Send(i)
+  - Update(i, j)
+  operators:
+  - CanSend(i, j)
+  - Init
+  - Next
+  - OneParent
+  - SntMsg
+  - Spec
+  - Termination
+  - TypeOK
+symbol_evidence:
+- kind: action
+  signature: Parent(i)
+  name: Parent
+  arity: 1
+  module: spanning
+  path: tasks/spanning-algorithm-checker/upstream/specifications/spanning/spanning.tla
+  upstream_path: specifications/spanning/spanning.tla
+  sha256: 878e917b075f6cd2bfa2a2d0083c1c66e9eb47fe2baaed41dd9a0a28fbcb2c36
+  line: 21
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/spanning/spanning.tla
+- kind: action
+  signature: Send(i)
+  name: Send
+  arity: 1
+  module: spanning
+  path: tasks/spanning-algorithm-checker/upstream/specifications/spanning/spanning.tla
+  upstream_path: specifications/spanning/spanning.tla
+  sha256: 878e917b075f6cd2bfa2a2d0083c1c66e9eb47fe2baaed41dd9a0a28fbcb2c36
+  line: 17
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/spanning/spanning.tla
+- kind: action
+  signature: Update(i, j)
+  name: Update
+  arity: 2
+  module: spanning
+  path: tasks/spanning-algorithm-checker/upstream/specifications/spanning/spanning.tla
+  upstream_path: specifications/spanning/spanning.tla
+  sha256: 878e917b075f6cd2bfa2a2d0083c1c66e9eb47fe2baaed41dd9a0a28fbcb2c36
+  line: 14
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/spanning/spanning.tla
+- kind: operator
+  signature: CanSend(i, j)
+  name: CanSend
+  arity: 2
+  module: spanning
+  path: tasks/spanning-algorithm-checker/upstream/specifications/spanning/spanning.tla
+  upstream_path: specifications/spanning/spanning.tla
+  sha256: 878e917b075f6cd2bfa2a2d0083c1c66e9eb47fe2baaed41dd9a0a28fbcb2c36
+  line: 12
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/spanning/spanning.tla
+- kind: operator
+  signature: Init
+  name: Init
+  arity: 0
+  module: spanning
+  path: tasks/spanning-algorithm-checker/upstream/specifications/spanning/spanning.tla
+  upstream_path: specifications/spanning/spanning.tla
+  sha256: 878e917b075f6cd2bfa2a2d0083c1c66e9eb47fe2baaed41dd9a0a28fbcb2c36
+  line: 8
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/spanning/spanning.tla
+- kind: operator
+  signature: Next
+  name: Next
+  arity: 0
+  module: spanning
+  path: tasks/spanning-algorithm-checker/upstream/specifications/spanning/spanning.tla
+  upstream_path: specifications/spanning/spanning.tla
+  sha256: 878e917b075f6cd2bfa2a2d0083c1c66e9eb47fe2baaed41dd9a0a28fbcb2c36
+  line: 25
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/spanning/spanning.tla
+- kind: operator
+  signature: OneParent
+  name: OneParent
+  arity: 0
+  module: spanning
+  path: tasks/spanning-algorithm-checker/upstream/specifications/spanning/spanning.tla
+  upstream_path: specifications/spanning/spanning.tla
+  sha256: 878e917b075f6cd2bfa2a2d0083c1c66e9eb47fe2baaed41dd9a0a28fbcb2c36
+  line: 42
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/spanning/spanning.tla
+- kind: operator
+  signature: SntMsg
+  name: SntMsg
+  arity: 0
+  module: spanning
+  path: tasks/spanning-algorithm-checker/upstream/specifications/spanning/spanning.tla
+  upstream_path: specifications/spanning/spanning.tla
+  sha256: 878e917b075f6cd2bfa2a2d0083c1c66e9eb47fe2baaed41dd9a0a28fbcb2c36
+  line: 44
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/spanning/spanning.tla
+- kind: operator
+  signature: Spec
+  name: Spec
+  arity: 0
+  module: spanning
+  path: tasks/spanning-algorithm-checker/upstream/specifications/spanning/spanning.tla
+  upstream_path: specifications/spanning/spanning.tla
+  sha256: 878e917b075f6cd2bfa2a2d0083c1c66e9eb47fe2baaed41dd9a0a28fbcb2c36
+  line: 30
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/spanning/spanning.tla
+- kind: operator
+  signature: Termination
+  name: Termination
+  arity: 0
+  module: spanning
+  path: tasks/spanning-algorithm-checker/upstream/specifications/spanning/spanning.tla
+  upstream_path: specifications/spanning/spanning.tla
+  sha256: 878e917b075f6cd2bfa2a2d0083c1c66e9eb47fe2baaed41dd9a0a28fbcb2c36
+  line: 40
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/spanning/spanning.tla
+- kind: operator
+  signature: TypeOK
+  name: TypeOK
+  arity: 0
+  module: spanning
+  path: tasks/spanning-algorithm-checker/upstream/specifications/spanning/spanning.tla
+  upstream_path: specifications/spanning/spanning.tla
+  sha256: 878e917b075f6cd2bfa2a2d0083c1c66e9eb47fe2baaed41dd9a0a28fbcb2c36
+  line: 36
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/spanning/spanning.tla
+provenance:
+- label: Pinned upstream transition root
+  url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/spanning/MC_spanning.tla
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+limitations:
+- Constants and variables are copied from the committed semantic contract; this generator
+  does not infer state semantics.
+- Actions and operators are included only when explicitly classified in the prompt
+  Observable Interface section and uniquely matched by name and arity in the pinned
+  module closure.
+- Helper operators not explicitly required by the prompt are intentionally omitted.

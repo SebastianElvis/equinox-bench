@@ -13,7 +13,7 @@ the pieces fit together.
 
 - Python 3.12+ and [`uv`](https://docs.astral.sh/uv/) are required.
 - Install dependencies: `uv sync --extra dev`.
-- Run tools and tests through `uv run`, e.g. `uv run pytest tests/test_breadth.py`.
+- Run tools and tests through `uv run`, e.g. `uv run pytest tests/test_intake.py`.
 - Fetch the pinned TLA+ Tools 1.7.4 JAR with `./scripts/fetch-tools` when a
   test or command needs TLC (or point `TLAPLUS_JAR` at an existing copy).
 
@@ -21,8 +21,8 @@ the pieces fit together.
 
 - Run the narrowest relevant test while iterating, then run `uv run pytest`
   before finishing a broad Python change.
-- Validate any breadth-task package you touched:
-  `uv run tlabench validate-breadth-task breadth-tasks/<task>/breadth-task.yaml`.
+- Validate any task package you touched:
+  `uv run tlabench validate-task tasks/<task>`.
 - Regenerate JSON schemas after changing their Pydantic models:
   `uv run ./scripts/export-schemas`, and commit the resulting diff.
 - Do not launch broad model-checking, calibration, or container runs unless
@@ -38,7 +38,7 @@ the pieces fit together.
 - Preserve an executable upstream TLA+/PlusCal transition system. Never
   invent protocol transitions, invariants, repairs, or finite bounds to make
   a source qualify.
-- Treat `breadth-tasks/<task>/upstream/` as byte-for-byte imported artifacts.
+- Treat `tasks/<task>/upstream/` as byte-for-byte imported artifacts.
   Do not reformat or hand-edit them.
 - Keep source commits immutable and complete; new dependencies need pinned
   revisions, exact paths, hashes, and license records.

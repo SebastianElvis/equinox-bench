@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "breadth-tasks/synchronous-termination-abstraction"
+PACKAGE = ROOT / "tasks/synchronous-termination-abstraction"
 SCRIPT = ROOT / "scripts/audit_synchronous_termination_candidate_properties.py"
 REPORT = PACKAGE / "candidate-property-robustness-audit.json"
 

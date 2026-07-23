@@ -1,0 +1,36 @@
+# bosco-byzantine-consensus
+
+## What it is
+
+Specify the Bosco Byzantine consensus protocol in its upstream computation model and preserve the stated consensus safety properties.
+
+## Why it is chosen
+
+It adds a separate Byzantine-consensus lineage backed by a DISC paper and an executable upstream model rather than another Paxos variant.
+
+## References
+
+- [Upstream protocol/checker root](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/bosco/APbosco.tla)
+- [Upstream prose used for the semantic prompt](https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/bosco/README.md)
+- [Pinned TLA+ Examples repository](https://github.com/tlaplus/Examples/tree/47b0e2cc0268836b89f5ce451f38e5df5f1cf773)
+
+## Artifact and prompt derivation
+
+The importer copied the root module, its complete locally resolved TLA+ module
+dependency closure, every declared TLC configuration, the prose document, and
+the MIT license byte-for-byte. `task.yaml` records a SHA-256 digest for
+every copied file.
+
+The semantic paragraph in `prompt.md` is derived only from the linked upstream
+prose. No TLA+ comments or executable expressions were used to author that
+paragraph. The Observable Interface was mechanically extracted after import:
+
+- constants: `N, T, F, VARIABLES, pc, rcvd, sent`
+- variables: `pc, rcvd, sent`
+- detected Init/Next/Spec-family definitions: `Init, Next, Spec`
+- checker entry points: `SPECIFICATION Spec`
+
+Package status: `prompt_ready`: the operational prompt has been reconstructed
+from the pinned protocol module and accompanying provenance, while the upstream
+artifact remains byte-for-byte unchanged. Hidden semantic tests are not yet
+attached.

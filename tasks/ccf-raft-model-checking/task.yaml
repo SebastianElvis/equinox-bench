@@ -1,0 +1,139 @@
+schema_version: '1.0'
+task_id: ccf-raft-model-checking
+prompt_version: '1.0'
+split: unassigned
+domain: distributed
+category: consensus_smr
+provenance:
+  source_id: upstream-artifact
+  lineage: ccf-raft-model-checking
+  license: CC-BY-4.0
+  oracle_kind: artifact
+source:
+  repository: https://github.com/microsoft/CCF
+  commit: ded6766afb0dbe0604f70a1e67c5ac29a158a162
+  root: tla/consensus/MCccfraft.tla
+  configs:
+  - tla/consensus/MCccfraft.cfg
+  documents:
+  - README.md
+  module_search_paths: []
+  external_sources:
+  - source_id: community-modules
+    repository: https://github.com/tlaplus/CommunityModules
+    commit: c2f2c77b1a399e56875d52afd92f4ffd1acb43f2
+    modules:
+    - modules/FiniteSetsExt.tla
+    - modules/Folds.tla
+    - modules/Functions.tla
+    - modules/IOUtils.tla
+    - modules/Relation.tla
+    - modules/SequencesExt.tla
+    license:
+      identifier: MIT
+      url: https://github.com/tlaplus/CommunityModules/blob/c2f2c77b1a399e56875d52afd92f4ffd1acb43f2/LICENSE
+      upstream_path: LICENSE
+  - source_id: tlaplus-standard-modules
+    repository: https://github.com/tlaplus/tlaplus
+    commit: 30cc3601321c3fc02e044d0ecb5c58d8921e18df
+    modules:
+    - tlatools/org.lamport.tlatools/src/tla2sany/StandardModules/TLCExt.tla
+    license:
+      identifier: MIT
+      url: https://github.com/tlaplus/tlaplus/blob/30cc3601321c3fc02e044d0ecb5c58d8921e18df/LICENSE
+      upstream_path: LICENSE
+  license:
+    identifier: CC-BY-4.0
+    url: https://github.com/microsoft/CCF/blob/ded6766afb0dbe0604f70a1e67c5ac29a158a162/tla/consensus/ccfraft.tla
+    upstream_path: LICENSE
+local_files:
+- source_id: community-modules
+  role: external_license
+  upstream_path: LICENSE
+  local_path: upstream/external/community-modules/LICENSE
+  sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
+- source_id: community-modules
+  role: external_dependency
+  upstream_path: modules/FiniteSetsExt.tla
+  local_path: upstream/external/community-modules/modules/FiniteSetsExt.tla
+  sha256: dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9
+- source_id: community-modules
+  role: external_dependency
+  upstream_path: modules/Folds.tla
+  local_path: upstream/external/community-modules/modules/Folds.tla
+  sha256: aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da
+- source_id: community-modules
+  role: external_dependency
+  upstream_path: modules/Functions.tla
+  local_path: upstream/external/community-modules/modules/Functions.tla
+  sha256: b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063
+- source_id: community-modules
+  role: external_dependency
+  upstream_path: modules/IOUtils.tla
+  local_path: upstream/external/community-modules/modules/IOUtils.tla
+  sha256: c107b97b6fa302f0c84855eaa8b6b6cd536710302e7e2e5ebbbbbd47accad4ad
+- source_id: community-modules
+  role: external_dependency
+  upstream_path: modules/Relation.tla
+  local_path: upstream/external/community-modules/modules/Relation.tla
+  sha256: 89807adef4e91e63d1cb54bc91199063ec50c39106aa27373cf49e475dd828af
+- source_id: community-modules
+  role: external_dependency
+  upstream_path: modules/SequencesExt.tla
+  local_path: upstream/external/community-modules/modules/SequencesExt.tla
+  sha256: 19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48
+- source_id: primary
+  role: license
+  upstream_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+- source_id: primary
+  role: document
+  upstream_path: README.md
+  local_path: upstream/README.md
+  sha256: 66a4844007b124951e30468e5ac90aa4e5651509c3caad3ed7e316199ddbb95e
+- source_id: primary
+  role: dependency
+  upstream_path: tla/consensus/MCAliases.tla
+  local_path: upstream/tla/consensus/MCAliases.tla
+  sha256: 3d3525ae8387d7eb1557ecda9bf914563ff3927f478dcd7f1cc6316ebf17fc0d
+- source_id: primary
+  role: config
+  upstream_path: tla/consensus/MCccfraft.cfg
+  local_path: upstream/tla/consensus/MCccfraft.cfg
+  sha256: 007a516cba06d233414054be94860cff0014c87001e952f84ab47a3a0f1c1b25
+- source_id: primary
+  role: root
+  upstream_path: tla/consensus/MCccfraft.tla
+  local_path: upstream/tla/consensus/MCccfraft.tla
+  sha256: fdd34d2cfaa56d0ab1f615833dc55bb7fb7b3fc6f9682b95d243f3d6cd40d3ed
+- source_id: primary
+  role: dependency
+  upstream_path: tla/consensus/Network.tla
+  local_path: upstream/tla/consensus/Network.tla
+  sha256: 259cfcde30c2e3c57dbd4cf61ea2006e97fe5736a4fae7cc4ee03641f632ebe0
+- source_id: primary
+  role: dependency
+  upstream_path: tla/consensus/abs.tla
+  local_path: upstream/tla/consensus/abs.tla
+  sha256: 866a450afe70f14fd711bd65c431a6683d828ea67c88dd21cdc87f1a6617cab7
+- source_id: primary
+  role: dependency
+  upstream_path: tla/consensus/ccfraft.tla
+  local_path: upstream/tla/consensus/ccfraft.tla
+  sha256: a2d0fea484560cda385e65b7d96f20c4b86839c3206ba5b3af42e094b690ce6a
+- source_id: tlaplus-standard-modules
+  role: external_license
+  upstream_path: LICENSE
+  local_path: upstream/external/tlaplus-standard-modules/LICENSE
+  sha256: 3fa3a845ce5eb7b9b3508701dc1aa4d084b6b2c27cbae8cd44d277d10ee411bf
+- source_id: tlaplus-standard-modules
+  role: external_dependency
+  upstream_path: tlatools/org.lamport.tlatools/src/tla2sany/StandardModules/TLCExt.tla
+  local_path: upstream/external/tlaplus-standard-modules/tlatools/org.lamport.tlatools/src/tla2sany/StandardModules/TLCExt.tla
+  sha256: 6c3e7e54cf1b8a4d2d1c7a5fd088f06452edce68ec28d8be99392cc0037a5399
+prompt_path: prompt.md
+curator_status: prompt_ready
+rejected: false
+notes: The protocol module carries CC-BY-4.0; the repository LICENSE is retained as
+  the upstream license file.

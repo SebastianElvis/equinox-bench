@@ -1,0 +1,84 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  generator: scripts/build_finite_evaluation_dossiers.py
+  no_new_execution: true
+task_id: peterson-lock-refinement
+evidence:
+  manifest:
+    path: tasks/peterson-lock-refinement/task.yaml
+    sha256: 3ee620249693bcc9597acf5c2f39c51659d7d2544c7d6003004c240124832ad1
+  semantic_contract:
+    path: tasks/peterson-lock-refinement/semantic-contract.yaml
+    sha256: 8f56c33f92ff2dcea2c75c35512b143931a498907464a21acc036f3c6947792b
+  semantic_small_config:
+    path: tasks/peterson-lock-refinement/semantic-small.cfg
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  gold_report:
+    path: registry/declared-surface-gold-probe-smallest10-v2.json
+    sha256: c99f9f66fea2383fb551ed17c928a33450493755ae6bd34ec89e4e508aae48fe
+    probe_version: declared-surface-smallest10-v2
+upstream:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/locks_auxiliary_vars/Peterson.tla
+  selected_config: specifications/locks_auxiliary_vars/Peterson.cfg
+  artifact_files:
+  - role: license
+    path: tasks/peterson-lock-refinement/upstream/LICENSE.md
+    upstream_path: LICENSE.md
+    sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+  - role: dependency
+    path: tasks/peterson-lock-refinement/upstream/specifications/locks_auxiliary_vars/Lock.tla
+    upstream_path: specifications/locks_auxiliary_vars/Lock.tla
+    sha256: f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f
+  - role: config
+    path: tasks/peterson-lock-refinement/upstream/specifications/locks_auxiliary_vars/Peterson.cfg
+    upstream_path: specifications/locks_auxiliary_vars/Peterson.cfg
+    sha256: 59b3e1aee1c1bb778175d5a3dbe968934228c58e9b757f2ee29d142cad63c055
+  - role: root
+    path: tasks/peterson-lock-refinement/upstream/specifications/locks_auxiliary_vars/Peterson.tla
+    upstream_path: specifications/locks_auxiliary_vars/Peterson.tla
+    sha256: 0cad3a0a34bdf495606aa0b3a27d58d2a6568b4d1a4fe4bdc4b45d723a90cba7
+  - role: document
+    path: tasks/peterson-lock-refinement/upstream/specifications/locks_auxiliary_vars/README.md
+    upstream_path: specifications/locks_auxiliary_vars/README.md
+    sha256: e9a9c5e566fc5245add103090f9afe95fc70282af5bbe6320c17c0feb6d8bb9f
+  - role: external_license
+    path: tasks/peterson-lock-refinement/upstream/external/tlapm-library/LICENSE
+    upstream_path: LICENSE
+    sha256: a6e4dd639b035596eed1764b6f6f33a610f1d449f5cb632138b9fde65d5e8826
+  - role: external_dependency
+    path: tasks/peterson-lock-refinement/upstream/external/tlapm-library/library/TLAPS.tla
+    upstream_path: library/TLAPS.tla
+    sha256: 5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563
+finite_scope:
+  config_text_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  source_config_sha256: 59b3e1aee1c1bb778175d5a3dbe968934228c58e9b757f2ee29d142cad63c055
+  constants_only: ''
+execution:
+  docker_image: sha256:fcc212b0d69bb9bf47aa6e11037dff3e47bf8ba546ddd325d0665d8c11a7aaeb
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 119
+      distinct_states: 42
+      depth: 11
+      duration_seconds: 0.6936953750000612
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 119
+      distinct_states: 42
+      depth: 11
+      duration_seconds: 0.6727717920000487
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

@@ -89,13 +89,13 @@ because the source-justified progress claim is conditional.
 ## Reproduction
 
 ```sh
-uv run tlabench validate-task tasks/dev/chang-roberts-election --private
-uv run tlabench audit-evaluator-api tasks/dev/chang-roberts-election
-uv run tlabench audit-traces tasks/dev/chang-roberts-election \
-  tasks/dev/chang-roberts-election/oracle --jobs 1 \
+uv run tlabench validate-task tasks/chang-roberts-election --private
+uv run tlabench audit-evaluator-api tasks/chang-roberts-election
+uv run tlabench audit-traces tasks/chang-roberts-election \
+  tasks/chang-roberts-election/oracle --jobs 1 \
   --output curation/mutants/chang-roberts-election/trace-audit.json
 
-uv run tlabench score tasks/dev/chang-roberts-election \
+uv run tlabench score tasks/chang-roberts-election \
   examples/submissions/chang-roberts-election/direct \
   --docker \
   --image tla-agent-bench@sha256:fa143043805f366c4ff75e892e727fea38646811cec28e4d952fcc4027850347 \

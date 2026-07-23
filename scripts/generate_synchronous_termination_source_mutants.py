@@ -20,7 +20,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from tla_agent_bench.breadth_eval import (  # noqa: E402
+from tla_agent_bench.task_eval import (  # noqa: E402
     TLAPLUS_TOOLS_SHA256,
     TLAPLUS_TOOLS_VERSION,
 )
@@ -29,7 +29,7 @@ from tla_agent_bench.projected_trace_basis import parse_dot_graph, project_graph
 
 
 TASK_ID = "synchronous-termination-abstraction"
-PACKAGE = ROOT / "breadth-tasks" / TASK_ID
+PACKAGE = ROOT / "tasks" / TASK_ID
 SOURCE = PACKAGE / "upstream/specifications/ewd840/SyncTerminationDetection.tla"
 CONFIG = PACKAGE / "upstream/specifications/ewd840/SyncTerminationDetection.cfg"
 CONTRACT = PACKAGE / "semantic-contract.yaml"

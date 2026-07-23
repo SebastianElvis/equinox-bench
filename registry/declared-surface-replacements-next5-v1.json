@@ -25,7 +25,7 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "9ac07be0293aa7aa7ea00d82a6b8ea38c4eb90137c4f80279bfbdc57901ad1a0",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": null,
     "count": 5,
     "exclude_report": null,
@@ -102,15 +102,15 @@
         },
         "root": {
           "module": "spec",
-          "source_path": "breadth-tasks/one-shot-primary-backup-replication/upstream/spec.tla",
+          "source_path": "tasks/one-shot-primary-backup-replication/upstream/spec.tla",
           "source_sha256": "fd6ea2633d27bc1201a5420ec9f049c7fc8034019f47a99bb09671bf664c95d3"
         }
       },
-      "manifest_path": "breadth-tasks/one-shot-primary-backup-replication/breadth-task.yaml",
+      "manifest_path": "tasks/one-shot-primary-backup-replication/task.yaml",
       "module_name": "spec",
       "official_pass": null,
       "operator_export_candidate_rank": 1,
-      "package_path": "breadth-tasks/one-shot-primary-backup-replication",
+      "package_path": "tasks/one-shot-primary-backup-replication",
       "scope": {
         "constants_only": "",
         "constants_only_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -122,7 +122,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 7060,
-      "source_path": "breadth-tasks/one-shot-primary-backup-replication/upstream/spec.tla",
+      "source_path": "tasks/one-shot-primary-backup-replication/upstream/spec.tla",
       "source_sha256": "fd6ea2633d27bc1201a5420ec9f049c7fc8034019f47a99bb09671bf664c95d3",
       "surface_audit_evidence": {
         "classification": "high_confidence_declared_surface",
@@ -180,15 +180,15 @@
         },
         "root": {
           "module": "BrachaRBC",
-          "source_path": "breadth-tasks/wasp-bracha-reliable-broadcast/upstream/packages/gpa/rbc/bracha/BrachaRBC.tla",
+          "source_path": "tasks/wasp-bracha-reliable-broadcast/upstream/packages/gpa/rbc/bracha/BrachaRBC.tla",
           "source_sha256": "a337b8471c6a2a133dfd503802746482e98e76acda6ce2b7d67606d855ed3eb4"
         }
       },
-      "manifest_path": "breadth-tasks/wasp-bracha-reliable-broadcast/breadth-task.yaml",
+      "manifest_path": "tasks/wasp-bracha-reliable-broadcast/task.yaml",
       "module_name": "BrachaRBC",
       "official_pass": null,
       "operator_export_candidate_rank": 2,
-      "package_path": "breadth-tasks/wasp-bracha-reliable-broadcast",
+      "package_path": "tasks/wasp-bracha-reliable-broadcast",
       "scope": {
         "constants_only": "CONSTANTS\n    CN = {n_1, n_2, n_3}\n    FN = {n_4}\n    Value = {v_1, v_2}\n    NotValue = NotValue",
         "constants_only_sha256": "c39fc540ba004c9372d714a797cdf120670af607093bef29955f291254ef5ffe",
@@ -200,7 +200,7 @@
       "semantic_equivalence_assessed": null,
       "semantic_pass": null,
       "source_bytes": 8795,
-      "source_path": "breadth-tasks/wasp-bracha-reliable-broadcast/upstream/packages/gpa/rbc/bracha/BrachaRBC.tla",
+      "source_path": "tasks/wasp-bracha-reliable-broadcast/upstream/packages/gpa/rbc/bracha/BrachaRBC.tla",
       "source_sha256": "a337b8471c6a2a133dfd503802746482e98e76acda6ce2b7d67606d855ed3eb4",
       "surface_audit_evidence": {
         "classification": "high_confidence_declared_surface",
@@ -266,15 +266,15 @@
         },
         "root": {
           "module": "WaspACSS",
-          "source_path": "breadth-tasks/wasp-asynchronous-verifiable-secret-sharing/upstream/packages/gpa/acss/WaspACSS.tla",
+          "source_path": "tasks/wasp-asynchronous-verifiable-secret-sharing/upstream/packages/gpa/acss/WaspACSS.tla",
           "source_sha256": "75d80353aeac885112e6999b2041b630ddd3e6e1b717a6d24e0405d295378644"
         }
       },
-      "manifest_path": "breadth-tasks/wasp-asynchronous-verifiable-secret-sharing/breadth-task.yaml",
+      "manifest_path": "tasks/wasp-asynchronous-verifiable-secret-sharing/task.yaml",
       "module_name": "WaspACSS",
       "official_pass": null,
       "operator_export_candidate_rank": 3,
-      "package_path": "breadth-tasks/wasp-asynchronous-verifiable-secret-sharing",
+      "package_path": "tasks/wasp-asynchronous-verifiable-secret-sharing",
       "scope": {
         "constants_only": "CONSTANTS\n    Nodes = {n1, n2, n3, n4}\n    Faulty = {n4}\n    Dealer = n1",
         "constants_only_sha256": "72c91d2506c8ad460210ec520d1bca2ccefd5f7c3fd9a900dddf17ef37b3b640",
@@ -286,7 +286,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 9668,
-      "source_path": "breadth-tasks/wasp-asynchronous-verifiable-secret-sharing/upstream/packages/gpa/acss/WaspACSS.tla",
+      "source_path": "tasks/wasp-asynchronous-verifiable-secret-sharing/upstream/packages/gpa/acss/WaspACSS.tla",
       "source_sha256": "75d80353aeac885112e6999b2041b630ddd3e6e1b717a6d24e0405d295378644",
       "surface_audit_evidence": {
         "classification": "high_confidence_declared_surface",
@@ -353,15 +353,15 @@
         },
         "root": {
           "module": "EvolvbftByzantine",
-          "source_path": "breadth-tasks/evolv-bft-byzantine-core/upstream/tla/EvolvbftByzantine.tla",
+          "source_path": "tasks/evolv-bft-byzantine-core/upstream/tla/EvolvbftByzantine.tla",
           "source_sha256": "7b015f7ffb4f29fd4e26bced1586426e34640c703ba6c0b47c3e442d80feb135"
         }
       },
-      "manifest_path": "breadth-tasks/evolv-bft-byzantine-core/breadth-task.yaml",
+      "manifest_path": "tasks/evolv-bft-byzantine-core/task.yaml",
       "module_name": "EvolvbftByzantine",
       "official_pass": null,
       "operator_export_candidate_rank": 4,
-      "package_path": "breadth-tasks/evolv-bft-byzantine-core",
+      "package_path": "tasks/evolv-bft-byzantine-core",
       "scope": {
         "constants_only": "CONSTANTS\n  N = 4\n  F = 1\n  VIEWS = 2\n  MAX_BLOCKS = 2",
         "constants_only_sha256": "564bd89eb5499016bfd383663713e0f91fa672425757565dd31839ecced28f0a",
@@ -373,7 +373,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 11014,
-      "source_path": "breadth-tasks/evolv-bft-byzantine-core/upstream/tla/EvolvbftByzantine.tla",
+      "source_path": "tasks/evolv-bft-byzantine-core/upstream/tla/EvolvbftByzantine.tla",
       "source_sha256": "7b015f7ffb4f29fd4e26bced1586426e34640c703ba6c0b47c3e442d80feb135",
       "surface_audit_evidence": {
         "classification": "high_confidence_declared_surface",
@@ -446,15 +446,15 @@
         },
         "root": {
           "module": "InputQueue",
-          "source_path": "breadth-tasks/fortress-rollback-input-queue/upstream/specs/tla/InputQueue.tla",
+          "source_path": "tasks/fortress-rollback-input-queue/upstream/specs/tla/InputQueue.tla",
           "source_sha256": "c31cd28c08707e2d657361baa48ee6163d8ec9fcb66ec21a4ee4600cc6485507"
         }
       },
-      "manifest_path": "breadth-tasks/fortress-rollback-input-queue/breadth-task.yaml",
+      "manifest_path": "tasks/fortress-rollback-input-queue/task.yaml",
       "module_name": "InputQueue",
       "official_pass": null,
       "operator_export_candidate_rank": 5,
-      "package_path": "breadth-tasks/fortress-rollback-input-queue",
+      "package_path": "tasks/fortress-rollback-input-queue",
       "scope": {
         "constants_only": "CONSTANT QUEUE_LENGTH = 3\nCONSTANT MAX_FRAME = 4\nCONSTANT NULL_FRAME = 999",
         "constants_only_sha256": "f57684ebaa35120a36f1eac156bdd808923b11b2dee6013dad3c71d19b071d4e",
@@ -466,7 +466,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 29019,
-      "source_path": "breadth-tasks/fortress-rollback-input-queue/upstream/specs/tla/InputQueue.tla",
+      "source_path": "tasks/fortress-rollback-input-queue/upstream/specs/tla/InputQueue.tla",
       "source_sha256": "c31cd28c08707e2d657361baa48ee6163d8ec9fcb66ec21a4ee4600cc6485507",
       "surface_audit_evidence": {
         "classification": "high_confidence_declared_surface",

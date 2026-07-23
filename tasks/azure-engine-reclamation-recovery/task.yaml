@@ -1,0 +1,60 @@
+schema_version: '1.0'
+task_id: azure-engine-reclamation-recovery
+prompt_version: '1.0'
+split: unassigned
+domain: concurrent
+category: persistent_recoverable_concurrency
+provenance:
+  source_id: upstream-artifact
+  lineage: azure-engine-reclamation-recovery
+  license: MIT
+  oracle_kind: artifact
+source:
+  repository: https://github.com/Azure/unbounded
+  commit: 158bc99c9084edfb9135fc25375a623c2e46e00b
+  root: cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.tla
+  configs:
+  - cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.cfg
+  documents:
+  - README.md
+  - cmd/unbounded-storage/README.md
+  module_search_paths: []
+  external_sources: []
+  license:
+    identifier: MIT
+    url: https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/LICENSE
+    upstream_path: LICENSE
+local_files:
+- source_id: primary
+  role: license
+  upstream_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: 7df20dcdf9197e9945c14858d41c60f11b52b93e5b69e2b63416b874d598d322
+- source_id: primary
+  role: document
+  upstream_path: README.md
+  local_path: upstream/README.md
+  sha256: a32d99f7501c3d828b3818ae2d2031110a78c892d99dfc7e4174ae3c594054cd
+- source_id: primary
+  role: document
+  upstream_path: cmd/unbounded-storage/README.md
+  local_path: upstream/cmd/unbounded-storage/README.md
+  sha256: a2ed6d7d79372b8a905ba96b143ade80ee6d6729a8788c93accbb013ca49f76a
+- source_id: primary
+  role: config
+  upstream_path: cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.cfg
+  local_path: upstream/cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.cfg
+  sha256: 57fc0d7226457d930b4799fa9e763998f1a5d7731bc08f1a3deca4d32dbd7976
+- source_id: primary
+  role: root
+  upstream_path: cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.tla
+  local_path: upstream/cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.tla
+  sha256: 55c847ae88b1f317b4a9f0de52c6c510367a62d3370a9bb41e21f5ad00e855c4
+prompt_path: prompt.md
+curator_status: prompt_ready
+rejected: false
+notes: Byte-preserving import of Azure's executable engine allocator-reclamation and
+  crash-time bitmap-rebuild model. SANY and the declared upstream TLC configuration
+  pass with pinned TLA+ Tools 1.7.4 (808 distinct states). The reconstruction prompt
+  is grounded in the pinned module's detailed production-abstraction and transition
+  commentary.

@@ -1,0 +1,110 @@
+{
+  "artifact_kind": "exact_source_action_reachability",
+  "claims": {
+    "calibration_acceptance": null,
+    "official_pass": null
+  },
+  "coverage": {
+    "every_reachable_action_has_positive_trace": true,
+    "every_required_action_reachable": true,
+    "reachable_actions": [
+      "b0",
+      "b1"
+    ],
+    "reachable_disjunct_count": 2,
+    "source_disjunct_count": 2,
+    "unreachable_actions": [],
+    "unreachable_disjunct_count": 0
+  },
+  "diagnostic_only": true,
+  "generation": {
+    "changes_finite_scope": false,
+    "changes_protocol_semantics": false,
+    "mode": "mechanical_frozen_graph_promotion_v1",
+    "no_new_execution": true
+  },
+  "official_pass": null,
+  "provenance": {
+    "finite_evaluation_dossier": {
+      "path": "tasks/reusable-thread-barrier-core/finite-evaluation-dossier.yaml",
+      "sha256": "68d123c872c7b7aa6922907a5deffdbfd47c2f10bcff2d353538f7292fdf2e76"
+    },
+    "frozen_trace_basis": {
+      "path": "trace-bases/reusable-thread-barrier-core-small-v1.json",
+      "sha256": "450d1f1f4ab467fc8bcda8fb65338a27b7f27762686c9a556d73c2a155cfd83e"
+    },
+    "generator": {
+      "path": "scripts/promote_frozen_trace_basis_batch.py",
+      "sha256": "5e2b0f4ca05d1aa6aa50ecf18d0a56e00c7552f3553afbacf00d97d19a160c81"
+    },
+    "negative_trace_basis": {
+      "path": "tasks/reusable-thread-barrier-core/negative-trace-basis.json",
+      "sha256": "55f69a6c25fa93042f5a70bf75135fa0b68ea4df2cb7da6b5dc491b07ca86a76"
+    },
+    "observable_interface": {
+      "path": "tasks/reusable-thread-barrier-core/observable-interface.yaml",
+      "sha256": "d53eb04dbfe1aca4c576851a0aae730da820c2d3a7670ee5ed51af88aa8e6ae6"
+    },
+    "projected_trace_basis": {
+      "path": "tasks/reusable-thread-barrier-core/projected-trace-basis.json",
+      "sha256": "1535ae0699144c3167b7ad5e77283d00dc086d45fe15f38ee3e28788c0b60f5a"
+    },
+    "semantic_contract": {
+      "path": "tasks/reusable-thread-barrier-core/semantic-contract.yaml",
+      "sha256": "b32590f71b9a2124f45257173e5169c787bc918a59e4708771fb5aa37900b3d5"
+    }
+  },
+  "schema_version": "1.0",
+  "source_actions": [
+    {
+      "arity": 1,
+      "immutable_url": "https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/barriers/Barrier.tla",
+      "line": 16,
+      "module": "Barrier",
+      "name": "b0",
+      "path": "tasks/reusable-thread-barrier-core/upstream/specifications/barriers/Barrier.tla",
+      "positive_trace_ids": [
+        "positive-001",
+        "positive-002",
+        "positive-003",
+        "positive-004",
+        "positive-005",
+        "positive-006",
+        "positive-007",
+        "positive-008",
+        "positive-009",
+        "positive-010",
+        "positive-011",
+        "positive-012",
+        "positive-013",
+        "positive-014",
+        "positive-015",
+        "positive-016",
+        "positive-017",
+        "positive-018",
+        "positive-019",
+        "positive-020"
+      ],
+      "projected_edge_count": 192,
+      "reachable_in_exact_graph": true,
+      "sha256": "e4a28b2900e3769602e700c3d474e5ac2147a1187ce80ef2f365a029abc5c220",
+      "signature": "b0(self)"
+    },
+    {
+      "arity": 0,
+      "immutable_url": "https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/barriers/Barrier.tla",
+      "line": 20,
+      "module": "Barrier",
+      "name": "b1",
+      "path": "tasks/reusable-thread-barrier-core/upstream/specifications/barriers/Barrier.tla",
+      "positive_trace_ids": [
+        "positive-002"
+      ],
+      "projected_edge_count": 1,
+      "reachable_in_exact_graph": true,
+      "sha256": "e4a28b2900e3769602e700c3d474e5ac2147a1187ce80ef2f365a029abc5c220",
+      "signature": "b1"
+    }
+  ],
+  "task_id": "reusable-thread-barrier-core"
+}

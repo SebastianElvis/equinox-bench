@@ -26,7 +26,7 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "734218e71be012fdc3c29699784a618800bfd6d9ad07dc255edc88849501a134",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": "high_confidence_declared_surface",
     "count": 1,
     "exclude_report": null,
@@ -34,7 +34,7 @@
     "excluded_task_ids": [],
     "explicit_task_ids": null,
     "frozen_input": "registry/declared-surface-spire-two-v5.json",
-    "frozen_input_sha256": "24914c7195d89a252028290f41d654f44b3fedeef0adc4faceff040fb4655195",
+    "frozen_input_sha256": "459a98c5967eb04042a7d99d1a97640ff72823c7c8d15c8fc67b7e27ed5a3ed8",
     "frozen_task_ids": [
       "spire-single-value-safety"
     ],
@@ -83,20 +83,20 @@
       "init_next_operator_evidence": {
         "configuration": null,
         "manifest": {
-          "path": "breadth-tasks/spire-single-value-safety/breadth-task.yaml",
-          "sha256": "7a98868f3a69ba156d38519543acabddc779a09e593a53d4f125bcfbaae47cdd"
+          "path": "tasks/spire-single-value-safety/task.yaml",
+          "sha256": "2a3c0c2702d6e775feb832fcc9b13c28540f10ff5ec6b4d499c8d95b9628f1de"
         },
         "mode": "source_grounded_sany_operator_export_v1",
         "module_closure": [
           {
             "bytes": 23649,
-            "local_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+            "local_path": "tasks/spire-single-value-safety/upstream/Spire.tla",
             "module": "Spire",
             "sha256": "367eab79eaca15fd9b629dd9f404cb3e6a3f0d1abd5e722387d5f512d20ed2ef"
           },
           {
             "bytes": 5098,
-            "local_path": "breadth-tasks/spire-single-value-safety/upstream/SpireSafe.tla",
+            "local_path": "tasks/spire-single-value-safety/upstream/SpireSafe.tla",
             "module": "SpireSafe",
             "sha256": "4e25407ec98520aef7294466a0214deb74bde5550298f5e7c0491b73462e91ef"
           }
@@ -126,7 +126,7 @@
         },
         "root": {
           "module": "SpireSafe",
-          "source_path": "breadth-tasks/spire-single-value-safety/upstream/SpireSafe.tla",
+          "source_path": "tasks/spire-single-value-safety/upstream/SpireSafe.tla",
           "source_sha256": "4e25407ec98520aef7294466a0214deb74bde5550298f5e7c0491b73462e91ef"
         },
         "state_variables": {
@@ -134,7 +134,7 @@
             {
               "declaration_line": 22,
               "declaration_module": "Spire",
-              "declaration_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+              "declaration_path": "tasks/spire-single-value-safety/upstream/Spire.tla",
               "declaration_sha256": "367eab79eaca15fd9b629dd9f404cb3e6a3f0d1abd5e722387d5f512d20ed2ef",
               "declaration_text": "VARIABLES msgs,         \\* `msgs' comprises the history of all messages sent by proposers and consenters",
               "export_path": [
@@ -149,7 +149,7 @@
             {
               "declaration_line": 22,
               "declaration_module": "Spire",
-              "declaration_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+              "declaration_path": "tasks/spire-single-value-safety/upstream/Spire.tla",
               "declaration_sha256": "367eab79eaca15fd9b629dd9f404cb3e6a3f0d1abd5e722387d5f512d20ed2ef",
               "declaration_text": "VARIABLES msgs,         \\* `msgs' comprises the history of all messages sent by proposers and consenters",
               "export_path": [
@@ -164,7 +164,7 @@
             {
               "declaration_line": 22,
               "declaration_module": "Spire",
-              "declaration_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+              "declaration_path": "tasks/spire-single-value-safety/upstream/Spire.tla",
               "declaration_sha256": "367eab79eaca15fd9b629dd9f404cb3e6a3f0d1abd5e722387d5f512d20ed2ef",
               "declaration_text": "VARIABLES msgs,         \\* `msgs' comprises the history of all messages sent by proposers and consenters",
               "export_path": [
@@ -179,7 +179,7 @@
             {
               "declaration_line": 22,
               "declaration_module": "Spire",
-              "declaration_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+              "declaration_path": "tasks/spire-single-value-safety/upstream/Spire.tla",
               "declaration_sha256": "367eab79eaca15fd9b629dd9f404cb3e6a3f0d1abd5e722387d5f512d20ed2ef",
               "declaration_text": "VARIABLES msgs,         \\* `msgs' comprises the history of all messages sent by proposers and consenters",
               "export_path": [
@@ -205,11 +205,11 @@
           "sany_class": "tla2sany.SANY"
         }
       },
-      "manifest_path": "breadth-tasks/spire-single-value-safety/breadth-task.yaml",
+      "manifest_path": "tasks/spire-single-value-safety/task.yaml",
       "module_name": "SpireSafe",
       "official_pass": null,
       "operator_export_candidate_rank": 2,
-      "package_path": "breadth-tasks/spire-single-value-safety",
+      "package_path": "tasks/spire-single-value-safety",
       "scope": {
         "constants_only": "CONSTANTS\n    None = \"none\"\n    Rounds <- FiniteRounds\n    Values = {x, y}\n    MaxRound = 3\n\n    (*****************************************************************************)\n    (* Varying combinations of consenters and quorums. Uncomment to size the     *)\n    (* model accordingly.                                                        *)\n    (*****************************************************************************)\n\n    \\* Consenters = {a, b, c, d, e}\n    \\* Quorums = {{a, b, c}, {a, b, d}, {a, b, e}, {a, c, d}, {a, c, e}, {a, d, e}, {b, c, d}, {b, c, e}, {b, d, e}, {c, d, e}}\n\n    \\* Consenters = {a, b, c, d}\n    \\* Quorums = {{a, b, c}, {a, b, d}, {a, c, d}, {b, c, d}}\n\n    Consenters = {a, b, c}\n    Quorums = {{a, b}, {b, c}, {a, c}}\n\n    \\* Consenters = {a, b}\n    \\* Quorums = {{a, b}}\n\n    \\* Consenters = {a}\n    \\* Quorums = {{a}}",
         "constants_only_sha256": "548c4e4f85d3dbfad07828c5707c4aad629b6640267f6f8ff12d93611a15bfbf",
@@ -221,7 +221,7 @@
       "semantic_equivalence_assessed": null,
       "semantic_pass": null,
       "source_bytes": 5098,
-      "source_path": "breadth-tasks/spire-single-value-safety/upstream/SpireSafe.tla",
+      "source_path": "tasks/spire-single-value-safety/upstream/SpireSafe.tla",
       "source_sha256": "4e25407ec98520aef7294466a0214deb74bde5550298f5e7c0491b73462e91ef",
       "task_id": "spire-single-value-safety",
       "toolchain": null,

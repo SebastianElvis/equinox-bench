@@ -50,6 +50,6 @@ def validate_artifact_provenance(
         "task_id": provenance.task_id,
         "derivation": provenance.derivation.value,
         "files_verified": len(files),
-        "breadth_ready": provenance.readiness.breadth.value == "ready",
+        "intake_ready": provenance.readiness.intake.value == "ready",
         "release_ready": provenance.readiness.release.value == "ready",
     }

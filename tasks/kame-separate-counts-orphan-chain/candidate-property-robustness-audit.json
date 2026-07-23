@@ -1,0 +1,252 @@
+{
+  "artifact_kind": "exact_source_candidate_property_robustness_audit",
+  "claims": {
+    "calibration_acceptance": null,
+    "official_pass": null
+  },
+  "diagnostic_only": true,
+  "execution": {
+    "docker_image_id": "sha256:2667fa12d449ebca0c926184920f705e5f8f6f4c51f7387e1c30dc179e34fc27",
+    "fp_index": 0,
+    "max_heap_gib": 12,
+    "network": "none",
+    "seed": 20260722,
+    "timeout_seconds_per_run": 120,
+    "tla_tools_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "tla_tools_version": "1.7.4",
+    "workers": 1
+  },
+  "inputs": {
+    "identity": {
+      "path": "tasks/kame-separate-counts-orphan-chain/exact-source-identity.json",
+      "sha256": "267827a42ee372de833570b698f42ffa0af6899ddeca1a7521a0343ca5a960a5"
+    },
+    "source": {
+      "path": "tasks/kame-separate-counts-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla",
+      "sha256": "767fa5d246c4eed2839acd9db0dc01942fa28d908a78ae5f0eef454a63f1594b"
+    },
+    "upstream_configs": {
+      "liveness": {
+        "immutable_url": "https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/tests/tlaplus/OrphanChain_pathB_live_mc.cfg",
+        "invariants": [
+          "TypeOK",
+          "Inv_NoBadRelease",
+          "Inv_NonEmptyHasRef"
+        ],
+        "path": "tasks/kame-separate-counts-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB_live_mc.cfg",
+        "properties": [
+          "Liveness"
+        ],
+        "sha256": "18d6daa4f983e7e44ce5cedb064df3dd8bbd6a7bf8ca8c483c0abb74bd1bd323",
+        "specification": "SpecLive"
+      },
+      "safety": {
+        "immutable_url": "https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/tests/tlaplus/OrphanChain_pathB_mc.cfg",
+        "invariants": [
+          "TypeOK",
+          "Inv_NoBadRelease",
+          "Inv_NonEmptyHasRef",
+          "Inv_NoDanglingNext",
+          "Inv_HeadAlive",
+          "Inv_ReleasedNoRefs",
+          "Inv_Acyclic"
+        ],
+        "path": "tasks/kame-separate-counts-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB_mc.cfg",
+        "properties": [],
+        "sha256": "8654fac2bec74624b8dcf6988cf3b1e5837ba918c168580cf4964c185127f234",
+        "specification": "Spec"
+      },
+      "unsafe_live_removal": {
+        "immutable_url": "https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/tests/tlaplus/OrphanChain_pathB_liveremoval_mc.cfg",
+        "invariants": [
+          "TypeOK",
+          "Inv_NoBadRelease"
+        ],
+        "path": "tasks/kame-separate-counts-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB_liveremoval_mc.cfg",
+        "properties": [],
+        "sha256": "92abbf3948e8bf0bf3f6348350f13d63e0d14dc411869d257dc65d169c2c9c89",
+        "specification": "Spec"
+      }
+    }
+  },
+  "limitations": {
+    "alternate_finite_scope_available_upstream": false,
+    "fairness_discrimination_complete": false,
+    "fairness_negative_control_available_upstream": false,
+    "mutant_gate_complete": false,
+    "required_retained_mutants": 12,
+    "retained_source_authored_mutants": 1,
+    "robustness_gate_complete": false
+  },
+  "official_pass": null,
+  "properties": {
+    "liveness": {
+      "configuration": "OrphanChain_pathB_live_mc.cfg",
+      "depth": 14,
+      "distinct_states": 1944,
+      "exit_code": 0,
+      "expected_outcome": "pass",
+      "result_digest": "sha256:46f8b1747e7ca074e4cd4a1d0db23686a9f02973689a603e948506bf0404f23a",
+      "states_generated": 7300,
+      "temporal_violation": false,
+      "verdict": "pass_exhausted",
+      "violated_invariant": null
+    },
+    "safety": {
+      "configuration": "OrphanChain_pathB_mc.cfg",
+      "depth": 14,
+      "distinct_states": 1944,
+      "exit_code": 0,
+      "expected_outcome": "pass",
+      "result_digest": "sha256:c9ac8fafbb6468a6b3d79a8e7fcfa3fadb32a0deb825aacabd272619aa8fbbd9",
+      "states_generated": 7300,
+      "temporal_violation": false,
+      "verdict": "pass_exhausted",
+      "violated_invariant": null
+    },
+    "unsafe_live_removal": {
+      "configuration": "OrphanChain_pathB_liveremoval_mc.cfg",
+      "depth": 4,
+      "distinct_states": 69,
+      "exit_code": 12,
+      "expected_outcome": "counterexample",
+      "result_digest": "sha256:aef35c36165c19f6023aa3837b79cc92e303ccfcf699f8e4cdacbcc94daa123d",
+      "states_generated": 115,
+      "temporal_violation": false,
+      "verdict": "expected_invariant_counterexample",
+      "violated_invariant": "Inv_NoBadRelease"
+    }
+  },
+  "robustness": {
+    "all_passed_with_identical_counts": true,
+    "alternate_upstream_finite_scope_available": false,
+    "kind": "abstract_node_model_value_permutation",
+    "permutations": [
+      {
+        "assignment": {
+          "N1": "n1",
+          "N2": "n2",
+          "N3": "n3"
+        },
+        "result": {
+          "configuration": "permutation-1.cfg",
+          "depth": 14,
+          "distinct_states": 1944,
+          "exit_code": 0,
+          "expected_outcome": "pass",
+          "result_digest": "sha256:9ae5e5b9240a3fd4155761ea2a5693ac4632282b98bc8de9d568895f69ef5d52",
+          "states_generated": 7300,
+          "temporal_violation": false,
+          "verdict": "pass_exhausted",
+          "violated_invariant": null
+        }
+      },
+      {
+        "assignment": {
+          "N1": "n1",
+          "N2": "n3",
+          "N3": "n2"
+        },
+        "result": {
+          "configuration": "permutation-2.cfg",
+          "depth": 14,
+          "distinct_states": 1944,
+          "exit_code": 0,
+          "expected_outcome": "pass",
+          "result_digest": "sha256:983dbb23c7c00bf2475291132131c4ee01d1c683121f579891d533eca065d8d8",
+          "states_generated": 7300,
+          "temporal_violation": false,
+          "verdict": "pass_exhausted",
+          "violated_invariant": null
+        }
+      },
+      {
+        "assignment": {
+          "N1": "n2",
+          "N2": "n1",
+          "N3": "n3"
+        },
+        "result": {
+          "configuration": "permutation-3.cfg",
+          "depth": 14,
+          "distinct_states": 1944,
+          "exit_code": 0,
+          "expected_outcome": "pass",
+          "result_digest": "sha256:f3b7cba75dd87a9b0d29818b233eb2ed56f87ca40a581e91e800c756bb168b83",
+          "states_generated": 7300,
+          "temporal_violation": false,
+          "verdict": "pass_exhausted",
+          "violated_invariant": null
+        }
+      },
+      {
+        "assignment": {
+          "N1": "n2",
+          "N2": "n3",
+          "N3": "n1"
+        },
+        "result": {
+          "configuration": "permutation-4.cfg",
+          "depth": 14,
+          "distinct_states": 1944,
+          "exit_code": 0,
+          "expected_outcome": "pass",
+          "result_digest": "sha256:586e55d9d257d824412e2cd00ba45b9bad8c08bf1cc6b17a6464aaed184338ec",
+          "states_generated": 7300,
+          "temporal_violation": false,
+          "verdict": "pass_exhausted",
+          "violated_invariant": null
+        }
+      },
+      {
+        "assignment": {
+          "N1": "n3",
+          "N2": "n1",
+          "N3": "n2"
+        },
+        "result": {
+          "configuration": "permutation-5.cfg",
+          "depth": 14,
+          "distinct_states": 1944,
+          "exit_code": 0,
+          "expected_outcome": "pass",
+          "result_digest": "sha256:91821b2249201e1b11a00202f53845b944d639de33efff525c745936b266b68e",
+          "states_generated": 7300,
+          "temporal_violation": false,
+          "verdict": "pass_exhausted",
+          "violated_invariant": null
+        }
+      },
+      {
+        "assignment": {
+          "N1": "n3",
+          "N2": "n2",
+          "N3": "n1"
+        },
+        "result": {
+          "configuration": "permutation-6.cfg",
+          "depth": 14,
+          "distinct_states": 1944,
+          "exit_code": 0,
+          "expected_outcome": "pass",
+          "result_digest": "sha256:b3e943b141e11dac1d4576eb92ba14e860245ae20e659b690127adf7bf02f614",
+          "states_generated": 7300,
+          "temporal_violation": false,
+          "verdict": "pass_exhausted",
+          "violated_invariant": null
+        }
+      }
+    ],
+    "tested_count": 6
+  },
+  "schema_version": "1.0",
+  "source_authored_negative_control": {
+    "config": "unsafe_live_removal",
+    "constant_change": {
+      "AllowLiveRemoval": true
+    },
+    "counts_as_retained_mutant": true,
+    "expected_and_observed": "Inv_NoBadRelease counterexample"
+  },
+  "task_id": "kame-separate-counts-orphan-chain"
+}

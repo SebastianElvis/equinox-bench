@@ -1,0 +1,70 @@
+schema_version: '0.1'
+artifact_kind: finite_evaluation_dossier
+task_id: cometbft-light-client-accountability
+evidence_files:
+- role: manifest
+  path: tasks/cometbft-light-client-accountability/task.yaml
+  sha256: 683eb41e2425df29c87051322bb0adcef5396fbb0ca03fc8fef5945ba204079f
+- role: prompt
+  path: tasks/cometbft-light-client-accountability/prompt.md
+  sha256: 95bb7980de185bb8bd882cfa1a2be649e0ebc8c380882a2339c9c8563aae5b69
+- role: root
+  path: tasks/cometbft-light-client-accountability/upstream/spec/light-client/accountability/TendermintAcc_004_draft.tla
+  sha256: fe9c920b7d909584182f582b6d701d410d7ef9a9104a7d33ec6e8925284e69a3
+- role: config
+  path: tasks/cometbft-light-client-accountability/upstream/spec/light-client/accountability/MC_n4_f1.tla
+  sha256: 41f548cae4e5a640cb6ca68124b8262d7b1b2244f6d260d3e3a99d771e767892
+evaluation:
+  configs:
+  - path: spec/light-client/accountability/MC_n4_f1.tla
+    sha256: 41f548cae4e5a640cb6ca68124b8262d7b1b2244f6d260d3e3a99d771e767892
+    entrypoint:
+      init: Init
+      constant_init: ConstInit
+      next: Next
+      checker: Apalache
+    constants:
+      Corr:
+      - c1
+      - c2
+      - c3
+      Faulty:
+      - f1
+      N: 4
+      T: 1
+      ValidValues:
+      - v0
+      - v1
+      InvalidValues:
+      - v2
+      MaxRound: 2
+      Proposer: nondeterministic function in Rounds -> AllProcs
+    invariants: []
+    properties: []
+    constraints:
+    - ConstInit
+    postconditions: []
+  expected_invariants: []
+  expected_properties: []
+  scope_evidence:
+    status: fixed_by_upstream_model_checker_module
+    model_checker_module: MC_n4_f1.tla
+    process_count: 4
+    correct_process_count: 3
+    faulty_process_count: 1
+    maximum_round: 2
+    note: ConstInit retains every finite proposer function; no concrete function was
+      invented.
+  runtime_evidence:
+    status: not_reported
+    details: The selected upstream files do not report runtime or explored-state counts
+      for MC_n4_f1.
+    sources_checked:
+    - tasks/cometbft-light-client-accountability/upstream/spec/light-client/accountability/MC_n4_f1.tla
+provenance:
+- label: Pinned CometBFT accountability model-checker wrapper
+  url: https://github.com/cometbft/cometbft/blob/8715446eae412602c6e5fccd96317452d2943929/spec/light-client/accountability/MC_n4_f1.tla
+  commit: 8715446eae412602c6e5fccd96317452d2943929
+limitations:
+- The wrapper requires Apalache constant initialization through ConstInit.
+- No runtime or semantic-equivalence claim is made by this dossier.

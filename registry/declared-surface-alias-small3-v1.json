@@ -26,7 +26,7 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "86365bcf4aa1c53b560dc8c48becf9479d7cac5b71340ecf1df6588b41892cea",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": null,
     "count": 3,
     "exclude_report": null,
@@ -82,7 +82,7 @@
               "module": "SASwap",
               "public_extends_closure": true,
               "source_line": 11,
-              "source_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
+              "source_path": "tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
               "source_text": "CONSTANT BLOCKS_PER_DAY"
             },
             "name": "BLOCKS_PER_DAY",
@@ -91,7 +91,7 @@
             "target_expression": "1",
             "target_line": 4,
             "target_module": "MC",
-            "target_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/MC.tla",
+            "target_path": "tasks/saswap-succinct-atomic-swap/upstream/MC.tla",
             "target_text": "const_BLOCKS_PER_DAY == 1"
           },
           {
@@ -104,7 +104,7 @@
               "module": "SASwap",
               "public_extends_closure": true,
               "source_line": 17,
-              "source_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
+              "source_path": "tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
               "source_text": "CONSTANT MAX_DAYS_STALLING"
             },
             "name": "MAX_DAYS_STALLING",
@@ -113,7 +113,7 @@
             "target_expression": "1",
             "target_line": 5,
             "target_module": "MC",
-            "target_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/MC.tla",
+            "target_path": "tasks/saswap-succinct-atomic-swap/upstream/MC.tla",
             "target_text": "const_MAX_DAYS_STALLING == 1"
           },
           {
@@ -126,7 +126,7 @@
               "module": "SASwap",
               "public_extends_closure": true,
               "source_line": 8,
-              "source_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
+              "source_path": "tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
               "source_text": "CONSTANT PARTICIPANTS_IRRATIONAL \\* Can participants act irrational ?"
             },
             "name": "PARTICIPANTS_IRRATIONAL",
@@ -135,7 +135,7 @@
             "target_expression": "FALSE",
             "target_line": 7,
             "target_module": "MC",
-            "target_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/MC.tla",
+            "target_path": "tasks/saswap-succinct-atomic-swap/upstream/MC.tla",
             "target_text": "const_PARTICIPANTS_IRRATIONAL == FALSE"
           },
           {
@@ -148,7 +148,7 @@
               "module": "SASwap",
               "public_extends_closure": true,
               "source_line": 23,
-              "source_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
+              "source_path": "tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
               "source_text": "CONSTANT STEALTHY_SEND_POSSIBLE"
             },
             "name": "STEALTHY_SEND_POSSIBLE",
@@ -157,14 +157,14 @@
             "target_expression": "FALSE",
             "target_line": 6,
             "target_module": "MC",
-            "target_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/MC.tla",
+            "target_path": "tasks/saswap-succinct-atomic-swap/upstream/MC.tla",
             "target_text": "const_STEALTHY_SEND_POSSIBLE == FALSE"
           },
           {
             "assigned_value": "blocks",
             "declaration_line": 31,
             "declaration_module": "SASwap",
-            "declaration_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
+            "declaration_path": "tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
             "declaration_text": "VARIABLE blocks            \\* <<{Tx, ...}, ...>>",
             "kind": "directly_extended_variable",
             "name": "blocks"
@@ -173,7 +173,7 @@
             "assigned_value": "mempool",
             "declaration_line": 33,
             "declaration_module": "SASwap",
-            "declaration_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
+            "declaration_path": "tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
             "declaration_text": "VARIABLE mempool           \\* {Tx, ...}",
             "kind": "directly_extended_variable",
             "name": "mempool"
@@ -182,7 +182,7 @@
             "assigned_value": "next_block",
             "declaration_line": 32,
             "declaration_module": "SASwap",
-            "declaration_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
+            "declaration_path": "tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
             "declaration_text": "VARIABLE next_block        \\* {Tx, ...}",
             "kind": "directly_extended_variable",
             "name": "next_block"
@@ -191,7 +191,7 @@
             "assigned_value": "per_block_enabled",
             "declaration_line": 36,
             "declaration_module": "SASwap",
-            "declaration_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
+            "declaration_path": "tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
             "declaration_text": "VARIABLE per_block_enabled \\* <<{Tx, ...}, ...>>",
             "kind": "directly_extended_variable",
             "name": "per_block_enabled"
@@ -200,7 +200,7 @@
             "assigned_value": "shared_knowledge",
             "declaration_line": 34,
             "declaration_module": "SASwap",
-            "declaration_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
+            "declaration_path": "tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
             "declaration_text": "VARIABLE shared_knowledge  \\* {Tx, ...}",
             "kind": "directly_extended_variable",
             "name": "shared_knowledge"
@@ -209,7 +209,7 @@
             "assigned_value": "signers_map",
             "declaration_line": 35,
             "declaration_module": "SASwap",
-            "declaration_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
+            "declaration_path": "tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
             "declaration_text": "VARIABLE signers_map       \\* [participant |-> {allowed_sig, ...}]",
             "kind": "directly_extended_variable",
             "name": "signers_map"
@@ -220,12 +220,12 @@
         "direct_local_modules": [
           {
             "module": "SASwap",
-            "source_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
+            "source_path": "tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
             "source_sha256": "056386b89951b437ccc197804c1162920cff7bc158baf755b2caec74843b6dbf"
           },
           {
             "module": "HyperProperties",
-            "source_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/HyperProperties.tla",
+            "source_path": "tasks/saswap-succinct-atomic-swap/upstream/HyperProperties.tla",
             "source_sha256": "a854223bf74ca09738228c4a705db5db09b3dce5a4ab76ff9d69568be0fe0495"
           }
         ],
@@ -233,17 +233,17 @@
         "reachable_extends_modules": [
           {
             "module": "MC",
-            "source_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/MC.tla",
+            "source_path": "tasks/saswap-succinct-atomic-swap/upstream/MC.tla",
             "source_sha256": "9cce1fa91fc6d093e51380233be4e578ad67afd65736ec37b95743986d2a2328"
           },
           {
             "module": "SASwap",
-            "source_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
+            "source_path": "tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
             "source_sha256": "056386b89951b437ccc197804c1162920cff7bc158baf755b2caec74843b6dbf"
           },
           {
             "module": "HyperProperties",
-            "source_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/HyperProperties.tla",
+            "source_path": "tasks/saswap-succinct-atomic-swap/upstream/HyperProperties.tla",
             "source_sha256": "a854223bf74ca09738228c4a705db5db09b3dce5a4ab76ff9d69568be0fe0495"
           }
         ],
@@ -253,14 +253,14 @@
               "kind": "EXTENDS",
               "module": "Sequences",
               "owner_module": "SASwap",
-              "owner_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
+              "owner_path": "tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
               "owner_sha256": "056386b89951b437ccc197804c1162920cff7bc158baf755b2caec74843b6dbf"
             },
             {
               "kind": "EXTENDS",
               "module": "FiniteSets",
               "owner_module": "SASwap",
-              "owner_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
+              "owner_path": "tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
               "owner_sha256": "056386b89951b437ccc197804c1162920cff7bc158baf755b2caec74843b6dbf"
             }
           ],
@@ -287,27 +287,27 @@
               "parameters": []
             }
           ],
-          "source_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/MC.tla",
+          "source_path": "tasks/saswap-succinct-atomic-swap/upstream/MC.tla",
           "source_sha256": "9cce1fa91fc6d093e51380233be4e578ad67afd65736ec37b95743986d2a2328"
         },
         "scanned_local_modules": [
           {
             "module": "HyperProperties",
-            "source_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/HyperProperties.tla",
+            "source_path": "tasks/saswap-succinct-atomic-swap/upstream/HyperProperties.tla",
             "source_sha256": "a854223bf74ca09738228c4a705db5db09b3dce5a4ab76ff9d69568be0fe0495"
           },
           {
             "module": "MC",
-            "source_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/MC.tla",
+            "source_path": "tasks/saswap-succinct-atomic-swap/upstream/MC.tla",
             "source_sha256": "9cce1fa91fc6d093e51380233be4e578ad67afd65736ec37b95743986d2a2328"
           },
           {
             "module": "SASwap",
-            "source_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
+            "source_path": "tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
             "source_sha256": "056386b89951b437ccc197804c1162920cff7bc158baf755b2caec74843b6dbf"
           }
         ],
-        "source_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/MC.tla",
+        "source_path": "tasks/saswap-succinct-atomic-swap/upstream/MC.tla",
         "source_sha256": "9cce1fa91fc6d093e51380233be4e578ad67afd65736ec37b95743986d2a2328"
       },
       "config_local_path": "upstream/SASwap.cfg",
@@ -339,19 +339,19 @@
         "module_closure": [
           {
             "bytes": 3283,
-            "local_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/HyperProperties.tla",
+            "local_path": "tasks/saswap-succinct-atomic-swap/upstream/HyperProperties.tla",
             "module": "HyperProperties",
             "sha256": "a854223bf74ca09738228c4a705db5db09b3dce5a4ab76ff9d69568be0fe0495"
           },
           {
             "bytes": 270,
-            "local_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/MC.tla",
+            "local_path": "tasks/saswap-succinct-atomic-swap/upstream/MC.tla",
             "module": "MC",
             "sha256": "9cce1fa91fc6d093e51380233be4e578ad67afd65736ec37b95743986d2a2328"
           },
           {
             "bytes": 29974,
-            "local_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
+            "local_path": "tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
             "module": "SASwap",
             "sha256": "056386b89951b437ccc197804c1162920cff7bc158baf755b2caec74843b6dbf"
           }
@@ -372,7 +372,7 @@
             ],
             "resolution": "reachable_unqualified_export",
             "source_line": 730,
-            "source_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
+            "source_path": "tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
             "source_sha256": "056386b89951b437ccc197804c1162920cff7bc158baf755b2caec74843b6dbf",
             "source_text": "Init =="
           },
@@ -391,14 +391,14 @@
             ],
             "resolution": "reachable_unqualified_export",
             "source_line": 739,
-            "source_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
+            "source_path": "tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
             "source_sha256": "056386b89951b437ccc197804c1162920cff7bc158baf755b2caec74843b6dbf",
             "source_text": "Next == \\/ /\\ ContractAction"
           }
         },
         "root": {
           "module": "MC",
-          "source_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/MC.tla",
+          "source_path": "tasks/saswap-succinct-atomic-swap/upstream/MC.tla",
           "source_sha256": "9cce1fa91fc6d093e51380233be4e578ad67afd65736ec37b95743986d2a2328"
         },
         "specification_definition": {
@@ -415,7 +415,7 @@
           "module": "SASwap",
           "name": "Spec",
           "resolution": "transitive_unqualified_export",
-          "source_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
+          "source_path": "tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
           "source_sha256": "056386b89951b437ccc197804c1162920cff7bc158baf755b2caec74843b6dbf",
           "text": "Spec == Init /\\ [][Next]_fullState /\\ WF_fullState(Next)"
         },
@@ -424,7 +424,7 @@
             {
               "declaration_line": 31,
               "declaration_module": "SASwap",
-              "declaration_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
+              "declaration_path": "tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
               "declaration_sha256": "056386b89951b437ccc197804c1162920cff7bc158baf755b2caec74843b6dbf",
               "declaration_text": "VARIABLE blocks            \\* <<{Tx, ...}, ...>>",
               "export_path": [
@@ -439,7 +439,7 @@
             {
               "declaration_line": 32,
               "declaration_module": "SASwap",
-              "declaration_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
+              "declaration_path": "tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
               "declaration_sha256": "056386b89951b437ccc197804c1162920cff7bc158baf755b2caec74843b6dbf",
               "declaration_text": "VARIABLE next_block        \\* {Tx, ...}",
               "export_path": [
@@ -454,7 +454,7 @@
             {
               "declaration_line": 33,
               "declaration_module": "SASwap",
-              "declaration_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
+              "declaration_path": "tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
               "declaration_sha256": "056386b89951b437ccc197804c1162920cff7bc158baf755b2caec74843b6dbf",
               "declaration_text": "VARIABLE mempool           \\* {Tx, ...}",
               "export_path": [
@@ -469,7 +469,7 @@
             {
               "declaration_line": 34,
               "declaration_module": "SASwap",
-              "declaration_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
+              "declaration_path": "tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
               "declaration_sha256": "056386b89951b437ccc197804c1162920cff7bc158baf755b2caec74843b6dbf",
               "declaration_text": "VARIABLE shared_knowledge  \\* {Tx, ...}",
               "export_path": [
@@ -484,7 +484,7 @@
             {
               "declaration_line": 35,
               "declaration_module": "SASwap",
-              "declaration_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
+              "declaration_path": "tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
               "declaration_sha256": "056386b89951b437ccc197804c1162920cff7bc158baf755b2caec74843b6dbf",
               "declaration_text": "VARIABLE signers_map       \\* [participant |-> {allowed_sig, ...}]",
               "export_path": [
@@ -499,7 +499,7 @@
             {
               "declaration_line": 36,
               "declaration_module": "SASwap",
-              "declaration_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
+              "declaration_path": "tasks/saswap-succinct-atomic-swap/upstream/SASwap.tla",
               "declaration_sha256": "056386b89951b437ccc197804c1162920cff7bc158baf755b2caec74843b6dbf",
               "declaration_text": "VARIABLE per_block_enabled \\* <<{Tx, ...}, ...>>",
               "export_path": [
@@ -584,7 +584,7 @@
         "signers_map": "signers_map"
       },
       "init_next_operator_evidence": null,
-      "manifest_path": "breadth-tasks/saswap-succinct-atomic-swap/breadth-task.yaml",
+      "manifest_path": "tasks/saswap-succinct-atomic-swap/task.yaml",
       "module_name": "MC",
       "module_scoped_operator_overrides": {},
       "nullary_operator_overrides": {},
@@ -596,7 +596,7 @@
       "oracle_next_operator_path": [
         "Next"
       ],
-      "package_path": "breadth-tasks/saswap-succinct-atomic-swap",
+      "package_path": "tasks/saswap-succinct-atomic-swap",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n    BLOCKS_PER_DAY <- const_BLOCKS_PER_DAY\n    MAX_DAYS_STALLING <- const_MAX_DAYS_STALLING\n    STEALTHY_SEND_POSSIBLE <- const_STEALTHY_SEND_POSSIBLE\n    PARTICIPANTS_IRRATIONAL <- const_PARTICIPANTS_IRRATIONAL",
@@ -609,7 +609,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 270,
-      "source_path": "breadth-tasks/saswap-succinct-atomic-swap/upstream/MC.tla",
+      "source_path": "tasks/saswap-succinct-atomic-swap/upstream/MC.tla",
       "source_sha256": "9cce1fa91fc6d093e51380233be4e578ad67afd65736ec37b95743986d2a2328",
       "surface_audit_evidence": {
         "classification": "empty_top_level_surface",
@@ -653,7 +653,7 @@
             "config_text": "Clients = {c1,c2,c3}",
             "declaration_line": 17,
             "declaration_module": "SchedulingAllocator",
-            "declaration_path": "breadth-tasks/resource-allocator-refinement/upstream/specifications/allocator/SchedulingAllocator.tla",
+            "declaration_path": "tasks/resource-allocator-refinement/upstream/specifications/allocator/SchedulingAllocator.tla",
             "declaration_text": "CONSTANTS",
             "kind": "directly_extended_constant",
             "name": "Clients"
@@ -664,7 +664,7 @@
             "config_text": "Resources = {r1,r2}",
             "declaration_line": 17,
             "declaration_module": "SchedulingAllocator",
-            "declaration_path": "breadth-tasks/resource-allocator-refinement/upstream/specifications/allocator/SchedulingAllocator.tla",
+            "declaration_path": "tasks/resource-allocator-refinement/upstream/specifications/allocator/SchedulingAllocator.tla",
             "declaration_text": "CONSTANTS",
             "kind": "directly_extended_constant",
             "name": "Resources"
@@ -673,7 +673,7 @@
             "assigned_value": "alloc",
             "declaration_line": 24,
             "declaration_module": "SchedulingAllocator",
-            "declaration_path": "breadth-tasks/resource-allocator-refinement/upstream/specifications/allocator/SchedulingAllocator.tla",
+            "declaration_path": "tasks/resource-allocator-refinement/upstream/specifications/allocator/SchedulingAllocator.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "alloc"
@@ -682,7 +682,7 @@
             "assigned_value": "sched",
             "declaration_line": 24,
             "declaration_module": "SchedulingAllocator",
-            "declaration_path": "breadth-tasks/resource-allocator-refinement/upstream/specifications/allocator/SchedulingAllocator.tla",
+            "declaration_path": "tasks/resource-allocator-refinement/upstream/specifications/allocator/SchedulingAllocator.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "sched"
@@ -691,7 +691,7 @@
             "assigned_value": "unsat",
             "declaration_line": 24,
             "declaration_module": "SchedulingAllocator",
-            "declaration_path": "breadth-tasks/resource-allocator-refinement/upstream/specifications/allocator/SchedulingAllocator.tla",
+            "declaration_path": "tasks/resource-allocator-refinement/upstream/specifications/allocator/SchedulingAllocator.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "unsat"
@@ -702,7 +702,7 @@
         "direct_local_modules": [
           {
             "module": "SchedulingAllocator",
-            "source_path": "breadth-tasks/resource-allocator-refinement/upstream/specifications/allocator/SchedulingAllocator.tla",
+            "source_path": "tasks/resource-allocator-refinement/upstream/specifications/allocator/SchedulingAllocator.tla",
             "source_sha256": "2079cbb8770147eff672f1f3fddd759064e63c0e2c31bfa6a08de57d2d3bac79"
           }
         ],
@@ -710,33 +710,33 @@
         "reachable_extends_modules": [
           {
             "module": "AllocatorRefinement",
-            "source_path": "breadth-tasks/resource-allocator-refinement/upstream/specifications/allocator/AllocatorRefinement.tla",
+            "source_path": "tasks/resource-allocator-refinement/upstream/specifications/allocator/AllocatorRefinement.tla",
             "source_sha256": "7c3900880a1a6235440d37818e43e9a2d818af4645b2bca1964a144adc95fb74"
           },
           {
             "module": "SchedulingAllocator",
-            "source_path": "breadth-tasks/resource-allocator-refinement/upstream/specifications/allocator/SchedulingAllocator.tla",
+            "source_path": "tasks/resource-allocator-refinement/upstream/specifications/allocator/SchedulingAllocator.tla",
             "source_sha256": "2079cbb8770147eff672f1f3fddd759064e63c0e2c31bfa6a08de57d2d3bac79"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "AllocatorRefinement",
-            "source_path": "breadth-tasks/resource-allocator-refinement/upstream/specifications/allocator/AllocatorRefinement.tla",
+            "source_path": "tasks/resource-allocator-refinement/upstream/specifications/allocator/AllocatorRefinement.tla",
             "source_sha256": "7c3900880a1a6235440d37818e43e9a2d818af4645b2bca1964a144adc95fb74"
           },
           {
             "module": "SchedulingAllocator",
-            "source_path": "breadth-tasks/resource-allocator-refinement/upstream/specifications/allocator/SchedulingAllocator.tla",
+            "source_path": "tasks/resource-allocator-refinement/upstream/specifications/allocator/SchedulingAllocator.tla",
             "source_sha256": "2079cbb8770147eff672f1f3fddd759064e63c0e2c31bfa6a08de57d2d3bac79"
           },
           {
             "module": "SimpleAllocator",
-            "source_path": "breadth-tasks/resource-allocator-refinement/upstream/specifications/allocator/SimpleAllocator.tla",
+            "source_path": "tasks/resource-allocator-refinement/upstream/specifications/allocator/SimpleAllocator.tla",
             "source_sha256": "39180889fb44ea7cbba47e97c2fa727a54c43f8f7ff983caf61d67eb0a2db0e3"
           }
         ],
-        "source_path": "breadth-tasks/resource-allocator-refinement/upstream/specifications/allocator/AllocatorRefinement.tla",
+        "source_path": "tasks/resource-allocator-refinement/upstream/specifications/allocator/AllocatorRefinement.tla",
         "source_sha256": "7c3900880a1a6235440d37818e43e9a2d818af4645b2bca1964a144adc95fb74"
       },
       "config_local_path": "upstream/specifications/allocator/AllocatorRefinement.cfg",
@@ -763,19 +763,19 @@
         "module_closure": [
           {
             "bytes": 506,
-            "local_path": "breadth-tasks/resource-allocator-refinement/upstream/specifications/allocator/AllocatorRefinement.tla",
+            "local_path": "tasks/resource-allocator-refinement/upstream/specifications/allocator/AllocatorRefinement.tla",
             "module": "AllocatorRefinement",
             "sha256": "7c3900880a1a6235440d37818e43e9a2d818af4645b2bca1964a144adc95fb74"
           },
           {
             "bytes": 7301,
-            "local_path": "breadth-tasks/resource-allocator-refinement/upstream/specifications/allocator/SchedulingAllocator.tla",
+            "local_path": "tasks/resource-allocator-refinement/upstream/specifications/allocator/SchedulingAllocator.tla",
             "module": "SchedulingAllocator",
             "sha256": "2079cbb8770147eff672f1f3fddd759064e63c0e2c31bfa6a08de57d2d3bac79"
           },
           {
             "bytes": 4494,
-            "local_path": "breadth-tasks/resource-allocator-refinement/upstream/specifications/allocator/SimpleAllocator.tla",
+            "local_path": "tasks/resource-allocator-refinement/upstream/specifications/allocator/SimpleAllocator.tla",
             "module": "SimpleAllocator",
             "sha256": "39180889fb44ea7cbba47e97c2fa727a54c43f8f7ff983caf61d67eb0a2db0e3"
           }
@@ -796,7 +796,7 @@
             ],
             "resolution": "reachable_unqualified_export",
             "source_line": 60,
-            "source_path": "breadth-tasks/resource-allocator-refinement/upstream/specifications/allocator/SchedulingAllocator.tla",
+            "source_path": "tasks/resource-allocator-refinement/upstream/specifications/allocator/SchedulingAllocator.tla",
             "source_sha256": "2079cbb8770147eff672f1f3fddd759064e63c0e2c31bfa6a08de57d2d3bac79",
             "source_text": "Init =="
           },
@@ -815,14 +815,14 @@
             ],
             "resolution": "reachable_unqualified_export",
             "source_line": 102,
-            "source_path": "breadth-tasks/resource-allocator-refinement/upstream/specifications/allocator/SchedulingAllocator.tla",
+            "source_path": "tasks/resource-allocator-refinement/upstream/specifications/allocator/SchedulingAllocator.tla",
             "source_sha256": "2079cbb8770147eff672f1f3fddd759064e63c0e2c31bfa6a08de57d2d3bac79",
             "source_text": "Next =="
           }
         },
         "root": {
           "module": "AllocatorRefinement",
-          "source_path": "breadth-tasks/resource-allocator-refinement/upstream/specifications/allocator/AllocatorRefinement.tla",
+          "source_path": "tasks/resource-allocator-refinement/upstream/specifications/allocator/AllocatorRefinement.tla",
           "source_sha256": "7c3900880a1a6235440d37818e43e9a2d818af4645b2bca1964a144adc95fb74"
         },
         "specification_definition": {
@@ -839,7 +839,7 @@
           "module": "SchedulingAllocator",
           "name": "Allocator",
           "resolution": "transitive_unqualified_export",
-          "source_path": "breadth-tasks/resource-allocator-refinement/upstream/specifications/allocator/SchedulingAllocator.tla",
+          "source_path": "tasks/resource-allocator-refinement/upstream/specifications/allocator/SchedulingAllocator.tla",
           "source_sha256": "2079cbb8770147eff672f1f3fddd759064e63c0e2c31bfa6a08de57d2d3bac79",
           "text": "Allocator == Init /\\ [][Next]_vars /\\ Liveness"
         },
@@ -848,7 +848,7 @@
             {
               "declaration_line": 24,
               "declaration_module": "SchedulingAllocator",
-              "declaration_path": "breadth-tasks/resource-allocator-refinement/upstream/specifications/allocator/SchedulingAllocator.tla",
+              "declaration_path": "tasks/resource-allocator-refinement/upstream/specifications/allocator/SchedulingAllocator.tla",
               "declaration_sha256": "2079cbb8770147eff672f1f3fddd759064e63c0e2c31bfa6a08de57d2d3bac79",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -863,7 +863,7 @@
             {
               "declaration_line": 24,
               "declaration_module": "SchedulingAllocator",
-              "declaration_path": "breadth-tasks/resource-allocator-refinement/upstream/specifications/allocator/SchedulingAllocator.tla",
+              "declaration_path": "tasks/resource-allocator-refinement/upstream/specifications/allocator/SchedulingAllocator.tla",
               "declaration_sha256": "2079cbb8770147eff672f1f3fddd759064e63c0e2c31bfa6a08de57d2d3bac79",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -878,7 +878,7 @@
             {
               "declaration_line": 24,
               "declaration_module": "SchedulingAllocator",
-              "declaration_path": "breadth-tasks/resource-allocator-refinement/upstream/specifications/allocator/SchedulingAllocator.tla",
+              "declaration_path": "tasks/resource-allocator-refinement/upstream/specifications/allocator/SchedulingAllocator.tla",
               "declaration_sha256": "2079cbb8770147eff672f1f3fddd759064e63c0e2c31bfa6a08de57d2d3bac79",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -942,7 +942,7 @@
         "unsat": "unsat"
       },
       "init_next_operator_evidence": null,
-      "manifest_path": "breadth-tasks/resource-allocator-refinement/breadth-task.yaml",
+      "manifest_path": "tasks/resource-allocator-refinement/task.yaml",
       "module_name": "AllocatorRefinement",
       "module_scoped_operator_overrides": {},
       "nullary_operator_overrides": {},
@@ -954,7 +954,7 @@
       "oracle_next_operator_path": [
         "Next"
       ],
-      "package_path": "breadth-tasks/resource-allocator-refinement",
+      "package_path": "tasks/resource-allocator-refinement",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANT\n  Clients = {c1,c2,c3}\n  Resources = {r1,r2}",
@@ -967,7 +967,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 506,
-      "source_path": "breadth-tasks/resource-allocator-refinement/upstream/specifications/allocator/AllocatorRefinement.tla",
+      "source_path": "tasks/resource-allocator-refinement/upstream/specifications/allocator/AllocatorRefinement.tla",
       "source_sha256": "7c3900880a1a6235440d37818e43e9a2d818af4645b2bca1964a144adc95fb74",
       "surface_audit_evidence": {
         "classification": "empty_top_level_surface",
@@ -1008,7 +1008,7 @@
             "config_text": "abort = abort",
             "declaration_line": 19,
             "declaration_module": "ACP_SB",
-            "declaration_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_SB.tla",
+            "declaration_path": "tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_SB.tla",
             "declaration_text": "CONSTANTS",
             "kind": "directly_extended_constant",
             "name": "abort"
@@ -1019,7 +1019,7 @@
             "config_text": "commit = commit",
             "declaration_line": 19,
             "declaration_module": "ACP_SB",
-            "declaration_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_SB.tla",
+            "declaration_path": "tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_SB.tla",
             "declaration_text": "CONSTANTS",
             "kind": "directly_extended_constant",
             "name": "commit"
@@ -1030,7 +1030,7 @@
             "config_text": "no = no",
             "declaration_line": 19,
             "declaration_module": "ACP_SB",
-            "declaration_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_SB.tla",
+            "declaration_path": "tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_SB.tla",
             "declaration_text": "CONSTANTS",
             "kind": "directly_extended_constant",
             "name": "no"
@@ -1041,7 +1041,7 @@
             "config_text": "notsent = notsent",
             "declaration_line": 19,
             "declaration_module": "ACP_SB",
-            "declaration_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_SB.tla",
+            "declaration_path": "tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_SB.tla",
             "declaration_text": "CONSTANTS",
             "kind": "directly_extended_constant",
             "name": "notsent"
@@ -1052,7 +1052,7 @@
             "config_text": "participants = { p0, p1 }",
             "declaration_line": 19,
             "declaration_module": "ACP_SB",
-            "declaration_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_SB.tla",
+            "declaration_path": "tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_SB.tla",
             "declaration_text": "CONSTANTS",
             "kind": "directly_extended_constant",
             "name": "participants"
@@ -1063,7 +1063,7 @@
             "config_text": "undecided = undecided",
             "declaration_line": 19,
             "declaration_module": "ACP_SB",
-            "declaration_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_SB.tla",
+            "declaration_path": "tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_SB.tla",
             "declaration_text": "CONSTANTS",
             "kind": "directly_extended_constant",
             "name": "undecided"
@@ -1074,7 +1074,7 @@
             "config_text": "waiting = waiting",
             "declaration_line": 19,
             "declaration_module": "ACP_SB",
-            "declaration_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_SB.tla",
+            "declaration_path": "tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_SB.tla",
             "declaration_text": "CONSTANTS",
             "kind": "directly_extended_constant",
             "name": "waiting"
@@ -1085,7 +1085,7 @@
             "config_text": "yes = yes",
             "declaration_line": 19,
             "declaration_module": "ACP_SB",
-            "declaration_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_SB.tla",
+            "declaration_path": "tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_SB.tla",
             "declaration_text": "CONSTANTS",
             "kind": "directly_extended_constant",
             "name": "yes"
@@ -1094,7 +1094,7 @@
             "assigned_value": "coordinator",
             "declaration_line": 26,
             "declaration_module": "ACP_SB",
-            "declaration_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_SB.tla",
+            "declaration_path": "tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_SB.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "coordinator"
@@ -1103,7 +1103,7 @@
             "assigned_value": "participant",
             "declaration_line": 26,
             "declaration_module": "ACP_SB",
-            "declaration_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_SB.tla",
+            "declaration_path": "tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_SB.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "participant"
@@ -1114,12 +1114,12 @@
         "direct_local_modules": [
           {
             "module": "ACP_NB",
-            "source_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB.tla",
+            "source_path": "tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB.tla",
             "source_sha256": "0ef793affa1b0356021e7d512a37e0e0ef4f1e2de24b0dbfc3154b41dfbf3b22"
           },
           {
             "module": "ACP_SB",
-            "source_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_SB.tla",
+            "source_path": "tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_SB.tla",
             "source_sha256": "a62fedef4725c150efd03f5a864bb607f2f3960686b518792144e1d781c6de89"
           }
         ],
@@ -1127,38 +1127,38 @@
         "reachable_extends_modules": [
           {
             "module": "ACP_NB_TLC",
-            "source_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB_TLC.tla",
+            "source_path": "tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB_TLC.tla",
             "source_sha256": "f6b1fa054abc998a6601064d7339bdaeb9ce2f3825410ea068227db7122ecc43"
           },
           {
             "module": "ACP_NB",
-            "source_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB.tla",
+            "source_path": "tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB.tla",
             "source_sha256": "0ef793affa1b0356021e7d512a37e0e0ef4f1e2de24b0dbfc3154b41dfbf3b22"
           },
           {
             "module": "ACP_SB",
-            "source_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_SB.tla",
+            "source_path": "tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_SB.tla",
             "source_sha256": "a62fedef4725c150efd03f5a864bb607f2f3960686b518792144e1d781c6de89"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "ACP_NB",
-            "source_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB.tla",
+            "source_path": "tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB.tla",
             "source_sha256": "0ef793affa1b0356021e7d512a37e0e0ef4f1e2de24b0dbfc3154b41dfbf3b22"
           },
           {
             "module": "ACP_NB_TLC",
-            "source_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB_TLC.tla",
+            "source_path": "tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB_TLC.tla",
             "source_sha256": "f6b1fa054abc998a6601064d7339bdaeb9ce2f3825410ea068227db7122ecc43"
           },
           {
             "module": "ACP_SB",
-            "source_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_SB.tla",
+            "source_path": "tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_SB.tla",
             "source_sha256": "a62fedef4725c150efd03f5a864bb607f2f3960686b518792144e1d781c6de89"
           }
         ],
-        "source_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB_TLC.tla",
+        "source_path": "tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB_TLC.tla",
         "source_sha256": "f6b1fa054abc998a6601064d7339bdaeb9ce2f3825410ea068227db7122ecc43"
       },
       "config_local_path": "upstream/specifications/acp/ACP_NB_TLC.cfg",
@@ -1185,19 +1185,19 @@
         "module_closure": [
           {
             "bytes": 7253,
-            "local_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB.tla",
+            "local_path": "tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB.tla",
             "module": "ACP_NB",
             "sha256": "0ef793affa1b0356021e7d512a37e0e0ef4f1e2de24b0dbfc3154b41dfbf3b22"
           },
           {
             "bytes": 727,
-            "local_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB_TLC.tla",
+            "local_path": "tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB_TLC.tla",
             "module": "ACP_NB_TLC",
             "sha256": "f6b1fa054abc998a6601064d7339bdaeb9ce2f3825410ea068227db7122ecc43"
           },
           {
             "bytes": 14652,
-            "local_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_SB.tla",
+            "local_path": "tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_SB.tla",
             "module": "ACP_SB",
             "sha256": "a62fedef4725c150efd03f5a864bb607f2f3960686b518792144e1d781c6de89"
           }
@@ -1218,7 +1218,7 @@
             ],
             "resolution": "reachable_unqualified_export",
             "source_line": 47,
-            "source_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB.tla",
+            "source_path": "tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB.tla",
             "source_sha256": "0ef793affa1b0356021e7d512a37e0e0ef4f1e2de24b0dbfc3154b41dfbf3b22",
             "source_text": "InitNB == InitParticipantNB /\\ InitCoordinator"
           },
@@ -1237,14 +1237,14 @@
             ],
             "resolution": "reachable_unqualified_export",
             "source_line": 158,
-            "source_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB.tla",
+            "source_path": "tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB.tla",
             "source_sha256": "0ef793affa1b0356021e7d512a37e0e0ef4f1e2de24b0dbfc3154b41dfbf3b22",
             "source_text": "progNNB == parProgNNB \\/ coordProgN"
           }
         },
         "root": {
           "module": "ACP_NB_TLC",
-          "source_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB_TLC.tla",
+          "source_path": "tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB_TLC.tla",
           "source_sha256": "f6b1fa054abc998a6601064d7339bdaeb9ce2f3825410ea068227db7122ecc43"
         },
         "specification_definition": {
@@ -1261,7 +1261,7 @@
           "module": "ACP_NB",
           "name": "SpecNB",
           "resolution": "transitive_unqualified_export",
-          "source_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB.tla",
+          "source_path": "tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB.tla",
           "source_sha256": "0ef793affa1b0356021e7d512a37e0e0ef4f1e2de24b0dbfc3154b41dfbf3b22",
           "text": "SpecNB == InitNB /\\ [][progNNB]_<<coordinator, participant>> /\\ fairnessNB"
         },
@@ -1270,7 +1270,7 @@
             {
               "declaration_line": 26,
               "declaration_module": "ACP_SB",
-              "declaration_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_SB.tla",
+              "declaration_path": "tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_SB.tla",
               "declaration_sha256": "a62fedef4725c150efd03f5a864bb607f2f3960686b518792144e1d781c6de89",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -1290,7 +1290,7 @@
             {
               "declaration_line": 26,
               "declaration_module": "ACP_SB",
-              "declaration_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_SB.tla",
+              "declaration_path": "tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_SB.tla",
               "declaration_sha256": "a62fedef4725c150efd03f5a864bb607f2f3960686b518792144e1d781c6de89",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -1369,7 +1369,7 @@
         "participant": "participant"
       },
       "init_next_operator_evidence": null,
-      "manifest_path": "breadth-tasks/nonblocking-atomic-commit/breadth-task.yaml",
+      "manifest_path": "tasks/nonblocking-atomic-commit/task.yaml",
       "module_name": "ACP_NB_TLC",
       "module_scoped_operator_overrides": {},
       "nullary_operator_overrides": {},
@@ -1381,7 +1381,7 @@
       "oracle_next_operator_path": [
         "progNNB"
       ],
-      "package_path": "breadth-tasks/nonblocking-atomic-commit",
+      "package_path": "tasks/nonblocking-atomic-commit",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n  participants = { p0, p1 }\n\n  waiting = waiting\n  notsent = notsent\n  undecided = undecided\n  commit = commit\n  abort = abort\n  yes = yes\n  no = no",
@@ -1394,7 +1394,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 727,
-      "source_path": "breadth-tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB_TLC.tla",
+      "source_path": "tasks/nonblocking-atomic-commit/upstream/specifications/acp/ACP_NB_TLC.tla",
       "source_sha256": "f6b1fa054abc998a6601064d7339bdaeb9ce2f3825410ea068227db7122ecc43",
       "surface_audit_evidence": {
         "classification": "empty_top_level_surface",

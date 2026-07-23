@@ -23,14 +23,14 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "a9dcbff1937f136cdd1a3aa0ab5df11942a8180b8daf13f0d79c09f74cb2282d",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": "high_confidence_declared_surface",
     "count": 1,
     "exclude_report": null,
     "exclude_report_sha256": null,
     "excluded_task_ids": [],
     "frozen_input": "registry/declared-surface-broad-paxos-unbound-v1.json",
-    "frozen_input_sha256": "fe73f0aa3aef0592f96b416dbe87c32efc55175903ce324c0b067e0b7f695bd9",
+    "frozen_input_sha256": "57c913fc79acb95935bf66d33bce583e7d760b53745461a8f1823f7775484d0d",
     "frozen_task_ids": [
       "paxos-model-checker"
     ],
@@ -68,7 +68,7 @@
               "module": "Paxos",
               "public_extends_closure": true,
               "source_line": 11,
-              "source_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
+              "source_path": "tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
               "source_text": "CONSTANT Value, Acceptor, Quorum"
             },
             "name": "Acceptor",
@@ -77,7 +77,7 @@
             "target_expression": "{a1}",
             "target_line": 7,
             "target_module": "MCPaxos",
-            "target_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/MCPaxos.tla",
+            "target_path": "tasks/paxos-model-checker/upstream/specifications/Paxos/MCPaxos.tla",
             "target_text": "MCAcceptor == {a1} \\* {a1, a2, a3}"
           },
           {
@@ -89,7 +89,7 @@
               "kind": "reachable_operator_definition",
               "module": "Paxos",
               "source_line": 16,
-              "source_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
+              "source_path": "tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
               "source_text": "Ballot ==  Nat"
             },
             "name": "Ballot",
@@ -98,7 +98,7 @@
             "target_expression": "0..MCMaxBallot",
             "target_line": 11,
             "target_module": "MCPaxos",
-            "target_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/MCPaxos.tla",
+            "target_path": "tasks/paxos-model-checker/upstream/specifications/Paxos/MCPaxos.tla",
             "target_text": "MCBallot == 0..MCMaxBallot"
           },
           {
@@ -107,7 +107,7 @@
             "config_text": "None     =  None",
             "declaration_line": 18,
             "declaration_module": "Paxos",
-            "declaration_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
+            "declaration_path": "tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
             "declaration_text": "None == CHOOSE v : v \\notin Value",
             "kind": "exported_nullary_operator_override",
             "name": "None",
@@ -125,7 +125,7 @@
               "module": "Paxos",
               "public_extends_closure": true,
               "source_line": 11,
-              "source_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
+              "source_path": "tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
               "source_text": "CONSTANT Value, Acceptor, Quorum"
             },
             "name": "Quorum",
@@ -134,7 +134,7 @@
             "target_expression": "{{a1}}",
             "target_line": 9,
             "target_module": "MCPaxos",
-            "target_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/MCPaxos.tla",
+            "target_path": "tasks/paxos-model-checker/upstream/specifications/Paxos/MCPaxos.tla",
             "target_text": "MCQuorum == {{a1}} \\* {{a1, a2}, {a1, a3}, {a2, a3}}"
           },
           {
@@ -148,7 +148,7 @@
               "module": "Paxos",
               "public_extends_closure": true,
               "source_line": 11,
-              "source_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
+              "source_path": "tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
               "source_text": "CONSTANT Value, Acceptor, Quorum"
             },
             "name": "Value",
@@ -157,14 +157,14 @@
             "target_expression": "{v1}",
             "target_line": 8,
             "target_module": "MCPaxos",
-            "target_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/MCPaxos.tla",
+            "target_path": "tasks/paxos-model-checker/upstream/specifications/Paxos/MCPaxos.tla",
             "target_text": "MCValue    == {v1} \\* {v1, v2}"
           },
           {
             "assigned_value": "maxBal",
             "declaration_line": 34,
             "declaration_module": "Paxos",
-            "declaration_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
+            "declaration_path": "tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
             "declaration_text": "VARIABLE maxBal,",
             "kind": "directly_extended_variable",
             "name": "maxBal"
@@ -173,7 +173,7 @@
             "assigned_value": "maxVBal",
             "declaration_line": 34,
             "declaration_module": "Paxos",
-            "declaration_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
+            "declaration_path": "tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
             "declaration_text": "VARIABLE maxBal,",
             "kind": "directly_extended_variable",
             "name": "maxVBal"
@@ -182,7 +182,7 @@
             "assigned_value": "maxVal",
             "declaration_line": 34,
             "declaration_module": "Paxos",
-            "declaration_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
+            "declaration_path": "tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
             "declaration_text": "VARIABLE maxBal,",
             "kind": "directly_extended_variable",
             "name": "maxVal"
@@ -191,7 +191,7 @@
             "assigned_value": "msgs",
             "declaration_line": 34,
             "declaration_module": "Paxos",
-            "declaration_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
+            "declaration_path": "tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
             "declaration_text": "VARIABLE maxBal,",
             "kind": "directly_extended_variable",
             "name": "msgs"
@@ -202,7 +202,7 @@
         "direct_local_modules": [
           {
             "module": "Paxos",
-            "source_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
+            "source_path": "tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
             "source_sha256": "cda7cef60840dd587f317de41ed25abaaa828f988a51a0b9c502ea6b4e4c0db0"
           }
         ],
@@ -217,7 +217,7 @@
               "instantiated_module": "Voting",
               "owner_module": "Paxos",
               "source_line": 195,
-              "source_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
+              "source_path": "tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
               "source_sha256": "cda7cef60840dd587f317de41ed25abaaa828f988a51a0b9c502ea6b4e4c0db0",
               "source_text": "V == INSTANCE Voting"
             },
@@ -229,12 +229,12 @@
         "reachable_extends_modules": [
           {
             "module": "MCPaxos",
-            "source_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/MCPaxos.tla",
+            "source_path": "tasks/paxos-model-checker/upstream/specifications/Paxos/MCPaxos.tla",
             "source_sha256": "4bfd984ceba025ea50abeda3a54ea74acb7dbba3380c44afba87a9130cade3ee"
           },
           {
             "module": "Paxos",
-            "source_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
+            "source_path": "tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
             "source_sha256": "cda7cef60840dd587f317de41ed25abaaa828f988a51a0b9c502ea6b4e4c0db0"
           }
         ],
@@ -267,62 +267,62 @@
               "parameters": []
             }
           ],
-          "source_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/MCPaxos.tla",
+          "source_path": "tasks/paxos-model-checker/upstream/specifications/Paxos/MCPaxos.tla",
           "source_sha256": "4bfd984ceba025ea50abeda3a54ea74acb7dbba3380c44afba87a9130cade3ee"
         },
         "scanned_local_modules": [
           {
             "module": "Folds",
-            "source_path": "breadth-tasks/paxos-model-checker/upstream/external/community-modules/modules/Folds.tla",
+            "source_path": "tasks/paxos-model-checker/upstream/external/community-modules/modules/Folds.tla",
             "source_sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
           },
           {
             "module": "Functions",
-            "source_path": "breadth-tasks/paxos-model-checker/upstream/external/community-modules/modules/Functions.tla",
+            "source_path": "tasks/paxos-model-checker/upstream/external/community-modules/modules/Functions.tla",
             "source_sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
           },
           {
             "module": "FiniteSetTheorems",
-            "source_path": "breadth-tasks/paxos-model-checker/upstream/external/tlapm-library/library/FiniteSetTheorems.tla",
+            "source_path": "tasks/paxos-model-checker/upstream/external/tlapm-library/library/FiniteSetTheorems.tla",
             "source_sha256": "484bf0f9ab6a69ef45f7282f7f92dcf1e6ae139e44117b0d5a4427635818e773"
           },
           {
             "module": "NaturalsInduction",
-            "source_path": "breadth-tasks/paxos-model-checker/upstream/external/tlapm-library/library/NaturalsInduction.tla",
+            "source_path": "tasks/paxos-model-checker/upstream/external/tlapm-library/library/NaturalsInduction.tla",
             "source_sha256": "08f52420cdaaf11292ed366782b5ce5b596bb7cbe789526a1cfd8806dbf98624"
           },
           {
             "module": "TLAPS",
-            "source_path": "breadth-tasks/paxos-model-checker/upstream/external/tlapm-library/library/TLAPS.tla",
+            "source_path": "tasks/paxos-model-checker/upstream/external/tlapm-library/library/TLAPS.tla",
             "source_sha256": "5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563"
           },
           {
             "module": "WellFoundedInduction",
-            "source_path": "breadth-tasks/paxos-model-checker/upstream/external/tlapm-library/library/WellFoundedInduction.tla",
+            "source_path": "tasks/paxos-model-checker/upstream/external/tlapm-library/library/WellFoundedInduction.tla",
             "source_sha256": "6f2f274c2e987d1edcf004d8e37b053f1f82b912e66d6a51bae0af8012ddcbec"
           },
           {
             "module": "Consensus",
-            "source_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/Consensus.tla",
+            "source_path": "tasks/paxos-model-checker/upstream/specifications/Paxos/Consensus.tla",
             "source_sha256": "c5c181338db9d7489da158daaead6e8ed47b91ca5802f64ecab02dfd379f8e21"
           },
           {
             "module": "MCPaxos",
-            "source_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/MCPaxos.tla",
+            "source_path": "tasks/paxos-model-checker/upstream/specifications/Paxos/MCPaxos.tla",
             "source_sha256": "4bfd984ceba025ea50abeda3a54ea74acb7dbba3380c44afba87a9130cade3ee"
           },
           {
             "module": "Paxos",
-            "source_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
+            "source_path": "tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
             "source_sha256": "cda7cef60840dd587f317de41ed25abaaa828f988a51a0b9c502ea6b4e4c0db0"
           },
           {
             "module": "Voting",
-            "source_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/Voting.tla",
+            "source_path": "tasks/paxos-model-checker/upstream/specifications/Paxos/Voting.tla",
             "source_sha256": "636453a0291c87ba29d5fa768aef77e6bb58fdab22a088250224a93cdf1138d9"
           }
         ],
-        "source_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/MCPaxos.tla",
+        "source_path": "tasks/paxos-model-checker/upstream/specifications/Paxos/MCPaxos.tla",
         "source_sha256": "4bfd984ceba025ea50abeda3a54ea74acb7dbba3380c44afba87a9130cade3ee"
       },
       "config_local_path": "upstream/specifications/Paxos/MCPaxos.cfg",
@@ -389,68 +389,68 @@
       },
       "init_next_operator_evidence": {
         "manifest": {
-          "path": "breadth-tasks/paxos-model-checker/breadth-task.yaml",
-          "sha256": "15d83f27bdeacfe2432643b708acaa1751dd5b92229738b0ee8e58c0afdfd6c3"
+          "path": "tasks/paxos-model-checker/task.yaml",
+          "sha256": "5eccdd4b6f847909eccfc27b4dd875c34d00c3073c113333b99d90f8dc3cb262"
         },
         "mode": "source_grounded_sany_operator_export_v1",
         "module_closure": [
           {
             "bytes": 3137,
-            "local_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/Consensus.tla",
+            "local_path": "tasks/paxos-model-checker/upstream/specifications/Paxos/Consensus.tla",
             "module": "Consensus",
             "sha256": "c5c181338db9d7489da158daaead6e8ed47b91ca5802f64ecab02dfd379f8e21"
           },
           {
             "bytes": 19668,
-            "local_path": "breadth-tasks/paxos-model-checker/upstream/external/tlapm-library/library/FiniteSetTheorems.tla",
+            "local_path": "tasks/paxos-model-checker/upstream/external/tlapm-library/library/FiniteSetTheorems.tla",
             "module": "FiniteSetTheorems",
             "sha256": "484bf0f9ab6a69ef45f7282f7f92dcf1e6ae139e44117b0d5a4427635818e773"
           },
           {
             "bytes": 2753,
-            "local_path": "breadth-tasks/paxos-model-checker/upstream/external/community-modules/modules/Folds.tla",
+            "local_path": "tasks/paxos-model-checker/upstream/external/community-modules/modules/Folds.tla",
             "module": "Folds",
             "sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
           },
           {
             "bytes": 11385,
-            "local_path": "breadth-tasks/paxos-model-checker/upstream/external/community-modules/modules/Functions.tla",
+            "local_path": "tasks/paxos-model-checker/upstream/external/community-modules/modules/Functions.tla",
             "module": "Functions",
             "sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
           },
           {
             "bytes": 3864,
-            "local_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/MCPaxos.tla",
+            "local_path": "tasks/paxos-model-checker/upstream/specifications/Paxos/MCPaxos.tla",
             "module": "MCPaxos",
             "sha256": "4bfd984ceba025ea50abeda3a54ea74acb7dbba3380c44afba87a9130cade3ee"
           },
           {
             "bytes": 8950,
-            "local_path": "breadth-tasks/paxos-model-checker/upstream/external/tlapm-library/library/NaturalsInduction.tla",
+            "local_path": "tasks/paxos-model-checker/upstream/external/tlapm-library/library/NaturalsInduction.tla",
             "module": "NaturalsInduction",
             "sha256": "08f52420cdaaf11292ed366782b5ce5b596bb7cbe789526a1cfd8806dbf98624"
           },
           {
             "bytes": 13219,
-            "local_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
+            "local_path": "tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
             "module": "Paxos",
             "sha256": "cda7cef60840dd587f317de41ed25abaaa828f988a51a0b9c502ea6b4e4c0db0"
           },
           {
             "bytes": 24588,
-            "local_path": "breadth-tasks/paxos-model-checker/upstream/external/tlapm-library/library/TLAPS.tla",
+            "local_path": "tasks/paxos-model-checker/upstream/external/tlapm-library/library/TLAPS.tla",
             "module": "TLAPS",
             "sha256": "5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563"
           },
           {
             "bytes": 10900,
-            "local_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/Voting.tla",
+            "local_path": "tasks/paxos-model-checker/upstream/specifications/Paxos/Voting.tla",
             "module": "Voting",
             "sha256": "636453a0291c87ba29d5fa768aef77e6bb58fdab22a088250224a93cdf1138d9"
           },
           {
             "bytes": 16058,
-            "local_path": "breadth-tasks/paxos-model-checker/upstream/external/tlapm-library/library/WellFoundedInduction.tla",
+            "local_path": "tasks/paxos-model-checker/upstream/external/tlapm-library/library/WellFoundedInduction.tla",
             "module": "WellFoundedInduction",
             "sha256": "6f2f274c2e987d1edcf004d8e37b053f1f82b912e66d6a51bae0af8012ddcbec"
           }
@@ -480,7 +480,7 @@
         },
         "root": {
           "module": "MCPaxos",
-          "source_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/MCPaxos.tla",
+          "source_path": "tasks/paxos-model-checker/upstream/specifications/Paxos/MCPaxos.tla",
           "source_sha256": "4bfd984ceba025ea50abeda3a54ea74acb7dbba3380c44afba87a9130cade3ee"
         },
         "state_variables": {
@@ -488,7 +488,7 @@
             {
               "declaration_line": 34,
               "declaration_module": "Paxos",
-              "declaration_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
+              "declaration_path": "tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
               "declaration_sha256": "cda7cef60840dd587f317de41ed25abaaa828f988a51a0b9c502ea6b4e4c0db0",
               "declaration_text": "VARIABLE maxBal,",
               "export_path": [
@@ -503,7 +503,7 @@
             {
               "declaration_line": 34,
               "declaration_module": "Paxos",
-              "declaration_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
+              "declaration_path": "tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
               "declaration_sha256": "cda7cef60840dd587f317de41ed25abaaa828f988a51a0b9c502ea6b4e4c0db0",
               "declaration_text": "VARIABLE maxBal,",
               "export_path": [
@@ -518,7 +518,7 @@
             {
               "declaration_line": 34,
               "declaration_module": "Paxos",
-              "declaration_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
+              "declaration_path": "tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
               "declaration_sha256": "cda7cef60840dd587f317de41ed25abaaa828f988a51a0b9c502ea6b4e4c0db0",
               "declaration_text": "VARIABLE maxBal,",
               "export_path": [
@@ -533,7 +533,7 @@
             {
               "declaration_line": 34,
               "declaration_module": "Paxos",
-              "declaration_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
+              "declaration_path": "tasks/paxos-model-checker/upstream/specifications/Paxos/Paxos.tla",
               "declaration_sha256": "cda7cef60840dd587f317de41ed25abaaa828f988a51a0b9c502ea6b4e4c0db0",
               "declaration_text": "VARIABLE maxBal,",
               "export_path": [
@@ -559,14 +559,14 @@
           "sany_class": "tla2sany.SANY"
         }
       },
-      "manifest_path": "breadth-tasks/paxos-model-checker/breadth-task.yaml",
+      "manifest_path": "tasks/paxos-model-checker/task.yaml",
       "module_name": "MCPaxos",
       "nullary_operator_overrides": {
         "None": "None"
       },
       "official_pass": null,
       "operator_export_candidate_rank": 32,
-      "package_path": "breadth-tasks/paxos-model-checker",
+      "package_path": "tasks/paxos-model-checker",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS \n  a1=a1  a2=a2  a3=a3  v1=v1  v2=v2 \n  Acceptor <- MCAcceptor \n  Value    <- MCValue\n  Quorum   <- MCQuorum\n  Ballot   <- MCBallot\n  None     =  None\n  Ballot <-[Voting] MCBallot",
@@ -579,7 +579,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 3864,
-      "source_path": "breadth-tasks/paxos-model-checker/upstream/specifications/Paxos/MCPaxos.tla",
+      "source_path": "tasks/paxos-model-checker/upstream/specifications/Paxos/MCPaxos.tla",
       "source_sha256": "4bfd984ceba025ea50abeda3a54ea74acb7dbba3380c44afba87a9130cade3ee",
       "task_id": "paxos-model-checker",
       "toolchain": {

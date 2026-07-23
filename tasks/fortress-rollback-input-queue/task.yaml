@@ -1,0 +1,63 @@
+schema_version: '1.0'
+task_id: fortress-rollback-input-queue
+prompt_version: '1.0'
+split: unassigned
+domain: concurrent
+category: concurrent_data_structures
+provenance:
+  source_id: upstream-artifact
+  lineage: fortress-rollback-input-queue
+  license: MIT
+  oracle_kind: artifact
+source:
+  repository: https://github.com/wallstop/fortress-rollback
+  commit: 224f325bb22405c59c4826d1fb276d77b39d5429
+  root: specs/tla/InputQueue.tla
+  configs:
+  - specs/tla/InputQueue.cfg
+  documents:
+  - specs/tla/README.md
+  - docs/architecture.md
+  - docs/specs/spec-divergences.md
+  module_search_paths: []
+  external_sources: []
+  license:
+    identifier: MIT
+    url: https://github.com/wallstop/fortress-rollback/blob/224f325bb22405c59c4826d1fb276d77b39d5429/LICENSE-MIT
+    upstream_path: LICENSE-MIT
+local_files:
+- source_id: primary
+  role: license
+  upstream_path: LICENSE-MIT
+  local_path: upstream/LICENSE-MIT
+  sha256: 508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1
+- source_id: primary
+  role: document
+  upstream_path: docs/architecture.md
+  local_path: upstream/docs/architecture.md
+  sha256: e6a62f2c98d32def797758bd2134ffdcc55a683774bd2a32e74f28ea50a27a9c
+- source_id: primary
+  role: document
+  upstream_path: docs/specs/spec-divergences.md
+  local_path: upstream/docs/specs/spec-divergences.md
+  sha256: c1275e80c3e20e88ca7299a1a5c875cd81fa6d533ef29564214c282dbe47408e
+- source_id: primary
+  role: config
+  upstream_path: specs/tla/InputQueue.cfg
+  local_path: upstream/specs/tla/InputQueue.cfg
+  sha256: dc5e74b521ad02ca2b7680922d07cb12f54ea82d7eb9c73248b4a6f6c3a8cd79
+- source_id: primary
+  role: root
+  upstream_path: specs/tla/InputQueue.tla
+  local_path: upstream/specs/tla/InputQueue.tla
+  sha256: c31cd28c08707e2d657361baa48ee6163d8ec9fcb66ec21a4ee4600cc6485507
+- source_id: primary
+  role: document
+  upstream_path: specs/tla/README.md
+  local_path: upstream/specs/tla/README.md
+  sha256: 9736aa9b244bcc18ef975d58b7d19fa282363b2fc6e7c13776d50a0189d80684
+prompt_path: PROMPT.md
+curator_status: prompt_ready
+rejected: false
+notes: The prompt describes the exact production rollback-network input queue. The
+  pinned upstream configuration checks its combined safety invariant.

@@ -17,7 +17,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from tla_agent_bench.breadth_eval import (  # noqa: E402
+from tla_agent_bench.task_eval import (  # noqa: E402
     TLAPLUS_TOOLS_SHA256,
     TLAPLUS_TOOLS_VERSION,
 )
@@ -188,8 +188,8 @@ def extract(
     timeout_seconds: int,
     image: str = IMAGE,
 ) -> dict[str, Any]:
-    package = ROOT / "breadth-tasks" / task_id
-    manifest, manifest_content = load_yaml(package / "breadth-task.yaml")
+    package = ROOT / "tasks" / task_id
+    manifest, manifest_content = load_yaml(package / "task.yaml")
     contract, contract_content = load_yaml(package / "semantic-contract.yaml")
     dossier, dossier_content = load_yaml(package / "finite-evaluation-dossier.yaml")
     config_content = committed(package / "semantic-small.cfg")
@@ -371,7 +371,7 @@ def extract(
                 ),
             },
             "manifest": {
-                "path": (package / "breadth-task.yaml").relative_to(ROOT).as_posix(),
+                "path": (package / "task.yaml").relative_to(ROOT).as_posix(),
                 "sha256": sha256(manifest_content),
             },
             "semantic_contract": {

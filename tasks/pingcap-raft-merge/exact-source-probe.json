@@ -1,0 +1,278 @@
+{
+  "diagnostic_only": true,
+  "eligible_exclusions_before_cutoff": [],
+  "execution": {
+    "all_parser_supported_surfaces": false,
+    "audited_config_binding_retry": true,
+    "audited_configured_spec_alias_retry": true,
+    "audited_exact_config_semantics": true,
+    "audited_nullary_model_value_override_retry": false,
+    "audited_nullary_self_override_retry": false,
+    "audited_timeout_retry": false,
+    "config_binding_policy": "audited_source_grounded_config_bindings_v1",
+    "configured_spec_alias_policy": "source_grounded_configured_spec_alias_v1",
+    "docker_image": "tla-agent-bench:semantic-current",
+    "network": "none",
+    "nullary_operator_override_policy": "disabled",
+    "sany_operator_export_policy": "disabled",
+    "sany_operator_export_preflight": false,
+    "sequential": true,
+    "timeout_retry_policy": "disabled",
+    "timeout_seconds_per_direction": 60
+  },
+  "generated_at": "2026-07-22",
+  "official_pass": null,
+  "probe_version": "task-local-pingcap-raft-merge-exact-config-v1",
+  "schema_version": "1.0",
+  "selection": {
+    "audit_path": "registry/contract-scaffolding-audit.yaml",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
+    "classification": null,
+    "count": 1,
+    "exclude_report": null,
+    "exclude_report_sha256": null,
+    "excluded_task_ids": [],
+    "explicit_task_ids": [
+      "pingcap-raft-merge"
+    ],
+    "frozen_input": null,
+    "frozen_input_sha256": null,
+    "frozen_task_ids": null,
+    "init_next_resolution_policy": "source_grounded_configured_spec_alias_v1",
+    "operator_export_candidate_rank_limit": null,
+    "order": [
+      "source_bytes",
+      "task_id"
+    ],
+    "requires_imported_config": true,
+    "requires_semantic_contract_absent": true,
+    "requires_verified_header_only_rename": true,
+    "requires_verified_init_next": true,
+    "surface_selection_policy": "explicit_named_parser_supported_no_contract_surfaces_v1"
+  },
+  "summary": {
+    "by_classification": {
+      "timeout": 1
+    },
+    "tasks": 1
+  },
+  "tasks": [
+    {
+      "candidate_action_constraints": [],
+      "candidate_init_operator_path": [
+        "Init"
+      ],
+      "candidate_next_operator_path": [
+        "Next"
+      ],
+      "candidate_state_constraints": [],
+      "classification": "timeout",
+      "config_binding_evidence": {
+        "assignments": [],
+        "config_local_path": "upstream/RaftMerge/Test1.cfg",
+        "config_sha256": "cc2bbe051efb681fe46c30398dd995bb85e74473e7b460292257a9af47cca794",
+        "direct_local_modules": [],
+        "mode": "audited_source_grounded_config_bindings_v1",
+        "reachable_extends_modules": [
+          {
+            "module": "RaftMerge",
+            "source_path": "tasks/pingcap-raft-merge/upstream/RaftMerge/RaftMerge.tla",
+            "source_sha256": "f9627721c8ab91b57d28e6b2454aa4cbdba91d79704e234298dc877289b3553b"
+          }
+        ],
+        "scanned_local_modules": [
+          {
+            "module": "RaftMerge",
+            "source_path": "tasks/pingcap-raft-merge/upstream/RaftMerge/RaftMerge.tla",
+            "source_sha256": "f9627721c8ab91b57d28e6b2454aa4cbdba91d79704e234298dc877289b3553b"
+          }
+        ],
+        "source_path": "tasks/pingcap-raft-merge/upstream/RaftMerge/RaftMerge.tla",
+        "source_sha256": "f9627721c8ab91b57d28e6b2454aa4cbdba91d79704e234298dc877289b3553b"
+      },
+      "config_local_path": "upstream/RaftMerge/Test1.cfg",
+      "config_model_value_substitutions": {},
+      "config_model_values": {},
+      "config_scope_substitutions": {},
+      "config_sha256": "cc2bbe051efb681fe46c30398dd995bb85e74473e7b460292257a9af47cca794",
+      "config_upstream_path": "RaftMerge/Test1.cfg",
+      "configured_behavior_substitutions": {},
+      "configured_spec_alias_evidence": {
+        "config": {
+          "local_path": "upstream/RaftMerge/Test1.cfg",
+          "sha256": "cc2bbe051efb681fe46c30398dd995bb85e74473e7b460292257a9af47cca794",
+          "specification": {
+            "directive_line": 25,
+            "line": 25,
+            "name": "Spec",
+            "name_line": 26,
+            "name_text": "Spec",
+            "text": "SPECIFICATION"
+          }
+        },
+        "mode": "source_grounded_configured_spec_alias_v1",
+        "module_closure": [
+          {
+            "bytes": 19636,
+            "local_path": "tasks/pingcap-raft-merge/upstream/RaftMerge/RaftMerge.tla",
+            "module": "RaftMerge",
+            "sha256": "f9627721c8ab91b57d28e6b2454aa4cbdba91d79704e234298dc877289b3553b"
+          }
+        ],
+        "operators": {
+          "init": {
+            "module": "RaftMerge",
+            "nullary": true,
+            "path": [
+              "Init"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 401,
+            "source_path": "tasks/pingcap-raft-merge/upstream/RaftMerge/RaftMerge.tla",
+            "source_sha256": "f9627721c8ab91b57d28e6b2454aa4cbdba91d79704e234298dc877289b3553b",
+            "source_text": "Init =="
+          },
+          "next": {
+            "module": "RaftMerge",
+            "nullary": true,
+            "path": [
+              "Next"
+            ],
+            "resolution": "reachable_extends_export",
+            "source_line": 386,
+            "source_path": "tasks/pingcap-raft-merge/upstream/RaftMerge/RaftMerge.tla",
+            "source_sha256": "f9627721c8ab91b57d28e6b2454aa4cbdba91d79704e234298dc877289b3553b",
+            "source_text": "Next =="
+          }
+        },
+        "root": {
+          "module": "RaftMerge",
+          "source_path": "tasks/pingcap-raft-merge/upstream/RaftMerge/RaftMerge.tla",
+          "source_sha256": "f9627721c8ab91b57d28e6b2454aa4cbdba91d79704e234298dc877289b3553b"
+        },
+        "specification_definition": {
+          "body_end_line": 429,
+          "line": 424,
+          "name": "Spec",
+          "text": "Spec =="
+        }
+      },
+      "constants": [
+        "AppendEntriesReply",
+        "AppendEntriesRequest",
+        "LeaderA",
+        "LeaderB",
+        "LogMerge",
+        "LogNormal",
+        "LogPreMerge",
+        "LogRollback",
+        "MaxClientRequests",
+        "QuorumSize",
+        "Region",
+        "RegionA",
+        "RegionB",
+        "RegionMerging",
+        "RegionNormal",
+        "RegionTombStone",
+        "Store",
+        "WillPerformRollback"
+      ],
+      "directions": {
+        "candidate_behavior_in_oracle": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-pingcap-raft-merge-y1q9yaxd/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-pingcap-raft-merge-y1q9yaxd/Solution.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-pingcap-raft-merge-y1q9yaxd/RaftMerge.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Solution\nSemantic processing of module RaftMerge\nSemantic processing of module SemanticCandidateToOracle\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 25 and seed 554341645872732530 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 89] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-pingcap-raft-merge-y1q9yaxd/SemanticCandidateToOracle.tla\nParsing file /tmp/tlabench-semantic-pingcap-raft-merge-y1q9yaxd/Solution.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-pingcap-raft-merge-y1q9yaxd/RaftMerge.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Solution\nSemantic processing of module RaftMerge\nSemantic processing of module SemanticCandidateToOracle\nStarting... (2026-07-22 00:19:23)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-07-22 00:19:23.\nProgress(17) at 2026-07-22 00:19:26: 244,961 states generated (244,961 s/min), 43,468 distinct states found (43,468 ds/min), 14,658 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 60.01601431800009,
+          "states_generated": null,
+          "verdict": "timeout"
+        },
+        "oracle_behavior_in_candidate": {
+          "depth": null,
+          "diagnostic": {
+            "sany_exit_code": 0,
+            "sany_stderr_tail": "",
+            "sany_stdout_tail": "\n****** SANY2 Version 2.1 created 24 February 2014\n\nParsing file /tmp/tlabench-semantic-pingcap-raft-merge-y1q9yaxd/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-pingcap-raft-merge-y1q9yaxd/RaftMerge.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-pingcap-raft-merge-y1q9yaxd/Solution.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module RaftMerge\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\n",
+            "tlc_exit_code": null,
+            "tlc_stderr_tail": "",
+            "tlc_stdout_tail": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 48 and seed -7752065599463313048 with 1 worker on 8 cores with 4096MB heap and 64MB offheap memory [pid: 27] (Linux 6.12.76-linuxkit aarch64, Eclipse Adoptium 21.0.11 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/tlabench-semantic-pingcap-raft-merge-y1q9yaxd/SemanticOracleToCandidate.tla\nParsing file /tmp/tlabench-semantic-pingcap-raft-merge-y1q9yaxd/RaftMerge.tla\nParsing file /tmp/Integers.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/tlabench-semantic-pingcap-raft-merge-y1q9yaxd/Solution.tla\nSemantic processing of module Naturals\nSemantic processing of module Integers\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module RaftMerge\nSemantic processing of module Solution\nSemantic processing of module SemanticOracleToCandidate\nStarting... (2026-07-22 00:18:23)\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-07-22 00:18:23.\nProgress(17) at 2026-07-22 00:18:26: 240,730 states generated (240,730 s/min), 42,890 distinct states found (42,890 ds/min), 14,482 states left on queue.\n"
+          },
+          "distinct_states": null,
+          "duration_seconds": 60.06237665200024,
+          "states_generated": null,
+          "verdict": "timeout"
+        }
+      },
+      "docker_returncode": 2,
+      "domain": "distributed",
+      "error": null,
+      "exported_constant_substitutions": {},
+      "exported_operator_substitutions": {},
+      "header_rename": {
+        "byte_start": 38,
+        "candidate_sha256": "6bafb6b0bd81d4824cdfe1006b6e76a7883d0186e292347856acda3339401c86",
+        "from": "RaftMerge",
+        "reversible_header_only": true,
+        "source_sha256": "f9627721c8ab91b57d28e6b2454aa4cbdba91d79704e234298dc877289b3553b",
+        "to": "Solution"
+      },
+      "inherited_constant_bindings": {},
+      "inherited_variable_bindings": {},
+      "init_next_operator_evidence": null,
+      "manifest_path": "tasks/pingcap-raft-merge/task.yaml",
+      "module_name": "RaftMerge",
+      "module_scoped_operator_overrides": {},
+      "nullary_operator_overrides": {},
+      "official_pass": null,
+      "operator_export_candidate_rank": 1,
+      "oracle_init_operator_path": [
+        "Init"
+      ],
+      "oracle_next_operator_path": [
+        "Next"
+      ],
+      "package_path": "tasks/pingcap-raft-merge",
+      "parameterized_constant_arities": {},
+      "scope": {
+        "constants_only": "CONSTANT\n  AppendEntriesReply = AppendEntriesReply\n  AppendEntriesRequest = AppendEntriesRequest\n\n  LogMerge = LogMerge\n  LogNormal = LogNormal\n  LogPreMerge = LogPreMerge\n  LogRollback = LogRollback\n\n  RegionA = RegionA\n  RegionB = RegionB\n\n  RegionMerging = RegionMerging\n  RegionNormal = RegionNormal\n  RegionTombStone = RegionTombStone\n\n  Region = {RegionA, RegionB}\n  LeaderA = 1\n  LeaderB = 2\n  MaxClientRequests = 2\n  QuorumSize = 1\n  Store = {1, 2}\n  WillPerformRollback = FALSE",
+        "constants_only_sha256": "2ee3ad91eb1a9b6e8122ee2de929172d78c8d68f6b531e3599d12ea6a9a22049",
+        "source_config_local_path": "upstream/RaftMerge/Test1.cfg",
+        "source_config_sha256": "cc2bbe051efb681fe46c30398dd995bb85e74473e7b460292257a9af47cca794",
+        "source_config_upstream_path": "RaftMerge/Test1.cfg"
+      },
+      "selection_rank": 1,
+      "semantic_equivalence_assessed": false,
+      "semantic_pass": null,
+      "source_bytes": 19636,
+      "source_path": "tasks/pingcap-raft-merge/upstream/RaftMerge/RaftMerge.tla",
+      "source_sha256": "f9627721c8ab91b57d28e6b2454aa4cbdba91d79704e234298dc877289b3553b",
+      "surface_audit_evidence": {
+        "classification": "partial_declared_surface_mentions",
+        "mode": "explicit_named_parser_supported_no_contract_surfaces_v1",
+        "parser": {
+          "issues": [],
+          "supported": true
+        },
+        "semantic_contract_present": false
+      },
+      "task_id": "pingcap-raft-merge",
+      "toolchain": {
+        "pinned": true,
+        "sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+        "version": "1.7.4"
+      },
+      "variables": [
+        "client_requests_index",
+        "messages",
+        "raft",
+        "region"
+      ]
+    }
+  ]
+}

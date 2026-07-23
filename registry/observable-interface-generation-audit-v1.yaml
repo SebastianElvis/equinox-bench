@@ -24,20 +24,20 @@ summary:
     prompt_omits_contract_entrypoint: 3
 tasks:
 - task_id: abstract-thread-barrier
-  contract_path: breadth-tasks/abstract-thread-barrier/semantic-contract.yaml
-  output_path: breadth-tasks/abstract-thread-barrier/observable-interface.yaml
+  contract_path: tasks/abstract-thread-barrier/semantic-contract.yaml
+  output_path: tasks/abstract-thread-barrier/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/abstract-thread-barrier/prompt.md
+  prompt_path: tasks/abstract-thread-barrier/prompt.md
   prompt_section_sha256: d6ba565e2297617459d6aec47587ad4f9fb6e43f4aafaa042c7121cefeb8c2e5
   contract_sha256: 090c2625dcb376f1031b1fbde28d2ce8f5ce2f412aca8ba493c912c5ad40dca9
   module_closure:
   - module: APBarrier
-    path: breadth-tasks/abstract-thread-barrier/upstream/specifications/barriers/APBarrier.tla
+    path: tasks/abstract-thread-barrier/upstream/specifications/barriers/APBarrier.tla
     upstream_path: specifications/barriers/APBarrier.tla
     sha256: 09e60969912d06bdbb88e391d821acb8e29718f78e6a15352a758ea826f4090a
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/barriers/APBarrier.tla
   - module: Barrier
-    path: breadth-tasks/abstract-thread-barrier/upstream/specifications/barriers/Barrier.tla
+    path: tasks/abstract-thread-barrier/upstream/specifications/barriers/Barrier.tla
     upstream_path: specifications/barriers/Barrier.tla
     sha256: e4a28b2900e3769602e700c3d474e5ac2147a1187ce80ef2f365a029abc5c220
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/barriers/Barrier.tla
@@ -50,37 +50,37 @@ tasks:
   - Next
   - Spec
   - TypeOK
-  output_sha256: 3c9f06899bae7150111a91189fd4188089ae3c0658ec59339672b135ade93ad2
+  output_sha256: 1d2c08dee845dc7c989602f87053c79ead49011ff91f182b2ac1419ef9b1d326
 - task_id: aiorwlock-current-production
-  contract_path: breadth-tasks/aiorwlock-current-production/semantic-contract.yaml
-  output_path: breadth-tasks/aiorwlock-current-production/observable-interface.yaml
+  contract_path: tasks/aiorwlock-current-production/semantic-contract.yaml
+  output_path: tasks/aiorwlock-current-production/observable-interface.yaml
   classification: unresolved
   reason: missing_operator_definition:Init/0
 - task_id: alexander-dual-writes-vector-clock
-  contract_path: breadth-tasks/alexander-dual-writes-vector-clock/semantic-contract.yaml
-  output_path: breadth-tasks/alexander-dual-writes-vector-clock/observable-interface.yaml
+  contract_path: tasks/alexander-dual-writes-vector-clock/semantic-contract.yaml
+  output_path: tasks/alexander-dual-writes-vector-clock/observable-interface.yaml
   classification: unresolved
   reason: no_explicit_action_or_operator_labels
 - task_id: armonik-task-processing-1
-  contract_path: breadth-tasks/armonik-task-processing-1/semantic-contract.yaml
-  output_path: breadth-tasks/armonik-task-processing-1/observable-interface.yaml
+  contract_path: tasks/armonik-task-processing-1/semantic-contract.yaml
+  output_path: tasks/armonik-task-processing-1/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/armonik-task-processing-1/prompt.md
+  prompt_path: tasks/armonik-task-processing-1/prompt.md
   prompt_section_sha256: 1a4e7eb8ed945d4aa872aff40bf45e1bf46fed62f83f50d02c35340cbcf2f474
   contract_sha256: decc9a3e9576809c4aa97c57832afa041a117bfd675a9b7bc0e8a230019e43f4
   module_closure:
   - module: DenumerableSets
-    path: breadth-tasks/armonik-task-processing-1/upstream/specs/DenumerableSets.tla
+    path: tasks/armonik-task-processing-1/upstream/specs/DenumerableSets.tla
     upstream_path: specs/DenumerableSets.tla
     sha256: db1bcd5ee0d63189e49d99123f25c05260ce8882c71f1d65d6c51f97de76d778
     immutable_url: https://github.com/aneoconsulting/ArmoniK.Spec/blob/167ed97711558100a6ba23ef94a7d213f2c2ad14/specs/DenumerableSets.tla
   - module: TaskProcessing1
-    path: breadth-tasks/armonik-task-processing-1/upstream/specs/TaskProcessing1.tla
+    path: tasks/armonik-task-processing-1/upstream/specs/TaskProcessing1.tla
     upstream_path: specs/TaskProcessing1.tla
     sha256: 7132c2d11204dd4bd092e346552ce5bbd685bf3f2e1aeb60399e967169f3eca7
     immutable_url: https://github.com/aneoconsulting/ArmoniK.Spec/blob/167ed97711558100a6ba23ef94a7d213f2c2ad14/specs/TaskProcessing1.tla
   - module: TaskStates
-    path: breadth-tasks/armonik-task-processing-1/upstream/specs/TaskStates.tla
+    path: tasks/armonik-task-processing-1/upstream/specs/TaskStates.tla
     upstream_path: specs/TaskStates.tla
     sha256: 2141daf466bd0582f7836e7c3bc652f292b22afb731c12c4ea14a16c3150dac7
     immutable_url: https://github.com/aneoconsulting/ArmoniK.Spec/blob/167ed97711558100a6ba23ef94a7d213f2c2ad14/specs/TaskStates.tla
@@ -118,17 +118,17 @@ tasks:
   - TypeOk
   - UnknownTask
   - vars
-  output_sha256: de3b3e0e80bd9c0e27ef16490876a31a86c9890fa93c76c047609cec23d2fcb2
+  output_sha256: 617ac602636c0ea9ddbc4412ac895eac7b20a1e57e84f9390658b4ad95ee26a7
 - task_id: asyncio-lock-cancel-holder-bug
-  contract_path: breadth-tasks/asyncio-lock-cancel-holder-bug/semantic-contract.yaml
-  output_path: breadth-tasks/asyncio-lock-cancel-holder-bug/observable-interface.yaml
+  contract_path: tasks/asyncio-lock-cancel-holder-bug/semantic-contract.yaml
+  output_path: tasks/asyncio-lock-cancel-holder-bug/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/asyncio-lock-cancel-holder-bug/prompt.md
+  prompt_path: tasks/asyncio-lock-cancel-holder-bug/prompt.md
   prompt_section_sha256: b56fce38c57375b3f8c164febb2096006649d8932686c7bc78601556a0c94743
   contract_sha256: 212eae7b9b1da81978343dd226caed7478b32a49c35525ad3584bcd1b4ef8ff9
   module_closure:
   - module: step1
-    path: breadth-tasks/asyncio-lock-cancel-holder-bug/upstream/asyncio-lock/step1.tla
+    path: tasks/asyncio-lock-cancel-holder-bug/upstream/asyncio-lock/step1.tla
     upstream_path: asyncio-lock/step1.tla
     sha256: ff5967ff0c9f483b439602c3a1926443aea73c5b98da0f0600165e3d0e15a999
     immutable_url: https://github.com/Alexander-N/tla-specs/blob/e17070a97205ced3b306bfb80268517781578b7c/asyncio-lock/step1.tla
@@ -142,27 +142,27 @@ tasks:
   - Init
   - Next
   - Spec
-  output_sha256: 019ff2639af3989016ffb08620232cc456f86bb0f3f95781377313d3b9725970
+  output_sha256: d50edf10735669149ea1c02d3038f8dcd4699746655ebe01606689117620d02f
 - task_id: asyncio-lock-canceled-waiter-bug
-  contract_path: breadth-tasks/asyncio-lock-canceled-waiter-bug/semantic-contract.yaml
-  output_path: breadth-tasks/asyncio-lock-canceled-waiter-bug/observable-interface.yaml
+  contract_path: tasks/asyncio-lock-canceled-waiter-bug/semantic-contract.yaml
+  output_path: tasks/asyncio-lock-canceled-waiter-bug/observable-interface.yaml
   classification: unresolved
   reason: ambiguous_operator_definition:Next/0
 - task_id: asyncio-lock-canceled-waiter-fix
-  contract_path: breadth-tasks/asyncio-lock-canceled-waiter-fix/semantic-contract.yaml
-  output_path: breadth-tasks/asyncio-lock-canceled-waiter-fix/observable-interface.yaml
+  contract_path: tasks/asyncio-lock-canceled-waiter-fix/semantic-contract.yaml
+  output_path: tasks/asyncio-lock-canceled-waiter-fix/observable-interface.yaml
   classification: unresolved
   reason: ambiguous_operator_definition:Next/0
 - task_id: auxiliary-variable-lock
-  contract_path: breadth-tasks/auxiliary-variable-lock/semantic-contract.yaml
-  output_path: breadth-tasks/auxiliary-variable-lock/observable-interface.yaml
+  contract_path: tasks/auxiliary-variable-lock/semantic-contract.yaml
+  output_path: tasks/auxiliary-variable-lock/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/auxiliary-variable-lock/prompt.md
+  prompt_path: tasks/auxiliary-variable-lock/prompt.md
   prompt_section_sha256: 32594e8bdad00698fdf6487bf03098f55d2a9abded3d95d676b423efb270374d
   contract_sha256: b790dc65e847ee3ebf1af340596dd63b46120b1edb84968a5917a053f451f144
   module_closure:
   - module: Lock
-    path: breadth-tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla
+    path: tasks/auxiliary-variable-lock/upstream/specifications/locks_auxiliary_vars/Lock.tla
     upstream_path: specifications/locks_auxiliary_vars/Lock.tla
     sha256: f10562642cb5d9cb6a3d3912d93917fa692a97ab9a879fa3b3f2c7989098765f
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/locks_auxiliary_vars/Lock.tla
@@ -180,17 +180,17 @@ tasks:
   - Spec
   - TypeOK
   - lockcs(i)
-  output_sha256: aba53b7ac7b6a7fd4bbfa0bbf9d81145196bff63e6a18da0071ee4f2752a091f
+  output_sha256: 4f619624520f9f3c4a6adb4f90ab11aea5230a20ccd0bb264af61bf951aa19b9
 - task_id: azure-bufferpool-singleflight-recovery
-  contract_path: breadth-tasks/azure-bufferpool-singleflight-recovery/semantic-contract.yaml
-  output_path: breadth-tasks/azure-bufferpool-singleflight-recovery/observable-interface.yaml
+  contract_path: tasks/azure-bufferpool-singleflight-recovery/semantic-contract.yaml
+  output_path: tasks/azure-bufferpool-singleflight-recovery/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/azure-bufferpool-singleflight-recovery/prompt.md
+  prompt_path: tasks/azure-bufferpool-singleflight-recovery/prompt.md
   prompt_section_sha256: b208f7e2b9b484ec99b328bca0f53a9c915539b4c52b53a63a59aee29ad5f68c
   contract_sha256: d8b721c9102ab6080e9542eda1f1b6b4eda149bee69f2fb7b810f21eef6c5253
   module_closure:
   - module: BufferpoolSingleflight
-    path: breadth-tasks/azure-bufferpool-singleflight-recovery/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
+    path: tasks/azure-bufferpool-singleflight-recovery/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
     upstream_path: cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
     sha256: 4544ab66c83ac38af3034dfaf8f54056c07df402c65f6a983f9cce95724eb107
     immutable_url: https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
@@ -224,17 +224,17 @@ tasks:
   - TeeSafety
   - WaitQConsistent
   - WaiterLiveness
-  output_sha256: c3fe6cc02cf659e680b6d5f1c657360316287de274bc611f9e9f68d9445a9066
+  output_sha256: 0d6484e4c7a52872432528ed4a1f42770e9a5391836465300a09d4fa0a7eb2c7
 - task_id: azure-bufferpool-wake-before-release-wedge
-  contract_path: breadth-tasks/azure-bufferpool-wake-before-release-wedge/semantic-contract.yaml
-  output_path: breadth-tasks/azure-bufferpool-wake-before-release-wedge/observable-interface.yaml
+  contract_path: tasks/azure-bufferpool-wake-before-release-wedge/semantic-contract.yaml
+  output_path: tasks/azure-bufferpool-wake-before-release-wedge/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/azure-bufferpool-wake-before-release-wedge/prompt.md
+  prompt_path: tasks/azure-bufferpool-wake-before-release-wedge/prompt.md
   prompt_section_sha256: b208f7e2b9b484ec99b328bca0f53a9c915539b4c52b53a63a59aee29ad5f68c
   contract_sha256: b293b51391fa7f4fc111259dabc3adabc2231b26683f6f6c089f0358c4c322cb
   module_closure:
   - module: BufferpoolSingleflight
-    path: breadth-tasks/azure-bufferpool-wake-before-release-wedge/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
+    path: tasks/azure-bufferpool-wake-before-release-wedge/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
     upstream_path: cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
     sha256: 4544ab66c83ac38af3034dfaf8f54056c07df402c65f6a983f9cce95724eb107
     immutable_url: https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla
@@ -268,23 +268,23 @@ tasks:
   - TeeSafety
   - WaitQConsistent
   - WaiterLiveness
-  output_sha256: 35f5c6c2d5dc779de72fb96b257add820c30132d16c045ebdc42904288edbe30
+  output_sha256: dfe44e777afa66de1cb9fa25d6f5928be81f6dec5f7c3d45788accd7c3e3ef15
 - task_id: azure-cow-btree-crash-consistency
-  contract_path: breadth-tasks/azure-cow-btree-crash-consistency/semantic-contract.yaml
-  output_path: breadth-tasks/azure-cow-btree-crash-consistency/observable-interface.yaml
+  contract_path: tasks/azure-cow-btree-crash-consistency/semantic-contract.yaml
+  output_path: tasks/azure-cow-btree-crash-consistency/observable-interface.yaml
   classification: preexisting_interface_preserved
   reason: preexisting_interface_requires_separate_audit
-  existing_sha256: b5c214fa92bc7e32026d7d241871a84acd9ebe029e01a4a1d14862e1e4846b21
+  existing_sha256: bf7d56dd4efc9038d13cd3d6907ffe8048b5975c9e1bcc580b789b2487918d80
 - task_id: azure-engine-reclamation-recovery
-  contract_path: breadth-tasks/azure-engine-reclamation-recovery/semantic-contract.yaml
-  output_path: breadth-tasks/azure-engine-reclamation-recovery/observable-interface.yaml
+  contract_path: tasks/azure-engine-reclamation-recovery/semantic-contract.yaml
+  output_path: tasks/azure-engine-reclamation-recovery/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/azure-engine-reclamation-recovery/prompt.md
+  prompt_path: tasks/azure-engine-reclamation-recovery/prompt.md
   prompt_section_sha256: 70b99567bd0eddc67a7f5cf4da6208cff178e3f2a7008f34ee7106f6c927bc37
   contract_sha256: 9aedb1fb754f67d7a95e74a35924669f4a6e0058c16b6d13d0664fa76bdc67db
   module_closure:
   - module: EngineReclamation
-    path: breadth-tasks/azure-engine-reclamation-recovery/upstream/cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.tla
+    path: tasks/azure-engine-reclamation-recovery/upstream/cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.tla
     upstream_path: cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.tla
     sha256: 55c847ae88b1f317b4a9f0de52c6c510367a62d3370a9bb41e21f5ad00e855c4
     immutable_url: https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.tla
@@ -309,17 +309,17 @@ tasks:
   - Spec
   - StateConstraint
   - WriteFailIsolation
-  output_sha256: b42491001a88d1408d9fa1984cc23c5d135c086e545a1d979f286d0f242658a8
+  output_sha256: e711c4ab08bf9bcc03cced3fe195b0ff4f43a9073c8f71fc3557d47d518e93d2
 - task_id: azure-fabric-completion-recovery
-  contract_path: breadth-tasks/azure-fabric-completion-recovery/semantic-contract.yaml
-  output_path: breadth-tasks/azure-fabric-completion-recovery/observable-interface.yaml
+  contract_path: tasks/azure-fabric-completion-recovery/semantic-contract.yaml
+  output_path: tasks/azure-fabric-completion-recovery/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/azure-fabric-completion-recovery/prompt.md
+  prompt_path: tasks/azure-fabric-completion-recovery/prompt.md
   prompt_section_sha256: 1e789e5494c35d0aadd26fa30a51ef65e7a780ba79e12e3391639839d3687d5f
   contract_sha256: e49a8e7dfe8037a7057cc6e88f3aa3e83c9c28e9f727de521257c9a80ede9736
   module_closure:
   - module: FabricCompletion
-    path: breadth-tasks/azure-fabric-completion-recovery/upstream/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla
+    path: tasks/azure-fabric-completion-recovery/upstream/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla
     upstream_path: cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla
     sha256: 6aa01cc01ec2ada301fd0b259fe1274730831da6f364f8dfe63daf200db00aa6
     immutable_url: https://github.com/Azure/unbounded/blob/158bc99c9084edfb9135fc25375a623c2e46e00b/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla
@@ -349,17 +349,17 @@ tasks:
   - Spec
   - StateConstraint
   - TypeOK
-  output_sha256: 23ea8f6e4493caf1b02c85b37b07afeb4813ac01cc2f551bc1cba562a658722a
+  output_sha256: 7a17c564cf346b88627437ad8bca29813610dd47cd52b2c474e487904cd39bac
 - task_id: bounded-blocking-queue
-  contract_path: breadth-tasks/bounded-blocking-queue/semantic-contract.yaml
-  output_path: breadth-tasks/bounded-blocking-queue/observable-interface.yaml
+  contract_path: tasks/bounded-blocking-queue/semantic-contract.yaml
+  output_path: tasks/bounded-blocking-queue/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/bounded-blocking-queue/prompt.md
+  prompt_path: tasks/bounded-blocking-queue/prompt.md
   prompt_section_sha256: 2385adee4a3cbde5d5f29e160368c6c63d49275f5b4c38b364aa2b45c5fcb53a
   contract_sha256: b6993101431d749f77ddc9b0e546e6ca968201ec4b26045c760b459e382ed5ef
   module_closure:
   - module: BlockingQueue
-    path: breadth-tasks/bounded-blocking-queue/upstream/BlockingQueue.tla
+    path: tasks/bounded-blocking-queue/upstream/BlockingQueue.tla
     upstream_path: BlockingQueue.tla
     sha256: f69a5717596f1989cd5a5b933005f3ea6cccadada4e45438a8cf4500ee68935a
     immutable_url: https://github.com/lemmy/BlockingQueue/blob/68715979666344cbcc66fa621b27039f281bdd5c/BlockingQueue.tla
@@ -372,22 +372,22 @@ tasks:
   - FairSpec
   - Init
   - Next
-  output_sha256: 8ec78c3190afd20be5299baf59d3316c33d355cb225233cfcd09b35e51cdc388
+  output_sha256: 6997f919b4974028bab59f50b30bfdeb35051c6c895792f7c3f14c742e4d81e7
 - task_id: bounded-btree-operations
-  contract_path: breadth-tasks/bounded-btree-operations/semantic-contract.yaml
-  output_path: breadth-tasks/bounded-btree-operations/observable-interface.yaml
+  contract_path: tasks/bounded-btree-operations/semantic-contract.yaml
+  output_path: tasks/bounded-btree-operations/observable-interface.yaml
   classification: unresolved
   reason: ambiguous_action_definition:GetReq/1
 - task_id: btree-key-value-store-core
-  contract_path: breadth-tasks/btree-key-value-store-core/semantic-contract.yaml
-  output_path: breadth-tasks/btree-key-value-store-core/observable-interface.yaml
+  contract_path: tasks/btree-key-value-store-core/semantic-contract.yaml
+  output_path: tasks/btree-key-value-store-core/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/btree-key-value-store-core/PROMPT.md
+  prompt_path: tasks/btree-key-value-store-core/PROMPT.md
   prompt_section_sha256: ea1a47916825e6bd1e40243c111ac3712344211ce5e0ccf8fc0239ec79fe9fc4
   contract_sha256: a6281d6a0f5ff02dd5ea2cb239c429f075c56f06dc833eef5b2e1db96a1c04a9
   module_closure:
   - module: kvstore
-    path: breadth-tasks/btree-key-value-store-core/upstream/specifications/btree/kvstore.tla
+    path: tasks/btree-key-value-store-core/upstream/specifications/btree/kvstore.tla
     upstream_path: specifications/btree/kvstore.tla
     sha256: c1131a8591f91c110f2a739dc91d20564542ac6f201d5b76be581e485cfbb376
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/btree/kvstore.tla
@@ -408,17 +408,17 @@ tasks:
   - Present(key)
   - Spec
   - TypeOK
-  output_sha256: a41e6431e18e2a856097552b82b89860e0bb5105f7425ce2e34ab8d1515cf5ab
+  output_sha256: 866d7e73b0c20f492b88cf26bafc0cd0e7550d1e3a5388480677bbf389cbad5d
 - task_id: byzantine-paxos-consensus
-  contract_path: breadth-tasks/byzantine-paxos-consensus/semantic-contract.yaml
-  output_path: breadth-tasks/byzantine-paxos-consensus/observable-interface.yaml
+  contract_path: tasks/byzantine-paxos-consensus/semantic-contract.yaml
+  output_path: tasks/byzantine-paxos-consensus/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/byzantine-paxos-consensus/prompt.md
+  prompt_path: tasks/byzantine-paxos-consensus/prompt.md
   prompt_section_sha256: 4760f4a56cb90a3474458eff21de6672ad1bd4b2b222eb65030cfacf12c9090f
   contract_sha256: da0d8a4cfbf0a55585520d2a1f69535635bd8125b7e2448f7a37e97c3e7badd5
   module_closure:
   - module: Consensus
-    path: breadth-tasks/byzantine-paxos-consensus/upstream/specifications/byzpaxos/Consensus.tla
+    path: tasks/byzantine-paxos-consensus/upstream/specifications/byzpaxos/Consensus.tla
     upstream_path: specifications/byzpaxos/Consensus.tla
     sha256: 5b877e93b31c982e80b1443127bc2c50c090d7f8d729d468f3b42849315205bf
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/byzpaxos/Consensus.tla
@@ -431,51 +431,51 @@ tasks:
   - Spec
   - Success
   - TypeOK
-  output_sha256: b9b63d3d89085e59adadd54341f5ec2811edf7fee79d01e3c1fecc1ecca0a62d
+  output_sha256: e3cbb83bcb8682638bb50182df49259620041f61a077d40697352feafb3c2bad
 - task_id: byzantine-paxos-vote-proof
-  contract_path: breadth-tasks/byzantine-paxos-vote-proof/semantic-contract.yaml
-  output_path: breadth-tasks/byzantine-paxos-vote-proof/observable-interface.yaml
+  contract_path: tasks/byzantine-paxos-vote-proof/semantic-contract.yaml
+  output_path: tasks/byzantine-paxos-vote-proof/observable-interface.yaml
   classification: preexisting_interface_preserved
   reason: preexisting_interface_requires_separate_audit
   existing_sha256: 997bd0faf9488c25f8f6c655019b2a8053d4e3ab3e6e951897e7c08fd58b1f83
 - task_id: cactus-double-buffer
-  contract_path: breadth-tasks/cactus-double-buffer/semantic-contract.yaml
-  output_path: breadth-tasks/cactus-double-buffer/observable-interface.yaml
+  contract_path: tasks/cactus-double-buffer/semantic-contract.yaml
+  output_path: tasks/cactus-double-buffer/observable-interface.yaml
   classification: preexisting_interface_preserved
   reason: preexisting_interface_requires_separate_audit
   existing_sha256: 3f65357ba3b5a89b70a3467b747cfabf6a9180b1234f17878015bafaf6b73702
 - task_id: ccf-multi-node-consistency
-  contract_path: breadth-tasks/ccf-multi-node-consistency/semantic-contract.yaml
-  output_path: breadth-tasks/ccf-multi-node-consistency/observable-interface.yaml
+  contract_path: tasks/ccf-multi-node-consistency/semantic-contract.yaml
+  output_path: tasks/ccf-multi-node-consistency/observable-interface.yaml
   classification: unresolved
   reason: missing_operator_definition:Next/0
 - task_id: ccf-raft-model-checking
-  contract_path: breadth-tasks/ccf-raft-model-checking/semantic-contract.yaml
-  output_path: breadth-tasks/ccf-raft-model-checking/observable-interface.yaml
+  contract_path: tasks/ccf-raft-model-checking/semantic-contract.yaml
+  output_path: tasks/ccf-raft-model-checking/observable-interface.yaml
   classification: preexisting_interface_preserved
   reason: preexisting_interface_requires_separate_audit
-  existing_sha256: a5860a073b5619ea5b00e67103fb12071755bbfb9b03a4b68b984213f109072b
+  existing_sha256: 8cb49da044ec3844dabc2d00c94de91f89bffdf32e6c7d86580a39bcb4399492
 - task_id: ccf-single-node-consistency
-  contract_path: breadth-tasks/ccf-single-node-consistency/semantic-contract.yaml
-  output_path: breadth-tasks/ccf-single-node-consistency/observable-interface.yaml
+  contract_path: tasks/ccf-single-node-consistency/semantic-contract.yaml
+  output_path: tasks/ccf-single-node-consistency/observable-interface.yaml
   classification: preexisting_interface_preserved
   reason: preexisting_interface_requires_separate_audit
   existing_sha256: 6ce1443d2481cb521d906fa533e29f0b0fc8e7df8af24c53895af871e14ff8bd
 - task_id: cf1s-one-step-crash-consensus
-  contract_path: breadth-tasks/cf1s-one-step-crash-consensus/semantic-contract.yaml
-  output_path: breadth-tasks/cf1s-one-step-crash-consensus/observable-interface.yaml
+  contract_path: tasks/cf1s-one-step-crash-consensus/semantic-contract.yaml
+  output_path: tasks/cf1s-one-step-crash-consensus/observable-interface.yaml
   classification: unresolved
   reason: no_explicit_action_or_operator_labels
 - task_id: chameneos-concurrency-game
-  contract_path: breadth-tasks/chameneos-concurrency-game/semantic-contract.yaml
-  output_path: breadth-tasks/chameneos-concurrency-game/observable-interface.yaml
+  contract_path: tasks/chameneos-concurrency-game/semantic-contract.yaml
+  output_path: tasks/chameneos-concurrency-game/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/chameneos-concurrency-game/prompt.md
+  prompt_path: tasks/chameneos-concurrency-game/prompt.md
   prompt_section_sha256: ba209517c6932aa673b32cd7685d5aa9035b95c4e450b74b2e5e1db918866234
   contract_sha256: b56bdb99af400f4622248a37d74dd998db53b0e6e87bab25c66525828491e668
   module_closure:
   - module: Chameneos
-    path: breadth-tasks/chameneos-concurrency-game/upstream/specifications/Chameneos/Chameneos.tla
+    path: tasks/chameneos-concurrency-game/upstream/specifications/Chameneos/Chameneos.tla
     upstream_path: specifications/Chameneos/Chameneos.tla
     sha256: 0e709f85c9fd764e8410fd57201b5c0900eb5bcb881168709c2376e921b29b32
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/Chameneos/Chameneos.tla
@@ -493,22 +493,22 @@ tasks:
   - Sum(f, S)
   - SumMet
   - TypeOK
-  output_sha256: 83e8a49d1d5569272127763a5c5bcdef9a34d7a4ab5236b5b653ea32545f23b3
+  output_sha256: 17de41746997886097f1d60d35d83db0061a6aa1932c37d91c4790e6f2711011
 - task_id: chang-roberts-apalache-instance
-  contract_path: breadth-tasks/chang-roberts-apalache-instance/semantic-contract.yaml
-  output_path: breadth-tasks/chang-roberts-apalache-instance/observable-interface.yaml
+  contract_path: tasks/chang-roberts-apalache-instance/semantic-contract.yaml
+  output_path: tasks/chang-roberts-apalache-instance/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/chang-roberts-apalache-instance/prompt.md
+  prompt_path: tasks/chang-roberts-apalache-instance/prompt.md
   prompt_section_sha256: 388c3c63c8424acc7074eaee0fb50a673eef981dffab5736e0a5fe78c6bde0b9
   contract_sha256: 1a1fbaa86f74bce5ad06a5c4c033705ff7c5dbcfc3c0675910880ab61fc32b3c
   module_closure:
   - module: APChangRoberts
-    path: breadth-tasks/chang-roberts-apalache-instance/upstream/specifications/chang_roberts/APChangRoberts.tla
+    path: tasks/chang-roberts-apalache-instance/upstream/specifications/chang_roberts/APChangRoberts.tla
     upstream_path: specifications/chang_roberts/APChangRoberts.tla
     sha256: cc5e6adf949b003f353eeb4b8e5ea6499b99bc477fd7dc799c045b9e83221366
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/chang_roberts/APChangRoberts.tla
   - module: ChangRoberts
-    path: breadth-tasks/chang-roberts-apalache-instance/upstream/specifications/chang_roberts/ChangRoberts.tla
+    path: tasks/chang-roberts-apalache-instance/upstream/specifications/chang_roberts/ChangRoberts.tla
     upstream_path: specifications/chang_roberts/ChangRoberts.tla
     sha256: 867fa5151013b9999f4f0337e813a48255840ff438a5d0498524ea313ed83937
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/chang_roberts/ChangRoberts.tla
@@ -522,22 +522,22 @@ tasks:
   - Next
   - Spec
   - TypeOK
-  output_sha256: b6cd9ec7afde1ad56d203a1484420b62fcb3fa9e9dd7fc3bf9aef88287b46678
+  output_sha256: 88609ad2ee2aef9ae86c606785b158dde045dbc19c05f0ecb6346cfb76aa0b2f
 - task_id: chang-roberts-ring-election-checker
-  contract_path: breadth-tasks/chang-roberts-ring-election-checker/semantic-contract.yaml
-  output_path: breadth-tasks/chang-roberts-ring-election-checker/observable-interface.yaml
+  contract_path: tasks/chang-roberts-ring-election-checker/semantic-contract.yaml
+  output_path: tasks/chang-roberts-ring-election-checker/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/chang-roberts-ring-election-checker/PROMPT.md
+  prompt_path: tasks/chang-roberts-ring-election-checker/PROMPT.md
   prompt_section_sha256: c2a5b46a9e539a0b8267e65e03454f68cb8f78ce47dd6b564ebf56fbc0002de0
   contract_sha256: f2094371abe68b4c9209860273de6bc05bbe4d248a731838553541dc414f3ac3
   module_closure:
   - module: ChangRoberts
-    path: breadth-tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/ChangRoberts.tla
+    path: tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/ChangRoberts.tla
     upstream_path: specifications/chang_roberts/ChangRoberts.tla
     sha256: 867fa5151013b9999f4f0337e813a48255840ff438a5d0498524ea313ed83937
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/chang_roberts/ChangRoberts.tla
   - module: MCChangRoberts
-    path: breadth-tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/MCChangRoberts.tla
+    path: tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/MCChangRoberts.tla
     upstream_path: specifications/chang_roberts/MCChangRoberts.tla
     sha256: 5005fd1f2e674a146399044de17c89c268c79b2bcc1f08297f878f2adad96614
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/chang_roberts/MCChangRoberts.tla
@@ -549,52 +549,52 @@ tasks:
   - Next
   - Spec
   - TypeOK
-  output_sha256: 15c6f68887c6373b3aac54b67afa910035b22a6f2df68c9604acd71430b3463b
+  output_sha256: c7f2d255417d8ced9e95658b0de00aa3c7c0ea8a05432190802e9e3ea1874791
 - task_id: cigarette-smokers-synchronization
-  contract_path: breadth-tasks/cigarette-smokers-synchronization/semantic-contract.yaml
-  output_path: breadth-tasks/cigarette-smokers-synchronization/observable-interface.yaml
+  contract_path: tasks/cigarette-smokers-synchronization/semantic-contract.yaml
+  output_path: tasks/cigarette-smokers-synchronization/observable-interface.yaml
   classification: unresolved
   reason: missing_operator_definition:OffersAssumption/0
 - task_id: client-centric-two-phase-locking
-  contract_path: breadth-tasks/client-centric-two-phase-locking/semantic-contract.yaml
-  output_path: breadth-tasks/client-centric-two-phase-locking/observable-interface.yaml
+  contract_path: tasks/client-centric-two-phase-locking/semantic-contract.yaml
+  output_path: tasks/client-centric-two-phase-locking/observable-interface.yaml
   classification: unresolved
   reason: observable_interface_heading_not_unique
 - task_id: cosmos-anomalies
-  contract_path: breadth-tasks/cosmos-anomalies/semantic-contract.yaml
-  output_path: breadth-tasks/cosmos-anomalies/observable-interface.yaml
+  contract_path: tasks/cosmos-anomalies/semantic-contract.yaml
+  output_path: tasks/cosmos-anomalies/observable-interface.yaml
   classification: unresolved
   reason: ambiguous_operator_definition:Init/0
 - task_id: dfinity-file-based-lease
-  contract_path: breadth-tasks/dfinity-file-based-lease/semantic-contract.yaml
-  output_path: breadth-tasks/dfinity-file-based-lease/observable-interface.yaml
+  contract_path: tasks/dfinity-file-based-lease/semantic-contract.yaml
+  output_path: tasks/dfinity-file-based-lease/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/dfinity-file-based-lease/prompt.md
+  prompt_path: tasks/dfinity-file-based-lease/prompt.md
   prompt_section_sha256: 4a92a2b41d586b1f1cc78b0d5aa31b097f2859891f9e7b5c113de7b2d08e1e92
   contract_sha256: 0cc73d5e6f5099bac0c861f0c0ef4612a85c2fccb59d43e6906ed5d5e4f1485e
   module_closure:
   - module: Lease
-    path: breadth-tasks/dfinity-file-based-lease/upstream/tla/file_based_lease/Lease.tla
+    path: tasks/dfinity-file-based-lease/upstream/tla/file_based_lease/Lease.tla
     upstream_path: tla/file_based_lease/Lease.tla
     sha256: 5e45be94ae27630b508101c1505a40525e6d3e1590e76f85457ef60418b2fba4
     immutable_url: https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/file_based_lease/Lease.tla
   - module: FiniteSetsExt
-    path: breadth-tasks/dfinity-file-based-lease/upstream/tla/ledger-archive/FiniteSetsExt.tla
+    path: tasks/dfinity-file-based-lease/upstream/tla/ledger-archive/FiniteSetsExt.tla
     upstream_path: tla/ledger-archive/FiniteSetsExt.tla
     sha256: 934d904da22191cabced82cff7343013b4472f77d60e498590203800d3abdd54
     immutable_url: https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/ledger-archive/FiniteSetsExt.tla
   - module: Folds
-    path: breadth-tasks/dfinity-file-based-lease/upstream/tla/ledger-archive/Folds.tla
+    path: tasks/dfinity-file-based-lease/upstream/tla/ledger-archive/Folds.tla
     upstream_path: tla/ledger-archive/Folds.tla
     sha256: 96e23360c9a51dd3fa0304e9496fc398ebee8b6b115f81fc8387e6d70af99506
     immutable_url: https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/ledger-archive/Folds.tla
   - module: Functions
-    path: breadth-tasks/dfinity-file-based-lease/upstream/tla/ledger-archive/Functions.tla
+    path: tasks/dfinity-file-based-lease/upstream/tla/ledger-archive/Functions.tla
     upstream_path: tla/ledger-archive/Functions.tla
     sha256: f011ab68a14e2c7f5af19c69a7d9005a4dbb8b953653c9d10c590c28b4837c20
     immutable_url: https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/ledger-archive/Functions.tla
   - module: SequencesExt
-    path: breadth-tasks/dfinity-file-based-lease/upstream/tla/ledger-archive/SequencesExt.tla
+    path: tasks/dfinity-file-based-lease/upstream/tla/ledger-archive/SequencesExt.tla
     upstream_path: tla/ledger-archive/SequencesExt.tla
     sha256: 5fb2e7442092115dcf7c1b6414dd3de92787cd324fea1fef3bbc0d410de2d6a7
     immutable_url: https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/ledger-archive/SequencesExt.tla
@@ -626,37 +626,37 @@ tasks:
   - Someone_Always_Eventually_Gets_Lease_Or_All_Dead
   - Spec
   - Spec_With_Fairness
-  output_sha256: d8141c327b672b4600a4b5ffdff48a0689f80525c78cb9bf07f6ae1d073de92f
+  output_sha256: fbc0fec133e018a09bc0fd540d5a80eebb2ca7052917996cf5e1a48e8c17deb9
 - task_id: dfinity-sns-swap
-  contract_path: breadth-tasks/dfinity-sns-swap/semantic-contract.yaml
-  output_path: breadth-tasks/dfinity-sns-swap/observable-interface.yaml
+  contract_path: tasks/dfinity-sns-swap/semantic-contract.yaml
+  output_path: tasks/dfinity-sns-swap/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/dfinity-sns-swap/prompt.md
+  prompt_path: tasks/dfinity-sns-swap/prompt.md
   prompt_section_sha256: b4231013faefb132c4157f8e02b4465d06f2fb90681f06291c573a913464de87
   contract_sha256: 6a630539920c532273daa3b37c3f99f14c29bcf5f79ecda3f47f7dfb52207a78
   module_closure:
   - module: FiniteSetsExt
-    path: breadth-tasks/dfinity-sns-swap/upstream/tla/ledger-archive/FiniteSetsExt.tla
+    path: tasks/dfinity-sns-swap/upstream/tla/ledger-archive/FiniteSetsExt.tla
     upstream_path: tla/ledger-archive/FiniteSetsExt.tla
     sha256: 934d904da22191cabced82cff7343013b4472f77d60e498590203800d3abdd54
     immutable_url: https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/ledger-archive/FiniteSetsExt.tla
   - module: Folds
-    path: breadth-tasks/dfinity-sns-swap/upstream/tla/ledger-archive/Folds.tla
+    path: tasks/dfinity-sns-swap/upstream/tla/ledger-archive/Folds.tla
     upstream_path: tla/ledger-archive/Folds.tla
     sha256: 96e23360c9a51dd3fa0304e9496fc398ebee8b6b115f81fc8387e6d70af99506
     immutable_url: https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/ledger-archive/Folds.tla
   - module: Functions
-    path: breadth-tasks/dfinity-sns-swap/upstream/tla/ledger-archive/Functions.tla
+    path: tasks/dfinity-sns-swap/upstream/tla/ledger-archive/Functions.tla
     upstream_path: tla/ledger-archive/Functions.tla
     sha256: f011ab68a14e2c7f5af19c69a7d9005a4dbb8b953653c9d10c590c28b4837c20
     immutable_url: https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/ledger-archive/Functions.tla
   - module: SequencesExt
-    path: breadth-tasks/dfinity-sns-swap/upstream/tla/ledger-archive/SequencesExt.tla
+    path: tasks/dfinity-sns-swap/upstream/tla/ledger-archive/SequencesExt.tla
     upstream_path: tla/ledger-archive/SequencesExt.tla
     sha256: 5fb2e7442092115dcf7c1b6414dd3de92787cd324fea1fef3bbc0d410de2d6a7
     immutable_url: https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/ledger-archive/SequencesExt.tla
   - module: Swap
-    path: breadth-tasks/dfinity-sns-swap/upstream/tla/sns-swap/Swap.tla
+    path: tasks/dfinity-sns-swap/upstream/tla/sns-swap/Swap.tla
     upstream_path: tla/sns-swap/Swap.tla
     sha256: 3b393556ce1e320585d21561e6c876dedbb9dfccacdc0bbfd45098ada5b493d8
     immutable_url: https://github.com/dfinity/formal-models/blob/09151cf5ea555afe62c5055b4188cfc54c7f98bf/tla/sns-swap/Swap.tla
@@ -680,22 +680,22 @@ tasks:
   - Next
   - Spec
   - Spec_Liveness
-  output_sha256: e3783f17ddeb77314c297ee14cc673621dc1ffd0ea7c8169c1bc43917b9aa326
+  output_sha256: e54b6858bf14ae2287107064df6cb6ec10ae62a398ec5ec62607e3d2d1b1a408
 - task_id: dijkstra-mutual-exclusion
-  contract_path: breadth-tasks/dijkstra-mutual-exclusion/semantic-contract.yaml
-  output_path: breadth-tasks/dijkstra-mutual-exclusion/observable-interface.yaml
+  contract_path: tasks/dijkstra-mutual-exclusion/semantic-contract.yaml
+  output_path: tasks/dijkstra-mutual-exclusion/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/dijkstra-mutual-exclusion/prompt.md
+  prompt_path: tasks/dijkstra-mutual-exclusion/prompt.md
   prompt_section_sha256: c744a9aed12e6adee1559935dda8535cb9d3eb6fb09bc90733fb7d4b86710158
   contract_sha256: d48590ba4248dbf49dbe7f69af42862c33fde538008dbcf0e19e5dcd6a39672b
   module_closure:
   - module: DijkstraMutex
-    path: breadth-tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/DijkstraMutex.tla
+    path: tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/DijkstraMutex.tla
     upstream_path: specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/DijkstraMutex.tla
     sha256: b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/DijkstraMutex.tla
   - module: MC
-    path: breadth-tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.tla
+    path: tasks/dijkstra-mutual-exclusion/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.tla
     upstream_path: specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.tla
     sha256: 592100b6baef4ec24cca79c97bdb5c7b83e7f7b7f2174b7a12a3591c69a6786c
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/dijkstra-mutex/DijkstraMutex.toolbox/LSpec-model/MC.tla
@@ -724,17 +724,17 @@ tasks:
   - ProcSet
   - Spec
   - StarvationFree
-  output_sha256: 4708c6d08869220277eef6d19db7d0e6974133a85c1d7cb53938121ea29b8969
+  output_sha256: b38c6feea774e46d7f29ecb4e4e2f25814d44027ed931e8e7844bb81c96efefb
 - task_id: dining-philosophers
-  contract_path: breadth-tasks/dining-philosophers/semantic-contract.yaml
-  output_path: breadth-tasks/dining-philosophers/observable-interface.yaml
+  contract_path: tasks/dining-philosophers/semantic-contract.yaml
+  output_path: tasks/dining-philosophers/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/dining-philosophers/prompt.md
+  prompt_path: tasks/dining-philosophers/prompt.md
   prompt_section_sha256: 5d13827b23380953edcb7429267a07ef089171c66579474a863d1bd4b4410552
   contract_sha256: 193c44cabf33ef8dd3cef235cd2a86f1fbeae2714e1dc73ae0ab02a5f5502298
   module_closure:
   - module: DiningPhilosophers
-    path: breadth-tasks/dining-philosophers/upstream/specifications/DiningPhilosophers/DiningPhilosophers.tla
+    path: tasks/dining-philosophers/upstream/specifications/DiningPhilosophers/DiningPhilosophers.tla
     upstream_path: specifications/DiningPhilosophers/DiningPhilosophers.tla
     sha256: 2290c338922895e78990171ce5a5bfe80c9470bd5c9bb1ff8f58ed1563f6d4ff
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/DiningPhilosophers/DiningPhilosophers.tla
@@ -759,22 +759,22 @@ tasks:
   - ShareFork(p, q)
   - Spec
   - TypeOK
-  output_sha256: d55a7ac11dc6c43c232b00bb3f12c4829725af0da70d3025f2d99c6c3091e923
+  output_sha256: 7a6c0d18c16fd46300376ce4e9fcb47688641ff803e433b912baccdfc8e53252
 - task_id: distributed-spanning-tree
-  contract_path: breadth-tasks/distributed-spanning-tree/semantic-contract.yaml
-  output_path: breadth-tasks/distributed-spanning-tree/observable-interface.yaml
+  contract_path: tasks/distributed-spanning-tree/semantic-contract.yaml
+  output_path: tasks/distributed-spanning-tree/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/distributed-spanning-tree/prompt.md
+  prompt_path: tasks/distributed-spanning-tree/prompt.md
   prompt_section_sha256: eeae5a3d31d327086ec1c90583c2d361434d67be317db8f86f49c86de300ff60
   contract_sha256: 404f0a356f46d8455e4723d0233429e13dddd01fe40f694c4ee0ac0e2a453684
   module_closure:
   - module: APspanning
-    path: breadth-tasks/distributed-spanning-tree/upstream/specifications/spanning/APspanning.tla
+    path: tasks/distributed-spanning-tree/upstream/specifications/spanning/APspanning.tla
     upstream_path: specifications/spanning/APspanning.tla
     sha256: 40fe5524348094ba798effb2c0abd80c91f089f5f6b1aa62cac8a85547888c13
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/spanning/APspanning.tla
   - module: spanning
-    path: breadth-tasks/distributed-spanning-tree/upstream/specifications/spanning/spanning.tla
+    path: tasks/distributed-spanning-tree/upstream/specifications/spanning/spanning.tla
     upstream_path: specifications/spanning/spanning.tla
     sha256: 878e917b075f6cd2bfa2a2d0083c1c66e9eb47fe2baaed41dd9a0a28fbcb2c36
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/spanning/spanning.tla
@@ -791,22 +791,22 @@ tasks:
   - Spec
   - Termination
   - TypeOK
-  output_sha256: fa8e720dd7d7380392301d05b15045a0e35e4420d87318a3de6223979f61a7d4
+  output_sha256: b7accb946a95e161f31e043ea107c570b1ca54929d766efb86dadbd3eba2abb8
 - task_id: evolv-bft-byzantine-core
-  contract_path: breadth-tasks/evolv-bft-byzantine-core/semantic-contract.yaml
-  output_path: breadth-tasks/evolv-bft-byzantine-core/observable-interface.yaml
+  contract_path: tasks/evolv-bft-byzantine-core/semantic-contract.yaml
+  output_path: tasks/evolv-bft-byzantine-core/observable-interface.yaml
   classification: unresolved
   reason: ambiguous_interface_label:required actions and behavior
 - task_id: ewd426-self-stabilizing-token-ring
-  contract_path: breadth-tasks/ewd426-self-stabilizing-token-ring/semantic-contract.yaml
-  output_path: breadth-tasks/ewd426-self-stabilizing-token-ring/observable-interface.yaml
+  contract_path: tasks/ewd426-self-stabilizing-token-ring/semantic-contract.yaml
+  output_path: tasks/ewd426-self-stabilizing-token-ring/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/ewd426-self-stabilizing-token-ring/prompt.md
+  prompt_path: tasks/ewd426-self-stabilizing-token-ring/prompt.md
   prompt_section_sha256: a0ecc8b9012b8a0fc793057f5f01230b8c98b9af97d892d1406355577e9201d5
   contract_sha256: 202e5480345cf877e5b8c131208459a852eb0a12f0fc7ed2a9d9ba7ab2a851cd
   module_closure:
   - module: TokenRing
-    path: breadth-tasks/ewd426-self-stabilizing-token-ring/upstream/specifications/ewd426/TokenRing.tla
+    path: tasks/ewd426-self-stabilizing-token-ring/upstream/specifications/ewd426/TokenRing.tla
     upstream_path: specifications/ewd426/TokenRing.tla
     sha256: e13841dfa43b3bd65a35d53c0c7c02bf8de42bb6864bd202ba30b724b33a056f
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd426/TokenRing.tla
@@ -821,32 +821,32 @@ tasks:
   - Stab
   - TypeOK
   - UniqueToken
-  output_sha256: f39d120a1af3d3683068021004befe635d814c439f194370e9f2ccff262320b6
+  output_sha256: e1be822ea1bbf0b8dd236d1266a2ec1b071b127f7f515ca9e5395b84b6522b7a
 - task_id: ewd840-apalache-instance
-  contract_path: breadth-tasks/ewd840-apalache-instance/semantic-contract.yaml
-  output_path: breadth-tasks/ewd840-apalache-instance/observable-interface.yaml
+  contract_path: tasks/ewd840-apalache-instance/semantic-contract.yaml
+  output_path: tasks/ewd840-apalache-instance/observable-interface.yaml
   classification: unresolved
   reason: no_explicit_action_or_operator_labels
 - task_id: ewd840-ring-termination
-  contract_path: breadth-tasks/ewd840-ring-termination/semantic-contract.yaml
-  output_path: breadth-tasks/ewd840-ring-termination/observable-interface.yaml
+  contract_path: tasks/ewd840-ring-termination/semantic-contract.yaml
+  output_path: tasks/ewd840-ring-termination/observable-interface.yaml
   classification: unresolved
   reason: ambiguous_interface_label:actions/combinators
 - task_id: fortress-rollback-input-queue
-  contract_path: breadth-tasks/fortress-rollback-input-queue/semantic-contract.yaml
-  output_path: breadth-tasks/fortress-rollback-input-queue/observable-interface.yaml
+  contract_path: tasks/fortress-rollback-input-queue/semantic-contract.yaml
+  output_path: tasks/fortress-rollback-input-queue/observable-interface.yaml
   classification: unresolved
   reason: ambiguous_interface_label:types and helpers
 - task_id: hazmat-secret-store-recovery
-  contract_path: breadth-tasks/hazmat-secret-store-recovery/semantic-contract.yaml
-  output_path: breadth-tasks/hazmat-secret-store-recovery/observable-interface.yaml
+  contract_path: tasks/hazmat-secret-store-recovery/semantic-contract.yaml
+  output_path: tasks/hazmat-secret-store-recovery/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/hazmat-secret-store-recovery/prompt.md
+  prompt_path: tasks/hazmat-secret-store-recovery/prompt.md
   prompt_section_sha256: 4bdb57ef9af1fa1c6f3289731ea8059ca265432a45fe7d622650bd7db0c90542
   contract_sha256: 2ca8c573688c408626c8bd9e894c3b4ee230784ef1f3d82eabef12c110ff33f3
   module_closure:
   - module: MC_SecretStoreRecovery
-    path: breadth-tasks/hazmat-secret-store-recovery/upstream/tla/MC_SecretStoreRecovery.tla
+    path: tasks/hazmat-secret-store-recovery/upstream/tla/MC_SecretStoreRecovery.tla
     upstream_path: tla/MC_SecretStoreRecovery.tla
     sha256: 4d364536235dfc06b0b925a7f459fde565570369fb9bd64c494deb8814be5a4e
     immutable_url: https://github.com/dredozubov/hazmat/blob/34e57a3e5ab3edad462a70b191c5032832c2d206/tla/MC_SecretStoreRecovery.tla
@@ -878,22 +878,22 @@ tasks:
   - NoCrossHarnessAgentExposure
   - Spec
   - TypeOK
-  output_sha256: 8a0d0912a458b679c6a0bab3acd692141a9c657884c002013b0e3abf9fc177ee
+  output_sha256: 30902a47b1ed6c7e69c45fb26476b47b6d99b324d997e0b434a7503829269457
 - task_id: julia-scheduler-wakeup
-  contract_path: breadth-tasks/julia-scheduler-wakeup/semantic-contract.yaml
-  output_path: breadth-tasks/julia-scheduler-wakeup/observable-interface.yaml
+  contract_path: tasks/julia-scheduler-wakeup/semantic-contract.yaml
+  output_path: tasks/julia-scheduler-wakeup/observable-interface.yaml
   classification: unresolved
   reason: ambiguous_interface_label:concrete instance operators
 - task_id: kame-atomic-shared-orphan-chain
-  contract_path: breadth-tasks/kame-atomic-shared-orphan-chain/semantic-contract.yaml
-  output_path: breadth-tasks/kame-atomic-shared-orphan-chain/observable-interface.yaml
+  contract_path: tasks/kame-atomic-shared-orphan-chain/semantic-contract.yaml
+  output_path: tasks/kame-atomic-shared-orphan-chain/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/kame-atomic-shared-orphan-chain/prompt.md
+  prompt_path: tasks/kame-atomic-shared-orphan-chain/prompt.md
   prompt_section_sha256: 0fead2f5ffa03b5bbb2c5aa920ad35e28887136901b02d29df059ce3ddfe0dcf
   contract_sha256: bf6fb8121768a26ba505664640059e82144417b0bad7ab14d55474bf79177b94
   module_closure:
   - module: OrphanChain_atomicshared
-    path: breadth-tasks/kame-atomic-shared-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared.tla
+    path: tasks/kame-atomic-shared-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared.tla
     upstream_path: kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared.tla
     sha256: 5089dc0a67a22813f034e561c3b7750b5c8c0c812d011e45a9fe523c1e6d973d
     immutable_url: https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/tests/tlaplus/OrphanChain_atomicshared.tla
@@ -923,17 +923,17 @@ tasks:
   - SpecLive
   - StructRefs(n)
   - TypeOK
-  output_sha256: 51e38bef556953e14f952d10cd87bbdaa8411a93bf748c14fcefdd3b581c01eb
+  output_sha256: e8895f8ad5f8bd7e74be84d8d09b005b00d0156e65bc90bfc259b7513ef6881d
 - task_id: kame-chunk-allocation
-  contract_path: breadth-tasks/kame-chunk-allocation/semantic-contract.yaml
-  output_path: breadth-tasks/kame-chunk-allocation/observable-interface.yaml
+  contract_path: tasks/kame-chunk-allocation/semantic-contract.yaml
+  output_path: tasks/kame-chunk-allocation/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/kame-chunk-allocation/prompt.md
+  prompt_path: tasks/kame-chunk-allocation/prompt.md
   prompt_section_sha256: d96733a3ad3b22f7721fde49fdb1b0e0d9a276dc4616b4860c33501abfeafaa1
   contract_sha256: 0e3991526141fa8b888e0ad0076a1ef091d08ef80218b8f6e66d3a757961306c
   module_closure:
   - module: ChunkAlloc_microscopic
-    path: breadth-tasks/kame-chunk-allocation/upstream/kamepoolalloc/tests/tlaplus/ChunkAlloc_microscopic.tla
+    path: tasks/kame-chunk-allocation/upstream/kamepoolalloc/tests/tlaplus/ChunkAlloc_microscopic.tla
     upstream_path: kamepoolalloc/tests/tlaplus/ChunkAlloc_microscopic.tla
     sha256: be943f79ab63ea755f7d667ef28f659a55e95fa398b0cc01cd73300c7bef687b
     immutable_url: https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/tests/tlaplus/ChunkAlloc_microscopic.tla
@@ -970,17 +970,17 @@ tasks:
   - Spec
   - WordOf(s)
   - Words
-  output_sha256: c4aa12da64754b8441f0cf9789d9e12ab339cf0cc9442ba863f28cd571101266
+  output_sha256: c8d74b9dc1749ab3b1f97a0e387ab9e3022cf4c86e1d0d9922309352d17ab1fa
 - task_id: kame-chunk-claim-publication
-  contract_path: breadth-tasks/kame-chunk-claim-publication/semantic-contract.yaml
-  output_path: breadth-tasks/kame-chunk-claim-publication/observable-interface.yaml
+  contract_path: tasks/kame-chunk-claim-publication/semantic-contract.yaml
+  output_path: tasks/kame-chunk-claim-publication/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/kame-chunk-claim-publication/prompt.md
+  prompt_path: tasks/kame-chunk-claim-publication/prompt.md
   prompt_section_sha256: f1bc8008ecc32c6fe01e4bd916a9336f427f871e0aa2b5b2dea625180232f2b2
   contract_sha256: a636e5abf8ef8b4fbc25bee7aecebe3281238eee8067acf253b1f5e9e5516af5
   module_closure:
   - module: ChunkClaim
-    path: breadth-tasks/kame-chunk-claim-publication/upstream/kamepoolalloc/tests/tlaplus/ChunkClaim.tla
+    path: tasks/kame-chunk-claim-publication/upstream/kamepoolalloc/tests/tlaplus/ChunkClaim.tla
     upstream_path: kamepoolalloc/tests/tlaplus/ChunkClaim.tla
     sha256: 372ea1c7a3c046524055d0ef7dd1446c099b9366534a10333810e2a27ab54982
     immutable_url: https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/tests/tlaplus/ChunkClaim.tla
@@ -1010,17 +1010,17 @@ tasks:
   - TypeOK
   - Units
   - ValidBase(p, b)
-  output_sha256: d5f94eb3cc8f1d5604ccdeb125499f7d70368f52faf7bb5ae5956ac17747c247
+  output_sha256: 9f7a7ca847fa5882980e8aeecaaa786f306a4245ba9b623b38b98ba55eab39f2
 - task_id: kame-chunk-recycle-microscopic
-  contract_path: breadth-tasks/kame-chunk-recycle-microscopic/semantic-contract.yaml
-  output_path: breadth-tasks/kame-chunk-recycle-microscopic/observable-interface.yaml
+  contract_path: tasks/kame-chunk-recycle-microscopic/semantic-contract.yaml
+  output_path: tasks/kame-chunk-recycle-microscopic/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/kame-chunk-recycle-microscopic/prompt.md
+  prompt_path: tasks/kame-chunk-recycle-microscopic/prompt.md
   prompt_section_sha256: d90192d6a05ac4631ebfde903e3d97d4f2b7ce36f0163ced2d366e3a820df8c5
   contract_sha256: 05fd4d8a13e1313014a32872ff43be80390231f8f9c238ebb35c5d0374a9bbc4
   module_closure:
   - module: ChunkRecycle_microscopic
-    path: breadth-tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla
+    path: tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla
     upstream_path: kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla
     sha256: 8cad8e2b618abcb3bf8a70398b3a4b3731c7c7c68ab02e625c336b879b07710f
     immutable_url: https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla
@@ -1042,17 +1042,17 @@ tasks:
   - SpanFree(u, span)
   - Spec
   - Units
-  output_sha256: 97f9fb78fae146cf1cdc6870ca4c99e1bdb6ad5be944c05a374398f75e1cb2cc
+  output_sha256: bad6f30ba18026d3c822bf3ed12ddbd0770e0b8993c9907a83b4e5fb44ba01f8
 - task_id: kame-orphan-chain-adoption
-  contract_path: breadth-tasks/kame-orphan-chain-adoption/semantic-contract.yaml
-  output_path: breadth-tasks/kame-orphan-chain-adoption/observable-interface.yaml
+  contract_path: tasks/kame-orphan-chain-adoption/semantic-contract.yaml
+  output_path: tasks/kame-orphan-chain-adoption/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/kame-orphan-chain-adoption/prompt.md
+  prompt_path: tasks/kame-orphan-chain-adoption/prompt.md
   prompt_section_sha256: 08b4429f69bed5864736fe2c7874fdce770e7787b64821c769600701dfb4963e
   contract_sha256: 61a15d10edf3ec8cd98a172ea42c066065faa8d0cdff63ab22db1c269818c2cd
   module_closure:
   - module: OrphanChain_adopt
-    path: breadth-tasks/kame-orphan-chain-adoption/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_adopt.tla
+    path: tasks/kame-orphan-chain-adoption/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_adopt.tla
     upstream_path: kamepoolalloc/tests/tlaplus/OrphanChain_adopt.tla
     sha256: 0692d0d45db76b347e7a601a87aa900c4e1438f244e557b216a2a9b6ed2ef6fa
     immutable_url: https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/tests/tlaplus/OrphanChain_adopt.tla
@@ -1085,17 +1085,17 @@ tasks:
   - RefcntAt(n, h, nx, pr, sp, ownd)
   - Spec
   - TypeOK
-  output_sha256: 62e6668abcfcd9989676da1c830fb270c2592d4cecdcd1f009af235e0a95fe70
+  output_sha256: c842e518e5532bf4ee0ac33f5979c74d10f433d02eb2ce36a009f2e5b9d8a71a
 - task_id: kame-separate-counts-orphan-chain
-  contract_path: breadth-tasks/kame-separate-counts-orphan-chain/semantic-contract.yaml
-  output_path: breadth-tasks/kame-separate-counts-orphan-chain/observable-interface.yaml
+  contract_path: tasks/kame-separate-counts-orphan-chain/semantic-contract.yaml
+  output_path: tasks/kame-separate-counts-orphan-chain/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/kame-separate-counts-orphan-chain/prompt.md
+  prompt_path: tasks/kame-separate-counts-orphan-chain/prompt.md
   prompt_section_sha256: bd85286d79079fb8aba491f08ae553faafdd9766b6095eee9f6aa69cb04ed825
   contract_sha256: d5798ff90cec2ba51915237b614139b4ad7d417561923a66216c3e51ea68d67c
   module_closure:
   - module: OrphanChain_pathB
-    path: breadth-tasks/kame-separate-counts-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla
+    path: tasks/kame-separate-counts-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla
     upstream_path: kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla
     sha256: 767fa5d246c4eed2839acd9db0dc01942fa28d908a78ae5f0eef454a63f1594b
     immutable_url: https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla
@@ -1126,17 +1126,17 @@ tasks:
   - Spec
   - SpecLive
   - TypeOK
-  output_sha256: 0d38e822c8095a5ec0150f05136be938f96641695f079fd8a1d0ed033c765468
+  output_sha256: c966b923e056a27486b1fb4eb11baf58800963b058e414033b7da4a9a28889b2
 - task_id: kame-thread-epoch-seqlock-reclamation
-  contract_path: breadth-tasks/kame-thread-epoch-seqlock-reclamation/semantic-contract.yaml
-  output_path: breadth-tasks/kame-thread-epoch-seqlock-reclamation/observable-interface.yaml
+  contract_path: tasks/kame-thread-epoch-seqlock-reclamation/semantic-contract.yaml
+  output_path: tasks/kame-thread-epoch-seqlock-reclamation/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/kame-thread-epoch-seqlock-reclamation/prompt.md
+  prompt_path: tasks/kame-thread-epoch-seqlock-reclamation/prompt.md
   prompt_section_sha256: 5eec2c8e2595155be1b7bde50284a3bcd283e7ffacf1fe624503bfee5608c3c2
   contract_sha256: 06128e0f0e88bb26c400ca431da7e20f2d2a82042093fbd38f68ee1298424e2a
   module_closure:
   - module: ChunkRecycle_threadepoch
-    path: breadth-tasks/kame-thread-epoch-seqlock-reclamation/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_threadepoch.tla
+    path: tasks/kame-thread-epoch-seqlock-reclamation/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_threadepoch.tla
     upstream_path: kamepoolalloc/tests/tlaplus/ChunkRecycle_threadepoch.tla
     sha256: 17ac12408d2058ae80353b1776aa8b96857fabec15184483fddf851cb9a04ca6
     immutable_url: https://github.com/northriv/KAME/blob/0cd6abf5a65baa5d99267e6cb7b268e0a120dccc/kamepoolalloc/tests/tlaplus/ChunkRecycle_threadepoch.tla
@@ -1159,17 +1159,17 @@ tasks:
   - SpanFree(u, span)
   - Spec
   - Units
-  output_sha256: 1659328eb338d09e03b75baa9a90f5ce27450bc9aa7e23210ef533638dfd259a
+  output_sha256: 541eb4f4cceac3dfc0db46f8c54de1241aaeb5131c471bed8c8092cbb3a4afd9
 - task_id: kayadb-wal-crash-recovery
-  contract_path: breadth-tasks/kayadb-wal-crash-recovery/semantic-contract.yaml
-  output_path: breadth-tasks/kayadb-wal-crash-recovery/observable-interface.yaml
+  contract_path: tasks/kayadb-wal-crash-recovery/semantic-contract.yaml
+  output_path: tasks/kayadb-wal-crash-recovery/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/kayadb-wal-crash-recovery/prompt.md
+  prompt_path: tasks/kayadb-wal-crash-recovery/prompt.md
   prompt_section_sha256: e569f325d9ee3c890edcc6ed8fb7037e9b2c88e6dee5b20bcd3793580ff8335b
   contract_sha256: 76d0f8205645c594a8ad68bc9a2459c1660c431ab7e8d84bad4caadf57d97606
   module_closure:
   - module: WalCrash
-    path: breadth-tasks/kayadb-wal-crash-recovery/upstream/spec/specs/wal/WalCrash.tla
+    path: tasks/kayadb-wal-crash-recovery/upstream/spec/specs/wal/WalCrash.tla
     upstream_path: spec/specs/wal/WalCrash.tla
     sha256: b3756e867b132aaaa6665a4a98580bda885b7912b62574c66416a15b4e30c2e0
     immutable_url: https://github.com/Tuntii/KayaDB/blob/4fcf14761e803a53223f40a36ac131dce831cb9c/spec/specs/wal/WalCrash.tla
@@ -1186,33 +1186,33 @@ tasks:
   - StableWithinLog
   - StrictAckRecovered
   - TypeOK
-  output_sha256: 6cef90ba5f0ea63ba7b0ae8c90a4aafe2bae75dcaa35dd6bfe1b91326a9c5752
+  output_sha256: c43bc814fb3b498d3c4109731d0ad3ddacb2dff4a907fe70872863a8eebaff8a
 - task_id: lamport-bakery-model-checker
-  contract_path: breadth-tasks/lamport-bakery-model-checker/semantic-contract.yaml
-  output_path: breadth-tasks/lamport-bakery-model-checker/observable-interface.yaml
+  contract_path: tasks/lamport-bakery-model-checker/semantic-contract.yaml
+  output_path: tasks/lamport-bakery-model-checker/observable-interface.yaml
   classification: unresolved
   reason: missing_operator_definition:StateConstraint/0
 - task_id: linux-qspinlock
-  contract_path: breadth-tasks/linux-qspinlock/semantic-contract.yaml
-  output_path: breadth-tasks/linux-qspinlock/observable-interface.yaml
+  contract_path: tasks/linux-qspinlock/semantic-contract.yaml
+  output_path: tasks/linux-qspinlock/observable-interface.yaml
   classification: preexisting_interface_preserved
   reason: preexisting_interface_requires_separate_audit
   existing_sha256: 8dead35174abbbf9438559e60119492ef0d4b7a646b45fa42536cf66db12a54c
 - task_id: lock-history-prophecy-refinement
-  contract_path: breadth-tasks/lock-history-prophecy-refinement/semantic-contract.yaml
-  output_path: breadth-tasks/lock-history-prophecy-refinement/observable-interface.yaml
+  contract_path: tasks/lock-history-prophecy-refinement/semantic-contract.yaml
+  output_path: tasks/lock-history-prophecy-refinement/observable-interface.yaml
   classification: unresolved
   reason: prompt_omits_contract_entrypoint
 - task_id: minimalstdlib-lockfree-skiplist-reclamation
-  contract_path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/semantic-contract.yaml
-  output_path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/observable-interface.yaml
+  contract_path: tasks/minimalstdlib-lockfree-skiplist-reclamation/semantic-contract.yaml
+  output_path: tasks/minimalstdlib-lockfree-skiplist-reclamation/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/prompt.md
+  prompt_path: tasks/minimalstdlib-lockfree-skiplist-reclamation/prompt.md
   prompt_section_sha256: e863cfc67aee7641f511f56813b9bae38e64fe13b7cf2c8a126837d3f7a6c7f2
   contract_sha256: 59990d36c8d567fc5b8882a6232ccc933d4d692d99acf51733538767dd3f189d
   module_closure:
   - module: LockfreeSkiplist
-    path: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist.tla
+    path: tasks/minimalstdlib-lockfree-skiplist-reclamation/upstream/tlaplus/lockfree_skiplist/LockfreeSkiplist.tla
     upstream_path: tlaplus/lockfree_skiplist/LockfreeSkiplist.tla
     sha256: 9629dd039e3d6ef11811f6b2e4d9a2ddc1579b86f2e8da1adbfc967711ec366a
     immutable_url: https://github.com/stephanfr/minimalstdlib/blob/2602e4eb394ce4644a4d50c786228a18ffe01a3b/tlaplus/lockfree_skiplist/LockfreeSkiplist.tla
@@ -1273,28 +1273,28 @@ tasks:
   - TypeOK
   - cpu_of(t)
   - vars
-  output_sha256: 439cbfc8f2f33a457f4f660ade6b252b7bf8acffdbee738b71934abd463e79d7
+  output_sha256: 294bc5ea81475d649f5b84e20635c7da71398561f31fc2ccdb014ef9dcf714fd
 - task_id: mongodb-range-deletion-secondary-safety
-  contract_path: breadth-tasks/mongodb-range-deletion-secondary-safety/semantic-contract.yaml
-  output_path: breadth-tasks/mongodb-range-deletion-secondary-safety/observable-interface.yaml
+  contract_path: tasks/mongodb-range-deletion-secondary-safety/semantic-contract.yaml
+  output_path: tasks/mongodb-range-deletion-secondary-safety/observable-interface.yaml
   classification: preexisting_interface_preserved
   reason: preexisting_interface_requires_separate_audit
   existing_sha256: f94868716ec05e45aefaf32fa159b275a1464399738608c19d82cbe5348129cc
 - task_id: mpmc-condition-variable-queue
-  contract_path: breadth-tasks/mpmc-condition-variable-queue/semantic-contract.yaml
-  output_path: breadth-tasks/mpmc-condition-variable-queue/observable-interface.yaml
+  contract_path: tasks/mpmc-condition-variable-queue/semantic-contract.yaml
+  output_path: tasks/mpmc-condition-variable-queue/observable-interface.yaml
   classification: unresolved
   reason: observable_interface_heading_not_unique
 - task_id: multiple-consumer-single-producer-queue
-  contract_path: breadth-tasks/multiple-consumer-single-producer-queue/semantic-contract.yaml
-  output_path: breadth-tasks/multiple-consumer-single-producer-queue/observable-interface.yaml
+  contract_path: tasks/multiple-consumer-single-producer-queue/semantic-contract.yaml
+  output_path: tasks/multiple-consumer-single-producer-queue/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/multiple-consumer-single-producer-queue/prompt.md
+  prompt_path: tasks/multiple-consumer-single-producer-queue/prompt.md
   prompt_section_sha256: 367f158fcc7dafa7da917cb11e9aa1ddacc21106f3bf5bd7a377ee7ea9f98f48
   contract_sha256: 83fdff5b031d5c2c6bf08569add1d93f36e05e647c9372017febd0014da46cd0
   module_closure:
   - module: MCSPQueue
-    path: breadth-tasks/multiple-consumer-single-producer-queue/upstream/tla/MCSPQueue.tla
+    path: tasks/multiple-consumer-single-producer-queue/upstream/tla/MCSPQueue.tla
     upstream_path: tla/MCSPQueue.tla
     sha256: 206f90b385ef65296d4b6515752cc4ef8e3d589f68c3a5734f92586db00e56f8
     immutable_url: https://github.com/ubisoft/task-scheduler/blob/77e74e7b3e3c783d9c47955deadf158fcc183f39/tla/MCSPQueue.tla
@@ -1334,74 +1334,74 @@ tasks:
   - Spec
   - TerminalProperty
   - TotalInvariant
-  output_sha256: bf6086d467fa644e62caf9b0cfe5f8e1a58fced1cde76d93fc551d3465e5966e
+  output_sha256: 69db51ef5a63d24d73e6f0180aa68db4bd014f6c35f782aa38dd8c30e6ac0012
 - task_id: mvcc-transaction-termination
-  contract_path: breadth-tasks/mvcc-transaction-termination/semantic-contract.yaml
-  output_path: breadth-tasks/mvcc-transaction-termination/observable-interface.yaml
+  contract_path: tasks/mvcc-transaction-termination/semantic-contract.yaml
+  output_path: tasks/mvcc-transaction-termination/observable-interface.yaml
   classification: unresolved
   reason: observable_interface_heading_not_unique
 - task_id: nbacg-failure-sensitive-atomic-commit
-  contract_path: breadth-tasks/nbacg-failure-sensitive-atomic-commit/semantic-contract.yaml
-  output_path: breadth-tasks/nbacg-failure-sensitive-atomic-commit/observable-interface.yaml
+  contract_path: tasks/nbacg-failure-sensitive-atomic-commit/semantic-contract.yaml
+  output_path: tasks/nbacg-failure-sensitive-atomic-commit/observable-interface.yaml
   classification: unresolved
   reason: no_explicit_action_or_operator_labels
 - task_id: nonblocking-atomic-commit
-  contract_path: breadth-tasks/nonblocking-atomic-commit/semantic-contract.yaml
-  output_path: breadth-tasks/nonblocking-atomic-commit/observable-interface.yaml
+  contract_path: tasks/nonblocking-atomic-commit/semantic-contract.yaml
+  output_path: tasks/nonblocking-atomic-commit/observable-interface.yaml
   classification: unresolved
   reason: prompt_omits_contract_entrypoint
 - task_id: one-shot-chain-replication
-  contract_path: breadth-tasks/one-shot-chain-replication/semantic-contract.yaml
-  output_path: breadth-tasks/one-shot-chain-replication/observable-interface.yaml
+  contract_path: tasks/one-shot-chain-replication/semantic-contract.yaml
+  output_path: tasks/one-shot-chain-replication/observable-interface.yaml
   classification: unresolved
   reason: ambiguous_interface_label:constructors and helpers
 - task_id: one-shot-primary-backup-replication
-  contract_path: breadth-tasks/one-shot-primary-backup-replication/semantic-contract.yaml
-  output_path: breadth-tasks/one-shot-primary-backup-replication/observable-interface.yaml
+  contract_path: tasks/one-shot-primary-backup-replication/semantic-contract.yaml
+  output_path: tasks/one-shot-primary-backup-replication/observable-interface.yaml
   classification: unresolved
   reason: prompt_omits_contract_entrypoint
 - task_id: parallel-misra-reachability
-  contract_path: breadth-tasks/parallel-misra-reachability/semantic-contract.yaml
-  output_path: breadth-tasks/parallel-misra-reachability/observable-interface.yaml
+  contract_path: tasks/parallel-misra-reachability/semantic-contract.yaml
+  output_path: tasks/parallel-misra-reachability/observable-interface.yaml
   classification: unresolved
   reason: no_explicit_action_or_operator_labels
 - task_id: paxos-model-checker
-  contract_path: breadth-tasks/paxos-model-checker/semantic-contract.yaml
-  output_path: breadth-tasks/paxos-model-checker/observable-interface.yaml
+  contract_path: tasks/paxos-model-checker/semantic-contract.yaml
+  output_path: tasks/paxos-model-checker/observable-interface.yaml
   classification: unresolved
   reason: no_explicit_action_or_operator_labels
 - task_id: pduarte-refined-gossip
-  contract_path: breadth-tasks/pduarte-refined-gossip/semantic-contract.yaml
-  output_path: breadth-tasks/pduarte-refined-gossip/observable-interface.yaml
+  contract_path: tasks/pduarte-refined-gossip/semantic-contract.yaml
+  output_path: tasks/pduarte-refined-gossip/observable-interface.yaml
   classification: preexisting_interface_preserved
   reason: preexisting_interface_requires_separate_audit
   existing_sha256: c07a101ee766f437d95df717c2980b5c72c4b4258c8366a42cd7a98a3fbf95c4
 - task_id: pduarte-vector-clocks
-  contract_path: breadth-tasks/pduarte-vector-clocks/semantic-contract.yaml
-  output_path: breadth-tasks/pduarte-vector-clocks/observable-interface.yaml
+  contract_path: tasks/pduarte-vector-clocks/semantic-contract.yaml
+  output_path: tasks/pduarte-vector-clocks/observable-interface.yaml
   classification: preexisting_interface_preserved
   reason: preexisting_interface_requires_separate_audit
   existing_sha256: 199ae7b44fd0660ca13eeed4af43048081885558ef5cb207745b1a8643b426bd
 - task_id: peterson-lock-refinement
-  contract_path: breadth-tasks/peterson-lock-refinement/semantic-contract.yaml
-  output_path: breadth-tasks/peterson-lock-refinement/observable-interface.yaml
+  contract_path: tasks/peterson-lock-refinement/semantic-contract.yaml
+  output_path: tasks/peterson-lock-refinement/observable-interface.yaml
   classification: unresolved
   reason: ambiguous_action_definition:cs/1
 - task_id: phantom-read-copy-update-memory-safety
-  contract_path: breadth-tasks/phantom-read-copy-update-memory-safety/semantic-contract.yaml
-  output_path: breadth-tasks/phantom-read-copy-update-memory-safety/observable-interface.yaml
+  contract_path: tasks/phantom-read-copy-update-memory-safety/semantic-contract.yaml
+  output_path: tasks/phantom-read-copy-update-memory-safety/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/phantom-read-copy-update-memory-safety/prompt.md
+  prompt_path: tasks/phantom-read-copy-update-memory-safety/prompt.md
   prompt_section_sha256: 3d412dcdc9a291ec621af21bd0081978ff51be78a4d6d47a408a0a57a4246698
   contract_sha256: 8ee177b50a59274dcf578ae3d7db43dae9c695fc141f7aac9b33722545aaae13
   module_closure:
   - module: MCReadCopyUpdate_MemorySafety
-    path: breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla
+    path: tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla
     upstream_path: Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla
     sha256: b8da457105c425a0f5e698875255d0a1a79e56f4c953fa5b6a8c5b51f7fdb216
     immutable_url: https://github.com/JoshuaRowePhantom/Phantom.Coroutines/blob/d2cb5da4abd55d360c619928fd5704bf74ca3325/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla
   - module: ReadCopyUpdate_MemorySafety
-    path: breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla
+    path: tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla
     upstream_path: Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla
     sha256: 8f29c1e1b7e31b69801de50557a25e3d5f47e66eed2ddb8c301207c033419dd0
     immutable_url: https://github.com/JoshuaRowePhantom/Phantom.Coroutines/blob/d2cb5da4abd55d360c619928fd5704bf74ca3325/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla
@@ -1435,42 +1435,42 @@ tasks:
   - Termination
   - ThreadId
   - TypeOk
-  output_sha256: 8b4822f6f6ae6f3f008e5dbe09872f1f4382cac20ad5dbcf65c492007854e8a8
+  output_sha256: 36d495f7d98ec92f2ff0f74f10e3601d1e4da0ab370b5f17a085a7a8f253a5f5
 - task_id: pingcap-distributed-transaction
-  contract_path: breadth-tasks/pingcap-distributed-transaction/semantic-contract.yaml
-  output_path: breadth-tasks/pingcap-distributed-transaction/observable-interface.yaml
+  contract_path: tasks/pingcap-distributed-transaction/semantic-contract.yaml
+  output_path: tasks/pingcap-distributed-transaction/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/pingcap-distributed-transaction/prompt.md
+  prompt_path: tasks/pingcap-distributed-transaction/prompt.md
   prompt_section_sha256: e33e5006be8ea23c576974efbbd365b6346ba668cca77fb6af626229930be31f
   contract_sha256: fca6398045a0b63bf08aac143a51ee0bd7f467dcbaaec7e3be21774e5978cb22
   module_closure:
   - module: DistributedTransaction
-    path: breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla
+    path: tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla
     upstream_path: DistributedTransaction/DistributedTransaction.tla
     sha256: 19ce09ec5c10fff030ebdfa92bc9b049a86dc02aceddcbbf345640124a32c9ba
     immutable_url: https://github.com/pingcap/tla-plus/blob/8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d/DistributedTransaction/DistributedTransaction.tla
   - module: Test1
-    path: breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test1.tla
+    path: tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test1.tla
     upstream_path: DistributedTransaction/Test1.tla
     sha256: b20e6b4f545ad276c10bd932f561bdaafb8254411dca04147fa90b51d7cd3f49
     immutable_url: https://github.com/pingcap/tla-plus/blob/8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d/DistributedTransaction/Test1.tla
   - module: Test2
-    path: breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test2.tla
+    path: tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test2.tla
     upstream_path: DistributedTransaction/Test2.tla
     sha256: 63abfe9f7ce438eb5e74281b94cff34edc00b40ce7123ac119453dd1b90ed9c8
     immutable_url: https://github.com/pingcap/tla-plus/blob/8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d/DistributedTransaction/Test2.tla
   - module: Test3
-    path: breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test3.tla
+    path: tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test3.tla
     upstream_path: DistributedTransaction/Test3.tla
     sha256: 0bd7c3ef73e864377b14939e2951cbffd6bff34b03ceaa7abea97b1e33687942
     immutable_url: https://github.com/pingcap/tla-plus/blob/8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d/DistributedTransaction/Test3.tla
   - module: Test3
-    path: breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test4.tla
+    path: tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test4.tla
     upstream_path: DistributedTransaction/Test4.tla
     sha256: df2305e969738ef98173406002b4326eeea65b9d73b9bbb8ece0773c7ce5b578
     immutable_url: https://github.com/pingcap/tla-plus/blob/8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d/DistributedTransaction/Test4.tla
   - module: Test5
-    path: breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test5.tla
+    path: tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test5.tla
     upstream_path: DistributedTransaction/Test5.tla
     sha256: 307c4e6539e371ce5863e44af1ba0977a49bcb257b496ea2b2dd41ef7a911b77
     immutable_url: https://github.com/pingcap/tla-plus/blob/8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d/DistributedTransaction/Test5.tla
@@ -1502,27 +1502,27 @@ tasks:
   - UniqueLockOrWrite
   - UniqueWrite
   - WriteConsistency
-  output_sha256: 48b159862f34ecc0e6ddc560925e3c4467b7de2c431444ba950c57c165f5cc2f
+  output_sha256: 3cd8de658ca2f82f9c7e1a887c8cfbcd158b8fc71424522bb8e9413efad9004f
 - task_id: poison-pill-blocking-queue
-  contract_path: breadth-tasks/poison-pill-blocking-queue/semantic-contract.yaml
-  output_path: breadth-tasks/poison-pill-blocking-queue/observable-interface.yaml
+  contract_path: tasks/poison-pill-blocking-queue/semantic-contract.yaml
+  output_path: tasks/poison-pill-blocking-queue/observable-interface.yaml
   classification: unresolved
   reason: ambiguous_operator_definition:Init/0
 - task_id: practical-smr-multipaxos
-  contract_path: breadth-tasks/practical-smr-multipaxos/semantic-contract.yaml
-  output_path: breadth-tasks/practical-smr-multipaxos/observable-interface.yaml
+  contract_path: tasks/practical-smr-multipaxos/semantic-contract.yaml
+  output_path: tasks/practical-smr-multipaxos/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/practical-smr-multipaxos/prompt.md
+  prompt_path: tasks/practical-smr-multipaxos/prompt.md
   prompt_section_sha256: 75476c7a7223cc1521e48819a6872fe933e249c22941fc9b45653f3b2fb1c25c
   contract_sha256: f20c6e5320df79ab0f956fa4aeb0ebc39d639e3841a30c53860a3bcfc001a38e
   module_closure:
   - module: MultiPaxos
-    path: breadth-tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos.tla
+    path: tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos.tla
     upstream_path: specifications/MultiPaxos-SMR/MultiPaxos.tla
     sha256: 80990b9d19381fd8d21290e5a5002727eff56f35f87d0b04eda3126c60dca9d6
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/MultiPaxos-SMR/MultiPaxos.tla
   - module: MultiPaxos_MC
-    path: breadth-tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos_MC.tla
+    path: tasks/practical-smr-multipaxos/upstream/specifications/MultiPaxos-SMR/MultiPaxos_MC.tla
     upstream_path: specifications/MultiPaxos-SMR/MultiPaxos_MC.tla
     sha256: de29fa4029bb0f678ce5b325faa273397a18b91f867d72cf20f3b6dd9925beee
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/MultiPaxos-SMR/MultiPaxos_MC.tla
@@ -1543,22 +1543,22 @@ tasks:
   - Terminating
   - Termination
   - TypeOK
-  output_sha256: 92b98316789c6cdc54c4390acbe31e699630ded70c9e3d37ff8672c8244e3731
+  output_sha256: 17b1cb376895b4923a2f551ae51b425c6309644ebd2f8ba69ed8dc01f84f2dab
 - task_id: readers-writers-lock
-  contract_path: breadth-tasks/readers-writers-lock/semantic-contract.yaml
-  output_path: breadth-tasks/readers-writers-lock/observable-interface.yaml
+  contract_path: tasks/readers-writers-lock/semantic-contract.yaml
+  output_path: tasks/readers-writers-lock/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/readers-writers-lock/prompt.md
+  prompt_path: tasks/readers-writers-lock/prompt.md
   prompt_section_sha256: 3a8d399527bd0c846d4b8211a7bebcc6ff93fe04ee73427949239006b33be443
   contract_sha256: 1c3b245d13a53f9764867b1e0dbeec49f5e330aa700e70a10ce051f7ef6bf449
   module_closure:
   - module: MC
-    path: breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla
+    path: tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla
     upstream_path: specifications/ReadersWriters/MC.tla
     sha256: ebaa5772aab4758cfc62d249dcae493c60008ced982f428764212feb14a33366
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ReadersWriters/MC.tla
   - module: ReadersWriters
-    path: breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla
+    path: tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla
     upstream_path: specifications/ReadersWriters/ReadersWriters.tla
     sha256: 3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ReadersWriters/ReadersWriters.tla
@@ -1584,27 +1584,27 @@ tasks:
   - WaitingToWrite
   - read(s)
   - write(s)
-  output_sha256: 80ece728a5fb584a8f11da3e3180802a7d05cb760ff752e7a0b41b41aab1ad93
+  output_sha256: 1aee8b949873c34fd5e0b5872e0efcedcea0ee7aee06a2847526e441fc870544
 - task_id: resource-allocator-implementation
-  contract_path: breadth-tasks/resource-allocator-implementation/semantic-contract.yaml
-  output_path: breadth-tasks/resource-allocator-implementation/observable-interface.yaml
+  contract_path: tasks/resource-allocator-implementation/semantic-contract.yaml
+  output_path: tasks/resource-allocator-implementation/observable-interface.yaml
   classification: unresolved
   reason: ambiguous_action_definition:Allocate/2
 - task_id: resource-allocator-refinement
-  contract_path: breadth-tasks/resource-allocator-refinement/semantic-contract.yaml
-  output_path: breadth-tasks/resource-allocator-refinement/observable-interface.yaml
+  contract_path: tasks/resource-allocator-refinement/semantic-contract.yaml
+  output_path: tasks/resource-allocator-refinement/observable-interface.yaml
   classification: unresolved
   reason: ambiguous_action_definition:Allocate/2
 - task_id: reusable-thread-barrier-core
-  contract_path: breadth-tasks/reusable-thread-barrier-core/semantic-contract.yaml
-  output_path: breadth-tasks/reusable-thread-barrier-core/observable-interface.yaml
+  contract_path: tasks/reusable-thread-barrier-core/semantic-contract.yaml
+  output_path: tasks/reusable-thread-barrier-core/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/reusable-thread-barrier-core/PROMPT.md
+  prompt_path: tasks/reusable-thread-barrier-core/PROMPT.md
   prompt_section_sha256: 21388e70ae85aa93fa21aee2ae11ddcc89ece5f557865010299eae0689132016
   contract_sha256: b32590f71b9a2124f45257173e5169c787bc918a59e4708771fb5aa37900b3d5
   module_closure:
   - module: Barrier
-    path: breadth-tasks/reusable-thread-barrier-core/upstream/specifications/barriers/Barrier.tla
+    path: tasks/reusable-thread-barrier-core/upstream/specifications/barriers/Barrier.tla
     upstream_path: specifications/barriers/Barrier.tla
     sha256: e4a28b2900e3769602e700c3d474e5ac2147a1187ce80ef2f365a029abc5c220
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/barriers/Barrier.tla
@@ -1618,56 +1618,56 @@ tasks:
   - ProcSet
   - Spec
   - TypeOK
-  output_sha256: e65ce990a12fb5ba05e0e45526eb7b5ceaa1c6831184225eb995993817bedcdc
+  output_sha256: 8b5a329c98236b1c90bc10dae074a5f9d5f3a696b4e5a621ad575ab5514ddc49
 - task_id: safeatomic-atomic-visibility
-  contract_path: breadth-tasks/safeatomic-atomic-visibility/semantic-contract.yaml
-  output_path: breadth-tasks/safeatomic-atomic-visibility/observable-interface.yaml
+  contract_path: tasks/safeatomic-atomic-visibility/semantic-contract.yaml
+  output_path: tasks/safeatomic-atomic-visibility/observable-interface.yaml
   classification: unresolved
   reason: no_explicit_action_or_operator_labels
 - task_id: safeatomic-checksum-sidecar
-  contract_path: breadth-tasks/safeatomic-checksum-sidecar/semantic-contract.yaml
-  output_path: breadth-tasks/safeatomic-checksum-sidecar/observable-interface.yaml
+  contract_path: tasks/safeatomic-checksum-sidecar/semantic-contract.yaml
+  output_path: tasks/safeatomic-checksum-sidecar/observable-interface.yaml
   classification: unresolved
   reason: no_explicit_action_or_operator_labels
 - task_id: scalecube-static-lease-election
-  contract_path: breadth-tasks/scalecube-static-lease-election/semantic-contract.yaml
-  output_path: breadth-tasks/scalecube-static-lease-election/observable-interface.yaml
+  contract_path: tasks/scalecube-static-lease-election/semantic-contract.yaml
+  output_path: tasks/scalecube-static-lease-election/observable-interface.yaml
   classification: preexisting_interface_preserved
   reason: preexisting_interface_requires_separate_audit
   existing_sha256: 328d760d3543ffab7134f5df2384cef8d1cb7ba30d458a5b928e59c78f27f0bf
 - task_id: scalene-lock-queue-topology
-  contract_path: breadth-tasks/scalene-lock-queue-topology/semantic-contract.yaml
-  output_path: breadth-tasks/scalene-lock-queue-topology/observable-interface.yaml
+  contract_path: tasks/scalene-lock-queue-topology/semantic-contract.yaml
+  output_path: tasks/scalene-lock-queue-topology/observable-interface.yaml
   classification: preexisting_interface_preserved
   reason: preexisting_interface_requires_separate_audit
   existing_sha256: 16bbbbc46187da7f0e5ea044169e29bd9510cb2eb58cabe002daef65ac4e49c1
 - task_id: scalene-signal-snapshot-safety
-  contract_path: breadth-tasks/scalene-signal-snapshot-safety/semantic-contract.yaml
-  output_path: breadth-tasks/scalene-signal-snapshot-safety/observable-interface.yaml
+  contract_path: tasks/scalene-signal-snapshot-safety/semantic-contract.yaml
+  output_path: tasks/scalene-signal-snapshot-safety/observable-interface.yaml
   classification: preexisting_interface_preserved
   reason: preexisting_interface_requires_separate_audit
   existing_sha256: e959a54d93a0e66852dd56f670c8c8c301d9d685889e09cee2832fc7428b1e52
 - task_id: scheduling-resource-allocator
-  contract_path: breadth-tasks/scheduling-resource-allocator/semantic-contract.yaml
-  output_path: breadth-tasks/scheduling-resource-allocator/observable-interface.yaml
+  contract_path: tasks/scheduling-resource-allocator/semantic-contract.yaml
+  output_path: tasks/scheduling-resource-allocator/observable-interface.yaml
   classification: unresolved
   reason: missing_operator_definition:SchedulingAllocatorAssumptions/0
 - task_id: serverbox-task-scheduler
-  contract_path: breadth-tasks/serverbox-task-scheduler/semantic-contract.yaml
-  output_path: breadth-tasks/serverbox-task-scheduler/observable-interface.yaml
+  contract_path: tasks/serverbox-task-scheduler/semantic-contract.yaml
+  output_path: tasks/serverbox-task-scheduler/observable-interface.yaml
   classification: preexisting_interface_preserved
   reason: preexisting_interface_requires_separate_audit
   existing_sha256: 4b2c0d0f8fdaeb65d86e8223cf027600ef040df193a8aef6692c1f2a3102ecc4
 - task_id: simple-resource-allocator
-  contract_path: breadth-tasks/simple-resource-allocator/semantic-contract.yaml
-  output_path: breadth-tasks/simple-resource-allocator/observable-interface.yaml
+  contract_path: tasks/simple-resource-allocator/semantic-contract.yaml
+  output_path: tasks/simple-resource-allocator/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/simple-resource-allocator/prompt.md
+  prompt_path: tasks/simple-resource-allocator/prompt.md
   prompt_section_sha256: 375171987b57722611a9780f946f5807dfa93cdcf8c2ac8d192d21ed4404558a
   contract_sha256: aba89cfd0361adaa32f9aa43f33ff9328ea200d20f7b765be56ce573401c1d60
   module_closure:
   - module: SimpleAllocator
-    path: breadth-tasks/simple-resource-allocator/upstream/specifications/allocator/SimpleAllocator.tla
+    path: tasks/simple-resource-allocator/upstream/specifications/allocator/SimpleAllocator.tla
     upstream_path: specifications/allocator/SimpleAllocator.tla
     sha256: 39180889fb44ea7cbba47e97c2fa727a54c43f8f7ff983caf61d67eb0a2db0e3
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/allocator/SimpleAllocator.tla
@@ -1687,22 +1687,22 @@ tasks:
   - Symmetry
   - TypeInvariant
   - available
-  output_sha256: e445669810afd8a0b9a93e7328c88cf513b6d06b8f8b45c9095d593953e86f3c
+  output_sha256: a05bf2433b4e45b5fd4b1271ab9afd4d81fa0f4d3235e1e5ba17e7af07f709eb
 - task_id: single-lane-bridge-coordination
-  contract_path: breadth-tasks/single-lane-bridge-coordination/semantic-contract.yaml
-  output_path: breadth-tasks/single-lane-bridge-coordination/observable-interface.yaml
+  contract_path: tasks/single-lane-bridge-coordination/semantic-contract.yaml
+  output_path: tasks/single-lane-bridge-coordination/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/single-lane-bridge-coordination/prompt.md
+  prompt_path: tasks/single-lane-bridge-coordination/prompt.md
   prompt_section_sha256: 651c2856347a7f9c84104b057e8307188b74a4312c5ef88c2868b6254cbd018b
   contract_sha256: d73ca62717538e985a2a7377399f66aca5594d6ee1e216e9db31bfc40b46efb3
   module_closure:
   - module: MC
-    path: breadth-tasks/single-lane-bridge-coordination/upstream/specifications/SingleLaneBridge/MC.tla
+    path: tasks/single-lane-bridge-coordination/upstream/specifications/SingleLaneBridge/MC.tla
     upstream_path: specifications/SingleLaneBridge/MC.tla
     sha256: ffde8f33fd0c4fdf75e6e719637837397f3607550981e40516b5a56e2b70c75e
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/SingleLaneBridge/MC.tla
   - module: SingleLaneBridge
-    path: breadth-tasks/single-lane-bridge-coordination/upstream/specifications/SingleLaneBridge/SingleLaneBridge.tla
+    path: tasks/single-lane-bridge-coordination/upstream/specifications/SingleLaneBridge/SingleLaneBridge.tla
     upstream_path: specifications/SingleLaneBridge/SingleLaneBridge.tla
     sha256: 57315058ea10d408fd00bf6142bcd735d5848a0f835fbb6c3721a64b9e7465a5
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/SingleLaneBridge/SingleLaneBridge.tla
@@ -1732,22 +1732,22 @@ tasks:
   - StartBridge
   - StartPos
   - TypeOK
-  output_sha256: 95720b1b1de62b6f7559246275f06069e76e6951fc0308ccf8d5595d3de2a797
+  output_sha256: 9db0cbe05b6d819982a3b72fe95d5aa13997095860b5bb141564f24ff07f3a9e
 - task_id: spanning-algorithm-checker
-  contract_path: breadth-tasks/spanning-algorithm-checker/semantic-contract.yaml
-  output_path: breadth-tasks/spanning-algorithm-checker/observable-interface.yaml
+  contract_path: tasks/spanning-algorithm-checker/semantic-contract.yaml
+  output_path: tasks/spanning-algorithm-checker/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/spanning-algorithm-checker/prompt.md
+  prompt_path: tasks/spanning-algorithm-checker/prompt.md
   prompt_section_sha256: eeae5a3d31d327086ec1c90583c2d361434d67be317db8f86f49c86de300ff60
   contract_sha256: 21c64d1ce219b8665b24b51faaeb02598672c10f003147c56385a567b5e231dd
   module_closure:
   - module: MC_spanning
-    path: breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/MC_spanning.tla
+    path: tasks/spanning-algorithm-checker/upstream/specifications/spanning/MC_spanning.tla
     upstream_path: specifications/spanning/MC_spanning.tla
     sha256: 08e4703ccdcf45be11aaacb91971bf0bcbd69adc8e27b227e7085189df2d6bc5
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/spanning/MC_spanning.tla
   - module: spanning
-    path: breadth-tasks/spanning-algorithm-checker/upstream/specifications/spanning/spanning.tla
+    path: tasks/spanning-algorithm-checker/upstream/specifications/spanning/spanning.tla
     upstream_path: specifications/spanning/spanning.tla
     sha256: 878e917b075f6cd2bfa2a2d0083c1c66e9eb47fe2baaed41dd9a0a28fbcb2c36
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/spanning/spanning.tla
@@ -1764,23 +1764,23 @@ tasks:
   - Spec
   - Termination
   - TypeOK
-  output_sha256: a20318b562b663853a7b430e8dd4175d1d9d3fd2874d3bdb555e63026103b980
+  output_sha256: 929e7e39eeecc7061d9e3d25905535e3d3edd0bf51fd27bc07fb697f61ce24f0
 - task_id: spanning-privilege-multivalue-safety
-  contract_path: breadth-tasks/spanning-privilege-multivalue-safety/semantic-contract.yaml
-  output_path: breadth-tasks/spanning-privilege-multivalue-safety/observable-interface.yaml
+  contract_path: tasks/spanning-privilege-multivalue-safety/semantic-contract.yaml
+  output_path: tasks/spanning-privilege-multivalue-safety/observable-interface.yaml
   classification: preexisting_interface_preserved
   reason: preexisting_interface_requires_separate_audit
-  existing_sha256: 63710a41e7eb40147febdb28d6ae3bcd2d2116a0d468579dbfa4b2a1287f03cf
+  existing_sha256: 2650d8177c45270bc03784d05e0b46038f4d7048890ba1c2e189812119b003b9
 - task_id: spanning-tree-all-topologies
-  contract_path: breadth-tasks/spanning-tree-all-topologies/semantic-contract.yaml
-  output_path: breadth-tasks/spanning-tree-all-topologies/observable-interface.yaml
+  contract_path: tasks/spanning-tree-all-topologies/semantic-contract.yaml
+  output_path: tasks/spanning-tree-all-topologies/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/spanning-tree-all-topologies/prompt.md
+  prompt_path: tasks/spanning-tree-all-topologies/prompt.md
   prompt_section_sha256: 12bbcee4ef89217bdf21abec31ca8731f35678e6d3c977fe3cfb73e784d7dd4b
   contract_sha256: e36eb88d9b76d7b67433415a4115d99755a7bb8084170160c6376aef8015a60f
   module_closure:
   - module: SpanTreeTest
-    path: breadth-tasks/spanning-tree-all-topologies/upstream/specifications/SpanningTree/SpanTreeTest.tla
+    path: tasks/spanning-tree-all-topologies/upstream/specifications/SpanningTree/SpanTreeTest.tla
     upstream_path: specifications/SpanningTree/SpanTreeTest.tla
     sha256: 474ae020a81dc380a89b829366db79698eaaca6afb9cafb6579748d2838c6e5c
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/SpanningTree/SpanTreeTest.tla
@@ -1794,17 +1794,17 @@ tasks:
   - Safety
   - Spec
   - TypeOK
-  output_sha256: 98d05db662ff793384efe1dec1b9b819a814d3ffe9e3780478cd19db2e0814f9
+  output_sha256: bc46fd1dccd1dd6e0a453e29160d908afcd7fabe1d5001f9defb3b12a3ec07ee
 - task_id: spanning-tree-topology
-  contract_path: breadth-tasks/spanning-tree-topology/semantic-contract.yaml
-  output_path: breadth-tasks/spanning-tree-topology/observable-interface.yaml
+  contract_path: tasks/spanning-tree-topology/semantic-contract.yaml
+  output_path: tasks/spanning-tree-topology/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/spanning-tree-topology/prompt.md
+  prompt_path: tasks/spanning-tree-topology/prompt.md
   prompt_section_sha256: 8c632176ffa47bc7b27a824a941321c6d13216ecb78e99e30446c0508b41bb0e
   contract_sha256: c2bc85c51eb06b71e9e176d057c00a27c22a9b6f8db850a1f5a507ff67d33dee
   module_closure:
   - module: SpanTree
-    path: breadth-tasks/spanning-tree-topology/upstream/specifications/SpanningTree/SpanTree.tla
+    path: tasks/spanning-tree-topology/upstream/specifications/SpanningTree/SpanTree.tla
     upstream_path: specifications/SpanningTree/SpanTree.tla
     sha256: 528cbe07f16d42e73aac18ff0bdf679c6adc5498f8bac92772a87ae5ea7a9456
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/SpanningTree/SpanTree.tla
@@ -1818,22 +1818,22 @@ tasks:
   - Safety
   - Spec
   - TypeOK
-  output_sha256: 96a04afe9a3f71c6f37436f570439957f6f51364bb2fa13b02b4cfe2a57c9493
+  output_sha256: 54ba4c32eaf9e63c3ae885e90dbe16c7a5ef721a115496405b38bd9433ae4bc3
 - task_id: split-waitset-blocking-queue
-  contract_path: breadth-tasks/split-waitset-blocking-queue/semantic-contract.yaml
-  output_path: breadth-tasks/split-waitset-blocking-queue/observable-interface.yaml
+  contract_path: tasks/split-waitset-blocking-queue/semantic-contract.yaml
+  output_path: tasks/split-waitset-blocking-queue/observable-interface.yaml
   classification: unresolved
   reason: action_operator_overlap:Get,NotifyOther,Put,Wait
 - task_id: synchronous-termination-abstraction
-  contract_path: breadth-tasks/synchronous-termination-abstraction/semantic-contract.yaml
-  output_path: breadth-tasks/synchronous-termination-abstraction/observable-interface.yaml
+  contract_path: tasks/synchronous-termination-abstraction/semantic-contract.yaml
+  output_path: tasks/synchronous-termination-abstraction/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/synchronous-termination-abstraction/PROMPT.md
+  prompt_path: tasks/synchronous-termination-abstraction/PROMPT.md
   prompt_section_sha256: 6b345af0dc7bb81b127ea1541b4002bf7d6e1bf9c90cd62f96f416b057369631
   contract_sha256: 393afbd1c20d9bd406fdfccfc5c0856126ae7c539d1eff606694c595b0e7960d
   module_closure:
   - module: SyncTerminationDetection
-    path: breadth-tasks/synchronous-termination-abstraction/upstream/specifications/ewd840/SyncTerminationDetection.tla
+    path: tasks/synchronous-termination-abstraction/upstream/specifications/ewd840/SyncTerminationDetection.tla
     upstream_path: specifications/ewd840/SyncTerminationDetection.tla
     sha256: 3626ab87e7431a7c07cf0f92b442fdf38363e6d7a9928f2391476c54a1e4fb2e
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd840/SyncTerminationDetection.tla
@@ -1849,22 +1849,22 @@ tasks:
   - Spec
   - TDCorrect
   - TypeOK
-  output_sha256: 40ba31d4b3bf1825db82a427e95cb292194294614a5426c9e02fc2f0bc0207da
+  output_sha256: d6ecbdd14381bfea0b47e70373d57dc4bbe012a11b1d176d3d453a206e5908fe
 - task_id: synchronous-termination-apalache-instance
-  contract_path: breadth-tasks/synchronous-termination-apalache-instance/semantic-contract.yaml
-  output_path: breadth-tasks/synchronous-termination-apalache-instance/observable-interface.yaml
+  contract_path: tasks/synchronous-termination-apalache-instance/semantic-contract.yaml
+  output_path: tasks/synchronous-termination-apalache-instance/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/synchronous-termination-apalache-instance/prompt.md
+  prompt_path: tasks/synchronous-termination-apalache-instance/prompt.md
   prompt_section_sha256: ec00840634552861d3450c6b8ca879020f4907f54fdda0da5073c90433e74499
   contract_sha256: 9891510bb1e3fb260e352095b5cdf01007e59710269128cd8f1aa8d6f4fa13cb
   module_closure:
   - module: APSyncTerminationDetection
-    path: breadth-tasks/synchronous-termination-apalache-instance/upstream/specifications/ewd840/APSyncTerminationDetection.tla
+    path: tasks/synchronous-termination-apalache-instance/upstream/specifications/ewd840/APSyncTerminationDetection.tla
     upstream_path: specifications/ewd840/APSyncTerminationDetection.tla
     sha256: 08cee0501a38644345ca7d61ec7e7b7b20c445d3c6251a94834c2818890f24ae
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd840/APSyncTerminationDetection.tla
   - module: SyncTerminationDetection
-    path: breadth-tasks/synchronous-termination-apalache-instance/upstream/specifications/ewd840/SyncTerminationDetection.tla
+    path: tasks/synchronous-termination-apalache-instance/upstream/specifications/ewd840/SyncTerminationDetection.tla
     upstream_path: specifications/ewd840/SyncTerminationDetection.tla
     sha256: 3626ab87e7431a7c07cf0f92b442fdf38363e6d7a9928f2391476c54a1e4fb2e
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/ewd840/SyncTerminationDetection.tla
@@ -1877,22 +1877,22 @@ tasks:
   - Spec
   - TDCorrect
   - TypeOK
-  output_sha256: 2fe0f2e7d47a5c5464713aa12f2abff46a5abf7a38a2f7d3c8ad089aad6fc0eb
+  output_sha256: bec0734e5b3f0fc3d0b71702ae02d770b3b8fee1e39e566bb8e06ef9c280f1fc
 - task_id: tcp-connection-establishment
-  contract_path: breadth-tasks/tcp-connection-establishment/semantic-contract.yaml
-  output_path: breadth-tasks/tcp-connection-establishment/observable-interface.yaml
+  contract_path: tasks/tcp-connection-establishment/semantic-contract.yaml
+  output_path: tasks/tcp-connection-establishment/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/tcp-connection-establishment/prompt.md
+  prompt_path: tasks/tcp-connection-establishment/prompt.md
   prompt_section_sha256: 16d5cc72fc20ac3c0c5d3512626062239173f9e25c50ceab5cc28df441166c94
   contract_sha256: 28f01ad050d55f6eb276e4960654bffe2c97c14dbfa59c2fa5abd7e9913d4782
   module_closure:
   - module: MCtcp
-    path: breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla
+    path: tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla
     upstream_path: specifications/tcp/MCtcp.tla
     sha256: 7b8b8167e2bd0ab8991168afd4a1c057906939ffb6166cd93ea283fe002c606e
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/tcp/MCtcp.tla
   - module: tcp
-    path: breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla
+    path: tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla
     upstream_path: specifications/tcp/tcp.tla
     sha256: c77f6c0c33e54d4b3ce8ecfd934967569be3f7c613c89b4fdcdfa3768fc56e92
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/tcp/tcp.tla
@@ -1932,17 +1932,17 @@ tasks:
   - TypeOK
   - User
   - peers
-  output_sha256: 0fb2904433f8a5289077126c4af737a935a0f750f88d1fc4759cfce4007e0015
+  output_sha256: 3d1b4b9acb4238c031ce71fc9be15926b8d79f0b76a16f43a218ee8406dd7d70
 - task_id: teaching-concurrency-simple-regular
-  contract_path: breadth-tasks/teaching-concurrency-simple-regular/semantic-contract.yaml
-  output_path: breadth-tasks/teaching-concurrency-simple-regular/observable-interface.yaml
+  contract_path: tasks/teaching-concurrency-simple-regular/semantic-contract.yaml
+  output_path: tasks/teaching-concurrency-simple-regular/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/teaching-concurrency-simple-regular/prompt.md
+  prompt_path: tasks/teaching-concurrency-simple-regular/prompt.md
   prompt_section_sha256: 8b57db18bc6f888119f86d0615e54842f6c358d440951b44ac0b7bd216502441
   contract_sha256: 837a8d77e34dfd190c45940302ae247d88c445b2437dd92838e909074b1b27cf
   module_closure:
   - module: SimpleRegular
-    path: breadth-tasks/teaching-concurrency-simple-regular/upstream/specifications/TeachingConcurrency/SimpleRegular.tla
+    path: tasks/teaching-concurrency-simple-regular/upstream/specifications/TeachingConcurrency/SimpleRegular.tla
     upstream_path: specifications/TeachingConcurrency/SimpleRegular.tla
     sha256: bf3872f04d71f7b80fcb55cecd07bf1b38fac3861fbb3452eb179c593c1bcdb5
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/TeachingConcurrency/SimpleRegular.tla
@@ -1960,56 +1960,56 @@ tasks:
   - Spec
   - Termination
   - TypeOK
-  output_sha256: 472f837979b7e883430ac17b5fc8c7df5744d0f25c10e25444fd74210c5a2faa
+  output_sha256: 8bd91d85bcf080f3ad0e227d3bbaf36a7b5b7f379a3cc0f1ea10e42434f3d672
 - task_id: tlaplus-nano-blockchain-small
-  contract_path: breadth-tasks/tlaplus-nano-blockchain-small/semantic-contract.yaml
-  output_path: breadth-tasks/tlaplus-nano-blockchain-small/observable-interface.yaml
+  contract_path: tasks/tlaplus-nano-blockchain-small/semantic-contract.yaml
+  output_path: tasks/tlaplus-nano-blockchain-small/observable-interface.yaml
   classification: preexisting_interface_preserved
   reason: preexisting_interface_requires_separate_audit
   existing_sha256: 31c493d1018ce19934ceb9f759fdc20e40dd756d46f688b5c17cbf5388773dbd
 - task_id: turso-sqlite-wal-transactions
-  contract_path: breadth-tasks/turso-sqlite-wal-transactions/semantic-contract.yaml
-  output_path: breadth-tasks/turso-sqlite-wal-transactions/observable-interface.yaml
+  contract_path: tasks/turso-sqlite-wal-transactions/semantic-contract.yaml
+  output_path: tasks/turso-sqlite-wal-transactions/observable-interface.yaml
   classification: preexisting_interface_preserved
   reason: preexisting_interface_requires_separate_audit
   existing_sha256: 92df4da0a02bc562daa744923ca7c7261c84fce4cfe4c47a3456d51a08b0526c
 - task_id: two-phase-commit-protocol
-  contract_path: breadth-tasks/two-phase-commit-protocol/semantic-contract.yaml
-  output_path: breadth-tasks/two-phase-commit-protocol/observable-interface.yaml
+  contract_path: tasks/two-phase-commit-protocol/semantic-contract.yaml
+  output_path: tasks/two-phase-commit-protocol/observable-interface.yaml
   classification: unresolved
   reason: missing_operator_definition:Init/0
 - task_id: ubisoft-task-scheduler
-  contract_path: breadth-tasks/ubisoft-task-scheduler/semantic-contract.yaml
-  output_path: breadth-tasks/ubisoft-task-scheduler/observable-interface.yaml
+  contract_path: tasks/ubisoft-task-scheduler/semantic-contract.yaml
+  output_path: tasks/ubisoft-task-scheduler/observable-interface.yaml
   classification: unresolved
   reason: ambiguous_interface_label:user actions
 - task_id: venice-leapfrog-divergence-detection
-  contract_path: breadth-tasks/venice-leapfrog-divergence-detection/semantic-contract.yaml
-  output_path: breadth-tasks/venice-leapfrog-divergence-detection/observable-interface.yaml
+  contract_path: tasks/venice-leapfrog-divergence-detection/semantic-contract.yaml
+  output_path: tasks/venice-leapfrog-divergence-detection/observable-interface.yaml
   classification: preexisting_interface_preserved
   reason: preexisting_interface_requires_separate_audit
   existing_sha256: 54f17c5a575f04d4332a33953f70d2d53bd19dca62fc3e6332cc2d5c17ad63f0
 - task_id: voucher-transaction-lifecycle
-  contract_path: breadth-tasks/voucher-transaction-lifecycle/semantic-contract.yaml
-  output_path: breadth-tasks/voucher-transaction-lifecycle/observable-interface.yaml
+  contract_path: tasks/voucher-transaction-lifecycle/semantic-contract.yaml
+  output_path: tasks/voucher-transaction-lifecycle/observable-interface.yaml
   classification: unresolved
   reason: missing_operator_definition:Init/0
 - task_id: vsr-revisited
-  contract_path: breadth-tasks/vsr-revisited/semantic-contract.yaml
-  output_path: breadth-tasks/vsr-revisited/observable-interface.yaml
+  contract_path: tasks/vsr-revisited/semantic-contract.yaml
+  output_path: tasks/vsr-revisited/observable-interface.yaml
   classification: preexisting_interface_preserved
   reason: preexisting_interface_requires_separate_audit
-  existing_sha256: d7e01195b8a42d06e1832a865f2fb922dfc40a579bac72283f9601e4e61acab8
+  existing_sha256: d96d849d21e3b6dba63f5dc5028a5eda8cda4ef58a3791fb7c09d79a6f4792d4
 - task_id: vsr-view-change-assume-new-view-change
-  contract_path: breadth-tasks/vsr-view-change-assume-new-view-change/semantic-contract.yaml
-  output_path: breadth-tasks/vsr-view-change-assume-new-view-change/observable-interface.yaml
+  contract_path: tasks/vsr-view-change-assume-new-view-change/semantic-contract.yaml
+  output_path: tasks/vsr-view-change-assume-new-view-change/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/vsr-view-change-assume-new-view-change/prompt.md
+  prompt_path: tasks/vsr-view-change-assume-new-view-change/prompt.md
   prompt_section_sha256: e0edf175538ceb95a9249bb8700bec77985d0c38bc3a876b959d0eaa2c930ee5
   contract_sha256: 39b66b93e98cc91f7d4dd4cad37ea3ca3848194af3c28736f65c6e4630a2c709
   module_closure:
   - module: VR_ASSUME_NEWVIEWCHANGE
-    path: breadth-tasks/vsr-view-change-assume-new-view-change/upstream/vsr-revisited/paper/analysis/01-view-changes/VR_ASSUME_NEWVIEWCHANGE.tla
+    path: tasks/vsr-view-change-assume-new-view-change/upstream/vsr-revisited/paper/analysis/01-view-changes/VR_ASSUME_NEWVIEWCHANGE.tla
     upstream_path: vsr-revisited/paper/analysis/01-view-changes/VR_ASSUME_NEWVIEWCHANGE.tla
     sha256: 8aa50be92fb2eec69bce94be3fce38f66b9dd2838bf915fc5015d76e512cfb01
     immutable_url: https://github.com/Vanlightly/vsr-tlaplus/blob/7566e8af7bb4f5e323bb5601340c7d8192a1fab8/vsr-revisited/paper/analysis/01-view-changes/VR_ASSUME_NEWVIEWCHANGE.tla
@@ -2043,17 +2043,17 @@ tasks:
   - Spec
   - TestInv
   - ValidDvc(r, m)
-  output_sha256: 8e288739a9cc2c18a8f90f74911b9939b0c13a3fc4f624dca841e4728b60d797
+  output_sha256: 8ac7d092293692995be3e5abfae7eebed0d3effacbec51b96bcce1adb1d834bb
 - task_id: vsr-view-change-incremental-resend
-  contract_path: breadth-tasks/vsr-view-change-incremental-resend/semantic-contract.yaml
-  output_path: breadth-tasks/vsr-view-change-incremental-resend/observable-interface.yaml
+  contract_path: tasks/vsr-view-change-incremental-resend/semantic-contract.yaml
+  output_path: tasks/vsr-view-change-incremental-resend/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/vsr-view-change-incremental-resend/prompt.md
+  prompt_path: tasks/vsr-view-change-incremental-resend/prompt.md
   prompt_section_sha256: 78d189196b88767ae4c4b6b961c7b883c800ca17e1d8f8502ae3bfe4ceac53e2
   contract_sha256: 52af9928e616df047bbc2f847393e9e4dcae245378961cb3caf80d918ac12e4e
   module_closure:
   - module: VR_INC_RESEND
-    path: breadth-tasks/vsr-view-change-incremental-resend/upstream/vsr-revisited/paper/analysis/01-view-changes/VR_INC_RESEND.tla
+    path: tasks/vsr-view-change-incremental-resend/upstream/vsr-revisited/paper/analysis/01-view-changes/VR_INC_RESEND.tla
     upstream_path: vsr-revisited/paper/analysis/01-view-changes/VR_INC_RESEND.tla
     sha256: 86e148c56c1e647394a05558c61b11eb49cc5ecb5c00cd244b1adf1603c918de
     immutable_url: https://github.com/Vanlightly/vsr-tlaplus/blob/7566e8af7bb4f5e323bb5601340c7d8192a1fab8/vsr-revisited/paper/analysis/01-view-changes/VR_INC_RESEND.tla
@@ -2089,37 +2089,37 @@ tasks:
   - Spec
   - TestInv
   - ValidDvc(r, m)
-  output_sha256: 726d3764fe3a37edb756b2ea72919a65a6536e2c230107789d8a1043012d1c92
+  output_sha256: f077c98cf029d4f646faec24d6de91ced7b38a984b027be419ab9e95504e0bcb
 - task_id: wasp-asynchronous-verifiable-secret-sharing
-  contract_path: breadth-tasks/wasp-asynchronous-verifiable-secret-sharing/semantic-contract.yaml
-  output_path: breadth-tasks/wasp-asynchronous-verifiable-secret-sharing/observable-interface.yaml
+  contract_path: tasks/wasp-asynchronous-verifiable-secret-sharing/semantic-contract.yaml
+  output_path: tasks/wasp-asynchronous-verifiable-secret-sharing/observable-interface.yaml
   classification: unresolved
   reason: no_explicit_action_or_operator_labels
 - task_id: wasp-bracha-reliable-broadcast
-  contract_path: breadth-tasks/wasp-bracha-reliable-broadcast/semantic-contract.yaml
-  output_path: breadth-tasks/wasp-bracha-reliable-broadcast/observable-interface.yaml
+  contract_path: tasks/wasp-bracha-reliable-broadcast/semantic-contract.yaml
+  output_path: tasks/wasp-bracha-reliable-broadcast/observable-interface.yaml
   classification: unresolved
   reason: no_explicit_action_or_operator_labels
 - task_id: wasp-consensus-journal-recovery
-  contract_path: breadth-tasks/wasp-consensus-journal-recovery/semantic-contract.yaml
-  output_path: breadth-tasks/wasp-consensus-journal-recovery/observable-interface.yaml
+  contract_path: tasks/wasp-consensus-journal-recovery/semantic-contract.yaml
+  output_path: tasks/wasp-consensus-journal-recovery/observable-interface.yaml
   classification: unresolved
   reason: ambiguous_interface_label:quorum and type operators
 - task_id: write-through-cache-refinement
-  contract_path: breadth-tasks/write-through-cache-refinement/semantic-contract.yaml
-  output_path: breadth-tasks/write-through-cache-refinement/observable-interface.yaml
+  contract_path: tasks/write-through-cache-refinement/semantic-contract.yaml
+  output_path: tasks/write-through-cache-refinement/observable-interface.yaml
   classification: unresolved
   reason: no_explicit_action_or_operator_labels
 - task_id: yoyo-election-all-graphs
-  contract_path: breadth-tasks/yoyo-election-all-graphs/semantic-contract.yaml
-  output_path: breadth-tasks/yoyo-election-all-graphs/observable-interface.yaml
+  contract_path: tasks/yoyo-election-all-graphs/semantic-contract.yaml
+  output_path: tasks/yoyo-election-all-graphs/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/yoyo-election-all-graphs/prompt.md
+  prompt_path: tasks/yoyo-election-all-graphs/prompt.md
   prompt_section_sha256: 92039286356a2552c655d6ea703f087f4b1657f845fea8b4faaeb43a642f0f73
   contract_sha256: b41d7401dfbf51312f442306d469932de86a31a13eb8b417501865177fd84096
   module_closure:
   - module: YoYoAllGraphs
-    path: breadth-tasks/yoyo-election-all-graphs/upstream/specifications/YoYo/YoYoAllGraphs.tla
+    path: tasks/yoyo-election-all-graphs/upstream/specifications/YoYo/YoYoAllGraphs.tla
     upstream_path: specifications/YoYo/YoYoAllGraphs.tla
     sha256: 20cd0e15e4644f7f320eb598ed4b769ff406e2a2598c47bb897630afa4bca3d4
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/YoYo/YoYoAllGraphs.tla
@@ -2147,22 +2147,22 @@ tasks:
   - downMsg(s, v)
   - kind(n)
   - upMsg(s, r, p)
-  output_sha256: 3337491a685536bdaf56724664a08e0fa42841056b87032d3f00213ab6235476
+  output_sha256: 21a81cbb6d9ade4e369352c81a4522db90ba73e847952877793cb72140f4f683
 - task_id: yoyo-election-with-pruning
-  contract_path: breadth-tasks/yoyo-election-with-pruning/semantic-contract.yaml
-  output_path: breadth-tasks/yoyo-election-with-pruning/observable-interface.yaml
+  contract_path: tasks/yoyo-election-with-pruning/semantic-contract.yaml
+  output_path: tasks/yoyo-election-with-pruning/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/yoyo-election-with-pruning/prompt.md
+  prompt_path: tasks/yoyo-election-with-pruning/prompt.md
   prompt_section_sha256: 93dfd09957ba8c7b7a15913a66f6bdd5a4feeb6738314f4d41eb486975a81d06
   contract_sha256: b674caa6fa869d2b9f57d0984f456e8d45cef0871e6b3b415fb2c5da97ecd06f
   module_closure:
   - module: MCYoYoPruning
-    path: breadth-tasks/yoyo-election-with-pruning/upstream/specifications/YoYo/MCYoYoPruning.tla
+    path: tasks/yoyo-election-with-pruning/upstream/specifications/YoYo/MCYoYoPruning.tla
     upstream_path: specifications/YoYo/MCYoYoPruning.tla
     sha256: f34a24d781f9a0580f2377678e38b2084e13d29f5acc3066b97b579097ffe85e
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/YoYo/MCYoYoPruning.tla
   - module: YoYoPruning
-    path: breadth-tasks/yoyo-election-with-pruning/upstream/specifications/YoYo/YoYoPruning.tla
+    path: tasks/yoyo-election-with-pruning/upstream/specifications/YoYo/YoYoPruning.tla
     upstream_path: specifications/YoYo/YoYoPruning.tla
     sha256: 231e63a373b7552b2eecd61c31b148a3dfe89fcc7f41afe67ac2f2863e16dec0
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/YoYo/YoYoPruning.tla
@@ -2190,22 +2190,22 @@ tasks:
   - downMsg(s, v)
   - kind(n)
   - upMsg(s, r, p)
-  output_sha256: e8734eedb7327f181e51435cb4a0bea1abd564abbe2f31535de9b46011b559ef
+  output_sha256: 2e8e0d44d4c5bbd75d697d8f8c1aa1da270d5c3e277bb2afd19575b6d54ca25d
 - task_id: yoyo-election-without-pruning
-  contract_path: breadth-tasks/yoyo-election-without-pruning/semantic-contract.yaml
-  output_path: breadth-tasks/yoyo-election-without-pruning/observable-interface.yaml
+  contract_path: tasks/yoyo-election-without-pruning/semantic-contract.yaml
+  output_path: tasks/yoyo-election-without-pruning/observable-interface.yaml
   classification: automatic_exact
-  prompt_path: breadth-tasks/yoyo-election-without-pruning/prompt.md
+  prompt_path: tasks/yoyo-election-without-pruning/prompt.md
   prompt_section_sha256: 6dfed56c59d2f0cb127b792309f0fdf07b3b3a58d304e8e05fc3bbeaf4c80610
   contract_sha256: 997c13396ae9bfb1f3bdc393832028edc71978bdd21c7ac29cbd3540eac5e82a
   module_closure:
   - module: MCYoYoNoPruning
-    path: breadth-tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/MCYoYoNoPruning.tla
+    path: tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/MCYoYoNoPruning.tla
     upstream_path: specifications/YoYo/MCYoYoNoPruning.tla
     sha256: fe7df0862a86e31dc9d5dd783fd88ac442c8b5bd7e07550741c85fadda857a38
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/YoYo/MCYoYoNoPruning.tla
   - module: YoYoNoPruning
-    path: breadth-tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/YoYoNoPruning.tla
+    path: tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/YoYoNoPruning.tla
     upstream_path: specifications/YoYo/YoYoNoPruning.tla
     sha256: d3485c1eda14899424b6c26129cc8fdcb9db595083116768b7452e22ba8bbbe8
     immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/YoYo/YoYoNoPruning.tla
@@ -2232,10 +2232,10 @@ tasks:
   - downMsg(s, v)
   - kind(n)
   - upMsg(s, r)
-  output_sha256: 31c4933492d173f80ffe7d62491bef318a9b5d817e5f6e0386182eeddf7ece2c
+  output_sha256: 01cc4e4316a2e10bf77e4196ef4f36841787c316c3fb6b7d7fc018ec799aaa2f
 - task_id: zcash-pre-ai-block-synchronization
-  contract_path: breadth-tasks/zcash-pre-ai-block-synchronization/semantic-contract.yaml
-  output_path: breadth-tasks/zcash-pre-ai-block-synchronization/observable-interface.yaml
+  contract_path: tasks/zcash-pre-ai-block-synchronization/semantic-contract.yaml
+  output_path: tasks/zcash-pre-ai-block-synchronization/observable-interface.yaml
   classification: preexisting_interface_preserved
   reason: preexisting_interface_requires_separate_audit
   existing_sha256: 660149cc68f1283b35d5b177d992d84905069ce4ef686f8f0428de28302d9716

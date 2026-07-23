@@ -79,6 +79,4 @@ def test_serialized_retries_are_pinned_authoritative_timeouts() -> None:
                 "tlc_stdout_tail"
             ]
 
-    assert frozen_input_hashes == {
-        "41861bbd9968864e72e3060532df7346484d7dd9e46304281d925151ca26e08d"
-    }
+    assert frozen_input_hashes == {hashlib.sha256(AUDIT.read_bytes()).hexdigest()}

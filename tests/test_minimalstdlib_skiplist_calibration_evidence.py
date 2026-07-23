@@ -10,7 +10,7 @@ import yaml
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation"
+PACKAGE = ROOT / "tasks/minimalstdlib-lockfree-skiplist-reclamation"
 
 
 def load_generator():

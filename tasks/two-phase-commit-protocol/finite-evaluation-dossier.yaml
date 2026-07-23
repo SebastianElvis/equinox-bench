@@ -1,0 +1,76 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  generator: scripts/build_finite_evaluation_dossiers.py
+  no_new_execution: true
+task_id: two-phase-commit-protocol
+evidence:
+  manifest:
+    path: tasks/two-phase-commit-protocol/task.yaml
+    sha256: b6c91e92d60ea6b5a3d9006ab3bce03476d6695f0ae4d761f9e386fcde0ce26d
+  semantic_contract:
+    path: tasks/two-phase-commit-protocol/semantic-contract.yaml
+    sha256: a3b5f0e09049d479f067722c56ce5946cb26966d63653dfba01066b75ff3bfbb
+  semantic_small_config:
+    path: tasks/two-phase-commit-protocol/semantic-small.cfg
+    sha256: 61a93cb4697a8f30291c82d590be603d6f2cdfc89facc9ed3a835c660df7cc77
+  gold_report:
+    path: registry/declared-surface-configured-spec-second5-v1.json
+    sha256: 5d265b400737cb39e6e78e4514564007183d6419fd659e5251ff42cb099a49b6
+    probe_version: declared-surface-configured-spec-second5-v1
+upstream:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/transaction_commit/TwoPhase.tla
+  selected_config: specifications/transaction_commit/TwoPhase.cfg
+  artifact_files:
+  - role: license
+    path: tasks/two-phase-commit-protocol/upstream/LICENSE.md
+    upstream_path: LICENSE.md
+    sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+  - role: document
+    path: tasks/two-phase-commit-protocol/upstream/specifications/transaction_commit/README
+    upstream_path: specifications/transaction_commit/README
+    sha256: 4bb5a9509f45cc4c6bc82dba87bf25fc7196cd40e30f2f90fd9e436558275393
+  - role: dependency
+    path: tasks/two-phase-commit-protocol/upstream/specifications/transaction_commit/TCommit.tla
+    upstream_path: specifications/transaction_commit/TCommit.tla
+    sha256: 98974d8c5ee007f4f62188737c20c7dcdb05af099cc53a59c8b8651331fd925d
+  - role: config
+    path: tasks/two-phase-commit-protocol/upstream/specifications/transaction_commit/TwoPhase.cfg
+    upstream_path: specifications/transaction_commit/TwoPhase.cfg
+    sha256: 6f443b596657a26c817ee130a89c0ba84aa1cd06a60d07db449d06382de4fd87
+  - role: root
+    path: tasks/two-phase-commit-protocol/upstream/specifications/transaction_commit/TwoPhase.tla
+    upstream_path: specifications/transaction_commit/TwoPhase.tla
+    sha256: e6e72ed0097cca55e80b97af33c3bc54792a504bcbdf639d6d9c666f49c17817
+finite_scope:
+  config_text_sha256: 61a93cb4697a8f30291c82d590be603d6f2cdfc89facc9ed3a835c660df7cc77
+  source_config_sha256: 6f443b596657a26c817ee130a89c0ba84aa1cd06a60d07db449d06382de4fd87
+  constants_only: CONSTANT RM = {r1, r2, r3}
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 1434
+      distinct_states: 288
+      depth: 11
+      duration_seconds: 0.6636908749999293
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 1434
+      distinct_states: 288
+      depth: 11
+      duration_seconds: 0.6484344170000895
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

@@ -18,7 +18,7 @@ from inspect_ai.tool import bash, python
 from tla_agent_bench.inspect_adapter import build_inspect_task
 
 solver = basic_agent(tools=[bash(), python()])
-task = build_inspect_task(Path("tasks/dev/token-ring-mutex"), solver=solver)
+task = build_inspect_task(Path("tasks/token-ring-mutex"), solver=solver)
 eval(task, model="provider/model")
 ```
 

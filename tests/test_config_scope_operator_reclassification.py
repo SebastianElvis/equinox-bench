@@ -4,7 +4,7 @@ import importlib.util
 import json
 from pathlib import Path
 
-from tla_agent_bench.breadth_semantic import ObservableSemanticContract
+from tla_agent_bench.task_semantic import ObservableSemanticContract
 
 
 ROOT = Path(__file__).resolve().parents[1]

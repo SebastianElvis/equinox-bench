@@ -25,14 +25,14 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "42938dcf2aeaa977bad5ff95b130d3d10e350d248f468371382f3468641df7c9",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": "high_confidence_declared_surface",
     "count": 1,
     "exclude_report": null,
     "exclude_report_sha256": null,
     "excluded_task_ids": [],
     "frozen_input": "registry/declared-surface-broad-twentyfirst1-v1.json",
-    "frozen_input_sha256": "ab13ce247d6daf8fb2377d8a4186c4b9578a97b06a37098508e78da5c7b56503",
+    "frozen_input_sha256": "3e0696a7e4fb3eff62fd86e79893b1740ac2e76d1a5046d5eb1b350e54f6e473",
     "frozen_task_ids": [
       "pull-raft-variant-2"
     ],
@@ -99,18 +99,18 @@
         "reachable_extends_modules": [
           {
             "module": "PullRaftVariant2",
-            "source_path": "breadth-tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
+            "source_path": "tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
             "source_sha256": "9e0e5bfb3fe884645122997ce5fabc722649b8e0085e58707af22aa37b08c884"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "PullRaftVariant2",
-            "source_path": "breadth-tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
+            "source_path": "tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
             "source_sha256": "9e0e5bfb3fe884645122997ce5fabc722649b8e0085e58707af22aa37b08c884"
           }
         ],
-        "source_path": "breadth-tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
+        "source_path": "tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
         "source_sha256": "9e0e5bfb3fe884645122997ce5fabc722649b8e0085e58707af22aa37b08c884"
       },
       "config_local_path": "upstream/specifications/pull-raft/PullRaftVariant2.cfg",
@@ -190,14 +190,14 @@
       "inherited_variable_bindings": {},
       "init_next_operator_evidence": {
         "manifest": {
-          "path": "breadth-tasks/pull-raft-variant-2/breadth-task.yaml",
-          "sha256": "55a32cf92901c38e0e58ebdfc5a68f796cd91dda225dbd8379088161dcdbe908"
+          "path": "tasks/pull-raft-variant-2/task.yaml",
+          "sha256": "dd58eded6d0ce328f2bdceee1d28c457cb869094a1d45df3b9a50698623107aa"
         },
         "mode": "source_grounded_sany_operator_export_v1",
         "module_closure": [
           {
             "bytes": 26733,
-            "local_path": "breadth-tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
+            "local_path": "tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
             "module": "PullRaftVariant2",
             "sha256": "9e0e5bfb3fe884645122997ce5fabc722649b8e0085e58707af22aa37b08c884"
           }
@@ -227,7 +227,7 @@
         },
         "root": {
           "module": "PullRaftVariant2",
-          "source_path": "breadth-tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
+          "source_path": "tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
           "source_sha256": "9e0e5bfb3fe884645122997ce5fabc722649b8e0085e58707af22aa37b08c884"
         },
         "state_variables": {
@@ -235,7 +235,7 @@
             {
               "declaration_line": 59,
               "declaration_module": "PullRaftVariant2",
-              "declaration_path": "breadth-tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
+              "declaration_path": "tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
               "declaration_sha256": "9e0e5bfb3fe884645122997ce5fabc722649b8e0085e58707af22aa37b08c884",
               "declaration_text": "VARIABLE messages",
               "export_path": [],
@@ -244,7 +244,7 @@
             {
               "declaration_line": 66,
               "declaration_module": "PullRaftVariant2",
-              "declaration_path": "breadth-tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
+              "declaration_path": "tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
               "declaration_sha256": "9e0e5bfb3fe884645122997ce5fabc722649b8e0085e58707af22aa37b08c884",
               "declaration_text": "VARIABLE acked",
               "export_path": [],
@@ -253,7 +253,7 @@
             {
               "declaration_line": 68,
               "declaration_module": "PullRaftVariant2",
-              "declaration_path": "breadth-tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
+              "declaration_path": "tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
               "declaration_sha256": "9e0e5bfb3fe884645122997ce5fabc722649b8e0085e58707af22aa37b08c884",
               "declaration_text": "VARIABLE electionCtr, restartCtr",
               "export_path": [],
@@ -262,7 +262,7 @@
             {
               "declaration_line": 68,
               "declaration_module": "PullRaftVariant2",
-              "declaration_path": "breadth-tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
+              "declaration_path": "tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
               "declaration_sha256": "9e0e5bfb3fe884645122997ce5fabc722649b8e0085e58707af22aa37b08c884",
               "declaration_text": "VARIABLE electionCtr, restartCtr",
               "export_path": [],
@@ -271,7 +271,7 @@
             {
               "declaration_line": 74,
               "declaration_module": "PullRaftVariant2",
-              "declaration_path": "breadth-tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
+              "declaration_path": "tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
               "declaration_sha256": "9e0e5bfb3fe884645122997ce5fabc722649b8e0085e58707af22aa37b08c884",
               "declaration_text": "VARIABLE currentTerm",
               "export_path": [],
@@ -280,7 +280,7 @@
             {
               "declaration_line": 76,
               "declaration_module": "PullRaftVariant2",
-              "declaration_path": "breadth-tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
+              "declaration_path": "tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
               "declaration_sha256": "9e0e5bfb3fe884645122997ce5fabc722649b8e0085e58707af22aa37b08c884",
               "declaration_text": "VARIABLE state",
               "export_path": [],
@@ -289,7 +289,7 @@
             {
               "declaration_line": 78,
               "declaration_module": "PullRaftVariant2",
-              "declaration_path": "breadth-tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
+              "declaration_path": "tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
               "declaration_sha256": "9e0e5bfb3fe884645122997ce5fabc722649b8e0085e58707af22aa37b08c884",
               "declaration_text": "VARIABLE leader",
               "export_path": [],
@@ -298,7 +298,7 @@
             {
               "declaration_line": 81,
               "declaration_module": "PullRaftVariant2",
-              "declaration_path": "breadth-tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
+              "declaration_path": "tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
               "declaration_sha256": "9e0e5bfb3fe884645122997ce5fabc722649b8e0085e58707af22aa37b08c884",
               "declaration_text": "VARIABLE votedFor",
               "export_path": [],
@@ -307,7 +307,7 @@
             {
               "declaration_line": 87,
               "declaration_module": "PullRaftVariant2",
-              "declaration_path": "breadth-tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
+              "declaration_path": "tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
               "declaration_sha256": "9e0e5bfb3fe884645122997ce5fabc722649b8e0085e58707af22aa37b08c884",
               "declaration_text": "VARIABLE log",
               "export_path": [],
@@ -316,7 +316,7 @@
             {
               "declaration_line": 89,
               "declaration_module": "PullRaftVariant2",
-              "declaration_path": "breadth-tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
+              "declaration_path": "tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
               "declaration_sha256": "9e0e5bfb3fe884645122997ce5fabc722649b8e0085e58707af22aa37b08c884",
               "declaration_text": "VARIABLE commitIndex",
               "export_path": [],
@@ -325,7 +325,7 @@
             {
               "declaration_line": 96,
               "declaration_module": "PullRaftVariant2",
-              "declaration_path": "breadth-tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
+              "declaration_path": "tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
               "declaration_sha256": "9e0e5bfb3fe884645122997ce5fabc722649b8e0085e58707af22aa37b08c884",
               "declaration_text": "VARIABLE votesGranted",
               "export_path": [],
@@ -334,7 +334,7 @@
             {
               "declaration_line": 98,
               "declaration_module": "PullRaftVariant2",
-              "declaration_path": "breadth-tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
+              "declaration_path": "tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
               "declaration_sha256": "9e0e5bfb3fe884645122997ce5fabc722649b8e0085e58707af22aa37b08c884",
               "declaration_text": "VARIABLE votesLastEntry",
               "export_path": [],
@@ -343,7 +343,7 @@
             {
               "declaration_line": 104,
               "declaration_module": "PullRaftVariant2",
-              "declaration_path": "breadth-tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
+              "declaration_path": "tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
               "declaration_sha256": "9e0e5bfb3fe884645122997ce5fabc722649b8e0085e58707af22aa37b08c884",
               "declaration_text": "VARIABLE matchIndex",
               "export_path": [],
@@ -372,12 +372,12 @@
           "sany_class": "tla2sany.SANY"
         }
       },
-      "manifest_path": "breadth-tasks/pull-raft-variant-2/breadth-task.yaml",
+      "manifest_path": "tasks/pull-raft-variant-2/task.yaml",
       "module_name": "PullRaftVariant2",
       "nullary_operator_overrides": {},
       "official_pass": null,
       "operator_export_candidate_rank": 59,
-      "package_path": "breadth-tasks/pull-raft-variant-2",
+      "package_path": "tasks/pull-raft-variant-2",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n    n1 = n1\n    n2 = n2\n    n3 = n3\n    v1 = v1\n    Server = { n1, n2, n3}\n    Value = { v1, v2 }\n    Follower = Follower\n    Candidate = Candidate\n    Leader = Leader\n    Nil = Nil\n    RequestVoteRequest = RequestVoteRequest\n    RequestVoteResponse = RequestVoteResponse\n    PullEntriesRequest = PullEntriesRequest\n    PullEntriesResponse = PullEntriesResponse\n    LeaderNotifyRequest = LeaderNotifyRequest\n    EqualTerm = EqualTerm\n    LessOrEqualTerm = LessOrEqualTerm\n    MaxElections = 2\n    MaxRestarts = 0",
@@ -390,7 +390,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 26733,
-      "source_path": "breadth-tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
+      "source_path": "tasks/pull-raft-variant-2/upstream/specifications/pull-raft/PullRaftVariant2.tla",
       "source_sha256": "9e0e5bfb3fe884645122997ce5fabc722649b8e0085e58707af22aa37b08c884",
       "task_id": "pull-raft-variant-2",
       "toolchain": {

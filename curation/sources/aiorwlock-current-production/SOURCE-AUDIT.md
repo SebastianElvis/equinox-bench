@@ -37,9 +37,9 @@ is curation work still to do before this task reaches `draft`.
 ## Rights
 
 The repository is Apache-2.0 licensed. The pinned specification, README, and
-license file are archived locally under `breadth-tasks/
+license file are archived locally under `tasks/
 aiorwlock-current-production/upstream/` and, as the frozen oracle, under
-`tasks/dev/aiorwlock-current-production/private/oracle/Solution.tla`. The
+`tasks/aiorwlock-current-production/private/oracle/Solution.tla`. The
 benchmark's prompt and rationale are newly authored and do not reproduce
 `README.rst` prose verbatim.
 

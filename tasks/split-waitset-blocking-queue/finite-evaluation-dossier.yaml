@@ -1,0 +1,85 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  generator: scripts/build_finite_evaluation_dossiers.py
+  no_new_execution: true
+task_id: split-waitset-blocking-queue
+evidence:
+  manifest:
+    path: tasks/split-waitset-blocking-queue/task.yaml
+    sha256: 1d48051e0ab5d1706dfc44c94e5e5318089e1dfaa447c57ed8a15e9a3d0ada7e
+  semantic_contract:
+    path: tasks/split-waitset-blocking-queue/semantic-contract.yaml
+    sha256: 1432d9345adae96991cc6038919030b72d32069e09d4a2b011db2dc2404cabfd
+  semantic_small_config:
+    path: tasks/split-waitset-blocking-queue/semantic-small.cfg
+    sha256: 965efc53f07f080299c0e22163155d70aa238d84c379f9f5861fbcbaf27fe6d5
+  gold_report:
+    path: registry/declared-surface-gold-probe-smallest10.json
+    sha256: 1efb3ba3f5d48da80c35691d29dfddec794e07ba23f87323e94ebe71389e3088
+    probe_version: declared-surface-smallest10-v1
+upstream:
+  repository: https://github.com/lemmy/BlockingQueue
+  commit: 68715979666344cbcc66fa621b27039f281bdd5c
+  root: BlockingQueueSplit.tla
+  selected_config: BlockingQueueSplit.cfg
+  artifact_files:
+  - role: document
+    path: tasks/split-waitset-blocking-queue/upstream/.github/notes.md
+    upstream_path: .github/notes.md
+    sha256: 7f274b94962bfcba5f7fb21269e45cf4be36e817000a3f5576468ee68c580851
+  - role: document
+    path: tasks/split-waitset-blocking-queue/upstream/BlockingQueue.swud.md
+    upstream_path: BlockingQueue.swud.md
+    sha256: 6487c3e1ce9330ce4d929a22d81706bebeb4c2b50bd9d3f723be5add8651d4fe
+  - role: dependency
+    path: tasks/split-waitset-blocking-queue/upstream/BlockingQueue.tla
+    upstream_path: BlockingQueue.tla
+    sha256: f69a5717596f1989cd5a5b933005f3ea6cccadada4e45438a8cf4500ee68935a
+  - role: config
+    path: tasks/split-waitset-blocking-queue/upstream/BlockingQueueSplit.cfg
+    upstream_path: BlockingQueueSplit.cfg
+    sha256: 6e82dd8c36ad1a288c25ffad50d648c3b8339862a23acada1b6cbcccbcb4844c
+  - role: root
+    path: tasks/split-waitset-blocking-queue/upstream/BlockingQueueSplit.tla
+    upstream_path: BlockingQueueSplit.tla
+    sha256: 4ba5cd6e0dafcb9b532567b6216e9e1ad672bb95176c6a8754c6e66258d5e256
+  - role: license
+    path: tasks/split-waitset-blocking-queue/upstream/LICENSE
+    upstream_path: LICENSE
+    sha256: 2de023fc32ba1d9c172e1ace74ef30f09cd3338a535753b01d8a402ba9b7045c
+  - role: document
+    path: tasks/split-waitset-blocking-queue/upstream/README.md
+    upstream_path: README.md
+    sha256: ad3f8c7fa98427a9a8159feb5d2134028bb37aacb0c19a095c78b804b22a8489
+finite_scope:
+  config_text_sha256: 965efc53f07f080299c0e22163155d70aa238d84c379f9f5861fbcbaf27fe6d5
+  source_config_sha256: 6e82dd8c36ad1a288c25ffad50d648c3b8339862a23acada1b6cbcccbcb4844c
+  constants_only: "CONSTANTS\n    BufCapacity = 3\n    Producers = {p1,p2,p3,p4}\n\
+    \    Consumers = {c1,c2,c3}"
+execution:
+  docker_image: '943168975290'
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 13913
+      distinct_states: 1600
+      depth: 16
+      duration_seconds: 0.7520652919999975
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 13913
+      distinct_states: 1600
+      depth: 16
+      duration_seconds: 0.7589539579999496
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

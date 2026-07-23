@@ -20,7 +20,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from tla_agent_bench.breadth_eval import TLAPLUS_TOOLS_SHA256, TLAPLUS_TOOLS_VERSION  # noqa: E402
+from tla_agent_bench.task_eval import TLAPLUS_TOOLS_SHA256, TLAPLUS_TOOLS_VERSION  # noqa: E402
 from tla_agent_bench.host_lock import exclusive_host_probe_lock  # noqa: E402
 from tla_agent_bench.traces import (  # noqa: E402
     TraceCorpus, TraceWitness, generate_trace_config, generate_trace_monitor, trace_module_name,
@@ -28,7 +28,7 @@ from tla_agent_bench.traces import (  # noqa: E402
 
 
 TASK_ID = "kame-separate-counts-orphan-chain"
-PACKAGE = ROOT / "breadth-tasks" / TASK_ID
+PACKAGE = ROOT / "tasks" / TASK_ID
 CORPUS = PACKAGE / "trace-corpus.yaml"
 AUDIT = PACKAGE / "trace-replay-audit.json"
 SOURCE = PACKAGE / "upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla"
@@ -37,7 +37,7 @@ IDENTITY = PACKAGE / "exact-source-identity.json"
 DOSSIER = PACKAGE / "finite-evaluation-dossier.yaml"
 POSITIVE = PACKAGE / "projected-trace-basis.json"
 NEGATIVE = PACKAGE / "negative-trace-basis.json"
-IMAGE_ID = "sha256:2667fa12d449ebca0c926184920f705e5f8f6f4c51f7387e1c30dc179e34fc27"
+IMAGE_ID = "sha256:63ec3d7da86974f6637a55bc2d79dc583123bb11b20437b6ee5ddad221b7b03e"
 STATES_RE = re.compile(r"(\d+) states generated, (\d+) distinct states found")
 DEPTH_RE = re.compile(r"depth of the complete state graph search is (\d+)")
 

@@ -401,9 +401,9 @@ def task_record(
     *,
     prompt_blob_override: bytes | None = None,
 ) -> tuple[dict[str, Any], bytes | None]:
-    package = f"breadth-tasks/{task_id}"
+    package = f"tasks/{task_id}"
     contract_path = f"{package}/semantic-contract.yaml"
-    manifest_path = f"{package}/breadth-task.yaml"
+    manifest_path = f"{package}/task.yaml"
     existing_path = f"{package}/observable-interface.yaml"
     record: dict[str, Any] = {
         "task_id": task_id,
@@ -533,8 +533,8 @@ def build_task_local_interface(task_id: str) -> tuple[str, bytes]:
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", task_id):
         raise ValueError("task_id must be a normalized benchmark identifier")
     paths = head_paths()
-    package = f"breadth-tasks/{task_id}"
-    manifest_path = f"{package}/breadth-task.yaml"
+    package = f"tasks/{task_id}"
+    manifest_path = f"{package}/task.yaml"
     contract_path = f"{package}/semantic-contract.yaml"
     for required in (manifest_path, contract_path):
         if required not in paths:
@@ -567,7 +567,7 @@ def build() -> tuple[dict[str, Any], dict[str, bytes]]:
     task_ids = sorted(
         Path(path).parent.name
         for path in paths
-        if path.startswith("breadth-tasks/") and path.endswith("/semantic-contract.yaml")
+        if path.startswith("tasks/") and path.endswith("/semantic-contract.yaml")
     )
     records = []
     outputs = {}

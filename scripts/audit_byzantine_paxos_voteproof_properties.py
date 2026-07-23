@@ -20,7 +20,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from tla_agent_bench.breadth_eval import (  # noqa: E402
+from tla_agent_bench.task_eval import (  # noqa: E402
     TLAPLUS_TOOLS_SHA256,
     TLAPLUS_TOOLS_VERSION,
 )
@@ -32,8 +32,8 @@ from tla_agent_bench.projected_trace_basis import (  # noqa: E402
 
 
 TASK_ID = "byzantine-paxos-vote-proof"
-PACKAGE = ROOT / "breadth-tasks" / TASK_ID
-MANIFEST = PACKAGE / "breadth-task.yaml"
+PACKAGE = ROOT / "tasks" / TASK_ID
+MANIFEST = PACKAGE / "task.yaml"
 SOURCE = PACKAGE / "upstream/specifications/byzpaxos/VoteProof.tla"
 CONFIG = PACKAGE / "upstream/specifications/byzpaxos/VoteProof.cfg"
 CONTRACT = PACKAGE / "semantic-contract.yaml"

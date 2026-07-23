@@ -1,0 +1,51 @@
+schema_version: '1.0'
+task_id: lamport-clocked-mutual-exclusion
+prompt_version: '1.0'
+split: unassigned
+domain: concurrent
+category: mutual_exclusion_locks
+provenance:
+  source_id: upstream-artifact
+  lineage: lamport-clocked-mutual-exclusion
+  license: MIT
+  oracle_kind: artifact
+source:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/lamport_mutex/APLamportMutex.tla
+  configs:
+  - specifications/lamport_mutex/APLamportMutex.cfg
+  documents:
+  - specifications/lamport_mutex/README.md
+  module_search_paths: []
+  license:
+    identifier: MIT
+    url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
+    upstream_path: LICENSE.md
+local_files:
+- role: license
+  upstream_path: LICENSE.md
+  local_path: upstream/LICENSE.md
+  sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+- role: config
+  upstream_path: specifications/lamport_mutex/APLamportMutex.cfg
+  local_path: upstream/specifications/lamport_mutex/APLamportMutex.cfg
+  sha256: 82cf4051c034a613336fde9709a11259a4a8581ca4b600890d07b9af1b6af1b9
+- role: root
+  upstream_path: specifications/lamport_mutex/APLamportMutex.tla
+  local_path: upstream/specifications/lamport_mutex/APLamportMutex.tla
+  sha256: 4d894d361a203b91900400e0db5e9a2886ee690389311bd6944b7688194233e4
+- role: dependency
+  upstream_path: specifications/lamport_mutex/LamportMutex.tla
+  local_path: upstream/specifications/lamport_mutex/LamportMutex.tla
+  sha256: dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a
+- role: document
+  upstream_path: specifications/lamport_mutex/README.md
+  local_path: upstream/specifications/lamport_mutex/README.md
+  sha256: b2e9bf1e40eac6f6b46be646367f69df3f5a70de78d7ea36ea69b7b56da5fbb6
+prompt_path: prompt.md
+curator_status: prompt_ready
+rejected: false
+notes: Breadth-pass candidate imported byte-for-byte from the pinned TLA+ Examples
+  corpus. The structured prompt covers logical clocks, FIFO messages, request ordering,
+  complete actions, finite-model constraints, and mutual exclusion.

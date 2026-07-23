@@ -21,7 +21,7 @@ from tla_agent_bench.traces import TraceCorpus  # noqa: E402
 
 
 TASK_ID = "asyncio-lock-cancel-holder-bug"
-PACKAGE = ROOT / "breadth-tasks" / TASK_ID
+PACKAGE = ROOT / "tasks" / TASK_ID
 POSITIVE = PACKAGE / "projected-trace-basis.json"
 NEGATIVE = PACKAGE / "negative-trace-basis.json"
 AUDIT = PACKAGE / "trace-replay-audit.json"

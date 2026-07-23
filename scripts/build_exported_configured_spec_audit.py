@@ -9,6 +9,7 @@ from typing import Any
 
 import yaml
 
+import build_contract_scaffolding_audit as scaffolding
 import run_declared_surface_gold_probe as probe_runner
 
 
@@ -68,7 +69,15 @@ def task_probe(record: dict[str, Any]) -> dict[str, Any]:
     ]
     if not configs:
         raise ValueError(f"{record['task_id']}: no imported config")
-    config = configs[0]
+    source_local_path = ROOT / record["root"]["local_path"]
+    package_path = manifest_path.parent
+    source_relative_path = source_local_path.relative_to(package_path)
+    same_stem_configs = [
+        item
+        for item in configs
+        if Path(item["local_path"]).with_suffix(".tla") == source_relative_path
+    ]
+    config = same_stem_configs[0] if len(same_stem_configs) == 1 else configs[0]
     source = ROOT / record["root"]["local_path"]
     return {
         "task_id": record["task_id"],
@@ -92,10 +101,18 @@ def build_report() -> dict[str, Any]:
     records = {
         item["task_id"]: item for item in contract_audit["tasks"]
     }
+    head_paths = scaffolding._git_head_paths()
     tasks = []
     counts: dict[str, int] = {}
     for task_id in TASK_IDS:
-        selected = task_probe(records[task_id])
+        record = records.get(task_id)
+        if record is None:
+            manifest_path = f"tasks/{task_id}/task.yaml"
+            record = scaffolding._record(
+                {"task_id": task_id, "manifest_path": manifest_path},
+                head_paths,
+            )
+        selected = task_probe(record)
         try:
             aliases, evidence = (
                 probe_runner.infer_audited_configured_spec_aliases(selected)

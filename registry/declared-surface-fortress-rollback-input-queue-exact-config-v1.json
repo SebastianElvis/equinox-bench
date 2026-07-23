@@ -26,7 +26,7 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "9405d4fcf1f0652a3aa690d1d9e6b6ecc74be8e42e52da9d5e1935802d63ccc0",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": "high_confidence_declared_surface",
     "count": 1,
     "exclude_report": null,
@@ -34,7 +34,7 @@
     "excluded_task_ids": [],
     "explicit_task_ids": null,
     "frozen_input": "registry/declared-surface-replacements-next5-v1.json",
-    "frozen_input_sha256": "df31162b41a51427abfc2f91747c1f6ee7e0d177328f9d2b814cc6207965c9aa",
+    "frozen_input_sha256": "2ceee24579885d8ffcdae8121491b930ed42e0105ce47d0b17ea1e0288881b68",
     "frozen_task_ids": [
       "fortress-rollback-input-queue"
     ],
@@ -78,18 +78,18 @@
         "reachable_extends_modules": [
           {
             "module": "InputQueue",
-            "source_path": "breadth-tasks/fortress-rollback-input-queue/upstream/specs/tla/InputQueue.tla",
+            "source_path": "tasks/fortress-rollback-input-queue/upstream/specs/tla/InputQueue.tla",
             "source_sha256": "c31cd28c08707e2d657361baa48ee6163d8ec9fcb66ec21a4ee4600cc6485507"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "InputQueue",
-            "source_path": "breadth-tasks/fortress-rollback-input-queue/upstream/specs/tla/InputQueue.tla",
+            "source_path": "tasks/fortress-rollback-input-queue/upstream/specs/tla/InputQueue.tla",
             "source_sha256": "c31cd28c08707e2d657361baa48ee6163d8ec9fcb66ec21a4ee4600cc6485507"
           }
         ],
-        "source_path": "breadth-tasks/fortress-rollback-input-queue/upstream/specs/tla/InputQueue.tla",
+        "source_path": "tasks/fortress-rollback-input-queue/upstream/specs/tla/InputQueue.tla",
         "source_sha256": "c31cd28c08707e2d657361baa48ee6163d8ec9fcb66ec21a4ee4600cc6485507"
       },
       "config_local_path": "upstream/specs/tla/InputQueue.cfg",
@@ -126,7 +126,7 @@
                 ],
                 "resolution": "reachable_unqualified_export",
                 "source_line": 513,
-                "source_path": "breadth-tasks/fortress-rollback-input-queue/upstream/specs/tla/InputQueue.tla",
+                "source_path": "tasks/fortress-rollback-input-queue/upstream/specs/tla/InputQueue.tla",
                 "source_sha256": "c31cd28c08707e2d657361baa48ee6163d8ec9fcb66ec21a4ee4600cc6485507",
                 "source_text": "StateConstraint =="
               },
@@ -138,7 +138,7 @@
         "module_closure": [
           {
             "bytes": 29019,
-            "local_path": "breadth-tasks/fortress-rollback-input-queue/upstream/specs/tla/InputQueue.tla",
+            "local_path": "tasks/fortress-rollback-input-queue/upstream/specs/tla/InputQueue.tla",
             "module": "InputQueue",
             "sha256": "c31cd28c08707e2d657361baa48ee6163d8ec9fcb66ec21a4ee4600cc6485507"
           }
@@ -152,7 +152,7 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 117,
-            "source_path": "breadth-tasks/fortress-rollback-input-queue/upstream/specs/tla/InputQueue.tla",
+            "source_path": "tasks/fortress-rollback-input-queue/upstream/specs/tla/InputQueue.tla",
             "source_sha256": "c31cd28c08707e2d657361baa48ee6163d8ec9fcb66ec21a4ee4600cc6485507",
             "source_text": "Init =="
           },
@@ -164,14 +164,14 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 423,
-            "source_path": "breadth-tasks/fortress-rollback-input-queue/upstream/specs/tla/InputQueue.tla",
+            "source_path": "tasks/fortress-rollback-input-queue/upstream/specs/tla/InputQueue.tla",
             "source_sha256": "c31cd28c08707e2d657361baa48ee6163d8ec9fcb66ec21a4ee4600cc6485507",
             "source_text": "Next =="
           }
         },
         "root": {
           "module": "InputQueue",
-          "source_path": "breadth-tasks/fortress-rollback-input-queue/upstream/specs/tla/InputQueue.tla",
+          "source_path": "tasks/fortress-rollback-input-queue/upstream/specs/tla/InputQueue.tla",
           "source_sha256": "c31cd28c08707e2d657361baa48ee6163d8ec9fcb66ec21a4ee4600cc6485507"
         },
         "specification_definition": {
@@ -225,11 +225,11 @@
         },
         "root": {
           "module": "InputQueue",
-          "source_path": "breadth-tasks/fortress-rollback-input-queue/upstream/specs/tla/InputQueue.tla",
+          "source_path": "tasks/fortress-rollback-input-queue/upstream/specs/tla/InputQueue.tla",
           "source_sha256": "c31cd28c08707e2d657361baa48ee6163d8ec9fcb66ec21a4ee4600cc6485507"
         }
       },
-      "manifest_path": "breadth-tasks/fortress-rollback-input-queue/breadth-task.yaml",
+      "manifest_path": "tasks/fortress-rollback-input-queue/task.yaml",
       "module_name": "InputQueue",
       "module_scoped_operator_overrides": {},
       "nullary_operator_overrides": {},
@@ -244,7 +244,7 @@
       "oracle_state_constraints": [
         "StateConstraint"
       ],
-      "package_path": "breadth-tasks/fortress-rollback-input-queue",
+      "package_path": "tasks/fortress-rollback-input-queue",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANT QUEUE_LENGTH = 3\nCONSTANT MAX_FRAME = 4\nCONSTANT NULL_FRAME = 999",
@@ -257,7 +257,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 29019,
-      "source_path": "breadth-tasks/fortress-rollback-input-queue/upstream/specs/tla/InputQueue.tla",
+      "source_path": "tasks/fortress-rollback-input-queue/upstream/specs/tla/InputQueue.tla",
       "source_sha256": "c31cd28c08707e2d657361baa48ee6163d8ec9fcb66ec21a4ee4600cc6485507",
       "task_id": "fortress-rollback-input-queue",
       "toolchain": {

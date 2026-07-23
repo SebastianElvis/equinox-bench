@@ -1,0 +1,114 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  generator: scripts/build_finite_evaluation_dossiers.py
+  no_new_execution: true
+task_id: cosmos-anomalies
+evidence:
+  manifest:
+    path: tasks/cosmos-anomalies/task.yaml
+    sha256: b01603f88d5a7d256aaca2fa72234eb91af8c6fb578139ddc5205c072010c561
+  semantic_contract:
+    path: tasks/cosmos-anomalies/semantic-contract.yaml
+    sha256: 34ab021efca5415572d688d96ea8919ec650fc5e280bc404cd8a9ac4e445e073
+  semantic_small_config:
+    path: tasks/cosmos-anomalies/semantic-small.cfg
+    sha256: 51b50cc8186f0a82c020deaa5159e867e4f6045cf014b7f9373c4c6749b8dad0
+  gold_report:
+    path: registry/declared-surface-cosmos-module-scope-v1.json
+    sha256: 65aa9958d3e374a18e78a5cf8a234483b2c56d37a551566361dba8cf5858502a
+    probe_version: declared-surface-cosmos-module-scope-v1
+upstream:
+  repository: https://github.com/tlaplus/azure-cosmos-tla
+  commit: 2cfd1c34cd2937f8ba2344f9285936bbb793a4a4
+  root: simple-model/AnomaliesCosmosDB.tla
+  selected_config: simple-model/AnomaliesCosmosDB.cfg
+  artifact_files:
+  - role: external_license
+    path: tasks/cosmos-anomalies/upstream/external/community-modules/LICENSE
+    upstream_path: LICENSE
+    sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
+  - role: external_dependency
+    path: tasks/cosmos-anomalies/upstream/external/community-modules/modules/FiniteSetsExt.tla
+    upstream_path: modules/FiniteSetsExt.tla
+    sha256: dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9
+  - role: external_dependency
+    path: tasks/cosmos-anomalies/upstream/external/community-modules/modules/Folds.tla
+    upstream_path: modules/Folds.tla
+    sha256: aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da
+  - role: external_dependency
+    path: tasks/cosmos-anomalies/upstream/external/community-modules/modules/Functions.tla
+    upstream_path: modules/Functions.tla
+    sha256: b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063
+  - role: external_dependency
+    path: tasks/cosmos-anomalies/upstream/external/community-modules/modules/SequencesExt.tla
+    upstream_path: modules/SequencesExt.tla
+    sha256: 19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48
+  - role: license
+    path: tasks/cosmos-anomalies/upstream/LICENSE
+    upstream_path: LICENSE
+    sha256: 27ebda9d51f0a56b7e281ccd8230a27236dcb51c05f64b07869ecf6e965d68b0
+  - role: document
+    path: tasks/cosmos-anomalies/upstream/README.md
+    upstream_path: README.md
+    sha256: f6cbe6d6d6716bdb0e9d3f6a1f5620734388ca65aa2c3e766bd9a7d8e0e16885
+  - role: config
+    path: tasks/cosmos-anomalies/upstream/simple-model/AnomaliesCosmosDB.cfg
+    upstream_path: simple-model/AnomaliesCosmosDB.cfg
+    sha256: b138ad214a2c5a545eee02689d6e003c603e851e84916f260609e64615aeabd9
+  - role: root
+    path: tasks/cosmos-anomalies/upstream/simple-model/AnomaliesCosmosDB.tla
+    upstream_path: simple-model/AnomaliesCosmosDB.tla
+    sha256: a713e4fef7e8047e4adf99b02f716410886adde0ff87eeb0de4d80953c567a43
+  - role: dependency
+    path: tasks/cosmos-anomalies/upstream/simple-model/CosmosDB.tla
+    upstream_path: simple-model/CosmosDB.tla
+    sha256: 0ddc88af3b380cae9a45f35f98ed145c1cf8c440d6715b1d72c234b3b3c9c826
+  - role: dependency
+    path: tasks/cosmos-anomalies/upstream/simple-model/CosmosDBProps.tla
+    upstream_path: simple-model/CosmosDBProps.tla
+    sha256: d9ff461b1ae956f2288c1afd446521540326c1adf54c72525c7a50a211e32b8d
+  - role: dependency
+    path: tasks/cosmos-anomalies/upstream/simple-model/CosmosDBWithAllReads.tla
+    upstream_path: simple-model/CosmosDBWithAllReads.tla
+    sha256: b9998528a8165c99ee2723c586eb57082acefc3f46b0de8afb8dd267b444fe3a
+  - role: document
+    path: tasks/cosmos-anomalies/upstream/simple-model/README.md
+    upstream_path: simple-model/README.md
+    sha256: 87789fda3bf9c5a5ff9184180509f0d42ef8f2639835f8f03e6e97562862f4c5
+finite_scope:
+  config_text_sha256: 51b50cc8186f0a82c020deaa5159e867e4f6045cf014b7f9373c4c6749b8dad0
+  source_config_sha256: b138ad214a2c5a545eee02689d6e003c603e851e84916f260609e64615aeabd9
+  constants_only: "CONSTANT\n    StrongConsistency = StrongConsistency\n    BoundedStaleness\
+    \ = BoundedStaleness\n    SessionConsistency = SessionConsistency\n    ConsistentPrefix\
+    \ = ConsistentPrefix\n    EventualConsistency = EventualConsistency\n    k1 =\
+    \ k1\n    k2 = k2\n    Keys = {k1, k2}\n    v1 = v1\n    v2 = v2\n    v3 = v3\n\
+    \    Values = {v1, v2, v3}\n    NoValue = NoValue\n    LogIndices = [CosmosDB]{1,2,3,4}\n\
+    \    Checkpoints = [CosmosDB]{0,1,2,3,4}\n    Epochs = [CosmosDB]{1,2,3,4}\n \
+    \   VersionBound = 4\n    StalenessBound = 2"
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 70
+      distinct_states: 32
+      depth: 10
+      duration_seconds: 1.1551712509999987
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 70
+      distinct_states: 32
+      depth: 10
+      duration_seconds: 1.0869575839999897
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

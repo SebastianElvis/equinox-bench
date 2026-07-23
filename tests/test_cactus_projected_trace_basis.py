@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-BASIS = ROOT / "breadth-tasks/cactus-double-buffer/projected-trace-basis.json"
+BASIS = ROOT / "tasks/cactus-double-buffer/projected-trace-basis.json"
 
 
 def test_cactus_positive_traces_cover_every_exact_source_action() -> None:

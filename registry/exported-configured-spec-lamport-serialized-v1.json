@@ -25,14 +25,14 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "bf32391486d915e70f7049027e2998136e1c5265b283569b81f4bd02141659fd",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": "high_confidence_declared_surface",
     "count": 1,
     "exclude_report": null,
     "exclude_report_sha256": null,
     "excluded_task_ids": [],
     "frozen_input": "registry/exported-configured-spec-resolution-audit-v1.json",
-    "frozen_input_sha256": "41861bbd9968864e72e3060532df7346484d7dd9e46304281d925151ca26e08d",
+    "frozen_input_sha256": "1cf43fcbf93f98b8b28b06088f6b25328b3428cfa82ffd039f2e2177f35f77a5",
     "frozen_task_ids": [
       "lamport-fast-mutual-exclusion"
     ],
@@ -71,7 +71,7 @@
             "config_text": "N = 3",
             "declaration_line": 15,
             "declaration_module": "LamportMutex",
-            "declaration_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+            "declaration_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
             "declaration_text": "CONSTANT N, maxClock",
             "kind": "directly_extended_constant",
             "name": "N"
@@ -94,7 +94,7 @@
             "target_expression": "0 .. MaxNat",
             "target_line": 5,
             "target_module": "MCLamportMutex",
-            "target_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
+            "target_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
             "target_text": "NatOverride == 0 .. MaxNat"
           },
           {
@@ -103,7 +103,7 @@
             "config_text": "maxClock = 6",
             "declaration_line": 15,
             "declaration_module": "LamportMutex",
-            "declaration_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+            "declaration_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
             "declaration_text": "CONSTANT N, maxClock",
             "kind": "directly_extended_constant",
             "name": "maxClock"
@@ -112,7 +112,7 @@
             "assigned_value": "ack",
             "declaration_line": 28,
             "declaration_module": "LamportMutex",
-            "declaration_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+            "declaration_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "ack"
@@ -121,7 +121,7 @@
             "assigned_value": "clock",
             "declaration_line": 28,
             "declaration_module": "LamportMutex",
-            "declaration_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+            "declaration_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "clock"
@@ -130,7 +130,7 @@
             "assigned_value": "crit",
             "declaration_line": 28,
             "declaration_module": "LamportMutex",
-            "declaration_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+            "declaration_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "crit"
@@ -139,7 +139,7 @@
             "assigned_value": "network",
             "declaration_line": 28,
             "declaration_module": "LamportMutex",
-            "declaration_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+            "declaration_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "network"
@@ -148,7 +148,7 @@
             "assigned_value": "req",
             "declaration_line": 28,
             "declaration_module": "LamportMutex",
-            "declaration_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+            "declaration_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "req"
@@ -159,7 +159,7 @@
         "direct_local_modules": [
           {
             "module": "LamportMutex",
-            "source_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+            "source_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
             "source_sha256": "dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a"
           }
         ],
@@ -167,12 +167,12 @@
         "reachable_extends_modules": [
           {
             "module": "MCLamportMutex",
-            "source_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
+            "source_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
             "source_sha256": "2ebf6f863f504f76cfcb4a3bc8228aae1c5a896e7f2f8d046f8ab763656ccca8"
           },
           {
             "module": "LamportMutex",
-            "source_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+            "source_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
             "source_sha256": "dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a"
           }
         ],
@@ -185,22 +185,22 @@
               "parameters": []
             }
           ],
-          "source_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
+          "source_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
           "source_sha256": "2ebf6f863f504f76cfcb4a3bc8228aae1c5a896e7f2f8d046f8ab763656ccca8"
         },
         "scanned_local_modules": [
           {
             "module": "LamportMutex",
-            "source_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+            "source_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
             "source_sha256": "dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a"
           },
           {
             "module": "MCLamportMutex",
-            "source_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
+            "source_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
             "source_sha256": "2ebf6f863f504f76cfcb4a3bc8228aae1c5a896e7f2f8d046f8ab763656ccca8"
           }
         ],
-        "source_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
+        "source_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
         "source_sha256": "2ebf6f863f504f76cfcb4a3bc8228aae1c5a896e7f2f8d046f8ab763656ccca8"
       },
       "config_local_path": "upstream/specifications/lamport_mutex/MCLamportMutex.cfg",
@@ -228,13 +228,13 @@
         "module_closure": [
           {
             "bytes": 8922,
-            "local_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+            "local_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
             "module": "LamportMutex",
             "sha256": "dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a"
           },
           {
             "bytes": 243,
-            "local_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
+            "local_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
             "module": "MCLamportMutex",
             "sha256": "2ebf6f863f504f76cfcb4a3bc8228aae1c5a896e7f2f8d046f8ab763656ccca8"
           }
@@ -255,7 +255,7 @@
             ],
             "resolution": "reachable_unqualified_export",
             "source_line": 63,
-            "source_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+            "source_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
             "source_sha256": "dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a",
             "source_text": "Init =="
           },
@@ -274,14 +274,14 @@
             ],
             "resolution": "reachable_unqualified_export",
             "source_line": 157,
-            "source_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+            "source_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
             "source_sha256": "dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a",
             "source_text": "Next =="
           }
         },
         "root": {
           "module": "MCLamportMutex",
-          "source_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
+          "source_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
           "source_sha256": "2ebf6f863f504f76cfcb4a3bc8228aae1c5a896e7f2f8d046f8ab763656ccca8"
         },
         "specification_definition": {
@@ -298,7 +298,7 @@
           "module": "LamportMutex",
           "name": "Spec",
           "resolution": "transitive_unqualified_export",
-          "source_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+          "source_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
           "source_sha256": "dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a",
           "text": "Spec == Init /\\ [][Next]_vars"
         },
@@ -307,7 +307,7 @@
             {
               "declaration_line": 28,
               "declaration_module": "LamportMutex",
-              "declaration_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+              "declaration_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
               "declaration_sha256": "dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -322,7 +322,7 @@
             {
               "declaration_line": 28,
               "declaration_module": "LamportMutex",
-              "declaration_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+              "declaration_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
               "declaration_sha256": "dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -337,7 +337,7 @@
             {
               "declaration_line": 28,
               "declaration_module": "LamportMutex",
-              "declaration_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+              "declaration_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
               "declaration_sha256": "dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -352,7 +352,7 @@
             {
               "declaration_line": 28,
               "declaration_module": "LamportMutex",
-              "declaration_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+              "declaration_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
               "declaration_sha256": "dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -367,7 +367,7 @@
             {
               "declaration_line": 28,
               "declaration_module": "LamportMutex",
-              "declaration_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+              "declaration_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
               "declaration_sha256": "dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -453,7 +453,7 @@
         "network": "network",
         "req": "req"
       },
-      "manifest_path": "breadth-tasks/lamport-fast-mutual-exclusion/breadth-task.yaml",
+      "manifest_path": "tasks/lamport-fast-mutual-exclusion/task.yaml",
       "module_name": "MCLamportMutex",
       "nullary_operator_overrides": {},
       "official_pass": null,
@@ -463,7 +463,7 @@
       "oracle_next_operator_path": [
         "Next"
       ],
-      "package_path": "breadth-tasks/lamport-fast-mutual-exclusion",
+      "package_path": "tasks/lamport-fast-mutual-exclusion",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n  N = 3\n  MaxNat = 7\n  maxClock = 6\n  Nat <- NatOverride",
@@ -476,7 +476,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 243,
-      "source_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
+      "source_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
       "source_sha256": "2ebf6f863f504f76cfcb4a3bc8228aae1c5a896e7f2f8d046f8ab763656ccca8",
       "task_id": "lamport-fast-mutual-exclusion",
       "toolchain": {

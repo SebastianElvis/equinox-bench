@@ -1,0 +1,91 @@
+schema_version: '1.0'
+task_id: pingcap-distributed-transaction
+prompt_version: '1.0'
+split: unassigned
+domain: distributed
+category: transactions_storage_replication_consistency
+provenance:
+  source_id: upstream-artifact
+  lineage: pingcap-distributed-transaction
+  license: Apache-2.0
+  oracle_kind: artifact
+source:
+  repository: https://github.com/pingcap/tla-plus
+  commit: 8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d
+  root: DistributedTransaction/DistributedTransaction.tla
+  configs:
+  - DistributedTransaction/Test1.cfg
+  - DistributedTransaction/Test2.cfg
+  - DistributedTransaction/Test3.cfg
+  - DistributedTransaction/Test4.cfg
+  - DistributedTransaction/Test5.cfg
+  documents:
+  - README.md
+  - DistributedTransaction/README.md
+  module_search_paths: []
+  license:
+    identifier: Apache-2.0
+    url: https://github.com/pingcap/tla-plus/blob/8ae629ddf9f5ad8efc763bff93e3e43ce0a3585d/LICENSE
+    upstream_path: LICENSE
+local_files:
+- role: root
+  upstream_path: DistributedTransaction/DistributedTransaction.tla
+  local_path: upstream/DistributedTransaction/DistributedTransaction.tla
+  sha256: 19ce09ec5c10fff030ebdfa92bc9b049a86dc02aceddcbbf345640124a32c9ba
+- role: document
+  upstream_path: DistributedTransaction/README.md
+  local_path: upstream/DistributedTransaction/README.md
+  sha256: 0b10cac44542795920ea8181ab0b6bc666591d6546a08fcafb50842b3bb9e3cb
+- role: config
+  upstream_path: DistributedTransaction/Test1.cfg
+  local_path: upstream/DistributedTransaction/Test1.cfg
+  sha256: 469913b6060a6ceca52c9d83c218e25cb15ef7ae0a4fa779f8272ec08f2fb309
+- role: dependency
+  upstream_path: DistributedTransaction/Test1.tla
+  local_path: upstream/DistributedTransaction/Test1.tla
+  sha256: b20e6b4f545ad276c10bd932f561bdaafb8254411dca04147fa90b51d7cd3f49
+- role: config
+  upstream_path: DistributedTransaction/Test2.cfg
+  local_path: upstream/DistributedTransaction/Test2.cfg
+  sha256: db139772ed9bb7a03246f683c06cdc7264d9564ec7a785d7df642bcec7667d8e
+- role: dependency
+  upstream_path: DistributedTransaction/Test2.tla
+  local_path: upstream/DistributedTransaction/Test2.tla
+  sha256: 63abfe9f7ce438eb5e74281b94cff34edc00b40ce7123ac119453dd1b90ed9c8
+- role: config
+  upstream_path: DistributedTransaction/Test3.cfg
+  local_path: upstream/DistributedTransaction/Test3.cfg
+  sha256: b79d5fd2fa3455f851ddca5597499fe524c0389b833ad6471cf2a8ebcdcc45f6
+- role: dependency
+  upstream_path: DistributedTransaction/Test3.tla
+  local_path: upstream/DistributedTransaction/Test3.tla
+  sha256: 0bd7c3ef73e864377b14939e2951cbffd6bff34b03ceaa7abea97b1e33687942
+- role: config
+  upstream_path: DistributedTransaction/Test4.cfg
+  local_path: upstream/DistributedTransaction/Test4.cfg
+  sha256: 3b659d8656e23f7e5bae4d2690b6e3170c5f318ee967e04f7953edb793449135
+- role: dependency
+  upstream_path: DistributedTransaction/Test4.tla
+  local_path: upstream/DistributedTransaction/Test4.tla
+  sha256: df2305e969738ef98173406002b4326eeea65b9d73b9bbb8ece0773c7ce5b578
+- role: config
+  upstream_path: DistributedTransaction/Test5.cfg
+  local_path: upstream/DistributedTransaction/Test5.cfg
+  sha256: db139772ed9bb7a03246f683c06cdc7264d9564ec7a785d7df642bcec7667d8e
+- role: dependency
+  upstream_path: DistributedTransaction/Test5.tla
+  local_path: upstream/DistributedTransaction/Test5.tla
+  sha256: 307c4e6539e371ce5863e44af1ba0977a49bcb257b496ea2b2dd41ef7a911b77
+- role: license
+  upstream_path: LICENSE
+  local_path: upstream/LICENSE
+  sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+- role: document
+  upstream_path: README.md
+  local_path: upstream/README.md
+  sha256: d0c62e6a0aa6926b60bb0cf8f31092ad20308f5d5f662febe025c805dd1bb1d0
+prompt_path: prompt.md
+curator_status: prompt_ready
+rejected: false
+notes: Breadth-pass import from a pinned upstream artifact. Prompt remains unprepared
+  pending a separate prose-sufficiency audit.

@@ -1,0 +1,84 @@
+schema_version: '1.0'
+artifact_kind: finite_evaluation_dossier
+generation:
+  mode: mechanical_exact_gold_promotion_v1
+  generator: scripts/build_finite_evaluation_dossiers.py
+  no_new_execution: true
+task_id: resource-allocator-refinement
+evidence:
+  manifest:
+    path: tasks/resource-allocator-refinement/task.yaml
+    sha256: 57bf51d952bc978cc0af093254efaa217f3290d224223cb3eaa0f2bed350b868
+  semantic_contract:
+    path: tasks/resource-allocator-refinement/semantic-contract.yaml
+    sha256: 2d490bb3a9d801e8b71758cfb9ca6ac705b738b69d187c4e9f4ade00ee01caae
+  semantic_small_config:
+    path: tasks/resource-allocator-refinement/semantic-small.cfg
+    sha256: 372a1b8a4f0d472fd43e47a5af6cc10a73e804b11607a04b1f0a2b15eb3f802f
+  gold_report:
+    path: registry/declared-surface-alias-small3-v1.json
+    sha256: 86c4a2b9971e8c6075391b365c506a1fa08cf4325826ecdd69ba758ba64c6a76
+    probe_version: declared-surface-alias-small3-v1
+upstream:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/allocator/AllocatorRefinement.tla
+  selected_config: specifications/allocator/AllocatorRefinement.cfg
+  artifact_files:
+  - role: license
+    path: tasks/resource-allocator-refinement/upstream/LICENSE.md
+    upstream_path: LICENSE.md
+    sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+  - role: config
+    path: tasks/resource-allocator-refinement/upstream/specifications/allocator/AllocatorRefinement.cfg
+    upstream_path: specifications/allocator/AllocatorRefinement.cfg
+    sha256: 685ae012385ee06d906b81eb716b0342de9a985c610edef48ee3e4cba487242f
+  - role: root
+    path: tasks/resource-allocator-refinement/upstream/specifications/allocator/AllocatorRefinement.tla
+    upstream_path: specifications/allocator/AllocatorRefinement.tla
+    sha256: 7c3900880a1a6235440d37818e43e9a2d818af4645b2bca1964a144adc95fb74
+  - role: document
+    path: tasks/resource-allocator-refinement/upstream/specifications/allocator/README
+    upstream_path: specifications/allocator/README
+    sha256: 2603f2c83a1a3ba7a4b64e0c3cb2e6969407b6803dfc02c4e65a90256ec66026
+  - role: dependency
+    path: tasks/resource-allocator-refinement/upstream/specifications/allocator/SchedulingAllocator.tla
+    upstream_path: specifications/allocator/SchedulingAllocator.tla
+    sha256: 2079cbb8770147eff672f1f3fddd759064e63c0e2c31bfa6a08de57d2d3bac79
+  - role: dependency
+    path: tasks/resource-allocator-refinement/upstream/specifications/allocator/SimpleAllocator.tla
+    upstream_path: specifications/allocator/SimpleAllocator.tla
+    sha256: 39180889fb44ea7cbba47e97c2fa727a54c43f8f7ff983caf61d67eb0a2db0e3
+  - role: document
+    path: tasks/resource-allocator-refinement/upstream/specifications/allocator/allocator.pdf
+    upstream_path: specifications/allocator/allocator.pdf
+    sha256: 6be62940317918bf19dc7f12aa1e4417443b4102fc87313bc91d851b95be3c77
+finite_scope:
+  config_text_sha256: 372a1b8a4f0d472fd43e47a5af6cc10a73e804b11607a04b1f0a2b15eb3f802f
+  source_config_sha256: 685ae012385ee06d906b81eb716b0342de9a985c610edef48ee3e4cba487242f
+  constants_only: "CONSTANT\n  Clients = {c1,c2,c3}\n  Resources = {r1,r2}"
+execution:
+  docker_image: tla-agent-bench:semantic-current
+  network: none
+  sequential: true
+  reported_limits:
+    timeout_seconds_per_direction: 60
+  directions:
+    oracle_behavior_in_candidate:
+      verdict: pass
+      exhaustive: true
+      states_generated: 7544
+      distinct_states: 1690
+      depth: 7
+      duration_seconds: 0.7895375840000725
+    candidate_behavior_in_oracle:
+      verdict: pass
+      exhaustive: true
+      states_generated: 7544
+      distinct_states: 1690
+      depth: 7
+      duration_seconds: 0.8055306260000634
+claims:
+  bounded_bidirectional_equivalence: true
+  unbounded_equivalence: false
+  official_benchmark_pass: null

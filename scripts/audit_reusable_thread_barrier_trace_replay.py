@@ -20,7 +20,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from tla_agent_bench.breadth_eval import TLAPLUS_TOOLS_SHA256, TLAPLUS_TOOLS_VERSION  # noqa: E402
+from tla_agent_bench.task_eval import TLAPLUS_TOOLS_SHA256, TLAPLUS_TOOLS_VERSION  # noqa: E402
 from tla_agent_bench.host_lock import exclusive_host_probe_lock  # noqa: E402
 from tla_agent_bench.traces import (  # noqa: E402
     TraceCorpus,
@@ -32,7 +32,7 @@ from tla_agent_bench.traces import (  # noqa: E402
 
 
 TASK_ID = "reusable-thread-barrier-core"
-PACKAGE = ROOT / "breadth-tasks" / TASK_ID
+PACKAGE = ROOT / "tasks" / TASK_ID
 SOURCE = PACKAGE / "upstream/specifications/barriers/Barrier.tla"
 CONFIG = PACKAGE / "semantic-small.cfg"
 CONTRACT = PACKAGE / "semantic-contract.yaml"

@@ -331,7 +331,7 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "4d0def5705f3dabe199c0fd1ae952dd881f1330d61f0e2d9cffa22b74c26aec7",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": "high_confidence_declared_surface",
     "count": 7,
     "exclude_report": null,
@@ -339,23 +339,23 @@
     "exclude_reports": [
       {
         "path": "registry/declared-surface-gold-probe-smallest10.json",
-        "sha256": "e8cc1e767f2872f24f30590ca9bf971b1b101a1f4842ed3921a5486f0186f743"
+        "sha256": "1efb3ba3f5d48da80c35691d29dfddec794e07ba23f87323e94ebe71389e3088"
       },
       {
         "path": "registry/declared-surface-gold-probe-smallest10-v2.json",
-        "sha256": "c45d586820d3017fd5b7c8b9936894ad2a2c1d7915f49d500a22de33dcea1965"
+        "sha256": "c99f9f66fea2383fb551ed17c928a33450493755ae6bd34ec89e4e508aae48fe"
       },
       {
         "path": "registry/declared-surface-gold-probe-smallest10-v3.json",
-        "sha256": "0ba30c70ec739ccd01764c5c78fcf5041608f2107a252e08c6eeeff84c58a942"
+        "sha256": "c65f17d72b635fbb6b6ea737d069772064a32b686b354006b6e4d6ed882ed378"
       },
       {
         "path": "registry/declared-surface-gold-probe-smallest10-v4.json",
-        "sha256": "c4378bce6fdbb36ce1b4930fb0696187e88444d729f1a54cda0f4ff6a7676a1f"
+        "sha256": "6706e9296bafac50eea18240e9df233d6691b6a6bd59bc47824ee34948f9e2b4"
       },
       {
         "path": "registry/declared-surface-gold-probe-smallest10-v5.json",
-        "sha256": "fa77413e977bd74b24b06c514ee0abda97039c3a015945f47223b6a187991e0a"
+        "sha256": "58d202598b819d4d330bcaf497d9906807d332d998418c712739f91d10839ce0"
       }
     ],
     "excluded_task_ids": [
@@ -479,10 +479,10 @@
         "source_sha256": "0cba1cee2a19b29a9b20adb68b37f8eb9b56f5b06f21f34b7bd777dbcbe026df",
         "to": "Solution"
       },
-      "manifest_path": "breadth-tasks/dfinity-ii-migration/breadth-task.yaml",
+      "manifest_path": "tasks/dfinity-ii-migration/task.yaml",
       "module_name": "II_Migration",
       "official_pass": null,
-      "package_path": "breadth-tasks/dfinity-ii-migration",
+      "package_path": "tasks/dfinity-ii-migration",
       "scope": {
         "constants_only": "",
         "constants_only_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -494,7 +494,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 33571,
-      "source_path": "breadth-tasks/dfinity-ii-migration/upstream/tla/ii-migration/II_Migration.tla",
+      "source_path": "tasks/dfinity-ii-migration/upstream/tla/ii-migration/II_Migration.tla",
       "source_sha256": "0cba1cee2a19b29a9b20adb68b37f8eb9b56f5b06f21f34b7bd777dbcbe026df",
       "task_id": "dfinity-ii-migration",
       "toolchain": {
@@ -554,10 +554,10 @@
         "source_sha256": "4544ab66c83ac38af3034dfaf8f54056c07df402c65f6a983f9cce95724eb107",
         "to": "Solution"
       },
-      "manifest_path": "breadth-tasks/azure-bufferpool-singleflight-recovery/breadth-task.yaml",
+      "manifest_path": "tasks/azure-bufferpool-singleflight-recovery/task.yaml",
       "module_name": "BufferpoolSingleflight",
       "official_pass": null,
-      "package_path": "breadth-tasks/azure-bufferpool-singleflight-recovery",
+      "package_path": "tasks/azure-bufferpool-singleflight-recovery",
       "scope": {
         "constants_only": "CONSTANTS\n  Tasks             = {t1, t2, t3}\n  Keys              = {k1, k2, k3}\n  P                 = 2\n  StripePages       = 2\n  MaxCancels        = 3\n  ReleaseBeforeWake = TRUE\n  PreserveOnCancel  = TRUE\n  NONE              = NONE\n\n\\* Deadlock detection is intentionally ON. Genuine task completion is\n\\* modelled, and the legitimate \"all tasks done\" terminal carries an\n\\* explicit Done stutter self-loop, so the only states TLC can report as\n\\* deadlocks are real wedges (a task still wanting progress with nothing\n\\* enabled). The committed run checks the release/preserve-before-wake\n\\* configuration used by this model. Alternate constants are useful for\n\\* safety-only experiments.",
         "constants_only_sha256": "c8311b7b22a9a672989e405595dd74c50d5e6fe1b1428e57e6804fe43c0b1be3",
@@ -569,7 +569,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 37547,
-      "source_path": "breadth-tasks/azure-bufferpool-singleflight-recovery/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla",
+      "source_path": "tasks/azure-bufferpool-singleflight-recovery/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla",
       "source_sha256": "4544ab66c83ac38af3034dfaf8f54056c07df402c65f6a983f9cce95724eb107",
       "task_id": "azure-bufferpool-singleflight-recovery",
       "toolchain": {
@@ -617,10 +617,10 @@
         "source_sha256": "19ce09ec5c10fff030ebdfa92bc9b049a86dc02aceddcbbf345640124a32c9ba",
         "to": "Solution"
       },
-      "manifest_path": "breadth-tasks/pingcap-distributed-transaction/breadth-task.yaml",
+      "manifest_path": "tasks/pingcap-distributed-transaction/task.yaml",
       "module_name": "DistributedTransaction",
       "official_pass": null,
-      "package_path": "breadth-tasks/pingcap-distributed-transaction",
+      "package_path": "tasks/pingcap-distributed-transaction",
       "scope": {
         "constants_only": "CONSTANT\n  k1 = k1\n  k2 = k2\n  c1 = c1\n  c2 = c2\n  c3 = c3\n\nCONSTANT\n  KEY <- Keys\n  OPTIMISTIC_CLIENT <- OptimistiicClient\n  PESSIMISTIC_CLIENT <- PessimisticClient\n  CLIENT_READ_KEY <- ClientReadKeys\n  CLIENT_WRITE_KEY <- ClientWriteKeys\n  CLIENT_PRIMARY <- ClientPrimary",
         "constants_only_sha256": "1dca76e235b5397e545fce3bca745a8e271444225d33e9a8f82cb7c9e28613d9",
@@ -632,7 +632,7 @@
       "semantic_equivalence_assessed": null,
       "semantic_pass": null,
       "source_bytes": 43222,
-      "source_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla",
+      "source_path": "tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla",
       "source_sha256": "19ce09ec5c10fff030ebdfa92bc9b049a86dc02aceddcbbf345640124a32c9ba",
       "task_id": "pingcap-distributed-transaction",
       "toolchain": null,
@@ -718,10 +718,10 @@
         "source_sha256": "f00aae3af79884d7956d7ec9a89d28f592fcab55e24ef9e14cbc32e26a39acb9",
         "to": "Solution"
       },
-      "manifest_path": "breadth-tasks/dfinity-ledger-archive/breadth-task.yaml",
+      "manifest_path": "tasks/dfinity-ledger-archive/task.yaml",
       "module_name": "Ledger",
       "official_pass": null,
-      "package_path": "breadth-tasks/dfinity-ledger-archive",
+      "package_path": "tasks/dfinity-ledger-archive",
       "scope": {
         "constants_only": "",
         "constants_only_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -733,7 +733,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 46167,
-      "source_path": "breadth-tasks/dfinity-ledger-archive/upstream/tla/ledger-archive/Ledger.tla",
+      "source_path": "tasks/dfinity-ledger-archive/upstream/tla/ledger-archive/Ledger.tla",
       "source_sha256": "f00aae3af79884d7956d7ec9a89d28f592fcab55e24ef9e14cbc32e26a39acb9",
       "task_id": "dfinity-ledger-archive",
       "toolchain": {
@@ -812,10 +812,10 @@
         "source_sha256": "c0238947351cce5debb0543f11cde2b0ed7e84fb7b3339651cd0750e639e6a7d",
         "to": "Solution"
       },
-      "manifest_path": "breadth-tasks/authenticated-byzantine-broadcast/breadth-task.yaml",
+      "manifest_path": "tasks/authenticated-byzantine-broadcast/task.yaml",
       "module_name": "bcastByz",
       "official_pass": null,
-      "package_path": "breadth-tasks/authenticated-byzantine-broadcast",
+      "package_path": "tasks/authenticated-byzantine-broadcast",
       "scope": {
         "constants_only": "CONSTANTS\n  N = 4\n  T = 1\n  F = 1",
         "constants_only_sha256": "af8ab333affe88ffda1685f30f4c77f99f48a89888a56022d19f441498c00371",
@@ -827,7 +827,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 48311,
-      "source_path": "breadth-tasks/authenticated-byzantine-broadcast/upstream/specifications/bcastByz/bcastByz.tla",
+      "source_path": "tasks/authenticated-byzantine-broadcast/upstream/specifications/bcastByz/bcastByz.tla",
       "source_sha256": "c0238947351cce5debb0543f11cde2b0ed7e84fb7b3339651cd0750e639e6a7d",
       "task_id": "authenticated-byzantine-broadcast",
       "toolchain": {
@@ -878,10 +878,10 @@
         "source_sha256": "c0576516d5e92977d103cfaec9d21b4c72ee578c34408930c2b576c7abdbe8db",
         "to": "Solution"
       },
-      "manifest_path": "breadth-tasks/bookkeeper-ledger-recovery/breadth-task.yaml",
+      "manifest_path": "tasks/bookkeeper-ledger-recovery/task.yaml",
       "module_name": "BookKeeperProtocol",
       "official_pass": null,
-      "package_path": "breadth-tasks/bookkeeper-ledger-recovery",
+      "package_path": "tasks/bookkeeper-ledger-recovery",
       "scope": {
         "constants_only": "CONSTANTS\n    Bookies = {b1, b2, b3, b4}\n    Clients = {c1, c2}\n    WriteQuorum = 3\n    AckQuorum = 2\n    SendLimit = 1\n    InflightLimit = 1\n\nCONSTANTS\n    AddEntryRequestMessage = AddEntryRequestMessage\n    AddEntryResponseMessage = AddEntryResponseMessage\n    FenceRequestMessage = FenceRequestMessage\n    FenceResponseMessage = FenceResponseMessage\n    ReadRequestMessage = ReadRequestMessage\n    ReadResponseMessage = ReadResponseMessage\n    STATUS_OPEN = STATUS_OPEN\n    STATUS_CLOSED = STATUS_CLOSED\n    STATUS_IN_RECOVERY = STATUS_IN_RECOVERY\n    CLIENT_WITHDRAWN = CLIENT_WITHDRAWN\n    RECOVERY_ABORTED = RECOVERY_ABORTED\n    NeedMoreResponses = NeedMoreResponses\n    Nil = Nil\n    NoSuchEntry = NoSuchEntry\n    Unknown = Unknown\n    OK = OK",
         "constants_only_sha256": "5d660e2ae978d11b327ce4a80d0d9e0340eaa1edac36a3ff91581bb7a84ac0bf",
@@ -893,7 +893,7 @@
       "semantic_equivalence_assessed": null,
       "semantic_pass": null,
       "source_bytes": 54021,
-      "source_path": "breadth-tasks/bookkeeper-ledger-recovery/upstream/BookKeeperProtocol.tla",
+      "source_path": "tasks/bookkeeper-ledger-recovery/upstream/BookKeeperProtocol.tla",
       "source_sha256": "c0576516d5e92977d103cfaec9d21b4c72ee578c34408930c2b576c7abdbe8db",
       "task_id": "bookkeeper-ledger-recovery",
       "toolchain": null,
@@ -943,10 +943,10 @@
         "source_sha256": "e006f4208406d4b61fec5fe6396ca6e15b76184a9e4c659dc3fd4e7e75736791",
         "to": "Solution"
       },
-      "manifest_path": "breadth-tasks/dfinity-ckbtc/breadth-task.yaml",
+      "manifest_path": "tasks/dfinity-ckbtc/task.yaml",
       "module_name": "Ck_BTC",
       "official_pass": null,
-      "package_path": "breadth-tasks/dfinity-ckbtc",
+      "package_path": "tasks/dfinity-ckbtc",
       "scope": {
         "constants_only": "CONSTANTS \n    \\* The following parameters control the size of the model\n    BTC_SUPPLY = 4\n    \\* Initial minter balance is 1\n    MINTER_INITIAL_SUPPLY = 1\n    PRINCIPALS = {P1}\n    SUBACCOUNTS = {S0} \n    MAX_USER_BTC_TRANSFERS = 3\n    UPDATE_BALANCE_PROCESS_IDS = {PID_UPDATE_1, PID_UPDATE_2}\n    RETRIEVE_BTC_PROCESS_IDS = {PID_RETRIEVE_1}\n    RESUBMIT_RETRIEVE_BTC_PROCESS_IDS = {PID_RESUBMIT_1} \\*, PID_RESUBMIT_2}\n    \\* These are just there to introduce model values\n    USER_BTC_ADDRESS = USER_BTC\n    \\* Minter principal\n    MINTER_PRINCIPAL = MINTER\n    \\* Minter subaccount\n    MINTER_SUBACCOUNT = S3\n    \\* TODO: is there going to be an initial minter balance, an inital supply of ckBTC?\n    \\* If yes, should the ckBTC supply stay constant?\n    INGEST_BTC_STATE_PROCESS_ID = PID_INGEST\n    BTC_PROCESS_ID = PID_BTC\n    USER_CK_BTC_TRANSFER_PROCESS_ID = PID_CK_BTC_XFER\n    LEDGER_PROCESS_ID = PID_LEDGER\n    BTC_CANISTER_PROCESS_ID = BTC_CANISTER_PROCESS_ID\n    HEARTBEAT_PROCESS_ID = {HEARTBEAT_PROCESS_ID}\n    \\* Addresses under the control of the minter; we assume a finite number of such\n    \\* addresses, to keep the state space bounded.\n    BTC_TO_WITHDRAWAL <- BTC_To_W\n    \n\n\\* Use INIT/NEXT for checking safety, and SPECIFICATION for checking liveness",
         "constants_only_sha256": "694f93af1f850435170d8ce86331d664dc53b2cafea4292919e008a2550773e2",
@@ -958,7 +958,7 @@
       "semantic_equivalence_assessed": null,
       "semantic_pass": null,
       "source_bytes": 84468,
-      "source_path": "breadth-tasks/dfinity-ckbtc/upstream/tla/ckbtc/Ck_BTC.tla",
+      "source_path": "tasks/dfinity-ckbtc/upstream/tla/ckbtc/Ck_BTC.tla",
       "source_sha256": "e006f4208406d4b61fec5fe6396ca6e15b76184a9e4c659dc3fd4e7e75736791",
       "task_id": "dfinity-ckbtc",
       "toolchain": null,

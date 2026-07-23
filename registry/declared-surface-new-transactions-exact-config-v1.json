@@ -26,7 +26,7 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "a7495fe172c07156583b6dba96175ba5ecd40531daed21c106918642e09739db",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": null,
     "count": 2,
     "exclude_report": null,
@@ -80,7 +80,7 @@
               "module": "ClientCentric2PL",
               "public_extends_closure": true,
               "source_line": 3,
-              "source_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
+              "source_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
               "source_text": "CONSTANTS transactions, resources"
             },
             "name": "resources",
@@ -89,7 +89,7 @@
             "target_expression": "{r1,r2}",
             "target_line": 10,
             "target_module": "ClientCentric2PL_MC",
-            "target_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL_MC.tla",
+            "target_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL_MC.tla",
             "target_text": "mc_resources == {r1,r2}"
           },
           {
@@ -102,7 +102,7 @@
               "module": "ClientCentric2PL",
               "public_extends_closure": true,
               "source_line": 3,
-              "source_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
+              "source_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
               "source_text": "CONSTANTS transactions, resources"
             },
             "name": "transactions",
@@ -111,14 +111,14 @@
             "target_expression": "{t1,t2}",
             "target_line": 9,
             "target_module": "ClientCentric2PL_MC",
-            "target_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL_MC.tla",
+            "target_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL_MC.tla",
             "target_text": "mc_transactions == {t1,t2}"
           },
           {
             "assigned_value": "aborted",
             "declaration_line": 103,
             "declaration_module": "ClientCentric2PL",
-            "declaration_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
+            "declaration_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
             "declaration_text": "VARIABLES maxTxs, voted, committed, aborted, state",
             "kind": "directly_extended_variable",
             "name": "aborted"
@@ -127,7 +127,7 @@
             "assigned_value": "committed",
             "declaration_line": 103,
             "declaration_module": "ClientCentric2PL",
-            "declaration_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
+            "declaration_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
             "declaration_text": "VARIABLES maxTxs, voted, committed, aborted, state",
             "kind": "directly_extended_variable",
             "name": "committed"
@@ -136,7 +136,7 @@
             "assigned_value": "maxTxs",
             "declaration_line": 103,
             "declaration_module": "ClientCentric2PL",
-            "declaration_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
+            "declaration_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
             "declaration_text": "VARIABLES maxTxs, voted, committed, aborted, state",
             "kind": "directly_extended_variable",
             "name": "maxTxs"
@@ -145,7 +145,7 @@
             "assigned_value": "msgs",
             "declaration_line": 98,
             "declaration_module": "ClientCentric2PL",
-            "declaration_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
+            "declaration_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
             "declaration_text": "VARIABLES msgs, operations, pc",
             "kind": "directly_extended_variable",
             "name": "msgs"
@@ -154,7 +154,7 @@
             "assigned_value": "operations",
             "declaration_line": 98,
             "declaration_module": "ClientCentric2PL",
-            "declaration_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
+            "declaration_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
             "declaration_text": "VARIABLES msgs, operations, pc",
             "kind": "directly_extended_variable",
             "name": "operations"
@@ -163,7 +163,7 @@
             "assigned_value": "pc",
             "declaration_line": 98,
             "declaration_module": "ClientCentric2PL",
-            "declaration_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
+            "declaration_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
             "declaration_text": "VARIABLES msgs, operations, pc",
             "kind": "directly_extended_variable",
             "name": "pc"
@@ -172,7 +172,7 @@
             "assigned_value": "state",
             "declaration_line": 103,
             "declaration_module": "ClientCentric2PL",
-            "declaration_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
+            "declaration_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
             "declaration_text": "VARIABLES maxTxs, voted, committed, aborted, state",
             "kind": "directly_extended_variable",
             "name": "state"
@@ -181,7 +181,7 @@
             "assigned_value": "voted",
             "declaration_line": 103,
             "declaration_module": "ClientCentric2PL",
-            "declaration_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
+            "declaration_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
             "declaration_text": "VARIABLES maxTxs, voted, committed, aborted, state",
             "kind": "directly_extended_variable",
             "name": "voted"
@@ -192,12 +192,12 @@
         "direct_local_modules": [
           {
             "module": "ClientCentric2PL",
-            "source_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
+            "source_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
             "source_sha256": "638a664f0a6e8b09156d3f5c07f051112ac8410f211ae71bfb1c6b49387c401d"
           },
           {
             "module": "Util",
-            "source_path": "breadth-tasks/client-centric-two-phase-locking/upstream/Util.tla",
+            "source_path": "tasks/client-centric-two-phase-locking/upstream/Util.tla",
             "source_sha256": "2943731613285ad80b74478fded155e3023c483f324f3e66b6744dc72e2bd281"
           }
         ],
@@ -205,17 +205,17 @@
         "reachable_extends_modules": [
           {
             "module": "ClientCentric2PL_MC",
-            "source_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL_MC.tla",
+            "source_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL_MC.tla",
             "source_sha256": "deaaca08127e56716df819acb92f415c205339d268e385957c24a4bb04de794d"
           },
           {
             "module": "ClientCentric2PL",
-            "source_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
+            "source_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
             "source_sha256": "638a664f0a6e8b09156d3f5c07f051112ac8410f211ae71bfb1c6b49387c401d"
           },
           {
             "module": "Util",
-            "source_path": "breadth-tasks/client-centric-two-phase-locking/upstream/Util.tla",
+            "source_path": "tasks/client-centric-two-phase-locking/upstream/Util.tla",
             "source_sha256": "2943731613285ad80b74478fded155e3023c483f324f3e66b6744dc72e2bd281"
           }
         ],
@@ -225,28 +225,28 @@
               "kind": "EXTENDS",
               "module": "Sequences",
               "owner_module": "ClientCentric2PL",
-              "owner_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
+              "owner_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
               "owner_sha256": "638a664f0a6e8b09156d3f5c07f051112ac8410f211ae71bfb1c6b49387c401d"
             },
             {
               "kind": "EXTENDS",
               "module": "FiniteSets",
               "owner_module": "ClientCentric2PL",
-              "owner_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
+              "owner_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
               "owner_sha256": "638a664f0a6e8b09156d3f5c07f051112ac8410f211ae71bfb1c6b49387c401d"
             },
             {
               "kind": "EXTENDS",
               "module": "Sequences",
               "owner_module": "Util",
-              "owner_path": "breadth-tasks/client-centric-two-phase-locking/upstream/Util.tla",
+              "owner_path": "tasks/client-centric-two-phase-locking/upstream/Util.tla",
               "owner_sha256": "2943731613285ad80b74478fded155e3023c483f324f3e66b6744dc72e2bd281"
             },
             {
               "kind": "EXTENDS",
               "module": "FiniteSets",
               "owner_module": "Util",
-              "owner_path": "breadth-tasks/client-centric-two-phase-locking/upstream/Util.tla",
+              "owner_path": "tasks/client-centric-two-phase-locking/upstream/Util.tla",
               "owner_sha256": "2943731613285ad80b74478fded155e3023c483f324f3e66b6744dc72e2bd281"
             }
           ],
@@ -263,32 +263,32 @@
               "parameters": []
             }
           ],
-          "source_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL_MC.tla",
+          "source_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL_MC.tla",
           "source_sha256": "deaaca08127e56716df819acb92f415c205339d268e385957c24a4bb04de794d"
         },
         "scanned_local_modules": [
           {
             "module": "ClientCentric",
-            "source_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric.tla",
+            "source_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric.tla",
             "source_sha256": "a32bdc4931261cf05f2488f4a332411b319c7596201d1c763ed6fe92a1917980"
           },
           {
             "module": "ClientCentric2PL",
-            "source_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
+            "source_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
             "source_sha256": "638a664f0a6e8b09156d3f5c07f051112ac8410f211ae71bfb1c6b49387c401d"
           },
           {
             "module": "ClientCentric2PL_MC",
-            "source_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL_MC.tla",
+            "source_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL_MC.tla",
             "source_sha256": "deaaca08127e56716df819acb92f415c205339d268e385957c24a4bb04de794d"
           },
           {
             "module": "Util",
-            "source_path": "breadth-tasks/client-centric-two-phase-locking/upstream/Util.tla",
+            "source_path": "tasks/client-centric-two-phase-locking/upstream/Util.tla",
             "source_sha256": "2943731613285ad80b74478fded155e3023c483f324f3e66b6744dc72e2bd281"
           }
         ],
-        "source_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL_MC.tla",
+        "source_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL_MC.tla",
         "source_sha256": "deaaca08127e56716df819acb92f415c205339d268e385957c24a4bb04de794d"
       },
       "config_local_path": "upstream/ClientCentric2PL_MC.cfg",
@@ -322,25 +322,25 @@
         "module_closure": [
           {
             "bytes": 10350,
-            "local_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric.tla",
+            "local_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric.tla",
             "module": "ClientCentric",
             "sha256": "a32bdc4931261cf05f2488f4a332411b319c7596201d1c763ed6fe92a1917980"
           },
           {
             "bytes": 10255,
-            "local_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
+            "local_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
             "module": "ClientCentric2PL",
             "sha256": "638a664f0a6e8b09156d3f5c07f051112ac8410f211ae71bfb1c6b49387c401d"
           },
           {
             "bytes": 399,
-            "local_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL_MC.tla",
+            "local_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL_MC.tla",
             "module": "ClientCentric2PL_MC",
             "sha256": "deaaca08127e56716df819acb92f415c205339d268e385957c24a4bb04de794d"
           },
           {
             "bytes": 1720,
-            "local_path": "breadth-tasks/client-centric-two-phase-locking/upstream/Util.tla",
+            "local_path": "tasks/client-centric-two-phase-locking/upstream/Util.tla",
             "module": "Util",
             "sha256": "2943731613285ad80b74478fded155e3023c483f324f3e66b6744dc72e2bd281"
           }
@@ -361,7 +361,7 @@
             ],
             "resolution": "reachable_unqualified_export",
             "source_line": 109,
-            "source_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
+            "source_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
             "source_sha256": "638a664f0a6e8b09156d3f5c07f051112ac8410f211ae71bfb1c6b49387c401d",
             "source_text": "Init == (* Global variables *)"
           },
@@ -380,14 +380,14 @@
             ],
             "resolution": "reachable_unqualified_export",
             "source_line": 196,
-            "source_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
+            "source_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
             "source_sha256": "638a664f0a6e8b09156d3f5c07f051112ac8410f211ae71bfb1c6b49387c401d",
             "source_text": "Next == (\\E self \\in transactions: tm(self))"
           }
         },
         "root": {
           "module": "ClientCentric2PL_MC",
-          "source_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL_MC.tla",
+          "source_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL_MC.tla",
           "source_sha256": "deaaca08127e56716df819acb92f415c205339d268e385957c24a4bb04de794d"
         },
         "specification_definition": {
@@ -404,7 +404,7 @@
           "module": "ClientCentric2PL",
           "name": "Spec",
           "resolution": "transitive_unqualified_export",
-          "source_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
+          "source_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
           "source_sha256": "638a664f0a6e8b09156d3f5c07f051112ac8410f211ae71bfb1c6b49387c401d",
           "text": "Spec == /\\ Init /\\ [][Next]_vars"
         },
@@ -413,7 +413,7 @@
             {
               "declaration_line": 98,
               "declaration_module": "ClientCentric2PL",
-              "declaration_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
+              "declaration_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
               "declaration_sha256": "638a664f0a6e8b09156d3f5c07f051112ac8410f211ae71bfb1c6b49387c401d",
               "declaration_text": "VARIABLES msgs, operations, pc",
               "export_path": [
@@ -428,7 +428,7 @@
             {
               "declaration_line": 98,
               "declaration_module": "ClientCentric2PL",
-              "declaration_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
+              "declaration_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
               "declaration_sha256": "638a664f0a6e8b09156d3f5c07f051112ac8410f211ae71bfb1c6b49387c401d",
               "declaration_text": "VARIABLES msgs, operations, pc",
               "export_path": [
@@ -443,7 +443,7 @@
             {
               "declaration_line": 98,
               "declaration_module": "ClientCentric2PL",
-              "declaration_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
+              "declaration_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
               "declaration_sha256": "638a664f0a6e8b09156d3f5c07f051112ac8410f211ae71bfb1c6b49387c401d",
               "declaration_text": "VARIABLES msgs, operations, pc",
               "export_path": [
@@ -458,7 +458,7 @@
             {
               "declaration_line": 103,
               "declaration_module": "ClientCentric2PL",
-              "declaration_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
+              "declaration_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
               "declaration_sha256": "638a664f0a6e8b09156d3f5c07f051112ac8410f211ae71bfb1c6b49387c401d",
               "declaration_text": "VARIABLES maxTxs, voted, committed, aborted, state",
               "export_path": [
@@ -473,7 +473,7 @@
             {
               "declaration_line": 103,
               "declaration_module": "ClientCentric2PL",
-              "declaration_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
+              "declaration_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
               "declaration_sha256": "638a664f0a6e8b09156d3f5c07f051112ac8410f211ae71bfb1c6b49387c401d",
               "declaration_text": "VARIABLES maxTxs, voted, committed, aborted, state",
               "export_path": [
@@ -488,7 +488,7 @@
             {
               "declaration_line": 103,
               "declaration_module": "ClientCentric2PL",
-              "declaration_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
+              "declaration_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
               "declaration_sha256": "638a664f0a6e8b09156d3f5c07f051112ac8410f211ae71bfb1c6b49387c401d",
               "declaration_text": "VARIABLES maxTxs, voted, committed, aborted, state",
               "export_path": [
@@ -503,7 +503,7 @@
             {
               "declaration_line": 103,
               "declaration_module": "ClientCentric2PL",
-              "declaration_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
+              "declaration_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
               "declaration_sha256": "638a664f0a6e8b09156d3f5c07f051112ac8410f211ae71bfb1c6b49387c401d",
               "declaration_text": "VARIABLES maxTxs, voted, committed, aborted, state",
               "export_path": [
@@ -518,7 +518,7 @@
             {
               "declaration_line": 103,
               "declaration_module": "ClientCentric2PL",
-              "declaration_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
+              "declaration_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL.tla",
               "declaration_sha256": "638a664f0a6e8b09156d3f5c07f051112ac8410f211ae71bfb1c6b49387c401d",
               "declaration_text": "VARIABLES maxTxs, voted, committed, aborted, state",
               "export_path": [
@@ -597,7 +597,7 @@
         "voted": "voted"
       },
       "init_next_operator_evidence": null,
-      "manifest_path": "breadth-tasks/client-centric-two-phase-locking/breadth-task.yaml",
+      "manifest_path": "tasks/client-centric-two-phase-locking/task.yaml",
       "module_name": "ClientCentric2PL_MC",
       "module_scoped_operator_overrides": {},
       "nullary_operator_overrides": {},
@@ -609,7 +609,7 @@
       "oracle_next_operator_path": [
         "Next"
       ],
-      "package_path": "breadth-tasks/client-centric-two-phase-locking",
+      "package_path": "tasks/client-centric-two-phase-locking",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n  t1 = t1\n  t2 = t2\n  t3 = t3\n  t4 = t4\nCONSTANTS\n  r1 = r1\n  r2 = r2\n  r3 = r3\n\nCONSTANT\n  transactions <- mc_transactions\nCONSTANT\n  resources <- mc_resources",
@@ -622,7 +622,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 399,
-      "source_path": "breadth-tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL_MC.tla",
+      "source_path": "tasks/client-centric-two-phase-locking/upstream/ClientCentric2PL_MC.tla",
       "source_sha256": "deaaca08127e56716df819acb92f415c205339d268e385957c24a4bb04de794d",
       "surface_audit_evidence": {
         "classification": "high_confidence_declared_surface",
@@ -668,7 +668,7 @@
             "config_text": "Aborted = Aborted",
             "declaration_line": 5,
             "declaration_module": "MVCC",
-            "declaration_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+            "declaration_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
             "declaration_text": "CONSTANTS Tr, Obj, Val, T0, V0,",
             "kind": "directly_extended_constant",
             "name": "Aborted"
@@ -679,7 +679,7 @@
             "config_text": "Busy = Busy",
             "declaration_line": 5,
             "declaration_module": "MVCC",
-            "declaration_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+            "declaration_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
             "declaration_text": "CONSTANTS Tr, Obj, Val, T0, V0,",
             "kind": "directly_extended_constant",
             "name": "Busy"
@@ -690,7 +690,7 @@
             "config_text": "Committed = Committed",
             "declaration_line": 5,
             "declaration_module": "MVCC",
-            "declaration_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+            "declaration_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
             "declaration_text": "CONSTANTS Tr, Obj, Val, T0, V0,",
             "kind": "directly_extended_constant",
             "name": "Committed"
@@ -701,7 +701,7 @@
             "config_text": "Err = Err",
             "declaration_line": 5,
             "declaration_module": "MVCC",
-            "declaration_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+            "declaration_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
             "declaration_text": "CONSTANTS Tr, Obj, Val, T0, V0,",
             "kind": "directly_extended_constant",
             "name": "Err"
@@ -712,7 +712,7 @@
             "config_text": "None = None",
             "declaration_line": 12,
             "declaration_module": "MVCC",
-            "declaration_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+            "declaration_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
             "declaration_text": "None == CHOOSE n : n \\notin Nat",
             "kind": "exported_nullary_operator_override",
             "name": "None",
@@ -725,7 +725,7 @@
             "config_text": "Obj = {x,y}",
             "declaration_line": 5,
             "declaration_module": "MVCC",
-            "declaration_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+            "declaration_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
             "declaration_text": "CONSTANTS Tr, Obj, Val, T0, V0,",
             "kind": "directly_extended_constant",
             "name": "Obj"
@@ -736,7 +736,7 @@
             "config_text": "Ok = Ok",
             "declaration_line": 5,
             "declaration_module": "MVCC",
-            "declaration_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+            "declaration_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
             "declaration_text": "CONSTANTS Tr, Obj, Val, T0, V0,",
             "kind": "directly_extended_constant",
             "name": "Ok"
@@ -747,7 +747,7 @@
             "config_text": "Open = Open",
             "declaration_line": 5,
             "declaration_module": "MVCC",
-            "declaration_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+            "declaration_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
             "declaration_text": "CONSTANTS Tr, Obj, Val, T0, V0,",
             "kind": "directly_extended_constant",
             "name": "Open"
@@ -758,7 +758,7 @@
             "config_text": "T0 = T0",
             "declaration_line": 5,
             "declaration_module": "MVCC",
-            "declaration_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+            "declaration_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
             "declaration_text": "CONSTANTS Tr, Obj, Val, T0, V0,",
             "kind": "directly_extended_constant",
             "name": "T0"
@@ -769,7 +769,7 @@
             "config_text": "Tr = {T0, T1, T2}",
             "declaration_line": 5,
             "declaration_module": "MVCC",
-            "declaration_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+            "declaration_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
             "declaration_text": "CONSTANTS Tr, Obj, Val, T0, V0,",
             "kind": "directly_extended_constant",
             "name": "Tr"
@@ -780,7 +780,7 @@
             "config_text": "Unstarted = Unstarted",
             "declaration_line": 5,
             "declaration_module": "MVCC",
-            "declaration_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+            "declaration_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
             "declaration_text": "CONSTANTS Tr, Obj, Val, T0, V0,",
             "kind": "directly_extended_constant",
             "name": "Unstarted"
@@ -791,7 +791,7 @@
             "config_text": "V0 = V0",
             "declaration_line": 5,
             "declaration_module": "MVCC",
-            "declaration_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+            "declaration_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
             "declaration_text": "CONSTANTS Tr, Obj, Val, T0, V0,",
             "kind": "directly_extended_constant",
             "name": "V0"
@@ -802,7 +802,7 @@
             "config_text": "Val = {V0, V1, V2}",
             "declaration_line": 5,
             "declaration_module": "MVCC",
-            "declaration_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+            "declaration_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
             "declaration_text": "CONSTANTS Tr, Obj, Val, T0, V0,",
             "kind": "directly_extended_constant",
             "name": "Val"
@@ -811,7 +811,7 @@
             "assigned_value": "arg",
             "declaration_line": 15,
             "declaration_module": "MVCC",
-            "declaration_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+            "declaration_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "arg"
@@ -820,7 +820,7 @@
             "assigned_value": "db",
             "declaration_line": 15,
             "declaration_module": "MVCC",
-            "declaration_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+            "declaration_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "db"
@@ -829,7 +829,7 @@
             "assigned_value": "deadlocked",
             "declaration_line": 15,
             "declaration_module": "MVCC",
-            "declaration_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+            "declaration_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "deadlocked"
@@ -838,7 +838,7 @@
             "assigned_value": "op",
             "declaration_line": 15,
             "declaration_module": "MVCC",
-            "declaration_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+            "declaration_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "op"
@@ -847,7 +847,7 @@
             "assigned_value": "rval",
             "declaration_line": 15,
             "declaration_module": "MVCC",
-            "declaration_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+            "declaration_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "rval"
@@ -856,7 +856,7 @@
             "assigned_value": "tid",
             "declaration_line": 15,
             "declaration_module": "MVCC",
-            "declaration_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+            "declaration_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "tid"
@@ -865,7 +865,7 @@
             "assigned_value": "tr",
             "declaration_line": 15,
             "declaration_module": "MVCC",
-            "declaration_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+            "declaration_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "tr"
@@ -874,7 +874,7 @@
             "assigned_value": "tstate",
             "declaration_line": 15,
             "declaration_module": "MVCC",
-            "declaration_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+            "declaration_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "tstate"
@@ -883,7 +883,7 @@
             "assigned_value": "vis",
             "declaration_line": 15,
             "declaration_module": "MVCC",
-            "declaration_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+            "declaration_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "vis"
@@ -894,12 +894,12 @@
         "direct_local_modules": [
           {
             "module": "MVCC",
-            "source_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+            "source_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
             "source_sha256": "a07debe7f08f504c8b9cfa49765071630d455ac9c0f6f8caecfbbcb1f95f29a3"
           },
           {
             "module": "TransitiveClosure",
-            "source_path": "breadth-tasks/mvcc-transaction-termination/upstream/TransitiveClosure.tla",
+            "source_path": "tasks/mvcc-transaction-termination/upstream/TransitiveClosure.tla",
             "source_sha256": "b2e5fb67158dad2c78474c9b34562ac1f26b0e26c89313a9d21a20807c8481b7"
           }
         ],
@@ -907,38 +907,38 @@
         "reachable_extends_modules": [
           {
             "module": "MCMVCC",
-            "source_path": "breadth-tasks/mvcc-transaction-termination/upstream/MCMVCC.tla",
+            "source_path": "tasks/mvcc-transaction-termination/upstream/MCMVCC.tla",
             "source_sha256": "d37a84e128b7e6757d4ca7923cfcbdaa6f10d730a489f9178917c1c1cb7f04e3"
           },
           {
             "module": "MVCC",
-            "source_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+            "source_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
             "source_sha256": "a07debe7f08f504c8b9cfa49765071630d455ac9c0f6f8caecfbbcb1f95f29a3"
           },
           {
             "module": "TransitiveClosure",
-            "source_path": "breadth-tasks/mvcc-transaction-termination/upstream/TransitiveClosure.tla",
+            "source_path": "tasks/mvcc-transaction-termination/upstream/TransitiveClosure.tla",
             "source_sha256": "b2e5fb67158dad2c78474c9b34562ac1f26b0e26c89313a9d21a20807c8481b7"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "MCMVCC",
-            "source_path": "breadth-tasks/mvcc-transaction-termination/upstream/MCMVCC.tla",
+            "source_path": "tasks/mvcc-transaction-termination/upstream/MCMVCC.tla",
             "source_sha256": "d37a84e128b7e6757d4ca7923cfcbdaa6f10d730a489f9178917c1c1cb7f04e3"
           },
           {
             "module": "MVCC",
-            "source_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+            "source_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
             "source_sha256": "a07debe7f08f504c8b9cfa49765071630d455ac9c0f6f8caecfbbcb1f95f29a3"
           },
           {
             "module": "TransitiveClosure",
-            "source_path": "breadth-tasks/mvcc-transaction-termination/upstream/TransitiveClosure.tla",
+            "source_path": "tasks/mvcc-transaction-termination/upstream/TransitiveClosure.tla",
             "source_sha256": "b2e5fb67158dad2c78474c9b34562ac1f26b0e26c89313a9d21a20807c8481b7"
           }
         ],
-        "source_path": "breadth-tasks/mvcc-transaction-termination/upstream/MCMVCC.tla",
+        "source_path": "tasks/mvcc-transaction-termination/upstream/MCMVCC.tla",
         "source_sha256": "d37a84e128b7e6757d4ca7923cfcbdaa6f10d730a489f9178917c1c1cb7f04e3"
       },
       "config_local_path": "upstream/MCMVCC.cfg",
@@ -964,19 +964,19 @@
         "module_closure": [
           {
             "bytes": 1593,
-            "local_path": "breadth-tasks/mvcc-transaction-termination/upstream/MCMVCC.tla",
+            "local_path": "tasks/mvcc-transaction-termination/upstream/MCMVCC.tla",
             "module": "MCMVCC",
             "sha256": "d37a84e128b7e6757d4ca7923cfcbdaa6f10d730a489f9178917c1c1cb7f04e3"
           },
           {
             "bytes": 8704,
-            "local_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+            "local_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
             "module": "MVCC",
             "sha256": "a07debe7f08f504c8b9cfa49765071630d455ac9c0f6f8caecfbbcb1f95f29a3"
           },
           {
             "bytes": 726,
-            "local_path": "breadth-tasks/mvcc-transaction-termination/upstream/TransitiveClosure.tla",
+            "local_path": "tasks/mvcc-transaction-termination/upstream/TransitiveClosure.tla",
             "module": "TransitiveClosure",
             "sha256": "b2e5fb67158dad2c78474c9b34562ac1f26b0e26c89313a9d21a20807c8481b7"
           }
@@ -997,7 +997,7 @@
             ],
             "resolution": "reachable_unqualified_export",
             "source_line": 46,
-            "source_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+            "source_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
             "source_sha256": "a07debe7f08f504c8b9cfa49765071630d455ac9c0f6f8caecfbbcb1f95f29a3",
             "source_text": "Init == /\\ op = [t \\in Tr |-> \"-\"]"
           },
@@ -1016,14 +1016,14 @@
             ],
             "resolution": "reachable_unqualified_export",
             "source_line": 210,
-            "source_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+            "source_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
             "source_sha256": "a07debe7f08f504c8b9cfa49765071630d455ac9c0f6f8caecfbbcb1f95f29a3",
             "source_text": "Next == \\/ \\E t \\in Tr, obj \\in Obj, val \\in Val:"
           }
         },
         "root": {
           "module": "MCMVCC",
-          "source_path": "breadth-tasks/mvcc-transaction-termination/upstream/MCMVCC.tla",
+          "source_path": "tasks/mvcc-transaction-termination/upstream/MCMVCC.tla",
           "source_sha256": "d37a84e128b7e6757d4ca7923cfcbdaa6f10d730a489f9178917c1c1cb7f04e3"
         },
         "specification_definition": {
@@ -1040,7 +1040,7 @@
           "module": "MVCC",
           "name": "Spec",
           "resolution": "transitive_unqualified_export",
-          "source_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+          "source_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
           "source_sha256": "a07debe7f08f504c8b9cfa49765071630d455ac9c0f6f8caecfbbcb1f95f29a3",
           "text": "Spec == Init /\\ [][Next]_v /\\ L"
         },
@@ -1049,7 +1049,7 @@
             {
               "declaration_line": 15,
               "declaration_module": "MVCC",
-              "declaration_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+              "declaration_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
               "declaration_sha256": "a07debe7f08f504c8b9cfa49765071630d455ac9c0f6f8caecfbbcb1f95f29a3",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -1064,7 +1064,7 @@
             {
               "declaration_line": 15,
               "declaration_module": "MVCC",
-              "declaration_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+              "declaration_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
               "declaration_sha256": "a07debe7f08f504c8b9cfa49765071630d455ac9c0f6f8caecfbbcb1f95f29a3",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -1079,7 +1079,7 @@
             {
               "declaration_line": 15,
               "declaration_module": "MVCC",
-              "declaration_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+              "declaration_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
               "declaration_sha256": "a07debe7f08f504c8b9cfa49765071630d455ac9c0f6f8caecfbbcb1f95f29a3",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -1094,7 +1094,7 @@
             {
               "declaration_line": 15,
               "declaration_module": "MVCC",
-              "declaration_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+              "declaration_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
               "declaration_sha256": "a07debe7f08f504c8b9cfa49765071630d455ac9c0f6f8caecfbbcb1f95f29a3",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -1109,7 +1109,7 @@
             {
               "declaration_line": 15,
               "declaration_module": "MVCC",
-              "declaration_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+              "declaration_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
               "declaration_sha256": "a07debe7f08f504c8b9cfa49765071630d455ac9c0f6f8caecfbbcb1f95f29a3",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -1124,7 +1124,7 @@
             {
               "declaration_line": 15,
               "declaration_module": "MVCC",
-              "declaration_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+              "declaration_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
               "declaration_sha256": "a07debe7f08f504c8b9cfa49765071630d455ac9c0f6f8caecfbbcb1f95f29a3",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -1139,7 +1139,7 @@
             {
               "declaration_line": 15,
               "declaration_module": "MVCC",
-              "declaration_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+              "declaration_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
               "declaration_sha256": "a07debe7f08f504c8b9cfa49765071630d455ac9c0f6f8caecfbbcb1f95f29a3",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -1154,7 +1154,7 @@
             {
               "declaration_line": 15,
               "declaration_module": "MVCC",
-              "declaration_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+              "declaration_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
               "declaration_sha256": "a07debe7f08f504c8b9cfa49765071630d455ac9c0f6f8caecfbbcb1f95f29a3",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -1169,7 +1169,7 @@
             {
               "declaration_line": 15,
               "declaration_module": "MVCC",
-              "declaration_path": "breadth-tasks/mvcc-transaction-termination/upstream/MVCC.tla",
+              "declaration_path": "tasks/mvcc-transaction-termination/upstream/MVCC.tla",
               "declaration_sha256": "a07debe7f08f504c8b9cfa49765071630d455ac9c0f6f8caecfbbcb1f95f29a3",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -1265,7 +1265,7 @@
         "vis": "vis"
       },
       "init_next_operator_evidence": null,
-      "manifest_path": "breadth-tasks/mvcc-transaction-termination/breadth-task.yaml",
+      "manifest_path": "tasks/mvcc-transaction-termination/task.yaml",
       "module_name": "MCMVCC",
       "module_scoped_operator_overrides": {},
       "nullary_operator_overrides": {
@@ -1279,7 +1279,7 @@
       "oracle_next_operator_path": [
         "Next"
       ],
-      "package_path": "breadth-tasks/mvcc-transaction-termination",
+      "package_path": "tasks/mvcc-transaction-termination",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n    Obj = {x,y}\n    Tr = {T0, T1, T2}\n    Val = {V0, V1, V2}\n    T0 = T0\n    V0 = V0\n\n    Unstarted = Unstarted\n    Open = Open\n    Committed = Committed\n    Aborted = Aborted\n    \n    Busy = Busy\n    Ok = Ok\n    Err = Err\n\n    None = None\n\n\\* ALIAS Alias",
@@ -1292,7 +1292,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 1593,
-      "source_path": "breadth-tasks/mvcc-transaction-termination/upstream/MCMVCC.tla",
+      "source_path": "tasks/mvcc-transaction-termination/upstream/MCMVCC.tla",
       "source_sha256": "d37a84e128b7e6757d4ca7923cfcbdaa6f10d730a489f9178917c1c1cb7f04e3",
       "surface_audit_evidence": {
         "classification": "empty_top_level_surface",

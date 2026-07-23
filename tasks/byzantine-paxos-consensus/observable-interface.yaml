@@ -1,0 +1,116 @@
+schema_version: '0.2'
+artifact_kind: observable_interface
+generation: fail_closed_prompt_surface_v1
+task_id: byzantine-paxos-consensus
+evidence_files:
+- role: manifest
+  path: tasks/byzantine-paxos-consensus/task.yaml
+  sha256: d8b14b16b0809a1e3cef856d6aed5bd26dfdad4d5cd470c5d6716edfd8048163
+- role: prompt
+  path: tasks/byzantine-paxos-consensus/prompt.md
+  sha256: ed9f1c4e71d1ebe6e7881b22e497b159c5cf62128515d010361059e726bead7a
+- role: observable_interface_section
+  path: tasks/byzantine-paxos-consensus/prompt.md
+  sha256: 4760f4a56cb90a3474458eff21de6672ad1bd4b2b222eb65030cfacf12c9090f
+- role: semantic_contract
+  path: tasks/byzantine-paxos-consensus/semantic-contract.yaml
+  sha256: da0d8a4cfbf0a55585520d2a1f69535635bd8125b7e2448f7a37e97c3e7badd5
+- role: module
+  path: tasks/byzantine-paxos-consensus/upstream/specifications/byzpaxos/Consensus.tla
+  sha256: 5b877e93b31c982e80b1443127bc2c50c090d7f8d729d468f3b42849315205bf
+interface:
+  constants:
+  - Value
+  variables:
+  - chosen
+  actions: []
+  operators:
+  - Init
+  - Inv
+  - LiveSpec
+  - Next
+  - Spec
+  - Success
+  - TypeOK
+symbol_evidence:
+- kind: operator
+  signature: Init
+  name: Init
+  arity: 0
+  module: Consensus
+  path: tasks/byzantine-paxos-consensus/upstream/specifications/byzpaxos/Consensus.tla
+  upstream_path: specifications/byzpaxos/Consensus.tla
+  sha256: 5b877e93b31c982e80b1443127bc2c50c090d7f8d729d468f3b42849315205bf
+  line: 85
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/byzpaxos/Consensus.tla
+- kind: operator
+  signature: Inv
+  name: Inv
+  arity: 0
+  module: Consensus
+  path: tasks/byzantine-paxos-consensus/upstream/specifications/byzpaxos/Consensus.tla
+  upstream_path: specifications/byzpaxos/Consensus.tla
+  sha256: 5b877e93b31c982e80b1443127bc2c50c090d7f8d729d468f3b42849315205bf
+  line: 108
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/byzpaxos/Consensus.tla
+- kind: operator
+  signature: LiveSpec
+  name: LiveSpec
+  arity: 0
+  module: Consensus
+  path: tasks/byzantine-paxos-consensus/upstream/specifications/byzpaxos/Consensus.tla
+  upstream_path: specifications/byzpaxos/Consensus.tla
+  sha256: 5b877e93b31c982e80b1443127bc2c50c090d7f8d729d468f3b42849315205bf
+  line: 172
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/byzpaxos/Consensus.tla
+- kind: operator
+  signature: Next
+  name: Next
+  arity: 0
+  module: Consensus
+  path: tasks/byzantine-paxos-consensus/upstream/specifications/byzpaxos/Consensus.tla
+  upstream_path: specifications/byzpaxos/Consensus.tla
+  sha256: 5b877e93b31c982e80b1443127bc2c50c090d7f8d729d468f3b42849315205bf
+  line: 88
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/byzpaxos/Consensus.tla
+- kind: operator
+  signature: Spec
+  name: Spec
+  arity: 0
+  module: Consensus
+  path: tasks/byzantine-paxos-consensus/upstream/specifications/byzpaxos/Consensus.tla
+  upstream_path: specifications/byzpaxos/Consensus.tla
+  sha256: 5b877e93b31c982e80b1443127bc2c50c090d7f8d729d468f3b42849315205bf
+  line: 92
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/byzpaxos/Consensus.tla
+- kind: operator
+  signature: Success
+  name: Success
+  arity: 0
+  module: Consensus
+  path: tasks/byzantine-paxos-consensus/upstream/specifications/byzpaxos/Consensus.tla
+  upstream_path: specifications/byzpaxos/Consensus.tla
+  sha256: 5b877e93b31c982e80b1443127bc2c50c090d7f8d729d468f3b42849315205bf
+  line: 173
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/byzpaxos/Consensus.tla
+- kind: operator
+  signature: TypeOK
+  name: TypeOK
+  arity: 0
+  module: Consensus
+  path: tasks/byzantine-paxos-consensus/upstream/specifications/byzpaxos/Consensus.tla
+  upstream_path: specifications/byzpaxos/Consensus.tla
+  sha256: 5b877e93b31c982e80b1443127bc2c50c090d7f8d729d468f3b42849315205bf
+  line: 105
+  immutable_url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/byzpaxos/Consensus.tla
+provenance:
+- label: Pinned upstream transition root
+  url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/specifications/byzpaxos/Consensus.tla
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+limitations:
+- Constants and variables are copied from the committed semantic contract; this generator
+  does not infer state semantics.
+- Actions and operators are included only when explicitly classified in the prompt
+  Observable Interface section and uniquely matched by name and arity in the pinned
+  module closure.
+- Helper operators not explicitly required by the prompt are intentionally omitted.

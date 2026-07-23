@@ -26,7 +26,7 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "cc08528730af478b6a287cb5cda8341fac73366930ac23057dfedb78ed1bad26",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": "high_confidence_declared_surface",
     "count": 1,
     "exclude_report": null,
@@ -91,7 +91,7 @@
               "module": "tcp",
               "public_extends_closure": true,
               "source_line": 11,
-              "source_path": "breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
+              "source_path": "tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
               "source_text": "CONSTANT"
             },
             "name": "Peers",
@@ -100,14 +100,14 @@
             "target_expression": "{A, B}",
             "target_line": 5,
             "target_module": "MCtcp",
-            "target_path": "breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla",
+            "target_path": "tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla",
             "target_text": "peers == {A, B}"
           },
           {
             "assigned_value": "connstate",
             "declaration_line": 20,
             "declaration_module": "tcp",
-            "declaration_path": "breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
+            "declaration_path": "tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
             "declaration_text": "VARIABLE",
             "kind": "directly_extended_variable",
             "name": "connstate"
@@ -116,7 +116,7 @@
             "assigned_value": "network",
             "declaration_line": 20,
             "declaration_module": "tcp",
-            "declaration_path": "breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
+            "declaration_path": "tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
             "declaration_text": "VARIABLE",
             "kind": "directly_extended_variable",
             "name": "network"
@@ -125,7 +125,7 @@
             "assigned_value": "tcb",
             "declaration_line": 20,
             "declaration_module": "tcp",
-            "declaration_path": "breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
+            "declaration_path": "tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
             "declaration_text": "VARIABLE",
             "kind": "directly_extended_variable",
             "name": "tcb"
@@ -136,27 +136,27 @@
         "direct_local_modules": [
           {
             "module": "tcp",
-            "source_path": "breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
+            "source_path": "tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
             "source_sha256": "c77f6c0c33e54d4b3ce8ecfd934967569be3f7c613c89b4fdcdfa3768fc56e92"
           },
           {
             "module": "SequencesExt",
-            "source_path": "breadth-tasks/tcp-connection-establishment/upstream/external/community-modules/modules/SequencesExt.tla",
+            "source_path": "tasks/tcp-connection-establishment/upstream/external/community-modules/modules/SequencesExt.tla",
             "source_sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
           },
           {
             "module": "FiniteSetsExt",
-            "source_path": "breadth-tasks/tcp-connection-establishment/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "source_path": "tasks/tcp-connection-establishment/upstream/external/community-modules/modules/FiniteSetsExt.tla",
             "source_sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
           },
           {
             "module": "Folds",
-            "source_path": "breadth-tasks/tcp-connection-establishment/upstream/external/community-modules/modules/Folds.tla",
+            "source_path": "tasks/tcp-connection-establishment/upstream/external/community-modules/modules/Folds.tla",
             "source_sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
           },
           {
             "module": "Functions",
-            "source_path": "breadth-tasks/tcp-connection-establishment/upstream/external/community-modules/modules/Functions.tla",
+            "source_path": "tasks/tcp-connection-establishment/upstream/external/community-modules/modules/Functions.tla",
             "source_sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
           }
         ],
@@ -164,32 +164,32 @@
         "reachable_extends_modules": [
           {
             "module": "MCtcp",
-            "source_path": "breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla",
+            "source_path": "tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla",
             "source_sha256": "7b8b8167e2bd0ab8991168afd4a1c057906939ffb6166cd93ea283fe002c606e"
           },
           {
             "module": "tcp",
-            "source_path": "breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
+            "source_path": "tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
             "source_sha256": "c77f6c0c33e54d4b3ce8ecfd934967569be3f7c613c89b4fdcdfa3768fc56e92"
           },
           {
             "module": "SequencesExt",
-            "source_path": "breadth-tasks/tcp-connection-establishment/upstream/external/community-modules/modules/SequencesExt.tla",
+            "source_path": "tasks/tcp-connection-establishment/upstream/external/community-modules/modules/SequencesExt.tla",
             "source_sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
           },
           {
             "module": "FiniteSetsExt",
-            "source_path": "breadth-tasks/tcp-connection-establishment/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "source_path": "tasks/tcp-connection-establishment/upstream/external/community-modules/modules/FiniteSetsExt.tla",
             "source_sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
           },
           {
             "module": "Folds",
-            "source_path": "breadth-tasks/tcp-connection-establishment/upstream/external/community-modules/modules/Folds.tla",
+            "source_path": "tasks/tcp-connection-establishment/upstream/external/community-modules/modules/Folds.tla",
             "source_sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
           },
           {
             "module": "Functions",
-            "source_path": "breadth-tasks/tcp-connection-establishment/upstream/external/community-modules/modules/Functions.tla",
+            "source_path": "tasks/tcp-connection-establishment/upstream/external/community-modules/modules/Functions.tla",
             "source_sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
           }
         ],
@@ -199,63 +199,63 @@
               "kind": "EXTENDS",
               "module": "Integers",
               "owner_module": "tcp",
-              "owner_path": "breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
+              "owner_path": "tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
               "owner_sha256": "c77f6c0c33e54d4b3ce8ecfd934967569be3f7c613c89b4fdcdfa3768fc56e92"
             },
             {
               "kind": "EXTENDS",
               "module": "Sequences",
               "owner_module": "tcp",
-              "owner_path": "breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
+              "owner_path": "tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
               "owner_sha256": "c77f6c0c33e54d4b3ce8ecfd934967569be3f7c613c89b4fdcdfa3768fc56e92"
             },
             {
               "kind": "EXTENDS",
               "module": "FiniteSets",
               "owner_module": "tcp",
-              "owner_path": "breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
+              "owner_path": "tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
               "owner_sha256": "c77f6c0c33e54d4b3ce8ecfd934967569be3f7c613c89b4fdcdfa3768fc56e92"
             },
             {
               "kind": "EXTENDS",
               "module": "Sequences",
               "owner_module": "SequencesExt",
-              "owner_path": "breadth-tasks/tcp-connection-establishment/upstream/external/community-modules/modules/SequencesExt.tla",
+              "owner_path": "tasks/tcp-connection-establishment/upstream/external/community-modules/modules/SequencesExt.tla",
               "owner_sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
             },
             {
               "kind": "EXTENDS",
               "module": "FiniteSets",
               "owner_module": "SequencesExt",
-              "owner_path": "breadth-tasks/tcp-connection-establishment/upstream/external/community-modules/modules/SequencesExt.tla",
+              "owner_path": "tasks/tcp-connection-establishment/upstream/external/community-modules/modules/SequencesExt.tla",
               "owner_sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
             },
             {
               "kind": "EXTENDS",
               "module": "Bags",
               "owner_module": "SequencesExt",
-              "owner_path": "breadth-tasks/tcp-connection-establishment/upstream/external/community-modules/modules/SequencesExt.tla",
+              "owner_path": "tasks/tcp-connection-establishment/upstream/external/community-modules/modules/SequencesExt.tla",
               "owner_sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
             },
             {
               "kind": "EXTENDS",
               "module": "Integers",
               "owner_module": "FiniteSetsExt",
-              "owner_path": "breadth-tasks/tcp-connection-establishment/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+              "owner_path": "tasks/tcp-connection-establishment/upstream/external/community-modules/modules/FiniteSetsExt.tla",
               "owner_sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
             },
             {
               "kind": "EXTENDS",
               "module": "FiniteSets",
               "owner_module": "FiniteSetsExt",
-              "owner_path": "breadth-tasks/tcp-connection-establishment/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+              "owner_path": "tasks/tcp-connection-establishment/upstream/external/community-modules/modules/FiniteSetsExt.tla",
               "owner_sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
             },
             {
               "kind": "EXTENDS",
               "module": "Integers",
               "owner_module": "Functions",
-              "owner_path": "breadth-tasks/tcp-connection-establishment/upstream/external/community-modules/modules/Functions.tla",
+              "owner_path": "tasks/tcp-connection-establishment/upstream/external/community-modules/modules/Functions.tla",
               "owner_sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
             }
           ],
@@ -267,42 +267,42 @@
               "parameters": []
             }
           ],
-          "source_path": "breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla",
+          "source_path": "tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla",
           "source_sha256": "7b8b8167e2bd0ab8991168afd4a1c057906939ffb6166cd93ea283fe002c606e"
         },
         "scanned_local_modules": [
           {
             "module": "FiniteSetsExt",
-            "source_path": "breadth-tasks/tcp-connection-establishment/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "source_path": "tasks/tcp-connection-establishment/upstream/external/community-modules/modules/FiniteSetsExt.tla",
             "source_sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
           },
           {
             "module": "Folds",
-            "source_path": "breadth-tasks/tcp-connection-establishment/upstream/external/community-modules/modules/Folds.tla",
+            "source_path": "tasks/tcp-connection-establishment/upstream/external/community-modules/modules/Folds.tla",
             "source_sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
           },
           {
             "module": "Functions",
-            "source_path": "breadth-tasks/tcp-connection-establishment/upstream/external/community-modules/modules/Functions.tla",
+            "source_path": "tasks/tcp-connection-establishment/upstream/external/community-modules/modules/Functions.tla",
             "source_sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
           },
           {
             "module": "SequencesExt",
-            "source_path": "breadth-tasks/tcp-connection-establishment/upstream/external/community-modules/modules/SequencesExt.tla",
+            "source_path": "tasks/tcp-connection-establishment/upstream/external/community-modules/modules/SequencesExt.tla",
             "source_sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
           },
           {
             "module": "MCtcp",
-            "source_path": "breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla",
+            "source_path": "tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla",
             "source_sha256": "7b8b8167e2bd0ab8991168afd4a1c057906939ffb6166cd93ea283fe002c606e"
           },
           {
             "module": "tcp",
-            "source_path": "breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
+            "source_path": "tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
             "source_sha256": "c77f6c0c33e54d4b3ce8ecfd934967569be3f7c613c89b4fdcdfa3768fc56e92"
           }
         ],
-        "source_path": "breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla",
+        "source_path": "tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla",
         "source_sha256": "7b8b8167e2bd0ab8991168afd4a1c057906939ffb6166cd93ea283fe002c606e"
       },
       "config_local_path": "upstream/specifications/tcp/MCtcp.cfg",
@@ -338,7 +338,7 @@
               ],
               "resolution": "reachable_unqualified_export",
               "source_line": 8,
-              "source_path": "breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla",
+              "source_path": "tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla",
               "source_sha256": "7b8b8167e2bd0ab8991168afd4a1c057906939ffb6166cd93ea283fe002c606e",
               "source_text": "MCInit =="
             },
@@ -358,7 +358,7 @@
               ],
               "resolution": "reachable_unqualified_export",
               "source_line": 32,
-              "source_path": "breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
+              "source_path": "tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
               "source_sha256": "c77f6c0c33e54d4b3ce8ecfd934967569be3f7c613c89b4fdcdfa3768fc56e92",
               "source_text": "Init =="
             },
@@ -392,7 +392,7 @@
                 ],
                 "resolution": "reachable_unqualified_export",
                 "source_line": 21,
-                "source_path": "breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla",
+                "source_path": "tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla",
                 "source_sha256": "7b8b8167e2bd0ab8991168afd4a1c057906939ffb6166cd93ea283fe002c606e",
                 "source_text": "SingleActiveOpen =="
               },
@@ -412,7 +412,7 @@
                 ],
                 "resolution": "reachable_unqualified_export",
                 "source_line": 16,
-                "source_path": "breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla",
+                "source_path": "tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla",
                 "source_sha256": "7b8b8167e2bd0ab8991168afd4a1c057906939ffb6166cd93ea283fe002c606e",
                 "source_text": "NoRetransmission =="
               },
@@ -424,37 +424,37 @@
         "module_closure": [
           {
             "bytes": 10499,
-            "local_path": "breadth-tasks/tcp-connection-establishment/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "local_path": "tasks/tcp-connection-establishment/upstream/external/community-modules/modules/FiniteSetsExt.tla",
             "module": "FiniteSetsExt",
             "sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
           },
           {
             "bytes": 2753,
-            "local_path": "breadth-tasks/tcp-connection-establishment/upstream/external/community-modules/modules/Folds.tla",
+            "local_path": "tasks/tcp-connection-establishment/upstream/external/community-modules/modules/Folds.tla",
             "module": "Folds",
             "sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
           },
           {
             "bytes": 11385,
-            "local_path": "breadth-tasks/tcp-connection-establishment/upstream/external/community-modules/modules/Functions.tla",
+            "local_path": "tasks/tcp-connection-establishment/upstream/external/community-modules/modules/Functions.tla",
             "module": "Functions",
             "sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
           },
           {
             "bytes": 1249,
-            "local_path": "breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla",
+            "local_path": "tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla",
             "module": "MCtcp",
             "sha256": "7b8b8167e2bd0ab8991168afd4a1c057906939ffb6166cd93ea283fe002c606e"
           },
           {
             "bytes": 30164,
-            "local_path": "breadth-tasks/tcp-connection-establishment/upstream/external/community-modules/modules/SequencesExt.tla",
+            "local_path": "tasks/tcp-connection-establishment/upstream/external/community-modules/modules/SequencesExt.tla",
             "module": "SequencesExt",
             "sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
           },
           {
             "bytes": 13394,
-            "local_path": "breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
+            "local_path": "tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
             "module": "tcp",
             "sha256": "c77f6c0c33e54d4b3ce8ecfd934967569be3f7c613c89b4fdcdfa3768fc56e92"
           }
@@ -469,7 +469,7 @@
             ],
             "resolution": "reachable_unqualified_export",
             "source_line": 8,
-            "source_path": "breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla",
+            "source_path": "tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla",
             "source_sha256": "7b8b8167e2bd0ab8991168afd4a1c057906939ffb6166cd93ea283fe002c606e",
             "source_text": "MCInit =="
           },
@@ -488,14 +488,14 @@
             ],
             "resolution": "reachable_unqualified_export",
             "source_line": 253,
-            "source_path": "breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
+            "source_path": "tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
             "source_sha256": "c77f6c0c33e54d4b3ce8ecfd934967569be3f7c613c89b4fdcdfa3768fc56e92",
             "source_text": "Next =="
           }
         },
         "root": {
           "module": "MCtcp",
-          "source_path": "breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla",
+          "source_path": "tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla",
           "source_sha256": "7b8b8167e2bd0ab8991168afd4a1c057906939ffb6166cd93ea283fe002c606e"
         },
         "specification_definition": {
@@ -512,7 +512,7 @@
           "module": "tcp",
           "name": "Spec",
           "resolution": "transitive_unqualified_export",
-          "source_path": "breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
+          "source_path": "tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
           "source_sha256": "c77f6c0c33e54d4b3ce8ecfd934967569be3f7c613c89b4fdcdfa3768fc56e92",
           "text": "Spec =="
         },
@@ -521,7 +521,7 @@
             {
               "declaration_line": 20,
               "declaration_module": "tcp",
-              "declaration_path": "breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
+              "declaration_path": "tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
               "declaration_sha256": "c77f6c0c33e54d4b3ce8ecfd934967569be3f7c613c89b4fdcdfa3768fc56e92",
               "declaration_text": "VARIABLE",
               "export_path": [
@@ -536,7 +536,7 @@
             {
               "declaration_line": 20,
               "declaration_module": "tcp",
-              "declaration_path": "breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
+              "declaration_path": "tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
               "declaration_sha256": "c77f6c0c33e54d4b3ce8ecfd934967569be3f7c613c89b4fdcdfa3768fc56e92",
               "declaration_text": "VARIABLE",
               "export_path": [
@@ -551,7 +551,7 @@
             {
               "declaration_line": 20,
               "declaration_module": "tcp",
-              "declaration_path": "breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
+              "declaration_path": "tasks/tcp-connection-establishment/upstream/specifications/tcp/tcp.tla",
               "declaration_sha256": "c77f6c0c33e54d4b3ce8ecfd934967569be3f7c613c89b4fdcdfa3768fc56e92",
               "declaration_text": "VARIABLE",
               "export_path": [
@@ -614,7 +614,7 @@
         "tcb": "tcb"
       },
       "init_next_operator_evidence": null,
-      "manifest_path": "breadth-tasks/tcp-connection-establishment/breadth-task.yaml",
+      "manifest_path": "tasks/tcp-connection-establishment/task.yaml",
       "module_name": "MCtcp",
       "module_scoped_operator_overrides": {},
       "nullary_operator_overrides": {},
@@ -632,7 +632,7 @@
       "oracle_state_constraints": [
         "NoRetransmission"
       ],
-      "package_path": "breadth-tasks/tcp-connection-establishment",
+      "package_path": "tasks/tcp-connection-establishment",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n    A = A\n    B = B\n\nCONSTANT\n    Peers <- peers\n    Init <- MCInit\n\n\\* Disable symmetry reduction when checking liveness.\n\\* SYMMETRY\n\\*     Symmetry",
@@ -645,7 +645,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 1249,
-      "source_path": "breadth-tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla",
+      "source_path": "tasks/tcp-connection-establishment/upstream/specifications/tcp/MCtcp.tla",
       "source_sha256": "7b8b8167e2bd0ab8991168afd4a1c057906939ffb6166cd93ea283fe002c606e",
       "task_id": "tcp-connection-establishment",
       "toolchain": {

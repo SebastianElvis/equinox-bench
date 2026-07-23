@@ -170,7 +170,7 @@ def inspect_basis(path: Path) -> dict[str, Any]:
         validate_all_references(payload.get("provenance", {}), "frozen.provenance")
     except Ineligible:
         raise
-    package = ROOT / "breadth-tasks" / task_id
+    package = ROOT / "tasks" / task_id
     contract_path = package / "semantic-contract.yaml"
     interface_path = package / "observable-interface.yaml"
     dossier_path = package / "finite-evaluation-dossier.yaml"

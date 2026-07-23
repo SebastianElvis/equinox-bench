@@ -6,8 +6,8 @@ from pathlib import Path
 
 import yaml
 
-from tla_agent_bench.breadth import validate_breadth_task
-from tla_agent_bench.breadth_semantic import ObservableSemanticContract
+from tla_agent_bench.intake import validate_intake_task
+from tla_agent_bench.task_semantic import ObservableSemanticContract
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,10 +25,10 @@ def _sha256(path: Path) -> str:
 
 def test_failed_preflight_and_repaired_identity_reports_are_frozen() -> None:
     assert _sha256(REPORT_V1) == (
-        "6c829ae81d4bc5a0b4eeb23408332cb437f3e0ceb5ea5dfc2b9c174052d3d481"
+        "e56b9f13929cdc66ccd362ce2cc7e0fdeaa5d413a1c322f3e0896cf4c3fa3d54"
     )
     assert _sha256(REPORT_V2) == (
-        "75f4168d9c5f2a8d91209cce4d7097decfcedcf9ecdf6d624fdcd7e92aa1e5c4"
+        "68b7eaa2f0afa18d0638ac57ab8d4002b4f7f06915f99c398b99cd98612a28e7"
     )
     first = json.loads(REPORT_V1.read_text(encoding="utf-8"))
     second = json.loads(REPORT_V2.read_text(encoding="utf-8"))
@@ -43,8 +43,8 @@ def test_promoted_dfinity_contracts_match_exact_passing_scopes() -> None:
         for task in json.loads(REPORT_V2.read_text(encoding="utf-8"))["tasks"]
     }
     for task_id, counts in EXPECTED.items():
-        package = ROOT / "breadth-tasks" / task_id
-        _, validation = validate_breadth_task(package / "breadth-task.yaml")
+        package = ROOT / "tasks" / task_id
+        _, validation = validate_intake_task(package / "task.yaml")
         contract = ObservableSemanticContract.model_validate(
             yaml.safe_load(
                 (package / "semantic-contract.yaml").read_text(encoding="utf-8")
@@ -72,10 +72,10 @@ def test_promoted_dfinity_contracts_match_exact_passing_scopes() -> None:
 def test_recovered_functions_module_is_exact_and_declared() -> None:
     expected_hash = "f011ab68a14e2c7f5af19c69a7d9005a4dbb8b953653c9d10c590c28b4837c20"
     for task_id in EXPECTED:
-        package = ROOT / "breadth-tasks" / task_id
+        package = ROOT / "tasks" / task_id
         module = package / "upstream/tla/ledger-archive/Functions.tla"
         manifest = yaml.safe_load(
-            (package / "breadth-task.yaml").read_text(encoding="utf-8")
+            (package / "task.yaml").read_text(encoding="utf-8")
         )
         assert _sha256(module) == expected_hash
         assert any(

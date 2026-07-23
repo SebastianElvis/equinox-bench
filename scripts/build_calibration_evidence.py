@@ -457,7 +457,7 @@ def validate_source_mutant_suite(
             }
         )
 
-    package = ROOT / "breadth-tasks" / task_id
+    package = ROOT / "tasks" / task_id
     persisted_tla_hashes = {
         sha256(candidate) for candidate in package.rglob("*.tla") if candidate.is_file()
     }
@@ -716,9 +716,9 @@ def property_record(task_id: str, audit: dict[str, Any]) -> dict[str, Any]:
 
 
 def build(task_id: str) -> dict[str, Any]:
-    package = ROOT / "breadth-tasks" / task_id
+    package = ROOT / "tasks" / task_id
     paths = {
-        "manifest": package / "breadth-task.yaml",
+        "manifest": package / "task.yaml",
         "interface": package / "observable-interface.yaml",
         "contract": package / "semantic-contract.yaml",
         "config": package / "semantic-small.cfg",
@@ -1163,7 +1163,7 @@ def main() -> int:
     parser.add_argument("--task-id", required=True)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    destination = ROOT / "breadth-tasks" / args.task_id / "calibration-evidence.yaml"
+    destination = ROOT / "tasks" / args.task_id / "calibration-evidence.yaml"
     content = render(args.task_id)
     if args.check:
         if not destination.is_file() or destination.read_bytes() != content:

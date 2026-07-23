@@ -26,7 +26,7 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "9405d4fcf1f0652a3aa690d1d9e6b6ecc74be8e42e52da9d5e1935802d63ccc0",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": "high_confidence_declared_surface",
     "count": 1,
     "exclude_report": null,
@@ -34,7 +34,7 @@
     "excluded_task_ids": [],
     "explicit_task_ids": null,
     "frozen_input": "registry/declared-surface-readers-exported-constant-retry-v1.json",
-    "frozen_input_sha256": "a95b3b0315cf6aeb7ea02a23cf3d87b349803d6a19a2772870d34430cf079612",
+    "frozen_input_sha256": "ef88276652501a46708f95555f3994adb8e0e7c6e3b103242c9a41db09e869ea",
     "frozen_task_ids": [
       "readers-writers-lock"
     ],
@@ -79,7 +79,7 @@
               "module": "ReadersWriters",
               "public_extends_closure": true,
               "source_line": 9,
-              "source_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+              "source_path": "tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
               "source_text": "CONSTANT NumActors"
             },
             "name": "NumActors",
@@ -88,14 +88,14 @@
             "target_expression": "3",
             "target_line": 5,
             "target_module": "MC",
-            "target_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla",
+            "target_path": "tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla",
             "target_text": "n == 3"
           },
           {
             "assigned_value": "readers",
             "declaration_line": 11,
             "declaration_module": "ReadersWriters",
-            "declaration_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+            "declaration_path": "tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "readers"
@@ -104,7 +104,7 @@
             "assigned_value": "waiting",
             "declaration_line": 11,
             "declaration_module": "ReadersWriters",
-            "declaration_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+            "declaration_path": "tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "waiting"
@@ -113,7 +113,7 @@
             "assigned_value": "writers",
             "declaration_line": 11,
             "declaration_module": "ReadersWriters",
-            "declaration_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+            "declaration_path": "tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "writers"
@@ -124,7 +124,7 @@
         "direct_local_modules": [
           {
             "module": "ReadersWriters",
-            "source_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+            "source_path": "tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
             "source_sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d"
           }
         ],
@@ -132,12 +132,12 @@
         "reachable_extends_modules": [
           {
             "module": "MC",
-            "source_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla",
+            "source_path": "tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla",
             "source_sha256": "ebaa5772aab4758cfc62d249dcae493c60008ced982f428764212feb14a33366"
           },
           {
             "module": "ReadersWriters",
-            "source_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+            "source_path": "tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
             "source_sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d"
           }
         ],
@@ -147,14 +147,14 @@
               "kind": "EXTENDS",
               "module": "FiniteSets",
               "owner_module": "ReadersWriters",
-              "owner_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+              "owner_path": "tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
               "owner_sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d"
             },
             {
               "kind": "EXTENDS",
               "module": "Sequences",
               "owner_module": "ReadersWriters",
-              "owner_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+              "owner_path": "tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
               "owner_sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d"
             }
           ],
@@ -166,22 +166,22 @@
               "parameters": []
             }
           ],
-          "source_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla",
+          "source_path": "tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla",
           "source_sha256": "ebaa5772aab4758cfc62d249dcae493c60008ced982f428764212feb14a33366"
         },
         "scanned_local_modules": [
           {
             "module": "MC",
-            "source_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla",
+            "source_path": "tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla",
             "source_sha256": "ebaa5772aab4758cfc62d249dcae493c60008ced982f428764212feb14a33366"
           },
           {
             "module": "ReadersWriters",
-            "source_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+            "source_path": "tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
             "source_sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d"
           }
         ],
-        "source_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla",
+        "source_path": "tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla",
         "source_sha256": "ebaa5772aab4758cfc62d249dcae493c60008ced982f428764212feb14a33366"
       },
       "config_local_path": "upstream/specifications/ReadersWriters/MC.cfg",
@@ -215,13 +215,13 @@
         "module_closure": [
           {
             "bytes": 287,
-            "local_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla",
+            "local_path": "tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla",
             "module": "MC",
             "sha256": "ebaa5772aab4758cfc62d249dcae493c60008ced982f428764212feb14a33366"
           },
           {
             "bytes": 3415,
-            "local_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+            "local_path": "tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
             "module": "ReadersWriters",
             "sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d"
           }
@@ -242,7 +242,7 @@
             ],
             "resolution": "reachable_unqualified_export",
             "source_line": 79,
-            "source_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+            "source_path": "tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
             "source_sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d",
             "source_text": "Init =="
           },
@@ -261,14 +261,14 @@
             ],
             "resolution": "reachable_unqualified_export",
             "source_line": 84,
-            "source_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+            "source_path": "tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
             "source_sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d",
             "source_text": "Next =="
           }
         },
         "root": {
           "module": "MC",
-          "source_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla",
+          "source_path": "tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla",
           "source_sha256": "ebaa5772aab4758cfc62d249dcae493c60008ced982f428764212feb14a33366"
         },
         "specification_definition": {
@@ -285,7 +285,7 @@
           "module": "ReadersWriters",
           "name": "Spec",
           "resolution": "transitive_unqualified_export",
-          "source_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+          "source_path": "tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
           "source_sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d",
           "text": "Spec == Init /\\ [][Next]_vars /\\ Fairness"
         },
@@ -294,7 +294,7 @@
             {
               "declaration_line": 11,
               "declaration_module": "ReadersWriters",
-              "declaration_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+              "declaration_path": "tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
               "declaration_sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -309,7 +309,7 @@
             {
               "declaration_line": 11,
               "declaration_module": "ReadersWriters",
-              "declaration_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+              "declaration_path": "tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
               "declaration_sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -324,7 +324,7 @@
             {
               "declaration_line": 11,
               "declaration_module": "ReadersWriters",
-              "declaration_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+              "declaration_path": "tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
               "declaration_sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -385,20 +385,20 @@
       },
       "init_next_operator_evidence": {
         "manifest": {
-          "path": "breadth-tasks/readers-writers-lock/breadth-task.yaml",
-          "sha256": "5c5f4e3bfdca4f571225fe9b1b2ae5cc5e6c569b20a87310b59f2df67e4ec308"
+          "path": "tasks/readers-writers-lock/task.yaml",
+          "sha256": "a02dfb7b8fc739cae766f89c802e3cac62f6dd38bccba8bb05b00708963bd4b1"
         },
         "mode": "source_grounded_sany_operator_export_v1",
         "module_closure": [
           {
             "bytes": 287,
-            "local_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla",
+            "local_path": "tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla",
             "module": "MC",
             "sha256": "ebaa5772aab4758cfc62d249dcae493c60008ced982f428764212feb14a33366"
           },
           {
             "bytes": 3415,
-            "local_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+            "local_path": "tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
             "module": "ReadersWriters",
             "sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d"
           }
@@ -428,7 +428,7 @@
         },
         "root": {
           "module": "MC",
-          "source_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla",
+          "source_path": "tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla",
           "source_sha256": "ebaa5772aab4758cfc62d249dcae493c60008ced982f428764212feb14a33366"
         },
         "state_variables": {
@@ -436,7 +436,7 @@
             {
               "declaration_line": 11,
               "declaration_module": "ReadersWriters",
-              "declaration_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+              "declaration_path": "tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
               "declaration_sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -451,7 +451,7 @@
             {
               "declaration_line": 11,
               "declaration_module": "ReadersWriters",
-              "declaration_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+              "declaration_path": "tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
               "declaration_sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -466,7 +466,7 @@
             {
               "declaration_line": 11,
               "declaration_module": "ReadersWriters",
-              "declaration_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
+              "declaration_path": "tasks/readers-writers-lock/upstream/specifications/ReadersWriters/ReadersWriters.tla",
               "declaration_sha256": "3b51a02efbb409271f00133e32096459e4d0db2deb196dcbbee25638d0d07c8d",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -491,7 +491,7 @@
           "sany_class": "tla2sany.SANY"
         }
       },
-      "manifest_path": "breadth-tasks/readers-writers-lock/breadth-task.yaml",
+      "manifest_path": "tasks/readers-writers-lock/task.yaml",
       "module_name": "MC",
       "module_scoped_operator_overrides": {},
       "nullary_operator_overrides": {},
@@ -503,7 +503,7 @@
       "oracle_next_operator_path": [
         "Next"
       ],
-      "package_path": "breadth-tasks/readers-writers-lock",
+      "package_path": "tasks/readers-writers-lock",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANT\n    NumActors <- n",
@@ -516,7 +516,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 287,
-      "source_path": "breadth-tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla",
+      "source_path": "tasks/readers-writers-lock/upstream/specifications/ReadersWriters/MC.tla",
       "source_sha256": "ebaa5772aab4758cfc62d249dcae493c60008ced982f428764212feb14a33366",
       "task_id": "readers-writers-lock",
       "toolchain": {

@@ -9,7 +9,7 @@ import yaml
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "breadth-tasks/synchronous-termination-abstraction"
+PACKAGE = ROOT / "tasks/synchronous-termination-abstraction"
 FROZEN = ROOT / "registry/declared-surface-synchronous-termination-abstraction-exact-config-v1.json"
 
 
@@ -34,7 +34,7 @@ def test_exact_identity_is_byte_identical_and_dossier_is_task_local() -> None:
     dossier = yaml.safe_load((PACKAGE / "finite-evaluation-dossier.yaml").read_text(encoding="utf-8"))
     gold = dossier["evidence"]["gold_report"]
     assert gold == {
-        "path": "breadth-tasks/synchronous-termination-abstraction/exact-source-identity.json",
+        "path": "tasks/synchronous-termination-abstraction/exact-source-identity.json",
         "sha256": promoter.FROZEN_SHA256,
         "probe_version": "declared-surface-synchronous-termination-abstraction-exact-config-v1",
     }

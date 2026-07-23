@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from tla_agent_bench.breadth import validate_breadth_task
-from tla_agent_bench.breadth_semantic import ObservableSemanticContract
+from tla_agent_bench.intake import validate_intake_task
+from tla_agent_bench.task_semantic import ObservableSemanticContract
 from tla_agent_bench.io import load_model
 
 
@@ -25,8 +25,8 @@ def _section(prompt: str, heading: str, next_heading: str) -> str:
 
 def test_configured_spec_prompts_require_the_candidate_semantic_api() -> None:
     for task_id, source_operators in EXPECTED_SOURCE_OPERATORS.items():
-        package = ROOT / "breadth-tasks" / task_id
-        task, validation = validate_breadth_task(package / "breadth-task.yaml")
+        package = ROOT / "tasks" / task_id
+        task, validation = validate_intake_task(package / "task.yaml")
         contract = load_model(
             package / "semantic-contract.yaml", ObservableSemanticContract
         )

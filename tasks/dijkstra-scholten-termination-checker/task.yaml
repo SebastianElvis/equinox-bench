@@ -1,0 +1,54 @@
+schema_version: '1.0'
+task_id: dijkstra-scholten-termination-checker
+prompt_version: '1.0'
+split: unassigned
+domain: distributed
+category: election_membership_clocks_snapshots_termination
+provenance:
+  source_id: upstream-artifact
+  lineage: dijkstra-scholten-termination-checker
+  license: MIT
+  oracle_kind: artifact
+source:
+  repository: https://github.com/tlaplus/Examples
+  commit: 47b0e2cc0268836b89f5ce451f38e5df5f1cf773
+  root: specifications/ewd687a/MCEWD687a.tla
+  configs:
+  - specifications/ewd687a/MCEWD687a.cfg
+  documents:
+  - specifications/ewd687a/README.md
+  module_search_paths: []
+  license:
+    identifier: MIT
+    url: https://github.com/tlaplus/Examples/blob/47b0e2cc0268836b89f5ce451f38e5df5f1cf773/LICENSE.md
+    upstream_path: LICENSE.md
+local_files:
+- role: license
+  upstream_path: LICENSE.md
+  local_path: upstream/LICENSE.md
+  sha256: 9fce60dd2b6c2be72803e96fc67f0a34b91b073ead999cea21d00c33b8bce147
+- role: dependency
+  upstream_path: specifications/SpecifyingSystems/AdvancedExamples/Graphs.tla
+  local_path: upstream/specifications/SpecifyingSystems/AdvancedExamples/Graphs.tla
+  sha256: de5a703d7a040f02e5ed68f8646117852caa6e0886ba390ae305f8393f926377
+- role: dependency
+  upstream_path: specifications/ewd687a/EWD687a.tla
+  local_path: upstream/specifications/ewd687a/EWD687a.tla
+  sha256: 9a5e07de75e8c2c4df6a52a2548b7643f102d9b5c7e1ad0faa07b631247feb57
+- role: config
+  upstream_path: specifications/ewd687a/MCEWD687a.cfg
+  local_path: upstream/specifications/ewd687a/MCEWD687a.cfg
+  sha256: c4c20964494fa2a8b8c7eda899d964e1fa94ab5e232b4372ab52128004f7068f
+- role: root
+  upstream_path: specifications/ewd687a/MCEWD687a.tla
+  local_path: upstream/specifications/ewd687a/MCEWD687a.tla
+  sha256: d042d17c49b3acdcaf3edba594df436b7962b077601a20f13a4af5f41522b2c7
+- role: document
+  upstream_path: specifications/ewd687a/README.md
+  local_path: upstream/specifications/ewd687a/README.md
+  sha256: 2e36703992430fa4e4b3a4edddaa8ce0fbedc73c3f73359ec2499fbaf6dde497
+prompt_path: prompt.md
+curator_status: prompt_ready
+rejected: false
+notes: Selected from the fixed breadth ledger and imported from the pinned TLA+ Examples
+  corpus without semantic rewriting.

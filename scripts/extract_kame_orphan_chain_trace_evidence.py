@@ -19,7 +19,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 TASK_ID = "kame-separate-counts-orphan-chain"
-PACKAGE = ROOT / "breadth-tasks" / TASK_ID
+PACKAGE = ROOT / "tasks" / TASK_ID
 SOURCE = PACKAGE / "upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla"
 CONFIG = PACKAGE / "semantic-small.cfg"
 UPSTREAM_CONFIG = PACKAGE / "upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB_mc.cfg"

@@ -25,7 +25,7 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "7f9e4f9f4683f571fb26b6c1e114a5fda47aaf34ad1fa832057126f134170220",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": null,
     "count": 3,
     "exclude_report": null,
@@ -95,20 +95,20 @@
       "init_next_operator_evidence": {
         "configuration": null,
         "manifest": {
-          "path": "breadth-tasks/julia-scheduler-wakeup/breadth-task.yaml",
-          "sha256": "afd582cc7995372a53ea4d7cf1874faa3da4053b5c7d65be9494433dd69a39ed"
+          "path": "tasks/julia-scheduler-wakeup/task.yaml",
+          "sha256": "09d04a84e47f4d50f02120b33fb75c1f3481b2c87c0c5641a34bea23b8b30277"
         },
         "mode": "source_grounded_sany_operator_export_v1",
         "module_closure": [
           {
             "bytes": 864,
-            "local_path": "breadth-tasks/julia-scheduler-wakeup/upstream/doc/src/devdocs/scheduler-wakeup/MCFixed.tla",
+            "local_path": "tasks/julia-scheduler-wakeup/upstream/doc/src/devdocs/scheduler-wakeup/MCFixed.tla",
             "module": "MCFixed",
             "sha256": "2fbc197b19ed43df87e61eea91738273c52f05b3f62d14adb680c8f654b50648"
           },
           {
             "bytes": 8174,
-            "local_path": "breadth-tasks/julia-scheduler-wakeup/upstream/doc/src/devdocs/scheduler-wakeup/SchedulerWake.tla",
+            "local_path": "tasks/julia-scheduler-wakeup/upstream/doc/src/devdocs/scheduler-wakeup/SchedulerWake.tla",
             "module": "SchedulerWake",
             "sha256": "881601a9c12ab5da6534725d675649ef3634a5a2c498269e993203494148267e"
           }
@@ -138,7 +138,7 @@
         },
         "root": {
           "module": "MCFixed",
-          "source_path": "breadth-tasks/julia-scheduler-wakeup/upstream/doc/src/devdocs/scheduler-wakeup/MCFixed.tla",
+          "source_path": "tasks/julia-scheduler-wakeup/upstream/doc/src/devdocs/scheduler-wakeup/MCFixed.tla",
           "source_sha256": "2fbc197b19ed43df87e61eea91738273c52f05b3f62d14adb680c8f654b50648"
         },
         "state_variables": {
@@ -146,7 +146,7 @@
             {
               "declaration_line": 14,
               "declaration_module": "MCFixed",
-              "declaration_path": "breadth-tasks/julia-scheduler-wakeup/upstream/doc/src/devdocs/scheduler-wakeup/MCFixed.tla",
+              "declaration_path": "tasks/julia-scheduler-wakeup/upstream/doc/src/devdocs/scheduler-wakeup/MCFixed.tla",
               "declaration_sha256": "2fbc197b19ed43df87e61eea91738273c52f05b3f62d14adb680c8f654b50648",
               "declaration_text": "VARIABLES st, pc, nrun, queue, inject",
               "export_path": [],
@@ -155,7 +155,7 @@
             {
               "declaration_line": 14,
               "declaration_module": "MCFixed",
-              "declaration_path": "breadth-tasks/julia-scheduler-wakeup/upstream/doc/src/devdocs/scheduler-wakeup/MCFixed.tla",
+              "declaration_path": "tasks/julia-scheduler-wakeup/upstream/doc/src/devdocs/scheduler-wakeup/MCFixed.tla",
               "declaration_sha256": "2fbc197b19ed43df87e61eea91738273c52f05b3f62d14adb680c8f654b50648",
               "declaration_text": "VARIABLES st, pc, nrun, queue, inject",
               "export_path": [],
@@ -164,7 +164,7 @@
             {
               "declaration_line": 14,
               "declaration_module": "MCFixed",
-              "declaration_path": "breadth-tasks/julia-scheduler-wakeup/upstream/doc/src/devdocs/scheduler-wakeup/MCFixed.tla",
+              "declaration_path": "tasks/julia-scheduler-wakeup/upstream/doc/src/devdocs/scheduler-wakeup/MCFixed.tla",
               "declaration_sha256": "2fbc197b19ed43df87e61eea91738273c52f05b3f62d14adb680c8f654b50648",
               "declaration_text": "VARIABLES st, pc, nrun, queue, inject",
               "export_path": [],
@@ -173,7 +173,7 @@
             {
               "declaration_line": 14,
               "declaration_module": "MCFixed",
-              "declaration_path": "breadth-tasks/julia-scheduler-wakeup/upstream/doc/src/devdocs/scheduler-wakeup/MCFixed.tla",
+              "declaration_path": "tasks/julia-scheduler-wakeup/upstream/doc/src/devdocs/scheduler-wakeup/MCFixed.tla",
               "declaration_sha256": "2fbc197b19ed43df87e61eea91738273c52f05b3f62d14adb680c8f654b50648",
               "declaration_text": "VARIABLES st, pc, nrun, queue, inject",
               "export_path": [],
@@ -182,7 +182,7 @@
             {
               "declaration_line": 14,
               "declaration_module": "MCFixed",
-              "declaration_path": "breadth-tasks/julia-scheduler-wakeup/upstream/doc/src/devdocs/scheduler-wakeup/MCFixed.tla",
+              "declaration_path": "tasks/julia-scheduler-wakeup/upstream/doc/src/devdocs/scheduler-wakeup/MCFixed.tla",
               "declaration_sha256": "2fbc197b19ed43df87e61eea91738273c52f05b3f62d14adb680c8f654b50648",
               "declaration_text": "VARIABLES st, pc, nrun, queue, inject",
               "export_path": [],
@@ -203,11 +203,11 @@
           "sany_class": "tla2sany.SANY"
         }
       },
-      "manifest_path": "breadth-tasks/julia-scheduler-wakeup/breadth-task.yaml",
+      "manifest_path": "tasks/julia-scheduler-wakeup/task.yaml",
       "module_name": "MCFixed",
       "official_pass": null,
       "operator_export_candidate_rank": 1,
-      "package_path": "breadth-tasks/julia-scheduler-wakeup",
+      "package_path": "tasks/julia-scheduler-wakeup",
       "scope": {
         "constants_only": "",
         "constants_only_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -219,7 +219,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 864,
-      "source_path": "breadth-tasks/julia-scheduler-wakeup/upstream/doc/src/devdocs/scheduler-wakeup/MCFixed.tla",
+      "source_path": "tasks/julia-scheduler-wakeup/upstream/doc/src/devdocs/scheduler-wakeup/MCFixed.tla",
       "source_sha256": "2fbc197b19ed43df87e61eea91738273c52f05b3f62d14adb680c8f654b50648",
       "surface_audit_evidence": {
         "classification": "high_confidence_declared_surface",
@@ -296,38 +296,38 @@
       "init_next_operator_evidence": {
         "configuration": null,
         "manifest": {
-          "path": "breadth-tasks/sdp-zero-trust-access-protocol/breadth-task.yaml",
-          "sha256": "c5c58f46ce9be89ada6df0114e970319d7ef54b4d7111f42f8fb5e217b5b3ae5"
+          "path": "tasks/sdp-zero-trust-access-protocol/task.yaml",
+          "sha256": "d73c19d985f74d6a3be4746c3b5de237b19fc1aae0f1ae0f98ff002444b632a7"
         },
         "mode": "source_grounded_sany_operator_export_v1",
         "module_closure": [
           {
             "bytes": 3430,
-            "local_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/external/community-modules/modules/Bitwise.tla",
+            "local_path": "tasks/sdp-zero-trust-access-protocol/upstream/external/community-modules/modules/Bitwise.tla",
             "module": "Bitwise",
             "sha256": "35e2ba7cd18f83232f1f5b5c6e6b2030aa7927eef5abd64ffffddbde12b3d66a"
           },
           {
             "bytes": 2753,
-            "local_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/external/community-modules/modules/Folds.tla",
+            "local_path": "tasks/sdp-zero-trust-access-protocol/upstream/external/community-modules/modules/Folds.tla",
             "module": "Folds",
             "sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
           },
           {
             "bytes": 11385,
-            "local_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/external/community-modules/modules/Functions.tla",
+            "local_path": "tasks/sdp-zero-trust-access-protocol/upstream/external/community-modules/modules/Functions.tla",
             "module": "Functions",
             "sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
           },
           {
             "bytes": 1213,
-            "local_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.tla",
+            "local_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.tla",
             "module": "MC",
             "sha256": "298d32e25f4a63bd1d631ae531dfd58638a44df69c3cfcb0b9601973022efe79"
           },
           {
             "bytes": 75307,
-            "local_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+            "local_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
             "module": "SPA_Attack_New",
             "sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0"
           }
@@ -357,7 +357,7 @@
         },
         "root": {
           "module": "MC",
-          "source_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.tla",
+          "source_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.tla",
           "source_sha256": "298d32e25f4a63bd1d631ae531dfd58638a44df69c3cfcb0b9601973022efe79"
         },
         "state_variables": {
@@ -365,7 +365,7 @@
             {
               "declaration_line": 66,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE uState(*@type: {\"Start_Auth\",\"Auth_End\",\"Auth_End_Connecting\",\"Connected\"};*)",
               "export_path": [
@@ -380,7 +380,7 @@
             {
               "declaration_line": 69,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE uIP(*@type: Integer;*)",
               "export_path": [
@@ -395,7 +395,7 @@
             {
               "declaration_line": 72,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE uID(*@type: String;*)",
               "export_path": [
@@ -410,7 +410,7 @@
             {
               "declaration_line": 75,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE Key(*@type: Integer;*)",
               "export_path": [
@@ -425,7 +425,7 @@
             {
               "declaration_line": 78,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE uTstamp(*@type: Integer;*)",
               "export_path": [
@@ -440,7 +440,7 @@
             {
               "declaration_line": 81,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE uSDPSvrInfo(*@type: [IP |-> Integer, Port |-> Integer];*)",
               "export_path": [
@@ -455,7 +455,7 @@
             {
               "declaration_line": 84,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE uSvrInfo(*@type: [IP |-> Integer, Port |-> Integer];*)",
               "export_path": [
@@ -470,7 +470,7 @@
             {
               "declaration_line": 87,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE uTCPLinkSet (*@type: Set( [sIP      |-> Integer,",
               "export_path": [
@@ -485,7 +485,7 @@
             {
               "declaration_line": 96,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE uAuthSession (*@type: Set(  [MsgID   |-> \"SPA_AUTH\",",
               "export_path": [
@@ -500,7 +500,7 @@
             {
               "declaration_line": 113,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE uChannel (*@type: Sequence of TCP Packets Seq([sIP      |-> p.dIP,   \\*TCP packets for data access,for this model,we",
               "export_path": [
@@ -515,7 +515,7 @@
             {
               "declaration_line": 130,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE SDPSvrState(*@type: Set(\"Work\")*)",
               "export_path": [
@@ -530,7 +530,7 @@
             {
               "declaration_line": 133,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE SDPSucSession (*@type: uAuthSession*)",
               "export_path": [
@@ -545,7 +545,7 @@
             {
               "declaration_line": 136,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE Account (*@type:  Set([ClientID |->ClientCfg.LoginID,",
               "export_path": [
@@ -560,7 +560,7 @@
             {
               "declaration_line": 140,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE SDPSvrInfo (*@type: [IP |-> SDPSvrCfg.IP, Port |-> SDPSvrCfg.Port]*)",
               "export_path": [
@@ -575,7 +575,7 @@
             {
               "declaration_line": 143,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE ReplayCount (*@type: Integer;*)",
               "export_path": [
@@ -590,7 +590,7 @@
             {
               "declaration_line": 146,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE SpoofCount (*@type: Integer;*)",
               "export_path": [
@@ -605,7 +605,7 @@
             {
               "declaration_line": 149,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE ReplaySession (*@type: uAuthSession;*)",
               "export_path": [
@@ -620,7 +620,7 @@
             {
               "declaration_line": 152,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE SpoofSession (*@type: uAuthSession;*)",
               "export_path": [
@@ -635,7 +635,7 @@
             {
               "declaration_line": 155,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE AuthChannel (*@type: Sequence of SPA Auth Packets Seq( [MsgID   |-> \"SPA_AUTH\",",
               "export_path": [
@@ -650,7 +650,7 @@
             {
               "declaration_line": 180,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE FwState(*@type: Set(\"Work\")*)",
               "export_path": [
@@ -665,7 +665,7 @@
             {
               "declaration_line": 183,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE AclRuleSet(*@type: Set([sIP      |->Integer,",
               "export_path": [
@@ -680,7 +680,7 @@
             {
               "declaration_line": 191,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE AgedRuleSet(*@type: Set([sIP      |->Integer,",
               "export_path": [
@@ -695,7 +695,7 @@
             {
               "declaration_line": 199,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE DropPackets(*@type: Set([sIP      |-> p.dIP,   \\* Only data plane TCP packets are processed by FireWall",
               "export_path": [
@@ -710,7 +710,7 @@
             {
               "declaration_line": 207,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE FwCtlChannel (*@type: Sequence of Acl config instructions Seq([Rule |-> AclRule, op |-> Set(\"Add\",\"Del\")])",
               "export_path": [
@@ -725,7 +725,7 @@
             {
               "declaration_line": 211,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE FwDataChannel (*@type: Sequence of Data Packets Seq([sIP      |-> p.dIP,   \\* Only data plane TCP packets are processed by FireWall",
               "export_path": [
@@ -740,7 +740,7 @@
             {
               "declaration_line": 227,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE aState(*@type: Set(\"Listen\")*)",
               "export_path": [
@@ -755,7 +755,7 @@
             {
               "declaration_line": 230,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE AuthKnowledge(*@type: uAuthSession*)",
               "export_path": [
@@ -770,7 +770,7 @@
             {
               "declaration_line": 233,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE aSession (*@type: uAuthSession*)",
               "export_path": [
@@ -785,7 +785,7 @@
             {
               "declaration_line": 236,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE aTCPLinkSet(*@type:Set( [sIP      |-> Integer,",
               "export_path": [
@@ -800,7 +800,7 @@
             {
               "declaration_line": 246,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE sniffCount (*@type: Integer;*)",
               "export_path": [
@@ -815,7 +815,7 @@
             {
               "declaration_line": 249,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE CapAuthMsg (*@type: uAuthSession;*)",
               "export_path": [
@@ -830,7 +830,7 @@
             {
               "declaration_line": 252,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE aCounter(*@type: Integer;*)",
               "export_path": [
@@ -845,7 +845,7 @@
             {
               "declaration_line": 256,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE aIP(*@type: Integer;*)",
               "export_path": [
@@ -860,7 +860,7 @@
             {
               "declaration_line": 259,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE DataKnowledge(*@type: Set( [sIP      |-> p.dIP,   \\* Only data plane TCP packets are processed by FireWall",
               "export_path": [
@@ -875,7 +875,7 @@
             {
               "declaration_line": 267,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE CapDataMsg(*@type: DataKnowledge*)",
               "export_path": [
@@ -890,7 +890,7 @@
             {
               "declaration_line": 270,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE aChannel(*@type: uChannel*)",
               "export_path": [
@@ -905,7 +905,7 @@
             {
               "declaration_line": 281,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE sState(*@type: Set(\"Listen\")*)",
               "export_path": [
@@ -920,7 +920,7 @@
             {
               "declaration_line": 284,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE sTCPLinkSet(*@type: Set( [sIP      |-> p.dIP,   \\* Only data plane TCP packets are processed by FireWall",
               "export_path": [
@@ -935,7 +935,7 @@
             {
               "declaration_line": 293,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE sSvrInfo(*@type: [IP |-> SvrCfg.IP, Port |-> SvrCfg.Port]*)",
               "export_path": [
@@ -950,7 +950,7 @@
             {
               "declaration_line": 296,
               "declaration_module": "SPA_Attack_New",
-              "declaration_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
+              "declaration_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/SPA_Attack_New.tla",
               "declaration_sha256": "48656af7e6c3bbd93ea189680b719c9d92733000bc9d179789f10b56299adbe0",
               "declaration_text": "VARIABLE sChannel(*@type: uChannel*)",
               "export_path": [
@@ -1012,11 +1012,11 @@
           "sany_class": "tla2sany.SANY"
         }
       },
-      "manifest_path": "breadth-tasks/sdp-zero-trust-access-protocol/breadth-task.yaml",
+      "manifest_path": "tasks/sdp-zero-trust-access-protocol/task.yaml",
       "module_name": "MC",
       "official_pass": null,
       "operator_export_candidate_rank": 2,
-      "package_path": "breadth-tasks/sdp-zero-trust-access-protocol",
+      "package_path": "tasks/sdp-zero-trust-access-protocol",
       "scope": {
         "constants_only": "CONSTANT\n    SDPSvrCfg <- const_1645172937699121000\n\\* CONSTANT definitions\n\nCONSTANT\n    NAT_FLAG <- const_1645172937699122000\n\\* CONSTANT definitions\n\nCONSTANT\n    USER_BASEPORT <- const_1645172937699123000\n\\* CONSTANT definitions\n\nCONSTANT\n    MATCH_ANY <- const_1645172937699124000\n\\* CONSTANT definitions\n\nCONSTANT\n    UNKNOWN_AUTH_ID <- const_1645172937699125000\n\\* CONSTANT definitions\n\nCONSTANT\n    AttackerCfg <- const_1645172937699126000\n\\* CONSTANT definitions\n\nCONSTANT\n    ClientCfg <- const_1645172937699127000\n\\* CONSTANT definitions\n\nCONSTANT\n    ATTACKER_BASEPORT <- const_1645172937699128000\n\\* CONSTANT definitions\n\nCONSTANT\n    SvrCfg <- const_1645172937699129000\n\\* SPECIFICATION definition",
         "constants_only_sha256": "c298a29f0fb978aff7d052f6e32a0e1d6ce825bbd2677b143525bd354d72cc9c",
@@ -1028,7 +1028,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 1213,
-      "source_path": "breadth-tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.tla",
+      "source_path": "tasks/sdp-zero-trust-access-protocol/upstream/specifications/SDP_Verification/SDP_Attack_New_Solution_Spec/MC.tla",
       "source_sha256": "298d32e25f4a63bd1d631ae531dfd58638a44df69c3cfcb0b9601973022efe79",
       "surface_audit_evidence": {
         "classification": "empty_top_level_surface",
@@ -1126,14 +1126,14 @@
       "init_next_operator_evidence": {
         "configuration": null,
         "manifest": {
-          "path": "breadth-tasks/nbacg-failure-sensitive-atomic-commit/breadth-task.yaml",
-          "sha256": "7687f12f1b38dc1a08477ddd785dd53cc837a8aeecf7df4d602d0b4e44ff949f"
+          "path": "tasks/nbacg-failure-sensitive-atomic-commit/task.yaml",
+          "sha256": "1cf12422af2ae653b702d33bc1e91637f91a8ff0bd9437afc55b6cb2fd199f11"
         },
         "mode": "source_grounded_sany_operator_export_v1",
         "module_closure": [
           {
             "bytes": 8505,
-            "local_path": "breadth-tasks/nbacg-failure-sensitive-atomic-commit/upstream/specifications/nbacg_guer01/nbacg_guer01.tla",
+            "local_path": "tasks/nbacg-failure-sensitive-atomic-commit/upstream/specifications/nbacg_guer01/nbacg_guer01.tla",
             "module": "nbacg_guer01",
             "sha256": "01beedb7aa321e51e626d11fd71298113c56995173569a9814be599f5943703d"
           }
@@ -1163,7 +1163,7 @@
         },
         "root": {
           "module": "nbacg_guer01",
-          "source_path": "breadth-tasks/nbacg-failure-sensitive-atomic-commit/upstream/specifications/nbacg_guer01/nbacg_guer01.tla",
+          "source_path": "tasks/nbacg-failure-sensitive-atomic-commit/upstream/specifications/nbacg_guer01/nbacg_guer01.tla",
           "source_sha256": "01beedb7aa321e51e626d11fd71298113c56995173569a9814be599f5943703d"
         },
         "state_variables": {
@@ -1171,7 +1171,7 @@
             {
               "declaration_line": 20,
               "declaration_module": "nbacg_guer01",
-              "declaration_path": "breadth-tasks/nbacg-failure-sensitive-atomic-commit/upstream/specifications/nbacg_guer01/nbacg_guer01.tla",
+              "declaration_path": "tasks/nbacg-failure-sensitive-atomic-commit/upstream/specifications/nbacg_guer01/nbacg_guer01.tla",
               "declaration_sha256": "01beedb7aa321e51e626d11fd71298113c56995173569a9814be599f5943703d",
               "declaration_text": "VARIABLES nSntNo,     (* the number of YES messages sent by correct processes *)",
               "export_path": [],
@@ -1180,7 +1180,7 @@
             {
               "declaration_line": 20,
               "declaration_module": "nbacg_guer01",
-              "declaration_path": "breadth-tasks/nbacg-failure-sensitive-atomic-commit/upstream/specifications/nbacg_guer01/nbacg_guer01.tla",
+              "declaration_path": "tasks/nbacg-failure-sensitive-atomic-commit/upstream/specifications/nbacg_guer01/nbacg_guer01.tla",
               "declaration_sha256": "01beedb7aa321e51e626d11fd71298113c56995173569a9814be599f5943703d",
               "declaration_text": "VARIABLES nSntNo,     (* the number of YES messages sent by correct processes *)",
               "export_path": [],
@@ -1189,7 +1189,7 @@
             {
               "declaration_line": 20,
               "declaration_module": "nbacg_guer01",
-              "declaration_path": "breadth-tasks/nbacg-failure-sensitive-atomic-commit/upstream/specifications/nbacg_guer01/nbacg_guer01.tla",
+              "declaration_path": "tasks/nbacg-failure-sensitive-atomic-commit/upstream/specifications/nbacg_guer01/nbacg_guer01.tla",
               "declaration_sha256": "01beedb7aa321e51e626d11fd71298113c56995173569a9814be599f5943703d",
               "declaration_text": "VARIABLES nSntNo,     (* the number of YES messages sent by correct processes *)",
               "export_path": [],
@@ -1198,7 +1198,7 @@
             {
               "declaration_line": 20,
               "declaration_module": "nbacg_guer01",
-              "declaration_path": "breadth-tasks/nbacg-failure-sensitive-atomic-commit/upstream/specifications/nbacg_guer01/nbacg_guer01.tla",
+              "declaration_path": "tasks/nbacg-failure-sensitive-atomic-commit/upstream/specifications/nbacg_guer01/nbacg_guer01.tla",
               "declaration_sha256": "01beedb7aa321e51e626d11fd71298113c56995173569a9814be599f5943703d",
               "declaration_text": "VARIABLES nSntNo,     (* the number of YES messages sent by correct processes *)",
               "export_path": [],
@@ -1207,7 +1207,7 @@
             {
               "declaration_line": 20,
               "declaration_module": "nbacg_guer01",
-              "declaration_path": "breadth-tasks/nbacg-failure-sensitive-atomic-commit/upstream/specifications/nbacg_guer01/nbacg_guer01.tla",
+              "declaration_path": "tasks/nbacg-failure-sensitive-atomic-commit/upstream/specifications/nbacg_guer01/nbacg_guer01.tla",
               "declaration_sha256": "01beedb7aa321e51e626d11fd71298113c56995173569a9814be599f5943703d",
               "declaration_text": "VARIABLES nSntNo,     (* the number of YES messages sent by correct processes *)",
               "export_path": [],
@@ -1216,7 +1216,7 @@
             {
               "declaration_line": 20,
               "declaration_module": "nbacg_guer01",
-              "declaration_path": "breadth-tasks/nbacg-failure-sensitive-atomic-commit/upstream/specifications/nbacg_guer01/nbacg_guer01.tla",
+              "declaration_path": "tasks/nbacg-failure-sensitive-atomic-commit/upstream/specifications/nbacg_guer01/nbacg_guer01.tla",
               "declaration_sha256": "01beedb7aa321e51e626d11fd71298113c56995173569a9814be599f5943703d",
               "declaration_text": "VARIABLES nSntNo,     (* the number of YES messages sent by correct processes *)",
               "export_path": [],
@@ -1225,7 +1225,7 @@
             {
               "declaration_line": 20,
               "declaration_module": "nbacg_guer01",
-              "declaration_path": "breadth-tasks/nbacg-failure-sensitive-atomic-commit/upstream/specifications/nbacg_guer01/nbacg_guer01.tla",
+              "declaration_path": "tasks/nbacg-failure-sensitive-atomic-commit/upstream/specifications/nbacg_guer01/nbacg_guer01.tla",
               "declaration_sha256": "01beedb7aa321e51e626d11fd71298113c56995173569a9814be599f5943703d",
               "declaration_text": "VARIABLES nSntNo,     (* the number of YES messages sent by correct processes *)",
               "export_path": [],
@@ -1234,7 +1234,7 @@
             {
               "declaration_line": 20,
               "declaration_module": "nbacg_guer01",
-              "declaration_path": "breadth-tasks/nbacg-failure-sensitive-atomic-commit/upstream/specifications/nbacg_guer01/nbacg_guer01.tla",
+              "declaration_path": "tasks/nbacg-failure-sensitive-atomic-commit/upstream/specifications/nbacg_guer01/nbacg_guer01.tla",
               "declaration_sha256": "01beedb7aa321e51e626d11fd71298113c56995173569a9814be599f5943703d",
               "declaration_text": "VARIABLES nSntNo,     (* the number of YES messages sent by correct processes *)",
               "export_path": [],
@@ -1258,11 +1258,11 @@
           "sany_class": "tla2sany.SANY"
         }
       },
-      "manifest_path": "breadth-tasks/nbacg-failure-sensitive-atomic-commit/breadth-task.yaml",
+      "manifest_path": "tasks/nbacg-failure-sensitive-atomic-commit/task.yaml",
       "module_name": "nbacg_guer01",
       "official_pass": null,
       "operator_export_candidate_rank": 3,
-      "package_path": "breadth-tasks/nbacg-failure-sensitive-atomic-commit",
+      "package_path": "tasks/nbacg-failure-sensitive-atomic-commit",
       "scope": {
         "constants_only": "CONSTANT N = 3",
         "constants_only_sha256": "425022fc7e1e20fd44e5b587884e741baea6c7c0fec593eab488bc9d2268534a",
@@ -1274,7 +1274,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 8505,
-      "source_path": "breadth-tasks/nbacg-failure-sensitive-atomic-commit/upstream/specifications/nbacg_guer01/nbacg_guer01.tla",
+      "source_path": "tasks/nbacg-failure-sensitive-atomic-commit/upstream/specifications/nbacg_guer01/nbacg_guer01.tla",
       "source_sha256": "01beedb7aa321e51e626d11fd71298113c56995173569a9814be599f5943703d",
       "surface_audit_evidence": {
         "classification": "high_confidence_declared_surface",

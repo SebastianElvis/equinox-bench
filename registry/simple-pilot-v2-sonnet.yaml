@@ -1,9 +1,9 @@
-schema_version: "1.0"
+schema_version: '1.0'
 pilot_id: simple-pilot-v2-sonnet
-frozen_at: "2026-07-22"
+frozen_at: '2026-07-22'
 source_slate:
   path: registry/scored-slate.yaml
-  sha256: eb535a9fec7a3e431213c03482d1c114781ba91daad5cf87178e16798e65b0a9
+  sha256: d5d47aad761cddeed696733e1dd45878a73f1d8ca015ac16a96d5dd0141eb564
 selection:
   method: python_random_sample
   seed: simple-pilot-v2-sonnet-2026-07-22
@@ -29,21 +29,21 @@ decision_rule:
   provider_errors: excluded_and_rerun
   resource_limit_without_passing_submission: failure
 tasks:
-  - task_id: pingcap-resolved-ts
-    domain: distributed
-    category: transactions_storage_replication_consistency
-  - task_id: kame-chunk-recycle-microscopic
-    domain: concurrent
-    category: memory_reclamation
-  - task_id: one-shot-primary-backup-replication
-    domain: distributed
-    category: transactions_storage_replication_consistency
-  - task_id: bully-leader-election
-    domain: distributed
-    category: election_membership_clocks_snapshots_termination
-  - task_id: sailfish-dag-consensus-checker
-    domain: distributed
-    category: consensus_smr
+- task_id: pingcap-resolved-ts
+  domain: distributed
+  category: transactions_storage_replication_consistency
+- task_id: kame-chunk-recycle-microscopic
+  domain: concurrent
+  category: memory_reclamation
+- task_id: one-shot-primary-backup-replication
+  domain: distributed
+  category: transactions_storage_replication_consistency
+- task_id: bully-leader-election
+  domain: distributed
+  category: election_membership_clocks_snapshots_termination
+- task_id: sailfish-dag-consensus-checker
+  domain: distributed
+  category: consensus_smr
 limitations:
-  - This is a five-task simple-evaluator diagnostic, not a semantic score.
-  - Five tasks are too few for a reliable full-benchmark estimate.
+- This is a five-task simple-evaluator diagnostic, not a semantic score.
+- Five tasks are too few for a reliable full-benchmark estimate.

@@ -13,7 +13,7 @@ SCRIPT = ROOT / "scripts/run_declared_surface_gold_probe.py"
 
 def test_safra_upstream_small_timeout_is_sany_clean_and_fail_closed() -> None:
     assert hashlib.sha256(REPORT.read_bytes()).hexdigest() == (
-        "ee1f0c8cf4d6b3caf7d6b6ed86a22468b794406c3e42a48a586e8edc8485ebac"
+        "43ed02dad7a9744a0b6cbd27431b00dae682d7c5aec329b9d59832a8f20a225e"
     )
     report = json.loads(REPORT.read_text(encoding="utf-8"))
     assert report["summary"] == {
@@ -38,7 +38,7 @@ def test_safra_upstream_small_timeout_is_sany_clean_and_fail_closed() -> None:
 
     assert not (
         ROOT
-        / "breadth-tasks/safra-asynchronous-termination/semantic-contract.yaml"
+        / "tasks/safra-asynchronous-termination/semantic-contract.yaml"
     ).exists()
     subprocess.run(
         [str(ROOT / ".venv/bin/python"), str(SCRIPT), "--output", str(REPORT), "--check"],

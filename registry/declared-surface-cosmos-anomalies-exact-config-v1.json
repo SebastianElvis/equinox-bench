@@ -26,7 +26,7 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "9405d4fcf1f0652a3aa690d1d9e6b6ecc74be8e42e52da9d5e1935802d63ccc0",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": "high_confidence_declared_surface",
     "count": 1,
     "exclude_report": null,
@@ -34,7 +34,7 @@
     "excluded_task_ids": [],
     "explicit_task_ids": null,
     "frozen_input": "registry/declared-surface-cosmos-module-scope-v1.json",
-    "frozen_input_sha256": "e750c6f04410cea94c974b4547edbd46cf648a33b6349d3ca22c63562e8d7048",
+    "frozen_input_sha256": "65aa9958d3e374a18e78a5cf8a234483b2c56d37a551566361dba8cf5858502a",
     "frozen_task_ids": [
       "cosmos-anomalies"
     ],
@@ -74,7 +74,7 @@
             "config_text": "Checkpoints = [CosmosDB]{0,1,2,3,4}",
             "declaration_line": 38,
             "declaration_module": "CosmosDB",
-            "declaration_path": "breadth-tasks/cosmos-anomalies/upstream/simple-model/CosmosDB.tla",
+            "declaration_path": "tasks/cosmos-anomalies/upstream/simple-model/CosmosDB.tla",
             "declaration_sha256": "0ddc88af3b380cae9a45f35f98ed145c1cf8c440d6715b1d72c234b3b3c9c826",
             "declaration_text": "Checkpoints == Nat",
             "dependency_path": [
@@ -106,7 +106,7 @@
             "config_text": "Epochs = [CosmosDB]{1,2,3,4}",
             "declaration_line": 40,
             "declaration_module": "CosmosDB",
-            "declaration_path": "breadth-tasks/cosmos-anomalies/upstream/simple-model/CosmosDB.tla",
+            "declaration_path": "tasks/cosmos-anomalies/upstream/simple-model/CosmosDB.tla",
             "declaration_sha256": "0ddc88af3b380cae9a45f35f98ed145c1cf8c440d6715b1d72c234b3b3c9c826",
             "declaration_text": "Epochs == Nat \\ {0}",
             "dependency_path": [
@@ -138,7 +138,7 @@
             "config_text": "LogIndices = [CosmosDB]{1,2,3,4}",
             "declaration_line": 36,
             "declaration_module": "CosmosDB",
-            "declaration_path": "breadth-tasks/cosmos-anomalies/upstream/simple-model/CosmosDB.tla",
+            "declaration_path": "tasks/cosmos-anomalies/upstream/simple-model/CosmosDB.tla",
             "declaration_sha256": "0ddc88af3b380cae9a45f35f98ed145c1cf8c440d6715b1d72c234b3b3c9c826",
             "declaration_text": "LogIndices == Nat \\ {0}",
             "dependency_path": [
@@ -173,53 +173,53 @@
         "reachable_extends_modules": [
           {
             "module": "AnomaliesCosmosDB",
-            "source_path": "breadth-tasks/cosmos-anomalies/upstream/simple-model/AnomaliesCosmosDB.tla",
+            "source_path": "tasks/cosmos-anomalies/upstream/simple-model/AnomaliesCosmosDB.tla",
             "source_sha256": "a713e4fef7e8047e4adf99b02f716410886adde0ff87eeb0de4d80953c567a43"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "FiniteSetsExt",
-            "source_path": "breadth-tasks/cosmos-anomalies/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "source_path": "tasks/cosmos-anomalies/upstream/external/community-modules/modules/FiniteSetsExt.tla",
             "source_sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
           },
           {
             "module": "Folds",
-            "source_path": "breadth-tasks/cosmos-anomalies/upstream/external/community-modules/modules/Folds.tla",
+            "source_path": "tasks/cosmos-anomalies/upstream/external/community-modules/modules/Folds.tla",
             "source_sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
           },
           {
             "module": "Functions",
-            "source_path": "breadth-tasks/cosmos-anomalies/upstream/external/community-modules/modules/Functions.tla",
+            "source_path": "tasks/cosmos-anomalies/upstream/external/community-modules/modules/Functions.tla",
             "source_sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
           },
           {
             "module": "SequencesExt",
-            "source_path": "breadth-tasks/cosmos-anomalies/upstream/external/community-modules/modules/SequencesExt.tla",
+            "source_path": "tasks/cosmos-anomalies/upstream/external/community-modules/modules/SequencesExt.tla",
             "source_sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
           },
           {
             "module": "AnomaliesCosmosDB",
-            "source_path": "breadth-tasks/cosmos-anomalies/upstream/simple-model/AnomaliesCosmosDB.tla",
+            "source_path": "tasks/cosmos-anomalies/upstream/simple-model/AnomaliesCosmosDB.tla",
             "source_sha256": "a713e4fef7e8047e4adf99b02f716410886adde0ff87eeb0de4d80953c567a43"
           },
           {
             "module": "CosmosDB",
-            "source_path": "breadth-tasks/cosmos-anomalies/upstream/simple-model/CosmosDB.tla",
+            "source_path": "tasks/cosmos-anomalies/upstream/simple-model/CosmosDB.tla",
             "source_sha256": "0ddc88af3b380cae9a45f35f98ed145c1cf8c440d6715b1d72c234b3b3c9c826"
           },
           {
             "module": "CosmosDBProps",
-            "source_path": "breadth-tasks/cosmos-anomalies/upstream/simple-model/CosmosDBProps.tla",
+            "source_path": "tasks/cosmos-anomalies/upstream/simple-model/CosmosDBProps.tla",
             "source_sha256": "d9ff461b1ae956f2288c1afd446521540326c1adf54c72525c7a50a211e32b8d"
           },
           {
             "module": "CosmosDBWithAllReads",
-            "source_path": "breadth-tasks/cosmos-anomalies/upstream/simple-model/CosmosDBWithAllReads.tla",
+            "source_path": "tasks/cosmos-anomalies/upstream/simple-model/CosmosDBWithAllReads.tla",
             "source_sha256": "b9998528a8165c99ee2723c586eb57082acefc3f46b0de8afb8dd267b444fe3a"
           }
         ],
-        "source_path": "breadth-tasks/cosmos-anomalies/upstream/simple-model/AnomaliesCosmosDB.tla",
+        "source_path": "tasks/cosmos-anomalies/upstream/simple-model/AnomaliesCosmosDB.tla",
         "source_sha256": "a713e4fef7e8047e4adf99b02f716410886adde0ff87eeb0de4d80953c567a43"
       },
       "config_local_path": "upstream/simple-model/AnomaliesCosmosDB.cfg",
@@ -246,49 +246,49 @@
         "module_closure": [
           {
             "bytes": 15762,
-            "local_path": "breadth-tasks/cosmos-anomalies/upstream/simple-model/AnomaliesCosmosDB.tla",
+            "local_path": "tasks/cosmos-anomalies/upstream/simple-model/AnomaliesCosmosDB.tla",
             "module": "AnomaliesCosmosDB",
             "sha256": "a713e4fef7e8047e4adf99b02f716410886adde0ff87eeb0de4d80953c567a43"
           },
           {
             "bytes": 17237,
-            "local_path": "breadth-tasks/cosmos-anomalies/upstream/simple-model/CosmosDB.tla",
+            "local_path": "tasks/cosmos-anomalies/upstream/simple-model/CosmosDB.tla",
             "module": "CosmosDB",
             "sha256": "0ddc88af3b380cae9a45f35f98ed145c1cf8c440d6715b1d72c234b3b3c9c826"
           },
           {
             "bytes": 18229,
-            "local_path": "breadth-tasks/cosmos-anomalies/upstream/simple-model/CosmosDBProps.tla",
+            "local_path": "tasks/cosmos-anomalies/upstream/simple-model/CosmosDBProps.tla",
             "module": "CosmosDBProps",
             "sha256": "d9ff461b1ae956f2288c1afd446521540326c1adf54c72525c7a50a211e32b8d"
           },
           {
             "bytes": 1789,
-            "local_path": "breadth-tasks/cosmos-anomalies/upstream/simple-model/CosmosDBWithAllReads.tla",
+            "local_path": "tasks/cosmos-anomalies/upstream/simple-model/CosmosDBWithAllReads.tla",
             "module": "CosmosDBWithAllReads",
             "sha256": "b9998528a8165c99ee2723c586eb57082acefc3f46b0de8afb8dd267b444fe3a"
           },
           {
             "bytes": 10499,
-            "local_path": "breadth-tasks/cosmos-anomalies/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "local_path": "tasks/cosmos-anomalies/upstream/external/community-modules/modules/FiniteSetsExt.tla",
             "module": "FiniteSetsExt",
             "sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
           },
           {
             "bytes": 2753,
-            "local_path": "breadth-tasks/cosmos-anomalies/upstream/external/community-modules/modules/Folds.tla",
+            "local_path": "tasks/cosmos-anomalies/upstream/external/community-modules/modules/Folds.tla",
             "module": "Folds",
             "sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
           },
           {
             "bytes": 11385,
-            "local_path": "breadth-tasks/cosmos-anomalies/upstream/external/community-modules/modules/Functions.tla",
+            "local_path": "tasks/cosmos-anomalies/upstream/external/community-modules/modules/Functions.tla",
             "module": "Functions",
             "sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
           },
           {
             "bytes": 30164,
-            "local_path": "breadth-tasks/cosmos-anomalies/upstream/external/community-modules/modules/SequencesExt.tla",
+            "local_path": "tasks/cosmos-anomalies/upstream/external/community-modules/modules/SequencesExt.tla",
             "module": "SequencesExt",
             "sha256": "19384d6d7fe11284c92330f126ff9b8b0391141629e1964443583caf8a904d48"
           }
@@ -302,7 +302,7 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 446,
-            "source_path": "breadth-tasks/cosmos-anomalies/upstream/simple-model/AnomaliesCosmosDB.tla",
+            "source_path": "tasks/cosmos-anomalies/upstream/simple-model/AnomaliesCosmosDB.tla",
             "source_sha256": "a713e4fef7e8047e4adf99b02f716410886adde0ff87eeb0de4d80953c567a43",
             "source_text": "Init =="
           },
@@ -314,14 +314,14 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 474,
-            "source_path": "breadth-tasks/cosmos-anomalies/upstream/simple-model/AnomaliesCosmosDB.tla",
+            "source_path": "tasks/cosmos-anomalies/upstream/simple-model/AnomaliesCosmosDB.tla",
             "source_sha256": "a713e4fef7e8047e4adf99b02f716410886adde0ff87eeb0de4d80953c567a43",
             "source_text": "Next =="
           }
         },
         "root": {
           "module": "AnomaliesCosmosDB",
-          "source_path": "breadth-tasks/cosmos-anomalies/upstream/simple-model/AnomaliesCosmosDB.tla",
+          "source_path": "tasks/cosmos-anomalies/upstream/simple-model/AnomaliesCosmosDB.tla",
           "source_sha256": "a713e4fef7e8047e4adf99b02f716410886adde0ff87eeb0de4d80953c567a43"
         },
         "specification_definition": {
@@ -380,7 +380,7 @@
       "inherited_constant_bindings": {},
       "inherited_variable_bindings": {},
       "init_next_operator_evidence": null,
-      "manifest_path": "breadth-tasks/cosmos-anomalies/breadth-task.yaml",
+      "manifest_path": "tasks/cosmos-anomalies/task.yaml",
       "module_name": "AnomaliesCosmosDB",
       "module_scoped_operator_overrides": {
         "Checkpoints": {
@@ -405,7 +405,7 @@
       "oracle_next_operator_path": [
         "Next"
       ],
-      "package_path": "breadth-tasks/cosmos-anomalies",
+      "package_path": "tasks/cosmos-anomalies",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANT\n    StrongConsistency = StrongConsistency\n    BoundedStaleness = BoundedStaleness\n    SessionConsistency = SessionConsistency\n    ConsistentPrefix = ConsistentPrefix\n    EventualConsistency = EventualConsistency\n    k1 = k1\n    k2 = k2\n    Keys = {k1, k2}\n    v1 = v1\n    v2 = v2\n    v3 = v3\n    Values = {v1, v2, v3}\n    NoValue = NoValue\n    LogIndices = [CosmosDB]{1,2,3,4}\n    Checkpoints = [CosmosDB]{0,1,2,3,4}\n    Epochs = [CosmosDB]{1,2,3,4}\n    VersionBound = 4\n    StalenessBound = 2",
@@ -418,7 +418,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 15762,
-      "source_path": "breadth-tasks/cosmos-anomalies/upstream/simple-model/AnomaliesCosmosDB.tla",
+      "source_path": "tasks/cosmos-anomalies/upstream/simple-model/AnomaliesCosmosDB.tla",
       "source_sha256": "a713e4fef7e8047e4adf99b02f716410886adde0ff87eeb0de4d80953c567a43",
       "task_id": "cosmos-anomalies",
       "toolchain": {

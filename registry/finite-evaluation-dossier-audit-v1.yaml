@@ -35,9 +35,9 @@ tasks:
   status: generated_exact_dossier
   detail: exact committed contract, scope, artifact hashes, and bidirectional pass
   gold_reports:
-  - breadth-tasks/alexander-dual-writes-vector-clock/exact-source-identity.json
+  - tasks/alexander-dual-writes-vector-clock/exact-source-identity.json
   - registry/declared-surface-alexander-dual-writes-vector-clock-exact-config-v1.json
-  selected_gold_report: breadth-tasks/alexander-dual-writes-vector-clock/exact-source-identity.json
+  selected_gold_report: tasks/alexander-dual-writes-vector-clock/exact-source-identity.json
   selection_basis: committed_task_local_identity
 - task_id: armonik-task-processing-1
   status: generated_exact_dossier
@@ -50,19 +50,19 @@ tasks:
   status: generated_exact_dossier
   detail: exact committed contract, scope, artifact hashes, and bidirectional pass
   gold_reports:
-  - breadth-tasks/asyncio-lock-cancel-holder-bug/exact-source-identity.json
+  - tasks/asyncio-lock-cancel-holder-bug/exact-source-identity.json
   - registry/declared-surface-asyncio-lock-cancel-holder-exact-config-v1.json
   - registry/declared-surface-gold-probe-smallest10.json
-  selected_gold_report: breadth-tasks/asyncio-lock-cancel-holder-bug/exact-source-identity.json
+  selected_gold_report: tasks/asyncio-lock-cancel-holder-bug/exact-source-identity.json
   selection_basis: committed_task_local_identity
 - task_id: asyncio-lock-canceled-waiter-bug
   status: generated_exact_dossier
   detail: exact committed contract, scope, artifact hashes, and bidirectional pass
   gold_reports:
-  - breadth-tasks/asyncio-lock-canceled-waiter-bug/exact-source-identity.json
+  - tasks/asyncio-lock-canceled-waiter-bug/exact-source-identity.json
   - registry/declared-surface-asyncio-lock-canceled-waiter-exact-config-v1.json
   - registry/declared-surface-configured-spec-first10-v1.json
-  selected_gold_report: breadth-tasks/asyncio-lock-canceled-waiter-bug/exact-source-identity.json
+  selected_gold_report: tasks/asyncio-lock-canceled-waiter-bug/exact-source-identity.json
   selection_basis: committed_task_local_identity
 - task_id: asyncio-lock-canceled-waiter-fix
   status: generated_exact_dossier
@@ -142,24 +142,24 @@ tasks:
   status: generated_exact_dossier
   detail: exact committed contract, scope, artifact hashes, and bidirectional pass
   gold_reports:
-  - breadth-tasks/byzantine-paxos-vote-proof/exact-source-identity.json
-  selected_gold_report: breadth-tasks/byzantine-paxos-vote-proof/exact-source-identity.json
+  - tasks/byzantine-paxos-vote-proof/exact-source-identity.json
+  selected_gold_report: tasks/byzantine-paxos-vote-proof/exact-source-identity.json
   selection_basis: committed_task_local_identity
 - task_id: cactus-double-buffer
   status: generated_exact_dossier
   detail: exact committed contract, scope, artifact hashes, and bidirectional pass
   gold_reports:
-  - breadth-tasks/cactus-double-buffer/exact-source-identity.json
-  selected_gold_report: breadth-tasks/cactus-double-buffer/exact-source-identity.json
+  - tasks/cactus-double-buffer/exact-source-identity.json
+  selected_gold_report: tasks/cactus-double-buffer/exact-source-identity.json
   selection_basis: committed_task_local_identity
 - task_id: ccf-multi-node-consistency
   status: generated_exact_dossier
   detail: exact committed contract, scope, artifact hashes, and bidirectional pass
   gold_reports:
-  - breadth-tasks/ccf-multi-node-consistency/exact-source-identity.json
+  - tasks/ccf-multi-node-consistency/exact-source-identity.json
   - registry/declared-surface-ccf-multi-node-exact-config-v2.json
   - registry/declared-surface-configured-spec-first10-v1.json
-  selected_gold_report: breadth-tasks/ccf-multi-node-consistency/exact-source-identity.json
+  selected_gold_report: tasks/ccf-multi-node-consistency/exact-source-identity.json
   selection_basis: committed_task_local_identity
 - task_id: ccf-raft-model-checking
   status: missing_passing_gold_evidence
@@ -168,17 +168,17 @@ tasks:
   status: rejected_non_exact_evidence
   detail: 'ccf-single-node-consistency: committed contract differs from gold evidence'
   gold_reports:
-  - breadth-tasks/ccf-single-node-consistency/exact-source-identity.json
-  selected_gold_report: breadth-tasks/ccf-single-node-consistency/exact-source-identity.json
+  - tasks/ccf-single-node-consistency/exact-source-identity.json
+  selected_gold_report: tasks/ccf-single-node-consistency/exact-source-identity.json
   selection_basis: committed_task_local_identity
 - task_id: cf1s-one-step-crash-consensus
   status: generated_exact_dossier
   detail: exact committed contract, scope, artifact hashes, and bidirectional pass
   gold_reports:
-  - breadth-tasks/cf1s-one-step-crash-consensus/exact-source-identity.json
+  - tasks/cf1s-one-step-crash-consensus/exact-source-identity.json
   - registry/declared-surface-cf1s-one-step-crash-consensus-exact-config-v2.json
   - registry/declared-surface-cf1s-timeout120-v1.json
-  selected_gold_report: breadth-tasks/cf1s-one-step-crash-consensus/exact-source-identity.json
+  selected_gold_report: tasks/cf1s-one-step-crash-consensus/exact-source-identity.json
   selection_basis: committed_task_local_identity
 - task_id: chameneos-concurrency-game
   status: missing_passing_gold_evidence
@@ -331,10 +331,10 @@ tasks:
   status: generated_exact_dossier
   detail: exact committed contract, scope, artifact hashes, and bidirectional pass
   gold_reports:
-  - breadth-tasks/kame-chunk-recycle-microscopic/exact-source-identity.json
+  - tasks/kame-chunk-recycle-microscopic/exact-source-identity.json
   - registry/declared-surface-gold-probe-smallest10-v5.json
   - registry/declared-surface-kame-chunk-recycle-exact-config-v1.json
-  selected_gold_report: breadth-tasks/kame-chunk-recycle-microscopic/exact-source-identity.json
+  selected_gold_report: tasks/kame-chunk-recycle-microscopic/exact-source-identity.json
   selection_basis: committed_task_local_identity
 - task_id: kame-orphan-chain-adoption
   status: generated_exact_dossier
@@ -348,10 +348,10 @@ tasks:
   status: generated_exact_dossier
   detail: exact committed contract, scope, artifact hashes, and bidirectional pass
   gold_reports:
-  - breadth-tasks/kame-separate-counts-orphan-chain/exact-source-identity.json
+  - tasks/kame-separate-counts-orphan-chain/exact-source-identity.json
   - registry/declared-surface-gold-probe-smallest10-v3.json
   - registry/declared-surface-kame-separate-counts-orphan-chain-exact-config-v1.json
-  selected_gold_report: breadth-tasks/kame-separate-counts-orphan-chain/exact-source-identity.json
+  selected_gold_report: tasks/kame-separate-counts-orphan-chain/exact-source-identity.json
   selection_basis: committed_task_local_identity
 - task_id: kame-thread-epoch-seqlock-reclamation
   status: generated_exact_dossier
@@ -391,9 +391,9 @@ tasks:
   status: generated_exact_dossier
   detail: exact committed contract, scope, artifact hashes, and bidirectional pass
   gold_reports:
-  - breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/exact-source-identity.json
+  - tasks/minimalstdlib-lockfree-skiplist-reclamation/exact-source-identity.json
   - registry/declared-surface-minimalstdlib-skiplist-exact-config-v1.json
-  selected_gold_report: breadth-tasks/minimalstdlib-lockfree-skiplist-reclamation/exact-source-identity.json
+  selected_gold_report: tasks/minimalstdlib-lockfree-skiplist-reclamation/exact-source-identity.json
   selection_basis: committed_task_local_identity
 - task_id: mongodb-range-deletion-secondary-safety
   status: generated_exact_dossier
@@ -492,10 +492,10 @@ tasks:
   status: generated_exact_dossier
   detail: exact committed contract, scope, artifact hashes, and bidirectional pass
   gold_reports:
-  - breadth-tasks/phantom-read-copy-update-memory-safety/exact-source-identity.json
+  - tasks/phantom-read-copy-update-memory-safety/exact-source-identity.json
   - registry/declared-surface-phantom-rcu-pluscal-v1.json
   - registry/declared-surface-phantom-rcu-pluscal-v2.json
-  selected_gold_report: breadth-tasks/phantom-read-copy-update-memory-safety/exact-source-identity.json
+  selected_gold_report: tasks/phantom-read-copy-update-memory-safety/exact-source-identity.json
   selection_basis: committed_task_local_identity
 - task_id: pingcap-distributed-transaction
   status: generated_exact_dossier
@@ -509,20 +509,20 @@ tasks:
   status: generated_exact_dossier
   detail: exact committed contract, scope, artifact hashes, and bidirectional pass
   gold_reports:
-  - breadth-tasks/poison-pill-blocking-queue/exact-source-identity.json
+  - tasks/poison-pill-blocking-queue/exact-source-identity.json
   - registry/declared-surface-configured-spec-first10-v1.json
   - registry/declared-surface-poison-pill-exact-config-v2.json
-  selected_gold_report: breadth-tasks/poison-pill-blocking-queue/exact-source-identity.json
+  selected_gold_report: tasks/poison-pill-blocking-queue/exact-source-identity.json
   selection_basis: committed_task_local_identity
 - task_id: practical-smr-multipaxos
   status: generated_exact_dossier
   detail: exact committed contract, scope, artifact hashes, and bidirectional pass
   gold_reports:
-  - breadth-tasks/practical-smr-multipaxos/exact-source-identity.json
+  - tasks/practical-smr-multipaxos/exact-source-identity.json
   - registry/declared-surface-practical-smr-multipaxos-exact-config-v2.json
   - registry/declared-surface-practical-smr-multipaxos-exact-config-v3.json
   - registry/declared-surface-upstream-small-multipaxos-timeout120-v1.json
-  selected_gold_report: breadth-tasks/practical-smr-multipaxos/exact-source-identity.json
+  selected_gold_report: tasks/practical-smr-multipaxos/exact-source-identity.json
   selection_basis: committed_task_local_identity
 - task_id: readers-writers-lock
   status: generated_exact_dossier
@@ -573,10 +573,10 @@ tasks:
   status: generated_exact_dossier
   detail: exact committed contract, scope, artifact hashes, and bidirectional pass
   gold_reports:
-  - breadth-tasks/scalecube-static-lease-election/exact-source-identity.json
+  - tasks/scalecube-static-lease-election/exact-source-identity.json
   - registry/declared-surface-scalecube-static-lease-exact-config-v1.json
   - registry/declared-surface-scalecube-v1.json
-  selected_gold_report: breadth-tasks/scalecube-static-lease-election/exact-source-identity.json
+  selected_gold_report: tasks/scalecube-static-lease-election/exact-source-identity.json
   selection_basis: committed_task_local_identity
 - task_id: scalene-lock-queue-topology
   status: missing_passing_gold_evidence
@@ -595,8 +595,8 @@ tasks:
   status: rejected_non_exact_evidence
   detail: 'serverbox-task-scheduler: committed contract differs from gold evidence'
   gold_reports:
-  - breadth-tasks/serverbox-task-scheduler/exact-source-identity.json
-  selected_gold_report: breadth-tasks/serverbox-task-scheduler/exact-source-identity.json
+  - tasks/serverbox-task-scheduler/exact-source-identity.json
+  selected_gold_report: tasks/serverbox-task-scheduler/exact-source-identity.json
   selection_basis: committed_task_local_identity
 - task_id: simple-resource-allocator
   status: generated_exact_dossier
@@ -658,10 +658,10 @@ tasks:
   status: generated_exact_dossier
   detail: exact committed contract, scope, artifact hashes, and bidirectional pass
   gold_reports:
-  - breadth-tasks/synchronous-termination-abstraction/exact-source-identity.json
+  - tasks/synchronous-termination-abstraction/exact-source-identity.json
   - registry/declared-surface-gold-probe-smallest10.json
   - registry/declared-surface-synchronous-termination-abstraction-exact-config-v1.json
-  selected_gold_report: breadth-tasks/synchronous-termination-abstraction/exact-source-identity.json
+  selected_gold_report: tasks/synchronous-termination-abstraction/exact-source-identity.json
   selection_basis: committed_task_local_identity
 - task_id: synchronous-termination-apalache-instance
   status: generated_exact_dossier
@@ -690,15 +690,15 @@ tasks:
   status: rejected_non_exact_evidence
   detail: 'gold record does not bind contract fields: module_name, constants, variables'
   gold_reports:
-  - breadth-tasks/tlaplus-nano-blockchain-small/exact-source-identity.json
-  selected_gold_report: breadth-tasks/tlaplus-nano-blockchain-small/exact-source-identity.json
+  - tasks/tlaplus-nano-blockchain-small/exact-source-identity.json
+  selected_gold_report: tasks/tlaplus-nano-blockchain-small/exact-source-identity.json
   selection_basis: committed_task_local_identity
 - task_id: turso-sqlite-wal-transactions
   status: generated_exact_dossier
   detail: exact committed contract, scope, artifact hashes, and bidirectional pass
   gold_reports:
-  - breadth-tasks/turso-sqlite-wal-transactions/exact-source-identity.json
-  selected_gold_report: breadth-tasks/turso-sqlite-wal-transactions/exact-source-identity.json
+  - tasks/turso-sqlite-wal-transactions/exact-source-identity.json
+  selected_gold_report: tasks/turso-sqlite-wal-transactions/exact-source-identity.json
   selection_basis: committed_task_local_identity
 - task_id: two-phase-commit-protocol
   status: generated_exact_dossier
@@ -711,8 +711,8 @@ tasks:
   status: rejected_non_exact_evidence
   detail: 'ubisoft-task-scheduler: committed contract differs from gold evidence'
   gold_reports:
-  - breadth-tasks/ubisoft-task-scheduler/exact-source-identity.json
-  selected_gold_report: breadth-tasks/ubisoft-task-scheduler/exact-source-identity.json
+  - tasks/ubisoft-task-scheduler/exact-source-identity.json
+  selected_gold_report: tasks/ubisoft-task-scheduler/exact-source-identity.json
   selection_basis: committed_task_local_identity
 - task_id: venice-leapfrog-divergence-detection
   status: generated_exact_dossier

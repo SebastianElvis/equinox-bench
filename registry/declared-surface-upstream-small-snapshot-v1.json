@@ -25,14 +25,14 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "42938dcf2aeaa977bad5ff95b130d3d10e350d248f468371382f3468641df7c9",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": "high_confidence_declared_surface",
     "count": 1,
     "exclude_report": null,
     "exclude_report_sha256": null,
     "excluded_task_ids": [],
     "frozen_input": "registry/upstream-smaller-config-audit-v1.json",
-    "frozen_input_sha256": "14d1d218928fb4270717b9ed1d155d5a6298c3737c5ae56559abec1b67bc2194",
+    "frozen_input_sha256": "22012a29cec2d5c2ca6d5e347e20f28c2beed40e399c04f2f885b12ff11218c8",
     "frozen_task_ids": [
       "snapshot-isolation-key-value-store"
     ],
@@ -65,7 +65,7 @@
             "config_text": "Key = {k1, k2}",
             "declaration_line": 10,
             "declaration_module": "KeyValueStore",
-            "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "declaration_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
             "declaration_text": "CONSTANTS   Key,            \\* The set of all keys.",
             "kind": "directly_extended_constant",
             "name": "Key"
@@ -76,7 +76,7 @@
             "config_text": "NoVal = NoVal",
             "declaration_line": 19,
             "declaration_module": "KeyValueStore",
-            "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "declaration_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
             "declaration_text": "NoVal ==    \\* Choose something to represent the absence of a value.",
             "kind": "exported_nullary_operator_override",
             "name": "NoVal",
@@ -89,7 +89,7 @@
             "config_text": "TxId = {t1, t2, t3}",
             "declaration_line": 10,
             "declaration_module": "KeyValueStore",
-            "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "declaration_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
             "declaration_text": "CONSTANTS   Key,            \\* The set of all keys.",
             "kind": "directly_extended_constant",
             "name": "TxId"
@@ -100,7 +100,7 @@
             "config_text": "Val = {v1, v2}",
             "declaration_line": 10,
             "declaration_module": "KeyValueStore",
-            "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "declaration_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
             "declaration_text": "CONSTANTS   Key,            \\* The set of all keys.",
             "kind": "directly_extended_constant",
             "name": "Val"
@@ -109,7 +109,7 @@
             "assigned_value": "missed",
             "declaration_line": 13,
             "declaration_module": "KeyValueStore",
-            "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "declaration_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
             "declaration_text": "VARIABLES   store,          \\* A data store mapping keys to values.",
             "kind": "directly_extended_variable",
             "name": "missed"
@@ -118,7 +118,7 @@
             "assigned_value": "snapshotStore",
             "declaration_line": 13,
             "declaration_module": "KeyValueStore",
-            "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "declaration_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
             "declaration_text": "VARIABLES   store,          \\* A data store mapping keys to values.",
             "kind": "directly_extended_variable",
             "name": "snapshotStore"
@@ -127,7 +127,7 @@
             "assigned_value": "store",
             "declaration_line": 13,
             "declaration_module": "KeyValueStore",
-            "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "declaration_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
             "declaration_text": "VARIABLES   store,          \\* A data store mapping keys to values.",
             "kind": "directly_extended_variable",
             "name": "store"
@@ -136,7 +136,7 @@
             "assigned_value": "tx",
             "declaration_line": 13,
             "declaration_module": "KeyValueStore",
-            "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "declaration_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
             "declaration_text": "VARIABLES   store,          \\* A data store mapping keys to values.",
             "kind": "directly_extended_variable",
             "name": "tx"
@@ -145,7 +145,7 @@
             "assigned_value": "written",
             "declaration_line": 13,
             "declaration_module": "KeyValueStore",
-            "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "declaration_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
             "declaration_text": "VARIABLES   store,          \\* A data store mapping keys to values.",
             "kind": "directly_extended_variable",
             "name": "written"
@@ -156,7 +156,7 @@
         "direct_local_modules": [
           {
             "module": "KeyValueStore",
-            "source_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "source_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
             "source_sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07"
           }
         ],
@@ -164,28 +164,28 @@
         "reachable_extends_modules": [
           {
             "module": "MCKVS",
-            "source_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla",
+            "source_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla",
             "source_sha256": "4d66a40abeb29558b473770b736dc1bd16c841d9ac847b4644b36cd47d8c8962"
           },
           {
             "module": "KeyValueStore",
-            "source_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "source_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
             "source_sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "KeyValueStore",
-            "source_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "source_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
             "source_sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07"
           },
           {
             "module": "MCKVS",
-            "source_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla",
+            "source_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla",
             "source_sha256": "4d66a40abeb29558b473770b736dc1bd16c841d9ac847b4644b36cd47d8c8962"
           }
         ],
-        "source_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla",
+        "source_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla",
         "source_sha256": "4d66a40abeb29558b473770b736dc1bd16c841d9ac847b4644b36cd47d8c8962"
       },
       "config_local_path": "upstream/specifications/KeyValueStore/MCKVSSafetySmall.cfg",
@@ -258,20 +258,20 @@
       },
       "init_next_operator_evidence": {
         "manifest": {
-          "path": "breadth-tasks/snapshot-isolation-key-value-store/breadth-task.yaml",
-          "sha256": "7d871f705bed26f162f1250037c79254c2b8f8b0353cd88ae656d4a8c050c4ae"
+          "path": "tasks/snapshot-isolation-key-value-store/task.yaml",
+          "sha256": "2f3b04cf3eeb1b75a1368849356405c8511f618ea112932d58398c54ada5f246"
         },
         "mode": "source_grounded_sany_operator_export_v1",
         "module_closure": [
           {
             "bytes": 5241,
-            "local_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+            "local_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
             "module": "KeyValueStore",
             "sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07"
           },
           {
             "bytes": 92,
-            "local_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla",
+            "local_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla",
             "module": "MCKVS",
             "sha256": "4d66a40abeb29558b473770b736dc1bd16c841d9ac847b4644b36cd47d8c8962"
           }
@@ -301,7 +301,7 @@
         },
         "root": {
           "module": "MCKVS",
-          "source_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla",
+          "source_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla",
           "source_sha256": "4d66a40abeb29558b473770b736dc1bd16c841d9ac847b4644b36cd47d8c8962"
         },
         "state_variables": {
@@ -309,7 +309,7 @@
             {
               "declaration_line": 13,
               "declaration_module": "KeyValueStore",
-              "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+              "declaration_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
               "declaration_sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07",
               "declaration_text": "VARIABLES   store,          \\* A data store mapping keys to values.",
               "export_path": [
@@ -324,7 +324,7 @@
             {
               "declaration_line": 13,
               "declaration_module": "KeyValueStore",
-              "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+              "declaration_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
               "declaration_sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07",
               "declaration_text": "VARIABLES   store,          \\* A data store mapping keys to values.",
               "export_path": [
@@ -339,7 +339,7 @@
             {
               "declaration_line": 13,
               "declaration_module": "KeyValueStore",
-              "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+              "declaration_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
               "declaration_sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07",
               "declaration_text": "VARIABLES   store,          \\* A data store mapping keys to values.",
               "export_path": [
@@ -354,7 +354,7 @@
             {
               "declaration_line": 13,
               "declaration_module": "KeyValueStore",
-              "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+              "declaration_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
               "declaration_sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07",
               "declaration_text": "VARIABLES   store,          \\* A data store mapping keys to values.",
               "export_path": [
@@ -369,7 +369,7 @@
             {
               "declaration_line": 13,
               "declaration_module": "KeyValueStore",
-              "declaration_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
+              "declaration_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/KeyValueStore.tla",
               "declaration_sha256": "0306e7659212ef214fdb40012f1f24a78b25669292a80127c815da5eec466b07",
               "declaration_text": "VARIABLES   store,          \\* A data store mapping keys to values.",
               "export_path": [
@@ -396,14 +396,14 @@
           "sany_class": "tla2sany.SANY"
         }
       },
-      "manifest_path": "breadth-tasks/snapshot-isolation-key-value-store/breadth-task.yaml",
+      "manifest_path": "tasks/snapshot-isolation-key-value-store/task.yaml",
       "module_name": "MCKVS",
       "nullary_operator_overrides": {
         "NoVal": "NoVal"
       },
       "official_pass": null,
       "operator_export_candidate_rank": 2,
-      "package_path": "breadth-tasks/snapshot-isolation-key-value-store",
+      "package_path": "tasks/snapshot-isolation-key-value-store",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n    Key = {k1, k2}\n    Val = {v1, v2}\n    TxId = {t1, t2, t3}\n    NoVal = NoVal",
@@ -416,7 +416,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 92,
-      "source_path": "breadth-tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla",
+      "source_path": "tasks/snapshot-isolation-key-value-store/upstream/specifications/KeyValueStore/MCKVS.tla",
       "source_sha256": "4d66a40abeb29558b473770b736dc1bd16c841d9ac847b4644b36cd47d8c8962",
       "task_id": "snapshot-isolation-key-value-store",
       "toolchain": {

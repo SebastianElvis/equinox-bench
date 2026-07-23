@@ -38,14 +38,16 @@ def test_selects_one_task_and_exposes_independent_states() -> None:
     assert compact["official_eligible"] is False
 
 
-def test_replacement_filter_is_empty_for_final_slate() -> None:
+def test_replacement_filter_returns_open_scored_slate_slot() -> None:
     module = _module()
     records = module.select_records(_registry(), needs_replacement=True)
 
-    assert records == []
+    assert [record["task_id"] for record in records] == [
+        "phantom-read-copy-update-memory-safety"
+    ]
     table = module.render_table(records)
     assert "task_id" in table
-    assert table.count("\n") == 2
+    assert table.count("\n") == 3
 
 
 @pytest.mark.parametrize(

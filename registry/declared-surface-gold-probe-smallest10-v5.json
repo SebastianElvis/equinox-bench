@@ -264,7 +264,7 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "1e6ecfe5e97f58b5efc3dda210cdf33b70fb5bf130b70491d1bfe7b60b4b8edc",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": "high_confidence_declared_surface",
     "count": 10,
     "exclude_report": null,
@@ -272,19 +272,19 @@
     "exclude_reports": [
       {
         "path": "registry/declared-surface-gold-probe-smallest10.json",
-        "sha256": "e8cc1e767f2872f24f30590ca9bf971b1b101a1f4842ed3921a5486f0186f743"
+        "sha256": "1efb3ba3f5d48da80c35691d29dfddec794e07ba23f87323e94ebe71389e3088"
       },
       {
         "path": "registry/declared-surface-gold-probe-smallest10-v2.json",
-        "sha256": "c45d586820d3017fd5b7c8b9936894ad2a2c1d7915f49d500a22de33dcea1965"
+        "sha256": "c99f9f66fea2383fb551ed17c928a33450493755ae6bd34ec89e4e508aae48fe"
       },
       {
         "path": "registry/declared-surface-gold-probe-smallest10-v3.json",
-        "sha256": "0ba30c70ec739ccd01764c5c78fcf5041608f2107a252e08c6eeeff84c58a942"
+        "sha256": "c65f17d72b635fbb6b6ea737d069772064a32b686b354006b6e4d6ed882ed378"
       },
       {
         "path": "registry/declared-surface-gold-probe-smallest10-v4.json",
-        "sha256": "c4378bce6fdbb36ce1b4930fb0696187e88444d729f1a54cda0f4ff6a7676a1f"
+        "sha256": "6706e9296bafac50eea18240e9df233d6691b6a6bd59bc47824ee34948f9e2b4"
       }
     ],
     "excluded_task_ids": [
@@ -402,10 +402,10 @@
         "source_sha256": "57b59fd434155053a62df56a4c95a327793fbbcf8cb69cdc72d135154c5836dd",
         "to": "Solution"
       },
-      "manifest_path": "breadth-tasks/cartesi-optimistic-batch-recovery/breadth-task.yaml",
+      "manifest_path": "tasks/cartesi-optimistic-batch-recovery/task.yaml",
       "module_name": "optimistic",
       "official_pass": null,
-      "package_path": "breadth-tasks/cartesi-optimistic-batch-recovery",
+      "package_path": "tasks/cartesi-optimistic-batch-recovery",
       "scope": {
         "constants_only": "CONSTANTS\n    MaxBatchIndex = 6\n    MaxSafeBlock = 7\n    MAX_WAIT_BLOCKS = 2",
         "constants_only_sha256": "c86c190f97fb43bd5ca40410b36cf9ec6486bdfb837d6d3a2bdbe9fcdf0bf111",
@@ -417,7 +417,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 18320,
-      "source_path": "breadth-tasks/cartesi-optimistic-batch-recovery/upstream/docs/recovery/history/optimistic.tla",
+      "source_path": "tasks/cartesi-optimistic-batch-recovery/upstream/docs/recovery/history/optimistic.tla",
       "source_sha256": "57b59fd434155053a62df56a4c95a327793fbbcf8cb69cdc72d135154c5836dd",
       "task_id": "cartesi-optimistic-batch-recovery",
       "toolchain": {
@@ -460,10 +460,10 @@
         "source_sha256": "22e517abe23f054b5755ec05336f33fbe88e0c09241282535da7666600e0b3b6",
         "to": "Solution"
       },
-      "manifest_path": "breadth-tasks/pingcap-collapse-rollbacks/breadth-task.yaml",
+      "manifest_path": "tasks/pingcap-collapse-rollbacks/task.yaml",
       "module_name": "CollapseRollbacks",
       "official_pass": null,
-      "package_path": "breadth-tasks/pingcap-collapse-rollbacks",
+      "package_path": "tasks/pingcap-collapse-rollbacks",
       "scope": {
         "constants_only": "CONSTANT\n  c1 = c1\n  c2 = c2\n  c3 = c3\n  KEY <- Key\n  CLIENT <- Client\n  CLIENT_PRIMARY_KEY <- ClientPrimaryKey",
         "constants_only_sha256": "4f5f917549226502e71c9a88d018b20ededdc7b8fd99f8b38ddc10cda6cbcd15",
@@ -475,7 +475,7 @@
       "semantic_equivalence_assessed": null,
       "semantic_pass": null,
       "source_bytes": 18605,
-      "source_path": "breadth-tasks/pingcap-collapse-rollbacks/upstream/CollapseRollbacks/CollapseRollbacks.tla",
+      "source_path": "tasks/pingcap-collapse-rollbacks/upstream/CollapseRollbacks/CollapseRollbacks.tla",
       "source_sha256": "22e517abe23f054b5755ec05336f33fbe88e0c09241282535da7666600e0b3b6",
       "task_id": "pingcap-collapse-rollbacks",
       "toolchain": null,
@@ -531,10 +531,10 @@
         "source_sha256": "55c847ae88b1f317b4a9f0de52c6c510367a62d3370a9bb41e21f5ad00e855c4",
         "to": "Solution"
       },
-      "manifest_path": "breadth-tasks/azure-engine-reclamation-recovery/breadth-task.yaml",
+      "manifest_path": "tasks/azure-engine-reclamation-recovery/task.yaml",
       "module_name": "EngineReclamation",
       "official_pass": null,
-      "package_path": "breadth-tasks/azure-engine-reclamation-recovery",
+      "package_path": "tasks/azure-engine-reclamation-recovery",
       "scope": {
         "constants_only": "CONSTANTS\n  Key          = {k1, k2}\n  LBA          = {l1, l2, l3}\n  Reader       = {rd1, rd2}\n  MaxTxn       = 3\n  MaxSnapshots = 2\n  NONE         = NONE",
         "constants_only_sha256": "c4a0d482571474c92f3a96619f4be3e4eb5675cb45a449cac4bfb383f19ffa88",
@@ -546,7 +546,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 19034,
-      "source_path": "breadth-tasks/azure-engine-reclamation-recovery/upstream/cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.tla",
+      "source_path": "tasks/azure-engine-reclamation-recovery/upstream/cmd/unbounded-storage/models/engine-reclamation/EngineReclamation.tla",
       "source_sha256": "55c847ae88b1f317b4a9f0de52c6c510367a62d3370a9bb41e21f5ad00e855c4",
       "task_id": "azure-engine-reclamation-recovery",
       "toolchain": {
@@ -606,10 +606,10 @@
         "source_sha256": "17ac12408d2058ae80353b1776aa8b96857fabec15184483fddf851cb9a04ca6",
         "to": "Solution"
       },
-      "manifest_path": "breadth-tasks/kame-thread-epoch-seqlock-reclamation/breadth-task.yaml",
+      "manifest_path": "tasks/kame-thread-epoch-seqlock-reclamation/task.yaml",
       "module_name": "ChunkRecycle_threadepoch",
       "official_pass": null,
-      "package_path": "breadth-tasks/kame-thread-epoch-seqlock-reclamation",
+      "package_path": "tasks/kame-thread-epoch-seqlock-reclamation",
       "scope": {
         "constants_only": "CONSTANTS\n    Threads = {1, 2}\n    NumUnits = 2\n    MaxLocalEpoch = 5\n    AllowWrap = FALSE\n    SinglePayout = FALSE\n    Null = Null",
         "constants_only_sha256": "dcece7ba3825ae2c16248ec7044f7a9b83b0b9748a1e805ed13c58c1c070fb95",
@@ -621,7 +621,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 20864,
-      "source_path": "breadth-tasks/kame-thread-epoch-seqlock-reclamation/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_threadepoch.tla",
+      "source_path": "tasks/kame-thread-epoch-seqlock-reclamation/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_threadepoch.tla",
       "source_sha256": "17ac12408d2058ae80353b1776aa8b96857fabec15184483fddf851cb9a04ca6",
       "task_id": "kame-thread-epoch-seqlock-reclamation",
       "toolchain": {
@@ -688,10 +688,10 @@
         "source_sha256": "8cad8e2b618abcb3bf8a70398b3a4b3731c7c7c68ab02e625c336b879b07710f",
         "to": "Solution"
       },
-      "manifest_path": "breadth-tasks/kame-chunk-recycle-microscopic/breadth-task.yaml",
+      "manifest_path": "tasks/kame-chunk-recycle-microscopic/task.yaml",
       "module_name": "ChunkRecycle_microscopic",
       "official_pass": null,
-      "package_path": "breadth-tasks/kame-chunk-recycle-microscopic",
+      "package_path": "tasks/kame-chunk-recycle-microscopic",
       "scope": {
         "constants_only": "CONSTANTS\n    Threads = {1, 2}\n    NumUnits = 2\n    MaxGen = 3\n    FreeBeforeLookup = TRUE\n    SinglePayout = FALSE\n    Null = Null",
         "constants_only_sha256": "f9bf7f4ae6c20fd7e3f44cd03412473523c92ecef2e915ba72df6dcd073e5a6a",
@@ -703,7 +703,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 22778,
-      "source_path": "breadth-tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla",
+      "source_path": "tasks/kame-chunk-recycle-microscopic/upstream/kamepoolalloc/tests/tlaplus/ChunkRecycle_microscopic.tla",
       "source_sha256": "8cad8e2b618abcb3bf8a70398b3a4b3731c7c7c68ab02e625c336b879b07710f",
       "task_id": "kame-chunk-recycle-microscopic",
       "toolchain": {
@@ -777,10 +777,10 @@
         "source_sha256": "4ee3787fd2ef7441574adb4820d7f59770d5dd3bde6967ce5fcc889af1affd33",
         "to": "Solution"
       },
-      "manifest_path": "breadth-tasks/dfinity-people-parties/breadth-task.yaml",
+      "manifest_path": "tasks/dfinity-people-parties/task.yaml",
       "module_name": "Connections",
       "official_pass": null,
-      "package_path": "breadth-tasks/dfinity-people-parties",
+      "package_path": "tasks/dfinity-people-parties",
       "scope": {
         "constants_only": "",
         "constants_only_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -792,7 +792,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 23040,
-      "source_path": "breadth-tasks/dfinity-people-parties/upstream/tla/people-parties/Connections.tla",
+      "source_path": "tasks/dfinity-people-parties/upstream/tla/people-parties/Connections.tla",
       "source_sha256": "4ee3787fd2ef7441574adb4820d7f59770d5dd3bde6967ce5fcc889af1affd33",
       "task_id": "dfinity-people-parties",
       "toolchain": {
@@ -841,10 +841,10 @@
         "source_sha256": "f5baad3195455e39965e4e80b7e75a586b2c2c9a464125c46b5cb639e5c786b3",
         "to": "Solution"
       },
-      "manifest_path": "breadth-tasks/flexible-raft/breadth-task.yaml",
+      "manifest_path": "tasks/flexible-raft/task.yaml",
       "module_name": "FlexibleRaft",
       "official_pass": null,
-      "package_path": "breadth-tasks/flexible-raft",
+      "package_path": "tasks/flexible-raft",
       "scope": {
         "constants_only": "CONSTANTS\n    n1 = n1\n    n2 = n2\n    n3 = n3\n    n4 = n4\n    n5 = n5\n    v1 = v1\n    v2 = v2\n    Server = { n1, n2, n3, n4, n5}\n    ElectionQuorumSize = 3\n    ReplicationQuorumSize = 4\n    Value = { v1, v2 }\n    Follower = Follower\n    Candidate = Candidate\n    Leader = Leader\n    Nil = Nil\n    RequestVoteRequest = RequestVoteRequest\n    RequestVoteResponse = RequestVoteResponse\n    AppendEntriesRequest = AppendEntriesRequest\n    AppendEntriesResponse = AppendEntriesResponse\n    EqualTerm = EqualTerm\n    LessOrEqualTerm = LessOrEqualTerm\n    MaxElections = 2\n    MaxRestarts = 0",
         "constants_only_sha256": "b1e66fd482972459da592662a8f850513475b768153f3d387a25f5f3d958c534",
@@ -856,7 +856,7 @@
       "semantic_equivalence_assessed": null,
       "semantic_pass": null,
       "source_bytes": 23393,
-      "source_path": "breadth-tasks/flexible-raft/upstream/specifications/flexible-raft/FlexibleRaft.tla",
+      "source_path": "tasks/flexible-raft/upstream/specifications/flexible-raft/FlexibleRaft.tla",
       "source_sha256": "f5baad3195455e39965e4e80b7e75a586b2c2c9a464125c46b5cb639e5c786b3",
       "task_id": "flexible-raft",
       "toolchain": null,
@@ -909,10 +909,10 @@
         "source_sha256": "f8d9c09f1bedc563e38eff5aa238496ab96cbd56ecc7dced58c387ab7d21aad9",
         "to": "Solution"
       },
-      "manifest_path": "breadth-tasks/pull-raft/breadth-task.yaml",
+      "manifest_path": "tasks/pull-raft/task.yaml",
       "module_name": "PullRaft",
       "official_pass": null,
-      "package_path": "breadth-tasks/pull-raft",
+      "package_path": "tasks/pull-raft",
       "scope": {
         "constants_only": "CONSTANTS\n    n1 = n1\n    n2 = n2\n    n3 = n3\n    v1 = v1\n    Server = { n1, n2, n3}\n    Value = { v1, v2 }\n    Follower = Follower\n    Candidate = Candidate\n    Leader = Leader\n    Nil = Nil\n    RequestVoteRequest = RequestVoteRequest\n    RequestVoteResponse = RequestVoteResponse\n    PullEntriesRequest = PullEntriesRequest\n    PullEntriesResponse = PullEntriesResponse\n    LeaderNotifyRequest = LeaderNotifyRequest\n    EqualTerm = EqualTerm\n    LessOrEqualTerm = LessOrEqualTerm\n    MaxElections = 2\n    MaxRestarts = 0",
         "constants_only_sha256": "fb389ed8e862206e525e17759020acbef305926553d82778815538fe6d45745c",
@@ -924,7 +924,7 @@
       "semantic_equivalence_assessed": null,
       "semantic_pass": null,
       "source_bytes": 25616,
-      "source_path": "breadth-tasks/pull-raft/upstream/specifications/pull-raft/PullRaft.tla",
+      "source_path": "tasks/pull-raft/upstream/specifications/pull-raft/PullRaft.tla",
       "source_sha256": "f8d9c09f1bedc563e38eff5aa238496ab96cbd56ecc7dced58c387ab7d21aad9",
       "task_id": "pull-raft",
       "toolchain": null,
@@ -979,10 +979,10 @@
         "source_sha256": "6aa01cc01ec2ada301fd0b259fe1274730831da6f364f8dfe63daf200db00aa6",
         "to": "Solution"
       },
-      "manifest_path": "breadth-tasks/azure-fabric-completion-recovery/breadth-task.yaml",
+      "manifest_path": "tasks/azure-fabric-completion-recovery/task.yaml",
       "module_name": "FabricCompletion",
       "official_pass": null,
-      "package_path": "breadth-tasks/azure-fabric-completion-recovery",
+      "package_path": "tasks/azure-fabric-completion-recovery",
       "scope": {
         "constants_only": "CONSTANTS\n  Ids         = {r1, r2, r3}\n  MaxInflight = 2\n  MaxOps      = 3",
         "constants_only_sha256": "8a44d85ef3d3547ae4ee69237d9743c2f8b5cd53113863e8e30ae6399612b6ac",
@@ -994,7 +994,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 28097,
-      "source_path": "breadth-tasks/azure-fabric-completion-recovery/upstream/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla",
+      "source_path": "tasks/azure-fabric-completion-recovery/upstream/cmd/unbounded-storage/models/fabric-completion/FabricCompletion.tla",
       "source_sha256": "6aa01cc01ec2ada301fd0b259fe1274730831da6f364f8dfe63daf200db00aa6",
       "task_id": "azure-fabric-completion-recovery",
       "toolchain": {
@@ -1040,10 +1040,10 @@
         "source_sha256": "be8a61139cb2ad3f99b1dbc379fa0deedc42c9da1e300dbb20e117bc2946cc63",
         "to": "Solution"
       },
-      "manifest_path": "breadth-tasks/ubisoft-task-scheduler/breadth-task.yaml",
+      "manifest_path": "tasks/ubisoft-task-scheduler/task.yaml",
       "module_name": "TaskScheduler",
       "official_pass": null,
-      "package_path": "breadth-tasks/ubisoft-task-scheduler",
+      "package_path": "tasks/ubisoft-task-scheduler",
       "scope": {
         "constants_only": "CONSTANTS\n\nExecTarget = 2\nNULL = NULL\n\nwid1 = wid1\nwid2 = wid2\nWorkerThreadIDs = {wid1, wid2}\n\nuid1 = uid1\nuid2 = uid2\nUserThreadIDs = {uid1, uid2}\n\ntid1 = tid1\ntid2 = tid2\nTaskIDs = {tid1, tid2}",
         "constants_only_sha256": "5db9125f3f8cab3ac9c28074d1fea16e39431ef5ea5a82e9d15d1d58d911ef51",
@@ -1055,7 +1055,7 @@
       "semantic_equivalence_assessed": null,
       "semantic_pass": null,
       "source_bytes": 30843,
-      "source_path": "breadth-tasks/ubisoft-task-scheduler/upstream/tla/TaskScheduler.tla",
+      "source_path": "tasks/ubisoft-task-scheduler/upstream/tla/TaskScheduler.tla",
       "source_sha256": "be8a61139cb2ad3f99b1dbc379fa0deedc42c9da1e300dbb20e117bc2946cc63",
       "task_id": "ubisoft-task-scheduler",
       "toolchain": null,

@@ -26,7 +26,7 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "734218e71be012fdc3c29699784a618800bfd6d9ad07dc255edc88849501a134",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": null,
     "count": 2,
     "exclude_report": null,
@@ -69,7 +69,7 @@
             "config_text": "Commands = {x}",
             "declaration_line": 26,
             "declaration_module": "SP",
-            "declaration_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+            "declaration_path": "tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
             "declaration_text": "CONSTANTS",
             "kind": "directly_extended_constant",
             "name": "Commands"
@@ -80,7 +80,7 @@
             "config_text": "Gamma = 2",
             "declaration_line": 26,
             "declaration_module": "SP",
-            "declaration_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+            "declaration_path": "tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
             "declaration_text": "CONSTANTS",
             "kind": "directly_extended_constant",
             "name": "Gamma"
@@ -91,7 +91,7 @@
             "config_text": "Null = Null",
             "declaration_line": 26,
             "declaration_module": "SP",
-            "declaration_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+            "declaration_path": "tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
             "declaration_text": "CONSTANTS",
             "kind": "directly_extended_constant",
             "name": "Null"
@@ -102,7 +102,7 @@
             "config_text": "Proposers = {i, j}",
             "declaration_line": 26,
             "declaration_module": "SP",
-            "declaration_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+            "declaration_path": "tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
             "declaration_text": "CONSTANTS",
             "kind": "directly_extended_constant",
             "name": "Proposers"
@@ -116,7 +116,7 @@
               "kind": "reachable_operator_definition",
               "module": "SP",
               "source_line": 46,
-              "source_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+              "source_path": "tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
               "source_text": "Slots == Nat        \\* override with a finite set when model checking"
             },
             "name": "Slots",
@@ -125,7 +125,7 @@
             "target_expression": "1..MaxSlot",
             "target_line": 12,
             "target_module": "SPSafe",
-            "target_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SPSafe.tla",
+            "target_path": "tasks/spanning-privilege-multivalue-safety/upstream/SPSafe.tla",
             "target_text": "FiniteSlots == 1..MaxSlot"
           },
           {
@@ -137,7 +137,7 @@
               "kind": "reachable_operator_definition",
               "module": "SP",
               "source_line": 47,
-              "source_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+              "source_path": "tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
               "source_text": "Thetas == Nat       \\* override with a finite set when model checking"
             },
             "name": "Thetas",
@@ -146,14 +146,14 @@
             "target_expression": "1..MaxTheta",
             "target_line": 15,
             "target_module": "SPSafe",
-            "target_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SPSafe.tla",
+            "target_path": "tasks/spanning-privilege-multivalue-safety/upstream/SPSafe.tla",
             "target_text": "FiniteThetas  == 1..MaxTheta"
           },
           {
             "assigned_value": "committed",
             "declaration_line": 34,
             "declaration_module": "SP",
-            "declaration_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+            "declaration_path": "tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "committed"
@@ -162,7 +162,7 @@
             "assigned_value": "lastChosen",
             "declaration_line": 34,
             "declaration_module": "SP",
-            "declaration_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+            "declaration_path": "tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "lastChosen"
@@ -171,7 +171,7 @@
             "assigned_value": "lastProposed",
             "declaration_line": 34,
             "declaration_module": "SP",
-            "declaration_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+            "declaration_path": "tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "lastProposed"
@@ -180,7 +180,7 @@
             "assigned_value": "proposals",
             "declaration_line": 34,
             "declaration_module": "SP",
-            "declaration_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+            "declaration_path": "tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "proposals"
@@ -189,7 +189,7 @@
             "assigned_value": "theta",
             "declaration_line": 34,
             "declaration_module": "SP",
-            "declaration_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+            "declaration_path": "tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "theta"
@@ -200,7 +200,7 @@
         "direct_local_modules": [
           {
             "module": "SP",
-            "source_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+            "source_path": "tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
             "source_sha256": "f3803ee072336cbe1837d4207b305da575b6520611caa851cd327abb394a1c2b"
           }
         ],
@@ -208,12 +208,12 @@
         "reachable_extends_modules": [
           {
             "module": "SPSafe",
-            "source_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SPSafe.tla",
+            "source_path": "tasks/spanning-privilege-multivalue-safety/upstream/SPSafe.tla",
             "source_sha256": "06d526d9cc6c98d57342fa62c2bc2603da46d4979e9fdd6be3fee4d853000941"
           },
           {
             "module": "SP",
-            "source_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+            "source_path": "tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
             "source_sha256": "f3803ee072336cbe1837d4207b305da575b6520611caa851cd327abb394a1c2b"
           }
         ],
@@ -223,14 +223,14 @@
               "kind": "EXTENDS",
               "module": "Integers",
               "owner_module": "SP",
-              "owner_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+              "owner_path": "tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
               "owner_sha256": "f3803ee072336cbe1837d4207b305da575b6520611caa851cd327abb394a1c2b"
             },
             {
               "kind": "EXTENDS",
               "module": "FiniteSets",
               "owner_module": "SP",
-              "owner_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+              "owner_path": "tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
               "owner_sha256": "f3803ee072336cbe1837d4207b305da575b6520611caa851cd327abb394a1c2b"
             }
           ],
@@ -247,22 +247,22 @@
               "parameters": []
             }
           ],
-          "source_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SPSafe.tla",
+          "source_path": "tasks/spanning-privilege-multivalue-safety/upstream/SPSafe.tla",
           "source_sha256": "06d526d9cc6c98d57342fa62c2bc2603da46d4979e9fdd6be3fee4d853000941"
         },
         "scanned_local_modules": [
           {
             "module": "SP",
-            "source_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+            "source_path": "tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
             "source_sha256": "f3803ee072336cbe1837d4207b305da575b6520611caa851cd327abb394a1c2b"
           },
           {
             "module": "SPSafe",
-            "source_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SPSafe.tla",
+            "source_path": "tasks/spanning-privilege-multivalue-safety/upstream/SPSafe.tla",
             "source_sha256": "06d526d9cc6c98d57342fa62c2bc2603da46d4979e9fdd6be3fee4d853000941"
           }
         ],
-        "source_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SPSafe.tla",
+        "source_path": "tasks/spanning-privilege-multivalue-safety/upstream/SPSafe.tla",
         "source_sha256": "06d526d9cc6c98d57342fa62c2bc2603da46d4979e9fdd6be3fee4d853000941"
       },
       "config_local_path": "upstream/SPSafe.cfg",
@@ -336,20 +336,20 @@
       "init_next_operator_evidence": {
         "configuration": null,
         "manifest": {
-          "path": "breadth-tasks/spanning-privilege-multivalue-safety/breadth-task.yaml",
-          "sha256": "9a914d34110a857bc166cefb994fc6b56c4df7eecce62c9f11f09cc9da6c32b1"
+          "path": "tasks/spanning-privilege-multivalue-safety/task.yaml",
+          "sha256": "826fc39754d1e88ace82a8141da09ea723cb7052d30fa00742d9d8d003330fe0"
         },
         "mode": "source_grounded_sany_operator_export_v1",
         "module_closure": [
           {
             "bytes": 25579,
-            "local_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+            "local_path": "tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
             "module": "SP",
             "sha256": "f3803ee072336cbe1837d4207b305da575b6520611caa851cd327abb394a1c2b"
           },
           {
             "bytes": 777,
-            "local_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SPSafe.tla",
+            "local_path": "tasks/spanning-privilege-multivalue-safety/upstream/SPSafe.tla",
             "module": "SPSafe",
             "sha256": "06d526d9cc6c98d57342fa62c2bc2603da46d4979e9fdd6be3fee4d853000941"
           }
@@ -379,7 +379,7 @@
         },
         "root": {
           "module": "SPSafe",
-          "source_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SPSafe.tla",
+          "source_path": "tasks/spanning-privilege-multivalue-safety/upstream/SPSafe.tla",
           "source_sha256": "06d526d9cc6c98d57342fa62c2bc2603da46d4979e9fdd6be3fee4d853000941"
         },
         "state_variables": {
@@ -387,7 +387,7 @@
             {
               "declaration_line": 34,
               "declaration_module": "SP",
-              "declaration_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+              "declaration_path": "tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
               "declaration_sha256": "f3803ee072336cbe1837d4207b305da575b6520611caa851cd327abb394a1c2b",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -402,7 +402,7 @@
             {
               "declaration_line": 34,
               "declaration_module": "SP",
-              "declaration_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+              "declaration_path": "tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
               "declaration_sha256": "f3803ee072336cbe1837d4207b305da575b6520611caa851cd327abb394a1c2b",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -417,7 +417,7 @@
             {
               "declaration_line": 34,
               "declaration_module": "SP",
-              "declaration_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+              "declaration_path": "tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
               "declaration_sha256": "f3803ee072336cbe1837d4207b305da575b6520611caa851cd327abb394a1c2b",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -432,7 +432,7 @@
             {
               "declaration_line": 34,
               "declaration_module": "SP",
-              "declaration_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+              "declaration_path": "tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
               "declaration_sha256": "f3803ee072336cbe1837d4207b305da575b6520611caa851cd327abb394a1c2b",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -447,7 +447,7 @@
             {
               "declaration_line": 34,
               "declaration_module": "SP",
-              "declaration_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
+              "declaration_path": "tasks/spanning-privilege-multivalue-safety/upstream/SP.tla",
               "declaration_sha256": "f3803ee072336cbe1837d4207b305da575b6520611caa851cd327abb394a1c2b",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -474,13 +474,13 @@
           "sany_class": "tla2sany.SANY"
         }
       },
-      "manifest_path": "breadth-tasks/spanning-privilege-multivalue-safety/breadth-task.yaml",
+      "manifest_path": "tasks/spanning-privilege-multivalue-safety/task.yaml",
       "module_name": "SPSafe",
       "module_scoped_operator_overrides": {},
       "nullary_operator_overrides": {},
       "official_pass": null,
       "operator_export_candidate_rank": 1,
-      "package_path": "breadth-tasks/spanning-privilege-multivalue-safety",
+      "package_path": "tasks/spanning-privilege-multivalue-safety",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n    Slots <- FiniteSlots\n    Thetas <- FiniteThetas\n    Proposers = {i, j}\n    Commands = {x}\n    Gamma = 2\n    Null = Null\n    MaxSlot = 4\n    MaxTheta = 2",
@@ -493,7 +493,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 777,
-      "source_path": "breadth-tasks/spanning-privilege-multivalue-safety/upstream/SPSafe.tla",
+      "source_path": "tasks/spanning-privilege-multivalue-safety/upstream/SPSafe.tla",
       "source_sha256": "06d526d9cc6c98d57342fa62c2bc2603da46d4979e9fdd6be3fee4d853000941",
       "surface_audit_evidence": {
         "classification": "high_confidence_declared_surface",
@@ -528,7 +528,7 @@
             "config_text": "Consenters = {a, b, c}",
             "declaration_line": 7,
             "declaration_module": "Spire",
-            "declaration_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+            "declaration_path": "tasks/spire-single-value-safety/upstream/Spire.tla",
             "declaration_text": "CONSTANTS Consenters,   \\* `Consenters' is a set of consenter nodes",
             "kind": "directly_extended_constant",
             "name": "Consenters"
@@ -539,7 +539,7 @@
             "config_text": "None = \"none\"",
             "declaration_line": 32,
             "declaration_module": "Spire",
-            "declaration_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+            "declaration_path": "tasks/spire-single-value-safety/upstream/Spire.tla",
             "declaration_text": "None == CHOOSE v : v \\notin Values",
             "kind": "exported_nullary_operator_literal_override",
             "name": "None",
@@ -552,7 +552,7 @@
             "config_text": "Quorums = {{a, b}, {b, c}, {a, c}}",
             "declaration_line": 7,
             "declaration_module": "Spire",
-            "declaration_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+            "declaration_path": "tasks/spire-single-value-safety/upstream/Spire.tla",
             "declaration_text": "CONSTANTS Consenters,   \\* `Consenters' is a set of consenter nodes",
             "kind": "directly_extended_constant",
             "name": "Quorums"
@@ -566,7 +566,7 @@
               "kind": "reachable_operator_definition",
               "module": "Spire",
               "source_line": 20,
-              "source_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+              "source_path": "tasks/spire-single-value-safety/upstream/Spire.tla",
               "source_text": "Rounds == Nat           \\* override with a finite set when model checking"
             },
             "name": "Rounds",
@@ -575,7 +575,7 @@
             "target_expression": "0..MaxRound",
             "target_line": 11,
             "target_module": "SpireSafe",
-            "target_path": "breadth-tasks/spire-single-value-safety/upstream/SpireSafe.tla",
+            "target_path": "tasks/spire-single-value-safety/upstream/SpireSafe.tla",
             "target_text": "FiniteRounds == 0..MaxRound"
           },
           {
@@ -584,7 +584,7 @@
             "config_text": "Values = {x, y}",
             "declaration_line": 7,
             "declaration_module": "Spire",
-            "declaration_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+            "declaration_path": "tasks/spire-single-value-safety/upstream/Spire.tla",
             "declaration_text": "CONSTANTS Consenters,   \\* `Consenters' is a set of consenter nodes",
             "kind": "directly_extended_constant",
             "name": "Values"
@@ -593,7 +593,7 @@
             "assigned_value": "lastPrimed",
             "declaration_line": 22,
             "declaration_module": "Spire",
-            "declaration_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+            "declaration_path": "tasks/spire-single-value-safety/upstream/Spire.tla",
             "declaration_text": "VARIABLES msgs,         \\* `msgs' comprises the history of all messages sent by proposers and consenters",
             "kind": "directly_extended_variable",
             "name": "lastPrimed"
@@ -602,7 +602,7 @@
             "assigned_value": "lastRound",
             "declaration_line": 22,
             "declaration_module": "Spire",
-            "declaration_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+            "declaration_path": "tasks/spire-single-value-safety/upstream/Spire.tla",
             "declaration_text": "VARIABLES msgs,         \\* `msgs' comprises the history of all messages sent by proposers and consenters",
             "kind": "directly_extended_variable",
             "name": "lastRound"
@@ -611,7 +611,7 @@
             "assigned_value": "lastVal",
             "declaration_line": 22,
             "declaration_module": "Spire",
-            "declaration_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+            "declaration_path": "tasks/spire-single-value-safety/upstream/Spire.tla",
             "declaration_text": "VARIABLES msgs,         \\* `msgs' comprises the history of all messages sent by proposers and consenters",
             "kind": "directly_extended_variable",
             "name": "lastVal"
@@ -620,7 +620,7 @@
             "assigned_value": "msgs",
             "declaration_line": 22,
             "declaration_module": "Spire",
-            "declaration_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+            "declaration_path": "tasks/spire-single-value-safety/upstream/Spire.tla",
             "declaration_text": "VARIABLES msgs,         \\* `msgs' comprises the history of all messages sent by proposers and consenters",
             "kind": "directly_extended_variable",
             "name": "msgs"
@@ -631,7 +631,7 @@
         "direct_local_modules": [
           {
             "module": "Spire",
-            "source_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+            "source_path": "tasks/spire-single-value-safety/upstream/Spire.tla",
             "source_sha256": "367eab79eaca15fd9b629dd9f404cb3e6a3f0d1abd5e722387d5f512d20ed2ef"
           }
         ],
@@ -639,12 +639,12 @@
         "reachable_extends_modules": [
           {
             "module": "SpireSafe",
-            "source_path": "breadth-tasks/spire-single-value-safety/upstream/SpireSafe.tla",
+            "source_path": "tasks/spire-single-value-safety/upstream/SpireSafe.tla",
             "source_sha256": "4e25407ec98520aef7294466a0214deb74bde5550298f5e7c0491b73462e91ef"
           },
           {
             "module": "Spire",
-            "source_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+            "source_path": "tasks/spire-single-value-safety/upstream/Spire.tla",
             "source_sha256": "367eab79eaca15fd9b629dd9f404cb3e6a3f0d1abd5e722387d5f512d20ed2ef"
           }
         ],
@@ -654,28 +654,28 @@
               "kind": "EXTENDS",
               "module": "FiniteSets",
               "owner_module": "SpireSafe",
-              "owner_path": "breadth-tasks/spire-single-value-safety/upstream/SpireSafe.tla",
+              "owner_path": "tasks/spire-single-value-safety/upstream/SpireSafe.tla",
               "owner_sha256": "4e25407ec98520aef7294466a0214deb74bde5550298f5e7c0491b73462e91ef"
             },
             {
               "kind": "EXTENDS",
               "module": "Randomization",
               "owner_module": "SpireSafe",
-              "owner_path": "breadth-tasks/spire-single-value-safety/upstream/SpireSafe.tla",
+              "owner_path": "tasks/spire-single-value-safety/upstream/SpireSafe.tla",
               "owner_sha256": "4e25407ec98520aef7294466a0214deb74bde5550298f5e7c0491b73462e91ef"
             },
             {
               "kind": "EXTENDS",
               "module": "Sequences",
               "owner_module": "SpireSafe",
-              "owner_path": "breadth-tasks/spire-single-value-safety/upstream/SpireSafe.tla",
+              "owner_path": "tasks/spire-single-value-safety/upstream/SpireSafe.tla",
               "owner_sha256": "4e25407ec98520aef7294466a0214deb74bde5550298f5e7c0491b73462e91ef"
             },
             {
               "kind": "EXTENDS",
               "module": "Integers",
               "owner_module": "Spire",
-              "owner_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+              "owner_path": "tasks/spire-single-value-safety/upstream/Spire.tla",
               "owner_sha256": "367eab79eaca15fd9b629dd9f404cb3e6a3f0d1abd5e722387d5f512d20ed2ef"
             }
           ],
@@ -687,22 +687,22 @@
               "parameters": []
             }
           ],
-          "source_path": "breadth-tasks/spire-single-value-safety/upstream/SpireSafe.tla",
+          "source_path": "tasks/spire-single-value-safety/upstream/SpireSafe.tla",
           "source_sha256": "4e25407ec98520aef7294466a0214deb74bde5550298f5e7c0491b73462e91ef"
         },
         "scanned_local_modules": [
           {
             "module": "Spire",
-            "source_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+            "source_path": "tasks/spire-single-value-safety/upstream/Spire.tla",
             "source_sha256": "367eab79eaca15fd9b629dd9f404cb3e6a3f0d1abd5e722387d5f512d20ed2ef"
           },
           {
             "module": "SpireSafe",
-            "source_path": "breadth-tasks/spire-single-value-safety/upstream/SpireSafe.tla",
+            "source_path": "tasks/spire-single-value-safety/upstream/SpireSafe.tla",
             "source_sha256": "4e25407ec98520aef7294466a0214deb74bde5550298f5e7c0491b73462e91ef"
           }
         ],
-        "source_path": "breadth-tasks/spire-single-value-safety/upstream/SpireSafe.tla",
+        "source_path": "tasks/spire-single-value-safety/upstream/SpireSafe.tla",
         "source_sha256": "4e25407ec98520aef7294466a0214deb74bde5550298f5e7c0491b73462e91ef"
       },
       "config_local_path": "upstream/SpireSafe.cfg",
@@ -757,20 +757,20 @@
       "init_next_operator_evidence": {
         "configuration": null,
         "manifest": {
-          "path": "breadth-tasks/spire-single-value-safety/breadth-task.yaml",
-          "sha256": "7a98868f3a69ba156d38519543acabddc779a09e593a53d4f125bcfbaae47cdd"
+          "path": "tasks/spire-single-value-safety/task.yaml",
+          "sha256": "2a3c0c2702d6e775feb832fcc9b13c28540f10ff5ec6b4d499c8d95b9628f1de"
         },
         "mode": "source_grounded_sany_operator_export_v1",
         "module_closure": [
           {
             "bytes": 23649,
-            "local_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+            "local_path": "tasks/spire-single-value-safety/upstream/Spire.tla",
             "module": "Spire",
             "sha256": "367eab79eaca15fd9b629dd9f404cb3e6a3f0d1abd5e722387d5f512d20ed2ef"
           },
           {
             "bytes": 5098,
-            "local_path": "breadth-tasks/spire-single-value-safety/upstream/SpireSafe.tla",
+            "local_path": "tasks/spire-single-value-safety/upstream/SpireSafe.tla",
             "module": "SpireSafe",
             "sha256": "4e25407ec98520aef7294466a0214deb74bde5550298f5e7c0491b73462e91ef"
           }
@@ -800,7 +800,7 @@
         },
         "root": {
           "module": "SpireSafe",
-          "source_path": "breadth-tasks/spire-single-value-safety/upstream/SpireSafe.tla",
+          "source_path": "tasks/spire-single-value-safety/upstream/SpireSafe.tla",
           "source_sha256": "4e25407ec98520aef7294466a0214deb74bde5550298f5e7c0491b73462e91ef"
         },
         "state_variables": {
@@ -808,7 +808,7 @@
             {
               "declaration_line": 22,
               "declaration_module": "Spire",
-              "declaration_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+              "declaration_path": "tasks/spire-single-value-safety/upstream/Spire.tla",
               "declaration_sha256": "367eab79eaca15fd9b629dd9f404cb3e6a3f0d1abd5e722387d5f512d20ed2ef",
               "declaration_text": "VARIABLES msgs,         \\* `msgs' comprises the history of all messages sent by proposers and consenters",
               "export_path": [
@@ -823,7 +823,7 @@
             {
               "declaration_line": 22,
               "declaration_module": "Spire",
-              "declaration_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+              "declaration_path": "tasks/spire-single-value-safety/upstream/Spire.tla",
               "declaration_sha256": "367eab79eaca15fd9b629dd9f404cb3e6a3f0d1abd5e722387d5f512d20ed2ef",
               "declaration_text": "VARIABLES msgs,         \\* `msgs' comprises the history of all messages sent by proposers and consenters",
               "export_path": [
@@ -838,7 +838,7 @@
             {
               "declaration_line": 22,
               "declaration_module": "Spire",
-              "declaration_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+              "declaration_path": "tasks/spire-single-value-safety/upstream/Spire.tla",
               "declaration_sha256": "367eab79eaca15fd9b629dd9f404cb3e6a3f0d1abd5e722387d5f512d20ed2ef",
               "declaration_text": "VARIABLES msgs,         \\* `msgs' comprises the history of all messages sent by proposers and consenters",
               "export_path": [
@@ -853,7 +853,7 @@
             {
               "declaration_line": 22,
               "declaration_module": "Spire",
-              "declaration_path": "breadth-tasks/spire-single-value-safety/upstream/Spire.tla",
+              "declaration_path": "tasks/spire-single-value-safety/upstream/Spire.tla",
               "declaration_sha256": "367eab79eaca15fd9b629dd9f404cb3e6a3f0d1abd5e722387d5f512d20ed2ef",
               "declaration_text": "VARIABLES msgs,         \\* `msgs' comprises the history of all messages sent by proposers and consenters",
               "export_path": [
@@ -879,7 +879,7 @@
           "sany_class": "tla2sany.SANY"
         }
       },
-      "manifest_path": "breadth-tasks/spire-single-value-safety/breadth-task.yaml",
+      "manifest_path": "tasks/spire-single-value-safety/task.yaml",
       "module_name": "SpireSafe",
       "module_scoped_operator_overrides": {},
       "nullary_operator_overrides": {
@@ -887,7 +887,7 @@
       },
       "official_pass": null,
       "operator_export_candidate_rank": 2,
-      "package_path": "breadth-tasks/spire-single-value-safety",
+      "package_path": "tasks/spire-single-value-safety",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n    None = \"none\"\n    Rounds <- FiniteRounds\n    Values = {x, y}\n    MaxRound = 3\n\n    (*****************************************************************************)\n    (* Varying combinations of consenters and quorums. Uncomment to size the     *)\n    (* model accordingly.                                                        *)\n    (*****************************************************************************)\n\n    \\* Consenters = {a, b, c, d, e}\n    \\* Quorums = {{a, b, c}, {a, b, d}, {a, b, e}, {a, c, d}, {a, c, e}, {a, d, e}, {b, c, d}, {b, c, e}, {b, d, e}, {c, d, e}}\n\n    \\* Consenters = {a, b, c, d}\n    \\* Quorums = {{a, b, c}, {a, b, d}, {a, c, d}, {b, c, d}}\n\n    Consenters = {a, b, c}\n    Quorums = {{a, b}, {b, c}, {a, c}}\n\n    \\* Consenters = {a, b}\n    \\* Quorums = {{a, b}}\n\n    \\* Consenters = {a}\n    \\* Quorums = {{a}}",
@@ -900,7 +900,7 @@
       "semantic_equivalence_assessed": null,
       "semantic_pass": null,
       "source_bytes": 5098,
-      "source_path": "breadth-tasks/spire-single-value-safety/upstream/SpireSafe.tla",
+      "source_path": "tasks/spire-single-value-safety/upstream/SpireSafe.tla",
       "source_sha256": "4e25407ec98520aef7294466a0214deb74bde5550298f5e7c0491b73462e91ef",
       "surface_audit_evidence": {
         "classification": "high_confidence_declared_surface",

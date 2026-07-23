@@ -13,7 +13,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/build_cactus_robustness_evidence.py"
-EVIDENCE = ROOT / "breadth-tasks/cactus-double-buffer/robustness-evidence.json"
+EVIDENCE = ROOT / "tasks/cactus-double-buffer/robustness-evidence.json"
 
 
 def load_generator():

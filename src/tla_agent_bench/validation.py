@@ -1,10 +1,15 @@
 from __future__ import annotations
 
 import re
+from functools import lru_cache
 from pathlib import Path
 
+from .intake import PROMPT_READY_STATUSES, validate_intake_task
 from .io import load_model
 from .models import (
+    EARLY_CURATOR_STATUSES,
+    CalibrationDecisionRegistry,
+    CalibrationPolicy,
     FairnessLassoCorpus,
     Gate,
     PrivateTaskSpec,
@@ -35,6 +40,16 @@ PLUSCAL_ALGORITHM_RE = re.compile(
 
 class ValidationFailure(ValueError):
     pass
+
+
+@lru_cache(maxsize=1)
+def _calibration_policy() -> CalibrationPolicy:
+    registry_path = (
+        Path(__file__).resolve().parents[2]
+        / "registry"
+        / "calibration-decisions.yaml"
+    )
+    return load_model(registry_path, CalibrationDecisionRegistry).policy
 
 
 def _contains_pluscal_algorithm(source: str) -> bool:
@@ -200,11 +215,23 @@ def validate_task_package(
         raise ValidationFailure(f"task directory does not exist: {task_root}")
     _confined_files(task_root)
     manifest_path = task_root / "task.yaml"
-    prompt_path = task_root / "prompt.md"
-    if not manifest_path.is_file() or not prompt_path.is_file():
-        raise ValidationFailure("task.yaml and prompt.md are required")
-    _validate_task_rationale(task_root / "RATIONALE.md")
+    if not manifest_path.is_file():
+        raise ValidationFailure("task.yaml is required")
     task = load_model(manifest_path, TaskSpec)
+    prompt_path = task_root / task.prompt_path
+    rationale_path = task_root / "RATIONALE.md"
+    if task.curator_status in PROMPT_READY_STATUSES and not task.rejected:
+        if not prompt_path.is_file():
+            raise ValidationFailure(f"missing task prompt: {task.prompt_path}")
+        if task.curator_status not in EARLY_CURATOR_STATUSES:
+            if not rationale_path.is_file():
+                raise ValidationFailure("RATIONALE.md is required")
+            _validate_task_rationale(rationale_path)
+    if task.source is not None:
+        try:
+            validate_intake_task(manifest_path, package_root=task_root)
+        except ValueError as exc:
+            raise ValidationFailure(str(exc)) from exc
     for config in task.configurations:
         path = task_root / config.config
         if not path.is_file():
@@ -229,12 +256,27 @@ def validate_task_package(
             names = ", ".join(sorted(gate.value for gate in missing_gates))
             raise ValidationFailure(f"private package omits mandatory gates: {names}")
         if task.split.value == "private":
-            if checks.minimum_mutants < 12:
-                raise ValidationFailure("private scored tasks require at least 12 retained mutants")
-            if checks.positive_trace_count < 20 or checks.negative_trace_count < 20:
-                raise ValidationFailure("private scored tasks require 20 positive and 20 negative traces")
-            if task.has_liveness and checks.fairness_lasso_count < 4:
-                raise ValidationFailure("private liveness tasks require at least four fairness/lasso cases")
+            policy = _calibration_policy()
+            if checks.minimum_mutants < policy.minimum_retained_mutants:
+                raise ValidationFailure(
+                    "private scored task mutant minimum is below calibration policy"
+                )
+            if (
+                checks.positive_trace_count < policy.minimum_positive_traces
+                or checks.negative_trace_count < policy.minimum_negative_traces
+            ):
+                raise ValidationFailure(
+                    "private scored task trace minimum is below calibration policy"
+                )
+            if (
+                task.has_liveness
+                and checks.fairness_lasso_count
+                < policy.minimum_fairness_lasso_cases
+            ):
+                raise ValidationFailure(
+                    "private liveness task fairness/lasso minimum is below "
+                    "calibration policy"
+                )
             trace_path = task_root / "private" / "traces.yaml"
             mutant_path = task_root / "private" / "mutants.yaml"
             if not trace_path.is_file() or not mutant_path.is_file():
@@ -247,8 +289,13 @@ def validate_task_package(
             negative = sum(witness.kind == "negative" for witness in traces.witnesses)
             if positive != checks.positive_trace_count or negative != checks.negative_trace_count:
                 raise ValidationFailure("declared trace counts do not match traces.yaml")
-            if positive < 20 or negative < 20:
-                raise ValidationFailure("private scored tasks require 20 positive and 20 negative witnesses")
+            if (
+                positive < policy.minimum_positive_traces
+                or negative < policy.minimum_negative_traces
+            ):
+                raise ValidationFailure(
+                    "private scored task witness count is below calibration policy"
+                )
             if require_evidence and not all(
                 witness.machine_validated and witness.audit_result_digest
                 for witness in traces.witnesses
@@ -285,8 +332,10 @@ def validate_task_package(
                         )
             if len(mutants.mutants) < checks.minimum_mutants:
                 raise ValidationFailure("retained mutant count is below minimum_mutants")
-            if len(mutants.mutants) < 12:
-                raise ValidationFailure("private scored tasks require at least 12 mutants")
+            if len(mutants.mutants) < policy.minimum_retained_mutants:
+                raise ValidationFailure(
+                    "private scored task mutant count is below calibration policy"
+                )
             if require_evidence and not all(
                 mutant.machine_distinguished for mutant in mutants.mutants
             ):
@@ -298,7 +347,11 @@ def validate_task_package(
                 lassos = load_model(lasso_path, FairnessLassoCorpus)
                 if lassos.task_id != task.task_id:
                     raise ValidationFailure("fairness lasso task ID differs from task.yaml")
-                if len(lassos.cases) != checks.fairness_lasso_count or len(lassos.cases) < 4:
+                if (
+                    len(lassos.cases) != checks.fairness_lasso_count
+                    or len(lassos.cases)
+                    < policy.minimum_fairness_lasso_cases
+                ):
                     raise ValidationFailure("declared fairness/lasso count does not match evidence")
                 configured_ids = {check.id for check in checks.checks}
                 if any(case.check_id not in configured_ids for case in lassos.cases):
@@ -316,6 +369,10 @@ def validate_task_package(
 def validate_submission(task: TaskSpec, submission_root: Path) -> SubmissionManifest:
     if not submission_root.is_dir():
         raise ValidationFailure(f"submission directory does not exist: {submission_root}")
+    if task.observable is None:
+        raise ValidationFailure(
+            "submission validation requires a curated observable interface"
+        )
     files = _confined_files(submission_root)
     if len(files) > MAX_SUBMISSION_FILES:
         raise ValidationFailure(f"submission contains more than {MAX_SUBMISSION_FILES} files")

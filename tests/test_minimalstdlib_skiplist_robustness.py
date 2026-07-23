@@ -13,7 +13,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 TASK_ID = "minimalstdlib-lockfree-skiplist-reclamation"
-PACKAGE = ROOT / "breadth-tasks" / TASK_ID
+PACKAGE = ROOT / "tasks" / TASK_ID
 SCRIPT = ROOT / "scripts/build_minimalstdlib_skiplist_robustness.py"
 EVIDENCE = PACKAGE / "robustness-evidence.json"
 

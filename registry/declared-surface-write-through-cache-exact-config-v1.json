@@ -26,7 +26,7 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "7a440e53b4f3bce53fffcb0a660aff0ac1bd6735e175f4ad758057b4eecd5f73",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": null,
     "count": 1,
     "exclude_report": null,
@@ -76,7 +76,7 @@
             "config_text": "Reply <- MCReply",
             "declaration_line": 3,
             "declaration_module": "MemoryInterface",
-            "declaration_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MemoryInterface.tla",
+            "declaration_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MemoryInterface.tla",
             "declaration_text": "CONSTANTS  Send(_, _, _, _),",
             "kind": "inherited_parameterized_constant",
             "name": "Reply",
@@ -96,7 +96,7 @@
             "config_text": "Send  <- MCSend",
             "declaration_line": 3,
             "declaration_module": "MemoryInterface",
-            "declaration_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MemoryInterface.tla",
+            "declaration_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MemoryInterface.tla",
             "declaration_text": "CONSTANTS  Send(_, _, _, _),",
             "kind": "inherited_parameterized_constant",
             "name": "Send",
@@ -115,7 +115,7 @@
             "config_text": "Adr = {a1}",
             "declaration_line": 3,
             "declaration_module": "MemoryInterface",
-            "declaration_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MemoryInterface.tla",
+            "declaration_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MemoryInterface.tla",
             "declaration_text": "CONSTANTS  Send(_, _, _, _),",
             "kind": "directly_extended_constant",
             "name": "Adr"
@@ -130,7 +130,7 @@
               "module": "MemoryInterface",
               "public_extends_closure": true,
               "source_line": 3,
-              "source_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MemoryInterface.tla",
+              "source_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MemoryInterface.tla",
               "source_text": "CONSTANTS  Send(_, _, _, _),"
             },
             "name": "InitMemInt",
@@ -139,7 +139,7 @@
             "target_expression": "{<<CHOOSE p \\in Proc : TRUE, NoVal>>}",
             "target_line": 21,
             "target_module": "MCWriteThroughCache",
-            "target_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.tla",
+            "target_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.tla",
             "target_text": "MCInitMemInt == {<<CHOOSE p \\in Proc : TRUE, NoVal>>}"
           },
           {
@@ -148,7 +148,7 @@
             "config_text": "NoVal = NoVal",
             "declaration_line": 22,
             "declaration_module": "MemoryInterface",
-            "declaration_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MemoryInterface.tla",
+            "declaration_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MemoryInterface.tla",
             "declaration_text": "NoVal == CHOOSE v : v \\notin Val",
             "kind": "exported_nullary_operator_override",
             "name": "NoVal",
@@ -161,7 +161,7 @@
             "config_text": "Proc = {p1, p2}",
             "declaration_line": 3,
             "declaration_module": "MemoryInterface",
-            "declaration_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MemoryInterface.tla",
+            "declaration_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MemoryInterface.tla",
             "declaration_text": "CONSTANTS  Send(_, _, _, _),",
             "kind": "directly_extended_constant",
             "name": "Proc"
@@ -172,7 +172,7 @@
             "config_text": "QLen = 1",
             "declaration_line": 12,
             "declaration_module": "WriteThroughCacheInstanced",
-            "declaration_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
+            "declaration_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
             "declaration_text": "CONSTANT QLen",
             "kind": "directly_extended_constant",
             "name": "QLen"
@@ -183,7 +183,7 @@
             "config_text": "Val = {v1, v2}",
             "declaration_line": 3,
             "declaration_module": "MemoryInterface",
-            "declaration_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MemoryInterface.tla",
+            "declaration_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MemoryInterface.tla",
             "declaration_text": "CONSTANTS  Send(_, _, _, _),",
             "kind": "directly_extended_constant",
             "name": "Val"
@@ -192,7 +192,7 @@
             "assigned_value": "buf",
             "declaration_line": 11,
             "declaration_module": "WriteThroughCacheInstanced",
-            "declaration_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
+            "declaration_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
             "declaration_text": "VARIABLES wmem, ctl, buf, cache, memQ",
             "kind": "directly_extended_variable",
             "name": "buf"
@@ -201,7 +201,7 @@
             "assigned_value": "cache",
             "declaration_line": 11,
             "declaration_module": "WriteThroughCacheInstanced",
-            "declaration_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
+            "declaration_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
             "declaration_text": "VARIABLES wmem, ctl, buf, cache, memQ",
             "kind": "directly_extended_variable",
             "name": "cache"
@@ -210,7 +210,7 @@
             "assigned_value": "ctl",
             "declaration_line": 11,
             "declaration_module": "WriteThroughCacheInstanced",
-            "declaration_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
+            "declaration_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
             "declaration_text": "VARIABLES wmem, ctl, buf, cache, memQ",
             "kind": "directly_extended_variable",
             "name": "ctl"
@@ -219,7 +219,7 @@
             "assigned_value": "memInt",
             "declaration_line": 2,
             "declaration_module": "MemoryInterface",
-            "declaration_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MemoryInterface.tla",
+            "declaration_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MemoryInterface.tla",
             "declaration_text": "VARIABLE memInt",
             "kind": "directly_extended_variable",
             "name": "memInt"
@@ -228,7 +228,7 @@
             "assigned_value": "memQ",
             "declaration_line": 11,
             "declaration_module": "WriteThroughCacheInstanced",
-            "declaration_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
+            "declaration_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
             "declaration_text": "VARIABLES wmem, ctl, buf, cache, memQ",
             "kind": "directly_extended_variable",
             "name": "memQ"
@@ -237,7 +237,7 @@
             "assigned_value": "wmem",
             "declaration_line": 11,
             "declaration_module": "WriteThroughCacheInstanced",
-            "declaration_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
+            "declaration_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
             "declaration_text": "VARIABLES wmem, ctl, buf, cache, memQ",
             "kind": "directly_extended_variable",
             "name": "wmem"
@@ -248,12 +248,12 @@
         "direct_local_modules": [
           {
             "module": "WriteThroughCacheInstanced",
-            "source_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
+            "source_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
             "source_sha256": "a150af608ff518b9b72bf9ceae5202bd984ed3c5de44f86a52117988cd300dd8"
           },
           {
             "module": "MemoryInterface",
-            "source_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MemoryInterface.tla",
+            "source_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MemoryInterface.tla",
             "source_sha256": "cb496258606d5323b1a8f1f4450460a676df68ca0f945764ac80e763078d2e5a"
           }
         ],
@@ -261,17 +261,17 @@
         "reachable_extends_modules": [
           {
             "module": "MCWriteThroughCache",
-            "source_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.tla",
+            "source_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.tla",
             "source_sha256": "e17b34c769b096b638fa472198b9e52490145dd02ef3eff66b8fa00b0c734019"
           },
           {
             "module": "WriteThroughCacheInstanced",
-            "source_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
+            "source_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
             "source_sha256": "a150af608ff518b9b72bf9ceae5202bd984ed3c5de44f86a52117988cd300dd8"
           },
           {
             "module": "MemoryInterface",
-            "source_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MemoryInterface.tla",
+            "source_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MemoryInterface.tla",
             "source_sha256": "cb496258606d5323b1a8f1f4450460a676df68ca0f945764ac80e763078d2e5a"
           }
         ],
@@ -281,7 +281,7 @@
               "kind": "EXTENDS",
               "module": "Sequences",
               "owner_module": "WriteThroughCacheInstanced",
-              "owner_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
+              "owner_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
               "owner_sha256": "a150af608ff518b9b72bf9ceae5202bd984ed3c5de44f86a52117988cd300dd8"
             }
           ],
@@ -313,27 +313,27 @@
               "parameters": []
             }
           ],
-          "source_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.tla",
+          "source_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.tla",
           "source_sha256": "e17b34c769b096b638fa472198b9e52490145dd02ef3eff66b8fa00b0c734019"
         },
         "scanned_local_modules": [
           {
             "module": "MCWriteThroughCache",
-            "source_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.tla",
+            "source_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.tla",
             "source_sha256": "e17b34c769b096b638fa472198b9e52490145dd02ef3eff66b8fa00b0c734019"
           },
           {
             "module": "MemoryInterface",
-            "source_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MemoryInterface.tla",
+            "source_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MemoryInterface.tla",
             "source_sha256": "cb496258606d5323b1a8f1f4450460a676df68ca0f945764ac80e763078d2e5a"
           },
           {
             "module": "WriteThroughCacheInstanced",
-            "source_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
+            "source_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
             "source_sha256": "a150af608ff518b9b72bf9ceae5202bd984ed3c5de44f86a52117988cd300dd8"
           }
         ],
-        "source_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.tla",
+        "source_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.tla",
         "source_sha256": "e17b34c769b096b638fa472198b9e52490145dd02ef3eff66b8fa00b0c734019"
       },
       "config_local_path": "upstream/specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.cfg",
@@ -378,19 +378,19 @@
         "module_closure": [
           {
             "bytes": 4787,
-            "local_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.tla",
+            "local_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.tla",
             "module": "MCWriteThroughCache",
             "sha256": "e17b34c769b096b638fa472198b9e52490145dd02ef3eff66b8fa00b0c734019"
           },
           {
             "bytes": 951,
-            "local_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MemoryInterface.tla",
+            "local_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MemoryInterface.tla",
             "module": "MemoryInterface",
             "sha256": "cb496258606d5323b1a8f1f4450460a676df68ca0f945764ac80e763078d2e5a"
           },
           {
             "bytes": 7005,
-            "local_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
+            "local_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
             "module": "WriteThroughCacheInstanced",
             "sha256": "a150af608ff518b9b72bf9ceae5202bd984ed3c5de44f86a52117988cd300dd8"
           }
@@ -411,7 +411,7 @@
             ],
             "resolution": "reachable_unqualified_export",
             "source_line": 70,
-            "source_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
+            "source_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
             "source_sha256": "a150af608ff518b9b72bf9ceae5202bd984ed3c5de44f86a52117988cd300dd8",
             "source_text": "Init == /\\ M_IInit"
           },
@@ -430,14 +430,14 @@
             ],
             "resolution": "reachable_unqualified_export",
             "source_line": 143,
-            "source_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
+            "source_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
             "source_sha256": "a150af608ff518b9b72bf9ceae5202bd984ed3c5de44f86a52117988cd300dd8",
             "source_text": "Next == \\/ \\E p\\in Proc : \\/ Req(p) \\/ Rsp(p)"
           }
         },
         "root": {
           "module": "MCWriteThroughCache",
-          "source_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.tla",
+          "source_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.tla",
           "source_sha256": "e17b34c769b096b638fa472198b9e52490145dd02ef3eff66b8fa00b0c734019"
         },
         "specification_definition": {
@@ -454,7 +454,7 @@
           "module": "WriteThroughCacheInstanced",
           "name": "Spec",
           "resolution": "transitive_unqualified_export",
-          "source_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
+          "source_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
           "source_sha256": "a150af608ff518b9b72bf9ceae5202bd984ed3c5de44f86a52117988cd300dd8",
           "text": "Spec =="
         },
@@ -463,7 +463,7 @@
             {
               "declaration_line": 11,
               "declaration_module": "WriteThroughCacheInstanced",
-              "declaration_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
+              "declaration_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
               "declaration_sha256": "a150af608ff518b9b72bf9ceae5202bd984ed3c5de44f86a52117988cd300dd8",
               "declaration_text": "VARIABLES wmem, ctl, buf, cache, memQ",
               "export_path": [
@@ -478,7 +478,7 @@
             {
               "declaration_line": 11,
               "declaration_module": "WriteThroughCacheInstanced",
-              "declaration_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
+              "declaration_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
               "declaration_sha256": "a150af608ff518b9b72bf9ceae5202bd984ed3c5de44f86a52117988cd300dd8",
               "declaration_text": "VARIABLES wmem, ctl, buf, cache, memQ",
               "export_path": [
@@ -493,7 +493,7 @@
             {
               "declaration_line": 11,
               "declaration_module": "WriteThroughCacheInstanced",
-              "declaration_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
+              "declaration_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
               "declaration_sha256": "a150af608ff518b9b72bf9ceae5202bd984ed3c5de44f86a52117988cd300dd8",
               "declaration_text": "VARIABLES wmem, ctl, buf, cache, memQ",
               "export_path": [
@@ -508,7 +508,7 @@
             {
               "declaration_line": 11,
               "declaration_module": "WriteThroughCacheInstanced",
-              "declaration_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
+              "declaration_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
               "declaration_sha256": "a150af608ff518b9b72bf9ceae5202bd984ed3c5de44f86a52117988cd300dd8",
               "declaration_text": "VARIABLES wmem, ctl, buf, cache, memQ",
               "export_path": [
@@ -523,7 +523,7 @@
             {
               "declaration_line": 11,
               "declaration_module": "WriteThroughCacheInstanced",
-              "declaration_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
+              "declaration_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/WriteThroughCacheInstanced.tla",
               "declaration_sha256": "a150af608ff518b9b72bf9ceae5202bd984ed3c5de44f86a52117988cd300dd8",
               "declaration_text": "VARIABLES wmem, ctl, buf, cache, memQ",
               "export_path": [
@@ -538,7 +538,7 @@
             {
               "declaration_line": 2,
               "declaration_module": "MemoryInterface",
-              "declaration_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MemoryInterface.tla",
+              "declaration_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MemoryInterface.tla",
               "declaration_sha256": "cb496258606d5323b1a8f1f4450460a676df68ca0f945764ac80e763078d2e5a",
               "declaration_text": "VARIABLE memInt",
               "export_path": [
@@ -623,7 +623,7 @@
         "wmem": "wmem"
       },
       "init_next_operator_evidence": null,
-      "manifest_path": "breadth-tasks/write-through-cache-refinement/breadth-task.yaml",
+      "manifest_path": "tasks/write-through-cache-refinement/task.yaml",
       "module_name": "MCWriteThroughCache",
       "module_scoped_operator_overrides": {},
       "nullary_operator_overrides": {
@@ -637,7 +637,7 @@
       "oracle_next_operator_path": [
         "Next"
       ],
-      "package_path": "breadth-tasks/write-through-cache-refinement",
+      "package_path": "tasks/write-through-cache-refinement",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n  Send  <- MCSend\n  Reply <- MCReply\n  InitMemInt <- MCInitMemInt\n    \\* These declarations tell TLC to substitute MCSend for Send,\n    \\* MCReply for Reply, and MCInitMemInt for InitMemInt.\n\n  Proc = {p1, p2}\n    \\* This tells TLC to let Proc be a set consisting of the two\n    \\* uninterpreted constants p1 and p2.\n\n  Adr = {a1}\n    \\* This tells TLC to let Adr be a set consisting of the single\n    \\* uninterpreted constant a1.\n\n  Val = {v1, v2}\n    \\* This tells TLC to let Val be a set consisting of the two\n    \\* uninterpreted constants v1 and v2.\n\n  NoVal = NoVal\n    \\* TLC cannot handle the unbounded CHOOSE in the definition of\n    \\* NoVal.  This statement tells TLC to ignore that definition and to\n    \\* treat NoVal as an uninterpreted constant.\n\n  QLen = 1\n    \\* This tells TLC to let QLen equal 1.\n\n(***************************************************************************)\n(* Note that \"<-\" tells TLC to replace a symbol with one defined in the    *)\n(* module, while \"=\" tells it to replace a symbol with one involving new,  *)\n(* uninterpreted constants.                                                *)\n(***************************************************************************)",
@@ -650,7 +650,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 4787,
-      "source_path": "breadth-tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.tla",
+      "source_path": "tasks/write-through-cache-refinement/upstream/specifications/SpecifyingSystems/CachingMemory/MCWriteThroughCache.tla",
       "source_sha256": "e17b34c769b096b638fa472198b9e52490145dd02ef3eff66b8fa00b0c734019",
       "surface_audit_evidence": {
         "classification": "empty_top_level_surface",

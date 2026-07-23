@@ -18,7 +18,7 @@ influence and what can move the official score.
    byte-for-byte; nothing about their transition system is invented or
    repaired. This is recorded in `registry/source-registry.yaml` and
    `registry/breadth-selection.yaml`.
-2. **Task package** (`breadth-tasks/<task>/`). The pinned upstream artifact
+2. **Task package** (`tasks/<task>/`). The pinned upstream artifact
    plus a mechanically generated namespace, a prose-derived prompt, a
    semantic contract, and finite configuration.
 3. **Agent under test**. A frontier agent (Claude, Codex, ...) sees only the

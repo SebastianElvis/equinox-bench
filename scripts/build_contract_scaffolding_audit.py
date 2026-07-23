@@ -18,7 +18,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from tla_agent_bench.breadth import BreadthFileRole, BreadthTask  # noqa: E402
+from tla_agent_bench.intake import UpstreamFileRole, TaskSpec  # noqa: E402
 
 
 SLATE_PATH = "registry/scored-slate.yaml"
@@ -311,13 +311,13 @@ def _record(slate_record: dict[str, Any], head_paths: set[str]) -> dict[str, Any
     manifest_path = slate_record["manifest_path"]
     if manifest_path not in head_paths:
         raise ValueError(f"{task_id}: manifest is not committed at HEAD")
-    task = BreadthTask.model_validate(_yaml_blob(manifest_path))
+    task = TaskSpec.model_validate(_yaml_blob(manifest_path))
     package = Path(manifest_path).parent
     roots = [
         item
         for item in task.local_files
         if item.source_id == "primary"
-        and item.role == BreadthFileRole.ROOT
+        and item.role == UpstreamFileRole.ROOT
         and item.upstream_path == task.source.root
     ]
     if len(roots) != 1:

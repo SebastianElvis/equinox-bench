@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from tla_agent_bench.breadth import validate_breadth_task
-from tla_agent_bench.breadth_semantic import (
+from tla_agent_bench.intake import validate_intake_task
+from tla_agent_bench.task_semantic import (
     ObservableSemanticContract,
     extract_constant_config,
 )
@@ -15,13 +15,13 @@ from tla_agent_bench.toolchain import sany_succeeded
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "breadth-tasks/abstract-thread-barrier"
+PACKAGE = ROOT / "tasks/abstract-thread-barrier"
 ORACLE = PACKAGE / "upstream/specifications/barriers/APBarrier.tla"
 DEPENDENCY = PACKAGE / "upstream/specifications/barriers/Barrier.tla"
 
 
 def test_abstract_barrier_contract_covers_the_complete_root_state() -> None:
-    task, result = validate_breadth_task(PACKAGE / "breadth-task.yaml")
+    task, result = validate_intake_task(PACKAGE / "task.yaml")
     contract = load_model(
         PACKAGE / "semantic-contract.yaml", ObservableSemanticContract
     )

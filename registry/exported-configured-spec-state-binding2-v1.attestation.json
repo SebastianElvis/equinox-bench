@@ -1,17 +1,17 @@
 {
-  "schema_version": "1.0",
-  "report": "registry/exported-configured-spec-state-binding2-v1.json",
-  "report_sha256": "1bd9a627c3c1a8ced7ecbf2c53225aeaeb267c46ec431a313c0f825132e91471",
   "authoritative": false,
   "classification_use": "diagnostic_only_do_not_promote_or_classify",
-  "reason": "concurrent_eight_cpu_semantic_probe_contention",
   "observation": {
-    "tasks": 2,
-    "timeout_seconds_per_direction": 60,
+    "concurrent_semantic_probe_observed": true,
     "directions_timed_out": 4,
     "sany_clean_directions": 4,
-    "concurrent_semantic_probe_observed": true
+    "tasks": 2,
+    "timeout_seconds_per_direction": 60
   },
+  "reason": "concurrent_eight_cpu_semantic_probe_contention",
+  "report": "registry/exported-configured-spec-state-binding2-v1.json",
+  "report_sha256": "989db6fe1ee4052d6f1b016bd9ed9edc55b285f18a055ac244d1a61bc803642d",
+  "schema_version": "1.0",
   "task_ids": [
     "snapshot-isolation-key-value-store",
     "lamport-fast-mutual-exclusion"

@@ -25,14 +25,14 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "77fc6a12cfb0e6eff4176eea51013759429b0bef1eb9ffd68d78ec483e777b4c",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": "high_confidence_declared_surface",
     "count": 2,
     "exclude_report": null,
     "exclude_report_sha256": null,
     "excluded_task_ids": [],
     "frozen_input": "registry/declared-surface-toolbox-spec-resolved-two-v1.json",
-    "frozen_input_sha256": "857fe1e13e79186aba272f7d9a08dd8e138ad68742932c31c7a246b7d1dbb52f",
+    "frozen_input_sha256": "126720ea81e847b3f659807dad2daef33d6a5385a683d1f785679afce0e8a9c5",
     "frozen_task_ids": [
       "pingcap-resolved-ts",
       "dijkstra-mutex-four-processors"
@@ -76,7 +76,7 @@
               "module": "ResolvedTS",
               "public_extends_closure": true,
               "source_line": 5,
-              "source_path": "breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
+              "source_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
               "source_text": "CONSTANT RM"
             },
             "name": "RM",
@@ -85,14 +85,14 @@
             "target_expression": "{k1, k2}",
             "target_line": 10,
             "target_module": "MC",
-            "target_path": "breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/MC.tla",
+            "target_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/MC.tla",
             "target_text": "const_1571478437097222000 =="
           },
           {
             "assigned_value": "chan",
             "declaration_line": 7,
             "declaration_module": "ResolvedTS",
-            "declaration_path": "breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
+            "declaration_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "chan"
@@ -101,7 +101,7 @@
             "assigned_value": "chanOffset",
             "declaration_line": 7,
             "declaration_module": "ResolvedTS",
-            "declaration_path": "breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
+            "declaration_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "chanOffset"
@@ -110,7 +110,7 @@
             "assigned_value": "nextTS",
             "declaration_line": 7,
             "declaration_module": "ResolvedTS",
-            "declaration_path": "breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
+            "declaration_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "nextTS"
@@ -119,7 +119,7 @@
             "assigned_value": "outputTSQueue",
             "declaration_line": 7,
             "declaration_module": "ResolvedTS",
-            "declaration_path": "breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
+            "declaration_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "outputTSQueue"
@@ -128,7 +128,7 @@
             "assigned_value": "reState",
             "declaration_line": 7,
             "declaration_module": "ResolvedTS",
-            "declaration_path": "breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
+            "declaration_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "reState"
@@ -137,7 +137,7 @@
             "assigned_value": "resolvedQueue",
             "declaration_line": 7,
             "declaration_module": "ResolvedTS",
-            "declaration_path": "breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
+            "declaration_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "resolvedQueue"
@@ -146,7 +146,7 @@
             "assigned_value": "rmState",
             "declaration_line": 7,
             "declaration_module": "ResolvedTS",
-            "declaration_path": "breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
+            "declaration_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
             "declaration_text": "VARIABLES",
             "kind": "directly_extended_variable",
             "name": "rmState"
@@ -157,7 +157,7 @@
         "direct_local_modules": [
           {
             "module": "ResolvedTS",
-            "source_path": "breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
+            "source_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
             "source_sha256": "b3ee306e6d0ebcf9c167af691952aafa15c42b0bcad81cd238fb65607f3aacc8"
           }
         ],
@@ -165,12 +165,12 @@
         "reachable_extends_modules": [
           {
             "module": "MC",
-            "source_path": "breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/MC.tla",
+            "source_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/MC.tla",
             "source_sha256": "dba4e20d92e6d6d50de2d5cf8a85bb2d08770cd3b0119a06c271b9629360547c"
           },
           {
             "module": "ResolvedTS",
-            "source_path": "breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
+            "source_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
             "source_sha256": "b3ee306e6d0ebcf9c167af691952aafa15c42b0bcad81cd238fb65607f3aacc8"
           }
         ],
@@ -183,22 +183,22 @@
               "parameters": []
             }
           ],
-          "source_path": "breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/MC.tla",
+          "source_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/MC.tla",
           "source_sha256": "dba4e20d92e6d6d50de2d5cf8a85bb2d08770cd3b0119a06c271b9629360547c"
         },
         "scanned_local_modules": [
           {
             "module": "MC",
-            "source_path": "breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/MC.tla",
+            "source_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/MC.tla",
             "source_sha256": "dba4e20d92e6d6d50de2d5cf8a85bb2d08770cd3b0119a06c271b9629360547c"
           },
           {
             "module": "ResolvedTS",
-            "source_path": "breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
+            "source_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
             "source_sha256": "b3ee306e6d0ebcf9c167af691952aafa15c42b0bcad81cd238fb65607f3aacc8"
           }
         ],
-        "source_path": "breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/MC.tla",
+        "source_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/MC.tla",
         "source_sha256": "dba4e20d92e6d6d50de2d5cf8a85bb2d08770cd3b0119a06c271b9629360547c"
       },
       "config_local_path": "upstream/ResolvedTS/MC.cfg",
@@ -227,13 +227,13 @@
         "module_closure": [
           {
             "bytes": 447,
-            "local_path": "breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/MC.tla",
+            "local_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/MC.tla",
             "module": "MC",
             "sha256": "dba4e20d92e6d6d50de2d5cf8a85bb2d08770cd3b0119a06c271b9629360547c"
           },
           {
             "bytes": 9001,
-            "local_path": "breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
+            "local_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
             "module": "ResolvedTS",
             "sha256": "b3ee306e6d0ebcf9c167af691952aafa15c42b0bcad81cd238fb65607f3aacc8"
           }
@@ -254,7 +254,7 @@
             ],
             "resolution": "reachable_unqualified_export",
             "source_line": 39,
-            "source_path": "breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
+            "source_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
             "source_sha256": "b3ee306e6d0ebcf9c167af691952aafa15c42b0bcad81cd238fb65607f3aacc8",
             "source_text": "RTInit =="
           },
@@ -273,14 +273,14 @@
             ],
             "resolution": "reachable_unqualified_export",
             "source_line": 194,
-            "source_path": "breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
+            "source_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
             "source_sha256": "b3ee306e6d0ebcf9c167af691952aafa15c42b0bcad81cd238fb65607f3aacc8",
             "source_text": "RTNext =="
           }
         },
         "root": {
           "module": "MC",
-          "source_path": "breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/MC.tla",
+          "source_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/MC.tla",
           "source_sha256": "dba4e20d92e6d6d50de2d5cf8a85bb2d08770cd3b0119a06c271b9629360547c"
         },
         "specification_definition": {
@@ -297,7 +297,7 @@
           "module": "ResolvedTS",
           "name": "RTSpec",
           "resolution": "transitive_unqualified_export",
-          "source_path": "breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
+          "source_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
           "source_sha256": "b3ee306e6d0ebcf9c167af691952aafa15c42b0bcad81cd238fb65607f3aacc8",
           "text": "RTSpec == RTInit /\\ [][RTNext]_vars"
         },
@@ -306,7 +306,7 @@
             {
               "declaration_line": 7,
               "declaration_module": "ResolvedTS",
-              "declaration_path": "breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
+              "declaration_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
               "declaration_sha256": "b3ee306e6d0ebcf9c167af691952aafa15c42b0bcad81cd238fb65607f3aacc8",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -321,7 +321,7 @@
             {
               "declaration_line": 7,
               "declaration_module": "ResolvedTS",
-              "declaration_path": "breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
+              "declaration_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
               "declaration_sha256": "b3ee306e6d0ebcf9c167af691952aafa15c42b0bcad81cd238fb65607f3aacc8",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -336,7 +336,7 @@
             {
               "declaration_line": 7,
               "declaration_module": "ResolvedTS",
-              "declaration_path": "breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
+              "declaration_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
               "declaration_sha256": "b3ee306e6d0ebcf9c167af691952aafa15c42b0bcad81cd238fb65607f3aacc8",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -351,7 +351,7 @@
             {
               "declaration_line": 7,
               "declaration_module": "ResolvedTS",
-              "declaration_path": "breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
+              "declaration_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
               "declaration_sha256": "b3ee306e6d0ebcf9c167af691952aafa15c42b0bcad81cd238fb65607f3aacc8",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -366,7 +366,7 @@
             {
               "declaration_line": 7,
               "declaration_module": "ResolvedTS",
-              "declaration_path": "breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
+              "declaration_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
               "declaration_sha256": "b3ee306e6d0ebcf9c167af691952aafa15c42b0bcad81cd238fb65607f3aacc8",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -381,7 +381,7 @@
             {
               "declaration_line": 7,
               "declaration_module": "ResolvedTS",
-              "declaration_path": "breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
+              "declaration_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
               "declaration_sha256": "b3ee306e6d0ebcf9c167af691952aafa15c42b0bcad81cd238fb65607f3aacc8",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -396,7 +396,7 @@
             {
               "declaration_line": 7,
               "declaration_module": "ResolvedTS",
-              "declaration_path": "breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
+              "declaration_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/ResolvedTS.tla",
               "declaration_sha256": "b3ee306e6d0ebcf9c167af691952aafa15c42b0bcad81cd238fb65607f3aacc8",
               "declaration_text": "VARIABLES",
               "export_path": [
@@ -482,7 +482,7 @@
         "resolvedQueue": "resolvedQueue",
         "rmState": "rmState"
       },
-      "manifest_path": "breadth-tasks/pingcap-resolved-ts/breadth-task.yaml",
+      "manifest_path": "tasks/pingcap-resolved-ts/task.yaml",
       "module_name": "MC",
       "nullary_operator_overrides": {},
       "official_pass": null,
@@ -492,7 +492,7 @@
       "oracle_next_operator_path": [
         "RTNext"
       ],
-      "package_path": "breadth-tasks/pingcap-resolved-ts",
+      "package_path": "tasks/pingcap-resolved-ts",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\nk1 = k1\nk2 = k2\n\\* MV CONSTANT definitions\nCONSTANT\nRM <- const_1571478437097222000\n\\* CONSTRAINT definition",
@@ -505,7 +505,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 447,
-      "source_path": "breadth-tasks/pingcap-resolved-ts/upstream/ResolvedTS/MC.tla",
+      "source_path": "tasks/pingcap-resolved-ts/upstream/ResolvedTS/MC.tla",
       "source_sha256": "dba4e20d92e6d6d50de2d5cf8a85bb2d08770cd3b0119a06c271b9629360547c",
       "task_id": "pingcap-resolved-ts",
       "toolchain": {
@@ -543,7 +543,7 @@
               "module": "DijkstraMutex",
               "public_extends_closure": true,
               "source_line": 51,
-              "source_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
+              "source_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
               "source_text": "CONSTANT Proc"
             },
             "name": "Proc",
@@ -552,7 +552,7 @@
             "target_expression": "{p1, p2, p3, p4}",
             "target_line": 10,
             "target_module": "MC",
-            "target_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.tla",
+            "target_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.tla",
             "target_text": "const_1293897507996435000 =="
           },
           {
@@ -561,7 +561,7 @@
             "config_text": "CONSTANT defaultInitValue = defaultInitValue",
             "declaration_line": 97,
             "declaration_module": "DijkstraMutex",
-            "declaration_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
+            "declaration_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
             "declaration_text": "CONSTANT defaultInitValue",
             "kind": "directly_extended_constant",
             "name": "defaultInitValue"
@@ -570,7 +570,7 @@
             "assigned_value": "b",
             "declaration_line": 98,
             "declaration_module": "DijkstraMutex",
-            "declaration_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
+            "declaration_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
             "declaration_text": "VARIABLES b, c, k, pc, temp",
             "kind": "directly_extended_variable",
             "name": "b"
@@ -579,7 +579,7 @@
             "assigned_value": "c",
             "declaration_line": 98,
             "declaration_module": "DijkstraMutex",
-            "declaration_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
+            "declaration_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
             "declaration_text": "VARIABLES b, c, k, pc, temp",
             "kind": "directly_extended_variable",
             "name": "c"
@@ -588,7 +588,7 @@
             "assigned_value": "k",
             "declaration_line": 98,
             "declaration_module": "DijkstraMutex",
-            "declaration_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
+            "declaration_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
             "declaration_text": "VARIABLES b, c, k, pc, temp",
             "kind": "directly_extended_variable",
             "name": "k"
@@ -597,7 +597,7 @@
             "assigned_value": "pc",
             "declaration_line": 98,
             "declaration_module": "DijkstraMutex",
-            "declaration_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
+            "declaration_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
             "declaration_text": "VARIABLES b, c, k, pc, temp",
             "kind": "directly_extended_variable",
             "name": "pc"
@@ -606,7 +606,7 @@
             "assigned_value": "temp",
             "declaration_line": 98,
             "declaration_module": "DijkstraMutex",
-            "declaration_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
+            "declaration_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
             "declaration_text": "VARIABLES b, c, k, pc, temp",
             "kind": "directly_extended_variable",
             "name": "temp"
@@ -617,7 +617,7 @@
         "direct_local_modules": [
           {
             "module": "DijkstraMutex",
-            "source_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
+            "source_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
             "source_sha256": "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d"
           }
         ],
@@ -625,12 +625,12 @@
         "reachable_extends_modules": [
           {
             "module": "MC",
-            "source_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.tla",
+            "source_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.tla",
             "source_sha256": "ed5b3aaaf9ffacc4f2821d646472f35e73faf5fed2148a31c468787a558046c4"
           },
           {
             "module": "DijkstraMutex",
-            "source_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
+            "source_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
             "source_sha256": "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d"
           }
         ],
@@ -643,22 +643,22 @@
               "parameters": []
             }
           ],
-          "source_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.tla",
+          "source_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.tla",
           "source_sha256": "ed5b3aaaf9ffacc4f2821d646472f35e73faf5fed2148a31c468787a558046c4"
         },
         "scanned_local_modules": [
           {
             "module": "DijkstraMutex",
-            "source_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
+            "source_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
             "source_sha256": "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d"
           },
           {
             "module": "MC",
-            "source_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.tla",
+            "source_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.tla",
             "source_sha256": "ed5b3aaaf9ffacc4f2821d646472f35e73faf5fed2148a31c468787a558046c4"
           }
         ],
-        "source_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.tla",
+        "source_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.tla",
         "source_sha256": "ed5b3aaaf9ffacc4f2821d646472f35e73faf5fed2148a31c468787a558046c4"
       },
       "config_local_path": "upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.cfg",
@@ -687,13 +687,13 @@
         "module_closure": [
           {
             "bytes": 18106,
-            "local_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
+            "local_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
             "module": "DijkstraMutex",
             "sha256": "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d"
           },
           {
             "bytes": 558,
-            "local_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.tla",
+            "local_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.tla",
             "module": "MC",
             "sha256": "ed5b3aaaf9ffacc4f2821d646472f35e73faf5fed2148a31c468787a558046c4"
           }
@@ -714,7 +714,7 @@
             ],
             "resolution": "reachable_unqualified_export",
             "source_line": 104,
-            "source_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
+            "source_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
             "source_sha256": "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d",
             "source_text": "Init == (* Global variables *)"
           },
@@ -733,14 +733,14 @@
             ],
             "resolution": "reachable_unqualified_export",
             "source_line": 189,
-            "source_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
+            "source_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
             "source_sha256": "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d",
             "source_text": "Next == (\\E self \\in Proc: P(self))"
           }
         },
         "root": {
           "module": "MC",
-          "source_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.tla",
+          "source_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.tla",
           "source_sha256": "ed5b3aaaf9ffacc4f2821d646472f35e73faf5fed2148a31c468787a558046c4"
         },
         "specification_definition": {
@@ -752,7 +752,7 @@
               "to": "Spec",
               "to_line": 191,
               "to_module": "DijkstraMutex",
-              "to_source_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
+              "to_source_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
               "to_source_sha256": "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d"
             }
           ],
@@ -768,7 +768,7 @@
           "module": "DijkstraMutex",
           "name": "Spec",
           "resolution": "transitive_unqualified_export",
-          "source_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
+          "source_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
           "source_sha256": "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d",
           "text": "Spec == /\\ Init /\\ [][Next]_vars"
         },
@@ -777,7 +777,7 @@
             {
               "declaration_line": 98,
               "declaration_module": "DijkstraMutex",
-              "declaration_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
+              "declaration_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
               "declaration_sha256": "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d",
               "declaration_text": "VARIABLES b, c, k, pc, temp",
               "export_path": [
@@ -792,7 +792,7 @@
             {
               "declaration_line": 98,
               "declaration_module": "DijkstraMutex",
-              "declaration_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
+              "declaration_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
               "declaration_sha256": "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d",
               "declaration_text": "VARIABLES b, c, k, pc, temp",
               "export_path": [
@@ -807,7 +807,7 @@
             {
               "declaration_line": 98,
               "declaration_module": "DijkstraMutex",
-              "declaration_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
+              "declaration_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
               "declaration_sha256": "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d",
               "declaration_text": "VARIABLES b, c, k, pc, temp",
               "export_path": [
@@ -822,7 +822,7 @@
             {
               "declaration_line": 98,
               "declaration_module": "DijkstraMutex",
-              "declaration_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
+              "declaration_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
               "declaration_sha256": "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d",
               "declaration_text": "VARIABLES b, c, k, pc, temp",
               "export_path": [
@@ -837,7 +837,7 @@
             {
               "declaration_line": 98,
               "declaration_module": "DijkstraMutex",
-              "declaration_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
+              "declaration_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/DijkstraMutex.tla",
               "declaration_sha256": "b0033a7059170cda363091b64da3e01ba78822ed348592a3c979575fb10dff6d",
               "declaration_text": "VARIABLES b, c, k, pc, temp",
               "export_path": [
@@ -924,7 +924,7 @@
         "pc": "pc",
         "temp": "temp"
       },
-      "manifest_path": "breadth-tasks/dijkstra-mutex-four-processors/breadth-task.yaml",
+      "manifest_path": "tasks/dijkstra-mutex-four-processors/task.yaml",
       "module_name": "MC",
       "nullary_operator_overrides": {},
       "official_pass": null,
@@ -934,7 +934,7 @@
       "oracle_next_operator_path": [
         "Next"
       ],
-      "package_path": "breadth-tasks/dijkstra-mutex-four-processors",
+      "package_path": "tasks/dijkstra-mutex-four-processors",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\np1 = p1\np2 = p2\np3 = p3\np4 = p4\n\\* MV CONSTANT definitions\nCONSTANT\nProc <- const_1293897507996435000\n\\* CONSTANT declarations\nCONSTANT defaultInitValue = defaultInitValue\n\\* SPECIFICATION definition",
@@ -947,7 +947,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 558,
-      "source_path": "breadth-tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.tla",
+      "source_path": "tasks/dijkstra-mutex-four-processors/upstream/specifications/dijkstra-mutex/DijkstraMutex.toolbox/Safety-4-processors/MC.tla",
       "source_sha256": "ed5b3aaaf9ffacc4f2821d646472f35e73faf5fed2148a31c468787a558046c4",
       "task_id": "dijkstra-mutex-four-processors",
       "toolchain": {

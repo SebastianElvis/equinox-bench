@@ -1,0 +1,165 @@
+{
+  "artifact_kind": "exact_source_action_reachability",
+  "claims": {
+    "calibration_acceptance": null,
+    "official_pass": null
+  },
+  "coverage": {
+    "every_reachable_action_has_positive_trace": true,
+    "every_required_action_reachable": true,
+    "reachable_actions": [
+      "Acquire",
+      "Cancel",
+      "Finished",
+      "Release",
+      "WakeUp"
+    ],
+    "reachable_disjunct_count": 5,
+    "source_disjunct_count": 5,
+    "unreachable_actions": [],
+    "unreachable_disjunct_count": 0
+  },
+  "diagnostic_only": true,
+  "generation": {
+    "changes_finite_scope": false,
+    "changes_protocol_semantics": false,
+    "mode": "mechanical_frozen_graph_promotion_v1",
+    "no_new_execution": true
+  },
+  "official_pass": null,
+  "provenance": {
+    "finite_evaluation_dossier": {
+      "path": "tasks/asyncio-lock-cancel-holder-bug/finite-evaluation-dossier.yaml",
+      "sha256": "9e62467577f5326f7f75c008fdd73c023e235edd216cdabddd754b3d0854c632"
+    },
+    "frozen_trace_basis": {
+      "path": "trace-bases/asyncio-lock-cancel-holder-bug-small-v1.json",
+      "sha256": "aa8e878c32cbdef813a114622e67a836dcb2b74b60edd31eaa832d007c9536c9"
+    },
+    "generator": {
+      "path": "scripts/promote_frozen_trace_basis_batch.py",
+      "sha256": "5e2b0f4ca05d1aa6aa50ecf18d0a56e00c7552f3553afbacf00d97d19a160c81"
+    },
+    "negative_trace_basis": {
+      "path": "tasks/asyncio-lock-cancel-holder-bug/negative-trace-basis.json",
+      "sha256": "fa0387d123d689a6f2de784ed17312969f47e01dc36b11663e50e2b4cbc542bf"
+    },
+    "observable_interface": {
+      "path": "tasks/asyncio-lock-cancel-holder-bug/observable-interface.yaml",
+      "sha256": "eeb72a54f4278ba70a028e6eb9243d594049b560482a91164cef1cf2a0e68af3"
+    },
+    "projected_trace_basis": {
+      "path": "tasks/asyncio-lock-cancel-holder-bug/projected-trace-basis.json",
+      "sha256": "bd461946db5708b1766e38c752d01eab29242c5ec83c5cb3e99df601622d7a73"
+    },
+    "semantic_contract": {
+      "path": "tasks/asyncio-lock-cancel-holder-bug/semantic-contract.yaml",
+      "sha256": "212eae7b9b1da81978343dd226caed7478b32a49c35525ad3584bcd1b4ef8ff9"
+    }
+  },
+  "schema_version": "1.0",
+  "source_actions": [
+    {
+      "arity": 1,
+      "immutable_url": "https://github.com/Alexander-N/tla-specs/blob/e17070a97205ced3b306bfb80268517781578b7c/asyncio-lock/step1.tla",
+      "line": 26,
+      "module": "step1",
+      "name": "Acquire",
+      "path": "tasks/asyncio-lock-cancel-holder-bug/upstream/asyncio-lock/step1.tla",
+      "positive_trace_ids": [
+        "positive-001",
+        "positive-004",
+        "positive-005",
+        "positive-006",
+        "positive-007",
+        "positive-010",
+        "positive-011",
+        "positive-012",
+        "positive-013",
+        "positive-014",
+        "positive-015",
+        "positive-016",
+        "positive-017",
+        "positive-018",
+        "positive-019",
+        "positive-020"
+      ],
+      "projected_edge_count": 96,
+      "reachable_in_exact_graph": true,
+      "sha256": "ff5967ff0c9f483b439602c3a1926443aea73c5b98da0f0600165e3d0e15a999",
+      "signature": "Acquire(task)"
+    },
+    {
+      "arity": 1,
+      "immutable_url": "https://github.com/Alexander-N/tla-specs/blob/e17070a97205ced3b306bfb80268517781578b7c/asyncio-lock/step1.tla",
+      "line": 72,
+      "module": "step1",
+      "name": "Cancel",
+      "path": "tasks/asyncio-lock-cancel-holder-bug/upstream/asyncio-lock/step1.tla",
+      "positive_trace_ids": [
+        "positive-002",
+        "positive-003",
+        "positive-008",
+        "positive-009",
+        "positive-012",
+        "positive-013",
+        "positive-014",
+        "positive-018",
+        "positive-019",
+        "positive-020"
+      ],
+      "projected_edge_count": 752,
+      "reachable_in_exact_graph": true,
+      "sha256": "ff5967ff0c9f483b439602c3a1926443aea73c5b98da0f0600165e3d0e15a999",
+      "signature": "Cancel(task)"
+    },
+    {
+      "arity": 0,
+      "immutable_url": "https://github.com/Alexander-N/tla-specs/blob/e17070a97205ced3b306bfb80268517781578b7c/asyncio-lock/step1.tla",
+      "line": 78,
+      "module": "step1",
+      "name": "Finished",
+      "path": "tasks/asyncio-lock-cancel-holder-bug/upstream/asyncio-lock/step1.tla",
+      "positive_trace_ids": [
+        "positive-003"
+      ],
+      "projected_edge_count": 54,
+      "reachable_in_exact_graph": true,
+      "sha256": "ff5967ff0c9f483b439602c3a1926443aea73c5b98da0f0600165e3d0e15a999",
+      "signature": "Finished"
+    },
+    {
+      "arity": 1,
+      "immutable_url": "https://github.com/Alexander-N/tla-specs/blob/e17070a97205ced3b306bfb80268517781578b7c/asyncio-lock/step1.tla",
+      "line": 40,
+      "module": "step1",
+      "name": "Release",
+      "path": "tasks/asyncio-lock-cancel-holder-bug/upstream/asyncio-lock/step1.tla",
+      "positive_trace_ids": [
+        "positive-004",
+        "positive-005",
+        "positive-015"
+      ],
+      "projected_edge_count": 87,
+      "reachable_in_exact_graph": true,
+      "sha256": "ff5967ff0c9f483b439602c3a1926443aea73c5b98da0f0600165e3d0e15a999",
+      "signature": "Release(task)"
+    },
+    {
+      "arity": 1,
+      "immutable_url": "https://github.com/Alexander-N/tla-specs/blob/e17070a97205ced3b306bfb80268517781578b7c/asyncio-lock/step1.tla",
+      "line": 62,
+      "module": "step1",
+      "name": "WakeUp",
+      "path": "tasks/asyncio-lock-cancel-holder-bug/upstream/asyncio-lock/step1.tla",
+      "positive_trace_ids": [
+        "positive-005"
+      ],
+      "projected_edge_count": 60,
+      "reachable_in_exact_graph": true,
+      "sha256": "ff5967ff0c9f483b439602c3a1926443aea73c5b98da0f0600165e3d0e15a999",
+      "signature": "WakeUp(task)"
+    }
+  ],
+  "task_id": "asyncio-lock-cancel-holder-bug"
+}

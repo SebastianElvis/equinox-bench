@@ -1,0 +1,219 @@
+schema_version: '1.0'
+artifact_kind: calibration_evidence_dossier
+generation:
+  mode: mechanical_task_local_evidence_join_v1
+  generator:
+    path: scripts/build_armonik_task_processing_calibration_evidence.py
+    sha256: cbd2b8a9490986850ce5510670345ed47aede1c06ca6bffe770084f4209a8f41
+  creates_protocol_semantics: false
+  creates_properties_or_scopes: false
+  diagnostic_only: true
+task_id: armonik-task-processing-1
+checks:
+  pinned_source_and_license:
+    state: pass
+    evidence:
+      manifest:
+        path: tasks/armonik-task-processing-1/task.yaml
+        sha256: c5ed861eac6cca4d09a5e5650eee5bf6f15cc83f798fed21ad7c3f978902f453
+      repository: https://github.com/aneoconsulting/ArmoniK.Spec
+      commit: 167ed97711558100a6ba23ef94a7d213f2c2ad14
+      verified_files:
+      - role: external_license
+        path: tasks/armonik-task-processing-1/upstream/external/community-modules/LICENSE
+        sha256: f93a9309b13244337f55615e5b441ff00b124a1cd83c2f55924ba08fb0be42c7
+      - role: external_dependency
+        path: tasks/armonik-task-processing-1/upstream/external/community-modules/modules/Folds.tla
+        sha256: aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da
+      - role: external_dependency
+        path: tasks/armonik-task-processing-1/upstream/external/community-modules/modules/Functions.tla
+        sha256: b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063
+      - role: license
+        path: tasks/armonik-task-processing-1/upstream/LICENSE
+        sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+      - role: document
+        path: tasks/armonik-task-processing-1/upstream/README.md
+        sha256: 3e8cddf0843fe15898bb56406a2c4eef8595e07168d2f37994f58446e77fa43f
+      - role: document
+        path: tasks/armonik-task-processing-1/upstream/manifest.yaml
+        sha256: 6d598661abbbb04807ecd343630da7f5fc6e4f279bd12eedf21e2eb11ce732e0
+      - role: document
+        path: tasks/armonik-task-processing-1/upstream/scripts/install-tools.sh
+        sha256: 98cd8c79e0e9b83072ff1254daf8f8dcfbeb76f08b9a52fe45a2dd084535997d
+      - role: dependency
+        path: tasks/armonik-task-processing-1/upstream/specs/DenumerableSets.tla
+        sha256: db1bcd5ee0d63189e49d99123f25c05260ce8882c71f1d65d6c51f97de76d778
+      - role: config
+        path: tasks/armonik-task-processing-1/upstream/specs/TaskProcessing1.cfg
+        sha256: 142fd70da447eef04a6efb7c1ceda3259a36587dfb961247040d79767f9c909a
+      - role: root
+        path: tasks/armonik-task-processing-1/upstream/specs/TaskProcessing1.tla
+        sha256: 7132c2d11204dd4bd092e346552ce5bbd685bf3f2e1aeb60399e967169f3eca7
+      - role: dependency
+        path: tasks/armonik-task-processing-1/upstream/specs/TaskStates.tla
+        sha256: 2141daf466bd0582f7836e7c3bc652f292b22afb731c12c4ea14a16c3150dac7
+  exact_finite_config:
+    state: pass
+    evidence:
+      config:
+        path: tasks/armonik-task-processing-1/semantic-small.cfg
+        sha256: 78b97a8b7b18a2ebfd2fdab72a651a0e45fbcdb794a11b8fd7961c3e385bdfc1
+      scope: "CONSTANTS\n    Task = {t, u, v}\n    IsDenumerableSet <- IsFiniteSet"
+  observable_state_binding:
+    state: pass
+    evidence:
+      contract:
+        path: tasks/armonik-task-processing-1/semantic-contract.yaml
+        sha256: decc9a3e9576809c4aa97c57832afa041a117bfd675a9b7bc0e8a230019e43f4
+      interface:
+        path: tasks/armonik-task-processing-1/observable-interface.yaml
+        sha256: 617ac602636c0ea9ddbc4412ac895eac7b20a1e57e84f9390658b4ad95ee26a7
+      constants:
+      - Task
+      variables:
+      - taskState
+  init_next_binding:
+    state: pass
+    evidence:
+      contract:
+        path: tasks/armonik-task-processing-1/semantic-contract.yaml
+        sha256: decc9a3e9576809c4aa97c57832afa041a117bfd675a9b7bc0e8a230019e43f4
+      init:
+      - Init
+      next:
+      - Next
+  constants_substitutions_and_constraints:
+    state: pass
+    evidence:
+      config:
+        path: tasks/armonik-task-processing-1/semantic-small.cfg
+        sha256: 78b97a8b7b18a2ebfd2fdab72a651a0e45fbcdb794a11b8fd7961c3e385bdfc1
+      Task: '{t, u, v}'
+      operator_substitution:
+        IsDenumerableSet: IsFiniteSet
+  exact_identity_both_directions:
+    state: pass
+    evidence:
+      report:
+        path: registry/declared-surface-armonik-task-processing-1-exact-config-v1.json
+        sha256: 57e9e8a4cc874a37301db9d026f59a97cdb2ed964a266385cbb333ff51706eea
+      directions:
+        candidate_behavior_in_oracle:
+          depth: 6
+          distinct_states: 216
+          duration_seconds: 0.6924260010000012
+          states_generated: 1339
+          verdict: pass
+        oracle_behavior_in_candidate:
+          depth: 6
+          distinct_states: 216
+          duration_seconds: 0.702266542000018
+          states_generated: 1339
+          verdict: pass
+      bounded_only: true
+  required_action_reachability:
+    state: pass
+    evidence:
+      report:
+        path: tasks/armonik-task-processing-1/action-reachability.json
+        sha256: f34c5c79b8bb21cc802c8b5dfec8eba28849836dcdbf043645a2cb380b77b356
+      actions:
+      - AssignTasks
+      - DiscardTasks
+      - FinalizeTasks
+      - ProcessTasks
+      - RegisterTasks
+      - ReleaseTasks
+      - StageTasks
+      - Terminating
+      projected_edge_counts:
+        RegisterTasks: 127
+        StageTasks: 127
+        DiscardTasks: 296
+        AssignTasks: 127
+        ReleaseTasks: 127
+        ProcessTasks: 127
+        FinalizeTasks: 127
+        Terminating: 64
+  positive_and_negative_trace_discrimination:
+    state: pass
+    evidence:
+      positive_basis:
+        path: tasks/armonik-task-processing-1/projected-trace-basis.json
+        sha256: b2df505c5a503eb5451637ffb134b77b7ba3918b36d0d63eef50c45785c75ad6
+      negative_basis:
+        path: tasks/armonik-task-processing-1/negative-trace-basis.json
+        sha256: 2c02f6f67de45aa019492a233724fc08460b61bdc43d4f8a1fc64396fb77ff81
+      candidate_corpus:
+        path: tasks/armonik-task-processing-1/trace-corpus.yaml
+        sha256: 798535944193978e93c06f6fd5e9cbe06f1598b878557b332c29d31120d2bee6
+      candidate_replay:
+        path: tasks/armonik-task-processing-1/trace-replay-audit.json
+        sha256: a5ecb079a1f2a2b288e2cffafe06ff61a4288507e80083eaf2f8eee925de03f1
+      positive_admitted: 20
+      negative_rejected: 20
+  protocol_mutant_discrimination:
+    state: pending
+    reason: the selected pinned upstream package contains no source-authored mutant or bad variant; none
+      was invented
+    evidence:
+      audit:
+        path: tasks/armonik-task-processing-1/candidate-property-robustness-audit.json
+        sha256: 73f775dc6aabc62fe82ca764752ac1ca84e6ffbfdf5edd722486d2ce6c53d56f
+      invented_mutants_created: false
+  hidden_safety_properties:
+    state: pass
+    evidence:
+      audit:
+        path: tasks/armonik-task-processing-1/candidate-property-robustness-audit.json
+        sha256: 73f775dc6aabc62fe82ca764752ac1ca84e6ffbfdf5edd722486d2ce6c53d56f
+      configured_invariants:
+      - TypeOk
+      source_candidate_match: true
+  liveness_and_fairness_when_applicable:
+    state: partial
+    reason: all five configured temporal properties pass under source Fairness, but the pinned package
+      has no designated unfair case
+    evidence:
+      audit:
+        path: tasks/armonik-task-processing-1/candidate-property-robustness-audit.json
+        sha256: 73f775dc6aabc62fe82ca764752ac1ca84e6ffbfdf5edd722486d2ce6c53d56f
+      configured_temporal_properties:
+      - PermanentFinalization
+      - EventualDeallocation
+      - EventualProcessing
+      - EventualFinalization
+      - EventualQuiescence
+      source_fairness: Fairness in Spec
+      fairness_discrimination: unsupported
+  constant_and_permutation_robustness:
+    state: partial
+    reason: all six task-name permutations pass, but the pinned package has no alternate finite scope
+    evidence:
+      audit:
+        path: tasks/armonik-task-processing-1/candidate-property-robustness-audit.json
+        sha256: 73f775dc6aabc62fe82ca764752ac1ca84e6ffbfdf5edd722486d2ce6c53d56f
+      task_name_permutations: 6
+      alternate_scope: unsupported
+reviews:
+  required: 2
+  completed: 0
+  state: missing
+summary:
+  required_check_count: 12
+  passed_check_count: 9
+  incomplete_checks:
+  - protocol_mutant_discrimination
+  - liveness_and_fairness_when_applicable
+  - constant_and_permutation_robustness
+  required_checks_complete: false
+  independent_reviews_complete: false
+  calibration_accepted: false
+  eligible_for_accepted_calibration_decision: false
+  official_pass: null
+  blockers:
+  - required_check_incomplete:protocol_mutant_discrimination
+  - required_check_incomplete:liveness_and_fairness_when_applicable
+  - required_check_incomplete:constant_and_permutation_robustness
+  - independent_reviews_missing:2
+  - calibration_decision_missing

@@ -26,7 +26,7 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "1b9f30b03ab350b60d12cc11c13dc03521140347651b699a8cdb91401ff3e37c",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": "high_confidence_declared_surface",
     "count": 1,
     "exclude_report": null,
@@ -34,7 +34,7 @@
     "excluded_task_ids": [],
     "explicit_task_ids": null,
     "frozen_input": "registry/declared-surface-phantom-rcu-pluscal-v1.json",
-    "frozen_input_sha256": "4c0eeefa986cdaca0a59ecfaeb5b3b879eaaac1a275f2ca912065e41166c243c",
+    "frozen_input_sha256": "cf8022eb0d87870af391ba5ee48ead6c17f66d47965eea60a9a3840587ddf03c",
     "frozen_task_ids": [
       "phantom-read-copy-update-memory-safety"
     ],
@@ -75,7 +75,7 @@
             "config_text": "CONSTANT OperationCount = 2",
             "declaration_line": 4,
             "declaration_module": "ReadCopyUpdate_MemorySafety",
-            "declaration_path": "breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
+            "declaration_path": "tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
             "declaration_text": "CONSTANT SectionCount, OperationCount, ThreadCount",
             "kind": "directly_extended_constant",
             "name": "OperationCount"
@@ -86,7 +86,7 @@
             "config_text": "CONSTANT SectionCount = 2",
             "declaration_line": 4,
             "declaration_module": "ReadCopyUpdate_MemorySafety",
-            "declaration_path": "breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
+            "declaration_path": "tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
             "declaration_text": "CONSTANT SectionCount, OperationCount, ThreadCount",
             "kind": "directly_extended_constant",
             "name": "SectionCount"
@@ -97,7 +97,7 @@
             "config_text": "CONSTANT ThreadCount = 2",
             "declaration_line": 4,
             "declaration_module": "ReadCopyUpdate_MemorySafety",
-            "declaration_path": "breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
+            "declaration_path": "tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
             "declaration_text": "CONSTANT SectionCount, OperationCount, ThreadCount",
             "kind": "directly_extended_constant",
             "name": "ThreadCount"
@@ -106,7 +106,7 @@
             "assigned_value": "Operations",
             "declaration_line": 5,
             "declaration_module": "ReadCopyUpdate_MemorySafety",
-            "declaration_path": "breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
+            "declaration_path": "tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
             "declaration_text": "VARIABLE Sections, Threads, Operations",
             "kind": "directly_extended_variable",
             "name": "Operations"
@@ -115,7 +115,7 @@
             "assigned_value": "Sections",
             "declaration_line": 5,
             "declaration_module": "ReadCopyUpdate_MemorySafety",
-            "declaration_path": "breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
+            "declaration_path": "tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
             "declaration_text": "VARIABLE Sections, Threads, Operations",
             "kind": "directly_extended_variable",
             "name": "Sections"
@@ -124,7 +124,7 @@
             "assigned_value": "ThreadOperationId",
             "declaration_line": 245,
             "declaration_module": "ReadCopyUpdate_MemorySafety",
-            "declaration_path": "breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
+            "declaration_path": "tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
             "declaration_text": "VARIABLES Sections, Operations, Threads, pc, ThreadOperationId",
             "kind": "directly_extended_variable",
             "name": "ThreadOperationId"
@@ -133,7 +133,7 @@
             "assigned_value": "Threads",
             "declaration_line": 5,
             "declaration_module": "ReadCopyUpdate_MemorySafety",
-            "declaration_path": "breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
+            "declaration_path": "tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
             "declaration_text": "VARIABLE Sections, Threads, Operations",
             "kind": "directly_extended_variable",
             "name": "Threads"
@@ -142,7 +142,7 @@
             "assigned_value": "pc",
             "declaration_line": 245,
             "declaration_module": "ReadCopyUpdate_MemorySafety",
-            "declaration_path": "breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
+            "declaration_path": "tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
             "declaration_text": "VARIABLES Sections, Operations, Threads, pc, ThreadOperationId",
             "kind": "directly_extended_variable",
             "name": "pc"
@@ -153,7 +153,7 @@
         "direct_local_modules": [
           {
             "module": "ReadCopyUpdate_MemorySafety",
-            "source_path": "breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
+            "source_path": "tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
             "source_sha256": "8f29c1e1b7e31b69801de50557a25e3d5f47e66eed2ddb8c301207c033419dd0"
           }
         ],
@@ -161,28 +161,28 @@
         "reachable_extends_modules": [
           {
             "module": "MCReadCopyUpdate_MemorySafety",
-            "source_path": "breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla",
+            "source_path": "tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla",
             "source_sha256": "b8da457105c425a0f5e698875255d0a1a79e56f4c953fa5b6a8c5b51f7fdb216"
           },
           {
             "module": "ReadCopyUpdate_MemorySafety",
-            "source_path": "breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
+            "source_path": "tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
             "source_sha256": "8f29c1e1b7e31b69801de50557a25e3d5f47e66eed2ddb8c301207c033419dd0"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "MCReadCopyUpdate_MemorySafety",
-            "source_path": "breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla",
+            "source_path": "tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla",
             "source_sha256": "b8da457105c425a0f5e698875255d0a1a79e56f4c953fa5b6a8c5b51f7fdb216"
           },
           {
             "module": "ReadCopyUpdate_MemorySafety",
-            "source_path": "breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
+            "source_path": "tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
             "source_sha256": "8f29c1e1b7e31b69801de50557a25e3d5f47e66eed2ddb8c301207c033419dd0"
           }
         ],
-        "source_path": "breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla",
+        "source_path": "tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla",
         "source_sha256": "b8da457105c425a0f5e698875255d0a1a79e56f4c953fa5b6a8c5b51f7fdb216"
       },
       "config_local_path": "upstream/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.cfg",
@@ -208,13 +208,13 @@
         "module_closure": [
           {
             "bytes": 90,
-            "local_path": "breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla",
+            "local_path": "tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla",
             "module": "MCReadCopyUpdate_MemorySafety",
             "sha256": "b8da457105c425a0f5e698875255d0a1a79e56f4c953fa5b6a8c5b51f7fdb216"
           },
           {
             "bytes": 18301,
-            "local_path": "breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
+            "local_path": "tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
             "module": "ReadCopyUpdate_MemorySafety",
             "sha256": "8f29c1e1b7e31b69801de50557a25e3d5f47e66eed2ddb8c301207c033419dd0"
           }
@@ -235,7 +235,7 @@
             ],
             "resolution": "reachable_unqualified_export",
             "source_line": 251,
-            "source_path": "breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
+            "source_path": "tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
             "source_sha256": "8f29c1e1b7e31b69801de50557a25e3d5f47e66eed2ddb8c301207c033419dd0",
             "source_text": "Init == (* Global variables *)"
           },
@@ -254,14 +254,14 @@
             ],
             "resolution": "reachable_unqualified_export",
             "source_line": 401,
-            "source_path": "breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
+            "source_path": "tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
             "source_sha256": "8f29c1e1b7e31b69801de50557a25e3d5f47e66eed2ddb8c301207c033419dd0",
             "source_text": "Next == (\\E self \\in SectionId: section(self))"
           }
         },
         "root": {
           "module": "MCReadCopyUpdate_MemorySafety",
-          "source_path": "breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla",
+          "source_path": "tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla",
           "source_sha256": "b8da457105c425a0f5e698875255d0a1a79e56f4c953fa5b6a8c5b51f7fdb216"
         },
         "specification_definition": {
@@ -278,7 +278,7 @@
           "module": "ReadCopyUpdate_MemorySafety",
           "name": "Spec",
           "resolution": "transitive_unqualified_export",
-          "source_path": "breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
+          "source_path": "tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
           "source_sha256": "8f29c1e1b7e31b69801de50557a25e3d5f47e66eed2ddb8c301207c033419dd0",
           "text": "Spec == Init /\\ [][Next]_vars"
         },
@@ -287,7 +287,7 @@
             {
               "declaration_line": 5,
               "declaration_module": "ReadCopyUpdate_MemorySafety",
-              "declaration_path": "breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
+              "declaration_path": "tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
               "declaration_sha256": "8f29c1e1b7e31b69801de50557a25e3d5f47e66eed2ddb8c301207c033419dd0",
               "declaration_text": "VARIABLE Sections, Threads, Operations",
               "duplicate_declaration_lines": [
@@ -305,7 +305,7 @@
             {
               "declaration_line": 5,
               "declaration_module": "ReadCopyUpdate_MemorySafety",
-              "declaration_path": "breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
+              "declaration_path": "tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
               "declaration_sha256": "8f29c1e1b7e31b69801de50557a25e3d5f47e66eed2ddb8c301207c033419dd0",
               "declaration_text": "VARIABLE Sections, Threads, Operations",
               "duplicate_declaration_lines": [
@@ -323,7 +323,7 @@
             {
               "declaration_line": 5,
               "declaration_module": "ReadCopyUpdate_MemorySafety",
-              "declaration_path": "breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
+              "declaration_path": "tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
               "declaration_sha256": "8f29c1e1b7e31b69801de50557a25e3d5f47e66eed2ddb8c301207c033419dd0",
               "declaration_text": "VARIABLE Sections, Threads, Operations",
               "duplicate_declaration_lines": [
@@ -341,7 +341,7 @@
             {
               "declaration_line": 245,
               "declaration_module": "ReadCopyUpdate_MemorySafety",
-              "declaration_path": "breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
+              "declaration_path": "tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
               "declaration_sha256": "8f29c1e1b7e31b69801de50557a25e3d5f47e66eed2ddb8c301207c033419dd0",
               "declaration_text": "VARIABLES Sections, Operations, Threads, pc, ThreadOperationId",
               "export_path": [
@@ -356,7 +356,7 @@
             {
               "declaration_line": 245,
               "declaration_module": "ReadCopyUpdate_MemorySafety",
-              "declaration_path": "breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
+              "declaration_path": "tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/ReadCopyUpdate_MemorySafety.tla",
               "declaration_sha256": "8f29c1e1b7e31b69801de50557a25e3d5f47e66eed2ddb8c301207c033419dd0",
               "declaration_text": "VARIABLES Sections, Operations, Threads, pc, ThreadOperationId",
               "export_path": [
@@ -426,7 +426,7 @@
         "pc": "pc"
       },
       "init_next_operator_evidence": null,
-      "manifest_path": "breadth-tasks/phantom-read-copy-update-memory-safety/breadth-task.yaml",
+      "manifest_path": "tasks/phantom-read-copy-update-memory-safety/task.yaml",
       "module_name": "MCReadCopyUpdate_MemorySafety",
       "module_scoped_operator_overrides": {},
       "nullary_operator_overrides": {},
@@ -438,7 +438,7 @@
       "oracle_next_operator_path": [
         "Next"
       ],
-      "package_path": "breadth-tasks/phantom-read-copy-update-memory-safety",
+      "package_path": "tasks/phantom-read-copy-update-memory-safety",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANT SectionCount = 2\nCONSTANT OperationCount = 2\nCONSTANT ThreadCount = 2",
@@ -451,7 +451,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 90,
-      "source_path": "breadth-tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla",
+      "source_path": "tasks/phantom-read-copy-update-memory-safety/upstream/Tla/ReadCopyUpdate/MCReadCopyUpdate_MemorySafety.tla",
       "source_sha256": "b8da457105c425a0f5e698875255d0a1a79e56f4c953fa5b6a8c5b51f7fdb216",
       "task_id": "phantom-read-copy-update-memory-safety",
       "toolchain": {

@@ -1,0 +1,174 @@
+schema_version: '0.2'
+artifact_kind: observable_interface
+generation: exact_pinned_source_declarations_v1
+task_id: spanning-privilege-multivalue-safety
+evidence_files:
+- role: manifest
+  path: tasks/spanning-privilege-multivalue-safety/task.yaml
+  sha256: 826fc39754d1e88ace82a8141da09ea723cb7052d30fa00742d9d8d003330fe0
+- role: prompt
+  path: tasks/spanning-privilege-multivalue-safety/prompt.md
+  sha256: d80976e2b56246e61a39ddf05b9a4299648dea1c31cbbf27053371043e8cad4f
+- role: observable_interface_section
+  path: tasks/spanning-privilege-multivalue-safety/prompt.md
+  sha256: d80976e2b56246e61a39ddf05b9a4299648dea1c31cbbf27053371043e8cad4f
+- role: module
+  path: tasks/spanning-privilege-multivalue-safety/upstream/SP.tla
+  sha256: f3803ee072336cbe1837d4207b305da575b6520611caa851cd327abb394a1c2b
+- role: module
+  path: tasks/spanning-privilege-multivalue-safety/upstream/SPSafe.tla
+  sha256: 06d526d9cc6c98d57342fa62c2bc2603da46d4979e9fdd6be3fee4d853000941
+interface:
+  constants:
+  - Proposers
+  - Commands
+  - Gamma
+  - 'Null'
+  - MaxSlot
+  - MaxTheta
+  variables:
+  - proposals
+  - committed
+  - theta
+  - lastProposed
+  - lastChosen
+  actions:
+  - Consensus(s)
+  - PromoteSelf(q)
+  - ProposePrivileged(p)
+  - VerifyChosenProposal(p)
+  - Reset(p)
+  - Terminated
+  operators:
+  - FiniteSlots
+  - FiniteThetas
+  - Symmetry
+  - Init
+  - Next
+  - Spec
+  - TypeOK
+  - PrivilegedProposerSeparation
+  - SingularityOfExercisedPrivilege
+  - LastChosenOffsetSeparation
+  - WidestGapInLog
+declaration_evidence:
+- kind: constants
+  names:
+  - Proposers
+  - Commands
+  - Gamma
+  - 'Null'
+  module: SP
+  line: 26
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SP.tla#L26
+- kind: constants
+  names:
+  - MaxSlot
+  - MaxTheta
+  module: SPSafe
+  line: 8
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SPSafe.tla#L8
+- kind: variables
+  names:
+  - proposals
+  - committed
+  - theta
+  - lastProposed
+  - lastChosen
+  module: SP
+  line: 34
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SP.tla#L34
+symbol_evidence:
+- kind: action
+  signature: Consensus(s)
+  module: SP
+  line: 126
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SP.tla#L126
+- kind: action
+  signature: PromoteSelf(q)
+  module: SP
+  line: 254
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SP.tla#L254
+- kind: action
+  signature: ProposePrivileged(p)
+  module: SP
+  line: 306
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SP.tla#L306
+- kind: action
+  signature: VerifyChosenProposal(p)
+  module: SP
+  line: 333
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SP.tla#L333
+- kind: action
+  signature: Reset(p)
+  module: SP
+  line: 358
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SP.tla#L358
+- kind: action
+  signature: Terminated
+  module: SP
+  line: 389
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SP.tla#L389
+- kind: operator
+  signature: FiniteSlots
+  module: SPSafe
+  line: 12
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SPSafe.tla#L12
+- kind: operator
+  signature: FiniteThetas
+  module: SPSafe
+  line: 15
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SPSafe.tla#L15
+- kind: operator
+  signature: Symmetry
+  module: SPSafe
+  line: 18
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SPSafe.tla#L18
+- kind: operator
+  signature: Init
+  module: SP
+  line: 371
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SP.tla#L371
+- kind: operator
+  signature: Next
+  module: SP
+  line: 401
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SP.tla#L401
+- kind: operator
+  signature: Spec
+  module: SP
+  line: 413
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SP.tla#L413
+- kind: operator
+  signature: TypeOK
+  module: SP
+  line: 69
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SP.tla#L69
+- kind: operator
+  signature: PrivilegedProposerSeparation
+  module: SP
+  line: 141
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SP.tla#L141
+- kind: operator
+  signature: SingularityOfExercisedPrivilege
+  module: SP
+  line: 155
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SP.tla#L155
+- kind: operator
+  signature: LastChosenOffsetSeparation
+  module: SP
+  line: 163
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SP.tla#L163
+- kind: operator
+  signature: WidestGapInLog
+  module: SP
+  line: 172
+  immutable_url: https://github.com/obsidiandynamics/spire-tla/blob/bd241558169cb70f95bb97aed620c9160b932733/SP.tla#L172
+provenance:
+- label: Pinned Spanning Privilege safety source
+  commit: bd241558169cb70f95bb97aed620c9160b932733
+  url: https://github.com/obsidiandynamics/spire-tla/tree/bd241558169cb70f95bb97aed620c9160b932733
+limitations:
+- The interface records exact names and arities only; it is not a semantic contract.
+- Action classification is limited to the separately named branches of upstream Next.
+- Hidden bidirectional semantic calibration remains TODO.

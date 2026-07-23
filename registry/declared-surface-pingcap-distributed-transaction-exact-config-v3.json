@@ -26,7 +26,7 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "9405d4fcf1f0652a3aa690d1d9e6b6ecc74be8e42e52da9d5e1935802d63ccc0",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": "high_confidence_declared_surface",
     "count": 1,
     "exclude_report": null,
@@ -34,7 +34,7 @@
     "excluded_task_ids": [],
     "explicit_task_ids": null,
     "frozen_input": "registry/declared-surface-upstream-small-pingcap-transaction-v2.json",
-    "frozen_input_sha256": "67187618d312c4525063ec67127f7cb4a9ec79b5e27c3b76d8c4ece79a796a9e",
+    "frozen_input_sha256": "546e578f47786f0a1e12ee6a884d69551eaccec9997e0a40c485c499e1cdee5a",
     "frozen_task_ids": [
       "pingcap-distributed-transaction"
     ],
@@ -148,7 +148,7 @@
             "config_text": "c1 = c1",
             "declaration_line": 5,
             "declaration_module": "Test3",
-            "declaration_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test3.tla",
+            "declaration_path": "tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test3.tla",
             "declaration_text": "CONSTANT c1, c2",
             "kind": "config_scope_model_value",
             "name": "c1"
@@ -160,7 +160,7 @@
             "config_text": "c2 = c2",
             "declaration_line": 5,
             "declaration_module": "Test3",
-            "declaration_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test3.tla",
+            "declaration_path": "tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test3.tla",
             "declaration_text": "CONSTANT c1, c2",
             "kind": "config_scope_model_value",
             "name": "c2"
@@ -172,7 +172,7 @@
             "config_text": "k1 = k1",
             "declaration_line": 4,
             "declaration_module": "Test3",
-            "declaration_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test3.tla",
+            "declaration_path": "tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test3.tla",
             "declaration_text": "CONSTANT k1, k2",
             "kind": "config_scope_model_value",
             "name": "k1"
@@ -184,7 +184,7 @@
             "config_text": "k2 = k2",
             "declaration_line": 4,
             "declaration_module": "Test3",
-            "declaration_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test3.tla",
+            "declaration_path": "tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test3.tla",
             "declaration_text": "CONSTANT k1, k2",
             "kind": "config_scope_model_value",
             "name": "k2"
@@ -260,7 +260,7 @@
               "source_text": "PessimisticClient == {c1}"
             }
           ],
-          "source_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test3.tla",
+          "source_path": "tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test3.tla",
           "source_sha256": "0bd7c3ef73e864377b14939e2951cbffd6bff34b03ceaa7abea97b1e33687942",
           "stateless": true
         },
@@ -270,23 +270,23 @@
         "reachable_extends_modules": [
           {
             "module": "DistributedTransaction",
-            "source_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla",
+            "source_path": "tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla",
             "source_sha256": "19ce09ec5c10fff030ebdfa92bc9b049a86dc02aceddcbbf345640124a32c9ba"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "DistributedTransaction",
-            "source_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla",
+            "source_path": "tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla",
             "source_sha256": "19ce09ec5c10fff030ebdfa92bc9b049a86dc02aceddcbbf345640124a32c9ba"
           },
           {
             "module": "Test3",
-            "source_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test3.tla",
+            "source_path": "tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test3.tla",
             "source_sha256": "0bd7c3ef73e864377b14939e2951cbffd6bff34b03ceaa7abea97b1e33687942"
           }
         ],
-        "source_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla",
+        "source_path": "tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla",
         "source_sha256": "19ce09ec5c10fff030ebdfa92bc9b049a86dc02aceddcbbf345640124a32c9ba"
       },
       "config_local_path": "upstream/DistributedTransaction/Test3.cfg",
@@ -346,13 +346,13 @@
         "module_closure": [
           {
             "bytes": 43222,
-            "local_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla",
+            "local_path": "tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla",
             "module": "DistributedTransaction",
             "sha256": "19ce09ec5c10fff030ebdfa92bc9b049a86dc02aceddcbbf345640124a32c9ba"
           },
           {
             "bytes": 436,
-            "local_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test3.tla",
+            "local_path": "tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/Test3.tla",
             "module": "Test3",
             "sha256": "0bd7c3ef73e864377b14939e2951cbffd6bff34b03ceaa7abea97b1e33687942"
           }
@@ -367,7 +367,7 @@
             ],
             "resolution": "reachable_unqualified_export",
             "source_line": 745,
-            "source_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla",
+            "source_path": "tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla",
             "source_sha256": "19ce09ec5c10fff030ebdfa92bc9b049a86dc02aceddcbbf345640124a32c9ba",
             "source_text": "Init =="
           },
@@ -380,14 +380,14 @@
             ],
             "resolution": "reachable_unqualified_export",
             "source_line": 759,
-            "source_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla",
+            "source_path": "tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla",
             "source_sha256": "19ce09ec5c10fff030ebdfa92bc9b049a86dc02aceddcbbf345640124a32c9ba",
             "source_text": "Next =="
           }
         },
         "root": {
           "module": "DistributedTransaction",
-          "source_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla",
+          "source_path": "tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla",
           "source_sha256": "19ce09ec5c10fff030ebdfa92bc9b049a86dc02aceddcbbf345640124a32c9ba"
         },
         "specification_definition": {
@@ -447,7 +447,7 @@
       },
       "inherited_constant_bindings": {},
       "inherited_variable_bindings": {},
-      "manifest_path": "breadth-tasks/pingcap-distributed-transaction/breadth-task.yaml",
+      "manifest_path": "tasks/pingcap-distributed-transaction/task.yaml",
       "module_name": "DistributedTransaction",
       "module_scoped_operator_overrides": {},
       "nullary_operator_overrides": {},
@@ -458,7 +458,7 @@
       "oracle_next_operator_path": [
         "Next"
       ],
-      "package_path": "breadth-tasks/pingcap-distributed-transaction",
+      "package_path": "tasks/pingcap-distributed-transaction",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANT\n  k1 = k1\n  k2 = k2\n  c1 = c1\n  c2 = c2\n\nCONSTANT\n  KEY <- Keys\n  OPTIMISTIC_CLIENT <- OptimistiicClient\n  PESSIMISTIC_CLIENT <- PessimisticClient\n  CLIENT_READ_KEY <- ClientReadKeys\n  CLIENT_WRITE_KEY <- ClientWriteKeys\n  CLIENT_PRIMARY <- ClientPrimary",
@@ -471,7 +471,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 43222,
-      "source_path": "breadth-tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla",
+      "source_path": "tasks/pingcap-distributed-transaction/upstream/DistributedTransaction/DistributedTransaction.tla",
       "source_sha256": "19ce09ec5c10fff030ebdfa92bc9b049a86dc02aceddcbbf345640124a32c9ba",
       "task_id": "pingcap-distributed-transaction",
       "toolchain": {

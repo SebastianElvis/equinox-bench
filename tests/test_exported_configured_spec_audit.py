@@ -18,13 +18,14 @@ def test_exported_configured_spec_audit_is_reproducible() -> None:
     )
 
 
-def test_audit_resolves_nineteen_and_rejects_eight() -> None:
+def test_audit_resolves_twenty_five_and_rejects_two() -> None:
     report = json.loads(REPORT.read_text(encoding="utf-8"))
     assert report["summary"] == {
         "tasks_audited": 27,
         "by_outcome": {
-            "rejected": 8,
-            "resolved_transitive_unqualified_export": 19,
+            "rejected": 2,
+            "resolved_existing_root_definition": 3,
+            "resolved_transitive_unqualified_export": 22,
         },
     }
     resolved = [
@@ -33,7 +34,7 @@ def test_audit_resolves_nineteen_and_rejects_eight() -> None:
         if item["adapter_outcome"]
         == "resolved_transitive_unqualified_export"
     ]
-    assert len(resolved) == 19
+    assert len(resolved) == 22
     assert any(
         any(
             edge["kind"] == "INSTANCE"
@@ -58,13 +59,7 @@ def test_rejections_remain_explicit_and_source_local() -> None:
         if item["adapter_outcome"] == "rejected"
     }
     assert set(rejected) == {
-        "disk-paxos-hdisk-synod",
-        "pingcap-resolved-ts",
-        "dijkstra-mutex-four-processors",
-        "single-lane-bridge-coordination",
         "echo-wave-checker",
         "sailfish-dag-consensus-checker",
-        "disruptor-spmc-apalache",
-        "disruptor-mpmc-apalache",
     }
     assert all(message for message in rejected.values())

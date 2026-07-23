@@ -9,7 +9,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "registry/declared-surface-single-lane-bridge-string-set-v1.json"
-TASK = ROOT / "breadth-tasks/single-lane-bridge-coordination"
+TASK = ROOT / "tasks/single-lane-bridge-coordination"
 
 
 def _sha256(path: Path) -> str:
@@ -18,7 +18,7 @@ def _sha256(path: Path) -> str:
 
 def test_single_lane_bridge_exact_string_set_scope_is_promoted() -> None:
     assert _sha256(REPORT) == (
-        "551a52f6dd2b9435f83aad0f87a8a05c4f9a55b262f642708c71dab12c39ecfb"
+        "0cacfb8200b92c5a07f4adaeb5d4dc79102356edcc7b4112b9512f61bafbf10b"
     )
     report = json.loads(REPORT.read_text(encoding="utf-8"))
     assert report["summary"] == {"tasks": 1, "by_classification": {"pass": 1}}

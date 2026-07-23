@@ -26,7 +26,7 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "9405d4fcf1f0652a3aa690d1d9e6b6ecc74be8e42e52da9d5e1935802d63ccc0",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": "high_confidence_declared_surface",
     "count": 1,
     "exclude_report": null,
@@ -34,7 +34,7 @@
     "excluded_task_ids": [],
     "explicit_task_ids": null,
     "frozen_input": "registry/declared-surface-gold-probe-smallest10-v3.json",
-    "frozen_input_sha256": "0ba30c70ec739ccd01764c5c78fcf5041608f2107a252e08c6eeeff84c58a942",
+    "frozen_input_sha256": "c65f17d72b635fbb6b6ea737d069772064a32b686b354006b6e4d6ed882ed378",
     "frozen_task_ids": [
       "kame-separate-counts-orphan-chain"
     ],
@@ -76,18 +76,18 @@
         "reachable_extends_modules": [
           {
             "module": "OrphanChain_pathB",
-            "source_path": "breadth-tasks/kame-separate-counts-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla",
+            "source_path": "tasks/kame-separate-counts-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla",
             "source_sha256": "767fa5d246c4eed2839acd9db0dc01942fa28d908a78ae5f0eef454a63f1594b"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "OrphanChain_pathB",
-            "source_path": "breadth-tasks/kame-separate-counts-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla",
+            "source_path": "tasks/kame-separate-counts-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla",
             "source_sha256": "767fa5d246c4eed2839acd9db0dc01942fa28d908a78ae5f0eef454a63f1594b"
           }
         ],
-        "source_path": "breadth-tasks/kame-separate-counts-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla",
+        "source_path": "tasks/kame-separate-counts-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla",
         "source_sha256": "767fa5d246c4eed2839acd9db0dc01942fa28d908a78ae5f0eef454a63f1594b"
       },
       "config_local_path": "upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB_mc.cfg",
@@ -113,7 +113,7 @@
         "module_closure": [
           {
             "bytes": 10301,
-            "local_path": "breadth-tasks/kame-separate-counts-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla",
+            "local_path": "tasks/kame-separate-counts-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla",
             "module": "OrphanChain_pathB",
             "sha256": "767fa5d246c4eed2839acd9db0dc01942fa28d908a78ae5f0eef454a63f1594b"
           }
@@ -127,7 +127,7 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 97,
-            "source_path": "breadth-tasks/kame-separate-counts-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla",
+            "source_path": "tasks/kame-separate-counts-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla",
             "source_sha256": "767fa5d246c4eed2839acd9db0dc01942fa28d908a78ae5f0eef454a63f1594b",
             "source_text": "Init =="
           },
@@ -139,14 +139,14 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 182,
-            "source_path": "breadth-tasks/kame-separate-counts-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla",
+            "source_path": "tasks/kame-separate-counts-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla",
             "source_sha256": "767fa5d246c4eed2839acd9db0dc01942fa28d908a78ae5f0eef454a63f1594b",
             "source_text": "Next =="
           }
         },
         "root": {
           "module": "OrphanChain_pathB",
-          "source_path": "breadth-tasks/kame-separate-counts-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla",
+          "source_path": "tasks/kame-separate-counts-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla",
           "source_sha256": "767fa5d246c4eed2839acd9db0dc01942fa28d908a78ae5f0eef454a63f1594b"
         },
         "specification_definition": {
@@ -197,7 +197,7 @@
       },
       "inherited_constant_bindings": {},
       "inherited_variable_bindings": {},
-      "manifest_path": "breadth-tasks/kame-separate-counts-orphan-chain/breadth-task.yaml",
+      "manifest_path": "tasks/kame-separate-counts-orphan-chain/task.yaml",
       "module_name": "OrphanChain_pathB",
       "module_scoped_operator_overrides": {},
       "nullary_operator_overrides": {},
@@ -208,7 +208,7 @@
       "oracle_next_operator_path": [
         "Next"
       ],
-      "package_path": "breadth-tasks/kame-separate-counts-orphan-chain",
+      "package_path": "tasks/kame-separate-counts-orphan-chain",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n    N1 = n1\n    N2 = n2\n    N3 = n3\n    NIL = nil\n    AllowReown = TRUE\n    AllowLiveRemoval = FALSE\n    MaxGen = 1\n    MaxPush = 3",
@@ -221,7 +221,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 10301,
-      "source_path": "breadth-tasks/kame-separate-counts-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla",
+      "source_path": "tasks/kame-separate-counts-orphan-chain/upstream/kamepoolalloc/tests/tlaplus/OrphanChain_pathB.tla",
       "source_sha256": "767fa5d246c4eed2839acd9db0dc01942fa28d908a78ae5f0eef454a63f1594b",
       "task_id": "kame-separate-counts-orphan-chain",
       "toolchain": {

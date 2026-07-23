@@ -26,7 +26,7 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "9405d4fcf1f0652a3aa690d1d9e6b6ecc74be8e42e52da9d5e1935802d63ccc0",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": "high_confidence_declared_surface",
     "count": 1,
     "exclude_report": null,
@@ -34,7 +34,7 @@
     "excluded_task_ids": [],
     "explicit_task_ids": null,
     "frozen_input": "registry/declared-surface-gold-probe-smallest7-v6.json",
-    "frozen_input_sha256": "91dce10b5b07816aca9a3dce267bf78045580e7af7e711c300be2876d3bfbeed",
+    "frozen_input_sha256": "edc179b1ac3bec9e41887c5438be087c7773ed14f42577534b8260a1dc81e9b1",
     "frozen_task_ids": [
       "azure-bufferpool-singleflight-recovery"
     ],
@@ -78,18 +78,18 @@
         "reachable_extends_modules": [
           {
             "module": "BufferpoolSingleflight",
-            "source_path": "breadth-tasks/azure-bufferpool-singleflight-recovery/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla",
+            "source_path": "tasks/azure-bufferpool-singleflight-recovery/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla",
             "source_sha256": "4544ab66c83ac38af3034dfaf8f54056c07df402c65f6a983f9cce95724eb107"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "BufferpoolSingleflight",
-            "source_path": "breadth-tasks/azure-bufferpool-singleflight-recovery/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla",
+            "source_path": "tasks/azure-bufferpool-singleflight-recovery/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla",
             "source_sha256": "4544ab66c83ac38af3034dfaf8f54056c07df402c65f6a983f9cce95724eb107"
           }
         ],
-        "source_path": "breadth-tasks/azure-bufferpool-singleflight-recovery/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla",
+        "source_path": "tasks/azure-bufferpool-singleflight-recovery/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla",
         "source_sha256": "4544ab66c83ac38af3034dfaf8f54056c07df402c65f6a983f9cce95724eb107"
       },
       "config_local_path": "upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.cfg",
@@ -126,7 +126,7 @@
                 ],
                 "resolution": "reachable_unqualified_export",
                 "source_line": 671,
-                "source_path": "breadth-tasks/azure-bufferpool-singleflight-recovery/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla",
+                "source_path": "tasks/azure-bufferpool-singleflight-recovery/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla",
                 "source_sha256": "4544ab66c83ac38af3034dfaf8f54056c07df402c65f6a983f9cce95724eb107",
                 "source_text": "StateConstraint == cancels <= MaxCancels"
               },
@@ -138,7 +138,7 @@
         "module_closure": [
           {
             "bytes": 37547,
-            "local_path": "breadth-tasks/azure-bufferpool-singleflight-recovery/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla",
+            "local_path": "tasks/azure-bufferpool-singleflight-recovery/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla",
             "module": "BufferpoolSingleflight",
             "sha256": "4544ab66c83ac38af3034dfaf8f54056c07df402c65f6a983f9cce95724eb107"
           }
@@ -152,7 +152,7 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 182,
-            "source_path": "breadth-tasks/azure-bufferpool-singleflight-recovery/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla",
+            "source_path": "tasks/azure-bufferpool-singleflight-recovery/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla",
             "source_sha256": "4544ab66c83ac38af3034dfaf8f54056c07df402c65f6a983f9cce95724eb107",
             "source_text": "Init =="
           },
@@ -164,14 +164,14 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 506,
-            "source_path": "breadth-tasks/azure-bufferpool-singleflight-recovery/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla",
+            "source_path": "tasks/azure-bufferpool-singleflight-recovery/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla",
             "source_sha256": "4544ab66c83ac38af3034dfaf8f54056c07df402c65f6a983f9cce95724eb107",
             "source_text": "Next =="
           }
         },
         "root": {
           "module": "BufferpoolSingleflight",
-          "source_path": "breadth-tasks/azure-bufferpool-singleflight-recovery/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla",
+          "source_path": "tasks/azure-bufferpool-singleflight-recovery/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla",
           "source_sha256": "4544ab66c83ac38af3034dfaf8f54056c07df402c65f6a983f9cce95724eb107"
         },
         "specification_definition": {
@@ -222,7 +222,7 @@
       },
       "inherited_constant_bindings": {},
       "inherited_variable_bindings": {},
-      "manifest_path": "breadth-tasks/azure-bufferpool-singleflight-recovery/breadth-task.yaml",
+      "manifest_path": "tasks/azure-bufferpool-singleflight-recovery/task.yaml",
       "module_name": "BufferpoolSingleflight",
       "module_scoped_operator_overrides": {},
       "nullary_operator_overrides": {},
@@ -236,7 +236,7 @@
       "oracle_state_constraints": [
         "StateConstraint"
       ],
-      "package_path": "breadth-tasks/azure-bufferpool-singleflight-recovery",
+      "package_path": "tasks/azure-bufferpool-singleflight-recovery",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n  Tasks             = {t1, t2, t3}\n  Keys              = {k1, k2, k3}\n  P                 = 2\n  StripePages       = 2\n  MaxCancels        = 3\n  ReleaseBeforeWake = TRUE\n  PreserveOnCancel  = TRUE\n  NONE              = NONE\n\n\\* Deadlock detection is intentionally ON. Genuine task completion is\n\\* modelled, and the legitimate \"all tasks done\" terminal carries an\n\\* explicit Done stutter self-loop, so the only states TLC can report as\n\\* deadlocks are real wedges (a task still wanting progress with nothing\n\\* enabled). The committed run checks the release/preserve-before-wake\n\\* configuration used by this model. Alternate constants are useful for\n\\* safety-only experiments.",
@@ -249,7 +249,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 37547,
-      "source_path": "breadth-tasks/azure-bufferpool-singleflight-recovery/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla",
+      "source_path": "tasks/azure-bufferpool-singleflight-recovery/upstream/cmd/unbounded-storage/models/bufferpool-singleflight/BufferpoolSingleflight.tla",
       "source_sha256": "4544ab66c83ac38af3034dfaf8f54056c07df402c65f6a983f9cce95724eb107",
       "task_id": "azure-bufferpool-singleflight-recovery",
       "toolchain": {

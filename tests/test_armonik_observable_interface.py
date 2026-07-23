@@ -7,13 +7,13 @@ from pathlib import Path
 
 import yaml
 
-from tla_agent_bench.breadth import BreadthFileRole, BreadthTask
-from tla_agent_bench.breadth_eval import _required_api_diagnostic
+from tla_agent_bench.intake import UpstreamFileRole, TaskSpec
+from tla_agent_bench.task_eval import _required_api_diagnostic
 
 
 ROOT = Path(__file__).resolve().parents[1]
 TASK_ID = "armonik-task-processing-1"
-PACKAGE = ROOT / "breadth-tasks" / TASK_ID
+PACKAGE = ROOT / "tasks" / TASK_ID
 SCRIPT = ROOT / "scripts" / "build_observable_interface_audit.py"
 INTERFACE = PACKAGE / "observable-interface.yaml"
 COMMIT = "167ed97711558100a6ba23ef94a7d213f2c2ad14"
@@ -31,7 +31,7 @@ def test_armonik_interface_is_exact_deterministic_prompt_evidence() -> None:
     module = load_generator()
     path, content = module.build_task_local_interface(TASK_ID)
 
-    assert path == f"breadth-tasks/{TASK_ID}/observable-interface.yaml"
+    assert path == f"tasks/{TASK_ID}/observable-interface.yaml"
     assert INTERFACE.read_bytes() == content
     subprocess.run(
         [
@@ -115,17 +115,17 @@ def test_armonik_interface_pins_every_symbol_to_immutable_source() -> None:
 
 def test_armonik_required_api_diagnostic_passes() -> None:
     manifest = yaml.safe_load(
-        (PACKAGE / "breadth-task.yaml").read_text(encoding="utf-8")
+        (PACKAGE / "task.yaml").read_text(encoding="utf-8")
     )
-    task = BreadthTask.model_validate(manifest)
+    task = TaskSpec.model_validate(manifest)
     modules = [
         (PACKAGE / item.local_path, item.upstream_path)
         for item in task.local_files
         if item.role
         in {
-            BreadthFileRole.ROOT,
-            BreadthFileRole.DEPENDENCY,
-            BreadthFileRole.EXTERNAL_DEPENDENCY,
+            UpstreamFileRole.ROOT,
+            UpstreamFileRole.DEPENDENCY,
+            UpstreamFileRole.EXTERNAL_DEPENDENCY,
         }
         and item.local_path.endswith(".tla")
     ]

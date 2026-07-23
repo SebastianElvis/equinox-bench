@@ -19,7 +19,12 @@ def test_state_binding_retry_is_valid_but_non_authoritative() -> None:
     )
     assert attestation["reason"] == "concurrent_eight_cpu_semantic_probe_contention"
     assert report["selection"]["frozen_input_sha256"] == (
-        "41861bbd9968864e72e3060532df7346484d7dd9e46304281d925151ca26e08d"
+        hashlib.sha256(
+            (
+                ROOT
+                / "registry/exported-configured-spec-resolution-audit-v1.json"
+            ).read_bytes()
+        ).hexdigest()
     )
     assert report["summary"] == {
         "by_classification": {"timeout": 2},

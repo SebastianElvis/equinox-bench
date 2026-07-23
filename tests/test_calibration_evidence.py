@@ -11,7 +11,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "build_calibration_evidence.py"
 TASK_ID = "cactus-double-buffer"
-DOSSIER = ROOT / "breadth-tasks" / TASK_ID / "calibration-evidence.yaml"
+DOSSIER = ROOT / "tasks" / TASK_ID / "calibration-evidence.yaml"
 
 
 def load_module():
@@ -78,7 +78,7 @@ def test_cactus_dossier_passes_only_mechanically_proven_checks() -> None:
 def test_identity_validation_fails_closed_on_one_direction() -> None:
     module = load_module()
     report = yaml.safe_load(
-        (ROOT / "breadth-tasks" / TASK_ID / "exact-source-identity.json").read_text()
+        (ROOT / "tasks" / TASK_ID / "exact-source-identity.json").read_text()
     )
     del report["tasks"][0]["directions"]["candidate_behavior_in_oracle"]
     with pytest.raises(ValueError, match="bidirectional exact identity did not pass"):

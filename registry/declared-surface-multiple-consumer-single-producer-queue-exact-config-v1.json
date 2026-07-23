@@ -26,7 +26,7 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "9405d4fcf1f0652a3aa690d1d9e6b6ecc74be8e42e52da9d5e1935802d63ccc0",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": "high_confidence_declared_surface",
     "count": 1,
     "exclude_report": null,
@@ -34,7 +34,7 @@
     "excluded_task_ids": [],
     "explicit_task_ids": null,
     "frozen_input": "registry/declared-surface-configured-spec-third4-v1.json",
-    "frozen_input_sha256": "57d76d4acf0ca0250e7df9c1226a379c4e81a854ffdda1668554ffd15d6bc81c",
+    "frozen_input_sha256": "d34d68b6501c956d6f73b654c95bcbf55a573862c9ccd4e5849b6846ce4c361c",
     "frozen_task_ids": [
       "multiple-consumer-single-producer-queue"
     ],
@@ -101,18 +101,18 @@
         "reachable_extends_modules": [
           {
             "module": "MCSPQueue",
-            "source_path": "breadth-tasks/multiple-consumer-single-producer-queue/upstream/tla/MCSPQueue.tla",
+            "source_path": "tasks/multiple-consumer-single-producer-queue/upstream/tla/MCSPQueue.tla",
             "source_sha256": "206f90b385ef65296d4b6515752cc4ef8e3d589f68c3a5734f92586db00e56f8"
           }
         ],
         "scanned_local_modules": [
           {
             "module": "MCSPQueue",
-            "source_path": "breadth-tasks/multiple-consumer-single-producer-queue/upstream/tla/MCSPQueue.tla",
+            "source_path": "tasks/multiple-consumer-single-producer-queue/upstream/tla/MCSPQueue.tla",
             "source_sha256": "206f90b385ef65296d4b6515752cc4ef8e3d589f68c3a5734f92586db00e56f8"
           }
         ],
-        "source_path": "breadth-tasks/multiple-consumer-single-producer-queue/upstream/tla/MCSPQueue.tla",
+        "source_path": "tasks/multiple-consumer-single-producer-queue/upstream/tla/MCSPQueue.tla",
         "source_sha256": "206f90b385ef65296d4b6515752cc4ef8e3d589f68c3a5734f92586db00e56f8"
       },
       "config_local_path": "upstream/tla/MCSPQueue.cfg",
@@ -142,7 +142,7 @@
         "module_closure": [
           {
             "bytes": 12888,
-            "local_path": "breadth-tasks/multiple-consumer-single-producer-queue/upstream/tla/MCSPQueue.tla",
+            "local_path": "tasks/multiple-consumer-single-producer-queue/upstream/tla/MCSPQueue.tla",
             "module": "MCSPQueue",
             "sha256": "206f90b385ef65296d4b6515752cc4ef8e3d589f68c3a5734f92586db00e56f8"
           }
@@ -156,7 +156,7 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 118,
-            "source_path": "breadth-tasks/multiple-consumer-single-producer-queue/upstream/tla/MCSPQueue.tla",
+            "source_path": "tasks/multiple-consumer-single-producer-queue/upstream/tla/MCSPQueue.tla",
             "source_sha256": "206f90b385ef65296d4b6515752cc4ef8e3d589f68c3a5734f92586db00e56f8",
             "source_text": "Init =="
           },
@@ -168,14 +168,14 @@
             ],
             "resolution": "reachable_extends_export",
             "source_line": 382,
-            "source_path": "breadth-tasks/multiple-consumer-single-producer-queue/upstream/tla/MCSPQueue.tla",
+            "source_path": "tasks/multiple-consumer-single-producer-queue/upstream/tla/MCSPQueue.tla",
             "source_sha256": "206f90b385ef65296d4b6515752cc4ef8e3d589f68c3a5734f92586db00e56f8",
             "source_text": "Next =="
           }
         },
         "root": {
           "module": "MCSPQueue",
-          "source_path": "breadth-tasks/multiple-consumer-single-producer-queue/upstream/tla/MCSPQueue.tla",
+          "source_path": "tasks/multiple-consumer-single-producer-queue/upstream/tla/MCSPQueue.tla",
           "source_sha256": "206f90b385ef65296d4b6515752cc4ef8e3d589f68c3a5734f92586db00e56f8"
         },
         "specification_definition": {
@@ -224,7 +224,7 @@
       "inherited_constant_bindings": {},
       "inherited_variable_bindings": {},
       "init_next_operator_evidence": null,
-      "manifest_path": "breadth-tasks/multiple-consumer-single-producer-queue/breadth-task.yaml",
+      "manifest_path": "tasks/multiple-consumer-single-producer-queue/task.yaml",
       "module_name": "MCSPQueue",
       "module_scoped_operator_overrides": {},
       "nullary_operator_overrides": {},
@@ -236,7 +236,7 @@
       "oracle_next_operator_path": [
         "Next"
       ],
-      "package_path": "breadth-tasks/multiple-consumer-single-producer-queue",
+      "package_path": "tasks/multiple-consumer-single-producer-queue",
       "parameterized_constant_arities": {},
       "scope": {
         "constants_only": "CONSTANTS\n\nCount = 6\nBlockSize = 3\nNULL = NULL\nGARBAGE = GARBAGE\ncons1 = cons1\ncons2 = cons2\ncons3 = cons3\nConsumerIDs = {cons1, cons2, cons3}",
@@ -249,7 +249,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 12888,
-      "source_path": "breadth-tasks/multiple-consumer-single-producer-queue/upstream/tla/MCSPQueue.tla",
+      "source_path": "tasks/multiple-consumer-single-producer-queue/upstream/tla/MCSPQueue.tla",
       "source_sha256": "206f90b385ef65296d4b6515752cc4ef8e3d589f68c3a5734f92586db00e56f8",
       "task_id": "multiple-consumer-single-producer-queue",
       "toolchain": {

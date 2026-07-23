@@ -19,7 +19,7 @@
   "schema_version": "1.0",
   "selection": {
     "audit_path": "registry/contract-scaffolding-audit.yaml",
-    "audit_sha256": "9fe342f55ff67aff061c45f0ea0026cb974e9a6b5ad5e873c283f0c2dd80540c",
+    "audit_sha256": "018540ece965826495f22b40434c29763b9267c6826f78f73c51757b7dd75aee",
     "classification": "high_confidence_declared_surface",
     "count": 10,
     "exclude_report": null,
@@ -70,26 +70,26 @@
       },
       "init_next_operator_evidence": {
         "manifest": {
-          "path": "breadth-tasks/lamport-bakery-model-checker/breadth-task.yaml",
-          "sha256": "99e276378ef4ca12293c651c7a62e81338e4da6e074d99778abc3fecb31f8919"
+          "path": "tasks/lamport-bakery-model-checker/task.yaml",
+          "sha256": "5280ed852d87483225d554c7e53ecf2433bd74389ea21870dd7e0ead8656bf0c"
         },
         "mode": "source_grounded_sany_operator_export_v1",
         "module_closure": [
           {
             "bytes": 22753,
-            "local_path": "breadth-tasks/lamport-bakery-model-checker/upstream/specifications/Bakery-Boulangerie/Bakery.tla",
+            "local_path": "tasks/lamport-bakery-model-checker/upstream/specifications/Bakery-Boulangerie/Bakery.tla",
             "module": "Bakery",
             "sha256": "3b2a3f370e5f0fde8660b3ef09932d579c9bd2ccd249a5ce2304007bf24da8d5"
           },
           {
             "bytes": 237,
-            "local_path": "breadth-tasks/lamport-bakery-model-checker/upstream/specifications/Bakery-Boulangerie/MCBakery.tla",
+            "local_path": "tasks/lamport-bakery-model-checker/upstream/specifications/Bakery-Boulangerie/MCBakery.tla",
             "module": "MCBakery",
             "sha256": "e30e4fc5558357406b890b3249eda6ec0ec7d5e191b1469adc3774990c1fbe25"
           },
           {
             "bytes": 24588,
-            "local_path": "breadth-tasks/lamport-bakery-model-checker/upstream/external/tlapm-library/library/TLAPS.tla",
+            "local_path": "tasks/lamport-bakery-model-checker/upstream/external/tlapm-library/library/TLAPS.tla",
             "module": "TLAPS",
             "sha256": "5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563"
           }
@@ -119,7 +119,7 @@
         },
         "root": {
           "module": "MCBakery",
-          "source_path": "breadth-tasks/lamport-bakery-model-checker/upstream/specifications/Bakery-Boulangerie/MCBakery.tla",
+          "source_path": "tasks/lamport-bakery-model-checker/upstream/specifications/Bakery-Boulangerie/MCBakery.tla",
           "source_sha256": "e30e4fc5558357406b890b3249eda6ec0ec7d5e191b1469adc3774990c1fbe25"
         },
         "toolchain": {
@@ -127,11 +127,11 @@
           "sany_class": "tla2sany.SANY"
         }
       },
-      "manifest_path": "breadth-tasks/lamport-bakery-model-checker/breadth-task.yaml",
+      "manifest_path": "tasks/lamport-bakery-model-checker/task.yaml",
       "module_name": "MCBakery",
       "official_pass": null,
       "operator_export_candidate_rank": 1,
-      "package_path": "breadth-tasks/lamport-bakery-model-checker",
+      "package_path": "tasks/lamport-bakery-model-checker",
       "scope": {
         "constants_only": "CONSTANT\n  N = 2\n  MaxNat = 2\n  Nat <- NatOverride",
         "constants_only_sha256": "47134c819b361733a6bcb4d7cdd4a555bc2b373ad62627ecae1e349b249a25bf",
@@ -143,7 +143,7 @@
       "semantic_equivalence_assessed": null,
       "semantic_pass": null,
       "source_bytes": 237,
-      "source_path": "breadth-tasks/lamport-bakery-model-checker/upstream/specifications/Bakery-Boulangerie/MCBakery.tla",
+      "source_path": "tasks/lamport-bakery-model-checker/upstream/specifications/Bakery-Boulangerie/MCBakery.tla",
       "source_sha256": "e30e4fc5558357406b890b3249eda6ec0ec7d5e191b1469adc3774990c1fbe25",
       "task_id": "lamport-bakery-model-checker",
       "toolchain": null,
@@ -171,20 +171,20 @@
       },
       "init_next_operator_evidence": {
         "manifest": {
-          "path": "breadth-tasks/lamport-fast-mutual-exclusion/breadth-task.yaml",
-          "sha256": "d1441dff746ec901a75b5c8b212f55b5f660c68f5b4564a6aab062f4f01a397d"
+          "path": "tasks/lamport-fast-mutual-exclusion/task.yaml",
+          "sha256": "fd48b078f84fcccf9512720fe07703027622b22cfbdb43815ff01fc7a584660c"
         },
         "mode": "source_grounded_sany_operator_export_v1",
         "module_closure": [
           {
             "bytes": 8922,
-            "local_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
+            "local_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/LamportMutex.tla",
             "module": "LamportMutex",
             "sha256": "dfa726da541fb0515ad482c3b5ca82c81b6f54df6626c3b9edfcebedc2a9c05a"
           },
           {
             "bytes": 243,
-            "local_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
+            "local_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
             "module": "MCLamportMutex",
             "sha256": "2ebf6f863f504f76cfcb4a3bc8228aae1c5a896e7f2f8d046f8ab763656ccca8"
           }
@@ -214,7 +214,7 @@
         },
         "root": {
           "module": "MCLamportMutex",
-          "source_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
+          "source_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
           "source_sha256": "2ebf6f863f504f76cfcb4a3bc8228aae1c5a896e7f2f8d046f8ab763656ccca8"
         },
         "toolchain": {
@@ -222,11 +222,11 @@
           "sany_class": "tla2sany.SANY"
         }
       },
-      "manifest_path": "breadth-tasks/lamport-fast-mutual-exclusion/breadth-task.yaml",
+      "manifest_path": "tasks/lamport-fast-mutual-exclusion/task.yaml",
       "module_name": "MCLamportMutex",
       "official_pass": null,
       "operator_export_candidate_rank": 2,
-      "package_path": "breadth-tasks/lamport-fast-mutual-exclusion",
+      "package_path": "tasks/lamport-fast-mutual-exclusion",
       "scope": {
         "constants_only": "CONSTANTS\n  N = 3\n  MaxNat = 7\n  maxClock = 6\n  Nat <- NatOverride",
         "constants_only_sha256": "05790be5eb7ba4ddc3e708f53a365b5ddc2e8951629a6235eec08d5560cfbcb8",
@@ -238,7 +238,7 @@
       "semantic_equivalence_assessed": null,
       "semantic_pass": null,
       "source_bytes": 243,
-      "source_path": "breadth-tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
+      "source_path": "tasks/lamport-fast-mutual-exclusion/upstream/specifications/lamport_mutex/MCLamportMutex.tla",
       "source_sha256": "2ebf6f863f504f76cfcb4a3bc8228aae1c5a896e7f2f8d046f8ab763656ccca8",
       "task_id": "lamport-fast-mutual-exclusion",
       "toolchain": null,
@@ -281,20 +281,20 @@
       },
       "init_next_operator_evidence": {
         "manifest": {
-          "path": "breadth-tasks/chang-roberts-ring-election-checker/breadth-task.yaml",
-          "sha256": "565217b2f9dc5eec3c416b870b8a2137d668fb2c43f745e7e472064ef2a4d941"
+          "path": "tasks/chang-roberts-ring-election-checker/task.yaml",
+          "sha256": "01ba8004d7c1fc855ca205aff0afb15e2adfeecad9866f379ea4aa194555c801"
         },
         "mode": "source_grounded_sany_operator_export_v1",
         "module_closure": [
           {
             "bytes": 6046,
-            "local_path": "breadth-tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/ChangRoberts.tla",
+            "local_path": "tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/ChangRoberts.tla",
             "module": "ChangRoberts",
             "sha256": "867fa5151013b9999f4f0337e813a48255840ff438a5d0498524ea313ed83937"
           },
           {
             "bytes": 288,
-            "local_path": "breadth-tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/MCChangRoberts.tla",
+            "local_path": "tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/MCChangRoberts.tla",
             "module": "MCChangRoberts",
             "sha256": "5005fd1f2e674a146399044de17c89c268c79b2bcc1f08297f878f2adad96614"
           }
@@ -324,7 +324,7 @@
         },
         "root": {
           "module": "MCChangRoberts",
-          "source_path": "breadth-tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/MCChangRoberts.tla",
+          "source_path": "tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/MCChangRoberts.tla",
           "source_sha256": "5005fd1f2e674a146399044de17c89c268c79b2bcc1f08297f878f2adad96614"
         },
         "toolchain": {
@@ -332,11 +332,11 @@
           "sany_class": "tla2sany.SANY"
         }
       },
-      "manifest_path": "breadth-tasks/chang-roberts-ring-election-checker/breadth-task.yaml",
+      "manifest_path": "tasks/chang-roberts-ring-election-checker/task.yaml",
       "module_name": "MCChangRoberts",
       "official_pass": null,
       "operator_export_candidate_rank": 3,
-      "package_path": "breadth-tasks/chang-roberts-ring-election-checker",
+      "package_path": "tasks/chang-roberts-ring-election-checker",
       "scope": {
         "constants_only": "CONSTANT N = 3",
         "constants_only_sha256": "425022fc7e1e20fd44e5b587884e741baea6c7c0fec593eab488bc9d2268534a",
@@ -348,7 +348,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 288,
-      "source_path": "breadth-tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/MCChangRoberts.tla",
+      "source_path": "tasks/chang-roberts-ring-election-checker/upstream/specifications/chang_roberts/MCChangRoberts.tla",
       "source_sha256": "5005fd1f2e674a146399044de17c89c268c79b2bcc1f08297f878f2adad96614",
       "task_id": "chang-roberts-ring-election-checker",
       "toolchain": {
@@ -385,26 +385,26 @@
       },
       "init_next_operator_evidence": {
         "manifest": {
-          "path": "breadth-tasks/boulangerie-model-checker/breadth-task.yaml",
-          "sha256": "be47afb1e52772903415646a7d5f6f133f1fcd30391d31b56b170fa67d5c5083"
+          "path": "tasks/boulangerie-model-checker/task.yaml",
+          "sha256": "713277e88274836a0f84cf544764bd7bb1bc8d99e3aa66632213adf750bc889f"
         },
         "mode": "source_grounded_sany_operator_export_v1",
         "module_closure": [
           {
             "bytes": 31633,
-            "local_path": "breadth-tasks/boulangerie-model-checker/upstream/specifications/Bakery-Boulangerie/Boulanger.tla",
+            "local_path": "tasks/boulangerie-model-checker/upstream/specifications/Bakery-Boulangerie/Boulanger.tla",
             "module": "Boulanger",
             "sha256": "e0f76da20c999aa23ed494d319119575f678ccd77f3c1e105eead18d3fe66fa0"
           },
           {
             "bytes": 304,
-            "local_path": "breadth-tasks/boulangerie-model-checker/upstream/specifications/Bakery-Boulangerie/MCBoulanger.tla",
+            "local_path": "tasks/boulangerie-model-checker/upstream/specifications/Bakery-Boulangerie/MCBoulanger.tla",
             "module": "MCBoulanger",
             "sha256": "e1a52928940ae952cd25a3888cecb962f615237d5e81e4c164c9bfd64f82f3fa"
           },
           {
             "bytes": 24588,
-            "local_path": "breadth-tasks/boulangerie-model-checker/upstream/external/tlapm-library/library/TLAPS.tla",
+            "local_path": "tasks/boulangerie-model-checker/upstream/external/tlapm-library/library/TLAPS.tla",
             "module": "TLAPS",
             "sha256": "5cc604533e49792c1c3d050a38d845d08d9c209879ca20c86de04975bc4bc563"
           }
@@ -434,7 +434,7 @@
         },
         "root": {
           "module": "MCBoulanger",
-          "source_path": "breadth-tasks/boulangerie-model-checker/upstream/specifications/Bakery-Boulangerie/MCBoulanger.tla",
+          "source_path": "tasks/boulangerie-model-checker/upstream/specifications/Bakery-Boulangerie/MCBoulanger.tla",
           "source_sha256": "e1a52928940ae952cd25a3888cecb962f615237d5e81e4c164c9bfd64f82f3fa"
         },
         "toolchain": {
@@ -442,11 +442,11 @@
           "sany_class": "tla2sany.SANY"
         }
       },
-      "manifest_path": "breadth-tasks/boulangerie-model-checker/breadth-task.yaml",
+      "manifest_path": "tasks/boulangerie-model-checker/task.yaml",
       "module_name": "MCBoulanger",
       "official_pass": null,
       "operator_export_candidate_rank": 4,
-      "package_path": "breadth-tasks/boulangerie-model-checker",
+      "package_path": "tasks/boulangerie-model-checker",
       "scope": {
         "constants_only": "CONSTANTS\n  N = 3\n  MaxNat = 3\n  Nat <- NatOverride",
         "constants_only_sha256": "ce8ca7daccf7a5868641f4d6618e4f3e895cdc0cc5f07cd42ed6f113aa435ecd",
@@ -458,7 +458,7 @@
       "semantic_equivalence_assessed": null,
       "semantic_pass": null,
       "source_bytes": 304,
-      "source_path": "breadth-tasks/boulangerie-model-checker/upstream/specifications/Bakery-Boulangerie/MCBoulanger.tla",
+      "source_path": "tasks/boulangerie-model-checker/upstream/specifications/Bakery-Boulangerie/MCBoulanger.tla",
       "source_sha256": "e1a52928940ae952cd25a3888cecb962f615237d5e81e4c164c9bfd64f82f3fa",
       "task_id": "boulangerie-model-checker",
       "toolchain": null,
@@ -501,20 +501,20 @@
       },
       "init_next_operator_evidence": {
         "manifest": {
-          "path": "breadth-tasks/synchronous-termination-apalache-instance/breadth-task.yaml",
-          "sha256": "01843757494bbdee328a88a86d571a3b109e439f32ddeee4bbb2e169ce9fc527"
+          "path": "tasks/synchronous-termination-apalache-instance/task.yaml",
+          "sha256": "827941dfd172e3417342f832359e64e4d28e89cfd01a12e95a5d38c081b45576"
         },
         "mode": "source_grounded_sany_operator_export_v1",
         "module_closure": [
           {
             "bytes": 488,
-            "local_path": "breadth-tasks/synchronous-termination-apalache-instance/upstream/specifications/ewd840/APSyncTerminationDetection.tla",
+            "local_path": "tasks/synchronous-termination-apalache-instance/upstream/specifications/ewd840/APSyncTerminationDetection.tla",
             "module": "APSyncTerminationDetection",
             "sha256": "08cee0501a38644345ca7d61ec7e7b7b20c445d3c6251a94834c2818890f24ae"
           },
           {
             "bytes": 2288,
-            "local_path": "breadth-tasks/synchronous-termination-apalache-instance/upstream/specifications/ewd840/SyncTerminationDetection.tla",
+            "local_path": "tasks/synchronous-termination-apalache-instance/upstream/specifications/ewd840/SyncTerminationDetection.tla",
             "module": "SyncTerminationDetection",
             "sha256": "3626ab87e7431a7c07cf0f92b442fdf38363e6d7a9928f2391476c54a1e4fb2e"
           }
@@ -544,7 +544,7 @@
         },
         "root": {
           "module": "APSyncTerminationDetection",
-          "source_path": "breadth-tasks/synchronous-termination-apalache-instance/upstream/specifications/ewd840/APSyncTerminationDetection.tla",
+          "source_path": "tasks/synchronous-termination-apalache-instance/upstream/specifications/ewd840/APSyncTerminationDetection.tla",
           "source_sha256": "08cee0501a38644345ca7d61ec7e7b7b20c445d3c6251a94834c2818890f24ae"
         },
         "toolchain": {
@@ -552,11 +552,11 @@
           "sany_class": "tla2sany.SANY"
         }
       },
-      "manifest_path": "breadth-tasks/synchronous-termination-apalache-instance/breadth-task.yaml",
+      "manifest_path": "tasks/synchronous-termination-apalache-instance/task.yaml",
       "module_name": "APSyncTerminationDetection",
       "official_pass": null,
       "operator_export_candidate_rank": 5,
-      "package_path": "breadth-tasks/synchronous-termination-apalache-instance",
+      "package_path": "tasks/synchronous-termination-apalache-instance",
       "scope": {
         "constants_only": "CONSTANT N = 7",
         "constants_only_sha256": "b3426b56a112342eb0078c14e4c567b2525508fb39610097060b2b8e14a73a53",
@@ -568,7 +568,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 488,
-      "source_path": "breadth-tasks/synchronous-termination-apalache-instance/upstream/specifications/ewd840/APSyncTerminationDetection.tla",
+      "source_path": "tasks/synchronous-termination-apalache-instance/upstream/specifications/ewd840/APSyncTerminationDetection.tla",
       "source_sha256": "08cee0501a38644345ca7d61ec7e7b7b20c445d3c6251a94834c2818890f24ae",
       "task_id": "synchronous-termination-apalache-instance",
       "toolchain": {
@@ -618,26 +618,26 @@
       },
       "init_next_operator_evidence": {
         "manifest": {
-          "path": "breadth-tasks/ewd840-apalache-instance/breadth-task.yaml",
-          "sha256": "9627aca178eab2d98b82f0cebce971e7467929a863511004d5c0895ab953e8fa"
+          "path": "tasks/ewd840-apalache-instance/task.yaml",
+          "sha256": "453430a9ea2798193697f6451fadfd44cbe749e7003deee19d31d62a856e9a97"
         },
         "mode": "source_grounded_sany_operator_export_v1",
         "module_closure": [
           {
             "bytes": 493,
-            "local_path": "breadth-tasks/ewd840-apalache-instance/upstream/specifications/ewd840/APEWD840.tla",
+            "local_path": "tasks/ewd840-apalache-instance/upstream/specifications/ewd840/APEWD840.tla",
             "module": "APEWD840",
             "sha256": "821ef5e07819ebf6d923c99112a3a5b75ebc6cb36f7b8e1f1be51ea09e29e90b"
           },
           {
             "bytes": 8874,
-            "local_path": "breadth-tasks/ewd840-apalache-instance/upstream/specifications/ewd840/EWD840.tla",
+            "local_path": "tasks/ewd840-apalache-instance/upstream/specifications/ewd840/EWD840.tla",
             "module": "EWD840",
             "sha256": "4a42e8a67c7ecb8425c6e370a5d3b180ad697751128d7b331e778afbcd29b747"
           },
           {
             "bytes": 2288,
-            "local_path": "breadth-tasks/ewd840-apalache-instance/upstream/specifications/ewd840/SyncTerminationDetection.tla",
+            "local_path": "tasks/ewd840-apalache-instance/upstream/specifications/ewd840/SyncTerminationDetection.tla",
             "module": "SyncTerminationDetection",
             "sha256": "3626ab87e7431a7c07cf0f92b442fdf38363e6d7a9928f2391476c54a1e4fb2e"
           }
@@ -667,7 +667,7 @@
         },
         "root": {
           "module": "APEWD840",
-          "source_path": "breadth-tasks/ewd840-apalache-instance/upstream/specifications/ewd840/APEWD840.tla",
+          "source_path": "tasks/ewd840-apalache-instance/upstream/specifications/ewd840/APEWD840.tla",
           "source_sha256": "821ef5e07819ebf6d923c99112a3a5b75ebc6cb36f7b8e1f1be51ea09e29e90b"
         },
         "toolchain": {
@@ -675,11 +675,11 @@
           "sany_class": "tla2sany.SANY"
         }
       },
-      "manifest_path": "breadth-tasks/ewd840-apalache-instance/breadth-task.yaml",
+      "manifest_path": "tasks/ewd840-apalache-instance/task.yaml",
       "module_name": "APEWD840",
       "official_pass": null,
       "operator_export_candidate_rank": 6,
-      "package_path": "breadth-tasks/ewd840-apalache-instance",
+      "package_path": "tasks/ewd840-apalache-instance",
       "scope": {
         "constants_only": "CONSTANT N = 3",
         "constants_only_sha256": "425022fc7e1e20fd44e5b587884e741baea6c7c0fec593eab488bc9d2268534a",
@@ -691,7 +691,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 493,
-      "source_path": "breadth-tasks/ewd840-apalache-instance/upstream/specifications/ewd840/APEWD840.tla",
+      "source_path": "tasks/ewd840-apalache-instance/upstream/specifications/ewd840/APEWD840.tla",
       "source_sha256": "821ef5e07819ebf6d923c99112a3a5b75ebc6cb36f7b8e1f1be51ea09e29e90b",
       "task_id": "ewd840-apalache-instance",
       "toolchain": {
@@ -741,50 +741,50 @@
       },
       "init_next_operator_evidence": {
         "manifest": {
-          "path": "breadth-tasks/yoyo-election-without-pruning/breadth-task.yaml",
-          "sha256": "5ce57a5d18d01f9ed19345cd98aaf57546b33fadd6e37ec15c516024d92c0dc3"
+          "path": "tasks/yoyo-election-without-pruning/task.yaml",
+          "sha256": "36640919937fe36a21c02b0fc2f725502e757c567656b3aade8cdc45f6b86532"
         },
         "mode": "source_grounded_sany_operator_export_v1",
         "module_closure": [
           {
             "bytes": 10499,
-            "local_path": "breadth-tasks/yoyo-election-without-pruning/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "local_path": "tasks/yoyo-election-without-pruning/upstream/external/community-modules/modules/FiniteSetsExt.tla",
             "module": "FiniteSetsExt",
             "sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
           },
           {
             "bytes": 2753,
-            "local_path": "breadth-tasks/yoyo-election-without-pruning/upstream/external/community-modules/modules/Folds.tla",
+            "local_path": "tasks/yoyo-election-without-pruning/upstream/external/community-modules/modules/Folds.tla",
             "module": "Folds",
             "sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
           },
           {
             "bytes": 11385,
-            "local_path": "breadth-tasks/yoyo-election-without-pruning/upstream/external/community-modules/modules/Functions.tla",
+            "local_path": "tasks/yoyo-election-without-pruning/upstream/external/community-modules/modules/Functions.tla",
             "module": "Functions",
             "sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
           },
           {
             "bytes": 500,
-            "local_path": "breadth-tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/MCYoYoNoPruning.tla",
+            "local_path": "tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/MCYoYoNoPruning.tla",
             "module": "MCYoYoNoPruning",
             "sha256": "fe7df0862a86e31dc9d5dd783fd88ac442c8b5bd7e07550741c85fadda857a38"
           },
           {
             "bytes": 28386,
-            "local_path": "breadth-tasks/yoyo-election-without-pruning/upstream/external/community-modules/modules/SequencesExt.tla",
+            "local_path": "tasks/yoyo-election-without-pruning/upstream/external/community-modules/modules/SequencesExt.tla",
             "module": "SequencesExt",
             "sha256": "30bd6e158e6683a409e0a0cf9e3627aabc7002de034a5aef63922cf3e5c9dce1"
           },
           {
             "bytes": 2763,
-            "local_path": "breadth-tasks/yoyo-election-without-pruning/upstream/external/community-modules/modules/UndirectedGraphs.tla",
+            "local_path": "tasks/yoyo-election-without-pruning/upstream/external/community-modules/modules/UndirectedGraphs.tla",
             "module": "UndirectedGraphs",
             "sha256": "8577eaf6ff67334b1baba022997d55ea164c3c2a595d21ce103c0ee61410f1b0"
           },
           {
             "bytes": 13747,
-            "local_path": "breadth-tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/YoYoNoPruning.tla",
+            "local_path": "tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/YoYoNoPruning.tla",
             "module": "YoYoNoPruning",
             "sha256": "d3485c1eda14899424b6c26129cc8fdcb9db595083116768b7452e22ba8bbbe8"
           }
@@ -814,7 +814,7 @@
         },
         "root": {
           "module": "MCYoYoNoPruning",
-          "source_path": "breadth-tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/MCYoYoNoPruning.tla",
+          "source_path": "tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/MCYoYoNoPruning.tla",
           "source_sha256": "fe7df0862a86e31dc9d5dd783fd88ac442c8b5bd7e07550741c85fadda857a38"
         },
         "toolchain": {
@@ -822,11 +822,11 @@
           "sany_class": "tla2sany.SANY"
         }
       },
-      "manifest_path": "breadth-tasks/yoyo-election-without-pruning/breadth-task.yaml",
+      "manifest_path": "tasks/yoyo-election-without-pruning/task.yaml",
       "module_name": "MCYoYoNoPruning",
       "official_pass": null,
       "operator_export_candidate_rank": 7,
-      "package_path": "breadth-tasks/yoyo-election-without-pruning",
+      "package_path": "tasks/yoyo-election-without-pruning",
       "scope": {
         "constants_only": "",
         "constants_only_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -838,7 +838,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 500,
-      "source_path": "breadth-tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/MCYoYoNoPruning.tla",
+      "source_path": "tasks/yoyo-election-without-pruning/upstream/specifications/YoYo/MCYoYoNoPruning.tla",
       "source_sha256": "fe7df0862a86e31dc9d5dd783fd88ac442c8b5bd7e07550741c85fadda857a38",
       "task_id": "yoyo-election-without-pruning",
       "toolchain": {
@@ -888,50 +888,50 @@
       },
       "init_next_operator_evidence": {
         "manifest": {
-          "path": "breadth-tasks/yoyo-election-with-pruning/breadth-task.yaml",
-          "sha256": "176e3f291dbee02d96ac6252f65fbe5c526a0be4aaa84be33e0dbbb59e11818b"
+          "path": "tasks/yoyo-election-with-pruning/task.yaml",
+          "sha256": "c8de22cdd7ccf2980fd5ef30dea6df97f8fb15cf2ea1180b2c7309a59a0f50fb"
         },
         "mode": "source_grounded_sany_operator_export_v1",
         "module_closure": [
           {
             "bytes": 10499,
-            "local_path": "breadth-tasks/yoyo-election-with-pruning/upstream/external/community-modules/modules/FiniteSetsExt.tla",
+            "local_path": "tasks/yoyo-election-with-pruning/upstream/external/community-modules/modules/FiniteSetsExt.tla",
             "module": "FiniteSetsExt",
             "sha256": "dc5d6944395dd18e2f8acf696296808a9460cbbf1b9888f88c5ac4c83a5237f9"
           },
           {
             "bytes": 2753,
-            "local_path": "breadth-tasks/yoyo-election-with-pruning/upstream/external/community-modules/modules/Folds.tla",
+            "local_path": "tasks/yoyo-election-with-pruning/upstream/external/community-modules/modules/Folds.tla",
             "module": "Folds",
             "sha256": "aa59063fd600bb640b2ae24dc85ef770277ef5bf7955092b76b8b471790086da"
           },
           {
             "bytes": 11385,
-            "local_path": "breadth-tasks/yoyo-election-with-pruning/upstream/external/community-modules/modules/Functions.tla",
+            "local_path": "tasks/yoyo-election-with-pruning/upstream/external/community-modules/modules/Functions.tla",
             "module": "Functions",
             "sha256": "b54ff63b7c76c327525c17c188d5f9f5e53d92f3fd701f5e2ba54f0f54391063"
           },
           {
             "bytes": 506,
-            "local_path": "breadth-tasks/yoyo-election-with-pruning/upstream/specifications/YoYo/MCYoYoPruning.tla",
+            "local_path": "tasks/yoyo-election-with-pruning/upstream/specifications/YoYo/MCYoYoPruning.tla",
             "module": "MCYoYoPruning",
             "sha256": "f34a24d781f9a0580f2377678e38b2084e13d29f5acc3066b97b579097ffe85e"
           },
           {
             "bytes": 28386,
-            "local_path": "breadth-tasks/yoyo-election-with-pruning/upstream/external/community-modules/modules/SequencesExt.tla",
+            "local_path": "tasks/yoyo-election-with-pruning/upstream/external/community-modules/modules/SequencesExt.tla",
             "module": "SequencesExt",
             "sha256": "30bd6e158e6683a409e0a0cf9e3627aabc7002de034a5aef63922cf3e5c9dce1"
           },
           {
             "bytes": 2763,
-            "local_path": "breadth-tasks/yoyo-election-with-pruning/upstream/external/community-modules/modules/UndirectedGraphs.tla",
+            "local_path": "tasks/yoyo-election-with-pruning/upstream/external/community-modules/modules/UndirectedGraphs.tla",
             "module": "UndirectedGraphs",
             "sha256": "8577eaf6ff67334b1baba022997d55ea164c3c2a595d21ce103c0ee61410f1b0"
           },
           {
             "bytes": 14370,
-            "local_path": "breadth-tasks/yoyo-election-with-pruning/upstream/specifications/YoYo/YoYoPruning.tla",
+            "local_path": "tasks/yoyo-election-with-pruning/upstream/specifications/YoYo/YoYoPruning.tla",
             "module": "YoYoPruning",
             "sha256": "231e63a373b7552b2eecd61c31b148a3dfe89fcc7f41afe67ac2f2863e16dec0"
           }
@@ -961,7 +961,7 @@
         },
         "root": {
           "module": "MCYoYoPruning",
-          "source_path": "breadth-tasks/yoyo-election-with-pruning/upstream/specifications/YoYo/MCYoYoPruning.tla",
+          "source_path": "tasks/yoyo-election-with-pruning/upstream/specifications/YoYo/MCYoYoPruning.tla",
           "source_sha256": "f34a24d781f9a0580f2377678e38b2084e13d29f5acc3066b97b579097ffe85e"
         },
         "toolchain": {
@@ -969,11 +969,11 @@
           "sany_class": "tla2sany.SANY"
         }
       },
-      "manifest_path": "breadth-tasks/yoyo-election-with-pruning/breadth-task.yaml",
+      "manifest_path": "tasks/yoyo-election-with-pruning/task.yaml",
       "module_name": "MCYoYoPruning",
       "official_pass": null,
       "operator_export_candidate_rank": 8,
-      "package_path": "breadth-tasks/yoyo-election-with-pruning",
+      "package_path": "tasks/yoyo-election-with-pruning",
       "scope": {
         "constants_only": "",
         "constants_only_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -985,7 +985,7 @@
       "semantic_equivalence_assessed": true,
       "semantic_pass": true,
       "source_bytes": 506,
-      "source_path": "breadth-tasks/yoyo-election-with-pruning/upstream/specifications/YoYo/MCYoYoPruning.tla",
+      "source_path": "tasks/yoyo-election-with-pruning/upstream/specifications/YoYo/MCYoYoPruning.tla",
       "source_sha256": "f34a24d781f9a0580f2377678e38b2084e13d29f5acc3066b97b579097ffe85e",
       "task_id": "yoyo-election-with-pruning",
       "toolchain": {
@@ -1056,20 +1056,20 @@
       },
       "init_next_operator_evidence": {
         "manifest": {
-          "path": "breadth-tasks/bosco-byzantine-consensus/breadth-task.yaml",
-          "sha256": "0267e687d6dda7b1b0243f7a9dc71c4c463b611f839690f97cd4fb342f62f391"
+          "path": "tasks/bosco-byzantine-consensus/task.yaml",
+          "sha256": "f14b6d657f4f75d30440c9cf0e97fa16a1e86c33bac3a5abae4198c9f9d82e55"
         },
         "mode": "source_grounded_sany_operator_export_v1",
         "module_closure": [
           {
             "bytes": 546,
-            "local_path": "breadth-tasks/bosco-byzantine-consensus/upstream/specifications/bosco/APbosco.tla",
+            "local_path": "tasks/bosco-byzantine-consensus/upstream/specifications/bosco/APbosco.tla",
             "module": "APbosco",
             "sha256": "be3a14daab5b7c0402aa7acf50f0841c073382ce69bb3b3138a2d626e73db47c"
           },
           {
             "bytes": 8832,
-            "local_path": "breadth-tasks/bosco-byzantine-consensus/upstream/specifications/bosco/bosco.tla",
+            "local_path": "tasks/bosco-byzantine-consensus/upstream/specifications/bosco/bosco.tla",
             "module": "bosco",
             "sha256": "a2b9f8564b658992f036dadaeb5acdc8ba8b79ba1262400ca3217721796f7fd8"
           }
@@ -1099,7 +1099,7 @@
         },
         "root": {
           "module": "APbosco",
-          "source_path": "breadth-tasks/bosco-byzantine-consensus/upstream/specifications/bosco/APbosco.tla",
+          "source_path": "tasks/bosco-byzantine-consensus/upstream/specifications/bosco/APbosco.tla",
           "source_sha256": "be3a14daab5b7c0402aa7acf50f0841c073382ce69bb3b3138a2d626e73db47c"
         },
         "toolchain": {
@@ -1107,11 +1107,11 @@
           "sany_class": "tla2sany.SANY"
         }
       },
-      "manifest_path": "breadth-tasks/bosco-byzantine-consensus/breadth-task.yaml",
+      "manifest_path": "tasks/bosco-byzantine-consensus/task.yaml",
       "module_name": "APbosco",
       "official_pass": null,
       "operator_export_candidate_rank": 9,
-      "package_path": "breadth-tasks/bosco-byzantine-consensus",
+      "package_path": "tasks/bosco-byzantine-consensus",
       "scope": {
         "constants_only": "CONSTANTS\n  N = 4\n  T = 1\n  F = 1",
         "constants_only_sha256": "af8ab333affe88ffda1685f30f4c77f99f48a89888a56022d19f441498c00371",
@@ -1123,7 +1123,7 @@
       "semantic_equivalence_assessed": false,
       "semantic_pass": null,
       "source_bytes": 546,
-      "source_path": "breadth-tasks/bosco-byzantine-consensus/upstream/specifications/bosco/APbosco.tla",
+      "source_path": "tasks/bosco-byzantine-consensus/upstream/specifications/bosco/APbosco.tla",
       "source_sha256": "be3a14daab5b7c0402aa7acf50f0841c073382ce69bb3b3138a2d626e73db47c",
       "task_id": "bosco-byzantine-consensus",
       "toolchain": {
@@ -1160,20 +1160,20 @@
       },
       "init_next_operator_evidence": {
         "manifest": {
-          "path": "breadth-tasks/ringmaster-checkpoint-coordination/breadth-task.yaml",
-          "sha256": "6b63ecfd5445419807dbe34bed73ccb4593775081bba4150450e243cd3d19b60"
+          "path": "tasks/ringmaster-checkpoint-coordination/task.yaml",
+          "sha256": "7d4f8578096b7b908103d9c806fb972894f5ca4d8d0ba20e75ab2e7f3972a141"
         },
         "mode": "source_grounded_sany_operator_export_v1",
         "module_closure": [
           {
             "bytes": 23693,
-            "local_path": "breadth-tasks/ringmaster-checkpoint-coordination/upstream/specifications/CheckpointCoordination/CheckpointCoordination.tla",
+            "local_path": "tasks/ringmaster-checkpoint-coordination/upstream/specifications/CheckpointCoordination/CheckpointCoordination.tla",
             "module": "CheckpointCoordination",
             "sha256": "c69fbc8bd2b05373edf0bfb76fa00ab1cd980bf5fbd81c4fc1361e3c99199964"
           },
           {
             "bytes": 600,
-            "local_path": "breadth-tasks/ringmaster-checkpoint-coordination/upstream/specifications/CheckpointCoordination/MCCheckpointCoordination.tla",
+            "local_path": "tasks/ringmaster-checkpoint-coordination/upstream/specifications/CheckpointCoordination/MCCheckpointCoordination.tla",
             "module": "MCCheckpointCoordination",
             "sha256": "b8ec0a17e4a3558e11635b4958872d2d3d02847ffe79a0a592fbc61fb6b10d4c"
           }
@@ -1203,7 +1203,7 @@
         },
         "root": {
           "module": "MCCheckpointCoordination",
-          "source_path": "breadth-tasks/ringmaster-checkpoint-coordination/upstream/specifications/CheckpointCoordination/MCCheckpointCoordination.tla",
+          "source_path": "tasks/ringmaster-checkpoint-coordination/upstream/specifications/CheckpointCoordination/MCCheckpointCoordination.tla",
           "source_sha256": "b8ec0a17e4a3558e11635b4958872d2d3d02847ffe79a0a592fbc61fb6b10d4c"
         },
         "toolchain": {
@@ -1211,11 +1211,11 @@
           "sany_class": "tla2sany.SANY"
         }
       },
-      "manifest_path": "breadth-tasks/ringmaster-checkpoint-coordination/breadth-task.yaml",
+      "manifest_path": "tasks/ringmaster-checkpoint-coordination/task.yaml",
       "module_name": "MCCheckpointCoordination",
       "official_pass": null,
       "operator_export_candidate_rank": 10,
-      "package_path": "breadth-tasks/ringmaster-checkpoint-coordination",
+      "package_path": "tasks/ringmaster-checkpoint-coordination",
       "scope": {
         "constants_only": "CONSTANTS\n  Node = {n1,n2,n3}\n  Majority = 2\n\nCONSTANTS\n  MaxLog = 3\n  MaxNat = 5\n\nCONSTANTS\n  Nat <- MCNat\n  LogIndex <- MCLogIndex\n  NoNode = NoNode\n  NoCheckpointLease = NoCheckpointLease",
         "constants_only_sha256": "5806c30968c0b666f997750a2f8b2d152e339d46a2ea3a225d49a602749e9824",
@@ -1227,7 +1227,7 @@
       "semantic_equivalence_assessed": null,
       "semantic_pass": null,
       "source_bytes": 600,
-      "source_path": "breadth-tasks/ringmaster-checkpoint-coordination/upstream/specifications/CheckpointCoordination/MCCheckpointCoordination.tla",
+      "source_path": "tasks/ringmaster-checkpoint-coordination/upstream/specifications/CheckpointCoordination/MCCheckpointCoordination.tla",
       "source_sha256": "b8ec0a17e4a3558e11635b4958872d2d3d02847ffe79a0a592fbc61fb6b10d4c",
       "task_id": "ringmaster-checkpoint-coordination",
       "toolchain": null,
