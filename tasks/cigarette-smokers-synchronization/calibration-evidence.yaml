@@ -120,7 +120,7 @@ checks:
         sha256: ce1cad3d7f7e8d8bb945c8f4f8451bf52216dc027e6690a708bd8200543c401c
       replay:
         path: tasks/cigarette-smokers-synchronization/trace-replay-audit.json
-        sha256: 7ab96964e3b634bdbc679669cd1a854191e1178d2d6384bd6d485b17a5b9cec7
+        sha256: 3757f8ad12c4c6eededacbcddfcaa1f41ec6edbd95c9a5f994eefa54bfd0f181
       positive_admitted: 20
       negative_rejected: 20
   protocol_mutant_discrimination:
@@ -131,8 +131,7 @@ checks:
         sha256: a7f30b84bc1a919b43a7777a1f150bb49a1e96170a31cba2b5a83e3a957b0975
       retained_source_authored_mutants: 0
       required_retained_mutants: 12
-    reason: The two pinned upstream configs contain no designated negative or mutant
-      control.
+    reason: The two pinned upstream configs contain no designated negative or mutant control.
   hidden_safety_properties:
     state: pass
     evidence:
@@ -153,8 +152,7 @@ checks:
       source_fair_spec: Spec /\ WF_vars(Next)
       configured_by_upstream: false
       temporal_property: unsupported
-    reason: FairSpec exists, but no pinned config selects it and the source defines
-      no temporal property.
+    reason: FairSpec exists, but no pinned config selects it and the source defines no temporal property.
   constant_and_permutation_robustness:
     state: partial
     evidence:
@@ -164,8 +162,7 @@ checks:
       source_authored_same_scope_bindings: 2
       same_scope_binding_verdict: pass
       alternate_scope: unsupported
-    reason: Both source-authored bindings pass, but no alternate upstream finite scope
-      exists.
+    reason: Both source-authored bindings pass, but no alternate upstream finite scope exists.
 reviews:
   required: 2
   completed: 0

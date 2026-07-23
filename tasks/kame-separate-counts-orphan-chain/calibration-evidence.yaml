@@ -53,15 +53,14 @@ checks:
       config:
         path: tasks/kame-separate-counts-orphan-chain/semantic-small.cfg
         sha256: 8fc5e81e50626798da6479ac81b8515d3748b23a4695edba3075e07991b6d86a
-      scope: "CONSTANTS\n    N1 = n1\n    N2 = n2\n    N3 = n3\n    NIL = nil\n  \
-        \  AllowReown = TRUE\n    AllowLiveRemoval = FALSE\n    MaxGen = 1\n    MaxPush\
-        \ = 3"
+      scope: "CONSTANTS\n    N1 = n1\n    N2 = n2\n    N3 = n3\n    NIL = nil\n    AllowReown = TRUE\n    AllowLiveRemoval\
+        \ = FALSE\n    MaxGen = 1\n    MaxPush = 3"
   observable_state_binding:
     state: pass
     evidence:
       interface:
         path: tasks/kame-separate-counts-orphan-chain/observable-interface.yaml
-        sha256: f12e781063e0bc8d4989b298df2be15c82f4b6b863f7c7310a90c64871b79427
+        sha256: c966b923e056a27486b1fb4eb11baf58800963b058e414033b7da4a9a28889b2
       constants: &id001
       - AllowLiveRemoval
       - AllowReown
@@ -143,7 +142,7 @@ checks:
         sha256: 32a9e3cc4fc2b28ff72c02c824aff51c99a49a4dfcbb34a58423b0ee45742d7b
       replay:
         path: tasks/kame-separate-counts-orphan-chain/trace-replay-audit.json
-        sha256: fdfafc7f3c880771f896f60ab3af49ac0ff321806fec83b0200034218674c7ab
+        sha256: 4b7f0958b2165cd30cdcc110cf8150d095c4754579f4e2aca0377432cb663606
       positive_admitted: 20
       negative_rejected: 20
   protocol_mutant_discrimination:
@@ -154,8 +153,7 @@ checks:
         sha256: 0f58af9d5e23edfef55e0ba0d073aef9c3eeda595812df1ba9b1166a80025771
       retained_source_authored_mutants: 1
       required_retained_mutants: 12
-    reason: The pinned source provides one designated unsafe control, not twelve retained
-      mutants.
+    reason: The pinned source provides one designated unsafe control, not twelve retained mutants.
   hidden_safety_properties:
     state: pass
     evidence:
@@ -180,8 +178,7 @@ checks:
       configured_property: Liveness
       configured_verdict: pass_exhausted
       fairness_negative_control: unsupported
-    reason: Configured liveness passes, but the pinned source has no unfair designated
-      control.
+    reason: Configured liveness passes, but the pinned source has no unfair designated control.
   constant_and_permutation_robustness:
     state: partial
     evidence:
@@ -191,8 +188,7 @@ checks:
       node_model_value_permutations: 6
       permutation_verdict: pass
       alternate_scope: unsupported
-    reason: All node renamings pass, but the pinned source has no alternate finite
-      scope.
+    reason: All node renamings pass, but the pinned source has no alternate finite scope.
 reviews:
   required: 2
   completed: 0

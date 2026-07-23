@@ -52,7 +52,7 @@ checks:
         sha256: 59990d36c8d567fc5b8882a6232ccc933d4d692d99acf51733538767dd3f189d
       interface:
         path: tasks/minimalstdlib-lockfree-skiplist-reclamation/observable-interface.yaml
-        sha256: d3c7410b3512a5eb2ef4dd11fab75daad28eb859ac8e8a6ec22f55d688357eb3
+        sha256: 294bc5ea81475d649f5b84e20635c7da71398561f31fc2ccdb014ef9dcf714fd
       prompt:
         path: tasks/minimalstdlib-lockfree-skiplist-reclamation/prompt.md
         sha256: fcedf4d0567bf2ae9403bbd3b2e0f1e9a282be2ceaa916954797a8108b9e4f76
@@ -223,7 +223,7 @@ checks:
           sha256: 8b41764c4db25beee5f2321a8dd14828494a5fefb0c736062b3d0e48e7f07267
         audit:
           path: tasks/minimalstdlib-lockfree-skiplist-reclamation/trace-replay-audit.json
-          sha256: 6b2db200041c442bd7aa9e3d74c3b4b94367ccafc2a38f2eec504649ff7ab6f6
+          sha256: 6b81e695ac14c931ee6f9fd4cbbf1667d5354738bae9bae36928500b2e66fc61
         positive_admitted: 20
         negative_rejected: 20
         all_record_digests_validated: true
@@ -499,10 +499,9 @@ checks:
       cpu_permutation_state: not_applicable
       full_robustness_gate: false
       remaining_gaps:
-      - The exact key swap does not preserve the source-defined reachable graph or
-        initial-state set because Init uses CHOOSE for opKey.
-      - No exact labelled graph is committed for the two-thread interrupt-reentrancy
-        scope.
+      - The exact key swap does not preserve the source-defined reachable graph or initial-state set because Init uses CHOOSE
+        for opKey.
+      - No exact labelled graph is committed for the two-thread interrupt-reentrancy scope.
       - The pinned configs contain no nontrivial CPU permutation.
   independent_reviews:
     state: missing

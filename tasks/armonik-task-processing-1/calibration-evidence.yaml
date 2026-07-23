@@ -65,6 +65,9 @@ checks:
       contract:
         path: tasks/armonik-task-processing-1/semantic-contract.yaml
         sha256: decc9a3e9576809c4aa97c57832afa041a117bfd675a9b7bc0e8a230019e43f4
+      interface:
+        path: tasks/armonik-task-processing-1/observable-interface.yaml
+        sha256: 617ac602636c0ea9ddbc4412ac895eac7b20a1e57e84f9390658b4ad95ee26a7
       constants:
       - Task
       variables:
@@ -146,13 +149,13 @@ checks:
         sha256: 798535944193978e93c06f6fd5e9cbe06f1598b878557b332c29d31120d2bee6
       candidate_replay:
         path: tasks/armonik-task-processing-1/trace-replay-audit.json
-        sha256: a232b9c27db3e09764cbd1aac0646f37f636960d75550c2d4b3beeadeb7bde01
+        sha256: a5ecb079a1f2a2b288e2cffafe06ff61a4288507e80083eaf2f8eee925de03f1
       positive_admitted: 20
       negative_rejected: 20
   protocol_mutant_discrimination:
     state: pending
-    reason: the selected pinned upstream package contains no source-authored mutant
-      or bad variant; none was invented
+    reason: the selected pinned upstream package contains no source-authored mutant or bad variant; none
+      was invented
     evidence:
       audit:
         path: tasks/armonik-task-processing-1/candidate-property-robustness-audit.json
@@ -169,8 +172,8 @@ checks:
       source_candidate_match: true
   liveness_and_fairness_when_applicable:
     state: partial
-    reason: all five configured temporal properties pass under source Fairness, but
-      the pinned package has no designated unfair case
+    reason: all five configured temporal properties pass under source Fairness, but the pinned package
+      has no designated unfair case
     evidence:
       audit:
         path: tasks/armonik-task-processing-1/candidate-property-robustness-audit.json
@@ -185,8 +188,7 @@ checks:
       fairness_discrimination: unsupported
   constant_and_permutation_robustness:
     state: partial
-    reason: all six task-name permutations pass, but the pinned package has no alternate
-      finite scope
+    reason: all six task-name permutations pass, but the pinned package has no alternate finite scope
     evidence:
       audit:
         path: tasks/armonik-task-processing-1/candidate-property-robustness-audit.json
